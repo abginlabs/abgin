@@ -12,7 +12,14 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { MOTION_ATTRIBUTE } from "./dom.ts";
 import { parseScale } from "./geometry.ts";
 import { createGestures, rubberBand, type Gestures, type GestureTarget } from "./gestures.ts";
-import { createMotion, REST_VALUE, type MotionChannel, type MotionEngine, type MotionOptions } from "./motion.ts";
+import {
+  createMotion,
+  MAX_STEP,
+  REST_VALUE,
+  type MotionChannel,
+  type MotionEngine,
+  type MotionOptions,
+} from "./motion.ts";
 import type { MotionConfig } from "./motion-config.ts";
 import type { Deformation } from "./shape.ts";
 import { springFromResponse, type SpringParameters } from "./spring.ts";
@@ -113,8 +120,8 @@ interface State {
   hover: boolean;
   pressed: boolean;
   focused: boolean;
-  /** Time (performance.now) the pulse ends. */
-  pulse: number | null;
+  /** Animation time left and the last frame that advanced it. */
+  pulse: { remaining: number; last: number | null } | null;
   dragging: boolean;
   /** Displacement from a drag stretches the shape until it is back at rest. */
   elastic: boolean;
@@ -474,7 +481,7 @@ export function createMotionScene<S extends MotionSurface, G extends MotionGroup
     const state = stateOf(s);
     s.pointer = null;
     press(s, true);
-    state.pulse = performance.now() + PULSE;
+    state.pulse = { remaining: PULSE, last: null };
     host.request();
   }
 
@@ -520,9 +527,13 @@ export function createMotionScene<S extends MotionSurface, G extends MotionGroup
     },
     update(time) {
       if (disposed) return;
-      const now = performance.now();
       for (const [s, state] of states) {
-        if (state.pulse === null || now < state.pulse) continue;
+        const pulse = state.pulse;
+        if (!pulse) continue;
+        // Use the spring's frame-step limit so a long task cannot consume the pulse before it is drawn.
+        if (pulse.last !== null) pulse.remaining -= Math.min(MAX_STEP * 1000, Math.max(0, time - pulse.last));
+        pulse.last = time;
+        if (pulse.remaining > 0) continue;
         state.pulse = null;
         press(s, false);
       }

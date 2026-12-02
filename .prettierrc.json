@@ -1,5 +1,17 @@
 {
   "$schema": "https://json.schemastore.org/prettierrc",
   "printWidth": 120,
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": [
+        "tools/website-handoff/github-app-auth.mjs",
+        "tools/website-handoff/github-rest.mjs",
+        "tools/website-handoff/private-artifacts.mjs",
+        "tools/website-handoff/private-dispatch.mjs",
+        "tools/website-handoff/zip.mjs"
+      ],
+      "options": { "printWidth": 100 }
+    }
+  ]
 }

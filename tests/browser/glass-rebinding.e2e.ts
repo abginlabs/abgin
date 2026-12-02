@@ -36,14 +36,24 @@ test("picture rebinding (registry): a replaced <img> is rebound, the previous on
       h.image("green"),
       h.image("blue"),
     ]);
-    const loaded = async (url: string) => {
-      const img = Object.assign(new Image(), { alt: "", src: url });
-      img.style.cssText = first.style.cssText;
-      await img.decode();
-      return img;
+    const loadImage = async (img: HTMLImageElement, url: string) => {
+      const load = new Promise<void>((resolve, reject) => {
+        img.onload = () => {
+          resolve();
+        };
+        img.onerror = () => {
+          reject(new Error("Fixture image did not load."));
+        };
+      });
+      img.src = url;
+      // Firefox may decode before dispatching load. Finish both before the registry binds its listener.
+      try {
+        await Promise.all([img.decode(), load]);
+      } finally {
+        img.onload = img.onerror = null;
+      }
     };
-    first.src = red;
-    await first.decode();
+    await loadImage(first, red);
     const log: { cause: string; state: string; url: string }[] = [];
     const resize = new ResizeObserver(() => {});
     const registry = createSourceRegistry(
@@ -66,7 +76,9 @@ test("picture rebinding (registry): a replaced <img> is rebound, the previous on
     };
 
     // 1. Replace the image with a loaded blue one.
-    const second = await loaded(blue);
+    const second = Object.assign(new Image(), { alt: "" });
+    second.style.cssText = first.style.cssText;
+    await loadImage(second, blue);
     const version = record.version;
     first.replaceWith(second);
     registry.childrenChanged(picture);
@@ -85,8 +97,7 @@ test("picture rebinding (registry): a replaced <img> is rebound, the previous on
 
     // 2. The detached image loads new content: nothing may change.
     const before = { version: record.version, events: log.length };
-    first.src = green;
-    await first.decode().catch(() => {});
+    await loadImage(first, green);
     await h.frames(3);
     const detachedLoad = {
       version: record.version === before.version,

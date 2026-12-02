@@ -1,0 +1,36 @@
+name: Notify Website of the verified handoff
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-handoff-notification
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.repository == 'abginlabs/abgin' && github.repository_id == '1480513076' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: website-handoff-notification
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.1
+          package-manager-cache: false
+      - name: Verify the successful Core run and notify the Website
+        env:
+          ABGIN_SYNC_ENABLED: ${{ vars.ABGIN_SYNC_ENABLED }}
+          ABGIN_HANDOFF_DISPATCH_SHA256: ${{ vars.ABGIN_HANDOFF_DISPATCH_SHA256 }}
+          ABGIN_HANDOFF_DISPATCH_JSON: ${{ secrets.ABGIN_HANDOFF_DISPATCH_JSON }}
+          ABGIN_ARTIFACT_READER_PRIVATE_KEY: ${{ secrets.ABGIN_ARTIFACT_READER_PRIVATE_KEY }}
+          ABGIN_DISPATCHER_PRIVATE_KEY: ${{ secrets.ABGIN_DISPATCHER_PRIVATE_KEY }}
+        run: node tools/website-handoff/private-sync.mjs notify

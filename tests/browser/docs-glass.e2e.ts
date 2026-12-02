@@ -76,6 +76,22 @@ test("documentation backgrounds fall back and recover without disturbing the adj
   const initialBox = await control.boundingBox();
   const initialResources = await stats(page);
   expect(initialResources).toMatchObject({ contexts: 1, textures: 2, uploads: 2 });
+  const textureTrace = await page.evaluateHandle(() => {
+    const prototype = WebGL2RenderingContext.prototype;
+    const descriptor = Object.getOwnPropertyDescriptor(prototype, "deleteTexture")!;
+    const remove = descriptor.value as WebGL2RenderingContext["deleteTexture"];
+    const trace = {
+      deletions: 0,
+      stop() {
+        Object.defineProperty(prototype, "deleteTexture", descriptor);
+      },
+    };
+    prototype.deleteTexture = function (texture) {
+      if (texture) trace.deletions++;
+      remove.call(this, texture);
+    };
+    return trace;
+  });
   const scene = page.locator("#image-guide");
   const paint = () =>
     scene.evaluate((node) => ({
@@ -103,6 +119,10 @@ test("documentation backgrounds fall back and recover without disturbing the adj
     expect(await inspect(page, "neighbor-example")).toEqual(peerInfo);
     expect(await peer.locator(layer).evaluate((node, original) => node === original, peerLayer)).toBe(true);
     const fallback = await inspect(page, "guide-example");
+    if (name === "Add scrim") {
+      // Exercise recovery after the unused guide texture has really been evicted.
+      await expect.poll(() => stats(page)).toMatchObject({ contexts: 1, textures: 1 });
+    }
     await option.uncheck();
     expect(await paint()).toEqual(clearPaint);
     await expect.poll(() => inspect(page, "guide-example")).toEqual(initial);
@@ -124,15 +144,24 @@ test("documentation backgrounds fall back and recover without disturbing the adj
   await expect
     .poll(async () => {
       idle = await sampleIdle();
-      return idle.after;
+      return {
+        contexts: idle.after.contexts,
+        textures: idle.after.textures,
+        // Recovery can upload once per eviction if a composed appearance outlasts texture retention.
+        uploadsBeyondEvictions: idle.after.uploads! - (await textureTrace.evaluate((trace) => trace.deletions)),
+      };
     })
-    .toEqual(expect.objectContaining({ contexts: 1, textures: 2, uploads: 2 }));
+    .toEqual({ contexts: 1, textures: 2, uploadsBeyondEvictions: 2 });
   await expect
     .poll(async () => {
       idle = await sampleIdle();
       return JSON.stringify(idle.after) === JSON.stringify(idle.before);
     })
     .toBe(true);
+  await textureTrace.evaluate((trace) => {
+    trace.stop();
+  });
+  await textureTrace.dispose();
 
   const failure = page.getByRole("checkbox", { name: "Test image failure" });
   await failure.check();

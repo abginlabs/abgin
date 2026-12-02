@@ -967,14 +967,20 @@ test("dynamic geometry policy: stylesheet insertion and loading, CSSOM edits wit
     });
     const watch = h.watchLayer(surface, ["red", "blue"]);
     img.style.objectPosition = "right top";
+    // Hold the real transition halfway through its active interval while the renderer is sampled.
+    const transition = img.getAnimations()[0]!;
+    transition.updatePlaybackRate(0);
+    await transition.ready;
+    transition.currentTime = 150;
     await h.frames(2);
     const during: string[] = [];
     for (let i = 0; i < 6; i++) {
       await h.frame();
       during.push(`${controller.inspect(surface)?.path}:${controller.inspect(surface)?.pathReason}`);
     }
-    await ended;
     const visibleDuring = watch.stop();
+    transition.updatePlaybackRate(1);
+    await ended;
     const transitioned = { frames: await settle(drawn.right, "red"), ...state(drawn.right) };
     img.style.transition = "";
 
@@ -983,8 +989,13 @@ test("dynamic geometry policy: stylesheet insertion and loading, CSSOM edits wit
       img.addEventListener("animationend", resolve, { once: true });
     });
     img.style.animation = "nudge 300ms linear";
+    const animation = img.getAnimations()[0]!;
+    animation.updatePlaybackRate(0);
+    await animation.ready;
+    animation.currentTime = 150;
     await h.frames(4);
     const animating = state(drawn.right);
+    animation.updatePlaybackRate(1);
     await animationEnded;
     img.style.animation = "";
     const animated = { frames: await settle(drawn.right, "red"), ...state(drawn.right) };

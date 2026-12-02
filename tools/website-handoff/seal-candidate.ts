@@ -236,7 +236,7 @@ function main() {
       schemaVersion: 1,
       baseline,
       archive: { file: archive, bytes: zip.length, sha256: digest },
-      intendedWebsiteContext: { id: "candidate-0-1-0", releaseStatus: "candidate", frameworkVersion },
+      intendedWebsiteContext: { id: "candidate", releaseStatus: "candidate", frameworkVersion },
       reviewedScope: { initialOfficialCoreRevision: initialCore, candidateRevision: revision, tree: identity.tree },
       independentApproval: null,
       publicationAuthorized: false,

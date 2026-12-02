@@ -438,6 +438,11 @@ test("keyboard and programmatic activation: Space holds, Enter and click() pulse
   await record(page, "e", 60);
   await page.evaluate(() => {
     document.getElementById("e")!.click();
+    // Keep the main thread busy past the pulse duration before its first animation frame.
+    const resume = performance.now() + 150;
+    while (performance.now() < resume) {
+      // Simulate a long task after activation.
+    }
   });
   const click = await recorded(page);
   await settle(page);
@@ -470,8 +475,11 @@ test("keyboard and programmatic activation: Space holds, Enter and click() pulse
   expect(whileHeld.shadow).not.toBe("none");
   expect(whileHeld.clicks).toEqual([]);
   expect(afterSpace).toMatchObject({ pressed: false, press: 0 });
-  for (const f of [enter, click]) {
-    expect(Math.max(...f.map((v) => v.press))).toBeGreaterThan(0.25);
+  for (const [activation, f] of [
+    ["Enter", enter],
+    ["click()", click],
+  ] as const) {
+    expect(Math.max(...f.map((v) => v.press)), activation).toBeGreaterThan(0.25);
     expect(f.at(-1)!.pressed).toBe(false);
   }
   expect(blurred).toMatchObject({ pressed: false, press: 0 });

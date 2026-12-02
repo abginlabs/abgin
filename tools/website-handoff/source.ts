@@ -63,7 +63,7 @@ const quickPath = /^quick-start\/(?:[a-z][a-z0-9-]*\/)*[a-z][a-z0-9-]*\.(?:html|
 const quickManifest = "quick-start/package.json";
 const quickPages = ["quick-start/index.html", "quick-start/enhanced.html"];
 
-function isPublicSource(path: string) {
+export function isPublicSource(path: string) {
   if (publicSources.has(path) || guidePath.test(path)) return true;
   if (!path.startsWith(examplesRoot)) return false;
   const example = path.slice(examplesRoot.length);

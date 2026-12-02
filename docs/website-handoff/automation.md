@@ -77,15 +77,22 @@ evidence. The hosted release path awaits a reviewed read-only evidence adapter a
 
 ## Artifact delivery
 
-The manual Core workflow checks its protected approval digest and verifies a documentation artifact. On a private Core
-repository it can retain the verified files in a private Actions artifact for seven days. Configure protected environment
-review and controlled storage with the repository maintainer before enabling hosted use. Archived builds need durable
-access to the approved package bytes and their digests.
+The Core preparation workflow requires a protected approval digest and an exact private asset reference. It retrieves
+the approved package input with a scoped Artifact Reader token, verifies the handoff, and stores the resulting ZIP
+with a scoped Artifact Writer token. The protected environments enable each operation explicitly.
 
-The workflow selects the download from the authenticated approval record. The approved private candidate uses
-`ABGIN_CANDIDATE_ARCHIVE_URL`. Existing released contexts use `ABGIN_RELEASED_HANDOFF_URL` and the separate
-protected publication digest. A successful documentation handoff prepares a verified update for an existing context.
+To prepare a candidate documentation approval from exact reviewed Git objects, run the following command and review
+the resulting file. Add `--previous <revision>` after the initial update. Authorizing the digest is a separate review.
 
-The Website receiver requires its own independently reviewed immutable Core verifier. Use
-`pnpm handoff:dispatch --dry-run --payload <json>` to validate and print the fixed dispatch request. The command performs
-no delivery.
+```sh
+node tools/website-handoff/prepare-sync-approval.mjs --archive <candidate-zip> --sha256 <approved-sha256> \
+  --proposed <revision> --review <review-reference> --out <new-approval-json>
+```
+
+After the preparation run succeeds, use `private-sync.mjs review-handoff` to assemble the dispatch and trust
+inputs. Review the successful run, immutable revision, asset ID and digests before configuring protected input
+values. The separate notification workflow rechecks those identities before dispatching to the Website.
+Use `private-sync.mjs dry-run --payload <dispatch-json>` to inspect the request offline.
+
+The Website receiver requires an independently reviewed immutable Core verifier. See the activation guide for the
+environment inputs and the steps for reviewing the Website proposal before delivery.
