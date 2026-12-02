@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-export const CORE_REPOSITORY = "mrezdev/abgin";
-export const WEBSITE_REPOSITORY = "mrezdev/abgin-website";
+export const CORE_REPOSITORY = "abginlabs/abgin";
+export const CORE_REPOSITORY_ID = 1480513076;
+export const WEBSITE_REPOSITORY = "abginlabs/website";
+export const WEBSITE_REPOSITORY_ID = 1480514377;
 export const PACKAGE_NAMES = [
   "@abgin/core",
   "@abgin/css",

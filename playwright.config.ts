@@ -8,6 +8,7 @@ import { defineConfig, devices } from "@playwright/test";
 process.env["PLAYWRIGHT_BROWSERS_PATH"] ??= "0";
 
 const CI = Boolean(process.env["CI"]);
+const linuxCI = CI && process.platform === "linux";
 const PORT = Number(process.env["ABGIN_TEST_PORT"] ?? 4310);
 // Chromium follows the Windows "Transparency effects" setting for prefers-reduced-transparency; tests pin it
 // so glass assertions never measure the reduced-transparency fallback by accident (Phase 01 R01, D-59).
@@ -35,11 +36,11 @@ export default defineConfig({
   },
   projects: [
     {
-      // CI uses Playwright's Chromium; local runs use the installed Chrome (no download).
+      // Use full Chromium in CI and the installed Chrome locally.
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        ...(CI ? {} : { channel: "chrome" }),
+        channel: CI ? "chromium" : "chrome",
         launchOptions: { args: chromiumArgs },
       },
     },
@@ -51,6 +52,13 @@ export default defineConfig({
             use: { ...devices["Desktop Edge"], channel: "msedge", launchOptions: { args: chromiumArgs } },
           },
         ]),
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        headless: !linuxCI,
+        ...(linuxCI ? { launchOptions: { env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: "1" } } } : {}),
+      },
+    },
   ],
 });

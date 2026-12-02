@@ -43,7 +43,7 @@ type ExportInputs = SourceInputs & { repository: string } & (
         changedPaths: readonly string[];
         maintenance?: readonly MaintenanceEntry[];
       }
-    | { mode: "release" }
+    | { mode: "release" | "baseline" }
   );
 
 const publicSources = new Set([

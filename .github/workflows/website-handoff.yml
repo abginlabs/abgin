@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.repository == 'mrezdev/abgin' && github.ref == 'refs/heads/main'
+    if: github.repository == 'abginlabs/abgin' && github.repository_id == '1480513076' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: website-handoff

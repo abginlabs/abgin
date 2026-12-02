@@ -59,7 +59,7 @@ describe("synthetic release handoff", () => {
     const fixture = syntheticRelease();
     const run = () => verifyPublishedRelease(fixture.request, fixture.approval, fixture.reader);
     const html = fixture.release.html_url;
-    fixture.release.html_url = html.replace("mrezdev/", "other/");
+    fixture.release.html_url = html.replace("abginlabs/", "other/");
     await expect(run()).rejects.toThrow("approved repository");
     fixture.release.html_url = html;
     fixture.release.draft = true;
@@ -67,6 +67,19 @@ describe("synthetic release handoff", () => {
     fixture.release.draft = false;
     fixture.release.prerelease = true;
     await expect(run()).rejects.toThrow("release status");
+  });
+
+  it("rejects a legacy repository as a current publication source", async () => {
+    const fixture = syntheticRelease();
+    const read = vi.spyOn(fixture.reader, "readGitHubRelease");
+    await expect(
+      verifyPublishedRelease(
+        fixture.request,
+        { ...fixture.approval, sourceRepository: "mrezdev/abgin" },
+        fixture.reader,
+      ),
+    ).rejects.toThrow("authorized repository");
+    expect(read).not.toHaveBeenCalled();
   });
 
   it("rejects a missing release, a lightweight tag and a mismatched annotated tag", async () => {

@@ -36,6 +36,7 @@ const documentFiles = ["package-hashes.json", "source-inventory.json", "source-t
 interface VerificationOptions {
   approval: TrustedApproval;
   candidate?: string;
+  candidatePurpose?: "rehearsal";
   retained?: string;
   publicationDigest?: string;
   releaseReader?: ReleaseEvidenceReader;
@@ -67,6 +68,7 @@ function packageRequest(record: ReleaseApproval): ReleaseRequest {
 async function loadPackages({
   approval: { record },
   candidate,
+  candidatePurpose,
   retained,
   publicationDigest,
   releaseReader,
@@ -74,7 +76,7 @@ async function loadPackages({
   if (record.mode === "documentation") {
     if (record.releaseStatus === "candidate") {
       assert(candidate && !retained, "Supply only the original approved candidate ZIP.");
-      const archives = readCandidateArchives(candidate, record);
+      const archives = readCandidateArchives(candidate, record, candidatePurpose);
       return { archives, release: null, publication: null, ...verifyPackageSet(archives, record) };
     }
     assert(retained && !candidate, "Supply only the approved retained publication ZIP.");

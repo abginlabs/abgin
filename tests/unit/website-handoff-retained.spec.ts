@@ -4,7 +4,13 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { packagePath, parseApproval } from "../../tools/website-handoff/approval.ts";
 import type { PublishedDocumentationApproval } from "../../tools/website-handoff/approval.ts";
-import { canonicalJson, jsonBytes, sha256, WEBSITE_REPOSITORY } from "../../tools/website-handoff/contract.ts";
+import {
+  canonicalJson,
+  CORE_REPOSITORY,
+  jsonBytes,
+  sha256,
+  WEBSITE_REPOSITORY,
+} from "../../tools/website-handoff/contract.ts";
 import { verifyPublishedRelease } from "../../tools/website-handoff/release.ts";
 import { readRetainedPublication } from "../../tools/website-handoff/retained-publication.ts";
 import { syntheticRelease } from "../fixtures/website-handoff-release.ts";
@@ -28,9 +34,15 @@ function openZip(entries: Parameters<typeof fixtureZip>[0]) {
   return { path, sha256: sha256(bytes) };
 }
 
-async function fixture(status: "stable" | "prerelease" = "stable") {
+async function fixture(status: "stable" | "prerelease" = "stable", legacy = false) {
   const input = syntheticRelease(status);
   const original = await verifyPublishedRelease(input.request, input.approval, input.reader);
+  const sourceRepository = legacy ? "mrezdev/abgin" : CORE_REPOSITORY;
+  const targetRepository = legacy ? "mrezdev/abgin-website" : WEBSITE_REPOSITORY;
+  const release = {
+    ...original.metadata,
+    url: `https://github.com/${sourceRepository}/releases/tag/${original.metadata.tag}`,
+  };
   const frameworkVersion = input.request.frameworkVersion;
   const packageSource = { revision: input.request.packageRevision, tree: input.request.packageSourceTree };
   const documentation = { revision: input.request.documentationRevision, tree: input.request.documentationSourceTree };
@@ -49,20 +61,21 @@ async function fixture(status: "stable" | "prerelease" = "stable") {
   const identity = {
     schemaVersion: 1,
     mode: "release",
-    sourceRepository: input.approval.sourceRepository,
-    targetRepository: WEBSITE_REPOSITORY,
+    sourceRepository,
+    targetRepository,
     frameworkVersion,
     releaseStatus: status,
     intendedVersionContext: frameworkVersion,
     packageSource,
     documentation: { previous: null, proposed: documentation, changedPaths: ["CHANGELOG.md"] },
     packageArtifactReference,
-    release: original.metadata,
+    release,
   };
   const releaseEvidence = jsonBytes({
-    metadata: original.metadata,
+    metadata: release,
     registryEvidence: original.registryEvidence.map((item) => ({
       ...item,
+      sourceRepository,
       path: packagePath(item.name, frameworkVersion),
       bytes: item.archiveBytes,
     })),
@@ -85,8 +98,8 @@ async function fixture(status: "stable" | "prerelease" = "stable") {
   const docApproval = {
     schemaVersion: 2,
     mode: "documentation",
-    sourceRepository: identity.sourceRepository,
-    targetRepository: identity.targetRepository,
+    sourceRepository: CORE_REPOSITORY,
+    targetRepository: WEBSITE_REPOSITORY,
     approvalReference: "synthetic-documentation-review",
     frameworkVersion,
     releaseStatus: status,
@@ -137,6 +150,18 @@ describe("retained release documentation", () => {
       });
     },
   );
+
+  it("reads legacy release evidence only under a separate approved archive digest", async () => {
+    const { manifest, bundle, authorize } = await fixture("stable", true);
+    const retained = openZip(bundle());
+    const approval = authorize(retained.sha256);
+    const verified = readRetainedPublication(retained.path, approval, retained.sha256);
+    expect(verified.publication.release.url).toBe(manifest.release.url);
+    expect(approval.sourceRepository).toBe(CORE_REPOSITORY);
+    expect(() => authorize(retained.sha256, { sourceRepository: manifest.sourceRepository })).toThrow(
+      /unauthorized repository/,
+    );
+  });
 
   it("requires a detached publication trust root and checks the actual ZIP bytes", async () => {
     const { bundle, authorize } = await fixture();

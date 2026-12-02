@@ -1,22 +1,29 @@
 import { createHash } from "node:crypto";
+import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   approveBytes,
   packagePath,
   parseApproval,
   retainedPublicationDigest,
 } from "../../tools/website-handoff/approval.ts";
-import type { DocumentationApproval } from "../../tools/website-handoff/approval.ts";
+import type { CandidateDocumentationApproval } from "../../tools/website-handoff/approval.ts";
 import {
   CORE_REPOSITORY,
+  CORE_REPOSITORY_ID,
   PACKAGE_NAMES,
   WEBSITE_REPOSITORY,
+  WEBSITE_REPOSITORY_ID,
   jsonBytes,
   sha256,
 } from "../../tools/website-handoff/contract.ts";
 import type { PackageName } from "../../tools/website-handoff/contract.ts";
-import { verifyPackageSet } from "../../tools/website-handoff/packages.ts";
+import { readCandidateArchives, verifyPackageSet } from "../../tools/website-handoff/packages.ts";
+import { gitObjectId } from "../../tools/website-handoff/source-proof.ts";
+import { fixtureZip } from "../fixtures/website-handoff-retained.ts";
 
 type TarEntry = [string, Buffer | string, string?];
 
@@ -81,7 +88,7 @@ function fixture(override?: Buffer) {
     };
   });
   const identity = { revision: "a".repeat(40), tree: "b".repeat(40) };
-  const approval: DocumentationApproval = {
+  const approval: CandidateDocumentationApproval = {
     schemaVersion: 1,
     mode: "documentation",
     sourceRepository: CORE_REPOSITORY,
@@ -95,6 +102,72 @@ function fixture(override?: Buffer) {
     packageArtifactReference: { kind: "candidate-zip", sha256: "c".repeat(64), packages },
   };
   return { approval, archives };
+}
+
+const scratch: { folder: string; path: string }[] = [];
+
+afterEach(() => {
+  for (const { folder, path } of scratch.splice(0)) {
+    unlinkSync(path);
+    rmdirSync(folder);
+  }
+});
+
+function candidate({
+  omitBaseline = false,
+  patch = {},
+  forgeProof = false,
+  mixArchives = false,
+}: {
+  omitBaseline?: boolean;
+  patch?: Record<string, unknown>;
+  forgeProof?: boolean;
+  mixArchives?: boolean;
+} = {}) {
+  const { approval, archives } = fixture();
+  const tree = gitObjectId("tree", Buffer.alloc(0));
+  const commit = Buffer.from(
+    `tree ${tree}\nauthor Test <test@example.invalid> 0 +0000\ncommitter Test <test@example.invalid> 0 +0000\n\nFixture\n`,
+  );
+  const revision = gitObjectId("commit", commit);
+  approval.packageSource = { revision, tree };
+  approval.documentation = { previous: approval.packageSource, proposed: approval.packageSource, changedPaths: [] };
+  const baseline = {
+    schemaVersion: 1,
+    candidateId: "abgin-0.1.0-abginlabs-" + revision,
+    purpose: "official",
+    frameworkVersion: approval.frameworkVersion,
+    sourceRepository: CORE_REPOSITORY,
+    sourceRepositoryId: CORE_REPOSITORY_ID,
+    targetRepository: WEBSITE_REPOSITORY,
+    targetRepositoryId: WEBSITE_REPOSITORY_ID,
+    packageSource: approval.packageSource,
+    documentationSource: approval.packageSource,
+    packages: approval.packageArtifactReference.packages,
+    ...patch,
+  };
+  const proof = {
+    version: 2,
+    commits: { [revision]: (forgeProof ? Buffer.from("incorrect Git object") : commit).toString("base64") },
+    trees: { [tree]: "" },
+  };
+  const bytes = fixtureZip([
+    ...(omitBaseline ? [] : [{ path: "candidate-baseline.json", bytes: jsonBytes(baseline) }]),
+    { path: "source-tree.json", bytes: jsonBytes(proof) },
+    ...approval.packageArtifactReference.packages.map(({ name, path }) => ({
+      path,
+      bytes:
+        mixArchives && name === "@abgin/core"
+          ? packageBytes(name, { repository: { url: "https://github.com/mrezdev/abgin" } })
+          : archives.get(name)!,
+    })),
+  ]);
+  approval.packageArtifactReference.sha256 = sha256(bytes);
+  const folder = mkdtempSync(join(tmpdir(), "abgin-test-candidate-"));
+  const path = join(folder, "candidate.zip");
+  writeFileSync(path, bytes);
+  scratch.push({ folder, path });
+  return { path, approval, archives };
 }
 
 describe("Website handoff approval records", () => {
@@ -112,6 +185,7 @@ describe("Website handoff approval records", () => {
     [{ schemaVersion: 3 }, /Unsupported review record schema/],
     [{ mode: "automatic" }, /Unsupported handoff mode/],
     [{ targetRepository: "mrezdev/anything" }, /unauthorized repository/],
+    [{ sourceRepository: "mrezdev/abgin", targetRepository: "mrezdev/abgin-website" }, /unauthorized repository/],
     [{ packageSource: { revision: "main", tree: "b".repeat(40) } }, /Invalid package source revision/],
     [{ releaseStatus: "stable" }, /Inconsistent private candidate context/],
   ])("rejects mismatched review identities %#", (patch, pattern) => {
@@ -181,6 +255,45 @@ describe("Website handoff approval records", () => {
       };
       expect(() => parseApproval(record)).toThrow(/Invalid/);
     }
+  });
+});
+
+describe("verified candidate baselines", () => {
+  it("binds the correct official identity and Git objects to the approved package set", () => {
+    const { path, approval, archives } = candidate();
+    expect(readCandidateArchives(path, approval)).toEqual(archives);
+  });
+
+  it("allows explicit local rehearsal while the normal entry rejects it", () => {
+    const { path, approval, archives } = candidate({ patch: { purpose: "rehearsal" } });
+    expect(() => readCandidateArchives(path, approval)).toThrow(/required purpose/);
+    expect(readCandidateArchives(path, approval, "rehearsal")).toEqual(archives);
+  });
+
+  it.each([
+    { sourceRepository: "other/abgin" },
+    { sourceRepositoryId: 1 },
+    { targetRepository: "abginlabs/artifacts" },
+    { targetRepositoryId: 1 },
+    { candidateId: "different-0.1.0-candidate" },
+    { packageSource: { revision: "a".repeat(40), tree: "b".repeat(40) } },
+    { documentationSource: { revision: "a".repeat(40), tree: "b".repeat(40) } },
+  ])("rejects a contradictory baseline %# even under the expected ZIP digest", (patch) => {
+    const { path, approval } = candidate({ patch });
+    expect(() => readCandidateArchives(path, approval)).toThrow(/candidate baseline does not match/);
+  });
+
+  it("rejects an unsealed input and a forged portable Git object", () => {
+    const unsealed = candidate({ omitBaseline: true });
+    expect(() => readCandidateArchives(unsealed.path, unsealed.approval)).toThrow(/missing its unique baseline/);
+    const forged = candidate({ forgeProof: true });
+    expect(() => readCandidateArchives(forged.path, forged.approval)).toThrow(/Portable Git commit bytes differ/);
+  });
+
+  it("rejects archive mixing under the same retained SemVer", () => {
+    const { path, approval } = candidate({ mixArchives: true });
+    const mixed = readCandidateArchives(path, approval);
+    expect(() => verifyPackageSet(mixed, approval)).toThrow(/archive size or SHA-256 differs/);
   });
 });
 

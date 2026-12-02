@@ -4,7 +4,17 @@ import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readPackageArchive } from "../package-tarball.ts";
-import { assert, canonicalJson, isSafePath, sha256 } from "./contract.ts";
+import {
+  assert,
+  canonicalJson,
+  CORE_REPOSITORY,
+  CORE_REPOSITORY_ID,
+  isSafePath,
+  sha256,
+  WEBSITE_REPOSITORY,
+  WEBSITE_REPOSITORY_ID,
+} from "./contract.ts";
+import { readSourceProof } from "./source-proof.ts";
 import type { Approval, CandidateDocumentationApproval, PackageApproval } from "./approval.ts";
 import type { PackageName } from "./contract.ts";
 
@@ -26,6 +36,11 @@ export interface PackageProof {
   exports: Record<string, unknown>;
   distribution: { path: string; bytes: number; sha256: string }[];
 }
+
+type PackageVerification = Pick<Approval, "frameworkVersion" | "releaseStatus"> & {
+  packageArtifactReference: { packages: readonly PackageApproval[] };
+};
+type CandidatePurpose = "official" | "rehearsal";
 
 interface VerifiedZip {
   entries: readonly string[];
@@ -84,16 +99,49 @@ export function readVerifiedZip<T>(path: string, digest: string, label: string, 
   }
 }
 
-export function readCandidateArchives(path: string, approval: CandidateDocumentationApproval) {
-  return readVerifiedZip(path, approval.packageArtifactReference.sha256, "candidate", ({ entries: listing, read }) => {
-    const entries = listing.filter((name) => name.startsWith("package-candidates/") && name !== "package-candidates/");
-    const approvals = approval.packageArtifactReference.packages;
+export function readCandidateArchives(
+  path: string,
+  approval: CandidateDocumentationApproval,
+  purpose: CandidatePurpose = "official",
+) {
+  return readVerifiedZip(path, approval.packageArtifactReference.sha256, "candidate", (zip) => {
+    const baselineName = "candidate-baseline.json";
+    const proofName = "source-tree.json";
     assert(
-      entries.length === approvals.length &&
-        approvals.every(({ path }) => entries.filter((entry) => entry === path).length === 1),
+      [baselineName, proofName].every((name) => zip.entries.filter((entry) => entry === name).length === 1),
+      "The approved candidate ZIP is missing its unique baseline record or source proof.",
+    );
+    zip.verifyRegularEntries();
+    const baseline: unknown = JSON.parse(zip.read(baselineName, 64 * 1024).toString("utf8"));
+    const { frameworkVersion, packageSource } = approval;
+    const approvedPackages = approval.packageArtifactReference.packages;
+    const expected = {
+      schemaVersion: 1,
+      candidateId: `abgin-${frameworkVersion}-abginlabs-${packageSource.revision}`,
+      purpose,
+      frameworkVersion,
+      sourceRepository: CORE_REPOSITORY,
+      sourceRepositoryId: CORE_REPOSITORY_ID,
+      targetRepository: WEBSITE_REPOSITORY,
+      targetRepositoryId: WEBSITE_REPOSITORY_ID,
+      packageSource,
+      documentationSource: packageSource,
+      packages: approvedPackages,
+    };
+    assert(
+      canonicalJson(baseline) === canonicalJson(expected),
+      "The candidate baseline does not match the approval, official repository identities, or required purpose.",
+    );
+    readSourceProof(JSON.parse(zip.read(proofName, 8 * 1024 * 1024).toString("utf8")), packageSource, packageSource);
+    const archives = zip.entries.filter(
+      (name) => name.startsWith("package-candidates/") && name !== "package-candidates/",
+    );
+    assert(
+      archives.length === approvedPackages.length &&
+        approvedPackages.every(({ path }) => archives.filter((entry) => entry === path).length === 1),
       "The candidate ZIP does not contain the exact coordinated package paths.",
     );
-    return new Map(approvals.map(({ name, path, bytes }) => [name, read(path, bytes + 1024)]));
+    return new Map(approvedPackages.map(({ name, path, bytes }) => [name, zip.read(path, bytes + 1024)]));
   });
 }
 
@@ -135,7 +183,7 @@ function verifyExport(target: unknown, files: ReadonlyMap<string, Buffer>, label
   for (const nested of Object.values(choices)) verifyExport(nested, files, label);
 }
 
-function verifyPackage(bytes: Buffer, artifact: PackageApproval, approval: Approval) {
+function verifyPackage(bytes: Buffer, artifact: PackageApproval, approval: PackageVerification) {
   const { name } = artifact;
   assert(
     bytes.length === artifact.bytes && sha256(bytes) === artifact.sha256,
@@ -211,7 +259,7 @@ function verifyPackage(bytes: Buffer, artifact: PackageApproval, approval: Appro
   return { proof, package: { manifest, files: archive.files } satisfies VerifiedPackage };
 }
 
-export function verifyPackageSet(archives: ReadonlyMap<PackageName, Buffer>, approval: Approval) {
+export function verifyPackageSet(archives: ReadonlyMap<PackageName, Buffer>, approval: PackageVerification) {
   assert(
     archives.size === approval.packageArtifactReference.packages.length,
     "Incomplete coordinated package archives.",
@@ -229,7 +277,7 @@ export function verifyPackageSet(archives: ReadonlyMap<PackageName, Buffer>, app
 
 export function checkPackageSource(
   repository: string,
-  approval: Approval,
+  approval: Pick<Approval, "frameworkVersion" | "packageSource">,
   packages: ReadonlyMap<string, VerifiedPackage>,
 ) {
   const git = (...args: string[]) =>
@@ -252,7 +300,7 @@ export function checkPackageSource(
         (tracked["private"] === true) === (manifest["private"] === true),
       `Wrong package source identity for ${name}.`,
     );
-    for (const key of ["exports", "files", "peerDependencies"] as const) {
+    for (const key of ["exports", "files", "peerDependencies", "repository", "homepage", "bugs"] as const) {
       assert(canonicalJson(tracked[key]) === canonicalJson(manifest[key]), `Source ${key} differs for ${name}.`);
     }
     const deps = Object.fromEntries(

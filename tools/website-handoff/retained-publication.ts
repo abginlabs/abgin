@@ -23,6 +23,8 @@ import type { VerifiedRelease } from "./release.ts";
 const releaseManifestName = "website-handoff.json";
 const releaseEvidenceName = "release-evidence.json";
 const contextBindingName = "context-binding.json";
+const legacyCoreRepository = "mrezdev/abgin";
+const legacyWebsiteRepository = "mrezdev/abgin-website";
 const jsonLimit = 1024 * 1024;
 const workflowPath = /^\.github\/workflows\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.ya?ml$/;
 
@@ -41,6 +43,7 @@ function parse(bytes: Buffer): unknown {
 function retainedReleaseMetadata(
   value: unknown,
   approval: PublishedDocumentationApproval,
+  sourceRepository: string,
 ): VerifiedRelease["metadata"] {
   const record = exactObject(
     value,
@@ -48,7 +51,7 @@ function retainedReleaseMetadata(
     "original release metadata",
   );
   const tag = "v" + approval.frameworkVersion;
-  const url = `https://github.com/${CORE_REPOSITORY}/releases/tag/${tag}`;
+  const url = `https://github.com/${sourceRepository}/releases/tag/${tag}`;
   const status = approval.releaseStatus;
   const distTag = status === "stable" ? "latest" : "next";
   const releaseId = record["releaseId"];
@@ -104,11 +107,16 @@ function originalManifest(bytes: Buffer, approval: PublishedDocumentationApprova
     "original release handoff manifest",
   );
   const { handoffId: recordedId, approval: recordedApproval, files: recordedFiles, ...identity } = manifest;
+  const sourceRepository = identity["sourceRepository"];
+  const targetRepository = identity["targetRepository"];
+  // These names describe bytes retained under a separate approved digest.
+  const approvedPair =
+    (sourceRepository === CORE_REPOSITORY && targetRepository === WEBSITE_REPOSITORY) ||
+    (sourceRepository === legacyCoreRepository && targetRepository === legacyWebsiteRepository);
   assert(
     identity["schemaVersion"] === 1 &&
       identity["mode"] === "release" &&
-      identity["sourceRepository"] === CORE_REPOSITORY &&
-      identity["targetRepository"] === WEBSITE_REPOSITORY &&
+      approvedPair &&
       identity["frameworkVersion"] === approval.frameworkVersion &&
       identity["releaseStatus"] === approval.releaseStatus &&
       identity["intendedVersionContext"] === approval.frameworkVersion &&
@@ -123,7 +131,7 @@ function originalManifest(bytes: Buffer, approval: PublishedDocumentationApprova
   field(originalApproval["id"], approvalId, "original release approval ID");
   field(originalApproval["digest"], sha256Pattern, "original release approval digest");
   const reference = field(originalApproval["reference"], reviewReference, "original release approval reference");
-  const release = retainedReleaseMetadata(identity["release"], approval);
+  const release = retainedReleaseMetadata(identity["release"], approval, sourceRepository);
   assert(reference !== release.g5Reference, "The original release requires a separate G5 approval reference.");
   const documentation = exactObject(
     identity["documentation"],
@@ -159,6 +167,7 @@ function originalManifest(bytes: Buffer, approval: PublishedDocumentationApprova
   }
   return {
     handoffId,
+    sourceRepository,
     documentation: sourceIdentity(documentation["proposed"], "original release documentation"),
     release,
     files,
@@ -169,6 +178,7 @@ function verifyRetainedEvidence(
   bytes: Buffer,
   release: VerifiedRelease["metadata"],
   approval: PublishedDocumentationApproval,
+  sourceRepository: string,
 ) {
   const data = exactObject(parse(bytes), ["metadata", "registryEvidence"], "retained release verification evidence");
   assert(
@@ -211,7 +221,7 @@ function verifyRetainedEvidence(
         item["sha256"] === pkg.sha256 &&
         item["sha512"] === pkg.sha512 &&
         item["integrity"] === pkg.integrity &&
-        item["sourceRepository"] === CORE_REPOSITORY &&
+        item["sourceRepository"] === sourceRepository &&
         item["sourceCommit"] === approval.packageSource.revision &&
         item["archiveBytes"] === pkg.bytes &&
         (publicationWorkflow === undefined || publicationWorkflow === workflow),
@@ -253,7 +263,7 @@ export function readRetainedPublication(
         binding["releaseManifestSha256"] === manifestDigest,
       "The retained publication does not bind the intended Website context and original release manifest.",
     );
-    const { handoffId, documentation, release, files } = originalManifest(manifestBytes, approval);
+    const { handoffId, sourceRepository, documentation, release, files } = originalManifest(manifestBytes, approval);
     const readManifestFile = (name: string, maxBytes: number) => {
       const expected = files.get(name);
       assert(expected && expected.bytes <= maxBytes, `Missing or oversized original release file ${name}.`);
@@ -264,7 +274,7 @@ export function readRetainedPublication(
       );
       return bytes;
     };
-    verifyRetainedEvidence(readManifestFile(releaseEvidenceName, jsonLimit), release, approval);
+    verifyRetainedEvidence(readManifestFile(releaseEvidenceName, jsonLimit), release, approval, sourceRepository);
     const archives = new Map(
       packages.map((pkg) => {
         const record = files.get(pkg.path);

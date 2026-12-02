@@ -1,6 +1,6 @@
-const sourceRepository = "mrezdev/abgin";
-const targetRepository = "mrezdev/abgin-website";
-const endpoint = `https://api.github.com/repos/${targetRepository}/dispatches`;
+import { CORE_REPOSITORY, WEBSITE_REPOSITORY } from "./contract.ts";
+
+const endpoint = `https://api.github.com/repos/${WEBSITE_REPOSITORY}/dispatches`;
 const eventType = "abgin-website-handoff";
 const sha256 = /^[a-f0-9]{64}$/;
 const gitCommit = /^[a-f0-9]{40}$/;
@@ -44,7 +44,7 @@ export function validateDispatchPayload(value: unknown) {
   if (mode !== "documentation" && mode !== "release") {
     throw new Error("Unsupported handoff mode.");
   }
-  if (payload["sourceRepository"] !== sourceRepository) {
+  if (payload["sourceRepository"] !== CORE_REPOSITORY) {
     throw new Error("The dispatch must originate from the Abgin Core repository.");
   }
   const artifact = record(payload["artifactReference"], ["id", "sha256"], "Artifact reference");
@@ -57,7 +57,7 @@ export function validateDispatchPayload(value: unknown) {
     schemaVersion: 1 as const,
     handoffId: identifier(payload["handoffId"], sha256, "Handoff ID"),
     mode,
-    sourceRepository,
+    sourceRepository: CORE_REPOSITORY,
     sourceRunId: identifier(payload["sourceRunId"], githubId, "Source run ID"),
     manifestDigest: identifier(payload["manifestDigest"], sha256, "Manifest digest"),
     artifactReference: {
@@ -86,7 +86,7 @@ export function buildDispatchPayload(
   manifestDigest: string,
   artifact: { sourceRunId: string; id: string; sha256: string },
 ) {
-  if (manifest.targetRepository !== targetRepository) {
+  if (manifest.targetRepository !== WEBSITE_REPOSITORY) {
     throw new Error("The dispatch destination must be the Abgin Website repository.");
   }
   if (manifest.schemaVersion !== 1 && manifest.schemaVersion !== 2) {

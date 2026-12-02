@@ -342,7 +342,8 @@ describe("reviewed maintenance across documentation handoffs", { timeout: 60_000
     expect(scopes(fixture, executable, rename, [], [removed]).local).toThrow(/without exact maintenance approval/);
     const records = [removed, maintenanceEntry(fixture, renamed, executable, rename)];
     expect(scopes(fixture, executable, rename, [], records).portable().previousToProposed).toEqual([renamed, tooling]);
-    fixture.git("rm", "--", renamed);
+    // The test stages the executable bit directly, so the fixture file can still have mode 0644.
+    fixture.git("rm", "-f", "--", renamed);
     const deleteFile = fixture.commit("Delete fixture tool", true);
     expect(scopes(fixture, rename, deleteFile, [], records).local).toThrow(/differs from the actual Git entries/);
     expect(

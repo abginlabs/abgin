@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
-import { PACKAGE_NAMES } from "../../tools/website-handoff/contract.ts";
+import { CORE_REPOSITORY, PACKAGE_NAMES } from "../../tools/website-handoff/contract.ts";
 import type { ApprovedRelease, ReleaseEvidenceReader, ReleaseRequest } from "../../tools/website-handoff/release.ts";
 
 type PackageName = (typeof PACKAGE_NAMES)[number];
-const gitHub = "https://github.com/mrezdev/abgin";
-const gitHubApi = "https://api.github.com/repos/mrezdev/abgin";
+const gitHub = "https://github.com/" + CORE_REPOSITORY;
+const gitHubApi = "https://api.github.com/repos/" + CORE_REPOSITORY;
 const npm = "https://registry.npmjs.org";
 const publishedAt = "2024-01-08T12:34:56Z";
 type SyntheticSource = Pick<
@@ -68,7 +68,7 @@ export function syntheticRelease(
   });
   const approval: ApprovedRelease = {
     ...request,
-    sourceRepository: "mrezdev/abgin",
+    sourceRepository: CORE_REPOSITORY,
     g5Reference: "synthetic-g5-record",
     tagObject,
     publicationWorkflow: ".github/workflows/synthetic-release.yml",

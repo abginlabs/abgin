@@ -10,13 +10,13 @@
     "components",
     "rtl"
   ],
-  "homepage": "https://github.com/mrezdev/abgin/tree/main/packages/tailwind#readme",
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/tailwind#readme",
   "bugs": {
-    "url": "https://github.com/mrezdev/abgin/issues"
+    "url": "https://github.com/abginlabs/abgin/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mrezdev/abgin.git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
     "directory": "packages/tailwind"
   },
   "license": "MIT",

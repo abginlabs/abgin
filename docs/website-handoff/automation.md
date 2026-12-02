@@ -3,6 +3,18 @@
 Core owns the documentation, examples, public metadata, and Changelog. The Website verifies those sources and builds its
 own guides, previews and search index. The [handoff schema](handoff-schema.json) describes the portable manifest.
 
+## Approved candidate baseline
+
+The official source and receiver are [Core](https://github.com/abginlabs/abgin) and
+[Website](https://github.com/abginlabs/website). Their histories begin with new repository roots. Keep the earlier
+candidate and approval record with their original commit, tree and archive digests.
+
+Seal a private candidate from an exact reviewed Core commit. Its candidate ID, both repository IDs, package and
+documentation source identities, and all six archive digests are recorded in `candidate-baseline.json`. The initial
+documentation uses the same commit and tree as the packages. Independently review and approve the resulting ZIP digest
+before adopting it in the Website. An isolated rehearsal archive is marked `rehearsal` and the normal handoff command
+requires an `official` archive. The private candidate keeps its publication guard.
+
 ## Documentation updates
 
 1. Review the Markdown and examples against the exact packages of the existing Website context. Commit the approved
@@ -18,15 +30,16 @@ own guides, previews and search index. The [handoff schema](handoff-schema.json)
    prepare and verify using the original approved ZIP.
 
    ```sh
-   pnpm handoff:prepare --mode documentation --approval candidate-0.1.0-documentation --candidate <zip> --out <new-directory>
-   pnpm handoff:verify --approval candidate-0.1.0-documentation --candidate <zip> --artifact <directory>
+   pnpm handoff:prepare --mode documentation --approval <review-id> --candidate <zip> --out <new-directory>
+   pnpm handoff:verify --approval <review-id> --candidate <zip> --artifact <directory>
    ```
 
-The checked-in schema 1 record still rehearses the accepted 0.1.0 documentation revision. Reviewed maintenance can
-travel with documentation from main. The artifact includes the exact maintenance scope and the Git proofs while the
-Website snapshot includes the public source files. A version-specific branch is appropriate when main contains
-framework changes incompatible with the intended package set. The manual workflow runs reviewed tooling from Core's
-main branch and reads source objects from the approved revision.
+The checked-in original schema 1 approval is historical evidence. Create a separate official approval for the new
+baseline. The handoff parser accepts the official repository pair, and the approved ZIP digest binds the candidate ID
+and numeric repository IDs. Reviewed maintenance can travel with documentation from main. The artifact includes the
+exact maintenance scope and Git proofs while the Website snapshot includes the public source files. A version-specific
+branch is appropriate when main contains framework changes incompatible with the intended package set. The manual
+workflow runs reviewed tooling from Core's main branch and reads source objects from the approved revision.
 
 The verifier checks both ends of a Changelog change and preserves published and candidate sections. Documentation-only
 edits may update Unreleased. Repeating the same successful preparation reuses the verified directory. Use distinct
@@ -69,9 +82,10 @@ repository it can retain the verified files in a private Actions artifact for se
 review and controlled storage with the repository maintainer before enabling hosted use. Archived builds need durable
 access to the approved package bytes and their digests.
 
-The workflow selects the download from the authenticated approval record. The original candidate uses
+The workflow selects the download from the authenticated approval record. The approved private candidate uses
 `ABGIN_CANDIDATE_ARCHIVE_URL`. Existing released contexts use `ABGIN_RELEASED_HANDOFF_URL` and the separate
 protected publication digest. A successful documentation handoff prepares a verified update for an existing context.
 
-The Website receiver will be reviewed separately. Use `pnpm handoff:dispatch --dry-run --payload <json>` to validate and
-print the fixed dispatch request. The command performs no delivery.
+The Website receiver requires its own independently reviewed immutable Core verifier. Use
+`pnpm handoff:dispatch --dry-run --payload <json>` to validate and print the fixed dispatch request. The command performs
+no delivery.

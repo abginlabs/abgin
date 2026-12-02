@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
+import { CORE_REPOSITORY, WEBSITE_REPOSITORY } from "../../tools/website-handoff/contract.ts";
 import { buildDispatchPayload, createDispatchRequest, rehearseDispatch } from "../../tools/website-handoff/dispatch.ts";
 
 const payload = Object.freeze({
   schemaVersion: 1,
   handoffId: "a".repeat(64),
   mode: "documentation",
-  sourceRepository: "mrezdev/abgin",
+  sourceRepository: CORE_REPOSITORY,
   sourceRunId: "1000",
   manifestDigest: "b".repeat(64),
   artifactReference: { id: "2000", sha256: "c".repeat(64) },
@@ -21,7 +22,7 @@ describe("Website handoff dispatch", () => {
       const request = createDispatchRequest(payload);
       expect(request).toEqual(createDispatchRequest(payload));
       expect(request.method).toBe("POST");
-      expect(request.url).toBe("https://api.github.com/repos/mrezdev/abgin-website/dispatches");
+      expect(request.url).toBe("https://api.github.com/repos/abginlabs/website/dispatches");
       expect(request.body).toEqual({ event_type: "abgin-website-handoff", client_payload: payload });
       expect(request.headers).not.toHaveProperty("Authorization");
       expect(fetch).not.toHaveBeenCalled();
@@ -45,7 +46,7 @@ describe("Website handoff dispatch", () => {
       handoffId: payload.handoffId,
       mode: payload.mode,
       sourceRepository: payload.sourceRepository,
-      targetRepository: "mrezdev/abgin-website",
+      targetRepository: WEBSITE_REPOSITORY,
       frameworkVersion: payload.frameworkVersion,
       packageSource: { revision: payload.packageRevision },
       documentation: { proposed: { revision: payload.documentationRevision } },
@@ -64,7 +65,7 @@ describe("Website handoff dispatch", () => {
       handoffId: payload.handoffId,
       mode: payload.mode,
       sourceRepository: payload.sourceRepository,
-      targetRepository: "mrezdev/abgin-website",
+      targetRepository: WEBSITE_REPOSITORY,
       frameworkVersion: "0.2.0-beta.1",
       packageSource: { revision: payload.packageRevision },
       documentation: { proposed: { revision: payload.documentationRevision }, maintenance: [] },
@@ -82,6 +83,7 @@ describe("Website handoff dispatch", () => {
     ["unsupported schema", { schemaVersion: 2 }],
     ["unsupported mode", { mode: "main" }],
     ["wrong source", { sourceRepository: "other/abgin" }],
+    ["legacy source", { sourceRepository: "mrezdev/abgin" }],
     ["injected destination", { targetRepository: "other/site" }],
     ["untrusted URL", { artifactReference: { url: "https://example.invalid/artifact" } }],
     ["unsigned manifest", { manifestDigest: "a" }],

@@ -24,7 +24,7 @@ the tagged tree. Record the release commit, package versions, and checksums with
   [npm scopes](https://docs.npmjs.com/about-scopes/) and [npm publishing 2FA](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/)
 - Approve the copyright attribution, documentation license, brand wording, and trademark review. Confirm a working
   channel for [private security reports](../SECURITY.md).
-- Confirm GitHub access and visibility for `mrezdev/abgin`. npm requires a public source repository for the
+- Confirm GitHub access and visibility for `abginlabs/abgin`. npm requires a public source repository for the
   GitHub Actions provenance path. Obtain separate maintainer authorization for any visibility or settings change.
   [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 - Approve the release commit and reviewed package versions. Remove the publication guard only for the six

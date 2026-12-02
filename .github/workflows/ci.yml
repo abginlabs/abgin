@@ -86,9 +86,12 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium firefox
+      - run: pnpm exec playwright install --with-deps --no-shell chromium firefox
+      - name: Install software WebGL dependencies
+        run: sudo apt-get install -y --no-install-recommends libgl1-mesa-dri libglx-mesa0
       - run: pnpm run build
-      - run: pnpm run test:browser
+      # Firefox needs a display for the software WebGL 2 renderer on the Linux runner.
+      - run: xvfb-run -a pnpm run test:browser
       - name: Upload browser results and optical measurements
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
