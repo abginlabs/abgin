@@ -543,8 +543,12 @@ test.describe("changes of the document while something is open", () => {
       `<main id="main" tabindex="-1"><div id="part">${PANEL()}</div><button type="button" id="other">o</button></main>`,
     );
     await mountRoot(page, "popover");
-    await page.locator("#open").click();
-    await page.locator("#in").focus();
+    const opener = page.locator("#open");
+    const inside = page.locator("#in");
+    await opener.click();
+    await expect(opener).toHaveAttribute("aria-expanded", "true");
+    await inside.focus();
+    await expect(inside).toBeFocused();
     await page.evaluate(() => {
       document.getElementById("open")!.remove();
     });
