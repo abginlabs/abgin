@@ -63,13 +63,18 @@ test("layout measurements: cost of a comparison, of unrelated changes, and of fo
       const a = { ...controller.stats(), renders: state.backend!.renders };
       const uploads = state.backend!.stats().uploads;
       const passes: number[] = [];
-      const started = performance.now();
-      document.getElementById("tr")!.className = "open";
-      while (performance.now() - started < 700) {
+      const el = document.getElementById("tr")!;
+      el.className = "open";
+      const movement = el.getAnimations().find((animation) => "transitionProperty" in animation);
+      if (!movement) throw new Error("The measured height transition did not start.");
+      await movement.ready;
+      while (movement.playState === "running") {
         await h.frame();
         passes.push(controller.stats().lastPassMs);
       }
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      await movement.finished;
+      // The watcher expires after 30 stationary frames, which can take longer than a timer on software WebGL.
+      await h.frames(40);
       const b = { ...controller.stats(), renders: state.backend!.renders };
       await new Promise((resolve) => setTimeout(resolve, 1000));
       const c = controller.stats();
@@ -115,13 +120,14 @@ test("layout measurements: cost of a comparison, of unrelated changes, and of fo
         unrelatedFrames: number;
         unrelatedPasses: number;
         idleAfter: number[];
-        follow: { uploads: number };
+        follow: { renders: number; uploads: number };
         paths: string[];
       }
     >,
   )) {
     expect([v.unrelatedFrames, v.unrelatedPasses], name).toEqual([0, 0]);
     expect(v.idleAfter, name).toEqual([0, 0]);
+    expect(v.follow.renders, name).toBeGreaterThan(0);
     expect(v.follow.uploads, name).toBe(0);
     expect(v.paths, name).toEqual(["layer"]);
   }

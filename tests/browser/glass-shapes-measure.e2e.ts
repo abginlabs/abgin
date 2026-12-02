@@ -54,12 +54,24 @@ test("geometry measurements: shape, morph, and group updates, render cost by gro
       const group = document.getElementById("group")!;
       const region = document.getElementById("region")!;
       const median = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)] ?? Number.NaN;
+      const renderAfter = async (label: string, change: () => void, ready = () => true) => {
+        const before = b.renders;
+        change();
+        try {
+          await h.waitFor(() => b.renders > before && ready(), 3000);
+        } catch (error) {
+          throw new Error(
+            `${n} members, ${label}: no draw from the original backend (${controller.stats().backend.state}).`,
+            { cause: error },
+          );
+        }
+      };
       // Render cost of everything (group, morph surface, plain surface): an optical token on the region.
       const render: number[] = [];
       for (let i = 0; i < 7; i++) {
-        const before = b.renders;
-        region.style.setProperty("--ab-optics-ior", i % 2 ? "1.6" : "1.5");
-        await h.waitFor(() => b.renders > before, 3000);
+        await renderAfter(`optical token sample ${i}`, () => {
+          region.style.setProperty("--ab-optics-ior", i % 2 ? "1.6" : "1.5");
+        });
         render.push(b.stats().lastRenderMs);
         await h.quiet(state);
       }
@@ -68,21 +80,37 @@ test("geometry measurements: shape, morph, and group updates, render cost by gro
       const groupRender: number[] = [];
       // (A single member does not move when the gap changes, so there is nothing to update.)
       for (let i = 0; n >= 2 && i < 7; i++) {
-        const before = b.renders;
-        group.style.gap = `${i % 2 ? 8 : 10}px`;
-        await h.waitFor(() => b.renders > before, 3000);
+        const member = group.querySelectorAll("button")[1]!;
+        const start = member.getBoundingClientRect();
+        let target = start;
+        await renderAfter(
+          `group gap sample ${i}`,
+          () => {
+            group.style.gap = `${i % 2 ? 8 : 10}px`;
+            target = member.getBoundingClientRect();
+            if (start.x === target.x && start.y === target.y) throw new Error("The new gap did not move the member.");
+          },
+          () => {
+            const drawn = controller.inspect(member);
+            return drawn?.path === "group" && drawn.rect.x === target.x && drawn.rect.y === target.y;
+          },
+        );
         groupPass.push(controller.stats().lastPassMs);
         groupRender.push(b.stats().lastRenderMs);
         await h.quiet(state);
       }
       // A morph step: no DOM change and no re-measurement, one layer redrawn.
       const m = document.getElementById("m")!;
+      // Start at the opposite endpoint, so the first sample always changes the measured shape.
+      const from = controller.inspect(m)!.shape.morph === 0 ? 1 : 0;
       const morphPass: number[] = [];
       const morphRender: number[] = [];
       for (let i = 0; i < 9; i++) {
-        const before = b.renders;
-        controller.morph(m, i / 8);
-        await h.waitFor(() => b.renders > before, 3000);
+        const progress = from === 0 ? i / 8 : 1 - i / 8;
+        await renderAfter(`morph progress ${progress}`, () => {
+          controller.morph(m, progress);
+        });
+        if (controller.inspect(m)!.shape.morph !== progress) throw new Error(`Morph did not reach ${progress}.`);
         morphPass.push(controller.stats().lastPassMs);
         morphRender.push(b.stats().lastRenderMs);
         await h.frame();
@@ -91,9 +119,9 @@ test("geometry measurements: shape, morph, and group updates, render cost by gro
       const s = document.getElementById("s")!;
       const shapePass: number[] = [];
       for (let i = 0; i < 7; i++) {
-        const before = b.renders;
-        s.style.setProperty("--ab-glass-radius", `${i % 2 ? 12 : 20}px`);
-        await h.waitFor(() => b.renders > before, 3000);
+        await renderAfter(`radius token sample ${i}`, () => {
+          s.style.setProperty("--ab-glass-radius", `${i % 2 ? 12 : 20}px`);
+        });
         shapePass.push(controller.stats().lastPassMs);
         await h.quiet(state);
       }

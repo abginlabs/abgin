@@ -122,7 +122,7 @@ async function cssMask(
   page: Page,
   width: number,
   height: number,
-  boxes: readonly { x: number; y: number; css: CssGeometry }[],
+  boxes: readonly { x: number; y: number; css: CssGeometry; clipPath?: string | undefined }[],
   samplesPerAxis = 1,
 ): Promise<string> {
   const clip = { x: 0, y: 0, width: width + 2 * MARGIN, height: height + 2 * MARGIN };
@@ -137,14 +137,15 @@ async function cssMask(
       await reference.setViewportSize({ width: Math.ceil(clip.width), height: Math.ceil(clip.height) });
     await reference.setContent(
       `<!doctype html><body style="margin: 0; background: #fff">${boxes
-        .map(({ x, y, css }) => {
+        .map(({ x, y, css, clipPath }) => {
           const corners = ["top-left", "top-right", "bottom-right", "bottom-left"]
             .map((c, i) => {
               const shape = css.shapes[i] ? `corner-${c}-shape: ${css.shapes[i]};` : "";
               return `border-${c}-radius: ${css.radii[i]}; ${shape}`;
             })
             .join(" ");
-          return `<div style="position: absolute; left: ${MARGIN + x}px; top: ${MARGIN + y}px; width: ${css.width}px; height: ${css.height}px; background: #000; ${corners}"></div>`;
+          const boundary = clipPath === undefined ? corners : `clip-path: ${clipPath};`;
+          return `<div style="position: absolute; left: ${MARGIN + x}px; top: ${MARGIN + y}px; width: ${css.width}px; height: ${css.height}px; background: #000; ${boundary}"></div>`;
         })
         .join("")}</body>`,
     );
@@ -165,9 +166,10 @@ async function compare(
   page: Page,
   id: string,
   samplesPerAxis = CIRCULAR_SAMPLES,
+  clipPath?: string,
 ): Promise<{ css: CssGeometry; error: MaskError }> {
   const css = await geometry(page, id);
-  const png = await cssMask(page, css.width, css.height, [{ x: 0, y: 0, css }], samplesPerAxis);
+  const png = await cssMask(page, css.width, css.height, [{ x: 0, y: 0, css, clipPath }], samplesPerAxis);
   const error = await page.evaluate(
     async ({ id, png, margin, samplesPerAxis }) => {
       const h = await import("glass-harness");
@@ -284,7 +286,13 @@ for (const dpr of [1, 2]) {
       const authored = await Promise.all(CASES.map(([id]) => geometry(page, id)));
       await start(page);
       const out: Record<string, unknown> = {};
-      for (const [id] of CASES) out[id] = { ...(await info(page, id)), ...(await compare(page, id)) };
+      for (const [id] of CASES) {
+        // Chromium can overpaint a high-DPR border-radius reference for this near-full opposite-corner pair.
+        // At DPR 2, rasterize the same two 98px arcs via CSS clip-path. DPR 1 still checks the native border-radius.
+        const clipPath =
+          dpr === 2 && id === "lens" ? "path('M0 0 H2 A98 98 0 0 1 100 98 V100 H98 A98 98 0 0 1 0 2 Z')" : undefined;
+        out[id] = { ...(await info(page, id)), ...(await compare(page, id, CIRCULAR_SAMPLES, clipPath)) };
+      }
       test.info().annotations.push({ type: "corners", description: JSON.stringify(out) });
       const o = out as Record<string, { path: string; css: CssGeometry; error: MaskError }>;
       for (const [i, [id]] of CASES.entries()) {

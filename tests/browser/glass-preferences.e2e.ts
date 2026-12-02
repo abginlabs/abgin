@@ -243,9 +243,9 @@ test("reduced motion in the middle of everything: presses, drags, morphs, and me
     const after = await page.evaluate(async () => {
       const h = await import("glass-harness");
       const { controller, state } = (window as unknown as { glass: Glass }).glass;
-      await h.frames(6);
+      // The pointer release and preference change can leave a frame-based layout watcher running.
+      await h.frames(40);
       await h.quiet(state);
-      await new Promise((resolve) => setTimeout(resolve, 400));
       const a = controller.stats();
       const renders = state.backend!.renders;
       await new Promise((resolve) => setTimeout(resolve, 700));

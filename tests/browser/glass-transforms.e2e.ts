@@ -155,6 +155,7 @@ async function cssMask(page: Page, id = "s"): Promise<string> {
     return {
       width: r.width,
       height: r.height,
+      dpr: devicePixelRatio,
       w: el.offsetWidth,
       h: el.offsetHeight,
       radius: `${s.borderTopLeftRadius} ${s.borderTopRightRadius} ${s.borderBottomRightRadius} ${s.borderBottomLeftRadius}`,
@@ -167,7 +168,7 @@ async function cssMask(page: Page, id = "s"): Promise<string> {
     page
       .context()
       .browser()!
-      .newContext({ deviceScaleFactor: MASK_SAMPLES_PER_AXIS })
+      .newContext({ deviceScaleFactor: g.dpr * MASK_SAMPLES_PER_AXIS })
       .then((context) => context.newPage());
   references.set(page, opened);
   const reference = await opened;

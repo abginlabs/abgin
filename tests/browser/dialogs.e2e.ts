@@ -136,8 +136,17 @@ for (const behavior of [true, false])
       await overlayPage(page, [CSS.all], MODAL());
       if (behavior) await mountRoot(page, "modal");
       const before = await pageState(page);
-      await page.locator("#open").click();
-      await page.locator("#ok").focus();
+      const opener = page.locator("#open");
+      const confirm = page.locator("#ok");
+      const idleObservers = await page.evaluate(() => window.live().observers);
+      await opener.focus();
+      await opener.click();
+      await expect(page.locator("#m")).toHaveJSProperty("open", true);
+      // Removing an open modal exercises cleanup only after its session starts observing it.
+      if (behavior)
+        await expect.poll(() => page.evaluate(() => window.live().observers)).toBeGreaterThan(idleObservers);
+      await confirm.focus();
+      await expect(confirm).toBeFocused();
       await page.evaluate(() => {
         document.getElementById("m")!.remove();
       });

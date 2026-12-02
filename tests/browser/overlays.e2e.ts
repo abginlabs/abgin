@@ -434,19 +434,22 @@ test.describe("placement", () => {
         );
       const now = async (): Promise<{ side: string; gap: number; align: string }> =>
         describePlace(await rect(page, "#open"), await rect(page, "#p"), false);
-      const openAt = async (left: number, top: number): Promise<{ side: string; gap: number; align: string }> => {
+      const opener = page.locator("#open");
+      const expectAt = async (left: number, top: number, side: string, align: string): Promise<void> => {
         await move(left, top);
-        await page.locator("#open").click();
-        const place = await now();
+        await opener.click();
+        await expect(opener).toHaveAttribute("aria-expanded", "true");
+        await expect.poll(now).toMatchObject({ side, align });
         await page.keyboard.press("Escape");
-        return place;
+        await expect(opener).toHaveAttribute("aria-expanded", "false");
       };
-      expect(await openAt(400, 660)).toMatchObject({ side: "block-start", align: "start" });
-      expect(await openAt(860, 300)).toMatchObject({ side: "block-end", align: "end" });
-      expect(await openAt(860, 660)).toMatchObject({ side: "block-start", align: "end" });
+      await expectAt(400, 660, "block-start", "start");
+      await expectAt(860, 300, "block-end", "end");
+      await expectAt(860, 660, "block-start", "end");
 
       await move(400, 300);
-      await page.locator("#open").click();
+      await opener.click();
+      await expect(opener).toHaveAttribute("aria-expanded", "true");
       await page.mouse.move(100, 100);
       await page.evaluate(() => {
         scrollTo(0, 120);
@@ -503,8 +506,13 @@ test.describe("changes of the document while something is open", () => {
       );
       if (way === "script") await withoutAnchors(page);
       await mountRoot(page, "popover");
-      await page.locator("#open").click();
-      await page.locator("#in").focus();
+      const opener = page.locator("#open");
+      const inside = page.locator("#in");
+      await opener.focus();
+      await opener.click();
+      await expect(opener).toHaveAttribute("aria-expanded", "true");
+      await inside.focus();
+      await expect(inside).toBeFocused();
       await page.evaluate(() => {
         const old = document.getElementById("open")!;
         const copy = old.cloneNode(true) as HTMLElement;
@@ -514,17 +522,18 @@ test.describe("changes of the document while something is open", () => {
       });
       await expect.poll(async () => Math.round((await rect(page, "#p")).left)).toBe(100);
       expect(await isOpen(page, "p")).toBe(true);
-      await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "true");
+      await expect(opener).toHaveAttribute("aria-expanded", "true");
       await page.keyboard.press("Escape");
       expect(await isOpen(page, "p")).toBe(false);
       await expect.poll(() => active(page)).toBe("open");
-      await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "false");
+      await expect(opener).toHaveAttribute("aria-expanded", "false");
       await expect
         .poll(() => page.evaluate(() => document.getElementById("p")!.style.getPropertyValue("position-anchor")))
         .toBe("");
       // It opens from the new one again.
-      await page.locator("#open").click();
-      expect(Math.round((await rect(page, "#p")).left)).toBe(100);
+      await opener.click();
+      await expect(opener).toHaveAttribute("aria-expanded", "true");
+      await expect.poll(async () => Math.round((await rect(page, "#p")).left)).toBe(100);
     });
 
   test("the button is removed: the panel closes, and focus does not stay on nothing", async ({ page }) => {

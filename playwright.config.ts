@@ -10,9 +10,9 @@ process.env["PLAYWRIGHT_BROWSERS_PATH"] ??= "0";
 const CI = Boolean(process.env["CI"]);
 const linuxCI = CI && process.platform === "linux";
 const PORT = Number(process.env["ABGIN_TEST_PORT"] ?? 4310);
-// Chromium follows the Windows "Transparency effects" setting for prefers-reduced-transparency; tests pin it
-// so glass assertions never measure the reduced-transparency fallback by accident (Phase 01 R01, D-59).
-const chromiumArgs = ["--blink-settings=prefersReducedTransparency=false"];
+// Override the Windows "Transparency effects" preference only where it applies. On Linux, a custom
+// --blink-settings switch would replace Playwright's headless Chromium hover and pointer defaults.
+const chromiumArgs = process.platform === "win32" ? ["--blink-settings=prefersReducedTransparency=false"] : [];
 
 export default defineConfig({
   testDir: "tests/browser",
@@ -54,6 +54,8 @@ export default defineConfig({
         ]),
     {
       name: "firefox",
+      // Headed Firefox windows on the same Xvfb display share input and focus.
+      ...(linuxCI ? { workers: 1 } : {}),
       use: {
         ...devices["Desktop Firefox"],
         headless: !linuxCI,

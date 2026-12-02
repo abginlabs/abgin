@@ -535,6 +535,29 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
     await img.decode();
     const { descriptor, state } = await h.webgl();
     const controller = await startGlass({ surfaces: await h.manifest(), backend: descriptor });
+    const show = async (name: string) => {
+      const expected = backdrops[name]!;
+      if (img.src !== expected) img.src = expected;
+      try {
+        await h.waitFor(() => {
+          const rendered = h.lastRegion(state, surface);
+          const source = controller.sources().find((record) => record.id === rendered?.sourceId);
+          const layer = surface.querySelector<HTMLCanvasElement>(":scope > [data-abgin-layer]");
+          return (
+            controller.inspect(surface)?.path === "layer" &&
+            layer?.width &&
+            layer.style.visibility !== "hidden" &&
+            source?.url === expected &&
+            source.state === "ready" &&
+            source.version === rendered?.version
+          );
+        }, 6000);
+      } catch (error) {
+        throw new Error(`The ${stage.dataset["theme"]}/${region.dataset["material"]}/${name} layer did not commit.`, {
+          cause: error,
+        });
+      }
+    };
     const round = (v: number) => Math.round(v * 1000) / 1000;
     const read = () => {
       const a = state.backend!.adaptation(surface)!;
@@ -556,11 +579,8 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
       for (const theme of ["light", "dark"]) {
         stage.dataset["theme"] = theme;
         for (const name of ["white", "black", "gray", "stripes"]) {
-          if (img.src !== backdrops[name]) {
-            img.src = backdrops[name]!;
-            versions++;
-          }
-          await h.settled(controller, state, [surface]);
+          if (img.src !== backdrops[name]) versions++;
+          await show(name);
           out[`${material}/${theme}/${name}`] = { ...read(), contrast: (await h.layerContrast(surface)).min };
         }
       }
@@ -571,16 +591,14 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
     // Adaptivity 0: the preset values.
     region.dataset["material"] = "clear";
     stage.dataset["theme"] = "light";
-    img.src = backdrops["black"]!;
-    await h.settled(controller, state, [surface]);
+    await show("black");
     await h.rerender(state, () => {
       region.style.setProperty("--ab-material-adaptivity", "0");
     });
     const off = read();
     // Rendered effect of adaptation: clear over mid gray in the dark theme dims less with adaptivity 1.
     stage.dataset["theme"] = "dark";
-    img.src = backdrops["gray"]!;
-    await h.settled(controller, state, [surface]);
+    await show("gray");
     const grayOff = await h.layerLuminance(surface, 16);
     await h.rerender(state, () => region.style.removeProperty("--ab-material-adaptivity"));
     const grayOn = await h.layerLuminance(surface, 16);
@@ -589,8 +607,7 @@ test("adaptation follows the backdrop: tint, dimming, edge lighting, and scatter
     // result = backdrop + (fill - backdrop) x alpha, away from the boundary and the rim.
     region.dataset["material"] = "regular";
     stage.dataset["theme"] = "light";
-    img.src = backdrops["halves"]!;
-    await h.settled(controller, state, [surface]);
+    await show("halves");
     const fill = h.rgb(getComputedStyle(surface).getPropertyValue("--ab-private-glass-fill"));
     const inferred = () => {
       const tint = (box: number[], backdrop: number) => {

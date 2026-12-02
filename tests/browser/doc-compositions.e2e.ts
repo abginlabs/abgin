@@ -2,6 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { pageErrors } from "./helpers.ts";
 
+// These CSS-only compositions do not need the headed software-WebGL display shared by Linux workers.
+test.use({ headless: true });
+
 async function openCompositions(page: Page): Promise<void> {
   await page.goto("/apps/playground/dist/compositions.html");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
@@ -399,6 +402,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 test("the Code tab and primary example link retain their hover transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openCompositions(page);
+  expect(await page.evaluate(() => matchMedia("(hover: hover)").matches), "desktop hover media capability").toBe(true);
   for (const target of [page.getByRole("tab", { name: "Code" }), page.getByRole("link", { name: "View fields" })]) {
     // Settling the scroll before entering the control keeps the pointer change separate from layout.
     await target.scrollIntoViewIfNeeded();

@@ -118,7 +118,7 @@ async function run(
             i > 8 &&
             result !== "pending" &&
             controller.motion.stats().channels === 0 &&
-            el.getAnimations().every((a) => !("transitionProperty" in a))
+            el.getAnimations().every((a) => !("transitionProperty" in a) || a.playState === "finished")
           )
             break;
         }
@@ -255,8 +255,12 @@ test("authored transitions and animations of translate or scale win: the target 
         await h.frames(3);
       });
     const v = await run(page, targets);
-    // A second motion of the same element does not warn again.
-    await run(page, targets);
+    // Repeat the request to check warning deduplication. The first out-and-back already samples both trajectories.
+    const repeated = await page.evaluate((targets) => {
+      const { controller } = (window as unknown as { glass: Glass }).glass;
+      return controller.motion.animate(document.getElementById("s")!, targets);
+    }, targets);
+    expect(repeated, name).toBe(v.done);
     out[name] = { ...v, warned: log.length - before };
   }
   test.info().annotations.push({ type: "ownership-conflicts", description: JSON.stringify({ out, log }) });
