@@ -142,15 +142,15 @@ test("hit tests: nine per surface for a change, three while surfaces move, none 
     animation.currentTime = 0;
 
     const firstPass = controller.stats().passes;
-    const requestFrame = window.requestAnimationFrame;
-    const realNow = performance.now;
-    const started = realNow.call(performance);
+    const requestFrame = window.requestAnimationFrame.bind(window);
+    const realNow = performance.now.bind(performance);
+    const started = realNow();
     let elapsed = 0;
     let lastFrame: number | undefined;
     const sampledPasses = new Map<number, number>();
     movingHits = sampledPasses;
     window.requestAnimationFrame = (callback) =>
-      requestFrame.call(window, (time) => {
+      requestFrame((time) => {
         if (!movingHits) {
           callback(time);
           return;
