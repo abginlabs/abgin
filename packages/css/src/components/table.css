@@ -1,0 +1,108 @@
+/* Table: <div class="table-scroll" role="region" aria-label="Invoices" tabindex="0"><table class="table">. The wrapper
+   scrolls instead of the page. Density is the size. */
+
+@layer abgin.components {
+  .table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-color-base-100);
+  }
+
+  .table {
+    --ab-table-padding-block: calc(var(--ab-space) * 2.5);
+    --ab-table-padding-inline: calc(var(--ab-space) * 4);
+    --ab-table-font-size: var(--ab-text-sm);
+    --ab-table-border: var(--ab-color-border);
+
+    inline-size: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background-color: var(--ab-color-base-100);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-table-font-size);
+    line-height: var(--ab-leading-normal);
+    text-align: start;
+  }
+  .table > :where(caption) {
+    padding-block: var(--ab-table-padding-block);
+    padding-inline: var(--ab-table-padding-inline);
+    color: var(--ab-color-muted);
+    text-align: start;
+  }
+  .table :where(th, td) {
+    padding-block: var(--ab-table-padding-block);
+    padding-inline: var(--ab-table-padding-inline);
+    border-block-end: var(--ab-border-width) solid var(--ab-table-border);
+    text-align: inherit;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  .table :where(th) {
+    font-weight: var(--ab-weight-semibold);
+  }
+  .table > :where(thead) :where(th, td) {
+    border-block-end-width: var(--ab-border-width-strong);
+    vertical-align: bottom;
+  }
+  .table > :where(tfoot) :where(th, td) {
+    font-weight: var(--ab-weight-semibold);
+  }
+  .table > :where(:last-child) > :where(tr:last-child) > :where(th, td) {
+    border-block-end-width: 0;
+  }
+
+  .table-zebra > :where(tbody) > :where(tr:nth-child(even)) > :where(th, td) {
+    background-color: var(--ab-color-base-200);
+  }
+
+  /* A selected row: a line at its start besides the fill. */
+  .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(th, td) {
+    background-color: color-mix(
+      in oklab,
+      var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%),
+      var(--ab-color-base-100)
+    );
+  }
+  .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child) {
+    position: relative;
+  }
+  .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-start: 3px solid var(--ab-color-primary);
+  }
+
+  .table-xs {
+    --ab-table-padding-block: calc(var(--ab-space) * 1);
+    --ab-table-padding-inline: calc(var(--ab-space) * 2);
+    --ab-table-font-size: var(--ab-text-xs);
+  }
+  .table-sm {
+    --ab-table-padding-block: calc(var(--ab-space) * 1.5);
+    --ab-table-padding-inline: calc(var(--ab-space) * 3);
+  }
+  .table-md {
+    --ab-table-padding-block: calc(var(--ab-space) * 2.5);
+    --ab-table-padding-inline: calc(var(--ab-space) * 4);
+  }
+  .table-lg {
+    --ab-table-padding-block: calc(var(--ab-space) * 3.5);
+    --ab-table-padding-inline: calc(var(--ab-space) * 5);
+    --ab-table-font-size: var(--ab-text-md);
+  }
+  .table-xl {
+    --ab-table-padding-block: calc(var(--ab-space) * 4.5);
+    --ab-table-padding-inline: calc(var(--ab-space) * 6);
+    --ab-table-font-size: var(--ab-text-lg);
+  }
+
+  @media (forced-colors: active) {
+    .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child)::before {
+      border-inline-start-color: Highlight;
+    }
+  }
+}

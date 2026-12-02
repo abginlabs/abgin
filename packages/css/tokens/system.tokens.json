@@ -1,0 +1,142 @@
+{
+  "$description": "Global system tokens shared by every theme (DESIGN_TOKENS.md). Values are provisional (tuned in Phase 05 and Phase 10).",
+  "space": {
+    "$type": "dimension",
+    "$root": {
+      "$value": { "value": 0.25, "unit": "rem" },
+      "$description": "Base spacing unit; components use multiples."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": { "value": 0.5, "unit": "rem" } },
+    "container": { "$value": { "value": 1, "unit": "rem" } },
+    "indicator": { "$value": { "value": 0.25, "unit": "rem" } },
+    "pill": { "$value": { "value": 9999, "unit": "px" } }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Widths for media and container queries (the literal value is needed there); for script only.",
+    "sm": { "$value": { "value": 40, "unit": "rem" } },
+    "md": { "$value": { "value": 48, "unit": "rem" } },
+    "lg": { "$value": { "value": 64, "unit": "rem" } },
+    "xl": { "$value": { "value": 80, "unit": "rem" } },
+    "2xl": { "$value": { "value": 96, "unit": "rem" } }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$root": { "$value": { "value": 1, "unit": "px" } },
+    "strong": { "$value": { "value": 2, "unit": "px" } }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Noto Sans",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"] }
+  },
+  "text": {
+    "$type": "dimension",
+    "xs": { "$value": { "value": 0.75, "unit": "rem" } },
+    "sm": { "$value": { "value": 0.875, "unit": "rem" } },
+    "md": { "$value": { "value": 1, "unit": "rem" } },
+    "lg": { "$value": { "value": 1.125, "unit": "rem" } },
+    "xl": { "$value": { "value": 1.25, "unit": "rem" } },
+    "2xl": { "$value": { "value": 1.5, "unit": "rem" } }
+  },
+  "leading": {
+    "$type": "number",
+    "tight": { "$value": 1.25 },
+    "normal": { "$value": 1.5 },
+    "relaxed": { "$value": 1.7 }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "regular": { "$value": 400 },
+    "medium": { "$value": 500 },
+    "semibold": { "$value": 600 },
+    "bold": { "$value": 700 }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": { "$value": { "value": 2, "unit": "px" } },
+    "offset": { "$value": { "value": 2, "unit": "px" } }
+  },
+  "target": {
+    "$type": "dimension",
+    "min": { "$value": { "value": 24, "unit": "px" }, "$description": "WCAG 2.2 SC 2.5.8 minimum pointer target." },
+    "coarse": { "$value": { "value": 44, "unit": "px" } }
+  },
+  "control": {
+    "$description": "One scale for every control, so controls of one size line up whatever they are.",
+    "height": {
+      "$type": "dimension",
+      "xs": { "$value": { "value": 1.5, "unit": "rem" } },
+      "sm": { "$value": { "value": 2, "unit": "rem" } },
+      "md": { "$value": { "value": 2.5, "unit": "rem" } },
+      "lg": { "$value": { "value": 3, "unit": "rem" } },
+      "xl": { "$value": { "value": 3.5, "unit": "rem" } }
+    },
+    "padding": {
+      "$type": "dimension",
+      "xs": { "$value": { "value": 0.5, "unit": "rem" } },
+      "sm": { "$value": { "value": 0.75, "unit": "rem" } },
+      "md": { "$value": { "value": 1, "unit": "rem" } },
+      "lg": { "$value": { "value": 1.25, "unit": "rem" } },
+      "xl": { "$value": { "value": 1.5, "unit": "rem" } }
+    },
+    "text": {
+      "$type": "dimension",
+      "xs": { "$value": "{text.xs}" },
+      "sm": { "$value": "{text.sm}" },
+      "md": { "$value": "{text.sm}" },
+      "lg": { "$value": "{text.md}" },
+      "xl": { "$value": "{text.lg}" }
+    }
+  },
+  "contrast": {
+    "border-width": { "$type": "dimension", "$value": "{border-width.strong}" }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 120, "unit": "ms" } },
+    "normal": { "$value": { "value": 200, "unit": "ms" } },
+    "slow": { "$value": { "value": 320, "unit": "ms" } },
+    "reduced": { "$value": { "value": 80, "unit": "ms" } }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1] },
+    "emphasized": { "$value": [0.05, 0.7, 0.1, 1] }
+  },
+  "state": {
+    "$type": "number",
+    "hover-mix": { "$value": 0.08, "$description": "Share of the content color mixed into a fill on hover." },
+    "active-mix": { "$value": 0.14 },
+    "soft-mix": { "$value": 0.12, "$description": "Share of a semantic color in the fill of soft variants." }
+  },
+  "spring": {
+    "$description": "Spring presets: response is the undamped period; damping is the damping ratio. The build generates linear() easing and a settle duration for each.",
+    "snappy": {
+      "response": { "$type": "duration", "$value": { "value": 300, "unit": "ms" } },
+      "damping": { "$type": "number", "$value": 0.86 }
+    },
+    "smooth": {
+      "response": { "$type": "duration", "$value": { "value": 450, "unit": "ms" } },
+      "damping": { "$type": "number", "$value": 1 }
+    },
+    "bouncy": {
+      "response": { "$type": "duration", "$value": { "value": 500, "unit": "ms" } },
+      "damping": { "$type": "number", "$value": 0.7 }
+    }
+  }
+}

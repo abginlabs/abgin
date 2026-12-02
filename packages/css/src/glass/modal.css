@@ -1,0 +1,18 @@
+/* Modal, glass: an overlay surface. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass modal-box */
+  .modal-box {
+    border-radius: var(--ab-private-shape-radius, var(--ab-modal-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* Glass shows what is behind it: a lighter scrim. */
+  .modal {
+    --ab-modal-scrim: color-mix(
+      in oklab,
+      var(--ab-color-scrim) calc((1 - var(--ab-private-gw) * 0.4) * 100%),
+      transparent
+    );
+  }
+}

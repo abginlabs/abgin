@@ -1,0 +1,18 @@
+{
+  "$comment": "Replaces the package.json of a new Laravel application (see README.md).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@abgin/core": "0.1.0",
+    "@abgin/css": "0.1.0",
+    "@abgin/ui": "0.1.0"
+  },
+  "devDependencies": {
+    "laravel-vite-plugin": "3.2.1",
+    "vite": "8.3.8"
+  }
+}

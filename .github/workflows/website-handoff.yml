@@ -1,0 +1,158 @@
+name: Prepare Website handoff
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Handoff mode (hosted release is disabled)
+        type: choice
+        required: true
+        options: [documentation, release]
+      approval_id:
+        description: ID of the reviewed Core approval record
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-handoff-${{ inputs.mode }}-${{ inputs.approval_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'mrezdev/abgin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: website-handoff
+    env:
+      APPROVAL_ID: ${{ inputs.approval_id }}
+      HANDOFF_MODE: ${{ inputs.mode }}
+      ABGIN_HANDOFF_APPROVAL_SHA256: ${{ vars.ABGIN_HANDOFF_APPROVAL_SHA256 }}
+      ABGIN_HANDOFF_PUBLICATION_SHA256: ${{ vars.ABGIN_HANDOFF_PUBLICATION_SHA256 }}
+    steps:
+      - name: Check the requested handoff
+        shell: bash
+        run: |
+          if [[ "$HANDOFF_MODE" != documentation ]]; then
+            echo "::error::Hosted release handoffs require a reviewed publication verification integration."
+            exit 1
+          fi
+          if ! [[ "$APPROVAL_ID" =~ ^[a-z0-9][a-z0-9.-]{0,80}$ && "$ABGIN_HANDOFF_APPROVAL_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::Use a reviewed approval ID and configure its SHA-256 in the handoff environment."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the protected approval digest
+        shell: bash
+        run: |
+          if ! printf '%s  %s\n' "$ABGIN_HANDOFF_APPROVAL_SHA256" "docs/website-handoff/approvals/$APPROVAL_ID.json" | sha256sum --check --status; then
+            echo "::error::The reviewed approval record does not match the protected digest."
+            exit 1
+          fi
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.1
+          package-manager-cache: false
+      - name: Select the approved package input
+        id: input
+        shell: bash
+        run: |
+          kind="$(node --input-type=module <<'JS'
+          import { readApproval, retainedPublicationDigest } from "./tools/website-handoff/approval.ts";
+          const { record } = readApproval(
+            "docs/website-handoff/approvals",
+            process.env.APPROVAL_ID,
+            process.env.ABGIN_HANDOFF_APPROVAL_SHA256,
+          );
+          if (record.mode !== "documentation") throw new Error("Select an approved documentation handoff.");
+          if (record.releaseStatus === "candidate") {
+            console.log("candidate");
+          } else {
+            retainedPublicationDigest(record, process.env.ABGIN_HANDOFF_PUBLICATION_SHA256);
+            console.log("retained");
+          }
+          JS
+          )"
+          case "$kind" in
+            candidate|retained) printf 'kind=%s\n' "$kind" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unsupported approved package input."; exit 1 ;;
+          esac
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Retrieve the existing private candidate archive
+        if: steps.input.outputs.kind == 'candidate'
+        env:
+          ABGIN_CANDIDATE_ARCHIVE_URL: ${{ secrets.ABGIN_CANDIDATE_ARCHIVE_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$ABGIN_CANDIDATE_ARCHIVE_URL" ]]; then
+            echo "::error::Set the handoff environment's approved private candidate archive URL."
+            exit 1
+          fi
+          if ! curl --globoff --proto '=https' --proto-redir '=https' --location --fail --silent \
+            --max-redirs 3 --connect-timeout 10 --max-time 120 --max-filesize 67108864 \
+            --output "$RUNNER_TEMP/accepted-candidate.zip" -- "$ABGIN_CANDIDATE_ARCHIVE_URL"; then
+            echo "::error::The approved private candidate archive is unavailable."
+            exit 1
+          fi
+      - name: Retrieve the retained publication archive
+        if: steps.input.outputs.kind == 'retained'
+        env:
+          ABGIN_RELEASED_HANDOFF_URL: ${{ secrets.ABGIN_RELEASED_HANDOFF_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$ABGIN_RELEASED_HANDOFF_URL" ]]; then
+            echo "::error::Set the handoff environment's approved retained publication archive URL."
+            exit 1
+          fi
+          if ! curl --globoff --proto '=https' --proto-redir '=https' --location --fail --silent \
+            --max-redirs 3 --connect-timeout 10 --max-time 120 --max-filesize 268435456 \
+            --output "$RUNNER_TEMP/retained-publication.zip" -- "$ABGIN_RELEASED_HANDOFF_URL"; then
+            echo "::error::The approved retained publication archive is unavailable."
+            exit 1
+          fi
+      - name: Prepare and independently verify the portable handoff
+        env:
+          HANDOFF_INPUT: ${{ steps.input.outputs.kind }}
+        shell: bash
+        run: |
+          case "$HANDOFF_INPUT" in
+            candidate) input=(--candidate "$RUNNER_TEMP/accepted-candidate.zip") ;;
+            retained) input=(--retained "$RUNNER_TEMP/retained-publication.zip") ;;
+            *) echo "::error::An approved package input is required."; exit 1 ;;
+          esac
+          pnpm handoff:prepare --mode "$HANDOFF_MODE" --approval "$APPROVAL_ID" \
+            "${input[@]}" --out "$RUNNER_TEMP/website-handoff"
+          pnpm handoff:verify --approval "$APPROVAL_ID" \
+            "${input[@]}" --artifact "$RUNNER_TEMP/website-handoff"
+      - name: Retain the verified handoff in the private repository
+        id: artifact
+        if: github.event.repository.private == true && github.event.repository.visibility == 'private'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/website-handoff/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Summarize the verification
+        env:
+          ARTIFACT_ID: ${{ steps.artifact.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          {
+            echo '### Website handoff verified'
+            printf 'Approval record `%s`.\n\n' "$APPROVAL_ID"
+            if [[ -n "$ARTIFACT_ID" ]]; then
+              printf 'Private Actions artifact `%s` with SHA-256 `%s`.\n' "$ARTIFACT_ID" "$ARTIFACT_DIGEST"
+            else
+              echo 'This repository requires separate approved private storage to retain handoff files.'
+            fi
+            echo 'Cross-repository delivery remains a separate operation.'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,19 @@
+{
+  "name": "tabs",
+  "base": "tabs",
+  "category": "navigation",
+  "native": "<div role=\"tablist\"> of <button role=\"tab\">",
+  "classes": ["tab"],
+  "parts": ["list", "panel", "indicator"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["soft", "outline"]
+  },
+  "scale": ["height", "padding", "font-size"],
+  "javascript": "required",
+  "module": "tabs",
+  "surfaces": [
+    { "selector": ".tabs-list", "role": "bar" },
+    { "selector": ".tabs-indicator", "role": "control" }
+  ]
+}

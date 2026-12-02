@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin motion (Phase 07)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+    <link rel="stylesheet" href="./src/glass-debug.css" />
+    <link rel="stylesheet" href="./src/optics-demo.css" />
+    <link rel="stylesheet" href="./src/motion-demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Motion</h1>
+        <p>
+          Development fixture for Phase 07: spring motion on glass surfaces (press, hover and focus light, elastic drag,
+          animated morph, merge, and split) and surfaces under transforms and zoom. Press, hover, focus, and drag need
+          no script; morph and merge follow their tokens; buttons that move surfaces use
+          <code>controller.motion</code>. Every control sets the real tokens and attributes. Media is generated in the
+          page.
+        </p>
+        <p class="status" id="status" role="status">Backend: starting</p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Motion controls">
+        <fieldset>
+          <legend>Renderer</legend>
+          <label><input type="radio" name="renderer" value="webgl" checked /> WebGL 2</label>
+          <label><input type="radio" name="renderer" value="css" /> CSS material only</label>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="glass" checked /> glass</label>
+          <label><input type="radio" name="appearance" value="standard" /> standard</label>
+        </fieldset>
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light" checked /> light</label>
+          <label><input type="radio" name="theme" value="dark" /> dark</label>
+        </fieldset>
+        <fieldset>
+          <legend>Direction</legend>
+          <label><input type="radio" name="direction" value="ltr" checked /> ltr</label>
+          <label><input type="radio" name="direction" value="rtl" /> rtl</label>
+        </fieldset>
+        <fieldset>
+          <legend>Motion preference</legend>
+          <label><input type="radio" name="motion" value="auto" checked /> auto</label>
+          <label><input type="radio" name="motion" value="reduced" /> reduced</label>
+        </fieldset>
+        <fieldset>
+          <legend>Preset</legend>
+          <label><input type="radio" name="preset" value="" checked /> tokens below</label>
+          <label><input type="radio" name="preset" value="snappy" /> snappy</label>
+          <label><input type="radio" name="preset" value="smooth" /> smooth</label>
+          <label><input type="radio" name="preset" value="bouncy" /> bouncy</label>
+          <label><input type="radio" name="preset" value="none" /> none</label>
+        </fieldset>
+        <fieldset class="parameters">
+          <legend>Tokens</legend>
+          <label
+            >stiffness <input type="range" name="stiffness" min="20" max="1200" step="10" value="440" /><output></output
+          ></label>
+          <label
+            >damping <input type="range" name="damping" min="1" max="80" step="1" value="36" /><output></output
+          ></label>
+          <label>mass <input type="range" name="mass" min="0.2" max="5" step="0.1" value="1" /><output></output></label>
+          <label
+            >press <input type="range" name="press" min="0" max="0.2" step="0.01" value="0.04" /><output></output
+          ></label>
+          <label
+            >glow <input type="range" name="glow" min="0" max="1" step="0.05" value="0.6" /><output></output
+          ></label>
+          <label
+            >drag elasticity
+            <input type="range" name="drag-elasticity" min="0" max="1" step="0.05" value="0.6" /><output></output
+          ></label>
+          <label
+            >drag limit <input type="range" name="drag-limit" min="0" max="200" step="4" value="64" /><output></output
+          ></label>
+          <label
+            >stretch <input type="range" name="stretch" min="0" max="0.4" step="0.02" value="0.12" /><output></output
+          ></label>
+          <label><input type="checkbox" name="morph" checked /> animate morph tokens</label>
+          <label><input type="checkbox" name="merge" checked /> animate merge tokens</label>
+          <label><input type="checkbox" name="reduced-light" checked /> light with reduced motion</label>
+        </fieldset>
+        <fieldset class="parameters">
+          <legend>Transforms</legend>
+          <label
+            >scale of the parent
+            <input type="range" name="parent-scale" min="0.5" max="2" step="0.05" value="1.25" /><output></output
+          ></label>
+          <label
+            >zoom of the parent
+            <input type="range" name="zoom" min="0.5" max="2" step="0.05" value="1.25" /><output></output
+          ></label>
+        </fieldset>
+      </form>
+
+      <div class="scenes motion-scenes" id="scenes" data-appearance="glass">
+        <section class="scene" aria-labelledby="press-title">
+          <h2 id="press-title">Press, hover, focus, and drag</h2>
+          <div class="stage motion-stage">
+            <img id="image" data-backdrop-source alt="" />
+            <div class="motion-row">
+              <button type="button" class="btn" data-label="button">Press me</button>
+              <button type="button" class="btn btn-primary" data-label="primary">Primary</button>
+              <button type="button" class="btn btn-circle btn-lg" data-label="circle" aria-label="Circle">C</button>
+              <button type="button" class="btn" data-label="disabled" disabled>Disabled</button>
+              <button type="button" class="btn btn-pill btn-lg" data-label="drag" data-glass-drag="both">
+                Drag me
+              </button>
+              <button type="button" class="btn btn-pill" data-label="drag-inline" data-glass-drag="x">
+                Drag along x
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene" aria-labelledby="morph-title">
+          <h2 id="morph-title">Morph and merge</h2>
+          <div class="stage motion-stage">
+            <img id="image-2" data-backdrop-source alt="" />
+            <div class="motion-row">
+              <button type="button" class="btn" id="morph" data-label="morph" data-glass-morph="circle">
+                Circle to capsule
+              </button>
+              <button type="button" class="btn" id="expand" data-label="expand" data-glass-morph="capsule">
+                Compact to expanded
+              </button>
+              <div class="motion-group" id="group" data-glass-group="tools">
+                <button type="button" class="btn btn-circle" data-label="home" aria-label="Home">H</button>
+                <button type="button" class="btn btn-circle" data-label="search" aria-label="Search">S</button>
+                <button type="button" class="btn btn-circle" data-label="profile" aria-label="Profile">P</button>
+              </div>
+            </div>
+          </div>
+          <p class="actions">
+            <button type="button" class="action" data-action="morph">Toggle morph (token)</button>
+            <button type="button" class="action" data-action="expand">Toggle expand (animate)</button>
+            <button type="button" class="action" data-action="merge">Merge or split (token)</button>
+            <button type="button" class="action" data-action="move">Move a member away and back</button>
+            <button type="button" class="action" data-action="retarget">Retarget quickly</button>
+            <button type="button" class="action" data-action="cancel">Cancel all motion</button>
+          </p>
+          <p>Last activated: <output id="clicked">none</output></p>
+        </section>
+
+        <section class="scene" aria-labelledby="transform-title">
+          <h2 id="transform-title">Scale, zoom, and parent transforms</h2>
+          <div class="stage motion-stage motion-tall">
+            <img id="image-3" data-backdrop-source alt="" />
+            <div class="motion-grid">
+              <button type="button" class="btn" data-label="scale 1.5" style="transform: scale(1.5)">1.5</button>
+              <button type="button" class="btn" data-label="scale 0.75" style="transform: scale(0.75)">0.75</button>
+              <button type="button" class="btn" data-label="scale prop" style="scale: 1.25">scale</button>
+              <button type="button" class="btn" data-label="rotated" style="rotate: 6deg">rotated (CSS)</button>
+              <div class="motion-parent" id="parent-scale">
+                <button type="button" class="btn" data-label="parent">parent</button>
+              </div>
+              <div class="motion-parent" id="parent-zoom">
+                <button type="button" class="btn" data-label="zoomed">zoomed</button>
+              </div>
+              <div class="motion-parent" style="transform: scale(1.2)">
+                <div style="scale: 1.1; transform-origin: 0 100%">
+                  <button type="button" class="btn" data-label="nested" style="transform: scale(0.9)">nested</button>
+                </div>
+              </div>
+              <button type="button" class="btn" id="animated" data-label="animated">animated</button>
+            </div>
+          </div>
+          <p class="actions">
+            <button type="button" class="action" data-action="scale">Animate the scale to 1.5 and back</button>
+          </p>
+        </section>
+        <pre class="diagnostics" id="diagnostics" aria-label="Diagnostics"></pre>
+      </div>
+    </main>
+    <script type="module" src="./src/motion-demo.ts"></script>
+  </body>
+</html>

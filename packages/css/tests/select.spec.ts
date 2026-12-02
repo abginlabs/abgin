@@ -1,0 +1,294 @@
+// Class discovery for production CSS (D-86): what every kind of source selects, what scanning cannot see, and how that is
+// found. The manifest has invented components besides the real one, so selection is tested without the Phase 10 catalog.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { bundleAsync } from "lightningcss";
+import { beforeAll, describe, expect, it } from "vitest";
+import { buildCss, classesIn, LAYERS, type BuildOutput } from "../scripts/build.ts";
+import { prefixCss } from "../scripts/prefix.ts";
+import { checkMarkup, importCss, selectCss, type ClassManifest, type SourceText } from "../src/select.ts";
+
+const FIXTURES = fileURLToPath(new URL("./fixtures/sources/", import.meta.url));
+const source = (name: string): SourceText => ({ name, text: readFileSync(join(FIXTURES, name), "utf8") });
+const text = (t: string, name = "inline"): SourceText => ({ name, text: t });
+
+const manifest: ClassManifest = {
+  version: 1,
+  components: {
+    button: { classes: ["btn", "btn-lg", "btn-primary", "btn-error"], glass: true },
+    card: { classes: ["card", "card-body", "card-compact"], glass: true },
+    modal: { classes: ["modal", "modal-box"], glass: false },
+    toggle: { classes: ["toggle", "toggle-primary"], glass: true },
+  },
+  utilities: ["visually-hidden", "skip-link"],
+};
+const select = (sources: SourceText[], include: string[] = []) => selectCss({ manifest, sources, include });
+
+let out: BuildOutput;
+beforeAll(() => {
+  out = buildCss();
+});
+const built = (): ClassManifest => JSON.parse(out.files.get("classes.json") ?? "null") as ClassManifest;
+
+describe("opt-in presentation components", () => {
+  it.each(["code-inline", "code-block"])("selects Code from %s in default and prefixed markup", (root) => {
+    for (const prefix of ["", "ab-"]) {
+      const markup = [text(`<div class="${prefix}${root}">`)];
+      const selected = selectCss({ manifest: built(), sources: markup, prefix, glass: false });
+      expect(selected.components).toEqual(["code"]);
+      expect(selected.files).toEqual(["tokens.css", "base.css", "components/code.css"]);
+      const code = out.files.get("components/code.css") ?? "";
+      const css = prefix ? prefixCss(code, prefix) : code;
+      expect(checkMarkup({ manifest: built(), markup, css, prefix })).toEqual([]);
+    }
+  });
+
+  it("selects the keyboard-key stylesheet and leaves Prose to explicit imports", () => {
+    const selected = selectCss({
+      manifest: built(),
+      sources: [text('<article class="prose"><kbd class="kbd kbd-sm">Ctrl</kbd></article>')],
+      glass: false,
+    });
+    expect(selected.components).toEqual(["kbd"]);
+    expect(selected.files).toEqual(["tokens.css", "base.css", "components/kbd.css"]);
+    expect(selected.unknown).toEqual([]);
+  });
+});
+
+it("selects native disclosure styles through Menu, with or without a prefix", () => {
+  const manifest = built();
+  const menu = out.files.get("components/menu.css") ?? "";
+  const disclosure = /details\s*>\s*summary\.menu-item/;
+  expect(menu).toMatch(disclosure);
+  expect(menu).toContain("::-webkit-details-marker");
+
+  for (const prefix of ["", "ab-"]) {
+    const sources = [
+      text(
+        `<ul class="${prefix}menu"><li><details><summary class="${prefix}menu-item">Guides</summary></details></li></ul>`,
+      ),
+    ];
+    const selected = selectCss({ manifest, sources, prefix, glass: false });
+    expect(selected.components).toEqual(["menu"]);
+    expect(selected.files).toEqual(["tokens.css", "base.css", "components/menu.css"]);
+    const css = prefix ? prefixCss(menu, prefix) : menu;
+    expect(checkMarkup({ manifest, markup: sources, css, prefix })).toEqual([]);
+    if (prefix) {
+      expect(css).toMatch(/details\s*>\s*summary\.ab-menu-item/);
+      expect(css).not.toMatch(disclosure);
+    }
+  }
+
+  for (const name of ["base.css", "components/accordion.css", "components/button.css", "glass.css"])
+    expect(out.files.get(name), name).not.toMatch(disclosure);
+});
+
+describe("source fixtures", () => {
+  // Every file uses the button and the card in the way of its language, and nothing else.
+  const files = readdirSync(FIXTURES).sort();
+  it("cover HTML, Blade, Livewire, Django, JavaScript, TypeScript, JSX, TSX, and Vue", () => {
+    expect(files).toEqual([
+      "page.blade.php",
+      "page.html",
+      "page.js",
+      "page.jsx",
+      "page.ts",
+      "page.tsx",
+      "page.vue",
+      "template.django.html",
+      "wire-form.livewire.php",
+    ]);
+  });
+  for (const file of files)
+    it(`${file} selects exactly its components`, () => {
+      const s = select([source(file)]);
+      expect(s.components).toEqual(["button", "card"]);
+      expect(s.classes).toContain("btn-primary");
+      expect(s.files).toEqual([
+        "tokens.css",
+        "base.css",
+        "components/button.css",
+        "components/card.css",
+        "glass/base.css",
+        "glass/button.css",
+        "glass/card.css",
+      ]);
+    });
+});
+
+describe("dynamic class names", () => {
+  it("assembled modifiers select the whole component and are reported", () => {
+    for (const t of [
+      "`btn-${color}`",
+      "'btn-' + color",
+      '"btn-" . $color',
+      "btn-{{ $color }}",
+      'class="btn-{% if x %}primary{% endif %}"',
+      ':class="`btn-${size}`"',
+    ]) {
+      const s = select([text(t, "view")]);
+      expect(s.components, t).toEqual(["button"]);
+      expect(s.dynamic, t).toEqual([{ token: "btn-", source: "view" }]);
+    }
+  });
+
+  it("a whole name from elsewhere is not visible, and `include` adds it", () => {
+    const view = text('<div class="{{ $post->css_class }}">');
+    expect(select([view]).components).toEqual([]);
+    expect(select([view], ["toggle"]).components).toEqual(["toggle"]);
+    expect(select([view], ["modal-box"]).components).toEqual(["modal"]);
+  });
+
+  it("`include` accepts only what exists", () => {
+    expect(() => select([], ["tooggle"])).toThrow(/"tooggle" is neither a component nor a class/);
+    expect(() => select([], ["btn-purple"])).toThrow(RangeError);
+  });
+
+  it("names that look like a class of a component and are none are reported, not selected", () => {
+    const s = select([text('<button class="btn btn-primry">', "a.html"), text("card-number", "b.ts")]);
+    expect(s.components).toEqual(["button"]);
+    expect(s.unknown).toEqual([
+      { token: "btn-primry", source: "a.html" },
+      { token: "card-number", source: "b.ts" },
+    ]);
+  });
+
+  it("errs toward inclusion: a word in a comment counts", () => {
+    expect(select([text("// opens the modal")]).components).toEqual(["modal"]);
+    expect(select([text("cardinal, buttons, btnx, xbtn, data-btn")]).components).toEqual([]);
+  });
+});
+
+describe("prefix", () => {
+  const prefixed = (t: string, include: string[] = []) =>
+    selectCss({ manifest, sources: [text(t)], prefix: "ab-", include });
+  it("selects prefixed names only", () => {
+    expect(prefixed('<button class="ab-btn ab-btn-primary">').components).toEqual(["button"]);
+    expect(prefixed('<button class="btn btn-primary">, modal, card').components).toEqual([]);
+    expect(prefixed("`ab-btn-${color}`").dynamic).toHaveLength(1);
+  });
+  it("accepts prefixed and plain names in `include`", () => {
+    expect(prefixed("", ["ab-card-body"]).components).toEqual(["card"]);
+    expect(prefixed("", ["card"]).components).toEqual(["card"]);
+  });
+});
+
+describe("output", () => {
+  it("leaves out glass on request, and utilities unless used", () => {
+    const s = selectCss({ manifest, sources: [text("btn")], glass: false });
+    expect(s.files).toEqual(["tokens.css", "base.css", "components/button.css"]);
+    expect(select([text("skip-link")]).files).toEqual(["tokens.css", "base.css", "utilities.css"]);
+    expect(select([]).files).toEqual(["tokens.css", "base.css"]);
+  });
+
+  it("includes the components whose markup a behavior creates", () => {
+    const withToast: ClassManifest = {
+      ...manifest,
+      components: {
+        ...manifest.components,
+        toast: { classes: ["toast", "toast-region"], glass: true, requires: ["button"] },
+      },
+    };
+    const s = selectCss({ manifest: withToast, sources: [text('import { createToaster } from "@abgin/ui/toast";')] });
+    expect(s.components).toEqual(["button", "toast"]);
+    expect(s.files).toContain("components/button.css");
+  });
+
+  it("writes imports of public entry points", () => {
+    expect(importCss(selectCss({ manifest, sources: [text("btn")], glass: false }))).toBe(
+      '@import "@abgin/css/tokens.css";\n@import "@abgin/css/base.css";\n@import "@abgin/css/components/button.css";\n',
+    );
+  });
+});
+
+describe("checkMarkup", () => {
+  const css = ".btn{} .btn-primary:where(:hover){} @media print { .visually-hidden { color: red } }";
+  const check = (markup: string, prefix = "") =>
+    checkMarkup({
+      manifest,
+      css: prefix ? css.replace(/\.(?=[a-z])/g, `.${prefix}`) : css,
+      markup: [text(markup, "page")],
+      prefix,
+    });
+  it("finds classes that rendered pages use and the stylesheet does not define", () => {
+    expect(check(`<a class="btn btn-lg app-link">x</a><p class='card'>modal</p><i class=toggle>`)).toEqual([
+      { token: "btn-lg", source: "page" },
+      { token: "card", source: "page" },
+      { token: "toggle", source: "page" },
+    ]);
+  });
+  it("accepts what is defined, the application's own classes, and ordinary words", () => {
+    expect(check('<a class="btn btn-primary visually-hidden own">card, modal</a>')).toEqual([]);
+  });
+  it("follows the prefix", () => {
+    expect(check('<a class="ab-btn ab-card card">', "ab-")).toEqual([{ token: "ab-card", source: "page" }]);
+  });
+});
+
+describe("the real stylesheets", () => {
+  it("the manifest lists every class of every entry point, and nothing else", () => {
+    const m = built();
+    expect(Object.keys(m.components)).toHaveLength(33);
+    const base: Readonly<Record<string, string>> = { button: "btn" };
+    for (const [name, { classes, glass }] of Object.entries(m.components)) {
+      const defined = classesIn(out.files.get(`components/${name}.css`) ?? "");
+      // A single tab of the tabs is a class of its own (COMPONENT_STANDARD.md section 13).
+      const single: Readonly<Record<string, string>> = { tabs: "tab" };
+      const own = defined.filter(
+        (c) => c === (base[name] ?? name) || c === single[name] || c.startsWith(`${base[name] ?? name}-`),
+      );
+      // Classes of other components it only names: the buttons a group joins or an alert holds, a group in a field.
+      const named: Readonly<Record<string, string[]>> = {
+        alert: ["btn"],
+        breadcrumbs: ["btn"],
+        field: ["join"],
+        join: ["btn", "btn-outline"],
+        menu: ["dropdown-menu"],
+        toolbar: ["join"],
+      };
+      expect(defined.filter((c) => !own.includes(c))).toEqual(named[name] ?? []);
+      const inGlass = glass ? classesIn(out.files.get(`glass/${name}.css`) ?? "") : [];
+      expect([...new Set([...own, ...inGlass])].sort()).toEqual(classes);
+    }
+    expect(classesIn(out.files.get("utilities.css") ?? "")).toEqual(m.utilities);
+    expect(m.components["button"]?.classes).toEqual(expect.arrayContaining(["btn", "btn-primary", "btn-xl"]));
+  });
+
+  it("a selection defines every class of its components and no class of others", async () => {
+    const s = selectCss({ manifest: built(), sources: [text('<button class="btn">')] });
+    const { code } = await bundleAsync({
+      filename: "entry.css",
+      resolver: {
+        read: (file) => (file === "entry.css" ? importCss(s) : (out.files.get(file.replace("@abgin/css/", "")) ?? "")),
+        resolve: (specifier) => specifier,
+      },
+    });
+    const css = code.toString();
+    const defined = classesIn(css);
+    expect(defined).toEqual(expect.arrayContaining([...(built().components["button"]?.classes ?? [])]));
+    // Others are named in lists of surfaces of the glass base only, where they set tokens of the material.
+    const base = classesIn(out.files.get("glass/base.css") ?? "");
+    expect(defined.filter((c) => !built().components["button"]?.classes.includes(c) && !base.includes(c))).toEqual([]);
+    expect(checkMarkup({ manifest: built(), css, markup: [text('<button class="btn btn-primary btn-xl">')] })).toEqual(
+      [],
+    );
+    // Tokens and base rules come once.
+    expect(css.split('--ab-prefix: ""')).toHaveLength(2);
+    // The cascade layers first appear in their order, whatever the bundler made of the repeated order statements.
+    const order = [
+      ...new Set([...css.matchAll(/@layer ([^;{]+)[;{]/g)].flatMap(([, names]) => (names ?? "").trim().split(/,\s*/))),
+    ];
+    const expected = LAYERS.replace(/^@layer |;$/g, "").split(/,\s*/);
+    expect(order.filter((name) => !expected.includes(name))).toEqual([]);
+    expect(order).toEqual(expected.filter((name) => order.includes(name)));
+  });
+
+  it("works with prefixed stylesheets", () => {
+    const css = prefixCss(`${out.files.get("tokens.css") ?? ""}${out.files.get("components/button.css") ?? ""}`, "ab-");
+    const markup = [text('<button class="ab-btn ab-btn-primary ab-skip-link">', "page")];
+    expect(checkMarkup({ manifest: built(), css, markup, prefix: "ab-" })).toEqual([
+      { token: "ab-skip-link", source: "page" },
+    ]);
+  });
+});

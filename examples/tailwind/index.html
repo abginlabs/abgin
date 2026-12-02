@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin with Tailwind CSS</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body class="min-h-screen bg-base-200 text-base-content">
+    <nav class="navbar" aria-label="Main">
+      <a class="navbar-brand" href="#main">Abgin</a>
+      <div class="navbar-end gap-2">
+        <button type="button" class="btn btn-ghost btn-sm" id="theme">Dark theme</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="direction">Right to left</button>
+      </div>
+    </nav>
+    <main id="main" class="mx-auto grid max-w-3xl gap-6 p-6">
+      <h1 class="text-3xl font-bold text-primary">Utilities and components together</h1>
+      <p class="text-base-content/70">
+        Abgin draws the components; Tailwind's utilities lay them out and override them.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" class="btn btn-primary md:btn-lg" id="save">Save</button>
+        <button type="button" class="btn btn-outline px-10" id="wide">Wide padding</button>
+        <button type="button" class="btn btn-secondary dark:btn-accent" id="variant">
+          Secondary, accent when dark
+        </button>
+      </div>
+      <div class="tabs" id="tabs">
+        <div class="tabs-list" role="tablist" aria-label="Sections">
+          <button type="button" class="tab" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">
+            Account
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">
+            Billing
+          </button>
+        </div>
+        <div class="tabs-panel p-4" role="tabpanel" id="panel-a">Account settings.</div>
+        <div class="tabs-panel p-4" role="tabpanel" id="panel-b" hidden>Billing settings.</div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="email">Email</label>
+        <input class="input w-full" id="email" type="email" placeholder="name@example.com" />
+      </div>
+    </main>
+  </body>
+</html>

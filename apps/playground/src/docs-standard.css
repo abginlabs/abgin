@@ -1,0 +1,75 @@
+@import "@abgin/css/layers.css";
+@import "@abgin/css/tokens.css";
+@import "@abgin/css/base.css";
+@import "@abgin/css/utilities.css";
+@import "@abgin/css/components/menu.css";
+@import "@abgin/css/components/link.css";
+@import "@abgin/css/components/alert.css";
+@import "@abgin/css/components/card.css";
+@import "@abgin/css/components/button.css";
+@import "@abgin/css/components/table.css";
+@import "@abgin/css/components/code.css";
+@import "@abgin/css/components/kbd.css";
+@import "@abgin/css/background.css";
+@import "@abgin/css/prose.css";
+
+.docs-header {
+  border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+}
+
+.docs-header-content,
+.docs-layout {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vi, 2rem);
+}
+
+.docs-header-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(var(--ab-space) * 2);
+  padding-block: calc(var(--ab-space) * 4);
+}
+
+.docs-layout {
+  display: grid;
+  gap: clamp(1rem, 4vi, 2rem);
+  padding-block: clamp(1rem, 4vi, 2rem);
+}
+
+@media (width >= 48rem) {
+  .docs-layout {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.docs-layout > main {
+  min-inline-size: 0;
+}
+
+.docs-intro {
+  --ab-background-image: linear-gradient(135deg, var(--ab-color-base-200), var(--ab-color-base-100));
+
+  padding: clamp(0.75rem, 4vi, 2rem);
+  border-radius: var(--ab-radius-container);
+}
+
+.docs-intro h1 {
+  margin-block-start: 0;
+}
+
+.docs-intro p {
+  margin-block-end: 0;
+}
+
+.docs-outline,
+#reference,
+.docs-footer {
+  margin-block-start: calc(var(--ab-space) * 6);
+}
+
+#reference .table {
+  min-inline-size: 36rem;
+}

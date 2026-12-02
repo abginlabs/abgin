@@ -1,0 +1,68 @@
+// Surface manifest and the nested-surface block (COMPONENT_STANDARD.md section 4, D-17, D-55). The block is
+// generated from the manifest so its selectors always match the shipped components. Its structure is the one
+// Phase 01 (E11) verified in Chrome, Edge, and Firefox.
+
+export type SurfaceRole = "bar" | "control" | "overlay" | "container";
+
+export interface SurfaceEntry {
+  readonly selector: string;
+  readonly role: SurfaceRole;
+  /** `false`: a native control without child elements. Its material is CSS in every quality; it hosts no layer (D-90). */
+  readonly layer?: boolean;
+}
+
+export interface ComponentMeta {
+  readonly name: string;
+  readonly surfaces: readonly SurfaceEntry[];
+}
+
+const ROLES = new Set<string>(["bar", "control", "overlay", "container"]);
+const CLASS_SELECTOR = /^\.[a-z][a-z0-9-]*$/;
+
+export function validateComponent(meta: ComponentMeta, file: string): void {
+  if (!/^[a-z][a-z0-9-]*$/.test(meta.name)) throw new Error(`${file}: invalid component name "${meta.name}"`);
+  for (const s of meta.surfaces) {
+    if (!ROLES.has(s.role)) throw new Error(`${file}: unknown surface role "${s.role}"`);
+    if (!CLASS_SELECTOR.test(s.selector))
+      throw new Error(`${file}: surface selector must be one class, got "${s.selector}"`);
+  }
+}
+
+/** Surfaces the engine can draw on: every role except `container` (the content layer is opaque), and hosts of layers. */
+export function materialSurfaces(components: readonly ComponentMeta[]): SurfaceEntry[] {
+  return manifest(components).surfaces.filter((s) => s.role !== "container" && s.layer !== false);
+}
+
+export function manifest(components: readonly ComponentMeta[]): { version: 1; surfaces: SurfaceEntry[] } {
+  const surfaces = components.flatMap((c) => c.surfaces).sort((a, b) => a.selector.localeCompare(b.selector));
+  return { version: 1, surfaces };
+}
+
+/** `:where(:is(<classes>):not([data-surface]), <roles>)`, without an empty `:is()` when no class has a role. */
+function roleSelector(entries: readonly SurfaceEntry[], roles: readonly SurfaceRole[]): string {
+  const classes = entries.filter((e) => roles.includes(e.role)).map((e) => e.selector);
+  const attributes = roles.map((r) => `[data-surface="${r}"]`);
+  const parts = classes.length ? [`:is(${classes.join(", ")}):not([data-surface])`, ...attributes] : attributes;
+  return `:where(${parts.join(", ")})`;
+}
+
+/** The nested-surface rules of COMPONENT_STANDARD.md section 4 for the given manifest. */
+export function nestedSurfaceCss(entries: readonly SurfaceEntry[]): string {
+  const surfaces = roleSelector(entries, ["bar", "control", "overlay"]);
+  const overlays = roleSelector(entries, ["overlay"]);
+  return `/* Nested surfaces (no glass on glass), generated from the surface manifest. */
+@layer abgin.appearance {
+  /* Appearance of the parent element, set on the children of every appearance boundary. */
+  :root { --ab-private-parent-glass: initial; --ab-private-in-glass: initial; }
+  [data-appearance="glass"] > * { --ab-private-parent-glass: ; }
+  [data-appearance="standard"] > * { --ab-private-parent-glass: initial; }
+  /* Children of a glass surface (every role except container) are inside glass. */
+  ${surfaces} > * { --ab-private-in-glass: var(--ab-private-parent-glass); }
+  /* A standard boundary restores standard rendering for its subtree. */
+  [data-appearance="standard"] { --ab-private-in-glass: initial; }
+  /* Overlays in the top layer start a new glass layer (emitted after the rule above: equal specificity). */
+  ${overlays}:where(:popover-open, :modal),
+  :where(:popover-open, :modal) > ${overlays} { --ab-private-in-glass: initial; }
+}
+`;
+}

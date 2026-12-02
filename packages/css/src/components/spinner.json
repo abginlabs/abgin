@@ -1,0 +1,10 @@
+{
+  "name": "spinner",
+  "base": "spinner",
+  "category": "feedback",
+  "native": "<span aria-hidden=\"true\">",
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "surfaces": []
+}

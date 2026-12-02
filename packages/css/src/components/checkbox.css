@@ -1,0 +1,12 @@
+/* Checkbox: <input class="checkbox" type="checkbox">. Checked, unchecked, and indeterminate (set by script). */
+
+@layer abgin.components {
+  /* @include check-control */
+
+  .checkbox::before {
+    clip-path: polygon(14% 44%, 0 59%, 41% 100%, 100% 22%, 84% 8%, 39% 69%);
+  }
+  .checkbox:where(:indeterminate)::before {
+    clip-path: inset(40% 0);
+  }
+}

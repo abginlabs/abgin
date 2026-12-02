@@ -1,0 +1,136 @@
+/* Modal: <dialog class="modal" id="confirm" aria-labelledby="..."> with a .modal-box, opened with showModal() or
+   <button command="show-modal" commandfor="confirm">. Modality, Escape, and focus return are the browser's; closedby="any"
+   lets a click outside close it. */
+
+@layer abgin.components {
+  .modal {
+    --ab-modal-size: 32rem;
+    --ab-modal-scrim: var(--ab-color-scrim);
+
+    inline-size: min(var(--ab-modal-size), 100vi - var(--ab-space) * 8);
+    max-inline-size: none;
+    max-block-size: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ab-color-base-content);
+    overflow: visible;
+    opacity: 1;
+    transition:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  .modal::backdrop {
+    background-color: var(--ab-modal-scrim);
+    opacity: 1;
+    transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .modal:where(:not([open])),
+  .modal:where(:not([open]))::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .modal:where([open]) {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * 4 * var(--ab-motion-scale));
+    }
+    .modal:where([open])::backdrop {
+      opacity: 0;
+    }
+  }
+  @supports (overlay: auto) {
+    .modal {
+      transition:
+        opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+        display calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete;
+    }
+    .modal::backdrop {
+      transition:
+        opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete;
+    }
+  }
+
+  .modal-box {
+    --ab-modal-padding: calc(var(--ab-space) * 6);
+    --ab-private-modal-fill: var(--ab-color-base-100);
+    --ab-modal-bg: var(--ab-private-modal-fill);
+    --ab-modal-border: var(--ab-color-border);
+    --ab-modal-shadow: var(--ab-elevation-4);
+    --ab-modal-radius: var(--ab-radius-container);
+
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ab-space) * 4);
+    inline-size: 100%;
+    max-block-size: calc(100dvb - var(--ab-space) * 8);
+    margin: 0;
+    padding: var(--ab-modal-padding);
+    border: var(--ab-border-width) solid var(--ab-modal-border);
+    border-radius: var(--ab-modal-radius);
+    background-color: var(--ab-modal-bg);
+    box-shadow: var(--ab-modal-shadow);
+    color: inherit;
+    overflow: auto;
+    overflow-wrap: break-word;
+    overscroll-behavior: contain;
+  }
+  .modal-box > :where(p, ul, ol, dl, h1, h2, h3, h4, h5, h6) {
+    margin-block: 0;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: var(--ab-text-lg);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: calc(var(--ab-space) * 2);
+    margin-block-start: auto;
+  }
+
+  .modal-xs {
+    --ab-modal-size: 20rem;
+  }
+  .modal-sm {
+    --ab-modal-size: 24rem;
+  }
+  .modal-md {
+    --ab-modal-size: 32rem;
+  }
+  .modal-lg {
+    --ab-modal-size: 48rem;
+  }
+  .modal-xl {
+    --ab-modal-size: 64rem;
+  }
+
+  /* The page behind does not scroll while a modal is open. Nothing has to be undone: the rule ends with the modal, however
+     it goes. `--ab-scroll-gutter` keeps the width of a page that had a scrollbar (@abgin/ui/modal sets it to auto for a page
+     that has none). */
+  :root:has(.modal:modal) {
+    overflow: hidden;
+    scrollbar-gutter: var(--ab-scroll-gutter, stable);
+  }
+
+  @media (prefers-contrast: more) {
+    .modal-box {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .modal-box {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Abgin with CSS only: no script, no build step. Native elements do the work: popovers open menus, <dialog> with
+     command buttons opens a modal (in browsers with invoker commands), <details> opens an accordion. -->
+<html lang="en" dir="ltr" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin: CSS only</title>
+    <link rel="stylesheet" href="./node_modules/abgin/dist/css/standard.css" />
+    <style>
+      body {
+        margin: 0;
+        background: var(--ab-color-base-100);
+        color: var(--ab-color-base-content);
+      }
+      main {
+        display: grid;
+        gap: 1.5rem;
+        max-inline-size: 60rem;
+        margin-inline: auto;
+        padding: 1.5rem;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <a class="navbar-brand" href="#main">Abgin</a>
+        <ul class="navbar-items">
+          <li><a class="navbar-link" href="./index.html" aria-current="page">CSS only</a></li>
+          <li><a class="navbar-link" href="./app.html">With JavaScript</a></li>
+        </ul>
+        <div class="navbar-end">
+          <div class="dropdown">
+            <button type="button" class="btn btn-ghost" popovertarget="account" id="account-button">Account</button>
+            <div class="dropdown-menu" popover id="account" data-placement="block-end end">
+              <ul class="menu">
+                <li><a class="menu-item" href="#main">Profile</a></li>
+                <li><a class="menu-item" href="#main">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Projects</h1>
+      <div class="alert alert-info" role="status">Three projects need a review this week.</div>
+      <div class="row">
+        <button type="button" class="btn btn-primary" command="show-modal" commandfor="confirm" id="delete">
+          Delete project
+        </button>
+        <button type="button" class="btn btn-outline">Export</button>
+        <a class="btn btn-ghost" href="#main">Cancel</a>
+        <span class="badge badge-success">Active</span>
+      </div>
+      <form class="card" action="#main">
+        <div class="card-body">
+          <h2 class="card-title">Settings</h2>
+          <div class="field">
+            <label class="field-label" for="name">Name</label>
+            <input class="input" id="name" name="name" autocomplete="name" required />
+            <p class="field-hint">Shown on invoices.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="plan">Plan</label>
+            <select class="select" id="plan" name="plan">
+              <option>Free</option>
+              <option>Team</option>
+            </select>
+          </div>
+          <label class="row"><input class="toggle" type="checkbox" name="notify" checked /> Email me</label>
+          <div class="card-actions"><button type="submit" class="btn btn-primary">Save</button></div>
+        </div>
+      </form>
+      <div class="accordion">
+        <details class="accordion-item" name="faq" open>
+          <summary>Does this page use JavaScript?</summary>
+          <p>No. Menus are popovers and the modal is a dialog element.</p>
+        </details>
+        <details class="accordion-item" name="faq">
+          <summary>Where is the glass?</summary>
+          <p>Load glass.css as well and set data-appearance="glass" on any element.</p>
+        </details>
+      </div>
+    </main>
+    <dialog class="modal" id="confirm" aria-labelledby="confirm-title">
+      <form class="modal-box" method="dialog">
+        <h2 class="modal-title" id="confirm-title">Delete this project?</h2>
+        <p>This cannot be undone.</p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-ghost" value="cancel">Cancel</button>
+          <button type="submit" class="btn btn-error" value="delete">Delete</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

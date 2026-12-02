@@ -1,0 +1,16 @@
+{
+  "name": "accordion",
+  "base": "accordion",
+  "category": "data",
+  "native": "<details name> with <summary>",
+  "parts": ["item"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "surfaces": [
+    {
+      "selector": ".accordion",
+      "role": "container"
+    }
+  ]
+}

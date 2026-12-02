@@ -1,0 +1,13 @@
+{
+  "name": "@abgin/size-fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Consumer fixtures for bundle-size and module-graph measurements (BUILD_AND_DISTRIBUTION.md section 10). Not published.",
+  "type": "module",
+  "dependencies": {
+    "@abgin/core": "workspace:*",
+    "@abgin/css": "workspace:*",
+    "@abgin/glass": "workspace:*",
+    "@abgin/ui": "workspace:*"
+  }
+}

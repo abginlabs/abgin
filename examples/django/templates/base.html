@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="en" dir="{{ dir }}" data-theme="{{ theme }}" data-appearance="{{ appearance }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Abgin with Django{% endblock %}</title>
+    {# abgin.css has the glass appearance (CSS only); standard.css alone is enough without it. #}
+    <link rel="stylesheet" href="{% static 'abgin/css/abgin.css' %}">
+    <style>
+      /* Something for the glass to show, light or dark like the theme. */
+      :root[data-appearance="glass"] { --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a) }
+      :root[data-appearance="glass"][data-theme="dark"] { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
+      @media (prefers-color-scheme: dark) {
+        :root[data-appearance="glass"]:not([data-theme="light"]) { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
+      }
+      body { margin: 0; min-block-size: 100vh; background: var(--example-backdrop, var(--ab-color-base-100)) fixed; color: var(--ab-color-base-content) }
+      main { display: grid; gap: 1.5rem; max-inline-size: 48rem; margin-inline: auto; padding: 1.5rem }
+      main > .btn { justify-self: start }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center }
+    </style>
+    {# The standalone module starts what the page contains, now and later; it needs no build step. #}
+    <script type="module">
+      import { start } from "{% static 'abgin/abgin.js' %}";
+      window.abgin = start();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <a class="navbar-brand" href="{% url 'home' %}">Support</a>
+        <div class="navbar-end">
+          <div class="dropdown">
+            <button type="button" class="btn btn-ghost" popovertarget="language" id="language-button">Direction</button>
+            <div class="dropdown-menu" popover id="language" data-placement="block-end end">
+              <ul class="menu">
+                <li><a class="menu-item" href="{% url 'home' %}">Left to right</a></li>
+                <li><a class="menu-item" href="{% url 'home' %}?dir=rtl">Right to left</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  </body>
+</html>

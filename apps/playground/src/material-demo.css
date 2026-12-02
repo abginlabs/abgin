@@ -1,0 +1,48 @@
+/* Layout of the material comparison page only (unlayered application CSS; logical properties only). */
+
+/* The custom preset of this page: tokens it does not set keep the surrounding material (DESIGN_TOKENS.md). The
+   controls on the page override these values with inline tokens on the preset's elements. */
+[data-material="brand"] {
+  --ab-material-opacity: 0.35;
+  --ab-material-blur: 8px;
+  --ab-material-saturation: 1.5;
+  --ab-material-dim: 0.15;
+  --ab-optics-blur: 4px;
+  --ab-optics-specular: 0.9;
+}
+
+.material-scenes {
+  grid-template-columns: 1fr;
+}
+
+.material-stage {
+  block-size: 15rem;
+}
+
+.preset-names,
+.presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.preset-names {
+  margin-block: 0 0.25rem;
+  padding-inline: 1rem;
+  list-style: none;
+  font-family: var(--ab-font-mono);
+  font-size: var(--ab-text-sm);
+}
+
+.presets {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+}
+
+.preset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+}

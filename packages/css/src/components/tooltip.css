@@ -1,0 +1,34 @@
+/* Tooltip: <span class="tooltip" role="tooltip" popover="manual" id="save-tip"> and <button aria-describedby="save-tip">.
+   @abgin/ui/tooltip shows it on hover and focus. Text only: it cannot be reached with the keyboard. */
+
+@layer abgin.components {
+  .tooltip {
+    --ab-tooltip-max-size: 18rem;
+  }
+  /* @include panel tooltip */
+  .tooltip {
+    --ab-private-tooltip-fill: var(--ab-color-base-content);
+    --ab-tooltip-fg: var(--ab-color-base-100);
+    --ab-tooltip-border: transparent;
+    --ab-tooltip-shadow: var(--ab-elevation-2);
+    --ab-tooltip-radius: var(--ab-radius-control);
+
+    inline-size: fit-content;
+    padding-block: calc(var(--ab-space) * 1);
+    padding-inline: calc(var(--ab-space) * 2);
+    font-size: var(--ab-text-xs);
+    text-wrap: pretty;
+  }
+
+  /* @include anchored tooltip */
+  .tooltip:where(:not([data-placement~="start"], [data-placement~="end"])) {
+    --ab-private-align-block: span-all;
+    --ab-private-align-inline: span-all;
+  }
+  .tooltip:where(
+    :not([data-placement~="block-end"], [data-placement~="inline-start"], [data-placement~="inline-end"])
+  ) {
+    --ab-private-side: self-block-start;
+    --ab-private-enter: 1;
+  }
+}

@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@import "@abgin/css/prose.css";
+@import "@abgin/css/background.css";
+@source "../tailwind/index.html";
+@plugin "@abgin/tailwind" {
+  components: alert, button, card, code, kbd, menu, table, tabs;
+}

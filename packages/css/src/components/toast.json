@@ -1,0 +1,15 @@
+{
+  "name": "toast",
+  "base": "toast",
+  "category": "feedback",
+  "native": "<div> in a live region",
+  "parts": ["region", "body"],
+  "modifiers": {
+    "color": true
+  },
+  "color": ["ink"],
+  "javascript": "required",
+  "module": "toast",
+  "requires": ["button"],
+  "surfaces": [{ "selector": ".toast", "role": "overlay" }]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "select",
+  "base": "select",
+  "category": "forms",
+  "native": "<select>",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["outline", "ghost"]
+  },
+  "color": ["ink"],
+  "scale": ["height", "padding", "font-size"],
+  "surfaces": [
+    {
+      "selector": ".select",
+      "role": "container"
+    }
+  ]
+}

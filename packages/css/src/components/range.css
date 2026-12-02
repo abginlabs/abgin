@@ -1,0 +1,124 @@
+/* Range: <input class="range" type="range">. Keyboard, values, and direction are the browser's. The filled part is drawn by
+   the browser's own part in Firefox and by the thumb in others. */
+
+@layer abgin.components {
+  .range {
+    --ab-range-color: var(--ab-color-primary);
+    --ab-private-range-vivid: initial;
+    --ab-range-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-range-ink, var(--ab-private-ink-primary)),
+      var(--ab-range-color)
+    );
+    --ab-range-fill: var(--ab-private-range-vivid, var(--ab-range-color));
+    --ab-range-size: calc(var(--ab-private-height, var(--ab-control-height-md)) * 0.5);
+    --ab-range-track-size: calc(var(--ab-range-size) * 0.3);
+    --ab-range-track: color-mix(in oklab, var(--ab-color-base-content) 22%, var(--ab-color-base-100));
+    --ab-range-thumb: var(--ab-color-base-100);
+    --ab-range-target: var(--ab-target-min);
+
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: max(var(--ab-range-size), var(--ab-range-target));
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* clips the filled part the thumb draws */
+    border-radius: var(--ab-radius-indicator);
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  .range::-webkit-slider-runnable-track {
+    block-size: var(--ab-range-track-size);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-range-track);
+  }
+  .range::-moz-range-track {
+    block-size: var(--ab-range-track-size);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-range-track);
+  }
+  .range::-moz-range-progress {
+    block-size: var(--ab-range-track-size);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-range-fill);
+  }
+
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: var(--ab-range-size);
+    block-size: var(--ab-range-size);
+    margin-block-start: calc((var(--ab-range-track-size) - var(--ab-range-size)) / 2);
+    border: 0 solid transparent;
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(
+      in oklab,
+      var(--ab-range-color) var(--ab-private-range-press, 0%),
+      var(--ab-range-thumb)
+    );
+    box-shadow: inset 0 0 0 calc(var(--ab-range-size) * 0.16) var(--ab-range-text);
+    /* From the inline start of the track to the thumb: one edge of a border image, as high as the track and as long as the
+       input can be. The other edge is transparent, and the middle is not painted. */
+    border-image: linear-gradient(calc(90deg * var(--ab-direction-sign)), var(--ab-range-fill) 50%, transparent 0) 0 1 /
+      calc(50% - var(--ab-range-track-size) / 2) 100vw / 0 100vw;
+    transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .range::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--ab-range-size);
+    block-size: var(--ab-range-size);
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(
+      in oklab,
+      var(--ab-range-color) var(--ab-private-range-press, 0%),
+      var(--ab-range-thumb)
+    );
+    box-shadow: inset 0 0 0 calc(var(--ab-range-size) * 0.16) var(--ab-range-text);
+  }
+  @media (hover: hover) {
+    .range:where(:hover:not(:disabled)) {
+      --ab-private-range-press: 16%;
+    }
+  }
+  .range:where(:active:not(:disabled)) {
+    --ab-private-range-press: 30%;
+  }
+  .range:where(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* @colors */
+
+  .range-xs {
+    --ab-range-size: 0.75rem;
+  }
+  .range-sm {
+    --ab-range-size: 1rem;
+  }
+  .range-md {
+    --ab-range-size: 1.25rem;
+  }
+  .range-lg {
+    --ab-range-size: 1.5rem;
+  }
+  .range-xl {
+    --ab-range-size: 1.75rem;
+  }
+
+  @media (pointer: coarse) {
+    .range {
+      --ab-range-target: var(--ab-target-coarse);
+    }
+  }
+  @media (forced-colors: active) {
+    .range {
+      appearance: auto;
+    }
+    .range::-webkit-slider-thumb {
+      border-image: none;
+    }
+  }
+}

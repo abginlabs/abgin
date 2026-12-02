@@ -1,0 +1,6 @@
+/* Animate the state mix so semantic colors can change together. */
+@property --ab-private-state-mix {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}

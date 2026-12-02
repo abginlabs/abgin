@@ -1,0 +1,12 @@
+{
+  "name": "popover",
+  "base": "popover",
+  "category": "overlays",
+  "native": "<div popover>",
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "javascript": "optional",
+  "module": "popover",
+  "surfaces": [{ "selector": ".popover", "role": "overlay" }]
+}

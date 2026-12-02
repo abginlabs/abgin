@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+.page {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin with Vite and TypeScript</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <a class="navbar-brand" href="#main">Studio</a>
+        <button type="button" class="btn btn-ghost navbar-toggle" popovertarget="sections">Menu</button>
+        <ul class="navbar-items" id="sections" popover>
+          <li><a class="navbar-link" href="#main" aria-current="page">Projects</a></li>
+          <li><a class="navbar-link" href="#main">Team</a></li>
+        </ul>
+        <div class="navbar-end">
+          <div class="dropdown">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              popovertarget="account"
+              id="account-button"
+              aria-haspopup="menu"
+            >
+              Ada
+            </button>
+            <div
+              class="dropdown-menu"
+              popover
+              id="account"
+              role="menu"
+              aria-label="Account"
+              data-placement="block-end end"
+            >
+              <ul class="menu" role="none">
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-theme-choice="light">Light theme</button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-theme-choice="dark">Dark theme</button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" id="direction">Switch direction</button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" id="glass">Glass appearance</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Projects</h1>
+      <div class="tabs" id="views">
+        <div class="tabs-list" role="tablist" aria-label="Views">
+          <button type="button" class="tab" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true">
+            List
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false">
+            New project
+          </button>
+        </div>
+        <div class="tabs-panel" role="tabpanel" id="panel-list">
+          <ul class="menu" id="projects">
+            <li><span class="menu-item">Website</span></li>
+            <li><span class="menu-item">Mobile app</span></li>
+          </ul>
+        </div>
+        <div class="tabs-panel" role="tabpanel" id="panel-new" hidden>
+          <form class="card" id="create">
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label" for="name">Name</label>
+                <input class="input" id="name" name="name" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="kind">Kind</label>
+                <select class="select" id="kind" name="kind">
+                  <option>Website</option>
+                  <option>Application</option>
+                </select>
+              </div>
+              <label class="row"><input class="checkbox" type="checkbox" name="private" /> Private</label>
+              <div class="card-actions"><button type="submit" class="btn btn-primary">Create</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <button type="button" class="btn btn-error btn-outline" command="show-modal" commandfor="remove" id="open-remove">
+        Delete all projects
+      </button>
+    </main>
+    <dialog class="modal" id="remove" aria-labelledby="remove-title">
+      <form class="modal-box" method="dialog">
+        <h2 class="modal-title" id="remove-title">Delete all projects?</h2>
+        <p>This cannot be undone.</p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-ghost" value="cancel">Cancel</button>
+          <button type="submit" class="btn btn-error" value="delete" id="confirm-remove">Delete</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

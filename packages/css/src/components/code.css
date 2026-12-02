@@ -1,0 +1,156 @@
+@layer abgin.components {
+  .code-inline {
+    padding-inline: var(--ab-space);
+    border-radius: var(--ab-radius-indicator);
+    background-color: var(--ab-color-base-200);
+    color: var(--ab-color-base-content);
+    font-family: var(--ab-font-mono);
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+  }
+
+  .code-block {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-radius-container);
+    background-color: var(--ab-color-base-100);
+    color: var(--ab-color-base-content);
+  }
+
+  .code-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    padding: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
+    border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    background-color: var(--ab-color-base-200);
+    font-size: var(--ab-text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .code-label {
+    font-family: var(--ab-font-mono);
+    font-size: var(--ab-text-xs);
+    unicode-bidi: isolate;
+  }
+
+  .code-block-terminal {
+    background-color: var(--ab-color-base-200);
+  }
+
+  .code-block-terminal .code-caption {
+    background-color: var(--ab-color-base-300);
+  }
+
+  .code-scroll {
+    margin: 0;
+    max-inline-size: 100%;
+    overflow: auto;
+    padding: calc(var(--ab-space) * 3);
+    font-family: var(--ab-font-mono);
+    font-size: var(--ab-text-sm);
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+
+  .code-scroll > code {
+    display: block;
+    min-inline-size: max-content;
+    font: inherit;
+  }
+
+  /* Real newlines separate these inline boxes, so the source retains its original line endings. */
+  .code-line {
+    --ab-private-code-mark: " ";
+
+    display: inline-block;
+    min-inline-size: 100%;
+    border-inline-start: var(--ab-border-width-strong) solid transparent;
+    vertical-align: top;
+  }
+
+  .code-line::before {
+    content: var(--ab-private-code-mark) / "";
+    display: inline-block;
+    padding-inline: var(--ab-space);
+  }
+
+  .code-block-numbered .code-scroll {
+    counter-reset: ab-code-line;
+  }
+
+  .code-block-numbered .code-line {
+    counter-increment: ab-code-line;
+  }
+
+  .code-block-numbered .code-line::before {
+    content: counter(ab-code-line) var(--ab-private-code-mark) / "";
+    min-inline-size: 5ch;
+    text-align: end;
+  }
+
+  .code-line-highlight {
+    --ab-private-code-mark: "*";
+
+    border-inline-start-color: currentcolor;
+    background-color: var(--ab-color-base-200);
+  }
+
+  .code-line-added {
+    --ab-private-code-mark: "+";
+
+    border-inline-start-color: var(--ab-color-success);
+    background-color: color-mix(in oklab, var(--ab-color-success) 10%, var(--ab-color-base-100));
+  }
+
+  .code-line-removed {
+    --ab-private-code-mark: "−";
+
+    border-inline-start-color: var(--ab-color-error);
+    background-color: color-mix(in oklab, var(--ab-color-error) 10%, var(--ab-color-base-100));
+  }
+
+  @media (forced-colors: active) {
+    .code-block,
+    .code-caption {
+      border-color: CanvasText;
+    }
+  }
+
+  @media print {
+    .code-inline,
+    .code-block,
+    .code-caption,
+    .code-line {
+      color-scheme: light;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+
+    .code-block-terminal .code-caption {
+      background-color: Canvas;
+    }
+
+    .code-scroll,
+    .code-line {
+      overflow: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .code-scroll > code {
+      min-inline-size: 0;
+    }
+
+    .code-line {
+      max-inline-size: 100%;
+      break-inside: avoid;
+    }
+  }
+}

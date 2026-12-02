@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin geometry and morphing (Phase 06)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+    <link rel="stylesheet" href="./src/glass-debug.css" />
+    <link rel="stylesheet" href="./src/optics-demo.css" />
+    <link rel="stylesheet" href="./src/geometry-demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Geometry and morphing</h1>
+        <p>
+          Development fixture for Phase 06: glass shapes (rounded rectangle, capsule, circle, squircle), morphing
+          between a shape and a surface's own shape, and a glass group whose members merge into one optical surface and
+          separate again. Every control changes the real renderer: shapes and merging are attributes and tokens, morph
+          progress goes through <code>controller.morph()</code>. The buttons stay separate, focusable, and clickable.
+          Media is generated in the page.
+        </p>
+        <p class="status" id="status" role="status">Backend: starting</p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Geometry controls">
+        <fieldset>
+          <legend>Renderer</legend>
+          <label><input type="radio" name="renderer" value="webgl" checked /> WebGL 2</label>
+          <label><input type="radio" name="renderer" value="css" /> CSS material only</label>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="glass" checked /> glass</label>
+          <label><input type="radio" name="appearance" value="standard" /> standard</label>
+        </fieldset>
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light" checked /> light</label>
+          <label><input type="radio" name="theme" value="dark" /> dark</label>
+        </fieldset>
+        <fieldset>
+          <legend>Direction</legend>
+          <label><input type="radio" name="direction" value="ltr" checked /> ltr</label>
+          <label><input type="radio" name="direction" value="rtl" /> rtl</label>
+        </fieldset>
+        <fieldset class="parameters">
+          <legend>Shape</legend>
+          <label
+            >shape
+            <select name="shape">
+              <option value="auto">auto</option>
+              <option value="rect">rect</option>
+              <option value="capsule">capsule</option>
+              <option value="circle">circle</option>
+              <option value="squircle">squircle</option>
+            </select>
+            <output></output>
+          </label>
+          <label
+            >radius <input type="range" name="radius" min="0" max="60" step="1" value="12" /><output
+              >12px</output
+            ></label
+          >
+          <label
+            >corner smoothing <input type="range" name="smoothing" min="0" max="1" step="0.05" value="0" /><output
+              >0</output
+            ></label
+          >
+          <label
+            >width <input type="range" name="width" min="40" max="320" step="1" value="220" /><output
+              >220px</output
+            ></label
+          >
+          <label
+            >height <input type="range" name="height" min="40" max="160" step="1" value="72" /><output
+              >72px</output
+            ></label
+          >
+        </fieldset>
+        <fieldset class="parameters">
+          <legend>Morph</legend>
+          <label
+            >origin
+            <select name="morph">
+              <option value="circle">circle</option>
+              <option value="capsule">capsule</option>
+              <option value="rect">rect</option>
+              <option value="squircle">squircle</option>
+            </select>
+            <output></output>
+          </label>
+          <label
+            >align
+            <select name="align">
+              <option value="start">start</option>
+              <option value="center">center</option>
+              <option value="end">end</option>
+            </select>
+            <output></output>
+          </label>
+          <label
+            >progress <input type="range" name="progress" min="0" max="1" step="0.01" value="1" /><output
+              >1</output
+            ></label
+          >
+        </fieldset>
+        <fieldset class="parameters">
+          <legend>Group</legend>
+          <label><input type="checkbox" name="merge" checked /> merge</label>
+          <label
+            >merge distance <input type="range" name="distance" min="0" max="64" step="1" value="16" /><output
+              >16px</output
+            ></label
+          >
+          <label
+            >smoothness <input type="range" name="smoothness" min="0" max="1" step="0.05" value="1" /><output
+              >1</output
+            ></label
+          >
+          <label>gap <input type="range" name="gap" min="0" max="80" step="1" value="8" /><output>8px</output></label>
+          <label><input type="checkbox" name="middle-off" /> middle member does not merge</label>
+          <label><input type="checkbox" name="fourth" /> fourth member</label>
+        </fieldset>
+      </form>
+
+      <div class="scenes geometry-scenes" id="scenes" data-appearance="glass">
+        <section class="scene" aria-labelledby="shapes-title">
+          <h2 id="shapes-title">Shape and morph</h2>
+          <div class="stage geometry-stage">
+            <img class="fill" id="image" data-backdrop-source alt="" />
+            <div class="geometry-single">
+              <button class="btn btn-primary" type="button" id="shape" data-label="shape">Shape</button>
+              <button class="btn" type="button" id="morph" data-label="morph" data-glass-morph="circle">Morph</button>
+            </div>
+          </div>
+        </section>
+        <section class="scene" aria-labelledby="group-title">
+          <h2 id="group-title">Glass group</h2>
+          <div class="stage geometry-stage">
+            <img class="fill" id="image-2" data-backdrop-source alt="" />
+            <div class="geometry-group" id="group" data-glass-group="navigation">
+              <button class="btn btn-circle" type="button" data-label="home" aria-label="Home">H</button>
+              <button class="btn btn-circle" type="button" data-label="search" aria-label="Search">S</button>
+              <button class="btn btn-circle btn-primary" type="button" data-label="profile" aria-label="Profile">
+                P
+              </button>
+            </div>
+          </div>
+          <p>Last activated: <output id="clicked">none</output></p>
+        </section>
+      </div>
+
+      <section class="sample" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Geometry and backend diagnostics</h2>
+        <pre id="diagnostics" aria-live="off"></pre>
+      </section>
+    </main>
+    <script type="module" src="./src/geometry-demo.ts"></script>
+  </body>
+</html>

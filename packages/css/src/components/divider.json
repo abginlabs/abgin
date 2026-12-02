@@ -1,0 +1,7 @@
+{
+  "name": "divider",
+  "base": "divider",
+  "category": "layout",
+  "native": "<hr>, <div role=\"separator\">",
+  "surfaces": []
+}

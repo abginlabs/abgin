@@ -1,0 +1,80 @@
+/* Layout of the performance lab (logical properties only). The measured scene has its own document and stylesheet. */
+@import "@abgin/css/standard.css";
+
+body {
+  padding: 1rem;
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-inline-size: 80rem;
+  margin-inline: auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  min-inline-size: 0;
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-control);
+}
+
+.controls label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-block-size: var(--ab-target-min);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  inline-size: 100%;
+}
+
+#scene {
+  inline-size: 100%;
+  block-size: 34rem;
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+}
+
+section {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.25rem 0.75rem;
+  border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+  text-align: start;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

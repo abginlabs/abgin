@@ -1,0 +1,3 @@
+/* Standard appearance only: no glass CSS at all. */
+@import "@abgin/css/standard.css";
+@import "./layout.css";

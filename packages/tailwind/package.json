@@ -1,0 +1,55 @@
+{
+  "name": "@abgin/tailwind",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tailwind CSS 4 plugin for Abgin: the component classes, tokens, themes, and optional glass appearance from one @plugin line.",
+  "keywords": [
+    "abgin",
+    "tailwindcss",
+    "tailwind-plugin",
+    "components",
+    "rtl"
+  ],
+  "homepage": "https://github.com/mrezdev/abgin/tree/main/packages/tailwind#readme",
+  "bugs": {
+    "url": "https://github.com/mrezdev/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrezdev/abgin.git",
+    "directory": "packages/tailwind"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#data": {
+      "types": "./dist/data.d.ts",
+      "default": "./dist/data.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@abgin/css": "workspace:*",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "abgin-example-django",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Abgin in Django templates: the abgin package's built files served as static files.",
+  "type": "module",
+  "scripts": {
+    "assets": "node copy-assets.js"
+  },
+  "dependencies": {
+    "abgin": "0.1.0"
+  }
+}

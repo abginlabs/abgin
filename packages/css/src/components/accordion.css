@@ -1,0 +1,119 @@
+/* Accordion: <div class="accordion"> with <details class="accordion-item" name="faq"><summary>. Items with one name close
+   each other where the browser supports it; without it several may be open. */
+
+@layer abgin.components {
+  .accordion {
+    --ab-accordion-padding-block: calc(var(--ab-space) * 3);
+    --ab-accordion-padding-inline: calc(var(--ab-space) * 4);
+    --ab-accordion-font-size: var(--ab-text-md);
+    --ab-accordion-radius: var(--ab-radius-control);
+
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-accordion-radius);
+    background-color: var(--ab-color-base-100);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-accordion-font-size);
+  }
+
+  .accordion-item {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .accordion-item:where(:not(:first-child)) {
+    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+  }
+
+  .accordion-item > :where(summary) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--ab-space) * 3);
+    min-block-size: var(--ab-target-min);
+    padding-block: var(--ab-accordion-padding-block);
+    padding-inline: var(--ab-accordion-padding-inline);
+    border-radius: calc(var(--ab-accordion-radius) - var(--ab-border-width));
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+    overflow-wrap: anywhere;
+    list-style: none;
+    cursor: pointer;
+  }
+  .accordion-item > :where(summary)::-webkit-details-marker {
+    display: none;
+  }
+  .accordion-item > :where(summary) > :where(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font: inherit;
+  }
+
+  /* A chevron: it points down, and up in an open item. Vertical, so it does not mirror. */
+  .accordion-item > :where(summary)::after {
+    content: "";
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-inline-end: 0.15em;
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0; /* both borders turn with the box, so the sides are physical */
+    translate: 0 -25%;
+    rotate: 45deg;
+    transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .accordion-item:where([open]) > :where(summary)::after {
+    translate: 0 25%;
+    rotate: 225deg;
+  }
+  @media (hover: hover) {
+    .accordion-item > :where(summary:hover) {
+      background-color: color-mix(in oklab, currentcolor 6%, transparent);
+    }
+  }
+  /* The ring stays inside: the neighbors touch. */
+  .accordion-item > :where(summary:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  }
+
+  .accordion-item > :where(:not(summary)) {
+    margin-block: 0 var(--ab-accordion-padding-block);
+    margin-inline: var(--ab-accordion-padding-inline);
+  }
+
+  .accordion-xs {
+    --ab-accordion-padding-block: calc(var(--ab-space) * 1.5);
+    --ab-accordion-padding-inline: calc(var(--ab-space) * 2.5);
+    --ab-accordion-font-size: var(--ab-text-xs);
+  }
+  .accordion-sm {
+    --ab-accordion-padding-block: calc(var(--ab-space) * 2);
+    --ab-accordion-padding-inline: calc(var(--ab-space) * 3);
+    --ab-accordion-font-size: var(--ab-text-sm);
+  }
+  .accordion-md {
+    --ab-accordion-padding-block: calc(var(--ab-space) * 3);
+    --ab-accordion-padding-inline: calc(var(--ab-space) * 4);
+    --ab-accordion-font-size: var(--ab-text-md);
+  }
+  .accordion-lg {
+    --ab-accordion-padding-block: calc(var(--ab-space) * 4);
+    --ab-accordion-padding-inline: calc(var(--ab-space) * 5);
+    --ab-accordion-font-size: var(--ab-text-lg);
+  }
+  .accordion-xl {
+    --ab-accordion-padding-block: calc(var(--ab-space) * 5);
+    --ab-accordion-padding-inline: calc(var(--ab-space) * 6);
+    --ab-accordion-font-size: var(--ab-text-xl);
+  }
+
+  @media (pointer: coarse) {
+    .accordion-item > :where(summary) {
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .accordion {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+}

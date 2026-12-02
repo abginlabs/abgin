@@ -1,0 +1,81 @@
+/* Layout of the motion page only (unlayered application CSS; logical properties only). */
+
+.scenes.motion-scenes {
+  grid-template-columns: 1fr;
+}
+
+.motion-stage {
+  block-size: 14rem;
+}
+
+.motion-tall {
+  block-size: 22rem;
+}
+
+.motion-row,
+.motion-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.motion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  justify-items: center;
+}
+
+.motion-row #morph {
+  inline-size: 220px;
+  block-size: 56px;
+  border-radius: 28px;
+}
+
+.motion-row #expand {
+  inline-size: 260px;
+  block-size: 110px;
+  border-radius: 24px;
+
+  --ab-glass-morph-width: 140px;
+  --ab-glass-morph-height: 44px;
+}
+
+.motion-group {
+  display: flex;
+  gap: 14px;
+
+  --ab-glass-merge-distance: 0px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#controls .parameters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.25rem 1.5rem;
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}
+
+#controls .parameters label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+#controls .parameters input[type="range"] {
+  flex: 1 1 auto;
+  min-inline-size: 5rem;
+}
+
+#controls .parameters output {
+  min-inline-size: 3rem;
+}

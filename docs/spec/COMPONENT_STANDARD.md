@@ -1,0 +1,701 @@
+# Component Standard
+
+This standard defines the public class grammar, configuration attributes, and behavior shared by Abgin components.
+For markup and integration examples, use the [component reference](../components/README.md).
+See [design tokens](DESIGN_TOKENS.md) for CSS customization.
+
+## 1. Principles
+
+1. **Classes describe what a component is, not how it renders.** The same markup renders in the
+   standard and glass appearances.
+2. **Native HTML first.** Use `<button>`, `<input>`, `<select>`, `<dialog>`, `<details>`, `popover`,
+   and ARIA only where native semantics are insufficient. No custom elements where standard HTML
+   works.
+3. **State is expressed with native state or ARIA attributes,** not state classes.
+4. **Start with a base class and use the documented modifiers.** A component can expose multiple
+   roots for distinct markup, such as `code-block` and `code-inline`.
+5. **Every component works in both directions** without different markup.
+
+## 2. Class grammar
+
+```text
+<component>               base class            btn, card, input
+<component>-<modifier>    modifier              btn-primary, btn-lg, btn-outline
+<component>-<part>        part (child element)  card-body, card-title, modal-box
+```
+
+Modifier words come from the reserved vocabularies below; part names are component-specific nouns
+that never collide with reserved words. Modifiers on a component combine freely, one per family:
+`btn btn-primary btn-lg btn-outline btn-pill`. When two modifiers of the same family are present,
+the result is undefined; development builds of `@abgin/ui` log a warning where a behavior is mounted.
+A modifier the component does not list has no effect. The classes of every component are declared once, in its metadata file; the build
+checks the stylesheets against it and publishes `@abgin/css/components.json` (D-88). `field-error` is the one part whose name is a
+reserved word: it was approved with the catalog (section 13), and the field has no colors, so it is unambiguous.
+
+### 2.1 Semantic colors
+
+`primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`.
+
+No color modifier means the component's default: neutral for buttons and badges, primary for selection controls, ranges, progress, and
+links, and the border or base colors for fields and alerts.
+
+Variants that use a color as text (`soft`, `outline`, `ghost`, `link`, and links themselves) mix it with the text color of the theme
+until it has 4.5:1 on every base color and on its own soft fill (D-89).
+
+### 2.2 Sizes
+
+`xs`, `sm`, `md` (default, no class needed), `lg`, `xl`.
+
+### 2.3 Variants
+
+| Variant | Meaning | Applies to |
+|---|---|---|
+| (none) | Solid fill in the semantic color | buttons, badges, alerts |
+| `soft` | Low-saturation fill, colored label | buttons, badges, alerts, cards |
+| `outline` | Transparent fill, colored border and label (fields: border only) | buttons, badges, alerts, cards, inputs, selects, textareas |
+| `ghost` | No fill or border until hover or focus | buttons, inputs, selects, textareas, menu items |
+| `link` | Looks like a link, keeps button semantics | buttons |
+
+### 2.4 Shapes and layout
+
+| Modifier | Meaning |
+|---|---|
+| (none) | Shape from radius tokens (fixed radius) |
+| `pill` | Capsule whose radius equals half its height. Supported by `btn` |
+| `square` | Equal width and height for icon-only controls. Supported by `btn` |
+| `circle` | Circular icon-only control. Supported by `btn` |
+| `block` | Fills the available inline size |
+| `wide` | Larger minimum inline size |
+
+### 2.5 States
+
+| State | Expressed with | Notes |
+|---|---|---|
+| Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class |
+| Pressed (toggle button) | `aria-pressed="true"` | A ring supplements the color cue in both appearances |
+| Selected | `aria-selected="true"` (tabs, options) | |
+| Current (navigation) | `aria-current="page"` or another token | |
+| Expanded | `aria-expanded="true"` on the controlling element | |
+| Busy or loading | `aria-busy="true"` | Shows a spinner, keeps the label for assistive technology |
+| Invalid | `:user-invalid`, or `aria-invalid="true"` | `:user-invalid` is Widely available |
+| Checked | `:checked`, or `aria-checked` for custom roles | |
+| Hover, active, focus | `:hover`, `:active`, `:focus-visible` | `:hover` styles are wrapped in `@media (hover: hover)` |
+
+The `@abgin/css/utilities.css` entry includes `visually-hidden` for assistive-technology text, `skip-link`,
+`mirror-rtl` (glyphs that point along the inline axis), and `responsive` (a query container). They are not modifiers and
+combine with any component.
+
+Use native attributes such as `disabled`, `readonly`, `required`, and `checked` where appropriate.
+Navigation uses `aria-current`, disclosure behaviors maintain `aria-expanded`, and overlay styles
+follow `:popover-open` or `dialog[open]`. The component pages describe the visual cues for invalid,
+indeterminate, pressed, selected, and busy states.
+
+### 2.6 Configuration attributes
+
+| Attribute | Values | Scope |
+|---|---|---|
+| `data-theme` | `light`, `dark`, `auto`, or a custom name | Element and descendants |
+| `data-appearance` | `standard`, `glass` | Element and descendants |
+| `data-quality` | `lite`, `balanced`, `ultra`, `auto` | Element and descendants (glass only) |
+| `data-material` | `regular`, `clear`, `frosted`, or a custom name | Element and descendants (glass only) |
+| `data-transparency` | `auto`, `reduced` | Element and descendants |
+| `data-motion` | `auto`, `reduced` | Element and descendants |
+| `dir` | `ltr`, `rtl`, `auto` (standard HTML) | Element and descendants |
+| `data-surface` | `bar`, `control`, `overlay`, `container` | Gives a custom element a material role |
+| `data-backdrop-source` | (boolean) | Declares an image, picture, video, or canvas as a potential optical backdrop |
+| `data-glass-group` | a name, or empty | Groups surfaces for shared rendering and merging |
+| `data-glass-merge` | `off` | Excludes a surface or subtree from its group's shared surface |
+| `data-glass-shape` | `auto`, `rect`, `capsule`, `circle`, `squircle` | Shape of the Glass surfaces inside |
+| `data-glass-morph` | `circle`, `capsule`, `rect`, `squircle` | Origin shape for a surface morph |
+| `data-glass-motion` | `snappy`, `smooth`, `bouncy`, `none`, or a custom name | Motion preset for Glass surfaces inside. `data-motion` controls the preference |
+| `data-glass-drag` | `x`, `y`, `both` (or empty) | Enables elastic dragging on the chosen axis |
+| `data-glass-id` | string, unique within a group | Reserved: shape identity for morphing across elements; no component needs it (D-97) |
+| `data-placement` | `<side> <align>` with side `block-start`, `block-end`, `inline-start`, or `inline-end` and alignment `start`, `center`, or `end` | Places a panel by its control or a toast region in the viewport |
+| `data-activation` | `manual` | Makes tab arrow keys move focus without selecting |
+| `data-delay` | milliseconds | Time before the tooltip appears |
+| `data-copy-from` | literal element ID in the mounted document or shadow root | Enables a copy button and identifies its text source |
+| `data-copy-status` | optional literal element ID in the mounted document or shadow root | Identifies the status region for a copy button |
+
+The glass-specific attributes (`data-quality`, `data-material`, `data-backdrop-source`, `data-glass-*`) are inert in
+the standard appearance, so the same markup works in both. The geometry tokens and attributes are in
+[DESIGN_TOKENS.md](DESIGN_TOKENS.md#geometry-tokens). Material preset
+names (`regular`, `clear`, `frosted`) are attribute values, never class modifiers, and no class vocabulary
+may reuse them.
+
+### 2.7 Optional prefix
+
+With prefix `ab-`, classes become `ab-btn ab-btn-primary` and prefixed appearance attributes include
+`data-ab-theme` and `data-ab-appearance`. Keep `dir`, `data-copy-from`, and `data-copy-status` literal.
+Custom properties always use `--ab-`.
+
+## 3. Theme and appearance inheritance
+
+- Theme and appearance values inherit through the DOM. The nearest ancestor-or-self attribute wins.
+- Overrides nest to any depth: a `standard` region inside a `glass` page, a `dark` card inside a
+  `light` page, or a single button in glass:
+
+```html
+<html data-theme="auto" data-appearance="standard">
+  <body>
+    <nav class="navbar" data-appearance="glass">
+      <button class="btn btn-primary btn-sm">Sign in</button>
+    </nav>
+    <section data-theme="dark">
+      <article class="card">...</article>
+    </section>
+  </body>
+</html>
+```
+
+- Implementation contract (CSS): appearance and theme select values of inherited custom properties;
+  component rules read those properties. Selectors never depend on ancestor attribute chains, so
+  nesting and per-component overrides work without specificity conflicts.
+
+## 4. Surface roles
+
+Each component is assigned a role. Roles decide material treatment in both appearances.
+
+| Role | Components | Standard appearance | Glass appearance |
+|---|---|---|---|
+| `bar` | navbar, toolbar, tab bar, footer bar | Opaque surface with elevation 2 | Glass (regular material); forms a glass group |
+| `overlay` | dropdown menu, popover, tooltip, modal box, drawer, toast | Opaque surface with elevation 3 or 4 | Glass, thicker material |
+| `control` | button, toggle, segmented control, slider knob | Solid fills | Glass, tinted by the semantic color modifier. A control placed on another glass surface (for example, a button in a glass navbar) draws no material of its own, only its tint or label |
+| `container` | card, table, list, input field background | Opaque surface | Standard material by default (content layer), per the reference guidance against glass in the content layer |
+
+The role list and its selectors are published as `@abgin/css/surfaces.json`. `data-surface` gives a custom
+element a role, or overrides the default role of a component.
+
+Core components (D-90)
+
+- `.btn` is a control surface. Its ghost and link variants have no material, so the engine draws nothing on them.
+- `.checkbox`, `.radio`, `.toggle`, and `.range` are control surfaces with `"layer": false` in the manifest: native inputs have no child
+  elements, so their material is CSS in every quality. The engine skips every element that cannot host a layer
+  (`<input type="submit" class="btn">`), and such an element keeps its CSS material.
+- `.card`, `.table`, `.accordion`, `.alert`, `.input`, `.select`, and `.textarea` are containers: opaque, never registered by the engine, and
+  no reason to load it. `data-surface="overlay"` (or `bar`, `control`) makes one card a glass surface that holds text of any kind to
+  its contrast (D-89).
+- Fields, links, button groups, badges, progress, spinners, and dividers have no role.
+
+Navigation and overlays (D-95 to D-97)
+
+- `.navbar`, `.toolbar`, and `.tabs-list` are bars, `.tabs-indicator` is a control, and `.dropdown-menu`, `.popover`, `.tooltip`,
+  `.modal-box`, `.drawer`, and `.toast` are overlays. They hold text of any kind to its contrast (D-89).
+- `data-surface="container"` takes the material from a bar and leaves it to what is in it: with `data-glass-group` the buttons of a toolbar
+  merge, and the mark of a tab list is the glass.
+- The engine draws what moves with its source: bars in the flow over a declared source, panels in the top layer over a fixed one. Sticky bars,
+  modals, drawers, tooltips, toasts, and panels with something to scroll keep the CSS material, which has the same contrast.
+- Menus, breadcrumbs, and pagination have no role.
+
+### Nested surfaces (no glass on glass)
+
+A surface placed inside a glass surface draws no material of its own, while explicit appearance
+boundaries keep working at any depth. The mechanism is CSS only, so it holds in the `lite` tier:
+
+```css
+@layer abgin.appearance {
+  /* Appearance of the parent element, set on the children of every appearance boundary. */
+  :root { --ab-private-parent-glass: initial; --ab-private-in-glass: initial; }
+  [data-appearance="glass"] > * { --ab-private-parent-glass: ; }
+  [data-appearance="standard"] > * { --ab-private-parent-glass: initial; }
+
+  /* Generated from the surface manifest: children of a glass surface (every role except container) are
+     inside glass. An explicit data-surface replaces the role implied by the class. */
+  :where(:is(.navbar, .toolbar, .tabs-list, .tabbar, .sidebar, .btn, .toggle, .segmented, .checkbox, .radio, .range, .rating, .dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]),
+    [data-surface="bar"], [data-surface="control"], [data-surface="overlay"]) > * {
+    --ab-private-in-glass: var(--ab-private-parent-glass);
+  }
+  /* A standard boundary restores standard rendering for its subtree. */
+  [data-appearance="standard"] { --ab-private-in-glass: initial; }
+  /* Overlays in the top layer start a new glass layer. An overlay outside the top layer stays under its
+     glass ancestor's backdrop root, keeps the flag, and uses the opaque material below. */
+  :where(:is(.dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]), [data-surface="overlay"]):where(:popover-open, :modal),
+  :where(:popover-open, :modal) > :where(:is(.dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]), [data-surface="overlay"]) {
+    --ab-private-in-glass: initial;
+  }
+
+  .btn {
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+    --ab-btn-bg: var(--ab-btn-tint, var(--ab-private-in-glass, var(--ab-material-control-fill)));
+  }
+  :where(:is(.dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]), [data-surface="overlay"]) {
+    /* Valid only inside glass (space toggle): the opaque fallback for overlays outside the top layer. */
+    --ab-private-overlay-opaque: var(--ab-private-in-glass) var(--ab-color-base-100);
+    background-color: var(--ab-private-overlay-opaque, var(--ab-private-in-glass, var(--ab-material-overlay-fill)));
+  }
+}
+```
+
+How it works:
+
+1. Every appearance boundary passes its own appearance to its direct children in
+   `--ab-private-parent-glass`: an empty value for glass, the guaranteed-invalid value (`initial`) for
+   standard. Boundaries never declare it on themselves, so on every element it holds the appearance of that
+   element's parent.
+2. The children of a surface set `--ab-private-in-glass` from `--ab-private-parent-glass`. The flag
+   therefore turns on exactly when the surface itself renders glass, whatever appearance the child declares.
+   Descendants inherit it through any number of wrappers. Every role except `container` marks its children:
+   the selector lists every bar, control, and overlay class of the surface manifest and every
+   `data-surface` value except `container`. An explicit `data-surface` replaces the role implied by the class
+   (`:not([data-surface])`), so `<nav class="navbar" data-surface="container">` marks nothing.
+3. A `standard` boundary resets the flag, so standard rendering returns at any depth. A `glass` boundary
+   keeps the inherited flag: inside a glass surface it stays on, so a redundant `data-appearance="glass"`
+   cannot produce glass on glass; inside standard content it is off, so the region draws its own material.
+4. Overlays in the top layer (`:popover-open`, `:modal`, or a direct child of either) reset the flag on
+   themselves and start a new glass layer; their children are marked by the surface rule. An overlay outside
+   the top layer keeps the inherited flag: inside glass it draws no backdrop filter and uses the opaque
+   material through `--ab-private-overlay-opaque`, a space toggle that is valid only while the flag is on.
+5. Material properties use `var(--ab-private-in-glass, X)`. When the flag is invalid they get `X`. When it is
+   empty, the declaration becomes invalid at computed-value time and the property takes its initial value
+   (`none` for `backdrop-filter`, transparent for the background). This is standard CSS custom-property
+   behavior.
+6. Semantic tints survive: `--ab-btn-tint` is read first, so `btn-primary` keeps its color on a glass bar
+   without a second backdrop filter.
+7. With a class prefix, the generated selectors use the prefixed attribute and class names
+   (`[data-ab-appearance="glass"] > *`, `.ab-navbar`).
+
+Precedence: the reset `[data-appearance="standard"]` (specificity 0,1,0) wins over the surface-children
+rule (0,0,0). The overlay reset and the surface-children rule both have zero specificity, so the generated
+CSS emits the overlay reset after the surface-children rule. The two child-combinator rules on appearance
+boundaries are private plumbing for this flag; component styles still never depend on ancestor attributes
+(D-13).
+
+Desktop browser tests cover nested controls, custom roles, appearance resets, and overlays in both directions.
+The historic CSS-resolution matrix includes prefixed classes and light, dark, and automatic themes (D-55).
+Genuine Safari verification remains open.
+
+If an engine mishandles empty custom-property values,
+the same pattern works with a non-empty sentinel token that is invalid for every material property (for example
+the keyword `abgin-in-glass`), except the opaque overlay fallback, which a keyword cannot express (E11: the
+sentinel variant passed every other assertion); if the pattern fails otherwise, nested-surface suppression is
+switched off for that engine, so nested surfaces draw their own material. That is a visual degradation
+(possible glass on glass), never a loss of content or function.
+
+Limitation: an overlay outside the top layer (for example a positioned fallback where `popover` is not
+supported) that sits inside a glass bar is under that bar's backdrop root, so its own backdrop filter would
+only see the bar. Such overlays use the opaque material (item 4 above). E11 screenshots confirm both cases in
+Chrome and Edge, and in Firefox through an operating-system capture: a top-layer overlay blurs the page behind
+it, an overlay outside the top layer inside a glass bar renders opaque, and a forced backdrop filter on such an
+overlay sees only the bar.
+
+Authors decide where glass appears by scoping `data-appearance`: on the root for an all-glass interface, or
+only on bars and overlays for the layering the design reference recommends.
+
+### Material presets
+
+A surface role says *what* a surface is; a material preset says *which glass* it uses. They are independent:
+any role can use any preset.
+
+| Preset | Use |
+|---|---|
+| `regular` (default) | Most surfaces; legibility first |
+| `clear` | Surfaces over photos and video; applies a dimming layer |
+| `frosted` | Text-heavy surfaces such as long menus and sidebars |
+| custom name | A preset defined in application CSS |
+
+- Global default: `<html data-material="regular">` (or omit it).
+- Subtree: `<header data-material="clear">` over a hero video.
+- Per component: `<div class="dropdown-menu menu" popover data-material="frosted">`.
+- Emphasis is expressed by semantic color modifiers, not by a preset: `btn-primary` renders as tinted
+  glass in any preset.
+- Reduced transparency and increased contrast override every preset with an opaque material; forced colors
+  removes material effects.
+- Preset parameters are documented CSS custom properties
+  ([DESIGN_TOKENS.md](DESIGN_TOKENS.md#material-presets)); no shader code or JavaScript is needed.
+- Set tokens on a subtree, such as `<section style="--ab-material-opacity: 0.7">`, or directly on a component.
+  Built-in legibility floors and the optical label contrast minimum are raise-only.
+
+```html
+<header class="navbar" data-appearance="glass" data-material="clear">
+  <a class="navbar-brand" href="/">Studio</a>
+  <button class="btn btn-primary btn-sm">Watch</button>
+</header>
+```
+
+## 5. Behavior independent of appearance
+
+- Keyboard handling, focus management, ARIA state, and dismissal are implemented once, in HTML
+  semantics or `@abgin/ui`, and never in the glass engine.
+- The glass engine reads layout and state (for example `aria-expanded`) but never writes ARIA or focus.
+- Appearance changes never change element size, layout, or focus order. Glass effects are painted in a
+  layer that does not affect layout.
+
+## 6. JavaScript requirements in the standard appearance
+
+The release catalog (section 13) lists the JavaScript need of every component. This table gives the
+reasoning for the components whose needs are not obvious.
+
+| Component | Native basis | JavaScript | Reason |
+|---|---|---|---|
+| Button | `<button>`, `<a>` | None | Native semantics |
+| Input | `<input>`, `<textarea>` | None | Native; `field-sizing` auto-growth is progressive (Newly available 2026-06) |
+| Select | `<select>` | None | Native; customizable select (`appearance: base-select`) is progressive (Limited: not in Firefox) |
+| Toggle | `<input type="checkbox" role="switch">` | None | Native checkbox with switch role; Safari's `switch` attribute is not required (Limited) |
+| Checkbox, radio | `<input>` | None | Native |
+| Field (label, hint, and error wrapper) | `<label>` | None | Static |
+| Card | `<article>` or `<div>` | None | Static |
+| Menu (links and expandable navigation) | `<ul>`, `<details>`, `<summary>` | None for navigation | Native links and disclosure |
+| Table | `<table>` | None | Static; scroll wrapper is focusable |
+| Navbar | `<nav>`, `<details>` or `popover` for the collapsed menu | None | Native disclosure |
+| Accordion | `<details name>` | None | Exclusive groups via `name` (Newly available 2024-09); without it several panels may open |
+| Modal | `<dialog>` | Optional | Invoker commands (`command="show-modal"`, Newly available 2025-12) open dialogs without script; `@abgin/ui/modal` provides a fallback and light dismiss (`closedby` is Limited: not in Safari) |
+| Dropdown menu (`role="menu"`) | `popover` + `<button popovertarget>` | Required | Menu keyboard pattern (arrow keys, typeahead) needs script; positioning is CSS anchor positioning, with a script where it is missing or wrong (D-94) |
+| Disclosure dropdown (list of links) | `popover` | None (positioning script optional) | Native show and hide |
+| Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
+| Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
+| Toast | live region | Required | Timing and queueing |
+| Drawer | `<dialog>` | Optional | Same as modal; swipe gestures optional |
+
+Buttons, tabs, and ghost fields use typed CSS custom properties to animate interactive colors. Browsers without
+that support apply the same colors immediately. Focus indicators and selection marks remain visible.
+
+## 7. Accessibility contract
+
+The shared contracts (keyboard, focus, names, direction, responsive layout, preferences, touch, transforms) are in
+[ACCESSIBILITY.md](ACCESSIBILITY.md). Each component must document and test the following requirements.
+
+1. Role and accessible name source (visible label, `aria-label`, or `aria-labelledby`).
+2. Keyboard interaction, following the WAI-ARIA Authoring Practices pattern where one exists [P1].
+3. Focus behavior: visible `:focus-visible` indicator meeting the focus tokens; focus order; focus return
+   after dismissal.
+4. Contrast in every theme and appearance, including over the glass test backdrops (see
+   [QUALITY_STRATEGY.md](QUALITY_STRATEGY.md#accessibility)).
+5. Target size: at least 24 by 24 CSS pixels for every pointer target (WCAG 2.2 success criterion
+   2.5.8) [P2]; 44 CSS pixels where `pointer: coarse`.
+6. Behavior with reduced motion, reduced transparency, increased contrast, and forced colors.
+7. No information conveyed by color, motion, or transparency alone.
+
+## 8. RTL and direction
+
+1. Layout uses logical properties only (`margin-inline-start`, `inset-inline-end`, `padding-block`).
+   Physical properties need a comment explaining why they are physical.
+2. Direction-dependent glyphs (breadcrumb separators, "next" arrows, disclosure chevrons that point
+   inline) mirror with `mirror-rtl`. Symmetric and vertical glyphs do not.
+3. Keyboard: in horizontal widgets, the arrow that points toward the inline end moves to the next item,
+   so in RTL `ArrowLeft` moves to the next tab. `@abgin/ui/keyboard` implements this mapping and browser
+   tests cover it. Validation with RTL users and screen readers remains open.
+4. Motion: inline-axis transitions use `--ab-direction-sign` (`1` in LTR, `-1` in RTL), so a drawer
+   opening from the inline start slides the correct way in both directions.
+5. Popovers and menus position relative to inline start and end; their fallback positioning script reads
+   the resolved direction when it places (`@abgin/ui/direction`).
+6. Mixed content: component text inherits `dir`; numbers and code in RTL text use `<bdi>` or `dir="ltr"`
+   where needed (documentation guidance).
+
+## 9. Responsive variants
+
+- With `@abgin/tailwind`, every variant of Tailwind applies to every component class: responsive (`md:btn-lg`), state
+  (`hover:btn-outline`), and theme (`dark:btn-accent`) (D-101).
+- To use responsive class variants, use the Tailwind plugin. Standalone CSS supports responsive layout through
+  the component rules and application CSS (D-26).
+- Components adapt internally with container queries where layout depends on available space (for
+  example, a navbar collapsing its menu). `class="responsive"` makes any element the `abgin` query container.
+- The widths, reflow rules, and target sizes every component meets are in
+  [ACCESSIBILITY.md](ACCESSIBILITY.md#6-responsive-layout).
+
+## 10. Examples
+
+The examples show markup only. The components are documented in [docs/components](../components/README.md).
+
+### 10.1 Button
+
+```html
+<button class="btn btn-primary btn-lg">Save changes</button>
+<button class="btn btn-outline btn-sm" aria-pressed="false">Bold</button>
+<button class="btn btn-ghost btn-circle" aria-label="Close">
+  <svg aria-hidden="true" focusable="false"><!-- icon --></svg>
+</button>
+<a class="btn btn-link" href="/terms">Terms</a>
+<button class="btn btn-primary" aria-busy="true">Saving</button>
+```
+
+### 10.2 Input
+
+```html
+<div class="field">
+  <label class="field-label" for="email">Email</label>
+  <input class="input" id="email" type="email" name="email" required autocomplete="email"
+         aria-describedby="email-hint">
+  <p class="field-hint" id="email-hint">We never share your address.</p>
+</div>
+
+<div class="field">
+  <label class="field-label" for="code">Verification code</label>
+  <input class="input input-error" id="code" name="code" inputmode="numeric"
+         autocomplete="one-time-code" aria-invalid="true" aria-describedby="code-error">
+  <p class="field-error" id="code-error">Enter the 6-digit code from the email.</p>
+</div>
+```
+
+The label element contains only the label text, so the hint and error are descriptions
+(`aria-describedby`), not part of the accessible name. `input-error` is a color modifier; it never replaces
+`aria-invalid`.
+
+### 10.3 Select
+
+```html
+<div class="field">
+  <label class="field-label" for="country">Country</label>
+  <select class="select select-sm" id="country" name="country" autocomplete="country-name">
+    <option value="IR">Iran</option>
+    <option value="DE">Germany</option>
+  </select>
+</div>
+```
+
+### 10.4 Toggle
+
+```html
+<label class="field field-inline">
+  <input class="toggle toggle-success" type="checkbox" role="switch" checked>
+  <span class="field-label">Notifications</span>
+</label>
+```
+
+### 10.5 Card
+
+```html
+<article class="card">
+  <img class="card-media" src="cover.jpg" alt="">
+  <div class="card-body">
+    <h2 class="card-title">Quarterly report</h2>
+    <p>Revenue grew in every region.</p>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" href="/report">Open</a>
+    </div>
+  </div>
+</article>
+```
+
+### 10.6 Modal
+
+```html
+<button class="btn" command="show-modal" commandfor="confirm">Delete</button>
+<dialog class="modal" id="confirm" aria-labelledby="confirm-title">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="confirm-title">Delete this file?</h2>
+    <p>This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-error" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+```
+
+### 10.7 Dropdown menu
+
+```html
+<div class="dropdown">
+  <button class="btn" popovertarget="file-menu" aria-haspopup="menu">File</button>
+  <ul class="dropdown-menu menu" id="file-menu" popover role="menu">
+    <li role="none"><button class="menu-item" role="menuitem">New</button></li>
+    <li role="none"><button class="menu-item" role="menuitem">Open</button></li>
+  </ul>
+</div>
+```
+
+Requires `@abgin/ui/dropdown` for the menu keyboard pattern and positioning fallback.
+
+### 10.8 Tabs
+
+```html
+<div class="tabs tabs-outline">
+  <div class="tabs-list" role="tablist" aria-label="Account">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Profile</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Security</button>
+  </div>
+  <div class="tabs-panel" role="tabpanel" id="p1" aria-labelledby="t1">...</div>
+  <div class="tabs-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>...</div>
+</div>
+```
+
+Requires `@abgin/ui/tabs`. Server-rendered initial state keeps the selected panel visible without script.
+
+### 10.9 Navbar
+
+```html
+<nav class="navbar" aria-label="Main">
+  <a class="navbar-brand" href="/">Abgin</a>
+  <ul class="navbar-items">
+    <li><a class="navbar-link" href="/docs" aria-current="page">Docs</a></li>
+    <li><a class="navbar-link" href="/blog">Blog</a></li>
+  </ul>
+  <div class="navbar-end">
+    <button class="btn btn-primary btn-sm">Sign in</button>
+  </div>
+</nav>
+```
+
+### 10.10 Table
+
+```html
+<div class="table-scroll" role="region" aria-label="Invoices" tabindex="0">
+  <table class="table table-zebra table-sm">
+    <caption>Invoices, last 30 days</caption>
+    <thead><tr><th scope="col">Number</th><th scope="col">Amount</th></tr></thead>
+    <tbody><tr><td>1042</td><td>120.00</td></tr></tbody>
+  </table>
+</div>
+```
+
+### 10.11 Right-to-left example
+
+The same classes, with Persian content, to show that direction needs no markup change:
+
+```html
+<nav class="navbar" dir="rtl" lang="fa" aria-label="اصلی">
+  <a class="navbar-brand" href="/">آبگین</a>
+  <button class="btn btn-primary btn-sm">ورود</button>
+</nav>
+```
+
+## 11. Component-specific modifiers
+
+Components may define additional modifiers only when no shared vocabulary fits (for example
+`table-zebra`, `tabs-outline`). Each must be documented with the component and must not reuse a
+reserved word with a different meaning. Examples include `join-vertical`, `field-inline`, `table-scroll`,
+`table-zebra`, `navbar-floating`, `navbar-sticky`, `drawer-end`, and `drawer-block-end`. The documented parts
+`field-error` and `navbar-link` use reserved words as exceptions (D-88, D-95).
+
+## 12. Public API surface
+
+The following are public API, versioned with semantic versioning:
+
+1. Class names: base classes, modifiers, and parts.
+2. Configuration attributes and their values (section 2.6).
+3. System and component custom properties (`--ab-*`).
+4. JavaScript exports of `@abgin/core`, `@abgin/ui`, and `@abgin/glass`, and the `abgin:select` event of tabs.
+5. The surface manifest format, `classes.json`, and `components.json`.
+
+Internal custom properties use the `--ab-private-` prefix and may change in any release.
+
+## 13. Release catalog
+
+The 31 components marked **Required** ship in the default stylesheets. **Implemented optional** components ship
+as selective stylesheets. **Optional** identifies unimplemented candidates, and **Deferred** identifies work
+outside the current catalog.
+
+Every Required component must provide:
+
+1. The standard appearance, defined by this standard and the tokens.
+2. Glass-appearance rules through its surface role (section 4), or no material of its own when the role
+   column shows "none".
+3. RTL and LTR behavior (section 8).
+4. The accessibility contract (section 7), following the Authoring Practices pattern where one exists.
+5. The shared modifier families listed for it, with no component-specific synonym.
+6. Documentation and the tests required by [QUALITY_STRATEGY.md](QUALITY_STRATEGY.md).
+
+Columns: **JS** is JavaScript needed in the standard appearance (None, Optional, Required); **Role** is the
+surface role; **Modifiers** lists the shared families (color, size, variant, shape, layout).
+
+### Actions
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Button | `btn` | `<button>`, `<a>` | None | control | color, size, variant, shape, layout | Required |
+| Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
+| Link | `link` | `<a>` | None | none | color | Required |
+| Segmented control | `segmented` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
+
+### Form controls
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Field | `field`, `field-label`, `field-hint`, `field-error`, `field-inline` | `<label for>` with a wrapper, or `<fieldset>` and `<legend>` | None | none | size | Required |
+| Input | `input` | `<input>` | None | container | color, size, variant | Required |
+| Textarea | `textarea` | `<textarea>` | None | container | color, size, variant | Required |
+| Select | `select` | `<select>` | None | container | color, size, variant | Required |
+| Checkbox | `checkbox` | `<input type="checkbox">` | None | control | color, size | Required |
+| Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
+| Toggle | `toggle` | `<input type="checkbox" role="switch">` | None | control | color, size | Required |
+| Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
+| File input | `file-input` | `<input type="file">` | None | container | color, size, variant | Optional |
+| Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
+| Combobox | `combobox` | `<input>` with a listbox | Required | overlay | size | Deferred |
+| Date picker | (uses `input`) | `<input type="date">` | None | container | as `input` | Deferred: the native input covers 1.0 |
+
+### Data display
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Card | `card`, `card-media`, `card-body`, `card-title`, `card-actions` | `<article>` | None | container | size, variant | Required |
+| Table | `table`, `table-scroll`, `table-zebra` | `<table>` | None | container | size | Required |
+| Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
+| Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
+| Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
+| List | `list`, `list-item` | `<ul>`, `<ol>` | None | container | size | Optional |
+| Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
+| Keyboard key | `kbd`, `kbd-sm`, `kbd-lg`, `kbd-group` | `<kbd>` | None | none | size | Implemented optional |
+| Statistic | `stat` | `<dl>` | None | container | size | Optional |
+| Carousel | | | Required | | | Deferred |
+| Tree view | | | Required | | | Deferred |
+
+### Navigation
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
+| Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
+| Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | size, variant | Required |
+| Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | size | Required |
+| Breadcrumbs | `breadcrumbs` | `<nav>` with `<ol>` | None | none | size | Required |
+| Pagination | `pagination` | `<nav>` with links | None | none | size | Required |
+| Steps | `steps` | `<ol>` | None | none | color, size | Optional |
+| Tab bar (bottom navigation) | `tabbar` | `<nav>` | None | bar; glass group | size | Optional |
+| Sidebar navigation | `sidebar` | `<nav>` | None | bar | size | Optional |
+
+### Feedback
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Alert | `alert` | element with `role="status"` or `role="alert"` | None | container | color, variant | Required |
+| Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color | Required |
+| Progress | `progress` | `<progress>` | None | none | color, size | Required |
+| Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | size | Required |
+| Skeleton | `skeleton` | decorative element with `aria-hidden="true"` | None | none | shape | Optional |
+| Meter | `meter` | `<meter>` | None | none | color, size | Optional |
+
+### Overlays
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Modal | `modal`, `modal-box`, `modal-title`, `modal-actions` | `<dialog>` | Optional | overlay | size | Required |
+| Drawer | `drawer`, `drawer-end`, `drawer-block-end` | `<dialog>`, or an element with the `popover` attribute when it is not modal | Optional | overlay | size | Required |
+| Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
+| Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
+| Tooltip | `tooltip` | `popover="manual"` | Required | overlay | none | Required |
+| Context menu | | | Required | overlay | | Deferred |
+| Command palette | | | Required | overlay | | Deferred |
+
+### Layout
+
+| Component | Classes | Native basis | JS | Role | Modifiers | Status |
+|---|---|---|---|---|---|---|
+| Divider | `divider` | `<hr>` or `role="separator"` | None | none | none | Required |
+| Stack | `stack` | `<div>` | None | none | none | Optional |
+| Footer | `footer` | `<footer>` | None | bar | size | Optional |
+| Application shell | `shell` | `<div>` with landmark children | None | none | none | Optional |
+| Hero | | | None | | | Deferred |
+
+The registry has 33 implemented components, with 31 required and two implemented optional. The remaining entries
+include 14 unimplemented optional and seven deferred components.
+
+### Optional styles and behaviors
+
+| Capability | Import | Purpose |
+|---|---|---|
+| [Prose](../PROSE.md) | `@abgin/css/prose.css` | Scoped typography for semantic HTML |
+| [Background](../BACKGROUND.md) | `@abgin/css/background.css` | Decorative artwork and media behind normal-flow content |
+| [Clipboard](../../packages/ui/README.md#clipboard) | `@abgin/ui/clipboard` | Copy text from a native button and report the result |
+
+Not separate components, to avoid duplicates: icon buttons are `btn-square` or `btn-circle`; a bottom sheet
+is a `drawer` that opens from the block end; a date field is the native date `input`; toggle buttons are
+`btn` with `aria-pressed`. Class names that Tailwind CSS uses as utilities (for example `container`,
+`group`, `grid`) are not used for components.
+
+## References
+
+- [P1] W3C WAI, ARIA Authoring Practices Guide (patterns: menu button, tabs, dialog). https://www.w3.org/WAI/ARIA/apg/
+- [P2] W3C, Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/
+- daisyUI, component class conventions (usability reference). https://daisyui.com/components/
+- MDN, the `popover` attribute. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover
+- MDN, invoker commands (`command`, `commandfor`). https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API

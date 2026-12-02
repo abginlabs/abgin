@@ -1,0 +1,12 @@
+{
+  "name": "join",
+  "base": "join",
+  "category": "actions",
+  "native": "<div role=\"group\">",
+  "parts": ["item"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["vertical"]
+  },
+  "surfaces": []
+}

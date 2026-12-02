@@ -1,0 +1,23 @@
+{
+  "name": "abgin-example-documentation",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One documentation composition built with selective CSS, standalone Abgin, and Tailwind.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@abgin/core": "0.1.0",
+    "@abgin/css": "0.1.0",
+    "@abgin/ui": "0.1.0",
+    "abgin": "0.1.0"
+  },
+  "devDependencies": {
+    "@abgin/tailwind": "0.1.0",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
+  }
+}

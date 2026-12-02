@@ -1,0 +1,82 @@
+@import "@abgin/css/abgin.css";
+@import "@abgin/css/background.css";
+@import "@abgin/css/components/code.css";
+@import "@abgin/css/components/kbd.css";
+@import "@abgin/css/prose.css";
+
+.composition-fixture {
+  max-inline-size: 66rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 4vi, 2rem);
+}
+
+.composition-fixture > section {
+  margin-block: 2rem;
+}
+
+.composition-settings:not([hidden]),
+.composition-actions,
+.composition-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: calc(var(--ab-space) * 3);
+}
+
+.composition-actions {
+  margin-block-end: calc(var(--ab-space) * 3);
+}
+
+.composition-actions > [role="status"] {
+  align-self: center;
+  margin: 0;
+}
+
+#composition-nav {
+  max-inline-size: 27rem;
+  margin-block-end: calc(var(--ab-space) * 3);
+}
+
+#open-navigation {
+  display: none;
+}
+
+@media (width < 48rem) {
+  html[data-ready] #composition-nav {
+    display: none;
+  }
+
+  html[data-ready] #open-navigation {
+    display: inline-flex;
+  }
+}
+
+#reading {
+  --ab-background-image: linear-gradient(135deg, var(--ab-color-base-300), var(--ab-color-base-100));
+
+  padding: clamp(0.5rem, 4vi, 2rem);
+  border-radius: var(--ab-radius-container);
+}
+
+#reading-card {
+  max-inline-size: 50rem;
+  margin-inline: auto;
+}
+
+#reading-title,
+.composition-callouts h4 {
+  margin-block-start: 0;
+}
+
+.composition-callouts {
+  display: grid;
+  gap: calc(var(--ab-space) * 3);
+}
+
+.composition-callouts p {
+  margin-block-end: 0;
+}
+
+#api-reference .table {
+  min-inline-size: 38rem;
+}

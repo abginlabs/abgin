@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Abgin browser test page</title>
+    <!-- Built package output, resolved as a bundler would resolve the package exports. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@abgin/core": "/packages/core/dist/index.js",
+          "@abgin/core/config": "/packages/core/dist/config.js",
+          "@abgin/core/lifecycle": "/packages/core/dist/lifecycle.js",
+          "@abgin/core/features": "/packages/core/dist/features.js",
+          "@abgin/core/scheduler": "/packages/core/dist/scheduler.js",
+          "@abgin/ui/announce": "/packages/ui/dist/announce.js",
+          "@abgin/ui/auto": "/packages/ui/dist/auto.js",
+          "@abgin/ui/behavior": "/packages/ui/dist/behavior.js",
+          "@abgin/ui/clipboard": "/packages/ui/dist/clipboard.js",
+          "@abgin/ui/direction": "/packages/ui/dist/direction.js",
+          "@abgin/ui/drawer": "/packages/ui/dist/drawer.js",
+          "@abgin/ui/dropdown": "/packages/ui/dist/dropdown.js",
+          "@abgin/ui/focus": "/packages/ui/dist/focus.js",
+          "@abgin/ui/keyboard": "/packages/ui/dist/keyboard.js",
+          "@abgin/ui/menu": "/packages/ui/dist/menu.js",
+          "@abgin/ui/modal": "/packages/ui/dist/modal.js",
+          "@abgin/ui/overlay": "/packages/ui/dist/overlay.js",
+          "@abgin/ui/popover": "/packages/ui/dist/popover.js",
+          "@abgin/ui/position": "/packages/ui/dist/position.js",
+          "@abgin/ui/tabs": "/packages/ui/dist/tabs.js",
+          "@abgin/ui/toast": "/packages/ui/dist/toast.js",
+          "@abgin/ui/toolbar": "/packages/ui/dist/toolbar.js",
+          "@abgin/ui/tooltip": "/packages/ui/dist/tooltip.js",
+          "@abgin/glass": "/packages/glass/dist/index.js",
+          "@abgin/glass/components": "/packages/glass/dist/components.js",
+          "@abgin/glass/loader": "/packages/glass/dist/loader.js",
+          "@abgin/glass/diagnostic": "/packages/glass/dist/diagnostic.js",
+          "@abgin/glass/webgl": "/packages/glass/dist/webgl.js",
+          "glass-internal/sources": "/packages/glass/dist/sources.js",
+          "glass-internal/geometry": "/packages/glass/dist/geometry.js",
+          "glass-internal/optics": "/packages/glass/dist/optics.js",
+          "glass-internal/adaptive": "/packages/glass/dist/adaptive.js",
+          "glass-internal/shape": "/packages/glass/dist/shape.js",
+          "glass-internal/spring": "/packages/glass/dist/spring.js",
+          "glass-internal/webgl-shaders": "/packages/glass/dist/webgl-shaders.js",
+          "glass-harness": "/tests/browser/fixtures/glass-harness.js"
+        }
+      }
+    </script>
+    <script src="./probe.js"></script>
+    <script>
+      // Loads the stylesheets named in ?css= (comma-separated paths on the test server), then signals ready.
+      // A stylesheet that fails to load is reported in data-css-error, so tests never measure missing CSS.
+      const sheets = (new URLSearchParams(location.search).get("css") ?? "").split(",").filter(Boolean);
+      let pending = sheets.length;
+      const done = () => {
+        if (--pending <= 0) document.documentElement.dataset.ready = "true";
+      };
+      for (const href of sheets) {
+        const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href });
+        link.onload = done;
+        link.onerror = () => {
+          document.documentElement.dataset.cssError = href;
+          done();
+        };
+        document.head.append(link);
+      }
+      if (!sheets.length) document.documentElement.dataset.ready = "true";
+    </script>
+  </head>
+  <body></body>
+</html>

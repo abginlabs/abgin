@@ -1,0 +1,9 @@
+/* Toast, glass: an overlay surface. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass toast */
+  .toast {
+    border-radius: var(--ab-private-shape-radius, var(--ab-toast-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

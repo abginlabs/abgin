@@ -1,0 +1,14 @@
+/* Radio: <input class="radio" type="radio" name="plan">. Arrow keys move in the group; the browser does it. */
+
+@layer abgin.components {
+  /* @include check-control */
+
+  .radio {
+    --ab-radio-radius: var(--ab-radius-pill);
+  }
+  .radio::before {
+    border-radius: var(--ab-radius-pill);
+    inline-size: calc(var(--ab-radio-size) * 0.45);
+    block-size: calc(var(--ab-radio-size) * 0.45);
+  }
+}

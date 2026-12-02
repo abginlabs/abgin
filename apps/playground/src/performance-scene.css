@@ -1,0 +1,47 @@
+/* The measured scene of the performance lab: application CSS around Abgin surfaces. */
+@import "@abgin/css/abgin.css";
+
+body {
+  margin: 0;
+  min-block-size: 200vb;
+}
+
+#stage {
+  position: relative;
+  max-inline-size: 60rem;
+  min-block-size: 30rem;
+  margin: 0.5rem;
+}
+
+#stage > .source {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+#content {
+  position: relative;
+  padding: 0.75rem;
+}
+
+#above {
+  block-size: 0.5rem;
+  transition: block-size 1s linear;
+}
+
+#above.moved {
+  block-size: 7rem;
+}
+
+#region {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#list {
+  block-size: 10rem;
+  overflow: hidden;
+}

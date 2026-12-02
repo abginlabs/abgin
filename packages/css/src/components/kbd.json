@@ -1,0 +1,10 @@
+{
+  "name": "kbd",
+  "base": "kbd",
+  "category": "data",
+  "native": "<kbd>",
+  "optional": true,
+  "parts": ["group"],
+  "modifiers": { "size": ["sm", "lg"] },
+  "surfaces": []
+}

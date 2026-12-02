@@ -1,0 +1,141 @@
+/* Toggle: <input class="toggle" type="checkbox" role="switch">. The place of the knob is the state; the color adds to it. */
+
+@layer abgin.components {
+  .toggle {
+    --ab-toggle-color: var(--ab-color-primary);
+    --ab-toggle-content: var(--ab-color-primary-content);
+    --ab-toggle-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-toggle-ink, var(--ab-private-ink-primary)),
+      var(--ab-toggle-color)
+    );
+    --ab-toggle-size: calc(var(--ab-private-height, var(--ab-control-height-md)) * 0.6);
+    --ab-toggle-bg: var(--ab-color-base-100);
+    --ab-toggle-border: var(--ab-color-border-strong);
+    --ab-toggle-knob: var(--ab-color-border-strong);
+    --ab-toggle-target: var(--ab-target-min);
+    --ab-private-toggle-inset: max(2px, calc(var(--ab-toggle-size) * 0.125));
+    --ab-private-toggle-width: calc(var(--ab-toggle-size) * 1.75);
+
+    appearance: none;
+    position: relative;
+    flex: none;
+    display: inline-block;
+    inline-size: var(--ab-private-toggle-width);
+    block-size: var(--ab-toggle-size);
+    margin: 0;
+    border: 1.5px solid var(--ab-toggle-border);
+    border-radius: var(--ab-toggle-radius, var(--ab-radius-pill));
+    background-color: var(--ab-toggle-bg);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--ab-toggle-size) - max(var(--ab-toggle-size), var(--ab-toggle-target))) / 2 - 1.5px);
+  }
+
+  /* The knob. Its travel is inline, so the direction sign turns it around. */
+  .toggle::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--ab-private-toggle-inset) - 1.5px);
+    inset-inline-start: calc(var(--ab-private-toggle-inset) - 1.5px);
+    aspect-ratio: 1;
+    border-radius: inherit;
+    background-color: var(--ab-toggle-knob);
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .toggle:where(:checked) {
+    --ab-toggle-bg: var(--ab-toggle-color);
+    --ab-toggle-border: var(--ab-toggle-text);
+    --ab-toggle-knob: var(--ab-toggle-content);
+  }
+  .toggle:where(:checked)::before {
+    translate: calc((var(--ab-private-toggle-width) - var(--ab-toggle-size)) * var(--ab-direction-sign)) 0;
+  }
+
+  @media (hover: hover) {
+    .toggle:where(:hover:not(:disabled)) {
+      border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-toggle-border));
+    }
+  }
+
+  .toggle:where(:user-invalid, [aria-invalid="true"]) {
+    --ab-toggle-border: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-error),
+      var(--ab-color-error)
+    );
+    outline: 1px solid var(--ab-toggle-border);
+  }
+  .toggle:where(:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+  }
+  .toggle:where(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* @colors */
+
+  .toggle-xs {
+    --ab-toggle-size: 1rem;
+  }
+  .toggle-sm {
+    --ab-toggle-size: 1.25rem;
+  }
+  .toggle-md {
+    --ab-toggle-size: 1.5rem;
+  }
+  .toggle-lg {
+    --ab-toggle-size: 1.75rem;
+  }
+  .toggle-xl {
+    --ab-toggle-size: 2rem;
+  }
+
+  @media (pointer: coarse) {
+    .toggle {
+      --ab-toggle-target: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .toggle {
+      border-color: var(--ab-color-base-content);
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+
+  /* A switch has no system look: system colors, and the place of the knob. */
+  @media (forced-colors: active) {
+    .toggle {
+      border-color: ButtonText;
+    }
+    .toggle::before {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+    .toggle:where(:checked) {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+    .toggle:where(:checked)::before {
+      background-color: HighlightText;
+    }
+    .toggle:where(:disabled) {
+      border-color: GrayText;
+      opacity: 1;
+    }
+    .toggle:where(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

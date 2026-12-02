@@ -1,0 +1,14 @@
+{
+  "name": "menu",
+  "base": "menu",
+  "category": "navigation",
+  "native": "<ul>, <ul role=\"menu\">",
+  "parts": ["item"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "scale": ["height", "padding", "font-size"],
+  "javascript": "optional",
+  "module": "menu",
+  "surfaces": []
+}

@@ -1,0 +1,324 @@
+{
+  "$description": "Glass material parameters (DESIGN_TOKENS.md, Surface materials and Material presets). Emitted only in glass CSS; the standard appearance ignores them. Provisional; tuned in Phase 05.",
+  "material": {
+    "$type": "number",
+    "bar-thickness": {
+      "$value": 1
+    },
+    "control-thickness": {
+      "$value": 0.8
+    },
+    "overlay-thickness": {
+      "$value": 1.3
+    },
+    "edge-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "min-contrast": {
+      "$value": 4.5,
+      "$description": "Label contrast target. The CSS legibility floors are derived from it at build time (D-58); GPU tiers read it at run time and never go below 4.5 (D-75)."
+    },
+    "text-contrast": {
+      "$value": 8,
+      "$description": "Label contrast of surfaces that carry text of any kind (cards, outline buttons), so that muted text and semantic colors keep 4.5:1 on them (D-89). Their floor and the shares of the text color are derived from it at build time; raise-only, like min-contrast."
+    },
+    "color-opacity": {
+      "$value": 0.75,
+      "$description": "Design alpha of semantic-color tints in glass, before the legibility floor."
+    },
+    "adaptivity": {
+      "$value": 1,
+      "$description": "Strength of backdrop adaptation in GPU tiers, 0 to 1 (D-75). 0 keeps the preset values; the per-pixel legibility floor applies at every value."
+    }
+  },
+  "presets": {
+    "$description": "One group per data-material value. Every preset declares the same parameters.",
+    "regular": {
+      "opacity": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "saturation": {
+        "$type": "number",
+        "$value": 1.8
+      },
+      "brightness": {
+        "$type": "number",
+        "$value": 1
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 0
+      },
+      "edge-strength": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "optics": {
+        "$description": "GPU optical tokens this preset sets (--ab-optics-*); every preset declares the same ones.",
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "px"
+          }
+        },
+        "specular": {
+          "$type": "number",
+          "$value": 0.6
+        },
+        "rim-light": {
+          "$type": "number",
+          "$value": 0.4
+        }
+      }
+    },
+    "clear": {
+      "opacity": {
+        "$type": "number",
+        "$value": 0.15
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "saturation": {
+        "$type": "number",
+        "$value": 1.2
+      },
+      "brightness": {
+        "$type": "number",
+        "$value": 1
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 0.35
+      },
+      "edge-strength": {
+        "$type": "number",
+        "$value": 0.7
+      },
+      "optics": {
+        "$description": "GPU optical tokens this preset sets (--ab-optics-*); every preset declares the same ones.",
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          }
+        },
+        "specular": {
+          "$type": "number",
+          "$value": 0.7
+        },
+        "rim-light": {
+          "$type": "number",
+          "$value": 0.5
+        }
+      }
+    },
+    "frosted": {
+      "opacity": {
+        "$type": "number",
+        "$value": 0.8
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "saturation": {
+        "$type": "number",
+        "$value": 1.4
+      },
+      "brightness": {
+        "$type": "number",
+        "$value": 1
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 0
+      },
+      "edge-strength": {
+        "$type": "number",
+        "$value": 0.4
+      },
+      "optics": {
+        "$description": "GPU optical tokens this preset sets (--ab-optics-*); every preset declares the same ones.",
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          }
+        },
+        "specular": {
+          "$type": "number",
+          "$value": 0.4
+        },
+        "rim-light": {
+          "$type": "number",
+          "$value": 0.3
+        }
+      }
+    }
+  },
+  "optics": {
+    "$description": "Optical parameters read only by the GPU tiers of the glass engine (DESIGN_TOKENS.md, Optical tokens; D-74). Registered with @property in glass CSS; the lite tier ignores them. Provisional; tuned in Phase 05.",
+    "thickness": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "bevel": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "ior": {
+      "$type": "number",
+      "$value": 1.45
+    },
+    "max-shift": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "lens": {
+      "$type": "number",
+      "$value": 0.1
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "dispersion": {
+      "$type": "number",
+      "$value": 0.15
+    },
+    "specular": {
+      "$type": "number",
+      "$value": 0.6
+    },
+    "rim-light": {
+      "$type": "number",
+      "$value": 0.4
+    },
+    "light-angle": {
+      "$type": "number",
+      "$value": -45,
+      "$description": "Degrees clockwise from the top of the viewport; registered as <angle>."
+    },
+    "tint": {
+      "$type": "number",
+      "$value": 1
+    }
+  },
+  "glass": {
+    "$description": "Surface geometry of the glass appearance (DESIGN_TOKENS.md, Geometry tokens; D-76). Registered with @property in glass CSS; read by the GPU tiers; the lite tier uses the corner smoothing through corner-shape where browsers support it.",
+    "merge-distance": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Largest gap between two surfaces of one glass group that their shared surface bridges; 0 turns merging off."
+    },
+    "merge-smoothness": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Shape of a junction, 0 to 1: 1 is the widest and roundest, 0 a narrow neck."
+    },
+    "corner-smoothing": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Corner shape, 0 to 1: 0 is circular, 1 the squircle (CSS corner-shape: superellipse(1 + value))."
+    },
+    "morph-progress": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Morph progress of a surface with data-glass-morph, 0 to 1: 0 is the morph origin shape, 1 the surface's own shape."
+    }
+  },
+  "motion": {
+    "$description": "Motion of glass surfaces (DESIGN_TOKENS.md, Motion tokens; D-79). Registered with @property in glass CSS and read by the glass engine only. Spring stiffness and damping come from the spring presets of the system tokens.",
+    "enabled": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "1: the engine drives hover, press, focus, drag, and animated geometry; 0: it does not."
+    },
+    "mass": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Mass of the spring."
+    },
+    "press": {
+      "$type": "number",
+      "$value": 0.04,
+      "$description": "Compression of a pressed control as a fraction of its size, 0 to 0.2; 0 turns it off."
+    },
+    "glow": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Strength of the light response to hover, press, and focus, 0 to 1."
+    },
+    "drag-elasticity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "How closely a dragged surface follows the pointer, 0 to 1."
+    },
+    "drag-limit": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Largest displacement of a dragged surface."
+    },
+    "stretch": {
+      "$type": "number",
+      "$value": 0.12,
+      "$description": "Largest stretch of a dragged surface along its movement as a fraction of its size, 0 to 0.4."
+    },
+    "morph": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "1: a change of the morph progress token is animated; 0: it applies at once."
+    },
+    "merge": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "1: a change of a group's merge distance token is animated; 0: it applies at once."
+    },
+    "reduced-light": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "With reduced motion: 1 keeps the light response (without animation), 0 removes it."
+    }
+  }
+}

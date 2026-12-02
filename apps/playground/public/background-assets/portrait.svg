@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 300" width="180" height="300">
+  <path fill="#316576" d="M0 0h180v300H0z"/>
+  <path fill="#8b605f" d="M0 100h180v100H0z"/>
+  <path fill="#b48156" d="M0 200h180v100H0z"/>
+  <path fill="none" stroke="#fff" stroke-opacity=".42" d="M45 0v300m45-300v300m45-300v300M0 50h180m-180 50h180m-180 50h180m-180 50h180m-180 50h180"/>
+  <circle cx="129" cy="167" r="18" fill="#ebcd92"/>
+</svg>

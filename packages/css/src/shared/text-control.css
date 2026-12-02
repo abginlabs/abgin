@@ -1,0 +1,132 @@
+/* Input, textarea, and select: one text field design (NAME is the base class). */
+/* @include state-mix */
+
+.NAME {
+  --ab-NAME-color: initial; /* set by semantic color modifiers: the color of the border */
+  --ab-NAME-text: color-mix(
+    in oklab,
+    var(--ab-color-base-content) var(--ab-private-NAME-ink, 0%),
+    var(--ab-NAME-color)
+  );
+  --ab-NAME-bg: var(--ab-color-base-100);
+  --ab-NAME-fg: var(--ab-color-base-content);
+  --ab-NAME-border: var(--ab-NAME-text, var(--ab-color-border-strong));
+  --ab-NAME-height: var(--ab-private-height, var(--ab-control-height-md));
+  --ab-NAME-padding: var(--ab-private-padding, var(--ab-control-padding-md));
+  --ab-NAME-font-size: var(--ab-private-text, var(--ab-control-text-md));
+  --ab-NAME-target: var(--ab-target-min);
+  --ab-private-NAME-ring: 0 0 #0000;
+
+  appearance: none;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: max(var(--ab-NAME-height), var(--ab-NAME-target));
+  margin: 0;
+  padding-block: calc(var(--ab-space) / 2);
+  padding-inline: calc(var(--ab-NAME-padding) * 0.75);
+  border: var(--ab-border-width) solid var(--ab-NAME-border);
+  border-radius: var(--ab-NAME-radius, var(--ab-radius-control));
+  background-color: var(--ab-NAME-bg);
+  box-shadow: var(--ab-private-NAME-ring);
+  color: var(--ab-NAME-fg);
+  font: var(--ab-weight-regular) var(--ab-NAME-font-size) / var(--ab-leading-normal) var(--ab-font-sans);
+  text-align: start;
+  transition:
+    border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+}
+
+.NAME::placeholder {
+  color: var(--ab-color-muted);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .NAME:where(:hover) {
+    border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-NAME-border));
+  }
+}
+
+/* A field shows the ring whenever it takes text, also after a click (the browser decides with :focus-visible). */
+.NAME:where(:focus-visible) {
+  box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+}
+
+/* Read-only: no field to type into, but still text to select. */
+.NAME:where([readonly]) {
+  --ab-NAME-bg: var(--ab-color-base-200);
+  border-style: dashed;
+}
+
+/* Disabled stays legible: it loses its field, not its contrast. */
+.NAME:where(:disabled, [aria-disabled="true"]) {
+  --ab-NAME-bg: var(--ab-color-base-200);
+  --ab-NAME-fg: var(--ab-color-muted);
+  border-color: var(--ab-color-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* @colors */
+
+.NAME-outline {
+  --ab-NAME-bg: transparent;
+}
+.NAME-ghost {
+  --ab-NAME-bg: transparent;
+  --ab-NAME-border: transparent;
+  --ab-private-state-mix: 0%;
+
+  background-color: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--ab-color-base-content) 6%, transparent) var(--ab-private-state-mix),
+    var(--ab-NAME-bg)
+  );
+}
+@media (hover: hover) {
+  .NAME-ghost:where(:hover:not(:disabled)) {
+    border-color: transparent;
+    --ab-private-state-mix: 100%;
+  }
+}
+.NAME-ghost:where(:focus) {
+  --ab-NAME-bg: var(--ab-color-base-100);
+}
+
+/* Invalid: a thicker line besides the color; the message is the field's (field-error). After the color modifiers. */
+.NAME:where(:user-invalid, [aria-invalid="true"]) {
+  --ab-NAME-border: color-mix(
+    in oklab,
+    var(--ab-color-base-content) var(--ab-private-ink-error),
+    var(--ab-color-error)
+  );
+  --ab-private-NAME-ring: inset 0 0 0 1px var(--ab-NAME-border);
+}
+
+/* @sizes */
+
+@media (pointer: coarse) {
+  .NAME {
+    --ab-NAME-target: var(--ab-target-coarse);
+    font-size: max(1rem, var(--ab-NAME-font-size)); /* smaller text makes some phones zoom the page on focus */
+  }
+}
+
+@media (prefers-contrast: more) {
+  .NAME {
+    border-color: var(--ab-color-base-content);
+    border-width: var(--ab-contrast-border-width);
+  }
+}
+
+@media (forced-colors: active) {
+  .NAME:where(:user-invalid, [aria-invalid="true"]) {
+    border-width: 3px;
+    border-style: double;
+  }
+  .NAME:where(:disabled, [aria-disabled="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

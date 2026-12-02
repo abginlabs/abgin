@@ -1,0 +1,20 @@
+/* Text field: <input class="input" type="email">. Every type with a text box; the browser's own pickers stay. */
+
+@layer abgin.components {
+  /* @include text-control */
+
+  .input {
+    text-overflow: ellipsis;
+  }
+  .input::-webkit-date-and-time-value {
+    text-align: start;
+  }
+  .input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  /* A color well fills its field. */
+  .input:where([type="color"]) {
+    padding: calc(var(--ab-space) / 2);
+    cursor: pointer;
+  }
+}

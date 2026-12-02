@@ -1,0 +1,73 @@
+{
+  "name": "abgin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Abgin for pages without a build step: prebuilt CSS and a browser-ready ES module that starts behaviors and, when asked, the glass engine.",
+  "keywords": [
+    "abgin",
+    "ui",
+    "css",
+    "components",
+    "rtl",
+    "glass",
+    "cdn"
+  ],
+  "homepage": "https://github.com/mrezdev/abgin/tree/main/packages/abgin#readme",
+  "bugs": {
+    "url": "https://github.com/mrezdev/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrezdev/abgin.git",
+    "directory": "packages/abgin"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/abgin.js"
+    },
+    "./abgin.css": "./dist/css/abgin.css",
+    "./standard.css": "./dist/css/standard.css",
+    "./glass.css": "./dist/css/glass.css",
+    "./tokens.css": "./dist/css/tokens.css",
+    "./base.css": "./dist/css/base.css",
+    "./prose.css": "./dist/css/prose.css",
+    "./background.css": "./dist/css/background.css",
+    "./utilities.css": "./dist/css/utilities.css",
+    "./layers.css": "./dist/css/layers.css",
+    "./themes/*.css": "./dist/css/themes/*.css",
+    "./components/*.css": "./dist/css/components/*.css",
+    "./glass/*.css": "./dist/css/glass/*.css",
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/abgin.js",
+    "dist/abgin.js.map",
+    "dist/index.d.ts",
+    "dist/chunks",
+    "dist/css",
+    "dist/manifest.json",
+    "dist/THIRD-PARTY-NOTICES.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b && node scripts/build.ts"
+  },
+  "devDependencies": {
+    "@abgin/core": "workspace:*",
+    "@abgin/css": "workspace:*",
+    "@abgin/glass": "workspace:*",
+    "@abgin/ui": "workspace:*",
+    "browserslist": "catalog:",
+    "lightningcss": "catalog:",
+    "rolldown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

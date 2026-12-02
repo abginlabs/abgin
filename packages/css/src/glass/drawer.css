@@ -1,0 +1,13 @@
+/* Drawer, glass: an overlay surface. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass drawer */
+
+  .drawer {
+    --ab-drawer-scrim: color-mix(
+      in oklab,
+      var(--ab-color-scrim) calc((1 - var(--ab-private-gw) * 0.4) * 100%),
+      transparent
+    );
+  }
+}

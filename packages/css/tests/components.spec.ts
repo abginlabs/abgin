@@ -1,0 +1,454 @@
+import { readFileSync } from "node:fs";
+import { beforeAll, describe, expect, it } from "vitest";
+import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES, type BuildOutput } from "../scripts/build.ts";
+import { composite, contrast, mixOklab, oklchToSrgb, type Oklch, type Rgb } from "../scripts/color.ts";
+import {
+  classesOf,
+  expand,
+  SIZES,
+  validate,
+  VARIANTS,
+  type Component,
+  type PublishedComponent,
+} from "../scripts/components.ts";
+import { prefixCss } from "../scripts/prefix.ts";
+import type { ColorValue } from "../scripts/tokens.ts";
+import type { ClassManifest } from "../src/select.ts";
+
+/** The required component catalog (COMPONENT_STANDARD.md section 13). */
+const REQUIRED = [
+  "accordion",
+  "alert",
+  "badge",
+  "breadcrumbs",
+  "button",
+  "card",
+  "checkbox",
+  "divider",
+  "drawer",
+  "dropdown",
+  "field",
+  "input",
+  "join",
+  "link",
+  "menu",
+  "modal",
+  "navbar",
+  "pagination",
+  "popover",
+  "progress",
+  "radio",
+  "range",
+  "select",
+  "spinner",
+  "table",
+  "tabs",
+  "textarea",
+  "toast",
+  "toggle",
+  "toolbar",
+  "tooltip",
+];
+const OPTIONAL = ["code", "kbd"];
+const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
+
+let out: BuildOutput;
+let components: PublishedComponent[];
+let manifest: ClassManifest;
+beforeAll(() => {
+  out = buildCss();
+  components = (JSON.parse(file("components.json")) as { components: PublishedComponent[] }).components;
+  manifest = JSON.parse(file("classes.json")) as ClassManifest;
+});
+const file = (name: string): string => {
+  const code = out.files.get(name);
+  if (code === undefined) throw new Error(`missing ${name}`);
+  return code;
+};
+const classes = (c: PublishedComponent): string[] => {
+  const m = c.modifiers;
+  const words = [
+    ...c.parts,
+    ...(m.color ? SEMANTIC_ROLES : []),
+    ...m.size,
+    ...m.variant,
+    ...m.shape,
+    ...m.layout,
+    ...m.own,
+  ];
+  return [c.base, ...c.classes, ...words.map((word) => `${c.base}-${word}`)].sort();
+};
+
+describe("the component registry (D-88)", () => {
+  it("has every Required component, each with its own entry point", () => {
+    const required = components.filter((c) => !c.optional);
+    expect(required.map((c) => c.name)).toEqual(REQUIRED);
+    for (const c of required) {
+      expect(out.files.has(c.css), c.name).toBe(true);
+      expect(file("standard.css"), c.name).toContain(`.${c.base}`);
+    }
+  });
+
+  it("ships implemented optional components as selective stylesheets", () => {
+    const optional = components.filter((c) => c.optional);
+    const defaults = ["standard.css", "abgin.css", "glass.css"].map(
+      (bundle) => [bundle, classesIn(file(bundle))] as const,
+    );
+    expect(optional.map((c) => c.name)).toEqual(OPTIONAL);
+    for (const c of optional) {
+      const declared = classes(c);
+      expect(classesIn(file(c.css)), c.name).toEqual(declared);
+      for (const [bundle, combined] of defaults)
+        for (const cls of declared) expect(combined, bundle).not.toContain(cls);
+      expect(c.surfaces, c.name).toEqual([]);
+      expect(c.glass, c.name).toBeNull();
+    }
+  });
+
+  it("publishes what the stylesheets define: components.json and classes.json agree for every component", () => {
+    expect(Object.keys(manifest.components)).toEqual(IMPLEMENTED);
+    for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
+  });
+
+  it("gives a glass file to surfaces only, and to the group whose corners glass rules reset", () => {
+    const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
+    expect(withGlass).toEqual([
+      "button",
+      "card",
+      "checkbox",
+      "drawer",
+      "dropdown",
+      "join",
+      "modal",
+      "navbar",
+      "popover",
+      "radio",
+      "range",
+      "tabs",
+      "toast",
+      "toggle",
+      "toolbar",
+      "tooltip",
+    ]);
+    for (const c of components)
+      if (c.surfaces.some((s) => s.role !== "container")) expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
+  });
+
+  it("marks children of every material-hosting surface, with or without a prefix", () => {
+    const glass = file("glass/base.css");
+    for (const prefix of ["", "ab-"]) {
+      const css = prefix ? prefixCss(glass, prefix) : glass;
+      const selector = css.match(
+        /^\s*([^\n]+ > \*) \{\n\s*--ab-private-in-glass: var\(--ab-private-parent-glass\);/m,
+      )?.[1];
+      expect(selector, prefix).toBeDefined();
+      const surfaces = components
+        .flatMap((component) => component.surfaces)
+        .filter((surface) => surface.role !== "container" && surface.layer !== false)
+        .map((surface) => prefix + surface.selector.slice(1))
+        .sort();
+      expect(classesIn(`${selector ?? ""} { color: red; }`), prefix).toEqual(surfaces);
+      const attribute = `data-${prefix}surface`;
+      expect(selector).toContain(`:not([${attribute}])`);
+      for (const role of ["bar", "control", "overlay"]) expect(selector).toContain(`[${attribute}="${role}"]`);
+      expect(selector).not.toContain(`[${attribute}="container"]`);
+    }
+  });
+
+  it("has one class for both appearances and excludes unimplemented components", () => {
+    const all = Object.values(manifest.components).flatMap((c) => c.classes);
+    expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
+    expect(
+      all.filter((c) =>
+        /^(segmented|file-input|rating|combobox|avatar|list|stat|steps|tabbar|sidebar|skeleton|meter|stack|footer|shell)(-|$)/.test(
+          c,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {
+    const standard = readFileSync(new URL("../../../docs/spec/COMPONENT_STANDARD.md", import.meta.url), "utf8");
+    for (const c of components) {
+      const row = standard
+        .split("\n")
+        .map((line) => line.split("|").map((cell) => cell.trim()))
+        .find(
+          (cells) =>
+            cells.length === 9 &&
+            cells[2]?.startsWith(`\`${c.base}\``) &&
+            cells[7] === (c.optional ? "Implemented optional" : "Required"),
+        );
+      expect(row, c.name).toBeDefined();
+      const listed = row?.[6] === "none" ? [] : (row?.[6] ?? "").split(/,\s*/);
+      const m = c.modifiers;
+      const has = [
+        ...(m.color ? ["color"] : []),
+        ...(m.size.length ? ["size"] : []),
+        ...(m.variant.length ? ["variant"] : []),
+        ...(m.shape.length ? ["shape"] : []),
+        ...(m.layout.length ? ["layout"] : []),
+      ];
+      expect(has, c.name).toEqual(listed);
+      if (m.size.length) expect(m.size, c.name).toEqual(c.name === "kbd" ? ["sm", "lg"] : SIZES);
+      // The parts of the standard's table are the parts of the registry; a class of its own is documented there, too.
+      for (const cls of row?.[2]?.match(/`([a-z-]+)`/g) ?? []) expect(classes(c), c.name).toContain(cls.slice(1, -1));
+    }
+  });
+
+  it("says which components need JavaScript, as the standard does, and which module has it", () => {
+    const standard = readFileSync(new URL("../../../docs/spec/COMPONENT_STANDARD.md", import.meta.url), "utf8");
+    const ui = JSON.parse(readFileSync(new URL("../../ui/package.json", import.meta.url), "utf8")) as {
+      exports: Record<string, unknown>;
+    };
+    const tick = "`";
+    for (const c of components) {
+      const cell = standard
+        .split("\n")
+        .map((line) => line.split("|").map((text) => text.trim()))
+        .find(
+          (cells) =>
+            cells.length === 9 &&
+            cells[2]?.startsWith(tick + c.base + tick) &&
+            cells[7] === (c.optional ? "Implemented optional" : "Required"),
+        )?.[4];
+      const expected = cell === "None" ? "none" : /^Required(?! for)/.test(cell ?? "") ? "required" : "optional";
+      expect(c.javascript, c.name).toBe(expected);
+      expect(c.module === null, c.name).toBe(expected === "none");
+      if (c.module !== null) expect(Object.keys(ui.exports), c.name).toContain(c.module.replace("@abgin/ui/", "./"));
+    }
+  });
+
+  it("names the components a behavior creates markup for", () => {
+    expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
+      ["toast", ["button"]],
+    ]);
+    expect(manifest.components["toast"]?.requires).toEqual(["button"]);
+  });
+
+  it("orders variants like the standard", () => {
+    for (const c of components)
+      expect(c.modifiers.variant, c.name).toEqual(VARIANTS.filter((v) => c.modifiers.variant.includes(v)));
+  });
+});
+
+describe("the documentation (docs/components)", () => {
+  const page = (name: string): string =>
+    readFileSync(new URL(`../../../docs/components/${name}.md`, import.meta.url), "utf8");
+
+  it("has a page for every component, with every class of it and what Required components document", () => {
+    const index = page("README");
+    for (const c of components) {
+      const text = page(c.name);
+      for (const cls of classes(c)) expect(text, `${c.name}: ${cls}`).toContain(`\`${cls}\``);
+      for (const section of ["## Classes", "## Accessibility", "## Direction", "## Standard and glass", "```html"])
+        expect(text, `${c.name}: ${section}`).toContain(section);
+      expect(index, c.name).toContain(`(${c.name}.md)`);
+    }
+  });
+
+  it("uses classes that exist, in all examples", () => {
+    const known = new Set([...Object.values(manifest.components).flatMap((c) => c.classes), ...manifest.utilities]);
+    for (const name of IMPLEMENTED)
+      for (const [, list = ""] of page(name).matchAll(/class="([^"]+)"/g))
+        for (const cls of list.split(/\s+/)) expect(known.has(cls), `${name}: ${cls}`).toBe(true);
+  });
+
+  it("references ids that exist, in all examples", () => {
+    for (const name of IMPLEMENTED)
+      for (const [, example = ""] of page(name).matchAll(/```html\n([\s\S]*?)```/g)) {
+        const ids = [...example.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+        for (const [, list = ""] of example.matchAll(
+          /(?:\sfor|aria-describedby|aria-labelledby|aria-controls|popovertarget|commandfor)="([^"]+)"/g,
+        ))
+          for (const id of list.split(/\s+/)) expect(ids, `${name}: ${id}`).toContain(id);
+      }
+  });
+});
+
+describe("metadata validation", () => {
+  const meta = (over: Partial<Component>): Component => ({
+    name: "thing",
+    base: "thing",
+    category: "data",
+    native: "<div>",
+    surfaces: [],
+    ...over,
+  });
+  it("accepts the shared vocabularies", () => {
+    expect(() => {
+      validate(
+        meta({
+          color: ["ink"],
+          modifiers: { color: true, size: ["sm"], variant: ["soft"], own: ["tall"] },
+          parts: ["title"],
+        }),
+        "thing.json",
+      );
+    }).not.toThrow();
+  });
+  it.each<[string, Partial<Component>]>([
+    ["is not in the size vocabulary", { modifiers: { size: ["small"] } }],
+    ["is not in the variant vocabulary", { modifiers: { variant: ["flat"] } }],
+    ["is a reserved modifier", { parts: ["primary"] }],
+    ["is a reserved modifier", { modifiers: { own: ["error"] } }],
+    ["disagree", { modifiers: { color: true } }],
+    ["`scale` without sizes", { scale: ["height"] }],
+    ["unknown category", { category: "other" as "data" }],
+    ["is not a class of thing", { surfaces: [{ selector: ".card", role: "control" }] }],
+    ["surface selector must be one class", { surfaces: [{ selector: ".thing .x", role: "control" }] }],
+    ["invalid base class", { base: "Thing" }],
+    ["`javascript` without a module", { javascript: "required" }],
+  ])("rejects what the grammar does not have: %s", (message, over) => {
+    expect(() => {
+      validate(meta(over), "thing.json");
+    }).toThrow(message);
+  });
+
+  it("expands the rules a component declares, and only those", () => {
+    const button = meta({
+      base: "thing",
+      color: ["content", "ink"],
+      scale: ["height"],
+      modifiers: { color: true, size: SIZES },
+    });
+    const css = expand("/* @colors */ /* @sizes */ /* @include part */", button, () => ".NAME-x { color: red }");
+    expect(css).toContain(".thing-warning {\n  --ab-thing-color: var(--ab-color-warning);");
+    expect(css).toContain("--ab-thing-content: var(--ab-color-warning-content);");
+    expect(css).toContain("--ab-private-thing-ink: var(--ab-private-ink-warning);");
+    expect(css).toContain(".thing-xs {\n  --ab-thing-height: var(--ab-control-height-xs);\n}");
+    expect(css).toContain(".thing-x { color: red }");
+    expect(css).not.toContain("--ab-thing-padding");
+    expect(css).not.toContain("vivid");
+    expect(classesOf(button)).toHaveLength(1 + SEMANTIC_ROLES.length + SIZES.length);
+  });
+});
+
+describe("component stylesheets", () => {
+  const names = (css: string, pattern: RegExp): Set<string> =>
+    new Set([...css.matchAll(pattern)].map((m) => m[1] ?? ""));
+  const declared = (css: string): Set<string> => names(css, /(?<![\w-])(--ab-[a-z0-9-]+)\s*:/g);
+  /** Custom properties read without a fallback. */
+  const needed = (css: string): Set<string> => names(css, /var\((--ab-[a-z0-9-]+)\)/g);
+
+  it("depend on tokens and base styles only: each is complete without any other component", () => {
+    const shared = new Set([...declared(file("tokens.css")), ...declared(file("base.css"))]);
+    for (const name of IMPLEMENTED) {
+      const css = file(`components/${name}.css`);
+      const own = declared(css);
+      const missing = [...needed(css)].filter((p) => !own.has(p) && !shared.has(p));
+      // A value that is meant to be invalid until a modifier sets it is declared as `initial` by its component.
+      expect(missing, name).toEqual([]);
+      expect(css.startsWith(LAYERS), name).toBe(true);
+    }
+  });
+
+  it("glass files depend on tokens, the glass base, and their own component only", () => {
+    const shared = new Set([
+      ...declared(file("tokens.css")),
+      ...declared(file("base.css")),
+      ...declared(file("glass/base.css")),
+      ...names(file("glass/base.css"), /@property (--ab-[a-z0-9-]+)/g),
+    ]);
+    for (const c of components) {
+      if (c.glass === null) continue;
+      const css = file(c.glass);
+      const own = new Set([...declared(css), ...declared(file(c.css))]);
+      expect(
+        [...needed(css)].filter((p) => !own.has(p) && !shared.has(p)),
+        c.name,
+      ).toEqual([]);
+    }
+  });
+
+  it("are free of glass, of !important, and of physical directions", () => {
+    const withStateMix = new Set(["button", "input", "select", "tabs", "textarea"]);
+    for (const name of IMPLEMENTED) {
+      const css = file(`components/${name}.css`);
+      expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
+      expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
+        new Set(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+      );
+      expect(css, name).not.toMatch(/!important/);
+      expect(css, name).not.toMatch(
+        /(?:^|[\s;{])(?:margin|padding|border)-(?:left|right)|[\s;{](?:left|right)\s*:|text-align:\s*(?:left|right)/,
+      );
+      // Everything is in the layer of components, so application styles win without specificity.
+      const outside = css
+        .slice(LAYERS.length)
+        .replace(/@layer abgin\.components \{[\s\S]*\n\}/, "")
+        .replace(/\/\*[\s\S]*?\*\//g, "");
+      expect(outside.trim(), name).toBe("");
+    }
+  });
+
+  it("take a prefix: every class is renamed, and nothing else", () => {
+    for (const c of components) {
+      const prefixed = prefixCss(file(c.css), "ab-");
+      const found = classesIn(prefixed);
+      expect(
+        found.filter((name) => !name.startsWith("ab-")),
+        c.name,
+      ).toEqual([]);
+      expect(found.map((name) => name.slice(3)).sort(), c.name).toEqual(classesIn(file(c.css)));
+      expect(declared(prefixed), c.name).toEqual(declared(file(c.css)));
+    }
+  });
+
+  it("stop their animations and transitions with reduced motion: every duration has the motion scale", () => {
+    for (const name of [
+      ...IMPLEMENTED.map((n) => `components/${n}.css`),
+      ...components.flatMap((c) => c.glass ?? []),
+    ]) {
+      const css = file(name);
+      for (const [, value = ""] of css.matchAll(/[\s;{]transition:\s*([^;}]+)/g))
+        if (value.trim() !== "none")
+          for (const part of value.split(/,(?![^(]*\))/)) expect(part, name).toContain("--ab-motion-scale");
+    }
+    // Looping animations: the rotation of busy indicators loses its angle, the progress stripe its duration.
+    expect(file("base.css")).toMatch(/@keyframes ab-spin[\s\S]*--ab-motion-scale/);
+    expect(file("components/progress.css")).toMatch(/ab-progress[^;]*calc\([^;]*--ab-motion-scale/);
+  });
+});
+
+describe("semantic colors as text (D-89)", () => {
+  const base = (theme: BuildOutput["model"]["themes"][number], path: string): Oklch => {
+    const v = theme.tokens.get(path)?.value as ColorValue;
+    return { l: v.components[0], c: v.components[1], h: v.components[2], alpha: v.alpha ?? 1 };
+  };
+  const rgb = (c: Oklch): Rgb => oklchToSrgb(c).rgb;
+  const softMix = (): number => out.model.system.get("state.soft-mix")?.value as number;
+
+  it("keeps 4.5:1 on every base color and on its soft fill, also hovered", () => {
+    for (const theme of out.model.themes) {
+      const content = base(theme, "color.base-content");
+      for (const role of SEMANTIC_ROLES) {
+        const color = base(theme, `color.${role}`);
+        const text = mixOklab(content, color, theme.ink[role]);
+        const softFill = mixOklab(role === "neutral" ? text : color, base(theme, "color.base-100"), softMix());
+        const fills = ["color.base-100", "color.base-200", "color.base-300"].map((p) => base(theme, p));
+        for (const fill of [...fills, softFill])
+          expect(contrast(rgb(text), rgb(fill)), `${theme.name} ${role}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("keeps 4.5:1 on surfaces with text of any kind, over black and over white", () => {
+    for (const theme of out.model.themes) {
+      const content = base(theme, "color.base-content");
+      const page = base(theme, "color.base-100");
+      const tint = rgb(base(theme, "material.tint"));
+      const worst = (text: Oklch): number =>
+        Math.min(...[0, 1].map((v) => contrast(rgb(text), composite(tint, theme.floors.text, [v, v, v]))));
+      for (const role of SEMANTIC_ROLES) {
+        const text = mixOklab(content, base(theme, `color.${role}`), theme.glass.ink[role]);
+        expect(worst(text), `${theme.name} ${role}`).toBeGreaterThanOrEqual(4.5);
+        expect(theme.glass.ink[role]).toBeGreaterThanOrEqual(theme.ink[role]);
+      }
+      expect(worst(mixOklab(content, page, theme.glass.muted)), `${theme.name} muted`).toBeGreaterThanOrEqual(4.5);
+      expect(worst(mixOklab(content, page, theme.glass.border)), `${theme.name} border`).toBeGreaterThanOrEqual(3);
+      expect(theme.floors.soft).toBeGreaterThanOrEqual(theme.floors.text);
+      expect(theme.floors.text).toBeGreaterThan(theme.floors.neutral);
+    }
+  });
+});

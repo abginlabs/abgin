@@ -1,0 +1,42 @@
+/* Spinner: <span class="spinner" aria-hidden="true"></span>. A picture of activity; the text next to it or the aria-busy
+   element around it is what assistive technology gets. It has the color of the text. */
+
+@layer abgin.components {
+  .spinner {
+    --ab-spinner-size: 1.25rem;
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ab-spinner-size);
+    block-size: var(--ab-spinner-size);
+    border: max(2px, calc(var(--ab-spinner-size) * 0.125)) solid color-mix(in oklab, currentcolor 25%, transparent);
+    border-block-start-color: currentcolor;
+    border-radius: var(--ab-radius-pill);
+    vertical-align: middle;
+    animation: ab-spin 0.8s linear infinite;
+  }
+
+  .spinner-xs {
+    --ab-spinner-size: 0.75rem;
+  }
+  .spinner-sm {
+    --ab-spinner-size: 1rem;
+  }
+  .spinner-md {
+    --ab-spinner-size: 1.25rem;
+  }
+  .spinner-lg {
+    --ab-spinner-size: 1.75rem;
+  }
+  .spinner-xl {
+    --ab-spinner-size: 2.5rem;
+  }
+
+  @media (forced-colors: active) {
+    .spinner {
+      border-color: CanvasText;
+      border-block-start-color: transparent;
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+/* Toolbar, glass: a bar surface. With data-surface="container" and data-glass-group the toolbar has no material, and its buttons
+   are the surfaces, which merge. */
+
+@layer abgin.appearance {
+  /* @include bar-glass toolbar */
+  .toolbar {
+    border-radius: var(--ab-private-shape-radius, var(--ab-toolbar-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  .toolbar:where([data-surface="container"]) {
+    --ab-toolbar-bg: color-mix(
+      in oklab,
+      var(--ab-private-toolbar-fill) calc((1 - var(--ab-private-gw)) * 100%),
+      transparent
+    );
+    --ab-toolbar-border: color-mix(
+      in oklab,
+      var(--ab-color-border) calc((1 - var(--ab-private-gw)) * 100%),
+      transparent
+    );
+
+    --ab-private-toolbar-none: var(--ab-private-if-glass) var(--ab-private-if-transparent) none;
+
+    backdrop-filter: none;
+    box-shadow: var(--ab-private-toolbar-none, var(--ab-toolbar-shadow));
+  }
+}

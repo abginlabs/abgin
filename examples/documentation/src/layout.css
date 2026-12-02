@@ -1,0 +1,22 @@
+body {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 4vi, 2rem);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.background-content {
+  padding: 1rem;
+}
+
+.background .card {
+  max-inline-size: 26rem;
+}

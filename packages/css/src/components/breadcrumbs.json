@@ -1,0 +1,10 @@
+{
+  "name": "breadcrumbs",
+  "base": "breadcrumbs",
+  "category": "navigation",
+  "native": "<nav> with <ol>",
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "surfaces": []
+}

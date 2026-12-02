@@ -1,0 +1,33 @@
+# Workspace packages and the version catalog (one version per tool, shared by every package).
+packages:
+  - packages/*
+  - apps/*
+  - tests/size
+
+catalog:
+  "@arethetypeswrong/cli": 0.18.5
+  "@axe-core/playwright": 4.14.0
+  "@eslint/js": 10.0.1
+  "@playwright/test": 1.65.1
+  "@types/node": 26.6.6
+  browserslist: 4.29.6
+  eslint: 10.15.0
+  globals: 17.14.0
+  lightningcss: 1.33.0
+  prettier: 3.10.1
+  publint: 0.3.25
+  rolldown: 1.3.3
+  stylelint: 18.0.0
+  tailwindcss: 4.3.5
+  typescript: 6.0.3
+  typescript-eslint: 8.73.0
+  vite: 8.3.8
+  vitest: 5.1.1
+
+# Exact versions in package.json files; the lockfile pins transitive dependencies. pnpm's default minimum
+# release age (one day) applies to every dependency; no exclusions.
+savePrefix: ""
+
+# Package scripts set environment variables with `NAME=value command`; the emulator makes that work in
+# Windows shells too.
+shellEmulator: true

@@ -1,0 +1,53 @@
+/* Button group: <div class="join" role="group" aria-label="View"> with .join-item buttons, inputs, or selects. The items
+   share one outline; everything else stays theirs. */
+
+@layer abgin.components {
+  .join {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+  .join-vertical {
+    flex-direction: column;
+  }
+
+  .join-item {
+    min-inline-size: 0;
+  }
+
+  /* @include join-corners */
+
+  /* Two fills next to each other need a line between them; bordered items have one. */
+  .join:where(:not(.join-vertical)) > .join-item:where(.btn:not(.btn-outline, :nth-last-child(1 of .join-item))) {
+    border-inline-end-color: color-mix(in oklab, currentcolor 25%, transparent);
+  }
+  .join-vertical > .join-item:where(.btn:not(.btn-outline, :nth-last-child(1 of .join-item))) {
+    border-block-end-color: color-mix(in oklab, currentcolor 25%, transparent);
+  }
+
+  /* A size for all items; an item's own size wins. */
+  .join-xs {
+    --ab-private-height: var(--ab-control-height-xs);
+    --ab-private-padding: var(--ab-control-padding-xs);
+    --ab-private-text: var(--ab-control-text-xs);
+  }
+  .join-sm {
+    --ab-private-height: var(--ab-control-height-sm);
+    --ab-private-padding: var(--ab-control-padding-sm);
+    --ab-private-text: var(--ab-control-text-sm);
+  }
+  .join-md {
+    --ab-private-height: var(--ab-control-height-md);
+    --ab-private-padding: var(--ab-control-padding-md);
+    --ab-private-text: var(--ab-control-text-md);
+  }
+  .join-lg {
+    --ab-private-height: var(--ab-control-height-lg);
+    --ab-private-padding: var(--ab-control-padding-lg);
+    --ab-private-text: var(--ab-control-text-lg);
+  }
+  .join-xl {
+    --ab-private-height: var(--ab-control-height-xl);
+    --ab-private-padding: var(--ab-control-padding-xl);
+    --ab-private-text: var(--ab-control-text-xl);
+  }
+}

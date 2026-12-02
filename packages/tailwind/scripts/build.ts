@@ -1,0 +1,337 @@
+// Builds the data of @abgin/tailwind (D-101) from the built @abgin/css style sheets: the global rules (tokens, themes, the
+// reset and base, the glass tokens) as Tailwind base styles, and every component, glass, and utility rule with the class
+// Tailwind registers it under and its cascade level (scripts/convert.ts). Writes dist/data.js and dist/data.d.ts; the
+// plugin applies the options (prefix, glass, components) when Tailwind loads it.
+// Usage: node scripts/build.ts (from packages/tailwind, after @abgin/css is built).
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { SEMANTIC_ROLES } from "../../css/scripts/components.ts";
+import { CONFIG_ATTRIBUTES } from "../../css/scripts/prefix.ts";
+import {
+  cascadeLevels,
+  conflicts,
+  parseCss,
+  parseSelector,
+  specificity,
+  splitList,
+  subject,
+  writeSelector,
+  type Complex,
+  type CssNode,
+  type Declaration,
+  type Part,
+  type Rule,
+} from "./convert.ts";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const CSS = join(dirname(createRequire(import.meta.url).resolve("@abgin/css/package.json")), "dist");
+/** Stands for the prefix in the data; the plugin replaces it (`""` without a prefix). */
+export const PREFIX = "abginprefix0-";
+/** Stands for the base classes of the glass components the plugin includes. */
+export const ANCHORS = "%abgin-anchors%";
+const LAYERS = ["components", "appearance", "utilities"] as const;
+/**
+ * Classes that a behavior adds to the page, which no source file contains: their rules are registered under the base
+ * class of the component (the tabs behavior creates the mark of the selected tab, `.tabs-indicator`).
+ */
+const CREATED: ReadonlySet<string> = new Set(["tabs-indicator"]);
+const GLOBAL_LAYERS = ["reset", "tokens", "base"] as const;
+
+interface Meta {
+  name: string;
+  base: string;
+  requires?: string[];
+  modifiers: { color: boolean; size: string[]; variant: string[]; shape: string[] };
+  css: string;
+  glass: string | null;
+}
+
+const read = (file: string): string => readFileSync(join(CSS, file), "utf8");
+const components = (JSON.parse(read("components.json")) as { components: Meta[] }).components;
+const options = { prefix: PREFIX, attributes: CONFIG_ATTRIBUTES };
+
+/** A Tailwind CSS-in-JS object; values that repeat a property are arrays. */
+type CssObject = { [key: string]: string | string[] | CssObject | CssObject[] };
+
+function declarations(list: readonly Declaration[]): CssObject {
+  const out: CssObject = {};
+  for (const [property, raw] of list) {
+    const value = property === "--ab-prefix" ? `"${PREFIX}"` : raw;
+    const seen = out[property];
+    out[property] =
+      seen === undefined ? value : [...(Array.isArray(seen) ? (seen as string[]) : [seen as string]), value];
+  }
+  return out;
+}
+
+const prefixList = (selector: string): string =>
+  splitList(selector)
+    .map((s) => writeSelector(parseSelector(s), options))
+    .join(", ");
+
+/** At-rules that define a name (a keyframes animation, a position option, a registered property): global styles. */
+const DEFINITIONS = ["property", "keyframes", "position-try", "font-face"];
+function definition(node: CssNode & { type: "at" }): CssObject {
+  const body: CssObject = declarations(node.declarations);
+  for (const child of node.children) {
+    if (child.type !== "rule") throw new Error(`Unexpected content in @${node.name}`);
+    body[child.selector] = declarations(child.declarations);
+  }
+  return { [`@${node.name} ${node.prelude}`]: body };
+}
+
+/** Global rules, in order, as Tailwind base styles: each Abgin layer stays a layer of its own inside Tailwind's base. */
+function globalStyles(nodes: readonly CssNode[], layer: string | null = null): CssObject[] {
+  const out: CssObject[] = [];
+  for (const node of nodes) {
+    if (node.type === "statement") continue;
+    if (node.type === "rule") {
+      if (!layer) throw new Error(`Unlayered rule ${node.selector}`);
+      out.push({ [prefixList(node.selector)]: declarations(node.declarations) });
+    } else if (node.name === "layer") {
+      const name = node.prelude.replace(/^abgin\./, "");
+      if (!(GLOBAL_LAYERS as readonly string[]).includes(name)) continue;
+      out.push({ [`@layer abgin.${name}`]: globalStyles(node.children, name) });
+    } else if (DEFINITIONS.includes(node.name)) {
+      out.push(definition(node));
+    } else {
+      if (!layer) throw new Error(`Unlayered @${node.name}`);
+      out.push({ [`@${node.name} ${node.prelude}`.trim()]: globalStyles(node.children, layer) });
+    }
+  }
+  return out;
+}
+
+interface Entry extends Rule {
+  /** Written selector, with the prefix and the anchor placeholders. */
+  readonly selector: string;
+  /** The selector as @abgin/css writes it. */
+  readonly source: string;
+  readonly conditions: readonly string[];
+  readonly declarations: readonly Declaration[];
+}
+
+let order = 0;
+/**
+ * Component, glass, and utility rules of one style sheet, one entry per complex selector. Definitions (`@keyframes`,
+ * `@position-try`) go to `defs`; the plugin adds them as base styles when it includes the component.
+ */
+function entries(
+  group: string,
+  nodes: readonly CssNode[],
+  anchor: string | null,
+  defs: CssObject[] = [],
+  layer = -1,
+  conditions: string[] = [],
+): Entry[] {
+  const out: Entry[] = [];
+  for (const node of nodes) {
+    if (node.type === "statement") continue;
+    if (node.type === "at") {
+      if (node.name === "layer") {
+        const index = (LAYERS as readonly string[]).indexOf(node.prelude.replace(/^abgin\./, ""));
+        if (index >= 0) out.push(...entries(group, node.children, anchor, defs, index, conditions));
+      } else if (layer >= 0) {
+        if (DEFINITIONS.includes(node.name)) {
+          if (conditions.length) throw new Error(`@${node.name} inside a condition`);
+          defs.push(definition(node));
+        } else
+          out.push(
+            ...entries(group, node.children, anchor, defs, layer, [
+              ...conditions,
+              `@${node.name} ${node.prelude}`.trim(),
+            ]),
+          );
+      }
+      continue;
+    }
+    if (layer < 0) continue;
+    for (const text of splitList(node.selector)) {
+      const selector = parseSelector(text);
+      const last = [...selector].reverse().find((p): p is Part & { kind: "class" } => p.kind === "class") ?? null;
+      const key = last && CREATED.has(last.name) && anchor ? null : last;
+      out.push({
+        selector: key ? writeSelector(selector, { ...options, key }) : anchored(selector, anchor, text),
+        source: text,
+        conditions,
+        declarations: node.declarations,
+        layer,
+        group,
+        key: key ? key.name : (anchor ?? ""),
+        order: order++,
+        specificity: specificity(selector),
+        subject: subject(selector),
+        properties: node.declarations.map(([p]) => p),
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * A selector without a class of its own, registered under `anchor`: `:is(:where(.btn:not(*)), [data-x])` matches what
+ * `[data-x]` matches, with its specificity. A pseudo-element stays outside `:is()`.
+ */
+function anchored(selector: Complex, anchor: string | null, text: string): string {
+  if (!anchor) throw new Error(`${text}: a selector without a class outside a component`);
+  const at = selector.findIndex((p) => p.kind === "pseudo" && p.element);
+  const head = at < 0 ? selector : selector.slice(0, at);
+  const tail = at < 0 ? [] : selector.slice(at);
+  const written = head.length ? writeSelector(head, { ...options, key: null }) : "*";
+  return `:is(:where(${anchor}), ${written})${tail.length ? writeSelector(tail, { ...options, key: null }) : ""}`;
+}
+
+// Read every style sheet in the order of abgin.css: tokens and base, the components, the glass, the utilities.
+const tokens = parseCss(read("tokens.css"));
+const base = parseCss(read("base.css"));
+const glassBaseNodes = parseCss(read("glass/base.css"));
+const parsed = components.map((meta) => ({
+  meta,
+  standard: parseCss(read(meta.css)),
+  glass: meta.glass ? parseCss(read(meta.glass)) : null,
+}));
+const anchorOf = (meta: Meta): string => `.${PREFIX}${meta.base}:not(*)`;
+const standard = parsed.map((c) => {
+  const defs: CssObject[] = [];
+  return { ...c, defs, rules: entries(c.meta.name, c.standard, anchorOf(c.meta), defs) };
+});
+const glassDefs: CssObject[] = [];
+const glassGlobal = entries("glass", glassBaseNodes, ANCHORS, glassDefs);
+const glass = parsed.map((c) => {
+  const defs: CssObject[] = [];
+  return { ...c, defs, rules: c.glass ? entries(c.meta.name, c.glass, anchorOf(c.meta), defs) : [] };
+});
+const utilities = entries("utilities", parseCss(read("utilities.css")), null);
+if (glassDefs.length || glass.some((c) => c.defs.length)) throw new Error("Definitions in a glass layer");
+
+// Exclusive modifier families: an element never has two sizes, two colors, two variants, or two shapes of one component.
+const exclusive = new Map<string, string>();
+for (const meta of components) {
+  const families = {
+    color: meta.modifiers.color ? [...SEMANTIC_ROLES] : [],
+    size: meta.modifiers.size,
+    variant: meta.modifiers.variant,
+    shape: meta.modifiers.shape,
+  };
+  for (const [family, names] of Object.entries(families))
+    for (const name of names) exclusive.set(`${meta.base}-${name}`, `${meta.name}:${family}`);
+}
+
+// Global glass rules that no component rule can conflict with are base styles, in a layer after the tokens; the others
+// are registered under the base class of every glass component the plugin includes, one copy each.
+const componentRules = [...standard.flatMap((c) => c.rules), ...glass.flatMap((c) => c.rules), ...utilities];
+const glassAnchored = glassGlobal.filter((e) => conflicts(e, componentRules, exclusive));
+for (let grown = true; grown;) {
+  // A rule that conflicts with an anchored one must stay in the same layer as it.
+  const more = glassGlobal.filter((e) => !glassAnchored.includes(e) && conflicts(e, glassAnchored, exclusive));
+  glassAnchored.push(...more);
+  grown = more.length > 0;
+}
+glassAnchored.sort((a, b) => a.order - b.order);
+const glassAppearance = glassGlobal.filter((e) => !glassAnchored.includes(e));
+
+const all: Entry[] = [
+  ...standard.flatMap((c) => c.rules),
+  ...glassAnchored,
+  ...glass.flatMap((c) => c.rules),
+  ...utilities,
+];
+const levels = cascadeLevels(
+  all.map((e) => ({ ...e, subject: { ...e.subject, classes: e.subject.classes } })),
+  exclusive,
+);
+const levelOf = new Map(all.map((e, i) => [e, levels[i] ?? 0]));
+const depth = Math.max(...levels) + 1;
+
+type Compact = [selector: string, level: number, conditions: string[], declarations: CssObject];
+const compact = (list: readonly Entry[]): Compact[] =>
+  list.map((e) => [e.selector, levelOf.get(e) ?? 0, [...e.conditions], declarations(e.declarations)]);
+
+/** The color tokens, for Tailwind's color utilities (`bg-primary`, `text-base-content/70`). */
+const colors = [
+  ...new Set([...read("tokens.css").matchAll(/--ab-color-([a-z0-9-]+):/g)].map((m) => m[1] ?? "")),
+].sort();
+
+const data = {
+  version: (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version: string }).version,
+  prefix: PREFIX,
+  anchors: ANCHORS,
+  depth,
+  colors,
+  // The order of Abgin's layers inside Tailwind's base layer, as @abgin/css declares it.
+  base: [
+    { [`@layer ${GLOBAL_LAYERS.map((l) => `abgin.${l}`).join(", ")}, abgin.appearance`]: {} },
+    ...globalStyles(tokens),
+    ...globalStyles(base),
+  ],
+  glassBase: [
+    ...globalStyles(glassBaseNodes),
+    {
+      "@layer abgin.appearance": glassAppearance.map((e) => {
+        let body: CssObject = declarations(e.declarations);
+        for (const condition of [...e.conditions].reverse()) body = { [condition]: body };
+        return { [prefixList(e.source)]: body };
+      }),
+    },
+  ],
+  glassGlobal: compact(glassAnchored),
+  components: Object.fromEntries(
+    standard.map((c, index) => [
+      c.meta.name,
+      {
+        base: c.meta.base,
+        requires: c.meta.requires ?? [],
+        defs: c.defs,
+        standard: compact(c.rules),
+        glass: compact(glass[index]?.rules ?? []),
+      },
+    ]),
+  ),
+  utilities: compact(utilities),
+};
+
+mkdirSync(join(ROOT, "dist"), { recursive: true });
+writeFileSync(
+  join(ROOT, "dist", "data.js"),
+  `// Generated by scripts/build.ts from @abgin/css ${data.version}; do not edit.\nexport default ${JSON.stringify(data)};\n`,
+);
+writeFileSync(
+  join(ROOT, "dist", "data.d.ts"),
+  `// Generated by scripts/build.ts; do not edit.
+export type CssObject = { [key: string]: string | string[] | CssObject | CssObject[] };
+/** [selector, cascade level, conditions, declarations] */
+export type Entry = [selector: string, level: number, conditions: string[], declarations: CssObject];
+export interface ComponentData {
+  base: string;
+  requires: string[];
+  /** Keyframes and position options of the component, as base styles. */
+  defs: CssObject[];
+  standard: Entry[];
+  glass: Entry[];
+}
+export interface Data {
+  version: string;
+  prefix: string;
+  anchors: string;
+  depth: number;
+  /** Names of the color tokens: primary for --ab-color-primary. */
+  colors: string[];
+  base: CssObject[];
+  glassBase: CssObject[];
+  glassGlobal: Entry[];
+  components: Record<string, ComponentData>;
+  utilities: Entry[];
+}
+declare const data: Data;
+export default data;
+`,
+);
+const counts = all.length;
+const histogram = levels.reduce<number[]>((h, l) => ((h[l] = (h[l] ?? 0) + 1), h), []);
+console.log(
+  `@abgin/tailwind: ${String(counts)} rules of ${String(components.length)} components, ${String(depth)} cascade levels ` +
+    `(${histogram.map((n, l) => `${String(l)}: ${String(n)}`).join(", ")}).`,
+);

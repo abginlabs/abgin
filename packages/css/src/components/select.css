@@ -1,0 +1,45 @@
+/* Select: <select class="select">. The list of options is the browser's. */
+
+@layer abgin.components {
+  /* @include text-control */
+
+  .select {
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  /* The chevron: two triangles drawn in the text color, at the inline end. Positions of background images are physical, so
+     the direction sign places it. */
+  .select:where(:not([multiple], [size]:not([size="1"]))) {
+    --ab-private-select-arrow: 0.375rem;
+    --ab-private-select-end: calc(var(--ab-select-padding) * 0.75 + var(--ab-private-select-arrow));
+
+    padding-inline-end: calc(var(--ab-select-padding) * 1.25 + var(--ab-private-select-arrow) * 2);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentcolor 50%),
+      linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+    background-position:
+      calc(50% + var(--ab-direction-sign) * (50% - var(--ab-private-select-end)) - var(--ab-private-select-arrow) / 2)
+        50%,
+      calc(50% + var(--ab-direction-sign) * (50% - var(--ab-private-select-end)) + var(--ab-private-select-arrow) / 2)
+        50%;
+    background-size: var(--ab-private-select-arrow) var(--ab-private-select-arrow);
+    background-repeat: no-repeat;
+  }
+  .select:where([multiple], [size]:not([size="1"])) {
+    padding-block: calc(var(--ab-space) * 1.5);
+    overflow: auto;
+  }
+  /* The list that drops down. In a list box the browser marks the selected options with colors of its own. */
+  .select:where(:not([multiple], [size]:not([size="1"]))) > :where(option, optgroup) {
+    background-color: var(--ab-color-base-100);
+    color: var(--ab-color-base-content);
+  }
+
+  /* Gradients are not painted in forced colors: the system draws its own arrow. */
+  @media (forced-colors: active) {
+    .select {
+      appearance: auto;
+    }
+  }
+}

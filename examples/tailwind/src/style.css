@@ -1,0 +1,9 @@
+/* Tailwind CSS 4 with Abgin: one plugin line adds the tokens, themes, colors, and the component classes the sources use. */
+@import "tailwindcss";
+@plugin "@abgin/tailwind";
+
+/* Tailwind's `dark:` variant follows Abgin's theme attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Classes that only JavaScript creates are in no source file: the toaster's are named here. */
+@source inline("toast-region toast toast-success toast-body btn btn-ghost btn-square btn-sm");

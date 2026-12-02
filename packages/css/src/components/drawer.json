@@ -1,0 +1,13 @@
+{
+  "name": "drawer",
+  "base": "drawer",
+  "category": "overlays",
+  "native": "<dialog>, <div popover>",
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["end", "block-end"]
+  },
+  "javascript": "optional",
+  "module": "drawer",
+  "surfaces": [{ "selector": ".drawer", "role": "overlay" }]
+}

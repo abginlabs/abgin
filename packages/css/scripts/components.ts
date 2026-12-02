@@ -1,0 +1,214 @@
+// Component registry (COMPONENT_STANDARD.md sections 2 and 13, D-88). Every component has a metadata file next to its
+// stylesheet. It is the single source for the class API: the modifier families are validated against the shared
+// vocabularies, repeated rules (semantic colors, sizes) are generated from it, and `components.json` publishes it.
+//
+// Stylesheets mark generated rules with comments, so the sources stay plain CSS:
+//   /* @colors */         one rule per semantic color, setting the color tokens of the component
+//   /* @sizes */          one rule per size, from the control scale
+//   /* @floors */         one rule per semantic color with its legibility floor (glass stylesheets)
+//   /* @include name */   src/shared/name.css, with NAME replaced by the component's base class
+//   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`)
+
+import { validateComponent, type ComponentMeta } from "./surfaces.ts";
+
+export const SEMANTIC_ROLES = [
+  "primary",
+  "secondary",
+  "accent",
+  "neutral",
+  "info",
+  "success",
+  "warning",
+  "error",
+] as const;
+export const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+export const VARIANTS = ["soft", "outline", "ghost", "link"] as const;
+export const SHAPES = ["pill", "square", "circle"] as const;
+export const LAYOUTS = ["block", "wide"] as const;
+export const CATEGORIES = ["actions", "forms", "data", "navigation", "feedback", "overlays", "layout"] as const;
+
+export interface Modifiers {
+  /** The component takes the semantic colors. */
+  readonly color?: boolean;
+  readonly size?: readonly string[];
+  readonly variant?: readonly string[];
+  readonly shape?: readonly string[];
+  readonly layout?: readonly string[];
+  /** Modifiers of this component only (COMPONENT_STANDARD.md section 11). */
+  readonly own?: readonly string[];
+}
+
+export interface Component extends ComponentMeta {
+  /** The base class; every other class of the component starts with it, except those of `classes`. */
+  readonly base: string;
+  readonly category: (typeof CATEGORIES)[number];
+  readonly native: string;
+  /** Opt-in presentation component with its own stylesheet outside the default bundles. */
+  readonly optional?: true;
+  readonly parts?: readonly string[];
+  /** Further classes of the component whose names the catalog fixes (`tab` of the tabs). */
+  readonly classes?: readonly string[];
+  readonly modifiers?: Modifiers;
+  /** JavaScript the component needs, in both appearances, and the module of `@abgin/ui` that has it. */
+  readonly javascript?: "none" | "optional" | "required";
+  readonly module?: string;
+  /** Components whose classes its JavaScript writes, so a scan of an application's sources cannot see them. */
+  readonly requires?: readonly string[];
+  /**
+   * What a semantic color sets besides `--ab-<base>-color`: `content` (`--ab-<base>-content`, the color on it) and `ink`
+   * (how much of the text color is mixed into the color so it is legible as text).
+   */
+  readonly color?: readonly ("content" | "ink")[];
+  /** Component tokens a size sets from the control scale: `height`, `padding`, `font-size`. */
+  readonly scale?: readonly ("height" | "padding" | "font-size")[];
+}
+
+const VOCABULARY: Readonly<Record<string, readonly string[]>> = {
+  size: SIZES,
+  variant: VARIANTS,
+  shape: SHAPES,
+  layout: LAYOUTS,
+};
+const RESERVED = new Set<string>([...SEMANTIC_ROLES, ...SIZES, ...VARIANTS, ...SHAPES, ...LAYOUTS]);
+/** Parts of the approved catalog that are reserved words; their components do not have that family (D-88). */
+const APPROVED_PARTS: ReadonlySet<string> = new Set(["field-error", "navbar-link"]);
+const WORD = /^[a-z][a-z0-9-]*$/;
+
+/** Checks a metadata file against the grammar of COMPONENT_STANDARD.md section 2. */
+export function validate(meta: Component, file: string): void {
+  validateComponent(meta, file);
+  const problem = (text: string): never => {
+    throw new Error(`${file}: ${text}`);
+  };
+  if (!WORD.test(meta.base)) problem(`invalid base class "${meta.base}"`);
+  if (!CATEGORIES.includes(meta.category)) problem(`unknown category "${meta.category}"`);
+  if (!meta.native) problem("no native basis");
+  for (const word of meta.classes ?? []) if (!WORD.test(word)) problem(`invalid class "${word}"`);
+  if ((meta.javascript ?? "none") !== "none" && !meta.module) problem("`javascript` without a module");
+  if (meta.module && (meta.javascript ?? "none") === "none") problem("a module without `javascript`");
+  for (const [family, words] of Object.entries(VOCABULARY))
+    for (const word of meta.modifiers?.[family as "size"] ?? [])
+      if (!words.includes(word)) problem(`"${word}" is not in the ${family} vocabulary`);
+  for (const word of [...(meta.parts ?? []), ...(meta.modifiers?.own ?? [])]) {
+    if (!WORD.test(word)) problem(`invalid class part "${word}"`);
+    if (RESERVED.has(word) && !APPROVED_PARTS.has(`${meta.base}-${word}`)) problem(`"${word}" is a reserved modifier`);
+  }
+  if (Boolean(meta.color) !== Boolean(meta.modifiers?.color)) problem("`color` and `modifiers.color` disagree");
+  if (meta.scale && !meta.modifiers?.size) problem("`scale` without sizes");
+  for (const s of meta.surfaces)
+    if (!isOwn(s.selector.slice(1), meta)) problem(`surface ${s.selector} is not a class of ${meta.base}`);
+}
+
+/** Whether a class belongs to the component. */
+export const isOwn = (name: string, meta: Component): boolean =>
+  name === meta.base || name.startsWith(`${meta.base}-`) || (meta.classes ?? []).includes(name);
+
+/** Every class of a component, the base class first. */
+export function classesOf(meta: Component): string[] {
+  const m = meta.modifiers ?? {};
+  const words = [
+    ...(meta.parts ?? []),
+    ...(m.color ? SEMANTIC_ROLES : []),
+    ...(m.size ?? []),
+    ...(m.variant ?? []),
+    ...(m.shape ?? []),
+    ...(m.layout ?? []),
+    ...(m.own ?? []),
+  ];
+  return [meta.base, ...(meta.classes ?? []), ...words.map((word) => `${meta.base}-${word}`)];
+}
+
+function colors(meta: Component, css: string): string {
+  const { base } = meta;
+  // Neutral has no hue of its own: where a color must stand out from the page, its text color takes the place.
+  const vivid = `--ab-private-${base}-vivid`;
+  return SEMANTIC_ROLES.map(
+    (role) =>
+      `.${base}-${role} {\n` +
+      `  --ab-${base}-color: var(--ab-color-${role});\n` +
+      (meta.color?.includes("content") ? `  --ab-${base}-content: var(--ab-color-${role}-content);\n` : "") +
+      (meta.color?.includes("ink") ? `  --ab-private-${base}-ink: var(--ab-private-ink-${role});\n` : "") +
+      (role === "neutral" && css.includes(`var(${vivid}`) ? `  ${vivid}: var(--ab-${base}-text);\n` : "") +
+      "}",
+  ).join("\n");
+}
+
+function sizes(meta: Component): string {
+  const token = { height: "height", padding: "padding", "font-size": "text" } as const;
+  return SIZES.map(
+    (size) =>
+      `.${meta.base}-${size} {\n` +
+      (meta.scale ?? [])
+        .map((name) => `  --ab-${meta.base}-${name}: var(--ab-control-${token[name]}-${size});\n`)
+        .join("") +
+      "}",
+  ).join("\n");
+}
+
+function floors(meta: Component): string {
+  return SEMANTIC_ROLES.map(
+    (role) =>
+      `.${meta.base}-${role} {\n  --ab-private-${meta.base}-floor: max(var(--ab-material-legibility-floor-${role}), var(--ab-private-floor-${role}));\n}`,
+  ).join("\n");
+}
+
+/** Replaces the markers of a component stylesheet; `shared` reads a file of src/shared. */
+export function expand(css: string, meta: Component, shared: (name: string) => string): string {
+  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+))?) \*\//g;
+  return css.replace(marker, (_, kind: string, name?: string, cls?: string) => {
+    if (kind === "colors") return colors(meta, css);
+    if (kind === "sizes") return sizes(meta);
+    if (kind === "floors") return floors(meta);
+    const text = shared(name ?? "")
+      .replaceAll("NAME", meta.base)
+      .replaceAll("CLASS", cls ?? meta.base);
+    return expand(text, meta, shared);
+  });
+}
+
+/** A component as `components.json` publishes it: the class API, for documentation, tools, and tests. */
+export interface PublishedComponent {
+  readonly name: string;
+  readonly base: string;
+  readonly category: string;
+  readonly native: string;
+  readonly optional?: true;
+  readonly parts: readonly string[];
+  /** Classes that do not start with the base class. */
+  readonly classes: readonly string[];
+  readonly modifiers: Required<Modifiers>;
+  readonly surfaces: ComponentMeta["surfaces"];
+  /** JavaScript the component needs, and the entry point that has it (`@abgin/ui/tabs`). */
+  readonly javascript: "none" | "optional" | "required";
+  readonly module: string | null;
+  readonly requires: readonly string[];
+  readonly css: string;
+  readonly glass: string | null;
+}
+
+export function publish(meta: Component, glass: boolean): PublishedComponent {
+  const m = meta.modifiers ?? {};
+  return {
+    name: meta.name,
+    base: meta.base,
+    category: meta.category,
+    native: meta.native,
+    ...(meta.optional ? { optional: meta.optional } : {}),
+    parts: meta.parts ?? [],
+    classes: meta.classes ?? [],
+    modifiers: {
+      color: m.color ?? false,
+      size: m.size ?? [],
+      variant: m.variant ?? [],
+      shape: m.shape ?? [],
+      layout: m.layout ?? [],
+      own: m.own ?? [],
+    },
+    surfaces: meta.surfaces,
+    javascript: meta.javascript ?? "none",
+    module: meta.module ? `@abgin/ui/${meta.module}` : null,
+    requires: meta.requires ?? [],
+    css: `components/${meta.name}.css`,
+    glass: glass ? `glass/${meta.name}.css` : null,
+  };
+}

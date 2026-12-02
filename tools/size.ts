@@ -1,0 +1,574 @@
+// Bundle-size and module-graph measurement (BUILD_AND_DISTRIBUTION.md section 10). Builds every fixture in
+// tests/size/fixtures with the production pipeline (Rolldown for JavaScript, Lightning CSS for CSS), measures
+// minified, gzip (level 9), and Brotli (quality 11) bytes, records the module list of every chunk, and fails if a
+// standard fixture contains a glass module, experiment code, a GPU API reference, or glass CSS, if the loader
+// fixture's entry chunk contains the engine, if the engine chunk contains motion or a backend, if a behavior contains a module it
+// does not need (tabs with modal code, a navbar with toasts), or if an unused export is not tree-shaken. Sizes are compared with the accepted ones and the budgets of tests/size/budgets.json (D-87); the
+// check fails when a size exceeds its budget or grew beyond the margin.
+// Usage: node tools/size.ts [--accept] (after pnpm run build). Writes artifacts/verification/size-report.{json,md};
+// `--accept` takes the measured sizes as the accepted ones.
+
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, relative, resolve as resolvePath } from "node:path";
+import { fileURLToPath } from "node:url";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
+import browserslist from "browserslist";
+import { browserslistToTargets, bundleAsync, transform } from "lightningcss";
+import { rolldown } from "rolldown";
+import { checkMarkup, importCss, selectCss, type ClassManifest } from "../packages/css/src/select.ts";
+import { build as buildTailwind } from "../packages/tailwind/tests/compile.ts";
+import { accept, evaluate, failures, table, type BudgetFile } from "./size-budgets.ts";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const FIXTURES = join(ROOT, "tests", "size", "fixtures");
+const BUILD = join(ROOT, "tests", "size", ".build");
+const TARGETS = browserslistToTargets(browserslist("baseline widely available with downstream"));
+const requireFromFixtures = createRequire(join(ROOT, "tests", "size", "package.json"));
+
+/** Fixtures allowed to contain glass code (lite CSS, the loader); every other fixture is standard-only. */
+const GLASS_FIXTURES = new Set(["glass-lite", "glass-loader", "glass-webgl"]);
+/** Fixtures whose entry chunk may contain the loader but no engine module (BUILD_AND_DISTRIBUTION.md 8.1). */
+const LOADER_FIXTURES = new Set(["glass-loader", "glass-webgl"]);
+/** The only fixture that may reference WebGL: in its lazy backend chunk, and in the descriptor's capability check. */
+const WEBGL_FIXTURE = "glass-webgl";
+const REPORT_DIR = join(ROOT, "artifacts", "verification");
+const BUDGETS = join(ROOT, "tests", "size", "budgets.json");
+/** Modules a fixture must not contain, although the entry it imports from exports them (tree shaking). */
+const TREE_SHAKEN: Record<string, RegExp> = {
+  "core-root": /@abgin\/core\/dist\/(lifecycle|scheduler)\.js$/,
+  "ui-single":
+    /@abgin\/ui\/dist\/(announce|behavior|direction|keyboard)\.js$|@abgin\/core\/dist\/(scheduler|features)\.js$/,
+};
+
+interface Sizes {
+  min: number;
+  gzip: number;
+  brotli: number;
+}
+interface Chunk extends Sizes {
+  file: string;
+  kind: "entry" | "lazy";
+  modules: string[];
+}
+interface FixtureResult {
+  name: string;
+  css: Sizes | null;
+  js: Chunk[];
+  violations: string[];
+}
+
+function measure(code: string): Sizes {
+  const buffer = Buffer.from(code);
+  return {
+    min: buffer.length,
+    gzip: gzipSync(buffer, { level: 9 }).length,
+    brotli: brotliCompressSync(buffer, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length,
+  };
+}
+
+/** Workspace-relative module id with the package name in place of its path (`@abgin/core/dist/config.js`). */
+function moduleName(id: string): string {
+  if (id.startsWith("\0")) return `virtual:${id.slice(1)}`;
+  const path = relative(ROOT, id.replace(/\?.*$/, "")).replaceAll("\\", "/");
+  return path.replace(/^packages\/([^/]+)\//, "@abgin/$1/").replace(/^tests\/size\/fixtures\//, "fixture:");
+}
+
+async function buildJs(name: string, entry: string): Promise<Chunk[]> {
+  const bundle = await rolldown({ input: entry, platform: "browser", logLevel: "warn" });
+  const { output } = await bundle.write({
+    dir: join(BUILD, name),
+    format: "esm",
+    minify: true,
+    entryFileNames: "[name].js",
+    chunkFileNames: "[name]-[hash].js",
+  });
+  await bundle.close();
+  return output
+    .filter((o) => o.type === "chunk")
+    .map((chunk) => ({
+      file: chunk.fileName,
+      kind: chunk.isEntry ? "entry" : "lazy",
+      // Modules of which something is left after tree shaking.
+      modules: chunk.moduleIds
+        .filter((id) => (chunk.modules[id]?.renderedLength ?? 1) > 0)
+        .map(moduleName)
+        .sort(),
+      ...measure(chunk.code),
+    }));
+}
+
+async function buildCss(name: string, entry: string): Promise<{ sizes: Sizes; code: string }> {
+  const { code } = await bundleAsync({
+    filename: entry,
+    minify: true,
+    targets: TARGETS,
+    resolver: {
+      resolve(specifier: string, from: string): string {
+        return specifier.startsWith(".")
+          ? resolvePath(dirname(from), specifier)
+          : requireFromFixtures.resolve(specifier);
+      },
+    },
+  });
+  const css = code.toString();
+  mkdirSync(join(BUILD, name), { recursive: true });
+  writeFileSync(join(BUILD, name, "entry.css"), css);
+  return { sizes: measure(css), code: css };
+}
+
+rmSync(BUILD, { recursive: true, force: true });
+const results: FixtureResult[] = [];
+for (const name of readdirSync(FIXTURES).sort()) {
+  const dir = join(FIXTURES, name);
+  const violations: string[] = [];
+  const standardOnly = !GLASS_FIXTURES.has(name);
+  let css: Sizes | null = null;
+  let js: Chunk[] = [];
+  if (existsSync(join(dir, "entry.css"))) {
+    const built = await buildCss(name, join(dir, "entry.css"));
+    css = built.sizes;
+    if (standardOnly && /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(built.code)) {
+      violations.push(`${name}: standard CSS contains glass rules`);
+    }
+  }
+  if (existsSync(join(dir, "entry.ts"))) {
+    js = await buildJs(name, join(dir, "entry.ts"));
+    for (const chunk of js) {
+      for (const id of chunk.modules) {
+        if (/^experiments\//.test(id) || (standardOnly && /@abgin\/glass/.test(id)))
+          violations.push(`${name}: ${chunk.file} contains ${id}`);
+        if (
+          LOADER_FIXTURES.has(name) &&
+          chunk.kind === "entry" &&
+          /@abgin\/glass\/dist\/(?!loader\.js|webgl\.js)/.test(id)
+        )
+          violations.push(`${name}: the entry chunk contains the engine module ${id}`);
+      }
+    }
+    if (
+      LOADER_FIXTURES.has(name) &&
+      !js.some((c) => c.kind === "lazy" && c.modules.some((m) => m.endsWith("/engine.js")))
+    )
+      violations.push(`${name}: the engine is not a separate lazy chunk`);
+    const chunkOf = (module: string): Chunk | undefined =>
+      js.find((c) => c.modules.some((m) => m.endsWith(`/${module}`)));
+    if (name === WEBGL_FIXTURE && chunkOf("webgl-backend.js")?.kind !== "lazy")
+      violations.push(`${name}: the WebGL backend is not a separate lazy chunk`);
+    if (LOADER_FIXTURES.has(name)) {
+      // Motion and backends are optional: each is a chunk of its own (D-85).
+      const parts = ["engine.js", "motion-scene.js", ...(name === WEBGL_FIXTURE ? ["webgl-backend.js"] : [])];
+      const chunks = parts.map(chunkOf);
+      if (chunks.some((c) => c?.kind !== "lazy") || new Set(chunks).size !== parts.length)
+        violations.push(`${name}: ${parts.join(", ")} are not separate lazy chunks`);
+      for (const m of ["motion.js", "gestures.js"])
+        if (chunkOf(m) !== chunkOf("motion-scene.js")) violations.push(`${name}: ${m} is not in the motion chunk`);
+    }
+    const unwanted = TREE_SHAKEN[name];
+    if (unwanted)
+      for (const chunk of js)
+        for (const id of chunk.modules)
+          if (unwanted.test(id)) violations.push(`${name}: ${chunk.file} contains ${id}, which nothing uses`);
+  }
+  if (existsSync(join(BUILD, name))) {
+    for (const file of readdirSync(join(BUILD, name)).filter((f) => f.endsWith(".js"))) {
+      const text = readFileSync(join(BUILD, name, file), "utf8");
+      if (standardOnly && /webgl|webgpu|getContext\(|requestAdapter/i.test(text))
+        violations.push(`${name}: ${file} references a GPU API`);
+      // Only the WebGL fixture may reference WebGL, and only its lazy backend chunk may create a context or carry
+      // shader source; its entry chunk holds the descriptor's capability check alone. No fixture uses WebGPU.
+      const chunk = js.find((c) => c.file === file);
+      if (/webgpu|requestAdapter/i.test(text)) violations.push(`${name}: ${file} references WebGPU`);
+      if (name !== WEBGL_FIXTURE && /webgl/i.test(text)) violations.push(`${name}: ${file} references WebGL`);
+      if (name === WEBGL_FIXTURE && chunk?.kind === "entry" && /getContext\(|#version 300 es|createShader/.test(text))
+        violations.push(`${name}: ${file} creates a context or holds shader source in the entry chunk`);
+    }
+  }
+  results.push({ name, css, js, violations });
+}
+
+/**
+ * Component CSS, from the published registry (D-88): every component alone, its glass rules, and two applications whose CSS
+ * class discovery selects. Entry files are generated; what is imported is what a package user imports.
+ */
+interface ComponentSize {
+  name: string;
+  standard: Sizes;
+  glass: Sizes | null;
+}
+async function generated(name: string, css: string): Promise<{ sizes: Sizes; code: string }> {
+  const dir = join(BUILD, "generated");
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `${name}.css`);
+  writeFileSync(file, css);
+  return buildCss(`generated-${name}`, file);
+}
+const published = (file: string): unknown =>
+  JSON.parse(readFileSync(requireFromFixtures.resolve(`@abgin/css/${file}`), "utf8"));
+const imports = (...files: string[]): string => files.map((f) => `@import "@abgin/css/${f}";\n`).join("");
+const registry = (
+  published("components.json") as { components: { name: string; glass: string | null; optional?: true }[] }
+).components;
+const classes = published("classes.json") as ClassManifest;
+const bare = (await generated("empty", imports("tokens.css", "base.css"))).sizes;
+const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.css", "glass/base.css"))).sizes;
+const minus = (a: Sizes, b: Sizes): Sizes => ({
+  min: a.min - b.min,
+  gzip: a.gzip - b.gzip,
+  brotli: a.brotli - b.brotli,
+});
+const componentSizes: ComponentSize[] = [];
+const componentViolations: string[] = [];
+for (const c of registry) {
+  const own = await generated(c.name, imports("tokens.css", "base.css", `components/${c.name}.css`));
+  if (/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(own.code))
+    componentViolations.push(`components/${c.name}.css contains glass rules`);
+  // Importing one component brings the classes of that component and of no other. Conditions (`:where(.btn)`) define nothing.
+  let selectors = own.code;
+  while (/\([^()]*\)/.test(selectors)) selectors = selectors.replace(/\([^()]*\)/g, "");
+  const others = Object.entries(classes.components).filter(([name]) => name !== c.name);
+  for (const [name, entry] of others)
+    for (const cls of entry.classes)
+      if (new RegExp(String.raw`\.${cls}\s*[{,]`).test(selectors))
+        componentViolations.push(`components/${c.name}.css defines .${cls} of ${name}`);
+  const glass = c.glass
+    ? (
+        await generated(
+          `${c.name}-glass`,
+          imports("tokens.css", "base.css", "glass/base.css", `components/${c.name}.css`, c.glass),
+        )
+      ).sizes
+    : null;
+  const standardOnGlass = c.glass
+    ? (
+        await generated(
+          `${c.name}-both`,
+          imports("tokens.css", "base.css", "glass/base.css", `components/${c.name}.css`),
+        )
+      ).sizes
+    : null;
+  componentSizes.push({
+    name: c.name,
+    standard: minus(own.sizes, bare),
+    glass: glass && standardOnGlass ? minus(glass, standardOnGlass) : null,
+  });
+}
+/** Applications: their markup decides what is imported (`@abgin/css/select`). */
+const APPLICATIONS: Record<string, string> = {
+  form: `<div class="field"><label class="field-label" for="a">A</label><input class="input" id="a"><p class="field-error">E</p></div>
+    <textarea class="textarea"></textarea><select class="select"></select><label class="field-inline"><input class="checkbox" type="checkbox"><input class="radio" type="radio"><input class="toggle" type="checkbox"></label>
+    <input class="range" type="range"><button class="btn btn-primary">Save</button>`,
+  dashboard: `<article class="card"><div class="card-body"><h3 class="card-title">T</h3><span class="badge badge-success">B</span></div></article>
+    <div class="table-scroll"><table class="table"></table></div><div class="alert alert-info">A</div><progress class="progress"></progress><a class="link">L</a><button class="btn">C</button>`,
+  workspace: `<nav class="navbar"><a class="navbar-brand">A</a><ul class="navbar-items"><li><a class="navbar-link">B</a></li></ul></nav>
+    <div class="tabs"><div class="tabs-list"><button class="tab">T</button></div><div class="tabs-panel">P</div></div>
+    <div class="dropdown"><button class="btn">M</button><div class="dropdown-menu"><ul class="menu"><li><a class="menu-item">I</a></li></ul></div></div>
+    <dialog class="modal"><div class="modal-box"><h2 class="modal-title">T</h2><div class="modal-actions"></div></div></dialog><div class="toast-region"></div>`,
+};
+interface ApplicationSize {
+  name: string;
+  components: readonly string[];
+  standard: Sizes;
+  glass: Sizes;
+}
+const applicationSizes: ApplicationSize[] = [];
+for (const [name, markup] of Object.entries(APPLICATIONS)) {
+  const sources = [{ name: "page.html", text: markup }];
+  const selection = selectCss({ manifest: classes, sources, glass: false });
+  const standard = await generated(`app-${name}`, importCss(selection));
+  const withGlass = await generated(`app-${name}-glass`, importCss(selectCss({ manifest: classes, sources })));
+  for (const missing of checkMarkup({ manifest: classes, css: standard.code, markup: sources }))
+    componentViolations.push(`${name}: .${missing.token} is used and not defined`);
+  applicationSizes.push({ name, components: selection.components, standard: standard.sizes, glass: withGlass.sizes });
+}
+
+/**
+ * Behaviors (D-93): what an application bundles for one of them, and nothing else. The modules of `@abgin/ui` each may contain,
+ * besides the lifecycle and configuration of `@abgin/core`.
+ */
+const FOCUS = ["focus", "keyboard", "direction"];
+const BEHAVIORS: Record<string, readonly string[]> = {
+  tabs: ["tabs", "behavior", ...FOCUS],
+  toolbar: ["toolbar", "behavior", ...FOCUS],
+  dropdown: ["dropdown", "behavior", "menu", "overlay", "position", ...FOCUS],
+  popover: ["popover", "behavior", "overlay", "position", "focus", "direction"],
+  tooltip: ["tooltip", "behavior", "overlay", "position", "focus", "direction"],
+  modal: ["modal", "dialog", "behavior", "overlay", "focus"],
+  drawer: ["drawer", "dialog", "behavior", "overlay", "focus"],
+  toast: ["toast", "focus"],
+};
+const COMPONENTS_WITH_JS = (
+  published("components.json") as { components: { name: string; module: string | null }[] }
+).components
+  .filter((c) => c.module && c.name !== "menu")
+  .map((c) => c.name);
+interface BehaviorSize {
+  name: string;
+  chunks: Chunk[];
+}
+const behaviorSizes: BehaviorSize[] = [];
+const behaviorViolations: string[] = [];
+async function behavior(name: string, code: string): Promise<Chunk[]> {
+  const dir = join(BUILD, "generated");
+  const file = join(dir, `${name}.js`);
+  writeFileSync(file, code);
+  const chunks = await buildJs(`generated-js-${name}`, file);
+  behaviorSizes.push({ name, chunks });
+  for (const chunk of chunks)
+    for (const id of chunk.modules)
+      if (/^experiments\//.test(id) || (/@abgin\/glass/.test(id) && name !== "glass-components"))
+        behaviorViolations.push(`${name}: ${chunk.file} contains ${id}`);
+  return chunks;
+}
+const uiModule = /@abgin\/ui\/dist\/([a-z]+)\.js$/;
+for (const [name, allowed] of Object.entries(BEHAVIORS)) {
+  const use =
+    name === "toast"
+      ? `import { createScope } from "@abgin/core/lifecycle";\nimport { createToaster } from "@abgin/ui/toast";\nglobalThis.app = createToaster(createScope());\n`
+      : `import { ${name} } from "@abgin/ui/${name}";\nglobalThis.app = ${name};\n`;
+  for (const chunk of await behavior(name, use))
+    for (const id of chunk.modules) {
+      const module = uiModule.exec(id)?.[1];
+      if (module && !allowed.includes(module))
+        behaviorViolations.push(`${name}: ${chunk.file} contains ${id}, which it does not need`);
+      if (/@abgin\/core\/dist\/(scheduler|features)\.js$/.test(id))
+        behaviorViolations.push(`${name}: ${chunk.file} contains ${id}`);
+    }
+}
+for (const name of COMPONENTS_WITH_JS)
+  if (!(name in BEHAVIORS)) behaviorViolations.push(`${name} has JavaScript and no size fixture`);
+const auto = await behavior(
+  "auto",
+  `import { createScope } from "@abgin/core/lifecycle";\nimport { autoInit } from "@abgin/ui/auto";\nglobalThis.app = autoInit(createScope());\n`,
+);
+for (const chunk of auto) {
+  if (chunk.kind !== "entry") continue;
+  for (const id of chunk.modules)
+    if (uiModule.test(id) && !id.endsWith("/auto.js"))
+      behaviorViolations.push(`auto: the entry chunk contains ${id}; behaviors are loaded when they are needed`);
+}
+for (const name of Object.keys(BEHAVIORS).filter((n) => n !== "toast"))
+  if (!auto.some((c) => c.kind === "lazy" && c.modules.some((m) => m.endsWith(`/ui/dist/${name}.js`))))
+    behaviorViolations.push(`auto: ${name} is not a lazy chunk`);
+await behavior(
+  "all",
+  Object.keys(BEHAVIORS)
+    .map((n) =>
+      n === "toast" ? 'import { createToaster } from "@abgin/ui/toast";' : `import { ${n} } from "@abgin/ui/${n}";`,
+    )
+    .join("\n") +
+    `\nglobalThis.app = [${Object.keys(BEHAVIORS)
+      .map((n) => (n === "toast" ? "createToaster" : n))
+      .join(", ")}];\n`,
+);
+const componentMotion = await behavior(
+  "glass-components",
+  `import { componentMotion } from "@abgin/glass/components";\nglobalThis.app = componentMotion;\n`,
+);
+for (const chunk of componentMotion)
+  for (const id of chunk.modules)
+    if (/@abgin\/glass\/dist\/(?!components\.js|dom\.js)/.test(id))
+      behaviorViolations.push(`glass-components: ${chunk.file} contains ${id}`);
+const behaviorBrotli = (name: string): number =>
+  behaviorSizes.find((b) => b.name === name)?.chunks.reduce((a, c) => a + c.brotli, 0) ?? 0;
+
+/**
+ * Distribution (D-100, D-101): the standalone package as built (its manifest has the sizes), and what the Tailwind
+ * plugin emits for no class, for a button, and for every class, minified as Tailwind's production build minifies it.
+ */
+interface Distributed {
+  path: string;
+  bytes: number;
+  gzip: number;
+  brotli: number;
+}
+const standalone = JSON.parse(readFileSync(join(ROOT, "packages", "abgin", "dist", "manifest.json"), "utf8")) as {
+  files: Distributed[];
+  chunks: { file: string; kind: string; imports: string[]; modules: string[] }[];
+};
+const distributed = (path: RegExp): Distributed | undefined => standalone.files.find((f) => path.test(f.path));
+const distributionViolations: string[] = [];
+for (const chunk of standalone.chunks.filter((c) => c.kind === "entry")) {
+  if (chunk.imports.length) distributionViolations.push(`abgin: ${chunk.file} imports ${chunk.imports.join(", ")}`);
+  for (const id of chunk.modules)
+    if (/@abgin\/glass/.test(id)) distributionViolations.push(`abgin: ${chunk.file} contains ${id}`);
+}
+const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
+// Keep the default catalog fixture comparable with earlier builds. Optional components are measured separately.
+const requiredClasses = registry.filter((c) => !c.optional).flatMap((c) => classes.components[c.name]?.classes ?? []);
+const allClasses = [...requiredClasses, ...classes.utilities];
+async function tailwind(candidates: readonly string[], options = ""): Promise<Sizes> {
+  const css = await buildTailwind(
+    `@layer theme, base, components, utilities;
+     @import "tailwindcss/theme.css" layer(theme);
+     @import "tailwindcss/utilities.css" layer(utilities);
+     @plugin "@abgin/tailwind"${options ? ` { ${options} }` : ""};`,
+    candidates,
+  );
+  const { code } = transform({
+    filename: "tailwind.css",
+    code: Buffer.from(css),
+    minify: true,
+    targets: TAILWIND_TARGETS,
+  });
+  if (
+    !options.includes("glass") &&
+    /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(code.toString())
+  )
+    distributionViolations.push("@abgin/tailwind: standard output contains glass rules");
+  return measure(code.toString());
+}
+const tailwindSizes = {
+  base: await tailwind([]),
+  button: await tailwind(["btn", "btn-primary"]),
+  all: await tailwind(allClasses),
+  glass: await tailwind(allClasses, "glass: true;"),
+};
+
+const byName = new Map(results.map((r) => [r.name, r]));
+const cssBrotli = (n: string): number => byName.get(n)?.css?.brotli ?? 0;
+const jsBrotli = (n: string): number => byName.get(n)?.js.reduce((a, c) => a + c.brotli, 0) ?? 0;
+/** Size of the chunk of a fixture that holds a module. */
+const chunkWith = (fixture: string, module: string): number =>
+  byName.get(fixture)?.js.find((c) => c.modules.some((m) => m.endsWith(`/${module}`)))?.brotli ?? 0;
+const entry = (fixture: string): number =>
+  byName
+    .get(fixture)
+    ?.js.filter((c) => c.kind === "entry")
+    .reduce((a, c) => a + c.brotli, 0) ?? 0;
+const measured: Record<string, number> = {
+  "css-empty": cssBrotli("empty"),
+  "css-button": cssBrotli("button") - cssBrotli("empty"),
+  ...Object.fromEntries(
+    componentSizes.filter((c) => c.name !== "button").map((c) => [`css-${c.name}`, c.standard.brotli]),
+  ),
+  "css-glass-base": bareGlass.brotli - bare.brotli,
+  ...Object.fromEntries(
+    componentSizes.flatMap((c) => (c.glass ? [[`css-glass-${c.name}`, Math.max(0, c.glass.brotli)]] : [])),
+  ),
+  ...Object.fromEntries(applicationSizes.map((a) => [`css-app-${a.name}`, a.standard.brotli])),
+  "css-standard": cssBrotli("standard-css"),
+  "css-glass-lite": cssBrotli("glass-lite") - cssBrotli("standard-css"),
+  "css-all": cssBrotli("glass-lite"),
+  "js-core": jsBrotli("core-only"),
+  "js-core-root": jsBrotli("core-root"),
+  "js-ui-single": jsBrotli("ui-single"),
+  "js-ui-accessibility": jsBrotli("ui-accessibility"),
+  "js-standard-runtime": jsBrotli("standard-runtime"),
+  "app-standard": cssBrotli("standard-runtime") + jsBrotli("standard-runtime"),
+  "js-no-glass-consumer": jsBrotli("no-glass-consumer"),
+  ...Object.fromEntries(Object.keys(BEHAVIORS).map((name) => [`js-${name}`, behaviorBrotli(name)])),
+  "js-behaviors-all": behaviorBrotli("all"),
+  "js-auto": auto.filter((c) => c.kind === "entry").reduce((a, c) => a + c.brotli, 0),
+  "glass-components": behaviorBrotli("glass-components"),
+  "glass-loader": entry("glass-loader"),
+  "glass-loader-webgl": entry("glass-webgl"),
+  "glass-engine": chunkWith("glass-webgl", "engine.js"),
+  "glass-optics": chunkWith("glass-webgl", "optics.js"),
+  "glass-backend-webgl": chunkWith("glass-webgl", "webgl-backend.js"),
+  "glass-motion": chunkWith("glass-webgl", "motion-scene.js"),
+  "glass-total": jsBrotli("glass-webgl"),
+  "dist-abgin-js": distributed(/^abgin\.js$/)?.brotli ?? 0,
+  "dist-abgin-glass-chunk": distributed(/^chunks\/glass-[\w-]+\.js$/)?.brotli ?? 0,
+  "dist-standard-css": distributed(/^css\/standard\.css$/)?.brotli ?? 0,
+  "dist-abgin-css": distributed(/^css\/abgin\.css$/)?.brotli ?? 0,
+  "dist-background-css": distributed(/^css\/background\.css$/)?.brotli ?? 0,
+  "tailwind-base": tailwindSizes.base.brotli,
+  "tailwind-button": tailwindSizes.button.brotli - tailwindSizes.base.brotli,
+  "tailwind-all": tailwindSizes.all.brotli,
+  "tailwind-all-glass": tailwindSizes.glass.brotli,
+};
+const budgetFile = JSON.parse(readFileSync(BUDGETS, "utf8")) as BudgetFile;
+if (process.argv.includes("--accept"))
+  writeFileSync(BUDGETS, `${JSON.stringify(accept(measured, budgetFile), null, 2)}\n`);
+const budgets = evaluate(measured, budgetFile);
+const violations = [
+  ...results.flatMap((r) => r.violations),
+  ...componentViolations,
+  ...behaviorViolations,
+  ...distributionViolations,
+];
+
+const report = {
+  schema: "abgin-size-report/2",
+  method:
+    "Rolldown 1.x (minify) for JavaScript, Lightning CSS bundle (minify, targets: baseline widely available with downstream) for CSS; gzip level 9; Brotli quality 11; bytes",
+  fixtures: results,
+  components: componentSizes,
+  behaviors: behaviorSizes,
+  applications: applicationSizes,
+  distribution: { standalone: standalone.files, tailwind: tailwindSizes },
+  measures: measured,
+  budgets,
+  standardOnlyFixtures: results.filter((r) => !GLASS_FIXTURES.has(r.name)).map((r) => r.name),
+  violations,
+};
+mkdirSync(REPORT_DIR, { recursive: true });
+writeFileSync(join(REPORT_DIR, "size-report.json"), `${JSON.stringify(report, null, 2)}\n`);
+
+const kb = (n: number): string => `${n} B`;
+const rows = results.flatMap((r) => [
+  ...(r.css ? [`| ${r.name} | CSS | ${kb(r.css.min)} | ${kb(r.css.gzip)} | ${kb(r.css.brotli)} | - |`] : []),
+  ...r.js.map(
+    (c) =>
+      `| ${r.name} | JS ${c.kind} (${c.file}) | ${kb(c.min)} | ${kb(c.gzip)} | ${kb(c.brotli)} | ${c.modules.join("<br>")} |`,
+  ),
+]);
+const md = `# Size report
+
+Generated by \`node tools/size.ts\`. ${report.method}. Budgets and accepted sizes: \`tests/size/budgets.json\`.
+
+${table(budgets)}
+
+Components: the increment of one component over tokens, themes, and base styles, and of its glass rules over the glass base
+with that component. Components share declarations, so a page with several is smaller than their sum.
+
+| Component | Standard: minified | gzip | Brotli | Glass: minified | gzip | Brotli |
+|---|---|---|---|---|---|---|
+${componentSizes
+  .map((c) => {
+    const cells = (s: Sizes | null): string => (s ? `${kb(s.min)} | ${kb(s.gzip)} | ${kb(s.brotli)}` : "- | - | -");
+    return `| ${c.name} | ${cells(c.standard)} | ${cells(c.glass)} |`;
+  })
+  .join("\n")}
+
+Behaviors: everything an application bundles for one of them, with the parts of the core package it needs. Several share these.
+
+| Behavior | Output | Minified | gzip | Brotli | Modules |
+|---|---|---|---|---|---|
+${behaviorSizes
+  .flatMap((b) =>
+    b.chunks.map(
+      (c) =>
+        `| ${b.name} | ${c.kind} | ${kb(c.min)} | ${kb(c.gzip)} | ${kb(c.brotli)} | ${c.modules.filter((m) => !m.startsWith("tests/")).join("<br>")} |`,
+    ),
+  )
+  .join("\n")}
+
+Applications: complete CSS that class discovery selects for a page.
+
+| Application | Components | Standard (Brotli) | With glass lite (Brotli) | Complete standard | Complete |
+|---|---|---|---|---|---|
+${applicationSizes
+  .map(
+    (a) =>
+      `| ${a.name} | ${a.components.join(", ")} | ${kb(a.standard.brotli)} | ${kb(a.glass.brotli)} | ${kb(cssBrotli("standard-css"))} | ${kb(cssBrotli("glass-lite"))} |`,
+  )
+  .join("\n")}
+
+| Fixture | Output | Minified | gzip | Brotli | Modules |
+|---|---|---|---|---|---|
+${rows.join("\n")}
+
+Standard-only fixtures (no glass module, no GPU API reference, no glass CSS allowed): ${report.standardOnlyFixtures.join(", ")}.
+Violations: ${violations.length ? violations.join("; ") : "none"}.
+`;
+writeFileSync(join(REPORT_DIR, "size-report.md"), md);
+console.log(md);
+console.log(`Reports: ${relative(ROOT, REPORT_DIR).replaceAll("\\", "/")}/size-report.{json,md}`);
+const failed = failures(budgets);
+for (const row of failed)
+  console.error(
+    `Size: ${row.id} is ${row.status}: ${String(row.current)} B, accepted ${String(row.previous)} B, budget ${String(row.budget)} B.`,
+  );
+if (violations.length || failed.length) process.exit(1);

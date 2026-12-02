@@ -1,0 +1,14 @@
+/* Navbar, glass: a bar surface. */
+
+@layer abgin.appearance {
+  /* @include bar-glass navbar */
+  .navbar {
+    border-radius: var(--ab-private-shape-radius, var(--ab-navbar-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* The opened menu is an opaque panel above the bar: what is in it is not on the glass. */
+  .navbar-items:where(:popover-open) {
+    --ab-private-in-glass: initial;
+  }
+}

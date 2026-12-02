@@ -1,0 +1,9 @@
+/* Popover, glass: an overlay surface. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass popover */
+  .popover {
+    border-radius: var(--ab-private-shape-radius, var(--ab-popover-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-appearance="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin core components</title>
+    <link rel="stylesheet" href="./src/components-demo.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the preview</a>
+    <header class="page-header">
+      <h1>Abgin core components</h1>
+      <p>
+        Development fixture. Choose a component, combine its modifiers and states, try its behavior, and copy the
+        markup. The same markup serves every appearance, theme, and direction. The controls on this page are the
+        components themselves. The components together: <a class="link" href="./app.html">application demo</a>.
+      </p>
+    </header>
+
+    <div class="layout">
+      <form class="card card-sm panel" id="controls" aria-label="Component and configuration">
+        <div class="card-body">
+          <fieldset class="field">
+            <legend class="field-label">Component</legend>
+            <div class="field">
+              <label class="field-label" for="component">Name</label>
+              <select class="select select-sm" id="component" name="component"></select>
+            </div>
+            <div class="field" data-family="color">
+              <label class="field-label" for="color">Color</label>
+              <select class="select select-sm" id="color" name="color"></select>
+            </div>
+            <div class="field" data-family="variant">
+              <label class="field-label" for="variant">Variant</label>
+              <select class="select select-sm" id="variant" name="variant"></select>
+            </div>
+            <div class="field" data-family="size">
+              <label class="field-label" for="size">Size</label>
+              <select class="select select-sm" id="size" name="size"></select>
+            </div>
+            <div class="field" data-family="shape">
+              <label class="field-label" for="shape">Shape</label>
+              <select class="select select-sm" id="shape" name="shape"></select>
+            </div>
+            <div class="field" data-family="state">
+              <label class="field-label" for="state">State</label>
+              <select class="select select-sm" id="state" name="state"></select>
+            </div>
+            <div class="field" data-family="placement">
+              <label class="field-label" for="placement">Placement</label>
+              <select class="select select-sm" id="placement" name="placement"></select>
+            </div>
+            <div id="extras"></div>
+          </fieldset>
+
+          <hr class="divider" />
+
+          <fieldset class="field">
+            <legend class="field-label">Configuration of the preview</legend>
+            <div class="field">
+              <label class="field-label" for="appearance">Appearance</label>
+              <select class="select select-sm" id="appearance" name="appearance">
+                <option value="standard">Standard</option>
+                <option value="lite">Glass, CSS only</option>
+                <option value="glass">Glass, GPU where supported</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="theme">Theme</label>
+              <select class="select select-sm" id="theme" name="theme">
+                <option value="auto">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="brand">Custom (brand)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="direction">Direction</label>
+              <select class="select select-sm" id="direction" name="direction">
+                <option value="ltr">Left to right</option>
+                <option value="rtl">Right to left</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="material">Material</label>
+              <select class="select select-sm" id="material" name="material">
+                <option value="regular">Regular</option>
+                <option value="clear">Clear</option>
+                <option value="frosted">Frosted</option>
+                <option value="brand">Custom (brand)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="quality">Quality</label>
+              <select class="select select-sm" id="quality" name="quality">
+                <option value="auto">Automatic</option>
+                <option value="balanced">Balanced</option>
+                <option value="ultra">Ultra</option>
+              </select>
+            </div>
+            <label class="field field-inline field-sm">
+              <input class="toggle toggle-sm" type="checkbox" role="switch" name="backdrop" id="backdrop" checked />
+              <span class="field-label">Picture behind the preview</span>
+            </label>
+          </fieldset>
+        </div>
+      </form>
+
+      <main id="main" tabindex="-1">
+        <section aria-labelledby="preview-title">
+          <h2 id="preview-title">Preview</h2>
+          <div class="preview" id="preview" data-appearance="standard" data-theme="auto" data-material="regular">
+            <img class="photo" id="photo" data-backdrop-source alt="" />
+            <div class="specimen" id="specimen"></div>
+          </div>
+          <p class="notes" id="notes"></p>
+          <p id="try" hidden><button type="button" class="btn btn-sm btn-outline" id="toast">Show a toast</button></p>
+        </section>
+
+        <section aria-labelledby="markup-title">
+          <div class="title-row">
+            <h2 id="markup-title">Markup</h2>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              id="copy"
+              data-copy-from="markup"
+              data-copy-status="copied"
+            >
+              Copy HTML
+            </button>
+            <span id="copied" role="status" aria-atomic="true" dir="auto"></span>
+          </div>
+          <figure class="code-block">
+            <pre
+              class="code-scroll"
+              dir="ltr"
+              tabindex="0"
+              role="region"
+              aria-label="Markup of the preview"
+            ><code id="markup"></code></pre>
+          </figure>
+          <p><a class="link" href="./reading.html">Code, prose, and keyboard examples</a></p>
+          <p><a class="link" href="./background.html">Background examples</a></p>
+        </section>
+
+        <section aria-labelledby="gallery-title">
+          <h2 id="gallery-title">Variants</h2>
+          <div class="preview" id="gallery" data-appearance="standard" data-theme="auto" data-material="regular"></div>
+        </section>
+
+        <section aria-labelledby="engine-title">
+          <h2 id="engine-title">Rendering</h2>
+          <div class="table-scroll" role="region" aria-label="Rendering state" tabindex="0">
+            <table class="table table-sm">
+              <caption>
+                How the preview is drawn now
+              </caption>
+              <tbody id="engine"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/components-demo.ts"></script>
+  </body>
+</html>

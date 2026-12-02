@@ -1,0 +1,66 @@
+{
+  "name": "@abgin/css",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Abgin design tokens, themes, base styles, component CSS, and the CSS-only glass lite tier. Works without JavaScript.",
+  "keywords": [
+    "abgin",
+    "css",
+    "design-tokens",
+    "components",
+    "rtl",
+    "glass"
+  ],
+  "homepage": "https://github.com/mrezdev/abgin/tree/main/packages/css#readme",
+  "bugs": {
+    "url": "https://github.com/mrezdev/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrezdev/abgin.git",
+    "directory": "packages/css"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./dist/abgin.css",
+    "./abgin.css": "./dist/abgin.css",
+    "./standard.css": "./dist/standard.css",
+    "./layers.css": "./dist/layers.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./themes/*.css": "./dist/themes/*.css",
+    "./base.css": "./dist/base.css",
+    "./prose.css": "./dist/prose.css",
+    "./background.css": "./dist/background.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./components/*.css": "./dist/components/*.css",
+    "./glass.css": "./dist/glass.css",
+    "./glass/*.css": "./dist/glass/*.css",
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "default": "./dist/select.js"
+    },
+    "./classes.json": "./dist/classes.json",
+    "./components.json": "./dist/components.json",
+    "./surfaces.json": "./dist/surfaces.json",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "browserslist": "catalog:",
+    "lightningcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin optical rendering demo (Phase 04)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+    <link rel="stylesheet" href="./src/glass-debug.css" />
+    <link rel="stylesheet" href="./src/optics-demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Optical rendering demo</h1>
+        <p>
+          Development fixture for Phase 04: the WebGL 2 optical backend over declared image, video, and canvas sources,
+          compared with the CSS material. Every control changes the real renderer: parameters are the
+          <code>--ab-optics-*</code> tokens on the scenes, read by the engine like any author CSS. All media is
+          generated in the page.
+        </p>
+        <p class="status" id="status" role="status">Backend: starting</p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Optical demo controls">
+        <fieldset>
+          <legend>Renderer</legend>
+          <label><input type="radio" name="renderer" value="webgl" checked /> WebGL 2</label>
+          <label><input type="radio" name="renderer" value="css" /> CSS material only</label>
+          <label><input type="radio" name="renderer" value="diagnostic" /> diagnostic (no optics)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Output</legend>
+          <label><input type="radio" name="output" value="material" checked /> material</label>
+          <label><input type="radio" name="output" value="backdrop" /> backdrop only</label>
+          <label><input type="radio" name="output" value="displacement" /> displacement</label>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="glass" checked /> glass</label>
+          <label><input type="radio" name="appearance" value="standard" /> standard</label>
+        </fieldset>
+        <fieldset>
+          <legend>Quality</legend>
+          <label><input type="radio" name="quality" value="balanced" checked /> balanced</label>
+          <label><input type="radio" name="quality" value="ultra" /> ultra</label>
+          <label><input type="radio" name="quality" value="lite" /> lite</label>
+          <label><input type="radio" name="quality" value="auto" /> auto</label>
+        </fieldset>
+        <fieldset>
+          <legend>Theme and direction</legend>
+          <label><input type="radio" name="theme" value="light" checked /> light</label>
+          <label><input type="radio" name="theme" value="dark" /> dark</label>
+          <label><input type="radio" name="direction" value="ltr" checked /> ltr</label>
+          <label><input type="radio" name="direction" value="rtl" /> rtl</label>
+        </fieldset>
+        <fieldset class="parameters" id="parameters">
+          <legend>Optical parameters</legend>
+        </fieldset>
+      </form>
+
+      <div class="scenes" id="scenes" data-appearance="glass" data-quality="balanced">
+        <section class="scene" aria-label="Image">
+          <h2>Image: grid, text, color bands</h2>
+          <div class="stage optics-stage">
+            <img class="fill" id="image" data-backdrop-source alt="" />
+            <div class="over"><button class="btn" type="button" data-label="image">Save changes</button></div>
+            <button class="btn btn-primary lens" type="button" data-label="lens">Lens</button>
+          </div>
+        </section>
+        <section class="scene" aria-label="Video">
+          <h2>Video: moving content</h2>
+          <div class="stage optics-stage">
+            <video class="fill" id="video" data-backdrop-source muted playsinline></video>
+            <div class="over"><button class="btn" type="button" data-label="video">Video</button></div>
+            <button class="btn lens" type="button" data-label="video-lens">Lens</button>
+          </div>
+        </section>
+        <section class="scene" aria-label="Canvas">
+          <h2>Canvas: drawn on demand</h2>
+          <div class="stage optics-stage">
+            <canvas class="fill" id="canvas" data-backdrop-source width="480" height="240"></canvas>
+            <div class="over"><button class="btn" type="button" data-label="canvas" id="draw">Draw</button></div>
+            <button class="btn lens" type="button" data-label="canvas-lens">Lens</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="sample" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Rendering diagnostics</h2>
+        <pre id="diagnostics" aria-live="off"></pre>
+      </section>
+    </main>
+    <script type="module" src="./src/optics-demo.ts"></script>
+  </body>
+</html>

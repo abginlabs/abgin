@@ -1,0 +1,59 @@
+{
+  "name": "@abgin/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Configuration, feature detection, scheduling, and lifecycle primitives shared by Abgin packages.",
+  "keywords": [
+    "abgin",
+    "ui",
+    "configuration",
+    "lifecycle"
+  ],
+  "homepage": "https://github.com/mrezdev/abgin/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/mrezdev/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrezdev/abgin.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "default": "./dist/config.js"
+    },
+    "./lifecycle": {
+      "types": "./dist/lifecycle.d.ts",
+      "default": "./dist/lifecycle.js"
+    },
+    "./features": {
+      "types": "./dist/features.d.ts",
+      "default": "./dist/features.js"
+    },
+    "./scheduler": {
+      "types": "./dist/scheduler.d.ts",
+      "default": "./dist/scheduler.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

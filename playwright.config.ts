@@ -1,0 +1,56 @@
+import { availableParallelism } from "node:os";
+import { defineConfig, devices } from "@playwright/test";
+
+// Browser binaries live inside node_modules (project-local, never the user-wide cache). Playwright fixes the
+// browser path when it is imported, so the package scripts set PLAYWRIGHT_BROWSERS_PATH=0 before it loads;
+// setting it here as well covers direct `pnpm exec playwright test` runs (workers inherit it).
+//   pnpm run browsers:install            (Firefox and, for CI, Chromium)
+process.env["PLAYWRIGHT_BROWSERS_PATH"] ??= "0";
+
+const CI = Boolean(process.env["CI"]);
+const PORT = Number(process.env["ABGIN_TEST_PORT"] ?? 4310);
+// Chromium follows the Windows "Transparency effects" setting for prefers-reduced-transparency; tests pin it
+// so glass assertions never measure the reduced-transparency fallback by accident (Phase 01 R01, D-59).
+const chromiumArgs = ["--blink-settings=prefersReducedTransparency=false"];
+
+export default defineConfig({
+  testDir: "tests/browser",
+  testMatch: "**/*.e2e.ts",
+  globalSetup: "./tests/browser/global-setup.ts",
+  fullyParallel: true,
+  // Keep half the runner's logical CPUs free for browser processes, and bound shared GPU contention.
+  workers: Math.max(1, Math.min(6, Math.floor(availableParallelism() / 2))),
+  forbidOnly: CI,
+  retries: 0,
+  outputDir: "test-results/browser",
+  reporter: [["list"], ["json", { outputFile: "test-results/browser-results.json" }]],
+  use: {
+    baseURL: `http://127.0.0.1:${PORT}`,
+    trace: "off",
+  },
+  webServer: {
+    command: `node tools/serve.ts ${PORT}`,
+    url: `http://127.0.0.1:${PORT}/apps/playground/dist/index.html`,
+    reuseExistingServer: false,
+  },
+  projects: [
+    {
+      // CI uses Playwright's Chromium; local runs use the installed Chrome (no download).
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(CI ? {} : { channel: "chrome" }),
+        launchOptions: { args: chromiumArgs },
+      },
+    },
+    ...(CI
+      ? []
+      : [
+          {
+            name: "msedge",
+            use: { ...devices["Desktop Edge"], channel: "msedge", launchOptions: { args: chromiumArgs } },
+          },
+        ]),
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+  ],
+});

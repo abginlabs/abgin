@@ -1,0 +1,5 @@
+/* Radio, glass `lite` material: a fill without a filter, so lists and tables of them stay cheap. */
+
+@layer abgin.appearance {
+  /* @include check-glass */
+}

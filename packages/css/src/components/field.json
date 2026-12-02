@@ -1,0 +1,12 @@
+{
+  "name": "field",
+  "base": "field",
+  "category": "forms",
+  "native": "<div> with <label for>, <fieldset> with <legend>, <label>",
+  "parts": ["label", "hint", "error"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["inline"]
+  },
+  "surfaces": []
+}

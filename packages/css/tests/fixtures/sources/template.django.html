@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card{% if compact %} card-compact{% endif %}">
+  <button type="submit" class="btn {% if danger %}btn-error{% else %}btn-primary{% endif %}">{% translate "Save changes" %}</button>
+</section>
+{% endblock %}

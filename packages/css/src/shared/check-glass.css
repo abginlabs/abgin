@@ -1,0 +1,21 @@
+/* Checkbox, radio, and toggle, glass: the fill for surfaces with text, and the semantic color at its floor when checked
+   (NAME is the base class). Native inputs host no layer, so this is their material in every quality. */
+.NAME {
+  --ab-private-NAME-floor: max(var(--ab-material-legibility-floor-primary), var(--ab-private-floor-primary));
+  --ab-NAME-bg: var(--ab-private-in-glass, var(--ab-material-text-fill));
+  box-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+}
+.NAME:where(:checked, :indeterminate:not([type="radio"], [role="switch"])) {
+  --ab-NAME-bg: color-mix(
+    in oklab,
+    var(--ab-NAME-color)
+      calc(
+        (1 - var(--ab-private-gw) * (1 - max(var(--ab-material-color-opacity), var(--ab-private-NAME-floor)))) * 100%
+      ),
+    transparent
+  );
+}
+/* @floors */
+.NAME:where(:focus-visible) {
+  box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+}

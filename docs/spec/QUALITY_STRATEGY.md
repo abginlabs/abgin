@@ -1,0 +1,257 @@
+# Quality Strategy
+
+This specification describes Abgin's release requirements, test layers, and quality gates. Reference-device
+performance targets remain provisional pending measurements on displayed low-, mid-, and high-class hardware.
+The [release-readiness summary](../RELEASE_READINESS.md) records the candidate's open checks.
+
+Record each verification result as passed, failed, not run with a reason, or not applicable.
+
+## 1. Principles
+
+1. A requirement without a measurement method is not a requirement.
+2. Automated checks gate merges; manual checks gate releases.
+3. Keep logs, reports, screenshots, and recordings with their verification results.
+4. Tests cover both appearances, both directions, and both built-in themes unless a test is explicitly
+   about one of them.
+
+## 2. Release requirements
+
+### Accessibility
+
+| Requirement | Method |
+|---|---|
+| WCAG 2.2 level AA conformance target for every component in every supported theme, appearance, and direction [Q1] | Automated axe-core scans in Playwright for each component state; manual audit per component |
+| Text contrast at least 4.5:1 (3:1 for large text) and contrast at least 3:1 for non-text UI and focus indicators | Check theme colors in the token build and render the fixed glass test backdrops (photo, text page, gradient, dark video frame). Hide label glyphs with transparent text fill while keeping the computed label color readable to the engine, then measure that color against every sampled label pixel. For an optical check, confirm the intended renderer drew the surface and reduced transparency was off. Measure focus contrast only where the ring was drawn (D-58) |
+| Keyboard patterns follow the WAI-ARIA Authoring Practices [Q2] | Playwright keyboard tests per pattern |
+| Screen reader behavior | Manual matrix before each release: NVDA with Firefox and Chrome on Windows, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome on Android |
+| Zoom and reflow at 200% and 400% without loss of content (WCAG 1.4.4, 1.4.10) | Playwright viewport and zoom tests |
+| No conformance claim without evidence | Release notes cite the audit report; otherwise they say "not audited" |
+
+Automated suites cover axe checks, accessibility-tree comparison, keyboard, focus, reflow, text size and spacing,
+target size, and dynamic preferences. The [manual checklist](ACCESSIBILITY.md#manual-checklist) describes the
+remaining assistive-technology and physical-device checks.
+
+### RTL and LTR
+
+| Requirement | Method |
+|---|---|
+| Every component renders and behaves correctly with `dir="rtl"` and `dir="ltr"` | Visual regression in both directions; keyboard tests with direction-aware arrow mapping |
+| No physical CSS properties without a documented reason | Stylelint rule in CI |
+| Mixed-direction content (Persian or Arabic with Latin and numbers) displays correctly | Fixture pages with mixed content; manual review by a reader of the language |
+
+### Keyboard interaction
+
+- Every interactive element is reachable and operable by keyboard, with a visible focus indicator.
+- Focus is never trapped except inside modal dialogs, and returns to the invoker on close.
+- Method: Playwright tests per component; manual check of tab order on fixture pages.
+
+### Touch interaction
+
+- Targets meet `--ab-target-min` (24 CSS px) everywhere and `--ab-target-coarse` (44 CSS px) under
+  `pointer: coarse`.
+- No functionality depends on hover.
+- Gestures (drawer swipe, slider drag) have non-gesture alternatives.
+- Method: automated target-size measurement in Playwright with touch emulation; manual tests on real
+  iOS and Android devices.
+
+### Responsive design
+
+- Components work from 320 CSS px viewport width upward.
+- Method: Playwright screenshots at 320, 375, 768, 1024, 1440, and 1920 px widths.
+
+### Cross-browser behavior
+
+- Policy: [RENDERING_STRATEGY.md](RENDERING_STRATEGY.md#12-browser-support-policy).
+- Configured hosted CI runs Playwright Chromium and Firefox. The local Windows suite uses Chrome, Edge, and Playwright Firefox.
+- Release: real Safari (macOS, current and previous major), real iOS Safari, real Android Chrome, and
+  Edge on Windows. Playwright WebKit results are never reported as Safari results.
+- Firefox remote-protocol screenshots have omitted `backdrop-filter` in desktop tests even when the visible window
+  composites it. This observation was verified against operating-system capture.
+  Visual baselines for glass in Firefox therefore need a capture of the composited window; computed-style
+  checks are unaffected.
+
+### Visual regression
+
+- Component sheets are compared across appearances, themes, and directions, using up to 30 differing pixels per sheet
+  (D-92). Glass sheets use static backdrops and a fixed frame. Baseline changes require review.
+- The reference PNGs are compared on Windows with Chrome and Playwright Firefox because text rendering varies by OS.
+  The optical material uses measured pixel assertions in `components-glass.e2e.ts`.
+
+### Type safety
+
+- `tsc --noEmit` with the settings in [ARCHITECTURE.md](ARCHITECTURE.md#93-language-typescript) passes
+  with zero errors.
+- No `any` in public type declarations (lint rule).
+- Packed packages pass `@arethetypeswrong/cli` and `publint`.
+
+### Bundle size
+
+The budgets in [tests/size/budgets.json](../../tests/size/budgets.json) are the source of truth. Each measure
+records a Brotli-compressed byte ceiling and an accepted size. Fixtures cover component CSS, representative
+applications, behavior modules, the Glass loader and its lazy chunks, the standalone distribution, and the
+Tailwind plugin. See [build and distribution](BUILD_AND_DISTRIBUTION.md#10-measuring-incremental-cost).
+
+`pnpm run size` fails if a measure exceeds its ceiling or grows above its accepted size by more than 2% or
+200 bytes, whichever is larger. It writes measured sizes, differences, and budget results to
+`artifacts/verification/`. Changes to accepted sizes require review.
+
+Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
+the engine and that the backend and motion remain lazy.
+
+### Rendering performance
+
+Targets that depend on reference-device measurements remain provisional.
+
+| Metric | Target | Method |
+|---|---|---|
+| Idle work with glass surfaces on screen and no changes | 0 animation frames requested by Abgin per second | Instrumented `requestAnimationFrame` counter in test builds |
+| Frame duration during scripted scroll, 6 surfaces, `balanced`, reference device class "mid" | 95th percentile ≤ 16.7 ms | Frame timing from `requestAnimationFrame` deltas plus browser performance traces |
+| Same, `ultra`, device class "high" | 95th percentile ≤ 16.7 ms at 60 Hz; no regression at 120 Hz beyond 8.3 ms for 90% of frames | As above |
+| Tier downgrade under sustained overload | Within 1 second of sustained misses (two windows of 500 ms, D-84) | Synthetic load test |
+| Glass engine start (first glass frame after loader decision) | ≤ 100 ms on device class "mid" | Performance marks |
+| Interaction latency added by glass to a button press | No measurable increase in Interaction to Next Paint (INP) over the standard appearance at the 75th percentile | Event Timing API (Newly available since 2025-12 in all core engines) |
+
+Measurement method (D-59): `requestAnimationFrame` percentiles reflect frame scheduling as
+well as rendering cost (headless browsers, and displayed Chromium while nothing changes, ran at about 50 to
+80 frames per second regardless of load), so every frame-time result is reported together with render CPU
+time, GPU time where exposed, and upload time, and thresholds are judged on displayed browsers. The idle
+target was met: no glass update in any one-second idle window in any run.
+
+**Benchmarks.** `pnpm run bench` (`tests/bench`, `playwright.bench.config.ts`): one worker, one browser at a time,
+never part of the test suites. Scenarios: 1, 8, 16, and 32 surfaces over an image, a canvas, and a video; idle, unrelated DOM
+changes, a layout transition, insertions, scrolling, engine motion, presses, refresh, theme changes, and an application that
+changes its DOM all the time. Every group runs in a page of its own; a browser that stalls for 60 s is given up and the group
+repeated, which the result records. Raw samples are kept per run.
+
+- Pages are cross-origin isolated, and Firefox's timer precision is not reduced, so timers resolve microseconds.
+- Two versions are compared in alternating runs, at least five each, on the same machine in the same state
+  (`tools/bench-compare.ts`). A difference is reported only when the medians of all runs of one version lie on one side of all
+  runs of the other (5 and 5: p = 2 / 252) and the medians differ by more than 5 %. The bootstrap interval is drawn over
+  runs, because frames of one run are correlated. Smaller differences are reported as "no difference shown".
+- Reported per metric: number of samples, minimum, quartiles, median, 95th percentile, maximum, for both versions.
+- Measured: CPU time of passes, renders, uploads, and readbacks (as the calls take it), frame intervals, main-thread time and
+  heap (Chromium, through the DevTools protocol), and counters. Not measured: GPU time, energy, physical phones.
+- Use displayed reference devices to evaluate device-class targets. Headless runs compare revisions on the same hardware.
+- Counts instead of times wherever a guarantee can be expressed as one: `tests/browser/glass-performance.e2e.ts` asserts hit
+  tests, buffer copies, uploads, requests, and frames.
+
+Reference device classes:
+
+- **low:** Android phone with an entry-level GPU and 4 GB RAM or less.
+- **mid:** recent mid-range phone or a laptop with integrated graphics.
+- **high:** recent flagship phone or a desktop with a discrete GPU or Apple silicon.
+
+### GPU lifecycle
+
+- The optical backend owns at most one live WebGL 2 context per document.
+- Context loss drops affected surfaces to the CSS material within one frame. The backend can attempt one restore.
+- The controller stops rendering when demand ends. The loader releases the idle engine after the grace period.
+- Appearance-switching tests track engine imports, contexts, layers, listeners, observers, and idle frame requests.
+  Rapid switching must leave no active resources without demand (D-60).
+- Source lifecycle tests cover image, video, and canvas replacement, source removal, unavailable backends, and invalidation
+  during engine start. A surface with an unavailable or removed source must immediately show CSS material (D-63).
+
+### Memory leaks
+
+- 1,000 mount and unmount cycles of each behavior and of glass surfaces leave no growth in retained
+  listeners, observers, or GPU objects (internal counters), and no retained detached DOM nodes in a
+  Chromium heap snapshot taken through the DevTools protocol.
+- The lifecycle scenarios in
+  [BUILD_AND_DISTRIBUTION.md](BUILD_AND_DISTRIBUTION.md#8-glass-loading-and-lifecycle) (insertion, removal,
+  replacement, DOM morphing, attribute churn, preference changes, framework unmounts, `stop()`) end with
+  exactly one observer set per document while running and zero after `stop()`.
+
+### Reduced motion
+
+- With reduced motion, no springs, elastic deformation, parallax, or animated blur; transitions become
+  opacity changes or instant. Method: Playwright with `reducedMotion: "reduce"`, asserting computed
+  transition and animation properties, plus engine state.
+
+### Reduced transparency
+
+- With `data-transparency="reduced"` (all browsers) and `prefers-reduced-transparency` (Chromium), every
+  material is opaque and backdrop filters are removed. Method: computed-style assertions and
+  screenshots.
+- With `prefers-contrast: more` and with `forced-colors: active`: assertions per
+  [RENDERING_STRATEGY.md](RENDERING_STRATEGY.md#11-fallback-behavior).
+
+### Security
+
+| Requirement | Method |
+|---|---|
+| Works under a strict Content Security Policy without `unsafe-inline` or `unsafe-eval` | Fixture page served with a strict CSP; tests assert no violation reports |
+| Compatible with Trusted Types enforcement | Fixture with `require-trusted-types-for 'script'` |
+| No network requests other than its own modules | Playwright request interception |
+| Cross-origin backdrops never read | Test with a non-CORS cross-origin image: no exception, classified as unknown content |
+| Dependencies audited | Audit dependencies in CI, commit the lockfile, and explain each dependency addition in review |
+| Releases published with provenance | npm trusted publishing from CI |
+
+### Component API stability
+
+- The public API surface is defined in
+  [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md#12-public-api-surface).
+- A generated inventory (classes, attributes, custom properties, exports) is committed; CI shows its diff,
+  and any removal or rename needs a changeset marked as breaking and a deprecation path.
+- `pnpm run check:api` compares the build with the [public API inventory](../public-api.json). The inventory tracks
+  names and export targets. Declaration compatibility and behavior have separate checks. Review inventory updates along
+  with the changelog and migration notes.
+
+## 3. Quality gates
+
+These gates summarize the evidence required for architecture, rendering, components, and public release.
+Phase acceptance records the outcome of independent implementation review. G5 governs publication.
+
+| Gate | Purpose |
+|---|---|
+| G1 Architecture approval | Consistent specifications and maintainable package boundaries |
+| G2 Rendering feasibility approval | Rendering and fallback choices backed by experiments |
+| G3 Motion and rendering-performance approval | Motion, lifecycle, idle work, and reference-device performance |
+| G4 Component and developer-experience approval | Component behavior, packages, examples, and documentation |
+| G5 Production release approval | Complete evidence and approval for public release |
+
+### G1 Architecture approval
+
+The specifications cross-reference each other and define configuration, dependencies, and testable constraints.
+
+### G2 Rendering feasibility approval
+
+Review the evidence for each candidate rendering path and its fallback. Document inconclusive results and
+select the supported paths in the [rendering strategy](RENDERING_STRATEGY.md).
+
+### G3 Motion and rendering-performance approval
+
+Verify spring behavior, reduced motion, lifecycle, no idle work, and visual geometry transitions. Record
+device-class traces for release performance targets. Materialize transitions remain deferred (D-79).
+
+### G4 Component and developer-experience approval
+
+Check accessibility, direction, visual behavior, keyboard and touch operation, and bundle budgets.
+Document each public API and build and smoke-test the example projects against packed packages.
+
+### G5 Production release approval
+
+- Every release requirement in section 2 is passed, or a documented exception is approved.
+- Real-device and real-Safari test results attached.
+- Security checks pass; dependency audit clean or exceptions documented.
+- Licensing, naming, and trademark review complete ([DECISIONS.md](../DECISIONS.md)).
+- See the [release-readiness summary](../RELEASE_READINESS.md) for current G5 status and open verification.
+
+## 4. Test layers
+
+| Layer | Scope | Tool |
+|---|---|---|
+| Unit | Pure functions: configuration resolution, spring solver, SDF math, token generation | Vitest (Node) |
+| Behavior | One component behavior in a real browser engine | Playwright Test |
+| Integration | Several packages together on fixture pages | Playwright Test |
+| Visual | Screenshots across the matrix | Playwright Test |
+| Accessibility | Automated rule checks | axe-core via Playwright |
+| Performance | Frame timing, idle counters, startup | Playwright with tracing; manual device runs |
+| Size | Fixture builds | Repository size script |
+| Manual | Screen readers, physical devices, Safari | Accessibility checklist and reference-device procedure |
+
+## References
+
+- [Q1] W3C, Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/
+- [Q2] W3C WAI, ARIA Authoring Practices Guide. https://www.w3.org/WAI/ARIA/apg/
+- axe-core. https://github.com/dequelabs/axe-core
+- W3C, Event Timing API (interaction latency). https://www.w3.org/TR/event-timing/

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-appearance="standard" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Background examples · Abgin</title>
+    <link rel="stylesheet" href="./src/background-demo.css" />
+    <script type="module" src="./src/background-demo.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#examples">Skip to examples</a>
+    <header class="background-demo-header">
+      <p><a class="link" href="./components.html">Component reference</a></p>
+      <h1>Background examples</h1>
+      <div class="background-demo-controls">
+        <label
+          >Theme
+          <select class="select select-sm" id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="workshop">Workshop</option>
+          </select>
+        </label>
+        <label
+          >Appearance
+          <select class="select select-sm" id="appearance">
+            <option value="standard">Standard</option>
+            <option value="glass">CSS Glass</option>
+            <option value="optical">Optical Glass</option>
+          </select>
+        </label>
+        <label
+          >Optical quality
+          <select class="select select-sm" id="quality">
+            <option value="balanced">Balanced</option>
+            <option value="auto">Automatic</option>
+            <option value="ultra">Ultra</option>
+            <option value="lite">CSS Glass only</option>
+          </select>
+        </label>
+        <label
+          >Direction
+          <select class="select select-sm" id="direction">
+            <option value="ltr">Left to right</option>
+            <option value="rtl">Right to left</option>
+          </select>
+        </label>
+        <label
+          >Image fit
+          <select class="select select-sm" id="fit">
+            <option value="cover">Cover</option>
+            <option value="contain">Contain</option>
+          </select>
+        </label>
+        <label
+          >Image focal point
+          <select class="select select-sm" id="focal">
+            <option value="center">Center</option>
+            <option value="72% 35%">72% from the left, 35% from the top</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <main id="examples">
+      <section aria-labelledby="art-title">
+        <h2 id="art-title">CSS artwork</h2>
+        <div class="background-demo-grid">
+          <article class="background" id="theme-scene">
+            <div class="background-content">
+              <h3>Theme color</h3>
+              <p>This scene follows the selected theme.</p>
+            </div>
+          </article>
+          <article class="background" id="solid-scene">
+            <div class="background-content">
+              <h3>Solid color</h3>
+              <p>This scene uses an explicit color.</p>
+            </div>
+          </article>
+          <article class="background" id="linear-scene">
+            <div class="background-content"><h3>Linear gradient</h3></div>
+          </article>
+          <article class="background" id="radial-scene">
+            <div class="background-content"><h3>Radial gradient</h3></div>
+          </article>
+          <article class="background" id="pattern-scene">
+            <div class="background-content"><h3>Repeating pattern</h3></div>
+          </article>
+          <article class="background" id="url-scene">
+            <div class="background-content"><h3>CSS image</h3></div>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="media-title">
+        <h2 id="media-title">Decorative media</h2>
+        <div class="background-demo-grid">
+          <article class="background background-cover" id="image-scene">
+            <img class="background-media" src="/background-assets/wide.svg" alt="" />
+            <div class="background-content">
+              <h3>Image placement</h3>
+              <p id="selectable-text">The controls above change the crop of this image.</p>
+              <button class="btn btn-sm" type="button" popovertarget="scene-info">Show details</button>
+              <div class="popover" id="scene-info" popover role="region" aria-label="Image details">
+                The visible image follows the scene.
+              </div>
+            </div>
+          </article>
+          <article class="background background-contain" id="responsive-scene">
+            <picture class="background-media">
+              <source media="(min-width: 58rem)" srcset="/background-assets/wide.svg" />
+              <img src="/background-assets/portrait.svg" alt="" />
+            </picture>
+            <div class="background-content">
+              <h3>Responsive picture</h3>
+              <p>Resize the window to switch between wide and portrait artwork.</p>
+            </div>
+          </article>
+          <article class="background" id="tint-scene">
+            <img class="background-media" src="/background-assets/wide.svg" alt="" />
+            <div class="background-content"><h3>Tinted image</h3></div>
+          </article>
+          <article class="background" id="scrim-scene">
+            <img class="background-media" src="/background-assets/portrait.svg" alt="" />
+            <div class="background-content"><h3>Readability scrim</h3></div>
+          </article>
+          <article class="background" id="failed-scene">
+            <img class="background-media" src="data:image/png;base64,AA==" alt="" />
+            <div class="background-content">
+              <h3>Image fallback</h3>
+              <p>The scene color stays visible when the image fails.</p>
+            </div>
+          </article>
+          <article class="background" id="nested-scene">
+            <div class="background-content">
+              <h3>Nested scene</h3>
+              <section class="background" id="inner-scene" data-theme="workshop">
+                <div class="background-content"><p>The inner scene has its own theme and decoration.</p></div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="optical-title">
+        <h2 id="optical-title">Glass over an image</h2>
+        <p>Choose Optical Glass to try WebGL. The same controls work in all three appearances.</p>
+        <p id="glass-backend" role="status">Standard appearance</p>
+        <div class="background-demo-grid glass-demo-grid">
+          <div>
+            <h3>Cover and focal point</h3>
+            <article class="background background-cover glass-demo-scene" id="glass-cover">
+              <img class="background-media" data-demo-backdrop src="/background-assets/wide.png" alt="" />
+              <div class="background-content">
+                <button class="btn" type="button" id="glass-cover-control">Explore the image</button>
+              </div>
+            </article>
+            <p data-rendering-for="glass-cover-control">Standard appearance</p>
+          </div>
+          <div>
+            <h3>Contain and its gutter</h3>
+            <article class="background background-contain glass-demo-scene" id="glass-contain">
+              <img class="background-media" data-demo-backdrop src="/background-assets/wide.png" alt="" />
+              <div class="background-content">
+                <button class="btn btn-sm" type="button" id="glass-gutter-control">Across the gutter</button>
+                <button class="btn btn-sm" type="button" id="glass-contain-control">Inside the image</button>
+              </div>
+            </article>
+            <p data-rendering-for="glass-gutter-control">Standard appearance</p>
+            <p data-rendering-for="glass-contain-control">Standard appearance</p>
+          </div>
+          <div>
+            <h3>Responsive source switching</h3>
+            <article class="background glass-demo-scene" id="glass-picture">
+              <picture class="background-media" data-demo-backdrop>
+                <source media="(min-width: 58rem)" srcset="/background-assets/wide.png" />
+                <img src="/background-assets/portrait.png" alt="" />
+              </picture>
+              <div class="background-content">
+                <button class="btn" type="button" id="glass-picture-control">Resize to change image</button>
+              </div>
+            </article>
+            <p data-rendering-for="glass-picture-control">Standard appearance</p>
+          </div>
+          <div>
+            <h3>Nested scenes</h3>
+            <article class="background glass-demo-scene" id="glass-outer">
+              <img class="background-media" data-demo-backdrop src="/background-assets/wide.png" alt="" />
+              <div class="background-content">
+                <button class="btn btn-sm" type="button" id="glass-outer-control">Outer image</button>
+                <div class="background glass-demo-inner" data-theme="workshop">
+                  <img class="background-media" data-demo-backdrop src="/background-assets/portrait.png" alt="" />
+                  <div class="background-content">
+                    <button class="btn btn-sm" type="button" id="glass-inner-control">Inner image</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <p data-rendering-for="glass-outer-control">Standard appearance</p>
+            <p data-rendering-for="glass-inner-control">Standard appearance</p>
+          </div>
+          <div>
+            <h3>Tint and scrim</h3>
+            <div class="glass-demo-overlays">
+              <article class="background glass-demo-scene" id="glass-tint">
+                <img class="background-media" data-demo-backdrop src="/background-assets/wide.png" alt="" />
+                <div class="background-content">
+                  <button class="btn btn-sm" type="button" id="glass-tint-control">Tinted image</button>
+                </div>
+              </article>
+              <article class="background glass-demo-scene" id="glass-scrim">
+                <img class="background-media" data-demo-backdrop src="/background-assets/portrait.png" alt="" />
+                <div class="background-content">
+                  <button class="btn btn-sm" type="button" id="glass-scrim-control">Image with a scrim</button>
+                </div>
+              </article>
+            </div>
+            <p data-rendering-for="glass-tint-control">Standard appearance</p>
+            <p data-rendering-for="glass-scrim-control">Standard appearance</p>
+          </div>
+          <div>
+            <h3>Image recovery</h3>
+            <article class="background glass-demo-scene" id="glass-recovery">
+              <img class="background-media" data-demo-backdrop src="data:image/png;base64,AA==" alt="" />
+              <div class="background-content">
+                <button class="btn" type="button" id="glass-recovery-control">Continue</button>
+              </div>
+            </article>
+            <p data-rendering-for="glass-recovery-control">Standard appearance</p>
+            <button class="btn btn-sm" type="button" id="retry-background">Restore image</button>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="viewport-title">
+        <h2 id="viewport-title">Viewport placement</h2>
+        <article class="background background-viewport" id="viewport-scene">
+          <picture class="background-media" data-demo-backdrop>
+            <img src="/background-assets/wide.png" alt="" />
+          </picture>
+          <div class="background-content">
+            <h3>Fixed picture</h3>
+            <p>Scroll to see fixed artwork through the scene's picture layer.</p>
+            <button class="btn" type="button" id="glass-viewport-control">View the fixed image</button>
+          </div>
+        </article>
+        <p data-rendering-for="glass-viewport-control">Standard appearance</p>
+      </section>
+    </main>
+  </body>
+</html>

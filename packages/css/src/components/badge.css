@@ -1,0 +1,95 @@
+/* Badge: <span class="badge badge-success">Paid</span>. The text is the status; the color only adds to it. */
+
+@layer abgin.components {
+  .badge {
+    --ab-badge-color: initial;
+    --ab-private-badge-vivid: initial;
+    --ab-badge-content: initial;
+    --ab-badge-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-badge-ink, 0%),
+      var(--ab-badge-color)
+    );
+    --ab-badge-bg: var(--ab-badge-color, var(--ab-color-neutral));
+    --ab-badge-fg: var(--ab-badge-content, var(--ab-color-neutral-content));
+    --ab-badge-border: transparent;
+    --ab-badge-height: 1.5rem;
+    --ab-badge-padding: calc(var(--ab-space) * 2);
+    --ab-badge-font-size: var(--ab-text-xs);
+
+    display: inline-block;
+    min-block-size: var(--ab-badge-height);
+    min-inline-size: var(--ab-badge-height);
+    max-inline-size: 100%;
+    padding-block: max(
+      0px,
+      calc((var(--ab-badge-height) - var(--ab-leading-tight) * var(--ab-badge-font-size)) / 2 - var(--ab-border-width))
+    );
+    padding-inline: var(--ab-badge-padding);
+    border: var(--ab-border-width) solid var(--ab-badge-border);
+    border-radius: var(--ab-badge-radius, var(--ab-radius-pill));
+    background-color: var(--ab-badge-bg);
+    color: var(--ab-badge-fg);
+    font-size: var(--ab-badge-font-size);
+    font-weight: var(--ab-weight-medium);
+    line-height: var(--ab-leading-tight);
+    overflow-wrap: break-word; /* not `anywhere`: a badge in a table column would shrink to single letters */
+    text-align: center;
+    vertical-align: middle;
+  }
+  .badge > :where(svg, img) {
+    vertical-align: -0.15em;
+  }
+
+  /* @colors */
+
+  .badge-soft {
+    --ab-badge-bg: color-mix(
+      in oklab,
+      var(--ab-private-badge-vivid, var(--ab-badge-color, var(--ab-color-base-content)))
+        calc(var(--ab-state-soft-mix) * 100%),
+      var(--ab-color-base-100)
+    );
+    --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
+  }
+  .badge-outline {
+    --ab-badge-bg: transparent;
+    --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
+    --ab-badge-border: var(--ab-badge-text, var(--ab-color-border-strong));
+  }
+
+  .badge-xs {
+    --ab-badge-height: 1rem;
+    --ab-badge-padding: calc(var(--ab-space) * 1.5);
+    --ab-badge-font-size: 0.6875rem;
+  }
+  .badge-sm {
+    --ab-badge-height: 1.25rem;
+    --ab-badge-padding: calc(var(--ab-space) * 1.75);
+  }
+  .badge-md {
+    --ab-badge-height: 1.5rem;
+    --ab-badge-padding: calc(var(--ab-space) * 2);
+  }
+  .badge-lg {
+    --ab-badge-height: 1.75rem;
+    --ab-badge-padding: calc(var(--ab-space) * 2.5);
+    --ab-badge-font-size: var(--ab-text-sm);
+  }
+  .badge-xl {
+    --ab-badge-height: 2rem;
+    --ab-badge-padding: calc(var(--ab-space) * 3);
+    --ab-badge-font-size: var(--ab-text-md);
+  }
+
+  @media (prefers-contrast: more) {
+    .badge {
+      border-color: currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    .badge {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glass over documentation backgrounds</title>
+    <link rel="stylesheet" href="./src/docs-glass-demo.css" />
+    <script type="module" src="./src/docs-glass-demo.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#glass-guide">Skip to the guide</a>
+    <header class="docs-glass-page">
+      <nav aria-label="Documentation examples">
+        <ul class="menu menu-sm docs-glass-links">
+          <li><a class="menu-item" href="./docs-standard.html">Reading guide</a></li>
+          <li><a class="menu-item" href="./compositions.html">Reference and previews</a></li>
+          <li><a class="menu-item" href="./docs-glass.html" aria-current="page">Glass backgrounds</a></li>
+        </ul>
+      </nav>
+      <h1>Glass over documentation backgrounds</h1>
+      <p>Use an opaque local image to let eligible controls sample the scene behind them.</p>
+      <div class="docs-glass-controls" id="render-controls" hidden>
+        <button class="btn" id="use-optical" type="button" aria-pressed="false">Use optical Glass</button>
+        <button class="btn btn-outline" id="read-paths" type="button">Read render paths</button>
+        <label>
+          <input class="checkbox" id="reduce-transparency" type="checkbox" />
+          Reduce transparency
+        </label>
+      </div>
+      <p id="render-paths" role="status"></p>
+    </header>
+    <main class="docs-glass-page docs-glass-scenes" id="glass-guide" tabindex="-1">
+      <div>
+        <nav aria-label="Image documentation">
+          <ul class="menu menu-sm">
+            <li>
+              <details id="image-guides">
+                <summary class="menu-item">Image guides</summary>
+                <ul class="menu menu-sm">
+                  <li><a class="menu-item" href="#composition">Scene composition</a></li>
+                  <li><a class="menu-item" href="#separate-sources">Separate sources</a></li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </nav>
+        <article
+          class="background background-cover docs-glass-scene"
+          id="image-guide"
+          data-appearance="glass"
+          data-quality="balanced"
+        >
+          <img
+            class="background-media"
+            id="guide-image"
+            src="/background-assets/wide.png"
+            data-backdrop-source
+            alt=""
+          />
+          <div class="background-content">
+            <div class="card" data-appearance="standard">
+              <div class="card-body">
+                <div class="prose">
+                  <h2>Image eligibility</h2>
+                  <p>
+                    A declared image needs to cover the entire optical control. CSS Glass remains available when
+                    additional paint obscures the image.
+                  </p>
+                </div>
+                <fieldset class="docs-glass-paint" id="composition">
+                  <legend>Scene composition</legend>
+                  <label><input id="add-tint" type="checkbox" /> Add tint</label>
+                  <label><input id="add-scrim" type="checkbox" /> Add scrim</label>
+                  <label id="image-failure-control" hidden>
+                    <input id="image-failure" type="checkbox" /> Test image failure
+                  </label>
+                </fieldset>
+              </div>
+            </div>
+            <a class="btn btn-primary" id="guide-example" href="./compositions.html#preview">Open live example</a>
+          </div>
+        </article>
+      </div>
+      <article
+        class="background background-cover docs-glass-scene"
+        id="separate-sources"
+        data-appearance="glass"
+        data-quality="balanced"
+      >
+        <img class="background-media" src="/background-assets/portrait.png" data-backdrop-source alt="" />
+        <div class="background-content">
+          <div class="card" data-appearance="standard">
+            <div class="card-body prose">
+              <h2>Separate sources</h2>
+              <p>
+                Each Background scene owns its image. Change the composition in the first scene to compare how the two
+                controls render.
+              </p>
+            </div>
+          </div>
+          <a class="btn btn-primary" id="neighbor-example" href="./docs-standard.html">Read the Standard guide</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

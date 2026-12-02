@@ -1,0 +1,115 @@
+@layer abgin.components {
+  .background {
+    --ab-background-color: var(--ab-color-base-100, Canvas);
+    --ab-background-image: none;
+    --ab-background-position: center;
+    --ab-background-tint: transparent;
+    --ab-background-scrim: none;
+    --ab-private-background-fit: cover;
+
+    position: relative;
+    isolation: isolate;
+    min-inline-size: 0;
+    background-color: var(--ab-background-color);
+    background-image: var(--ab-background-image);
+    background-position: var(--ab-background-position);
+    background-repeat: no-repeat;
+  }
+
+  .background.background-cover {
+    --ab-private-background-fit: cover;
+  }
+
+  .background.background-contain {
+    --ab-private-background-fit: contain;
+  }
+
+  /* Only the decoration is positioned. Negative layers stay behind the foreground inside this scene. */
+  .background > .background-media,
+  .background::before,
+  .background::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .background > .background-media {
+    z-index: -2;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .background > picture.background-media {
+    overflow: clip;
+  }
+
+  .background > img.background-media,
+  .background > picture.background-media > img {
+    object-fit: var(--ab-private-background-fit);
+    object-position: var(--ab-background-position);
+  }
+
+  .background > picture.background-media > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .background::before,
+  .background::after {
+    z-index: -1;
+    content: "";
+  }
+
+  .background::before {
+    background-color: var(--ab-background-tint);
+  }
+
+  .background::after {
+    background: var(--ab-background-scrim);
+  }
+
+  .background > .background-content {
+    min-inline-size: 0;
+  }
+
+  .background.background-viewport {
+    background-attachment: fixed;
+  }
+
+  .background-viewport > img.background-media {
+    position: fixed;
+  }
+
+  @supports (clip-path: inset(0)) {
+    .background-viewport > picture.background-media {
+      clip-path: inset(0);
+    }
+
+    .background-viewport > picture.background-media > img {
+      position: fixed;
+      inset: 0;
+    }
+  }
+
+  @media print, (forced-colors: active) {
+    .background {
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .background > .background-media,
+    .background::before,
+    .background::after {
+      display: none;
+    }
+  }
+
+  @media print {
+    .background {
+      color-scheme: light;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+/* An overlay (CLASS of the component NAME), glass `lite` material: the fill for text of any kind (D-89). In the top layer it
+   starts a new glass layer; outside of it, on a glass surface, it is opaque (COMPONENT_STANDARD.md section 4). With the glass
+   weight 0 every value is the standard one. */
+.CLASS {
+  --ab-private-NAME-opaque: var(--ab-private-in-glass)
+    color-mix(in oklab, var(--ab-color-base-100) calc(var(--ab-private-gw) * 100%), var(--ab-private-NAME-fill));
+  --ab-NAME-bg: var(
+    --ab-private-NAME-opaque,
+    color-mix(in oklab, var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%), var(--ab-private-NAME-fill))
+  );
+  --ab-private-NAME-edge: var(--ab-private-control-edge), var(--ab-NAME-shadow);
+  --ab-private-text-contrast: var(--ab-material-text-contrast);
+  --ab-private-glass-fill: color-mix(
+    in oklab,
+    var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)) * 100%),
+    transparent
+  );
+
+  backdrop-filter: var(--ab-private-in-glass, var(--ab-private-overlay-filter));
+  box-shadow: var(--ab-private-NAME-edge, var(--ab-NAME-shadow));
+}

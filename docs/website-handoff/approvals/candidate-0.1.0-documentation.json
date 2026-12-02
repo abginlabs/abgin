@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "mode": "documentation",
+  "sourceRepository": "mrezdev/abgin",
+  "targetRepository": "mrezdev/abgin-website",
+  "approvalReference": "abgin-phase-14-06.zip/64dd7ac85d1c2bd1101073820f9143c559c07e545a8bcea450d53dc50fda230a",
+  "frameworkVersion": "0.1.0",
+  "releaseStatus": "candidate",
+  "intendedVersionContext": "candidate",
+  "packageSource": {
+    "revision": "df47cf4d8c3b712479cf9a8bb80e629a9dfeaef5",
+    "tree": "04d7bfeaf7a629b2dd9b031ba8cdfea9308a5044"
+  },
+  "documentation": {
+    "previous": {
+      "revision": "4801cc967f7b6130c397e1062ae667cdd5338b8d",
+      "tree": "bd6f60fabdaf80838c21b06112e5ffccf3caa9dd"
+    },
+    "proposed": {
+      "revision": "4801cc967f7b6130c397e1062ae667cdd5338b8d",
+      "tree": "bd6f60fabdaf80838c21b06112e5ffccf3caa9dd"
+    },
+    "changedPaths": []
+  },
+  "packageArtifactReference": {
+    "kind": "candidate-zip",
+    "sha256": "58e0df7649cf0cd85ec51af48f47a2b89c2c6b02d20eb028b102e1253cb8ca80",
+    "packages": [
+      {
+        "name": "@abgin/core",
+        "path": "package-candidates/abgin-core-0.1.0.tgz",
+        "bytes": 23453,
+        "sha256": "970048e4b46e72a4c1c065348c2a095583fcf82592693bb8f69e7c5c7c5e8ac5",
+        "sha512": "17339bed24459febba5cb66afc32a87ee469986f578e9d309addc81b0a0f521aecbe256c4b516d524e641462544f7aed60dabb690ecac25edfa0cc19bc358a5f",
+        "integrity": "sha512-FzOb7SRFn+u6XLZq/DKofuRpmG9Xjp0wmt3IGwoPUhrsviVsS1FtUk5kFGJUT3rtYNq7aQ7Kwl7foMwZvDWKXw=="
+      },
+      {
+        "name": "@abgin/css",
+        "path": "package-candidates/abgin-css-0.1.0.tgz",
+        "bytes": 119718,
+        "sha256": "8f50036c078376bd53c8da39b5f569edcbeab32b4881ce4033eb01e265e7a46d",
+        "sha512": "06d12f9ceda49bf3f8e05737b95cdb802151de16d5371c3c717d2ddce979781105e80606ef7a2ba8e81b656733d08233583ecfd93bcbcdc6f7c2b2d979da4e5c",
+        "integrity": "sha512-BtEvnO2km/P44Fc3uVzbgCFR3hbVNxw8cX0t3Ol5eBEF6AYG73orqOgbZWcz0IIzWD7P2TvLzcb3wrLZedpOXA=="
+      },
+      {
+        "name": "@abgin/ui",
+        "path": "package-candidates/abgin-ui-0.1.0.tgz",
+        "bytes": 80925,
+        "sha256": "94f5ead47bbf263901d2ff714316f1974887ead0394f91e6f2c0a046d7633059",
+        "sha512": "ddd300896249b956e481fdcc134735e13633a69191251c580a7055e852718830cdacf7a25e20e7fda1f2077a47f6404d2e9252f87c3c6f4781233f70b787f3e3",
+        "integrity": "sha512-3dMAiWJJuVbkgf3ME0c14TYzppGRJRxYCnBV6FJxiDDNrPeiXiDn/aHyB3pH9kBNLpJS+Hw8b0eBIz9wt4fz4w=="
+      },
+      {
+        "name": "@abgin/glass",
+        "path": "package-candidates/abgin-glass-0.1.0.tgz",
+        "bytes": 316236,
+        "sha256": "6e44510e4beff5b0a4fd4cb3553502da405ab2b13524317a2e49c4df6804b3b6",
+        "sha512": "b5a17d3077ce05cbd73e30fb405dfdf892d5e13dcb78d6ecb9668a72592e477f273337dae3d6c0979e5a42b8457ba4518011e1dc8396848728349a1c53b37e33",
+        "integrity": "sha512-taF9MHfOBcvXPjD7QF39+JLV4T3LeNbsuWaKclkuR38nMzfa49bAl55aQrhFe6RRgBHh3IOWhIcoNJocU7N+Mw=="
+      },
+      {
+        "name": "@abgin/tailwind",
+        "path": "package-candidates/abgin-tailwind-0.1.0.tgz",
+        "bytes": 34979,
+        "sha256": "ab8bf359a0c290ec626f2d897b7963f71d755882fc2656f4a4d6124848c6167c",
+        "sha512": "96c8e61f5f35f65bb948acfdc3b3ff20e56b88d85233fd13f85c3593f8315c2e3fe9005df5ebc03082bce4024e25a5d2f0cf966b6de74d4b9e2d22849dc17258",
+        "integrity": "sha512-lsjmH1819lu5SKz9w7P/IOVriNhSM/0T+Fw1k/gxXC4/6QBd9evAMIK85AJOJaXS8M+Wa23nTUueLSKEncFyWA=="
+      },
+      {
+        "name": "abgin",
+        "path": "package-candidates/abgin-0.1.0.tgz",
+        "bytes": 366873,
+        "sha256": "fc4f5c6ea8fc5f1f1dccec49a0040059f456bae25138783832206c5ff3c5f2f2",
+        "sha512": "17321f7d5b4f2456b4251da8ef6618e2b61a6f11d61fec7a9682561f756b3031e2f0ac756c174bcd70bceb547661147a242f26e5a60033174307902d22c5a59c",
+        "integrity": "sha512-FzIffVtPJFa0JR2o72YY4rYabxHWH+x6loJWH3VrMDHi8Kx1bBdLzXC861R2YRR6JC8m5aYAMxdDB5AtIsWlnA=="
+      }
+    ]
+  }
+}

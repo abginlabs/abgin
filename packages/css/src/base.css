@@ -1,0 +1,51 @@
+/* Base styles (ARCHITECTURE.md section 2): minimal reset, typography defaults, focus indicator.
+   Selectors use :where() so application CSS overrides them without specificity contests. */
+
+@layer abgin.reset {
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  :where(body) {
+    margin: 0;
+  }
+}
+
+@layer abgin.base {
+  /* Rotation of busy indicators. With reduced motion (--ab-motion-scale is 0) they fade instead of turning. */
+  @keyframes ab-spin {
+    50% {
+      opacity: calc(0.4 + 0.6 * var(--ab-motion-scale));
+    }
+    to {
+      rotate: calc(360deg * var(--ab-motion-scale));
+    }
+  }
+
+  :where(:root) {
+    background-color: var(--ab-color-base-100);
+    color: var(--ab-color-base-content);
+    font-family: var(--ab-font-sans);
+    line-height: var(--ab-leading-normal);
+    overflow-wrap: break-word; /* a word longer than its line breaks instead of overflowing (reflow) */
+    text-size-adjust: 100%;
+  }
+
+  /* A theme region resolves its own content color (theme tokens are redeclared on the element). */
+  :where([data-theme]) {
+    color: var(--ab-color-base-content);
+  }
+
+  /* Two-toned focus indicator: ring and halo keep 3:1 against any adjacent color (DESIGN_TOKENS.md, Focus). */
+  :where(:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+    box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  }
+
+  @media (forced-colors: active) {
+    :where(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

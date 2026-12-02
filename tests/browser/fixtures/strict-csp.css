@@ -1,0 +1,16 @@
+.optical-stage {
+  position: relative;
+  inline-size: 320px;
+  block-size: 120px;
+}
+
+.optical-stage > img {
+  position: absolute;
+  inset: 0;
+}
+
+.optical-stage > button {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline-start: 30px;
+}

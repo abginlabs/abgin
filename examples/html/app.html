@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- Abgin from plain JavaScript, without a bundler: the standalone module starts the behaviors of what the page contains,
+     loading each the first time it is needed. Glass is CSS (data-appearance="glass"); the GPU engine loads only when the
+     page asks for it, and only where a glass surface needs it. -->
+<html lang="en" dir="ltr" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin: plain JavaScript</title>
+    <!-- abgin.css is standard.css with the glass appearance; standard.css alone is enough without glass. -->
+    <link rel="stylesheet" href="./node_modules/abgin/dist/css/abgin.css" />
+    <style>
+      /* Something for the glass to show, light or dark like the theme. */
+      :root[data-appearance="glass"] {
+        --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a);
+      }
+      :root[data-appearance="glass"][data-theme="dark"] {
+        --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-appearance="glass"]:not([data-theme="light"]) {
+          --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
+        }
+      }
+      body {
+        margin: 0;
+        min-block-size: 100vh;
+        background: var(--example-backdrop, var(--ab-color-base-100)) fixed;
+        color: var(--ab-color-base-content);
+      }
+      main {
+        display: grid;
+        gap: 1.5rem;
+        max-inline-size: 60rem;
+        margin-inline: auto;
+        padding: 1.5rem;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <a class="navbar-brand" href="#main">Abgin</a>
+        <ul class="navbar-items">
+          <li><a class="navbar-link" href="./index.html">CSS only</a></li>
+          <li><a class="navbar-link" href="./app.html" aria-current="page">With JavaScript</a></li>
+        </ul>
+        <div class="navbar-end">
+          <div class="dropdown">
+            <button type="button" class="btn btn-ghost" popovertarget="view" id="view-button" aria-haspopup="menu">
+              View
+            </button>
+            <div class="dropdown-menu" popover id="view" role="menu" aria-label="View" data-placement="block-end end">
+              <ul class="menu" role="none">
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-set="theme" data-value="light">
+                    Light
+                  </button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-set="theme" data-value="dark">
+                    Dark
+                  </button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-set="dir" data-value="rtl">
+                    Right to left
+                  </button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-set="dir" data-value="ltr">
+                    Left to right
+                  </button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-set="appearance" data-value="glass">
+                    Glass
+                  </button>
+                </li>
+                <li role="none">
+                  <button type="button" class="menu-item" role="menuitem" data-set="appearance" data-value="standard">
+                    Standard
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Releases</h1>
+      <div class="tabs" id="releases">
+        <div class="tabs-list" role="tablist" aria-label="Releases">
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id="tab-current"
+            aria-controls="panel-current"
+            aria-selected="true"
+          >
+            Current
+          </button>
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id="tab-planned"
+            aria-controls="panel-planned"
+            aria-selected="false"
+          >
+            Planned
+          </button>
+        </div>
+        <div class="tabs-panel" role="tabpanel" id="panel-current">Version 0.1 is in review.</div>
+        <div class="tabs-panel" role="tabpanel" id="panel-planned" hidden>Version 0.2 follows the review.</div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-primary" command="show-modal" commandfor="publish" id="open">
+          Publish
+        </button>
+        <button type="button" class="btn" id="notify">Notify the team</button>
+        <button type="button" class="btn btn-outline" id="add">Add a section</button>
+      </div>
+      <div id="more"></div>
+    </main>
+    <dialog class="modal" id="publish" aria-labelledby="publish-title">
+      <form class="modal-box" method="dialog">
+        <h2 class="modal-title" id="publish-title">Publish version 0.1?</h2>
+        <p>Subscribers receive an email.</p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module">
+      import { start } from "./node_modules/abgin/dist/abgin.js";
+
+      // Starts what the page contains; calling start() again returns the same instance. The GPU engine is optional
+      // (app.html?engine): CSS glass works without it.
+      const app = start({ glass: new URLSearchParams(location.search).has("engine") });
+      const toaster = await app.toaster({ label: "Notifications" });
+      document.getElementById("notify").addEventListener("click", () => {
+        toaster.show({ message: "The team was notified.", color: "success" });
+      });
+      // Inserted content is mounted by itself: no call needed.
+      document.getElementById("add").addEventListener("click", () => {
+        const id = `s${document.querySelectorAll("#more .tabs").length + 1}`;
+        document
+          .getElementById("more")
+          .insertAdjacentHTML(
+            "beforeend",
+            `<div class="tabs"><div class="tabs-list" role="tablist" aria-label="Section ${id}">` +
+              `<button type="button" class="tab" role="tab" id="${id}-a" aria-controls="${id}-pa" aria-selected="true">A</button>` +
+              `<button type="button" class="tab" role="tab" id="${id}-b" aria-controls="${id}-pb" aria-selected="false">B</button></div>` +
+              `<div class="tabs-panel" role="tabpanel" id="${id}-pa">A</div><div class="tabs-panel" role="tabpanel" id="${id}-pb" hidden>B</div></div>`,
+          );
+      });
+      // Theme, direction, and appearance are attributes; changing one changes nothing else.
+      document.getElementById("view").addEventListener("click", (event) => {
+        const item = event.target.closest("[data-set]");
+        if (!item) return;
+        const name = item.dataset.set === "dir" ? "dir" : `data-${item.dataset.set}`;
+        document.documentElement.setAttribute(name, item.dataset.value);
+      });
+      window.abginApp = app;
+    </script>
+  </body>
+</html>

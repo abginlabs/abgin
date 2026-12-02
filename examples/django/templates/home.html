@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Contact</h1>
+  {% if sent %}<div class="alert alert-success" role="status" id="sent">Thank you. We answer within a day.</div>{% endif %}
+  <form class="card" method="post" novalidate>
+    {% csrf_token %}
+    <div class="card-body">
+      {% for field in form %}
+        <div class="field">
+          <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {% if field.widget_type == "select" %}
+            <select class="select" id="{{ field.id_for_label }}" name="{{ field.html_name }}"
+                    {% if field.errors %}aria-invalid="true" aria-describedby="{{ field.id_for_label }}-error"{% endif %}>
+              {% for value, label in field.field.choices %}
+                <option value="{{ value }}" {% if field.value == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input class="input" id="{{ field.id_for_label }}" name="{{ field.html_name }}"
+                   type="{{ field.field.widget.input_type }}" value="{{ field.value|default_if_none:'' }}"
+                   {% if field.errors %}aria-invalid="true" aria-describedby="{{ field.id_for_label }}-error"{% endif %}>
+          {% endif %}
+          {% for error in field.errors %}<p class="field-error" id="{{ field.id_for_label }}-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <div class="card-actions">
+        <button type="button" class="btn btn-ghost" command="show-modal" commandfor="discard" id="open-discard">Discard</button>
+        <button type="submit" class="btn btn-primary" id="send">Send</button>
+      </div>
+    </div>
+  </form>
+
+  <button type="button" class="btn btn-outline" id="load-report">Show the report</button>
+  <div id="report"></div>
+
+  <dialog class="modal" id="discard" aria-labelledby="discard-title">
+    <form class="modal-box" method="dialog">
+      <h2 class="modal-title" id="discard-title">Discard this message?</h2>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-ghost">Keep</button>
+        <button type="submit" class="btn btn-error" value="discard">Discard</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module">
+    // Content that arrives later (fetched HTML, as htmx and Turbo insert it) is mounted without a call.
+    document.getElementById("load-report").addEventListener("click", async () => {
+      const response = await fetch("{% url 'report' %}");
+      document.getElementById("report").innerHTML = await response.text();
+    });
+  </script>
+{% endblock %}

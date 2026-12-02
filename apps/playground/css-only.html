@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin reference page, CSS only (Phase 02)</title>
+    <link rel="stylesheet" href="./src/standard-only.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Standard appearance without JavaScript</h1>
+      <p>This page loads only <code>@abgin/css/standard.css</code>. It has no script.</p>
+      <div class="row" data-sample="root">
+        <button class="btn btn-primary" type="button">Save changes</button>
+        <button class="btn" type="button">Cancel</button>
+      </div>
+      <div class="region" data-theme="dark" data-sample="dark">
+        <button class="btn btn-primary" type="button">Save changes</button>
+        <div class="region" data-theme="auto" data-sample="auto-in-dark">
+          <button class="btn btn-primary" type="button">Save changes</button>
+        </div>
+      </div>
+      <div class="region" dir="rtl" data-sample="rtl">
+        <button class="btn" type="button"><span>اول</span><span>دوم</span></button>
+      </div>
+    </main>
+  </body>
+</html>

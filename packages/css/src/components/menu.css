@@ -1,0 +1,156 @@
+/* Menu: <ul class="menu"> of links or buttons with .menu-item. Website navigation is an ordinary list; role="menu" is for
+   commands of an application, in a dropdown (@abgin/ui/dropdown has its keys). */
+
+@layer abgin.components {
+  .menu {
+    --ab-menu-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-menu-padding: var(--ab-private-padding, var(--ab-control-padding-md));
+    --ab-menu-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-menu-inset: calc(var(--ab-space) * 1.5);
+
+    padding: var(--ab-menu-inset);
+    font-size: var(--ab-menu-font-size);
+    list-style: none;
+  }
+  /* A list that is a panel itself has the distances and the size of the panel. */
+  .menu:where(:not(.dropdown-menu)) {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .menu :where(.menu:not([popover])) {
+    padding-block: 0;
+    padding-inline: calc(var(--ab-menu-padding) * 0.75) 0;
+  }
+  .menu :where(li) {
+    min-inline-size: 0;
+  }
+
+  .menu-item {
+    --ab-private-item: transparent;
+
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: max(calc(var(--ab-menu-height) * 0.85), var(--ab-target-min));
+    margin: 0;
+    padding-block: calc(var(--ab-space) * 0.5);
+    padding-inline: calc(var(--ab-menu-padding) * 0.75);
+    border: 0;
+    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-radius-container) - var(--ab-menu-inset)));
+    background-color: var(--ab-private-item);
+    color: inherit;
+    font: var(--ab-weight-regular) var(--ab-menu-font-size) / var(--ab-leading-normal) var(--ab-font-sans);
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .menu-item > :where(svg, img) {
+    flex: none;
+  }
+  @media (hover: hover) {
+    .menu-item:where(:hover:not(:disabled, [aria-disabled="true"])) {
+      --ab-private-item: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  /* An open submenu keeps its item marked. */
+  .menu-item:where(:active:not([aria-disabled="true"]), [aria-expanded="true"]) {
+    --ab-private-item: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+  /* Items touch, and panels clip: the ring stays inside. */
+  .menu-item:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  }
+
+  /* The current page or choice: a line and the weight besides the color. */
+  .menu-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    --ab-private-item: color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%), transparent);
+
+    position: relative;
+    font-weight: var(--ab-weight-semibold);
+  }
+  .menu-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::before {
+    content: "";
+    position: absolute;
+    inset-block: 20%;
+    inset-inline-start: 0;
+    border-inline-start: 3px solid var(--ab-color-primary);
+    border-radius: var(--ab-radius-pill);
+  }
+
+  /* Choices of an application menu: room for the mark, and the mark itself. */
+  .menu-item:where([role="menuitemcheckbox"], [role="menuitemradio"])::before {
+    content: "";
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+  }
+  .menu-item:where([role="menuitemcheckbox"][aria-checked="true"])::before {
+    background-color: currentcolor;
+    clip-path: polygon(14% 44%, 0 59%, 41% 100%, 100% 22%, 84% 8%, 39% 69%);
+  }
+  .menu-item:where([role="menuitemradio"][aria-checked="true"])::before {
+    background-color: currentcolor;
+    clip-path: circle(38%);
+  }
+
+  /* Submenu triggers and closed disclosures point toward the inline end. */
+  .menu-item:where([aria-haspopup="menu"], [popovertarget])::after,
+  .menu :where(li > details > summary.menu-item:first-of-type)::after {
+    content: "";
+    flex: none;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    margin-inline-start: auto;
+    border: solid currentcolor;
+    border-block-width: 2px 0;
+    border-inline-width: 0 2px;
+    rotate: calc(45deg * var(--ab-direction-sign));
+  }
+  .menu :where(li > details[open] > summary.menu-item:first-of-type)::after {
+    rotate: calc(135deg * var(--ab-direction-sign));
+  }
+  .menu :where(li > details > summary.menu-item:first-of-type)::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-item:where(:disabled, [aria-disabled="true"]) {
+    color: var(--ab-color-muted);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .menu > :where([role="separator"], hr) {
+    margin-block: var(--ab-menu-inset);
+    margin-inline: 0;
+    border: 0;
+    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+  }
+
+  /* @sizes */
+
+  @media (pointer: coarse) {
+    .menu-item {
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+  @media (forced-colors: active) {
+    .menu-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::before {
+      border-color: Highlight;
+    }
+    .menu-item:where([role="menuitemcheckbox"], [role="menuitemradio"])::before {
+      background-color: transparent;
+      forced-color-adjust: none;
+    }
+    .menu-item:where([aria-checked="true"])::before {
+      background-color: ButtonText;
+    }
+    .menu-item:where(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,67 @@
+/* A floating panel (CLASS of the component NAME): an opaque surface above the page. `display` is never set: a closed popover
+   is hidden by the browser, and an open one is a block. */
+.CLASS {
+  --ab-private-NAME-fill: var(--ab-color-base-100);
+  --ab-NAME-bg: var(--ab-private-NAME-fill);
+  --ab-NAME-fg: var(--ab-color-base-content);
+  --ab-NAME-border: var(--ab-color-border);
+  --ab-NAME-shadow: var(--ab-elevation-3);
+  --ab-NAME-radius: var(--ab-radius-container);
+
+  max-inline-size: min(var(--ab-NAME-max-size), 100vi - var(--ab-space) * 4);
+  max-block-size: calc(100dvb - var(--ab-space) * 4);
+  margin: 0;
+  border: var(--ab-border-width) solid var(--ab-NAME-border);
+  border-radius: var(--ab-NAME-radius);
+  background-color: var(--ab-NAME-bg);
+  box-shadow: var(--ab-NAME-shadow);
+  color: var(--ab-NAME-fg);
+  font-size: var(--ab-text-sm);
+  line-height: var(--ab-leading-normal);
+  text-align: start;
+  overflow: auto;
+  overflow-wrap: break-word;
+  overscroll-behavior: contain;
+  transition:
+    opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+}
+.CLASS:where([popover]:not(:popover-open)) {
+  opacity: 0;
+}
+@starting-style {
+  .CLASS:where(:popover-open) {
+    opacity: 0;
+    translate: 0 calc(var(--ab-space) * var(--ab-private-enter, -1) * var(--ab-motion-scale));
+  }
+}
+/* The way out, where an element can stay in the top layer meanwhile. Elsewhere it disappears at once. */
+@supports (overlay: auto) {
+  .CLASS {
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      display calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete,
+      overlay calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete;
+  }
+}
+
+/* Without the Popover API the content stays in the page, where it is. */
+@supports not selector(:popover-open) {
+  .CLASS {
+    position: static;
+    inset: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .CLASS {
+    border-color: currentcolor;
+    border-width: var(--ab-contrast-border-width);
+  }
+}
+@media (forced-colors: active) {
+  .CLASS {
+    border-color: CanvasText;
+  }
+}

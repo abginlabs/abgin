@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme reference</title>
+    <!-- Distribution styles -->
+    <link rel="stylesheet" href="../src/layout.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Theme reference</h1>
+      <nav aria-label="Documentation">
+        <ul class="menu">
+          <li>
+            <details open>
+              <summary class="menu-item">Configuration</summary>
+              <ul class="menu">
+                <li><a class="menu-item" href="#" aria-current="page">Themes</a></li>
+                <li><a class="menu-item" href="#options">Theme options</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <article class="prose">
+        <h2>Set a theme</h2>
+        <p>
+          Use <code class="code-inline" dir="ltr">data-theme</code> on the document element or set it through
+          <a href="#options">the configuration API</a>. Use <kbd class="kbd">Tab</kbd> to reach the example.
+        </p>
+        <div class="alert alert-info">
+          <div>Use Auto to follow the system color preference.</div>
+        </div>
+        <div class="prose-exclude">
+          <div class="tabs tabs-soft" id="example">
+            <div class="tabs-list" role="tablist" aria-label="Theme example">
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="preview-tab"
+                aria-controls="preview"
+                aria-selected="true"
+              >
+                Preview
+              </button>
+              <button type="button" class="tab" role="tab" id="source-tab" aria-controls="source" aria-selected="false">
+                Code
+              </button>
+            </div>
+            <div class="tabs-panel" role="tabpanel" id="preview" aria-labelledby="preview-tab">
+              <section class="background" aria-label="Theme preview">
+                <img class="background-media" src="../scene.png" alt="" data-backdrop-source />
+                <div class="background-content">
+                  <div class="card" data-surface="overlay">
+                    <div class="card-body">
+                      <h3 class="card-title">Dark theme</h3>
+                      <p>The same layout can use a different palette.</p>
+                      <div class="card-actions">
+                        <button class="btn btn-primary px-8" id="dark-theme" type="button">Use dark theme</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="tabs-panel" role="tabpanel" id="source" aria-labelledby="source-tab" hidden>
+              <figure class="code-block">
+                <figcaption class="code-caption" id="source-caption">
+                  Set the theme <span class="code-label" dir="ltr">TypeScript</span>
+                </figcaption>
+                <pre
+                  class="code-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-labelledby="source-caption"
+                  dir="ltr"
+                ><code id="theme-source">import { configure } from "@abgin/core/config";
+
+configure({ theme: "dark" });</code></pre>
+              </figure>
+              <div id="copy-example" hidden>
+                <button class="btn" type="button" data-copy-from="theme-source" data-copy-status="copy-status">
+                  Copy example
+                </button>
+                <p id="copy-status" role="status" aria-atomic="true" dir="auto"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h2 id="options">Theme options</h2>
+        <div class="table-scroll" role="region" aria-label="Theme configuration" tabindex="0">
+          <table class="table">
+            <caption>
+              Configuration settings
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">Values</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code class="code-inline" dir="ltr">theme</code></th>
+                <td>Light, dark, auto, or a custom theme name</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+    <!-- Distribution script -->
+  </body>
+</html>

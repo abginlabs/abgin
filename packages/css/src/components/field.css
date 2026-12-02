@@ -1,0 +1,137 @@
+/* Field: the label, hint, and error of one control, or of a group of controls in a <fieldset>. It names nothing itself:
+   <label for> and aria-describedby do. */
+
+@layer abgin.components {
+  .field {
+    --ab-field-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-field-gap: calc(var(--ab-space) * 1.5);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-field-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field-label {
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-field-font-size);
+    font-weight: var(--ab-weight-medium);
+    line-height: var(--ab-leading-normal);
+    overflow-wrap: anywhere;
+  }
+  /* A <legend> is no grid item: it makes its own distance. */
+  .field-label:where(legend) {
+    padding: 0;
+    margin-block-end: var(--ab-field-gap);
+  }
+
+  .field-hint,
+  .field-error {
+    margin: 0;
+    font-size: calc(var(--ab-field-font-size) * 0.9286);
+    line-height: var(--ab-leading-normal);
+    overflow-wrap: anywhere;
+  }
+  .field-hint {
+    color: var(--ab-color-muted);
+  }
+
+  /* The message and its mark carry the error; the color only adds to them. */
+  .field-error {
+    display: flex;
+    gap: calc(var(--ab-space) * 1.5);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
+    font-weight: var(--ab-weight-medium);
+  }
+  .field-error::before {
+    content: "!";
+    content: "!" / "";
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-block-start: 0.125em;
+    border: 1.5px solid currentcolor;
+    border-radius: var(--ab-radius-pill);
+    font-size: 0.85em;
+    font-weight: var(--ab-weight-bold);
+    line-height: 1;
+  }
+
+  /* Required controls say so themselves; the mark is for sighted users. */
+  .field:where(:has(> :required, > .join > :required)) > .field-label::after {
+    content: " *";
+    content: " *" / "";
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
+  }
+
+  /* A control beside its label: <label class="field field-inline"><input class="checkbox" type="checkbox"> ... */
+  .field-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    column-gap: calc(var(--ab-space) * 2.5);
+    min-block-size: var(--ab-target-min);
+  }
+  .field-inline > .field-label {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    font-weight: var(--ab-weight-regular);
+  }
+  .field-inline:where(label) {
+    cursor: pointer;
+  }
+  .field-inline > :where(.field-hint, .field-error) {
+    flex-basis: 100%;
+  }
+  .field-inline:where(:has(> :disabled)) {
+    cursor: not-allowed;
+  }
+  .field:where(:disabled, :has(> :disabled)) > .field-label {
+    color: var(--ab-color-muted);
+  }
+
+  @media (pointer: coarse) {
+    .field-inline {
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+
+  /* A size for the label and for every control inside; a control's own size wins. */
+  .field-xs {
+    --ab-private-height: var(--ab-control-height-xs);
+    --ab-private-padding: var(--ab-control-padding-xs);
+    --ab-private-text: var(--ab-control-text-xs);
+  }
+  .field-sm {
+    --ab-private-height: var(--ab-control-height-sm);
+    --ab-private-padding: var(--ab-control-padding-sm);
+    --ab-private-text: var(--ab-control-text-sm);
+  }
+  .field-md {
+    --ab-private-height: var(--ab-control-height-md);
+    --ab-private-padding: var(--ab-control-padding-md);
+    --ab-private-text: var(--ab-control-text-md);
+  }
+  .field-lg {
+    --ab-private-height: var(--ab-control-height-lg);
+    --ab-private-padding: var(--ab-control-padding-lg);
+    --ab-private-text: var(--ab-control-text-lg);
+  }
+  .field-xl {
+    --ab-private-height: var(--ab-control-height-xl);
+    --ab-private-padding: var(--ab-control-padding-xl);
+    --ab-private-text: var(--ab-control-text-xl);
+  }
+
+  @media (forced-colors: active) {
+    .field:where(:disabled, :has(> :disabled)) > .field-label {
+      color: GrayText;
+    }
+  }
+}

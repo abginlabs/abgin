@@ -1,0 +1,190 @@
+/* Keep inherited typography on content elements. The scope and exclusion wrappers leave preview inheritance alone. */
+@layer abgin.base {
+  :where(.prose.prose-reading):not(:where(.prose-exclude, .prose-exclude *)) {
+    max-inline-size: 68ch;
+  }
+
+  :where(.prose) :where(:not(.prose-exclude, .prose-exclude *)) {
+    &:where(h1, h2, h3, h4, h5, h6) {
+      margin-block: calc(var(--ab-space) * 6) calc(var(--ab-space) * 2);
+      font-weight: var(--ab-weight-semibold);
+      line-height: var(--ab-leading-tight);
+      overflow-wrap: anywhere;
+    }
+
+    &:where(h1) {
+      font-size: calc(var(--ab-text-2xl) * 1.25);
+    }
+
+    &:where(h2) {
+      font-size: var(--ab-text-2xl);
+    }
+
+    &:where(h3) {
+      font-size: var(--ab-text-xl);
+    }
+
+    &:where(h4, h5, h6) {
+      font-size: var(--ab-text-lg);
+    }
+
+    &:where(p, ul, ol, dl, blockquote, pre, figure, table, hr, details) {
+      margin-block: calc(var(--ab-space) * 4);
+    }
+
+    &:where(p, li, dd, blockquote) {
+      line-height: var(--ab-leading-relaxed);
+      overflow-wrap: anywhere;
+    }
+
+    &:where(ul, ol) {
+      padding-inline-start: calc(var(--ab-space) * 6);
+    }
+
+    &:where(li :is(ul, ol)) {
+      margin-block: calc(var(--ab-space) * 2);
+    }
+
+    &:where(li + li, dd + dt) {
+      margin-block-start: var(--ab-space);
+    }
+
+    &:where(a:any-link:not(.btn)) {
+      color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+
+    &:where(blockquote) {
+      margin-inline: 0;
+      padding-inline-start: calc(var(--ab-space) * 4);
+      border-inline-start: var(--ab-border-width-strong) solid var(--ab-color-border-strong);
+    }
+
+    &:where(code:not(pre code, .code-inline)) {
+      padding-inline: var(--ab-space);
+      border-radius: var(--ab-radius-indicator);
+      background-color: var(--ab-color-base-200);
+      color: var(--ab-color-base-content);
+      font-family: var(--ab-font-mono);
+      overflow-wrap: anywhere;
+      unicode-bidi: isolate;
+    }
+
+    &:where(pre:not(.code-scroll)) {
+      max-inline-size: 100%;
+      overflow-x: auto;
+      padding: calc(var(--ab-space) * 3);
+      border: var(--ab-border-width) solid var(--ab-color-border);
+      border-radius: var(--ab-radius-control);
+      background-color: var(--ab-color-base-100);
+      color: var(--ab-color-base-content);
+      font-family: var(--ab-font-mono);
+      tab-size: 4;
+    }
+
+    &:where(table:not(.table)) {
+      inline-size: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    &:where(table:not(.table) :is(th, td)):not(:where(.table *)) {
+      padding: calc(var(--ab-space) * 2);
+      border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+      text-align: start;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    &:where(figure:not(.code-block)) {
+      margin-inline: 0;
+    }
+
+    &:where(figure :is(img, video, svg)):not(:where(.code-block *)) {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    &:where(figcaption:not(.code-caption), caption) {
+      padding-block: var(--ab-space);
+      font-size: var(--ab-text-sm);
+      text-align: start;
+    }
+
+    &:where(dt, summary) {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    &:where(dd) {
+      margin-inline-start: calc(var(--ab-space) * 6);
+    }
+
+    &:where(hr) {
+      border: 0;
+      border-block-start: var(--ab-border-width) solid var(--ab-color-border-strong);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.prose) :where(a:any-link:not(.btn, .prose-exclude, .prose-exclude *)) {
+      color: LinkText;
+    }
+  }
+
+  @media print {
+    :where(.prose.prose-reading):not(:where(.prose-exclude, .prose-exclude *)) {
+      max-inline-size: none;
+    }
+
+    :where(.prose) :where(:not(.prose-exclude, .prose-exclude *)) {
+      &:where(h1, h2, h3, h4, h5, h6, figcaption) {
+        break-after: avoid;
+      }
+
+      &:where(tr) {
+        break-inside: avoid;
+      }
+
+      &:where(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        li,
+        blockquote,
+        dt,
+        dd,
+        figcaption,
+        caption,
+        th,
+        td,
+        summary,
+        a:any-link:not(.btn)
+      ) {
+        color-scheme: light;
+        color: CanvasText;
+      }
+
+      &:where(pre:not(.code-scroll), code:not(pre code, .code-inline)) {
+        background-color: transparent;
+        color-scheme: light;
+        color: CanvasText;
+      }
+
+      &:where(pre:not(.code-scroll)) {
+        overflow: visible;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      &:where(pre:not(.code-scroll) code) {
+        white-space: inherit;
+      }
+    }
+  }
+}

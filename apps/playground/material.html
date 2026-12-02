@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin material comparison (Phase 05)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+    <link rel="stylesheet" href="./src/glass-debug.css" />
+    <link rel="stylesheet" href="./src/optics-demo.css" />
+    <link rel="stylesheet" href="./src/material-demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Material comparison</h1>
+        <p>
+          Development fixture for Phase 05: the presets <code>regular</code>, <code>clear</code>, and
+          <code>frosted</code>, and <code>brand</code>, a custom preset defined in this page's CSS, side by side over
+          declared image, video, and canvas sources. The same markup renders through the WebGL 2 backend or the CSS
+          material. The controls for the custom preset set its tokens on the page, and backdrop adaptation can be scaled
+          or switched off. All media is generated in the page.
+        </p>
+        <p class="status" id="status" role="status">Backend: starting</p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Material comparison controls">
+        <fieldset>
+          <legend>Renderer</legend>
+          <label><input type="radio" name="renderer" value="webgl" checked /> WebGL 2</label>
+          <label><input type="radio" name="renderer" value="css" /> CSS material only</label>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="glass" checked /> glass</label>
+          <label><input type="radio" name="appearance" value="standard" /> standard</label>
+        </fieldset>
+        <fieldset>
+          <legend>Quality</legend>
+          <label><input type="radio" name="quality" value="balanced" checked /> balanced</label>
+          <label><input type="radio" name="quality" value="ultra" /> ultra</label>
+          <label><input type="radio" name="quality" value="lite" /> lite</label>
+        </fieldset>
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light" checked /> light</label>
+          <label><input type="radio" name="theme" value="dark" /> dark</label>
+          <label><input type="radio" name="theme" value="auto" /> auto</label>
+        </fieldset>
+        <fieldset>
+          <legend>Direction</legend>
+          <label><input type="radio" name="direction" value="ltr" checked /> ltr</label>
+          <label><input type="radio" name="direction" value="rtl" /> rtl</label>
+        </fieldset>
+        <fieldset>
+          <legend>Transparency</legend>
+          <label><input type="radio" name="transparency" value="auto" checked /> auto</label>
+          <label><input type="radio" name="transparency" value="reduced" /> reduced</label>
+        </fieldset>
+        <fieldset class="parameters" id="adaptation">
+          <legend>Adaptation (all presets)</legend>
+        </fieldset>
+        <fieldset class="parameters" id="custom">
+          <legend>Custom preset <code>brand</code></legend>
+        </fieldset>
+      </form>
+
+      <div class="scenes material-scenes" id="scenes" data-appearance="glass" data-quality="balanced">
+        <section class="scene" aria-labelledby="image-title">
+          <h2 id="image-title">Image: photo-like gradient, text, stripes</h2>
+          <ol class="preset-names" aria-hidden="true"></ol>
+          <div class="stage material-stage">
+            <img class="fill" id="image" data-backdrop-source alt="" />
+            <div class="presets" data-scene="image"></div>
+          </div>
+        </section>
+        <section class="scene" aria-labelledby="video-title">
+          <h2 id="video-title">Video: moving content (adaptation is smoothed)</h2>
+          <ol class="preset-names" aria-hidden="true"></ol>
+          <div class="stage material-stage">
+            <video class="fill" id="video" data-backdrop-source muted playsinline></video>
+            <div class="presets" data-scene="video"></div>
+          </div>
+        </section>
+        <section class="scene" aria-labelledby="canvas-title">
+          <h2 id="canvas-title">Canvas: drawn on demand, bright on one side and dark on the other</h2>
+          <ol class="preset-names" aria-hidden="true"></ol>
+          <div class="stage material-stage">
+            <canvas class="fill" id="canvas" data-backdrop-source width="960" height="320"></canvas>
+            <div class="presets" data-scene="canvas"></div>
+          </div>
+          <p><button class="btn" type="button" id="draw">Draw the canvas again</button></p>
+        </section>
+      </div>
+
+      <section class="sample" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Rendering and adaptation diagnostics</h2>
+        <pre id="diagnostics" aria-live="off"></pre>
+      </section>
+    </main>
+    <script type="module" src="./src/material-demo.ts"></script>
+  </body>
+</html>

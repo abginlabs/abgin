@@ -1,0 +1,50 @@
+/* Layout of the geometry page only (unlayered application CSS; logical properties only). */
+
+.scenes.geometry-scenes {
+  grid-template-columns: 1fr;
+}
+
+.geometry-stage {
+  block-size: 16rem;
+}
+
+.geometry-single {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.geometry-single #shape {
+  inline-size: var(--demo-width, 220px);
+  block-size: var(--demo-height, 72px);
+}
+
+.geometry-single #morph {
+  inline-size: 220px;
+  block-size: 56px;
+}
+
+.geometry-group {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  gap: var(--demo-gap, 8px);
+  translate: -50% -50%;
+}
+
+[dir="rtl"] .geometry-group {
+  translate: 50% -50%;
+}
+
+/* The parameter fieldsets are grids that wrap within the page (the shared controls style makes fieldsets a single
+   flex row, and fieldsets default to min-content width). */
+#controls .parameters {
+  display: grid;
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}

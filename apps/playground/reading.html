@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-appearance="standard" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin reading and code examples</title>
+    <link rel="stylesheet" href="./src/reading-demo.css" />
+  </head>
+  <body>
+    <main class="reading-fixture">
+      <header>
+        <h1>Abgin reading and code examples</h1>
+        <p>Try code samples, keyboard labels, and article typography with an embedded preview.</p>
+        <p><a class="link" href="./compositions.html">Documentation compositions</a></p>
+      </header>
+
+      <form class="fixture-controls" aria-label="Example settings" hidden>
+        <label class="field">
+          <span class="field-label">Theme</span>
+          <select class="select select-sm" name="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Appearance</span>
+          <select class="select select-sm" name="appearance">
+            <option value="standard">Standard</option>
+            <option value="glass">Glass</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Direction</span>
+          <select class="select select-sm" name="direction">
+            <option value="ltr">Left to right</option>
+            <option value="rtl">Right to left</option>
+          </select>
+        </label>
+      </form>
+
+      <article class="prose prose-reading" id="reading-article">
+        <h2>Run a local build</h2>
+        <p>
+          Run <code class="code-inline" dir="ltr">pnpm run build</code> from the project directory. Follow the
+          <a href="#configuration">configuration example</a> to set the theme and direction.
+        </p>
+        <figure class="code-block code-block-terminal" id="install-example">
+          <figcaption class="code-caption" id="install-title">
+            Install Abgin <span class="code-label" dir="ltr">Shell</span>
+          </figcaption>
+          <pre class="code-scroll" dir="ltr"><code id="install-command">pnpm add abgin</code></pre>
+        </figure>
+        <div id="install-controls" class="fixture-actions" hidden>
+          <button type="button" class="btn btn-sm" data-copy-from="install-command" data-copy-status="install-status">
+            Copy command
+          </button>
+          <button type="button" class="btn btn-sm btn-outline" id="add-copy">Add copy button</button>
+          <p id="install-status" role="status" aria-atomic="true" dir="auto"></p>
+        </div>
+
+        <h2 id="configuration">Update the configuration</h2>
+        <p id="diff-summary">The example highlights the setup line, removes the old theme, and adds the dark theme.</p>
+        <figure class="code-block code-block-numbered" id="config-example">
+          <figcaption class="code-caption" id="config-title">
+            <bdi>app-config.ts</bdi> <span class="code-label" dir="ltr">TypeScript</span>
+          </figcaption>
+          <pre
+            class="code-scroll"
+            dir="ltr"
+            tabindex="0"
+            role="region"
+            aria-labelledby="config-title"
+            aria-describedby="diff-summary"
+          ><code id="config-diff"><span class="code-line code-line-highlight"><strong>const</strong> options = {</span>
+<span class="code-line code-line-removed">  theme: "light",</span>
+<span class="code-line code-line-added">  theme: "dark",</span>
+<span class="code-line">  docs: "https://example.test/packages/framework/setup/reference/appearance/advanced-configuration-and-rendering-options#choose-a-theme",</span>
+<span class="code-line">};</span></code></pre>
+        </figure>
+        <details>
+          <summary>Source after the change</summary>
+          <pre dir="ltr"><code id="config-source">const options = {
+  theme: "dark",
+  docs: "https://example.test/packages/framework/setup/reference/appearance/advanced-configuration-and-rendering-options#choose-a-theme",
+};
+</code></pre>
+        </details>
+        <div id="config-controls" class="fixture-actions" hidden>
+          <button type="button" class="btn btn-sm" data-copy-from="config-source" data-copy-status="config-status">
+            Copy final source
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline"
+            data-copy-from="missing-source"
+            data-copy-status="config-status"
+          >
+            Try a missing source
+          </button>
+          <p id="config-status" role="status" aria-atomic="true" dir="auto"></p>
+        </div>
+
+        <h2>Keyboard shortcuts</h2>
+        <p>
+          Press <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span> to open
+          search in this example. The labels are plain text. This page does not register the shortcut.
+        </p>
+
+        <h2>Component preview</h2>
+        <div class="prose-exclude" id="excluded-preview">
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Build artifacts</h3>
+              <p>Open an <a class="link" href="#configuration">example configuration</a> to inspect it.</p>
+              <div class="table-scroll" role="region" aria-label="Build artifacts" tabindex="0">
+                <table class="table">
+                  <caption>
+                    Generated settings
+                  </caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Theme</th>
+                      <td><code class="code-inline" dir="ltr">dark</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm">Inspect</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </article>
+
+      <article class="prose" id="wide-article">
+        <h2>Release notes</h2>
+        <blockquote cite="#configuration">
+          Keep installation instructions close to the commands readers can run.
+        </blockquote>
+        <ol>
+          <li>
+            Choose the package.
+            <ul>
+              <li>Use the browser module for a page without a build step.</li>
+              <li>Use selective imports with a bundler.</li>
+            </ul>
+          </li>
+          <li>Check the published entry points.</li>
+        </ol>
+        <dl>
+          <dt>Entry point</dt>
+          <dd>A supported stylesheet or JavaScript import.</dd>
+        </dl>
+        <hr />
+        <figure>
+          <table id="release-table">
+            <caption>
+              Stylesheet entry points
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Use</th>
+                <th scope="col">Import</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Article text</th>
+                <td><code dir="ltr">@abgin/css/prose.css</code></td>
+              </tr>
+              <tr>
+                <th scope="row">A filename that must reflow</th>
+                <td><code dir="ltr">documentation-platform-with-a-long-source-filename-and-version.css</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption>Import optional styles when you use them.</figcaption>
+        </figure>
+      </article>
+
+      <article class="prose prose-reading" lang="fa" dir="rtl" id="mixed-article">
+        <h2>نمونهٔ تنظیمات</h2>
+        <p>
+          فایل <code class="code-inline" dir="ltr">app-config.ts</code> را باز کنید.
+          <span lang="ar">يمكنك تغيير المظهر من الإعدادات.</span>
+        </p>
+        <p>
+          کلیدهای
+          <span class="kbd-group" dir="ltr"><kbd class="kbd kbd-sm">Ctrl</kbd> + <kbd class="kbd kbd-lg">K</kbd></span>
+          را فشار دهید.
+        </p>
+      </article>
+    </main>
+    <script type="module" src="./src/reading-demo.ts"></script>
+  </body>
+</html>

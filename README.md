@@ -1,0 +1,135 @@
+# Abgin
+
+Abgin is an independent, open-source UI framework for HTML, CSS, and JavaScript. Its Standard bundle includes 31 components.
+Selective imports add Code and Kbd components, Prose typography, Background, and Clipboard behavior. The optional
+Liquid Glass appearance uses the same markup and classes and draws on Apple's published design guidance.
+
+**Abgin 0.1.0 is a release candidate.** Build from this repository to try it. The
+[release-readiness summary](docs/RELEASE_READINESS.md) lists the outstanding requirements for public release.
+
+## Try a component
+
+After [building the repository](#setup), copy the entire `packages/abgin/dist/` directory to `abgin/` beside
+your HTML file. Use the stylesheet and a button class.
+
+```html
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin example</title>
+    <link rel="stylesheet" href="./abgin/css/standard.css" />
+  </head>
+  <body>
+    <button type="button" class="btn btn-primary">Save changes</button>
+  </body>
+</html>
+```
+
+- Set `data-theme` to `light`, `dark`, or `auto` on the page or a section. Use `dir="rtl"` for right-to-left content.
+- For Glass, load `./abgin/css/abgin.css` and add `data-appearance="glass"` to the page or section. CSS Glass works
+  without JavaScript. The optical WebGL 2 renderer is optional.
+- Most components work with CSS or native HTML behavior. For keyboard behaviors such as tabs and command menus,
+  follow the [behavior setup](docs/INSTALLATION.md#3-behaviors) for a browser module or bundler.
+
+The [installation guide](docs/INSTALLATION.md) includes a Quick Start with the private candidate tarballs,
+selective CSS imports, and optional Glass rendering.
+The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
+The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.
+
+## Requirements
+
+- Node.js 24.15 or later (development uses Node.js 26).
+- pnpm 12.21.0, the version pinned in `package.json` (`packageManager`). Use Corepack
+  (`corepack enable`) or run pnpm through npx without a global installation: `npx pnpm@12.21.0 <command>`.
+- For browser tests: Google Chrome and Microsoft Edge (local runs use the installed browsers) and Playwright's
+  Firefox build, installed inside `node_modules` by `pnpm run browsers:install`.
+
+## Setup
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+```
+
+To run the local Playwright suite, install its project-local Firefox build with `pnpm run browsers:install`.
+
+<details>
+<summary>pnpm on Windows x64</summary>
+
+If the npx shim fails, install the pinned native package and add it to the current PowerShell session.
+
+```powershell
+npm.cmd install --prefix .review/toolchain --ignore-scripts @pnpm/exe.win32-x64@12.21.0
+$abginPnpm = (Resolve-Path '.review/toolchain/node_modules/@pnpm/exe.win32-x64').Path
+$env:Path = "$abginPnpm;$env:Path"
+pnpm --version
+```
+
+</details>
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm run build` | Builds every package (`tsc -b` for TypeScript, the token and CSS build for `@abgin/css`) |
+| `pnpm run typecheck` | Strict type checking of packages, tests, tools, and apps |
+| `pnpm run lint` | ESLint (type-aware, package-boundary rules) and Stylelint (logical properties) |
+| `pnpm run format` / `format:check` | Prettier |
+| `pnpm test` | Unit and integration tests (Vitest) |
+| `pnpm run test:browser` | Builds the reference page, then runs the Playwright tests in Chrome, Edge, and Firefox |
+| `pnpm run check:boundaries` | Package dependency rules and graph |
+| `pnpm run check:exports` | Packs each package and checks its exports with publint and arethetypeswrong |
+| `pnpm run check:api` | Checks the built package and CSS API against the [public inventory](docs/public-api.json) |
+| `pnpm run size` | Bundles the size fixtures and checks the budgets |
+| `pnpm exec node tools/consumers.ts` | Installs the packed packages into the examples outside the workspace, builds them, and runs their smoke tests (needs the network) |
+| `pnpm run bench` | Benchmarks, one browser at a time; compare two versions with `tools/bench-compare.ts` |
+| `pnpm run bench:release` | Builds and measures representative Standard, CSS Glass, and optical pages |
+| `pnpm run dev` | Reference page development server (`apps/playground`) |
+| `pnpm run verify` | Build, type check, lint, formatting check, unit tests, boundaries, exports, API inventory, and size |
+
+### Documentation examples
+
+Run `pnpm run dev` and open these paths on the Playground server.
+
+- `/docs-standard.html` uses selective CSS for reading, a reference table, and native Menu navigation with JavaScript disabled.
+- `/compositions.html` adds a responsive Drawer, Preview and Code tabs, and Clipboard for both Standard and CSS Glass.
+- `/docs-glass.html` lets you opt in to optical Glass and inspect fallback and recovery over declared Background images.
+
+## Repository structure
+
+```text
+packages/core/       @abgin/core: configuration, lifecycle, feature detection, frame scheduler
+packages/css/        @abgin/css: tokens, themes, base, components, Prose, utilities, glass lite CSS, manifests
+packages/ui/         @abgin/ui: behaviors of navigation and overlay components, accessibility utilities
+packages/glass/      @abgin/glass: loader, scene and backdrop engine, WebGL 2 optical backend, motion engine
+packages/tailwind/   @abgin/tailwind: the Tailwind CSS 4 plugin
+packages/abgin/      abgin: standalone style sheets and browser module, for pages without a build step
+examples/            example projects: HTML, Vite and TypeScript, Tailwind, React, Vue, Laravel and Livewire, Django
+docs/components/     one page per component
+apps/playground/     components, application demo, reference, glass debug, optical, material, geometry, motion, accessibility, and performance pages (private, not published)
+tests/unit/          cross-package unit tests (SSR imports, boundary checker, budgets, statistics)
+tests/browser/       Playwright tests, fixtures, and reference pictures
+tests/consumers/     smoke tests of the examples as installed from the packed packages
+tests/size/          size and tree-shaking fixtures, and the size budgets
+tests/bench/         benchmarks
+tools/               repository scripts: boundaries, exports, size, consumers, benchmark comparison, static test server
+artifacts/           generated verification reports under artifacts/verification/ (ignored by Git)
+docs/                project brief, roadmap, decisions, specifications
+```
+
+## Package boundaries
+
+`@abgin/core` imports nothing from the monorepo. `@abgin/ui` and `@abgin/glass` depend on `@abgin/core` only and
+never on each other. `@abgin/css` has no JavaScript dependency and works without JavaScript. No package depends on
+an application framework. `@abgin/tailwind` has `tailwindcss` as its only peer, and `abgin` bundles the others. ESLint,
+`pnpm run check:boundaries`, and the size fixtures enforce these rules
+([ARCHITECTURE.md](docs/spec/ARCHITECTURE.md#5-prohibited-dependencies)).
+
+## License
+
+Abgin is distributed under the [MIT License](LICENSE). See the [license decision](docs/DECISIONS.md#license)
+for attribution and third-party notices.
+
+See the [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [release procedure](docs/RELEASING.md).

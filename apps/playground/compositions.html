@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin documentation compositions</title>
+    <link rel="stylesheet" href="./src/compositions-demo.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#compositions">Skip to examples</a>
+    <main class="composition-fixture" id="compositions" tabindex="-1">
+      <header>
+        <h1>Documentation compositions</h1>
+        <nav class="composition-links" aria-label="Documentation fixtures">
+          <a class="link" href="./docs-standard.html">Standard reading</a>
+          <a class="link" href="./compositions.html" aria-current="page">Component reference</a>
+          <a class="link" href="./docs-glass.html">Optical scenes</a>
+        </nav>
+      </header>
+
+      <form class="composition-settings" aria-label="Example settings" hidden>
+        <label class="field">
+          <span class="field-label">Theme</span>
+          <select class="select select-sm" name="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Appearance</span>
+          <select class="select select-sm" name="appearance">
+            <option value="standard">Standard</option>
+            <option value="glass">CSS Glass</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Direction</span>
+          <select class="select select-sm" name="direction">
+            <option value="ltr">Left to right</option>
+            <option value="rtl">Right to left</option>
+          </select>
+        </label>
+      </form>
+
+      <section aria-labelledby="navigation-title">
+        <h2 id="navigation-title">Navigation</h2>
+        <nav class="card" data-surface="bar" id="composition-nav" aria-label="Documentation examples">
+          <ul class="menu menu-sm">
+            <li><a class="menu-item" href="#reading">Reading surface</a></li>
+            <li>
+              <details open>
+                <summary class="menu-item">Components</summary>
+                <ul class="menu">
+                  <li><a class="menu-item" href="#callouts">Alert callouts</a></li>
+                  <li>
+                    <details open>
+                      <summary class="menu-item">Examples and source</summary>
+                      <ul class="menu">
+                        <li><a class="menu-item" href="#preview" aria-current="page">Preview and Code</a></li>
+                      </ul>
+                    </details>
+                  </li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary class="menu-item">Reference</summary>
+                <ul class="menu">
+                  <li><a class="menu-item" href="#api-reference">API fields</a></li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </nav>
+        <button
+          class="btn btn-outline"
+          type="button"
+          id="open-navigation"
+          command="show-modal"
+          commandfor="navigation-drawer"
+        >
+          Open navigation drawer
+        </button>
+      </section>
+
+      <section class="background" id="reading" aria-labelledby="reading-title">
+        <div class="background-content">
+          <article class="card" id="reading-card">
+            <div class="card-body prose prose-reading">
+              <h2 id="reading-title">Reading surface</h2>
+              <p>Keep the command close to the steps that explain when to use it.</p>
+              <ol>
+                <li>Install Abgin in the project directory.</li>
+                <li>Import the styles your pages use.</li>
+              </ol>
+              <figure class="code-block">
+                <figcaption class="code-caption">Install the package</figcaption>
+                <pre class="code-scroll" dir="ltr"><code>pnpm add abgin</code></pre>
+              </figure>
+              <blockquote>
+                <p>Keep the source visible so readers can select and copy it whenever they need it.</p>
+              </blockquote>
+              <p>
+                Press <kbd class="kbd">Tab</kbd> to reach the example. To copy selected source, use
+                <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">C</kbd></span>
+                on Windows or Linux.
+              </p>
+
+              <h3 id="callouts">Static callouts</h3>
+              <div class="composition-callouts">
+                <div class="alert alert-info">
+                  <div>
+                    <h4>Selective imports</h4>
+                    <p>
+                      Start with <code class="code-inline" dir="ltr">@abgin/css/base.css</code> when you build a
+                      stylesheet from individual components. The <a href="#api-reference">reference table</a> lists the
+                      relevant settings.
+                    </p>
+                  </div>
+                </div>
+                <div class="alert alert-warning alert-soft">
+                  <div>
+                    <h4>Optional styles</h4>
+                    <p>
+                      Load <code class="code-inline" dir="ltr">@abgin/css/prose.css</code> for article typography.
+                      Import Code separately when you use its classes, including in a preview embedded in an article.
+                    </p>
+                  </div>
+                </div>
+                <div class="alert alert-success alert-outline">
+                  <div>
+                    <h4>Ready to try</h4>
+                    <p>
+                      Use the <a href="#preview">preview and source</a> to compare the rendered card with its markup.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="prose" id="api-reference" aria-labelledby="api-title">
+        <h2 id="api-title">API reference table</h2>
+        <div class="table-scroll" role="region" aria-label="Scrollable API reference" tabindex="0">
+          <table class="table table-zebra">
+            <caption>
+              Component classes, tokens, and functions
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Default or options</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code class="code-inline" dir="ltr">menu-sm</code></th>
+                <td>Default size <code class="code-inline">md</code></td>
+                <td>Controls the density of a menu. Apply it to the list.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code class="code-inline" dir="ltr">--ab-background-position</code></th>
+                <td><code class="code-inline">center</code></td>
+                <td>Sets a physical CSS position for the decorative image.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code class="code-inline" dir="ltr">select(tab: HTMLElement): boolean</code></th>
+                <td><code class="code-inline">true</code> or <code class="code-inline">false</code></td>
+                <td>
+                  Selects the tab and its panel. An unavailable tab returns <code class="code-inline">false</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code class="code-inline" dir="ltr">--ab-material-legibility-floor-soft</code>
+                </th>
+                <td><code class="code-inline">0</code> to <code class="code-inline">1</code></td>
+                <td>Sets a minimum Glass fill opacity for soft and outline buttons.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose" id="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Preview and Code</h2>
+        <div class="prose-exclude">
+          <div class="tabs tabs-soft" id="preview-tabs">
+            <div class="tabs-list" role="tablist" aria-label="Card example">
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                aria-controls="panel-preview"
+                id="tab-preview"
+                aria-selected="true"
+              >
+                Preview
+              </button>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                aria-controls="panel-source"
+                id="tab-source"
+                aria-selected="false"
+              >
+                Code
+              </button>
+            </div>
+            <div class="tabs-panel" role="tabpanel" id="panel-preview" aria-labelledby="tab-preview">
+              <article class="card" id="preview-card">
+                <div class="card-body">
+                  <h3 class="card-title">Build report</h3>
+                  <p id="preview-report-description">Review the generated stylesheet and its optional imports.</p>
+                  <label class="field">
+                    <span class="field-label">Report name</span>
+                    <input class="input input-sm" id="report-name" value="Stylesheet report" />
+                  </label>
+                  <div class="card-actions">
+                    <a class="btn btn-primary" href="#api-reference" aria-describedby="preview-report-description"
+                      >View fields</a
+                    >
+                    <button
+                      class="btn btn-outline"
+                      id="copy-report-name"
+                      type="button"
+                      data-copy-from
+                      data-copy-status="report-name-status"
+                    >
+                      Copy report name
+                    </button>
+                  </div>
+                  <p id="report-name-status" role="status" aria-atomic="true" dir="auto"></p>
+                  <ul class="menu menu-sm" aria-label="Report resources">
+                    <li><a class="menu-item" href="#reading">Reading instructions</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="tabs-panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
+              <div class="composition-actions">
+                <button
+                  class="btn btn-square"
+                  type="button"
+                  aria-label="Copy HTML example"
+                  aria-describedby="copy-example-tip"
+                  data-copy-from="preview-source"
+                  data-copy-status="copy-example-status"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="8" y="8" width="12" height="12" rx="2" />
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                  </svg>
+                </button>
+                <span class="tooltip" id="copy-example-tip" role="tooltip" popover="manual">
+                  Copies the example markup to the clipboard
+                </span>
+                <button class="btn btn-circle" type="button" aria-label="Reset example" disabled>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M4 12a8 8 0 1 1 3 6.2M4 6v6h6" />
+                  </svg>
+                </button>
+                <p id="copy-example-status" role="status" aria-atomic="true" dir="auto"></p>
+              </div>
+              <figure class="code-block">
+                <figcaption class="code-caption" id="source-title">
+                  Build report markup <span class="code-label" dir="ltr">HTML</span>
+                </figcaption>
+                <pre
+                  class="code-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-labelledby="source-title"
+                  dir="ltr"
+                ><code id="preview-source">&lt;article class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="card-title"&gt;Build report&lt;/h3&gt;
+    &lt;p id="preview-report-description"&gt;Review the generated stylesheet and its optional imports.&lt;/p&gt;
+    &lt;label class="field"&gt;
+      &lt;span class="field-label"&gt;Report name&lt;/span&gt;
+      &lt;input class="input input-sm" id="report-name" value="Stylesheet report" /&gt;
+    &lt;/label&gt;
+    &lt;div class="card-actions"&gt;
+      &lt;a class="btn btn-primary" href="#api-reference" aria-describedby="preview-report-description"&gt;View fields&lt;/a&gt;
+      &lt;button class="btn btn-outline" id="copy-report-name" type="button" data-copy-from data-copy-status="report-name-status"&gt;
+        Copy report name
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p id="report-name-status" role="status" aria-atomic="true" dir="auto"&gt;&lt;/p&gt;
+    &lt;ul class="menu menu-sm" aria-label="Report resources"&gt;
+      &lt;li&gt;&lt;a class="menu-item" href="#reading"&gt;Reading instructions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="drawer drawer-sm" id="navigation-drawer" aria-labelledby="drawer-heading">
+      <h2 id="drawer-heading">Documentation navigation</h2>
+      <button type="button" class="btn btn-ghost" command="close" commandfor="navigation-drawer" autofocus>
+        Close navigation
+      </button>
+      <nav aria-label="Drawer contents">
+        <ul class="menu">
+          <li>
+            <details>
+              <summary class="menu-item">Drawer examples</summary>
+              <ul class="menu">
+                <li><a class="menu-item" href="#api-reference" aria-current="page">Reference fields</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a class="menu-item" href="#reading">Reading surface</a></li>
+          <li><a class="menu-item" href="#callouts">Alert callouts</a></li>
+          <li><a class="menu-item" href="#preview">Preview and Code</a></li>
+        </ul>
+      </nav>
+    </dialog>
+    <script type="module" src="./src/compositions-demo.ts"></script>
+  </body>
+</html>

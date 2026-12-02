@@ -1,0 +1,21 @@
+{
+  "name": "button",
+  "base": "btn",
+  "category": "actions",
+  "native": "<button>, <a>",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["soft", "outline", "ghost", "link"],
+    "shape": ["pill", "square", "circle"],
+    "layout": ["block", "wide"]
+  },
+  "color": ["content", "ink"],
+  "scale": ["height", "padding", "font-size"],
+  "surfaces": [
+    {
+      "selector": ".btn",
+      "role": "control"
+    }
+  ]
+}

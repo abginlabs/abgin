@@ -1,0 +1,21 @@
+{
+  "name": "@abgin/playground",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reference page for development and browser tests (not the product website).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@abgin/core": "workspace:*",
+    "@abgin/css": "workspace:*",
+    "@abgin/glass": "workspace:*",
+    "@abgin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "catalog:"
+  }
+}

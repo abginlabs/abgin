@@ -1,0 +1,13 @@
+{
+  "name": "badge",
+  "base": "badge",
+  "category": "data",
+  "native": "<span>",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["soft", "outline"]
+  },
+  "color": ["content", "ink"],
+  "surfaces": []
+}

@@ -1,0 +1,9 @@
+/* In a part of the page with another direction, Firefox (159) anchors a panel far away from its place. Without the script, which
+   positions it then, it is centered, as the browser does with any popover. */
+@supports (position-area: self-block-end) and (-moz-orient: inline) {
+  :where(:root:not([dir="rtl"]) [dir="rtl"], :root[dir="rtl"] [dir="ltr"]) .CLASS:where([popover]) {
+    inset: 0;
+    margin: auto;
+    position-area: none;
+  }
+}

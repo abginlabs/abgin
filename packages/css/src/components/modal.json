@@ -1,0 +1,13 @@
+{
+  "name": "modal",
+  "base": "modal",
+  "category": "overlays",
+  "native": "<dialog>",
+  "parts": ["box", "title", "actions"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "javascript": "optional",
+  "module": "modal",
+  "surfaces": [{ "selector": ".modal-box", "role": "overlay" }]
+}

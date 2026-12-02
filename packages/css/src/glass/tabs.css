@@ -1,0 +1,46 @@
+/* Tabs, glass: the track of soft tabs is a bar surface, with the mark of the selection in it. With data-surface="container" the
+   track has no material, and the mark itself is the glass, over whatever is behind the tabs. */
+
+@layer abgin.appearance {
+  .tabs-soft > .tabs-list:where(:not([data-surface="container"])) {
+    --ab-tabs-bg: var(
+      --ab-private-in-glass,
+      color-mix(in oklab, var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%), var(--ab-private-tabs-fill))
+    );
+    --ab-private-text-contrast: var(--ab-material-text-contrast);
+    --ab-private-glass-fill: color-mix(
+      in oklab,
+      var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%),
+      transparent
+    );
+
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-bar-filter));
+    box-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+    border-radius: var(--ab-private-shape-radius, var(--ab-tabs-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+  .tabs-soft > .tabs-list:where([data-surface="container"]) {
+    --ab-tabs-bg: color-mix(in oklab, var(--ab-private-tabs-fill) calc((1 - var(--ab-private-gw)) * 100%), transparent);
+  }
+  /* The engine moves the mark (@abgin/glass/components). */
+  .tabs-soft > .tabs-list > .tabs-indicator:where([data-abgin-motion]) {
+    transition: none;
+  }
+  .tabs-soft > .tabs-list > :where(.tab[aria-selected="true"])::before,
+  .tabs-soft > .tabs-list > .tabs-indicator {
+    --ab-private-tabs-wash: var(--ab-private-in-glass)
+      color-mix(in oklab, var(--ab-color-base-100) calc((1 - var(--ab-private-gw) * 0.35) * 100%), transparent);
+    --ab-tabs-indicator: var(--ab-private-tabs-wash, var(--ab-material-text-fill));
+    --ab-private-glass-fill: color-mix(
+      in oklab,
+      var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)) * 100%),
+      transparent
+    );
+    --ab-private-tabs-edge: var(--ab-private-in-glass, var(--ab-private-control-edge), var(--ab-elevation-1));
+
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+    box-shadow: var(--ab-private-tabs-edge, var(--ab-elevation-1));
+    border-radius: var(--ab-private-shape-radius, var(--ab-radius-control));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

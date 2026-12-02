@@ -1,0 +1,9 @@
+/* Toggle, glass `lite` material. */
+
+@layer abgin.appearance {
+  /* @include check-glass */
+
+  .toggle {
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+  }
+}

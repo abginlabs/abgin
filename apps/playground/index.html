@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-appearance="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin reference page (Phase 02)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Abgin reference page</h1>
+        <p>
+          Development fixture for Phase 02: tokens, themes, direction, configuration inheritance, and the reference
+          button. Standard appearance by default; the glass sample uses the CSS-only <code>lite</code> reference
+          material. No GPU code is loaded on this page.
+        </p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Root configuration">
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="auto" checked /> auto</label>
+          <label><input type="radio" name="theme" value="light" /> light</label>
+          <label><input type="radio" name="theme" value="dark" /> dark</label>
+        </fieldset>
+        <fieldset>
+          <legend>Direction</legend>
+          <label><input type="radio" name="direction" value="ltr" checked /> ltr</label>
+          <label><input type="radio" name="direction" value="rtl" /> rtl</label>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="standard" checked /> standard</label>
+          <label><input type="radio" name="appearance" value="glass" /> glass (CSS lite)</label>
+        </fieldset>
+      </form>
+
+      <section class="sample" aria-labelledby="buttons-title">
+        <h2 id="buttons-title">Reference button</h2>
+        <div class="row" data-sample="root">
+          <button class="btn btn-primary" type="button">Save changes</button>
+          <button class="btn" type="button">Cancel</button>
+          <button class="btn btn-secondary btn-sm" type="button">Secondary</button>
+          <button class="btn btn-error btn-lg" type="button">Delete</button>
+          <button class="btn btn-success" type="button" disabled>Disabled</button>
+        </div>
+      </section>
+
+      <section class="sample" aria-labelledby="inherit-title">
+        <h2 id="inherit-title">Configuration inheritance</h2>
+        <div class="grid">
+          <div class="region" data-theme="dark" data-sample="dark">
+            <p>Dark region</p>
+            <button class="btn btn-primary" type="button">Save changes</button>
+            <div class="region" data-theme="light" data-sample="light-in-dark">
+              <p>Light inside dark</p>
+              <button class="btn btn-primary" type="button">Save changes</button>
+            </div>
+          </div>
+          <div class="region" data-theme="light" data-sample="light">
+            <p>Light region</p>
+            <button class="btn btn-primary" type="button">Save changes</button>
+            <div class="region" data-theme="auto" data-sample="auto-in-light">
+              <p>Auto inside light (follows the system)</p>
+              <button class="btn btn-primary" type="button">Save changes</button>
+            </div>
+          </div>
+          <div class="region" dir="rtl" lang="fa" data-sample="rtl">
+            <p>راست‌به‌چپ</p>
+            <button class="btn btn-primary" type="button"><span>ذخیره</span><span aria-hidden="true">←</span></button>
+            <div class="region" dir="ltr" lang="en" data-sample="ltr-in-rtl">
+              <p>LTR inside RTL</p>
+              <button class="btn" type="button"><span>Next</span><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="region backdrop" data-appearance="glass" data-sample="glass">
+            <p>Glass (CSS lite reference material)</p>
+            <button class="btn btn-primary" type="button">Save changes</button>
+            <button class="btn" type="button">Cancel</button>
+            <div class="region" data-appearance="standard" data-sample="standard-in-glass">
+              <p>Standard inside glass</p>
+              <button class="btn btn-primary" type="button">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sample" aria-labelledby="resolved-title">
+        <h2 id="resolved-title">Resolved configuration (from <code>@abgin/core</code>)</h2>
+        <pre id="resolved" aria-live="polite"></pre>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

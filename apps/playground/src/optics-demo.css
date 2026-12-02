@@ -1,0 +1,35 @@
+/* Layout of the optical demo page only (logical properties only). */
+.status {
+  display: inline-block;
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--ab-radius-field);
+  background-color: var(--ab-color-base-200);
+  font-family: ui-monospace, monospace;
+}
+
+.parameters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.25rem 1rem;
+}
+
+.parameters label {
+  display: grid;
+  grid-template-columns: 9rem 1fr 4rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.optics-stage {
+  block-size: 15rem;
+}
+
+.optics-stage .lens {
+  position: absolute;
+  inset-block-start: 4.5rem;
+  inset-inline-end: 1.5rem;
+  inline-size: 9rem;
+  block-size: 8rem;
+  border-radius: 2rem;
+}

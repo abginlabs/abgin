@@ -1,0 +1,504 @@
+// Modals and drawers (Phase 11) in real browsers: modality, focus, Escape, dismissal, nesting, the page behind, direction,
+// small viewports, and removal while open. The behaviors are optional, so most of it is tested without them, too.
+
+import { expect, test, type Page } from "@playwright/test";
+import { CSS, pageErrors } from "./helpers.ts";
+import { active, isOpen, mountRoot, overlayPage, rect, unmountRoot } from "./overlay-helpers.ts";
+
+const MODAL = (attributes = "", content = ""): string => `
+  <main id="main"><button type="button" class="btn" command="show-modal" commandfor="m" id="open">Delete</button>
+    <button type="button" id="behind">behind</button><div style="block-size: 3000px; background: linear-gradient(red, blue)"></div></main>
+  <dialog class="modal" id="m" aria-labelledby="title" aria-describedby="text" ${attributes}>
+    <form class="modal-box" method="dialog">
+      <h2 class="modal-title" id="title">Delete this file?</h2><p id="text">This cannot be undone.</p>${content}
+      <div class="modal-actions"><button class="btn btn-ghost" value="cancel" id="cancel">Cancel</button><button class="btn btn-error" value="delete" id="ok">Delete</button></div>
+    </form>
+  </dialog>`;
+const press = async (page: Page, ...keys: string[]): Promise<string> => {
+  for (const key of keys) await page.keyboard.press(key);
+  return active(page);
+};
+const returnValue = (page: Page): Promise<string> =>
+  page.evaluate(() => (document.getElementById("m") as HTMLDialogElement).returnValue);
+const pageState = (page: Page): Promise<{ overflow: string; style: string | null; width: number }> =>
+  page.evaluate(() => ({
+    overflow: getComputedStyle(document.documentElement).overflowY,
+    style: document.documentElement.getAttribute("style"),
+    width: document.querySelector("main")!.getBoundingClientRect().width,
+  }));
+
+for (const behavior of [true, false])
+  test.describe(behavior ? "modal" : "modal without its script", () => {
+    test("opens from a button with focus inside, keeps it there, and returns it; Escape cancels", async ({ page }) => {
+      const errors = pageErrors(page);
+      await overlayPage(page, [CSS.all], MODAL());
+      if (behavior) await mountRoot(page, "modal");
+      await page.locator("#open").focus();
+      await press(page, "Enter");
+      await expect.poll(() => isOpen(page, "m")).toBe(true);
+      await expect(page.getByRole("dialog", { name: "Delete this file?" })).toHaveAccessibleDescription(
+        "This cannot be undone.",
+      );
+      expect(["cancel", "m"]).toContain(await active(page));
+      // Tab never reaches the page; the browser may offer its own controls in between.
+      const seen = new Set<string>();
+      for (let i = 0; i < 8; i++) seen.add(await press(page, "Tab"));
+      expect([...seen].filter((id) => ["open", "behind", "main"].includes(id))).toEqual([]);
+      expect(seen.has("ok")).toBe(true);
+      // Nothing behind it can be reached with the pointer.
+      expect(
+        await page.evaluate(() => {
+          const r = document.getElementById("behind")!.getBoundingClientRect();
+          return document.elementFromPoint(r.left + 2, r.top + 2)?.id;
+        }),
+      ).not.toBe("behind");
+      await press(page, "Escape");
+      expect(await isOpen(page, "m")).toBe(false);
+      expect(await active(page)).toBe("open");
+      expect(errors).toEqual([]);
+    });
+
+    test("a form answers with its value, and the page does not scroll behind it or change its width", async ({
+      page,
+    }) => {
+      await overlayPage(page, [CSS.all], MODAL());
+      if (behavior) await mountRoot(page, "modal");
+      const before = await pageState(page);
+      await page.locator("#open").click();
+      const during = await pageState(page);
+      expect(during.overflow).toBe("hidden");
+      // Without the script the room of a scrollbar is kept whether there is one or not.
+      const bar = await page.evaluate(() => innerWidth > document.documentElement.clientWidth);
+      if (behavior || bar) expect(during.width).toBe(before.width);
+      await page.mouse.move(400, 300);
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(150);
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      await page.locator("#ok").click();
+      expect(await returnValue(page)).toBe("delete");
+      await expect.poll(() => pageState(page)).toEqual(before);
+      await page.mouse.wheel(0, 600);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    });
+
+    test("a press outside closes it only if it asks for that", async ({ page }) => {
+      for (const [attributes, open] of [
+        ["", true],
+        ['closedby="any"', false],
+      ] as const) {
+        await overlayPage(page, [CSS.all], MODAL(attributes));
+        if (behavior) await mountRoot(page, "modal");
+        await page.locator("#open").click();
+        await expect.poll(() => isOpen(page, "m")).toBe(true);
+        await page.locator("#text").click();
+        expect(await isOpen(page, "m")).toBe(true);
+        // A selection that ends outside is no press outside.
+        const box = await rect(page, "#text");
+        await page.mouse.move(box.left + 5, box.top + 5);
+        await page.mouse.down();
+        await page.mouse.move(5, 5, { steps: 3 });
+        await page.mouse.up();
+        expect(await isOpen(page, "m"), attributes).toBe(true);
+        await page.mouse.click(8, 8);
+        expect(await isOpen(page, "m"), attributes).toBe(open);
+      }
+    });
+
+    test("dialogs stack: Escape closes one, focus goes back step by step", async ({ page }) => {
+      await overlayPage(
+        page,
+        [CSS.all],
+        MODAL(
+          "",
+          `<button type="button" class="btn" command="show-modal" commandfor="n" id="more">More</button>
+           <dialog class="modal modal-sm" id="n" aria-label="Second"><div class="modal-box"><button type="button" class="btn" command="close" commandfor="n" id="close">Close</button></div></dialog>`,
+        ),
+      );
+      if (behavior) await mountRoot(page, "modal");
+      await page.locator("#open").click();
+      await page.locator("#more").click();
+      await expect.poll(() => isOpen(page, "n")).toBe(true);
+      expect((await pageState(page)).overflow).toBe("hidden");
+      await press(page, "Escape");
+      expect([await isOpen(page, "n"), await isOpen(page, "m")]).toEqual([false, true]);
+      expect(await active(page)).toBe("more");
+      expect((await pageState(page)).overflow).toBe("hidden");
+      await press(page, "Enter");
+      await page.locator("#close").click();
+      expect([await isOpen(page, "n"), await isOpen(page, "m")]).toEqual([false, true]);
+      await press(page, "Escape");
+      expect(await isOpen(page, "m")).toBe(false);
+      expect(await active(page)).toBe("open");
+      expect((await pageState(page)).overflow).not.toBe("hidden");
+    });
+
+    test("removed while it is open: the page scrolls again and focus is not lost", async ({ page }) => {
+      await overlayPage(page, [CSS.all], MODAL());
+      if (behavior) await mountRoot(page, "modal");
+      const before = await pageState(page);
+      await page.locator("#open").click();
+      await page.locator("#ok").focus();
+      await page.evaluate(() => {
+        document.getElementById("m")!.remove();
+      });
+      await expect.poll(() => pageState(page)).toEqual(before);
+      if (behavior) await expect.poll(() => active(page)).toBe("open");
+      await page.mouse.wheel(0, 600);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    });
+  });
+
+test.describe("modal details", () => {
+  test("closedby=none keeps Escape out", async ({ page }) => {
+    await overlayPage(page, [CSS.all], MODAL('closedby="none"'));
+    await mountRoot(page, "modal");
+    await page.locator("#open").click();
+    await press(page, "Escape");
+    expect(await isOpen(page, "m")).toBe(true);
+    await page.locator("#cancel").click();
+    expect(await isOpen(page, "m")).toBe(false);
+  });
+
+  test("where the browser lacks invoker commands and closedby, the script has them", async ({ page }) => {
+    await overlayPage(
+      page,
+      [CSS.all],
+      MODAL(
+        'closedby="any"',
+        `<button type="button" class="btn" command="request-close" commandfor="m" id="rc" value="x">x</button>`,
+      ),
+    );
+    const calls = await page.evaluate(async () => {
+      // What the platform does itself cannot be switched off; what the script calls can be seen.
+      delete (HTMLButtonElement.prototype as Partial<HTMLButtonElement>).commandForElement;
+      delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement & { closedBy: unknown }>).closedBy;
+      const log: string[] = [];
+      for (const name of ["showModal", "close", "requestClose"] as const) {
+        const original = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name)?.value as (
+          this: HTMLDialogElement,
+          value?: string,
+        ) => void;
+        HTMLDialogElement.prototype[name] = function (this: HTMLDialogElement, value?: string) {
+          log.push(`${name}${value ? ` ${value}` : ""}`);
+          original.call(this, value);
+        };
+      }
+      const { modal } = await import("@abgin/ui/modal");
+      modal.mount(document);
+      const m = document.getElementById("m") as HTMLDialogElement;
+      const outside = (type: string, x: number, y: number): void => {
+        m.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerType: "mouse" }));
+      };
+      const at = (el: Element): [number, number] => {
+        const r = el.getBoundingClientRect();
+        return [r.left + 4, r.top + 4];
+      };
+      document.getElementById("open")!.click();
+      log.push(`open ${String(m.open)}`);
+      // Starts inside: no press outside.
+      document
+        .getElementById("text")!
+        .dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: at(m)[0], clientY: at(m)[1] }));
+      outside("click", 2, 2);
+      log.push(`open ${String(m.open)}`);
+      outside("pointerdown", 2, 2);
+      outside("click", 2, 2);
+      log.push(`open ${String(m.open)}`);
+      m.showModal();
+      document.getElementById("rc")!.click();
+      log.push(`open ${String(m.open)}`);
+      return log;
+    });
+    expect(calls).toEqual([
+      "showModal",
+      "open true",
+      "open true",
+      "requestClose",
+      "open false",
+      "showModal",
+      "requestClose x",
+      "open false",
+    ]);
+  });
+
+  test("a guard may keep it open: the cancel event is asked first", async ({ page }) => {
+    await overlayPage(page, [CSS.all], MODAL('closedby="any"'));
+    await mountRoot(page, "modal");
+    await page.evaluate(() => {
+      document.getElementById("m")!.addEventListener("cancel", (e) => {
+        window.log.push("cancel");
+        if (window.log.length === 1) e.preventDefault();
+      });
+    });
+    await page.locator("#open").click();
+    await press(page, "Escape");
+    expect(await isOpen(page, "m")).toBe(true);
+    await page.mouse.click(8, 8);
+    expect(await isOpen(page, "m")).toBe(false);
+    expect(await page.evaluate(() => window.log)).toEqual(["cancel", "cancel"]);
+  });
+
+  test("menus and popovers work inside it, close with it, and do not come back with it", async ({ page }) => {
+    await overlayPage(
+      page,
+      [CSS.all],
+      MODAL(
+        "",
+        `<button type="button" class="btn" popovertarget="p" id="po">Info</button><div class="popover" popover id="p"><button type="button" id="in">in</button></div>
+         <div class="dropdown"><button type="button" class="btn" popovertarget="d" id="do">Menu</button><div class="dropdown-menu" popover role="menu" id="d"><ul class="menu" role="none"><li role="none"><button type="button" class="menu-item" role="menuitem" id="i1">One</button></li></ul></div></div>`,
+      ),
+    );
+    await mountRoot(page, "modal", "popover", "dropdown");
+    await page.locator("#open").click();
+    await page.locator("#do").click();
+    await expect.poll(() => active(page)).toBe("i1");
+    await press(page, "Escape");
+    expect([await isOpen(page, "d"), await isOpen(page, "m")]).toEqual([false, true]);
+    await expect.poll(() => active(page)).toBe("do");
+    await page.locator("#po").click();
+    expect(await isOpen(page, "p")).toBe(true);
+    // Escape closes the popover first; the dialog is asked by the next one.
+    await press(page, "Escape");
+    expect([await isOpen(page, "p"), await isOpen(page, "m")]).toEqual([false, true]);
+    await page.locator("#po").click();
+    await page.evaluate(() => {
+      (document.getElementById("m") as HTMLDialogElement).close();
+    });
+    expect(await isOpen(page, "p")).toBe(false);
+    await page.locator("#open").click();
+    expect([await isOpen(page, "m"), await isOpen(page, "p")]).toEqual([true, false]);
+  });
+
+  test("fits small viewports: the box scrolls, its actions can be reached, at 320 x 300 and with large text", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 300 });
+    for (const [dir, size] of [
+      ["ltr", "100%"],
+      ["rtl", "100%"],
+      ["ltr", "200%"],
+    ] as const) {
+      await overlayPage(
+        page,
+        [CSS.all],
+        `<div dir="${dir}">${MODAL("", `<p>${"متن طولانی and a long text ".repeat(40)}</p><p>${"Donaudampfschifffahrtsgesellschaft".repeat(3)}</p>`)}</div>`,
+      );
+      await page.evaluate((size) => {
+        document.documentElement.style.fontSize = size;
+      }, size);
+      await page.locator("#open").click();
+      const box = await rect(page, ".modal-box");
+      const label = `${dir} ${size} ${JSON.stringify(box)}`;
+      expect(box.left, label).toBeGreaterThanOrEqual(0);
+      expect(box.right, label).toBeLessThanOrEqual(320);
+      expect(box.top, label).toBeGreaterThanOrEqual(0);
+      expect(box.bottom, label).toBeLessThanOrEqual(300);
+      expect(await page.locator(".modal-box").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      await page.locator("#ok").focus();
+      const ok = await rect(page, "#ok");
+      expect(ok.bottom, label).toBeLessThanOrEqual(300);
+      expect(ok.top, label).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  test("with motion it fades in and out; with reduced motion nothing moves", async ({ page }) => {
+    for (const reduced of [false, true]) {
+      await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+      await overlayPage(page, [CSS.all], MODAL(), { motion: true });
+      await mountRoot(page, "modal");
+      const values = await page.evaluate(async () => {
+        const m = document.getElementById("m") as HTMLDialogElement;
+        const seen: string[] = [];
+        document.getElementById("open")!.click();
+        for (let i = 0; i < 5; i++) {
+          await new Promise(requestAnimationFrame);
+          const s = getComputedStyle(m);
+          seen.push(`${s.opacity} ${s.translate}`);
+        }
+        return seen;
+      });
+      expect(new Set(values).size > 1, `${String(reduced)}: ${values.join()}`).toBe(!reduced);
+      await press(page, "Escape");
+      expect(await isOpen(page, "m")).toBe(false);
+      await expect.poll(() => page.locator("#m").evaluate((el) => getComputedStyle(el).display)).toBe("none");
+      // Reopened while it fades out.
+      await page.locator("#open").click();
+      await press(page, "Escape");
+      await page.locator("#open").click();
+      await expect.poll(() => page.locator("#m").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+      await press(page, "Escape");
+    }
+  });
+
+  test("sizes, and unmounting while it is open: the browser's dialog stays a dialog", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 800 });
+    await overlayPage(page, [CSS.all], MODAL());
+    await mountRoot(page, "modal");
+    const widths: number[] = [];
+    for (const size of ["xs", "sm", "md", "lg", "xl"]) {
+      await page.evaluate((size) => {
+        document.getElementById("m")!.className = `modal modal-${size}`;
+      }, size);
+      await page.locator("#open").click();
+      widths.push((await rect(page, ".modal-box")).right - (await rect(page, ".modal-box")).left);
+      await press(page, "Escape");
+    }
+    expect(widths).toEqual([320, 384, 512, 768, 1024]);
+    const idle = await page.evaluate(() => window.live());
+    await page.locator("#open").click();
+    await unmountRoot(page, "modal");
+    expect(await isOpen(page, "m")).toBe(true);
+    expect((await page.evaluate(() => window.live())).observers).toBe(0);
+    expect((await page.evaluate(() => window.live())).listeners).toBeLessThan(idle.listeners);
+    expect(await page.evaluate(() => document.documentElement.getAttribute("style"))).toBe(null);
+    await press(page, "Escape");
+    expect(await isOpen(page, "m")).toBe(false);
+  });
+});
+
+const DRAWER = (attributes: string, cls = ""): string => `
+  <button type="button" class="btn" command="show-modal" commandfor="d" id="open">Menu</button><button type="button" id="other">other</button>
+  <dialog class="drawer ${cls}" id="d" aria-label="Navigation" ${attributes}><button type="button" class="btn" command="close" commandfor="d" id="close">Close</button>
+    <nav aria-label="Main"><ul class="menu"><li><a class="menu-item" href="#a" id="a">A</a></li></ul></nav></dialog><div style="block-size: 2000px"></div>`;
+const PANEL = (cls = ""): string => `
+  <button type="button" class="btn" popovertarget="d" id="open" style="margin-inline-start: 30rem">Filters</button><button type="button" id="other">other</button>
+  <div class="drawer ${cls}" popover id="d" role="group" aria-label="Filters"><button type="button" class="btn" popovertarget="d" popovertargetaction="hide" id="close">Close</button></div><div style="block-size: 2000px"></div>`;
+
+test.describe("drawer", () => {
+  test("opens at the start or the end of the line or at the bottom, in both directions, without leaving the viewport", async ({
+    page,
+  }) => {
+    for (const width of [320, 1024]) {
+      await page.setViewportSize({ width, height: 600 });
+      for (const [cls, dir, side] of [
+        ["", "ltr", "left"],
+        ["", "rtl", "right"],
+        ["drawer-end", "ltr", "right"],
+        ["drawer-end", "rtl", "left"],
+        ["drawer-block-end", "rtl", "bottom"],
+      ] as const) {
+        await overlayPage(page, [CSS.all], `<div dir="${dir}">${DRAWER("", cls)}</div>`);
+        await mountRoot(page, "drawer");
+        await page.locator("#open").click();
+        const r = await rect(page, "#d");
+        const label = `${String(width)} ${cls} ${dir} ${JSON.stringify(r)}`;
+        expect(r.left, label).toBeGreaterThanOrEqual(0);
+        expect(r.right, label).toBeLessThanOrEqual(width);
+        if (side === "left") expect([r.left, r.top, r.bottom], label).toEqual([0, 0, 600]);
+        if (side === "right") expect([r.right, r.top, r.bottom], label).toEqual([width, 0, 600]);
+        if (side === "bottom") expect([r.left, r.right, r.bottom], label).toEqual([0, width, 600]);
+        // There is always something left to press outside.
+        if (side !== "bottom") expect(r.right - r.left, label).toBeLessThanOrEqual(width - 40);
+        else expect(r.top, label).toBeGreaterThanOrEqual(40);
+      }
+    }
+  });
+
+  test("modal: focus inside, Escape, return, a press outside if it asks for it, and no scrolling behind", async ({
+    page,
+  }) => {
+    await overlayPage(page, [CSS.all], DRAWER('closedby="any"'));
+    await mountRoot(page, "drawer");
+    await page.locator("#open").focus();
+    await press(page, "Enter");
+    await expect.poll(() => isOpen(page, "d")).toBe(true);
+    const seen = new Set<string>();
+    for (let i = 0; i < 6; i++) seen.add(await press(page, "Tab"));
+    expect(seen.has("other")).toBe(false);
+    expect(seen.has("a")).toBe(true);
+    await page.mouse.move(700, 300);
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await press(page, "Escape");
+    expect(await isOpen(page, "d")).toBe(false);
+    expect(await active(page)).toBe("open");
+    await page.locator("#open").click();
+    await page.mouse.click(1000, 300);
+    expect(await isOpen(page, "d")).toBe(false);
+    await page.locator("#open").click();
+    await page.locator("#close").click();
+    expect(await isOpen(page, "d")).toBe(false);
+  });
+
+  test("not modal: the page stays usable, focus may leave it, and Escape or a press outside closes it", async ({
+    page,
+  }) => {
+    await overlayPage(page, [CSS.all], PANEL("drawer-end"));
+    await mountRoot(page, "drawer");
+    await page.locator("#open").click();
+    await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "true");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+    await page.mouse.move(300, 300);
+    await page.mouse.wheel(0, 300);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    expect(await isOpen(page, "d")).toBe(true);
+    await page.evaluate(() => {
+      scrollTo(0, 0);
+    });
+    await page.locator("#close").focus();
+    await press(page, "Escape");
+    expect(await isOpen(page, "d")).toBe(false);
+    expect(await active(page)).toBe("open");
+    await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "false");
+    await page.locator("#open").click();
+    await page.locator("#other").click();
+    expect(await isOpen(page, "d")).toBe(false);
+  });
+
+  test("popover=manual stays until it is closed, and a direction change while it is open moves it", async ({
+    page,
+  }) => {
+    await overlayPage(page, [CSS.all], PANEL().replace("popover id", 'popover="manual" id'));
+    await mountRoot(page, "drawer");
+    await page.locator("#open").click();
+    await page.locator("#other").click();
+    await press(page, "Escape");
+    expect(await isOpen(page, "d")).toBe(true);
+    expect((await rect(page, "#d")).left).toBe(0);
+    await page.evaluate(() => {
+      document.documentElement.dir = "rtl";
+    });
+    expect((await rect(page, "#d")).right).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+    expect(await isOpen(page, "d")).toBe(true);
+    await page.locator("#close").click();
+    expect(await isOpen(page, "d")).toBe(false);
+  });
+
+  test("slides in from its edge, in both directions, and does not with reduced motion", async ({ page }) => {
+    for (const [dir, cls, sign] of [
+      ["ltr", "", -1],
+      ["rtl", "", 1],
+      ["ltr", "drawer-end", 1],
+      ["rtl", "drawer-end", -1],
+    ] as const)
+      for (const reduced of [false, true]) {
+        await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+        await overlayPage(page, [CSS.all], `<div dir="${dir}">${DRAWER("", cls)}</div>`, { motion: true });
+        const offsets = await page.evaluate(async () => {
+          const d = document.getElementById("d") as HTMLDialogElement;
+          const seen: number[] = [];
+          d.showModal();
+          for (let i = 0; i < 4; i++) {
+            await new Promise(requestAnimationFrame);
+            seen.push(
+              new DOMMatrix(getComputedStyle(d).transform).e + Number.parseFloat(getComputedStyle(d).translate) || 0,
+            );
+          }
+          return seen;
+        });
+        const label = `${dir} ${cls} reduced: ${String(reduced)} ${offsets.join()}`;
+        if (reduced)
+          expect(
+            offsets.every((o) => Math.abs(o) < 0.5),
+            label,
+          ).toBe(true);
+        else
+          expect(
+            offsets.some((o) => Math.sign(o) === sign && Math.abs(o) > 5),
+            label,
+          ).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label).toBe(true);
+      }
+  });
+});

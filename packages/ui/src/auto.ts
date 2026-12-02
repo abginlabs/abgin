@@ -1,0 +1,156 @@
+// Mounts behaviors by themselves (ARCHITECTURE.md section 6.2, D-99): one observer notices what a page contains, now and
+// later, and each behavior module is loaded the first time something needs it. Elements that are inserted, that gain or lose
+// a component class, and that are removed are followed; `refresh()` reconciles a part of the page that no observer can see
+// (a shadow root, a subtree that was detached while it changed). Optional; applications that know their components import
+// and mount them.
+
+import { readPrefix } from "@abgin/core/config";
+import { isDisposedError, type Scope } from "@abgin/core/lifecycle";
+import type { Behavior } from "./behavior.ts";
+import type { Root } from "./overlay.ts";
+
+type Loader<E extends object> = () => Promise<Behavior<E>>;
+
+/** Behaviors of single elements, and behaviors that serve a whole root. */
+const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTMLElement>]>> = {
+  tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
+  toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
+};
+const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {
+  dropdown: ["dropdown-menu", async () => (await import("./dropdown.ts")).dropdown],
+  popover: ["popover", async () => (await import("./popover.ts")).popover],
+  tooltip: ["tooltip", async () => (await import("./tooltip.ts")).tooltip],
+  modal: ["modal", async () => (await import("./modal.ts")).modal],
+  drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
+};
+
+export interface AutoOptions {
+  /** Receives errors from loading or mounting a behavior; by default they are logged. */
+  readonly onError?: (error: unknown) => void;
+}
+
+export interface Auto {
+  /** Resolves when what the page contained at the start is mounted. */
+  readonly ready: Promise<void>;
+  /**
+   * Reconciles `node` (by default the whole root) with what the observer cannot see: releases elements that left the page
+   * or lost their class, mounts the components in `node` anew (a component whose inner parts were replaced, a shadow root),
+   * and mounts what is not mounted yet. Resolves when the modules it needed are loaded. Each component stays mounted once,
+   * however often it is called.
+   */
+  refresh(node?: ParentNode): Promise<void>;
+}
+
+export function autoInit(scope: Scope, root: Document | ShadowRoot = document, options: AutoOptions = {}): Auto {
+  const doc = root.ownerDocument ?? root;
+  const prefix = readPrefix(doc.documentElement);
+  const report =
+    options.onError ??
+    ((error: unknown) => {
+      console.error("Abgin:", error);
+    });
+  const selector = (cls: string): string => `.${prefix}${cls}`;
+  const loading = new Map<string, Promise<Behavior>>();
+  const roots = new Set<string>();
+  /** Mounted elements and their behaviors, by name. Entries go when the element leaves or loses its class. */
+  const mounted = new Map<HTMLElement, Map<string, Behavior>>();
+  const any = [...Object.values(ROOTS), ...Object.values(ELEMENTS)].map(([cls]) => selector(cls)).join(", ");
+
+  const guard = async (work: Promise<void>): Promise<void> => {
+    try {
+      await work;
+    } catch (error) {
+      if (!isDisposedError(error)) report(error);
+    }
+  };
+  const mountRoot = async (load: Loader<Root>): Promise<void> => {
+    const behavior = await scope.settle(load());
+    behavior.mount(root);
+    scope.onDispose(() => {
+      behavior.unmount(root);
+    });
+  };
+  const mountAll = async (name: string, load: Loader<HTMLElement>, found: readonly HTMLElement[]): Promise<void> => {
+    let loaded = loading.get(name);
+    if (!loaded) loading.set(name, (loaded = scope.settle(load())));
+    const behavior = await loaded;
+    if (scope.disposed) return;
+    const cls = selector(ELEMENTS[name]?.[0] ?? name);
+    for (const element of found) {
+      // Gone again while the module was loaded, no longer a component, or mounted by the application.
+      if (!element.isConnected || !element.matches(cls) || behavior.isMounted(element)) continue;
+      behavior.mount(element);
+      let own = mounted.get(element);
+      if (!own) mounted.set(element, (own = new Map<string, Behavior>()));
+      own.set(name, behavior);
+    }
+  };
+  const scan = (node: ParentNode): Promise<void>[] => {
+    const work: Promise<void>[] = [];
+    for (const [name, [cls, load]] of Object.entries(ROOTS)) {
+      if (roots.has(name) || !matching(node, selector(cls)).length) continue;
+      roots.add(name);
+      work.push(guard(mountRoot(load)));
+    }
+    for (const [name, [cls, load]] of Object.entries(ELEMENTS)) {
+      const found = matching(node, selector(cls));
+      if (found.length) work.push(guard(mountAll(name, load, found)));
+    }
+    return work;
+  };
+  /** Releases what left the page or is no longer the component it was mounted as. A move keeps its element connected. */
+  const release = (only?: HTMLElement): void => {
+    for (const [element, own] of only ? [[only, mounted.get(only)] as const] : [...mounted]) {
+      if (!own) continue;
+      for (const [name, behavior] of own) {
+        const cls = ELEMENTS[name]?.[0] ?? name;
+        if (element.isConnected && element.matches(selector(cls))) continue;
+        behavior.unmount(element);
+        own.delete(name);
+      }
+      if (!own.size) mounted.delete(element);
+    }
+  };
+
+  const observer = scope.track(
+    new MutationObserver((records) => {
+      let removed = false;
+      for (const record of records) {
+        if (record.type === "attributes") {
+          // A class changed: the element itself may have become, or stopped being, a component.
+          const element = record.target as HTMLElement;
+          if (mounted.has(element)) release(element);
+          if (element.isConnected && element.matches(any)) void Promise.all(scan(element));
+          continue;
+        }
+        removed ||= record.removedNodes.length > 0;
+        for (const node of record.addedNodes) if (node.nodeType === 1) void Promise.all(scan(node as Element));
+      }
+      if (removed) release();
+    }),
+  );
+  observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  scope.onDispose(() => {
+    for (const [element, own] of mounted) for (const behavior of own.values()) behavior.unmount(element);
+    mounted.clear();
+  });
+  return {
+    ready: Promise.all(scan(root)).then(() => undefined),
+    async refresh(node = root) {
+      if (scope.disposed) return;
+      release();
+      // Mounted anew: a behavior that holds a part a framework replaced takes the new one.
+      for (const [element, own] of mounted) {
+        if (element !== node && !node.contains(element)) continue;
+        for (const behavior of own.values()) behavior.unmount(element);
+        mounted.delete(element);
+      }
+      await Promise.all(scan(node));
+    },
+  };
+}
+
+function matching(node: ParentNode, selector: string): HTMLElement[] {
+  const inside = [...node.querySelectorAll<HTMLElement>(selector)];
+  return node instanceof HTMLElement && node.matches(selector) ? [node, ...inside] : inside;
+}

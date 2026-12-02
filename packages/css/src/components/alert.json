@@ -1,0 +1,17 @@
+{
+  "name": "alert",
+  "base": "alert",
+  "category": "feedback",
+  "native": "<div role=\"status\">, <div role=\"alert\">, <p>",
+  "modifiers": {
+    "color": true,
+    "variant": ["soft", "outline"]
+  },
+  "color": ["content", "ink"],
+  "surfaces": [
+    {
+      "selector": ".alert",
+      "role": "container"
+    }
+  ]
+}

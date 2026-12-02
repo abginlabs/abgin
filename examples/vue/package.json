@@ -1,0 +1,22 @@
+{
+  "name": "abgin-example-vue",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Abgin with Vue 3: class-based markup, one composable for the behaviors, server rendering, and hydration.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.ts --outDir dist-server && node prerender.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@abgin/core": "0.1.0",
+    "@abgin/css": "0.1.0",
+    "@abgin/ui": "0.1.0",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,114 @@
+# Abgin Roadmap
+
+The implementation and independent technical review through Phase 13 are complete, including the optical
+Squircle test-reference correction. The first public release still requires G5 approval and separate
+maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.md).
+
+## Status
+
+| Phase | Title | Status |
+|---|---|---|
+| B00 | Bootstrap: project setup | Accepted |
+| 00 | Design Reference and Architecture Specification | Accepted |
+| 01 | Feasibility and Prototype Validation | Accepted |
+| 02 | Core Architecture | Accepted |
+| 03 | Scene and Backdrop Engine | Accepted |
+| 04 | Optical Rendering Engine | Accepted |
+| 05 | Material and Adaptivity | Accepted |
+| 06 | Geometry and Morphing | Accepted |
+| 07 | Liquid Motion Engine | Accepted |
+| 08 | Accessibility and Responsive Behavior | Accepted |
+| 09 | Performance and Modular Loading | Accepted |
+| 10 | Core UI Components | Accepted |
+| 11 | Navigation and Overlay Components | Accepted |
+| 12 | Framework Integration and Distribution | Accepted |
+| 13 | Quality Assurance and Release Readiness | Accepted |
+| 14 | Official Website, Documentation Portal, Playground, and Donations | Not started |
+
+<a id="agreed-and-unvalidated"></a>
+
+## Design commitments and open verification
+
+The [project brief](PROJECT_BRIEF.md) sets the public design commitments. The
+[decision log](DECISIONS.md) preserves the reasons for architectural and implementation choices.
+The outstanding checks for genuine Safari, physical devices, assistive technology, hosted CI, npm ownership,
+and release authorization are tracked in the [release-readiness summary](RELEASE_READINESS.md).
+
+## Phases
+
+### 00 Design Reference and Architecture Specification
+
+Established the package boundaries, configuration dimensions, class vocabulary, browser support policy,
+and quality requirements. See the [architecture](spec/ARCHITECTURE.md) and [component standard](spec/COMPONENT_STANDARD.md).
+
+### 01 Feasibility and Prototype Validation
+
+Tested candidate rendering and fallback paths. The results explain why the engine uses declared backdrops
+and keeps CSS material available. See the [rendering strategy](spec/RENDERING_STRATEGY.md).
+
+### 02 Core Architecture
+
+Built the workspace, configuration, design tokens, theming, logical CSS, shared lifecycle services, and
+modular package entry points.
+
+### 03 Scene and Backdrop Engine
+
+Implemented surface registration, source acquisition and invalidation, visibility tracking, and cleanup on
+source removal or media replacement.
+
+### 04 Optical Rendering Engine
+
+Added the lazily loaded WebGL 2 backend for eligible declared sources and kept CSS material as the fallback.
+
+### 05 Material and Adaptivity
+
+Added material presets, backdrop-dependent adjustments for optical surfaces, and legibility safeguards.
+
+### 06 Geometry and Morphing
+
+Added surface shapes, morphing, and group merging over eligible shared sources.
+
+### 07 Liquid Motion Engine
+
+Added spring-driven interactions, motion tokens, retargeting, and respect for reduced motion.
+
+### 08 Accessibility and Responsive Behavior
+
+Added shared keyboard, focus, preference, and responsive behavior. See the
+[accessibility specification](spec/ACCESSIBILITY.md).
+
+### 09 Performance and Modular Loading
+
+Added class discovery, lazy motion, adaptive quality, and enforced bundle budgets. See
+[build and distribution](spec/BUILD_AND_DISTRIBUTION.md).
+
+### 10 Core UI Components
+
+Implemented the base controls, data display, feedback, and layout components described in the
+[component catalog](spec/COMPONENT_STANDARD.md#13-release-catalog).
+
+### 11 Navigation and Overlay Components
+
+Added navigation, overlays, toasts, and their optional focus, positioning, and dismissal behavior.
+
+### 12 Framework Integration and Distribution
+
+Added standalone distribution, the Tailwind CSS plugin, and runnable examples verified against packed packages.
+See the [examples](../examples/README.md).
+
+### 13 Quality Assurance and Release Readiness
+
+Reviewed the first release candidate, including automated verification and the Squircle test-reference correction.
+The [release-readiness summary](RELEASE_READINESS.md) records the outstanding G5 evidence and decisions.
+
+### 14 Official Website, Documentation Portal, Playground, and Donations
+
+The planned public site includes a component gallery, live playground, documentation, changelog, and contribution
+and sponsorship information. It remains a separate future project after Phase 13.
+
+## Phase gate
+
+Completed implementation work is reviewed against a recorded baseline and a complete change set.
+See the [contribution guide](../CONTRIBUTING.md) for development and review expectations. The
+[quality gates](spec/QUALITY_STRATEGY.md#3-quality-gates) govern validation, including the separate G5
+publication decision.

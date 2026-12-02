@@ -1,0 +1,199 @@
+/* Tabs: <div class="tabs"> with a .tabs-list (role="tablist") of .tab buttons and one .tabs-panel each. @abgin/ui/tabs adds the
+   keys, the selection, and the moving indicator; without it the selected tab and its panel are shown as they are. */
+
+@layer abgin.components {
+  /* @include state-mix */
+
+  .tabs {
+    --ab-tabs-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-tabs-padding: var(--ab-private-padding, var(--ab-control-padding-md));
+    --ab-tabs-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-tabs-color: var(--ab-color-primary);
+    --ab-tabs-gap: calc(var(--ab-space) * 4);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-tabs-gap);
+    min-inline-size: 0;
+  }
+  .tabs:where(:has(> .tabs-list[aria-orientation="vertical"])) {
+    flex-direction: row;
+  }
+
+  .tabs-list {
+    --ab-private-tabs-fill: transparent;
+    --ab-tabs-bg: var(--ab-private-tabs-fill);
+    --ab-tabs-radius: 0;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: none;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-tabs-radius);
+    background-color: var(--ab-tabs-bg);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  /* Without a track of its own the list wraps instead of scrolling: the glass mark moves over what is behind the tabs. */
+  .tabs-list:where([data-surface="container"]) {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .tabs-list:where([aria-orientation="vertical"]) {
+    flex-direction: column;
+    border-block-end: 0;
+    border-inline-end: var(--ab-border-width) solid var(--ab-color-border);
+  }
+
+  .tab {
+    --ab-private-state-mix: 0%;
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ab-space) * 2);
+    min-block-size: max(var(--ab-tabs-height), var(--ab-target-min));
+    min-inline-size: var(--ab-target-min);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ab-tabs-padding);
+    border: 0;
+    border-radius: var(--ab-radius-control);
+    background-color: transparent;
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-state-mix), var(--ab-color-muted));
+    font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .tab > :where(svg, img) {
+    flex: none;
+  }
+  .tabs-list:where([aria-orientation="vertical"]) > .tab {
+    justify-content: start;
+    white-space: normal;
+  }
+  @media (hover: hover) {
+    .tab:where(:hover:not(:disabled, [aria-disabled="true"])) {
+      --ab-private-state-mix: 100%;
+    }
+  }
+  .tab:where([aria-selected="true"]) {
+    --ab-private-state-mix: 100%;
+  }
+  /* The list clips: the ring stays inside. */
+  .tab:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  }
+  .tab:where(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* The selection: a mark besides the color. It belongs to the tab until a script moves one mark along the list. */
+  .tab:where([aria-selected="true"])::before,
+  .tabs-indicator {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 0 solid var(--ab-tabs-color);
+  }
+  .tab:where([aria-selected="true"])::before {
+    inset: 0;
+    pointer-events: none;
+  }
+  .tabs-list:where(:has(> .tabs-indicator)) > .tab::before {
+    content: none;
+  }
+  .tab:where([aria-selected="true"])::before,
+  .tabs-indicator {
+    border-block-end-width: 2px;
+  }
+  .tabs-list:where([aria-orientation="vertical"]) > :where(.tab[aria-selected="true"])::before,
+  .tabs-list:where([aria-orientation="vertical"]) > .tabs-indicator {
+    border-block-end-width: 0;
+    border-inline-end-width: 2px;
+  }
+  .tabs-indicator {
+    inset-block-start: var(--ab-private-tab-block, 0);
+    inset-inline-start: var(--ab-private-tab-inline, 0);
+    inline-size: var(--ab-private-tab-inline-size, 0);
+    block-size: var(--ab-private-tab-block-size, 0);
+  }
+  /* Not for the first position, and not while the list is laid out anew: only when another tab is selected. */
+  .tabs-indicator:where([data-moving]) {
+    transition:
+      inset-block-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inset-inline-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      block-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+
+  .tabs-panel {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    overflow-wrap: break-word;
+  }
+
+  /* Variants: a track with a moving pill, and a box around the selected tab. */
+  .tabs-soft > .tabs-list {
+    --ab-private-tabs-fill: var(--ab-color-base-200);
+    --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-space));
+
+    align-self: start;
+    padding: var(--ab-space);
+    border: 0;
+  }
+  .tabs-soft > .tabs-list > :where(.tab[aria-selected="true"])::before,
+  .tabs-soft > .tabs-list > .tabs-indicator {
+    --ab-tabs-indicator: var(--ab-color-base-100);
+
+    border: 1px solid var(--ab-color-border-strong);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-tabs-indicator);
+    box-shadow: var(--ab-elevation-1);
+  }
+  .tabs-outline > .tabs-list > :where(.tab[aria-selected="true"])::before,
+  .tabs-outline > .tabs-list > .tabs-indicator {
+    border: 1px solid var(--ab-color-border-strong);
+    border-block-start: 2px solid var(--ab-tabs-color);
+    border-block-end-width: 0;
+    border-start-start-radius: var(--ab-radius-control);
+    border-start-end-radius: var(--ab-radius-control);
+    background-color: var(--ab-color-base-100);
+  }
+
+  /* @sizes */
+
+  @media (pointer: coarse) {
+    .tab {
+      min-block-size: var(--ab-target-coarse);
+      min-inline-size: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .tab:where([aria-selected="true"])::before,
+    .tabs-indicator {
+      border-color: currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    .tab:where([aria-selected="true"])::before,
+    .tabs-list > .tabs-indicator {
+      border-color: Highlight;
+    }
+    .tab:where(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

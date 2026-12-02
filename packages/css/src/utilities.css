@@ -1,0 +1,44 @@
+/* Accessibility and layout utilities use logical properties. The last Abgin layer lets them override component styles
+   while giving unlayered application CSS precedence. */
+
+@layer abgin.utilities {
+  /* Text for assistive technology only. Anything focusable inside becomes visible while it has focus. */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The first focusable element of a page: <a class="skip-link" href="#main">Skip to content</a>. */
+  .skip-link {
+    position: absolute;
+    inset-block-start: calc(var(--ab-space) * 2);
+    inset-inline-start: calc(var(--ab-space) * 2);
+    z-index: 1000;
+    padding: calc(var(--ab-space) * 2) calc(var(--ab-space) * 4);
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-color-base-100);
+    color: var(--ab-color-base-content);
+  }
+  .skip-link:where(:not(:focus, :active)) {
+    clip-path: inset(50%);
+  }
+
+  /* Glyphs that point along the inline axis ("next", "back", chevrons of submenus). Never for symmetric or vertical
+     glyphs, clocks, media controls, logos, check marks, or text. */
+  .mirror-rtl {
+    scale: var(--ab-direction-sign) 1;
+  }
+
+  /* A query container for components and layouts: @container abgin (inline-size < 30rem) { ... }. */
+  .responsive {
+    container: abgin / inline-size;
+  }
+}

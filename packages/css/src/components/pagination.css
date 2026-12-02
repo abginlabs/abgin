@@ -1,0 +1,97 @@
+/* Pagination: <nav class="pagination" aria-label="Pages"><ul><li><a href="?page=1" aria-label="Page 1">1</a></li> ... Links, or
+   buttons where the page changes in place; aria-current="page" marks the current one, aria-disabled="true" an end. */
+
+@layer abgin.components {
+  .pagination {
+    --ab-pagination-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-pagination-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-pagination-target: var(--ab-target-min);
+
+    min-inline-size: 0;
+    font-size: var(--ab-pagination-font-size);
+  }
+  .pagination > :where(ul, ol) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pagination > :where(ul, ol) > :where(li) > :where(a, button, span) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ab-space) * 1);
+    min-block-size: max(var(--ab-pagination-height), var(--ab-pagination-target));
+    min-inline-size: max(var(--ab-pagination-height), var(--ab-pagination-target));
+    margin: 0;
+    padding-block: 0;
+    padding-inline: calc(var(--ab-space) * 2);
+    border: var(--ab-border-width) solid transparent;
+    border-radius: var(--ab-radius-control);
+    background-color: transparent;
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-medium) var(--ab-pagination-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .pagination > :where(ul, ol) > :where(li) > :where(a, button) {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .pagination
+      > :where(ul, ol)
+      > :where(li)
+      > :where(a[href], button):where(:hover:not(:disabled, [aria-disabled="true"], [aria-current="page"])) {
+      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  .pagination
+    > :where(ul, ol)
+    > :where(li)
+    > :where(a[href], button):where(:active:not(:disabled, [aria-disabled="true"], [aria-current="page"])) {
+    background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+  .pagination > :where(ul, ol) > :where(li) > :where([aria-current="page"]) {
+    border-color: var(--ab-color-primary);
+    background-color: var(--ab-color-primary);
+    color: var(--ab-color-primary-content);
+    font-weight: var(--ab-weight-bold);
+  }
+  .pagination > :where(ul, ol) > :where(li) > :where(:disabled, [aria-disabled="true"]) {
+    color: var(--ab-color-muted);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* @sizes */
+
+  @media (pointer: coarse) {
+    .pagination {
+      --ab-pagination-target: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .pagination > :where(ul, ol) > :where(li) > :where(a, button) {
+      border-color: currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    .pagination > :where(ul, ol) > :where(li) > :where(a, button) {
+      border-color: ButtonText;
+    }
+    .pagination > :where(ul, ol) > :where(li) > :where([aria-current="page"]) {
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .pagination > :where(ul, ol) > :where(li) > :where(:disabled, [aria-disabled="true"]) {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

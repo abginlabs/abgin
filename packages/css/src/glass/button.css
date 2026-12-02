@@ -1,0 +1,143 @@
+/* Button, glass `lite` material: CSS only, no shaders or JavaScript (RENDERING_STRATEGY.md section 5).
+   The button uses the shared material presets and their legibility safeguards (D-75).
+
+   It changes only tokens and material properties. In a standard region the tokens compute exactly the
+   standard fill (the glass weight is 0), so loading glass CSS never changes standard rendering. Inside a glass
+   surface (--ab-private-in-glass is empty) the button draws no material of its own: no glass on glass. */
+
+@layer abgin.appearance {
+  .btn {
+    /* Semantic tint: the modifier's color at its glass alpha, raised to the legibility floor (D-58). Invalid
+       (and therefore skipped) when the button has no semantic color. Floors are raise-only: the derived private
+       value always applies, so a material or an override can raise a floor but never lower it (D-75). */
+    --ab-private-btn-tint: color-mix(
+      in oklch,
+      var(--ab-btn-color)
+        calc(
+          (
+              1 - var(--ab-private-gw) *
+                (
+                  1 -
+                    max(
+                      var(--ab-material-color-opacity),
+                      var(
+                        --ab-private-btn-floor,
+                        max(var(--ab-material-legibility-floor-color), var(--ab-private-floor-color))
+                      )
+                    )
+                )
+            ) *
+            100%
+        ),
+      transparent
+    );
+    --ab-btn-bg: var(--ab-private-btn-tint, var(--ab-private-in-glass, var(--ab-material-control-fill)));
+    --ab-private-btn-floor: initial; /* each semantic color uses its own floor (below) */
+    /* Design fill for GPU tiers: the same tint without the legibility floor; the engine adds tint per pixel
+       where the measured backdrop needs it (D-58). Not used by the CSS material itself. */
+    --ab-private-btn-design: color-mix(
+      in oklch,
+      var(--ab-btn-color) calc(var(--ab-material-color-opacity) * 100%),
+      transparent
+    );
+    --ab-private-glass-fill: var(
+      --ab-private-btn-design,
+      color-mix(
+        in oklch,
+        var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)) * 100%),
+        transparent
+      )
+    );
+
+    backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+    box-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+    /* Glass shape (D-76): data-glass-shape or --ab-glass-radius in the glass appearance, the component's radius
+       otherwise. Squircle corners where the browser supports corner-shape (circular elsewhere). */
+    border-radius: var(--ab-private-shape-radius, var(--ab-btn-radius, var(--ab-radius-control)));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* The optical motion renderer supplies the hover and press feedback for these buttons. */
+  .btn:where([data-abgin-motion~="press"]) {
+    transition: transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+
+  /* @floors */
+
+  /* Variants (D-89). Soft keeps its own fill and outline takes the neutral tint, both at the floor that keeps semantic
+     text legible on them. Inside a glass surface soft is a wash of its color. Ghost and link have no material. */
+  .btn-soft {
+    --ab-private-btn-wash: var(--ab-private-in-glass)
+      color-mix(
+        in oklab,
+        var(--ab-private-btn-vivid, var(--ab-btn-color, var(--ab-color-base-content)))
+          calc(var(--ab-state-soft-mix) * 100%),
+        transparent
+      );
+    --ab-private-btn-design: color-mix(
+      in oklab,
+      var(--ab-private-btn-soft) calc(var(--ab-material-color-opacity) * 100%),
+      transparent
+    );
+    --ab-btn-bg: var(
+      --ab-private-btn-wash,
+      color-mix(
+        in oklab,
+        var(--ab-private-btn-soft)
+          calc(
+            (
+                1 - var(--ab-private-gw) *
+                  (
+                    1 -
+                      max(
+                        var(--ab-material-color-opacity),
+                        var(--ab-material-legibility-floor-soft),
+                        var(--ab-private-floor-soft)
+                      )
+                  )
+              ) *
+              100%
+          ),
+        transparent
+      )
+    );
+  }
+  .btn-outline {
+    --ab-private-btn-design: initial;
+    --ab-btn-bg: var(
+      --ab-private-in-glass,
+      color-mix(
+        in oklab,
+        var(--ab-material-tint)
+          calc(
+            var(--ab-private-gw) *
+              max(
+                min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)),
+                var(--ab-material-legibility-floor-soft),
+                var(--ab-private-floor-soft)
+              ) *
+              100%
+          ),
+        transparent
+      )
+    );
+  }
+  .btn-ghost,
+  .btn-link {
+    --ab-btn-bg: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  /* The focus halo must survive the edge highlight above. */
+  .btn:where(:focus-visible) {
+    box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  }
+
+  @media (forced-colors: active) {
+    .btn {
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+  }
+}

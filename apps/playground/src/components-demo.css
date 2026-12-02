@@ -1,0 +1,197 @@
+/* Core components page. Application CSS: layout only; what the components look like is Abgin's. */
+@import "@abgin/css/abgin.css";
+@import "@abgin/css/components/code.css";
+@import "@abgin/css/components/kbd.css";
+
+body {
+  padding: clamp(0.75rem, 3vi, 2rem);
+}
+
+.page-header,
+.layout {
+  max-inline-size: 80rem;
+  margin-inline: auto;
+}
+
+.page-header p {
+  max-inline-size: 46rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  .panel {
+    position: sticky;
+    inset-block-start: 1rem;
+    max-block-size: calc(100vb - 2rem);
+    overflow: auto;
+  }
+}
+
+.panel fieldset {
+  gap: 0.75rem;
+}
+
+.panel [hidden] {
+  display: none;
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.preview {
+  position: relative;
+  padding: 1.25rem;
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+  background-color: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* The picture is for glass: standard components are judged on the page color. */
+.preview:not([data-appearance="glass"]) .photo,
+.preview.plain .photo {
+  display: none;
+}
+
+.specimen {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: 9rem;
+}
+
+.specimen > * {
+  max-inline-size: 100%;
+}
+
+.specimen > :is(.input, .textarea, .select, .range, .progress, .accordion, .alert, .field, .table-scroll, .card) {
+  inline-size: min(28rem, 100%);
+}
+
+.specimen > :is(.navbar, .tabs, .toast) {
+  inline-size: 100%;
+}
+
+.specimen-menu > *,
+.gallery-menu .cell {
+  inline-size: 14rem;
+}
+
+.specimen > .toast {
+  inline-size: min(24rem, 100%);
+}
+
+.specimen-divider,
+.specimen > .btn-block {
+  justify-self: stretch;
+  justify-items: stretch;
+}
+
+/* Text and components without a fill of their own get the page color over the picture. */
+.preview[data-appearance="glass"]:not(.plain)
+  :is(
+    h3:not(.card-title),
+    .field-inline,
+    .specimen-link > *,
+    .specimen-field > *,
+    .gallery-link .cell > *,
+    .gallery-field .cell > *,
+    .gallery-button:is([data-row="ghost"], [data-row="link"]) > .cell,
+    .gallery-input[data-row="ghost"] > .cell,
+    .specimen-divider,
+    .gallery-divider .cell,
+    .specimen:is(.specimen-breadcrumbs, .specimen-pagination, .specimen-menu) > *,
+    :is(.gallery-breadcrumbs, .gallery-pagination, .gallery-menu) .cell > *,
+    .tabs:not(.tabs-soft),
+    .tabs-panel
+  ) {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--ab-radius-control);
+  background-color: var(--ab-color-base-100);
+}
+
+.gallery-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+
+.gallery-row > h3 {
+  inline-size: 4.5rem;
+  margin: 0;
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+}
+
+.cell {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+:is(.gallery-input, .gallery-select, .gallery-textarea, .gallery-range, .gallery-progress) > .cell {
+  inline-size: 9rem;
+}
+
+:is(.gallery-card, .gallery-alert, .gallery-accordion, .gallery-field, .gallery-table, .gallery-divider, .gallery-toast)
+  > .cell {
+  flex: 1 1 14rem;
+}
+
+:is(.gallery-navbar, .gallery-tabs) > .cell {
+  flex: 1 1 100%;
+}
+
+.notes {
+  color: var(--ab-color-muted);
+}
+
+/* A custom theme and a custom material, as an application would define them. */
+[data-theme="brand"] {
+  color-scheme: light;
+
+  --ab-color-base-100: oklch(98.5% 0.01 85deg);
+  --ab-color-base-200: oklch(95.5% 0.015 85deg);
+  --ab-color-base-300: oklch(91% 0.02 85deg);
+  --ab-color-primary: oklch(42% 0.12 340deg);
+  --ab-color-primary-content: oklch(98% 0.01 340deg);
+  --ab-radius-control: 1rem;
+  --ab-radius-container: 1.5rem;
+}
+
+[data-material="brand"] {
+  --ab-material-opacity: 0.4;
+  --ab-material-blur: 8px;
+  --ab-material-saturation: 1.5;
+}

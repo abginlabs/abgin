@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-appearance="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin application demo</title>
+    <link rel="stylesheet" href="./src/app-demo.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the projects</a>
+    <div class="stage">
+      <img class="photo" id="photo" data-backdrop-source alt="" />
+      <header>
+        <nav class="navbar navbar-floating" aria-label="Main">
+          <a class="navbar-brand" href="#main">Studio</a>
+          <button type="button" class="btn btn-ghost navbar-toggle" popovertarget="sections">Menu</button>
+          <ul class="navbar-items" id="sections" popover>
+            <li><a class="navbar-link" href="#main" aria-current="page">Projects</a></li>
+            <li><a class="navbar-link" href="#main">Team</a></li>
+            <li><a class="navbar-link" href="#main">گزارش‌ها</a></li>
+          </ul>
+          <div class="navbar-end">
+            <button
+              type="button"
+              class="btn btn-ghost btn-square"
+              command="show-modal"
+              commandfor="settings"
+              aria-label="Settings"
+              aria-describedby="settings-tip"
+            >
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="9" cy="9" r="3" />
+                <path d="M9 1v3M9 14v3M1 9h3M14 9h3" />
+              </svg>
+            </button>
+            <span class="tooltip" role="tooltip" popover="manual" id="settings-tip"
+              >Appearance, theme, and direction</span
+            >
+            <div class="dropdown">
+              <button type="button" class="btn btn-ghost" popovertarget="account">Ada</button>
+              <div class="dropdown-menu" popover id="account" data-placement="block-end end">
+                <ul class="menu">
+                  <li><a class="menu-item" href="#main">Profile</a></li>
+                  <li><a class="menu-item" href="#main">Billing</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="title">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#main">Studio</a></li>
+              <li><a href="#main" aria-current="page">Projects</a></li>
+            </ol>
+          </nav>
+          <h1>Projects</h1>
+        </div>
+        <div
+          class="toolbar"
+          role="toolbar"
+          aria-label="Projects"
+          id="tools"
+          data-surface="container"
+          data-glass-group
+          data-glass-motion="snappy"
+        >
+          <button type="button" class="btn btn-primary" command="show-modal" commandfor="create" id="new">
+            New project
+          </button>
+          <button type="button" class="btn" popovertarget="filter" id="open-filter">Filter</button>
+          <button type="button" class="btn" popovertarget="details" id="open-details">Details</button>
+          <button type="button" class="btn" aria-disabled="true" aria-describedby="export-tip" id="export">
+            Export
+          </button>
+        </div>
+        <span class="tooltip" role="tooltip" popover="manual" id="export-tip">Nothing to export yet</span>
+        <form class="popover" popover id="filter" role="group" aria-label="Filter">
+          <fieldset class="field">
+            <legend class="field-label">Status</legend>
+            <label class="field field-inline">
+              <input class="checkbox" type="checkbox" name="status" value="Active" checked />
+              <span class="field-label">Active</span>
+            </label>
+            <label class="field field-inline">
+              <input class="checkbox" type="checkbox" name="status" value="Archived" checked />
+              <span class="field-label">Archived</span>
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="tabs tabs-soft" id="views">
+          <div class="tabs-list" role="tablist" aria-label="Views">
+            <button type="button" class="tab" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true">
+              List
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="tab-activity"
+              aria-controls="panel-activity"
+              aria-selected="false"
+            >
+              Activity
+            </button>
+          </div>
+          <div class="tabs-panel" role="tabpanel" id="panel-list" aria-labelledby="tab-list">
+            <div class="table-scroll" role="region" aria-label="Projects" tabindex="0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Owner</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <nav class="pagination pagination-sm" aria-label="Pages of projects">
+              <ul id="pages"></ul>
+            </nav>
+          </div>
+          <div class="tabs-panel" role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden>
+            <ol id="activity"></ol>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="modal" id="create" aria-labelledby="create-title">
+      <form class="modal-box" method="dialog" id="create-form">
+        <h2 class="modal-title" id="create-title">New project</h2>
+        <div class="field">
+          <label class="field-label" for="name">Name</label>
+          <input class="input" id="name" name="name" required maxlength="60" aria-describedby="name-hint" autofocus />
+          <p class="field-hint" id="name-hint">It can be changed later.</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" command="close" commandfor="create">Cancel</button>
+          <button class="btn btn-primary" value="create">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-sm" id="remove" aria-labelledby="remove-title" aria-describedby="remove-text">
+      <form class="modal-box" method="dialog">
+        <h2 class="modal-title" id="remove-title">Delete project</h2>
+        <p id="remove-text"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
+          <button class="btn btn-error" value="delete">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="drawer drawer-end" id="settings" aria-labelledby="settings-title" closedby="any">
+      <form class="settings" method="dialog" id="settings-form">
+        <h2 class="modal-title" id="settings-title">Settings</h2>
+        <div class="field">
+          <label class="field-label" for="appearance">Appearance</label>
+          <select class="select" id="appearance" name="appearance">
+            <option value="standard">Standard</option>
+            <option value="lite">Glass, CSS only</option>
+            <option value="glass">Glass, GPU where supported</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="theme">Theme</label>
+          <select class="select" id="theme" name="theme">
+            <option value="auto">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="direction">Direction</label>
+          <select class="select" id="direction" name="direction">
+            <option value="ltr">Left to right</option>
+            <option value="rtl">Right to left</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" value="done">Done</button>
+      </form>
+    </dialog>
+
+    <div class="drawer drawer-end" popover id="details" role="group" aria-label="Details">
+      <h2 class="modal-title">Details</h2>
+      <p id="details-text">No project is selected.</p>
+      <button type="button" class="btn btn-sm" popovertarget="details" popovertargetaction="hide">Close</button>
+    </div>
+
+    <script type="module" src="./src/app-demo.ts"></script>
+  </body>
+</html>

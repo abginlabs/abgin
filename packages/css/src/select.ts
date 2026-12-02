@@ -1,0 +1,188 @@
+// `@abgin/css/select`: which stylesheets an application needs, for build scripts (BUILD_AND_DISTRIBUTION.md section 4).
+// No dependencies and no file access: callers pass the text of their templates and scripts, in any language.
+//
+// Every class-name-like token in the text counts as a use, whatever the syntax around it, so nothing has to be parsed and
+// a comment or a string is never missed. The unit is the component: its stylesheet holds its modifiers, so modifiers may
+// be assembled at runtime (`btn-${color}`). What scanning cannot see (names from a database, a CMS, or files that are not
+// passed) must be named in `include`; `checkMarkup()` finds what was missed in rendered pages.
+
+export interface ClassManifest {
+  readonly version: 1;
+  /** Component name to the classes its stylesheets define, without a prefix. */
+  readonly components: Readonly<
+    Record<
+      string,
+      {
+        readonly classes: readonly string[];
+        readonly glass: boolean;
+        /** Components whose classes the component's JavaScript writes; they are selected with it. */
+        readonly requires?: readonly string[];
+      }
+    >
+  >;
+  /** Classes of `utilities.css`. */
+  readonly utilities: readonly string[];
+}
+
+export interface SourceText {
+  /** Shown in reports, normally a path. */
+  readonly name: string;
+  readonly text: string;
+}
+
+export interface SelectOptions {
+  /** `@abgin/css/classes.json`. */
+  readonly manifest: ClassManifest;
+  readonly sources: Iterable<SourceText>;
+  /** Components (`button`) and classes (`btn`, `btn-primary`) to include whether or not they are found. */
+  readonly include?: readonly string[];
+  /** Adds the glass stylesheets of the selected components. Default: true. */
+  readonly glass?: boolean;
+  /** The class prefix of the application, if it uses one (`ab-`). */
+  readonly prefix?: string;
+}
+
+export interface Finding {
+  readonly token: string;
+  readonly source: string;
+}
+
+export interface Selection {
+  /** Selected components, in the order of the manifest. */
+  readonly components: readonly string[];
+  readonly utilities: boolean;
+  /** Entry points of `@abgin/css` to import, in cascade order. */
+  readonly files: readonly string[];
+  /** Classes found, without the prefix. */
+  readonly classes: readonly string[];
+  /** Tokens that start like a class and are continued at runtime (`btn-`); their component is selected as a whole. */
+  readonly dynamic: readonly Finding[];
+  /** Tokens that look like a class of a component and are none (`btn-primry`). */
+  readonly unknown: readonly Finding[];
+}
+
+/** Names a class can have: a run of letters, digits, hyphens, and underscores that starts like an identifier. */
+const TOKEN = /-?[_a-zA-Z][\w-]*/g;
+
+interface Index {
+  readonly byClass: ReadonlyMap<string, string>;
+  readonly roots: ReadonlyMap<string, string>;
+  readonly utilities: ReadonlySet<string>;
+}
+
+function indexOf(manifest: ClassManifest): Index {
+  const byClass = new Map<string, string>();
+  const roots = new Map<string, string>();
+  for (const [name, { classes }] of Object.entries(manifest.components)) {
+    for (const c of classes) byClass.set(c, name);
+    // Class families start at names such as `btn`. One component can have several roots, such as Code's two styles.
+    for (const c of classes) if (!classes.some((other) => other !== c && c.startsWith(`${other}-`))) roots.set(c, name);
+  }
+  return { byClass, roots, utilities: new Set(manifest.utilities) };
+}
+
+/** The component a token of the form `btn-...` would belong to. */
+function rootOf(token: string, index: Index): string | undefined {
+  for (let end = token.lastIndexOf("-"); end > 0; end = token.lastIndexOf("-", end - 1)) {
+    const component = index.roots.get(token.slice(0, end));
+    if (component) return component;
+  }
+  return undefined;
+}
+
+export function selectCss(options: SelectOptions): Selection {
+  const { manifest, prefix = "" } = options;
+  const index = indexOf(manifest);
+  const selected = new Set<string>();
+  const classes = new Set<string>();
+  const dynamic = new Map<string, Finding>();
+  const unknown = new Map<string, Finding>();
+  const utilities = new Set<string>();
+
+  const use = (token: string, source: string | null): boolean => {
+    const component = index.byClass.get(token);
+    if (component) {
+      selected.add(component);
+      classes.add(token);
+      return true;
+    }
+    if (index.utilities.has(token)) {
+      utilities.add(token);
+      classes.add(token);
+      return true;
+    }
+    if (token.endsWith("-")) {
+      const owners = new Set([...index.byClass].filter(([c]) => c.startsWith(token)).map(([, component]) => component));
+      for (const owner of owners) selected.add(owner);
+      if (owners.size && source !== null) dynamic.set(token, { token, source });
+      return owners.size > 0;
+    }
+    if (source !== null && rootOf(token, index)) unknown.set(token, { token, source });
+    return false;
+  };
+
+  for (const entry of options.include ?? []) {
+    if (Object.hasOwn(manifest.components, entry)) selected.add(entry);
+    else if (!use(prefix && entry.startsWith(prefix) ? entry.slice(prefix.length) : entry, null))
+      throw new RangeError(`"${entry}" is neither a component nor a class of @abgin/css.`);
+  }
+  for (const { name, text } of options.sources)
+    for (const [token] of text.matchAll(TOKEN)) {
+      if (!prefix) use(token, name);
+      else if (token.startsWith(prefix)) use(token.slice(prefix.length), name);
+    }
+
+  // A set grows while it is iterated, so requirements of requirements are followed.
+  for (const name of selected) for (const other of manifest.components[name]?.requires ?? []) selected.add(other);
+  const components = Object.keys(manifest.components).filter((name) => selected.has(name));
+  const glass = options.glass ?? true;
+  return {
+    components,
+    utilities: utilities.size > 0,
+    files: [
+      "tokens.css",
+      "base.css",
+      ...components.map((name) => `components/${name}.css`),
+      ...(glass && components.length ? ["glass/base.css"] : []),
+      ...(glass ? components.filter((name) => manifest.components[name]?.glass).map((n) => `glass/${n}.css`) : []),
+      ...(utilities.size > 0 ? ["utilities.css"] : []),
+    ],
+    classes: [...classes].sort(),
+    dynamic: [...dynamic.values()],
+    unknown: [...unknown.values()],
+  };
+}
+
+/** A stylesheet that imports the selection, for any bundler that follows `@import`. */
+export function importCss(selection: Selection): string {
+  return selection.files.map((file) => `@import "@abgin/css/${file}";\n`).join("");
+}
+
+export interface CheckOptions {
+  readonly manifest: ClassManifest;
+  /** The final stylesheet of the application, after bundling. */
+  readonly css: string;
+  /** Rendered markup: pages or fragments as the browser gets them. */
+  readonly markup: Iterable<SourceText>;
+  readonly prefix?: string;
+}
+
+/**
+ * Classes of Abgin that rendered markup uses and the stylesheet does not define: what a scan missed. Reads `class`
+ * attributes only, so ordinary words in the text are no uses.
+ */
+export function checkMarkup(options: CheckOptions): Finding[] {
+  const { prefix = "" } = options;
+  const index = indexOf(options.manifest);
+  const defined = new Set<string>();
+  for (const [, name] of options.css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) defined.add(name as string);
+  const missing = new Map<string, Finding>();
+  for (const { name, text } of options.markup)
+    for (const [, double, single, bare] of text.matchAll(/\sclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi))
+      for (const token of (double ?? single ?? bare ?? "").split(/\s+/)) {
+        if (!token.startsWith(prefix) || defined.has(token)) continue;
+        const own = token.slice(prefix.length);
+        if (index.byClass.has(own) || index.utilities.has(own)) missing.set(token, { token, source: name });
+      }
+  return [...missing.values()];
+}

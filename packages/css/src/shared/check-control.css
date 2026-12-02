@@ -1,0 +1,122 @@
+/* Checkbox and radio: a native input with a drawn mark (NAME is the base class). The default color is primary. Radio buttons
+   of a group without a choice match :indeterminate, too, and have no mark. */
+.NAME {
+  --ab-NAME-color: var(--ab-color-primary);
+  --ab-NAME-content: var(--ab-color-primary-content);
+  --ab-NAME-text: color-mix(
+    in oklab,
+    var(--ab-color-base-content) var(--ab-private-NAME-ink, var(--ab-private-ink-primary)),
+    var(--ab-NAME-color)
+  );
+  --ab-NAME-size: max(0.875rem, calc(var(--ab-private-height, var(--ab-control-height-md)) / 2));
+  --ab-NAME-bg: var(--ab-color-base-100);
+  --ab-NAME-border: var(--ab-color-border-strong);
+  --ab-NAME-target: var(--ab-target-min);
+
+  appearance: none;
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  inline-size: var(--ab-NAME-size);
+  block-size: var(--ab-NAME-size);
+  margin: 0;
+  border: 1.5px solid var(--ab-NAME-border);
+  border-radius: var(--ab-NAME-radius, var(--ab-radius-indicator));
+  background-color: var(--ab-NAME-bg);
+  color: var(--ab-NAME-content);
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+}
+
+/* The pointer target (24 px, 44 px for touch), however small the mark is. */
+.NAME::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--ab-NAME-size) - max(var(--ab-NAME-size), var(--ab-NAME-target))) / 2 - 1.5px);
+}
+
+.NAME::before {
+  content: "";
+  inline-size: calc(var(--ab-NAME-size) * 0.6);
+  block-size: calc(var(--ab-NAME-size) * 0.6);
+  background-color: currentcolor;
+  scale: 0;
+  transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+}
+.NAME:where(:checked, :indeterminate:not([type="radio"], [role="switch"])) {
+  --ab-NAME-bg: var(--ab-NAME-color);
+  --ab-NAME-border: var(--ab-NAME-text);
+}
+.NAME:where(:checked, :indeterminate:not([type="radio"], [role="switch"]))::before {
+  scale: 1;
+}
+
+@media (hover: hover) {
+  .NAME:where(:hover:not(:disabled)) {
+    border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-NAME-border));
+  }
+}
+
+.NAME:where(:user-invalid, [aria-invalid="true"]) {
+  --ab-NAME-border: color-mix(
+    in oklab,
+    var(--ab-color-base-content) var(--ab-private-ink-error),
+    var(--ab-color-error)
+  );
+  outline: 1px solid var(--ab-NAME-border);
+}
+.NAME:where(:focus-visible) {
+  outline: var(--ab-focus-width) solid var(--ab-focus-color);
+}
+.NAME:where(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* @colors */
+
+.NAME-xs {
+  --ab-NAME-size: 0.875rem;
+}
+.NAME-sm {
+  --ab-NAME-size: 1rem;
+}
+.NAME-md {
+  --ab-NAME-size: 1.25rem;
+}
+.NAME-lg {
+  --ab-NAME-size: 1.5rem;
+}
+.NAME-xl {
+  --ab-NAME-size: 1.75rem;
+}
+
+@media (pointer: coarse) {
+  .NAME {
+    --ab-NAME-target: var(--ab-target-coarse);
+  }
+}
+@media (prefers-contrast: more) {
+  .NAME {
+    border-color: var(--ab-color-base-content);
+    border-width: var(--ab-contrast-border-width);
+  }
+}
+
+/* The system draws its own control in its own colors. */
+@media (forced-colors: active) {
+  .NAME {
+    appearance: auto;
+  }
+  .NAME::before,
+  .NAME::after {
+    content: none;
+  }
+  .NAME:where(:focus-visible) {
+    outline-color: Highlight;
+  }
+}

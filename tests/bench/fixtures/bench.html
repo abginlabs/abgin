@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Abgin benchmark page</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "@abgin/core/config": "/packages/core/dist/config.js",
+          "@abgin/core/lifecycle": "/packages/core/dist/lifecycle.js",
+          "@abgin/core/scheduler": "/packages/core/dist/scheduler.js",
+          "@abgin/core/features": "/packages/core/dist/features.js",
+          "@abgin/glass": "/packages/glass/dist/index.js",
+          "@abgin/glass/loader": "/packages/glass/dist/loader.js",
+          "@abgin/glass/webgl": "/packages/glass/dist/webgl.js"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/packages/css/dist/abgin.css" />
+    <script type="module">
+      import * as scenarios from "./scenarios.js";
+      window.bench = scenarios;
+      document.documentElement.dataset.ready = "true";
+    </script>
+  </head>
+  <body></body>
+</html>

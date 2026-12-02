@@ -1,0 +1,120 @@
+/* Card: <article class="card"> with a .card-media picture and a .card-body that holds a .card-title, text, and
+   .card-actions. An opaque surface in every appearance; data-surface="overlay" makes it a glass surface. */
+
+@layer abgin.components {
+  .card {
+    --ab-card-radius: var(--ab-radius-container);
+    --ab-card-padding: calc(var(--ab-space) * 5);
+    --ab-card-gap: calc(var(--ab-space) * 3);
+    --ab-card-title-size: var(--ab-text-lg);
+    --ab-private-card-fill: var(--ab-color-base-100);
+    --ab-card-bg: var(--ab-private-card-fill);
+    --ab-card-border: var(--ab-color-border);
+    --ab-card-shadow: var(--ab-elevation-1);
+    --ab-radius-outer: var(--ab-card-radius);
+    --ab-inset: var(--ab-card-padding);
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border: var(--ab-border-width) solid var(--ab-card-border);
+    border-radius: var(--ab-card-radius);
+    background-color: var(--ab-card-bg);
+    box-shadow: var(--ab-card-shadow);
+    color: var(--ab-color-base-content);
+  }
+
+  /* Clipped by its own radius, not by the card: focus rings and glass layers of other content are never cut off. */
+  .card-media {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+  }
+  .card-media:where(:first-child, [data-abgin-layer] + .card-media) {
+    border-start-start-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
+    border-start-end-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
+  }
+  .card-media:where(:last-child) {
+    border-end-start-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
+    border-end-end-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
+  }
+
+  .card-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--ab-card-gap);
+    min-inline-size: 0;
+    padding: var(--ab-card-padding);
+    overflow-wrap: break-word;
+  }
+  .card-body > :where(p, ul, ol, dl, figure, h1, h2, h3, h4, h5, h6) {
+    margin-block: 0;
+  }
+  .card-title {
+    margin: 0;
+    font-size: var(--ab-card-title-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    margin-block-start: auto;
+  }
+
+  .card-soft {
+    --ab-private-card-fill: var(--ab-color-base-200);
+    --ab-card-border: transparent;
+    --ab-card-shadow: 0 0 #0000;
+  }
+  .card-outline {
+    --ab-private-card-fill: transparent;
+    --ab-card-border: var(--ab-color-border-strong);
+    --ab-card-shadow: 0 0 #0000;
+  }
+
+  .card-xs {
+    --ab-card-padding: calc(var(--ab-space) * 3);
+    --ab-card-gap: calc(var(--ab-space) * 1.5);
+    --ab-card-title-size: var(--ab-text-sm);
+    font-size: var(--ab-text-xs);
+  }
+  .card-sm {
+    --ab-card-padding: calc(var(--ab-space) * 4);
+    --ab-card-gap: calc(var(--ab-space) * 2);
+    --ab-card-title-size: var(--ab-text-md);
+    font-size: var(--ab-text-sm);
+  }
+  .card-md {
+    --ab-card-padding: calc(var(--ab-space) * 5);
+    --ab-card-gap: calc(var(--ab-space) * 3);
+    --ab-card-title-size: var(--ab-text-lg);
+    font-size: var(--ab-text-md);
+  }
+  .card-lg {
+    --ab-card-padding: calc(var(--ab-space) * 6);
+    --ab-card-gap: calc(var(--ab-space) * 4);
+    --ab-card-title-size: var(--ab-text-xl);
+    font-size: var(--ab-text-md);
+  }
+  .card-xl {
+    --ab-card-padding: calc(var(--ab-space) * 8);
+    --ab-card-gap: calc(var(--ab-space) * 5);
+    --ab-card-title-size: var(--ab-text-2xl);
+    font-size: var(--ab-text-lg);
+  }
+
+  @media (prefers-contrast: more) {
+    .card {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+}

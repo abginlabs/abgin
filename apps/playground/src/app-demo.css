@@ -1,0 +1,88 @@
+/* Application demo. Application CSS: layout only; what the components look like is Abgin's. */
+@import "@abgin/css/abgin.css";
+
+body {
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  display: flow-root;
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vi, 2rem);
+}
+
+.stage > :not(.photo) {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.stage > .photo {
+  position: absolute;
+  inset: 0 0 auto;
+  inline-size: 100%;
+  block-size: 24rem;
+  object-fit: cover;
+}
+
+/* Below the picture. */
+:root[data-appearance="glass"] .tabs {
+  margin-block-start: 8rem;
+}
+
+/* The picture is for glass. */
+:root:not([data-appearance="glass"]) .photo {
+  display: none;
+}
+
+.title {
+  justify-self: start;
+  max-inline-size: 100%;
+}
+
+.title h1 {
+  margin-block: 0;
+}
+
+:root[data-appearance="glass"] .title {
+  padding: 0.5rem 1rem;
+  border-radius: var(--ab-radius-container);
+  background-color: var(--ab-color-base-100);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.5rem 4rem;
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.pagination {
+  margin-block-start: 1rem;
+}
+
+#rows td:last-child {
+  text-align: end;
+}
+
+.settings {
+  display: grid;
+  gap: 1rem;
+}
+
+#details {
+  display: none;
+  align-content: start;
+  gap: 1rem;
+}
+
+#details:popover-open {
+  display: grid;
+}

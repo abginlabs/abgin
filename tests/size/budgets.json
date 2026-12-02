@@ -1,0 +1,460 @@
+{
+  "schema": "abgin-size-budgets/1",
+  "measures": {
+    "css-empty": {
+      "what": "Tokens, themes, and base CSS",
+      "budget": 2400,
+      "accepted": 2296
+    },
+    "css-button": {
+      "what": "One component's CSS: the button (increment)",
+      "budget": 1400,
+      "accepted": 1129
+    },
+    "css-accordion": {
+      "what": "One component's CSS: accordion (increment)",
+      "budget": 850,
+      "accepted": 561
+    },
+    "css-alert": {
+      "what": "One component's CSS: alert (increment)",
+      "budget": 750,
+      "accepted": 500
+    },
+    "css-badge": {
+      "what": "One component's CSS: badge (increment)",
+      "budget": 850,
+      "accepted": 554
+    },
+    "css-breadcrumbs": {
+      "what": "One component's CSS: breadcrumbs (increment)",
+      "budget": 650,
+      "accepted": 402
+    },
+    "css-card": {
+      "what": "One component's CSS: card (increment)",
+      "budget": 800,
+      "accepted": 530
+    },
+    "css-checkbox": {
+      "what": "One component's CSS: checkbox (increment)",
+      "budget": 1000,
+      "accepted": 726
+    },
+    "css-code": {
+      "what": "Optional component CSS: code (increment)",
+      "budget": 800,
+      "accepted": 572
+    },
+    "css-divider": {
+      "what": "One component's CSS: divider (increment)",
+      "budget": 500,
+      "accepted": 249
+    },
+    "css-drawer": {
+      "what": "One component's CSS: drawer (increment)",
+      "budget": 850,
+      "accepted": 647
+    },
+    "css-dropdown": {
+      "what": "One component's CSS: dropdown (increment)",
+      "budget": 1050,
+      "accepted": 836
+    },
+    "css-field": {
+      "what": "One component's CSS: field (increment)",
+      "budget": 800,
+      "accepted": 540
+    },
+    "css-input": {
+      "what": "One component's CSS: input (increment)",
+      "budget": 1100,
+      "accepted": 804
+    },
+    "css-join": {
+      "what": "One component's CSS: join (increment)",
+      "budget": 550,
+      "accepted": 268
+    },
+    "css-kbd": {
+      "what": "Optional component CSS: kbd (increment)",
+      "budget": 350,
+      "accepted": 149
+    },
+    "css-link": {
+      "what": "One component's CSS: link (increment)",
+      "budget": 550,
+      "accepted": 257
+    },
+    "css-menu": {
+      "what": "One component's CSS: menu (increment)",
+      "budget": 1100,
+      "accepted": 881
+    },
+    "css-modal": {
+      "what": "One component's CSS: modal (increment)",
+      "budget": 850,
+      "accepted": 619
+    },
+    "css-navbar": {
+      "what": "One component's CSS: navbar (increment)",
+      "budget": 1250,
+      "accepted": 1019
+    },
+    "css-pagination": {
+      "what": "One component's CSS: pagination (increment)",
+      "budget": 750,
+      "accepted": 545
+    },
+    "css-popover": {
+      "what": "One component's CSS: popover (increment)",
+      "budget": 1000,
+      "accepted": 793
+    },
+    "css-progress": {
+      "what": "One component's CSS: progress (increment)",
+      "budget": 800,
+      "accepted": 538
+    },
+    "css-radio": {
+      "what": "One component's CSS: radio (increment)",
+      "budget": 950,
+      "accepted": 676
+    },
+    "css-range": {
+      "what": "One component's CSS: range (increment)",
+      "budget": 900,
+      "accepted": 622
+    },
+    "css-select": {
+      "what": "One component's CSS: select (increment)",
+      "budget": 1200,
+      "accepted": 942
+    },
+    "css-spinner": {
+      "what": "One component's CSS: spinner (increment)",
+      "budget": 500,
+      "accepted": 205
+    },
+    "css-table": {
+      "what": "One component's CSS: table (increment)",
+      "budget": 700,
+      "accepted": 443
+    },
+    "css-tabs": {
+      "what": "One component's CSS: tabs (increment)",
+      "budget": 1200,
+      "accepted": 973
+    },
+    "css-textarea": {
+      "what": "One component's CSS: textarea (increment)",
+      "budget": 1050,
+      "accepted": 762
+    },
+    "css-toast": {
+      "what": "One component's CSS: toast (increment)",
+      "budget": 1050,
+      "accepted": 826
+    },
+    "css-toggle": {
+      "what": "One component's CSS: toggle (increment)",
+      "budget": 1000,
+      "accepted": 736
+    },
+    "css-toolbar": {
+      "what": "One component's CSS: toolbar (increment)",
+      "budget": 650,
+      "accepted": 409
+    },
+    "css-tooltip": {
+      "what": "One component's CSS: tooltip (increment)",
+      "budget": 950,
+      "accepted": 745
+    },
+    "css-glass-base": {
+      "what": "Glass base CSS (increment over tokens and base)",
+      "budget": 1850,
+      "accepted": 1604
+    },
+    "css-glass-button": {
+      "what": "Glass rules of one component: button (increment)",
+      "budget": 650,
+      "accepted": 311
+    },
+    "css-glass-card": {
+      "what": "Glass rules of one component: card (increment)",
+      "budget": 350,
+      "accepted": 128
+    },
+    "css-glass-checkbox": {
+      "what": "Glass rules of one component: checkbox (increment)",
+      "budget": 400,
+      "accepted": 142
+    },
+    "css-glass-drawer": {
+      "what": "Glass rules of one component: drawer (increment)",
+      "budget": 350,
+      "accepted": 116
+    },
+    "css-glass-dropdown": {
+      "what": "Glass rules of one component: dropdown (increment)",
+      "budget": 350,
+      "accepted": 135
+    },
+    "css-glass-join": {
+      "what": "Glass rules of one component: join (increment)",
+      "budget": 250,
+      "accepted": 34
+    },
+    "css-glass-modal": {
+      "what": "Glass rules of one component: modal (increment)",
+      "budget": 350,
+      "accepted": 131
+    },
+    "css-glass-navbar": {
+      "what": "Glass rules of one component: navbar (increment)",
+      "budget": 350,
+      "accepted": 128
+    },
+    "css-glass-popover": {
+      "what": "Glass rules of one component: popover (increment)",
+      "budget": 350,
+      "accepted": 149
+    },
+    "css-glass-radio": {
+      "what": "Glass rules of one component: radio (increment)",
+      "budget": 450,
+      "accepted": 158
+    },
+    "css-glass-range": {
+      "what": "Glass rules of one component: range (increment)",
+      "budget": 300,
+      "accepted": 11
+    },
+    "css-glass-tabs": {
+      "what": "Glass rules of one component: tabs (increment)",
+      "budget": 450,
+      "accepted": 218
+    },
+    "css-glass-toast": {
+      "what": "Glass rules of one component: toast (increment)",
+      "budget": 350,
+      "accepted": 125
+    },
+    "css-glass-toggle": {
+      "what": "Glass rules of one component: toggle (increment)",
+      "budget": 450,
+      "accepted": 200
+    },
+    "css-glass-toolbar": {
+      "what": "Glass rules of one component: toolbar (increment)",
+      "budget": 400,
+      "accepted": 158
+    },
+    "css-glass-tooltip": {
+      "what": "Glass rules of one component: tooltip (increment)",
+      "budget": 350,
+      "accepted": 142
+    },
+    "css-app-form": {
+      "what": "Standard CSS of a selected application: form page",
+      "budget": 7000,
+      "accepted": 6777
+    },
+    "css-app-dashboard": {
+      "what": "Standard CSS of a selected application: dashboard page",
+      "budget": 5750,
+      "accepted": 5467
+    },
+    "css-app-workspace": {
+      "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
+      "budget": 7550,
+      "accepted": 6972
+    },
+    "css-standard": {
+      "what": "Complete standard CSS",
+      "budget": 15500,
+      "accepted": 14158
+    },
+    "css-glass-lite": {
+      "what": "Glass lite CSS (increment over standard)",
+      "budget": 3100,
+      "accepted": 2786
+    },
+    "css-all": {
+      "what": "Complete CSS, standard and glass lite",
+      "budget": 18500,
+      "accepted": 16944
+    },
+    "js-core": {
+      "what": "@abgin/core: the configuration module",
+      "budget": 1050,
+      "accepted": 800
+    },
+    "js-core-root": {
+      "what": "@abgin/core: one function through the root entry",
+      "budget": 600,
+      "accepted": 318
+    },
+    "js-ui-single": {
+      "what": "@abgin/ui: one function",
+      "budget": 700,
+      "accepted": 403
+    },
+    "js-ui-accessibility": {
+      "what": "@abgin/ui: the accessibility utilities, with what they need of @abgin/core",
+      "budget": 2700,
+      "accepted": 2404
+    },
+    "js-standard-runtime": {
+      "what": "Standard application, JavaScript (theme toggle)",
+      "budget": 1400,
+      "accepted": 1102
+    },
+    "app-standard": {
+      "what": "Standard application without glass, CSS and JavaScript",
+      "budget": 16700,
+      "accepted": 15260
+    },
+    "js-no-glass-consumer": {
+      "what": "@abgin/core and a behavior, without glass",
+      "budget": 2000,
+      "accepted": 1722
+    },
+    "js-tabs": {
+      "what": "One behavior with its runtime: tabs",
+      "budget": 3850,
+      "accepted": 3537
+    },
+    "js-toolbar": {
+      "what": "One behavior with its runtime: toolbar",
+      "budget": 2350,
+      "accepted": 2092
+    },
+    "js-dropdown": {
+      "what": "One behavior with its runtime: dropdown with menus",
+      "budget": 6600,
+      "accepted": 6100
+    },
+    "js-popover": {
+      "what": "One behavior with its runtime: popover",
+      "budget": 4800,
+      "accepted": 4438
+    },
+    "js-tooltip": {
+      "what": "One behavior with its runtime: tooltip",
+      "budget": 4500,
+      "accepted": 4135
+    },
+    "js-modal": {
+      "what": "One behavior with its runtime: modal",
+      "budget": 3500,
+      "accepted": 3220
+    },
+    "js-drawer": {
+      "what": "One behavior with its runtime: drawer",
+      "budget": 3600,
+      "accepted": 3295
+    },
+    "js-toast": {
+      "what": "One behavior with its runtime: toast",
+      "budget": 3100,
+      "accepted": 2811
+    },
+    "js-behaviors-all": {
+      "what": "Every behavior of @abgin/ui, with its runtime",
+      "budget": 10700,
+      "accepted": 9901
+    },
+    "js-auto": {
+      "what": "@abgin/ui/auto with its runtime (entry chunk)",
+      "budget": 2050,
+      "accepted": 2012
+    },
+    "glass-components": {
+      "what": "@abgin/glass/components: motion of components",
+      "budget": 1500,
+      "accepted": 1225
+    },
+    "glass-loader": {
+      "what": "Glass loader (entry chunk)",
+      "budget": 3000,
+      "accepted": 2734
+    },
+    "glass-loader-webgl": {
+      "what": "Glass loader and WebGL 2 descriptor (entry chunk)",
+      "budget": 3100,
+      "accepted": 2837
+    },
+    "glass-engine": {
+      "what": "Glass engine (lazy chunk)",
+      "budget": 24000,
+      "accepted": 23566
+    },
+    "glass-optics": {
+      "what": "Optics and shapes, shared by engine and backend (lazy chunk)",
+      "budget": 2800,
+      "accepted": 2521
+    },
+    "glass-backend-webgl": {
+      "what": "WebGL 2 backend (lazy chunk)",
+      "budget": 12200,
+      "accepted": 10970
+    },
+    "glass-motion": {
+      "what": "Motion (lazy chunk)",
+      "budget": 6900,
+      "accepted": 6092
+    },
+    "glass-total": {
+      "what": "Everything a page with glass, WebGL 2, and motion loads",
+      "budget": 46300,
+      "accepted": 46048
+    },
+    "dist-abgin-js": {
+      "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
+      "budget": 3150,
+      "accepted": 2834
+    },
+    "dist-abgin-glass-chunk": {
+      "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
+      "budget": 3300,
+      "accepted": 2989
+    },
+    "dist-standard-css": {
+      "what": "Standalone package: css/standard.css",
+      "budget": 15700,
+      "accepted": 14277
+    },
+    "dist-abgin-css": {
+      "what": "Standalone package: css/abgin.css (with glass)",
+      "budget": 18700,
+      "accepted": 16956
+    },
+    "dist-background-css": {
+      "what": "Standalone package: optional css/background.css",
+      "budget": 680,
+      "accepted": 502
+    },
+    "tailwind-base": {
+      "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
+      "budget": 2800,
+      "accepted": 2523
+    },
+    "tailwind-button": {
+      "what": "Tailwind plugin: btn and btn-primary (increment)",
+      "budget": 1150,
+      "accepted": 864
+    },
+    "tailwind-all": {
+      "what": "Tailwind plugin: every class of the 31 components and the utilities",
+      "budget": 16500,
+      "accepted": 14962
+    },
+    "tailwind-all-glass": {
+      "what": "Tailwind plugin: every class, glass on",
+      "budget": 21000,
+      "accepted": 19002
+    }
+  }
+}

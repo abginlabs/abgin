@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-appearance="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin accessibility page (Phase 08)</title>
+    <link rel="stylesheet" href="./src/accessibility-demo.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="page-header">
+      <h1>Abgin accessibility page</h1>
+      <p>
+        Development fixture for Phase 08: keyboard, focus, direction, responsive layout, preferences, and touch, with
+        one markup for every appearance.
+      </p>
+    </header>
+
+    <form class="controls" id="controls" aria-label="Page configuration">
+      <fieldset>
+        <legend>Appearance</legend>
+        <label><input type="radio" name="appearance" value="standard" checked /> Standard</label>
+        <label><input type="radio" name="appearance" value="lite" /> Glass, CSS only</label>
+        <label><input type="radio" name="appearance" value="glass" /> Glass, GPU where supported</label>
+      </fieldset>
+      <fieldset>
+        <legend>Direction</legend>
+        <label><input type="radio" name="direction" value="ltr" checked /> Left to right</label>
+        <label><input type="radio" name="direction" value="rtl" /> Right to left</label>
+      </fieldset>
+      <fieldset>
+        <legend>Theme</legend>
+        <label><input type="radio" name="theme" value="auto" checked /> System</label>
+        <label><input type="radio" name="theme" value="light" /> Light</label>
+        <label><input type="radio" name="theme" value="dark" /> Dark</label>
+      </fieldset>
+      <fieldset>
+        <legend>Motion</legend>
+        <label><input type="radio" name="motion" value="auto" checked /> System</label>
+        <label><input type="radio" name="motion" value="reduced" /> Reduced</label>
+      </fieldset>
+      <fieldset>
+        <legend>Transparency</legend>
+        <label><input type="radio" name="transparency" value="auto" checked /> System</label>
+        <label><input type="radio" name="transparency" value="reduced" /> Reduced</label>
+      </fieldset>
+    </form>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="controls-title">
+        <h2 id="controls-title">Reference control and its states</h2>
+        <div class="stage">
+          <img class="photo" data-backdrop-source alt="" />
+          <div class="row" data-sample="states">
+            <button class="btn btn-primary" type="button" id="primary">Save changes</button>
+            <button class="btn" type="button" id="neutral">Cancel</button>
+            <button class="btn" type="button" id="pressed" aria-pressed="true">Bold</button>
+            <button class="btn" type="button" id="unpressed" aria-pressed="false">Italic</button>
+            <button class="btn" type="button" id="disabled" disabled>Disabled</button>
+            <button class="btn" type="button" id="unavailable" aria-disabled="true" aria-describedby="unavailable-why">
+              Unavailable
+            </button>
+            <button class="btn btn-square" type="button" id="icon" aria-label="Next">
+              <svg class="mirror-rtl" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M5 2l6 6-6 6" fill="none" stroke="currentcolor" stroke-width="2" />
+              </svg>
+            </button>
+            <a class="btn" id="link" href="#languages-title">Go to languages</a>
+          </div>
+        </div>
+        <p id="unavailable-why">Unavailable buttons stay focusable, so their reason can be read.</p>
+      </section>
+
+      <section aria-labelledby="languages-title">
+        <h2 id="languages-title">Languages and mixed direction</h2>
+        <div class="stage">
+          <img class="photo" data-backdrop-source alt="" />
+          <div class="row" dir="rtl" lang="fa" data-sample="fa">
+            <button class="btn btn-primary" type="button">ذخیره تغییرات</button>
+            <button class="btn" type="button">
+              <span>نسخهٔ <bdi>2.0.1</bdi> از <bdi lang="en">Abgin</bdi></span>
+            </button>
+          </div>
+          <div class="row" dir="rtl" lang="ar" data-sample="ar">
+            <button class="btn btn-primary" type="button">حفظ التغييرات</button>
+            <button class="btn" type="button">١٢٣ عنصرًا</button>
+          </div>
+          <div class="row" dir="ltr" lang="en" data-sample="en">
+            <button class="btn btn-primary" type="button">Save changes</button>
+            <button class="btn" type="button">
+              <span>User: <bdi>سارا</bdi> (3)</span>
+            </button>
+          </div>
+        </div>
+        <p dir="auto" id="auto-text">A paragraph with dir="auto" takes the direction of its first strong character.</p>
+      </section>
+
+      <section aria-labelledby="keyboard-title">
+        <h2 id="keyboard-title">Keyboard, focus, and announcements</h2>
+        <div class="stage">
+          <img class="photo" data-backdrop-source alt="" />
+          <div class="row" role="toolbar" aria-label="Text formatting" id="toolbar">
+            <button class="btn" type="button" aria-pressed="false">Bold</button>
+            <button class="btn" type="button" aria-pressed="false">Italic</button>
+            <button class="btn" type="button" aria-pressed="false">Underline</button>
+          </div>
+          <div class="row">
+            <button class="btn" type="button" id="dialog-open">Open dialog</button>
+            <button class="btn" type="button" id="announce">Announce a change</button>
+            <span class="visually-hidden" id="hidden-note">Text for assistive technology only</span>
+          </div>
+        </div>
+        <dialog id="dialog" aria-labelledby="dialog-title">
+          <h3 id="dialog-title">Native dialog</h3>
+          <p>Focus stays inside, Escape closes it, and focus returns to the button.</p>
+          <form method="dialog" class="row">
+            <button class="btn" value="cancel">Cancel</button>
+            <button class="btn btn-primary" value="ok">OK</button>
+          </form>
+        </dialog>
+      </section>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Native form controls</h2>
+        <form class="form" id="form">
+          <p>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required aria-describedby="name-hint" />
+            <small id="name-hint">As on your documents.</small>
+          </p>
+          <p>
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan">
+              <option>Basic</option>
+              <option>Professional</option>
+            </select>
+          </p>
+          <p>
+            <label><input type="checkbox" name="news" /> Send news</label>
+          </p>
+          <button class="btn btn-primary" type="submit">Send</button>
+          <output id="sent" role="status"></output>
+        </form>
+      </section>
+
+      <section aria-labelledby="responsive-title">
+        <h2 id="responsive-title">Responsive container</h2>
+        <p>The frame can be resized; its content follows its own width, not the page's.</p>
+        <div class="frame responsive" id="frame" role="group" aria-label="Resizable frame">
+          <div class="stage">
+            <img class="photo" data-backdrop-source alt="" />
+            <div class="adaptive" id="adaptive">
+              <button class="btn btn-primary" type="button">First action</button>
+              <button class="btn" type="button">Second action</button>
+              <button class="btn" type="button">
+                <span>Donaudampfschifffahrtselektrizitätenhauptbetriebswerk</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <label class="slider"
+          >Frame width <input type="range" id="frame-width" min="180" max="900" value="900"
+        /></label>
+      </section>
+
+      <section aria-labelledby="dynamic-title">
+        <h2 id="dynamic-title">Dynamic content</h2>
+        <div class="row plain">
+          <button class="btn" type="button" id="add">Add a paragraph</button>
+          <button class="btn" type="button" id="remove">Remove a paragraph</button>
+          <button class="btn" type="button" id="more" aria-expanded="false" aria-controls="details">More</button>
+        </div>
+        <div class="stage tall" id="dynamic">
+          <img class="photo" data-backdrop-source alt="" />
+          <div class="column">
+            <div class="text" id="inserted"></div>
+            <div class="text" id="details" hidden>Details that push the button below.</div>
+            <button class="btn btn-primary" type="button" id="below">Below the content</button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="motion-title">
+        <h2 id="motion-title">Motion and scale</h2>
+        <p>Dragging is decorative. Everything here also works without it.</p>
+        <div class="stage tall">
+          <img class="photo" data-backdrop-source alt="" />
+          <div class="row">
+            <button class="btn" type="button" id="drag" data-glass-drag="x">Drag me</button>
+            <button class="btn" type="button" id="scaled">Scaled</button>
+            <button class="btn" type="button" id="morph" data-glass-morph="circle">Morph</button>
+            <span data-glass-group class="row" id="group">
+              <button class="btn btn-circle" type="button">1</button>
+              <button class="btn btn-circle" type="button">2</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Diagnostics</h2>
+        <pre id="diagnostics" role="region" tabindex="0" aria-labelledby="diagnostics-title"></pre>
+      </section>
+    </main>
+    <script type="module" src="./src/accessibility-demo.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+@layer abgin.components {
+  .kbd {
+    display: inline-block;
+    min-inline-size: 2ch;
+    max-inline-size: 100%;
+    padding-inline: var(--ab-space);
+    border: var(--ab-border-width) solid var(--ab-color-border-strong);
+    border-block-end-width: var(--ab-border-width-strong);
+    border-radius: var(--ab-radius-indicator);
+    background-color: var(--ab-color-base-200);
+    color: var(--ab-color-base-content);
+    font-family: var(--ab-font-mono);
+    font-size: var(--ab-text-sm);
+    line-height: var(--ab-leading-normal);
+    overflow-wrap: anywhere;
+    text-align: center;
+    unicode-bidi: isolate;
+  }
+
+  .kbd-sm {
+    font-size: var(--ab-text-xs);
+  }
+
+  .kbd-lg {
+    font-size: var(--ab-text-md);
+  }
+
+  .kbd-group {
+    display: inline-block;
+    max-inline-size: 100%;
+    unicode-bidi: isolate;
+  }
+
+  @media (forced-colors: active) {
+    .kbd {
+      border-color: CanvasText;
+    }
+  }
+}

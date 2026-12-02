@@ -1,0 +1,48 @@
+/* Popover: <div class="popover" popover id="filters"> and <button popovertarget="filters">. Opening, light dismiss, Escape,
+   nesting, and focus return are the browser's. */
+
+@layer abgin.components {
+  .popover {
+    --ab-popover-max-size: 20rem;
+    --ab-popover-padding: calc(var(--ab-space) * 4);
+  }
+  /* @include panel popover */
+  .popover {
+    padding: var(--ab-popover-padding);
+  }
+  .popover > :where(:first-child, [data-abgin-layer] + *) {
+    margin-block-start: 0;
+  }
+  .popover > :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  /* @include anchored popover */
+  .popover:where(:not([data-placement~="start"], [data-placement~="end"])) {
+    --ab-private-align-block: span-all;
+    --ab-private-align-inline: span-all;
+  }
+
+  /* @include anchored-mixed popover */
+
+  .popover-xs {
+    --ab-popover-max-size: 12rem;
+    --ab-popover-padding: calc(var(--ab-space) * 2);
+  }
+  .popover-sm {
+    --ab-popover-max-size: 16rem;
+    --ab-popover-padding: calc(var(--ab-space) * 3);
+  }
+  .popover-md {
+    --ab-popover-max-size: 20rem;
+    --ab-popover-padding: calc(var(--ab-space) * 4);
+  }
+  .popover-lg {
+    --ab-popover-max-size: 28rem;
+    --ab-popover-padding: calc(var(--ab-space) * 5);
+  }
+  .popover-xl {
+    --ab-popover-max-size: 36rem;
+    --ab-popover-padding: calc(var(--ab-space) * 6);
+  }
+}

@@ -1,0 +1,156 @@
+// @abgin/tailwind with the real Tailwind CSS compiler (D-101): what it emits for the classes a project uses, variants, the
+// prefix, the component selection, glass, the cascade layers, and explicit inclusion with `@source inline()`. That the
+// output draws what @abgin/css draws is tested in the browsers (tests/browser/tailwind.e2e.ts).
+
+import { describe, expect, it } from "vitest";
+import { selectComponents, styles } from "../src/index.ts";
+import { build } from "./compile.ts";
+
+const css = (options = ""): string =>
+  `@layer theme, base, components, utilities;
+   @import "tailwindcss/theme.css" layer(theme);
+   @import "tailwindcss/utilities.css" layer(utilities);
+   @plugin "@abgin/tailwind"${options ? ` { ${options} }` : ""};`;
+/** Selectors of the style rules in `out`, without nesting (`&` resolved one level). */
+const selectors = (out: string): string[] => [...out.matchAll(/^\s*([^@\s{}][^{}]*?)\s*\{/gm)].map((m) => m[1] ?? "");
+
+describe("@abgin/tailwind", () => {
+  it("emits the rules of the classes a project uses, each once", async () => {
+    const out = await build(css(), ["btn", "btn-square"]);
+    expect(out).toContain(".btn {");
+    expect(out).toContain(".btn-square");
+    expect(out).not.toMatch(/\.card\b/);
+    expect(out).not.toMatch(/\.btn-primary\b/);
+    // `.btn:where(.btn-square, .btn-circle)` names two classes; it is registered under one of them only.
+    const list = selectors(out).filter((s) => s.includes("btn-circle"));
+    expect(list.length).toBeGreaterThan(0);
+    expect(new Set(list).size).toBe(list.length);
+  });
+
+  it("emits selective Code and Kbd classes without automatically loading Prose", async () => {
+    const unused = await build(css(), ["btn", "prose"]);
+    expect(unused).not.toMatch(/\.(?:prose|code-inline|code-block|kbd)\b/);
+
+    const inline = await build(css('prefix: "ab-";'), ["ab-code-inline"]);
+    expect(inline).toContain(".ab-code-inline");
+    expect(inline).not.toMatch(/\.ab-code-block\b/);
+
+    const block = await build(css('components: "code,kbd"; prefix: "ab-";'), [
+      "ab-code-block",
+      "ab-code-block-numbered",
+      "ab-code-scroll",
+      "ab-code-line",
+      "ab-code-line-added",
+      "ab-kbd",
+      "ab-kbd-lg",
+    ]);
+    expect(block).toContain(".ab-code-block");
+    expect(block).toContain(".ab-code-block-numbered");
+    expect(block).toContain(".ab-code-scroll");
+    expect(block).toContain(".ab-code-line-added");
+    expect(block).toContain(".ab-kbd-lg");
+    expect(block).not.toContain(".ab-code-inline");
+  });
+
+  it("uses Background alongside the plugin through a separate CSS import", async () => {
+    const candidates = ["background", "background-media", "btn"];
+    const automatic = await build(css(), candidates);
+    expect(automatic).not.toContain("--ab-background-image");
+
+    const explicit = await build(`@import "@abgin/css/background.css";\n${css()}`, candidates);
+    expect(explicit).toContain("--ab-background-image");
+    expect(explicit).toContain(".background-media");
+    expect(explicit).toContain(".btn {");
+  });
+
+  it("adds the tokens, themes, and base styles to Tailwind's base layer, in Abgin's layers", async () => {
+    const out = await build(css(), []);
+    expect(out).toMatch(/@layer base \{\s*@layer abgin\.reset, abgin\.tokens, abgin\.base, abgin\.appearance;/);
+    expect(out).toContain("@layer abgin.tokens");
+    expect(out).toContain('[data-theme="dark"]');
+    expect(out).toContain("@media (prefers-color-scheme: dark)");
+    expect(out).not.toContain("--ab-material-opacity");
+  });
+
+  it("puts component rules in Tailwind's utilities layer, below Tailwind's own utilities", async () => {
+    const out = await build(css(), ["btn", "p-4"]);
+    const utilities = out.slice(out.indexOf("@layer utilities"));
+    expect(utilities).toMatch(/@layer abgin \{[\s\S]*\.btn \{/);
+    // Tailwind's utility is a direct rule of the layer; the component is inside a nested layer, so the utility wins.
+    expect(utilities).toMatch(/^ {2}\.p-4 \{/m);
+  });
+
+  it("supports variants on component classes", async () => {
+    const out = await build(css(), ["btn", "md:btn-lg", "hover:btn-primary"]);
+    expect(out).toMatch(/@media \(width >= 48rem\) \{[\s\S]*\.md\\:btn-lg/);
+    expect(out).toMatch(/\.hover\\:btn-primary:hover/);
+  });
+
+  it("adds the color tokens to Tailwind's colors", async () => {
+    const out = await build(css(), ["bg-primary", "text-base-content/70", "border-error"]);
+    expect(out).toContain("background-color: var(--ab-color-primary)");
+    expect(out).toMatch(/color: color-mix\(in oklab, var\(--ab-color-base-content\) 70%, transparent\)/);
+    expect(out).toContain("border-color: var(--ab-color-error)");
+  });
+
+  it("applies the prefix to classes, configuration attributes, and --ab-prefix", async () => {
+    const out = await build(css('prefix: "ab-";'), ["ab-btn", "ab-btn-primary", "btn"]);
+    expect(out).toContain(".ab-btn {");
+    expect(out).toContain('--ab-prefix: "ab-"');
+    expect(out).toContain('[data-ab-theme="dark"]');
+    expect(out).not.toMatch(/\.btn\b/);
+    expect(out).not.toMatch(/\[data-theme=/);
+    await expect(build(css('prefix: "AB";'), [])).rejects.toThrow(/invalid prefix/);
+  });
+
+  it("compiles CSS-only components under both Tailwind and Abgin prefixes", async () => {
+    const out = await build(
+      '@import "tailwindcss" prefix(tw); @plugin "@abgin/tailwind" { prefix: "ab-"; components: button; glass: true; }',
+      ["tw:ab-btn", "tw:ab-btn-primary", "tw:hover:ab-btn-outline", "tw:px-8", "tw:bg-primary", "ab-btn"],
+    );
+    expect(out).toContain(".tw\\:ab-btn {");
+    expect(out).toContain(".tw\\:ab-btn-primary");
+    expect(out).toContain(".tw\\:hover\\:ab-btn-outline:hover");
+    expect(out).toContain(".tw\\:px-8");
+    expect(out).toContain("background-color: var(--ab-color-primary)");
+    expect(out).toContain('[data-ab-appearance="glass"]');
+    expect(out).not.toContain(".ab-btn {");
+  });
+
+  it("includes only the selected components and what they require", async () => {
+    expect(selectComponents(["toast"])).toEqual(["button", "toast"]);
+    expect(selectComponents("modal, tabs")).toEqual(["modal", "tabs"]);
+    expect(() => selectComponents(["nope"])).toThrow(/unknown component "nope"/);
+    const out = await build(css("components: modal;"), ["modal", "modal-box", "card", "btn"]);
+    expect(out).toContain(".modal-box");
+    expect(out).not.toMatch(/\.card\b/);
+    expect(out).not.toMatch(/\.btn \{/);
+  });
+
+  it("adds glass only when asked", async () => {
+    const standard = await build(css(), ["btn", "navbar"]);
+    // The test of the standard-only size fixtures (tools/size.ts).
+    expect(standard).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
+    const glass = await build(css("glass: true;"), ["btn", "navbar"]);
+    expect(glass).toContain("@property --ab-material-opacity");
+    expect(glass).toContain('[data-appearance="glass"]');
+    expect(glass).toContain("backdrop-filter");
+  });
+
+  it("emits what a behavior creates with the component that uses it", async () => {
+    const out = await build(css(), ["tabs", "tabs-list", "tab"]);
+    expect(out).toContain(".tabs-indicator");
+  });
+
+  it("includes classes that no source contains with @source inline()", async () => {
+    const out = await build(`${css()} @source inline("toast toast-success toast-region");`, []);
+    expect(out).toContain(".toast-success");
+    expect(out).toContain(".toast-region");
+  });
+
+  it("keeps rules of one selector apart and definitions once", () => {
+    const { base, components } = styles({ components: ["dropdown", "popover", "tooltip"] });
+    expect(base.filter((rule) => "@position-try --ab-fit" in rule)).toHaveLength(1);
+    expect(components.length).toBeGreaterThan(10);
+  });
+});

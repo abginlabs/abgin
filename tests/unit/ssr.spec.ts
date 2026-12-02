@@ -1,0 +1,118 @@
+// SSR safety (ARCHITECTURE.md section 5 and 7): importing any JavaScript entry point in Node.js must not throw
+// or touch browser globals. Each entry is imported in a fresh Node process in which every browser global is a
+// getter that records the access. Requires the packages to be built (pnpm run build).
+
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const PACKAGES = join(ROOT, "packages");
+
+interface ExportTarget {
+  types?: string;
+  default?: string;
+}
+
+function entries(): { name: string; file: string; types?: string }[] {
+  const list: { name: string; file: string; types?: string }[] = [];
+  for (const dir of readdirSync(PACKAGES)) {
+    const manifest = JSON.parse(readFileSync(join(PACKAGES, dir, "package.json"), "utf8")) as {
+      name: string;
+      exports: Record<string, string | ExportTarget>;
+    };
+    for (const [key, target] of Object.entries(manifest.exports)) {
+      if (typeof target === "string" || !target.default?.endsWith(".js")) continue;
+      list.push({
+        name: `${manifest.name}${key === "." ? "" : key.slice(1)}`,
+        file: join(PACKAGES, dir, target.default),
+        ...(target.types ? { types: join(PACKAGES, dir, target.types) } : {}),
+      });
+    }
+  }
+  return list;
+}
+
+const GLOBALS = [
+  "window",
+  "document",
+  "navigator",
+  "location",
+  "self",
+  "matchMedia",
+  "getComputedStyle",
+  "requestAnimationFrame",
+  "CSS",
+  "HTMLElement",
+  "Element",
+  "customElements",
+  "localStorage",
+];
+
+const PROBE = `
+const touched = [];
+for (const name of ${JSON.stringify(GLOBALS)}) {
+  Object.defineProperty(globalThis, name, { configurable: true, get() { touched.push(name); return undefined; } });
+}
+const failures = [];
+for (const url of JSON.parse(process.argv[1])) {
+  try { await import(url); } catch (error) { failures.push(url + ": " + error); }
+}
+process.stdout.write(JSON.stringify({ touched, failures }));
+`;
+
+describe("SSR-safe imports", () => {
+  const list = entries();
+
+  it("finds the JavaScript entry points of every package", () => {
+    expect(list.map((e) => e.name).sort()).toEqual([
+      "@abgin/core",
+      "@abgin/core/config",
+      "@abgin/core/features",
+      "@abgin/core/lifecycle",
+      "@abgin/core/scheduler",
+      "@abgin/css/select",
+      "@abgin/glass",
+      "@abgin/glass/components",
+      "@abgin/glass/diagnostic",
+      "@abgin/glass/loader",
+      "@abgin/glass/webgl",
+      "@abgin/tailwind",
+      "@abgin/ui/announce",
+      "@abgin/ui/auto",
+      "@abgin/ui/behavior",
+      "@abgin/ui/clipboard",
+      "@abgin/ui/direction",
+      "@abgin/ui/drawer",
+      "@abgin/ui/dropdown",
+      "@abgin/ui/focus",
+      "@abgin/ui/keyboard",
+      "@abgin/ui/menu",
+      "@abgin/ui/modal",
+      "@abgin/ui/overlay",
+      "@abgin/ui/popover",
+      "@abgin/ui/position",
+      "@abgin/ui/tabs",
+      "@abgin/ui/toast",
+      "@abgin/ui/toolbar",
+      "@abgin/ui/tooltip",
+      "abgin",
+    ]);
+    for (const e of list) {
+      expect(existsSync(e.file), `${e.name} is built`).toBe(true);
+      if (e.types) expect(existsSync(e.types), `${e.name} has types`).toBe(true);
+    }
+  });
+
+  it("imports every entry point in Node without touching a browser global", () => {
+    const urls = list.map((e) => pathToFileURL(e.file).href);
+    const output = execFileSync(process.execPath, ["--input-type=module", "-e", PROBE, JSON.stringify(urls)], {
+      encoding: "utf8",
+    });
+    const result = JSON.parse(output) as { touched: string[]; failures: string[] };
+    expect(result.failures).toEqual([]);
+    expect(result.touched).toEqual([]);
+  });
+});

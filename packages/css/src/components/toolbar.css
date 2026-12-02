@@ -1,0 +1,91 @@
+/* Toolbar: <div class="toolbar" role="toolbar" aria-label="Formatting"> of buttons, with role="group" for groups and
+   role="separator" between them. @abgin/ui/toolbar makes it one Tab stop. */
+
+@layer abgin.components {
+  .toolbar {
+    --ab-toolbar-gap: calc(var(--ab-space) * 1);
+    --ab-toolbar-padding: calc(var(--ab-space) * 1);
+    --ab-private-toolbar-fill: var(--ab-color-base-100);
+    --ab-toolbar-bg: var(--ab-private-toolbar-fill);
+    --ab-toolbar-border: var(--ab-color-border);
+    --ab-toolbar-shadow: var(--ab-elevation-2);
+    --ab-toolbar-radius: calc(var(--ab-radius-control) + var(--ab-toolbar-padding));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-toolbar-gap);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding: var(--ab-toolbar-padding);
+    border: var(--ab-border-width) solid var(--ab-toolbar-border);
+    border-radius: var(--ab-toolbar-radius);
+    background-color: var(--ab-toolbar-bg);
+    box-shadow: var(--ab-toolbar-shadow);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-private-text, var(--ab-control-text-md));
+  }
+  .toolbar :where([role="group"]:not(.join)) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-toolbar-gap);
+    min-inline-size: 0;
+  }
+  .toolbar > :where([role="separator"]) {
+    align-self: stretch;
+    margin: 0;
+    border: 0;
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-border);
+    min-block-size: 1em;
+  }
+  .toolbar:where([aria-orientation="vertical"]),
+  .toolbar:where([aria-orientation="vertical"]) :where([role="group"]:not(.join)) {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+  .toolbar:where([aria-orientation="vertical"]) > :where([role="separator"]) {
+    min-block-size: 0;
+    border-inline-start: 0;
+    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+  }
+
+  .toolbar-xs {
+    --ab-private-height: var(--ab-control-height-xs);
+    --ab-private-padding: var(--ab-control-padding-xs);
+    --ab-private-text: var(--ab-control-text-xs);
+  }
+  .toolbar-sm {
+    --ab-private-height: var(--ab-control-height-sm);
+    --ab-private-padding: var(--ab-control-padding-sm);
+    --ab-private-text: var(--ab-control-text-sm);
+  }
+  .toolbar-md {
+    --ab-private-height: var(--ab-control-height-md);
+    --ab-private-padding: var(--ab-control-padding-md);
+    --ab-private-text: var(--ab-control-text-md);
+  }
+  .toolbar-lg {
+    --ab-private-height: var(--ab-control-height-lg);
+    --ab-private-padding: var(--ab-control-padding-lg);
+    --ab-private-text: var(--ab-control-text-lg);
+  }
+  .toolbar-xl {
+    --ab-private-height: var(--ab-control-height-xl);
+    --ab-private-padding: var(--ab-control-padding-xl);
+    --ab-private-text: var(--ab-control-text-xl);
+  }
+
+  @media (prefers-contrast: more) {
+    .toolbar {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .toolbar {
+      border-color: CanvasText;
+    }
+  }
+}

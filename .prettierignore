@@ -1,0 +1,14 @@
+# Documentation is hand-wrapped Markdown.
+docs/
+*.md
+.review/
+.claude/
+pnpm-lock.yaml
+**/dist/
+/artifacts/verification/
+packages/css/tests/fixtures/
+tests/size/.build/
+test-results/
+playwright-report/
+# Django templates: Prettier does not know their tags.
+examples/django/templates/

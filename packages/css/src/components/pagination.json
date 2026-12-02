@@ -1,0 +1,11 @@
+{
+  "name": "pagination",
+  "base": "pagination",
+  "category": "navigation",
+  "native": "<nav> with <ul>",
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "scale": ["height", "font-size"],
+  "surfaces": []
+}

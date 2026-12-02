@@ -1,0 +1,172 @@
+/* Accessibility page (Phase 08). Application CSS: logical properties, container queries, no fixed heights around text. */
+@import "@abgin/css/abgin.css";
+
+body {
+  padding: clamp(0.75rem, 3vi, 2rem);
+  padding-inline: max(clamp(0.75rem, 3vi, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.page-header,
+main {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-inline-size: 72rem;
+  margin: 1rem auto;
+}
+
+.controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  min-inline-size: 0;
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-control);
+}
+
+/* Native controls with the target size of the framework. */
+.controls label,
+.form label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-block-size: var(--ab-target-min);
+}
+
+@media (pointer: coarse) {
+  .controls label,
+  .form label {
+    min-block-size: var(--ab-target-coarse);
+  }
+}
+
+.stage {
+  position: relative;
+  padding: 1rem;
+  border-radius: var(--ab-radius-container);
+}
+
+.stage.tall {
+  min-block-size: 16rem;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-block: 0.5rem;
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.text {
+  padding-inline: 0.5rem;
+  border-radius: var(--ab-radius-control);
+  background-color: var(--ab-color-base-100);
+}
+
+.text:empty {
+  display: none;
+}
+
+.frame {
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+.adaptive {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+@container abgin (inline-size >= 40rem) {
+  .adaptive {
+    grid-template-columns: auto auto 1fr;
+    justify-items: end;
+  }
+}
+
+.form p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+}
+
+.form input:not([type="checkbox"]),
+.form select {
+  min-block-size: 2.5rem;
+  max-inline-size: 100%;
+  font: inherit;
+}
+
+.slider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  min-block-size: var(--ab-target-coarse);
+}
+
+.slider input {
+  inline-size: 20rem;
+  min-block-size: var(--ab-target-min);
+  max-inline-size: 100%;
+}
+
+dialog {
+  max-inline-size: min(28rem, 90vi);
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+  background-color: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+
+pre {
+  overflow: auto;
+  padding: 0.75rem;
+  border-radius: var(--ab-radius-control);
+  background-color: var(--ab-color-base-200);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-font-mono);
+  font-size: var(--ab-text-sm);
+}
+
+#scaled {
+  transform: scale(1.15);
+}
+
+#morph {
+  --ab-glass-morph-progress: 1;
+
+  inline-size: 8rem;
+}

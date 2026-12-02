@@ -1,0 +1,11 @@
+{
+  "name": "link",
+  "base": "link",
+  "category": "actions",
+  "native": "<a>",
+  "modifiers": {
+    "color": true
+  },
+  "color": ["ink"],
+  "surfaces": []
+}

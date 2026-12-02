@@ -1,0 +1,12 @@
+{
+  "name": "navbar",
+  "base": "navbar",
+  "category": "navigation",
+  "native": "<nav>, <header>",
+  "parts": ["brand", "items", "link", "end", "toggle"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["floating", "sticky"]
+  },
+  "surfaces": [{ "selector": ".navbar", "role": "bar" }]
+}

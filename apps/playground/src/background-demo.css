@@ -1,0 +1,173 @@
+@import "@abgin/css/abgin.css";
+@import "@abgin/css/background.css";
+
+[data-theme="workshop"] {
+  color-scheme: light;
+  --ab-color-base-100: oklch(95% 0.035 170);
+  --ab-color-base-200: oklch(88% 0.065 170);
+  --ab-color-base-content: oklch(25% 0.045 165);
+}
+
+body {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.background-demo-header,
+#examples {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.background-demo-controls,
+.background-demo-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.background-demo-controls label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.background-demo-controls select {
+  inline-size: 100%;
+}
+
+#examples > section {
+  margin-block: 2rem;
+}
+
+.background-demo-grid > .background,
+#viewport-scene {
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+  min-block-size: 11rem;
+}
+
+#examples .background-content {
+  padding: 1rem;
+}
+
+#examples h3 {
+  margin-block: 0 0.5rem;
+}
+
+#examples p {
+  margin-block: 0.5rem;
+}
+
+#solid-scene,
+#failed-scene {
+  --ab-background-color: var(--ab-color-base-200);
+}
+
+#linear-scene {
+  --ab-background-image: linear-gradient(138deg, var(--ab-color-base-300), var(--ab-color-base-100));
+}
+
+#radial-scene {
+  --ab-background-image: radial-gradient(circle at 72% 35%, var(--ab-color-base-300), var(--ab-color-base-100));
+}
+
+#pattern-scene {
+  --ab-background-image: repeating-linear-gradient(
+    135deg,
+    var(--ab-color-base-200) 0 0.65rem,
+    transparent 0.65rem 1.3rem
+  );
+}
+
+#url-scene {
+  --ab-background-image: url("/background-assets/tile.svg");
+  background-size: 3rem 3rem;
+  background-repeat: repeat;
+}
+
+#tint-scene {
+  --ab-background-tint: rgb(21 58 87 / 54%);
+}
+
+#scrim-scene {
+  --ab-background-scrim: linear-gradient(to bottom, var(--ab-color-base-100), transparent 80%);
+}
+
+#nested-scene {
+  --ab-background-image: conic-gradient(
+    at 55% 50%,
+    var(--ab-color-base-300),
+    var(--ab-color-base-100),
+    var(--ab-color-base-300)
+  );
+}
+
+#inner-scene {
+  border-radius: var(--ab-radius-control);
+}
+
+#viewport-scene {
+  min-block-size: 17rem;
+}
+
+.glass-demo-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.glass-demo-scene,
+.glass-demo-inner {
+  --ab-background-color: var(--ab-color-base-200);
+  min-block-size: 9rem;
+}
+
+.glass-demo-scene > .background-content,
+.glass-demo-inner > .background-content {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-block-size: inherit;
+}
+
+#glass-contain {
+  aspect-ratio: 1;
+}
+
+#glass-contain > .background-content {
+  block-size: 100%;
+  grid-template-rows: 1fr 2fr 1fr;
+}
+
+#glass-gutter-control {
+  align-self: end;
+  margin-block-end: -0.75rem;
+}
+
+.glass-demo-inner {
+  inline-size: 100%;
+  min-block-size: 7rem;
+  margin-block-start: 0.75rem;
+}
+
+.glass-demo-overlays {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#glass-tint {
+  --ab-background-tint: rgb(21 58 87 / 54%);
+}
+
+#glass-scrim {
+  --ab-background-scrim: linear-gradient(to bottom, var(--ab-color-base-100), transparent);
+}
+
+*[data-rendering-for] {
+  font-size: 0.875rem;
+}
+
+:is(#url-scene, #image-scene, #responsive-scene, #tint-scene, #viewport-scene) h3,
+:is(#image-scene, #responsive-scene, #viewport-scene) p {
+  inline-size: fit-content;
+  border-radius: var(--ab-radius-indicator);
+  padding-inline: 0.35rem;
+  background-color: var(--ab-color-base-100);
+}

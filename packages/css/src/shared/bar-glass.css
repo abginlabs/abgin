@@ -1,0 +1,18 @@
+/* A bar (CLASS of the component NAME), glass `lite` material: the fill for text of any kind (D-89). Inside a glass surface it has
+   no material of its own. With the glass weight 0 every value is the standard one. */
+.CLASS {
+  --ab-NAME-bg: var(
+    --ab-private-in-glass,
+    color-mix(in oklab, var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%), var(--ab-private-NAME-fill))
+  );
+  --ab-private-NAME-edge: var(--ab-private-in-glass, var(--ab-private-control-edge), var(--ab-NAME-shadow));
+  --ab-private-text-contrast: var(--ab-material-text-contrast);
+  --ab-private-glass-fill: color-mix(
+    in oklab,
+    var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%),
+    transparent
+  );
+
+  backdrop-filter: var(--ab-private-in-glass, var(--ab-private-bar-filter));
+  box-shadow: var(--ab-private-NAME-edge, var(--ab-NAME-shadow));
+}

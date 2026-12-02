@@ -1,0 +1,70 @@
+{
+  "$description": "Reference palette (OKLCH, sRGB gamut). Never emitted as CSS; system and theme tokens reference it. Names are hue and lightness percent. Provisional values (DESIGN_TOKENS.md); the light primary (48%) and focus (40%) follow Phase 01 R01 (D-58). Chroma is limited to the sRGB gamut (D-23); the build rejects out-of-gamut colors.",
+  "palette": {
+    "$type": "color",
+    "gray": {
+      "10": { "$value": { "colorSpace": "oklch", "components": [0.1, 0, 0] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.02, 255] } },
+      "21": { "$value": { "colorSpace": "oklch", "components": [0.21, 0.012, 255] } },
+      "23": { "$value": { "colorSpace": "oklch", "components": [0.23, 0.02, 255] } },
+      "25": { "$value": { "colorSpace": "oklch", "components": [0.25, 0.014, 255] } },
+      "27": { "$value": { "colorSpace": "oklch", "components": [0.27, 0.012, 255] } },
+      "29": { "$value": { "colorSpace": "oklch", "components": [0.29, 0.015, 255] } },
+      "31": { "$value": { "colorSpace": "oklch", "components": [0.31, 0.014, 255] } },
+      "38": { "$value": { "colorSpace": "oklch", "components": [0.38, 0.014, 255] } },
+      "85": { "$value": { "colorSpace": "oklch", "components": [0.85, 0.01, 255] } },
+      "915": { "$value": { "colorSpace": "oklch", "components": [0.915, 0.008, 255] } },
+      "93": { "$value": { "colorSpace": "oklch", "components": [0.93, 0.008, 255] } },
+      "94": { "$value": { "colorSpace": "oklch", "components": [0.94, 0.008, 255] } },
+      "95": { "$value": { "colorSpace": "oklch", "components": [0.95, 0.006, 255] } },
+      "955": { "$value": { "colorSpace": "oklch", "components": [0.955, 0.006, 255] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.004, 255] } },
+      "99": { "$value": { "colorSpace": "oklch", "components": [0.99, 0.003, 255] } },
+      "100": { "$value": { "colorSpace": "oklch", "components": [1, 0, 0] } }
+    },
+    "blue": {
+      "40": { "$value": { "colorSpace": "oklch", "components": [0.4, 0.185, 262] } },
+      "48": { "$value": { "colorSpace": "oklch", "components": [0.48, 0.19, 262] } },
+      "72": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.145, 262] } },
+      "78": { "$value": { "colorSpace": "oklch", "components": [0.78, 0.111, 262] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.007, 262] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.03, 262] } }
+    },
+    "violet": {
+      "48": { "$value": { "colorSpace": "oklch", "components": [0.48, 0.17, 305] } },
+      "74": { "$value": { "colorSpace": "oklch", "components": [0.74, 0.13, 305] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.008, 305] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.03, 305] } }
+    },
+    "teal": {
+      "45": { "$value": { "colorSpace": "oklch", "components": [0.45, 0.077, 190] } },
+      "76": { "$value": { "colorSpace": "oklch", "components": [0.76, 0.11, 190] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.01, 190] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.029, 190] } }
+    },
+    "sky": {
+      "47": { "$value": { "colorSpace": "oklch", "components": [0.47, 0.107, 240] } },
+      "76": { "$value": { "colorSpace": "oklch", "components": [0.76, 0.11, 240] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.007, 240] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.03, 240] } }
+    },
+    "green": {
+      "45": { "$value": { "colorSpace": "oklch", "components": [0.45, 0.11, 150] } },
+      "76": { "$value": { "colorSpace": "oklch", "components": [0.76, 0.14, 150] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.01, 150] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.03, 150] } }
+    },
+    "amber": {
+      "80": { "$value": { "colorSpace": "oklch", "components": [0.8, 0.14, 80] } },
+      "84": { "$value": { "colorSpace": "oklch", "components": [0.84, 0.13, 80] } },
+      "22": { "$value": { "colorSpace": "oklch", "components": [0.22, 0.04, 80] } },
+      "18": { "$value": { "colorSpace": "oklch", "components": [0.18, 0.03, 80] } }
+    },
+    "red": {
+      "50": { "$value": { "colorSpace": "oklch", "components": [0.5, 0.19, 25] } },
+      "72": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.15, 25] } },
+      "985": { "$value": { "colorSpace": "oklch", "components": [0.985, 0.007, 25] } },
+      "17": { "$value": { "colorSpace": "oklch", "components": [0.17, 0.03, 25] } }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <title>Abgin strict CSP fixture</title>
+    <link rel="icon" href="./media/red.svg" />
+    <link rel="stylesheet" href="/packages/abgin/dist/css/abgin.css" />
+    <link rel="stylesheet" href="./strict-csp.css" />
+    <script type="module" src="./strict-csp.js"></script>
+  </head>
+  <body>
+    <div class="optical-stage">
+      <img data-backdrop-source src="./media/red.svg" width="320" height="120" alt="" />
+      <button class="btn" id="surface" type="button">Show message</button>
+    </div>
+    <div class="dropdown">
+      <button class="btn" id="actions-button" type="button" popovertarget="actions" aria-haspopup="menu">
+        Actions
+      </button>
+      <div class="dropdown-menu" id="actions" role="menu" aria-label="Actions" popover data-placement="block-end end">
+        <button class="menu-item" type="button" role="menuitem">Open project</button>
+      </div>
+    </div>
+    <button class="btn" id="stop" type="button">Stop Abgin</button>
+  </body>
+</html>

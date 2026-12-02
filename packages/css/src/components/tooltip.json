@@ -1,0 +1,9 @@
+{
+  "name": "tooltip",
+  "base": "tooltip",
+  "category": "overlays",
+  "native": "<span popover=\"manual\" role=\"tooltip\">",
+  "javascript": "required",
+  "module": "tooltip",
+  "surfaces": [{ "selector": ".tooltip", "role": "overlay" }]
+}

@@ -1,0 +1,78 @@
+/* Alert: <div class="alert alert-error" role="alert">. Only a message that appears later needs a role; one that is in the
+   page from the start needs none. Icon, text, and actions are children. */
+
+@layer abgin.components {
+  .alert {
+    --ab-alert-color: initial;
+    --ab-private-alert-vivid: initial;
+    --ab-alert-content: initial;
+    --ab-alert-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-alert-ink, 0%),
+      var(--ab-alert-color)
+    );
+    --ab-alert-bg: var(--ab-alert-color, var(--ab-color-base-200));
+    --ab-alert-fg: var(--ab-alert-content, var(--ab-color-base-content));
+    --ab-alert-border: var(--ab-alert-color, var(--ab-color-border));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
+    min-inline-size: 0;
+    padding-block: calc(var(--ab-space) * 3);
+    padding-inline: calc(var(--ab-space) * 4);
+    border: var(--ab-border-width) solid var(--ab-alert-border);
+    border-radius: var(--ab-alert-radius, var(--ab-radius-control));
+    background-color: var(--ab-alert-bg);
+    color: var(--ab-alert-fg);
+    line-height: var(--ab-leading-normal);
+    overflow-wrap: anywhere;
+  }
+  .alert > :where(svg, img) {
+    flex: none;
+  }
+  /* The message takes the room that is left and stays beside the icon; actions wrap below it when there is no room. */
+  .alert > :where(p, div, span):where(:not([class])) {
+    flex: 1 1 min(14rem, calc(100% - 3rem));
+    min-inline-size: 0;
+    margin-block: 0;
+  }
+  .alert :where(a):where(:not(.btn)) {
+    color: inherit;
+  }
+
+  /* @colors */
+
+  .alert-soft {
+    --ab-alert-bg: color-mix(
+      in oklab,
+      var(--ab-private-alert-vivid, var(--ab-alert-color, var(--ab-color-base-content)))
+        calc(var(--ab-state-soft-mix) * 100%),
+      var(--ab-color-base-100)
+    );
+    --ab-alert-fg: var(--ab-alert-text, var(--ab-color-base-content));
+    --ab-alert-border: color-mix(
+      in oklab,
+      var(--ab-private-alert-vivid, var(--ab-alert-color, var(--ab-color-base-content))) 30%,
+      var(--ab-color-base-100)
+    );
+  }
+  .alert-outline {
+    --ab-alert-bg: transparent;
+    --ab-alert-fg: var(--ab-alert-text, var(--ab-color-base-content));
+    --ab-alert-border: var(--ab-alert-text, var(--ab-color-border-strong));
+  }
+
+  @media (prefers-contrast: more) {
+    .alert {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .alert {
+      border-color: CanvasText;
+    }
+  }
+}

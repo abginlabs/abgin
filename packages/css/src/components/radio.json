@@ -1,0 +1,18 @@
+{
+  "name": "radio",
+  "base": "radio",
+  "category": "forms",
+  "native": "<input type=\"radio\">",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "color": ["content", "ink"],
+  "surfaces": [
+    {
+      "selector": ".radio",
+      "role": "control",
+      "layer": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* Placement beside an anchor: data-placement="<side> <align>", in logical terms of the panel's own direction. The browser
+   positions, flips, and follows (CSS anchor positioning, with the popover's invoker as the anchor). Where it cannot,
+   `@abgin/ui/position` does the same with the same attribute. */
+.CLASS {
+  --ab-NAME-offset: calc(var(--ab-space) * 1.5);
+  --ab-private-align-block: span-self-inline-end;
+  --ab-private-align-inline: span-self-block-end;
+  --ab-private-side: self-block-end;
+  --ab-private-align: var(--ab-private-align-block);
+}
+@supports (position-area: self-block-end) {
+  .CLASS:where([popover]) {
+    inset: auto;
+    margin-block: var(--ab-NAME-offset);
+    position-area: var(--ab-private-side) var(--ab-private-align);
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline,
+      --ab-fit,
+      --ab-fit flip-block;
+  }
+  .CLASS:where([data-placement~="inline-start"], [data-placement~="inline-end"]) {
+    margin-block: 0;
+    margin-inline: var(--ab-NAME-offset);
+  }
+}
+/* As much as the place between the anchor and the edge of the viewport has. */
+@position-try --ab-fit {
+  max-block-size: calc(100% - var(--ab-space) * 4);
+}
+.CLASS:where([data-placement~="start"]) {
+  --ab-private-align-block: span-self-inline-end;
+  --ab-private-align-inline: span-self-block-end;
+}
+.CLASS:where([data-placement~="center"]) {
+  --ab-private-align-block: span-all;
+  --ab-private-align-inline: span-all;
+}
+.CLASS:where([data-placement~="end"]) {
+  --ab-private-align-block: span-self-inline-start;
+  --ab-private-align-inline: span-self-block-start;
+}
+.CLASS:where([data-placement~="block-start"]) {
+  --ab-private-side: self-block-start;
+  --ab-private-align: var(--ab-private-align-block);
+  --ab-private-enter: 1;
+}
+.CLASS:where([data-placement~="block-end"]) {
+  --ab-private-side: self-block-end;
+  --ab-private-align: var(--ab-private-align-block);
+}
+.CLASS:where([data-placement~="inline-start"]) {
+  --ab-private-side: self-inline-start;
+  --ab-private-align: var(--ab-private-align-inline);
+}
+.CLASS:where([data-placement~="inline-end"]) {
+  --ab-private-side: self-inline-end;
+  --ab-private-align: var(--ab-private-align-inline);
+}

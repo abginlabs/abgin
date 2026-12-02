@@ -1,0 +1,62 @@
+/* Layout of the glass engine debug page only (logical properties only). */
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+
+.scene > h2 {
+  margin-block: 0 0.5rem;
+  font-size: var(--ab-text-md);
+}
+
+.stage,
+.scroll-content {
+  position: relative;
+  block-size: 12rem;
+  overflow: hidden;
+  border-radius: var(--ab-radius-container);
+}
+
+.stage .fill,
+.scroll-content .fill {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.stage .over,
+.scroll-content .over {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: 1.5rem;
+}
+
+.stage.text {
+  padding: 1rem;
+  background-color: var(--ab-color-base-200);
+  font-size: 1.4rem;
+}
+
+.stage.uniform {
+  background-color: oklch(55% 0.12 200);
+}
+
+.scroller {
+  block-size: 12rem;
+  overflow: auto;
+  border-radius: var(--ab-radius-container);
+}
+
+.scroll-content {
+  block-size: 30rem;
+  overflow: visible;
+}
+
+.fixed-bar {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+}

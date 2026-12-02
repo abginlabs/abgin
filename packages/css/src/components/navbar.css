@@ -1,0 +1,228 @@
+/* Navbar: <nav class="navbar" aria-label="Main"> with .navbar-brand, a .navbar-items list of .navbar-link, and .navbar-end.
+   In a narrow bar a list with the popover attribute becomes a menu that .navbar-toggle opens; no script. */
+
+@layer abgin.components {
+  .navbar {
+    --ab-navbar-height: calc(var(--ab-private-height, var(--ab-control-height-md)) + var(--ab-space) * 4);
+    --ab-navbar-gap: calc(var(--ab-space) * 4);
+    --ab-private-navbar-fill: var(--ab-color-base-100);
+    --ab-navbar-bg: var(--ab-private-navbar-fill);
+    --ab-navbar-border: var(--ab-color-border);
+    --ab-navbar-shadow: var(--ab-elevation-2);
+    --ab-navbar-radius: 0;
+
+    container: ab-navbar / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2) var(--ab-navbar-gap);
+    min-inline-size: 0;
+    min-block-size: var(--ab-navbar-height);
+    padding-block: calc(var(--ab-space) * 2);
+    padding-inline: max(calc(var(--ab-space) * 4), env(safe-area-inset-left), env(safe-area-inset-right));
+    border: 0 solid var(--ab-navbar-border);
+    border-block-end-width: var(--ab-border-width);
+    border-radius: var(--ab-navbar-radius);
+    background-color: var(--ab-navbar-bg);
+    box-shadow: var(--ab-navbar-shadow);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-private-text, var(--ab-control-text-md));
+  }
+
+  .navbar-brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    min-block-size: var(--ab-target-min);
+    min-inline-size: var(--ab-target-min);
+    max-inline-size: 100%;
+    color: inherit;
+    font-size: 1.15em;
+    font-weight: var(--ab-weight-bold);
+    line-height: var(--ab-leading-tight);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .navbar-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 1);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .navbar-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    min-inline-size: 0;
+    margin-inline-start: auto;
+  }
+  .navbar > .navbar-toggle {
+    display: none;
+  }
+
+  .navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: max(calc(var(--ab-private-height, var(--ab-control-height-md)) * 0.85), var(--ab-target-min));
+    max-inline-size: 100%;
+    padding-inline: calc(var(--ab-space) * 3);
+    border-radius: var(--ab-radius-control);
+    color: inherit;
+    font-weight: var(--ab-weight-medium);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .navbar-link:where(:hover) {
+      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  .navbar-link:where(:active) {
+    background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+  /* The current page: a line besides the weight. */
+  .navbar-link:where([aria-current]:not([aria-current="false"])) {
+    font-weight: var(--ab-weight-bold);
+  }
+  .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
+    content: "";
+    position: absolute;
+    inset-inline: calc(var(--ab-space) * 3);
+    inset-block-end: 0;
+    border-block-end: 2px solid currentcolor;
+    border-radius: var(--ab-radius-pill);
+  }
+
+  /* A list that can be opened is part of the bar while there is room for it. */
+  .navbar-items:where([popover]) {
+    position: static;
+    inset: auto;
+    inline-size: auto;
+    block-size: auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+  /* Opened it is a panel, also in a bar that became wide meanwhile: it is in the top layer until it is closed. */
+  .navbar-items:where(:popover-open) {
+    position: fixed;
+    inset-block: calc(var(--ab-space) * 2) auto;
+    inset-inline: calc(var(--ab-space) * 2);
+    flex-flow: column nowrap;
+    align-items: stretch;
+    max-block-size: calc(100dvb - var(--ab-space) * 4);
+    padding: calc(var(--ab-space) * 2);
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-radius-container);
+    background-color: var(--ab-color-base-100);
+    box-shadow: var(--ab-elevation-3);
+    color: var(--ab-color-base-content);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  @container ab-navbar (inline-size < 40rem) {
+    .navbar > .navbar-toggle {
+      display: inline-flex;
+    }
+    .navbar-items:where([popover]:not(:popover-open)) {
+      display: none;
+    }
+    .navbar-items:where(:not([popover])) {
+      flex: 1 1 100%;
+      order: 1;
+    }
+    .navbar-link {
+      inline-size: 100%;
+      min-block-size: max(var(--ab-control-height-md), var(--ab-target-min));
+    }
+    .navbar-items:where(:not([popover])) .navbar-link {
+      inline-size: auto;
+    }
+  }
+  /* Below the bar, where the browser knows where that is. */
+  @supports (inset-block-start: anchor(end)) {
+    .navbar {
+      anchor-name: --ab-navbar;
+      anchor-scope: --ab-navbar;
+    }
+    .navbar-items:where(:popover-open) {
+      position-anchor: --ab-navbar;
+      inset-block-start: calc(anchor(end, 0px) + var(--ab-space) * 2);
+      max-block-size: calc(100dvb - anchor-size(block, 4rem) - var(--ab-space) * 4);
+    }
+  }
+
+  .navbar-floating {
+    --ab-navbar-radius: var(--ab-radius-container);
+
+    inline-size: min(72rem, 100% - var(--ab-space) * 8);
+    margin-block-start: calc(var(--ab-space) * 4);
+    margin-inline: auto;
+    border-width: var(--ab-border-width);
+  }
+  .navbar-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+  }
+  .navbar-floating:where(.navbar-sticky) {
+    inset-block-start: calc(var(--ab-space) * 2);
+  }
+
+  /* A size of the bar is the size of the controls in it; an own size wins. */
+  .navbar-xs {
+    --ab-private-height: var(--ab-control-height-xs);
+    --ab-private-padding: var(--ab-control-padding-xs);
+    --ab-private-text: var(--ab-control-text-xs);
+  }
+  .navbar-sm {
+    --ab-private-height: var(--ab-control-height-sm);
+    --ab-private-padding: var(--ab-control-padding-sm);
+    --ab-private-text: var(--ab-control-text-sm);
+  }
+  .navbar-md {
+    --ab-private-height: var(--ab-control-height-md);
+    --ab-private-padding: var(--ab-control-padding-md);
+    --ab-private-text: var(--ab-control-text-md);
+  }
+  .navbar-lg {
+    --ab-private-height: var(--ab-control-height-lg);
+    --ab-private-padding: var(--ab-control-padding-lg);
+    --ab-private-text: var(--ab-control-text-lg);
+  }
+  .navbar-xl {
+    --ab-private-height: var(--ab-control-height-xl);
+    --ab-private-padding: var(--ab-control-padding-xl);
+    --ab-private-text: var(--ab-control-text-xl);
+  }
+
+  @media (pointer: coarse) {
+    .navbar-link,
+    .navbar-brand {
+      min-block-size: var(--ab-target-coarse);
+      min-inline-size: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .navbar {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .navbar {
+      border-color: CanvasText;
+    }
+    .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
+      border-color: Highlight;
+    }
+  }
+}

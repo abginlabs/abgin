@@ -1,0 +1,17 @@
+{
+  "name": "table",
+  "base": "table",
+  "category": "data",
+  "native": "<table>",
+  "parts": ["scroll"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["zebra"]
+  },
+  "surfaces": [
+    {
+      "selector": ".table",
+      "role": "container"
+    }
+  ]
+}

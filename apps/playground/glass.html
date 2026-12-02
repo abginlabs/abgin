@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin glass engine debug page (Phase 03)</title>
+    <link rel="stylesheet" href="./src/page.css" />
+    <link rel="stylesheet" href="./src/glass-debug.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Glass engine debug page</h1>
+        <p>
+          Development fixture for Phase 03: surface registration, backdrop classification (B0, B1, B2), source
+          lifecycle, and scroll relationships. Layers are drawn by the non-optical diagnostic backend (Canvas 2D): an
+          unblurred copy of the declared source under the surface's fill. There are no optical effects and no WebGL or
+          WebGPU context. All media is generated in the page.
+        </p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Debug controls">
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="glass" checked /> glass</label>
+          <label><input type="radio" name="appearance" value="standard" /> standard</label>
+        </fieldset>
+        <fieldset>
+          <legend>Direction</legend>
+          <label><input type="radio" name="direction" value="ltr" checked /> ltr</label>
+          <label><input type="radio" name="direction" value="rtl" /> rtl</label>
+        </fieldset>
+        <fieldset>
+          <legend>Scene</legend>
+          <button class="btn btn-sm" type="button" data-action="replace-image">Replace image</button>
+          <button class="btn btn-sm" type="button" data-action="remove-image">Remove image</button>
+          <button class="btn btn-sm" type="button" data-action="draw-canvas">Draw canvas</button>
+          <button class="btn btn-sm" type="button" data-action="insert-surface">Insert surface</button>
+          <button class="btn btn-sm" type="button" data-action="remove-surface">Remove surface</button>
+        </fieldset>
+      </form>
+
+      <div class="scenes" id="scenes" data-appearance="glass">
+        <section class="scene" aria-label="Declared image">
+          <h2>Declared image (B1)</h2>
+          <div class="stage" id="image-stage">
+            <img class="fill" id="image" data-backdrop-source alt="" />
+            <div class="over" id="image-bar">
+              <button class="btn btn-primary" type="button" data-label="image">Save changes</button>
+            </div>
+          </div>
+        </section>
+        <section class="scene" aria-label="Declared video">
+          <h2>Declared video (B1, frame callbacks)</h2>
+          <div class="stage">
+            <video class="fill" id="video" data-backdrop-source muted playsinline></video>
+            <div class="over"><button class="btn" type="button" data-label="video">Video</button></div>
+          </div>
+        </section>
+        <section class="scene" aria-label="Declared canvas">
+          <h2>Declared canvas (explicit invalidation)</h2>
+          <div class="stage">
+            <canvas class="fill" id="canvas" data-backdrop-source width="400" height="200"></canvas>
+            <div class="over"><button class="btn" type="button" data-label="canvas">Canvas</button></div>
+          </div>
+        </section>
+        <section class="scene" aria-label="Arbitrary HTML">
+          <h2>Arbitrary HTML (B0, CSS material)</h2>
+          <div class="stage text">
+            <p>Arbitrary page content cannot be read as pixels, so the engine keeps the CSS material here.</p>
+            <div class="over"><button class="btn" type="button" data-label="html">HTML</button></div>
+          </div>
+        </section>
+        <section class="scene" aria-label="Uniform background">
+          <h2>Uniform background (B2)</h2>
+          <div class="stage uniform">
+            <div class="over"><button class="btn" type="button" data-label="uniform">Uniform</button></div>
+          </div>
+        </section>
+        <section class="scene" aria-label="Nested scrolling">
+          <h2>Nested scroll container (moves together)</h2>
+          <div class="scroller">
+            <div class="scroll-content">
+              <img class="fill" id="scroll-image" data-backdrop-source alt="" />
+              <div class="over"><button class="btn" type="button" data-label="nested">Nested</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="scene" aria-label="Dynamic surfaces" id="dynamic">
+          <h2>Dynamic insertion and removal</h2>
+        </section>
+      </div>
+
+      <nav class="fixed-bar" data-appearance="glass" aria-label="Fixed bar">
+        <button class="btn btn-sm" type="button" data-label="fixed">Fixed (CSS when the source scrolls)</button>
+      </nav>
+
+      <section class="sample" aria-labelledby="debug-title">
+        <h2 id="debug-title">Engine state</h2>
+        <p>
+          <label><input type="checkbox" id="live" checked /> Refresh every second</label>
+        </p>
+        <pre id="debug" aria-live="off"></pre>
+      </section>
+      <div style="block-size: 60vh"></div>
+    </main>
+    <script type="module" src="./src/glass-debug.ts"></script>
+  </body>
+</html>

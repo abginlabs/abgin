@@ -1,0 +1,19 @@
+{
+  "name": "code",
+  "base": "code-block",
+  "category": "data",
+  "native": "<code>, <pre>, <figure>",
+  "optional": true,
+  "classes": [
+    "code-inline",
+    "code-caption",
+    "code-label",
+    "code-scroll",
+    "code-line",
+    "code-line-highlight",
+    "code-line-added",
+    "code-line-removed"
+  ],
+  "modifiers": { "own": ["terminal", "numbered"] },
+  "surfaces": []
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Selective CSS documentation example | Abgin</title>
+    <link rel="stylesheet" href="./src/docs-standard.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="docs-header">
+      <div class="docs-header-content">
+        <a class="link" href="./index.html">Abgin playground</a>
+        <a class="link" href="./compositions.html">Enhanced documentation example</a>
+      </div>
+    </header>
+
+    <div class="docs-layout">
+      <nav class="docs-navigation" aria-label="Documentation">
+        <ul class="menu menu-sm">
+          <li><a class="menu-item" href="./docs-standard.html" aria-current="page">Selective CSS</a></li>
+          <li>
+            <details>
+              <summary class="menu-item">Guides</summary>
+              <ul class="menu">
+                <li><a class="menu-item" href="#import-order">Import order</a></li>
+                <li>
+                  <details>
+                    <summary class="menu-item">Examples</summary>
+                    <ul class="menu">
+                      <li><a class="menu-item" href="#component-example">Static card</a></li>
+                      <li><a class="menu-item" href="./compositions.html">Preview and Code</a></li>
+                    </ul>
+                  </details>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li><a class="menu-item" href="#reference">API reference</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" tabindex="-1">
+        <section class="background docs-intro" aria-labelledby="docs-title">
+          <div class="background-content prose prose-reading">
+            <h1 id="docs-title">Use Abgin with selective CSS</h1>
+            <p>
+              Build a reading page with the styles it uses. The page, source examples, and navigation work without
+              JavaScript.
+            </p>
+          </div>
+        </section>
+
+        <nav class="docs-outline" aria-label="On this page">
+          <ul class="menu menu-sm">
+            <li><a class="menu-item" href="#import-order">Import order</a></li>
+            <li><a class="menu-item" href="#component-example">Static card</a></li>
+            <li><a class="menu-item" href="#reference">API reference</a></li>
+          </ul>
+        </nav>
+
+        <article class="prose prose-reading">
+          <h2 id="import-order">Import order</h2>
+          <p>Load the layer order, tokens, and base styles before individual component styles.</p>
+          <ol>
+            <li>Start with the shared configuration and focus styles.</li>
+            <li>Add the component styles used on the page.</li>
+          </ol>
+          <figure class="code-block">
+            <figcaption class="code-caption" id="docs-source-title">
+              Menu imports <span class="code-label" dir="ltr">CSS</span>
+            </figcaption>
+            <pre
+              class="code-scroll"
+              role="region"
+              tabindex="0"
+              aria-labelledby="docs-source-title"
+              dir="ltr"
+            ><code>@import "@abgin/css/layers.css";
+@import "@abgin/css/tokens.css";
+@import "@abgin/css/base.css";
+@import "@abgin/css/components/menu.css"; /* Includes native disclosure styles. */</code></pre>
+          </figure>
+          <p>
+            Select the source text and use
+            <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">C</kbd></span>
+            or
+            <span class="kbd-group" dir="ltr"><kbd class="kbd">Command</kbd> + <kbd class="kbd">C</kbd></span>
+            to copy it.
+          </p>
+          <blockquote>
+            <p>
+              Use named scroll regions for wide source examples and tables so readers can reach them with the keyboard.
+            </p>
+          </blockquote>
+          <div class="prose-exclude">
+            <div class="alert alert-info">
+              <div>
+                <strong>Optional reading styles</strong>
+                <ul>
+                  <li>Load <code class="code-inline" dir="ltr">@abgin/css/prose.css</code> for article typography.</li>
+                  <li>Import Code and Kbd separately for their component classes.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="component-example">Static card</h2>
+          <p>
+            The reading styles leave the rendered card inside a
+            <code class="code-inline" dir="ltr">prose-exclude</code> wrapper.
+          </p>
+          <div class="prose-exclude">
+            <article class="card">
+              <div class="card-body">
+                <h3 class="card-title">Build report</h3>
+                <p>Review the styles and settings used by this page.</p>
+                <div class="card-actions"><a class="btn btn-primary" href="#reference">View settings</a></div>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <section class="prose" id="reference" aria-labelledby="docs-reference-title">
+          <h2 id="docs-reference-title">API reference</h2>
+          <p>Focus the table region and use the arrow keys to reach additional columns on a narrow screen.</p>
+          <div class="table-scroll" role="region" aria-label="Scrollable stylesheet options" tabindex="0">
+            <table class="table table-zebra">
+              <caption>
+                Stylesheet options
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Default or options</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code class="code-inline" dir="ltr">menu-sm</code></th>
+                  <td><code class="code-inline" dir="ltr">md</code> by default</td>
+                  <td>Sets smaller spacing on a Menu list.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code class="code-inline" dir="ltr">--ab-background-position</code></th>
+                  <td><code class="code-inline" dir="ltr">center</code></td>
+                  <td>Places the decorative image within the Background.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code class="code-inline" dir="ltr">data-theme</code></th>
+                  <td>
+                    <code class="code-inline" dir="ltr">auto</code>, <code class="code-inline" dir="ltr">light</code>,
+                    <code class="code-inline" dir="ltr">dark</code>, or a custom theme
+                  </td>
+                  <td>Sets the palette from the nearest theme boundary.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <footer class="docs-footer">
+          <a class="link" href="./compositions.html">Next: preview and copy examples</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

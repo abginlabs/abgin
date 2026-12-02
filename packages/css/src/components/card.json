@@ -1,0 +1,17 @@
+{
+  "name": "card",
+  "base": "card",
+  "category": "data",
+  "native": "<article>, <section>, <div>",
+  "parts": ["media", "body", "title", "actions"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["soft", "outline"]
+  },
+  "surfaces": [
+    {
+      "selector": ".card",
+      "role": "container"
+    }
+  ]
+}

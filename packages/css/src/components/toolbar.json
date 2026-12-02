@@ -1,0 +1,12 @@
+{
+  "name": "toolbar",
+  "base": "toolbar",
+  "category": "navigation",
+  "native": "<div role=\"toolbar\">",
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "javascript": "required",
+  "module": "toolbar",
+  "surfaces": [{ "selector": ".toolbar", "role": "bar" }]
+}

@@ -1,0 +1,138 @@
+/* Toast: a message that appears over the page. @abgin/ui/toast creates the region, the toasts, and their buttons; this is what
+   they look like. The mark says what the color says. */
+
+@layer abgin.components {
+  .toast-region {
+    --ab-toast-gap: calc(var(--ab-space) * 2);
+    --ab-toast-inset: calc(var(--ab-space) * 4);
+
+    position: fixed;
+    inset-block: auto max(var(--ab-toast-inset), env(safe-area-inset-bottom));
+    inset-inline: auto max(var(--ab-toast-inset), env(safe-area-inset-left), env(safe-area-inset-right));
+    inline-size: min(24rem, 100vi - var(--ab-toast-inset) * 2);
+    block-size: auto;
+    max-block-size: calc(100dvb - var(--ab-toast-inset) * 2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .toast-region:where(:popover-open, :not([popover])) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-toast-gap);
+  }
+  /* The live regions are two, one for errors, and share one list on screen. */
+  .toast-region > :where(*) {
+    display: contents;
+  }
+  .toast-region:where([data-placement~="start"]) {
+    inset-inline: max(var(--ab-toast-inset), env(safe-area-inset-left), env(safe-area-inset-right)) auto;
+  }
+  .toast-region:where([data-placement~="center"]) {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+  .toast-region:where([data-placement~="block-start"]) {
+    inset-block: max(var(--ab-toast-inset), env(safe-area-inset-top)) auto;
+  }
+
+  .toast {
+    --ab-toast-color: var(--ab-color-border-strong);
+    --ab-toast-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-toast-ink, 100%),
+      var(--ab-toast-color)
+    );
+    --ab-private-toast-mark: "";
+    --ab-private-toast-fill: var(--ab-color-base-100);
+    --ab-toast-bg: var(--ab-private-toast-fill);
+    --ab-toast-fg: var(--ab-color-base-content);
+    --ab-toast-border: var(--ab-color-border);
+    --ab-toast-shadow: var(--ab-elevation-3);
+    --ab-toast-radius: var(--ab-radius-control);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
+    min-inline-size: 0;
+    padding-block: calc(var(--ab-space) * 3);
+    padding-inline: calc(var(--ab-space) * 4) calc(var(--ab-space) * 2);
+    border: var(--ab-border-width) solid var(--ab-toast-border);
+    border-inline-start: 4px solid var(--ab-toast-text);
+    border-radius: var(--ab-toast-radius);
+    background-color: var(--ab-toast-bg);
+    box-shadow: var(--ab-toast-shadow);
+    color: var(--ab-toast-fg);
+    font-size: var(--ab-text-sm);
+    line-height: var(--ab-leading-normal);
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+    transition:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  @starting-style {
+    .toast {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * 3 * var(--ab-motion-scale));
+    }
+  }
+  .toast-body {
+    flex: 1 1 min(9rem, 100% - 5rem);
+    min-inline-size: 0;
+  }
+  .toast-body > :where(*) {
+    margin-block: 0;
+  }
+  .toast-body > :where(strong) {
+    display: block;
+    font-weight: var(--ab-weight-semibold);
+  }
+  /* A letter as a mark, without an alternative: the text of the toast names its kind. */
+  .toast:where(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+    content: var(--ab-private-toast-mark);
+    content: var(--ab-private-toast-mark) / "";
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    border: 2px solid currentcolor;
+    border-radius: var(--ab-radius-pill);
+    color: var(--ab-toast-text);
+    font-size: 0.85em;
+    font-weight: var(--ab-weight-bold);
+    line-height: 1;
+  }
+
+  /* @colors */
+  .toast-info {
+    --ab-private-toast-mark: "i";
+  }
+  .toast-success {
+    --ab-private-toast-mark: "✓";
+  }
+  .toast-warning {
+    --ab-private-toast-mark: "!";
+  }
+  .toast-error {
+    --ab-private-toast-mark: "×";
+  }
+
+  @media (prefers-contrast: more) {
+    .toast {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .toast {
+      border-color: CanvasText;
+    }
+  }
+}

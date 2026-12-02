@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin performance lab (Phase 09)</title>
+    <link rel="stylesheet" href="./src/performance-lab.css" />
+  </head>
+  <body>
+    <main class="lab">
+      <header>
+        <h1>Performance lab</h1>
+        <p>
+          Development fixture for Phase 09. The scene runs in a frame of its own and contains nothing but itself; the
+          controls and results are outside it and are updated only between measurements. Numbers describe this browser
+          on this machine.
+        </p>
+      </header>
+
+      <form class="controls" id="controls" aria-label="Scene and measurement">
+        <fieldset>
+          <legend>Surfaces</legend>
+          <label><input type="radio" name="surfaces" value="1" /> 1</label>
+          <label><input type="radio" name="surfaces" value="8" checked /> 8</label>
+          <label><input type="radio" name="surfaces" value="16" /> 16</label>
+          <label><input type="radio" name="surfaces" value="32" /> 32</label>
+        </fieldset>
+        <fieldset>
+          <legend>Quality</legend>
+          <label><input type="radio" name="quality" value="auto" checked /> auto</label>
+          <label><input type="radio" name="quality" value="lite" /> lite</label>
+          <label><input type="radio" name="quality" value="balanced" /> balanced</label>
+          <label><input type="radio" name="quality" value="ultra" /> ultra</label>
+        </fieldset>
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="appearance" value="glass" checked /> glass</label>
+          <label><input type="radio" name="appearance" value="standard" /> standard</label>
+        </fieldset>
+        <fieldset>
+          <legend>Source</legend>
+          <label><input type="radio" name="source" value="image" checked /> image</label>
+          <label><input type="radio" name="source" value="canvas" /> animated canvas</label>
+          <label><input type="radio" name="source" value="video" /> video</label>
+        </fieldset>
+        <fieldset>
+          <legend>Motion and direction</legend>
+          <label><input type="checkbox" name="motion" value="none" /> without motion</label>
+          <label><input type="checkbox" name="direction" value="rtl" /> right to left</label>
+        </fieldset>
+        <fieldset>
+          <legend>Activity</legend>
+          <label><input type="radio" name="activity" value="static" checked /> none</label>
+          <label><input type="radio" name="activity" value="layout" /> layout transition</label>
+          <label><input type="radio" name="activity" value="move" /> surfaces move</label>
+          <label><input type="radio" name="activity" value="press" /> surfaces are pressed</label>
+          <label><input type="radio" name="activity" value="scroll" /> scrolling</label>
+          <label><input type="radio" name="activity" value="app" /> DOM changes elsewhere</label>
+        </fieldset>
+        <p class="actions">
+          <button type="submit" class="btn btn-primary" id="measure">Measure for 3 seconds</button>
+          <button type="button" class="btn" id="reload">Load the scene again</button>
+        </p>
+        <p id="status" role="status">Loading the scene</p>
+      </form>
+
+      <iframe id="scene" title="Measured scene"></iframe>
+
+      <section aria-labelledby="frames-title">
+        <h2 id="frames-title">Last measurement</h2>
+        <table id="measurement">
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col">n</th>
+              <th scope="col">Median</th>
+              <th scope="col">95th percentile</th>
+              <th scope="col">Maximum</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section aria-labelledby="state-title">
+        <h2 id="state-title">Engine and GPU</h2>
+        <dl id="state"></dl>
+      </section>
+      <section aria-labelledby="files-title">
+        <h2 id="files-title">Files the scene loaded</h2>
+        <table id="files">
+          <thead>
+            <tr>
+              <th scope="col">File</th>
+              <th scope="col">Bytes (decoded)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="./src/performance-lab.ts"></script>
+  </body>
+</html>

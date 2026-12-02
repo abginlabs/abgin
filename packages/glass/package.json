@@ -1,0 +1,62 @@
+{
+  "name": "@abgin/glass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional glass engine for Abgin: loader, surface registry, backdrop sources, scene scheduling, and the WebGL 2 optical backend.",
+  "keywords": [
+    "abgin",
+    "glass",
+    "webgl",
+    "rendering"
+  ],
+  "homepage": "https://github.com/mrezdev/abgin/tree/main/packages/glass#readme",
+  "bugs": {
+    "url": "https://github.com/mrezdev/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrezdev/abgin.git",
+    "directory": "packages/glass"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./loader": {
+      "types": "./dist/loader.d.ts",
+      "default": "./dist/loader.js"
+    },
+    "./components": {
+      "types": "./dist/components.d.ts",
+      "default": "./dist/components.js"
+    },
+    "./diagnostic": {
+      "types": "./dist/diagnostic.d.ts",
+      "default": "./dist/diagnostic.js"
+    },
+    "./webgl": {
+      "types": "./dist/webgl.d.ts",
+      "default": "./dist/webgl.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@abgin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

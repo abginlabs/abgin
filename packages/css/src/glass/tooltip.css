@@ -1,0 +1,18 @@
+/* Tooltip, glass: an overlay surface. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass tooltip */
+  .tooltip {
+    border-radius: var(--ab-private-shape-radius, var(--ab-tooltip-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* The standard tooltip is dark on light pages and light on dark ones; a glass one has the colors of the page. */
+  .tooltip {
+    --ab-tooltip-fg: color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc(var(--ab-private-gw) * 100%),
+      var(--ab-color-base-100)
+    );
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "textarea",
+  "base": "textarea",
+  "category": "forms",
+  "native": "<textarea>",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["outline", "ghost"]
+  },
+  "color": ["ink"],
+  "scale": ["height", "padding", "font-size"],
+  "surfaces": [
+    {
+      "selector": ".textarea",
+      "role": "container"
+    }
+  ]
+}

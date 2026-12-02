@@ -1,0 +1,7 @@
+/* Range, glass: the knob. The track stays opaque, so its value is legible. */
+
+@layer abgin.appearance {
+  .range {
+    --ab-range-thumb: var(--ab-material-text-fill);
+  }
+}

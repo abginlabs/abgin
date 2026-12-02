@@ -1,0 +1,71 @@
+/* Dropdown: <div class="dropdown"> with a button and a .dropdown-menu popover it opens. The panel holds a .menu or anything
+   else; role="menu" needs @abgin/ui/dropdown for its keys. */
+
+@layer abgin.components {
+  .dropdown {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+
+  .dropdown-menu {
+    --ab-dropdown-max-size: 24rem;
+  }
+  /* @include panel dropdown-menu */
+  .dropdown-menu {
+    --ab-dropdown-min-size: min(10rem, 100vi - var(--ab-space) * 4);
+
+    min-inline-size: min(10rem, 100%);
+  }
+  .dropdown-menu:where([popover]) {
+    min-inline-size: var(--ab-dropdown-min-size);
+  }
+  @supports (inline-size: anchor-size(inline)) {
+    .dropdown-menu:where([popover]) {
+      min-inline-size: max(var(--ab-dropdown-min-size), anchor-size(inline, 0px));
+    }
+  }
+
+  /* @include anchored dropdown-menu */
+
+  /* @include anchored-mixed dropdown-menu */
+
+  /* A submenu opens beside its item. */
+  .dropdown-menu :where(.dropdown-menu:not([data-placement])) {
+    --ab-private-side: self-inline-end;
+    --ab-private-align: var(--ab-private-align-inline);
+  }
+  @supports (position-area: self-block-end) {
+    .dropdown-menu .dropdown-menu:where([popover]:not([data-placement])) {
+      min-inline-size: var(--ab-dropdown-min-size);
+      margin-block: 0;
+      margin-inline: 2px;
+    }
+  }
+
+  /* A size for the button and the menu; an own size wins. */
+  .dropdown-xs {
+    --ab-private-height: var(--ab-control-height-xs);
+    --ab-private-padding: var(--ab-control-padding-xs);
+    --ab-private-text: var(--ab-control-text-xs);
+  }
+  .dropdown-sm {
+    --ab-private-height: var(--ab-control-height-sm);
+    --ab-private-padding: var(--ab-control-padding-sm);
+    --ab-private-text: var(--ab-control-text-sm);
+  }
+  .dropdown-md {
+    --ab-private-height: var(--ab-control-height-md);
+    --ab-private-padding: var(--ab-control-padding-md);
+    --ab-private-text: var(--ab-control-text-md);
+  }
+  .dropdown-lg {
+    --ab-private-height: var(--ab-control-height-lg);
+    --ab-private-padding: var(--ab-control-padding-lg);
+    --ab-private-text: var(--ab-control-text-lg);
+  }
+  .dropdown-xl {
+    --ab-private-height: var(--ab-control-height-xl);
+    --ab-private-padding: var(--ab-control-padding-xl);
+    --ab-private-text: var(--ab-control-text-xl);
+  }
+}

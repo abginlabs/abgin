@@ -1,0 +1,13 @@
+{
+  "name": "dropdown",
+  "base": "dropdown",
+  "category": "overlays",
+  "native": "<div popover>, <ul popover role=\"menu\">",
+  "parts": ["menu"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "javascript": "optional",
+  "module": "dropdown",
+  "surfaces": [{ "selector": ".dropdown-menu", "role": "overlay" }]
+}

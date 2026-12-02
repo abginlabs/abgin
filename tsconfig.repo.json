@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    // Type checking only: tests and fixtures name the packages as consumers do. Node resolves them through
+    // workspace links, browser tests through the fixture page's import map.
+    "paths": {
+      "@abgin/core": ["./packages/core/src/index.ts"],
+      "@abgin/core/*": ["./packages/core/src/*.ts"],
+      "@abgin/css/select": ["./packages/css/src/select.ts"],
+      "@abgin/ui/*": ["./packages/ui/src/*.ts"],
+      "@abgin/glass": ["./packages/glass/src/index.ts"],
+      "@abgin/glass/*": ["./packages/glass/src/*.ts"],
+      // Browser tests only: internal modules of the built package (not package exports).
+      "glass-internal/*": ["./packages/glass/src/*.ts"],
+      "glass-harness": ["./tests/browser/fixtures/glass-harness.d.ts"]
+    }
+  },
+  "include": [
+    "tools/**/*.ts",
+    "tests/**/*.ts",
+    "packages/*/tests/**/*.ts",
+    "packages/*/scripts/**/*.ts",
+    "apps/*/src/**/*.ts",
+    "apps/*/*.config.ts",
+    "*.config.ts"
+  ],
+  "exclude": ["**/dist/**", "**/node_modules/**", "tests/size/.build/**", "packages/css/tests/fixtures/**"]
+}

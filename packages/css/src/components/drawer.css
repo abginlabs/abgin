@@ -1,0 +1,133 @@
+/* Drawer: a panel at an edge of the viewport. Modal: <dialog class="drawer">, like a modal. Not modal:
+   <div class="drawer" popover>, like a popover. Inline-start by default; drawer-end and drawer-block-end move it. */
+
+@layer abgin.components {
+  .drawer {
+    --ab-drawer-size: 20rem;
+    --ab-drawer-padding: calc(var(--ab-space) * 5);
+    --ab-drawer-scrim: var(--ab-color-scrim);
+    --ab-private-drawer-fill: var(--ab-color-base-100);
+    --ab-drawer-bg: var(--ab-private-drawer-fill);
+    --ab-drawer-border: var(--ab-color-border);
+    --ab-drawer-shadow: var(--ab-elevation-4);
+    --ab-drawer-radius: var(--ab-radius-container);
+    --ab-private-away: calc(-100% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    inline-size: min(var(--ab-drawer-size), 100vi - var(--ab-space) * 12);
+    block-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: var(--ab-drawer-padding);
+    padding-block: max(var(--ab-drawer-padding), env(safe-area-inset-top))
+      max(var(--ab-drawer-padding), env(safe-area-inset-bottom));
+    border: var(--ab-border-width) solid var(--ab-drawer-border);
+    border-start-start-radius: 0;
+    border-start-end-radius: var(--ab-drawer-radius);
+    border-end-end-radius: var(--ab-drawer-radius);
+    border-end-start-radius: 0;
+    background-color: var(--ab-drawer-bg);
+    box-shadow: var(--ab-drawer-shadow);
+    color: var(--ab-color-base-content);
+    overflow: auto;
+    overflow-wrap: break-word;
+    overscroll-behavior: contain;
+    transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .drawer-end {
+    --ab-private-away: calc(100% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
+
+    inset-inline: auto 0;
+    border-start-start-radius: var(--ab-drawer-radius);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    border-end-start-radius: var(--ab-drawer-radius);
+  }
+  .drawer-block-end {
+    --ab-private-away: 0 calc(100% * var(--ab-motion-scale));
+
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    max-block-size: calc(100dvb - var(--ab-space) * 12);
+    border-start-start-radius: var(--ab-drawer-radius);
+    border-start-end-radius: var(--ab-drawer-radius);
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .drawer::backdrop {
+    background-color: transparent;
+    transition: background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .drawer:where(:modal)::backdrop {
+    background-color: var(--ab-drawer-scrim);
+  }
+  .drawer:where(dialog:not([open]), [popover]:not(:popover-open)) {
+    translate: var(--ab-private-away);
+  }
+  @starting-style {
+    .drawer:where(dialog[open], :popover-open) {
+      translate: var(--ab-private-away);
+    }
+    .drawer:where(:modal)::backdrop {
+      background-color: transparent;
+    }
+  }
+  @supports (overlay: auto) {
+    .drawer {
+      transition:
+        translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        display calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete;
+    }
+    .drawer::backdrop {
+      transition:
+        background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) allow-discrete;
+    }
+  }
+
+  .drawer-xs {
+    --ab-drawer-size: 14rem;
+  }
+  .drawer-sm {
+    --ab-drawer-size: 16rem;
+  }
+  .drawer-md {
+    --ab-drawer-size: 20rem;
+  }
+  .drawer-lg {
+    --ab-drawer-size: 28rem;
+  }
+  .drawer-xl {
+    --ab-drawer-size: 36rem;
+  }
+
+  /* As for the modal: the page does not scroll behind a modal drawer, and nothing has to be undone. */
+  :root:has(.drawer:modal) {
+    overflow: hidden;
+    scrollbar-gutter: var(--ab-scroll-gutter, stable);
+  }
+
+  @supports not selector(:popover-open) {
+    .drawer:where([popover]) {
+      position: static;
+      translate: none;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .drawer {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .drawer {
+      border-color: CanvasText;
+    }
+  }
+}

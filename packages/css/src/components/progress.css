@@ -1,0 +1,99 @@
+/* Progress: <progress class="progress" value="40" max="100" aria-label="Upload">. Without a value it is indeterminate. */
+
+@layer abgin.components {
+  @keyframes ab-progress {
+    from {
+      background-position: calc(100% - 100% * var(--ab-private-progress-start, 0)) 0;
+    }
+    to {
+      background-position: calc(100% * var(--ab-private-progress-start, 0)) 0;
+    }
+  }
+
+  .progress {
+    --ab-progress-color: var(--ab-color-primary);
+    --ab-private-progress-vivid: initial;
+    --ab-progress-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-progress-ink, var(--ab-private-ink-primary)),
+      var(--ab-progress-color)
+    );
+    --ab-progress-fill: var(--ab-private-progress-vivid, var(--ab-progress-color));
+    --ab-progress-track: color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100));
+    --ab-progress-size: 0.5rem;
+
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--ab-progress-size);
+    border: 0;
+    border-radius: var(--ab-progress-radius, var(--ab-radius-pill));
+    background-color: var(--ab-progress-track);
+    overflow: hidden;
+  }
+  .progress::-webkit-progress-bar {
+    background-color: transparent;
+  }
+  /* The line at the end keeps 3:1 against the track for light colors. */
+  .progress::-webkit-progress-value {
+    border-radius: inherit;
+    background-color: var(--ab-progress-fill);
+    box-shadow: inset 0 0 0 1px var(--ab-progress-text);
+    transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .progress::-moz-progress-bar {
+    border-radius: inherit;
+    background-color: var(--ab-progress-fill);
+    box-shadow: inset 0 0 0 1px var(--ab-progress-text);
+  }
+
+  /* Indeterminate: a stripe that moves along the inline axis, or with reduced motion a still pattern. */
+  .progress:where(:indeterminate) {
+    background-image: linear-gradient(90deg, transparent 0 25%, var(--ab-progress-fill) 25% 75%, transparent 75%);
+    background-size: 200% 100%;
+    animation: ab-progress calc(1.6s * var(--ab-motion-scale)) linear infinite;
+    animation-direction: normal;
+  }
+  .progress:where(:indeterminate)::-moz-progress-bar {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  /* @colors */
+
+  .progress-xs {
+    --ab-progress-size: 0.125rem;
+  }
+  .progress-sm {
+    --ab-progress-size: 0.25rem;
+  }
+  .progress-md {
+    --ab-progress-size: 0.5rem;
+  }
+  .progress-lg {
+    --ab-progress-size: 0.75rem;
+  }
+  .progress-xl {
+    --ab-progress-size: 1rem;
+  }
+
+  @media (forced-colors: active) {
+    .progress {
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      forced-color-adjust: none;
+    }
+    .progress::-webkit-progress-value {
+      background-color: Highlight;
+      box-shadow: none;
+    }
+    .progress::-moz-progress-bar {
+      background-color: Highlight;
+      box-shadow: none;
+    }
+    .progress:where(:indeterminate) {
+      background-image: linear-gradient(90deg, Canvas 0 25%, Highlight 25% 75%, Canvas 75%);
+    }
+  }
+}

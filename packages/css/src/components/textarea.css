@@ -1,0 +1,11 @@
+/* Multi-line text field: <textarea class="textarea" rows="4">. It can be made taller, never wider than its column. */
+
+@layer abgin.components {
+  /* @include text-control */
+
+  .textarea {
+    min-block-size: calc(var(--ab-textarea-height) * 2);
+    padding-block: calc(var(--ab-space) * 2);
+    resize: block;
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "abgin-workspace",
+  "private": true,
+  "description": "Abgin monorepo: workspace root (not published).",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" run build",
+    "typecheck": "tsc -b && tsc -p tsconfig.repo.json --noEmit",
+    "lint": "eslint . && stylelint \"packages/css/src/**/*.css\" \"apps/*/src/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm run test:unit",
+    "test:unit": "vitest run",
+    "test:browser": "pnpm --filter @abgin/playground run build && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "bench": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c playwright.bench.config.ts",
+    "bench:release": "pnpm --filter @abgin/playground run build && ABGIN_RELEASE_BENCH=1 pnpm run bench --grep \"release scenarios\"",
+    "browsers:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install firefox",
+    "check:boundaries": "node tools/check-boundaries.ts",
+    "check:exports": "node tools/check-exports.ts",
+    "check:api": "node tools/check-api.ts",
+    "handoff:prepare": "node tools/website-handoff/cli.ts prepare",
+    "handoff:verify": "node tools/website-handoff/cli.ts verify",
+    "handoff:dispatch": "node tools/website-handoff/cli.ts dispatch",
+    "size": "node tools/size.ts",
+    "dev": "pnpm --filter @abgin/playground run dev",
+    "verify": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:boundaries && pnpm run check:exports && pnpm run check:api && pnpm run size"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@axe-core/playwright": "catalog:",
+    "@eslint/js": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "browserslist": "catalog:",
+    "eslint": "catalog:",
+    "globals": "catalog:",
+    "lightningcss": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "rolldown": "catalog:",
+    "stylelint": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}

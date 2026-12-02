@@ -1,0 +1,38 @@
+/* Link: <a class="link" href="/terms">Terms</a>. Always underlined, so it is not recognizable by color alone. */
+
+@layer abgin.components {
+  .link {
+    --ab-link-color: var(--ab-color-primary);
+    --ab-link-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-link-ink, var(--ab-private-ink-primary)),
+      var(--ab-link-color)
+    );
+
+    color: var(--ab-link-text);
+    text-decoration-line: underline;
+    text-decoration-thickness: max(1px, 0.0625em);
+    text-underline-offset: 0.2em;
+    border-radius: var(--ab-radius-indicator);
+    cursor: pointer;
+  }
+  .link:where(:hover, :active) {
+    text-decoration-thickness: max(2px, 0.125em);
+  }
+  .link:where([aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* @colors */
+
+  @media (forced-colors: active) {
+    .link {
+      color: LinkText;
+    }
+    .link:where([aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}
