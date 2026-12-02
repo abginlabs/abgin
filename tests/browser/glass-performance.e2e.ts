@@ -108,10 +108,15 @@ test("hit tests: nine per surface for a change, three while surfaces move, none 
     const h = await import("glass-harness");
     const { controller, state } = (window as unknown as { glass: Glass }).glass;
     let hits = 0;
+    let movingHits: Map<number, number> | undefined;
     const prototype = Document.prototype as unknown as Record<string, (...args: number[]) => Element[]>;
     const original = prototype["elementsFromPoint"]!;
     prototype["elementsFromPoint"] = function (this: Document, ...args: number[]) {
       hits++;
+      if (movingHits) {
+        const pass = controller.stats().passes;
+        movingHits.set(pass, (movingHits.get(pass) ?? 0) + 1);
+      }
       return original.apply(this, args);
     };
     const settle = async () => {
@@ -123,21 +128,60 @@ test("hit tests: nine per surface for a change, three while surfaces move, none 
     await settle();
     controller.refresh();
     const change = await settle();
-    // A transition elsewhere moves every surface in every frame.
-    const moving: number[] = [];
-    document.getElementById("above")!.classList.add("move");
-    const transition = { ended: false };
-    document.getElementById("above")!.addEventListener("transitionend", () => {
-      transition.ended = true;
-    });
-    let passes = controller.stats().passes;
-    while (!transition.ended) {
-      await h.frame();
-      const now = controller.stats().passes;
-      if (now !== passes) moving.push(hits);
-      hits = 0;
-      passes = now;
+    // Step the actual height transition one small interval per browser frame. Keep the samples
+    // inside the reuse time and distance limits even when CI stalls between rendered frames.
+    const above = document.getElementById("above")!;
+    above.classList.add("move");
+    const animation = above.getAnimations()[0];
+    const duration = animation?.effect?.getComputedTiming().activeDuration;
+    if (!animation || typeof duration !== "number" || duration <= 0) {
+      throw new Error("The height transition did not start.");
     }
+    animation.pause();
+    await animation.ready;
+    animation.currentTime = 0;
+
+    const firstPass = controller.stats().passes;
+    const requestFrame = window.requestAnimationFrame.bind(window);
+    const realNow = performance.now.bind(performance);
+    const started = realNow();
+    let elapsed = 0;
+    let lastFrame: number | undefined;
+    const sampledPasses = new Map<number, number>();
+    movingHits = sampledPasses;
+    window.requestAnimationFrame = (callback) =>
+      requestFrame((time) => {
+        if (!movingHits) {
+          callback(time);
+          return;
+        }
+        if (time !== lastFrame) {
+          lastFrame = time;
+          elapsed += 16;
+          animation.currentTime = Math.min(elapsed, duration);
+        }
+        performance.now = () => started + elapsed;
+        try {
+          callback(time);
+        } finally {
+          performance.now = realNow;
+        }
+      });
+    try {
+      while (elapsed < duration) await h.frame();
+      await h.frame();
+    } finally {
+      movingHits = undefined;
+      window.requestAnimationFrame = requestFrame;
+      performance.now = realNow;
+      animation.finish();
+    }
+    const lastPass = controller.stats().passes;
+    const moving = Array.from(
+      { length: lastPass - firstPass },
+      (_, index) => sampledPasses.get(firstPass + index + 1) ?? 0,
+    );
+    hits = 0;
     await new Promise((resolve) => setTimeout(resolve, 600));
     const rest = await settle();
     const frames = controller.stats().framesRequested;

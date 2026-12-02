@@ -1,0 +1,383 @@
+{
+  "sourceRepository": "abginlabs/abgin",
+  "targetRepository": "abginlabs/website",
+  "approvalReference": "https://github.com/abginlabs/abgin/pull/1",
+  "frameworkVersion": "0.1.0",
+  "intendedVersionContext": "candidate",
+  "packageSource": {
+    "revision": "23792e7b4db4ccd6ee22dc3194f717eaf56fb970",
+    "tree": "cddb1a305a21875511be922ce2d26e0f311e4eed"
+  },
+  "schemaVersion": 2,
+  "mode": "documentation",
+  "releaseStatus": "candidate",
+  "documentation": {
+    "previous": {
+      "revision": "23792e7b4db4ccd6ee22dc3194f717eaf56fb970",
+      "tree": "cddb1a305a21875511be922ce2d26e0f311e4eed"
+    },
+    "proposed": {
+      "revision": "d2cc9e7f8bd082bbd2f4fa5d689535027e7853a3",
+      "tree": "95e29c5f69ea8b1495355d7b4850b50801f11584"
+    },
+    "changedPaths": [
+      "docs/components/button.md"
+    ],
+    "maintenance": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "package": {
+          "gitObject": "44b85eb6615a561b40604de14a57096add023d6d",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "44b85eb6615a561b40604de14a57096add023d6d",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "846da1fe886cd23fec5d316423b08968f81a988c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "playwright.config.ts",
+        "package": {
+          "gitObject": "2dbac373b5e73d539679eeba1ef8a388e85b1ec3",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "2dbac373b5e73d539679eeba1ef8a388e85b1ec3",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "d16a1ac8c5e39c62a42ea80518b8287cb2aa2b29",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/dialogs.e2e.ts",
+        "package": {
+          "gitObject": "5e1bfab4562b95cbc90f9d50f0ec328ca5043056",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "5e1bfab4562b95cbc90f9d50f0ec328ca5043056",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "ce51cce0a961749d1c74c81c8807a1f56ab84da1",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/doc-compositions.e2e.ts",
+        "package": {
+          "gitObject": "f1e699f5e6d0390ad41ab5efbd71b7033094a92a",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "f1e699f5e6d0390ad41ab5efbd71b7033094a92a",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "01077038bde9fbe3e3c82281770802e3ba3c0015",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-background.e2e.ts",
+        "package": {
+          "gitObject": "431ccc3f3496c3844588d88251124f4882fd0e83",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "431ccc3f3496c3844588d88251124f4882fd0e83",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "aee97454f1e98001e8d4aa3929ff86f32fc5fbfc",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-corners.e2e.ts",
+        "package": {
+          "gitObject": "c463c9e2bd36c3c017386e1f099725b3165480b1",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "c463c9e2bd36c3c017386e1f099725b3165480b1",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "f82d3cfc3933d9f71d763f7f1c9e98e9d5ae04e0",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-layout-measure.e2e.ts",
+        "package": {
+          "gitObject": "b399f71ddaee288ba666d06ceadcf03f89ef65d1",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "b399f71ddaee288ba666d06ceadcf03f89ef65d1",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "d43856283b791f7b9a4b62b81c0d5c59e56293bc",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-layout.e2e.ts",
+        "package": {
+          "gitObject": "aab2d62c8bdbc57f50693ba634474542bd8c67a6",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "aab2d62c8bdbc57f50693ba634474542bd8c67a6",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "60e98dc27a3990e39b45ea3c73f2a67da8c4058c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-material.e2e.ts",
+        "package": {
+          "gitObject": "4d4c4cd131f517e352f20b89a78467d3da5b39bf",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "4d4c4cd131f517e352f20b89a78467d3da5b39bf",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "2c05a45ac55335f67d0a2154e4d2da992f991a18",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-motion.e2e.ts",
+        "package": {
+          "gitObject": "437288c2c7c872baa5e1854b3481c4899a3bb7ae",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "437288c2c7c872baa5e1854b3481c4899a3bb7ae",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "5a443af8e754faa363faee5609d620c027016d0d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-ownership.e2e.ts",
+        "package": {
+          "gitObject": "6ecdecfaa8ef6bf7b8cfd24225ebfea0bf08d04b",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "6ecdecfaa8ef6bf7b8cfd24225ebfea0bf08d04b",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "c9c11d6d44f49cd8282565489d488167e0f227f0",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-performance.e2e.ts",
+        "package": {
+          "gitObject": "a10d4c06720de315e0b95b179284cff11cac939f",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "a10d4c06720de315e0b95b179284cff11cac939f",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "f3da0a64d8f868627f6df47851fbd827589e5850",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-preferences.e2e.ts",
+        "package": {
+          "gitObject": "b20577737a032767a367e828211d14738a3a1e6d",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "b20577737a032767a367e828211d14738a3a1e6d",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "a3d91be92ba5c1bfd8acbf6da88522dbbc10b069",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-shapes-measure.e2e.ts",
+        "package": {
+          "gitObject": "0ca94c7c5d4be4a2b37df4e78e8d641b75bc3b42",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "0ca94c7c5d4be4a2b37df4e78e8d641b75bc3b42",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "ec0fd5e649bdbbc8c9b7f85ba119ca1b8fe1ff8f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-shapes.e2e.ts",
+        "package": {
+          "gitObject": "40894a2f52d9430831f508fe7322fdb598bfac9e",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "40894a2f52d9430831f508fe7322fdb598bfac9e",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "0b701080a1f2c234718231f38efa2efc628585d8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/glass-transforms.e2e.ts",
+        "package": {
+          "gitObject": "6a7d5f943d5310004981b25107e19bec4423efbc",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "6a7d5f943d5310004981b25107e19bec4423efbc",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "a9809f8e3d7688377868050b8e0a4d938b179da6",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/global-setup.ts",
+        "package": {
+          "gitObject": "96450e978126b78de85a54c593106ed2e5bb845e",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "96450e978126b78de85a54c593106ed2e5bb845e",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "e7c2615b744ac1d1ad554d919ac2426618e6498a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/browser/overlays.e2e.ts",
+        "package": {
+          "gitObject": "62d008e01d570b86917f53d5dc9cf3bf7cbb2b56",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "62d008e01d570b86917f53d5dc9cf3bf7cbb2b56",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "d294ff8a1591d759f9d67283961681220e334502",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/unit/website-handoff-source.spec.ts",
+        "package": {
+          "gitObject": "d4ee0ae1100c1d66b4a70f3c6f05b3f9bda14907",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "d4ee0ae1100c1d66b4a70f3c6f05b3f9bda14907",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "fa600c6e9b18771ca17871feafc871f4fa215bb0",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/website-handoff/maintenance-scope.ts",
+        "package": {
+          "gitObject": "94e83b2f79866c007abb91484949661c63d7cca3",
+          "mode": "100644"
+        },
+        "previous": {
+          "gitObject": "94e83b2f79866c007abb91484949661c63d7cca3",
+          "mode": "100644"
+        },
+        "proposed": {
+          "gitObject": "3faef22185ddb9d7c8edd1894d7199a78e11e37b",
+          "mode": "100644"
+        }
+      }
+    ]
+  },
+  "packageArtifactReference": {
+    "kind": "candidate-zip",
+    "sha256": "083760cb208eb76b7c9150c290bdcac060f03be7f00214faa1295b31818c6e53",
+    "packages": [
+      {
+        "name": "@abgin/core",
+        "path": "package-candidates/abgin-core-0.1.0.tgz",
+        "bytes": 23453,
+        "sha256": "b3cc6e741eface9af87d3803290a13f4c956e0c1974b14b928931411ba827292",
+        "sha512": "5a166c2ce446dd81e544cbd5789f63f7bc0779496cfeb5902740d1ecbaa9e01f78233180e0dc91570db68adcabe5aa698176b61119eef5fe7747133fdd14758b",
+        "integrity": "sha512-WhZsLORG3YHlRMvVeJ9j97wHeUls/rWQJ0DR7Lqp4B94IzGA4NyRVw22ityr5appgXa2ERnu9f53RxM/3RR1iw=="
+      },
+      {
+        "name": "@abgin/css",
+        "path": "package-candidates/abgin-css-0.1.0.tgz",
+        "bytes": 119721,
+        "sha256": "dfb8bf5a72cfd9906c5589cb7c5af40ef24cf80459199a0b2cff7f41fd011469",
+        "sha512": "ff393bcb7a0c564ab635d195447bf23af12b592aef8ab7cb75a5eaec63607c0c154d59e3b4e9d04758eba16dbd71856399fcc0aceaa70323cf3361ba55527b6f",
+        "integrity": "sha512-/zk7y3oMVkq2NdGVRHvyOvErWSrvirfLdaXq7GNgfAwVTVnjtOnQR1jroW29cYVjmfzArOqnAyPPM2G6VVJ7bw=="
+      },
+      {
+        "name": "@abgin/ui",
+        "path": "package-candidates/abgin-ui-0.1.0.tgz",
+        "bytes": 80919,
+        "sha256": "9bb791e9c5e2ec47a6d7cc2cad1df23cf9c9372f1942dca14e955cdd186d05b5",
+        "sha512": "26ea0420f436db2db63cedbd4ef103b287e035258ab8af39ab754f490979ba752dfd5af77614c523f042a01106af8fa3b560b09421da8ad56ce94f726b2849bf",
+        "integrity": "sha512-JuoEIPQ22y22PO29TvEDsofgNSWKuK85q3VPSQl5unUt/Vr3dhTFI/BCoBEGr4+jtWCwlCHaitVs6U9yayhJvw=="
+      },
+      {
+        "name": "@abgin/glass",
+        "path": "package-candidates/abgin-glass-0.1.0.tgz",
+        "bytes": 316517,
+        "sha256": "b8112175b2c661797a1fb8fc0ae2e5ba778db7b0eb3ea8a06e72e9c6f1b15a0a",
+        "sha512": "c48a2a19cdc1b799e45545b73416c3c9c01ea37ca8300331b64332340b2903fa11a54a1a0e7f9814f57c0a6c4306b247c5cab8a5d8f3cffa2648828c7a88fa51",
+        "integrity": "sha512-xIoqGc3Bt5nkVUW3NBbDycAeo3yoMAMxtkMyNAspA/oRpUoaDn+YFPV8CmxDBrJHxcq4pdjzz/omSIKMeoj6UQ=="
+      },
+      {
+        "name": "@abgin/tailwind",
+        "path": "package-candidates/abgin-tailwind-0.1.0.tgz",
+        "bytes": 34976,
+        "sha256": "d3d63adfe5f626081bb30cbd28fd82dcffaeb801f2e9181b31d33c244e6ae9e0",
+        "sha512": "2fdfb0d3c44c4ad85f3bb7f5a2517eed0a81e393b0d45dcb1562a5bc355dffa828fca1cf5cf1cfbbf31ff15ea87d75665ddb90c8af604a85bb3bd1095c1d35c8",
+        "integrity": "sha512-L9+w08RMSthfO7f1olF+7QqB45Ow1F3LFWKlvDVd/6go/KHPXPHPu/Mf8V6ofXVmXduQyK9gSoW7O9EJXB01yA=="
+      },
+      {
+        "name": "abgin",
+        "path": "package-candidates/abgin-0.1.0.tgz",
+        "bytes": 367038,
+        "sha256": "30ed804ee865cb26fc7b669a13694a4470f0a196a5ddfc3e8be908a55ea855bc",
+        "sha512": "23a1292da114c74ee6fc49287ef8e0bb6a841e2d6d9cccc1912d9c61c83dc6466dbd6dc16aa0ba3e41134233380c69f082f577dcfa7a3d6987d39496e791d8da",
+        "integrity": "sha512-I6EpLaEUx07m/Ekofvjgu2qEHi1tnMzBkS2cYcg9xkZtvW3BaqC6PkETQjM4DGnwgvV33Pp6PWmH05SW55HY2g=="
+      }
+    ]
+  }
+}

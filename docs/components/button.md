@@ -38,6 +38,9 @@ Element: `<button>`, `<a>`. JavaScript: none.
 | Pressed | `aria-pressed="true"` | Darker, with a ring |
 | Busy | `aria-busy="true"` | A spinner before the label; in icon-only buttons in the place of the icon |
 
+To prevent duplicate form submissions, have the form's `submit` handler ignore new submissions while a request is pending.
+Set `aria-busy="true"` on the submit button during that request to show the spinner.
+
 ## Accessibility
 
 - Set `type="button"` for an action that should leave its form untouched. The native default is `submit`.
