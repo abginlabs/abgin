@@ -432,7 +432,14 @@ test("layout animations elsewhere are followed on the GPU, and nothing runs afte
         "beforeend",
         '<style>@keyframes bar { to { width: 80px } } #bar { position: absolute; left: 10px; top: 280px; height: 4px; width: 10px; animation: bar 0.5s linear infinite alternate }</style><div id="bar"></div>',
       );
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    // The layout watcher counts frames. A fixed delay can end before it has seen 30 stationary frames.
+    await h.waitFor(() =>
+      document
+        .getElementById("bar")!
+        .getAnimations()
+        .some((a) => a.playState === "running"),
+    );
+    await h.frames(40);
     const e = controller.stats();
     await new Promise((resolve) => setTimeout(resolve, 1200));
     const f = controller.stats();

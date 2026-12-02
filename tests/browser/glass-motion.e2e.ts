@@ -1660,7 +1660,8 @@ test("idle, listeners, and resources: no frames after rest, one listener set for
 }) => {
   const errors = pageErrors(page);
   const many = (n: number) =>
-    Array.from({ length: n }, (_, i) => at(`b${i}`, 10 + (i % 8) * 95, 10 + Math.floor(i / 8) * 58, 88, 48)).join("");
+    // Keep all 40 surfaces and the 20 concurrent animations, with less raster work per surface.
+    Array.from({ length: n }, (_, i) => at(`b${i}`, 10 + (i % 8) * 68, 10 + Math.floor(i / 8) * 44, 60, 32)).join("");
   const counts: Record<string, unknown> = {};
   for (const n of [1, 40]) {
     await start(page, STAGE(many(n)));
@@ -1924,7 +1925,11 @@ test("pen: hover light, press, native click, and drag with its own threshold", a
 test("motion page (apps/playground/motion.html): every control drives the implementation", async ({ page }) => {
   const errors = pageErrors(page);
   await page.setViewportSize({ width: 1280, height: 2600 });
-  await page.goto("/apps/playground/dist/motion.html?software");
+  await page.goto("/apps/playground/dist/motion.html?software", { waitUntil: "domcontentloaded" });
+  // This scenario exercises the controls and rendered layers. The performance suite drives adaptive quality.
+  await page.locator("#scenes").evaluate((scenes) => {
+    scenes.setAttribute("data-quality", "balanced");
+  });
   await page.locator("html[data-ready]").waitFor({ state: "attached" });
   const status = page.locator("#status");
   const diagnostics = page.locator("#diagnostics");

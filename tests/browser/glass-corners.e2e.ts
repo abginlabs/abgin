@@ -13,6 +13,7 @@ import { glassPage } from "./glass-helpers.ts";
 test.describe.configure({ mode: "default", timeout: 90000 });
 
 const MARGIN = 4;
+const CIRCULAR_SAMPLES = 4;
 /**
  * Largest coverage difference on one pixel, a quarter of a pixel at most: the field is within 0.06 of the exact area
  * coverage of these shapes, and the browsers' own anti-aliasing within 0.13 (Chrome, Edge) and 0.21 (Firefox).
@@ -65,7 +66,7 @@ const settle = (page: Page) =>
     const h = await import("glass-harness");
     const { state } = (window as unknown as { glass: Glass }).glass;
     await h.frames(2);
-    await h.waitFor(() => document.getAnimations().length === 0, 3000).catch(() => {});
+    await h.waitFor(() => document.getAnimations().length === 0, 3000);
     await h.quiet(state);
   });
 
@@ -74,45 +75,99 @@ const geometry = (page: Page, id: string): Promise<CssGeometry> =>
 
 /** One page without Abgin per browser context, for the reference renderings. */
 const references = new WeakMap<BrowserContext, Promise<Page>>();
+const sampledContexts = new WeakMap<Page, Map<number, Promise<BrowserContext>>>();
+
+test.afterEach(async ({ page }) => {
+  for (const context of sampledContexts.get(page)?.values() ?? []) await (await context).close();
+});
+
+function referenceContext(page: Page, samplesPerAxis: number): Promise<BrowserContext> {
+  let contexts = sampledContexts.get(page);
+  if (!contexts) {
+    contexts = new Map();
+    sampledContexts.set(page, contexts);
+  }
+  let context = contexts.get(samplesPerAxis);
+  if (!context) {
+    context = page
+      .evaluate(() => devicePixelRatio)
+      .then((scale) =>
+        page
+          .context()
+          .browser()!
+          .newContext({
+            deviceScaleFactor: scale * samplesPerAxis,
+            viewport: { width: 100, height: 100 },
+          }),
+      );
+    contexts.set(samplesPerAxis, context);
+  }
+  return context;
+}
+
+function waitForPaint(page: Page): Promise<void> {
+  return page.evaluate(async () => {
+    for (let frame = 0; frame < 2; frame++) {
+      await new Promise<void>((ready) => {
+        requestAnimationFrame(() => {
+          ready();
+        });
+      });
+    }
+  });
+}
 
 /** The browser's rendering of CSS boxes, black on white, in a page without Abgin (base64 PNG). */
 async function cssMask(
-  context: BrowserContext,
+  page: Page,
   width: number,
   height: number,
   boxes: readonly { x: number; y: number; css: CssGeometry }[],
+  samplesPerAxis = 1,
 ): Promise<string> {
-  const opened = references.get(context) ?? context.newPage();
-  references.set(context, opened);
-  const reference = await opened;
-  await reference.setContent(
-    `<!doctype html><body style="margin: 0; background: #fff">${boxes
-      .map(({ x, y, css }) => {
-        const corners = ["top-left", "top-right", "bottom-right", "bottom-left"]
-          .map((c, i) => {
-            const shape = css.shapes[i] ? `corner-${c}-shape: ${css.shapes[i]};` : "";
-            return `border-${c}-radius: ${css.radii[i]}; ${shape}`;
-          })
-          .join(" ");
-        return `<div style="position: absolute; left: ${MARGIN + x}px; top: ${MARGIN + y}px; width: ${css.width}px; height: ${css.height}px; background: #000; ${corners}"></div>`;
-      })
-      .join("")}</body>`,
-  );
-  const png = await reference.screenshot({
-    clip: { x: 0, y: 0, width: width + 2 * MARGIN, height: height + 2 * MARGIN },
-  });
-  return png.toString("base64");
+  const clip = { x: 0, y: 0, width: width + 2 * MARGIN, height: height + 2 * MARGIN };
+  try {
+    const context = samplesPerAxis === 1 ? page.context() : await referenceContext(page, samplesPerAxis);
+    const opened = references.get(context) ?? context.newPage();
+    references.set(context, opened);
+    const reference = await opened;
+    await reference.bringToFront();
+    // Keep the high-DPR viewport tightly sized to the CSS sample, including at a fixture device pixel ratio of 2.
+    if (samplesPerAxis !== 1)
+      await reference.setViewportSize({ width: Math.ceil(clip.width), height: Math.ceil(clip.height) });
+    await reference.setContent(
+      `<!doctype html><body style="margin: 0; background: #fff">${boxes
+        .map(({ x, y, css }) => {
+          const corners = ["top-left", "top-right", "bottom-right", "bottom-left"]
+            .map((c, i) => {
+              const shape = css.shapes[i] ? `corner-${c}-shape: ${css.shapes[i]};` : "";
+              return `border-${c}-radius: ${css.radii[i]}; ${shape}`;
+            })
+            .join(" ");
+          return `<div style="position: absolute; left: ${MARGIN + x}px; top: ${MARGIN + y}px; width: ${css.width}px; height: ${css.height}px; background: #000; ${corners}"></div>`;
+        })
+        .join("")}</body>`,
+    );
+    await waitForPaint(reference);
+    return (await reference.screenshot({ clip })).toString("base64");
+  } finally {
+    // Headed Firefox pauses animation frames in the background. Subsequent GPU checks need the fixture active.
+    await page.bringToFront();
+  }
 }
 
-/** Compares a surface's own layer with the browser's rendering of its computed corners. */
+/**
+ * Compares a layer with browser-rendered CSS, averaging subpixel coverage before the comparison. Native CSS
+ * rasterization quantizes edge coverage differently across Chromium renderers. The compositor test below still
+ * compares the actual page at native resolution.
+ */
 async function compare(
   page: Page,
   id: string,
-  context = page.context(),
-  samplesPerAxis = 1,
+  samplesPerAxis = CIRCULAR_SAMPLES,
 ): Promise<{ css: CssGeometry; error: MaskError }> {
   const css = await geometry(page, id);
-  const png = await cssMask(context, css.width, css.height, [{ x: 0, y: 0, css }]);
+  const png = await cssMask(page, css.width, css.height, [{ x: 0, y: 0, css }], samplesPerAxis);
   const error = await page.evaluate(
     async ({ id, png, margin, samplesPerAxis }) => {
       const h = await import("glass-harness");
@@ -158,12 +213,12 @@ async function composite(
   await page.evaluate((id) => {
     document.getElementById(id)!.style.visibility = "hidden";
   }, id);
-  await page.waitForTimeout(120);
+  await waitForPaint(page);
   const hidden = (await page.screenshot({ clip })).toString("base64");
   await page.evaluate((id) => {
     document.getElementById(id)!.style.visibility = "";
   }, id);
-  const mask = await cssMask(page.context(), css.width, css.height, [{ x: 0, y: 0, css }]);
+  const mask = await cssMask(page, css.width, css.height, [{ x: 0, y: 0, css }]);
   return page.evaluate(
     async ({ shown, hidden, mask }) => {
       const read = async (png: string) => {
@@ -260,7 +315,7 @@ test("a radius as long as the side: the exact circle, where Chrome's own rasteri
   );
   await start(page);
   const out: Record<string, unknown> = {};
-  for (const id of ["f1", "f2", "f3"]) out[id] = { ...(await info(page, id)), ...(await compare(page, id)) };
+  for (const id of ["f1", "f2", "f3"]) out[id] = { ...(await info(page, id)), ...(await compare(page, id, 1)) };
   test.info().annotations.push({ type: "corners-full", description: JSON.stringify(out) });
   const firefox = test.info().project.name === "firefox";
   for (const [id, v] of Object.entries(out as Record<string, { path: string; error: MaskError }>)) {
@@ -275,7 +330,6 @@ test("a radius as long as the side: the exact circle, where Chrome's own rasteri
 });
 
 test("squircle corners follow the browser's corner-shape rendering, with asymmetric and large radii", async ({
-  browser,
   page,
 }) => {
   const errors = pageErrors(page);
@@ -316,33 +370,23 @@ test("squircle corners follow the browser's corner-shape rendering, with asymmet
   // At native resolution Chromium quantizes squircle edge coverage to quarter steps. Render the same CSS at a
   // higher device scale for the geometric comparison, and check the actual composed page separately at native scale.
   const samplesPerAxis = supported ? 8 : 1;
-  const reference = supported
-    ? await browser.newContext({
-        deviceScaleFactor: (await page.evaluate(() => devicePixelRatio)) * samplesPerAxis,
-        viewport: { width: 192, height: 128 },
-      })
-    : null;
   const out: Record<string, unknown> = {};
   // Without corner-shape the CSS corner is circular and a squircle is declared by the token only (a documented limit):
   // the layer is clipped by the CSS corner, and a corner that cuts off a backdrop sample keeps the CSS material.
   const ids = supported ? ["s1", "s2", "s3"] : ["s1"];
-  try {
-    for (const id of ids) {
-      const cpu = await page.evaluate(async (id) => {
-        const h = await import("glass-harness");
-        const surface = document.getElementById(id)!;
-        const layer = surface.querySelector<HTMLCanvasElement>(":scope > canvas[data-abgin-layer]")!;
-        return h.fieldAlphaError(layer, await h.domShapes(layer, [surface]));
-      }, id);
-      out[id] = {
-        ...(await info(page, id)),
-        ...(await compare(page, id, reference ?? page.context(), samplesPerAxis)),
-        diff: await composite(page, id),
-        cpu,
-      };
-    }
-  } finally {
-    await reference?.close();
+  for (const id of ids) {
+    const cpu = await page.evaluate(async (id) => {
+      const h = await import("glass-harness");
+      const surface = document.getElementById(id)!;
+      const layer = surface.querySelector<HTMLCanvasElement>(":scope > canvas[data-abgin-layer]")!;
+      return h.fieldAlphaError(layer, await h.domShapes(layer, [surface]));
+    }, id);
+    out[id] = {
+      ...(await info(page, id)),
+      ...(await compare(page, id, samplesPerAxis)),
+      diff: await composite(page, id),
+      cpu,
+    };
   }
   test
     .info()
@@ -476,14 +520,23 @@ test("dynamic radii: style, class, size, and transition changes end at the CSS s
     el.style.transition = "border-radius 300ms linear";
     const before = getComputedStyle(el).borderRadius;
     el.style.borderRadius = "0 0 36px 4px";
+    // Sample the real transitions at a running midpoint, even when a software renderer misses their early frames.
+    const transitions = el.getAnimations();
+    if (!transitions.length) throw new Error("The corner transitions did not start.");
+    for (const transition of transitions) transition.updatePlaybackRate(0);
+    await Promise.all(transitions.map((transition) => transition.ready));
+    for (const transition of transitions) transition.currentTime = 150;
+    await h.frames(2);
     const visible: string[] = [];
-    await h.frames(3);
-    for (let i = 0; i < 60 && el.getAnimations().length; i++) {
+    for (let i = 0; i < 6; i++) {
       const layer = el.querySelector<HTMLCanvasElement>(":scope > canvas[data-abgin-layer]");
       if (layer && layer.style.visibility !== "hidden") visible.push(getComputedStyle(el).borderRadius);
       await h.frames(1);
     }
-    return { before, visible, path: controller.inspect(el)?.path };
+    const path = controller.inspect(el)?.path;
+    for (const transition of transitions) transition.updatePlaybackRate(1);
+    await Promise.all(transitions.map((transition) => transition.finished));
+    return { before, visible, path };
   });
   await step("transition", () => {});
   test.info().annotations.push({ type: "corners-dynamic", description: JSON.stringify({ out, during }) });
@@ -512,13 +565,18 @@ async function compareGroup(page: Page, ids: readonly string[]): Promise<MaskErr
       }),
     };
   }, ids);
-  const png = await cssMask(page.context(), placed.width, placed.height, placed.boxes);
+  const png = await cssMask(page, placed.width, placed.height, placed.boxes, CIRCULAR_SAMPLES);
   return page.evaluate(
-    async ({ png, margin }) => {
+    async ({ png, margin, samplesPerAxis }) => {
       const h = await import("glass-harness");
-      return h.maskError(document.querySelector<HTMLCanvasElement>("#group > canvas[data-abgin-layer]")!, png, margin);
+      return h.maskError(
+        document.querySelector<HTMLCanvasElement>("#group > canvas[data-abgin-layer]")!,
+        png,
+        margin,
+        samplesPerAxis,
+      );
     },
-    { png, margin: MARGIN },
+    { png, margin: MARGIN, samplesPerAxis: CIRCULAR_SAMPLES },
   );
 }
 
@@ -655,13 +713,13 @@ test("morphing to asymmetric corners: every step equals the CSS rendering of the
       return Array.from({ length: data.length / 4 }, (_, i) => data[i * 4 + 3]!);
     }, t);
     pixels.push(alpha);
-    const png = await cssMask(page.context(), 200, 100, [at01(t)]);
+    const png = await cssMask(page, 200, 100, [at01(t)], CIRCULAR_SAMPLES);
     const error = await page.evaluate(
-      async ({ png, margin }) => {
+      async ({ png, margin, samplesPerAxis }) => {
         const h = await import("glass-harness");
-        return h.maskError(document.querySelector<HTMLCanvasElement>("#m > canvas")!, png, margin);
+        return h.maskError(document.querySelector<HTMLCanvasElement>("#m > canvas")!, png, margin, samplesPerAxis);
       },
-      { png, margin: MARGIN },
+      { png, margin: MARGIN, samplesPerAxis: CIRCULAR_SAMPLES },
     );
     steps.push({ t, error, shared: (await info(page, "m")).shared });
   }

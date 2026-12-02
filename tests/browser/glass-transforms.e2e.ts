@@ -12,6 +12,7 @@ import { glassPage } from "./glass-helpers.ts";
 test.describe.configure({ mode: "default", timeout: 240000 });
 
 const MARGIN = 4;
+const MASK_SAMPLES_PER_AXIS = 4;
 const AA = (project: string): number => (project === "firefox" ? 0.3 : 0.25);
 
 function pageErrors(page: Page): string[] {
@@ -140,8 +141,13 @@ const boxes = (page: Page, id = "s") =>
 /** One page without Abgin per test, for the reference renderings. */
 const references = new WeakMap<Page, Promise<Page>>();
 
+test.afterEach(async ({ page }) => {
+  const reference = await references.get(page);
+  if (reference) await reference.context().close();
+});
+
 /** The browser's rendering of the surface's computed box under a pure scale (base64 PNG, black on white). */
-async function cssMask(page: Page, id = "s"): Promise<{ png: string; width: number; height: number }> {
+async function cssMask(page: Page, id = "s"): Promise<string> {
   const g = await page.evaluate((id) => {
     const el = document.getElementById(id)!;
     const s = getComputedStyle(el);
@@ -154,27 +160,40 @@ async function cssMask(page: Page, id = "s"): Promise<{ png: string; width: numb
       radius: `${s.borderTopLeftRadius} ${s.borderTopRightRadius} ${s.borderBottomRightRadius} ${s.borderBottomLeftRadius}`,
     };
   }, id);
-  const opened = references.get(page) ?? page.context().newPage();
+  // Measure CSS coverage over each target pixel. The rasterizer's low-resolution AA pattern can shift
+  // when it paints a fractionally scaled box, independently of the shape we want to compare.
+  const opened =
+    references.get(page) ??
+    page
+      .context()
+      .browser()!
+      .newContext({ deviceScaleFactor: MASK_SAMPLES_PER_AXIS })
+      .then((context) => context.newPage());
   references.set(page, opened);
   const reference = await opened;
-  await reference.setContent(
-    `<!doctype html><body style="margin: 0; background: #fff"><div style="position: absolute; left: ${MARGIN}px; top: ${MARGIN}px; width: ${g.w}px; height: ${g.h}px; transform-origin: 0 0; transform: scale(${g.width / g.w}, ${g.height / g.h}); background: #000; border-radius: ${g.radius}"></div></body>`,
-  );
-  const png = await reference.screenshot({
-    clip: { x: 0, y: 0, width: Math.round(g.width) + 2 * MARGIN, height: Math.round(g.height) + 2 * MARGIN },
-  });
-  return { png: png.toString("base64"), width: g.width, height: g.height };
+  try {
+    await reference.setContent(
+      `<!doctype html><body style="margin: 0; background: #fff"><div style="position: absolute; left: ${MARGIN}px; top: ${MARGIN}px; width: ${g.w}px; height: ${g.h}px; transform-origin: 0 0; transform: scale(${g.width / g.w}, ${g.height / g.h}); background: #000; border-radius: ${g.radius}"></div></body>`,
+    );
+    const png = await reference.screenshot({
+      clip: { x: 0, y: 0, width: Math.round(g.width) + 2 * MARGIN, height: Math.round(g.height) + 2 * MARGIN },
+    });
+    return png.toString("base64");
+  } finally {
+    // Taking a screenshot can foreground the other browsing context. The next step waits on real animation frames.
+    await page.bringToFront();
+  }
 }
 
 async function silhouette(page: Page, id = "s"): Promise<MaskError | null> {
-  const mask = await cssMask(page, id);
+  const png = await cssMask(page, id);
   return page.evaluate(
-    async ({ id, png, margin }) => {
+    async ({ id, png, margin, samplesPerAxis }) => {
       const h = await import("glass-harness");
       const layer = document.getElementById(id)!.querySelector<HTMLCanvasElement>(":scope > canvas[data-abgin-layer]");
-      return layer ? h.maskError(layer, png, margin) : null;
+      return layer ? h.maskError(layer, png, margin, samplesPerAxis) : null;
     },
-    { id, png: mask.png, margin: MARGIN },
+    { id, png, margin: MARGIN, samplesPerAxis: MASK_SAMPLES_PER_AXIS },
   );
 }
 

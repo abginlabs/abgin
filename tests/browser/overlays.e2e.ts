@@ -153,6 +153,7 @@ test.describe("dropdown", () => {
       await record(page);
       const [forward, back] = dir === "ltr" ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
       await page.locator("#open").click();
+      await expect(page.locator("#new")).toBeFocused();
       await press(page, "End", "Home", "ArrowDown", "ArrowDown");
       expect(await active(page)).toBe("recent");
       await page.keyboard.press(back);
@@ -316,18 +317,23 @@ test.describe("popover", () => {
           );
           if (way === "script") await withoutAnchors(page);
           await mountRoot(page, "popover");
-          await page.locator("#open").click();
+          const opener = page.locator("#open");
+          await opener.click();
+          // Wait for the native toggle and the mounted placement before measuring or scrolling the panel.
+          await expect(opener).toHaveAttribute("aria-expanded", "true");
           const r = await rect(page, "#p");
           const label = `${dir} ${side} ${JSON.stringify(r)}`;
           expect(r.left, label).toBeGreaterThanOrEqual(0);
           expect(r.right, label).toBeLessThanOrEqual(320);
           expect(r.top, label).toBeGreaterThanOrEqual(0);
           expect(r.bottom, label).toBeLessThanOrEqual(400);
-          await page.locator("#last").focus();
-          // It stays where it was scrolled to.
-          await page.waitForTimeout(60);
-          const last = await rect(page, "#last");
-          expect(last.bottom, label).toBeLessThanOrEqual(r.bottom + 1);
+          const last = page.locator("#last");
+          await last.focus();
+          await expect(last).toBeFocused();
+          // Compare against the live scrollport after focus, including repositioning by the fallback.
+          await expect
+            .poll(async () => (await rect(page, "#last")).bottom - (await rect(page, "#p")).bottom, { message: label })
+            .toBeLessThanOrEqual(1);
         }
     });
 });
@@ -361,22 +367,27 @@ test.describe("placement", () => {
         await overlayPage(page, [CSS.all], `${way === "script" ? NO_ANCHORS : ""}<div dir="${dir}">${PANEL()}</div>`);
         if (way === "script") await withoutAnchors(page);
         await mountRoot(page, "popover");
+        const opener = page.locator("#open");
+        const placement = async (): Promise<{ side: string; gap: number; align: string }> =>
+          describePlace(await rect(page, "#open"), await rect(page, "#p"), dir === "rtl");
         for (const side of SIDES)
           for (const align of ALIGNS) {
             await page.evaluate((value) => {
               document.getElementById("p")!.setAttribute("data-placement", value);
             }, `${side} ${align}`);
-            await page.locator("#open").click();
-            const place = describePlace(await rect(page, "#open"), await rect(page, "#p"), dir === "rtl");
-            expect(place, `${side} ${align}`).toEqual({ side, gap: 6, align });
+            await opener.click();
+            await expect(opener).toHaveAttribute("aria-expanded", "true");
+            await expect.poll(placement, { message: `${side} ${align}` }).toEqual({ side, gap: 6, align });
             await page.keyboard.press("Escape");
+            await expect(opener).toHaveAttribute("aria-expanded", "false");
           }
         // The default of a popover: below, centered.
         await page.evaluate(() => {
           document.getElementById("p")!.removeAttribute("data-placement");
         });
-        await page.locator("#open").click();
-        expect(describePlace(await rect(page, "#open"), await rect(page, "#p"), dir === "rtl")).toEqual({
+        await opener.click();
+        await expect(opener).toHaveAttribute("aria-expanded", "true");
+        await expect.poll(placement).toEqual({
           side: "block-end",
           gap: 6,
           align: "center",
@@ -384,10 +395,12 @@ test.describe("placement", () => {
         // A direction change while it is open.
         if (way === "anchors" || dir === "ltr") {
           await page.keyboard.press("Escape");
+          await expect(opener).toHaveAttribute("aria-expanded", "false");
           await page.evaluate(() => {
             document.getElementById("p")!.setAttribute("data-placement", "inline-end start");
           });
-          await page.locator("#open").click();
+          await opener.click();
+          await expect(opener).toHaveAttribute("aria-expanded", "true");
           await page.evaluate(
             (next) => {
               document.querySelector("[dir]")!.setAttribute("dir", next);
@@ -472,7 +485,7 @@ test.describe("placement", () => {
     const before = await style();
     await mountRoot(page, "popover");
     await page.locator("#open").click();
-    expect(await style()).toContain("position: fixed");
+    await expect.poll(style).toContain("position: fixed");
     await page.keyboard.press("Escape");
     await expect.poll(style).toBe(before);
   });
@@ -536,8 +549,8 @@ test.describe("changes of the document while something is open", () => {
     const idle = await page.evaluate(() => window.live());
     expect(idle.observers).toBe(0);
     await page.locator("#open").click();
+    await expect.poll(() => page.evaluate(() => window.live().observers)).toBeGreaterThan(0);
     await page.locator("#in").focus();
-    expect((await page.evaluate(() => window.live())).observers).toBeGreaterThan(0);
     await page.evaluate(() => {
       document.getElementById("p")!.remove();
     });
@@ -616,7 +629,8 @@ test.describe("changes of the document while something is open", () => {
     await overlayPage(page, [CSS.all], MENU);
     await mountRoot(page, "dropdown");
     await page.locator("#open").click();
-    await press(page, "ArrowDown");
+    await expect(page.locator("#new")).toBeFocused();
+    expect(await press(page, "ArrowDown")).toBe("print");
     const look = (): Promise<string> =>
       page.evaluate(() => {
         const s = getComputedStyle(document.getElementById("file")!);

@@ -400,7 +400,13 @@ test("the Code tab and primary example link retain their hover transitions", asy
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openCompositions(page);
   for (const target of [page.getByRole("tab", { name: "Code" }), page.getByRole("link", { name: "View fields" })]) {
+    // Settling the scroll before entering the control keeps the pointer change separate from layout.
+    await target.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    await expect.poll(() => target.evaluate((element) => element.matches(":hover"))).toBe(false);
     await target.evaluate((element) => {
+      // Resolve the unhovered computed style before the browser batches the next style update.
+      getComputedStyle(element).getPropertyValue("color");
       element.addEventListener("transitionrun", (event) => {
         if (
           event instanceof TransitionEvent &&
@@ -412,6 +418,7 @@ test("the Code tab and primary example link retain their hover transitions", asy
       });
     });
     await target.hover();
+    await expect.poll(() => target.evaluate((element) => element.matches(":hover"))).toBe(true);
     await expect(target).toHaveAttribute("data-hover-transition", "running");
   }
 });

@@ -568,43 +568,49 @@ test("modules: CSS-only pages request no script; repeated switching requests eve
 // Adaptive quality (D-84). The harness takes the backend out of it; here it takes part, with a render that is made slow.
 
 /** Makes every render take `ms` of CPU time, and reports `backlog` unfinished frames. */
-const slow = (page: Page, ms: number, backlog = 0) =>
+/** Renders real pixels while feeding the governor controlled CPU, GPU and frame-duration measurements. */
+const load = (page: Page, duration: number, { cpu = 0, backlog = 0, level = "" } = {}) =>
   page.evaluate(
-    ([ms, backlog]) => {
-      const { state } = (window as unknown as { glass: Glass }).glass;
-      const backend = state.backend!;
-      const marked = backend as unknown as { real?: (surfaces: unknown) => void; render: (surfaces: unknown) => void };
-      const render = marked.real ?? marked.render;
-      marked.real = render;
-      backend.backlog = () => backlog!;
-      marked.render = (surfaces) => {
-        const end = performance.now() + ms!;
-        render(surfaces);
-        while (performance.now() < end);
-      };
-    },
-    [ms, backlog],
-  );
-
-/** Redraws the source in every frame for `ms`, or until `level` is reached; returns how long that took. */
-const load = (page: Page, ms: number, level = "") =>
-  page.evaluate(
-    async ([ms, level]) => {
+    async ({ duration, cpu, backlog, level }) => {
       const h = await import("glass-harness");
-      const { controller } = (window as unknown as { glass: Glass }).glass;
+      const fixture = window as unknown as { glass: Glass; lastLoadFrame?: number };
+      const { controller, state } = fixture.glass;
+      const backend = state.backend!;
+      const originalBacklog = backend.backlog?.bind(backend);
+      const originalRender = backend.render.bind(backend);
+      const originalNow = performance.now.bind(performance);
+      const frameDuration = 17;
+      const started = Math.max(performance.now(), (fixture.lastLoadFrame ?? -Infinity) + frameDuration);
       const src = document.getElementById("src") as HTMLCanvasElement;
       const x = src.getContext("2d")!;
-      const started = performance.now();
-      for (let i = 0; performance.now() - started < ms; i++) {
+      for (let i = 0; i * frameDuration < duration; i++) {
         x.fillStyle = `hsl(${String((i * 4) % 360)} 60% 50%)`;
         x.fillRect(0, 0, src.width, src.height);
-        controller.invalidateSource(src);
-        if (level && controller.stats().adaptive.level === level) break;
+        const time = started + i * frameDuration;
+        fixture.lastLoadFrame = time;
+        let measured = time;
+        // Canvas invalidation draws synchronously. Model elapsed CPU work only on that path, so a busy CI
+        // host cannot turn a fast-render or GPU-backlog scenario into the CPU-overload scenario.
+        performance.now = () => measured;
+        backend.backlog = () => backlog;
+        backend.render = (surfaces) => {
+          originalRender(surfaces);
+          measured = time + cpu;
+        };
+        try {
+          controller.invalidateSource(src);
+        } finally {
+          performance.now = originalNow;
+          if (originalBacklog) backend.backlog = originalBacklog;
+          else delete backend.backlog;
+          backend.render = originalRender;
+        }
+        if (level && controller.stats().adaptive.level === level) return time - started;
         await h.frame();
       }
-      return performance.now() - started;
+      return duration;
     },
-    [ms, level] as const,
+    { duration, cpu, backlog, level },
   );
 
 test("adaptive quality: sustained overload lowers `auto` surfaces only, pixels stay current, and the level recovers once", async ({
@@ -636,17 +642,15 @@ test("adaptive quality: sustained overload lowers `auto` surfaces only, pixels s
     });
   const all = ["layer:layer", "layer:layer", "layer:layer"];
   // A fast backend never lowers the level.
-  await slow(page, 0);
   await load(page, 2500);
   expect(await paths()).toEqual({ level: "balanced", changes: 0, reason: "initial", paths: all });
   // A short overload does not either.
-  await slow(page, 16);
-  await load(page, 450);
+  await load(page, 450, { cpu: 16 });
   // The material settles with a few slow draws in the next seconds: not an animation, and no reason to lower the level.
   await page.waitForTimeout(3500);
   expect((await paths()).changes).toBe(0);
   // Sustained overload does, within about a second of it. At a device pixel ratio of 1 the next level is `lite`.
-  const took = await load(page, 8000, "lite");
+  const took = await load(page, 8000, { cpu: 16, level: "lite" });
   expect(took).toBeGreaterThan(900);
   await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -690,7 +694,6 @@ test("adaptive quality: sustained overload lowers `auto` surfaces only, pixels s
   // Nothing polls while it waits: at most the passes of the focus change.
   expect(lowered.frames).toBeLessThanOrEqual(3);
   // The overload is gone: one attempt after the cooldown, which holds.
-  await slow(page, 0);
   await expect.poll(async () => (await paths()).level, { timeout: 20_000, intervals: [250] }).toBe("balanced");
   await load(page, 2500);
   expect(await paths()).toEqual({ level: "balanced", changes: 2, reason: "recovery", paths: all });
@@ -724,8 +727,7 @@ highDpiTest(
         [2, 2],
       ],
     });
-    await slow(page, 0, 3);
-    await load(page, 8000, "economy");
+    await load(page, 8000, { backlog: 3, level: "economy" });
     await page.evaluate(async () => {
       const h = await import("glass-harness");
       await h.quiet((window as unknown as { glass: Glass }).glass.state);
@@ -755,7 +757,7 @@ highDpiTest(
     });
     expect(region).toEqual({ same: true, dominant: "blue" });
     // Still behind: the CSS material.
-    await load(page, 8000, "lite");
+    await load(page, 8000, { backlog: 3, level: "lite" });
     await page.waitForTimeout(100);
     expect(await sizes()).toEqual({ level: "lite", reason: "gpu", layers: [null, null, null] });
     expect(errors).toEqual([]);
@@ -767,8 +769,7 @@ test("adaptive quality: preferences and explicit levels win, and a level change 
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await start(page, { buttons: 4, source: "canvas", attrs: 'data-quality="balanced"' });
-  await slow(page, 18, 5);
-  await load(page, 2500);
+  await load(page, 2500, { cpu: 18, backlog: 5 });
   const r = await page.evaluate(async () => {
     const h = await import("glass-harness");
     const { controller, state } = (window as unknown as { glass: Glass }).glass;

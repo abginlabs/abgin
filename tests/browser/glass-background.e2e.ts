@@ -227,6 +227,7 @@ test("an optical Playground control labels the real path and keeps its CSS fallb
 });
 
 test("a local source stays aligned as a zoomed, scaled scene scrolls and settles", async ({ page }) => {
+  await page.bringToFront();
   await openBackground(
     page,
     `<div id="scroller" style="width:390px;height:271px;overflow:auto">
@@ -498,12 +499,16 @@ test("fixed media and independently placed foreground stay on CSS while scrollin
     await expect(page.locator("canvas[data-abgin-layer]")).toHaveCount(0);
     expect(await media.boundingBox()).toEqual(before);
   }
-  expect(await inspectBackground(page, "fixed-control")).toMatchObject({
-    classification: { reason: "background-viewport" },
-  });
-  expect(await inspectBackground(page, "sticky-control")).toMatchObject({
-    classification: { reason: "background-geometry" },
-  });
+  await expect
+    .poll(() => inspectBackground(page, "fixed-control"))
+    .toMatchObject({
+      classification: { reason: "background-viewport" },
+    });
+  await expect
+    .poll(() => inspectBackground(page, "sticky-control"))
+    .toMatchObject({
+      classification: { reason: "background-geometry" },
+    });
   const contexts = await page.evaluate(async () => (await import("glass-harness")).counts().contexts);
   expect(contexts.filter((type) => type.startsWith("webgl"))).toEqual([]);
 });

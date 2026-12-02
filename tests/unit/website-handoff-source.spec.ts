@@ -265,6 +265,7 @@ function scopes(
 describe("reviewed maintenance across documentation handoffs", { timeout: 60_000 }, () => {
   it("authenticates successive reviews and rejects changed workflow bytes at a previously approved path", () => {
     const fixture = repository();
+    const browserTest = "tests/browser/overlays.e2e.ts";
     const initial = fixture.previousDocumentation;
     fixture.write(workflow, "name: Initial fixture review workflow\n");
     fixture.commit("First approved maintenance");
@@ -285,18 +286,19 @@ describe("reviewed maintenance across documentation handoffs", { timeout: 60_000
 
     fixture.write(workflow, "name: Revised fixture workflow\n");
     fixture.write(tooling, "export const fixture = true;\n");
+    fixture.write(browserTest, "// Wait for the overlay to finish opening.\n");
     fixture.commit("Second approved maintenance");
     fixture.write(guide, "# Third compatible guide update\n");
     const third = fixture.commit("Third documentation correction");
     const stale = scopes(fixture, second, third, [guide], [carried]);
     expect(stale.local).toThrow(/differs from the actual Git entries/);
     expect(stale.portable).toThrow(/differs from the actual Git entries/);
-    const updated = [workflow, tooling].map((path) => maintenanceEntry(fixture, path, second, third));
+    const updated = [workflow, browserTest, tooling].map((path) => maintenanceEntry(fixture, path, second, third));
     const thirdScope = scopes(fixture, second, third, [guide], updated);
-    expect(thirdScope.local().packageToProposed).toEqual([workflow, guide, tooling]);
+    expect(thirdScope.local().packageToProposed).toEqual([workflow, guide, browserTest, tooling]);
     expect(thirdScope.portable()).toEqual(thirdScope.local());
     rmSync(fixture.root, { recursive: true });
-    expect(thirdScope.portable().previousToProposed).toEqual([workflow, guide, tooling]);
+    expect(thirdScope.portable().previousToProposed).toEqual([workflow, guide, browserTest, tooling]);
   });
 
   it("rejects unapproved CI or tooling and ignores a self-approval in the proposed source", () => {
@@ -310,6 +312,7 @@ describe("reviewed maintenance across documentation handoffs", { timeout: 60_000
       fixture.git("reset", "--hard", fixture.previousDocumentation.revision);
     };
     check(".github/workflows/ci.yml", "name: Unreviewed fixture CI\n");
+    check("tests/browser/overlays.e2e.ts", "// Unreviewed test edit.\n");
     check(tooling, "export const fixture = true;\n");
     check("docs/website-handoff/approvals/self-approved.json", '{"approved":true}\n');
     check("README.md", "# A historically used filename is insufficient\n");
@@ -361,6 +364,9 @@ describe("reviewed maintenance across documentation handoffs", { timeout: 60_000
         /reviewed maintenance path/,
       );
     }
+    expect(() =>
+      parseMaintenance([{ path: "tests/browser/other.e2e.ts", package: null, previous: null, proposed: null }]),
+    ).toThrow(/forbidden reviewed maintenance path/);
 
     const fixture = repository();
     const initial = fixture.previousDocumentation;

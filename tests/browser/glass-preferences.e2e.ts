@@ -319,31 +319,44 @@ test("CSS press feedback with reduced motion: the color changes, nothing moves (
     `<div data-theme="light"><button type="button" class="btn" id="standard">Standard</button>
      <span data-appearance="glass" data-quality="lite"><button type="button" class="btn" id="lite">Lite</button></span></div>`,
   );
-  const out: Record<string, { scale: string; color: boolean }> = {};
   for (const reduced of [false, true]) {
     await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
     for (const id of ["standard", "lite"]) {
       const target = page.locator(`#${id}`);
       await page.mouse.move(1200, 700);
-      await page.waitForTimeout(350);
+      // Wait for the previous pointer interaction's transitions to finish.
+      await target.evaluate((el) => Promise.all(el.getAnimations().map((animation) => animation.finished)));
       const rest = await target.evaluate((el) => getComputedStyle(el).backgroundColor);
       await target.hover();
       await page.mouse.down();
-      await page.waitForTimeout(600);
-      const pressed = await target.evaluate((el) => [
-        getComputedStyle(el).transform,
-        getComputedStyle(el).backgroundColor,
-      ]);
-      await page.mouse.up();
-      out[`${id} ${reduced}`] = { scale: pressed[0]!, color: pressed[1] !== rest };
+      try {
+        await expect
+          .poll(
+            () =>
+              target.evaluate((el, rest) => {
+                const style = getComputedStyle(el);
+                const scale = style.transform;
+                const color = style.backgroundColor !== rest;
+                return {
+                  active: el.matches(":active"),
+                  settled: el.getAnimations().every((a) => a.playState === "idle" || a.playState === "finished"),
+                  scale,
+                  color,
+                };
+              }, rest),
+            { message: `${id} with reduced motion ${reduced}` },
+          )
+          .toEqual({
+            active: true,
+            settled: true,
+            scale: reduced ? "matrix(1, 0, 0, 1, 0, 0)" : "matrix(0.97, 0, 0, 0.97, 0, 0)",
+            color: true,
+          });
+      } finally {
+        await page.mouse.up();
+      }
     }
   }
-  expect(out).toEqual({
-    "standard false": { scale: "matrix(0.97, 0, 0, 0.97, 0, 0)", color: true },
-    "lite false": { scale: "matrix(0.97, 0, 0, 0.97, 0, 0)", color: true },
-    "standard true": { scale: "matrix(1, 0, 0, 1, 0, 0)", color: true },
-    "lite true": { scale: "matrix(1, 0, 0, 1, 0, 0)", color: true },
-  });
 });
 
 test("precedence: the system can only reduce, an author can reduce further, and explicit themes win over the system", async ({

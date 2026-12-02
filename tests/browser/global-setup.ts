@@ -5,6 +5,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium, firefox, type FullConfig } from "@playwright/test";
 import { transform } from "lightningcss";
 import { prefixCss } from "../../packages/css/scripts/prefix.ts";
 import { build } from "../../packages/tailwind/tests/compile.ts";
@@ -12,7 +13,33 @@ import { build } from "../../packages/tailwind/tests/compile.ts";
 /** The browsers Tailwind CSS 4.3 optimizes its output for (`@tailwindcss/node`): Safari 16.4, Chrome 111, Firefox 128. */
 const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
 
-export default async function globalSetup(): Promise<void> {
+async function verifyHostedWebGL(config: FullConfig) {
+  for (const project of config.projects) {
+    const { channel, headless, launchOptions } = project.use;
+    const type = project.name === "firefox" ? firefox : chromium;
+    const browser = await type.launch({
+      ...launchOptions,
+      ...(channel === undefined ? {} : { channel }),
+      ...(headless === undefined ? {} : { headless }),
+    });
+    try {
+      const page = await browser.newPage();
+      const renderer = await page.evaluate(() => {
+        const gl = document.createElement("canvas").getContext("webgl2");
+        if (!gl) return null;
+        const debug = gl.getExtension("WEBGL_debug_renderer_info");
+        return String(gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER));
+      });
+      if (!renderer) throw new Error(`${project.name} cannot create WebGL 2 on the hosted runner.`);
+      console.log(`${project.name} ${browser.version()} WebGL 2 renderer: ${renderer}`);
+    } finally {
+      await browser.close();
+    }
+  }
+}
+
+export default async function globalSetup(config: FullConfig): Promise<void> {
+  if (process.env["ABGIN_VERIFY_HOSTED_WEBGL"] === "1") await verifyHostedWebGL(config);
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const source = readFileSync(join(root, "packages", "css", "dist", "abgin.css"), "utf8");
   const out = join(root, "tests", "browser", ".generated");

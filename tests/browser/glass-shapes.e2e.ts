@@ -758,12 +758,20 @@ test("lite and preferences: CSS shapes without the engine; reduced transparency 
     };
   });
   // Reduced transparency and forced colors on a running engine.
-  await page.evaluate(() => delete document.getElementById("region")!.dataset["quality"]);
+  await page.bringToFront();
+  await page.evaluate(() => (document.getElementById("region")!.dataset["quality"] = "balanced"));
   const grouped = await page.evaluate(async () => {
     const h = await import("glass-harness");
     const { controller } = (window as unknown as { glass: { controller: import("@abgin/glass").GlassController } })
       .glass;
-    await h.waitFor(() => controller.stats().groups === 1, 6000);
+    try {
+      await h.waitFor(() => controller.stats().groups === 1, 6000);
+    } catch (error) {
+      const members = ["g0", "g1", "g2"].map((id) => controller.inspect(document.getElementById(id)!));
+      throw new Error(JSON.stringify({ stats: controller.stats(), members, visibility: document.visibilityState }), {
+        cause: error,
+      });
+    }
     await h.frames(3);
     return document.querySelectorAll("[data-abgin-shared]").length;
   });
