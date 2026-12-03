@@ -11,7 +11,7 @@ Chrome, Edge, and Firefox. Results go to `artifacts/verification/consumers.md` a
 | [HTML](html/) | CSS only in `index.html` and plain JavaScript in `app.html` using the standalone distribution | None | [Smoke tests](../tests/consumers/html.e2e.ts) |
 | [Vite and TypeScript](vite-ts/) | Per-component CSS, direct behavior imports, toasts, and Glass on demand | `npm run build` | [Smoke tests](../tests/consumers/vite-ts.e2e.ts) |
 | [Tailwind CSS 4](tailwind/) | Utilities and variants on Abgin component classes | `npm run build` | [Smoke tests](../tests/consumers/tailwind.e2e.ts) |
-| [Documentation](documentation/README.md) | Component specimens, a private-candidate Quick Start, and the original reading composition in three distributions | Catalog and packed runner | [Smoke tests](../tests/consumers/documentation.e2e.ts) |
+| [Documentation](documentation/README.md) | Component specimens, a public npm Quick Start, and the original reading composition in three distributions | Catalog and packed runner | [Smoke tests](../tests/consumers/documentation.e2e.ts) |
 | [React 19](react/) | Server rendering, hydration, and Strict Mode effect replay | `npm run build` | [Smoke tests](../tests/consumers/react.e2e.ts) and [Strict Mode](../tests/consumers/react-strict.e2e.ts) |
 | [Vue 3](vue/) | Server rendering, hydration, and a composable that mounts behaviors | `npm run build` | [Smoke tests](../tests/consumers/vue.e2e.ts) |
 | [Laravel 13 and Livewire 4](laravel/README.md) | Blade, DOM morphing, `wire:navigate`, validation, and RTL | `npm run build` | [Smoke tests](../tests/consumers/laravel.e2e.ts) |
@@ -29,10 +29,10 @@ Install Chrome and Edge for local browser runs. The browser installation script 
 
 Run `pnpm exec node tools/consumers.ts --only documentation` to compare the three builds of the documentation example.
 The runner prepares the shared HTML with each distribution's CSS and JavaScript entries before building it.
-To use the already reviewed tarballs, start with the [Quick Start](../docs/INSTALLATION.md#quick-start-with-the-private-candidate)
-or [build the component catalog](documentation/README.md#run-the-catalog-with-the-private-candidate).
+Start with the [public npm Quick Start](../docs/INSTALLATION.md#quick-start) or
+[build the component catalog with reviewed tarballs](documentation/README.md#run-the-catalog-with-the-private-candidate).
 
-Once Abgin is published, run `npm install` in each example and use its build command from the table.
+To run an example from npm, install its dependencies with `npm install` and use its build command from the table.
 Serve the HTML example or the `dist/` folders of built Vite examples over HTTP. Follow the Laravel and Django
 guides for their application servers.
 

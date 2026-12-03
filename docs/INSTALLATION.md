@@ -4,24 +4,21 @@ Install the standalone distribution with `npm install @abgin/abgin` or
 [choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
 follow the [repository setup](../README.md#setup).
 
-## Quick Start with the private candidate
+## Quick Start
 
-This example uses the reviewed `0.1.0` development candidate from the Website handoff. It requires Node.js
-24.15 or later, npm, and Vite. Create a directory outside an Abgin checkout. Save the
-complete [package.json](../examples/documentation/quick-start/package.json),
+This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
+24.15 or later and npm. Create a directory outside an Abgin checkout and save the complete
+[package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
-there. Obtain `abgin-css-0.1.0.tgz` from the reviewed candidate and compare its digest with the `package-hashes.json`
-supplied with the [candidate handoff](website-handoff/package-candidates.md).
+there. The manifest also pins Vite for the local server and build.
 
-Place the files in this arrangement. npm resolves the `file:` dependency from `package.json`.
+Place the files in this arrangement.
 
 ```text
 my-abgin-app/
   index.html
   package.json
   style.css
-  package-candidates/
-    abgin-css-0.1.0.tgz
 ```
 
 From `my-abgin-app`, run these commands.
@@ -34,27 +31,23 @@ npm run dev
 Open `http://127.0.0.1:4314/`. Select **Open the draft** to navigate to the release notes on the same page.
 The link uses `btn btn-primary`, `style.css` imports `@abgin/css/standard.css`, and the page sets
 `data-appearance="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
-HTML and CSS in `dist/`. Keep `package-lock.json` and the relative tarball path together if you repeat the install
-with `npm ci`.
+HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the install with `npm ci`.
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
-[enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Put the reviewed
-`abgin-ui-0.1.0.tgz` and `abgin-core-0.1.0.tgz` in `package-candidates/`. Run the following from the same directory.
+[enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Install `@abgin/ui` at
+the same version as `@abgin/css` in `package.json`. For `0.1.2`, run the following from the same directory.
 
 ```sh
-npm pkg set 'dependencies.@abgin/core=file:./package-candidates/abgin-core-0.1.0.tgz' 'dependencies.@abgin/ui=file:./package-candidates/abgin-ui-0.1.0.tgz' 'overrides.@abgin/core=$@abgin/core'
-npm install
+npm install --save-exact @abgin/ui@0.1.2
 npm run dev
 ```
 
 Open `http://127.0.0.1:4314/enhanced.html`. Tab to **Summary** and press Right Arrow to select **Details**.
-The page mounts just the Tabs behavior. The override resolves the UI package's Core dependency to the same
-local tarball. The minimal build command still builds `index.html`. Include `enhanced.html` as a Vite build input
-if you want to deploy the enhanced page as well.
+The page mounts just the Tabs behavior. npm installs the Core dependency required by `@abgin/ui`. The minimal
+build command builds `index.html`. Include `enhanced.html` as a Vite build input if you want to deploy the
+enhanced page as well.
 
-If npm reports a missing tarball, check the `package-candidates/` location and filename. If npm tries to fetch
-an Abgin package from the registry, check the local dependencies and the Core override. If the example looks
-unstyled, use the Vite server URL so it can resolve the package stylesheet.
+If the example looks unstyled, use the Vite server URL so it can resolve the package stylesheet.
 
 ## Choose a package
 
@@ -83,7 +76,7 @@ npm install @abgin/css
 
 ```html
 <!-- Without a build step: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.1.0/dist/css/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.1.2/dist/css/standard.css">
 ```
 
 ```js
@@ -121,9 +114,7 @@ With copied files, load `css/background.css` from the distribution. Background w
 
 ### Tailwind CSS 4
 
-Install `@abgin/tailwind` alongside Tailwind CSS 4. For the private candidate, use `abgin-tailwind-0.1.0.tgz`
-as a local dependency and install the public `tailwindcss` peer. Use the plugin instead of importing the standalone
-Abgin CSS bundle on the same page.
+Install `@abgin/tailwind` alongside its `tailwindcss` peer. Use the plugin to supply Abgin styles on your Tailwind page.
 
 ```css
 @import "tailwindcss";
@@ -286,3 +277,8 @@ devices the application supports.
 | Glass is opaque or flat | Check the appearance, stylesheet, backdrop support and accessibility preferences. Inspect the quality and declared source eligibility before expecting optical rendering. |
 | Dynamic classes are missing | Include complete component names in `selectCss`, or enumerate the Tailwind classes with `@source inline()`. |
 | The browser cannot load a lazy module | Serve the copied standalone `dist/` directory with the `chunks/` directory beside `abgin.js` and a JavaScript MIME type. |
+
+## Quick Start with the private candidate
+
+The development candidate used private package archives. Select the development candidate in the
+documentation version menu to see its original installation steps.

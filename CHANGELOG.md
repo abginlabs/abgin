@@ -3,10 +3,14 @@
 ## Unreleased
 
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
+- Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
+
+## [0.1.2] - 2026-12-03
+
+- Published all seven Abgin packages from the GitHub Release workflow using npm Trusted Publishing.
 - Wait for npm to make newly published packages available before verifying and promoting a release.
 - Add one command to align the package versions and exact example dependency pins for a release.
-- Added automated npm publication for all seven packages from a published GitHub Release using Trusted Publishing.
-- Aligned the standalone package's workspace name with the published `@abgin/abgin` name.
+- Align the standalone package's workspace name with the published `@abgin/abgin` name and report its version from its manifest.
 
 ## [0.1.0] - 2026-12-03
 
