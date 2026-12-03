@@ -59,8 +59,9 @@ Packing with pnpm resolves workspace dependencies into published versions. The w
 | 6 | `@abgin/icons` | SVG rendering and icon set adapters |
 | 7 | `@abgin/abgin` | Bundled standalone runtime and CSS |
 
-The workflow publishes to `next`, checks registry integrity against the packed files, and installs the exact
-versions from npm. It promotes stable releases to `latest` after verification. Prereleases use `next`.
+The workflow publishes to `next` and waits up to five minutes per newly published version for npm to serve it.
+It checks registry integrity against the packed files, installs the exact versions from npm, and promotes stable
+releases to `latest` after verification. Prereleases use `next`.
 Review the workflow results and registry tags before announcing the release. Retain the checked tarballs and
 checksums with the release evidence and compare the npm provenance attestations with the tagged commit.
 [npm provenance verification](https://docs.npmjs.com/viewing-package-provenance/)

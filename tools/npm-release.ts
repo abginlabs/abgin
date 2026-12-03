@@ -14,6 +14,8 @@ const verification = join(root, "artifacts", "verification");
 const packDirectory = join(verification, "pack");
 const planPath = join(packDirectory, "npm-release.json");
 const registry = "https://registry.npmjs.org/";
+const registryVisibilityTimeout = 5 * 60_000;
+const registryPollInterval = 10_000;
 
 interface Manifest {
   name: string;
@@ -102,16 +104,19 @@ function npm(args: string[], cwd = root) {
 }
 
 async function checkPublished(archive: Archive, version: string) {
-  // The publish may be visible on a different registry replica before version lookup catches up.
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const metadata = await registryVersion(archive.name, version);
-    if (metadata) {
-      assert.equal(metadata.dist?.integrity, archive.integrity, `Registry integrity differs for ${archive.name}.`);
-      return;
-    }
-    if (attempt < 7) await setTimeout(3_000);
+  // npm can accept a publish before the new version is available to consumers.
+  const deadline = performance.now() + registryVisibilityTimeout;
+  const specifier = `${archive.name}@${version}`;
+  console.log(`Waiting for npm to serve ${specifier} (up to five minutes).`);
+  let metadata = await registryVersion(archive.name, version);
+  let remaining = deadline - performance.now();
+  while (!metadata && remaining > 0) {
+    await setTimeout(Math.min(registryPollInterval, remaining));
+    metadata = await registryVersion(archive.name, version);
+    remaining = deadline - performance.now();
   }
-  throw new Error(`${archive.name}@${version} did not become visible on npm.`);
+  assert(metadata, `${specifier} did not become visible on npm within five minutes.`);
+  assert.equal(metadata.dist?.integrity, archive.integrity, `Registry integrity differs for ${specifier}.`);
 }
 
 async function ensureLatestCanAdvance(archives: Archive[], version: string) {
@@ -138,6 +143,7 @@ function checkRegistryInstall(archives: Archive[], version: string) {
         "--ignore-scripts",
         "--no-audit",
         "--no-fund",
+        "--prefer-online",
         "--save-exact",
         ...archives.map(({ name }) => `${name}@${version}`),
       ],
