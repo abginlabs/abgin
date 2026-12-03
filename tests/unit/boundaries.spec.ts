@@ -103,8 +103,10 @@ describe("tools/check-boundaries.ts", () => {
   it("lets the bundle import what it bundles, as build inputs only", () => {
     const src = 'import { createScope } from "@abgin/core/lifecycle";\n';
     const build = { "@abgin/core": "workspace:*" };
-    expect(checkBoundaries(workspace(core, { name: "abgin", devDependencies: build, src })).violations).toEqual([]);
-    const dependent = workspace(core, { name: "abgin", dependencies: build, devDependencies: build, src });
+    expect(checkBoundaries(workspace(core, { name: "@abgin/abgin", devDependencies: build, src })).violations).toEqual(
+      [],
+    );
+    const dependent = workspace(core, { name: "@abgin/abgin", dependencies: build, devDependencies: build, src });
     expect(checkBoundaries(dependent).violations.join("\n")).toMatch(/must not depend on @abgin\/core at run time/);
     // Only the bundle may import a package it declares for the build alone.
     const ui = workspace(core, { name: "@abgin/ui", devDependencies: build, src });

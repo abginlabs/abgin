@@ -3,8 +3,8 @@
 Interaction behaviors and accessibility helpers for Standard and Glass. The runtime depends only on `@abgin/core`.
 Import individual modules during server rendering and mount behaviors in the browser.
 
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). See the
-[component reference](../../docs/components/README.md) and the [accessibility guide](../../docs/spec/ACCESSIBILITY.md).
+See the [component reference](../../docs/components/README.md) and the
+[accessibility guide](../../docs/spec/ACCESSIBILITY.md).
 
 ## Components
 

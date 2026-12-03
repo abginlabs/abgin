@@ -11,7 +11,7 @@ test("CSS only: the components are drawn and no script is loaded", async ({ page
   await styled(page, ".card");
   await shot(page, info.project.name, "html-css-only");
   expect(loaded.filter((p) => p.endsWith(".js"))).toEqual([]);
-  expect(loaded).toEqual(["/html/node_modules/abgin/dist/css/standard.css"]);
+  expect(loaded).toEqual(["/html/node_modules/@abgin/abgin/dist/css/standard.css"]);
   // A popover opens the menu without a script.
   await page.locator("#account-button").click();
   expect(await page.locator("#account").evaluate((el) => el.matches(":popover-open"))).toBe(true);
@@ -32,7 +32,7 @@ test("CSS only: Glass uses the packed stylesheet and native controls", async ({ 
   await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", /blur\(/);
   await page.locator("#account-button").click();
   await expect(page.locator("#account:popover-open")).toHaveCount(1);
-  expect(loaded).toEqual(["/html/node_modules/abgin/dist/css/abgin.css"]);
+  expect(loaded).toEqual(["/html/node_modules/@abgin/abgin/dist/css/abgin.css"]);
 });
 
 test("plain JavaScript: behaviors load when the page needs them; the GPU engine does not", async ({ page }, info) => {
@@ -51,7 +51,7 @@ test("plain JavaScript: behaviors load when the page needs them; the GPU engine 
   await page.locator("#add").click();
   await expect(page.locator("#more .tabs-indicator")).toHaveCount(2);
   expect(loaded.filter((p) => /glass|engine|webgl|motion/.test(p))).toEqual([]);
-  expect(loaded[0]).toBe("/html/node_modules/abgin/dist/css/abgin.css");
+  expect(loaded[0]).toBe("/html/node_modules/@abgin/abgin/dist/css/abgin.css");
   expect(loaded.filter((p) => p.endsWith("/abgin.js"))).toHaveLength(1);
   // Direction and theme are attributes.
   await page.locator("#view-button").click();
@@ -108,7 +108,7 @@ test("a separate shadow root mounts, refreshes and stops from the packed standal
       app.stop();
       app.stop();
     });
-  }, `${STATIC}/html/node_modules/abgin/dist/abgin.js`);
+  }, `${STATIC}/html/node_modules/@abgin/abgin/dist/abgin.js`);
   const host = page.locator("#consumer-shadow");
   const indicator = host.locator(".tabs-indicator");
   await tabsWork(page, "#shadow-tabs", "#shadow-first", "#shadow-second");

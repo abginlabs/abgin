@@ -1,8 +1,7 @@
 # Abgin with Django
 
-Django serves the built files from `abgin` through its static-files system. The example installs Django with Python
-and Abgin with npm. Run the [packed consumer workflow](../README.md) with `--only django` to try the release
-candidate. The commands below assume Abgin is available on npm.
+Django serves the built files from `@abgin/abgin` through its static-files system. The example installs Django with Python
+and Abgin with npm. Run the [packed consumer workflow](../README.md) with `--only django` to try a repository build.
 
 ```sh
 python -m venv .venv
@@ -13,7 +12,7 @@ npm run assets
 ```
 
 Use `.\.venv\Scripts\python.exe` in PowerShell in place of `.venv/bin/python`. The asset command copies
-`node_modules/abgin/dist/` into `static/abgin/`. Django's `collectstatic` includes those files for deployment.
+`node_modules/@abgin/abgin/dist/` into `static/abgin/`. Django's `collectstatic` includes those files for deployment.
 
 - [The base template](templates/base.html) loads `abgin/css/abgin.css` through Django's `static` tag and starts
   `abgin/abgin.js` as an ES module. Add `?appearance=glass` to switch to CSS Glass.

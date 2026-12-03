@@ -9,7 +9,7 @@ import "@abgin/css/prose.css";
 ```
 
 For selective builds, load `@abgin/css/layers.css`, `@abgin/css/tokens.css`, and `@abgin/css/base.css` before Prose. With the standalone package,
-import `abgin/prose.css` or load `css/prose.css` from the copied distribution. Prose is an explicit import.
+import `@abgin/abgin/prose.css` or load `css/prose.css` from the copied distribution. Prose is an explicit import.
 It works with Standard and Glass themes and uses the background of the surrounding layout.
 
 Open the [release notes example](../examples/documentation/reading.html#prose) to see a list, quotation, native

@@ -8,6 +8,6 @@
     "assets": "node copy-assets.js"
   },
   "dependencies": {
-    "abgin": "0.1.0"
+    "@abgin/abgin": "0.1.1"
   }
 }

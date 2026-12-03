@@ -2,7 +2,7 @@
   "schema": "abgin-public-api/1",
   "packages": [
     {
-      "name": "abgin",
+      "name": "@abgin/abgin",
       "exports": {
         ".": {
           "types": "./dist/index.d.ts",

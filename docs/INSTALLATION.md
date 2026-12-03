@@ -1,12 +1,13 @@
 # Installing and using Abgin
 
-Abgin `0.1.0` is a private development candidate. Use the reviewed tarballs to try it in an application.
-The public npm and CDN instructions below apply after publication. To build the source for development, follow
-the [repository setup](../README.md#setup).
+Install the standalone distribution with `npm install @abgin/abgin` or
+[choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
+follow the [repository setup](../README.md#setup).
 
 ## Quick Start with the private candidate
 
-This example uses Node.js 24.15 or later, npm, and Vite. Create a directory outside an Abgin checkout. Save the
+This example uses the reviewed `0.1.0` development candidate from the Website handoff. It requires Node.js
+24.15 or later, npm, and Vite. Create a directory outside an Abgin checkout. Save the
 complete [package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
 there. Obtain `abgin-css-0.1.0.tgz` from the reviewed candidate and compare its digest with the `package-hashes.json`
@@ -59,10 +60,11 @@ unstyled, use the Vite server URL so it can resolve the package stylesheet.
 
 | You have | Install | Use |
 |---|---|---|
-| A page without a build step (HTML, Blade, Django) | `abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
+| A page without a build step (HTML, Blade, Django) | `@abgin/abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
 | A bundler (Vite, webpack, Rollup) | `@abgin/css`, with `@abgin/ui` for behaviors | Bundled or selective CSS and behavior modules by name |
 | Tailwind CSS 4 | `@abgin/tailwind` (and `@abgin/ui` for behaviors) | `@plugin "@abgin/tailwind";` |
 | Glass beyond CSS | `@abgin/glass` | The loader, lazily (below) |
+| Accessible SVG icons | `@abgin/icons` | [Icon rendering and set adapters](../packages/icons/README.md) |
 
 The runtime modules use ESM and provide TypeScript declarations. Importing a runtime module in Node.js leaves the DOM
 untouched. Initialize behaviors in the browser. Supported Node.js versions can also load the Tailwind plugin through `require()`.
@@ -71,16 +73,17 @@ untouched. Initialize behaviors in the browser. Supported Node.js versions can a
 
 ### Public npm and CDN distribution
 
-After publication, install `@abgin/css@0.1.0` for a bundled application. Add `@abgin/ui@0.1.0` for behaviors.
-Install `@abgin/core@0.1.0` as a direct dependency if your application imports its configuration or lifecycle functions.
+Install `@abgin/css` for a bundled application. Add `@abgin/ui` for behaviors. Install `@abgin/core` as a
+direct dependency if your application imports its configuration or lifecycle functions. Use the same version
+for all Abgin packages in your application.
 
 ```sh
-npm install @abgin/css@0.1.0
+npm install @abgin/css
 ```
 
 ```html
 <!-- Without a build step: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/abgin@0.1.0/dist/css/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.1.0/dist/css/standard.css">
 ```
 
 ```js
@@ -89,8 +92,8 @@ import "@abgin/css/standard.css";
 
 ### Standalone for plain HTML
 
-Extract the reviewed `abgin-0.1.0.tgz` and copy its entire `package/dist/` directory to `abgin/` beside your HTML.
-If you built from source, copy `packages/abgin/dist/` instead. Use `./abgin/css/standard.css` in a stylesheet link.
+Install `@abgin/abgin` and copy its entire `node_modules/@abgin/abgin/dist/` directory to `abgin/` beside your
+HTML. If you built from source, copy `packages/abgin/dist/`. Use `./abgin/css/standard.css` in a stylesheet link.
 Serve the page over HTTP to use `./abgin/abgin.js` and keep its `chunks/` directory beside the module.
 
 ### Selective CSS with a bundler
@@ -109,11 +112,11 @@ import "@abgin/css/components/modal.css";
 and the [Tailwind setup and compatibility policy](../packages/tailwind/README.md).
 
 Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, or `@abgin/css/prose.css` when you use
-those styles. The matching standalone imports are `abgin/components/code.css`, `abgin/components/kbd.css`, and
-`abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
+those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`, and
+`@abgin/abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
 from the distribution. Code and Kbd are selectable components. [Prose](PROSE.md) is always an explicit import.
 
-For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `abgin/background.css`.
+For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `@abgin/abgin/background.css`.
 With copied files, load `css/background.css` from the distribution. Background works without a script.
 
 ### Tailwind CSS 4
@@ -194,7 +197,7 @@ await app.ready;
 - **React:** one effect at the root: create a scope, `autoInit(scope)`, dispose the scope in the cleanup (`examples/react`). Strict
   Mode runs it twice; components are mounted once. **Vue:** the same in `onMounted` and `onBeforeUnmount` (`examples/vue`).
 - **Server rendering:** render the markup on the server; start behaviors in the browser after hydration.
-- **Toasts:** `createToaster(scope)` from `@abgin/ui/toast`, or `await app.toaster()` with the `abgin` module.
+- **Toasts:** `createToaster(scope)` from `@abgin/ui/toast`, or `await app.toaster()` with the `@abgin/abgin` module.
 - **Clipboard:** Import `mountClipboard` from `@abgin/ui/clipboard` and mount it on your document or shadow root.
   See the [Clipboard usage](../packages/ui/README.md#clipboard) for secure-context requirements and lifecycle.
 

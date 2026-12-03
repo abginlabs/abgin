@@ -1,8 +1,9 @@
-// The standalone module of the `abgin` package as built (D-100): importing it does nothing, `start()` mounts what the page
+// The standalone module of `@abgin/abgin` as built (D-100): importing it does nothing, `start()` mounts what the page
 // contains and returns the same instance when called again, `stop()` releases everything, and glass code is requested only
 // when `start({ glass })` asks for it.
 
 import { expect, test, type Page } from "@playwright/test";
+import packageManifest from "../../packages/abgin/package.json" with { type: "json" };
 import { CSS, pageErrors } from "./helpers.ts";
 import { overlayPage } from "./overlay-helpers.ts";
 
@@ -41,7 +42,7 @@ test("importing does nothing; start() mounts once; stop() releases everything", 
   }, MODULE);
   expect(await page.evaluate(() => window.live())).toEqual(idle);
   expect(await page.locator(".tabs-indicator").count()).toBe(0);
-  expect(await page.evaluate(() => window.abgin.version)).toBe("0.1.0");
+  expect(await page.evaluate(() => window.abgin.version)).toBe(packageManifest.version);
   expect(requested).toEqual(["abgin.js"]);
 
   const same = await page.evaluate(async () => {

@@ -1,8 +1,9 @@
-// `abgin`: the standalone distribution (D-100). One function starts what a page asks for: the behaviors of the components it
+// `@abgin/abgin`: the standalone distribution (D-100). One function starts the behaviors for the components a page
 // contains, each loaded the first time it is needed, and, only when `glass` is set, the glass loader, which imports the engine
 // only where a glass surface needs it. Importing this module does nothing. The types are declared here, so the bundle needs
 // no other package.
 
+import packageManifest from "../package.json" with { type: "json" };
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 
@@ -75,7 +76,7 @@ export interface Abgin {
   stop(): void;
 }
 
-export const version: string = "0.1.0";
+export const version: string = packageManifest.version;
 
 /** Starts Abgin for a document. Calling it again for the same root returns the running instance. */
 export function start(options: StartOptions = {}): Abgin {

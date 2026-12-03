@@ -1,4 +1,4 @@
-import { start } from "../node_modules/abgin/dist/abgin.js";
+import { start } from "../node_modules/@abgin/abgin/dist/abgin.js";
 
 const optical = new URLSearchParams(location.search).has("optical");
 if (optical) document.documentElement.dataset.appearance = "glass";

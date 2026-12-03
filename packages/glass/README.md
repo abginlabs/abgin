@@ -5,8 +5,7 @@ over eligible image, video, and canvas sources. The engine tracks visibility, so
 CSS Glass remains available on surfaces the renderer cannot draw.
 
 The runtime depends only on `@abgin/core`. The WebGL backend creates a GPU context when an eligible surface needs one.
-The engine adapts material and rendering quality and loads motion only where used. This package is a `0.1.0`
-[release candidate](../../docs/RELEASE_READINESS.md).
+The engine adapts material and rendering quality and loads motion only where used.
 
 ## Entry points
 

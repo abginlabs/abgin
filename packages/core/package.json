@@ -1,7 +1,6 @@
 {
   "name": "@abgin/core",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "Configuration, feature detection, scheduling, and lifecycle primitives shared by Abgin packages.",
   "keywords": [
     "abgin",

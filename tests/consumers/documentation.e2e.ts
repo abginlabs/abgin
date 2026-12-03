@@ -76,9 +76,9 @@ for (const variant of ["selective", "standalone", "tailwind"] as const) {
     expect(await page.locator("#theme-source").textContent()).toBe(SNIPPET);
     if (variant === "standalone") {
       await expect(page.getByRole("button", { name: "Copy example" })).toHaveCount(0);
-      expect(loaded).toContain("/documentation/node_modules/abgin/dist/abgin.js");
+      expect(loaded).toContain("/documentation/node_modules/@abgin/abgin/dist/abgin.js");
       for (const file of ["abgin.css", "components/code.css", "components/kbd.css", "prose.css", "background.css"])
-        expect(loaded).toContain(`/documentation/node_modules/abgin/dist/css/${file}`);
+        expect(loaded).toContain(`/documentation/node_modules/@abgin/abgin/dist/css/${file}`);
     } else {
       await page.getByRole("button", { name: "Copy example" }).focus();
       await page.keyboard.press("Enter");
@@ -125,7 +125,7 @@ test("the packed standalone documentation loads optical chunks on explicit deman
   const chunks = loaded.filter((path) => OPTICAL.test(path));
   for (const name of ["glass", "engine", "webgl-backend"])
     expect(
-      chunks.some((path) => path.startsWith(`/documentation/node_modules/abgin/dist/chunks/${name}-`)),
+      chunks.some((path) => path.startsWith(`/documentation/node_modules/@abgin/abgin/dist/chunks/${name}-`)),
       name,
     ).toBe(true);
   expect(errors).toEqual([]);

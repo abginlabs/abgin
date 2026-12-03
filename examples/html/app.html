@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Abgin: plain JavaScript</title>
     <!-- abgin.css is standard.css with the glass appearance; standard.css alone is enough without glass. -->
-    <link rel="stylesheet" href="./node_modules/abgin/dist/css/abgin.css" />
+    <link rel="stylesheet" href="./node_modules/@abgin/abgin/dist/css/abgin.css" />
     <style>
       /* Something for the glass to show, light or dark like the theme. */
       :root[data-appearance="glass"] {
@@ -142,7 +142,7 @@
       </form>
     </dialog>
     <script type="module">
-      import { start } from "./node_modules/abgin/dist/abgin.js";
+      import { start } from "./node_modules/@abgin/abgin/dist/abgin.js";
 
       // Starts what the page contains; calling start() again returns the same instance. The GPU engine is optional
       // (app.html?engine): CSS glass works without it.

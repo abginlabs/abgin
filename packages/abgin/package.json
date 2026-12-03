@@ -1,7 +1,6 @@
 {
-  "name": "abgin",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@abgin/abgin",
+  "version": "0.1.1",
   "description": "Abgin for pages without a build step: prebuilt CSS and a browser-ready ES module that starts behaviors and, when asked, the glass engine.",
   "keywords": [
     "abgin",

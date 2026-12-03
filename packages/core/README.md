@@ -3,8 +3,6 @@
 Dependency-free configuration, lifecycle, feature detection, and frame scheduling for Abgin. The entry points are
 safe to import during server rendering. Functions check or use browser capabilities when called.
 
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md).
-
 ## Entry points
 
 | Import | Contents |

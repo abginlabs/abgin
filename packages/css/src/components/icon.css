@@ -8,7 +8,6 @@
 @layer abgin.components {
   /* The tokens are read with fallbacks, not declared here, so a container can set them for every icon in it. */
   .icon {
-
     display: inline-block;
     flex: none;
     inline-size: 1em;

@@ -11,6 +11,6 @@
     "outDir": "dist/types",
     "tsBuildInfoFile": "tsconfig.tsbuildinfo"
   },
-  "include": ["src"],
+  "include": ["src", "package.json"],
   "references": [{ "path": "../core" }, { "path": "../ui" }, { "path": "../glass" }]
 }

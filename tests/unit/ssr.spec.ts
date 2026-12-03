@@ -68,6 +68,7 @@ describe("SSR-safe imports", () => {
 
   it("finds the JavaScript entry points of every package", () => {
     expect(list.map((e) => e.name).sort()).toEqual([
+      "@abgin/abgin",
       "@abgin/core",
       "@abgin/core/config",
       "@abgin/core/features",
@@ -104,7 +105,6 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/toast",
       "@abgin/ui/toolbar",
       "@abgin/ui/tooltip",
-      "abgin",
     ]);
     for (const e of list) {
       expect(existsSync(e.file), `${e.name} is built`).toBe(true);

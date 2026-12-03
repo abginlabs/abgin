@@ -8,7 +8,7 @@ import "@abgin/css/background.css";
 ```
 
 With selective imports, start with `@abgin/css/layers.css`, `@abgin/css/tokens.css`, and `@abgin/css/base.css`. The standalone package exports
-`abgin/background.css`. Load `css/background.css` when serving files from the copied distribution. The stylesheet works
+`@abgin/abgin/background.css`. Load `css/background.css` when serving files from the copied distribution. The stylesheet works
 without JavaScript and stays outside the default bundles, class selection, and Tailwind's automatic output.
 In a Tailwind entry stylesheet, add `@import "@abgin/css/background.css";` with the other CSS imports.
 For prefixed builds, apply the same class prefix to this stylesheet. The custom property names stay the same.

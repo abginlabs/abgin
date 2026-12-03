@@ -1,0 +1,9 @@
+export const releasePackages = [
+  { directory: "core", name: "@abgin/core" },
+  { directory: "css", name: "@abgin/css" },
+  { directory: "ui", name: "@abgin/ui" },
+  { directory: "glass", name: "@abgin/glass" },
+  { directory: "tailwind", name: "@abgin/tailwind" },
+  { directory: "icons", name: "@abgin/icons" },
+  { directory: "abgin", name: "@abgin/abgin" },
+] as const;

@@ -3,12 +3,11 @@
 Use Abgin tokens, themes, and component classes in Tailwind CSS 4. Tailwind scans your sources for component
 classes, including variants such as `md:btn-lg`.
 
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). Try it from a checkout with the
-[packed Tailwind example](../../examples/README.md). The npm command below applies after publication. The verified
-Vite setup uses Tailwind CSS and `@tailwindcss/vite` 4.3.5. The `tailwindcss` peer range is `^4.3.5`.
+Try it with the [packed Tailwind example](../../examples/README.md). The verified Vite setup uses Tailwind CSS
+and `@tailwindcss/vite` 4.3.5. The `tailwindcss` peer range is `^4.3.5`.
 
 ```sh
-npm install -D --save-exact tailwindcss@4.3.5 @tailwindcss/vite@4.3.5 @abgin/tailwind@0.1.0
+npm install -D --save-exact tailwindcss@4.3.5 @tailwindcss/vite@4.3.5 @abgin/tailwind
 ```
 
 Register `tailwindcss()` from `@tailwindcss/vite` in the Vite configuration. Add the plugin to your CSS entry point.

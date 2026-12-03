@@ -49,7 +49,19 @@ const REQUIRED = [
   "toolbar",
   "tooltip",
 ];
-const OPTIONAL = ["appbar", "code", "icon", "kbd", "list", "search", "segmented", "sheet", "shell", "sidebar", "tabbar"];
+const OPTIONAL = [
+  "appbar",
+  "code",
+  "icon",
+  "kbd",
+  "list",
+  "search",
+  "segmented",
+  "sheet",
+  "shell",
+  "sidebar",
+  "tabbar",
+];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
 
 let out: BuildOutput;
@@ -178,9 +190,7 @@ describe("the component registry (D-88)", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
     expect(
-      all.filter((c) =>
-        /^(file-input|rating|combobox|avatar|stat|steps|skeleton|meter|stack|footer)(-|$)/.test(c),
-      ),
+      all.filter((c) => /^(file-input|rating|combobox|avatar|stat|steps|skeleton|meter|stack|footer)(-|$)/.test(c)),
     ).toEqual([]);
   });
 

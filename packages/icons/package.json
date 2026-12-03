@@ -1,7 +1,6 @@
 {
   "name": "@abgin/icons",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "Renders icons from any icon set (Hugeicons, Font Awesome, Lucide, plain SVG) as accessible SVG for the Abgin icon class. No dependencies; safe during server rendering.",
   "keywords": [
     "abgin",

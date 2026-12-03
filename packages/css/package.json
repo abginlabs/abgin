@@ -1,7 +1,6 @@
 {
   "name": "@abgin/css",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "Abgin design tokens, themes, base styles, component CSS, and the CSS-only glass lite tier. Works without JavaScript.",
   "keywords": [
     "abgin",

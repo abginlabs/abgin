@@ -46,13 +46,13 @@ Related specifications: [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md) (public c
 | Class discovery | Which stylesheets an application needs, for build scripts (D-86) | `@abgin/css/select` (no dependencies, no browser code) |
 | Renderer backends | WebGL 2 optical rendering and a non-optical diagnostic backend | `@abgin/glass/webgl`, `@abgin/glass/diagnostic` |
 | Tailwind integration | Tailwind CSS v4 plugin and theme bridge | `@abgin/tailwind` |
-| Distribution bundle | Prebuilt CDN files and a lazy loader | `abgin` |
+| Distribution bundle | Prebuilt CDN files and a lazy loader | `@abgin/abgin` |
 | Documentation | Guides, component reference, and specifications | `docs/` |
 | Playground | Reference pages, demos, browser fixtures, and rendering diagnostics | `apps/playground` |
 
 ## 3. Packages
 
-All six distribution packages are release candidates. See the [release-readiness summary](../RELEASE_READINESS.md).
+The seven distribution packages follow the [release procedure](../RELEASING.md).
 
 | Package | Contents | Depends on | Side effects | Why a separate package |
 |---|---|---|---|---|
@@ -61,7 +61,8 @@ All six distribution packages are release candidates. See the [release-readiness
 | `@abgin/ui` | Interaction runtime, positioning, per-component behaviors, optional auto-init entry | `@abgin/core` | none on import | Tree-shakeable behaviors for both appearances |
 | `@abgin/glass` | Loader entry (`@abgin/glass/loader`), glass controller and engine modules; backends as lazy entry points | `@abgin/core` | none until started | Heavy, optional, independently loadable |
 | `@abgin/tailwind` | Tailwind v4 plugin | none at run time (its data is generated from `@abgin/css` when it is built); peer: `tailwindcss` | none | Keeps the Tailwind peer dependency out of every other package |
-| `abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, and Glass at build time | CSS files only | Prebuilt files for use without a build step |
+| `@abgin/icons` | SVG rendering and icon set adapters | None | None on import | Use an icon set with Abgin or render icons on the server |
+| `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, and Glass at build time | CSS files only | Prebuilt files for use without a build step |
 
 Notes:
 
@@ -87,7 +88,7 @@ graph TD
   dist -. build time .-> css
 ```
 
-`glass` receives the surface manifest from `css` as data supplied by its caller (the `abgin` bundle,
+`glass` receives the surface manifest from `css` as data supplied by its caller (the `@abgin/abgin` bundle,
 an adapter, or application code). It does not import `css`.
 
 ## 5. Prohibited dependencies
@@ -162,10 +163,10 @@ automatic mounting through `@abgin/ui/auto`. Glass provides `createGlassLoader()
 
 | Environment | Integration | Package needed |
 |---|---|---|
-| Plain HTML and JavaScript | `<link>` to CSS; optional `<script type="module">` from the `abgin` bundle | `abgin` or CDN files |
+| Plain HTML and JavaScript | `<link>` to CSS; optional `<script type="module">` from the `@abgin/abgin` bundle | `@abgin/abgin` or CDN files |
 | TypeScript and bundlers | Import CSS entry points and behavior modules | `@abgin/css`, `@abgin/ui`, optionally `@abgin/glass` |
 | Laravel Blade and Livewire | Server-rendered markup with classes; auto-init survives Livewire DOM morphing and `wire:navigate` because state is in attributes and mounting is observation-based | none beyond the above (D-102; `examples/laravel`) |
-| Django templates | Same as Blade; the `abgin` package's files as static files | none (`examples/django`) |
+| Django templates | Same as Blade; the `@abgin/abgin` package's files as static files | none (`examples/django`) |
 | React, Vue | Use classes directly; one effect or composable calls `autoInit()` and disposes its scope, or `mount`/`unmount` per element | none (D-102; `examples/react`, `examples/vue`) |
 | Tailwind CSS v4 | `@plugin "@abgin/tailwind"`; component classes become variant-capable | `@abgin/tailwind` |
 

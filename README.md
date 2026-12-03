@@ -4,8 +4,8 @@ Abgin is an independent, open-source UI framework for HTML, CSS, and JavaScript.
 Selective imports add Code and Kbd components, Prose typography, Background, and Clipboard behavior. The optional
 Liquid Glass appearance uses the same markup and classes and draws on Apple's published design guidance.
 
-**Abgin 0.1.0 is a release candidate.** Build from this repository to try it. The
-[release-readiness summary](docs/RELEASE_READINESS.md) lists the outstanding requirements for public release.
+Install the standalone distribution from npm with `npm install @abgin/abgin`. For modular installs or a CDN URL,
+see the [installation guide](docs/INSTALLATION.md).
 
 ## Try a component
 
@@ -33,8 +33,8 @@ your HTML file. Use the stylesheet and a button class.
 - Most components work with CSS or native HTML behavior. For keyboard behaviors such as tabs and command menus,
   follow the [behavior setup](docs/INSTALLATION.md#3-behaviors) for a browser module or bundler.
 
-The [installation guide](docs/INSTALLATION.md) includes a Quick Start with the private candidate tarballs,
-selective CSS imports, and optional Glass rendering.
+The [installation guide](docs/INSTALLATION.md) covers selective CSS imports, optional Glass rendering,
+and the private candidate Quick Start used for reviewed Website handoffs.
 The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
 The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.
 
@@ -105,7 +105,8 @@ packages/css/        @abgin/css: tokens, themes, base, components, Prose, utilit
 packages/ui/         @abgin/ui: behaviors of navigation and overlay components, accessibility utilities
 packages/glass/      @abgin/glass: loader, scene and backdrop engine, WebGL 2 optical backend, motion engine
 packages/tailwind/   @abgin/tailwind: the Tailwind CSS 4 plugin
-packages/abgin/      abgin: standalone style sheets and browser module, for pages without a build step
+packages/icons/      @abgin/icons: accessible SVG rendering and icon set adapters
+packages/abgin/      @abgin/abgin: standalone style sheets and browser module, for pages without a build step
 examples/            example projects: HTML, Vite and TypeScript, Tailwind, React, Vue, Laravel and Livewire, Django
 docs/components/     one page per component
 apps/playground/     components, application demo, reference, glass debug, optical, material, geometry, motion, accessibility, and performance pages (private, not published)
@@ -123,7 +124,8 @@ docs/                project brief, roadmap, decisions, specifications
 
 `@abgin/core` imports nothing from the monorepo. `@abgin/ui` and `@abgin/glass` depend on `@abgin/core` only and
 never on each other. `@abgin/css` has no JavaScript dependency and works without JavaScript. No package depends on
-an application framework. `@abgin/tailwind` has `tailwindcss` as its only peer, and `abgin` bundles the others. ESLint,
+an application framework. `@abgin/tailwind` has `tailwindcss` as its only peer. `@abgin/abgin` bundles Core, CSS, UI,
+and Glass. ESLint,
 `pnpm run check:boundaries`, and the size fixtures enforce these rules
 ([ARCHITECTURE.md](docs/spec/ARCHITECTURE.md#5-prohibited-dependencies)).
 

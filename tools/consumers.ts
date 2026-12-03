@@ -249,7 +249,7 @@ function prepareDocumentation(dir: string): string {
     const links =
       variant === "standalone"
         ? ["abgin.css", "components/code.css", "components/kbd.css", "prose.css", "background.css"].map(
-            (file) => `../node_modules/abgin/dist/css/${file}`,
+            (file) => `../node_modules/@abgin/abgin/dist/css/${file}`,
           )
         : [`../src/${variant}.css`];
     const script = variant === "standalone" ? "standalone.js" : "modular.ts";
@@ -303,7 +303,7 @@ for (const name of names) {
 const added = Object.getOwnPropertyNames(globalThis).filter((n) => !before.has(n));
 if (added.length) throw new Error("globals added by importing: " + added.join(", "));
 if (typeof document !== "undefined") throw new Error("a DOM appeared");
-const { start } = await import("abgin");
+const { start } = await import("@abgin/abgin");
 let threw = false;
 try { start(); } catch { threw = true; }
 if (!threw) throw new Error("start() without a document must fail loudly");

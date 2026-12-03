@@ -1,7 +1,7 @@
 // Package-boundary check (ARCHITECTURE.md sections 4 and 5). Reads every workspace package manifest and every
 // import in packages/*/src (static, re-export, and dynamic), and fails on a prohibited dependency, an import of
 // an undeclared package, an import of a non-exported (internal) path, a Node.js built-in in browser code, a
-// framework dependency, or an export that points outside the build output. A bundling package (`abgin`, D-100) declares
+// framework dependency, or an export that points outside the build output. A bundling package (`@abgin/abgin`, D-100) declares
 // the Abgin packages its build output contains as devDependencies and must not depend on them at run time.
 // Usage: node tools/check-boundaries.ts (writes artifacts/verification/package-graph.json)
 
@@ -56,10 +56,10 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/ui": ["@abgin/core"],
   "@abgin/glass": ["@abgin/core"],
   "@abgin/tailwind": ["@abgin/css"],
-  abgin: ["@abgin/core", "@abgin/css", "@abgin/ui", "@abgin/glass"],
+  "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/ui", "@abgin/glass"],
 };
 /** Packages whose build output contains the Abgin packages they import (D-100). */
-export const BUNDLES: ReadonlySet<string> = new Set(["abgin"]);
+export const BUNDLES: ReadonlySet<string> = new Set(["@abgin/abgin"]);
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
 const FRAMEWORKS = /^(react|react-dom|vue|@vue\/.*|svelte|@angular\/.*|preact|solid-js|laravel-.*|livewire|htmx\.org)$/;
 const IMPORT =

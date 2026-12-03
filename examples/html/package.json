@@ -5,6 +5,6 @@
   "description": "Abgin in plain HTML: CSS only (index.html) and plain JavaScript without a bundler (app.html).",
   "type": "module",
   "dependencies": {
-    "abgin": "0.1.0"
+    "@abgin/abgin": "0.1.1"
   }
 }

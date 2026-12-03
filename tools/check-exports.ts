@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { publint } from "publint";
 import { formatMessage } from "publint/utils";
 import { readPackageTarball } from "./package-tarball.ts";
+import { releasePackages } from "./release-packages.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
@@ -91,6 +92,7 @@ function checkSourceMaps(files: ReadonlyMap<string, Buffer>): { count: number; e
 
 function checkStandaloneManifest(
   files: ReadonlyMap<string, Buffer>,
+  name: string,
   version: string,
 ): { count: number; issues: string[] } {
   const manifestPath = "dist/manifest.json";
@@ -103,7 +105,7 @@ function checkStandaloneManifest(
     chunks: { modules: string[] }[];
   };
   const issues: string[] = [];
-  if (manifest.name !== "abgin" || manifest.version !== version) issues.push(`${manifestPath}: incorrect identity`);
+  if (manifest.name !== name || manifest.version !== version) issues.push(`${manifestPath}: incorrect identity`);
   const unlisted = new Set([...files.keys()].filter((file) => file.startsWith("dist/") && file !== manifestPath));
   for (const entry of manifest.files) {
     const path = `dist/${entry.path}`;
@@ -140,21 +142,34 @@ function pack(dir: string): string {
   return isAbsolute(tgz.trim()) ? tgz.trim() : join(OUT, tgz.trim());
 }
 
+const directories = readdirSync(join(ROOT, "packages"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map(({ name }) => name)
+  .sort();
+const expectedDirectories = releasePackages.map(({ directory }) => directory).sort();
+if (directories.join(", ") !== expectedDirectories.join(", "))
+  throw new Error(`Expected release packages ${expectedDirectories.join(", ")}, found ${directories.join(", ")}`);
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const failures: string[] = [];
 const report: Record<string, unknown>[] = [];
 
-for (const dir of readdirSync(join(ROOT, "packages"))) {
-  const pkgDir = join(ROOT, "packages", dir);
+for (const { directory, name } of releasePackages) {
+  const pkgDir = join(ROOT, "packages", directory);
   const workspaceManifest = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")) as Manifest;
+  if (workspaceManifest.name !== name)
+    failures.push(`${directory}: expected release package ${name}, found ${workspaceManifest.name}`);
   const tarball = pack(pkgDir);
   const { bytes, files, sha256, integrity } = readPackageTarball(tarball);
   const manifest = JSON.parse(files.get("package.json")!.toString("utf8")) as Manifest;
   if (manifest.name !== workspaceManifest.name || manifest.version !== workspaceManifest.version)
     failures.push(`${workspaceManifest.name}: packed name or version differs from the workspace manifest`);
-  if (manifest.private !== true || workspaceManifest.private !== true)
-    failures.push(`${manifest.name}: the pre-release publication guard is missing`);
+  if (
+    (manifest.private !== undefined && manifest.private !== false) ||
+    (workspaceManifest.private !== undefined && workspaceManifest.private !== false)
+  )
+    failures.push(`${manifest.name}: a release package must allow public publication`);
   if (manifest.license !== "MIT" || !files.has("LICENSE") || !files.has("README.md") || manifest.type !== "module")
     failures.push(`${manifest.name}: required ESM, license, or README metadata is missing`);
   const unexpected = [...files.keys()].filter((file) => !expectedFile.test(file) || localOnly.test(file));
@@ -166,7 +181,7 @@ for (const dir of readdirSync(join(ROOT, "packages"))) {
       failures.push(`${manifest.name}: packed runtime dependency ${name} has unresolved local range ${specifier}`);
   const maps = checkSourceMaps(files);
   for (const issue of maps.issues) failures.push(`${manifest.name}: ${issue}`);
-  const standalone = manifest.name === "abgin" ? checkStandaloneManifest(files, manifest.version) : undefined;
+  const standalone = directory === "abgin" ? checkStandaloneManifest(files, name, manifest.version) : undefined;
   for (const issue of standalone?.issues ?? []) failures.push(`${manifest.name}: ${issue}`);
 
   const missing: string[] = [];

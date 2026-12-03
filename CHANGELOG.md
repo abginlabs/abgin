@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added automated npm publication for all seven packages from a published GitHub Release using Trusted Publishing.
+- Aligned the standalone package's workspace name with the published `@abgin/abgin` name.
+
+## [0.1.0] - 2026-12-03
+
+- Published the initial npm release manually, including `@abgin/abgin` and `@abgin/icons`.
+
 - Added an opt-in [Sheet](docs/components/sheet.md) (D-106): the iOS card that slides up, floats at half height,
   grows when pulled up and closes when pulled down with `@abgin/ui/sheet`, and is glass while it floats.
 - Added an opt-in [Grouped list](docs/components/list.md), the rows of an iOS settings screen: icon tiles, values,
@@ -48,5 +55,4 @@
 - Optional keyboard, focus, and lifecycle behaviors for navigation and overlays, plus automatic mounting for changing DOM.
 - Tailwind CSS 4 integration, a standalone browser distribution, and examples for common client and server frameworks.
 
-The six manifests identify this candidate as `0.1.0`. See the [draft release notes](docs/RELEASE_NOTES.md) and
-[versioning and migration policy](docs/RELEASING.md).
+The reviewed candidate had six packages. See the [versioning and migration policy](docs/RELEASING.md).

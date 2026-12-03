@@ -13,7 +13,7 @@ boundaries are defined in [ARCHITECTURE.md](ARCHITECTURE.md); class names in
 | Channel | Audience | Contents |
 |---|---|---|
 | npm packages (`@abgin/*`) | Projects with a bundler | ESM JavaScript, type declarations, CSS entry points |
-| `abgin` package files on public CDNs | Plain HTML, Blade, Django, prototypes | Prebuilt CSS, ES module bundles with lazy chunks |
+| `@abgin/abgin` package files on public CDNs | Plain HTML, Blade, Django, prototypes | Prebuilt CSS, ES module bundles with lazy chunks |
 | `@abgin/tailwind` | Tailwind CSS v4 projects | Plugin that generates only the Abgin classes found in sources |
 
 All JavaScript output is ESM (D-25). Node.js versions that `@abgin/tailwind`
@@ -220,8 +220,8 @@ keep their order in every selection, because every entry point starts with the s
 | Glass `lite` | `abgin.css` or `standard.css` + `glass.css` | Same as standard | No; `lite` is CSS only |
 | Glass enabled | As above | Plus an application call `import("@abgin/glass")` | Yes, as a separate lazy chunk |
 | Runtime-switchable | `abgin.css` | Plus `@abgin/glass/loader` (small) | Lazy chunk, loaded only when needed |
-| CDN, standard only | `css/standard.css` from the `abgin` package | `abgin.js` and `start()` | No: the glass chunk is never requested (D-100) |
-| CDN | `css/abgin.css` from the `abgin` package | `abgin.js` and `start({ glass: true })` | Lazy chunks, loaded only when needed |
+| CDN, standard only | `css/standard.css` from the `@abgin/abgin` package | `abgin.js` and `start()` | No: the glass chunk is never requested (D-100) |
+| CDN | `css/abgin.css` from the `@abgin/abgin` package | `abgin.js` and `start({ glass: true })` | Lazy chunks, loaded only when needed |
 | Tailwind CSS 4 | `@plugin "@abgin/tailwind"` (`glass: true` for the glass appearance) | As in the rows above | As in the rows above |
 
 A standard-only build must contain zero glass engine modules. `pnpm run size` fails otherwise, and also when the entry
@@ -238,7 +238,7 @@ source observation, and rendering resources.
 - The loader entry point `@abgin/glass/loader` depends only on `@abgin/core`. It imports the engine dynamically.
   Applications that manage the controller directly can import `@abgin/glass` themselves.
 - Standard-only builds import nothing from `@abgin/glass`. `@abgin/ui`, including `@abgin/ui/auto`, never
-  references it. The `abgin` package has one entry, `abgin.js`, which contains no glass module and imports the glass chunk only
+  references it. The `@abgin/abgin` package has one entry, `abgin.js`, which contains no glass module and imports the glass chunk only
   when `start({ glass })` asks for it (D-100).
 - CI asserts that the module graph of every standard-only fixture contains no `@abgin/glass` module.
 
@@ -405,8 +405,8 @@ of `pnpm run verify` and of CI.
 
 ## 11. Versioning and compatibility
 
-- Follow the [release procedure](../RELEASING.md) for coordinated versioning. All six `0.1.0` manifests retain their
-  publication guards pending G5 approval and separate maintainer authorization (D-103).
+- Follow the [release procedure](../RELEASING.md) for coordinated versioning and publication of the seven distribution
+  packages. Release approval applies to the exact tagged commit and package versions.
 - Public API: class names, attribute names and values, custom property names, JavaScript exports, and
   the surface manifest format (see [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md#12-public-api-surface)).
 - Renaming or removing public API requires a deprecation period of at least one minor release with a

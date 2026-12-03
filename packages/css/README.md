@@ -3,8 +3,7 @@
 Design tokens, themes, base styles, component CSS, the CSS Glass material, and build-time manifests. The styles apply
 without JavaScript in static HTML and server-rendered templates.
 
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). The
-[component reference](../../docs/components/README.md) covers all 33 components.
+See the [component reference](../../docs/components/README.md) for bundled and selectable components.
 
 ## Entry points
 
