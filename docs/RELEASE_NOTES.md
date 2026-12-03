@@ -1,7 +1,8 @@
-# Abgin 0.1.1 release notes
+# Abgin 0.1.2 release notes
 
-Abgin 0.1.1 prepares GitHub Releases to publish all seven npm packages through Trusted Publishing.
-The standalone package in this repository uses its published npm name, `@abgin/abgin`.
+Abgin 0.1.2 improves automated npm publishing. The release workflow gives npm time to make each new package version
+available before it verifies the registry contents and promotes the stable release. The standalone package is
+`@abgin/abgin`.
 
 Abgin provides 31 components with Standard styles, Light and Dark themes, right-to-left layouts, and optional behaviors for
 navigation and overlays. Load a single stylesheet for the complete library or import individual component styles. Optional

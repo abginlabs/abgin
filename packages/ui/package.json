@@ -1,6 +1,6 @@
 {
   "name": "@abgin/ui",
-  "version": "0.1.1",
+  "version": "1.2.1",
   "description": "Behavior modules and accessibility utilities for Abgin components (both appearances; never loads glass code).",
   "keywords": [
     "abgin",

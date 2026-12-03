@@ -8,6 +8,8 @@ import { SHEETS, SHEET_STYLE } from "./component-sheets.ts";
 import { CSS, open } from "./helpers.ts";
 
 const GENERATED = "/tests/browser/.generated";
+const SHEET_ATTRIBUTE = "data-test-sheet";
+const SHEET_SELECTOR = `[${SHEET_ATTRIBUTE}]`;
 const CONFIGURATIONS = [
   ["standard", "light", "ltr"],
   ["standard", "dark", "rtl"],
@@ -16,13 +18,13 @@ const CONFIGURATIONS = [
 ] as const;
 
 const markup = (attributes: string, prefix: string): string => {
-  const html = `${SHEET_STYLE(true)}${Object.values(SHEETS)
-    .map((sheet) => `<div class="sheet" ${attributes}>${sheet}</div>`)
+  const html = `${SHEET_STYLE(true, SHEET_SELECTOR)}${Object.values(SHEETS)
+    .map((sheet) => `<div ${SHEET_ATTRIBUTE} ${attributes}>${sheet}</div>`)
     .join("")}`;
   if (!prefix) return html;
   return html
     .replace(/class="([^"]+)"/g, (_, names: string) => {
-      const own = (n: string): string => (/^(sheet|row|grid)$/.test(n) ? n : `${prefix}${n}`);
+      const own = (n: string): string => (/^(row|grid)$/.test(n) ? n : `${prefix}${n}`);
       return `class="${names.split(/\s+/).map(own).join(" ")}"`;
     })
     .replace(/data-(theme|appearance|surface)=/g, `data-${prefix}$1=`);
@@ -47,9 +49,9 @@ async function customProperties(page: Page): Promise<string[]> {
 /** Every computed property of every element of the sheets and of their ::before and ::after, and `custom` properties. */
 async function computed(page: Page, prefix: string, custom: readonly string[]): Promise<string[]> {
   return page.evaluate(
-    ([prefix, custom]) => {
+    ([prefix, custom, selector]) => {
       const out: string[] = [];
-      const elements = [...document.querySelectorAll(".sheet, .sheet *")];
+      const elements = [...document.querySelectorAll(`${selector}, ${selector} *`)];
       elements.forEach((element, index) => {
         for (const pseudo of [null, "::before", "::after"]) {
           const style = getComputedStyle(element, pseudo);
@@ -77,7 +79,7 @@ async function computed(page: Page, prefix: string, custom: readonly string[]): 
       });
       return out;
     },
-    [prefix, custom] as const,
+    [prefix, custom, SHEET_SELECTOR] as const,
   );
 }
 

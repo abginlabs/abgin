@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Wait for npm to make newly published packages available before verifying and promoting a release.
+- Add one command to align the package versions and exact example dependency pins for a release.
 - Added automated npm publication for all seven packages from a published GitHub Release using Trusted Publishing.
 - Aligned the standalone package's workspace name with the published `@abgin/abgin` name.
 

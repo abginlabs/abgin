@@ -22,6 +22,7 @@
     "check:boundaries": "node tools/check-boundaries.ts",
     "check:exports": "node tools/check-exports.ts",
     "check:api": "node tools/check-api.ts",
+    "release:version": "node tools/set-release-version.ts",
     "handoff:prepare": "node tools/website-handoff/cli.ts prepare",
     "handoff:verify": "node tools/website-handoff/cli.ts verify",
     "handoff:dispatch": "node tools/website-handoff/cli.ts dispatch",

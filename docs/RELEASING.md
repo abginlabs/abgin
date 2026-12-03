@@ -27,10 +27,17 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 
 ## Prepare a version
 
-Update all seven distribution manifests to the same version. The workspace root, playground, and test fixtures
-use private manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for
-additions and approved incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public
-API. An optional public prerelease uses a version such as `0.2.0-rc.1` and the `next` tag.
+Set the next version once from the repository root.
+
+```sh
+pnpm run release:version 0.1.3
+```
+
+The command updates all seven distribution manifests and the exact npm dependency pins in the example projects.
+Commit these changes before creating the release tag. The workspace root, playground, and test fixtures use private
+manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for additions and approved
+incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public API. A public prerelease can use
+a version such as `0.2.0-rc.1` and the `next` tag.
 [Semantic Versioning](https://semver.org/)
 
 Add a changelog entry for each user-visible change. Keep the release notes, including migration steps and known
