@@ -73,6 +73,11 @@ It checks registry integrity against the packed files, installs the exact versio
 releases to `latest` after verification. Prereleases use `next`.
 Review the workflow results and registry tags before announcing the release. Retain the checked tarballs and
 checksums with the release evidence and compare the npm provenance attestations with the tagged commit.
+
+After a stable publication succeeds, the workflow sends its verified receipt to the Website. The Website builds
+with the exact npm packages and the documentation from the signed tag, verifies Pagefind, and opens a pull
+request automatically. Set up the two scoped App environments once before the first linked release.
+[Website synchronization setup](https://github.com/abginlabs/website/blob/main/docs/synchronization-setup.md#public-npm-releases)
 [npm provenance verification](https://docs.npmjs.com/viewing-package-provenance/)
 
 If publication is interrupted, rerun the workflow for the same tag. An existing version can be reused only when

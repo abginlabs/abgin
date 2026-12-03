@@ -44,6 +44,24 @@ function updatedContents({ source, manifest }: ReturnType<typeof readManifest>) 
   return JSON.stringify(manifest, null, indent).replaceAll("\n", newline) + ending;
 }
 
+function updateInstallationPins(source: string, version: string) {
+  const publicPins = [
+    /(?<=For `)[^`\r\n]+(?=`, run the following from the same directory\.)/g,
+    /(?<=^npm install --save-exact @abgin\/ui@)\S+$/gm,
+    /(?<=https:\/\/cdn\.jsdelivr\.net\/npm\/@abgin\/abgin@)[^/\s]+(?=\/dist\/css\/standard\.css")/g,
+  ];
+  let contents = source;
+  for (const pattern of publicPins) {
+    const matches = [...contents.matchAll(pattern)];
+    assert(
+      matches.length === 1 && versionPattern.test(matches[0]![0]),
+      "Invalid public version pin in docs/INSTALLATION.md.",
+    );
+    contents = contents.replaceAll(pattern, version);
+  }
+  return contents;
+}
+
 const [argument, ...extra] = process.argv.slice(2);
 assert(argument && extra.length === 0, "Usage: node tools/set-release-version.ts <version>");
 const version = argument.replace(/^v/, "");
@@ -65,14 +83,23 @@ const directories = readdirSync(examples, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map(({ name }) => name)
   .sort();
-for (const directory of directories) {
-  const path = join(examples, directory, "package.json");
-  if (!existsSync(path)) continue;
+const exampleManifests = [
+  ...directories.map((directory) => join(examples, directory, "package.json")).filter((path) => existsSync(path)),
+  join(examples, "documentation", "quick-start", "package.json"),
+];
+for (const path of exampleManifests) {
   const update = readManifest(path);
   if (updateExamplePins(update.manifest, version, path)) changes.push(update);
 }
 
-// Validate and prepare every change before writing any package manifest.
+// Validate and prepare every change before writing any file.
 const writes = changes.map((update) => ({ path: update.path, contents: updatedContents(update) }));
+const guidePath = join(root, "docs", "INSTALLATION.md");
+const guide = readFileSync(guidePath, "utf8");
+const updatedGuide = updateInstallationPins(guide, version);
 for (const { path, contents } of writes) writeFileSync(path, contents);
 console.log(`Abgin release version ${version}: updated ${writes.length} manifests.`);
+if (guide !== updatedGuide) {
+  writeFileSync(guidePath, updatedGuide);
+  console.log("Updated the public installation guide pins.");
+}

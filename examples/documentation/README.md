@@ -1,7 +1,7 @@
 # Runnable documentation examples
 
-Use the [Quick Start](../../docs/INSTALLATION.md#quick-start-with-the-private-candidate) to build your first
-Standard page with one private candidate tarball. The catalog groups the component examples by task.
+Use the [Quick Start](../../docs/INSTALLATION.md#quick-start) to build your first Standard page with public npm
+packages. The catalog groups the component examples by task.
 
 | Example | What to try |
 | --- | --- |

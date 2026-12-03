@@ -5,15 +5,27 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import {
+  canonicalNpmTarball,
+  createWebsitePublicationPayload,
+  npmRegistry as registry,
+  publicationReceiptFile,
+  stableReleaseIdentity,
+} from "./npm-release-receipt.ts";
 import { readPackageTarball } from "./package-tarball.ts";
 import { releasePackages } from "./release-packages.ts";
-import { readJson, versionPattern } from "./website-handoff/contract.ts";
+import {
+  CORE_REPOSITORY,
+  CORE_REPOSITORY_ID,
+  jsonBytes,
+  readJson,
+  versionPattern,
+} from "./website-handoff/contract.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const verification = join(root, "artifacts", "verification");
 const packDirectory = join(verification, "pack");
 const planPath = join(packDirectory, "npm-release.json");
-const registry = "https://registry.npmjs.org/";
 const registryVisibilityTimeout = 5 * 60_000;
 const registryPollInterval = 10_000;
 
@@ -31,7 +43,9 @@ interface Archive {
 }
 
 interface RegistryVersion {
-  dist?: { integrity?: string };
+  name?: string;
+  version?: string;
+  dist?: { integrity?: string; tarball?: string };
 }
 
 function releaseContext() {
@@ -88,6 +102,7 @@ function prepare() {
 async function registryJson<T>(path: string): Promise<T | undefined> {
   const response = await fetch(new URL(path, registry), {
     headers: { "Cache-Control": "no-cache" },
+    redirect: "error",
     signal: AbortSignal.timeout(15_000),
   });
   if (response.status === 404) return undefined;
@@ -99,30 +114,37 @@ function registryVersion(name: string, version: string) {
   return registryJson<RegistryVersion>(`${name.replace("/", "%2f")}/${version}`);
 }
 
+function registryTags(name: string) {
+  return registryJson<{ latest?: string }>(`-/package/${name.replace("/", "%2f")}/dist-tags`);
+}
+
 function npm(args: string[], cwd = root) {
   execFileSync("npm", [...args, `--registry=${registry}`], { cwd, stdio: "inherit" });
 }
 
+async function waitForRegistry<T>(read: () => Promise<T | undefined>, label: string) {
+  const deadline = performance.now() + registryVisibilityTimeout;
+  for (;;) {
+    const result = await read();
+    if (result !== undefined) return result;
+    const remaining = deadline - performance.now();
+    assert(remaining > 0, `${label} did not become visible on npm within five minutes.`);
+    await setTimeout(Math.min(registryPollInterval, remaining));
+  }
+}
+
 async function checkPublished(archive: Archive, version: string) {
   // npm can accept a publish before the new version is available to consumers.
-  const deadline = performance.now() + registryVisibilityTimeout;
   const specifier = `${archive.name}@${version}`;
   console.log(`Waiting for npm to serve ${specifier} (up to five minutes).`);
-  let metadata = await registryVersion(archive.name, version);
-  let remaining = deadline - performance.now();
-  while (!metadata && remaining > 0) {
-    await setTimeout(Math.min(registryPollInterval, remaining));
-    metadata = await registryVersion(archive.name, version);
-    remaining = deadline - performance.now();
-  }
-  assert(metadata, `${specifier} did not become visible on npm within five minutes.`);
+  const metadata = await waitForRegistry(() => registryVersion(archive.name, version), specifier);
   assert.equal(metadata.dist?.integrity, archive.integrity, `Registry integrity differs for ${specifier}.`);
 }
 
 async function ensureLatestCanAdvance(archives: Archive[], version: string) {
   const requested = version.split(".").map(BigInt);
   for (const { name } of archives) {
-    const tags = await registryJson<{ latest?: string }>(`-/package/${name.replace("/", "%2f")}/dist-tags`);
+    const tags = await registryTags(name);
     const latest = tags?.latest;
     if (!latest || !versionPattern.test(latest)) continue;
     const current = latest.split("-", 1)[0]!.split(".").map(BigInt);
@@ -162,17 +184,43 @@ function checkRegistryInstall(archives: Archive[], version: string) {
   }
 }
 
+async function writeStablePublicationReceipt(archives: Archive[], identity: ReturnType<typeof stableReleaseIdentity>) {
+  const { version } = identity;
+  const packages = await Promise.all(
+    archives.map(async ({ name, integrity }) => {
+      const tarball = canonicalNpmTarball(name, version);
+      return waitForRegistry(async () => {
+        const [metadata, tags] = await Promise.all([registryVersion(name, version), registryTags(name)]);
+        if (!metadata || tags?.latest !== version) return undefined;
+        assert(metadata.name === name && metadata.version === version, `Registry identity differs for ${name}.`);
+        assert(
+          metadata.dist?.integrity === integrity && metadata.dist.tarball === tarball,
+          `Registry bytes or tarball URL differ for ${name}.`,
+        );
+        return { name, version, latest: tags.latest, integrity, tarball };
+      }, `${name}@${version} as latest`);
+    }),
+  );
+  const tree = execFileSync("git", ["rev-parse", "HEAD^{tree}"], { cwd: root, encoding: "utf8" }).trim();
+  const bytes = jsonBytes({ ...identity, tree, packages });
+  createWebsitePublicationPayload(bytes, identity);
+  writeFileSync(join(verification, publicationReceiptFile), bytes, { flag: "wx" });
+  console.log(`Recorded verified stable registry publication for ${identity.tag}.`);
+}
+
 async function publish() {
   assert(
     process.env["GITHUB_ACTIONS"] === "true" &&
-      process.env["GITHUB_REPOSITORY"] === "abginlabs/abgin" &&
+      process.env["GITHUB_REPOSITORY"] === CORE_REPOSITORY &&
+      process.env["GITHUB_REPOSITORY_ID"] === String(CORE_REPOSITORY_ID) &&
       process.env["GITHUB_EVENT_NAME"] === "release",
     "Publication requires the abginlabs/abgin GitHub release workflow.",
   );
   const plan = releaseContext();
   assert.deepEqual(readJson(planPath), plan, "The downloaded archives differ from the build job.");
   const { archives, version, prerelease } = plan;
-  if (!prerelease) await ensureLatestCanAdvance(archives, version);
+  const stable = prerelease ? undefined : stableReleaseIdentity();
+  if (stable) await ensureLatestCanAdvance(archives, version);
   const pending: Archive[] = [];
   for (const archive of archives) {
     const existing = await registryVersion(archive.name, version);
@@ -192,9 +240,10 @@ async function publish() {
     await checkPublished(archive, version);
   }
   checkRegistryInstall(archives, version);
-  if (!prerelease) {
+  if (stable) {
     await ensureLatestCanAdvance(archives, version);
     for (const { name } of archives) npm(["dist-tag", "add", `${name}@${version}`, "latest"]);
+    await writeStablePublicationReceipt(archives, stable);
   }
 }
 
