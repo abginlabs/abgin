@@ -10,6 +10,7 @@
   "dependencies": {
     "@abgin/core": "0.1.0",
     "@abgin/css": "0.1.0",
+    "@abgin/glass": "0.1.0",
     "@abgin/ui": "0.1.0",
     "abgin": "0.1.0"
   },

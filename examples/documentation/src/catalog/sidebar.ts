@@ -1,6 +1,9 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { sidebar } from "@abgin/ui/sidebar";
 import { tooltip } from "@abgin/ui/tooltip";
+import { drawIcons } from "./icons.ts";
+
+drawIcons();
 
 const scope = createScope();
 const element = document.querySelector<HTMLElement>("#example-sidebar")!;

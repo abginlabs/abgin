@@ -51,7 +51,7 @@ For Glass, also import `@abgin/css/glass/sidebar.css`.
 ```
 
 The example uses inline SVG so it works anywhere. In a real project, render icons from the set you use with
-[`@abgin/icons`](icon.md#rendering-an-icon-set), for example Hugeicons or Font Awesome.
+[`@abgin/icons`](icon.md#use-the-icons-from-your-set), for example Hugeicons or Font Awesome.
 
 ## Build it up from the parts you need
 

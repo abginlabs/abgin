@@ -21,36 +21,18 @@
     <header id="appbar" class="appbar">
       <div class="appbar-leading">
         <a class="appbar-button" href="./index.html" aria-label="All examples">
-          <svg class="icon icon-flip" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-            <path
-              d="M15 5l-7 7 7 7"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
         </a>
       </div>
       <h1 class="appbar-title">Settings</h1>
     </header>
     <main>
       <h2 class="appbar-large-title" aria-hidden="true">Settings</h2>
-      <form id="search" class="search settings-example-search" role="search" action="#search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path
-            d="M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l4 4"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-          />
-        </svg>
+      <form id="search" class="search settings-example-search" role="search">
+        <span class="search-icon" data-icon="search" aria-hidden="true"></span>
         <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search settings" />
         <button class="search-clear" type="reset" aria-label="Clear search">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="10" fill="currentColor" />
-            <path d="M9 9l6 6M15 9l-6 6" stroke="var(--ab-color-base-100)" stroke-width="1.75" stroke-linecap="round" />
-          </svg>
+          <span data-icon="clear" aria-hidden="true"></span>
         </button>
       </form>
       <div id="list" class="settings-example">
@@ -72,41 +54,23 @@
           <ul class="list">
             <li>
               <label class="list-item"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.72 0.17 55)"
-                  ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                    <path
-                      d="M3 13.5l7-2V5.5a2 2 0 0 1 4 0v6l7 2v2l-7-1.5V18l2 1.5V21l-4-1-4 1v-1.5l2-1.5v-4l-7 1.5z"
-                    /></svg></span
+                ><span class="list-leading settings-tile-orange"
+                  ><span data-icon="airplane" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Airplane mode</span></span
                 ><span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" /></span
               ></label>
             </li>
             <li>
               <a class="list-item" href="#list"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.6 0.19 255)"
-                  ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path
-                      d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg></span
+                ><span class="list-leading settings-tile-blue"><span data-icon="wifi" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Wi-Fi</span></span
                 ><span class="list-trailing">Home</span><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
               <a class="list-item" href="#list"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.6 0.19 255)"
-                  ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path
-                      d="M7 7l10 10-5 4V3l5 4L7 17"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg></span
+                ><span class="list-leading settings-tile-blue"
+                  ><span data-icon="bluetooth" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Bluetooth</span></span
                 ><span class="list-trailing">On</span><span class="list-chevron" aria-hidden="true"></span
               ></a>
@@ -119,54 +83,29 @@
           <ul class="list">
             <li>
               <a class="list-item" href="#list"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.63 0.22 25)"
-                  ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path
-                      d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg></span
+                ><span class="list-leading settings-tile-red"
+                  ><span data-icon="bell-bold" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Notifications</span></span
                 ><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
               <a class="list-item" href="#list"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.55 0.2 285)"
-                  ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg></span
+                ><span class="list-leading settings-tile-purple"><span data-icon="moon" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Focus</span></span
                 ><span class="list-trailing">Off</span><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
               <a class="list-item" href="#list"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.6 0.02 260)"
-                  ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path
-                      d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg></span
+                ><span class="list-leading settings-tile-gray"><span data-icon="gear" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">General</span></span
                 ><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
               <a class="list-item" href="#list"
-                ><span class="list-leading" style="--ab-list-leading-bg: oklch(0.6 0.02 260)"
-                  ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path
-                      d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg></span
+                ><span class="list-leading settings-tile-gray"><span data-icon="lock" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Privacy and security</span></span
                 ><span class="list-chevron" aria-hidden="true"></span
               ></a>
@@ -224,23 +163,13 @@
       <div class="sheet-header">
         <div>
           <button class="sheet-button" type="button" command="close" commandfor="profile" aria-label="Close">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
+            <span data-icon="close" aria-hidden="true"></span>
           </button>
         </div>
         <h2 id="profile-title" class="sheet-title">Account</h2>
         <div>
           <button class="sheet-button" type="submit" form="profile-form" aria-label="Done">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path
-                d="M5 12.5l4.5 4.5L19 7.5"
-                stroke="currentColor"
-                stroke-width="2.25"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <span data-icon="done" aria-hidden="true"></span>
           </button>
         </div>
       </div>

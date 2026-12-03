@@ -88,3 +88,23 @@
   font-weight: 700;
   text-align: center;
 }
+
+.settings-tile-orange {
+  --ab-list-leading-bg: oklch(0.72 0.17 55);
+}
+
+.settings-tile-blue {
+  --ab-list-leading-bg: oklch(0.6 0.19 255);
+}
+
+.settings-tile-red {
+  --ab-list-leading-bg: oklch(0.63 0.22 25);
+}
+
+.settings-tile-purple {
+  --ab-list-leading-bg: oklch(0.55 0.2 285);
+}
+
+.settings-tile-gray {
+  --ab-list-leading-bg: oklch(0.6 0.02 260);
+}

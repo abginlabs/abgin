@@ -173,7 +173,7 @@
     {
       "id": "code",
       "page": "code.html",
-      "sources": ["src/catalog.css", "src/catalog/code.ts"],
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/code.ts"],
       "components": {
         "code": {
           "anchor": "code",
@@ -195,7 +195,7 @@
     {
       "id": "sidebar",
       "page": "sidebar.html",
-      "sources": ["src/catalog.css", "src/catalog/sidebar.ts", "src/catalog/sidebar.css"],
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/sidebar.ts", "src/catalog/sidebar.css"],
       "components": {
         "segmented": {
           "anchor": "segmented",
@@ -214,7 +214,7 @@
     {
       "id": "tabbar",
       "page": "tabbar.html",
-      "sources": ["src/catalog.css", "src/catalog/tabbar.ts", "src/catalog/tabbar.css"],
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/tabbar.ts", "src/catalog/tabbar.css"],
       "components": {
         "appbar": {
           "anchor": "appbar",
@@ -233,7 +233,7 @@
     {
       "id": "settings",
       "page": "settings.html",
-      "sources": ["src/catalog.css", "src/catalog/settings.ts", "src/catalog/settings.css"],
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/settings.ts", "src/catalog/settings.css"],
       "components": {
         "list": {
           "anchor": "list",

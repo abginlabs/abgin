@@ -1,6 +1,9 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { appbar } from "@abgin/ui/appbar";
 import { tabbar } from "@abgin/ui/tabbar";
+import { drawIcons } from "./icons.ts";
+
+drawIcons();
 
 const scope = createScope();
 const dock = document.querySelector<HTMLElement>("#tabbar")!;

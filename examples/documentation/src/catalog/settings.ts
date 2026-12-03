@@ -1,6 +1,9 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { appbar } from "@abgin/ui/appbar";
 import { sheet } from "@abgin/ui/sheet";
+import { drawIcons } from "./icons.ts";
+
+drawIcons();
 
 const scope = createScope();
 const bar = document.querySelector<HTMLElement>("#appbar")!;
