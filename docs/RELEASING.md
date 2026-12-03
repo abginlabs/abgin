@@ -2,7 +2,7 @@
 
 Publish a GitHub Release after the G5 release gate passes and a maintainer authorizes the exact commit and
 package versions. The [npm release workflow](../.github/workflows/npm-release.yml) uses that release's tag
-to build, verify, and publish the packages. See the [quality strategy](spec/QUALITY_STRATEGY.md#g5-production-release-approval)
+to check CI, build the packages, and publish them. See the [quality strategy](spec/QUALITY_STRATEGY.md#g5-production-release-approval)
 and [release-readiness summary](RELEASE_READINESS.md).
 
 ## Configure Trusted Publishing
@@ -53,8 +53,10 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
 
 ## Verify publication
 
-The workflow builds and verifies the tagged commit before handing the pnpm-packed tarballs to the publishing job.
-Packing with pnpm resolves workspace dependencies into published versions. The workflow publishes in this order.
+The workflow requires a successful CI run triggered by a push to `main` for the exact tagged commit. It builds the
+packages and checks their exports before handing the pnpm-packed tarballs to the publishing job. CI supplies the
+test results. Packing with pnpm resolves workspace dependencies into published versions. The workflow publishes in
+this order.
 
 | Order | Package | Dependency relation |
 |---|---|---|

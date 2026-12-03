@@ -20,9 +20,25 @@ jobs:
     if: github.repository == 'abginlabs/abgin' && github.repository_id == '1480513076'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
+      - name: Require successful CI for the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          ci_run_id="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f head_sha="$GITHUB_SHA" -f event=push -f branch=main -f status=success \
+            --jq '.workflow_runs | map(select(.conclusion == "success")) | .[0].id // empty')"
+          if [[ -z "$ci_run_id" ]]; then
+            echo "::error::CI has not passed on main for $GITHUB_SHA. Rerun this release after CI succeeds."
+            exit 1
+          fi
+          echo "Using successful CI run https://github.com/$GITHUB_REPOSITORY/actions/runs/$ci_run_id"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -33,7 +49,8 @@ jobs:
           node-version: 26.13.1
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run verify
+      - run: pnpm run build
+      - run: pnpm run check:exports
       - run: node tools/npm-release.ts prepare
       - name: Upload verified release packages
         id: upload

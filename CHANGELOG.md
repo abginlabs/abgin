@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Wait for npm to make newly published packages available before verifying and promoting a release.
 - Add one command to align the package versions and exact example dependency pins for a release.
 - Added automated npm publication for all seven packages from a published GitHub Release using Trusted Publishing.
