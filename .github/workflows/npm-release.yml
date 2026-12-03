@@ -76,7 +76,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.13.1
+          # npm 11.21.3 supports OIDC for npm dist-tag as well as npm publish.
+          node-version: 26.14.0
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - name: Require the verified package artifact
