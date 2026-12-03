@@ -1,6 +1,6 @@
 {
   "name": "@abgin/tailwind",
-  "version": "1.2.1",
+  "version": "0.1.2",
   "description": "Tailwind CSS 4 plugin for Abgin: the component classes, tokens, themes, and optional glass appearance from one @plugin line.",
   "keywords": [
     "abgin",
