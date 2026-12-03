@@ -1,0 +1,345 @@
+/* Sidebar: <nav class="sidebar" aria-label="Main"> with an optional .sidebar-header (.sidebar-brand, .sidebar-toggle), a
+   .sidebar-action, .sidebar-menu lists of .sidebar-item links (an icon, a .sidebar-label, a .sidebar-badge), .sidebar-title
+   headings, .sidebar-group disclosures, and a .sidebar-footer. Every part is optional and every value is a token.
+   .sidebar-collapsed shows a rail of icons; the labels stay the accessible names. @abgin/ui/sidebar toggles it, remembers
+   it, and shows the labels of the rail as tooltips. Without JavaScript the sidebar is a list of links. */
+
+@layer abgin.components {
+  .sidebar {
+    --ab-sidebar-height: var(--ab-control-height-md);
+    --ab-sidebar-padding: var(--ab-control-padding-md);
+    --ab-sidebar-font-size: var(--ab-control-text-md);
+    --ab-sidebar-width: 17rem;
+    --ab-sidebar-inset: calc(var(--ab-space) * 3);
+    --ab-sidebar-gap: calc(var(--ab-space) * 1);
+    --ab-sidebar-icon-size: 1.25em;
+    --ab-sidebar-rail-width: calc(var(--ab-sidebar-height) + var(--ab-sidebar-inset) * 2 + var(--ab-border-width) * 2);
+    --ab-private-sidebar-fill: var(--ab-color-base-100);
+    --ab-sidebar-bg: var(--ab-private-sidebar-fill);
+    --ab-sidebar-fg: var(--ab-color-base-content);
+    --ab-sidebar-muted: var(--ab-color-muted);
+    --ab-sidebar-border: var(--ab-color-border);
+    --ab-sidebar-shadow: none;
+    --ab-sidebar-radius: 0;
+    --ab-sidebar-item-radius: max(var(--ab-radius-indicator), calc(var(--ab-sidebar-radius) - var(--ab-sidebar-inset)));
+    --ab-sidebar-item-bg: transparent;
+    --ab-sidebar-current-bg: color-mix(
+      in oklab,
+      var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%),
+      transparent
+    );
+    --ab-sidebar-current-fg: inherit;
+    --ab-sidebar-brand-size: calc(var(--ab-sidebar-height) * 1.2);
+    /* Icons from the icon component take this size, unless one has a size class of its own. */
+    --ab-icon-size: var(--ab-sidebar-icon-size);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-sidebar-gap);
+    inline-size: var(--ab-sidebar-width);
+    max-inline-size: 100%;
+    min-block-size: 0;
+    padding: var(--ab-sidebar-inset);
+    border: 0 solid var(--ab-sidebar-border);
+    border-inline-end-width: var(--ab-border-width);
+    border-radius: var(--ab-sidebar-radius);
+    background-color: var(--ab-sidebar-bg);
+    box-shadow: var(--ab-sidebar-shadow);
+    color: var(--ab-sidebar-fg);
+    font-size: var(--ab-sidebar-font-size);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    min-inline-size: 0;
+    min-block-size: var(--ab-sidebar-brand-size);
+    margin-block-end: calc(var(--ab-space) * 2);
+  }
+  .sidebar-brand {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: calc(var(--ab-space) * 3);
+    min-inline-size: 0;
+    border-radius: var(--ab-sidebar-item-radius);
+    color: inherit;
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+    text-decoration: none;
+  }
+  .sidebar-brand > :where(img, svg, picture) {
+    flex: none;
+    inline-size: var(--ab-sidebar-brand-size);
+    block-size: var(--ab-sidebar-brand-size);
+    border-radius: var(--ab-radius-control);
+    object-fit: cover;
+  }
+  .sidebar-brand .sidebar-label :where(small) {
+    display: block;
+    color: var(--ab-sidebar-muted);
+    font-size: 0.8em;
+    font-weight: var(--ab-weight-regular);
+  }
+  .sidebar-toggle {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  /* A double chevron that points toward the start while the sidebar is open, and mirrors in right-to-left text. */
+  .sidebar-toggle > :where(svg, img, i) {
+    scale: var(--ab-direction-sign) 1;
+    transition: scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+
+  .sidebar-action {
+    flex: none;
+    inline-size: 100%;
+    margin-block: calc(var(--ab-space) * 1) calc(var(--ab-space) * 2);
+  }
+
+  .sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-sidebar-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sidebar-menu :where(li) {
+    min-inline-size: 0;
+  }
+  /* A nested list starts where the labels of its group start. */
+  .sidebar-group > .sidebar-menu {
+    margin-block-start: var(--ab-sidebar-gap);
+    padding-inline-start: calc(var(--ab-sidebar-height) - var(--ab-space) * 2);
+  }
+
+  .sidebar-item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 3);
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: max(var(--ab-sidebar-height), var(--ab-target-min));
+    margin: 0;
+    padding-block: calc(var(--ab-space) * 1);
+    padding-inline: calc((var(--ab-sidebar-height) - var(--ab-sidebar-icon-size)) / 2);
+    border: 0;
+    border-radius: var(--ab-sidebar-item-radius);
+    background-color: var(--ab-sidebar-item-bg);
+    color: inherit;
+    font: var(--ab-weight-medium) var(--ab-sidebar-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sidebar-item > :where(svg, img, i) {
+    flex: none;
+  }
+  @media (hover: hover) {
+    .sidebar-item:where(:hover:not([aria-disabled="true"])) {
+      --ab-sidebar-item-bg: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  .sidebar-item:where(:active:not([aria-disabled="true"])) {
+    --ab-sidebar-item-bg: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+  .sidebar-item:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  /* The current page: a filled pill and the weight besides the color. */
+  .sidebar-item:where([aria-current]:not([aria-current="false"])) {
+    --ab-sidebar-item-bg: var(--ab-sidebar-current-bg);
+
+    color: var(--ab-sidebar-current-fg);
+    font-weight: var(--ab-weight-semibold);
+  }
+  .sidebar-item:where([aria-disabled="true"]) {
+    color: var(--ab-sidebar-muted);
+    cursor: not-allowed;
+  }
+
+  .sidebar-label {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sidebar-brand > .sidebar-label {
+    flex: 1 1 auto;
+  }
+  .sidebar-badge {
+    flex: none;
+    margin-inline-start: var(--ab-sidebar-badge-margin, 0);
+  }
+
+  .sidebar-title {
+    margin-block: calc(var(--ab-space) * 3) calc(var(--ab-space) * 1);
+    padding-inline: calc((var(--ab-sidebar-height) - var(--ab-sidebar-icon-size)) / 2);
+    color: var(--ab-sidebar-muted);
+    font-size: var(--ab-text-xs);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .sidebar > :where(hr) {
+    flex: none;
+    inline-size: 100%;
+    margin-block: calc(var(--ab-space) * 2);
+    margin-inline: 0;
+    border: 0;
+    border-block-start: var(--ab-border-width) solid var(--ab-sidebar-border);
+  }
+
+  /* A group is a native disclosure: its summary is an item with a chevron toward the inline end. */
+  .sidebar-group > summary.sidebar-item {
+    list-style: none;
+  }
+  .sidebar-group > summary.sidebar-item::-webkit-details-marker {
+    display: none;
+  }
+  .sidebar-group > summary.sidebar-item::after {
+    content: "";
+    flex: none;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    margin-inline: auto calc(var(--ab-space) * 1);
+    border: solid currentcolor;
+    border-block-width: 2px 0;
+    border-inline-width: 0 2px;
+    opacity: 0.7;
+    rotate: calc(45deg * var(--ab-direction-sign));
+    transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sidebar-group:where([open]) > summary.sidebar-item::after {
+    rotate: calc(135deg * var(--ab-direction-sign));
+  }
+
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-sidebar-gap);
+    margin-block-start: auto;
+    padding-block-start: calc(var(--ab-space) * 2);
+  }
+
+  /* Floating: an inset panel with its own corners and shadow, as on iPadOS and macOS. */
+  .sidebar-floating {
+    --ab-sidebar-radius: var(--ab-radius-container);
+    --ab-sidebar-shadow: var(--ab-elevation-3);
+
+    margin: calc(var(--ab-space) * 3);
+    border-width: var(--ab-border-width);
+  }
+  /* Sticky: it stays in view while the page scrolls; floating, it keeps its distance from the edges. */
+  .sidebar-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    align-self: flex-start;
+    max-block-size: 100dvb;
+  }
+  .sidebar-floating:where(.sidebar-sticky) {
+    inset-block-start: calc(var(--ab-space) * 3);
+    max-block-size: calc(100dvb - var(--ab-space) * 6);
+  }
+
+  /* Collapsed: a rail of icons. The labels are hidden but remain the accessible names. */
+  .sidebar-collapsed {
+    inline-size: var(--ab-sidebar-rail-width);
+  }
+  .sidebar-collapsed .sidebar-header {
+    flex-direction: column;
+  }
+  .sidebar-collapsed .sidebar-brand {
+    flex: none;
+  }
+  .sidebar-collapsed .sidebar-toggle {
+    margin-inline: auto;
+  }
+  .sidebar-collapsed .sidebar-toggle > :where(svg, img, i) {
+    scale: calc(-1 * var(--ab-direction-sign)) 1;
+  }
+  .sidebar-collapsed :where(.sidebar-label, .sidebar-title) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sidebar-collapsed :where(.sidebar-item, .sidebar-action) {
+    justify-content: center;
+    inline-size: var(--ab-sidebar-height);
+    padding-inline: 0;
+  }
+  .sidebar-collapsed .sidebar-action {
+    min-inline-size: 0;
+    align-self: center;
+  }
+  .sidebar-collapsed .sidebar-group > summary.sidebar-item::after,
+  .sidebar-collapsed .sidebar-group > .sidebar-menu {
+    display: none;
+  }
+  /* A badge becomes a dot at the corner of the icon; its text stays available to assistive technology. */
+  .sidebar-collapsed .sidebar-badge {
+    --ab-badge-height: 0.5rem;
+    --ab-badge-padding: 0;
+
+    position: absolute;
+    inset-block-start: calc(50% - var(--ab-sidebar-height) * 0.3);
+    inset-inline-start: calc(50% + var(--ab-sidebar-height) * 0.12);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--ab-badge-color, currentcolor);
+    box-shadow: 0 0 0 2px var(--ab-sidebar-bg);
+    color: transparent;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* @sizes */
+
+  @media (pointer: coarse) {
+    .sidebar-item {
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .sidebar {
+      border-color: currentcolor;
+    }
+    .sidebar-item:where([aria-current]:not([aria-current="false"])) {
+      outline: var(--ab-border-width-strong) solid currentcolor;
+      outline-offset: calc(-1 * var(--ab-border-width-strong));
+    }
+  }
+  @media (forced-colors: active) {
+    .sidebar {
+      border-color: CanvasText;
+    }
+    .sidebar-item:where([aria-current]:not([aria-current="false"])) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "icon",
+  "base": "icon",
+  "category": "data",
+  "native": "<svg>, <img>, <i>, <span>",
+  "optional": true,
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["mask", "flip", "spin"]
+  },
+  "color": [],
+  "surfaces": []
+}

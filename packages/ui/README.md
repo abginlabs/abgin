@@ -16,6 +16,7 @@ This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). 
 | `@abgin/ui/popover` | `aria-expanded` synchronization, fallback positioning, and cleanup when an opener or popover is removed | the document, once |
 | `@abgin/ui/tooltip` | Tooltips with configurable `delay` and `linger` in `tooltips(root, scope, options)` | the document, once |
 | `@abgin/ui/modal`, `@abgin/ui/drawer` | Invoker command and `closedby` compatibility, with focus return after dismissal | the document, once |
+| `@abgin/ui/sheet` | Drag a sheet up to full height and down to close, `setExpanded(sheet)`, and `abgin:sheet` events, with the compatibility of the modal | the document, once |
 | `@abgin/ui/toast` | `createToaster(scope, options)` | created |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 

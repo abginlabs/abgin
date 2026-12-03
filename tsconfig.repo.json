@@ -12,6 +12,8 @@
       "@abgin/core/*": ["./packages/core/src/*.ts"],
       "@abgin/css/select": ["./packages/css/src/select.ts"],
       "@abgin/ui/*": ["./packages/ui/src/*.ts"],
+      "@abgin/icons": ["./packages/icons/src/index.ts"],
+      "@abgin/icons/*": ["./packages/icons/src/*.ts"],
       "@abgin/glass": ["./packages/glass/src/index.ts"],
       "@abgin/glass/*": ["./packages/glass/src/*.ts"],
       // Browser tests only: internal modules of the built package (not package exports).

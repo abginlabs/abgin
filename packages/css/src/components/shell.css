@@ -1,0 +1,111 @@
+/* Application shell: the page layout of an app or a documentation site. <div class="shell"> holds a .shell-sidebar (a
+   sidebar with the popover attribute), a .shell-main column with an optional sticky .shell-header, and an optional
+   .shell-aside, such as an outline. On wide screens they sit side by side. When the shell is narrow, the aside is
+   hidden, and the sidebar leaves the row: the .shell-toggle button (popovertarget) slides it in over the page. One
+   markup for every width, no script. */
+
+@layer abgin.components {
+  .shell {
+    --ab-shell-height: 100dvb;
+    --ab-shell-gap: 0px;
+    --ab-shell-aside-width: 15rem;
+    --ab-shell-scrim: var(--ab-color-scrim);
+
+    container: ab-shell / inline-size;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    min-block-size: var(--ab-shell-height);
+  }
+  /* Inset: the panels float with room around them, the layout of floating glass sidebars. */
+  .shell-inset {
+    --ab-shell-gap: calc(var(--ab-space) * 3);
+  }
+
+  .shell > .shell-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    inset: var(--ab-shell-gap) auto auto;
+    block-size: calc(var(--ab-shell-height) - var(--ab-shell-gap) * 2);
+    max-block-size: none;
+    margin: var(--ab-shell-gap);
+    margin-inline-end: 0;
+    overflow: hidden auto;
+  }
+  /* A sidebar that can be opened as a panel is part of the row while there is room for it. */
+  .shell > .shell-sidebar:where([popover]) {
+    display: flex;
+    color: inherit;
+  }
+
+  .shell-main {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
+    min-block-size: var(--ab-shell-height);
+    padding-inline: var(--ab-shell-gap);
+  }
+  .shell-header {
+    position: sticky;
+    inset-block-start: var(--ab-shell-gap);
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    min-inline-size: 0;
+    margin-block-start: var(--ab-shell-gap);
+  }
+  .shell-aside {
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    inset-block-start: var(--ab-shell-gap);
+    box-sizing: border-box;
+    inline-size: var(--ab-shell-aside-width);
+    max-block-size: calc(var(--ab-shell-height) - var(--ab-shell-gap) * 2);
+    margin: var(--ab-shell-gap);
+    margin-inline-start: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .shell-toggle {
+    display: none;
+  }
+
+  @container ab-shell (inline-size < 72rem) {
+    .shell-aside {
+      display: none;
+    }
+  }
+  /* Narrow: the sidebar is a panel that slides in from the inline start, over a scrim. */
+  @container ab-shell (inline-size < 48rem) {
+    .shell-toggle {
+      display: inline-flex;
+    }
+    .shell > .shell-sidebar:where([popover]:not(:popover-open)),
+    .shell > .shell-sidebar:where(:not([popover])) {
+      display: none;
+    }
+  }
+  .shell > .shell-sidebar:where(:popover-open) {
+    position: fixed;
+    inset-block: calc(var(--ab-space) * 2);
+    inset-inline: calc(var(--ab-space) * 2) auto;
+    z-index: auto;
+    display: flex;
+    block-size: auto;
+    max-inline-size: calc(100vi - var(--ab-space) * 12);
+    margin: 0;
+    transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .shell > .shell-sidebar:where([popover])::backdrop {
+    background-color: var(--ab-shell-scrim);
+  }
+  @starting-style {
+    .shell > .shell-sidebar:where(:popover-open) {
+      translate: calc(-110% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
+    }
+  }
+}

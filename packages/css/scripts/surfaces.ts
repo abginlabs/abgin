@@ -46,10 +46,25 @@ function roleSelector(entries: readonly SurfaceEntry[], roles: readonly SurfaceR
   return `:where(${parts.join(", ")})`;
 }
 
-/** The nested-surface rules of COMPONENT_STANDARD.md section 4 for the given manifest. */
-export function nestedSurfaceCss(entries: readonly SurfaceEntry[]): string {
+/**
+ * The nested-surface rules of COMPONENT_STANDARD.md section 4 for the given manifest. Without `boundaries`, only the
+ * rules of these surfaces, for an opt-in component whose stylesheet is added to a glass base that has the rest.
+ */
+export function nestedSurfaceCss(entries: readonly SurfaceEntry[], boundaries = true): string {
   const surfaces = roleSelector(entries, ["bar", "control", "overlay"]);
-  const overlays = roleSelector(entries, ["overlay"]);
+  const overlays = entries.some((e) => e.role === "overlay") ? roleSelector(entries, ["overlay"]) : null;
+  const top = overlays
+    ? `
+  /* Overlays in the top layer start a new glass layer (emitted after the rule above: equal specificity). */
+  ${overlays}:where(:popover-open, :modal),
+  :where(:popover-open, :modal) > ${overlays} { --ab-private-in-glass: initial; }`
+    : "";
+  if (!boundaries)
+    return `@layer abgin.appearance {
+  ${surfaces} > * { --ab-private-in-glass: var(--ab-private-parent-glass); }
+  [data-appearance="standard"] { --ab-private-in-glass: initial; }${top}
+}
+`;
   return `/* Nested surfaces (no glass on glass), generated from the surface manifest. */
 @layer abgin.appearance {
   /* Appearance of the parent element, set on the children of every appearance boundary. */
@@ -59,10 +74,13 @@ export function nestedSurfaceCss(entries: readonly SurfaceEntry[]): string {
   /* Children of a glass surface (every role except container) are inside glass. */
   ${surfaces} > * { --ab-private-in-glass: var(--ab-private-parent-glass); }
   /* A standard boundary restores standard rendering for its subtree. */
-  [data-appearance="standard"] { --ab-private-in-glass: initial; }
+  [data-appearance="standard"] { --ab-private-in-glass: initial; }${
+    top ||
+    `
   /* Overlays in the top layer start a new glass layer (emitted after the rule above: equal specificity). */
-  ${overlays}:where(:popover-open, :modal),
-  :where(:popover-open, :modal) > ${overlays} { --ab-private-in-glass: initial; }
+  ${roleSelector(entries, ["overlay"])}:where(:popover-open, :modal),
+  :where(:popover-open, :modal) > ${roleSelector(entries, ["overlay"])} { --ab-private-in-glass: initial; }`
+  }
 }
 `;
 }

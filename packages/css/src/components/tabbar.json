@@ -1,0 +1,16 @@
+{
+  "name": "tabbar",
+  "base": "tabbar",
+  "category": "navigation",
+  "native": "<nav> of links",
+  "optional": true,
+  "parts": ["dock", "item", "label", "badge", "search", "accessory"],
+  "modifiers": { "own": ["fixed", "minimized"] },
+  "javascript": "optional",
+  "module": "tabbar",
+  "surfaces": [
+    { "selector": ".tabbar", "role": "bar" },
+    { "selector": ".tabbar-search", "role": "bar" },
+    { "selector": ".tabbar-accessory", "role": "bar" }
+  ]
+}

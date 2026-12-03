@@ -1,0 +1,12 @@
+{
+  "name": "shell",
+  "base": "shell",
+  "category": "layout",
+  "native": "<div> with landmark children",
+  "optional": true,
+  "parts": ["sidebar", "main", "header", "aside", "toggle"],
+  "modifiers": {
+    "own": ["inset"]
+  },
+  "surfaces": []
+}

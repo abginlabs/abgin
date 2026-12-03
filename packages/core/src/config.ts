@@ -12,7 +12,7 @@ export type Preference = "auto" | "reduced";
 /** Built-in themes plus any custom theme name defined in CSS. */
 export type ThemeName = "light" | "dark" | "auto" | (string & {});
 /** Built-in material presets plus any custom preset defined in CSS. */
-export type MaterialName = "regular" | "clear" | "frosted" | (string & {});
+export type MaterialName = "regular" | "clear" | "frosted" | "vivid" | (string & {});
 
 export type Dimension = "appearance" | "theme" | "quality" | "material" | "transparency" | "motion";
 
@@ -20,7 +20,7 @@ export const APPEARANCES: readonly Appearance[] = ["standard", "glass"];
 export const QUALITIES: readonly Quality[] = ["lite", "balanced", "ultra", "auto"];
 export const PREFERENCES: readonly Preference[] = ["auto", "reduced"];
 export const BUILT_IN_THEMES: readonly ThemeName[] = ["light", "dark", "auto"];
-export const BUILT_IN_MATERIALS: readonly MaterialName[] = ["regular", "clear", "frosted"];
+export const BUILT_IN_MATERIALS: readonly MaterialName[] = ["regular", "clear", "frosted", "vivid"];
 
 /** Values in effect when no element sets an attribute. */
 export const DEFAULTS: Readonly<{

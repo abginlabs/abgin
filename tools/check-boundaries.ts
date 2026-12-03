@@ -52,6 +52,7 @@ export interface BoundaryReport {
 export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/core": [],
   "@abgin/css": [],
+  "@abgin/icons": [],
   "@abgin/ui": ["@abgin/core"],
   "@abgin/glass": ["@abgin/core"],
   "@abgin/tailwind": ["@abgin/css"],

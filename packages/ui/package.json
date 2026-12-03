@@ -29,6 +29,10 @@
       "types": "./dist/announce.d.ts",
       "default": "./dist/announce.js"
     },
+    "./appbar": {
+      "types": "./dist/appbar.d.ts",
+      "default": "./dist/appbar.js"
+    },
     "./auto": {
       "types": "./dist/auto.d.ts",
       "default": "./dist/auto.js"
@@ -80,6 +84,18 @@
     "./position": {
       "types": "./dist/position.d.ts",
       "default": "./dist/position.js"
+    },
+    "./sidebar": {
+      "types": "./dist/sidebar.d.ts",
+      "default": "./dist/sidebar.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "default": "./dist/sheet.js"
+    },
+    "./tabbar": {
+      "types": "./dist/tabbar.d.ts",
+      "default": "./dist/tabbar.js"
     },
     "./tabs": {
       "types": "./dist/tabs.d.ts",

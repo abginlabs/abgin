@@ -15,7 +15,8 @@ function dialogFor(root: Root, button: HTMLElement, selector: string): HTMLDialo
   return dialog?.localName === "dialog" && dialog.matches(selector) ? (dialog as HTMLDialogElement) : null;
 }
 
-function requestClose(dialog: HTMLDialogElement, value?: string): void {
+/** Closes a dialog the way Escape does: with a cancelable `cancel` event first. */
+export function requestClose(dialog: HTMLDialogElement, value?: string): void {
   if (typeof dialog.requestClose === "function") dialog.requestClose(value);
   else if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close(value);
 }

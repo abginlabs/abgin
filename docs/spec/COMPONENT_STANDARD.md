@@ -594,12 +594,13 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Button | `btn` | `<button>`, `<a>` | None | control | color, size, variant, shape, layout | Required |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
 | Link | `link` | `<a>` | None | none | color | Required |
-| Segmented control | `segmented` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
+| Segmented control | `segmented`, `segmented-item` | radio inputs in a `<fieldset>` | None | bar | color, size, layout | Implemented optional |
 
 ### Form controls
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
+| Search field | `search`, `search-icon`, `search-input`, `search-clear` | `<form role="search">` with `<input type="search">` | None | bar | size | Implemented optional |
 | Field | `field`, `field-label`, `field-hint`, `field-error`, `field-inline` | `<label for>` with a wrapper, or `<fieldset>` and `<legend>` | None | none | size | Required |
 | Input | `input` | `<input>` | None | container | color, size, variant | Required |
 | Textarea | `textarea` | `<textarea>` | None | container | color, size, variant | Required |
@@ -622,9 +623,10 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
-| List | `list`, `list-item` | `<ul>`, `<ol>` | None | container | size | Optional |
+| Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | none | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
 | Keyboard key | `kbd`, `kbd-sm`, `kbd-lg`, `kbd-group` | `<kbd>` | None | none | size | Implemented optional |
+| Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
 | Statistic | `stat` | `<dl>` | None | container | size | Optional |
 | Carousel | | | Required | | | Deferred |
 | Tree view | | | Required | | | Deferred |
@@ -634,14 +636,15 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
+| App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-button`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | size, variant | Required |
 | Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | size | Required |
 | Breadcrumbs | `breadcrumbs` | `<nav>` with `<ol>` | None | none | size | Required |
 | Pagination | `pagination` | `<nav>` with links | None | none | size | Required |
 | Steps | `steps` | `<ol>` | None | none | color, size | Optional |
-| Tab bar (bottom navigation) | `tabbar` | `<nav>` | None | bar; glass group | size | Optional |
-| Sidebar navigation | `sidebar` | `<nav>` | None | bar | size | Optional |
+| Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | none | Implemented optional |
+| Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | size | Implemented optional |
 
 ### Feedback
 
@@ -663,6 +666,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | none | Required |
+| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | | | Required | overlay | | Deferred |
 | Command palette | | | Required | overlay | | Deferred |
 
@@ -673,11 +677,11 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Divider | `divider` | `<hr>` or `role="separator"` | None | none | none | Required |
 | Stack | `stack` | `<div>` | None | none | none | Optional |
 | Footer | `footer` | `<footer>` | None | bar | size | Optional |
-| Application shell | `shell` | `<div>` with landmark children | None | none | none | Optional |
+| Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 33 implemented components, with 31 required and two implemented optional. The remaining entries
-include 14 unimplemented optional and seven deferred components.
+The registry has 42 implemented components, with 31 required and 11 implemented optional. The remaining entries
+include 10 unimplemented optional and seven deferred components.
 
 ### Optional styles and behaviors
 
@@ -687,8 +691,8 @@ include 14 unimplemented optional and seven deferred components.
 | [Background](../BACKGROUND.md) | `@abgin/css/background.css` | Decorative artwork and media behind normal-flow content |
 | [Clipboard](../../packages/ui/README.md#clipboard) | `@abgin/ui/clipboard` | Copy text from a native button and report the result |
 
-Not separate components, to avoid duplicates: icon buttons are `btn-square` or `btn-circle`; a bottom sheet
-is a `drawer` that opens from the block end; a date field is the native date `input`; toggle buttons are
+Not separate components, to avoid duplicates: icon buttons are `btn-square` or `btn-circle`; a plain bottom
+panel is a `drawer` that opens from the block end, and the iOS sheet with heights and a grabber is `sheet` (D-106); a date field is the native date `input`; toggle buttons are
 `btn` with `aria-pressed`. Class names that Tailwind CSS uses as utilities (for example `container`,
 `group`, `grid`) are not used for components.
 

@@ -1,0 +1,160 @@
+/* App bar: the navigation bar of an app screen, as on iOS. <header class="appbar"> holds a .appbar-leading area (a back
+   button), a .appbar-title, and a .appbar-trailing area; buttons float on their own or share one capsule in a
+   .appbar-group. The bar itself has no background: content scrolls under it, and a soft blur fades in at its edge
+   once the page has scrolled (.appbar-scrolled, set by @abgin/ui/appbar). A .appbar-large-title at the top of the
+   content hands over to the small title when it scrolls away. */
+
+@layer abgin.components {
+  .appbar {
+    --ab-appbar-height: 3.5rem;
+    --ab-appbar-button-size: 2.75rem;
+    --ab-appbar-inset: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --ab-appbar-edge: var(--ab-color-base-100);
+
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: var(--ab-appbar-height);
+    padding-block: calc(env(safe-area-inset-top) + 0.375rem) 0.375rem;
+    padding-inline: var(--ab-appbar-inset);
+    color: var(--ab-color-base-content);
+    isolation: isolate;
+  }
+  /* The scroll edge: a wash of the page color that fades out downward (Glass adds a blur). Shown once content is under
+     it. */
+  .appbar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -1.5rem;
+    background: linear-gradient(to bottom, var(--ab-appbar-edge) 40%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .appbar-scrolled::before {
+    opacity: 1;
+  }
+
+  .appbar-leading,
+  .appbar-trailing {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+  .appbar-leading {
+    grid-column: 1;
+    justify-content: start;
+  }
+  .appbar-trailing {
+    grid-column: 3;
+    justify-content: end;
+  }
+  .appbar-title {
+    grid-column: 2;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.0625rem;
+    font-weight: var(--ab-weight-semibold);
+    line-height: 1.3;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* With a large title on the page, the small one waits until the large one has scrolled away. */
+  .appbar:where(:not(.appbar-scrolled)):has(~ * .appbar-large-title, ~ .appbar-large-title) > .appbar-title {
+    opacity: 0;
+    translate: 0 0.375rem;
+  }
+
+  /* Buttons: round, and pressed they give way a little. Alone each is a surface; in a group they share one. */
+  .appbar-button,
+  .appbar-group {
+    --ab-private-appbar-fill: var(--ab-color-base-200);
+    --ab-appbar-bg: var(--ab-private-appbar-fill);
+    --ab-appbar-shadow: none;
+
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-appbar-bg);
+    box-shadow: var(--ab-appbar-shadow);
+  }
+  .appbar-group {
+    display: inline-flex;
+    align-items: center;
+  }
+  .appbar-group > .appbar-button {
+    --ab-appbar-bg: transparent;
+  }
+  .appbar-button {
+    --ab-icon-size: 1.375rem;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-inline-size: var(--ab-appbar-button-size);
+    block-size: var(--ab-appbar-button-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font: var(--ab-weight-medium) 1.0625rem / 1 var(--ab-font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* A button with a word, such as Done or Edit, is a capsule. */
+  .appbar-button:where(:not(:has(> :only-child:is(svg, img)))) {
+    padding-inline: 1rem;
+  }
+  .appbar-button > :where(svg, img) {
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+  }
+  .appbar-button:where(:active:not(:disabled)) {
+    scale: 0.9;
+  }
+  @media (hover: hover) {
+    .appbar-button:where(:hover:not(:disabled)) {
+      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), var(--ab-appbar-bg));
+    }
+  }
+  .appbar-button:where(:disabled, [aria-disabled="true"]) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .appbar-large-title {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 2.125rem;
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .appbar::before {
+      background: var(--ab-appbar-edge);
+      border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+    }
+  }
+  @media (forced-colors: active) {
+    .appbar::before {
+      background: Canvas;
+    }
+    .appbar-button,
+    .appbar-group {
+      border: 1px solid ButtonText;
+    }
+  }
+}

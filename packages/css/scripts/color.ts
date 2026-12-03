@@ -84,16 +84,20 @@ export function mixOklab(a: Oklch, b: Oklch, p: number): Oklch {
 /**
  * Lowest tint alpha at which `foreground` keeps `target` contrast against `tint` composited over any backdrop.
  * Blur and saturation keep backdrop channels within 0..1, and the mixed luminance grows with every backdrop
- * channel, so black and white are the worst cases. Returns 1 when even the opaque tint misses the target.
+ * channel, so black and white are the worst cases. A backdrop filter that narrows the range (dimming, contrast)
+ * moves them: `range` is the darkest and the lightest gray it can leave. Returns 1 when even the opaque tint misses the
+ * target.
  */
-export function legibilityFloor(foreground: Rgb, tint: Rgb, target: number): number {
+export function legibilityFloor(
+  foreground: Rgb,
+  tint: Rgb,
+  target: number,
+  range: readonly [number, number] = [0, 1],
+): number {
   const fg = luminance(foreground);
   if (ratio(luminance(tint), fg) < target) return 1;
   let worst = 0;
-  for (const backdrop of [
-    [0, 0, 0],
-    [1, 1, 1],
-  ] as const) {
+  for (const backdrop of range.map((v): Rgb => [v, v, v])) {
     if (ratio(luminance(backdrop), fg) >= target) continue;
     let lo = 0;
     let hi = 1;

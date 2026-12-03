@@ -1,0 +1,23 @@
+/* Tab bar, glass: the capsule, the search button, and the accessory are bar surfaces, as on iOS. Each is its own glass
+   surface, side by side, never one over another. The lens of the current tab is a lighter wash in the capsule. */
+
+@layer abgin.appearance {
+  /* @include bar-glass tabbar */
+  /* @include bar-glass tabbar-search */
+  /* @include bar-glass tabbar-accessory */
+  .tabbar,
+  .tabbar-search,
+  .tabbar-accessory {
+    border-color: var(
+      --ab-private-in-glass,
+      color-mix(in oklab, var(--ab-color-border) calc((1 - var(--ab-private-gw)) * 100%), transparent)
+    );
+  }
+  .tabbar-dock {
+    --ab-tabbar-lens: color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc((0.09 + var(--ab-private-gw) * 0.05) * 100%),
+      transparent
+    );
+  }
+}

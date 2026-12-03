@@ -1,0 +1,235 @@
+/* Sheet: the iOS card that slides up from the bottom. <dialog class="sheet" aria-labelledby="..."> opened with
+   showModal() or <button command="show-modal" commandfor="...">, holding a .sheet-grabber, a .sheet-header with a
+   .sheet-title and .sheet-button controls, and a .sheet-body that scrolls. sheet-medium stops it at half the screen,
+   floating with its corners inside the corners of the display; sheet-expanded (set by @abgin/ui/sheet when the sheet
+   is pulled up) makes it full height, anchored to the edges. On wide screens it is a centered card. */
+
+@layer abgin.components {
+  .sheet {
+    --ab-sheet-radius: 2.375rem;
+    --ab-sheet-inset: 0.5rem;
+    --ab-sheet-size: 36rem;
+    --ab-sheet-medium: 50dvb;
+    --ab-sheet-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    --ab-sheet-padding: 1rem;
+    --ab-sheet-scrim: color-mix(in oklab, var(--ab-color-scrim) 70%, transparent);
+    --ab-private-sheet-fill: var(--ab-color-base-100);
+    --ab-sheet-bg: var(--ab-private-sheet-fill);
+    --ab-sheet-shadow: var(--ab-elevation-4);
+    --ab-private-sheet-away: 0 calc(100dvb * var(--ab-motion-scale));
+
+    position: fixed;
+    inset: auto var(--ab-sheet-inset) calc(var(--ab-sheet-inset) + env(safe-area-inset-bottom, 0px) * 0.5);
+    box-sizing: border-box;
+    inline-size: auto;
+    max-inline-size: var(--ab-sheet-size);
+    block-size: auto;
+    max-block-size: calc(100dvb - var(--ab-sheet-top) - var(--ab-sheet-inset));
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--ab-sheet-radius);
+    background-color: var(--ab-sheet-bg);
+    box-shadow: var(--ab-sheet-shadow);
+    color: var(--ab-color-base-content);
+    overscroll-behavior: contain;
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+    transition:
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      inset calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      border-radius calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .sheet:where([open]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet::backdrop {
+    background-color: transparent;
+    transition: background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sheet:where(:modal)::backdrop {
+    background-color: var(--ab-sheet-scrim);
+  }
+  .sheet:where(:not([open])) {
+    translate: var(--ab-private-sheet-away);
+  }
+  @starting-style {
+    .sheet:where([open]) {
+      translate: var(--ab-private-sheet-away);
+    }
+    .sheet:where(:modal)::backdrop {
+      background-color: transparent;
+    }
+  }
+  @supports (overlay: auto) {
+    .sheet {
+      transition:
+        translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        inset calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        border-radius calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+        display calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth) allow-discrete,
+        overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth) allow-discrete;
+    }
+    .sheet::backdrop {
+      transition:
+        background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth) allow-discrete,
+        overlay calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth) allow-discrete;
+    }
+  }
+
+  /* Medium: half the screen, still floating. */
+  .sheet-medium {
+    block-size: var(--ab-sheet-medium);
+  }
+  /* Expanded: full height, anchored to the sides and the bottom, as iOS does at the large detent. */
+  .sheet-expanded {
+    --ab-sheet-inset: 0px;
+
+    block-size: calc(100dvb - var(--ab-sheet-top));
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  /* While a finger drags it, it follows the finger without delay. */
+  .sheet:where([data-dragging]) {
+    transition: none;
+  }
+
+  .sheet-grabber {
+    flex: none;
+    align-self: center;
+    inline-size: 2.25rem;
+    block-size: 0.3125rem;
+    margin-block: 0.3125rem 0;
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 28%, transparent);
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .sheet-header {
+    display: grid;
+    flex: none;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 3.25rem;
+    padding: 0.625rem var(--ab-sheet-padding) 0.25rem;
+    touch-action: none;
+  }
+  .sheet-header > :where(:not(.sheet-title)) {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .sheet-header > :where(:first-child:not(.sheet-title)) {
+    justify-self: start;
+  }
+  .sheet-header > :where(:last-child:not(.sheet-title)) {
+    justify-self: end;
+  }
+  .sheet-title {
+    grid-column: 2;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Header buttons: round for an icon, a capsule for a word, as on iOS. */
+  .sheet-button {
+    --ab-private-sheet-button-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-sheet-button-bg: var(--ab-private-sheet-button-fill);
+    --ab-sheet-button-shadow: none;
+    --ab-icon-size: 1.25rem;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    min-inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin: 0;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-sheet-button-bg);
+    box-shadow: var(--ab-sheet-button-shadow);
+    color: var(--ab-color-base-content);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .sheet-button:where(:has(> :only-child:is(svg, img))) {
+    padding: 0;
+  }
+  .sheet-button > :where(svg, img) {
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+  }
+  .sheet-button:where(:active) {
+    scale: 0.92;
+  }
+  /* The button that confirms, such as Done or a checkmark, is a submit button and takes the primary color. */
+  .sheet-button:where([type="submit"]) {
+    --ab-private-sheet-button-fill: var(--ab-color-primary);
+
+    color: var(--ab-color-primary-content);
+  }
+
+  .sheet-body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: 0.5rem var(--ab-sheet-padding) calc(var(--ab-sheet-padding) + env(safe-area-inset-bottom, 0px));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Wide screens: a card in the middle, as iPad shows a form sheet. */
+  @media (min-width: 48rem) {
+    .sheet,
+    .sheet-expanded {
+      --ab-sheet-inset: 0px;
+
+      inset: 0;
+      inline-size: min(var(--ab-sheet-size), 100vi - 4rem);
+      block-size: fit-content;
+      max-block-size: min(46rem, 100dvb - 4rem);
+      margin: auto;
+      border-radius: var(--ab-sheet-radius);
+    }
+    .sheet-medium {
+      block-size: fit-content;
+    }
+  }
+
+  :root:has(.sheet:modal) {
+    overflow: hidden;
+    scrollbar-gutter: var(--ab-scroll-gutter, stable);
+  }
+
+  @media (prefers-contrast: more) {
+    .sheet {
+      outline: var(--ab-contrast-border-width) solid currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    .sheet {
+      border: 1px solid CanvasText;
+    }
+    .sheet-grabber {
+      background-color: CanvasText;
+    }
+    .sheet-button {
+      border: 1px solid ButtonText;
+    }
+  }
+}

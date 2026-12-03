@@ -1,0 +1,83 @@
+/* Icon: one class for any icon set. <svg class="icon">, <img class="icon">, an icon font such as
+   <i class="icon fa-solid fa-house"></i>, or a wrapper <span class="icon"> around any of them. The class sets the size,
+   the color, and the alignment with text, and nothing about the drawing, so every set keeps its own look.
+   .icon-mask draws an image file in the text color: <span class="icon icon-mask" style="--ab-icon-src: url(home.svg)">.
+   Decorative icons take aria-hidden="true"; an icon that is the only content of a control needs an accessible name on
+   the control. */
+
+@layer abgin.components {
+  /* The tokens are read with fallbacks, not declared here, so a container can set them for every icon in it. */
+  .icon {
+
+    display: inline-block;
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    color: var(--ab-icon-color, currentcolor);
+    font-size: var(--ab-icon-size, 1.25em);
+    font-style: normal;
+    line-height: 1;
+    text-align: center;
+    vertical-align: var(--ab-icon-align, -0.25em);
+    overflow: visible;
+  }
+  /* A wrapper holds one drawing at its own size, whatever size the drawing declares. */
+  .icon > :where(svg, img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  /* An SVG without a fill of its own (Font Awesome, Material) is filled with the text color. Sets that declare
+     fill="none" and stroke="currentColor" (Hugeicons, Lucide, Heroicons outline) keep their attributes. */
+  svg.icon:where(:not([fill])),
+  .icon > svg:where(:not([fill])) {
+    fill: currentcolor;
+  }
+
+  /* An image file drawn in the text color, for sets that ship files or a sprite. */
+  .icon-mask {
+    background-color: currentcolor;
+    mask: var(--ab-icon-src, none) center / contain no-repeat;
+  }
+
+  /* Arrows and other directional icons mirror in right-to-left text. */
+  .icon-flip {
+    scale: var(--ab-direction-sign) 1;
+  }
+
+  /* Activity, like the spinner: it keeps turning when motion is reduced, because it reports a state. */
+  .icon-spin {
+    animation: ab-spin 1s linear infinite;
+  }
+
+  /* @colors */
+
+  .icon-xs {
+    --ab-icon-size: 0.875em;
+  }
+  .icon-sm {
+    --ab-icon-size: 1em;
+  }
+  .icon-md {
+    --ab-icon-size: 1.25em;
+  }
+  .icon-lg {
+    --ab-icon-size: 1.5em;
+  }
+  .icon-xl {
+    --ab-icon-size: 2em;
+  }
+
+  @media (forced-colors: active) {
+    .icon {
+      color: CanvasText;
+    }
+    :where(a, button) .icon {
+      color: inherit;
+    }
+    .icon-mask {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "appbar",
+  "base": "appbar",
+  "category": "navigation",
+  "native": "<header> with buttons and a heading",
+  "optional": true,
+  "parts": ["leading", "title", "trailing", "group", "button", "large-title"],
+  "modifiers": { "own": ["scrolled"] },
+  "javascript": "optional",
+  "module": "appbar",
+  "surfaces": [
+    { "selector": ".appbar-group", "role": "bar" },
+    { "selector": ".appbar-button", "role": "control" }
+  ]
+}

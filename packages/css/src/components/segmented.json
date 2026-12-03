@@ -1,0 +1,16 @@
+{
+  "name": "segmented",
+  "base": "segmented",
+  "category": "actions",
+  "native": "<fieldset> of <label> with <input type=\"radio\">",
+  "optional": true,
+  "parts": ["item"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "layout": ["block"]
+  },
+  "color": ["content"],
+  "scale": ["height", "padding", "font-size"],
+  "surfaces": [{ "selector": ".segmented", "role": "bar" }]
+}

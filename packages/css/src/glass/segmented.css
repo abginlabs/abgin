@@ -1,0 +1,19 @@
+/* Segmented control, glass: the track is a bar surface and the thumb a lighter lens in it, like the selection of soft
+   tabs. A semantic color sets the thumb color itself, so it stays solid. */
+
+@layer abgin.appearance {
+  /* @include bar-glass segmented */
+  .segmented {
+    --ab-private-segmented-wash: var(--ab-private-in-glass)
+      color-mix(in oklab, var(--ab-color-base-100) calc((1 - var(--ab-private-gw) * 0.35) * 100%), transparent);
+    --ab-private-segmented-thumb: var(--ab-private-segmented-wash, var(--ab-material-text-fill));
+    --ab-private-segmented-thumb-edge: var(
+      --ab-private-in-glass,
+      var(--ab-private-control-edge),
+      var(--ab-elevation-1)
+    );
+
+    border-radius: var(--ab-private-shape-radius, var(--ab-segmented-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

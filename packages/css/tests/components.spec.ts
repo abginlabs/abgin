@@ -49,7 +49,7 @@ const REQUIRED = [
   "toolbar",
   "tooltip",
 ];
-const OPTIONAL = ["code", "kbd"];
+const OPTIONAL = ["appbar", "code", "icon", "kbd", "list", "search", "segmented", "sheet", "shell", "sidebar", "tabbar"];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
 
 let out: BuildOutput;
@@ -100,8 +100,20 @@ describe("the component registry (D-88)", () => {
       expect(classesIn(file(c.css)), c.name).toEqual(declared);
       for (const [bundle, combined] of defaults)
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
-      expect(c.surfaces, c.name).toEqual([]);
-      expect(c.glass, c.name).toBeNull();
+      // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
+      if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
+      else {
+        const glass = file(c.glass ?? "");
+        for (const s of c.surfaces) {
+          const escaped = s.selector.replace(/[.-]/g, "\\$&");
+          expect(glass, c.name).toMatch(
+            new RegExp(String.raw`:where\((?:${escaped}|:is\([^)]*${escaped}(?=[,)])[^)]*\)):not\(\[data-surface\]\)`),
+          );
+          expect(file("glass/base.css"), c.name).not.toContain(s.selector);
+        }
+        expect(glass, c.name).toContain("--ab-private-in-glass: var(--ab-private-parent-glass)");
+        expect(glass, c.name).toContain("--ab-private-gw:");
+      }
     }
   });
 
@@ -113,6 +125,7 @@ describe("the component registry (D-88)", () => {
   it("gives a glass file to surfaces only, and to the group whose corners glass rules reset", () => {
     const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
     expect(withGlass).toEqual([
+      "appbar",
       "button",
       "card",
       "checkbox",
@@ -124,6 +137,11 @@ describe("the component registry (D-88)", () => {
       "popover",
       "radio",
       "range",
+      "search",
+      "segmented",
+      "sheet",
+      "sidebar",
+      "tabbar",
       "tabs",
       "toast",
       "toggle",
@@ -143,6 +161,7 @@ describe("the component registry (D-88)", () => {
       )?.[1];
       expect(selector, prefix).toBeDefined();
       const surfaces = components
+        .filter((component) => !component.optional)
         .flatMap((component) => component.surfaces)
         .filter((surface) => surface.role !== "container" && surface.layer !== false)
         .map((surface) => prefix + surface.selector.slice(1))
@@ -160,9 +179,7 @@ describe("the component registry (D-88)", () => {
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
     expect(
       all.filter((c) =>
-        /^(segmented|file-input|rating|combobox|avatar|list|stat|steps|tabbar|sidebar|skeleton|meter|stack|footer|shell)(-|$)/.test(
-          c,
-        ),
+        /^(file-input|rating|combobox|avatar|stat|steps|skeleton|meter|stack|footer)(-|$)/.test(c),
       ),
     ).toEqual([]);
   });
@@ -221,6 +238,7 @@ describe("the component registry (D-88)", () => {
 
   it("names the components a behavior creates markup for", () => {
     expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
+      ["sidebar", ["tooltip"]],
       ["toast", ["button"]],
     ]);
     expect(manifest.components["toast"]?.requires).toEqual(["button"]);

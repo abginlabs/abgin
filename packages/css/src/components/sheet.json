@@ -1,0 +1,15 @@
+{
+  "name": "sheet",
+  "base": "sheet",
+  "category": "overlays",
+  "native": "<dialog>",
+  "optional": true,
+  "parts": ["grabber", "header", "title", "button", "body"],
+  "modifiers": { "own": ["medium", "expanded"] },
+  "javascript": "optional",
+  "module": "sheet",
+  "surfaces": [
+    { "selector": ".sheet", "role": "overlay" },
+    { "selector": ".sheet-button", "role": "control" }
+  ]
+}

@@ -4,6 +4,7 @@
   "references": [
     { "path": "./packages/core" },
     { "path": "./packages/css" },
+    { "path": "./packages/icons" },
     { "path": "./packages/ui" },
     { "path": "./packages/glass" },
     { "path": "./packages/abgin" },

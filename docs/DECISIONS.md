@@ -1532,7 +1532,25 @@ Deviations from D-33 and their reasons:
 - **Scope:** results cover the pinned integrations and local desktop browsers. Genuine Safari, assistive technology,
   physical touch devices, and a published CDN install need further verification.
 
-## Deferred
+### D-105 The vivid material (Accepted, 2026-12-03)
+
+- **Problem:** in the `lite` tier, glass that carries text is nearly opaque, because its floor holds labels to 8:1 over a black or white
+  backdrop (D-89). Glass bars look solid, unlike iOS 26 and 27.
+- **Decision:** an opt-in preset, `data-material="vivid"`, whose filter ends with `brightness()` and `contrast()` that narrow the backdrop
+  to a known range of grays. Its floors are derived over that range at build time (`NARROW_PRESETS` in the build), and on it labels, muted
+  text, and control borders use the full text color, so the floor for text of any kind targets 4.5:1 instead of 8:1. Semantic text gets the
+  share of the text color it needs there. Every guarantee of D-58 and D-89 holds; only the backdrop assumption is narrower, and the filter
+  makes it true. The other presets keep their floors (D-75 is unchanged for them).
+- **Chosen by the maintainer** over keeping `lite` glass opaque and over lowering the floor for every preset.
+
+### D-106 The sheet (Accepted, 2026-12-03)
+
+- **Problem:** a `drawer-block-end` is a panel at the bottom edge. iOS sheets float inset from the display corners at half
+  height, grow to full height when pulled up, and close when pulled down, and the maintainer wants an iPhone feel.
+- **Decision:** an opt-in `sheet` component on `<dialog>`, with a grabber, a header, and a scrolling body. `sheet-medium` is the half
+  height and `sheet-expanded` the full one. The drag is an optional behavior, `@abgin/ui/sheet`; without it the sheet opens, closes,
+  and scrolls natively. A floating sheet is a glass overlay; at full height it is solid. `drawer-block-end` stays the plain bottom panel.
+
 
 | Id | Question | Status |
 |---|---|---|

@@ -76,6 +76,91 @@
       "budget": 550,
       "accepted": 268
     },
+    "css-segmented": {
+      "what": "Optional component CSS: segmented (increment)",
+      "budget": 1300,
+      "accepted": 1010
+    },
+    "css-glass-segmented": {
+      "what": "Optional glass rules: segmented (increment)",
+      "budget": 350,
+      "accepted": 187
+    },
+    "css-appbar": {
+      "what": "Optional component CSS: appbar (increment)",
+      "budget": 1100,
+      "accepted": 867
+    },
+    "css-glass-appbar": {
+      "what": "Optional glass rules: appbar (increment)",
+      "budget": 350,
+      "accepted": 209
+    },
+    "js-appbar": {
+      "what": "One behavior with its runtime: appbar",
+      "budget": 1700,
+      "accepted": 1424
+    },
+    "css-list": {
+      "what": "Optional component CSS: list (increment)",
+      "budget": 1500,
+      "accepted": 1191
+    },
+    "css-sheet": {
+      "what": "Optional component CSS: sheet (increment)",
+      "budget": 1400,
+      "accepted": 1146
+    },
+    "css-glass-sheet": {
+      "what": "Optional glass rules: sheet (increment)",
+      "budget": 350,
+      "accepted": 192
+    },
+    "css-search": {
+      "what": "Optional component CSS: search (increment)",
+      "budget": 800,
+      "accepted": 558
+    },
+    "css-glass-search": {
+      "what": "Optional glass rules: search (increment)",
+      "budget": 300,
+      "accepted": 100
+    },
+    "css-tabbar": {
+      "what": "Optional component CSS: tabbar (increment)",
+      "budget": 1600,
+      "accepted": 1308
+    },
+    "css-glass-tabbar": {
+      "what": "Optional glass rules: tabbar (increment)",
+      "budget": 350,
+      "accepted": 160
+    },
+    "js-sheet": {
+      "what": "One behavior with its runtime: sheet",
+      "budget": 4100,
+      "accepted": 3789
+    },
+    "js-tabbar": {
+      "what": "One behavior with its runtime: tabbar",
+      "budget": 1800,
+      "accepted": 1501
+    },
+    "css-shell": {
+      "what": "Optional component CSS: shell (increment)",
+      "budget": 700,
+      "accepted": 503
+    },
+    "css-icon": {
+      "what": "Optional component CSS: icon (increment)",
+      "budget": 500,
+      "accepted": 334
+    },
+    "css-sidebar": {
+      "what": "Optional component CSS: sidebar (increment)",
+      "budget": 2000,
+      "accepted": 1601
+    },
     "css-kbd": {
       "what": "Optional component CSS: kbd (increment)",
       "budget": 350,
@@ -246,6 +331,11 @@
       "budget": 450,
       "accepted": 200
     },
+    "css-glass-sidebar": {
+      "what": "Glass rules of one component: sidebar (increment)",
+      "budget": 400,
+      "accepted": 150
+    },
     "css-glass-toolbar": {
       "what": "Glass rules of one component: toolbar (increment)",
       "budget": 400,
@@ -326,6 +416,11 @@
       "budget": 3850,
       "accepted": 3537
     },
+    "js-sidebar": {
+      "what": "One behavior with its runtime: sidebar",
+      "budget": 4200,
+      "accepted": 3770
+    },
     "js-toolbar": {
       "what": "One behavior with its runtime: toolbar",
       "budget": 2350,
@@ -363,13 +458,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 10700,
-      "accepted": 9901
+      "budget": 11700,
+      "accepted": 11264
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 2050,
-      "accepted": 2012
+      "budget": 2150,
+      "accepted": 2104
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",

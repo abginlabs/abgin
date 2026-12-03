@@ -13,6 +13,9 @@ type Loader<E extends object> = () => Promise<Behavior<E>>;
 
 /** Behaviors of single elements, and behaviors that serve a whole root. */
 const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTMLElement>]>> = {
+  appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
+  sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
+  tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
 };
@@ -22,6 +25,7 @@ const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>
   tooltip: ["tooltip", async () => (await import("./tooltip.ts")).tooltip],
   modal: ["modal", async () => (await import("./modal.ts")).modal],
   drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
+  sheet: ["sheet", async () => (await import("./sheet.ts")).sheet],
 };
 
 export interface AutoOptions {

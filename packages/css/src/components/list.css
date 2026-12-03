@@ -1,0 +1,240 @@
+/* Grouped list: the rows of a settings screen. <ul class="list"> holds rows (.list-item: an <a>, <button> or <label>
+   when the row does something, any element when it only shows a value). A row has an optional .list-leading tile, a
+   .list-content with .list-title and .list-subtitle, a .list-trailing value, and a .list-chevron when it opens
+   another screen. A .list-section groups a .list-header, the list, and a .list-footer. Separators start where the
+   text starts, as on iOS, and the last row has none. */
+
+@layer abgin.components {
+  .list {
+    --ab-list-bg: color-mix(in oklab, var(--ab-color-base-content) 5%, var(--ab-color-base-100));
+    --ab-list-radius: 1.625rem;
+    --ab-list-separator: color-mix(in oklab, var(--ab-color-base-content) 14%, transparent);
+    --ab-list-pressed: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
+    --ab-list-padding: 1rem;
+    --ab-list-row-height: 3.25rem;
+    --ab-list-gap: 0.75rem;
+    --ab-list-leading-size: 1.875rem;
+    --ab-list-leading-radius: 0.5rem;
+    --ab-list-leading-bg: var(--ab-color-primary);
+    --ab-list-leading-color: var(--ab-color-primary-content);
+
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: clip;
+    border-radius: var(--ab-list-radius);
+    background-color: var(--ab-list-bg);
+    color: var(--ab-color-base-content);
+    list-style: none;
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+  .list > :where(li) {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Plain: rows run edge to edge on the page, with no card behind them. */
+  .list-plain {
+    --ab-list-bg: transparent;
+    --ab-list-radius: 0;
+  }
+
+  .list-item {
+    --ab-private-list-rule: var(--ab-list-padding);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ab-list-gap);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: max(var(--ab-list-row-height), var(--ab-target-min));
+    margin: 0;
+    padding-block: 0.625rem;
+    padding-inline: var(--ab-list-padding);
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .list-item:where(:has(> .list-leading)) {
+    --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
+  }
+  .list-item::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: var(--ab-private-list-rule) 0;
+    border-block-end: 0.5px solid var(--ab-list-separator);
+    content: "";
+    pointer-events: none;
+  }
+  .list > .list-item:last-child::after,
+  .list > :last-child > .list-item::after {
+    display: none;
+  }
+
+  /* Rows that act: a press darkens the row at once and lets go softly. */
+  :is(a, button, label).list-item {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(a, button, label).list-item:where(:active) {
+    background-color: var(--ab-list-pressed);
+    transition-duration: 0s;
+  }
+  @media (hover: hover) {
+    :is(a, button, label).list-item:where(:hover) {
+      background-color: color-mix(in oklab, var(--ab-list-pressed) 50%, transparent);
+    }
+  }
+  .list-item:where(:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(-1 * var(--ab-focus-width));
+    border-radius: inherit;
+  }
+  .list-item:where([aria-disabled="true"], :disabled) {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .list-leading {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ab-list-leading-size);
+    block-size: var(--ab-list-leading-size);
+    overflow: clip;
+    border-radius: var(--ab-list-leading-radius);
+    background-color: var(--ab-list-leading-bg);
+    color: var(--ab-list-leading-color);
+    font-size: calc(var(--ab-list-leading-size) * 0.6);
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+  .list-leading > :where(svg, img) {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+  .list-leading > :where(img:only-child) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .list-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-inline-size: 0;
+  }
+  .list-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .list-subtitle {
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-sm);
+  }
+
+  .list-trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    max-inline-size: 60%;
+    margin-inline-start: auto;
+    color: var(--ab-color-muted);
+  }
+
+  /* Chevron: drawn in CSS, so a row needs no icon set for it. It points the other way in right-to-left text. */
+  .list-chevron {
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.875rem;
+    margin-inline-start: -0.25rem;
+    background-color: currentcolor;
+    color: color-mix(in oklab, var(--ab-color-muted) 70%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .list-content ~ .list-chevron,
+  .list-trailing ~ .list-chevron {
+    margin-inline-start: 0;
+  }
+  .list-chevron:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* Check: a radio or checkbox drawn as the iOS checkmark, at the end of a <label class="list-item">. */
+  .list-check {
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin: 0 0 0 auto;
+    margin-inline-start: auto;
+    border: 0;
+    background-color: transparent;
+    color: var(--ab-color-primary);
+    appearance: none;
+    cursor: pointer;
+  }
+  .list-check:where(:checked) {
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m3 9.5 4 4L15 4.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .list-check:where(:focus-visible) {
+    outline: 0;
+  }
+  .list-item:where(:has(> .list-check:focus-visible)) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+
+  /* Section: a header above the list and a footer under it, both set in from the edge to line up with the rows. */
+  .list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .list-section + .list-section {
+    margin-block-start: 2.25rem;
+  }
+  .list-header,
+  .list-footer {
+    margin: 0;
+    padding-inline: var(--ab-list-padding, 1rem);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-sm);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .list-header {
+    font-weight: 600;
+  }
+
+  @media (prefers-contrast: more) {
+    .list {
+      --ab-list-separator: var(--ab-color-border-strong);
+
+      box-shadow: inset 0 0 0 1px var(--ab-color-border-strong);
+    }
+  }
+  @media (forced-colors: active) {
+    .list {
+      border: 1px solid CanvasText;
+    }
+    .list-item::after {
+      border-color: CanvasText;
+    }
+    .list-chevron,
+    .list-check:where(:checked) {
+      background-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sidebar",
+  "base": "sidebar",
+  "category": "navigation",
+  "native": "<nav>, <aside>",
+  "optional": true,
+  "parts": ["header", "brand", "toggle", "action", "menu", "item", "label", "badge", "title", "group", "footer"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["floating", "collapsed", "sticky"]
+  },
+  "scale": ["height", "padding", "font-size"],
+  "javascript": "optional",
+  "module": "sidebar",
+  "requires": ["tooltip"],
+  "surfaces": [{ "selector": ".sidebar", "role": "bar" }]
+}

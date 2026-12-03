@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- Added an opt-in [Sheet](docs/components/sheet.md) (D-106): the iOS card that slides up, floats at half height,
+  grows when pulled up and closes when pulled down with `@abgin/ui/sheet`, and is glass while it floats.
+- Added an opt-in [Grouped list](docs/components/list.md), the rows of an iOS settings screen: icon tiles, values,
+  chevrons, checkmarks, and separators that start where the text starts.
+- Added an opt-in [Search field](docs/components/search.md): a capsule with an icon and a clear button that
+  appears with text and clears the field without a script.
+- Added an opt-in [App bar](docs/components/appbar.md), the navigation bar of an app screen as on iOS: floating
+  round buttons and button groups, a large title that hands over to the small one, and a soft scroll edge.
+- Added an opt-in [Tab bar](docs/components/tabbar.md): a floating capsule with a sliding lens, a round search
+  button, an accessory, and `@abgin/ui/tabbar`, which minimizes it on scroll as on iOS.
+- Added the opt-in `vivid` glass material (`@abgin/css/glass/vivid.css`, D-105): see-through bars in the CSS quality,
+  with legibility floors derived over the softened backdrop and labels in the full text color.
+- Added an opt-in [Segmented control](docs/components/segmented.md): a radio group with a sliding thumb, in CSS
+  alone, with a glass track and lens in the Glass appearance.
+- Added an opt-in [Application shell](docs/components/shell.md) that places a sidebar, the content, and an outline,
+  keeps them in view while scrolling, and turns the sidebar into a slide-in panel on narrow screens without JavaScript.
+- Added an opt-in [Sidebar](docs/components/sidebar.md) with a header, main action, sections, badges, groups, and a
+  collapsible icon rail, in Standard and Glass. `@abgin/ui/sidebar` toggles and remembers the rail and shows its labels
+  as tooltips.
+- Added an opt-in [Icon](docs/components/icon.md) component that sizes, colors, and aligns icons from any set, and
+  the dependency-free `@abgin/icons` package, which renders Hugeicons, Font Awesome, Lucide, or your own SVG files
+  as accessible markup at build time.
 - Fixed temporary low-contrast text in tabs, buttons, and text fields during theme and appearance changes.
 - Fixed outdated optical Glass pixels when opening a disclosure moved a nearby surface.
 - Fixed optical Glass layers staying visible when a descendant change adds tint or scrim to its Background.

@@ -61,6 +61,10 @@
         "$type": "number",
         "$value": 0
       },
+      "contrast": {
+        "$type": "number",
+        "$value": 1
+      },
       "edge-strength": {
         "$type": "number",
         "$value": 0.55
@@ -107,6 +111,10 @@
       "dim": {
         "$type": "number",
         "$value": 0.35
+      },
+      "contrast": {
+        "$type": "number",
+        "$value": 1
       },
       "edge-strength": {
         "$type": "number",
@@ -155,6 +163,10 @@
         "$type": "number",
         "$value": 0
       },
+      "contrast": {
+        "$type": "number",
+        "$value": 1
+      },
       "edge-strength": {
         "$type": "number",
         "$value": 0.4
@@ -175,6 +187,58 @@
         "rim-light": {
           "$type": "number",
           "$value": 0.3
+        }
+      }
+    },
+    "vivid": {
+      "$description": "See-through glass in the iOS 27 manner (opt-in). Its backdrop filter narrows the range of what shows through (contrast and dimming), so the legibility floors, derived over that narrowed range, are lower; labels on it use the full text color.",
+      "opacity": {
+        "$type": "number",
+        "$value": 0.3
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "saturation": {
+        "$type": "number",
+        "$value": 2.2
+      },
+      "brightness": {
+        "$type": "number",
+        "$value": 1
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 0.25
+      },
+      "contrast": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "edge-strength": {
+        "$type": "number",
+        "$value": 0.75
+      },
+      "optics": {
+        "$description": "GPU optical tokens this preset sets (--ab-optics-*); every preset declares the same ones.",
+        "blur": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          }
+        },
+        "specular": {
+          "$type": "number",
+          "$value": 0.85
+        },
+        "rim-light": {
+          "$type": "number",
+          "$value": 0.6
         }
       }
     }

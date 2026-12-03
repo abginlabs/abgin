@@ -19,7 +19,7 @@ import {
 } from "./color.ts";
 import { classesOf, expand, isOwn, publish, SEMANTIC_ROLES, validate, type Component } from "./components.ts";
 import type { ClassManifest } from "../src/select.ts";
-import { manifest, materialSurfaces, nestedSurfaceCss, type ComponentMeta } from "./surfaces.ts";
+import { manifest, materialSurfaces, nestedSurfaceCss, type ComponentMeta, type SurfaceEntry } from "./surfaces.ts";
 import {
   cssName,
   cssValue,
@@ -42,7 +42,9 @@ const THEMES = ["light", "dark"] as const;
 /** Shares of the text color in muted text and in the borders of form controls. */
 const MUTED = 0.72;
 const BORDER_STRONG = 0.56;
-const PRESET_PARAMS = ["opacity", "blur", "saturation", "brightness", "dim", "edge-strength"] as const;
+const PRESET_PARAMS = ["opacity", "blur", "saturation", "brightness", "dim", "contrast", "edge-strength"] as const;
+/** Presets whose floors are derived over the backdrop range their own filter leaves (the vivid material). */
+const NARROW_PRESETS = ["vivid"] as const;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -58,6 +60,19 @@ export interface ThemeTokens {
   ink: Record<Role, number>;
   /** Shares of the text color on glass (0 to 1, D-89): semantic colors as text, muted text, and control borders. */
   glass: { ink: Record<Role, number>; muted: number; border: number };
+  /** Floors of the presets in NARROW_PRESETS, derived over the backdrop range their filter leaves. Labels on them use
+   *  the full text color (muted text and borders too), and semantic text the share `ink` it needs there. */
+  narrow: Record<
+    string,
+    {
+      neutral: number;
+      color: number;
+      text: number;
+      soft: number;
+      roles: Record<Role, number>;
+      ink: Record<Role, number>;
+    }
+  >;
 }
 type Role = (typeof SEMANTIC_ROLES)[number];
 
@@ -195,9 +210,74 @@ export function loadTokens(): TokenModel {
         );
       }),
     );
+    // Narrow presets: the same floors, over the darkest and lightest gray their filter leaves. The filter ends with
+    // brightness and contrast, so whatever blur and saturation did, the backdrop lies within that range.
+    const narrow = Object.fromEntries(
+      NARROW_PRESETS.map((preset) => {
+        const param = (p: string): number => get(material, `presets.${preset}.${p}`).value as number;
+        const clamp = (v: number): number => Math.min(1, Math.max(0, v));
+        const squeeze = (v: number): number =>
+          clamp((clamp(v * param("brightness") * (1 - param("dim"))) - 0.5) * param("contrast") + 0.5);
+        const range = [squeeze(0), squeeze(1)] as const;
+        const floorOf = (fg: Rgb, fill: Rgb, min: number): number => ceil2(legibilityFloor(fg, fill, min, range));
+        const worstOf = (text: Oklch, fill: Oklch, floor: number): number =>
+          Math.min(...range.map((v) => contrast(toRgb(text), composite(toRgb(fill), floor, [v, v, v]))));
+        const label = Math.max(
+          ...["color.base-content", "color.neutral-content"].flatMap((fg) =>
+            tints.map((t) => floorOf(rgb(get(tokens, fg)), t, target * 1.02)),
+          ),
+        );
+        const roleFloors = Object.fromEntries(
+          SEMANTIC_ROLES.map((role) => {
+            const fill = oklch(get(tokens, `color.${role}`));
+            const hovered = mixOklch(oklch(get(tokens, `color.${role}-content`)), fill, hoverMix);
+            return [
+              role,
+              Math.max(
+                ...[fill, hovered].map((f) =>
+                  floorOf(rgb(get(tokens, `color.${role}-content`)), toRgb(f), target * 1.02),
+                ),
+              ),
+            ];
+          }),
+        ) as Record<Role, number>;
+        // Text of any kind: labels at 4.5:1 over the narrowed backdrop. Semantic text takes as much more of the text
+        // color as it needs to keep 4.5:1 there too, at least its share on other glass.
+        const text = Math.max(label, floorOf(toRgb(content), toRgb(tint), target * 1.02));
+        const narrowInk = perRole((role) =>
+          smallest(
+            `${role} text on ${preset} glass`,
+            glass.ink[role],
+            (share) => worstOf(inkColor(role, share), tint, text) >= target * 1.02,
+          ),
+        );
+        const softFloor = Math.max(
+          text,
+          ...SEMANTIC_ROLES.flatMap((role) => {
+            const ink = inkColor(role, narrowInk[role]);
+            const fills = [tint, soft(role)];
+            return [...fills, ...fills.map((f) => mixOklab(ink, f, hoverMix))].map((f) =>
+              floorOf(toRgb(ink), toRgb(f), target * 1.02),
+            );
+          }),
+        );
+        return [
+          preset,
+          {
+            neutral: label,
+            color: Math.max(...Object.values(roleFloors)),
+            text,
+            soft: softFloor,
+            roles: roleFloors,
+            ink: narrowInk,
+          },
+        ];
+      }),
+    );
     return {
       name,
       tokens,
+      narrow,
       floors: {
         neutral: ceil2(neutral),
         color: Math.max(...Object.values(roles)),
@@ -365,13 +445,16 @@ function glassShares(
   });
 }
 
+/** Whether semantic text of a role needs another share of the text color on a narrow preset than on other glass. */
+function narrowInkVaries(model: TokenModel, preset: string, role: Role): boolean {
+  return model.themes.some(
+    (t) => Math.round((t.narrow[preset]?.ink[role] ?? 0) * 100) !== Math.round(t.glass.ink[role] * 100),
+  );
+}
+
 function glassTextTokens(model: TokenModel): (theme: ThemeTokens) => string {
   const shares = glassShares(model);
-  return (theme) =>
-    shares
-      .map((share) => share.declare[model.themes.indexOf(theme)])
-      .filter(Boolean)
-      .join("\n");
+  return (theme) => [...shares.map((share) => share.declare[model.themes.indexOf(theme)])].filter(Boolean).join("\n");
 }
 
 /** Text tokens on glass: redeclared where the theme, the appearance, or the transparency can change. */
@@ -394,6 +477,74 @@ ${shares
   }`;
 }
 
+/** The declarations of a material preset: its parameters and its GPU optical tokens (D-75). */
+function presetBlock(model: TokenModel, name: string): string {
+  return [
+    ...PRESET_PARAMS.map(
+      (param) => `    --ab-material-${param}: ${cssValue(get(model.material, `presets.${name}.${param}`))};`,
+    ),
+    // GPU optical tokens of the preset (D-75); the lite tier ignores them.
+    ...[...model.material.values()]
+      .filter((t) => t.path.startsWith(`presets.${name}.optics.`))
+      .map((t) => `    --ab-optics-${t.path.split(".")[3] ?? ""}: ${cssValue(t)};`),
+  ].join("\n");
+}
+
+/**
+ * glass/<preset>.css body of a narrow preset (D-105), an opt-in stylesheet loaded after the glass base: the preset, its
+ * floors and semantic text shares by theme, and labels in the full text color.
+ */
+export function narrowPresetBody(model: TokenModel, name: string): string {
+  const floors = ["", "-text", "-soft"] as const;
+  const value = (f: ThemeTokens["narrow"][string], suffix: (typeof floors)[number]): number =>
+    suffix === "" ? f.neutral : suffix === "-text" ? f.text : f.soft;
+  const inks = glassShares(model).filter(
+    (share) => share.name.startsWith("ink-") && narrowInkVaries(model, name, share.name.slice(4) as Role),
+  );
+  const tokens = (theme: ThemeTokens): string => {
+    const f = theme.narrow[name];
+    if (!f) throw new Error(`no floors for the preset ${name}`);
+    return [
+      ...floors.map((suffix) => `    --ab-private-${name}-floor${suffix}: ${String(value(f, suffix))};`),
+      ...inks.map((share) => {
+        const role = share.name.slice(4) as Role;
+        return `    --ab-private-${name}-${share.name}: ${String(Math.round((f.ink[role] - theme.ink[role]) * 100))}%;`;
+      }),
+    ].join("\n");
+  };
+  const share = (standard: number): string =>
+    `calc((${String(standard)} + ${String(Math.round((1 - standard) * 100) / 100)} * var(--ab-private-gw)) * 100%)`;
+  return `/* The ${name} material (D-105): generated by packages/css/scripts/build.ts. Load it after the glass stylesheet. */
+@layer abgin.tokens {
+  [data-material="${name}"] {
+${presetBlock(model, name)}
+  }
+  /* Its filter narrows what shows through, so the floors of neutral glass and of text are derived over that range. */
+${themeBlocks(model, tokens)}
+  /* They replace the theme's floors, the public ones included; on :root too, where a theme block also sets them. A
+     nested theme restores its own floors, which are higher. Without backdrop-filter nothing narrows the backdrop: the
+     floors stay, and the tint carries legibility as in the other presets. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-material="${name}"] { --ab-material-opacity: 0.88; }
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-material="${name}"], :root[data-material="${name}"] {
+${floors.map((suffix) => `    --ab-material-legibility-floor${suffix}: var(--ab-private-${name}-floor${suffix});\n    --ab-private-floor${suffix}: var(--ab-private-${name}-floor${suffix});`).join("\n")}
+  }
+  }
+}
+
+@layer abgin.appearance {
+  /* Labels in the full text color on glass, muted text and control borders too; semantic text takes its share. */
+  [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-appearance], [data-transparency]) {
+    --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share(MUTED)}, var(--ab-color-base-100));
+    --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share(BORDER_STRONG)}, var(--ab-color-base-100));
+${inks.map((s) => `    --ab-private-${s.name}: calc(${s.base ?? `var(--ab-private-${s.name}-base)`} + var(--ab-private-${name}-${s.name}) * var(--ab-private-gw));`).join("\n")}
+  }
+}
+`;
+}
+
 /** glass/base.css body: appearance switch, presets, preferences, derived material tokens, nested surfaces. */
 export function glassBaseBody(model: TokenModel, components: readonly ComponentMeta[]): string {
   const presets = [
@@ -401,16 +552,6 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
       [...model.material.keys()].filter((p) => p.startsWith("presets.")).map((p) => p.split(".")[1] as string),
     ),
   ];
-  const presetBlock = (name: string): string =>
-    [
-      ...PRESET_PARAMS.map(
-        (param) => `    --ab-material-${param}: ${cssValue(get(model.material, `presets.${name}.${param}`))};`,
-      ),
-      // GPU optical tokens of the preset (D-75); the lite tier ignores them.
-      ...[...model.material.values()]
-        .filter((t) => t.path.startsWith(`presets.${name}.optics.`))
-        .map((t) => `    --ab-optics-${t.path.split(".")[3] ?? ""}: ${cssValue(t)};`),
-    ].join("\n");
   const registered = PRESET_PARAMS.map((param) => {
     const token = get(model.material, `presets.regular.${param}`);
     const syntax = token.type === "dimension" ? "<length>" : "<number>";
@@ -477,15 +618,6 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
       .map((e) => e.selector),
     "[data-surface]",
   ].join(", ");
-  const fill = (thickness: string, standard: string): string =>
-    `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-material-legibility-floor), var(--ab-private-floor)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
-  // For surfaces with text of any kind (D-89): the overlay material at the floor for such text.
-  const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)), var(--ab-material-legibility-floor-text), var(--ab-private-floor-text)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(--ab-color-base-100))`;
-  // The dimming layer of a preset (DESIGN_TOKENS.md) darkens the backdrop below the tint: a black layer at alpha
-  // `dim` composited over the backdrop equals brightness(1 - dim). It narrows the backdrop's range toward black,
-  // which the legibility floors already cover (they are derived over black and white).
-  const filter = (thickness: string): string =>
-    `var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(calc(var(--ab-material-blur) * var(${thickness}))) saturate(var(--ab-material-saturation)) brightness(calc(var(--ab-material-brightness) * (1 - var(--ab-material-dim))))`;
   return `/* Glass lite foundation: generated by packages/css/scripts/build.ts. CSS only; no engine involved. */
 /* Material parameters are typed so they interpolate and so the Phase 03 engine can read them reliably. */
 ${registered}
@@ -511,7 +643,13 @@ ${themeBlocks(model, glassTextTokens(model))}
   :root, [data-appearance="standard"] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
   [data-appearance="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
   /* Material presets (data-material); custom presets set the same properties. */
-${presets.map((name) => `  ${name === "regular" ? ':root, [data-material="regular"]' : `[data-material="${name}"]`} {\n${presetBlock(name)}\n  }`).join("\n")}
+${presets
+  .filter((name) => !(NARROW_PRESETS as readonly string[]).includes(name))
+  .map(
+    (name) =>
+      `  ${name === "regular" ? ':root, [data-material="regular"]' : `[data-material="${name}"]`} {\n${presetBlock(model, name)}\n  }`,
+  )
+  .join("\n")}
   /* Transparency can only be reduced (D-27); reduced transparency and increased contrast use the opaque fill. */
   :root { --ab-private-transparent: 1; --ab-private-if-transparent: ; }
   [data-transparency="reduced"] { --ab-private-transparent: 0; --ab-private-if-transparent: initial; }
@@ -526,22 +664,7 @@ ${presets.map((name) => `  ${name === "regular" ? ':root, [data-material="regula
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root, [data-material] { --ab-material-opacity: 0.88; }
   }
-  /* Derived tokens combine theme, appearance, material, and transparency inputs, so they are redeclared on
-     every element where one of those can change (DESIGN_TOKENS.md, Theme resolution). */
-  :root, [data-theme], [data-appearance], [data-material], [data-transparency], ${surfaceBoundaries} {
-    --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
-    --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
-    --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
-    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, white calc(var(--ab-material-edge-strength) * 100%), transparent);
-  }
-  /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
-  :root, [data-theme], [data-appearance], [data-material], [data-transparency], ${largeBoundaries} {
-    --ab-material-bar-fill: ${fill("--ab-material-bar-thickness", "--ab-color-base-100")};
-    --ab-material-overlay-fill: ${fill("--ab-material-overlay-thickness", "--ab-color-base-100")};
-    --ab-material-text-fill: ${textFill};
-    --ab-private-bar-filter: ${filter("--ab-material-bar-thickness")};
-    --ab-private-overlay-filter: ${filter("--ab-material-overlay-thickness")};
-  }
+${surfaceTokenRules(":root, [data-theme], [data-appearance], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -552,12 +675,7 @@ ${presets.map((name) => `  ${name === "regular" ? ':root, [data-material="regula
      same properties. */
 ${motionPresets}
   [data-glass-motion="none"] { --ab-motion-enabled: 0; }
-  /* Resolved on each surface, so the shape applies in the glass appearance only: in the standard appearance both
-     are invalid and components keep their own radius and circular corners. */
-  ${surfaceBoundaries} {
-    --ab-private-shape-radius: var(--ab-private-if-glass) var(--ab-glass-radius);
-    --ab-private-corner-smoothing: var(--ab-private-if-glass) var(--ab-glass-corner-smoothing);
-  }
+${surfaceShapeRules(surfaceBoundaries)}
 }
 
 @layer abgin.appearance {
@@ -580,6 +698,67 @@ ${glassTextRules(model, ":root, [data-theme], [data-appearance], [data-transpare
 }
 
 ${nestedSurfaceCss(materialSurfaces(components))}`;
+}
+
+const fill = (thickness: string, standard: string): string =>
+  `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-material-legibility-floor), var(--ab-private-floor)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
+// For surfaces with text of any kind (D-89): the overlay material at the floor for such text.
+const textFill = `color-mix(in oklab, color-mix(in oklab, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(--ab-material-overlay-thickness)), var(--ab-material-legibility-floor-text), var(--ab-private-floor-text)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(--ab-color-base-100))`;
+// The dimming layer of a preset (DESIGN_TOKENS.md) darkens the backdrop below the tint: a black layer at alpha
+// `dim` composited over the backdrop equals brightness(1 - dim). It narrows the backdrop's range toward black,
+// which the legibility floors already cover (they are derived over black and white).
+const filter = (thickness: string): string =>
+  `var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(calc(var(--ab-material-blur) * var(${thickness}))) saturate(var(--ab-material-saturation)) brightness(calc(var(--ab-material-brightness) * (1 - var(--ab-material-dim)))) contrast(var(--ab-material-contrast))`;
+
+/** The derived material tokens, redeclared on the configuration roots and on surfaces (\`roots\` ends with ", " or is empty). */
+function surfaceTokenRules(roots: string, surfaces: string, large: string): string {
+  return `  /* Derived tokens combine theme, appearance, material, and transparency inputs, so they are redeclared on
+     every element where one of those can change (DESIGN_TOKENS.md, Theme resolution). */
+  ${roots}${surfaces} {
+    --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
+    --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
+    --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
+    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, white calc(var(--ab-material-edge-strength) * 100%), transparent);
+  }
+  /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
+  ${roots}${large} {
+    --ab-material-bar-fill: ${fill("--ab-material-bar-thickness", "--ab-color-base-100")};
+    --ab-material-overlay-fill: ${fill("--ab-material-overlay-thickness", "--ab-color-base-100")};
+    --ab-material-text-fill: ${textFill};
+    --ab-private-bar-filter: ${filter("--ab-material-bar-thickness")};
+    --ab-private-overlay-filter: ${filter("--ab-material-overlay-thickness")};
+  }
+`;
+}
+
+/** The glass shape tokens, resolved on each surface. */
+function surfaceShapeRules(surfaces: string): string {
+  return `  /* Resolved on each surface, so the shape applies in the glass appearance only: in the standard appearance both
+     are invalid and components keep their own radius and circular corners. */
+  ${surfaces} {
+    --ab-private-shape-radius: var(--ab-private-if-glass) var(--ab-glass-radius);
+    --ab-private-corner-smoothing: var(--ab-private-if-glass) var(--ab-glass-corner-smoothing);
+  }
+`;
+}
+
+/**
+ * The surface rules of an opt-in component (D-88): its classes are not in the bundled glass base, so its glass
+ * stylesheet carries the token, shape, and nesting rules for its own surfaces.
+ */
+export function optionalSurfaceCss(entries: readonly SurfaceEntry[]): string {
+  const material = entries.filter((e) => e.role !== "container" && e.layer !== false);
+  if (!material.length) return "";
+  const surfaces = material.map((e) => e.selector).join(", ");
+  const large = material
+    .filter((e) => e.role !== "control")
+    .map((e) => e.selector)
+    .join(", ");
+  return `/* Surface rules of this opt-in component, generated by packages/css/scripts/build.ts. */
+@layer abgin.tokens {
+${surfaceTokenRules("", surfaces, large || surfaces)}${surfaceShapeRules(surfaces)}}
+
+${nestedSurfaceCss(material, false)}`;
 }
 
 /** Lightning CSS pass for the release targets; warnings fail the build. */
@@ -665,7 +844,7 @@ export function buildCss(): BuildOutput {
   const utilities = readText(join(SRC, "utilities.css"));
   const glassBase = glassBaseBody(
     model,
-    components.map((c) => c.meta),
+    bundled.map((c) => c.meta),
   );
   // Lightning CSS shortens a layer statement that is followed by layer blocks (it kept only the first name), so
   // the body is lowered on its own and the complete order statement is prepended afterwards.
@@ -680,9 +859,14 @@ export function buildCss(): BuildOutput {
   for (const name of OPTIONAL_STYLESHEETS) files.set(name, file(readText(join(SRC, name)), name));
   for (const c of components) {
     files.set(`components/${c.meta.name}.css`, file(c.css));
-    if (c.glass) files.set(`glass/${c.meta.name}.css`, file(c.glass));
+    if (c.glass)
+      files.set(
+        `glass/${c.meta.name}.css`,
+        file(c.meta.optional ? `${optionalSurfaceCss(c.meta.surfaces)}\n${c.glass}` : c.glass),
+      );
   }
   files.set("glass/base.css", file(glassBase));
+  for (const name of NARROW_PRESETS) files.set(`glass/${name}.css`, file(narrowPresetBody(model, name)));
   const componentCss = bundled.map((c) => c.css).join("\n");
   const glassCss = [glassBase, ...bundled.map((c) => c.glass ?? "")].join("\n");
   files.set("standard.css", file([tokens.all, base, componentCss, utilities].join("\n")));

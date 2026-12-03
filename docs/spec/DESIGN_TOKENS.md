@@ -40,7 +40,7 @@ names gain the class prefix when one is configured
 | Appearance | `data-appearance` | `standard`, `glass` | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
 | Quality | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` | Glass effect fidelity only | Anything in the standard appearance; layout |
-| Material preset | `data-material` | `regular`, `clear`, `frosted`, or a custom name | `regular` | Glass material parameters ([Material presets](#material-presets)) | Anything in the standard appearance; color roles; layout |
+| Material preset | `data-material` | `regular`, `clear`, `frosted`, `vivid`, or a custom name | `regular` | Glass material parameters ([Material presets](#material-presets)) | Anything in the standard appearance; color roles; layout |
 | Transparency preference | `data-transparency` | `auto`, `reduced` | `auto` | Material opacity (forced opaque when reduced) | Layout, color roles |
 | Motion preference | `data-motion` | `auto`, `reduced` | `auto` | Motion durations and springs | Layout, final states |
 
@@ -338,11 +338,12 @@ The following defaults apply to the bundled themes (D-58, D-75).
 attributes, so it works as a global default (on the root), per subtree, and per component. The standard
 appearance ignores it.
 
-| Preset | Meaning | `opacity` | `blur` | `saturation` | `dim` | `edge-strength` |
-|---|---|---|---|---|---|---|
-| `regular` (default) | Legibility-first material for most surfaces; adapts to the backdrop where the tier allows | 0.55 | 12px | 1.8 | 0 | 0.55 |
-| `clear` | Highly translucent, for surfaces over photos and video; adds a dark dimming layer for legibility | 0.15 | 2px | 1.2 | 0.35 | 0.7 |
-| `frosted` | Dense, low-translucency material for text-heavy surfaces such as long menus and sidebars | 0.8 | 24px | 1.4 | 0 | 0.4 |
+| Preset | Meaning | `opacity` | `blur` | `saturation` | `dim` | `contrast` | `edge-strength` |
+|---|---|---|---|---|---|---|---|
+| `regular` (default) | Legibility-first material for most surfaces; adapts to the backdrop where the tier allows | 0.55 | 12px | 1.8 | 0 | 1 | 0.55 |
+| `clear` | Highly translucent, for surfaces over photos and video; adds a dark dimming layer for legibility | 0.15 | 2px | 1.2 | 0.35 | 1 | 0.7 |
+| `frosted` | Dense, low-translucency material for text-heavy surfaces such as long menus and sidebars | 0.8 | 24px | 1.4 | 0 | 1 | 0.4 |
+| `vivid` | See-through bars in the iOS 27 manner: the backdrop shows through, vivid and softened, with labels in the full text color (D-105) | 0.3 | 16px | 2.2 | 0.25 | 0.55 | 0.75 |
 
 Optical tokens per preset (GPU tiers only; D-75):
 
@@ -351,6 +352,7 @@ Optical tokens per preset (GPU tiers only; D-75):
 | `regular` | 6px | 0.6 | 0.4 |
 | `clear` | 2px | 0.7 | 0.5 |
 | `frosted` | 16px | 0.4 | 0.3 |
+| `vivid` | 4px | 0.85 | 0.6 |
 
 `brightness` is 1 for each built-in preset (D-75). The source values are in
 `packages/css/tokens/material.tokens.json` (`presets.<name>` and `presets.<name>.optics`), and the token build
@@ -367,6 +369,7 @@ Preset token definitions:
 | `--ab-material-saturation` | `<number>`, 1 = unchanged | `saturate()` factor |
 | `--ab-material-brightness` | `<number>`, 1 = unchanged | `brightness()` factor |
 | `--ab-material-dim` | `<number>`, 0 to 1 | Alpha of a black dimming layer between backdrop and tint; 0 disables it |
+| `--ab-material-contrast` | `<number>`, 1 = unchanged | `contrast()` factor, applied last: below 1 it narrows the backdrop toward mid gray |
 | `--ab-material-edge-strength` | `<number>`, 0 to 1 | Strength of the edge highlight |
 
 Rules:
@@ -375,6 +378,13 @@ Rules:
   glass over bright content [K4]. The `lite` tier cannot measure the backdrop, so `clear` always applies its
   `dim` value there; GPU tiers lower it over declared sources whose measured luminance is low
   ([Adaptation](#adaptation)). Authors who know their media is dark can set `--ab-material-dim: 0`.
+- **Vivid.** The legibility floors assume any backdrop from black to white. The `vivid` filter dims the
+  backdrop and lowers its contrast, which leaves at most the grays from about 0.22 to 0.64, so its floors are
+  derived over that range instead and are much lower: text-heavy glass needs about half the tint of `regular`
+  (light 0.46, dark 0.52, against 0.72 and 0.87). Labels, muted text, and control borders on it use the full
+  text color, and semantic text takes the share of the text color that keeps 4.5:1 there (D-105). A nested
+  `data-theme` restores the theme's own, higher floors. It is opt-in: import `@abgin/css/glass/vivid.css` after
+  the glass stylesheet, so other applications do not pay for it.
 - **Custom presets.** Any other name is a custom preset defined in CSS:
   `[data-material="brand"] { --ab-material-opacity: 0.4; --ab-material-blur: 16px; }`. Tokens a custom
   preset does not set keep the values of the surrounding material. An undefined name therefore behaves like

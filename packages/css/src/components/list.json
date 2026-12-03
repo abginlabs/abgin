@@ -1,0 +1,22 @@
+{
+  "name": "list",
+  "base": "list",
+  "category": "data",
+  "native": "<ul>, <ol>, <div>",
+  "optional": true,
+  "parts": [
+    "section",
+    "header",
+    "footer",
+    "item",
+    "leading",
+    "content",
+    "title",
+    "subtitle",
+    "trailing",
+    "chevron",
+    "check"
+  ],
+  "modifiers": { "own": ["plain"] },
+  "surfaces": []
+}

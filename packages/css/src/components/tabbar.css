@@ -1,0 +1,290 @@
+/* Tab bar: the bottom navigation of a phone app. <div class="tabbar-dock"> holds the <nav class="tabbar"> capsule of
+   .tabbar-item links, an optional round .tabbar-search button beside it, and an optional .tabbar-accessory above it.
+   The items share the width; a lens slides to the current one with CSS alone. With .tabbar-minimized (set by
+   @abgin/ui/tabbar on scroll) the capsule shrinks to the current tab and the accessory moves into the row. */
+
+@layer abgin.components {
+  .tabbar-dock {
+    --ab-tabbar-height: 3.875rem;
+    --ab-tabbar-mini-height: 3rem;
+    --ab-tabbar-inset: 0.25rem;
+    --ab-tabbar-gap: 0.75rem;
+    --ab-tabbar-margin: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --ab-tabbar-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    --ab-tabbar-max-width: 30rem;
+    --ab-tabbar-icon-size: 1.625rem;
+    --ab-tabbar-label-size: 0.625rem;
+    --ab-tabbar-fg: var(--ab-color-base-content);
+    --ab-tabbar-current: var(--ab-color-primary);
+    --ab-tabbar-lens: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
+
+    display: grid;
+    grid-template-areas:
+      "accessory accessory"
+      "bar search";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--ab-tabbar-gap);
+    inline-size: min(100%, var(--ab-tabbar-max-width));
+    margin-inline: auto;
+    pointer-events: none;
+  }
+  .tabbar-fixed {
+    position: fixed;
+    z-index: 30;
+    inset-block-end: var(--ab-tabbar-bottom);
+    inset-inline: var(--ab-tabbar-margin);
+    inline-size: auto;
+    max-inline-size: var(--ab-tabbar-max-width);
+  }
+
+  /* The capsule and the round surfaces share the material. */
+  .tabbar,
+  .tabbar-search,
+  .tabbar-accessory {
+    --ab-private-tabbar-fill: var(--ab-color-base-100);
+    --ab-tabbar-bg: var(--ab-private-tabbar-fill);
+    --ab-tabbar-shadow: var(--ab-elevation-2);
+
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-tabbar-bg);
+    box-shadow: var(--ab-tabbar-shadow);
+    color: var(--ab-tabbar-fg);
+    pointer-events: auto;
+  }
+
+  .tabbar {
+    --ab-private-tabbar-count: 1;
+    --ab-private-tabbar-index: 0;
+
+    position: relative;
+    isolation: isolate;
+    grid-area: bar;
+    display: flex;
+    justify-self: stretch;
+    min-inline-size: 0;
+    block-size: var(--ab-tabbar-height);
+    padding: var(--ab-tabbar-inset);
+    transition:
+      block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+
+  /* The lens behind the current tab. */
+  .tabbar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: var(--ab-tabbar-inset);
+    inset-inline-start: var(--ab-tabbar-inset);
+    inline-size: calc((100% - var(--ab-tabbar-inset) * 2) / var(--ab-private-tabbar-count));
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-tabbar-lens);
+    opacity: 0;
+    translate: calc(var(--ab-private-tabbar-index) * 100% * var(--ab-direction-sign)) 0;
+    pointer-events: none;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"])))::before {
+    opacity: 1;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(2):last-of-type)) {
+    --ab-private-tabbar-count: 2;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(3):last-of-type)) {
+    --ab-private-tabbar-count: 3;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(4):last-of-type)) {
+    --ab-private-tabbar-count: 4;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(5):last-of-type)) {
+    --ab-private-tabbar-count: 5;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(6):last-of-type)) {
+    --ab-private-tabbar-count: 6;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(2)[aria-current]:not([aria-current="false"]))) {
+    --ab-private-tabbar-index: 1;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(3)[aria-current]:not([aria-current="false"]))) {
+    --ab-private-tabbar-index: 2;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(4)[aria-current]:not([aria-current="false"]))) {
+    --ab-private-tabbar-index: 3;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(5)[aria-current]:not([aria-current="false"]))) {
+    --ab-private-tabbar-index: 4;
+  }
+  .tabbar:where(:has(> .tabbar-item:nth-of-type(6)[aria-current]:not([aria-current="false"]))) {
+    --ab-private-tabbar-index: 5;
+  }
+
+  .tabbar-item {
+    --ab-icon-size: var(--ab-tabbar-icon-size);
+
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    padding-inline: 0.25rem;
+    border-radius: var(--ab-radius-pill);
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      flex-grow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .tabbar-item > :where(svg, img) {
+    flex: none;
+    inline-size: var(--ab-tabbar-icon-size);
+    block-size: var(--ab-tabbar-icon-size);
+  }
+  .tabbar-item:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-tabbar-current);
+  }
+  /* Pressing gives way, like a key: the item sinks a little and springs back. */
+  .tabbar-item:where(:active) {
+    scale: 0.92;
+  }
+  .tabbar-item:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  .tabbar-label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    font-size: var(--ab-tabbar-label-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tabbar-badge {
+    position: absolute;
+    inset-block-start: 0.375rem;
+    inset-inline-start: calc(50% + var(--ab-tabbar-icon-size) * 0.25);
+    min-inline-size: 1.125rem;
+    block-size: 1.125rem;
+    padding-inline: 0.3125rem;
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-color-error);
+    color: var(--ab-color-error-content);
+    font-size: 0.6875rem;
+    font-weight: var(--ab-weight-semibold);
+    line-height: 1.125rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .tabbar-badge:where(:empty) {
+    min-inline-size: 0.625rem;
+    block-size: 0.625rem;
+    padding: 0;
+  }
+
+  .tabbar-search {
+    --ab-icon-size: 1.5rem;
+
+    grid-area: search;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--ab-tabbar-height);
+    block-size: var(--ab-tabbar-height);
+    padding: 0;
+    color: var(--ab-tabbar-fg);
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .tabbar-search:where(:active) {
+    scale: 0.92;
+  }
+  .tabbar-search > :where(svg, img) {
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+  }
+
+  .tabbar-accessory {
+    grid-area: accessory;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    min-block-size: var(--ab-tabbar-mini-height);
+    padding-block: 0.375rem;
+    padding-inline: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    transition: min-block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+
+  /* Minimized: the capsule keeps only the current tab, as a round button, and the accessory joins the row. */
+  .tabbar-minimized {
+    grid-template-areas: "bar accessory search";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .tabbar-minimized > .tabbar {
+    justify-self: start;
+    inline-size: var(--ab-tabbar-mini-height);
+    block-size: var(--ab-tabbar-mini-height);
+    padding: 0;
+  }
+  .tabbar-minimized > .tabbar::before {
+    inset: 0;
+    inline-size: 100%;
+    translate: none;
+    opacity: 0;
+  }
+  .tabbar-minimized > .tabbar > .tabbar-item:where(:not([aria-current]), [aria-current="false"]) {
+    flex-grow: 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .tabbar-minimized > .tabbar .tabbar-label,
+  .tabbar-minimized > .tabbar .tabbar-badge:where(:not(:empty)) {
+    display: none;
+  }
+  .tabbar-minimized > .tabbar-search {
+    inline-size: var(--ab-tabbar-mini-height);
+    block-size: var(--ab-tabbar-mini-height);
+  }
+  .tabbar-minimized > .tabbar-accessory {
+    min-block-size: var(--ab-tabbar-mini-height);
+  }
+
+  @media (prefers-contrast: more) {
+    .tabbar,
+    .tabbar-search,
+    .tabbar-accessory {
+      border-color: var(--ab-color-border-strong);
+    }
+    .tabbar::before {
+      outline: 1.5px solid currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    .tabbar,
+    .tabbar-search,
+    .tabbar-accessory {
+      border-color: CanvasText;
+    }
+    .tabbar-item:where([aria-current]:not([aria-current="false"])) {
+      color: LinkText;
+      text-decoration: underline;
+    }
+  }
+}

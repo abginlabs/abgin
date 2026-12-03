@@ -1,0 +1,118 @@
+/* Search field: <form class="search" role="search"> with a .search-icon, an <input class="search-input"
+   type="search">, and a <button class="search-clear" type="reset">. A capsule as on iOS: the clear button appears once
+   there is text, and clears the field without a script, because it resets its form. */
+
+@layer abgin.components {
+  .search {
+    --ab-search-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-search-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-private-search-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-search-bg: var(--ab-private-search-fill);
+    --ab-search-shadow: none;
+    --ab-search-radius: var(--ab-radius-pill);
+    --ab-icon-size: 1.15em;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.375em;
+    min-inline-size: 0;
+    min-block-size: max(var(--ab-search-height), var(--ab-target-min));
+    margin: 0;
+    padding-inline: 0.75em 0.375em;
+    border-radius: var(--ab-search-radius);
+    background-color: var(--ab-search-bg);
+    box-shadow: var(--ab-search-shadow);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-search-font-size);
+    cursor: text;
+    transition: box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  /* The field shows focus as a whole; the input inside draws none. */
+  .search:where(:focus-within) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+  .search:where(:has(> .search-input:focus:not(:focus-visible))) {
+    outline: 0;
+  }
+
+  .search-icon {
+    flex: none;
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+    pointer-events: none;
+  }
+
+  .search-input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ab-color-base-content);
+    font: inherit;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    appearance: none;
+  }
+  .search-input:where(:focus) {
+    outline: 0;
+    box-shadow: none;
+  }
+  .search-input::placeholder {
+    color: var(--ab-color-muted);
+    opacity: 1;
+  }
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    appearance: none;
+  }
+
+  /* Clear: a small filled circle with a cross, only while there is text. */
+  .search-clear {
+    --ab-icon-size: 1.1em;
+
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: max(1.75em, var(--ab-target-min));
+    block-size: max(1.75em, var(--ab-target-min));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background: transparent;
+    color: var(--ab-color-muted);
+    cursor: pointer;
+  }
+  .search-clear > :where(svg, img) {
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+  }
+  .search:where(:has(> .search-input:not(:placeholder-shown))) > .search-clear {
+    display: inline-flex;
+  }
+  .search-clear:where(:focus-visible) {
+    outline-offset: -2px;
+  }
+
+  /* @sizes */
+
+  @media (prefers-contrast: more) {
+    .search {
+      box-shadow: inset 0 0 0 1px var(--ab-color-border-strong);
+    }
+  }
+  @media (forced-colors: active) {
+    .search {
+      border: 1px solid CanvasText;
+    }
+    .search-input::placeholder {
+      color: GrayText;
+    }
+  }
+}

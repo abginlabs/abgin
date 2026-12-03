@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/code.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
   </head>
   <body>
@@ -58,6 +59,60 @@ configure({
         </div>
         <p id="copy-status" role="status" aria-atomic="true" dir="auto"></p>
         <p>Select the final code to copy it manually if your browser blocks Clipboard access.</p>
+      </section>
+      <section id="icon" aria-labelledby="icon-title">
+        <h2 id="icon-title">Add icons from any set</h2>
+        <p>The same class sizes and colors an inline SVG, an image, or an icon font.</p>
+        <p>
+          <button class="btn btn-primary" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            New project
+          </button>
+          <a class="btn btn-ghost" href="./index.html">
+            All examples
+            <svg class="icon icon-flip" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M9 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <button class="btn btn-ghost btn-square" type="button" aria-label="Notifications">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path
+                d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17ZM10 21h4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </p>
+        <p>
+          <svg
+            class="icon icon-success"
+            viewBox="0 0 24 24"
+            fill="none"
+            role="img"
+            aria-label="Passed"
+            focusable="false"
+          >
+            <path
+              d="M5 12.5l4.5 4.5L19 7"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          The build passed.
+        </p>
       </section>
       <section id="kbd" aria-labelledby="kbd-title">
         <h2 id="kbd-title">Show a keyboard shortcut</h2>

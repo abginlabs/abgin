@@ -1,0 +1,11 @@
+{
+  "name": "search",
+  "base": "search",
+  "category": "forms",
+  "native": "<form role=\"search\"> with <input type=\"search\">",
+  "optional": true,
+  "parts": ["icon", "input", "clear"],
+  "modifiers": { "size": ["xs", "sm", "md", "lg", "xl"] },
+  "scale": ["height", "font-size"],
+  "surfaces": [{ "selector": ".search", "role": "bar" }]
+}

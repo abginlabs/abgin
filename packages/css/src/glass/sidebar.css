@@ -1,0 +1,18 @@
+/* Sidebar, glass: a bar surface. Large glass surfaces read best with data-material="frosted" (the design reference). */
+
+@layer abgin.appearance {
+  /* @include bar-glass sidebar */
+  .sidebar {
+    border-radius: var(--ab-private-shape-radius, var(--ab-sidebar-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* Items on the glass take their state from the text color, so they adapt to the backdrop with it. */
+  .sidebar-item:where([aria-current]:not([aria-current="false"])) {
+    --ab-sidebar-item-bg: color-mix(
+      in oklab,
+      currentcolor calc(var(--ab-state-soft-mix) * var(--ab-private-gw) * 100%),
+      var(--ab-sidebar-current-bg)
+    );
+  }
+}

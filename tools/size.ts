@@ -295,7 +295,11 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   tooltip: ["tooltip", "behavior", "overlay", "position", "focus", "direction"],
   modal: ["modal", "dialog", "behavior", "overlay", "focus"],
   drawer: ["drawer", "dialog", "behavior", "overlay", "focus"],
+  sheet: ["sheet", "dialog", "behavior", "overlay", "focus"],
   toast: ["toast", "focus"],
+  sidebar: ["sidebar", "behavior", "position", "direction"],
+  tabbar: ["tabbar", "behavior"],
+  appbar: ["appbar", "behavior"],
 };
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }

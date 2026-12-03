@@ -1,0 +1,27 @@
+/* App bar, glass: groups and lone buttons are glass surfaces floating over the content, as on iOS. Buttons in a group
+   share its glass. The scroll edge becomes a progressive blur: content softens as it goes under the bar. It is not a
+   surface, so it has no tint or edge of its own. */
+
+@layer abgin.appearance {
+  /* @include bar-glass appbar-group */
+  /* @include bar-glass appbar-button */
+  .appbar {
+    --ab-appbar-blur: 12px;
+  }
+  .appbar::before {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--ab-appbar-edge) calc((1 - var(--ab-private-gw) * 0.4) * 100%), transparent) 30%,
+      transparent
+    );
+    -webkit-backdrop-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(var(--ab-appbar-blur));
+    backdrop-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(var(--ab-appbar-blur));
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+  .appbar-group > .appbar-button {
+    --ab-appbar-bg: transparent;
+
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}

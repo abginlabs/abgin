@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES, type BuildOutput } from "../scripts/build.ts";
-import { contrast, legibilityFloor, oklchToSrgb } from "../scripts/color.ts";
+import { composite, contrast, legibilityFloor, mixOklab, oklchToSrgb } from "../scripts/color.ts";
 import { prefixCss } from "../scripts/prefix.ts";
 import type { ColorValue } from "../scripts/tokens.ts";
 
@@ -84,6 +84,8 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
       surfaces: [
         { selector: ".accordion", role: "container" },
         { selector: ".alert", role: "container" },
+        { selector: ".appbar-button", role: "control" },
+        { selector: ".appbar-group", role: "bar" },
         { selector: ".btn", role: "control" },
         { selector: ".card", role: "container" },
         { selector: ".checkbox", role: "control", layer: false },
@@ -95,7 +97,15 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".popover", role: "overlay" },
         { selector: ".radio", role: "control", layer: false },
         { selector: ".range", role: "control", layer: false },
+        { selector: ".search", role: "bar" },
+        { selector: ".segmented", role: "bar" },
         { selector: ".select", role: "container" },
+        { selector: ".sheet", role: "overlay" },
+        { selector: ".sheet-button", role: "control" },
+        { selector: ".sidebar", role: "bar" },
+        { selector: ".tabbar", role: "bar" },
+        { selector: ".tabbar-accessory", role: "bar" },
+        { selector: ".tabbar-search", role: "bar" },
         { selector: ".table", role: "container" },
         { selector: ".tabs-indicator", role: "control" },
         { selector: ".tabs-list", role: "bar" },
@@ -152,6 +162,45 @@ describe("theme resolution pattern (DESIGN_TOKENS.md)", () => {
       expect(file(name), name).toMatch(/:root, \[data-theme\] \{\s*--ab-focus-color: var\(--ab-color-focus\);\s*\}/);
     }
     expect(file("tokens.css").match(/--ab-focus-color:/g)).toHaveLength(1);
+  });
+});
+
+describe("the vivid material (D-105)", () => {
+  it("keeps labels and semantic text at 4.5:1 over the backdrop range its filter leaves, with lower floors", () => {
+    const param = (name: string): number => {
+      const token = out.model.material.get(`presets.vivid.${name}`);
+      if (!token) throw new Error(`missing vivid ${name}`);
+      return token.value as number;
+    };
+    const clamp = (v: number): number => Math.min(1, Math.max(0, v));
+    const range = [0, 1].map((v) =>
+      clamp((clamp(v * param("brightness") * (1 - param("dim"))) - 0.5) * param("contrast") + 0.5),
+    );
+    for (const theme of out.model.themes) {
+      const color = (path: string) => {
+        const v = theme.tokens.get(path)!.value as ColorValue;
+        return { l: v.components[0], c: v.components[1], h: v.components[2], alpha: 1 };
+      };
+      const rgb = (c: ReturnType<typeof color>) => oklchToSrgb(c).rgb;
+      const vivid = theme.narrow["vivid"]!;
+      const tint = rgb(color("material.tint"));
+      const on = (text: ReturnType<typeof color>, floor: number): number =>
+        Math.min(...range.map((v) => contrast(rgb(text), composite(tint, floor, [v, v, v]))));
+      expect(on(color("color.base-content"), vivid.text), theme.name).toBeGreaterThanOrEqual(4.5);
+      for (const role of SEMANTIC_ROLES) {
+        const ink = mixOklab(color("color.base-content"), color(`color.${role}`), vivid.ink[role]);
+        expect(on(ink, vivid.text), `${theme.name} ${role}`).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(vivid.text).toBeLessThan(theme.floors.text);
+      expect(vivid.neutral).toBeLessThanOrEqual(theme.floors.neutral);
+    }
+    expect(file("glass/base.css")).toMatch(/contrast\(var\(--ab-material-contrast\)\)/);
+    expect(file("glass/vivid.css")).toMatch(
+      /\[data-material="vivid"\], :root\[data-material="vivid"\] \{[^}]*--ab-private-floor-text: var\(--ab-private-vivid-floor-text\)/,
+    );
+    // Opt-in: the glass base and the bundles do not carry it.
+    for (const name of ["glass/base.css", "glass.css", "abgin.css"])
+      expect(file(name), name).not.toContain('data-material="vivid"');
   });
 });
 

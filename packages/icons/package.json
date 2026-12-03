@@ -1,0 +1,49 @@
+{
+  "name": "@abgin/icons",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Renders icons from any icon set (Hugeicons, Font Awesome, Lucide, plain SVG) as accessible SVG for the Abgin icon class. No dependencies; safe during server rendering.",
+  "keywords": [
+    "abgin",
+    "icons",
+    "svg",
+    "hugeicons",
+    "font-awesome",
+    "lucide"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/icons#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/icons"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}
