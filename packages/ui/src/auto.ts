@@ -135,6 +135,18 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     }),
   );
   observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  // An unavailable link or summary (aria-disabled="true") stays focusable, so Enter would still follow or open it. Nothing
+  // happens instead, as with a disabled button. The stylesheets already keep the pointer from reaching it.
+  scope.listen(
+    root,
+    "click",
+    (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[aria-disabled="true"], summary[aria-disabled="true"]'))
+        event.preventDefault();
+    },
+    { capture: true },
+  );
   scope.onDispose(() => {
     for (const [element, own] of mounted) for (const behavior of own.values()) behavior.unmount(element);
     mounted.clear();

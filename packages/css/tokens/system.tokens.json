@@ -195,7 +195,11 @@
     "$type": "number",
     "hover-mix": { "$value": 0.08, "$description": "Share of the content color mixed into a fill on hover." },
     "active-mix": { "$value": 0.14 },
-    "soft-mix": { "$value": 0.12, "$description": "Share of a semantic color in the fill of soft variants." }
+    "soft-mix": { "$value": 0.12, "$description": "Share of a semantic color in the fill of soft variants." },
+    "disabled-opacity": {
+      "$value": 0.5,
+      "$description": "How faded a disabled control is. Text fields stay legible instead (DESIGN_TOKENS.md, States)."
+    }
   },
   "lens": {
     "$type": "number",

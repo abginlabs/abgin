@@ -165,7 +165,7 @@
     font-weight: var(--ab-weight-semibold);
   }
   .sidebar-item:where([aria-disabled="true"]) {
-    color: var(--ab-sidebar-muted);
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 

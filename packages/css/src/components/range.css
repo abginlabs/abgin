@@ -78,15 +78,15 @@
     box-shadow: inset 0 0 0 calc(var(--ab-range-size) * 0.16) var(--ab-range-text);
   }
   @media (hover: hover) {
-    .range:where(:hover:not(:disabled)) {
+    .range:where(:hover:not(:disabled, [aria-disabled="true"])) {
       --ab-private-range-press: 16%;
     }
   }
-  .range:where(:active:not(:disabled)) {
+  .range:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-range-press: 30%;
   }
   .range:where(:disabled, [aria-disabled="true"]) {
-    opacity: 0.5;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 

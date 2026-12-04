@@ -63,6 +63,15 @@ form.addEventListener("reset", () => filter(""));
 | `--ab-search-radius` | pill | The corners |
 | `--ab-search-height`, `--ab-search-font-size` | from the size | Height and text size |
 
+## Disabled
+
+Put `disabled` on the input, or on a fieldset around the form. The capsule fades, as on iOS, and the clear button goes
+away.
+
+```html
+<input class="search-input" type="search" aria-label="Search" disabled />
+```
+
 ## Accessibility
 
 - Give the input a name with `aria-label`, such as "Search" or "Search the docs". The placeholder is not a name.

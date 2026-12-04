@@ -107,6 +107,14 @@ A form with `method="dialog"` closes the sheet when it is submitted.
 For rounded content inside the sheet, take the sheet's corners minus its padding, so the corners nest:
 `border-radius: calc(var(--ab-sheet-radius) - var(--ab-sheet-padding))`.
 
+## Disabled
+
+Make Done `disabled` until there's something to save. It fades and stops responding to presses, as on iOS.
+
+```html
+<button class="sheet-button" type="submit" disabled>Done</button>
+```
+
 ## Accessibility
 
 - Name the sheet with `aria-labelledby` pointing at its title.

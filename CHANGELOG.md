@@ -24,6 +24,12 @@
   also turns into a clear lens over the track. With the new optional `@abgin/ui/toggle` you can drag the knob, a flick
   decides early, and a quick second tap turns it around mid-way without losing speed. Without the script it still slides
   and stretches. Add `switch` to the input for the haptic tick in Safari on iPhone ([toggle](docs/components/toggle.md)).
+- Every component you can use now has a disabled state, with `disabled` or `aria-disabled="true"`. They all fade by the
+  same new `--ab-state-disabled-opacity` token (0.5) instead of four different amounts. Accordion items, tab bar tabs, the
+  search field, sheet buttons, and inline field labels didn't have one before. A disabled control no longer answers
+  hover, presses, or the glass lens. An unavailable link or summary can't be followed or opened by the pointer, and with
+  `@abgin/ui/auto` not by Enter either. Menu and pagination items fade instead of turning gray, and sidebar items fade
+  instead of looking muted.
 - Focus rings now fade in and grow out from the edge over 120 ms in every component, instead of appearing at once.
   Optical glass treats outline changes as paint, so a focused surface keeps its glass while the ring fades in.
 - New `--ab-lens-scale`, `--ab-lens-opacity`, and `--ab-lens-highlight` tokens tune the glass lens,

@@ -125,7 +125,7 @@ export const toggle: Behavior<HTMLInputElement> = /* @__PURE__ */ defineBehavior
 
     scope.listen(input, "pointerdown", (event) => {
       const e = event as PointerEvent;
-      if (press || e.button !== 0 || input.disabled) return;
+      if (press || e.button !== 0 || input.disabled || input.ariaDisabled === "true") return;
       // A new press: a click that follows belongs to it, not to the last drag.
       intent = null;
       const box = input.getBoundingClientRect();

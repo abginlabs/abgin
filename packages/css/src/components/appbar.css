@@ -121,16 +121,16 @@
     inline-size: var(--ab-icon-size);
     block-size: var(--ab-icon-size);
   }
-  .appbar-button:where(:active:not(:disabled)) {
+  .appbar-button:where(:active:not(:disabled, [aria-disabled="true"])) {
     scale: 0.9;
   }
   @media (hover: hover) {
-    .appbar-button:where(:hover:not(:disabled)) {
+    .appbar-button:where(:hover:not(:disabled, [aria-disabled="true"])) {
       background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), var(--ab-appbar-bg));
     }
   }
   .appbar-button:where(:disabled, [aria-disabled="true"]) {
-    opacity: 0.4;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 

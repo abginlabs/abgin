@@ -100,6 +100,16 @@
     outline-offset: -2px;
   }
 
+  /* Disabled: <input disabled>, or a disabled fieldset around the form. The capsule fades, as on iOS, and has nothing to
+     clear. */
+  .search:where(:has(> .search-input:disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .search:where(:has(> .search-input:disabled)) > .search-clear {
+    display: none;
+  }
+
   /* @sizes */
 
   @media (prefers-contrast: more) {

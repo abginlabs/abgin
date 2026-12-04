@@ -139,6 +139,11 @@ or on any ancestor.
 }
 ```
 
+## Disabled
+
+An item people can't open yet takes `aria-disabled="true"`. It fades and doesn't follow its link, but it stays in the
+list, so people know it exists.
+
 ## Accessibility
 
 - Give the `<nav>` an `aria-label` that says what it navigates, such as "Main" or "Documentation".

@@ -36,6 +36,12 @@
     color: var(--ab-color-base-content);
   }
 
+  /* A link or summary has no disabled attribute. With aria-disabled="true" the pointer can't follow or open it, and
+     @abgin/ui/auto stops Enter too; it stays focusable, so people can still find it. */
+  :where(a, summary):where([aria-disabled="true"]) {
+    pointer-events: none;
+  }
+
   /* The focus ring fades in and grows out from the edge, in every component. */
   @keyframes ab-focus-in {
     from {
