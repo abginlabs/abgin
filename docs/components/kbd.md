@@ -19,6 +19,12 @@ The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays 
 | `kbd-sm`, `kbd-lg` | Small or large key face. Combine with `kbd`. |
 | `kbd-group` | Directional boundary for a key combination that can wrap on narrow screens. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A key doesn't move |
+
 ## Accessibility
 
 Key labels stay out of the Tab order. Use readable key names. If you show a symbol such as an arrow, include the

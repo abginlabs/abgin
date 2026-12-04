@@ -46,6 +46,15 @@ Element: `<div> in a live region`. JavaScript: required (`@abgin/ui/toast`).
 Use an [alert](alert.md) for feedback tied to a section and a [modal](modal.md) when the user must respond before
 proceeding.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Appears | It fades in and rises a little into place |
+| Goes away | It disappears at once, when you dismiss it or its time is up |
+
+With reduced motion it appears at once.
+
 ## JavaScript
 
 | Option of `createToaster(scope, options)` | Default | Meaning |

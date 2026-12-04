@@ -41,6 +41,16 @@ a button or script to close `popover="manual"`.
 </div>
 ```
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | It slides in from its edge on the smooth spring, and the scrim fades in behind it |
+| Close | It slides back out the same way, and the scrim fades out |
+
+A drawer at the start comes from the right in right-to-left pages. With reduced motion it appears and disappears at
+once.
+
 ## JavaScript
 
 Optional, as for the [modal](modal.md):

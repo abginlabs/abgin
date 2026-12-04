@@ -20,6 +20,14 @@ Element: `<span aria-hidden="true">`. JavaScript: none.
 | `spinner` | Base class |
 | `spinner-xs`, `spinner-sm`, `spinner-md`, `spinner-lg`, `spinner-xl` | Size; `md` is the default |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Busy | It turns steadily, one turn every 800 ms (`--ab-duration-loop`) |
+
+It keeps turning with reduced motion, because it reports that something is happening.
+
 ## Accessibility
 
 - Hide the decorative spinner with `aria-hidden="true"`. Set `aria-busy="true"` on the region being updated and use a
