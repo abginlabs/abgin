@@ -26,7 +26,8 @@
   and stretches. Add `switch` to the input for the haptic tick in Safari on iPhone ([toggle](docs/components/toggle.md)).
 - Focus rings now fade in and grow out from the edge over 120 ms in every component, instead of appearing at once.
   Optical glass treats outline changes as paint, so a focused surface keeps its glass while the ring fades in.
-- New `--ab-lens-scale`, `--ab-lens-opacity`, and `--ab-lens-highlight` tokens tune the glass lens, and
+- New `--ab-lens-scale`, `--ab-lens-opacity`, and `--ab-lens-highlight` tokens tune the glass lens,
+  `--ab-toggle-lens-scale` how big the toggle's lens gets (it grows past the track so you see it around your thumb), and
   `--ab-toggle-stretch` how far the knob stretches ([design tokens](docs/spec/DESIGN_TOKENS.md#lens)).
 - The spring solver and the drag math moved from the Glass engine to `@abgin/core/motion` (D-109), so component scripts
   move exactly like Optical glass. `readSpring()` reads the same spring tokens the stylesheets use.

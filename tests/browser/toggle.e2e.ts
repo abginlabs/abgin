@@ -285,10 +285,22 @@ test.describe("with @abgin/ui/toggle", () => {
     await page.mouse.down();
     const lens = await knob(page);
     expect(lens.shadow).not.toBe("none");
-    expect(Number.parseFloat(lens.scale)).toBeCloseTo(1.15, 2);
+    // The toggle's lens grows past the track (--ab-toggle-lens-scale), so it shows around a thumb.
+    expect(Number.parseFloat(lens.scale)).toBeCloseTo(1.4, 2);
+    expect(lens.height * 1.4).toBeGreaterThan(b.height);
     await page.mouse.up();
     await rested(page);
     expect((await knob(page)).shadow).toBe("none");
+
+    // Let go outside the toggle: the lens goes away and nothing flips, as with a native control.
+    const checked = await page.locator("#t").isChecked();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height * 6, { steps: 4 });
+    await page.mouse.up();
+    await rested(page);
+    expect((await knob(page)).shadow).toBe("none");
+    expect(await page.locator("#t").isChecked()).toBe(checked);
 
     const s = await page.locator("#s").boundingBox();
     await page.mouse.move(s!.x + s!.width / 2, s!.y + s!.height / 2);
