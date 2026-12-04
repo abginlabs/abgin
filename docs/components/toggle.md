@@ -31,7 +31,7 @@ The default color is primary.
 | Moment | What you see |
 |---|---|
 | Turn on or off | The knob slides on the `snappy` spring and the track color fades in 120 ms |
-| Press and hold | The knob stretches toward where it will go, and springs back when you let go. In Glass it also turns into a clear lens over the track |
+| Press and hold | The knob stretches toward where it will go, and springs back when you let go. In Glass it also turns into a clear lens that grows past the track, so you can see it around your thumb |
 | Flip it twice quickly | The knob turns around mid-way. With the script it keeps its speed, without it starts again from rest |
 | Drag (with the script) | The knob follows your finger and stays inside the track. Let go past the middle, or flick, and it lands on that side |
 | Hover | The border darkens over 120 ms |
@@ -59,7 +59,8 @@ fires `input` and `change`, the same events a click fires.
 | `--ab-toggle-color` | `--ab-color-primary` | Track color when on |
 | `--ab-toggle-size` | from the size class | Height of the track |
 | `--ab-toggle-stretch` | `1.3` | How much wider the knob gets while you press it. `1` turns the stretch off |
-| `--ab-lens-scale`, `--ab-lens-opacity`, `--ab-lens-highlight` | `1.15`, `0.3`, `0.8` | The glass lens, for every control that has one |
+| `--ab-toggle-lens-scale` | `1.4` | How much the glass lens grows while you hold the knob. It is bigger than other lenses because your thumb covers the knob |
+| `--ab-lens-opacity`, `--ab-lens-highlight` | `0.15`, `0.8` | How clear the glass lens is and how bright its rim is, for every control that has one |
 | `--ab-spring-snappy-response`, `--ab-spring-snappy-damping` | `300ms`, `0.86` | The spring of the slide, in CSS and in the script |
 
 ```css
@@ -84,7 +85,8 @@ The thumb moves to the inline end when the switch is on. In right-to-left pages 
 
 The glass switch uses CSS material with a backdrop filter. The built-in material targets 3:1 for the thumb and border.
 While you press or drag it, the knob becomes a clear lens with a bright rim that shows the track color through it, and
-grows a little. Let go and it settles back into a solid knob.
+grows past the track. Let go, even outside the toggle, and it settles back into a solid knob. Keyboard focus does not
+turn it into glass; it shows the focus ring.
 
 ## Unsupported
 

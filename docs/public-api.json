@@ -1763,6 +1763,7 @@
     "--ab-toggle-color",
     "--ab-toggle-content",
     "--ab-toggle-knob",
+    "--ab-toggle-lens-scale",
     "--ab-toggle-radius",
     "--ab-toggle-size",
     "--ab-toggle-stretch",

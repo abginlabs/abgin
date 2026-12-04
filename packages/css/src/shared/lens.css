@@ -1,13 +1,17 @@
 /* The lens (NAME is the base class): what a knob, thumb, or selection mark turns into in glass while you hold it. Clear
-   glass with a bright rim and a soft shadow, so the color under it shows through. --ab-lens-opacity, --ab-lens-highlight,
-   and --ab-lens-scale tune it for the whole kit. */
+   glass with a bright rim, a lit top edge, a darker bottom edge, and a soft shadow, so the color under it shows through.
+   --ab-lens-opacity, --ab-lens-highlight, and --ab-lens-scale tune it for the whole kit; a component can grow its own
+   lens more with --ab-NAME-lens-scale (the toggle does, so the lens shows around your thumb). */
 .NAME {
   --ab-private-lens-fill: color-mix(in oklab, white calc(var(--ab-lens-opacity) * 100%), transparent);
   --ab-private-lens-rim: color-mix(in oklch, white calc(var(--ab-lens-highlight) * 100%), transparent);
   --ab-private-lens-edge:
     var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width)
       var(--ab-private-lens-rim),
-    inset 0 1px 1px var(--ab-private-lens-rim), 0 1px 6px color-mix(in oklch, black 22%, transparent);
-  --ab-private-lens-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) saturate(1.6) brightness(1.08);
-  --ab-private-lens-scale: calc(1 + (var(--ab-lens-scale) - 1) * var(--ab-private-gw) * var(--ab-motion-scale));
+    inset 0 1.5px 1px -0.5px var(--ab-private-lens-rim), inset 0 -1px 2px color-mix(in oklch, black 16%, transparent),
+    0 2px 10px color-mix(in oklch, black 20%, transparent);
+  --ab-private-lens-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) saturate(1.8);
+  --ab-private-lens-scale: calc(
+    1 + (var(--ab-NAME-lens-scale, var(--ab-lens-scale)) - 1) * var(--ab-private-gw) * var(--ab-motion-scale)
+  );
 }
