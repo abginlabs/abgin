@@ -25,6 +25,15 @@ Element: `<nav> with <ol>`. JavaScript: none.
 
 A [dropdown](dropdown.md) may stand in for the middle of a long path: put its button into an `<li>`.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover a link | It darkens and is underlined |
+| Keyboard focus | A focus ring fades in |
+
+Breadcrumbs don't move. The trail is the same on every visit.
+
 ## Accessibility
 
 - Give the `<nav>` a distinct name and use an ordered list. Set `aria-current="page"` on the current page link.

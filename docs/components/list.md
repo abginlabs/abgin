@@ -117,6 +117,17 @@ When a row has a tile, its separator starts after the tile, so the tiles read as
 | `list-footer` | A note under a list. |
 | `list-plain` | Rows without the card behind them. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Press a row that acts | The row darkens at once, and lets go softly when you lift your finger |
+| Hover a row that acts | It tints a little |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+A switch or a check in a row moves the way the [toggle](toggle.md) and the [checkbox](checkbox.md) do.
+
 ## Customize it
 
 | Token | Default | What it changes |

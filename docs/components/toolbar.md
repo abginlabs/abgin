@@ -27,6 +27,13 @@ Element: `<div role="toolbar">`. JavaScript: required (`@abgin/ui/toolbar`).
 Use [buttons](button.md) and [button groups](join.md) inside the toolbar. They inherit its size unless they have their
 own size modifier. Set `aria-orientation="vertical"` for a column and vertical keyboard navigation.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | The bar doesn't move. Its buttons press the way [buttons](button.md#how-it-moves) do |
+| Keyboard focus | A focus ring fades in |
+
 ## JavaScript
 
 ```js

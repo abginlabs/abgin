@@ -18,6 +18,12 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 |---|---|
 | `divider` | Base class |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A divider is a line and doesn't move |
+
 ## Accessibility
 
 - Use `<hr>` for a thematic break. A labeled `<div>` renders text between two lines.

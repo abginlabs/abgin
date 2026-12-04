@@ -26,6 +26,17 @@ Element: `<select>`. JavaScript: none.
 
 Modifiers match the [input](input.md) styles. Use `multiple` or a `size` greater than one to display a list box.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover | The border gets a little stronger. A ghost field tints instead |
+| Keyboard focus | A focus ring fades in |
+| Invalid | The border turns to the error color |
+| Disabled | Faded, nothing answers the pointer |
+
+The list that opens is the browser's own, and moves the way the system does.
+
 ## Accessibility
 
 - Associate the native element with a visible label. The browser provides keyboard behavior and announcements.

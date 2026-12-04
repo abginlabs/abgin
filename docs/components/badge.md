@@ -21,6 +21,12 @@ Element: `<span>`. JavaScript: none.
 | `badge-soft` | Quiet fill |
 | `badge-outline` | Border without a fill |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A badge doesn't move. When its color or text changes, it changes at once |
+
 ## Accessibility
 
 - Name the status in the text and use color as a secondary cue.

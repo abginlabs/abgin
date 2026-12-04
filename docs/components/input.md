@@ -24,6 +24,17 @@ Element: `<input>`. JavaScript: none.
 Color modifiers set the border color. `input-outline` has a transparent fill. `input-ghost` is transparent with no
 visible border at rest, and shows its field styling on hover or focus.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover | The border gets a little stronger. A ghost field tints instead |
+| Keyboard or pointer focus | A focus ring fades in, also after a click, because the field takes text |
+| Invalid | The border turns to the error color |
+| Disabled | Faded, nothing answers the pointer |
+
+Fields never move or grow, so text stays where you are typing.
+
 ## States
 
 | State | Markup | Look |

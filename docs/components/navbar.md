@@ -36,6 +36,16 @@ Element: `<nav>`, `<header>`. JavaScript: none.
 
 Children wrap when there is no room. `navbar-end` is pushed to the end; everything else keeps its order.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover a link | It tints |
+| Press a link | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+
+The bar itself stays where it is. On narrow screens the list that opens from the button shows at once.
+
 ## Responsive
 
 The bar is a size container. Below 40rem of its own width:

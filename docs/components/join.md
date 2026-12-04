@@ -33,6 +33,12 @@ Element: `<div role="group">`. JavaScript: none.
 Use `join-item` on the buttons, inputs, and selects that share an outline. Group size applies to each item unless it has
 its own size modifier. Other children, such as a visually hidden label, sit outside the joined styling.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A group doesn't move. Each button in it presses on its own |
+
 ## Accessibility
 
 - Give the group a role and name. Use `role="group"` with `aria-label`, or use a named form with `role="search"` for a

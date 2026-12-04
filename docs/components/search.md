@@ -55,6 +55,14 @@ form.addEventListener("reset", () => filter(""));
 | `search-clear` | The clear button, a `<button type="reset">`. It shows only while there is text. |
 | `search-xs`, `search-sm`, `search-md`, `search-lg`, `search-xl` | Height and text size from the control scale. `md` is the default. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Focus | The field shows its focus ring as a whole, fading in |
+| Type | The clear button appears at once |
+| Disabled | Faded, nothing answers the pointer |
+
 ## Customize it
 
 | Token | Default | What it changes |

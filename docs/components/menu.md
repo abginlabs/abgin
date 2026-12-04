@@ -28,6 +28,18 @@ Element: `<ul>`, `<ul role="menu">`. JavaScript: optional (`@abgin/ui/menu`).
 | `menu-item` | A link, a native disclosure summary, or a command |
 | `menu-xs`, `menu-sm`, `menu-md`, `menu-lg`, `menu-xl` | Size; `md` is the default |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover an item | It tints under the pointer |
+| Press an item | It tints a little more. An item whose submenu is open stays tinted |
+| Open a group | The chevron flips. The items show at once |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+A menu that opens in a [dropdown](dropdown.md#how-it-moves) grows out of its button.
+
 ## Expandable navigation
 
 Put a native `details` directly in a list item. Give its first `summary` the `menu-item` class and put the links in a

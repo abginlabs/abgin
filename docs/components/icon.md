@@ -108,6 +108,15 @@ motion, because it tells them that something is still happening.
 | `icon-flip` | Mirrors the icon in right-to-left pages. |
 | `icon-spin` | Turns the icon to show activity. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| `icon-spin` | The icon turns steadily, one turn every 800 ms (`--ab-duration-loop`) |
+| Everything else | An icon is still |
+
+A spinning icon keeps turning with reduced motion, because it reports that something is busy.
+
 ## Accessibility
 
 - Most icons sit next to a label that already says what they mean. Hide them from screen readers with

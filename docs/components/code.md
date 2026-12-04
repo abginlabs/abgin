@@ -29,6 +29,13 @@ The [annotated source example](../../examples/documentation/code.html#code) show
 | `code-line` | A single line of an annotated example. |
 | `code-line-highlight`, `code-line-added`, `code-line-removed` | One visual annotation per `code-line`. The marks are `*`, `+`, and `−`. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | Code doesn't move. Long lines scroll inside the block |
+| Copy | The copy button presses like any [button](button.md) |
+
 ## Accessibility
 
 Use native `pre` and `code`. When a block can overflow, give the scrollport a name and add `tabindex="0"` so a
