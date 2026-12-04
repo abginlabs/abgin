@@ -104,6 +104,10 @@
       "types": "./dist/toast.d.ts",
       "default": "./dist/toast.js"
     },
+    "./toggle": {
+      "types": "./dist/toggle.d.ts",
+      "default": "./dist/toggle.js"
+    },
     "./toolbar": {
       "types": "./dist/toolbar.d.ts",
       "default": "./dist/toolbar.js"

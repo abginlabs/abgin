@@ -1323,6 +1323,8 @@ test("focus: the ring and halo keep 9:1 and do not change with the preset, in bo
     await page.keyboard.press("Tab");
     const ring = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
+      // The ring fades in over 120 ms; the contrast is measured once it is there.
+      for (const animation of el.getAnimations()) animation.finish();
       const style = getComputedStyle(el);
       const halo = style.getPropertyValue("--ab-focus-halo");
       return {

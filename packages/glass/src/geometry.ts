@@ -328,7 +328,8 @@ export function scaleAgrees(rect: Rect, layoutWidth: number, layoutHeight: numbe
 }
 
 // Animated properties that repaint an element without moving or resizing anything (normalized: no hyphens, lower
-// case). Keyframe metadata keys are ignored as well.
+// case). Keyframe metadata keys are ignored as well. An outline never takes up room, so the focus ring can fade in and
+// grow (base.css) without sending a surface back to its CSS material.
 const PAINT_ONLY = new Set([
   "opacity",
   "color",
@@ -338,7 +339,11 @@ const PAINT_ONLY = new Set([
   "borderrightcolor",
   "borderbottomcolor",
   "borderleftcolor",
+  "outline",
   "outlinecolor",
+  "outlineoffset",
+  "outlinestyle",
+  "outlinewidth",
   "textdecorationcolor",
   "caretcolor",
   "accentcolor",

@@ -571,6 +571,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     "components/tabbar.css": ["block-size", "inline-size", "flex-grow", "min-block-size"],
     // The indicator floats over the tabs and glides to the selected one.
     "components/tabs.css": ["inset-block-start", "inset-inline-start", "inline-size", "block-size"],
+    // The knob stretches inside its track while you press it.
+    "components/toggle.css": ["inline-size"],
   };
   const PAINT_ONLY = new Set([
     "transform",

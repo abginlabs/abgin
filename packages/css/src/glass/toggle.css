@@ -1,9 +1,22 @@
-/* Toggle, glass `lite` material. */
+/* Toggle, glass `lite` material. While you press or drag it, the knob turns into a clear lens over the track and grows a
+   little, as on iOS. Let go and it settles back into a solid knob. */
 
 @layer abgin.appearance {
   /* @include check-glass */
+  /* @include lens */
 
   .toggle {
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
+  }
+
+  .toggle:where(:active:not(:disabled), [data-abgin-toggle~="pressed"])::before {
+    background-color: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
+      var(--ab-toggle-knob)
+    );
+    box-shadow: var(--ab-private-lens-edge);
+    backdrop-filter: var(--ab-private-lens-filter);
+    scale: var(--ab-private-lens-scale);
   }
 }

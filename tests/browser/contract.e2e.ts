@@ -35,8 +35,9 @@ const LOOKS_LIKE_DEFAULT = ["toast-neutral"];
 function markup(c: Published, cls: string): string {
   switch (c.base) {
     case "checkbox":
-    case "toggle":
       return `<input class="${cls}" type="checkbox" checked aria-label="x">`;
+    case "toggle":
+      return `<input class="${cls}" type="checkbox" role="switch" switch checked aria-label="x">`;
     case "radio":
       return `<input class="${cls}" type="radio" checked aria-label="x">`;
     case "range":

@@ -57,6 +57,10 @@
           "types": "./dist/lifecycle.d.ts",
           "default": "./dist/lifecycle.js"
         },
+        "./motion": {
+          "types": "./dist/motion.d.ts",
+          "default": "./dist/motion.js"
+        },
         "./package.json": "./package.json",
         "./scheduler": {
           "types": "./dist/scheduler.d.ts",
@@ -74,40 +78,60 @@
           "ConfigureOptions",
           "ConfigureTarget",
           "DEFAULTS",
+          "DEFAULT_SPRING",
           "Dimension",
           "Direction",
           "FrameScheduler",
           "FrameSchedulerOptions",
           "FrameTask",
           "LifecycleDisposedError",
+          "MAX_DAMPING_RATIO",
+          "MAX_DURATION",
+          "MAX_STEP",
           "MEDIA",
+          "MIN_DAMPING_RATIO",
           "MaterialName",
+          "MotionStep",
           "MountRegistry",
           "PREFERENCES",
+          "PointerSample",
           "Preference",
           "QUALITIES",
           "Quality",
           "Releasable",
           "ResolveOptions",
           "ResolvedConfig",
+          "SPRING_LIMITS",
           "Scope",
           "SettleOptions",
+          "Spring",
+          "SpringOptions",
+          "SpringParameters",
           "ThemeName",
+          "advance",
           "ancestry",
+          "animate",
           "assertPrefix",
           "attributeName",
+          "clampSpring",
           "clearFeatureCache",
           "configure",
           "createFrameScheduler",
           "createMountRegistry",
           "createScope",
+          "createSpring",
           "isDisposedError",
           "matchesMedia",
+          "motionScale",
           "readPrefix",
+          "readSpring",
           "resolve",
+          "rubberBand",
+          "springFromResponse",
           "supportsBackdropFilter",
           "supportsCSS",
-          "supportsMediaFeature"
+          "supportsMediaFeature",
+          "velocityOf"
         ],
         "./config": [
           "APPEARANCES",
@@ -153,6 +177,28 @@
           "createMountRegistry",
           "createScope",
           "isDisposedError"
+        ],
+        "./motion": [
+          "DEFAULT_SPRING",
+          "MAX_DAMPING_RATIO",
+          "MAX_DURATION",
+          "MAX_STEP",
+          "MIN_DAMPING_RATIO",
+          "MotionStep",
+          "PointerSample",
+          "SPRING_LIMITS",
+          "Spring",
+          "SpringOptions",
+          "SpringParameters",
+          "advance",
+          "animate",
+          "clampSpring",
+          "createSpring",
+          "motionScale",
+          "readSpring",
+          "rubberBand",
+          "springFromResponse",
+          "velocityOf"
         ],
         "./scheduler": [
           "FrameScheduler",
@@ -444,6 +490,10 @@
           "types": "./dist/toast.d.ts",
           "default": "./dist/toast.js"
         },
+        "./toggle": {
+          "types": "./dist/toggle.d.ts",
+          "default": "./dist/toggle.js"
+        },
         "./toolbar": {
           "types": "./dist/toolbar.d.ts",
           "default": "./dist/toolbar.js"
@@ -575,6 +625,10 @@
           "Toaster",
           "ToasterOptions",
           "createToaster"
+        ],
+        "./toggle": [
+          "TOGGLE_ATTRIBUTE",
+          "toggle"
         ],
         "./toolbar": [
           "toolbar"
@@ -1396,6 +1450,9 @@
     "--ab-leading-normal",
     "--ab-leading-relaxed",
     "--ab-leading-tight",
+    "--ab-lens-highlight",
+    "--ab-lens-opacity",
+    "--ab-lens-scale",
     "--ab-link-color",
     "--ab-link-text",
     "--ab-list-bg",
@@ -1708,6 +1765,7 @@
     "--ab-toggle-knob",
     "--ab-toggle-radius",
     "--ab-toggle-size",
+    "--ab-toggle-stretch",
     "--ab-toggle-target",
     "--ab-toggle-text",
     "--ab-toolbar-bg",

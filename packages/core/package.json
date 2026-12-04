@@ -1,7 +1,7 @@
 {
   "name": "@abgin/core",
   "version": "0.1.2",
-  "description": "Configuration, feature detection, scheduling, and lifecycle primitives shared by Abgin packages.",
+  "description": "Configuration, feature detection, scheduling, motion, and lifecycle primitives shared by Abgin packages.",
   "keywords": [
     "abgin",
     "ui",
@@ -40,6 +40,10 @@
     "./scheduler": {
       "types": "./dist/scheduler.d.ts",
       "default": "./dist/scheduler.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "default": "./dist/motion.js"
     },
     "./package.json": "./package.json"
   },
