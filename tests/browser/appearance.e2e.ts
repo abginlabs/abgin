@@ -375,6 +375,15 @@ for (const appearance of ["standard", "glass"]) {
       `<div data-theme="light" data-appearance="${appearance}"><button type="button" class="btn btn-primary">Save changes</button></div>`,
     );
     await page.keyboard.press("Tab");
+    // The ring fades in: read it once it is all there, not halfway, which depends on the speed of the machine.
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .querySelector("button")!
+          .getAnimations()
+          .map((a) => a.finished),
+      ),
+    );
     const ring = await page.evaluate(() => {
       const el = document.querySelector("button")!;
       const style = getComputedStyle(el);
