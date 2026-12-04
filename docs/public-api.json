@@ -595,6 +595,7 @@
           "anchorTo",
           "computePosition",
           "followOpener",
+          "originOf",
           "parsePlacement",
           "supportsAnchors"
         ],

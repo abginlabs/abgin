@@ -1,7 +1,7 @@
 // Placement arithmetic (D-94) and typeahead of menus: the parts of the Phase 11 behaviors that need no browser.
 import { describe, expect, it } from "vitest";
 import { typeaheadIndex } from "../src/menu.ts";
-import { computePosition, parsePlacement, type PositionInput } from "../src/position.ts";
+import { computePosition, originOf, parsePlacement, type PositionInput } from "../src/position.ts";
 
 const viewport = { left: 0, top: 0, width: 400, height: 300 };
 const place = (over: Partial<PositionInput> = {}) =>
@@ -15,6 +15,19 @@ const place = (over: Partial<PositionInput> = {}) =>
     padding: 8,
     ...over,
   });
+
+describe("originOf", () => {
+  const button = { left: 100, top: 100, width: 80, height: 30 };
+  it("grows out of the middle of the button, from the edge that faces it", () => {
+    expect(originOf(button, { left: 100, top: 136, width: 200, height: 90 })).toBe("40px 0px");
+    expect(originOf(button, { left: 60, top: 4, width: 200, height: 90 })).toBe("80px 90px");
+    expect(originOf(button, { left: 186, top: 80, width: 120, height: 200 })).toBe("0px 35px");
+  });
+  it("stays inside its own box when the button is beside it", () => {
+    expect(originOf(button, { left: 300, top: 300, width: 100, height: 50 })).toBe("0px 0px");
+    expect(originOf(button, { left: 0, top: 0, width: 50, height: 50 })).toBe("50px 50px");
+  });
+});
 
 describe("parsePlacement", () => {
   const fallback = { side: "block-end", align: "start" } as const;
