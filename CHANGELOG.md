@@ -18,6 +18,8 @@
   directions: each one must change what it draws, the default color must look like no color class, the eight colors must
   look different, and sizes must grow from `xs` to `xl`. A unit test also stops new raw lengths and times from creeping into
   the stylesheets; the 182 that are left can only go down.
+- That color, size, and variant test now runs in WebKit too, the engine behind Safari (D-108). Run
+  `pnpm run browsers:install` once to get it. It is not a Safari test: releases are still checked on a real iPhone.
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
 
