@@ -202,6 +202,38 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 
 Sizes use `rem` so user font-size settings scale the interface.
 
+### Text styles
+
+Named text styles, modeled on iOS Dynamic Type at its default size. Use them for app screens, where a large title, a
+headline, and a footnote should look the same everywhere. Each style has four tokens, `--ab-type-<style>-size`, `-leading`,
+`-weight`, and `-tracking` (in `em`):
+
+```css
+.screen-title {
+  font-size: var(--ab-type-large-title-size);
+  line-height: var(--ab-type-large-title-leading);
+  font-weight: var(--ab-type-large-title-weight);
+  letter-spacing: calc(var(--ab-type-large-title-tracking) * 1em);
+}
+```
+
+| Style | Name | Size | Line height | Weight | Tracking |
+|---|---|---|---|---|---|
+| Large title | `large-title` | 2.125 rem (34 px) | 1.21 | bold | -0.022 |
+| Title 1 | `title-1` | 1.75 rem (28 px) | 1.21 | bold | -0.018 |
+| Title 2 | `title-2` | 1.375 rem (22 px) | 1.27 | bold | -0.012 |
+| Title 3 | `title-3` | 1.25 rem (20 px) | 1.25 | semibold | -0.008 |
+| Headline | `headline` | 1.0625 rem (17 px) | 1.29 | semibold | -0.004 |
+| Body | `body` | 1.0625 rem (17 px) | 1.29 | regular | -0.004 |
+| Callout | `callout` | 1 rem (16 px) | 1.31 | regular | 0 |
+| Subheadline | `subheadline` | 0.9375 rem (15 px) | 1.33 | regular | 0 |
+| Footnote | `footnote` | 0.8125 rem (13 px) | 1.38 | regular | 0 |
+| Caption 1 | `caption-1` | 0.75 rem (12 px) | 1.33 | regular | 0 |
+| Caption 2 | `caption-2` | 0.6875 rem (11 px) | 1.18 | regular | 0.005 |
+
+Body text on iOS is 17 points, so `body` is 1.0625 rem, a step above `--ab-text-md`. Because the sizes are in `rem`, a
+larger text setting in the browser or the system makes every style larger, and layouts should still work at 200%.
+
 ## Spacing
 
 - `--ab-space` is the base unit (`0.25rem`). Component sizes use multiples such as `calc(var(--ab-space) * 3)`.
@@ -454,6 +486,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 | Token | Type | Meaning | Default |
 |---|---|---|---|
 | `--ab-duration-fast`, `-normal`, `-slow` | `<time>` | Transition durations | 120ms, 200ms, 320ms |
+| `--ab-duration-loop` | `<time>` | One turn of a busy indicator: the spinner, a loading button, a spinning icon. The indeterminate progress bar takes two | 800ms |
 | `--ab-ease-standard`, `-emphasized` | easing function | Non-spring transitions | `cubic-bezier()` values in `tokens.json` |
 | `--ab-spring-<name>-response` | `<time>` | Period of the undamped oscillation; natural frequency ω₀ = 2π / response | see presets |
 | `--ab-spring-<name>-damping` | `<number>`, 0 < ζ ≤ 1 | Damping ratio; 1 is critically damped (no overshoot) | see presets |

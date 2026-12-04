@@ -557,3 +557,93 @@ describe("semantic colors as text (D-89)", () => {
     }
   });
 });
+
+describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
+  // Size and position may animate only where nothing around the element is pushed (rule 1). Each entry says why.
+  const MOVES_LAYOUT: Readonly<Record<string, readonly string[]>> = {
+    // The fill grows inside its track.
+    "components/progress.css": ["inline-size"],
+    // The sheet floats above the page, and its height follows its detent.
+    "components/sheet.css": ["block-size", "inset"],
+    // Collapsing the sidebar is meant to widen the page.
+    "components/sidebar.css": ["inline-size"],
+    // The tab bar floats above the page and shrinks when it minimizes.
+    "components/tabbar.css": ["block-size", "inline-size", "flex-grow", "min-block-size"],
+    // The indicator floats over the tabs and glides to the selected one.
+    "components/tabs.css": ["inset-block-start", "inset-inline-start", "inline-size", "block-size"],
+  };
+  const PAINT_ONLY = new Set([
+    "transform",
+    "translate",
+    "scale",
+    "rotate",
+    "opacity",
+    "color",
+    "background-color",
+    "border-color",
+    "outline-color",
+    "text-decoration-color",
+    "fill",
+    "stroke",
+    "box-shadow",
+    "border-radius",
+    "filter",
+    "backdrop-filter",
+    "display",
+    "overlay",
+    "visibility",
+  ]);
+  /** The parts of a comma-separated value, ignoring commas inside parentheses. */
+  const parts = (value: string): string[] => {
+    const out: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < value.length; i++) {
+      const ch = value[i];
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      else if (ch === "," && depth === 0) {
+        out.push(value.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    out.push(value.slice(start).trim());
+    return out.filter(Boolean);
+  };
+  const stylesheets = (): [string, string][] =>
+    [...out.files].filter(
+      ([name]) => /^(components|glass)\/[a-z-]+\.css$/.test(name) || ["base.css", "utilities.css"].includes(name),
+    );
+
+  it("moves with transform and opacity, and animates size or position only where nothing is pushed", () => {
+    for (const [name, css] of stylesheets())
+      for (const [, value = ""] of css.matchAll(/(?<![\w-])transition(?:-property)?:\s*([^;]+);/g)) {
+        if (value.trim() === "none") continue;
+        for (const part of parts(value)) {
+          const property = /^(calc|var)\(/.test(part) ? "all" : (part.split(/\s+/)[0] ?? "");
+          if (property.startsWith("--") || PAINT_ONLY.has(property)) continue;
+          expect(MOVES_LAYOUT[name] ?? [], `${name}: ${part}`).toContain(property);
+        }
+      }
+  });
+
+  it("takes every time and curve from the motion tokens, scaled by the motion preference", () => {
+    const time = /(?<![\w-])\d*\.?\d+m?s\b/;
+    const curve = /(?<![\w-])(ease|ease-in|ease-out|ease-in-out|cubic-bezier\(|steps\()/;
+    for (const [name, css] of stylesheets()) {
+      for (const [, value = ""] of css.matchAll(/(?<![\w-])transition:\s*([^;]+);/g)) {
+        if (value.trim() === "none") continue;
+        for (const part of parts(value)) {
+          expect(part, name).not.toMatch(time);
+          expect(part, name).not.toMatch(curve);
+          expect(part, name).toContain("var(--ab-motion-scale)");
+        }
+      }
+      for (const [, value = ""] of css.matchAll(/(?<![\w-])animation:\s*([^;]+);/g)) {
+        expect(value, name).not.toMatch(time);
+        expect(value, name).not.toMatch(curve);
+        expect(value, name).toMatch(/var\(--ab-(duration|spring)-[a-z-]+\)/);
+      }
+    }
+  });
+});

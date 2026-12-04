@@ -364,6 +364,56 @@ any role can use any preset.
 - Appearance changes never change element size, layout, or focus order. Glass effects are painted in a
   layer that does not affect layout.
 
+### 5.1 Motion
+
+Motion tells you the interface heard you. In Abgin it is short, quiet, and the same in every component, in both
+appearances. Each kind of moment gets one kind of motion:
+
+| Moment | What moves | Timing | Example |
+|---|---|---|---|
+| Hover | Color and light only | `--ab-duration-fast`, `--ab-ease-standard` | A list row tints under the pointer |
+| Press | The control shrinks a little, or its moving part grows | `snappy` spring, and back on release | A button scales to 97% while held |
+| Change of state | The part that shows the state travels, and colors fade | `snappy` spring for movement, `--ab-duration-fast` for color | A toggle's knob slides, a tab's indicator glides |
+| Keyboard focus | The focus ring fades in | `--ab-duration-fast` | Pressing Tab lands on a field |
+| Open | The panel grows out of what opened it | `smooth` spring, or `--ab-duration-normal` with `--ab-ease-emphasized` | A menu grows out of its button, a sheet slides up |
+| Close | The same way back, faster | `--ab-duration-fast` | A popover fades and shrinks toward its button |
+| Busy | A steady loop | `--ab-duration-loop`, linear | A spinner turns |
+
+Every component follows these rules:
+
+1. **Move with `transform` and `opacity`.** Size and position animate only where nothing around the element is pushed: a
+   progress fill inside its track, a tab indicator, the floating tab bar, a sheet. The sidebar is the one exception, because
+   collapsing it is meant to widen the page.
+2. **Take every time and curve from the motion tokens,** and multiply durations by `--ab-motion-scale`. A value such as `0.2s`
+   or `ease-in-out` in a component stylesheet is a bug.
+3. **Keep it short.** Nothing takes longer than `--ab-duration-slow` (320 ms), except a spring settling and the busy loops.
+4. **Close faster than you open,** and leave the way you came in.
+5. **Never block input.** A control works while it still moves, and a new change turns the motion around from where it is.
+6. **`bouncy` is never a default.** A page or a section can choose it with `data-glass-motion="bouncy"`.
+7. **Follow the direction.** Inline movement is multiplied by `--ab-direction-sign`, so it reverses in right-to-left pages.
+8. **Reduced motion always wins.** With `data-motion="reduced"` or the system setting, `--ab-motion-scale` is 0: movement
+   stops, and only short fades remain.
+
+The unit tests check rules 1 and 2 for every stylesheet. The [design tokens](DESIGN_TOKENS.md#motion) list the durations,
+curves, and springs.
+
+### 5.2 Touch
+
+Most people will meet Abgin on a phone, so every component follows these rules:
+
+1. **Big enough to hit.** A control's target is at least `--ab-target-min` (24 px), and `--ab-target-coarse` (44 px) on a
+   touch screen, even when the control looks smaller. Fields, checkboxes, radios, the segmented control, the sidebar, and
+   the navbar do this today.
+2. **Clear of the notch and the home indicator.** Bars, sheets, drawers, and toasts add `env(safe-area-inset-*)` to their
+   padding or offsets. The page needs `viewport-fit=cover` in its viewport meta tag for the insets to apply.
+3. **Press feedback comes from the component,** not from the browser's gray tap highlight. A control that turns the
+   highlight off (`-webkit-tap-highlight-color: transparent`) shows its own press state, and that state works on iPhone,
+   where `:active` alone is not reliable. The app bar, tab bar, and list do this today.
+4. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
+5. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
+6. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
+   and a row you can swipe also has its actions in a menu.
+
 ## 6. JavaScript requirements in the standard appearance
 
 The release catalog (section 13) lists the JavaScript need of every component. This table gives the
