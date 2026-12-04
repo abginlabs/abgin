@@ -507,14 +507,18 @@ Reduced motion: springs become critically damped, inline translations become opa
 
 ### Lens
 
-In glass, a knob turns into a lens while you hold it: clear glass with a bright rim that shows the color under it, and a
-little larger. The toggle uses it first; the range thumb and the selection marks of the segmented control, tabs, and tab
-bar use the same recipe next. In the standard appearance the knob stays solid.
+In glass, a knob turns into a lens while you hold it: clear glass that shows the color under it, with a bright rim, a lit
+top edge, a slightly darker bottom edge, and a soft shadow, and a little larger. The toggle uses it first; the range thumb
+and the selection marks of the segmented control, tabs, and tab bar use the same recipe next. In the standard appearance
+the knob stays solid.
+
+A component can grow its lens more than the rest with its own `--ab-<component>-lens-scale`. The toggle does
+(`--ab-toggle-lens-scale`, `1.4`): your thumb covers its knob, so the lens grows past the track, as on iOS.
 
 | Token | Type | Meaning | Default |
 |---|---|---|---|
 | `--ab-lens-scale` | `<number>` | How much the knob grows while you hold it; `1` keeps its size | `1.15` |
-| `--ab-lens-opacity` | `<number>`, 0 to 1 | How much white the clear knob keeps | `0.3` |
+| `--ab-lens-opacity` | `<number>`, 0 to 1 | How much white the clear knob keeps | `0.15` |
 | `--ab-lens-highlight` | `<number>`, 0 to 1 | Strength of its bright rim | `0.8` |
 
 ## Optical tokens

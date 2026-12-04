@@ -141,6 +141,7 @@ export const toggle: Behavior<HTMLInputElement> = /* @__PURE__ */ defineBehavior
         samples: [{ t: e.timeStamp, x: e.clientX, y: e.clientY }],
       };
       mark("pressed", true);
+      watch(true);
       grow.to(1);
       run();
     });
@@ -173,6 +174,7 @@ export const toggle: Behavior<HTMLInputElement> = /* @__PURE__ */ defineBehavior
       if (!press || e.pointerId !== press.id) return;
       const { dragging, travel, sign, samples } = press;
       press = null;
+      watch(false);
       mark("pressed", false);
       mark("dragging", false);
       grow.to(0);
@@ -202,6 +204,15 @@ export const toggle: Behavior<HTMLInputElement> = /* @__PURE__ */ defineBehavior
     scope.listen(input, "pointerup", end);
     scope.listen(input, "pointercancel", end);
     scope.listen(input, "lostpointercapture", end);
+    // A mouse let go outside the toggle sends its pointerup elsewhere (only touch and a drag capture the pointer), so
+    // while you hold the knob the press also ends there. The click goes nowhere, so the state stays.
+    const view = input.ownerDocument.defaultView;
+    function watch(on: boolean): void {
+      for (const type of ["pointerup", "pointercancel"]) {
+        if (on) view?.addEventListener(type, end, true);
+        else view?.removeEventListener(type, end, true);
+      }
+    }
 
     scope.listen(input, "click", (event) => {
       if (!intent) return;
@@ -219,6 +230,7 @@ export const toggle: Behavior<HTMLInputElement> = /* @__PURE__ */ defineBehavior
 
     scope.onDispose(() => {
       clearTimeout(wait);
+      watch(false);
       press = null;
       marks.clear();
       release();

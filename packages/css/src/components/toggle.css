@@ -17,6 +17,8 @@
     --ab-toggle-knob: var(--ab-color-border-strong);
     --ab-toggle-target: var(--ab-target-min);
     --ab-toggle-stretch: 1.3;
+    /* In glass the held knob grows past the track, as on iOS, so it shows around your thumb. */
+    --ab-toggle-lens-scale: 1.4;
     --ab-private-toggle-inset: max(2px, calc(var(--ab-toggle-size) * 0.125));
     --ab-private-toggle-width: calc(var(--ab-toggle-size) * 1.75);
     --ab-private-toggle-knob: calc(var(--ab-toggle-size) - 2 * var(--ab-private-toggle-inset));
