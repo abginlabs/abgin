@@ -5,9 +5,12 @@
   "native": "<div role=\"status\">, <div role=\"alert\">, <p>",
   "modifiers": {
     "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
     "variant": ["soft", "outline"]
   },
-  "defaults": { "color": "none" },
+  "defaults": {
+    "color": "none"
+  },
   "color": ["content", "ink"],
   "surfaces": [
     {

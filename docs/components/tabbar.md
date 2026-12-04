@@ -90,6 +90,7 @@ sidebar on large screens and you can show the tab bar only on small ones with a 
 | `tabbar-accessory` | A small capsule above the bar. |
 | `tabbar-fixed` | Pins the dock to the bottom of the screen. |
 | `tabbar-minimized` | The minimized state. |
+| `tabbar-primary`, `tabbar-secondary`, `tabbar-accent`, `tabbar-neutral`, `tabbar-info`, `tabbar-success`, `tabbar-warning`, `tabbar-error` | The tint of the current tab, as on iOS. Put it on the dock or on the bar. `primary` is the default. |
 
 ## How it moves
 

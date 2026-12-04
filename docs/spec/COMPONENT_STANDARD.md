@@ -41,9 +41,9 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link | They show a choice or a value, so they carry your brand color |
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, segmented, toast, display-text | They use the theme's base colors until you pick one. An icon and display text take the color of the text around them, and the segmented control has a plain thumb, as on iOS |
+| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -149,29 +149,25 @@ fail when a component has neither the classes nor a reason.
 | appbar | Bars take their colors from the theme and the material, so every screen matches. | Bars have one height, as on iOS. Their content sets the rest. |
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
-| divider | Not yet (see below) | A divider is a line. Its thickness and spacing come from tokens. |
+| divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
-| kbd | A key should look like a key wherever it appears. | Not yet (see below) |
+| kbd | A key should look like a key wherever it appears. | Yes |
 | link | Yes | A link takes the size of the text it sits in. |
-| list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Not yet (see below) |
+| list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
-| tabbar | Not yet (see below) | The tab bar has one height, as on iOS. |
+| tabbar | Yes | The tab bar has one height, as on iOS. |
 | table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
 | toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
 
-Some components should take colors or sizes and do not yet. They are listed as gaps in the tests and will get the classes
-in a coming release:
-
-- **Colors:** card (for its soft and outline variants), divider, menu, pagination, sidebar, spinner, tab bar, tabs, tooltip.
-- **Sizes:** alert, kbd (it has only `sm` and `lg`), list, toast, tooltip.
+Every other component takes both. A component that takes colors names its default in section 2.1.
 
 ## 3. Theme and appearance inheritance
 
@@ -715,14 +711,14 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Card | `card`, `card-media`, `card-body`, `card-title`, `card-actions` | `<article>` | None | container | size, variant | Required |
+| Card | `card`, `card-media`, `card-body`, `card-title`, `card-actions` | `<article>` | None | container | color, size, variant | Required |
 | Table | `table`, `table-scroll`, `table-zebra` | `<table>` | None | container | size | Required |
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
-| Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | none | Implemented optional |
+| Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
-| Keyboard key | `kbd`, `kbd-sm`, `kbd-lg`, `kbd-group` | `<kbd>` | None | none | size | Implemented optional |
+| Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
 | Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
 | Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
 | Statistic | `stat` | `<dl>` | None | container | size | Optional |
@@ -736,22 +732,22 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-button`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
-| Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | size, variant | Required |
-| Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | size | Required |
+| Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |
+| Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | color, size | Required |
 | Breadcrumbs | `breadcrumbs` | `<nav>` with `<ol>` | None | none | size | Required |
-| Pagination | `pagination` | `<nav>` with links | None | none | size | Required |
+| Pagination | `pagination` | `<nav>` with links | None | none | color, size | Required |
 | Steps | `steps` | `<ol>` | None | none | color, size | Optional |
-| Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | none | Implemented optional |
-| Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | size | Implemented optional |
+| Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | color | Implemented optional |
+| Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
 
 ### Feedback
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Alert | `alert` | element with `role="status"` or `role="alert"` | None | container | color, variant | Required |
-| Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color | Required |
+| Alert | `alert` | element with `role="status"` or `role="alert"` | None | container | color, size, variant | Required |
+| Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color, size | Required |
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
-| Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | size | Required |
+| Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
 | Skeleton | `skeleton` | decorative element with `aria-hidden="true"` | None | none | shape | Optional |
 | Meter | `meter` | `<meter>` | None | none | color, size | Optional |
 
@@ -763,7 +759,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Drawer | `drawer`, `drawer-end`, `drawer-block-end` | `<dialog>`, or an element with the `popover` attribute when it is not modal | Optional | overlay | size | Required |
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
-| Tooltip | `tooltip` | `popover="manual"` | Required | overlay | none | Required |
+| Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | | | Required | overlay | | Deferred |
 | Command palette | | | Required | overlay | | Deferred |
@@ -772,7 +768,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Divider | `divider` | `<hr>` or `role="separator"` | None | none | none | Required |
+| Divider | `divider` | `<hr>` or `role="separator"` | None | none | color | Required |
 | Stack | `stack` | `<div>` | None | none | none | Optional |
 | Footer | `footer` | `<footer>` | None | bar | size | Optional |
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |

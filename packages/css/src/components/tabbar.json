@@ -5,15 +5,31 @@
   "native": "<nav> of links",
   "optional": true,
   "parts": ["dock", "item", "label", "badge", "search", "accessory"],
-  "modifiers": { "own": ["fixed", "minimized"] },
+  "modifiers": {
+    "color": true,
+    "own": ["fixed", "minimized"]
+  },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": ["ink"],
   "exceptions": {
     "size": "The tab bar has one height, as on iOS."
   },
   "javascript": "optional",
   "module": "tabbar",
   "surfaces": [
-    { "selector": ".tabbar", "role": "bar" },
-    { "selector": ".tabbar-search", "role": "bar" },
-    { "selector": ".tabbar-accessory", "role": "bar" }
+    {
+      "selector": ".tabbar",
+      "role": "bar"
+    },
+    {
+      "selector": ".tabbar-search",
+      "role": "bar"
+    },
+    {
+      "selector": ".tabbar-accessory",
+      "role": "bar"
+    }
   ]
 }

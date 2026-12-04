@@ -3,6 +3,13 @@
   "base": "divider",
   "category": "layout",
   "native": "<hr>, <div role=\"separator\">",
+  "modifiers": {
+    "color": true
+  },
+  "defaults": {
+    "color": "none"
+  },
+  "color": [],
   "exceptions": {
     "size": "A divider is a line. Its thickness and spacing come from tokens."
   },

@@ -60,9 +60,10 @@ test("color, variant, size, shape, and state change the preview and its markup",
   await expect(page.locator("#markup")).toHaveText(
     `<button type="button" class="btn btn-error btn-outline btn-lg btn-pill btn-wide" disabled>Error</button>`,
   );
-  // Families the component does not have are not offered.
+  // Families the component does not have are not offered: a divider has colors, and nothing else.
   await page.selectOption("#component", "divider");
-  for (const family of ["color", "variant", "size", "shape", "state", "placement"])
+  await expect(page.locator(`[data-family="color"]`)).toBeVisible();
+  for (const family of ["variant", "size", "shape", "state", "placement"])
     await expect(page.locator(`[data-family="${family}"]`)).toBeHidden();
   await page.selectOption("#component", "checkbox");
   await page.selectOption("#state", "indeterminate");

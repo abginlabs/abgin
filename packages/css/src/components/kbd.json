@@ -5,7 +5,9 @@
   "native": "<kbd>",
   "optional": true,
   "parts": ["group"],
-  "modifiers": { "size": ["sm", "lg"] },
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
   "exceptions": {
     "color": "A key should look like a key wherever it appears."
   },

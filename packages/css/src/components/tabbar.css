@@ -15,7 +15,7 @@
     --ab-tabbar-icon-size: 1.625rem;
     --ab-tabbar-label-size: 0.625rem;
     --ab-tabbar-fg: var(--ab-color-base-content);
-    --ab-tabbar-current: var(--ab-color-primary);
+    --ab-tabbar-current: var(--ab-tabbar-color, var(--ab-color-primary));
     --ab-tabbar-lens: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
     /* In glass the lens turns clear while it moves or you hold the current tab, and grows this much. */
     --ab-tabbar-lens-scale: 1.2;
@@ -153,9 +153,18 @@
     inline-size: var(--ab-tabbar-icon-size);
     block-size: var(--ab-tabbar-icon-size);
   }
+  /* The current tab is tinted, as on iOS, and its label stays readable: the tint moves toward the text color as far as
+     it needs. A color class can sit on the dock or on the bar. */
   .tabbar-item:where([aria-current]:not([aria-current="false"])) {
-    color: var(--ab-tabbar-current);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-tabbar-ink, var(--ab-private-ink-primary)),
+      var(--ab-tabbar-color, var(--ab-tabbar-current, var(--ab-color-primary)))
+    );
   }
+
+  /* @colors */
+
   /* Pressing gives way, like a key: the item sinks a little and springs back. */
   .tabbar-item:where(:active:not([aria-disabled="true"])) {
     scale: 0.92;

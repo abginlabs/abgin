@@ -114,6 +114,7 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 | `sidebar-collapsed` | Shows the rail of icons. |
 | `sidebar-floating`, `sidebar-sticky` | Placement. |
 | `sidebar-xs`, `sidebar-sm`, `sidebar-md`, `sidebar-lg`, `sidebar-xl` | Item height and text size from the control scale. `md` is the default. |
+| `sidebar-primary`, `sidebar-secondary`, `sidebar-accent`, `sidebar-neutral`, `sidebar-info`, `sidebar-success`, `sidebar-warning`, `sidebar-error` | Color of the current page's pill. `primary` is the default. |
 
 ## How it moves
 

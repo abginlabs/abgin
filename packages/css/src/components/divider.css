@@ -30,6 +30,9 @@
     gap: 0;
   }
 
+  /* A color is for the line: a label keeps the quiet text color. */
+  /* @colors */
+
   .divider:where([aria-orientation="vertical"]) {
     flex-direction: column;
     margin-block: 0;

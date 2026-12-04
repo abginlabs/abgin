@@ -83,7 +83,11 @@ function markup(c: Published, cls: string): string {
     case "card":
       return `<div class="${cls}"><div class="card-body probe"><h3 class="card-title probe">x</h3></div></div>`;
     case "menu":
-      return `<ul class="${cls}"><li><button type="button" class="menu-item probe">x</button></li></ul>`;
+      return `<ul class="${cls}"><li><a class="menu-item probe" href="#x" aria-current="page">x</a></li><li><a class="menu-item" href="#y">y</a></li></ul>`;
+    case "tabbar":
+      return `<nav class="${cls}" aria-label="x"><a class="tabbar-item probe" href="#x" aria-current="page"><span class="tabbar-label">x</span></a><a class="tabbar-item" href="#y"><span class="tabbar-label">y</span></a></nav>`;
+    case "list":
+      return `<ul class="${cls}"><li><div class="list-item probe"><span class="list-leading probe"></span><span class="list-content"><span class="list-title">x</span></span></div></li></ul>`;
     case "dropdown":
       return `<div class="${cls}"><button type="button" class="btn probe">x</button><div class="dropdown-menu"><ul class="menu"><li><button type="button" class="menu-item probe">x</button></li></ul></div></div>`;
     case "navbar":

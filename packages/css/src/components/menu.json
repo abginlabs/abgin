@@ -5,8 +5,13 @@
   "native": "<ul>, <ul role=\"menu\">",
   "parts": ["item"],
   "modifiers": {
+    "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": [],
   "scale": ["height", "padding", "font-size"],
   "javascript": "optional",
   "module": "menu",

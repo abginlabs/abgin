@@ -88,6 +88,8 @@ A control surface (role `control`).
 - Solid buttons use the semantic or neutral glass tint. `btn-soft` keeps its own fill, and `btn-outline` uses the
   neutral tint. The built-in glass fills target 4.5:1 label contrast.
 - `btn-ghost` and `btn-link` have no material: on glass they need a surface behind them.
+- With less transparency (the system setting, or `data-transparency="reduced"`), the glass turns solid, and an outline
+  button gets the page color as its fill, so its text stays readable over a picture. In Standard it stays see-through.
 - Inside a glass surface a button draws no material of its own (no glass on glass); colored ones keep their tint, soft ones a wash.
 - `<input type="submit" class="btn">` keeps the CSS material in every quality, because an input cannot host a layer.
 

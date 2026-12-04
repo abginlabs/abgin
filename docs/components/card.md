@@ -29,6 +29,7 @@ Element: `<article>`, `<section>`, `<div>`. JavaScript: none.
 | `card-title` | The heading |
 | `card-actions` | A row of controls at the end |
 | `card-xs`, `card-sm`, `card-md`, `card-lg`, `card-xl` | Size; `md` is the default |
+| `card-primary`, `card-secondary`, `card-accent`, `card-neutral`, `card-info`, `card-success`, `card-warning`, `card-error` | Makes the card a callout: a border of that color, a fill of it with `card-soft`, or a line of it with `card-outline` |
 | `card-soft` | Quiet fill |
 | `card-outline` | Border without a fill |
 

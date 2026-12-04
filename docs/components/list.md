@@ -116,6 +116,7 @@ When a row has a tile, its separator starts after the tile, so the tiles read as
 | `list-header` | The title above a list. |
 | `list-footer` | A note under a list. |
 | `list-plain` | Rows without the card behind them. |
+| `list-xs`, `list-sm`, `list-md`, `list-lg`, `list-xl` | Row density, as on iOS: row height, icon tile, and text size. `md` is the default, and its text takes the size of the text around it. |
 
 ## How it moves
 

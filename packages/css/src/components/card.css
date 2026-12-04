@@ -7,9 +7,24 @@
     --ab-card-padding: calc(var(--ab-space) * 5);
     --ab-card-gap: calc(var(--ab-space) * 3);
     --ab-card-title-size: var(--ab-text-lg);
+    /* No color: the card is a plain surface. With a color class it becomes a callout of that color: the border of a plain
+       card, the fill of a soft one, and the line of an outline one. The private values are invalid without a color, so
+       their fallbacks apply. */
+    --ab-card-color: initial;
+    --ab-private-card-tinted: color-mix(in oklab, var(--ab-card-color) 45%, var(--ab-color-base-100));
+    --ab-private-card-soft: color-mix(
+      in oklab,
+      var(--ab-card-color) calc(var(--ab-state-soft-mix) * 100%),
+      var(--ab-color-base-100)
+    );
+    --ab-private-card-line: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-card-ink, 0%),
+      var(--ab-card-color)
+    );
     --ab-private-card-fill: var(--ab-color-base-100);
     --ab-card-bg: var(--ab-private-card-fill);
-    --ab-card-border: var(--ab-color-border);
+    --ab-card-border: var(--ab-private-card-tinted, var(--ab-color-border));
     --ab-card-shadow: var(--ab-elevation-1);
     --ab-radius-outer: var(--ab-card-radius);
     --ab-inset: var(--ab-card-padding);
@@ -69,14 +84,16 @@
     margin-block-start: auto;
   }
 
+  /* @colors */
+
   .card-soft {
-    --ab-private-card-fill: var(--ab-color-base-200);
+    --ab-private-card-fill: var(--ab-private-card-soft, var(--ab-color-base-200));
     --ab-card-border: transparent;
     --ab-card-shadow: 0 0 #0000;
   }
   .card-outline {
     --ab-private-card-fill: transparent;
-    --ab-card-border: var(--ab-color-border-strong);
+    --ab-card-border: var(--ab-private-card-line, var(--ab-color-border-strong));
     --ab-card-shadow: 0 0 #0000;
   }
 
