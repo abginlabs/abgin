@@ -1,8 +1,10 @@
 /* Segmented control, glass: the track is a bar surface and the thumb a lighter lens in it, like the selection of soft
-   tabs. A semantic color sets the thumb color itself, so it stays solid. */
+   tabs. A semantic color sets the thumb color itself, so it stays solid. While the thumb moves to another segment, or
+   while you hold it, it turns into a clear lens that grows past the track, as on iOS, and settles back when it stops. */
 
 @layer abgin.appearance {
   /* @include bar-glass segmented */
+  /* @include lens segmented::before */
   .segmented {
     --ab-private-segmented-wash: var(--ab-private-in-glass)
       color-mix(in oklab, var(--ab-color-base-100) calc((1 - var(--ab-private-gw) * 0.35) * 100%), transparent);
@@ -15,5 +17,32 @@
 
     border-radius: var(--ab-private-shape-radius, var(--ab-segmented-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* The glass weight is 0 in standard, so there the thumb keeps its color, its shadow, and its press. */
+  .segmented::before {
+    --ab-private-lens-amount: var(--ab-private-segmented-moving);
+
+    background-color: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill)
+        calc(var(--ab-private-segmented-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 60%),
+      var(--ab-segmented-color)
+    );
+    box-shadow:
+      var(--ab-private-lens-edge, 0 0 transparent), var(--ab-private-segmented-thumb-edge, var(--ab-elevation-1));
+    scale: calc(
+        (1 + var(--ab-private-lens-scale)) / 2 - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale) *
+          (1 - var(--ab-private-gw))
+      )
+      calc(
+        var(--ab-private-lens-scale) - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale) *
+          (1 - var(--ab-private-gw))
+      );
+  }
+  @media (forced-colors: active) {
+    .segmented::before {
+      background-color: Highlight;
+    }
   }
 }

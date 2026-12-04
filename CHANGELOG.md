@@ -24,6 +24,14 @@
   also turns into a clear lens over the track. With the new optional `@abgin/ui/toggle` you can drag the knob, a flick
   decides early, and a quick second tap turns it around mid-way without losing speed. Without the script it still slides
   and stretches. Add `switch` to the input for the haptic tick in Safari on iPhone ([toggle](docs/components/toggle.md)).
+- Checkboxes and radio buttons give a little when pressed and spring back, and their mark springs in. In Glass, the range
+  thumb turns into a clear lens while you drag it, like the toggle's knob; `--ab-range-lens-scale` sets how much it grows.
+  `@abgin/ui/auto` now listens for touches, which Safari on iPhone needs before it shows any press.
+- The selection of a segmented control and of a tab bar stretches toward the item you pick, its leading edge first, and
+  then catches up, instead of sliding stiffly. Holding the selected segment presses its thumb in a little, as on iOS. In
+  Glass both turn into a clear lens while they move or while you hold them, and grow past the bar for a moment;
+  `--ab-segmented-lens-scale` and `--ab-tabbar-lens-scale` set how much
+  ([segmented control](docs/components/segmented.md), [tab bar](docs/components/tabbar.md)).
 - Every component you can use now has a disabled state, with `disabled` or `aria-disabled="true"`. They all fade by the
   same new `--ab-state-disabled-opacity` token (0.5) instead of four different amounts. Accordion items, tab bar tabs, the
   search field, sheet buttons, and inline field labels didn't have one before. A disabled control no longer answers
