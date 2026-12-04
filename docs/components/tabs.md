@@ -51,6 +51,19 @@ select(document.getElementById("tab-billing"));
   and Enter or Space selects.
 - Without JavaScript, the initially selected panel stays visible.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover | The label of a tab darkens |
+| Press | The tab gives way a little and springs back |
+| Pick another tab | With `@abgin/ui/tabs`, the mark stretches toward it, leading edge first, and the other edge catches up a moment later. It works the same in vertical lists and in right-to-left pages |
+| Keyboard focus | A ring inside the tab |
+| Disabled | Faded to `--ab-state-disabled-opacity`, no press |
+
+Without the script the mark belongs to the selected tab and appears there at once. With reduced motion the mark moves
+into place immediately and nothing presses in.
+
 ## Keyboard
 
 | Key | Does |
@@ -81,7 +94,7 @@ The list, the mark, and the arrow keys follow the direction, also when it change
 - The list of `tabs-soft` is a bar surface (role `bar`) with the mark of the selection on it; the other variants have no material.
 - `data-surface="container"` on the list takes its material away and gives it to the mark (role `control`): the selection is a piece of
   glass over what is behind the tabs. The labels are then on the page itself: use it over calm backdrops.
-- The indicator moves with a CSS spring. When the engine renders it, `@abgin/glass/components` moves it as one shape.
+- The mark stretches on two CSS springs (see How it moves). When the engine renders it, `@abgin/glass/components` moves it as one shape.
   Reduced motion moves it into place immediately. See the [rendering strategy](../spec/RENDERING_STRATEGY.md).
 
 ## Limits

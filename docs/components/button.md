@@ -8,6 +8,21 @@ Use `<button>` for an action and an `<a href>` with the same classes when the co
 <button type="button" class="btn btn-square" aria-label="Add"><svg aria-hidden="true">...</svg></button>
 ```
 
+## Icons
+
+A button can hold an icon, text, or both. Put the icon before the text, or after it for something that moves forward.
+
+```html
+<button type="button" class="btn btn-circle" aria-label="Add"><svg aria-hidden="true" viewBox="0 0 24 24">...</svg></button>
+<button type="button" class="btn">Save</button>
+<button type="button" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24">...</svg>New file</button>
+<button type="button" class="btn">Next<svg class="mirror-rtl" aria-hidden="true" viewBox="0 0 24 24">...</svg></button>
+```
+
+An SVG without a `width` of its own is drawn at icon size, 1.25 times the text, or `--ab-icon-size`. The `icon` class
+from the [icon](icon.md) stylesheet sizes it too, and so does a `width` you give it. While the button is busy, the
+spinner takes the place of the icons.
+
 The [release card example](../../examples/documentation/reading.html#button) has a working navigation link styled as a primary button and a disabled Publish button.
 
 ## Classes
@@ -36,10 +51,23 @@ Element: `<button>`, `<a>`. JavaScript: none.
 | Disabled | `disabled` | Faded, no pointer response |
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
 | Pressed | `aria-pressed="true"` | Darker, with a ring |
-| Busy | `aria-busy="true"` | A spinner before the label; in icon-only buttons in the place of the icon |
+| Busy | `aria-busy="true"` | A spinner in the place of the icons, or before the label when there is no icon |
 
 To prevent duplicate form submissions, have the form's `submit` handler ignore new submissions while a request is pending.
 Set `aria-busy="true"` on the submit button during that request to show the spinner.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover | The fill changes a little |
+| Press | The button gives way a little, like a key, and springs back. In Glass, a button with its own glass also lights up from the middle, as iPhone glass lights up under your finger, and its fill stays as it was on hover so the light reads |
+| Keyboard focus | A focus ring with a soft halo around it |
+| Busy | A spinner turns in the place of the icons |
+| Disabled | Faded to `--ab-state-disabled-opacity`, no hover, no press |
+
+Ghost and link buttons, and buttons inside a glass bar, have no glass of their own, so they don't light up. With reduced
+motion the button doesn't move; the color and the light still change.
 
 ## Accessibility
 

@@ -9,7 +9,7 @@
     "css-button": {
       "what": "One component's CSS: the button (increment)",
       "budget": 1400,
-      "accepted": 1172
+      "accepted": 1239
     },
     "css-accordion": {
       "what": "One component's CSS: accordion (increment)",
@@ -233,8 +233,8 @@
     },
     "css-tabs": {
       "what": "One component's CSS: tabs (increment)",
-      "budget": 1200,
-      "accepted": 1031
+      "budget": 1350,
+      "accepted": 1250
     },
     "css-textarea": {
       "what": "One component's CSS: textarea (increment)",
@@ -269,7 +269,7 @@
     "css-glass-button": {
       "what": "Glass rules of one component: button (increment)",
       "budget": 650,
-      "accepted": 348
+      "accepted": 455
     },
     "css-glass-card": {
       "what": "Glass rules of one component: card (increment)",
@@ -324,7 +324,7 @@
     "css-glass-tabs": {
       "what": "Glass rules of one component: tabs (increment)",
       "budget": 450,
-      "accepted": 234
+      "accepted": 231
     },
     "css-glass-toast": {
       "what": "Glass rules of one component: toast (increment)",
@@ -354,32 +354,32 @@
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
       "budget": 7600,
-      "accepted": 7380
+      "accepted": 7463
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
       "budget": 6050,
-      "accepted": 5853
+      "accepted": 5869
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 7550,
-      "accepted": 7406
+      "budget": 7750,
+      "accepted": 7643
     },
     "css-standard": {
       "what": "Complete standard CSS",
       "budget": 15500,
-      "accepted": 14792
+      "accepted": 15032
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3100,
-      "accepted": 2994
+      "accepted": 3098
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
       "budget": 18500,
-      "accepted": 17786
+      "accepted": 18130
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -409,7 +409,7 @@
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
       "budget": 16700,
-      "accepted": 15894
+      "accepted": 16134
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -524,12 +524,12 @@
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
       "budget": 15700,
-      "accepted": 14869
+      "accepted": 15098
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
       "budget": 18700,
-      "accepted": 17853
+      "accepted": 18203
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -539,22 +539,22 @@
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3100,
-      "accepted": 2944
+      "accepted": 2963
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1150,
-      "accepted": 804
+      "accepted": 879
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 16500,
-      "accepted": 15574
+      "accepted": 15838
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 21000,
-      "accepted": 20244
+      "accepted": 20608
     }
   }
 }

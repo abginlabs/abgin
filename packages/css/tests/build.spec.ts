@@ -52,7 +52,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
     for (const name of ["standard.css", "tokens.css", "base.css", "utilities.css", "components/button.css"]) {
       const code = file(name);
       expect(code, name).not.toMatch(
-        /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+--ab-private-state-mix\s*\{)/,
+        /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+--ab-private-(?:state-mix|tabs-(?:lead|tail)-(?:start|end))\s*\{)/,
       );
     }
     expect(file("glass.css")).toMatch(/backdrop-filter/);
