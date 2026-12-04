@@ -85,7 +85,7 @@
   );
 }
 @media (hover: hover) {
-  .NAME-ghost:where(:hover:not(:disabled)) {
+  .NAME-ghost:where(:hover:not(:disabled, [aria-disabled="true"])) {
     border-color: transparent;
     --ab-private-state-mix: 100%;
   }

@@ -80,7 +80,7 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 
 | State | Expressed with | Notes |
 |---|---|---|
-| Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class |
+| Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class. Every component you can use has one: it fades to `--ab-state-disabled-opacity` and stops answering hover, presses, glass, and drags. Text fields stay readable instead. A link or summary with `aria-disabled="true"` can't be followed or opened (with `@abgin/ui/auto`, not from the keyboard either). `disabled.e2e.ts` fails for an interactive component without it |
 | Pressed (toggle button) | `aria-pressed="true"` | A ring supplements the color cue in both appearances |
 | Selected | `aria-selected="true"` (tabs, options) | |
 | Current (navigation) | `aria-current="page"` or another token | |

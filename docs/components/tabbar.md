@@ -102,6 +102,15 @@ sidebar on large screens and you can show the tab bar only on small ones with a 
 | `--ab-tabbar-margin`, `--ab-tabbar-bottom` | 20 px or the safe area | Distance from the screen edges with `tabbar-fixed` |
 | `--ab-tabbar-max-width` | `30rem` | Width of the dock on large screens |
 
+## Disabled
+
+A tab that can't be opened right now takes `aria-disabled="true"`. It fades, doesn't sink when pressed, and doesn't follow
+its link. The search button takes `disabled` like any button.
+
+```html
+<a class="tabbar-item" href="/library" aria-disabled="true">…<span class="tabbar-label">Library</span></a>
+```
+
 ## Accessibility
 
 - Label the `<nav>` with `aria-label`, and mark the current tab with `aria-current="page"`. The current tab also has

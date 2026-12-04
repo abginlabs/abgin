@@ -183,6 +183,8 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
   the share into the color they were given, so a color set for a subtree or one element follows. Neutral has no hue to keep: where it
   must stand out from the page (soft fills, range and progress), its text color takes the place.
 - **Soft fills** are `--ab-state-soft-mix` (12 %) of the color in base-100.
+- **Disabled** controls fade to `--ab-state-disabled-opacity` (0.5), the same in every component. Text fields and the labels
+  of disabled fields turn muted instead, so what was entered stays readable.
 - **Muted text and control borders** (72 % and 56 % of the text color) are declared on `:root` and every theme boundary, so custom themes
   derive their own; the build checks both built-in themes.
 - **Contrast.** Every content color must meet WCAG 2.2 contrast against its fill: at least 4.5:1 for

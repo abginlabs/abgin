@@ -154,8 +154,12 @@
     color: var(--ab-tabbar-current);
   }
   /* Pressing gives way, like a key: the item sinks a little and springs back. */
-  .tabbar-item:where(:active) {
+  .tabbar-item:where(:active:not([aria-disabled="true"])) {
     scale: 0.92;
+  }
+  /* An unavailable tab fades, and can't be followed (base.css). */
+  .tabbar-item:where([aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
   }
   .tabbar-item:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));
@@ -209,8 +213,12 @@
       block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  .tabbar-search:where(:active) {
+  .tabbar-search:where(:active:not(:disabled, [aria-disabled="true"])) {
     scale: 0.92;
+  }
+  .tabbar-search:where(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
   }
   .tabbar-search > :where(svg, img) {
     inline-size: var(--ab-icon-size);

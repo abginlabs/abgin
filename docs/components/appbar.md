@@ -95,6 +95,11 @@ pane of your own.
 | `--ab-appbar-edge` | page color | The color the scroll edge fades from |
 | `--ab-appbar-blur` | 12 px | How much the scroll edge blurs the content, in Glass |
 
+## Disabled
+
+Give an app bar button `disabled`, or `aria-disabled="true"` when it must stay focusable. It fades and stops responding
+to hover and presses.
+
 ## Accessibility
 
 - Give every icon button an accessible name with `aria-label`, such as "Back to Library" or "Share".

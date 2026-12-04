@@ -7,6 +7,9 @@
     cursor: pointer;
     text-overflow: ellipsis;
   }
+  .select:where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
 
   /* The chevron: two triangles drawn in the text color, at the inline end. Positions of background images are physical, so
      the direction sign places it. */

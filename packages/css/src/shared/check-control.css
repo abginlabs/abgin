@@ -56,7 +56,7 @@
 }
 
 @media (hover: hover) {
-  .NAME:where(:hover:not(:disabled)) {
+  .NAME:where(:hover:not(:disabled, [aria-disabled="true"])) {
     border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-NAME-border));
   }
 }
@@ -73,7 +73,7 @@
   outline: var(--ab-focus-width) solid var(--ab-focus-color);
 }
 .NAME:where(:disabled, [aria-disabled="true"]) {
-  opacity: 0.5;
+  opacity: var(--ab-state-disabled-opacity);
   cursor: not-allowed;
 }
 

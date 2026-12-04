@@ -43,13 +43,13 @@
   }
 
   @media (hover: hover) {
-    .btn:where(:hover) {
+    .btn:where(:hover:not(:disabled, [aria-disabled="true"])) {
       --ab-private-state-mix: calc(var(--ab-state-hover-mix) * 100%);
     }
   }
 
   /* Reduced motion keeps the color and drops the movement (--ab-motion-scale is 0). */
-  .btn:where(:active) {
+  .btn:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
     transform: scale(calc(1 - 0.03 * var(--ab-motion-scale)));
   }
@@ -110,7 +110,7 @@
   }
 
   .btn:where(:disabled, [aria-disabled="true"]) {
-    opacity: 0.5;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
     transform: none;
   }
