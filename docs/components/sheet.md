@@ -92,6 +92,18 @@ A form with `method="dialog"` closes the sheet when it is submitted.
 | `sheet-medium` | Opens at half the screen. |
 | `sheet-expanded` | Full height. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | It slides up from the bottom on the smooth spring, and the scrim fades in |
+| Change height | It springs to the other height, and its corners follow |
+| Drag the grabber | It follows your finger without delay. Let go and it springs to a height, or closes if you pulled it down far or fast enough |
+| Press a header button | The button gives way to 92% |
+| Close | It slides back down, and the scrim fades out |
+
+With reduced motion it appears, changes height, and closes at once.
+
 ## Customize it
 
 | Token | Default | What it changes |

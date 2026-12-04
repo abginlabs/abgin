@@ -26,6 +26,14 @@ Element: `<div role="status">`, `<div role="alert">`, `<p>`. JavaScript: none.
 Put the icon, message, and actions directly inside the alert. A plain `<p>`, `<div>`, or `<span>` fills the available
 space, and actions wrap below it when space is tight.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| It appears | Nothing moves. An alert is part of the page and shows up where it is |
+
+A message that arrives later, after something happened, belongs in a [toast](toast.md), which slides in.
+
 ## Accessibility
 
 - Use `role="status"` for polite live updates and reserve `role="alert"` for urgent updates. A message present on

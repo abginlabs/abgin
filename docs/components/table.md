@@ -34,6 +34,12 @@ Element: `<table>`. JavaScript: none.
 
 Size modifiers set the row density. Use `table-scroll` to keep a wide table’s horizontal scrolling within its wrapper.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A table doesn't move. A wide one scrolls inside its wrapper |
+
 ## Accessibility
 
 - Preserve table semantics by keeping the native `display` of table elements. Use `<caption>` and `<th scope>` to

@@ -28,6 +28,15 @@ Element: `<nav> with <ul>`. JavaScript: none.
 
 Use `<button type="button">` when changing pages in place. Use a `<span>` for non-interactive text such as an ellipsis.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover a page | It tints |
+| Press a page | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
 ## Accessibility
 
 - Name the `<nav>` after the content it pages. Give numbered links names such as `aria-label="Page 2"`.

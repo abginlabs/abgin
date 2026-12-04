@@ -346,6 +346,11 @@ describe("the documentation (docs/components)", () => {
     }
   });
 
+  it("tells how every component moves, in a table (COMPONENT_STANDARD.md section 5.1)", () => {
+    for (const name of IMPLEMENTED)
+      expect(page(name), name).toMatch(/^## How it moves\n\n\| Moment \| What you see \|$/m);
+  });
+
   it("uses classes that exist, in all examples", () => {
     const known = new Set([...Object.values(manifest.components).flatMap((c) => c.classes), ...manifest.utilities]);
     for (const name of IMPLEMENTED)

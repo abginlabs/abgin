@@ -35,6 +35,12 @@ Element: `<article>`, `<section>`, `<div>`. JavaScript: none.
 `card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border
 and a small shadow.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A card doesn't move. Buttons and links inside it move the way they always do |
+
 ## Accessibility
 
 - Choose the element by meaning: `<article>` for something that stands alone, `<section>` with a heading, `<li>` in a list of cards,

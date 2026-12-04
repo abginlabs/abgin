@@ -115,6 +115,19 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 | `sidebar-floating`, `sidebar-sticky` | Placement. |
 | `sidebar-xs`, `sidebar-sm`, `sidebar-md`, `sidebar-lg`, `sidebar-xl` | Item height and text size from the control scale. `md` is the default. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Collapse or expand | The sidebar narrows to a rail or widens again, and the page follows. The toggle's chevrons turn around |
+| Open a group | The chevron turns. The items show at once |
+| Hover an item | It tints |
+| Press an item | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+With reduced motion the width and the chevrons change at once.
+
 ## Customize it
 
 Every measurement and color is a token, so you can change the look without new selectors. Set tokens on the sidebar
