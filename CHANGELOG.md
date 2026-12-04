@@ -14,6 +14,10 @@
   `-tracking` tokens ([design tokens](docs/spec/DESIGN_TOKENS.md#text-styles)).
 - Wrote down the touch rules every component follows: target sizes, safe areas, press feedback, no double-tap zoom, `dvh`,
   and an alternative to every drag ([standard, section 5.2](docs/spec/COMPONENT_STANDARD.md#52-touch)).
+- The browser tests now check every color, size, and variant of every component in both appearances, both themes, and both
+  directions: each one must change what it draws, the default color must look like no color class, the eight colors must
+  look different, and sizes must grow from `xs` to `xl`. A unit test also stops new raw lengths and times from creeping into
+  the stylesheets; the 182 that are left can only go down.
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
 

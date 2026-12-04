@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES, type BuildOutput } from "../scripts/build.ts";
 import { composite, contrast, mixOklab, oklchToSrgb, type Oklch, type Rgb } from "../scripts/color.ts";
@@ -644,6 +644,39 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
         expect(value, name).not.toMatch(curve);
         expect(value, name).toMatch(/var\(--ab-(duration|spring)-[a-z-]+\)/);
       }
+    }
+  });
+});
+
+describe("tokens instead of raw values (DESIGN_TOKENS.md)", () => {
+  // Lengths and times written straight into a declaration, such as `padding: 0.375rem`, cannot be changed by a theme.
+  // Component tokens (`--ab-sheet-inset: 0.75rem`) are fine: that is where a default belongs. raw-values.json holds what
+  // each stylesheet has today; the numbers may only go down, so new raw values cannot creep in.
+  const baseline = JSON.parse(readFileSync(new URL("raw-values.json", import.meta.url), "utf8")) as Record<
+    string,
+    number
+  >;
+  const count = (css: string): number => {
+    let n = 0;
+    for (const [, property = "", value = ""] of css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .matchAll(/(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+);/g))
+      if (!property.startsWith("--")) n += value.match(/(?<![\w.-])-?\d*\.?\d+(?:px|rem|em|ms|s)\b/g)?.length ?? 0;
+    return n;
+  };
+
+  it("adds no raw lengths or times to any stylesheet", () => {
+    const src = new URL("../src/", import.meta.url);
+    const files = ["components", "glass", "shared"].flatMap((dir) =>
+      readdirSync(new URL(`${dir}/`, src))
+        .filter((name) => name.endsWith(".css"))
+        .map((name) => `${dir}/${name}`),
+    );
+    for (const file of files) {
+      const now = count(readFileSync(new URL(file, src), "utf8"));
+      const allowed = baseline[file] ?? 0;
+      expect(now, `${file}: use a token instead of a raw value`).toBeLessThanOrEqual(allowed);
+      expect(now, `${file}: fewer raw values, well done. Lower its number in raw-values.json`).toBe(allowed);
     }
   });
 });
