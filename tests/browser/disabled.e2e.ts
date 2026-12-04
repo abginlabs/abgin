@@ -163,6 +163,7 @@ const CONTENT: Record<string, string> = {
   card: "content; its actions are buttons and links",
   code: "content; its copy button is a button",
   divider: "content",
+  "display-text": "content; large text, not a control",
   drawer: "a container; its controls are buttons and menu items",
   dropdown: "a container; its trigger is a button and its items are menu items",
   icon: "content",
