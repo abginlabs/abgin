@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Every component that takes colors now names its default color, and every component that skips the colors or the sizes
+  says why ([standard, sections 2.1 and 2.8](docs/spec/COMPONENT_STANDARD.md#28-colors-and-sizes-for-every-component), D-107).
+  `@abgin/css/components.json` publishes both as `defaults` and `exceptions`, and the tests fail when a component has
+  neither the classes nor a reason.
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
 

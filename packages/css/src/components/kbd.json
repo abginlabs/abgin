@@ -6,5 +6,8 @@
   "optional": true,
   "parts": ["group"],
   "modifiers": { "size": ["sm", "lg"] },
+  "exceptions": {
+    "color": "A key should look like a key wherever it appears."
+  },
   "surfaces": []
 }

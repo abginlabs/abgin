@@ -9,6 +9,7 @@ import {
   validate,
   VARIANTS,
   type Component,
+  type Exceptions,
   type PublishedComponent,
 } from "../scripts/components.ts";
 import { prefixCss } from "../scripts/prefix.ts";
@@ -258,6 +259,72 @@ describe("the component registry (D-88)", () => {
     for (const c of components)
       expect(c.modifiers.variant, c.name).toEqual(VARIANTS.filter((v) => c.modifiers.variant.includes(v)));
   });
+
+  // Gaps are colors and sizes a component should take and does not take yet. They are the to-do list of the color and
+  // size batch; when one is fixed, delete it here, and the next test makes sure the list never goes stale.
+  const GAPS: Readonly<Record<"color" | "size", readonly string[]>> = {
+    color: ["card", "divider", "menu", "pagination", "sidebar", "spinner", "tabbar", "tabs", "tooltip"],
+    size: ["alert", "kbd", "list", "toast", "tooltip"],
+  };
+
+  it("gives every component the colors and all five sizes, or a written reason, or lists it as a gap", () => {
+    for (const family of ["color", "size"] as const)
+      for (const c of components) {
+        const takes = family === "color" ? c.modifiers.color : c.modifiers.size.length === SIZES.length;
+        const answers = [takes, c.exceptions[family] !== undefined, GAPS[family].includes(c.name)];
+        expect(answers.filter(Boolean), `${c.name}: ${family}`).toHaveLength(1);
+      }
+  });
+
+  it("names the default color of every component with colors, and the stylesheet uses it", () => {
+    for (const c of components) {
+      if (!c.modifiers.color) {
+        expect(c.defaults.color, c.name).toBeUndefined();
+        continue;
+      }
+      // The base rule comes before the generated color rules.
+      const css = file(c.css);
+      const base = css.slice(0, css.indexOf(`.${c.base}-primary`));
+      const used = SEMANTIC_ROLES.filter(
+        (role) =>
+          base.includes(`--ab-${c.base}-color: var(--ab-color-${role})`) ||
+          base.includes(`var(--ab-${c.base}-color, var(--ab-color-${role}))`),
+      );
+      expect(used, c.name).toEqual(c.defaults.color === "none" ? [] : [c.defaults.color]);
+    }
+  });
+
+  it("writes every default color and every reason into the standard, word for word", () => {
+    const standard = readFileSync(new URL("../../../docs/spec/COMPONENT_STANDARD.md", import.meta.url), "utf8");
+    const section = (from: string, to: string): string[][] =>
+      standard
+        .slice(standard.indexOf(from), standard.indexOf(to))
+        .split("\n")
+        .filter((line) => line.startsWith("| ") && !line.startsWith("|---"))
+        .map((line) =>
+          line
+            .split("|")
+            .slice(1, -1)
+            .map((cell) => cell.trim()),
+        );
+    const defaults = new Map(
+      section("### 2.1", "### 2.2").flatMap(([color = "", names = ""]) =>
+        names.split(", ").map((name) => [name, color.replaceAll("`", "")] as const),
+      ),
+    );
+    const reasons = new Map(section("### 2.8", "## 3.").map(([name = "", ...cells]) => [name, cells] as const));
+    for (const c of components) {
+      expect(defaults.get(c.name), c.name).toBe(c.defaults.color);
+      const cells = reasons.get(c.name);
+      if (!c.exceptions.color && !c.exceptions.size) expect(cells, c.name).toBeUndefined();
+      else
+        expect(cells, c.name).toEqual(
+          (["color", "size"] as const).map(
+            (family) => c.exceptions[family] ?? (GAPS[family].includes(c.name) ? "Not yet (see below)" : "Yes"),
+          ),
+        );
+    }
+  });
 });
 
 describe("the documentation (docs/components)", () => {
@@ -309,6 +376,7 @@ describe("metadata validation", () => {
         meta({
           color: ["ink"],
           modifiers: { color: true, size: ["sm"], variant: ["soft"], own: ["tall"] },
+          defaults: { color: "primary" },
           parts: ["title"],
         }),
         "thing.json",
@@ -327,6 +395,15 @@ describe("metadata validation", () => {
     ["surface selector must be one class", { surfaces: [{ selector: ".thing .x", role: "control" }] }],
     ["invalid base class", { base: "Thing" }],
     ["`javascript` without a module", { javascript: "required" }],
+    ["names its default color", { color: ["ink"], modifiers: { color: true } }],
+    ["a default color without colors", { defaults: { color: "primary" } }],
+    ["unknown default color", { color: ["ink"], modifiers: { color: true }, defaults: { color: "brand" as "none" } }],
+    [
+      "which the component takes",
+      { modifiers: { size: SIZES }, exceptions: { size: "Bars have one height, as on iOS." } },
+    ],
+    ["the color exception needs a reason", { exceptions: { color: "No." } }],
+    ["no exception is possible", { exceptions: { variant: "Variants are optional anyway." } as Exceptions }],
   ])("rejects what the grammar does not have: %s", (message, over) => {
     expect(() => {
       validate(meta(over), "thing.json");

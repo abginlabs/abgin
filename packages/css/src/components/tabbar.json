@@ -6,6 +6,9 @@
   "optional": true,
   "parts": ["dock", "item", "label", "badge", "search", "accessory"],
   "modifiers": { "own": ["fixed", "minimized"] },
+  "exceptions": {
+    "size": "The tab bar has one height, as on iOS."
+  },
   "javascript": "optional",
   "module": "tabbar",
   "surfaces": [
