@@ -13,7 +13,7 @@
     border-block-start-color: currentcolor;
     border-radius: var(--ab-radius-pill);
     vertical-align: middle;
-    animation: ab-spin 0.8s linear infinite;
+    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
 
   .spinner-xs {

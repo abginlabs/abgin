@@ -80,7 +80,7 @@
     border: 2px solid color-mix(in oklab, currentcolor 25%, transparent);
     border-block-start-color: currentcolor;
     border-radius: var(--ab-radius-pill);
-    animation: ab-spin 0.8s linear infinite;
+    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
   .btn:where(.btn-square, .btn-circle):where([aria-busy="true"]) > * {
     display: none;
