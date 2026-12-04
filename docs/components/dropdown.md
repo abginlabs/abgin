@@ -116,6 +116,7 @@ Placement, submenus, and arrow keys follow the direction, also when it changes w
 The menu grows from the side it sits on: below the button it grows downward, and when there is no room and it opens above,
 it grows upward. With `@abgin/ui/dropdown` it grows out of the middle of the button, wherever the browser put it. Without
 the script it grows from the corner that lines up with the button. With reduced motion it appears in place, at full size.
+Firefox can't keep a closing menu on top of the page yet, so there it disappears at once instead of shrinking.
 
 ## Standard and glass
 

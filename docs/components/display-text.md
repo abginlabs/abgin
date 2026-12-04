@@ -75,3 +75,6 @@ instead, without the blur.
 
 Like every glass backdrop, the letters see the page only up to the nearest ancestor with a filter, opacity, a mask, or
 glass of its own. Put display text straight on a picture or a background, not inside a glass panel.
+
+Display text is an inline block, so it is as wide as its letters, even on a heading. If you change that, make it a block,
+never plain inline text: Safari would spread the glass over the whole box of the text, not only the letters.

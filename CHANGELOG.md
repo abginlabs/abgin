@@ -35,11 +35,13 @@
   glass, like the clock on a phone's lock screen: the picture or page behind shows through them, blurred and brighter,
   with a rim of light. It needs no script and works over anything in Chrome, Edge, and Safari; Firefox gets letters
   that brighten what is behind them. It stays real text, and turns solid with reduced transparency, more contrast, or
-  forced colors ([display text](docs/components/display-text.md)).
+  forced colors. It is an inline block, as wide as its letters, so that Safari keeps the glass inside them
+  ([display text](docs/components/display-text.md)).
 - Menus and popovers grow out of the button that opened them, on a spring, and shrink back toward it when they close, as on
   iOS. They grow from the side they open on, also when there was no room and they flipped above the button. Tooltips swell
   a little instead of sliding. With `@abgin/ui/dropdown`, `popover`, or `tooltip` the panel grows out of the middle of its
-  control ([dropdown](docs/components/dropdown.md#how-it-moves), [popover](docs/components/popover.md#how-it-moves),
+  control. Firefox can't keep a closing panel on top of the page yet, so there it disappears at once
+  ([dropdown](docs/components/dropdown.md#how-it-moves), [popover](docs/components/popover.md#how-it-moves),
   [tooltip](docs/components/tooltip.md#how-it-moves)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon
   stylesheet was loaded. The spinner now takes the place of the icons. A bare SVG in a button, without a `width`, is now

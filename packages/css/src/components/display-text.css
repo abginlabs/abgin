@@ -1,7 +1,8 @@
 /* Display text: <time class="display-text">9:41</time>. Large text, such as a clock or a big number, whose letters turn into glass
    in the glass appearance (glass/display-text.css). Here it is solid text in its color: in the standard appearance, and wherever
    glass is off. It stays real text, so it can be read aloud, selected, and copied. For large text only: glass letters at body
-   size are hard to read, so the sizes start at a large title. */
+   size are hard to read, so the sizes start at a large title. It is an inline block, as wide as its letters: Safari spreads the
+   glass over the whole box of plain inline text, past the letters. */
 
 @layer abgin.components {
   .display-text {
@@ -13,6 +14,7 @@
     --ab-display-text-rim: color-mix(in oklab, white 60%, transparent);
     --ab-display-text-rim-width: 0.016em;
 
+    display: inline-block;
     max-inline-size: 100%;
     color: var(--ab-display-text-color, currentcolor);
     font-size: var(--ab-display-text-size);
