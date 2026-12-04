@@ -6,6 +6,14 @@
   says why ([standard, sections 2.1 and 2.8](docs/spec/COMPONENT_STANDARD.md#28-colors-and-sizes-for-every-component), D-107).
   `@abgin/css/components.json` publishes both as `defaults` and `exceptions`, and the tests fail when a component has
   neither the classes nor a reason.
+- Wrote down how components move ([standard, section 5.1](docs/spec/COMPONENT_STANDARD.md#51-motion)): one kind of motion
+  per moment, movement with `transform` and `opacity`, and every time and curve from the motion tokens. The tests now check
+  this for every stylesheet. Busy indicators share the new `--ab-duration-loop` token, so the spinning icon turns as fast
+  as the spinner (800 ms instead of 1 s).
+- Added iOS-like text styles, from `large-title` to `caption-2`, as `--ab-type-<style>-size`, `-leading`, `-weight`, and
+  `-tracking` tokens ([design tokens](docs/spec/DESIGN_TOKENS.md#text-styles)).
+- Wrote down the touch rules every component follows: target sizes, safe areas, press feedback, no double-tap zoom, `dvh`,
+  and an alternative to every drag ([standard, section 5.2](docs/spec/COMPONENT_STANDARD.md#52-touch)).
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
 
