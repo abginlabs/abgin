@@ -7,6 +7,9 @@
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "exceptions": {
+    "color": "A disclosure takes the colors of the surface it sits on. Put color on its content instead."
+  },
   "surfaces": [
     {
       "selector": ".accordion",

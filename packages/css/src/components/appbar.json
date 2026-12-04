@@ -6,6 +6,10 @@
   "optional": true,
   "parts": ["leading", "title", "trailing", "group", "button", "large-title"],
   "modifiers": { "own": ["scrolled"] },
+  "exceptions": {
+    "color": "Bars take their colors from the theme and the material, so every screen matches.",
+    "size": "Bars have one height, as on iOS. Their content sets the rest."
+  },
   "javascript": "optional",
   "module": "appbar",
   "surfaces": [

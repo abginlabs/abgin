@@ -8,5 +8,8 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["floating", "sticky"]
   },
+  "exceptions": {
+    "color": "Bars take their colors from the theme and the material, so every screen matches."
+  },
   "surfaces": [{ "selector": ".navbar", "role": "bar" }]
 }

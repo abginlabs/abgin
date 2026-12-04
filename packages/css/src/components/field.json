@@ -8,5 +8,8 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["inline"]
   },
+  "exceptions": {
+    "color": "A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color."
+  },
   "surfaces": []
 }

@@ -3,5 +3,8 @@
   "base": "divider",
   "category": "layout",
   "native": "<hr>, <div role=\"separator\">",
+  "exceptions": {
+    "size": "A divider is a line. Its thickness and spacing come from tokens."
+  },
   "surfaces": []
 }

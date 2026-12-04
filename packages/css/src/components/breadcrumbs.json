@@ -6,5 +6,8 @@
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "exceptions": {
+    "color": "Breadcrumbs are a quiet trail, so they use the theme's link and text colors."
+  },
   "surfaces": []
 }
