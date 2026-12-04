@@ -16,6 +16,8 @@ Element: `<span popover="manual" role="tooltip">`. JavaScript: required (`@abgin
 | Class | Meaning |
 |---|---|
 | `tooltip` | Base class |
+| `tooltip-primary`, `tooltip-secondary`, `tooltip-accent`, `tooltip-neutral`, `tooltip-info`, `tooltip-success`, `tooltip-warning`, `tooltip-error` | A solid tag in that color, in Standard and in Glass. Without one it is dark on light pages and light on dark ones |
+| `tooltip-xs`, `tooltip-sm`, `tooltip-md`, `tooltip-lg`, `tooltip-xl` | Size of the text and the padding; `md` is the default |
 
 Link to the tooltip with `aria-describedby` to supply a description or with `aria-labelledby` to supply the control’s
 name. `data-placement` uses the [dropdown placement options](dropdown.md#placement) and defaults to

@@ -26,6 +26,7 @@ Element: `<div role="tablist"> of <button role="tab">`. JavaScript: required (`@
 | `tabs-list` | The list of tabs |
 | `tabs-panel` | A panel |
 | `tabs-indicator` | The moving mark; created by the script |
+| `tabs-primary`, `tabs-secondary`, `tabs-accent`, `tabs-neutral`, `tabs-info`, `tabs-success`, `tabs-warning`, `tabs-error` | Color of the mark under the selected tab; `primary` is the default |
 | `tabs-xs`, `tabs-sm`, `tabs-md`, `tabs-lg`, `tabs-xl` | Size; `md` is the default |
 | `tabs-soft` | A track with a filled mark |
 | `tabs-outline` | A box around the selected tab |

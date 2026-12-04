@@ -43,6 +43,18 @@
   control. Firefox can't keep a closing panel on top of the page yet, so there it disappears at once
   ([dropdown](docs/components/dropdown.md#how-it-moves), [popover](docs/components/popover.md#how-it-moves),
   [tooltip](docs/components/tooltip.md#how-it-moves)).
+- Thirteen components that were missing colors or sizes now have them, so every component takes the eight colors and
+  the five sizes, or says why not ([standard, section 2.8](docs/spec/COMPONENT_STANDARD.md#28-colors-and-sizes-for-every-component)).
+  - Colors for the current item, in your brand color by default: tabs, tab bar (the iOS tint), sidebar, menu, and
+    pagination.
+  - Colors with no default: spinner (it keeps the text color, as on iOS, so it fits inside any button), divider, tooltip (a
+    solid tag of that color, in Glass too), and card (a callout: a colored border, a soft fill, or an outline).
+  - Sizes from `xs` to `xl`: alert, toast, tooltip, keyboard key (it had only `sm` and `lg`), and list, as row densities.
+    A plain alert and a plain list still take the size of the text around them.
+  - The label of the current tab in a tab bar, and a colored spinner, are darkened just enough to stand out from the page,
+    so a yellow tab is still readable.
+- Fixed: in Glass with less transparency, outline buttons stayed see-through over pictures and were hard to read. They now
+  get the page color as their fill, as the rest of the glass turns solid ([button](docs/components/button.md)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon
   stylesheet was loaded. The spinner now takes the place of the icons. A bare SVG in a button, without a `width`, is now
   drawn at icon size instead of filling the button.

@@ -132,23 +132,30 @@
       )
     );
   }
+  /* With less transparency the glass turns solid. An outline button then gets the page color as its fill, instead of
+     being see-through over a busy picture, where its text is hard to read. In Standard it stays as it is. */
   .btn-outline {
     --ab-private-btn-design: initial;
+    --ab-private-btn-solid: calc(var(--ab-private-glass) * (1 - var(--ab-private-transparent)) * 100%);
     --ab-btn-bg: var(
       --ab-private-in-glass,
       color-mix(
         in oklab,
-        var(--ab-material-tint)
-          calc(
-            var(--ab-private-gw) *
-              max(
-                min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)),
-                var(--ab-material-legibility-floor-soft),
-                var(--ab-private-floor-soft)
-              ) *
-              100%
-          ),
-        transparent
+        var(--ab-color-base-100) var(--ab-private-btn-solid),
+        color-mix(
+          in oklab,
+          var(--ab-material-tint)
+            calc(
+              var(--ab-private-gw) *
+                max(
+                  min(1, var(--ab-material-opacity) * var(--ab-material-control-thickness)),
+                  var(--ab-material-legibility-floor-soft),
+                  var(--ab-private-floor-soft)
+                ) *
+                100%
+            ),
+          transparent
+        )
       )
     );
   }

@@ -3,7 +3,20 @@
   "base": "tooltip",
   "category": "overlays",
   "native": "<span popover=\"manual\" role=\"tooltip\">",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": {
+    "color": "none"
+  },
+  "color": ["content"],
   "javascript": "required",
   "module": "tooltip",
-  "surfaces": [{ "selector": ".tooltip", "role": "overlay" }]
+  "surfaces": [
+    {
+      "selector": ".tooltip",
+      "role": "overlay"
+    }
+  ]
 }

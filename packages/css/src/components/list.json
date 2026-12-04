@@ -17,7 +17,10 @@
     "chevron",
     "check"
   ],
-  "modifiers": { "own": ["plain"] },
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["plain"]
+  },
   "exceptions": {
     "color": "Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge."
   },

@@ -222,7 +222,7 @@ describe("the component registry (D-88)", () => {
         ...(m.layout.length ? ["layout"] : []),
       ];
       expect(has, c.name).toEqual(listed);
-      if (m.size.length) expect(m.size, c.name).toEqual(c.name === "kbd" ? ["sm", "lg"] : SIZES);
+      if (m.size.length) expect(m.size, c.name).toEqual(SIZES);
       // The parts of the standard's table are the parts of the registry; a class of its own is documented there, too.
       for (const cls of row?.[2]?.match(/`([a-z-]+)`/g) ?? []) expect(classes(c), c.name).toContain(cls.slice(1, -1));
     }
@@ -264,18 +264,11 @@ describe("the component registry (D-88)", () => {
       expect(c.modifiers.variant, c.name).toEqual(VARIANTS.filter((v) => c.modifiers.variant.includes(v)));
   });
 
-  // Gaps are colors and sizes a component should take and does not take yet. They are the to-do list of the color and
-  // size batch; when one is fixed, delete it here, and the next test makes sure the list never goes stale.
-  const GAPS: Readonly<Record<"color" | "size", readonly string[]>> = {
-    color: ["card", "divider", "menu", "pagination", "sidebar", "spinner", "tabbar", "tabs", "tooltip"],
-    size: ["alert", "kbd", "list", "toast", "tooltip"],
-  };
-
-  it("gives every component the colors and all five sizes, or a written reason, or lists it as a gap", () => {
+  it("gives every component the colors and all five sizes, or a written reason", () => {
     for (const family of ["color", "size"] as const)
       for (const c of components) {
         const takes = family === "color" ? c.modifiers.color : c.modifiers.size.length === SIZES.length;
-        const answers = [takes, c.exceptions[family] !== undefined, GAPS[family].includes(c.name)];
+        const answers = [takes, c.exceptions[family] !== undefined];
         expect(answers.filter(Boolean), `${c.name}: ${family}`).toHaveLength(1);
       }
   });
@@ -321,12 +314,7 @@ describe("the component registry (D-88)", () => {
       expect(defaults.get(c.name), c.name).toBe(c.defaults.color);
       const cells = reasons.get(c.name);
       if (!c.exceptions.color && !c.exceptions.size) expect(cells, c.name).toBeUndefined();
-      else
-        expect(cells, c.name).toEqual(
-          (["color", "size"] as const).map(
-            (family) => c.exceptions[family] ?? (GAPS[family].includes(c.name) ? "Not yet (see below)" : "Yes"),
-          ),
-        );
+      else expect(cells, c.name).toEqual((["color", "size"] as const).map((family) => c.exceptions[family] ?? "Yes"));
     }
   });
 });

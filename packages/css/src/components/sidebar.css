@@ -25,7 +25,7 @@
     --ab-sidebar-item-bg: transparent;
     --ab-sidebar-current-bg: color-mix(
       in oklab,
-      var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%),
+      var(--ab-sidebar-color, var(--ab-color-primary)) calc(var(--ab-state-soft-mix) * 100%),
       transparent
     );
     --ab-sidebar-current-fg: inherit;
@@ -164,6 +164,9 @@
     color: var(--ab-sidebar-current-fg);
     font-weight: var(--ab-weight-semibold);
   }
+
+  /* The color of the current page's pill. */
+  /* @colors */
   .sidebar-item:where([aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;

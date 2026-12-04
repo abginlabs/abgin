@@ -20,6 +20,7 @@ Element: `<div role="status">`, `<div role="alert">`, `<p>`. JavaScript: none.
 |---|---|
 | `alert` | Base class |
 | `alert-primary`, `alert-secondary`, `alert-accent`, `alert-neutral`, `alert-info`, `alert-success`, `alert-warning`, `alert-error` | Semantic color |
+| `alert-xs`, `alert-sm`, `alert-md`, `alert-lg`, `alert-xl` | Size of the text and the padding. `md` is the default, and takes the size of the text around it |
 | `alert-soft` | Quiet fill |
 | `alert-outline` | Border without a fill |
 
