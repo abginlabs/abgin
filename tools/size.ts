@@ -161,7 +161,7 @@ for (const name of readdirSync(FIXTURES).sort()) {
       const chunks = parts.map(chunkOf);
       if (chunks.some((c) => c?.kind !== "lazy") || new Set(chunks).size !== parts.length)
         violations.push(`${name}: ${parts.join(", ")} are not separate lazy chunks`);
-      for (const m of ["motion.js", "gestures.js"])
+      for (const m of ["glass/dist/motion.js", "glass/dist/gestures.js"])
         if (chunkOf(m) !== chunkOf("motion-scene.js")) violations.push(`${name}: ${m} is not in the motion chunk`);
     }
     const unwanted = TREE_SHAKEN[name];
@@ -300,6 +300,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   sidebar: ["sidebar", "behavior", "position", "direction"],
   tabbar: ["tabbar", "behavior"],
   appbar: ["appbar", "behavior"],
+  toggle: ["toggle", "behavior", "direction"],
 };
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }

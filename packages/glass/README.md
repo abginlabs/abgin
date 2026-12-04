@@ -358,7 +358,7 @@ motion.inspect(element); // pressed, dragging, conflict, press, glow, x, y, scal
 motion.stats(); // managed surfaces, moving channels, updates and their CPU time
 ```
 
-- **Modules:** `spring.ts` (solver), `motion.ts` (channels, timing), `gestures.ts` (input), `motion-config.ts` (tokens),
+- **Modules:** the solver from `@abgin/core/motion` (D-109), `motion.ts` (channels, timing), `gestures.ts` (input), `motion-config.ts` (tokens),
   `motion-scene.ts` (surfaces). The controller's pass advances the springs and draws in the same frame; a frame is
   requested only while something moves, and none when everything is at rest or the page is hidden.
 - **Solver:** closed-form, so independent of the frame rate and stable for any gap; deterministic; clamped parameters;

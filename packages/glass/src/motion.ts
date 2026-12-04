@@ -3,7 +3,7 @@
 // a change is reported to the host, which decides what it means. There is no loop here: the engine asks for a frame
 // only while a channel is moving.
 
-import { clampSpring, createSpring, DEFAULT_SPRING, type Spring, type SpringParameters } from "./spring.ts";
+import { clampSpring, createSpring, DEFAULT_SPRING, type Spring, type SpringParameters } from "@abgin/core/motion";
 
 /**
  * Channels: `press` and `glow` (0 to 1) respond to input; `x` and `y` (CSS px) and `scale` move the element; `morph` is

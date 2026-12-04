@@ -1,19 +1,22 @@
 # Toggle
 
-Use a toggle for an on or off setting that takes effect immediately.
+Use a toggle for an on or off setting that takes effect immediately, like Wi-Fi in the iPhone settings.
 
 ```html
 <label class="field-inline">
-  <input class="toggle" type="checkbox" role="switch" name="mail" />
+  <input class="toggle" type="checkbox" role="switch" switch name="mail" />
   <span class="field-label">Mail me</span>
 </label>
 ```
 
 Try the [setting in the form example](../../examples/documentation/data-entry.html#toggle). Its name stays the same while the browser announces the checked state.
 
+It is a real checkbox, so forms, labels, Space, and `checked` work as usual. The `switch` attribute makes Safari on
+iPhone play its haptic tick when the toggle flips; other browsers ignore it.
+
 ## Classes
 
-Element: `<input type="checkbox" role="switch">`. JavaScript: none.
+Element: `<input type="checkbox" role="switch" switch>`. JavaScript: optional, `@abgin/ui/toggle`.
 
 | Class | Meaning |
 |---|---|
@@ -23,20 +26,65 @@ Element: `<input type="checkbox" role="switch">`. JavaScript: none.
 
 The default color is primary.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Turn on or off | The knob slides on the `snappy` spring and the track color fades in 120 ms |
+| Press and hold | The knob stretches toward where it will go, and springs back when you let go. In Glass it also turns into a clear lens over the track |
+| Flip it twice quickly | The knob turns around mid-way. With the script it keeps its speed, without it starts again from rest |
+| Drag (with the script) | The knob follows your finger and stays inside the track. Let go past the middle, or flick, and it lands on that side |
+| Hover | The border darkens over 120 ms |
+| Keyboard focus | The focus ring fades in and grows out from the edge over 120 ms |
+| Disabled | Half opacity, nothing moves |
+
+With reduced motion, the knob jumps instead of sliding and never stretches. Dragging still works.
+
+## Drag and spring
+
+```js
+import { toggle } from "@abgin/ui/toggle";
+
+for (const el of document.querySelectorAll(".toggle")) toggle.mount(el);
+```
+
+Or use `@abgin/ui/auto`, which loads it the first time a page has a toggle. Without the script every toggle still works
+and still slides; the script adds the drag and lets the knob keep its speed. After a drag the script sets `checked` and
+fires `input` and `change`, the same events a click fires.
+
+## Customize
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toggle-color` | `--ab-color-primary` | Track color when on |
+| `--ab-toggle-size` | from the size class | Height of the track |
+| `--ab-toggle-stretch` | `1.3` | How much wider the knob gets while you press it. `1` turns the stretch off |
+| `--ab-lens-scale`, `--ab-lens-opacity`, `--ab-lens-highlight` | `1.15`, `0.3`, `0.8` | The glass lens, for every control that has one |
+| `--ab-spring-snappy-response`, `--ab-spring-snappy-damping` | `300ms`, `0.86` | The spring of the slide, in CSS and in the script |
+
+```css
+.settings .toggle {
+  --ab-toggle-stretch: 1.15;
+}
+```
+
 ## Accessibility
 
 - A native checkbox with `role="switch"` supports Space and normal form behavior. Give it a stable label that describes
   the setting.
 - The thumb position communicates the state along with the color. The thumb and fill use system colors in forced colors.
 - The pointer target is at least 24 px, or 44 px for coarse pointers.
+- Dragging is a shortcut: a tap, a click on the label, and Space do the same thing.
 
 ## Direction
 
-The thumb moves to the inline end when the switch is on.
+The thumb moves to the inline end when the switch is on. In right-to-left pages it moves left, and a drag follows.
 
 ## Standard and glass
 
 The glass switch uses CSS material with a backdrop filter. The built-in material targets 3:1 for the thumb and border.
+While you press or drag it, the knob becomes a clear lens with a bright rim that shows the track color through it, and
+grows a little. Let go and it settles back into a solid knob.
 
 ## Unsupported
 

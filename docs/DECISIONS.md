@@ -1574,6 +1574,20 @@ Deviations from D-33 and their reasons:
   Safari result, and releases are still checked in real Safari and on a real iPhone.
 - **Part of the Phase 1 plan** the maintainer agreed to.
 
+### D-109 One motion engine in @abgin/core (Accepted, 2026-12-04; changes D-79 "Where")
+
+- **Problem:** the spring solver and the drag arithmetic lived in the Glass engine, so only Optical glass could move like
+  iOS. In Standard and CSS Glass a toggle flipped twice restarted from rest, and nothing could follow a finger.
+- **Decision:** the solver, the release speed of a pointer, the rubber band, a token reader (`readSpring`,
+  `motionScale`), and one frame loop for the page (`animate`) move to `@abgin/core/motion`. The Glass engine imports
+  them from there, and component scripts in `@abgin/ui` use them too, starting with `@abgin/ui/toggle`.
+- **CSS stays the base.** Every component moves without a script, on the CSS springs of the same tokens. A script only
+  takes over the moments that need physics (dragging, keeping speed when turned around) and hands the part back to the
+  stylesheet when it comes to rest. It writes custom properties and transforms only, and loads lazily through
+  `@abgin/ui/auto`.
+- **Size:** each behavior that uses it has a budget in `tests/size/budgets.json` (`js-toggle`).
+- **Part of the Phase 1 plan** (step 4, the Toggle pilot) the maintainer agreed to.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

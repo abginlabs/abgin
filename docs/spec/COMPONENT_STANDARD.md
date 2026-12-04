@@ -382,7 +382,7 @@ appearances. Each kind of moment gets one kind of motion:
 Every component follows these rules:
 
 1. **Move with `transform` and `opacity`.** Size and position animate only where nothing around the element is pushed: a
-   progress fill inside its track, a tab indicator, the floating tab bar, a sheet. The sidebar is the one exception, because
+   progress fill inside its track, a toggle's knob, a tab indicator, the floating tab bar, a sheet. The sidebar is the one exception, because
    collapsing it is meant to widen the page.
 2. **Take every time and curve from the motion tokens,** and multiply durations by `--ab-motion-scale`. A value such as `0.2s`
    or `ease-in-out` in a component stylesheet is a bug.
@@ -424,7 +424,7 @@ reasoning for the components whose needs are not obvious.
 | Button | `<button>`, `<a>` | None | Native semantics |
 | Input | `<input>`, `<textarea>` | None | Native; `field-sizing` auto-growth is progressive (Newly available 2026-06) |
 | Select | `<select>` | None | Native; customizable select (`appearance: base-select`) is progressive (Limited: not in Firefox) |
-| Toggle | `<input type="checkbox" role="switch">` | None | Native checkbox with switch role; Safari's `switch` attribute is not required (Limited) |
+| Toggle | `<input type="checkbox" role="switch" switch>` | Optional | A native checkbox with the switch role. `@abgin/ui/toggle` lets you drag the knob and keeps its speed when you flip it twice; without it the knob still slides. Safari's `switch` attribute adds the haptic tick on iPhone (Limited) |
 | Checkbox, radio | `<input>` | None | Native |
 | Field (label, hint, and error wrapper) | `<label>` | None | Static |
 | Card | `<article>` or `<div>` | None | Static |
@@ -540,10 +540,12 @@ The label element contains only the label text, so the hint and error are descri
 
 ```html
 <label class="field field-inline">
-  <input class="toggle toggle-success" type="checkbox" role="switch" checked>
+  <input class="toggle toggle-success" type="checkbox" role="switch" switch checked>
   <span class="field-label">Notifications</span>
 </label>
 ```
+
+`switch` turns on the haptic tick in Safari on iPhone; other browsers ignore it.
 
 ### 10.5 Card
 
@@ -702,7 +704,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Select | `select` | `<select>` | None | container | color, size, variant | Required |
 | Checkbox | `checkbox` | `<input type="checkbox">` | None | control | color, size | Required |
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
-| Toggle | `toggle` | `<input type="checkbox" role="switch">` | None | control | color, size | Required |
+| Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
 | File input | `file-input` | `<input type="file">` | None | container | color, size, variant | Optional |
 | Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |

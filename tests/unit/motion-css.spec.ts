@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { springEasing } from "../../packages/css/scripts/tokens.ts";
-import { advance, DEFAULT_SPRING, springFromResponse } from "../../packages/glass/src/spring.ts";
+import { advance, DEFAULT_SPRING, springFromResponse } from "../../packages/core/src/motion.ts";
 
 const PRESETS: readonly [string, number, number][] = [
   ["snappy", 0.3, 0.86],

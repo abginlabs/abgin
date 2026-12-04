@@ -184,7 +184,7 @@ export function specimen(c: Component, choice: Choice, id = "demo", label = ""):
     case "radio":
     case "toggle": {
       const type = c.name === "radio" ? "radio" : "checkbox";
-      const role = c.name === "toggle" ? ' role="switch"' : "";
+      const role = c.name === "toggle" ? ' role="switch" switch' : "";
       const group = c.name === "radio" ? ` name="${id}"` : "";
       return `<label class="field-inline">\n  <input class="${cls}" type="${type}"${role}${group}${controls}>\n  <span class="field-label">${name || "Remember me"}</span>\n</label>`;
     }

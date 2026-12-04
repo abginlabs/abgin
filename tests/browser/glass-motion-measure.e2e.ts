@@ -130,7 +130,7 @@ test("motion measurements: springs, press, drag, scale, morph, and merge; frames
   }
   // The solver and the geometry alone.
   const cpu = await page.evaluate(async () => {
-    const { advance, springFromResponse } = await import("glass-internal/spring");
+    const { advance, springFromResponse } = await import("@abgin/core/motion");
     const { boxShape, deformShape } = await import("glass-internal/shape");
     const p = springFromResponse(0.3, 0.86);
     const n = 200000;

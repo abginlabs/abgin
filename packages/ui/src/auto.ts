@@ -17,6 +17,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
+  toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {

@@ -498,11 +498,24 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 Spring presets are `snappy` (response 0.3s, damping 0.86), `smooth` (0.45s, 1.0), and `bouncy`
 (0.5s, 0.7). Mass is normalized to 1. The generator samples the analytic step response of a damped
 harmonic oscillator to produce `linear()` stops (`linear()` is Widely available since 2026-06 [K2]); the
-glass engine uses the same parameters in its solver, so CSS and JavaScript motion agree.
+glass engine and the component scripts use the same parameters in the solver of `@abgin/core/motion` (D-109), so CSS and
+JavaScript motion agree. `readSpring(element, "snappy")` reads them as an element sees them.
 
 Reduced motion: springs become critically damped, inline translations become opacity changes, and
 `--ab-motion-scale` multiplies durations to zero except for a minimal opacity transition
 (`--ab-duration-reduced`, 80ms).
+
+### Lens
+
+In glass, a knob turns into a lens while you hold it: clear glass with a bright rim that shows the color under it, and a
+little larger. The toggle uses it first; the range thumb and the selection marks of the segmented control, tabs, and tab
+bar use the same recipe next. In the standard appearance the knob stays solid.
+
+| Token | Type | Meaning | Default |
+|---|---|---|---|
+| `--ab-lens-scale` | `<number>` | How much the knob grows while you hold it; `1` keeps its size | `1.15` |
+| `--ab-lens-opacity` | `<number>`, 0 to 1 | How much white the clear knob keeps | `0.3` |
+| `--ab-lens-highlight` | `<number>`, 0 to 1 | Strength of its bright rim | `0.8` |
 
 ## Optical tokens
 
@@ -637,7 +650,8 @@ preference always win: no springs, deformation, movement, or drag. Invalid value
 | `--ab-focus-color` | Indicator color | `var(--ab-color-focus)` |
 | `--ab-focus-halo` | Contrasting outer ring | Theme-dependent |
 
-The indicator applies to focusable elements. Components that set `box-shadow` keep the halo in their
+The indicator applies to focusable elements. It fades in and grows out from the element's edge over
+`--ab-duration-fast`, and appears at once with reduced motion. Components that set `box-shadow` keep the halo in their
 `:focus-visible` rule. It is two-toned (color plus halo) so it keeps at least 3:1 contrast against unknown
 backdrops, including glass [K3]. It is never translucent and never blurred. Over an unknown adjacent color the
 indicator is weakest where that color's luminance lies between the two tones; it then keeps the square root of

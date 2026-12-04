@@ -4,7 +4,7 @@
 
 import type { DragAxis } from "./gestures.ts";
 import { parseToken } from "./optics.ts";
-import { clampSpring, DEFAULT_SPRING, type SpringParameters } from "./spring.ts";
+import { clampSpring, DEFAULT_SPRING, type SpringParameters } from "@abgin/core/motion";
 
 export interface MotionConfig {
   /** `--ab-motion-enabled` (`data-glass-motion="none"` sets 0). */
