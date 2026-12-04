@@ -43,7 +43,7 @@ Without a color modifier, a component shows its default color. Each component na
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, progress, link | They show a choice or a value, so they carry your brand color |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, segmented, toast | They use the theme's base colors until you pick one. An icon takes the color of the text around it, and the segmented control has a plain thumb, as on iOS |
+| `none` | alert, icon, input, select, textarea, segmented, toast, display-text | They use the theme's base colors until you pick one. An icon and display text take the color of the text around them, and the segmented control has a plain thumb, as on iOS |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -724,6 +724,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
 | Keyboard key | `kbd`, `kbd-sm`, `kbd-lg`, `kbd-group` | `<kbd>` | None | none | size | Implemented optional |
 | Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
+| Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
 | Statistic | `stat` | `<dl>` | None | container | size | Optional |
 | Carousel | | | Required | | | Deferred |
 | Tree view | | | Required | | | Deferred |

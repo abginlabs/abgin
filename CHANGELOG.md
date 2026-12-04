@@ -31,6 +31,11 @@
   your finger. Ghost and link buttons, and buttons inside a glass bar, stay as they were. Tabs give way a little when pressed, and with `@abgin/ui/tabs` their
   mark stretches toward the tab you pick and then catches up, like the segmented control
   ([button](docs/components/button.md), [tabs](docs/components/tabs.md)).
+- New optional display text, for one big thing on a screen such as a clock or a number. In Glass its letters turn into
+  glass, like the clock on a phone's lock screen: the picture or page behind shows through them, blurred and brighter,
+  with a rim of light. It needs no script and works over anything in Chrome, Edge, and Safari; Firefox gets letters
+  that brighten what is behind them. It stays real text, and turns solid with reduced transparency, more contrast, or
+  forced colors ([display text](docs/components/display-text.md)).
 - Menus and popovers grow out of the button that opened them, on a spring, and shrink back toward it when they close, as on
   iOS. They grow from the side they open on, also when there was no room and they flipped above the button. Tooltips swell
   a little instead of sliding. With `@abgin/ui/dropdown`, `popover`, or `tooltip` the panel grows out of the middle of its

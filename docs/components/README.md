@@ -88,6 +88,7 @@ is `@abgin/css/components.json`.
 | [App bar](appbar.md) | `appbar` | `@abgin/css/components/appbar.css`, `@abgin/css/glass/appbar.css`, and `@abgin/ui/appbar` |
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
+| [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/css/glass/display-text.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
