@@ -47,8 +47,8 @@ is `@abgin/css/components.json`.
 |---|---|---|---|---|
 | [Accordion](accordion.md) | `accordion` | size | none | container |
 | [Badge](badge.md) | `badge` | color, size, variant (soft, outline) | none | none |
-| [Card](card.md) | `card` | size, variant (soft, outline) | none | container |
-| [Divider](divider.md) | `divider` | none | none | none |
+| [Card](card.md) | `card` | color, size, variant (soft, outline) | none | container |
+| [Divider](divider.md) | `divider` | color | none | none |
 | [Table](table.md) | `table` | size, zebra rows | none | container |
 
 ### Navigation
@@ -56,20 +56,20 @@ is `@abgin/css/components.json`.
 | Component | Base class | Modifier families | JavaScript | Surface role |
 |---|---|---|---|---|
 | [Breadcrumbs](breadcrumbs.md) | `breadcrumbs` | size | none | none |
-| [Menu](menu.md) | `menu` | size | optional | none |
+| [Menu](menu.md) | `menu` | color, size | optional | none |
 | [Navbar](navbar.md) | `navbar` | size, floating and sticky layouts | none | bar |
-| [Pagination](pagination.md) | `pagination` | size | none | none |
-| [Tabs](tabs.md) | `tabs` | size, variant (soft, outline) | required | bar (list), control (indicator) |
+| [Pagination](pagination.md) | `pagination` | color, size | none | none |
+| [Tabs](tabs.md) | `tabs` | color, size, variant (soft, outline) | required | bar (list), control (indicator) |
 | [Toolbar](toolbar.md) | `toolbar` | size | required | bar |
 
 ### Feedback
 
 | Component | Base class | Modifier families | JavaScript | Surface role |
 |---|---|---|---|---|
-| [Alert](alert.md) | `alert` | color, variant (soft, outline) | none | container |
+| [Alert](alert.md) | `alert` | color, size, variant (soft, outline) | none | container |
 | [Progress](progress.md) | `progress` | color, size | none | none |
-| [Spinner](spinner.md) | `spinner` | size | none | none |
-| [Toast](toast.md) | `toast` | color | required | overlay |
+| [Spinner](spinner.md) | `spinner` | color, size | none | none |
+| [Toast](toast.md) | `toast` | color, size | required | overlay |
 
 ### Overlays
 
@@ -79,7 +79,7 @@ is `@abgin/css/components.json`.
 | [Dropdown](dropdown.md) | `dropdown` | size | optional | overlay |
 | [Modal](modal.md) | `modal` | size | optional | overlay |
 | [Popover](popover.md) | `popover` | size | optional | overlay |
-| [Tooltip](tooltip.md) | `tooltip` | none | required | overlay |
+| [Tooltip](tooltip.md) | `tooltip` | color, size | required | overlay |
 
 ### Optional presentation components
 

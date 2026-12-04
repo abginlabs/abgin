@@ -25,6 +25,7 @@ Element: `<nav> with <ul>`. JavaScript: none.
 |---|---|
 | `pagination` | Base class |
 | `pagination-xs`, `pagination-sm`, `pagination-md`, `pagination-lg`, `pagination-xl` | Size; `md` is the default |
+| `pagination-primary`, `pagination-secondary`, `pagination-accent`, `pagination-neutral`, `pagination-info`, `pagination-success`, `pagination-warning`, `pagination-error` | Color of the current page; `primary` is the default |
 
 Use `<button type="button">` when changing pages in place. Use a `<span>` for non-interactive text such as an ellipsis.
 

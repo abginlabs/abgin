@@ -4,7 +4,12 @@
   "category": "feedback",
   "native": "<span aria-hidden=\"true\">",
   "modifiers": {
+    "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "defaults": {
+    "color": "none"
+  },
+  "color": ["ink"],
   "surfaces": []
 }

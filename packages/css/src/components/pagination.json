@@ -4,8 +4,13 @@
   "category": "navigation",
   "native": "<nav> with <ul>",
   "modifiers": {
+    "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": ["content"],
   "scale": ["height", "font-size"],
   "surfaces": []
 }

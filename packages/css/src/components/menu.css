@@ -67,7 +67,11 @@
 
   /* The current page or choice: a line and the weight besides the color. */
   .menu-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
-    --ab-private-item: color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%), transparent);
+    --ab-private-item: color-mix(
+      in oklab,
+      var(--ab-menu-color, var(--ab-color-primary)) calc(var(--ab-state-soft-mix) * 100%),
+      transparent
+    );
 
     position: relative;
     font-weight: var(--ab-weight-semibold);
@@ -77,9 +81,12 @@
     position: absolute;
     inset-block: 20%;
     inset-inline-start: 0;
-    border-inline-start: 3px solid var(--ab-color-primary);
+    border-inline-start: 3px solid var(--ab-menu-color, var(--ab-color-primary));
     border-radius: var(--ab-radius-pill);
   }
+
+  /* The color of the current page or choice. */
+  /* @colors */
 
   /* Choices of an application menu: room for the mark, and the mark itself. */
   .menu-item:where([role="menuitemcheckbox"], [role="menuitemradio"])::before {

@@ -27,6 +27,7 @@ Element: `<ul>`, `<ul role="menu">`. JavaScript: optional (`@abgin/ui/menu`).
 | `menu` | Base class |
 | `menu-item` | A link, a native disclosure summary, or a command |
 | `menu-xs`, `menu-sm`, `menu-md`, `menu-lg`, `menu-xl` | Size; `md` is the default |
+| `menu-primary`, `menu-secondary`, `menu-accent`, `menu-neutral`, `menu-info`, `menu-success`, `menu-warning`, `menu-error` | Color of the current page or choice; `primary` is the default |
 
 ## How it moves
 

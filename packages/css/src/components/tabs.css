@@ -42,6 +42,9 @@
     flex-direction: row;
   }
 
+  /* The color of the mark under the selected tab. */
+  /* @colors */
+
   .tabs-list {
     --ab-private-tabs-fill: transparent;
     --ab-tabs-bg: var(--ab-private-tabs-fill);

@@ -276,6 +276,34 @@ test("reduced transparency is reduce-only and replaces glass with the opaque mat
   expect(near(s.get("reduced-p")!.rgba, s.get("ref-p")!.rgba)).toBe(true);
 });
 
+test("with less transparency an outline button in Glass gets a solid fill, and stays see-through in Standard", async ({
+  page,
+}) => {
+  await open(
+    page,
+    [CSS.all],
+    `<div data-theme="light" style="background: linear-gradient(90deg, #111, #eee)">
+       <button type="button" class="btn btn-outline" id="standard">A</button>
+       <div data-appearance="glass"><button type="button" class="btn btn-outline btn-primary" id="glass">B</button></div>
+       <div data-appearance="glass" data-transparency="reduced">
+         <button type="button" class="btn btn-outline" id="reduced">C</button>
+         <button type="button" class="btn btn-outline btn-primary" id="reduced-p">D</button>
+         <nav class="navbar"><button type="button" class="btn btn-outline" id="in-bar">E</button></nav>
+       </div>
+     </div>`,
+  );
+  const s = new Map((await read(page, "button")).map((x) => [x.id, x]));
+  expect(s.get("standard")?.contrast.alpha).toBe(0);
+  expect(s.get("glass")?.contrast.alpha).toBeLessThan(1);
+  for (const id of ["reduced", "reduced-p"]) {
+    const c = s.get(id)!.contrast;
+    expect(c.alpha, id).toBe(1);
+    expect(Math.min(c.black, c.white), id).toBeGreaterThanOrEqual(4.5);
+  }
+  // Inside a bar, the bar is the solid surface: no fill on a fill.
+  expect(s.get("in-bar")?.contrast.alpha).toBe(0);
+});
+
 test("increased contrast preference replaces glass with the opaque material", async ({ page }) => {
   await page.emulateMedia({ contrast: "more" });
   await open(page, [CSS.all], `<div data-appearance="glass">${buttons()}</div>`);

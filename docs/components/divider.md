@@ -17,6 +17,7 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 | Class | Meaning |
 |---|---|
 | `divider` | Base class |
+| `divider-primary`, `divider-secondary`, `divider-accent`, `divider-neutral`, `divider-info`, `divider-success`, `divider-warning`, `divider-error` | Color of the line; a label keeps the quiet text color |
 
 ## How it moves
 
