@@ -135,6 +135,8 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     }),
   );
   observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
+  scope.listen(root, "touchstart", () => undefined, { passive: true });
   // An unavailable link or summary (aria-disabled="true") stays focusable, so Enter would still follow or open it. Nothing
   // happens instead, as with a disabled button. The stylesheets already keep the pointer from reaching it.
   scope.listen(

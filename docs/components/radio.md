@@ -24,6 +24,18 @@ Element: `<input type="radio">`. JavaScript: none.
 
 The default color is primary.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Press | The circle gives a little (to 90%) and springs back when you let go |
+| Check | The dot springs in on the `snappy` spring; clearing it is quick |
+| Hover | The border darkens over 120 ms |
+| Keyboard focus | The focus ring fades in and grows out from the edge |
+| Disabled | Faded to `--ab-state-disabled-opacity`, nothing moves |
+
+With reduced motion the circle doesn't move; the colors still change.
+
 ## Accessibility
 
 - Give radios in a group the same `name` and each option its own label. Use `<fieldset>` and `<legend>` for a group

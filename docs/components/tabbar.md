@@ -91,6 +91,19 @@ sidebar on large screens and you can show the tab bar only on small ones with a 
 | `tabbar-fixed` | Pins the dock to the bottom of the screen. |
 | `tabbar-minimized` | The minimized state. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Press a tab | It sinks a little and springs back |
+| Pick another tab | The lens stretches toward it, leading edge first, and the other edge catches up. In Glass it turns into clear glass on the way and grows out of the bar |
+| Hold the current tab | It sinks a little. In Glass its lens also lifts out of the bar as clear glass, and settles when you let go |
+| Scroll, with `@abgin/ui/tabbar` | The bar shrinks to the current tab on a smooth spring, and the accessory moves into the row |
+| Disabled | Faded to `--ab-state-disabled-opacity`, doesn't sink |
+
+The lens slides when the page stays and only `aria-current` moves, as in an app that switches views itself. After a full
+page load it is already in place. With reduced motion the lens and the bar change without moving, and nothing grows.
+
 ## Customize it
 
 | Token | Default | What it changes |
@@ -99,6 +112,7 @@ sidebar on large screens and you can show the tab bar only on small ones with a 
 | `--ab-tabbar-icon-size`, `--ab-tabbar-label-size` | 26 px, 10 px | Icons and labels |
 | `--ab-tabbar-current` | primary | Color of the current tab |
 | `--ab-tabbar-lens` | soft text color | The lens behind the current tab |
+| `--ab-tabbar-lens-scale` | 1.2 | How much taller the lens gets in Glass while it moves or you hold it. Its width grows half as much. |
 | `--ab-tabbar-margin`, `--ab-tabbar-bottom` | 20 px or the safe area | Distance from the screen edges with `tabbar-fixed` |
 | `--ab-tabbar-max-width` | `30rem` | Width of the dock on large screens |
 
@@ -128,5 +142,6 @@ the right, and search is on the left.
 ## Standard and glass
 
 In Standard, the bar, the search button, and the accessory are solid rounded surfaces with a soft shadow. With
-`data-appearance="glass"`, each is its own glass surface, side by side and never stacked, as on iOS. For the
+`data-appearance="glass"`, each is its own glass surface, side by side and never stacked, as on iOS. The lens of the
+current tab turns into clear glass with a bright rim while it moves or while you hold it. For the
 see-through look of iOS 27, add `data-material="vivid"` to the dock and import `@abgin/css/glass/vivid.css`.

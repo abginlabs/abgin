@@ -16,6 +16,9 @@
     --ab-range-track: color-mix(in oklab, var(--ab-color-base-content) 22%, var(--ab-color-base-100));
     --ab-range-thumb: var(--ab-color-base-100);
     --ab-range-target: var(--ab-target-min);
+    /* In glass the thumb grows into a lens while you drag it, as far as the input's height allows. */
+    --ab-range-lens-scale: 1.4;
+    --ab-private-range-thumb: var(--ab-range-size);
 
     appearance: none;
     inline-size: 100%;
@@ -47,9 +50,9 @@
 
   .range::-webkit-slider-thumb {
     appearance: none;
-    inline-size: var(--ab-range-size);
-    block-size: var(--ab-range-size);
-    margin-block-start: calc((var(--ab-range-track-size) - var(--ab-range-size)) / 2);
+    inline-size: var(--ab-private-range-thumb);
+    block-size: var(--ab-private-range-thumb);
+    margin-block-start: calc((var(--ab-range-track-size) - var(--ab-private-range-thumb)) / 2);
     border: 0 solid transparent;
     border-radius: var(--ab-radius-pill);
     background-color: color-mix(
@@ -62,12 +65,17 @@
        input can be. The other edge is transparent, and the middle is not painted. */
     border-image: linear-gradient(calc(90deg * var(--ab-direction-sign)), var(--ab-range-fill) 50%, transparent 0) 0 1 /
       calc(50% - var(--ab-range-track-size) / 2) 100vw / 0 100vw;
-    transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      block-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      margin-block-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   .range::-moz-range-thumb {
     box-sizing: border-box;
-    inline-size: var(--ab-range-size);
-    block-size: var(--ab-range-size);
+    inline-size: var(--ab-private-range-thumb);
+    block-size: var(--ab-private-range-thumb);
     border: 0;
     border-radius: var(--ab-radius-pill);
     background-color: color-mix(
@@ -76,6 +84,11 @@
       var(--ab-range-thumb)
     );
     box-shadow: inset 0 0 0 calc(var(--ab-range-size) * 0.16) var(--ab-range-text);
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      block-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   @media (hover: hover) {
     .range:where(:hover:not(:disabled, [aria-disabled="true"])) {

@@ -7,7 +7,8 @@
 //   /* @sizes */          one rule per size, from the control scale
 //   /* @floors */         one rule per semantic color with its legibility floor (glass stylesheets)
 //   /* @include name */   src/shared/name.css, with NAME replaced by the component's base class
-//   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`)
+//   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`), or by
+//                                one of its pseudo-elements (`segmented::before`)
 
 import { validateComponent, type ComponentMeta } from "./surfaces.ts";
 
@@ -183,7 +184,7 @@ function floors(meta: Component): string {
 
 /** Replaces the markers of a component stylesheet; `shared` reads a file of src/shared. */
 export function expand(css: string, meta: Component, shared: (name: string) => string): string {
-  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+))?) \*\//g;
+  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+(?:::[a-z-]+)?))?) \*\//g;
   return css.replace(marker, (_, kind: string, name?: string, cls?: string) => {
     if (kind === "colors") return colors(meta, css);
     if (kind === "sizes") return sizes(meta);

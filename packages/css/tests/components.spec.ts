@@ -468,11 +468,16 @@ describe("component stylesheets", () => {
 
   it("are free of glass, of !important, and of physical directions", () => {
     const withStateMix = new Set(["button", "input", "select", "tabs", "textarea"]);
+    // A sliding selection animates its two edges and its press (shared/slide.css).
+    const withSlide = new Set(["segmented", "tabbar"]);
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
       expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
-        new Set(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+        new Set([
+          ...(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+          ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
+        ]),
       );
       expect(css, name).not.toMatch(/!important/);
       expect(css, name).not.toMatch(
@@ -571,6 +576,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     "components/tabbar.css": ["block-size", "inline-size", "flex-grow", "min-block-size"],
     // The indicator floats over the tabs and glides to the selected one.
     "components/tabs.css": ["inset-block-start", "inset-inline-start", "inline-size", "block-size"],
+    // The thumb grows into a lens while you drag it (glass), inside the input, which clips it.
+    "components/range.css": ["inline-size", "block-size", "margin-block-start"],
     // The knob stretches inside its track while you press it.
     "components/toggle.css": ["inline-size"],
   };

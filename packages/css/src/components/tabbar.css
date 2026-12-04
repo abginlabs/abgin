@@ -17,6 +17,8 @@
     --ab-tabbar-fg: var(--ab-color-base-content);
     --ab-tabbar-current: var(--ab-color-primary);
     --ab-tabbar-lens: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
+    /* In glass the lens turns clear while it moves or you hold the current tab, and grows this much. */
+    --ab-tabbar-lens-scale: 1.2;
 
     display: grid;
     grid-template-areas:
@@ -71,26 +73,27 @@
       inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
 
-  /* The lens behind the current tab. */
+  /* The lens behind the current tab. It stretches on its way to another tab (shared/slide.css), and hides when the bar
+     shrinks. */
+  /* @include slide */
   .tabbar::before {
+    --ab-private-tabbar-slot: calc((100% - var(--ab-tabbar-inset) * 2) / var(--ab-private-tabbar-count));
+
     content: "";
     position: absolute;
     z-index: -1;
     inset-block: var(--ab-tabbar-inset);
     inset-inline-start: var(--ab-tabbar-inset);
-    inline-size: calc((100% - var(--ab-tabbar-inset) * 2) / var(--ab-private-tabbar-count));
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-tabbar-lens);
     opacity: 0;
-    translate: calc(var(--ab-private-tabbar-index) * 100% * var(--ab-direction-sign)) 0;
     pointer-events: none;
-    transition:
-      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
-      inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
   .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"])))::before {
     opacity: 1;
+  }
+  .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"]):active))::before {
+    --ab-private-tabbar-held: 1;
   }
   .tabbar:where(:has(> .tabbar-item:nth-of-type(2):last-of-type)) {
     --ab-private-tabbar-count: 2;

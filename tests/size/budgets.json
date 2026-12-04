@@ -39,7 +39,7 @@
     "css-checkbox": {
       "what": "One component's CSS: checkbox (increment)",
       "budget": 1000,
-      "accepted": 725
+      "accepted": 760
     },
     "css-code": {
       "what": "Optional component CSS: code (increment)",
@@ -79,12 +79,12 @@
     "css-segmented": {
       "what": "Optional component CSS: segmented (increment)",
       "budget": 1300,
-      "accepted": 1005
+      "accepted": 1196
     },
     "css-glass-segmented": {
       "what": "Optional glass rules: segmented (increment)",
-      "budget": 350,
-      "accepted": 201
+      "budget": 500,
+      "accepted": 384
     },
     "css-appbar": {
       "what": "Optional component CSS: appbar (increment)",
@@ -129,12 +129,12 @@
     "css-tabbar": {
       "what": "Optional component CSS: tabbar (increment)",
       "budget": 1600,
-      "accepted": 1318
+      "accepted": 1493
     },
     "css-glass-tabbar": {
       "what": "Optional glass rules: tabbar (increment)",
       "budget": 350,
-      "accepted": 141
+      "accepted": 312
     },
     "js-sheet": {
       "what": "One behavior with its runtime: sheet",
@@ -209,12 +209,12 @@
     "css-radio": {
       "what": "One component's CSS: radio (increment)",
       "budget": 950,
-      "accepted": 669
+      "accepted": 716
     },
     "css-range": {
       "what": "One component's CSS: range (increment)",
       "budget": 900,
-      "accepted": 620
+      "accepted": 662
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
@@ -279,7 +279,7 @@
     "css-glass-checkbox": {
       "what": "Glass rules of one component: checkbox (increment)",
       "budget": 400,
-      "accepted": 156
+      "accepted": 155
     },
     "css-glass-drawer": {
       "what": "Glass rules of one component: drawer (increment)",
@@ -314,12 +314,12 @@
     "css-glass-radio": {
       "what": "Glass rules of one component: radio (increment)",
       "budget": 450,
-      "accepted": 146
+      "accepted": 158
     },
     "css-glass-range": {
       "what": "Glass rules of one component: range (increment)",
       "budget": 300,
-      "accepted": 0
+      "accepted": 211
     },
     "css-glass-tabs": {
       "what": "Glass rules of one component: tabs (increment)",
@@ -334,7 +334,7 @@
     "css-glass-toggle": {
       "what": "Glass rules of one component: toggle (increment)",
       "budget": 450,
-      "accepted": 333
+      "accepted": 361
     },
     "css-glass-sidebar": {
       "what": "Glass rules of one component: sidebar (increment)",
@@ -354,7 +354,7 @@
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
       "budget": 7600,
-      "accepted": 7328
+      "accepted": 7380
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
@@ -369,17 +369,17 @@
     "css-standard": {
       "what": "Complete standard CSS",
       "budget": 15500,
-      "accepted": 14749
+      "accepted": 14792
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3100,
-      "accepted": 2959
+      "accepted": 2994
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
       "budget": 18500,
-      "accepted": 17708
+      "accepted": 17786
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -409,7 +409,7 @@
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
       "budget": 16700,
-      "accepted": 15851
+      "accepted": 15894
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -469,7 +469,7 @@
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2250,
-      "accepted": 2171
+      "accepted": 2195
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -514,7 +514,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3150,
-      "accepted": 3011
+      "accepted": 3019
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -524,12 +524,12 @@
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
       "budget": 15700,
-      "accepted": 14779
+      "accepted": 14869
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
       "budget": 18700,
-      "accepted": 17643
+      "accepted": 17853
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -539,22 +539,22 @@
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3100,
-      "accepted": 2888
+      "accepted": 2944
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1150,
-      "accepted": 830
+      "accepted": 804
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 16500,
-      "accepted": 15523
+      "accepted": 15574
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 21000,
-      "accepted": 19983
+      "accepted": 20244
     }
   }
 }
