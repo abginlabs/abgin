@@ -53,6 +53,7 @@ const REQUIRED = [
 const OPTIONAL = [
   "appbar",
   "code",
+  "display-text",
   "icon",
   "kbd",
   "list",
@@ -114,7 +115,9 @@ describe("the component registry (D-88)", () => {
       for (const [bundle, combined] of defaults)
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
-      if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
+      // Display text is no surface, but its letters turn into glass.
+      if (c.name === "display-text") expect(c.glass, c.name).toBe("glass/display-text.css");
+      else if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
       else {
         const glass = file(c.glass ?? "");
         for (const s of c.surfaces) {
@@ -135,13 +138,14 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, and to the group whose corners glass rules reset", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, and to display text", () => {
     const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
       "button",
       "card",
       "checkbox",
+      "display-text",
       "drawer",
       "dropdown",
       "join",
