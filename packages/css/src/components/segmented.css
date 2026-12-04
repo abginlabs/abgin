@@ -142,7 +142,7 @@
     outline-offset: calc(-1 * var(--ab-focus-width));
   }
   .segmented-item:where(:has(> input:disabled)) {
-    opacity: 0.5;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
   /* A label of a segment keeps its own width in the grid; long text is cut. */

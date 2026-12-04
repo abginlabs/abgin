@@ -142,6 +142,11 @@ body {
 }
 ```
 
+## Disabled
+
+A row that can't be used right now takes `disabled` (a button row) or `aria-disabled="true"` (a link or label row). It
+fades and ignores presses. A switch inside a row has its own `disabled`.
+
 ## Accessibility
 
 - A row is one link, button, or label, so people reach it with one Tab and screen readers read it as one thing.

@@ -96,7 +96,7 @@
     border-radius: inherit;
   }
   .list-item:where([aria-disabled="true"], :disabled) {
-    opacity: 0.45;
+    opacity: var(--ab-state-disabled-opacity);
     pointer-events: none;
   }
 

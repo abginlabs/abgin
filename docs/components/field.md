@@ -52,6 +52,11 @@ the error, remove `aria-invalid`, and keep the hint IDs.
 
 Without `aria-invalid`, controls show the browser's own state after the user's input (`:user-invalid`).
 
+## Disabled
+
+A field follows its control: when the input, select, or checkbox inside it is `disabled`, the label turns muted. Text
+fields stay readable instead of fading, so people can still read what was entered.
+
 ## Accessibility
 
 - Connect labels and messages using `for` and `aria-describedby` with existing IDs. Use `<fieldset>` and `<legend>` to

@@ -9,7 +9,7 @@
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
   }
 
-  .toggle:where(:active:not(:disabled), [data-abgin-toggle~="pressed"])::before {
+  .toggle:where(:active:not(:disabled, [aria-disabled="true"]), [data-abgin-toggle~="pressed"])::before {
     background-color: color-mix(
       in oklab,
       var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),

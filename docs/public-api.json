@@ -1703,6 +1703,7 @@
     "--ab-spring-snappy-duration",
     "--ab-spring-snappy-response",
     "--ab-state-active-mix",
+    "--ab-state-disabled-opacity",
     "--ab-state-hover-mix",
     "--ab-state-soft-mix",
     "--ab-tabbar-bg",

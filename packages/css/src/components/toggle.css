@@ -86,7 +86,7 @@
     --ab-toggle-knob: var(--ab-toggle-content);
   }
   /* Press: the knob stretches. With reduced motion (--ab-motion-scale is 0) it stays round. */
-  .toggle:where(:active:not(:disabled)) {
+  .toggle:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-toggle-grow: var(--ab-motion-scale);
   }
   /* The script moves the knob and stretches it on its springs; the stylesheet only fades the colors. */
@@ -98,7 +98,7 @@
   }
 
   @media (hover: hover) {
-    .toggle:where(:hover:not(:disabled)) {
+    .toggle:where(:hover:not(:disabled, [aria-disabled="true"])) {
       border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-toggle-border));
     }
   }
@@ -115,7 +115,7 @@
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
   }
   .toggle:where(:disabled, [aria-disabled="true"]) {
-    opacity: 0.5;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 

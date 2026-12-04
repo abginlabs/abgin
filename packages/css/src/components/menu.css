@@ -118,8 +118,7 @@
   }
 
   .menu-item:where(:disabled, [aria-disabled="true"]) {
-    color: var(--ab-color-muted);
-    opacity: 0.6;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 
