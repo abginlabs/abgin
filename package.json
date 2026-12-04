@@ -18,7 +18,7 @@
     "test:browser": "pnpm --filter @abgin/playground run build && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "bench": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c playwright.bench.config.ts",
     "bench:release": "pnpm --filter @abgin/playground run build && ABGIN_RELEASE_BENCH=1 pnpm run bench --grep \"release scenarios\"",
-    "browsers:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install firefox",
+    "browsers:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install firefox webkit",
     "check:boundaries": "node tools/check-boundaries.ts",
     "check:exports": "node tools/check-exports.ts",
     "check:api": "node tools/check-api.ts",

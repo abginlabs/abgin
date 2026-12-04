@@ -4,7 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 // Browser binaries live inside node_modules (project-local, never the user-wide cache). Playwright fixes the
 // browser path when it is imported, so the package scripts set PLAYWRIGHT_BROWSERS_PATH=0 before it loads;
 // setting it here as well covers direct `pnpm exec playwright test` runs (workers inherit it).
-//   pnpm run browsers:install            (Firefox and, for CI, Chromium)
+//   pnpm run browsers:install            (Firefox and WebKit, and for CI, Chromium)
 process.env["PLAYWRIGHT_BROWSERS_PATH"] ??= "0";
 
 const CI = Boolean(process.env["CI"]);
@@ -61,6 +61,14 @@ export default defineConfig({
         headless: !linuxCI,
         ...(linuxCI ? { launchOptions: { env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: "1" } } } : {}),
       },
+    },
+    {
+      // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
+      // component contract, which catches a style that only works in Chromium and Firefox; real Safari stays a
+      // release check.
+      name: "webkit",
+      testMatch: "contract.e2e.ts",
+      use: { ...devices["Desktop Safari"] },
     },
   ],
 });

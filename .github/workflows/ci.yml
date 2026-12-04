@@ -71,7 +71,7 @@ jobs:
           if-no-files-found: error
 
   browser:
-    name: Browser tests (Chromium, Firefox)
+    name: Browser tests (Chromium, Firefox, WebKit)
     # Match the Linux build used by the pinned Playwright Firefox binary.
     runs-on: ubuntu-24.04
     env:
@@ -89,7 +89,7 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps --no-shell chromium firefox
+      - run: pnpm exec playwright install --with-deps --no-shell chromium firefox webkit
       - name: Install software WebGL dependencies
         run: sudo apt-get install -y --no-install-recommends libgl1-mesa-dri libglx-mesa0
       - run: pnpm run build

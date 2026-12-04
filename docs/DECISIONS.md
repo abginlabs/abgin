@@ -1563,6 +1563,17 @@ Deviations from D-33 and their reasons:
   component either takes a family, explains why not, or is on the short list of known gaps that a coming release fills.
 - **Chosen by the maintainer** as the first step of the Phase 1 plan.
 
+### D-108 WebKit runs the component contract (Accepted, 2026-12-04)
+
+- **Problem:** iPhone users see Abgin through WebKit, yet no test ran in WebKit (D-65). A color or size that works in Chrome
+  and Firefox but not in WebKit would only show up on a phone.
+- **Decision:** a `webkit` project in `playwright.config.ts` runs `contract.e2e.ts`, the test that draws every color, size,
+  and variant of every component, locally and in CI. `pnpm run browsers:install` now installs WebKit too. The other browser
+  tests stay on Chromium and Firefox for now.
+- **What it does not mean:** Playwright's WebKit is not Safari (RENDERING_STRATEGY.md section 12). A pass here is not a
+  Safari result, and releases are still checked in real Safari and on a real iPhone.
+- **Part of the Phase 1 plan** the maintainer agreed to.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |
