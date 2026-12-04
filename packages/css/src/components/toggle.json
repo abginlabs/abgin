@@ -2,12 +2,14 @@
   "name": "toggle",
   "base": "toggle",
   "category": "forms",
-  "native": "<input type=\"checkbox\" role=\"switch\">",
+  "native": "<input type=\"checkbox\" role=\"switch\" switch>",
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
   "defaults": { "color": "primary" },
+  "javascript": "optional",
+  "module": "toggle",
   "color": ["content", "ink"],
   "surfaces": [
     {

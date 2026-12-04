@@ -458,8 +458,9 @@ highDpiTest(
 test("motion is loaded only for surfaces that move, once, and glass is complete without it", async ({ page }) => {
   const errors = pageErrors(page);
   const requests: string[] = [];
-  page.on("request", (request) => requests.push(new URL(request.url()).pathname.split("/").at(-1) ?? ""));
-  const count = (name: string) => requests.filter((r) => r === name).length;
+  page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+  // Glass's own chunks. The spring math in @abgin/core/motion is small and loads with glass, as spring.js did.
+  const count = (name: string) => requests.filter((r) => r.endsWith(`/glass/dist/${name}`)).length;
 
   await start(page, { buttons: 2, attrs: 'data-glass-motion="none"' });
   const still = await page.evaluate(async () => {

@@ -1,6 +1,6 @@
 # @abgin/core
 
-Dependency-free configuration, lifecycle, feature detection, and frame scheduling for Abgin. The entry points are
+Dependency-free configuration, lifecycle, feature detection, frame scheduling, and motion for Abgin. The entry points are
 safe to import during server rendering. Functions check or use browser capabilities when called.
 
 ## Entry points
@@ -12,6 +12,7 @@ safe to import during server rendering. Functions check or use browser capabilit
 | `@abgin/core/lifecycle` | `createScope`, `createMountRegistry`, `LifecycleDisposedError`, `isDisposedError` |
 | `@abgin/core/features` | `supportsCSS`, `matchesMedia`, `supportsMediaFeature`, `supportsBackdropFilter` |
 | `@abgin/core/scheduler` | `createFrameScheduler` |
+| `@abgin/core/motion` | `createSpring`, `readSpring`, `motionScale`, `animate`, `velocityOf`, `rubberBand` |
 
 ## Configuration
 
@@ -75,3 +76,34 @@ scope.dispose(); // idempotent; later registrations run their cleanup at once
 
 `createFrameScheduler()` batches tasks into one animation frame and requests a frame only while tasks are pending,
 so it never runs idle frames.
+
+## Motion
+
+The springs and drag arithmetic that the Glass engine and the component scripts share (D-109). A spring takes its
+settings from the same tokens as the stylesheets, so changing `--ab-spring-snappy-response` changes CSS and script motion
+together.
+
+```ts
+import { animate, createSpring, motionScale, readSpring } from "@abgin/core/motion";
+
+const knob = createSpring({ value: 0, parameters: readSpring(element, "snappy") });
+const scale = motionScale(element); // 0 with reduced motion
+
+if (scale === 0) knob.set(1); // no motion: put it there at once
+else {
+  knob.to(1); // call it again before it arrives and it turns around, keeping its speed
+  animate((dt) => {
+    knob.step(dt / scale);
+    element.style.setProperty("--x", String(knob.value));
+    return !knob.settled; // the frame loop stops when nothing moves
+  });
+}
+```
+
+- `createSpring()` is exact for any frame rate. `to()` keeps the current position and speed; `to(x, { velocity })` starts
+  it with a finger's speed.
+- `readSpring(element, "snappy")` reads `--ab-spring-snappy-response` and `--ab-spring-snappy-damping` as the element sees
+  them. `motionScale(element)` is 0 under reduced motion, when the value should change at once.
+- `animate(step)` runs every moving part of the page in one frame loop, which stops when the last one comes to rest.
+- `velocityOf(samples, now)` is how fast a pointer moved when it let go, and `rubberBand(distance, limit, elasticity)`
+  how far a dragged part follows past its end.

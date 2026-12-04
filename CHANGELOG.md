@@ -20,6 +20,16 @@
   the stylesheets; the 182 that are left can only go down.
 - That color, size, and variant test now runs in WebKit too, the engine behind Safari (D-108). Run
   `pnpm run browsers:install` once to get it. It is not a Safari test: releases are still checked on a real iPhone.
+- The toggle now moves like the switch on an iPhone. Hold it and the knob stretches toward where it will go; in Glass it
+  also turns into a clear lens over the track. With the new optional `@abgin/ui/toggle` you can drag the knob, a flick
+  decides early, and a quick second tap turns it around mid-way without losing speed. Without the script it still slides
+  and stretches. Add `switch` to the input for the haptic tick in Safari on iPhone ([toggle](docs/components/toggle.md)).
+- Focus rings now fade in and grow out from the edge over 120 ms in every component, instead of appearing at once.
+  Optical glass treats outline changes as paint, so a focused surface keeps its glass while the ring fades in.
+- New `--ab-lens-scale`, `--ab-lens-opacity`, and `--ab-lens-highlight` tokens tune the glass lens, and
+  `--ab-toggle-stretch` how far the knob stretches ([design tokens](docs/spec/DESIGN_TOKENS.md#lens)).
+- The spring solver and the drag math moved from the Glass engine to `@abgin/core/motion` (D-109), so component scripts
+  move exactly like Optical glass. `readSpring()` reads the same spring tokens the stylesheets use.
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
 

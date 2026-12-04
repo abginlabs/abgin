@@ -1,7 +1,8 @@
-// Spring solver (D-79): a damped harmonic oscillator, m x'' + c x' + k (x - target) = 0, advanced with its closed-form
-// solution. A step is exact for any duration, so the result does not depend on the frame rate, a long gap cannot make
-// it unstable, and the same inputs give the same motion. Pure functions and a small state object; no timers, no DOM,
-// nothing runs at import time.
+// Motion (D-79, D-109): the spring solver, the arithmetic of a drag, and one frame loop, shared by the Glass engine and the
+// component behaviors of @abgin/ui. A spring is a damped harmonic oscillator, m x'' + c x' + k (x - target) = 0, advanced
+// with its closed-form solution: a step is exact for any duration, so the result does not depend on the frame rate, a long
+// gap cannot make it unstable, and the same inputs give the same motion. The springs are the motion tokens of the
+// stylesheets (`--ab-spring-snappy-response` and `-damping`), so CSS and script move alike. Nothing runs at import time.
 
 export interface SpringParameters {
   /** Restoring force per unit of displacement (k). */
@@ -172,5 +173,121 @@ export function createSpring(options: SpringOptions = {}): Spring {
       if (resting()) rest();
       return true;
     },
+  };
+}
+
+// Drags: how fast a pointer moved when it let go, and how far past its end a dragged part may follow it.
+
+/** Pointer samples older than this do not count toward the release velocity, in milliseconds. */
+const VELOCITY_WINDOW = 100;
+/** A pointer that rested this long before its release has no velocity, in milliseconds. */
+const VELOCITY_PAUSE = 60;
+/** Release velocity bound, CSS px per second. */
+const MAX_VELOCITY = 4000;
+
+export interface PointerSample {
+  readonly t: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Velocity (px per second) at time `now` from recent pointer samples, oldest first; 0 after a pause. */
+export function velocityOf(samples: readonly PointerSample[], now: number): readonly [number, number] {
+  const recent = samples.filter((s) => now - s.t <= VELOCITY_WINDOW);
+  const first = recent[0];
+  const last = recent[recent.length - 1];
+  if (!first || !last || now - last.t > VELOCITY_PAUSE) return [0, 0];
+  const dt = (last.t - first.t) / 1000;
+  if (!(dt > 0)) return [0, 0];
+  const bound = (v: number): number => Math.min(MAX_VELOCITY, Math.max(-MAX_VELOCITY, v));
+  return [bound((last.x - first.x) / dt), bound((last.y - first.y) / dt)];
+}
+
+/**
+ * Displacement of a dragged surface for a pointer distance: it follows the pointer by `elasticity` (0 to 1) at first and
+ * approaches, but never reaches, `limit`.
+ */
+export function rubberBand(distance: number, limit: number, elasticity: number): number {
+  if (!(limit > 0) || !(elasticity > 0) || !Number.isFinite(distance)) return 0;
+  const d = Math.abs(distance) * elasticity;
+  return Math.sign(distance) * limit * (1 - 1 / (d / limit + 1));
+}
+
+// Tokens: the springs and the motion scale of an element, as its stylesheet sees them.
+
+/** A time token in seconds (`0.3s`, `300ms`), or `fallback`. */
+function seconds(value: string, fallback: number): number {
+  const match = /^\s*(-?[\d.]+)(ms|s)\s*$/.exec(value);
+  const n = match ? Number(match[1]) / (match[2] === "ms" ? 1000 : 1) : Number.NaN;
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+}
+
+/**
+ * The spring preset `name` (`snappy`, `smooth`, `bouncy`, or one of your own) as the element's style declares it:
+ * `--ab-spring-<name>-response` and `--ab-spring-<name>-damping`. A missing or invalid token keeps the default.
+ */
+export function readSpring(element: Element, name: string): SpringParameters {
+  const style = getComputedStyle(element);
+  const response = seconds(style.getPropertyValue(`--ab-spring-${name}-response`), 0.3);
+  const damping = Number.parseFloat(style.getPropertyValue(`--ab-spring-${name}-damping`));
+  return clampSpring(springFromResponse(response, Number.isFinite(damping) ? damping : 0.86));
+}
+
+/**
+ * `--ab-motion-scale` of the element: 1 normally, 0 with reduced motion. Durations are multiplied by it, so a script divides
+ * the time of a step by it, and moves at once when it is 0.
+ */
+export function motionScale(element: Element): number {
+  const scale = Number.parseFloat(getComputedStyle(element).getPropertyValue("--ab-motion-scale"));
+  return Number.isFinite(scale) && scale >= 0 ? scale : 1;
+}
+
+// One frame loop for every moving part of a page: it asks for a frame only while something moves.
+
+/** Advances a motion by `dt` seconds; returns whether it still moves. */
+export type MotionStep = (dt: number) => boolean;
+
+/** One step advances at most this much time, in seconds: a tab that was in the background continues instead of jumping. */
+export const MAX_STEP: number = 1 / 15;
+
+const steps = new Set<MotionStep>();
+let frame: number | null = null;
+let last = 0;
+
+function tick(time: number): void {
+  const dt = Math.min(MAX_STEP, Math.max(0, (time - last) / 1000));
+  last = time;
+  frame = null;
+  for (const step of [...steps]) {
+    let moving = false;
+    try {
+      moving = step(dt);
+    } catch (error) {
+      // One broken motion stops; the others keep moving.
+      reportError(error);
+    }
+    if (!moving) steps.delete(step);
+  }
+  if (steps.size) frame = requestAnimationFrame(tick);
+}
+
+/**
+ * Runs `step` in every frame until it returns false or the returned function is called. Starting a step that runs already
+ * changes nothing.
+ */
+export function animate(step: MotionStep): () => void {
+  if (!steps.has(step)) {
+    steps.add(step);
+    if (frame === null) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  return () => {
+    steps.delete(step);
+    if (!steps.size && frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
   };
 }
