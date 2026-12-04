@@ -476,6 +476,9 @@ describe("component stylesheets", () => {
       expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
         new Set([
           ...(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+          ...(name === "tabs"
+            ? ["lead-start", "lead-end", "tail-start", "tail-end"].map((e) => `--ab-private-tabs-${e}`)
+            : []),
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
         ]),
       );

@@ -4,6 +4,28 @@
 @layer abgin.components {
   /* @include state-mix */
 
+  /* The edges of the moving mark (below). */
+  @property --ab-private-tabs-lead-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --ab-private-tabs-lead-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --ab-private-tabs-tail-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --ab-private-tabs-tail-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .tabs {
     --ab-tabs-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-tabs-padding: var(--ab-private-padding, var(--ab-control-padding-md));
@@ -72,7 +94,13 @@
     font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     white-space: nowrap;
     cursor: pointer;
-    transition: --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    transition:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* A press gives way a little, like a key, and springs back. */
+  .tab:where(:active:not(:disabled, [aria-disabled="true"])) {
+    scale: calc(1 - 0.04 * var(--ab-motion-scale));
   }
   .tab > :where(svg, img) {
     flex: none;
@@ -123,19 +151,58 @@
     border-block-end-width: 0;
     border-inline-end-width: 2px;
   }
+  /* The script measures the selected tab. Along the list, the mark has two pairs of edges: a leading pair on the snappy
+     spring and a trailing pair on the smooth one. It covers both, so on its way to another tab it stretches toward it,
+     then the trailing edge catches up, as the segmented control does. Across the list it follows on the snappy spring. */
   .tabs-indicator {
+    --ab-private-tabs-lead-start: var(--ab-private-tab-inline, 0px);
+    --ab-private-tabs-lead-end: calc(var(--ab-private-tab-inline, 0px) + var(--ab-private-tab-inline-size, 0px));
+    /* The same values, not a reference to the leading pair, which is on its way. */
+    --ab-private-tabs-tail-start: var(--ab-private-tab-inline, 0px);
+    --ab-private-tabs-tail-end: calc(var(--ab-private-tab-inline, 0px) + var(--ab-private-tab-inline-size, 0px));
+    --ab-private-tabs-from: min(var(--ab-private-tabs-lead-start), var(--ab-private-tabs-tail-start));
+    --ab-private-tabs-span: calc(
+      max(var(--ab-private-tabs-lead-end), var(--ab-private-tabs-tail-end)) - var(--ab-private-tabs-from)
+    );
+
     inset-block-start: var(--ab-private-tab-block, 0);
+    inset-inline-start: var(--ab-private-tabs-from);
+    inline-size: var(--ab-private-tabs-span);
+    block-size: var(--ab-private-tab-block-size, 0);
+  }
+  .tabs-list:where([aria-orientation="vertical"]) > .tabs-indicator {
+    --ab-private-tabs-lead-start: var(--ab-private-tab-block, 0px);
+    --ab-private-tabs-lead-end: calc(var(--ab-private-tab-block, 0px) + var(--ab-private-tab-block-size, 0px));
+    --ab-private-tabs-tail-start: var(--ab-private-tab-block, 0px);
+    --ab-private-tabs-tail-end: calc(var(--ab-private-tab-block, 0px) + var(--ab-private-tab-block-size, 0px));
+
+    inset-block-start: var(--ab-private-tabs-from);
     inset-inline-start: var(--ab-private-tab-inline, 0);
     inline-size: var(--ab-private-tab-inline-size, 0);
-    block-size: var(--ab-private-tab-block-size, 0);
+    block-size: var(--ab-private-tabs-span);
   }
   /* Not for the first position, and not while the list is laid out anew: only when another tab is selected. */
   .tabs-indicator:where([data-moving]) {
     transition:
+      --ab-private-tabs-lead-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+        var(--ab-spring-snappy),
+      --ab-private-tabs-lead-end calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      --ab-private-tabs-tail-start calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
+        var(--ab-spring-smooth),
+      --ab-private-tabs-tail-end calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       inset-block-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      inset-inline-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       block-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .tabs-list:where([aria-orientation="vertical"]) > .tabs-indicator:where([data-moving]) {
+    transition:
+      --ab-private-tabs-lead-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+        var(--ab-spring-snappy),
+      --ab-private-tabs-lead-end calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      --ab-private-tabs-tail-start calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
+        var(--ab-spring-smooth),
+      --ab-private-tabs-tail-end calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      inset-inline-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 
   .tabs-panel {

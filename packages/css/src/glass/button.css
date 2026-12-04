@@ -57,8 +57,38 @@
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
   }
 
+  /* A press lights the glass up from the middle, as iPhone glass lights up under your finger, and doesn't darken or
+     lighten the fill past its hover state, so the light reads. The press itself gives way a little in every appearance
+     (components/button.css), as the glass engine does. Only a button with a material of its own lights up: inside a
+     glass bar, and for ghost and link, --ab-private-btn-lift is 0 and everything stays as in Standard. */
+  .btn {
+    --ab-private-btn-lift: var(--ab-private-btn-inside, var(--ab-private-gw));
+    --ab-private-btn-inside: var(--ab-private-in-glass) 0;
+    /* How much of the press goes past hover: 0 at rest and on hover. */
+    --ab-private-btn-press: max(0%, var(--ab-private-state-mix) - var(--ab-state-hover-mix) * 100%);
+    --ab-private-btn-glow: var(--ab-private-if-glass) var(--ab-private-if-transparent)
+      radial-gradient(
+        closest-side,
+        color-mix(in oklab, white calc(var(--ab-private-btn-press) * 4 * var(--ab-private-btn-lift)), transparent),
+        transparent
+      );
+
+    background-color: color-mix(
+      in oklch,
+      var(--ab-btn-fg) calc(var(--ab-private-state-mix) - var(--ab-private-btn-press) * var(--ab-private-btn-lift)),
+      var(--ab-btn-bg)
+    );
+    background-image: var(--ab-private-btn-glow, none);
+  }
+  /* A pressed toggle keeps its fill, but the light is for the moment of the press only. */
+  .btn:where([aria-pressed="true"]:not(:active)) {
+    --ab-private-btn-glow: none;
+  }
+
   /* The optical motion renderer supplies the hover and press feedback for these buttons. */
   .btn:where([data-abgin-motion~="press"]) {
+    --ab-private-btn-lift: 0;
+
     transition: transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 
@@ -125,8 +155,12 @@
   .btn-ghost,
   .btn-link {
     --ab-btn-bg: transparent;
+    --ab-private-btn-lift: 0;
     backdrop-filter: none;
     box-shadow: none;
+  }
+  .btn-link:where(:hover, :active) {
+    background-color: transparent;
   }
 
   /* The focus halo must survive the edge highlight above. */
@@ -138,6 +172,7 @@
     .btn {
       backdrop-filter: none;
       box-shadow: none;
+      background-image: none;
     }
   }
 }

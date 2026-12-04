@@ -27,6 +27,13 @@
 - Checkboxes and radio buttons give a little when pressed and spring back, and their mark springs in. In Glass, the range
   thumb turns into a clear lens while you drag it, like the toggle's knob; `--ab-range-lens-scale` sets how much it grows.
   `@abgin/ui/auto` now listens for touches, which Safari on iPhone needs before it shows any press.
+- In Glass, a button with glass of its own lights up from the middle when you press it, as iPhone glass lights up under
+  your finger. Ghost and link buttons, and buttons inside a glass bar, stay as they were. Tabs give way a little when pressed, and with `@abgin/ui/tabs` their
+  mark stretches toward the tab you pick and then catches up, like the segmented control
+  ([button](docs/components/button.md), [tabs](docs/components/tabs.md)).
+- Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon
+  stylesheet was loaded. The spinner now takes the place of the icons. A bare SVG in a button, without a `width`, is now
+  drawn at icon size instead of filling the button.
 - The selection of a segmented control and of a tab bar stretches toward the item you pick, its leading edge first, and
   then catches up, instead of sliding stiffly. Holding the selected segment presses its thumb in a little, as on iOS. In
   Glass both turn into a clear lens while they move or while you hold them, and grow past the bar for a moment;

@@ -188,3 +188,140 @@ test("with reduced motion the selection jumps to the new segment and never grows
   expect(now.scale).toBe("1");
   expect(await held(p, "month", async () => (await mark(p, "s")).scale)).toBe("1");
 });
+
+const tabsPage = (orientation: string, appearance = "standard"): string => `
+  <div data-appearance="${appearance}" style="padding: 2rem; inline-size: 36rem">
+    <div class="tabs tabs-soft" id="tabs">
+      <div class="tabs-list" role="tablist" aria-label="Account" aria-orientation="${orientation}">
+        <button type="button" class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Profile</button>
+        <button type="button" class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Security</button>
+        <button type="button" class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Team</button>
+      </div>
+      <div class="tabs-panel" role="tabpanel" id="p1">One</div>
+      <div class="tabs-panel" role="tabpanel" id="p2" hidden>Two</div>
+      <div class="tabs-panel" role="tabpanel" id="p3" hidden>Three</div>
+    </div>
+  </div>`;
+
+/** The mark and a tab, along the list. */
+const along = (p: Page, id: string, vertical: boolean) =>
+  p.evaluate(
+    ([id, vertical]) => {
+      const box = (element: Element) => {
+        const r = element.getBoundingClientRect();
+        return vertical ? { start: r.top, end: r.bottom } : { start: r.left, end: r.right };
+      };
+      return { mark: box(document.querySelector(".tabs-indicator")!), tab: box(document.getElementById(id)!) };
+    },
+    [id, vertical] as const,
+  );
+
+for (const orientation of ["horizontal", "vertical"] as const)
+  test(`the tabs mark stretches toward the tab you pick, both ways, and settles on it (${orientation})`, async ({
+    page: p,
+  }) => {
+    const vertical = orientation === "vertical";
+    await open(p, [CSS.all], tabsPage(orientation));
+    await p.evaluate(async () => {
+      const { tabs } = await import("@abgin/ui/tabs");
+      tabs.mount(document.getElementById("tabs")!);
+    });
+    const hold = (ms: number) =>
+      p.evaluate((ms) => {
+        const edges = document
+          .getAnimations()
+          .filter((a) => a instanceof CSSTransition && a.transitionProperty.startsWith("--ab-private-tabs-"));
+        for (const a of edges) {
+          a.pause();
+          a.currentTime = ms;
+        }
+        return edges.length;
+      }, ms);
+    const finish = () =>
+      p.evaluate(() => {
+        for (const a of document.getAnimations()) a.finish();
+      });
+
+    // Forward: the far edge leads and the near edge stays behind for a moment, so the mark is longer than any tab.
+    const longest = Math.max(
+      ...(await p.evaluate((vertical) => {
+        return [...document.querySelectorAll(".tab")].map((t) =>
+          vertical ? t.getBoundingClientRect().height : t.getBoundingClientRect().width,
+        );
+      }, vertical)),
+    );
+    await p.locator("#t3").click();
+    expect(await hold(100)).toBe(4);
+    let now = await along(p, "t3", vertical);
+    expect(now.mark.end - now.mark.start).toBeGreaterThan(longest * 1.3);
+    expect(now.mark.end).toBeLessThanOrEqual(now.tab.end + 8);
+    await finish();
+    now = await along(p, "t3", vertical);
+    expect(Math.abs(now.mark.start - now.tab.start)).toBeLessThan(0.6);
+    expect(Math.abs(now.mark.end - now.tab.end)).toBeLessThan(0.6);
+
+    // Back: now the near edge leads, and the mark stretches the other way.
+    await p.locator("#t1").click();
+    await hold(100);
+    now = await along(p, "t1", vertical);
+    expect(now.mark.end - now.mark.start).toBeGreaterThan(longest * 1.3);
+    expect(now.mark.start).toBeGreaterThanOrEqual(now.tab.start - 8);
+    await finish();
+    now = await along(p, "t1", vertical);
+    expect(Math.abs(now.mark.start - now.tab.start)).toBeLessThan(0.6);
+    expect(Math.abs(now.mark.end - now.tab.end)).toBeLessThan(0.6);
+  });
+
+test("a tab gives a little under a press and springs back", async ({ page: p }) => {
+  await open(
+    p,
+    [CSS.all],
+    `<style>*, *::before, *::after { transition: none !important }</style>${tabsPage("horizontal")}`,
+  );
+  expect(Number(await held(p, "t2", () => scaleOf(p, "t2")))).toBeCloseTo(0.96, 2);
+  expect(["none", "1"]).toContain(await scaleOf(p, "t2"));
+});
+
+const buttons = (appearance: string, theme = "light"): string => `
+  <style>*, *::before, *::after { transition: none !important }</style>
+  <div data-appearance="${appearance}" data-theme="${theme}" style="padding: 2rem; display: flex; gap: 1rem">
+    <button class="btn" id="n">Share</button>
+    <button class="btn btn-primary" id="b">Save</button>
+    <button class="btn btn-ghost" id="g">Cancel</button>
+    <div class="toolbar" style="display: flex"><button class="btn" id="i">In a bar</button></div>
+  </div>`;
+const look = (p: Page, id: string) =>
+  p.evaluate((id) => {
+    const style = getComputedStyle(document.getElementById(id)!);
+    return { scale: new DOMMatrix(style.transform).a, glow: style.backgroundImage, fill: style.backgroundColor };
+  }, id);
+/** Lightness of a computed oklch() or oklab() color, from 0 to 1. */
+const lightness = (color: string): number => Number(/^ok(?:lch|lab)\(([\d.]+)/.exec(color)?.[1] ?? Number.NaN);
+
+test("every button gives way under a press; in glass, one with its own glass also lights up", async ({ page: p }) => {
+  await open(p, [CSS.all], buttons("standard"));
+  for (const id of ["n", "b", "g", "i"]) {
+    const press = await held(p, id, () => look(p, id));
+    expect(press.scale, id).toBeCloseTo(0.97, 3);
+    expect(press.glow, id).toBe("none");
+  }
+
+  await open(p, [CSS.all], buttons("glass"));
+  for (const id of ["n", "b"]) {
+    const press = await held(p, id, () => look(p, id));
+    expect(press.scale, id).toBeCloseTo(0.97, 3);
+    expect(press.glow, id).toContain("radial-gradient");
+  }
+  // Ghost buttons and buttons in a glass bar have no glass of their own: no light.
+  for (const id of ["g", "i"])
+    expect((await held(p, id, () => look(p, id))).glow, id).toMatch(/^none$|oklab\(0 0 0 \/ 0\)/);
+  // The press doesn't darken the glass past its hover state, so the light reads; a Standard press does.
+  await p.locator("#n").hover();
+  const hover = await look(p, "n");
+  const press = await held(p, "n", () => look(p, "n"));
+  expect(lightness(press.fill)).toBeCloseTo(lightness(hover.fill), 3);
+  await open(p, [CSS.all], buttons("standard"));
+  await p.locator("#n").hover();
+  const flat = await look(p, "n");
+  expect(lightness((await held(p, "n", () => look(p, "n"))).fill)).toBeLessThan(lightness(flat.fill));
+});

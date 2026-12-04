@@ -1039,6 +1039,48 @@ test.describe("native behavior", () => {
       .evaluate((el) => [el.getAttribute("role"), el.getAttribute("aria-live"), el.getAttribute("aria-hidden")]);
     expect(tree).toEqual([null, null, "true"]);
   });
+
+  test("a busy button shows the spinner in the place of its icons, also with the icon stylesheet", async ({ page }) => {
+    await open(
+      page,
+      [CSS.all, "/packages/css/dist/components/icon.css"],
+      `<button type="button" class="btn btn-circle" aria-busy="true" aria-label="Add" id="a"><svg class="icon" viewBox="0 0 24 24"></svg></button>
+       <button type="button" class="btn" aria-busy="true" id="b"><svg class="icon" viewBox="0 0 24 24"></svg>Download</button>
+       <button type="button" class="btn" aria-busy="true" id="c">Next<svg viewBox="0 0 24 24"></svg></button>`,
+    );
+    for (const id of ["a", "b", "c"]) await expect(page.locator(`#${id} svg`), id).toBeHidden();
+    await expect(page.locator("#b")).toHaveText("Download");
+  });
+
+  test("a bare SVG in a button takes the size of an icon; the icon class and a width of its own win", async ({
+    page,
+  }) => {
+    await open(
+      page,
+      [CSS.all],
+      `<button type="button" class="btn" id="a"><svg viewBox="0 0 24 24"></svg>New file</button>
+       <button type="button" class="btn" id="b"><svg width="16" height="16" viewBox="0 0 24 24"></svg>Small</button>
+       <button type="button" class="btn" id="c" style="--ab-icon-size: 2rem"><svg viewBox="0 0 24 24"></svg>Big</button>`,
+    );
+    const size = (id: string) =>
+      page.locator(`#${id} svg`).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          width: r.width,
+          height: r.height,
+          font: Number.parseFloat(getComputedStyle(el.parentElement!).fontSize),
+        };
+      });
+    const bare = await size("a");
+    expect(bare.width).toBeCloseTo(bare.font * 1.25, 1);
+    expect(bare.height).toBeCloseTo(bare.font * 1.25, 1);
+    const own = await size("b");
+    expect([own.width, own.height]).toEqual([16, 16]);
+    expect((await size("c")).width).toBeCloseTo(32, 1);
+    // The label stays on one line.
+    const lines = await page.locator("#a").evaluate((el) => Math.round(el.getBoundingClientRect().height));
+    expect(lines).toBeLessThan(60);
+  });
 });
 
 test.describe("direction", () => {
