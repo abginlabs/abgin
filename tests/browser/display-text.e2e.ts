@@ -61,6 +61,8 @@ test("solid text in Standard, glass letters in Glass, and real text in both", as
   await open(page, SHEETS, scene("standard"));
   solid(await look(page));
   await expect(page.locator("#t")).toHaveText("9:41");
+  // An inline block, also on a <time>: Safari spreads the glass of plain inline text past its letters.
+  expect(await page.locator("#t").evaluate((el) => getComputedStyle(el).display)).toBe("inline-block");
 
   await open(page, SHEETS, scene("glass"));
   const glass = await look(page);

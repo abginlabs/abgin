@@ -495,12 +495,30 @@ test.describe("placement", () => {
 });
 
 test.describe("it grows out of its button", () => {
-  /** The transform origin of the panel, and its size, in px. */
+  /**
+   * The point the panel grows from, and its size, in px. It is measured from where the panel is drawn at half its size,
+   * because Firefox reports a wrong computed `transform-origin` (0 0) while a fallback position is in use, though it draws
+   * the right one.
+   */
   const growth = (page: Page): Promise<{ x: number; y: number; width: number; height: number }> =>
     page.evaluate(() => {
       const p = document.getElementById("p")!;
-      const [x = 0, y = 0] = getComputedStyle(p).transformOrigin.split(" ").map(parseFloat);
-      return { x: Math.round(x), y: Math.round(y), width: p.offsetWidth, height: p.offsetHeight };
+      const { transition, scale } = p.style;
+      p.style.transition = "none";
+      p.style.scale = "1";
+      const whole = p.getBoundingClientRect();
+      p.style.scale = "0.5";
+      const half = p.getBoundingClientRect();
+      p.style.scale = scale;
+      // Settle the old scale before the transition comes back, so that it does not animate back.
+      p.getBoundingClientRect();
+      p.style.transition = transition;
+      return {
+        x: Math.round(2 * (half.left - whole.left)),
+        y: Math.round(2 * (half.top - whole.top)),
+        width: p.offsetWidth,
+        height: p.offsetHeight,
+      };
     });
 
   for (const dir of ["ltr", "rtl"] as const)
@@ -637,8 +655,11 @@ test.describe("it grows out of its button", () => {
         .find((a): a is CSSTransition => a instanceof CSSTransition && a.transitionProperty === "scale");
       return scale ? Number(scale.effect!.getComputedTiming().duration) : null;
     });
-    expect(closing).not.toBeNull();
-    expect(closing!).toBeLessThan(200);
+    // A closing popover can stay on top only where the browser knows `overlay`. Elsewhere (Firefox) it goes at once.
+    if (await page.evaluate(() => window.CSS.supports("overlay", "auto"))) {
+      expect(closing).not.toBeNull();
+      expect(closing!).toBeLessThan(200);
+    } else expect(closing).toBeNull();
     await expect.poll(() => isOpen(page, "p")).toBe(false);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
