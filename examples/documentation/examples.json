@@ -255,6 +255,10 @@
         "assets/optical-background.png"
       ],
       "components": {
+        "display-text": {
+          "anchor": "display-text",
+          "interaction": "static"
+        },
         "navbar": {
           "anchor": "navbar",
           "interaction": "optical"

@@ -166,6 +166,16 @@
       "budget": 2000,
       "accepted": 1590
     },
+    "css-display-text": {
+      "what": "Optional component CSS: display-text (increment)",
+      "budget": 350,
+      "accepted": 242
+    },
+    "css-glass-display-text": {
+      "what": "Optional glass rules: display-text (increment)",
+      "budget": 400,
+      "accepted": 241
+    },
     "css-kbd": {
       "what": "Optional component CSS: kbd (increment)",
       "budget": 350,

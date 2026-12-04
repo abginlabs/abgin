@@ -769,6 +769,22 @@
       "code-line-removed",
       "code-scroll"
     ],
+    "display-text": [
+      "display-text",
+      "display-text-accent",
+      "display-text-error",
+      "display-text-info",
+      "display-text-lg",
+      "display-text-md",
+      "display-text-neutral",
+      "display-text-primary",
+      "display-text-secondary",
+      "display-text-sm",
+      "display-text-success",
+      "display-text-warning",
+      "display-text-xl",
+      "display-text-xs"
+    ],
     "divider": [
       "divider"
     ],
@@ -1388,6 +1404,13 @@
     "--ab-control-text-xl",
     "--ab-control-text-xs",
     "--ab-direction-sign",
+    "--ab-display-text-blur",
+    "--ab-display-text-color",
+    "--ab-display-text-rim",
+    "--ab-display-text-rim-width",
+    "--ab-display-text-size",
+    "--ab-display-text-tracking",
+    "--ab-display-text-weight",
     "--ab-divider-color",
     "--ab-divider-space",
     "--ab-drawer-bg",

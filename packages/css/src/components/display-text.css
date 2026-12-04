@@ -1,0 +1,43 @@
+/* Display text: <time class="display-text">9:41</time>. Large text, such as a clock or a big number, whose letters turn into glass
+   in the glass appearance (glass/display-text.css). Here it is solid text in its color: in the standard appearance, and wherever
+   glass is off. It stays real text, so it can be read aloud, selected, and copied. For large text only: glass letters at body
+   size are hard to read, so the sizes start at a large title. */
+
+@layer abgin.components {
+  .display-text {
+    --ab-display-text-size: 4.5rem;
+    --ab-display-text-weight: var(--ab-weight-bold);
+    --ab-display-text-tracking: -0.03em;
+    /* The glass letters (glass/display-text.css). */
+    --ab-display-text-blur: 0.05em;
+    --ab-display-text-rim: color-mix(in oklab, white 60%, transparent);
+    --ab-display-text-rim-width: 0.016em;
+
+    max-inline-size: 100%;
+    color: var(--ab-display-text-color, currentcolor);
+    font-size: var(--ab-display-text-size);
+    font-weight: var(--ab-display-text-weight);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--ab-display-text-tracking);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  /* @colors */
+
+  .display-text-xs {
+    --ab-display-text-size: 2.125rem;
+  }
+  .display-text-sm {
+    --ab-display-text-size: 3rem;
+  }
+  .display-text-md {
+    --ab-display-text-size: 4.5rem;
+  }
+  .display-text-lg {
+    --ab-display-text-size: 6.5rem;
+  }
+  .display-text-xl {
+    --ab-display-text-size: 9.5rem;
+  }
+}
