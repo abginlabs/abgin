@@ -125,13 +125,16 @@ test("behaviors work in the preview: menus, dialogs, tabs, tooltips, and toasts,
   await page.keyboard.press("ArrowDown");
   await expect.poll(() => page.evaluate(() => document.activeElement?.textContent)).toBe("New");
   await expect(page.locator("#engine")).toContainText("demo-menu");
-  expect(
-    await page.evaluate(() => {
-      const button = document.querySelector("#specimen .btn")!.getBoundingClientRect();
-      const panel = document.getElementById("demo-menu")!.getBoundingClientRect();
-      return panel.bottom <= button.top && Math.abs(panel.right - button.right) < 1.5;
-    }),
-  ).toBe(true);
+  // Where it is once it has grown out of its button.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const button = document.querySelector("#specimen .btn")!.getBoundingClientRect();
+        const panel = document.getElementById("demo-menu")!.getBoundingClientRect();
+        return panel.bottom <= button.top && Math.abs(panel.right - button.right) < 1.5;
+      }),
+    )
+    .toBe(true);
   await page.keyboard.press("Escape");
   await page.selectOption("#direction", "rtl");
   await page.selectOption("#state", "submenu");

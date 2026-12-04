@@ -494,6 +494,160 @@ test.describe("placement", () => {
   });
 });
 
+test.describe("it grows out of its button", () => {
+  /** The transform origin of the panel, and its size, in px. */
+  const growth = (page: Page): Promise<{ x: number; y: number; width: number; height: number }> =>
+    page.evaluate(() => {
+      const p = document.getElementById("p")!;
+      const [x = 0, y = 0] = getComputedStyle(p).transformOrigin.split(" ").map(parseFloat);
+      return { x: Math.round(x), y: Math.round(y), width: p.offsetWidth, height: p.offsetHeight };
+    });
+
+  for (const dir of ["ltr", "rtl"] as const)
+    test(`without the script, from the side it is placed on and the edge it is aligned with (${dir})`, async ({
+      page,
+    }) => {
+      await overlayPage(page, [CSS.all], `<div dir="${dir}">${PANEL()}</div>`);
+      const rtl = dir === "rtl";
+      // [placement, x and y as fractions of the panel, in left-to-right terms]
+      const cases: [string, number, number][] = [
+        ["", 0.5, 0],
+        ["block-end start", 0, 0],
+        ["block-end end", 1, 0],
+        ["block-start end", 1, 1],
+        ["block-start center", 0.5, 1],
+        ["inline-end center", 0, 0.5],
+        ["inline-start start", 1, 0],
+      ];
+      for (const [placement, fx, fy] of cases) {
+        await page.evaluate((value) => {
+          const p = document.getElementById("p")!;
+          if (value) p.setAttribute("data-placement", value);
+          else p.removeAttribute("data-placement");
+        }, placement);
+        await page.locator("#open").click();
+        expect(await isOpen(page, "p")).toBe(true);
+        const g = await growth(page);
+        expect({ x: g.x, y: g.y }, placement || "default").toEqual({
+          x: Math.round((rtl ? 1 - fx : fx) * g.width),
+          y: Math.round(fy * g.height),
+        });
+        await page.keyboard.press("Escape");
+      }
+    });
+
+  for (const way of ["anchors", "script"] as const)
+    test(`with the script, from the middle of its button, also when it was flipped (${way})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1000, height: 720 });
+      await overlayPage(page, [CSS.all], `${way === "script" ? NO_ANCHORS : ""}${PANEL("block-end start")}`);
+      if (way === "script") await withoutAnchors(page);
+      await mountRoot(page, "popover");
+      const style = (): Promise<string> => page.evaluate(() => document.getElementById("p")!.style.cssText);
+      const before = await style();
+      for (const top of [300, 660]) {
+        await page.evaluate((top) => {
+          document.getElementById("open")!.style.top = `${String(top)}px`;
+        }, top);
+        await page.locator("#open").click();
+        await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "true");
+        const a = await rect(page, "#open");
+        const p = await rect(page, "#p");
+        // Below it grows from its top edge, flipped above from its bottom edge; across, from the middle of the button.
+        expect(p.top > a.top, `button at ${String(top)}`).toBe(top === 300);
+        const g = await growth(page);
+        expect(g, `button at ${String(top)}`).toEqual({
+          x: Math.round((a.left + a.right) / 2 - p.left),
+          y: top === 300 ? 0 : g.height,
+          width: g.width,
+          height: g.height,
+        });
+        await page.keyboard.press("Escape");
+        await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "false");
+        await expect.poll(style).toBe(before);
+      }
+    });
+
+  test("styles of the author's own stay: an own origin wins, and nothing else is taken away", async ({ page }) => {
+    await overlayPage(page, [CSS.all], PANEL());
+    await mountRoot(page, "popover");
+    const style = (): Promise<string> => page.evaluate(() => document.getElementById("p")!.style.cssText);
+    await page.evaluate(() => {
+      document.getElementById("p")!.style.maxBlockSize = "80px";
+    });
+    const before = await style();
+    await page.locator("#open").click();
+    await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "true");
+    expect(await style()).toContain("transform-origin");
+    expect(await style()).toContain("max-block-size: 80px");
+    await page.keyboard.press("Escape");
+    await expect.poll(style).toBe(before);
+
+    await page.evaluate(() => {
+      document.getElementById("p")!.style.transformOrigin = "10px 20px";
+    });
+    const own = await style();
+    await page.locator("#open").click();
+    await expect(page.locator("#open")).toHaveAttribute("aria-expanded", "true");
+    expect(await style()).toBe(own);
+    await page.keyboard.press("Escape");
+    await expect.poll(style).toBe(own);
+  });
+
+  test("from half its size on the smooth spring, back the same way faster, and not at all with reduced motion", async ({
+    page,
+  }) => {
+    await overlayPage(page, [CSS.all], PANEL("block-end start"), { motion: true });
+    await mountRoot(page, "popover");
+    /** The panel at the start of its scale transition, and the timing of that transition. */
+    const atStart = (): Promise<{ width: number; top: number; duration: number; easing: string } | null> =>
+      page.evaluate(() => {
+        const p = document.getElementById("p")!;
+        const scale = p
+          .getAnimations()
+          .find((a): a is CSSTransition => a instanceof CSSTransition && a.transitionProperty === "scale");
+        if (!scale) return null;
+        scale.pause();
+        scale.currentTime = 0;
+        const r = p.getBoundingClientRect();
+        const timing = scale.effect!.getComputedTiming();
+        const out = {
+          width: Math.round(r.width),
+          top: Math.round(r.top),
+          duration: Number(timing.duration),
+          easing: timing.easing ?? "",
+        };
+        scale.finish();
+        return out;
+      });
+    await page.locator("#open").click();
+    const opening = await atStart();
+    const open = await rect(page, "#p");
+    expect(opening).not.toBeNull();
+    expect(opening!.width).toBe(Math.round((open.right - open.left) / 2));
+    // It grows from its edge at the button, which stays where it is.
+    expect(opening!.top).toBe(Math.round(open.top));
+    expect(opening!.duration).toBeGreaterThan(600);
+    expect(opening!.easing).toContain("linear(");
+
+    await page.keyboard.press("Escape");
+    const closing = await page.evaluate(() => {
+      const scale = document
+        .getElementById("p")!
+        .getAnimations()
+        .find((a): a is CSSTransition => a instanceof CSSTransition && a.transitionProperty === "scale");
+      return scale ? Number(scale.effect!.getComputedTiming().duration) : null;
+    });
+    expect(closing).not.toBeNull();
+    expect(closing!).toBeLessThan(200);
+    await expect.poll(() => isOpen(page, "p")).toBe(false);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.locator("#open").click();
+    expect(await atStart()).toBeNull();
+    expect(await page.evaluate(() => getComputedStyle(document.getElementById("p")!).scale)).toMatch(/^(none|1)$/);
+  });
+});
+
 test.describe("changes of the document while something is open", () => {
   for (const way of ["anchors", "script"] as const)
     test(`the button is replaced: the panel stays, belongs to the new one, and returns focus there (${way})`, async ({

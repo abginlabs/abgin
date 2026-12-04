@@ -12,6 +12,8 @@
     --ab-tooltip-border: transparent;
     --ab-tooltip-shadow: var(--ab-elevation-2);
     --ab-tooltip-radius: var(--ab-radius-control);
+    /* A hint does not travel: it only swells a little. */
+    --ab-private-tooltip-grow: 0.9;
 
     inline-size: fit-content;
     padding-block: calc(var(--ab-space) * 1);
@@ -24,11 +26,12 @@
   .tooltip:where(:not([data-placement~="start"], [data-placement~="end"])) {
     --ab-private-align-block: span-all;
     --ab-private-align-inline: span-all;
+    --ab-private-origin-cross: 0;
   }
   .tooltip:where(
     :not([data-placement~="block-end"], [data-placement~="inline-start"], [data-placement~="inline-end"])
   ) {
     --ab-private-side: self-block-start;
-    --ab-private-enter: 1;
+    --ab-private-origin-block: 1;
   }
 }
