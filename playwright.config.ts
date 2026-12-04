@@ -64,10 +64,10 @@ export default defineConfig({
     },
     {
       // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
-      // component contract, the disabled states, and the toggle's motion, which catch a style or a gesture that only
+      // component contract, the disabled states, and how the controls move, which catch a style or a gesture that only
       // works in Chromium and Firefox; real Safari stays a release check.
       name: "webkit",
-      testMatch: ["contract.e2e.ts", "disabled.e2e.ts", "toggle.e2e.ts"],
+      testMatch: ["contract.e2e.ts", "controls-motion.e2e.ts", "disabled.e2e.ts", "toggle.e2e.ts"],
       use: { ...devices["Desktop Safari"] },
     },
   ],
