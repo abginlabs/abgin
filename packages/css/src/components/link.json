@@ -6,6 +6,10 @@
   "modifiers": {
     "color": true
   },
+  "defaults": { "color": "primary" },
+  "exceptions": {
+    "size": "A link takes the size of the text it sits in."
+  },
   "color": ["ink"],
   "surfaces": []
 }

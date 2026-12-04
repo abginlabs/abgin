@@ -36,8 +36,17 @@ reserved word: it was approved with the catalog (section 13), and the field has 
 
 `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`.
 
-No color modifier means the component's default: neutral for buttons and badges, primary for selection controls, ranges, progress, and
-links, and the border or base colors for fields and alerts.
+Without a color modifier, a component shows its default color. Each component names it in its metadata (`defaults.color`), and
+`@abgin/css/components.json` publishes it, so tools and documentation can show it:
+
+| Default | Components | Why |
+|---|---|---|
+| `primary` | checkbox, radio, toggle, range, progress, link | They show a choice or a value, so they carry your brand color |
+| `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
+| `none` | alert, icon, input, select, textarea, segmented, toast | They use the theme's base colors until you pick one. An icon takes the color of the text around it, and the segmented control has a plain thumb, as on iOS |
+
+For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
+green one. Section 2.8 lists the components that take no colors, and why.
 
 Variants that use a color as text (`soft`, `outline`, `ghost`, `link`, and links themselves) mix it with the text color of the theme
 until it has 4.5:1 on every base color and on its own soft fill (D-89).
@@ -127,6 +136,42 @@ may reuse them.
 With prefix `ab-`, classes become `ab-btn ab-btn-primary` and prefixed appearance attributes include
 `data-ab-theme` and `data-ab-appearance`. Keep `dir`, `data-copy-from`, and `data-copy-status` literal.
 Custom properties always use `--ab-`.
+
+### 2.8 Colors and sizes for every component
+
+Every component takes the eight semantic colors and the five sizes, unless there is a good reason not to. That reason is
+written in the component's metadata (`exceptions`) and repeated here, so a missing class is never an accident. The unit tests
+fail when a component has neither the classes nor a reason.
+
+| Component | Colors | Sizes |
+|---|---|---|
+| accordion | A disclosure takes the colors of the surface it sits on. Put color on its content instead. | Yes |
+| appbar | Bars take their colors from the theme and the material, so every screen matches. | Bars have one height, as on iOS. Their content sets the rest. |
+| breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
+| code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
+| divider | Not yet (see below) | A divider is a line. Its thickness and spacing come from tokens. |
+| drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
+| join | Join only groups other components, and each of them keeps its own color. | Yes |
+| kbd | A key should look like a key wherever it appears. | Not yet (see below) |
+| link | Yes | A link takes the size of the text it sits in. |
+| list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Not yet (see below) |
+| modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
+| sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
+| shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
+| tabbar | Not yet (see below) | The tab bar has one height, as on iOS. |
+| table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
+| toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+
+Some components should take colors or sizes and do not yet. They are listed as gaps in the tests and will get the classes
+in a coming release:
+
+- **Colors:** card (for its soft and outline variants), divider, menu, pagination, sidebar, spinner, tab bar, tabs, tooltip.
+- **Sizes:** alert, kbd (it has only `sm` and `lg`), list, toast, tooltip.
 
 ## 3. Theme and appearance inheritance
 

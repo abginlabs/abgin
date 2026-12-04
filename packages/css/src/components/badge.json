@@ -8,6 +8,7 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "variant": ["soft", "outline"]
   },
+  "defaults": { "color": "neutral" },
   "color": ["content", "ink"],
   "surfaces": []
 }
