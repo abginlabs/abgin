@@ -1,0 +1,234 @@
+// The component contract (COMPONENT_STANDARD.md sections 2.1, 2.2, 2.3, and 2.8), for every component in every appearance,
+// theme, and direction. Each color, size, and variant a component claims in its metadata must change what it draws; the
+// default color must look like no color class at all; the eight colors must look different from each other; and the sizes
+// must grow from xs to xl. components.e2e.ts checks the same idea once, in the standard appearance; this file checks the
+// whole grid, so a modifier that only works in light mode, or only in Standard, fails here.
+
+import { readFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { CSS, open } from "./helpers.ts";
+
+interface Published {
+  name: string;
+  base: string;
+  css: string;
+  glass: string | null;
+  optional?: true;
+  modifiers: { color: boolean; size: string[]; variant: string[] };
+  defaults: { color?: string };
+}
+const components = (
+  JSON.parse(readFileSync(new URL("../../packages/css/dist/components.json", import.meta.url), "utf8")) as {
+    components: Published[];
+  }
+).components;
+
+const ROLES = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error"];
+const SIZES = ["xs", "sm", "md", "lg", "xl"];
+const DIST = "/packages/css/dist";
+
+// A color class that looks exactly like the component without one, although the default is not that color: a neutral
+// toast keeps the strong border of the plain toast.
+const LOOKS_LIKE_DEFAULT = ["toast-neutral"];
+
+/** Markup of one component with the given classes. Elements marked `probe` are read along with the root. */
+function markup(c: Published, cls: string): string {
+  switch (c.base) {
+    case "checkbox":
+    case "toggle":
+      return `<input class="${cls}" type="checkbox" checked aria-label="x">`;
+    case "radio":
+      return `<input class="${cls}" type="radio" checked aria-label="x">`;
+    case "range":
+      return `<input class="${cls}" type="range" aria-label="x">`;
+    case "input":
+      return `<input class="${cls}" aria-label="x" value="x">`;
+    case "select":
+      return `<select class="${cls}" aria-label="x"><option>x</option></select>`;
+    case "textarea":
+      return `<textarea class="${cls}" aria-label="x">x</textarea>`;
+    case "progress":
+      return `<progress class="${cls}" value="1" max="2" aria-label="x"></progress>`;
+    case "btn":
+      return `<button type="button" class="${cls}">Save</button>`;
+    case "link":
+      return `<a class="${cls}" href="#x">Read more</a>`;
+    case "icon":
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5"/></svg>`;
+    case "kbd":
+      return `<kbd class="${cls}">K</kbd>`;
+    case "badge":
+      return `<span class="${cls}">New</span>`;
+    case "alert":
+      return `<div class="${cls}" role="status"><span>Saved</span></div>`;
+    case "toast":
+      return `<div class="${cls}" role="status"><span>Saved</span></div>`;
+    case "spinner":
+      return `<span class="${cls}" aria-hidden="true"></span>`;
+    case "search":
+      return `<form class="${cls}" role="search"><input class="search-input probe" type="search" aria-label="Search" value="x"></form>`;
+    case "segmented":
+      return `<fieldset class="${cls}" aria-label="x"><label class="segmented-item probe"><input type="radio" name="s" checked>One</label><label class="segmented-item probe"><input type="radio" name="s">Two</label></fieldset>`;
+    case "sidebar":
+      return `<nav class="${cls}" aria-label="x"><ul class="sidebar-menu"><li><a class="sidebar-item probe" href="#x" aria-current="page"><span class="sidebar-label">One</span></a></li><li><a class="sidebar-item probe" href="#y"><span class="sidebar-label">Two</span></a></li></ul></nav>`;
+    case "table":
+      return `<table class="${cls}"><tbody><tr><td>x</td></tr><tr><td class="probe">x</td></tr></tbody></table>`;
+    case "accordion":
+      return `<div class="${cls}"><details class="accordion-item"><summary class="probe">x</summary></details></div>`;
+    case "join":
+      return `<div class="${cls}"><button type="button" class="btn join-item probe">x</button><button type="button" class="btn join-item">y</button></div>`;
+    case "field":
+      return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input" id="x"></div>`;
+    case "card":
+      return `<div class="${cls}"><div class="card-body probe"><h3 class="card-title probe">x</h3></div></div>`;
+    case "menu":
+      return `<ul class="${cls}"><li><button type="button" class="menu-item probe">x</button></li></ul>`;
+    case "dropdown":
+      return `<div class="${cls}"><button type="button" class="btn probe">x</button><div class="dropdown-menu"><ul class="menu"><li><button type="button" class="menu-item probe">x</button></li></ul></div></div>`;
+    case "navbar":
+    case "toolbar":
+      return `<div class="${cls}"><button type="button" class="btn probe">x</button></div>`;
+    case "tabs":
+      return `<div class="${cls}"><div class="tabs-list probe" role="tablist"><button type="button" class="tab probe" role="tab" aria-selected="true">x</button><button type="button" class="tab probe" role="tab" aria-selected="false">y</button></div></div>`;
+    case "breadcrumbs":
+    case "pagination":
+      return `<nav class="${cls}"><ol><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;
+    default:
+      return `<div class="${cls}">x</div>`;
+  }
+}
+
+/** What each markup draws: the computed styles of the root, its probes, and their generated boxes, and the root's size. */
+async function draw(
+  page: import("@playwright/test").Page,
+  items: string[],
+): Promise<{ look: string; width: number; height: number }[]> {
+  return page.evaluate((list) => {
+    const PROPS = [
+      "color",
+      "background-color",
+      "background-image",
+      "border-top-color",
+      "border-bottom-color",
+      "border-left-color",
+      "border-right-color",
+      "border-top-width",
+      "outline-color",
+      "box-shadow",
+      "fill",
+      "stroke",
+      "width",
+      "height",
+      "padding-top",
+      "padding-left",
+      "font-size",
+      "font-weight",
+      "text-decoration-line",
+      "border-top-left-radius",
+      "backdrop-filter",
+      "opacity",
+    ];
+    const host = document.getElementById("host") as HTMLElement;
+    return list.map((html) => {
+      host.innerHTML = html;
+      const root = host.firstElementChild as HTMLElement;
+      const parts = [root, ...root.querySelectorAll(".probe")];
+      const look = parts
+        .flatMap((el) =>
+          [null, "::before", "::after"].map((pseudo) => {
+            const style = getComputedStyle(el, pseudo);
+            return PROPS.map((p) => style.getPropertyValue(p)).join(";");
+          }),
+        )
+        // The parts of range and progress are not computable; their tokens are, resolved by an element of the same class.
+        .concat(
+          (() => {
+            const probe = document.createElement("i");
+            probe.className = root.getAttribute("class") ?? "";
+            probe.style.cssText =
+              "display: block; color: var(--ab-range-color, var(--ab-progress-color)); inline-size: var(--ab-range-size, 0px)";
+            host.append(probe);
+            const { color, width } = getComputedStyle(probe);
+            probe.remove();
+            return [color, width];
+          })(),
+        )
+        .join("/");
+      const box = root.getBoundingClientRect();
+      return { look, width: box.width, height: box.height };
+    });
+  }, items);
+}
+
+for (const appearance of ["standard", "glass"] as const)
+  for (const theme of ["light", "dark"] as const)
+    for (const dir of ["ltr", "rtl"] as const)
+      test(`every color, size, and variant works (${appearance}, ${theme}, ${dir})`, async ({ page }) => {
+        // Optional components are not in the bundles: each brings its own stylesheet, and a glass one if it has surfaces.
+        const optional = components.filter((c) => c.optional);
+        const sheets =
+          appearance === "standard"
+            ? [CSS.standard, ...optional.map((c) => `${DIST}/${c.css}`)]
+            : [CSS.all, ...optional.flatMap((c) => [`${DIST}/${c.css}`, ...(c.glass ? [`${DIST}/${c.glass}`] : [])])];
+        await open(
+          page,
+          sheets,
+          `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>
+           <div data-appearance="${appearance}" data-theme="${theme}" dir="${dir}" style="padding: 1rem">
+             <div id="host" style="inline-size: 40rem"></div>
+           </div>`,
+        );
+        const problems: string[] = [];
+        let checked = 0;
+        for (const c of components) {
+          const m = c.modifiers;
+          const plain = markup(c, c.base);
+          const colors = m.color ? ROLES : [];
+          const words = [...colors, ...m.size, ...m.variant];
+          if (!words.length) continue;
+          const [base, ...drawn] = await draw(page, [
+            plain,
+            ...words.map((w) => markup(c, `${c.base} ${c.base}-${w}`)),
+          ]);
+          if (!base) continue;
+          const of = (word: string): { look: string; width: number; height: number } =>
+            drawn[words.indexOf(word)] ?? { look: "", width: 0, height: 0 };
+
+          for (const word of words) {
+            checked++;
+            const name = `${c.base}-${word}`;
+            const same = of(word).look === base.look;
+            // md is the default size. The default color looks like no color class in the standard appearance; glass may
+            // tint a named color where the plain component stays clear.
+            if (word === "md") {
+              if (!same) problems.push(`${name} should look like ${c.base}`);
+            } else if (word === c.defaults.color) {
+              if (appearance === "standard" && !same)
+                problems.push(`${name} is the default and should look like ${c.base}`);
+            } else if (same && !LOOKS_LIKE_DEFAULT.includes(name)) problems.push(`${name} changes nothing`);
+          }
+
+          // Eight colors, eight looks.
+          const looks = new Map<string, string>();
+          for (const role of colors) {
+            const other = looks.get(of(role).look);
+            if (other) problems.push(`${c.base}-${role} looks like ${c.base}-${other}`);
+            looks.set(of(role).look, role);
+          }
+
+          // Sizes grow: never smaller than the size before, and xl larger than xs. Hidden overlays have no size to grow.
+          if (m.size.length === SIZES.length && base.height > 0) {
+            const boxes = SIZES.map((s) => of(s));
+            for (let i = 1; i < boxes.length; i++) {
+              const [a, b] = [boxes[i - 1], boxes[i]];
+              if (a && b && (b.height < a.height - 0.5 || b.width < a.width - 0.5))
+                problems.push(`${c.base}-${SIZES[i] ?? ""} is smaller than ${c.base}-${SIZES[i - 1] ?? ""}`);
+            }
+            const [xs, xl] = [boxes[0], boxes[4]];
+            if (xs && xl && xl.height <= xs.height && xl.width <= xs.width)
+              problems.push(`${c.base}-xl is not larger than ${c.base}-xs`);
+          }
+        }
+        expect(checked).toBeGreaterThan(200);
+        expect(problems).toEqual([]);
+      });
