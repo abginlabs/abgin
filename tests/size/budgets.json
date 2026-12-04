@@ -59,7 +59,7 @@
     "css-dropdown": {
       "what": "One component's CSS: dropdown (increment)",
       "budget": 1050,
-      "accepted": 850
+      "accepted": 934
     },
     "css-field": {
       "what": "One component's CSS: field (increment)",
@@ -199,7 +199,7 @@
     "css-popover": {
       "what": "One component's CSS: popover (increment)",
       "budget": 1000,
-      "accepted": 777
+      "accepted": 864
     },
     "css-progress": {
       "what": "One component's CSS: progress (increment)",
@@ -259,7 +259,7 @@
     "css-tooltip": {
       "what": "One component's CSS: tooltip (increment)",
       "budget": 950,
-      "accepted": 718
+      "accepted": 796
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
@@ -289,7 +289,7 @@
     "css-glass-dropdown": {
       "what": "Glass rules of one component: dropdown (increment)",
       "budget": 350,
-      "accepted": 127
+      "accepted": 153
     },
     "css-glass-join": {
       "what": "Glass rules of one component: join (increment)",
@@ -309,7 +309,7 @@
     "css-glass-popover": {
       "what": "Glass rules of one component: popover (increment)",
       "budget": 350,
-      "accepted": 125
+      "accepted": 144
     },
     "css-glass-radio": {
       "what": "Glass rules of one component: radio (increment)",
@@ -349,7 +349,7 @@
     "css-glass-tooltip": {
       "what": "Glass rules of one component: tooltip (increment)",
       "budget": 350,
-      "accepted": 129
+      "accepted": 172
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
@@ -364,22 +364,22 @@
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
       "budget": 7750,
-      "accepted": 7643
+      "accepted": 7749
     },
     "css-standard": {
       "what": "Complete standard CSS",
       "budget": 15500,
-      "accepted": 15032
+      "accepted": 15149
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3100,
-      "accepted": 3098
+      "accepted": 3043
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
       "budget": 18500,
-      "accepted": 18130
+      "accepted": 18192
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -409,7 +409,7 @@
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
       "budget": 16700,
-      "accepted": 16134
+      "accepted": 16251
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -424,7 +424,7 @@
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
       "budget": 4200,
-      "accepted": 3770
+      "accepted": 3977
     },
     "js-toolbar": {
       "what": "One behavior with its runtime: toolbar",
@@ -434,17 +434,17 @@
     "js-dropdown": {
       "what": "One behavior with its runtime: dropdown with menus",
       "budget": 6600,
-      "accepted": 6100
+      "accepted": 6302
     },
     "js-popover": {
       "what": "One behavior with its runtime: popover",
       "budget": 4800,
-      "accepted": 4438
+      "accepted": 4647
     },
     "js-tooltip": {
       "what": "One behavior with its runtime: tooltip",
       "budget": 4500,
-      "accepted": 4135
+      "accepted": 4345
     },
     "js-modal": {
       "what": "One behavior with its runtime: modal",
@@ -464,12 +464,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 13700,
-      "accepted": 13242
+      "accepted": 13436
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2250,
-      "accepted": 2195
+      "accepted": 2207
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -514,7 +514,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3150,
-      "accepted": 3019
+      "accepted": 3030
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -524,12 +524,12 @@
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
       "budget": 15700,
-      "accepted": 15098
+      "accepted": 15261
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
       "budget": 18700,
-      "accepted": 18203
+      "accepted": 18229
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -549,12 +549,12 @@
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 16500,
-      "accepted": 15838
+      "accepted": 15972
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 21000,
-      "accepted": 20608
+      "accepted": 20720
     }
   }
 }

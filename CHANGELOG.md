@@ -31,6 +31,11 @@
   your finger. Ghost and link buttons, and buttons inside a glass bar, stay as they were. Tabs give way a little when pressed, and with `@abgin/ui/tabs` their
   mark stretches toward the tab you pick and then catches up, like the segmented control
   ([button](docs/components/button.md), [tabs](docs/components/tabs.md)).
+- Menus and popovers grow out of the button that opened them, on a spring, and shrink back toward it when they close, as on
+  iOS. They grow from the side they open on, also when there was no room and they flipped above the button. Tooltips swell
+  a little instead of sliding. With `@abgin/ui/dropdown`, `popover`, or `tooltip` the panel grows out of the middle of its
+  control ([dropdown](docs/components/dropdown.md#how-it-moves), [popover](docs/components/popover.md#how-it-moves),
+  [tooltip](docs/components/tooltip.md#how-it-moves)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon
   stylesheet was loaded. The spinner now takes the place of the icons. A bare SVG in a button, without a `width`, is now
   drawn at icon size instead of filling the button.

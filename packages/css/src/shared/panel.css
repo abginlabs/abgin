@@ -1,6 +1,9 @@
 /* A floating panel (CLASS of the component NAME): an opaque surface above the page. `display` is never set: a closed popover
-   is hidden by the browser, and an open one is a block. */
+   is hidden by the browser, and an open one is a block. It grows out of what opened it, and shrinks back toward it as it
+   fades out: from the side it is placed on (--ab-private-origin-inline and -block, -1 to 1, set by anchored.css), or from
+   the point a script measured (@abgin/ui/position sets transform-origin). */
 .CLASS {
+  --ab-private-NAME-grow: 0.5;
   --ab-private-NAME-fill: var(--ab-color-base-100);
   --ab-NAME-bg: var(--ab-private-NAME-fill);
   --ab-NAME-fg: var(--ab-color-base-content);
@@ -22,25 +25,31 @@
   overflow: auto;
   overflow-wrap: break-word;
   overscroll-behavior: contain;
+  transform-origin: calc(50% + 50% * var(--ab-private-origin-inline, 0) * var(--ab-direction-sign))
+    calc(50% + 50% * var(--ab-private-origin-block, -1));
   transition:
     opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-    translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
 }
 .CLASS:where([popover]:not(:popover-open)) {
   opacity: 0;
+  scale: calc(1 - (1 - var(--ab-private-NAME-grow)) * var(--ab-motion-scale));
+  transition:
+    opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
 }
 @starting-style {
   .CLASS:where(:popover-open) {
     opacity: 0;
-    translate: 0 calc(var(--ab-space) * var(--ab-private-enter, -1) * var(--ab-motion-scale));
+    scale: calc(1 - (1 - var(--ab-private-NAME-grow)) * var(--ab-motion-scale));
   }
 }
 /* The way out, where an element can stay in the top layer meanwhile. Elsewhere it disappears at once. */
 @supports (overlay: auto) {
-  .CLASS {
+  .CLASS:where([popover]:not(:popover-open)) {
     transition:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       display calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete,
       overlay calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete;
   }

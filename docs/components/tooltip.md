@@ -58,6 +58,15 @@ The tooltip fits within the viewport and flips when space is limited.
 
 Placement and text follow the direction.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Show | The tooltip fades in and swells a little toward its control, from 90% of its size |
+| Hide | It fades out and shrinks back, quickly |
+
+A tooltip only hints, so it doesn't travel as far as a menu. With reduced motion it appears and disappears at once.
+
 ## Standard and glass
 
 The standard tooltip is dark on light pages and light on dark ones. In the glass appearance it is an overlay surface with the colors of the
