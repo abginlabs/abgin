@@ -1101,6 +1101,7 @@
     ],
     "sheet": [
       "sheet",
+      "sheet-actions",
       "sheet-body",
       "sheet-button",
       "sheet-expanded",
@@ -1824,6 +1825,7 @@
     "--ab-sheet-shadow",
     "--ab-sheet-size",
     "--ab-sheet-top",
+    "--ab-sheet-wide",
     "--ab-shell-aside-width",
     "--ab-shell-gap",
     "--ab-shell-height",

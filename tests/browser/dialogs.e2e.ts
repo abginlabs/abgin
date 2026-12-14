@@ -624,3 +624,113 @@ test.describe("alert", () => {
     }
   });
 });
+
+const SHEET_CSS = [CSS.all, "/packages/css/dist/components/sheet.css", "/packages/css/dist/glass/sheet.css"];
+const ACTIONS = `
+  <button type="button" class="btn" command="show-modal" commandfor="s" id="open">Close</button>
+  <div id="viewport" style="position: fixed; inset: 0; pointer-events: none"></div>
+  <dialog class="sheet sheet-actions" id="s" aria-labelledby="s-title" closedby="any">
+    <form class="sheet-body" method="dialog">
+      <h2 class="sheet-title" id="s-title">Save this draft?</h2>
+      <p id="s-text">You can finish it later from Drafts.</p>
+      <button class="btn btn-soft btn-error" value="delete" id="delete">Delete draft</button>
+      <button class="btn btn-soft btn-primary" value="save" id="save">Save draft</button>
+      <button class="btn btn-soft" value="cancel" id="cancel" autofocus>Cancel</button>
+    </form>
+  </dialog>`;
+const showSheet = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    (document.getElementById("s") as HTMLDialogElement).showModal();
+  });
+
+test.describe("action sheet", () => {
+  test("rises within reach of the thumb, its choices capsules across it, in both directions", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const dir of ["ltr", "rtl"] as const) {
+      await overlayPage(page, SHEET_CSS, `<div dir="${dir}">${ACTIONS}</div>`);
+      await showSheet(page);
+      await expect(page.getByRole("dialog", { name: "Save this draft?" })).toBeVisible();
+      expect(await active(page)).toBe("cancel");
+      const sheet = await rect(page, "#s");
+      // The width the sheet has to sit in: the page keeps room for a scrollbar while a sheet is open.
+      const { right: width } = await rect(page, "#viewport");
+      expect(sheet.left, dir).toBeCloseTo(8, 0);
+      expect(width - sheet.right, dir).toBeCloseTo(8, 0);
+      expect(844 - sheet.bottom, dir).toBeLessThanOrEqual(12);
+      const choices = [await rect(page, "#delete"), await rect(page, "#save"), await rect(page, "#cancel")];
+      for (const [i, c] of choices.entries()) {
+        expect(c.left, `${dir} ${String(i)}`).toBeCloseTo(sheet.left + 16, 0);
+        expect(c.right, `${dir} ${String(i)}`).toBeCloseTo(sheet.right - 16, 0);
+        if (i > 0) expect(c.top, `${dir} ${String(i)}`).toBeGreaterThan(choices[i - 1]!.bottom);
+      }
+      const look = await page.locator("#save").evaluate((b) => ({
+        radius: Number.parseFloat(getComputedStyle(b).borderTopLeftRadius),
+        height: (b as HTMLElement).offsetHeight,
+      }));
+      expect(look.radius).toBeGreaterThanOrEqual(look.height / 2);
+      expect(look.height).toBeGreaterThanOrEqual(48);
+      const text = await page.locator("#s-text").evaluate((p) => {
+        const title = getComputedStyle(document.getElementById("s-title")!);
+        const style = getComputedStyle(p);
+        return {
+          align: [style.textAlign, title.textAlign],
+          message: Number.parseFloat(style.fontSize),
+          title: Number.parseFloat(title.fontSize),
+          body: Number.parseFloat(getComputedStyle(document.body).fontSize),
+        };
+      });
+      expect(text.align).toEqual(["center", "center"]);
+      expect(text.message).toBe(text.title);
+      expect(text.message).toBeLessThan(text.body);
+    }
+  });
+
+  test("a choice closes it and says which one; Escape closes it and says nothing", async ({ page }) => {
+    await overlayPage(page, SHEET_CSS, ACTIONS);
+    await page.evaluate(() => {
+      const sheet = document.getElementById("s")!;
+      sheet.addEventListener("submit", (event) => {
+        const chosen = sheet.getAttribute("data-chosen") ?? "";
+        sheet.setAttribute("data-chosen", `${chosen}${(event.submitter as HTMLButtonElement).value} `);
+      });
+    });
+    await page.locator("#open").click();
+    await page.locator("#save").click();
+    expect(await isOpen(page, "s")).toBe(false);
+    await page.locator("#open").click();
+    await page.keyboard.press("Escape");
+    expect(await isOpen(page, "s")).toBe(false);
+    await page.locator("#open").click();
+    await page.keyboard.press("Enter");
+    expect(await isOpen(page, "s")).toBe(false);
+    expect(await page.locator("#s").getAttribute("data-chosen")).toBe("save cancel ");
+    expect(await active(page)).toBe("open");
+  });
+
+  test("a small card in the middle of a wide screen, and glass that turns solid with less transparency", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await overlayPage(page, SHEET_CSS, ACTIONS);
+    await showSheet(page);
+    const sheet = await rect(page, "#s");
+    const { right: width } = await rect(page, "#viewport");
+    expect(sheet.right - sheet.left).toBeCloseTo(320, 0);
+    expect(Math.abs(sheet.left + sheet.right - width)).toBeLessThan(2);
+    expect(Math.abs(sheet.top + sheet.bottom - 768)).toBeLessThan(2);
+
+    const filter = (): Promise<string> =>
+      page.locator("#s").evaluate((s) => {
+        const style = getComputedStyle(s);
+        return style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
+      });
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-appearance", "glass");
+    });
+    expect(await filter()).not.toBe("none");
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-transparency", "reduced");
+    });
+    expect(await filter()).toBe("none");
+  });
+});

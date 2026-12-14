@@ -764,7 +764,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
-| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
+| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | | | Required | overlay | | Deferred |
 | Command palette | | | Required | overlay | | Deferred |
 
