@@ -60,6 +60,11 @@
   the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
   input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
   capsule is a glass bar ([stepper](docs/components/stepper.md)).
+- New `modal-alert`, for a short question with two or three answers, like the alerts on a phone. Add it to a modal
+  with `role="alertdialog"`: the box gets narrow and round, the text starts at the reading edge, and the buttons become
+  capsules across its width, side by side when two fit and one above the other when there are more. It pops in from a
+  little larger instead of rising. The new `--ab-modal-rise` token sets how far any modal rises as it opens
+  ([modal](docs/components/modal.md#alerts)).
 - Fixed: in Glass with less transparency, outline buttons stayed see-through over pictures and were hard to read. They now
   get the page color as their fill, as the rest of the glass turns solid ([button](docs/components/button.md)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon
