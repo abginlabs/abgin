@@ -230,7 +230,7 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       if (partsOf(element)?.row.contains(pointer.target as Node) !== true) return;
       drag = { id: pointer.pointerId, x: pointer.clientX, left: element.scrollLeft, moving: false, toward: 0 };
     });
-    scope.listen(element, "pointermove", (event) => {
+    scope.listen(doc, "pointermove", (event) => {
       const pointer = event as PointerEvent;
       if (drag?.id !== pointer.pointerId) return;
       const dx = pointer.clientX - drag.x;
@@ -287,8 +287,9 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
         }, SETTLE);
       } else release(true);
     };
-    scope.listen(element, "pointerup", end);
-    scope.listen(element, "pointercancel", end);
+    // On the document, so a drag ends even when the browser lets go of the pointer before the button comes up.
+    scope.listen(doc, "pointerup", end);
+    scope.listen(doc, "pointercancel", end);
     // A link or an image in the row would start the browser's own drag and drop instead.
     scope.listen(element, "dragstart", (event) => {
       if (drag) event.preventDefault();
