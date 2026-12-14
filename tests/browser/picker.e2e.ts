@@ -263,15 +263,19 @@ test.describe("with @abgin/ui/picker", () => {
     await settled(page, ["7", "30", "AM"]);
     const supported = await page.evaluate(() => window.CSS.supports("animation-timeline: view()"));
     // How much the text of each row faces you: 1 when it does, less as it leans back.
-    const facing = await page.evaluate(() => {
-      const items = [...document.querySelectorAll<HTMLElement>("#time .picker-wheel:first-of-type .picker-item")];
-      return [items[6], items[8]].map((item) => new DOMMatrix(getComputedStyle(item!.lastElementChild!).transform).m22);
-    });
+    const facing = (): Promise<number[]> =>
+      page.evaluate(() => {
+        const items = [...document.querySelectorAll<HTMLElement>("#time .picker-wheel:first-of-type .picker-item")];
+        return [items[6], items[8]].map(
+          (item) => new DOMMatrix(getComputedStyle(item!.lastElementChild!).transform).m22,
+        );
+      });
     if (supported) {
-      // The row on the band faces you; the one two rows down leans back.
-      expect(facing[0]).toBeGreaterThan(0.999);
-      expect(facing[1]).toBeLessThan(0.95);
-    } else expect(facing).toEqual([1, 1]);
+      // The row on the band faces you; the one two rows down leans back. Safari can draw the drum a frame after the
+      // wheel stops.
+      await expect.poll(async () => (await facing())[0]).toBeGreaterThan(0.999);
+      expect((await facing())[1]).toBeLessThan(0.95);
+    } else expect(await facing()).toEqual([1, 1]);
   });
 
   test("with reduced motion a wheel turns at once; a disabled picker does nothing; unmounting cleans up", async ({

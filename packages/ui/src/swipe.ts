@@ -74,10 +74,18 @@ function stopGlide(swipe: HTMLElement): void {
 }
 /** Scrolls by `by`; returns whether it moves smoothly, so there is an end to wait for. */
 function scroll(swipe: HTMLElement, by: number, smooth: boolean): boolean {
-  if (Math.abs(by) <= 0.5) return false;
+  const going = gliding.get(swipe);
+  if (Math.abs(by) <= 0.5) {
+    // Already there, such as when the focus brought an action into view: a glide still on its way elsewhere is over,
+    // and so is its fallback.
+    if (going) {
+      stopGlide(swipe);
+      if (Math.abs(going.left - swipe.scrollLeft) > 1) swipe.scrollTo({ left: swipe.scrollLeft, behavior: "instant" });
+    }
+    return false;
+  }
   const left = swipe.scrollLeft + by;
   const behavior = scrollBehavior(swipe, smooth);
-  const going = gliding.get(swipe);
   // Safari stops a glide halfway when a second one starts, even to the same place, so that one is left out.
   if (behavior === "smooth" && going && Math.abs(going.left - left) <= 1) return true;
   stopGlide(swipe);
@@ -244,10 +252,16 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       });
     });
     scope.listen(element, "focusin", (event) => {
-      const onRow = partsOf(element)?.row.contains(event.target as Node) === true;
-      if (opened.has(element) && onRow) closeSwipe(element);
-      // The browser scrolls a focused action into view, which wins over a glide on its way back.
-      else if (!onRow) stopGlide(element);
+      const parts = partsOf(element);
+      const target = event.target as Node;
+      if (opened.has(element) && parts?.row.contains(target) === true) {
+        closeSwipe(element);
+        return;
+      }
+      // An action that takes the focus shows. The browser scrolls it into view by itself, unless the row is gliding
+      // back: then Safari stops short and Firefox carries on, so the row glides to the action instead.
+      const side = parts?.start?.contains(target) ? "start" : parts?.end?.contains(target) ? "end" : null;
+      if (side && gliding.has(element)) openSwipe(element, side);
     });
 
     // A mouse cannot scroll sideways by dragging, so the script moves the row with it.
