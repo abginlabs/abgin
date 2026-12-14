@@ -28,17 +28,20 @@ const shifts = (page: Page): Promise<number[]> =>
       return Math.round(swipe.getBoundingClientRect().left - row.getBoundingClientRect().left);
     }),
   );
+/** Each row within a pixel of where it should be: Safari scrolls by whole pixels, and buttons are rarely that wide. */
+const near = (actual: number[], expected: number[]): number[] =>
+  actual.map((value, i) => (Math.abs(value - (expected[i] ?? NaN)) <= 1 ? (expected[i] ?? value) : value));
 /** Expects the rows to arrive at `expected` and stay there. */
 const rest = async (page: Page, expected: number[]): Promise<void> => {
-  await expect.poll(() => shifts(page), { timeout: 3000 }).toEqual(expected);
+  await expect.poll(async () => near(await shifts(page), expected), { timeout: 3000 }).toEqual(expected);
   await page.waitForTimeout(150);
-  expect(await shifts(page)).toEqual(expected);
+  expect(near(await shifts(page), expected)).toEqual(expected);
 };
 /** The same for the first row only. */
 const first = async (page: Page, expected: number): Promise<void> => {
-  await expect.poll(async () => (await shifts(page))[0], { timeout: 3000 }).toBe(expected);
+  await expect.poll(async () => near(await shifts(page), [expected])[0], { timeout: 3000 }).toBe(expected);
   await page.waitForTimeout(150);
-  expect((await shifts(page))[0]).toBe(expected);
+  expect(near(await shifts(page), [expected])[0]).toBe(expected);
 };
 const width = (page: Page, id: string): Promise<number> =>
   page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().width));
@@ -132,8 +135,8 @@ test.describe("with @abgin/ui/swipe", () => {
     await rest(page, [actions, 0]);
     await drag(page, -actions * 0.6, "a2");
     await rest(page, [0, actions]);
-    // A tap on the open row closes it and does not follow its link.
-    await page.locator("#a2").click({ position: { x: 10, y: 10 } });
+    // A tap on the open row closes it and does not follow its link. The tap lands on the part of the row that shows.
+    await page.locator("#a2").click({ position: { x: actions + 10, y: 10 } });
     await rest(page, [0, 0]);
     expect(await page.evaluate(() => location.hash)).toBe("");
     await page.locator("#a2").click();
@@ -147,6 +150,7 @@ test.describe("with @abgin/ui/swipe", () => {
 
   test("an action does its work and the row closes behind it; Escape closes it and returns to the row", async ({
     page,
+    browserName,
   }) => {
     await open(page, SHEETS, markup());
     await mount(page);
@@ -170,19 +174,19 @@ test.describe("with @abgin/ui/swipe", () => {
     await expect(page.locator("#a1")).toBeFocused();
     await first(page, 0);
 
-    // Shift+Tab back to the row closes it too.
+    // Shift+Tab back to the row closes it too. Safari leaves links out of the Tab order, so there the focus goes to the
+    // page, and the row closes all the same.
     await page.keyboard.press("Tab");
     await first(page, actions);
     await page.keyboard.press("Shift+Tab");
-    await expect(page.locator("#a1")).toBeFocused();
+    if (browserName !== "webkit") await expect(page.locator("#a1")).toBeFocused();
     await first(page, 0);
 
     // Tab past the last action closes the row behind it.
+    await page.locator("#d1").focus();
+    await first(page, actions);
     await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#d1")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#a2")).toBeFocused();
+    expect(await page.evaluate(() => document.getElementById("r1")!.contains(document.activeElement))).toBe(false);
     await first(page, 0);
   });
 
