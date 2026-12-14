@@ -94,6 +94,10 @@
       "page": "data-entry.html",
       "sources": ["src/catalog.css", "src/catalog/data-entry.ts"],
       "components": {
+        "calendar": {
+          "anchor": "calendar",
+          "interaction": "enhanced"
+        },
         "checkbox": {
           "anchor": "checkbox",
           "interaction": "native"

@@ -14,6 +14,7 @@ type Loader<E extends object> = () => Promise<Behavior<E>>;
 /** Behaviors of single elements, and behaviors that serve a whole root. */
 const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTMLElement>]>> = {
   appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
+  calendar: ["calendar", async () => (await import("./calendar.ts")).calendar],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
   picker: ["picker", async () => (await import("./picker.ts")).picker],
   stepper: ["stepper", async () => (await import("./stepper.ts")).stepper],

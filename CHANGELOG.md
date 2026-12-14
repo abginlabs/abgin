@@ -66,6 +66,12 @@
   `@abgin/ui/picker` checks the row that stops on the band, turns a wheel to the row you click or reach with the arrow
   keys, lets a mouse drag a wheel, and moves past rows you can't choose, such as the 31st in a short month
   ([picker](docs/components/picker.md)).
+- New calendar (`calendar`): a month of days to pick a date from, as in Calendar on iPhone. It is drawn from an
+  `<input type="date">`, which keeps the value for the form and is what people get without a script.
+  `@abgin/ui/calendar` draws the month in the language and calendar of the page, so a Persian page gets the Persian
+  calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
+  chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
+  ([calendar](docs/components/calendar.md)).
 - New context menu (`context-menu`): the menu a right click or a long press opens on an item, as on a Mac and on
   iPhone. Name it with `data-context-menu` on the item. `@abgin/ui/context-menu` opens it at the pointer, or under the
   item for a long press, Shift+F10, or the menu key, keeps it inside the window, and gives it the keys of a menu. The
