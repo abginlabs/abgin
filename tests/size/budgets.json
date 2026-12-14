@@ -161,6 +161,11 @@
       "budget": 2700,
       "accepted": 2402
     },
+    "js-context-menu": {
+      "what": "One behavior with its runtime: context-menu",
+      "budget": 6400,
+      "accepted": 5815
+    },
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
       "budget": 700,
@@ -185,6 +190,11 @@
       "what": "Optional component CSS: swipe (increment)",
       "budget": 500,
       "accepted": 340
+    },
+    "css-context-menu": {
+      "what": "Optional component CSS: context-menu (increment)",
+      "budget": 700,
+      "accepted": 519
     },
     "css-display-text": {
       "what": "Optional component CSS: display-text (increment)",
@@ -376,6 +386,11 @@
       "budget": 300,
       "accepted": 132
     },
+    "css-glass-context-menu": {
+      "what": "Optional glass rules: context-menu (increment)",
+      "budget": 300,
+      "accepted": 139
+    },
     "css-glass-toolbar": {
       "what": "Glass rules of one component: toolbar (increment)",
       "budget": 400,
@@ -498,13 +513,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 16500,
-      "accepted": 15404
+      "budget": 18500,
+      "accepted": 16294
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2400,
-      "accepted": 2254
+      "accepted": 2279
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -549,12 +564,12 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3150,
-      "accepted": 3073
+      "accepted": 3102
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
       "budget": 3300,
-      "accepted": 3060
+      "accepted": 3070
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",

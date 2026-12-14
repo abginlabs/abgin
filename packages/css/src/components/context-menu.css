@@ -1,0 +1,31 @@
+/* Context menu: the menu a right click or a long press opens on an item, as on a Mac and on iPhone. A
+   <div class="context-menu" popover role="menu" id="..."> holds a .menu, and the item names it with
+   data-context-menu="...". @abgin/ui/context-menu opens it where you clicked, or under the item you held, and it grows
+   out of that point. */
+
+@layer abgin.components {
+  .context-menu {
+    --ab-context-menu-max-size: 20rem;
+  }
+  /* @include panel context-menu */
+  .context-menu {
+    --ab-context-menu-min-size: 13.75rem;
+    --ab-context-menu-radius: calc(var(--ab-radius-container) * 1.5);
+
+    min-inline-size: min(var(--ab-context-menu-min-size), 100vi - var(--ab-space) * 4);
+  }
+  /* The script puts it at the point; until then it waits in the corner, never in the middle of the page. */
+  .context-menu:where([popover]) {
+    position: fixed;
+    inset: 0 auto auto 0;
+  }
+
+  /* What a long press opens a menu on: the phone shows no callout or selection of its own. The script lets the item
+     sink a little while you hold it. */
+  :where([data-context-menu]) {
+    -webkit-touch-callout: none;
+  }
+  :where([data-abgin-context-menu~="pressing"]) {
+    user-select: none;
+  }
+}

@@ -23,6 +23,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {
+  "context-menu": ["context-menu", async () => (await import("./context-menu.ts")).contextMenu],
   dropdown: ["dropdown-menu", async () => (await import("./dropdown.ts")).dropdown],
   popover: ["popover", async () => (await import("./popover.ts")).popover],
   tooltip: ["tooltip", async () => (await import("./tooltip.ts")).tooltip],

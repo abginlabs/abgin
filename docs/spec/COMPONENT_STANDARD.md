@@ -149,6 +149,7 @@ fail when a component has neither the classes nor a reason.
 | appbar | Bars take their colors from the theme and the material, so every screen matches. | Bars have one height, as on iOS. Their content sets the rest. |
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
+| context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
@@ -432,6 +433,7 @@ reasoning for the components whose needs are not obvious.
 | Modal | `<dialog>` | Optional | Invoker commands (`command="show-modal"`, Newly available 2025-12) open dialogs without script; `@abgin/ui/modal` provides a fallback and light dismiss (`closedby` is Limited: not in Safari) |
 | Dropdown menu (`role="menu"`) | `popover` + `<button popovertarget>` | Required | Menu keyboard pattern (arrow keys, typeahead) needs script; positioning is CSS anchor positioning, with a script where it is missing or wrong (D-94) |
 | Disclosure dropdown (list of links) | `popover` | None (positioning script optional) | Native show and hide |
+| Context menu | `popover` with `role="menu"` | Required | The browser has no way to open a popover from a right click or a long press; the script also places it at the point and gives it the menu keys |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
 | Toast | live region | Required | Timing and queueing |
@@ -767,7 +769,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
-| Context menu | | | Required | overlay | | Deferred |
+| Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |
 | Command palette | | | Required | overlay | | Deferred |
 
 ### Layout

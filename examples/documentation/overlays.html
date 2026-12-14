@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tooltips and drawers with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/context-menu.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/context-menu.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/overlays.ts"></script>
   </head>
@@ -80,6 +83,41 @@
               Close review filters
             </button>
           </div>
+        </div>
+      </section>
+
+      <section id="context-menu" aria-labelledby="context-menu-title">
+        <h2 id="context-menu-title">Act on a file</h2>
+        <p>
+          Right-click a file to see what you can do with it. On a phone, press and hold it. With the keyboard, focus a
+          file and press Shift+F10.
+        </p>
+        <ul class="list" aria-label="Files">
+          <li>
+            <a class="list-item" href="#context-menu" data-context-menu="file-menu">
+              <span class="list-content">
+                <span class="list-title">Review notes.pdf</span>
+                <span class="list-subtitle">Edited today</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="list-item" href="#context-menu" data-context-menu="file-menu">
+              <span class="list-content">
+                <span class="list-title">Budget.xlsx</span>
+                <span class="list-subtitle">Edited yesterday</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="context-menu" popover id="file-menu" role="menu" aria-label="File">
+          <ul class="menu" role="none">
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Open</button></li>
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Rename</button></li>
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Share</button></li>
+            <li role="separator"></li>
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Delete</button></li>
+          </ul>
         </div>
       </section>
     </main>
