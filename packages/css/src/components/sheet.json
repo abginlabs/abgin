@@ -5,7 +5,7 @@
   "native": "<dialog>",
   "optional": true,
   "parts": ["grabber", "header", "title", "button", "body"],
-  "modifiers": { "own": ["medium", "expanded"] },
+  "modifiers": { "own": ["medium", "expanded", "actions"] },
   "exceptions": {
     "color": "An overlay has no semantic color of its own. Its content carries the color.",
     "size": "A sheet has detents, medium and expanded, instead of sizes."

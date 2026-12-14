@@ -109,12 +109,12 @@
     "css-sheet": {
       "what": "Optional component CSS: sheet (increment)",
       "budget": 1400,
-      "accepted": 1158
+      "accepted": 1279
     },
     "css-glass-sheet": {
       "what": "Optional glass rules: sheet (increment)",
       "budget": 350,
-      "accepted": 211
+      "accepted": 198
     },
     "css-search": {
       "what": "Optional component CSS: search (increment)",
@@ -549,12 +549,12 @@
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
       "budget": 16500,
-      "accepted": 15975
+      "accepted": 16115
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
       "budget": 19700,
-      "accepted": 19099
+      "accepted": 19219
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -574,12 +574,12 @@
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 16753
+      "accepted": 16881
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21503
+      "accepted": 21671
     }
   }
 }

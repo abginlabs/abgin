@@ -60,6 +60,9 @@
   the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
   input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
   capsule is a glass bar ([stepper](docs/components/stepper.md)).
+- New `sheet-actions`, for the action sheet of a phone: a few choices about something the person just did, rising
+  from the bottom. Its title and message are small and quiet, and each choice is a capsule across the sheet. On a wide
+  screen it is a small card in the middle, as wide as `--ab-sheet-wide` ([sheet](docs/components/sheet.md#action-sheets)).
 - New `modal-alert`, for a short question with two or three answers, like the alerts on a phone. Add it to a modal
   with `role="alertdialog"`: the box gets narrow and round, the text starts at the reading edge, and the buttons become
   capsules across its width, side by side when two fit and one above the other when there are more. It pops in from a
