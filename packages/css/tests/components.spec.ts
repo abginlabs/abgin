@@ -58,6 +58,7 @@ const OPTIONAL = [
   "icon",
   "kbd",
   "list",
+  "picker",
   "search",
   "segmented",
   "sheet",

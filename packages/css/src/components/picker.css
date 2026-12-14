@@ -1,0 +1,218 @@
+/* Picker: wheels you turn to choose a value, like the time wheels of an alarm on iPhone. <fieldset class="picker"> holds
+   one or more <div class="picker-wheel">, and each wheel is a group of <label class="picker-item"> with a radio input
+   and its text in a <span>. The radios keep the value, so the picker works in forms and with the arrow keys. Each wheel
+   scrolls and snaps, and where the browser can link an animation to scrolling, the text turns on a drum while the
+   labels stay in place, so the wheel snaps to them. @abgin/ui/picker checks the row that stops on the band in the
+   middle, turns a wheel to a row you click or reach with the keys, and lets a mouse drag the wheels. Without it, the
+   row you click gets the band. */
+
+@layer abgin.components {
+  /* Text travels from the bottom of its wheel to the top: on its way it climbs the front of a drum and turns with it.
+     Moving it back by its own distance from the middle, then turning it around an axis behind it, puts it on the drum
+     at its exact place, and both steps grow evenly with the scroll. Seen through a little perspective, rows further
+     round the drum look narrower. */
+  @keyframes ab-picker-turn {
+    from {
+      transform: perspective(var(--ab-private-picker-depth)) translateY(calc(-1 * var(--ab-private-picker-travel)))
+        translateZ(calc(-1 * var(--ab-private-picker-radius))) rotateX(calc(-1 * var(--ab-private-picker-turn)))
+        translateZ(var(--ab-private-picker-radius));
+      opacity: var(--ab-picker-fade);
+    }
+    50% {
+      opacity: 1;
+    }
+    to {
+      transform: perspective(var(--ab-private-picker-depth)) translateY(var(--ab-private-picker-travel))
+        translateZ(calc(-1 * var(--ab-private-picker-radius))) rotateX(var(--ab-private-picker-turn))
+        translateZ(var(--ab-private-picker-radius));
+      opacity: var(--ab-picker-fade);
+    }
+  }
+
+  .picker {
+    --ab-picker-row: 2rem;
+    /* How many rows fit in the height of the picker; the rows near the top and bottom are seen at a slant. */
+    --ab-picker-rows: 7;
+    --ab-picker-text: var(--ab-type-title-3-size);
+    --ab-picker-gap: calc(var(--ab-space) * 2);
+    --ab-picker-inset: calc(var(--ab-space) * 2);
+    --ab-picker-band: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
+    --ab-picker-band-radius: var(--ab-radius-control);
+    /* How faint a row gets at the top and bottom of the drum. */
+    --ab-picker-fade: 0.35;
+    /* The drum: its radius is half the height of the picker, and half its turn is as tall as a wheel scrolls. */
+    --ab-private-picker-radius: calc(var(--ab-picker-row) * var(--ab-picker-rows) / 2);
+    --ab-private-picker-span: calc(var(--ab-private-picker-radius) * pi);
+    --ab-private-picker-depth: calc(var(--ab-private-picker-radius) * 6);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    gap: var(--ab-picker-gap);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    block-size: calc(var(--ab-picker-row) * var(--ab-picker-rows));
+    margin: 0;
+    padding: 0 var(--ab-picker-inset);
+    border: 0;
+    /* The wheels reach past the picker, above and below; what shows there and what you can touch stops at its edge. */
+    overflow: clip;
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-regular) var(--ab-picker-text) / var(--ab-picker-row) var(--ab-font-sans);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The band: the row on it is the value. */
+  .picker::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: var(--ab-picker-inset);
+    inset-block-start: calc(50% - var(--ab-picker-row) / 2);
+    block-size: var(--ab-picker-row);
+    border-radius: var(--ab-picker-band-radius);
+    background-color: var(--ab-picker-band);
+    pointer-events: none;
+  }
+
+  .picker-wheel {
+    --ab-private-picker-travel: calc((var(--ab-private-picker-span) + var(--ab-picker-row)) / 2);
+    --ab-private-picker-turn: calc((pi / 2 + 1 / var(--ab-picker-rows)) * 1rad);
+
+    position: relative;
+    flex: 0 1 auto;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    block-size: var(--ab-private-picker-span);
+    margin-block: calc((var(--ab-picker-row) * var(--ab-picker-rows) - var(--ab-private-picker-span)) / 2);
+    /* Room above the first row and below the last, so each can stop on the band. */
+    padding-block: calc((var(--ab-private-picker-span) - var(--ab-picker-row)) / 2);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    text-align: center;
+  }
+  /* A mouse drag turns the wheel freely; the script lets it settle on a row when you let go. */
+  .picker-wheel:where([data-abgin-picker~="dragging"]) {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+
+  /* A row: the label stays where it is in the wheel, so the wheel snaps to it, and its text turns on the drum. */
+  .picker-item {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    block-size: var(--ab-picker-row);
+    white-space: nowrap;
+    scroll-snap-align: center;
+    cursor: pointer;
+  }
+  /* The checked row starts on the band, also before the script, where the browser can. */
+  .picker-item:where(:has(> input:checked)) {
+    scroll-initial-target: nearest;
+  }
+  /* The radio stays invisible over its row and keeps the focus. Where the text turns, only the text takes the pointer,
+     because it shows where the drum put it. */
+  .picker-item > input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: var(--ab-picker-band-radius);
+    opacity: 0;
+    cursor: inherit;
+  }
+  .picker-item:where(:has(> span)) {
+    pointer-events: none;
+  }
+  .picker-item > span {
+    display: block;
+    padding-inline: calc(var(--ab-space) * 2);
+    border-radius: var(--ab-picker-band-radius);
+    pointer-events: auto;
+    backface-visibility: hidden;
+  }
+  .picker-item:where(:has(> input:focus-visible)) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(-1 * var(--ab-focus-width));
+    border-radius: var(--ab-picker-band-radius);
+  }
+  /* A row you cannot choose now, such as the 31st in a short month. The wheel moves past it. */
+  .picker-item:where(:has(> input:disabled)) {
+    color: color-mix(in oklab, var(--ab-color-base-content) 35%, transparent);
+    cursor: not-allowed;
+  }
+
+  /* Without the script, a wheel does not know which row stopped in the middle, so the band marks the row you chose. */
+  .picker:where(:not([data-abgin-picker]))::before {
+    display: none;
+  }
+  .picker:where(:not([data-abgin-picker])) .picker-item:where(:has(> input:checked)) > span,
+  .picker:where(:not([data-abgin-picker])) .picker-item:where(:has(> input:checked):not(:has(> span))) {
+    background-color: var(--ab-picker-band);
+  }
+
+  /* A word that stays on the band beside a wheel, such as "hours" next to the hour wheel. */
+  .picker-label {
+    flex: none;
+    align-self: center;
+    font-size: var(--ab-type-body-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-picker-row);
+    white-space: nowrap;
+  }
+
+  .picker:where(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .picker:where(:disabled, [aria-disabled="true"]) .picker-wheel {
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .picker:where(:disabled, [aria-disabled="true"]) .picker-item > span {
+    pointer-events: none;
+  }
+
+  /* The drum, where an animation can follow scrolling. It follows the wheel, not the clock, so it has no duration.
+     Elsewhere the wheel fades out at the top and bottom. */
+  @supports (animation-timeline: view()) {
+    .picker-item > span {
+      animation-name: ab-picker-turn;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .picker-wheel {
+      mask-image: linear-gradient(
+        transparent calc(50% - var(--ab-picker-row) * var(--ab-picker-rows) / 2),
+        #000 calc(50% - var(--ab-picker-row) * 1.5),
+        #000 calc(50% + var(--ab-picker-row) * 1.5),
+        transparent calc(50% + var(--ab-picker-row) * var(--ab-picker-rows) / 2)
+      );
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .picker::before,
+    .picker:where(:not([data-abgin-picker])) .picker-item:where(:has(> input:checked)) > span {
+      outline: var(--ab-border-width-strong) solid var(--ab-color-border-strong);
+    }
+  }
+  @media (forced-colors: active) {
+    .picker::before,
+    .picker:where(:not([data-abgin-picker])) .picker-item:where(:has(> input:checked)) > span {
+      outline: var(--ab-border-width-strong) solid Highlight;
+    }
+    .picker-item:where(:has(> input:disabled)) {
+      color: GrayText;
+    }
+  }
+}

@@ -93,6 +93,7 @@ is `@abgin/css/components.json`.
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Picker](picker.md) | `picker` | `@abgin/css/components/picker.css`, and `@abgin/ui/picker` for the value on the band |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |

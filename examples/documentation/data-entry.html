@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Form validation and table selection with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
@@ -57,6 +58,44 @@
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
           <output for="range" id="review-length" class="field-hint">30 minutes</output>
+        </div>
+        <div class="field">
+          <p class="field-label" id="time-title">Review time</p>
+          <fieldset class="picker" id="picker" aria-labelledby="time-title" aria-describedby="review-time">
+            <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+              <label class="picker-item"><input type="radio" name="hour" value="1" /><span>1</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="2" /><span>2</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="3" /><span>3</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="4" /><span>4</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="5" /><span>5</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="6" /><span>6</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="7" /><span>7</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="8" /><span>8</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="9" checked /><span>9</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="10" /><span>10</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="11" /><span>11</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="12" /><span>12</span></label>
+            </div>
+            <div class="picker-wheel" role="radiogroup" aria-label="Minute">
+              <label class="picker-item"><input type="radio" name="minute" value="00" /><span>00</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="05" /><span>05</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="10" /><span>10</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="15" /><span>15</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="20" /><span>20</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="25" /><span>25</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="30" checked /><span>30</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="35" /><span>35</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="40" /><span>40</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="45" /><span>45</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="50" /><span>50</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="55" /><span>55</span></label>
+            </div>
+            <div class="picker-wheel" role="radiogroup" aria-label="AM or PM">
+              <label class="picker-item"><input type="radio" name="half" value="am" checked /><span>AM</span></label>
+              <label class="picker-item"><input type="radio" name="half" value="pm" /><span>PM</span></label>
+            </div>
+          </fieldset>
+          <output id="review-time" class="field-hint">9:30 AM</output>
         </div>
         <div class="field">
           <label for="reviewers" class="field-label">Reviewers</label>

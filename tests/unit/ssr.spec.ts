@@ -98,6 +98,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/menu",
       "@abgin/ui/modal",
       "@abgin/ui/overlay",
+      "@abgin/ui/picker",
       "@abgin/ui/popover",
       "@abgin/ui/position",
       "@abgin/ui/sheet",
