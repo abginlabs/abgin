@@ -173,7 +173,17 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       mark("open", open);
       follow(doc);
     };
-    scope.listen(element, "scroll", sync, { passive: true });
+    scope.listen(
+      element,
+      "scroll",
+      () => {
+        sync();
+        // A glide that arrived is over, so its fallback must not pull the row back later, after focus or a finger moved it.
+        const going = gliding.get(element);
+        if (going && Math.abs(element.scrollLeft - going.left) <= 1) stopGlide(element);
+      },
+      { passive: true },
+    );
     scope.onDispose(() => {
       opened.delete(element);
       follow(doc);
@@ -234,7 +244,10 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       });
     });
     scope.listen(element, "focusin", (event) => {
-      if (opened.has(element) && partsOf(element)?.row.contains(event.target as Node) === true) closeSwipe(element);
+      const onRow = partsOf(element)?.row.contains(event.target as Node) === true;
+      if (opened.has(element) && onRow) closeSwipe(element);
+      // The browser scrolls a focused action into view, which wins over a glide on its way back.
+      else if (!onRow) stopGlide(element);
     });
 
     // A mouse cannot scroll sideways by dragging, so the script moves the row with it.

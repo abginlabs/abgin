@@ -159,7 +159,7 @@
     "js-swipe": {
       "what": "One behavior with its runtime: swipe",
       "budget": 2900,
-      "accepted": 2673
+      "accepted": 2706
     },
     "js-context-menu": {
       "what": "One behavior with its runtime: context-menu",
@@ -169,7 +169,7 @@
     "js-picker": {
       "what": "One behavior with its runtime: picker",
       "budget": 2900,
-      "accepted": 2696
+      "accepted": 2719
     },
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
@@ -524,12 +524,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 19500,
-      "accepted": 17567
+      "accepted": 17600
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2400,
-      "accepted": 2299
+      "accepted": 2303
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
