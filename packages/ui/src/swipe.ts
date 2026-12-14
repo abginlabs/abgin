@@ -125,6 +125,13 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       element.setAttribute(SWIPE_ATTRIBUTE, [...tokens].join(" "));
     };
     element.setAttribute(SWIPE_ATTRIBUTE, "");
+    // Firefox stops Tab on anything that scrolls; the row and its actions are stops enough.
+    if (!element.hasAttribute("tabindex")) {
+      element.tabIndex = -1;
+      scope.onDispose(() => {
+        element.removeAttribute("tabindex");
+      });
+    }
     // The stylesheet shows actions at the start once the script is here: the row rests in place, now and whenever its
     // size changes while it is closed (a row that was hidden when the page loaded, a rotated phone).
     closeSwipe(element, false);
@@ -156,17 +163,21 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
 
     /** The click that ends a drag, or that lands on an open row, only closes it. */
     let swallow = false;
+    /** The row was open when the press began. Firefox focuses a link as you press it, which closes the row before the
+     * click arrives. */
+    let pressedOpen = false;
     scope.listen(
       element,
       "click",
       (event) => {
         const onRow = partsOf(element)?.row.contains(event.target as Node) === true;
-        if (swallow || (onRow && opened.has(element))) {
+        if (swallow || (onRow && (opened.has(element) || pressedOpen))) {
           event.preventDefault();
           event.stopImmediatePropagation();
           if (!swallow) closeSwipe(element);
         }
         swallow = false;
+        pressedOpen = false;
       },
       true,
     );
@@ -192,7 +203,16 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
     // behind it.
     scope.listen(element, "focusout", (event) => {
       const next = (event as FocusEvent).relatedTarget as Node | null;
-      if (next && !element.contains(next) && opened.has(element)) closeSwipe(element);
+      if (next) {
+        if (!element.contains(next) && opened.has(element)) closeSwipe(element);
+        return;
+      }
+      // Focus went to the page itself, such as Shift+Tab in Safari, which skips links. When the window loses focus, the
+      // focus stays where it was, and the row stays open.
+      setTimeout(() => {
+        const now = doc.activeElement;
+        if (opened.has(element) && doc.hasFocus() && !(now && element.contains(now))) closeSwipe(element);
+      });
     });
     scope.listen(element, "focusin", (event) => {
       if (opened.has(element) && partsOf(element)?.row.contains(event.target as Node) === true) closeSwipe(element);
@@ -200,9 +220,12 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
 
     // A mouse cannot scroll sideways by dragging, so the script moves the row with it.
     let drag: Drag | null = null;
+    /** Drags so far; only the last one's arrival turns snapping back on. */
+    let drags = 0;
     scope.listen(element, "pointerdown", (event) => {
       const pointer = event as PointerEvent;
       swallow = false;
+      pressedOpen = opened.has(element) && partsOf(element)?.row.contains(pointer.target as Node) === true;
       if (pointer.pointerType !== "mouse" || pointer.button !== 0 || drag) return;
       if (partsOf(element)?.row.contains(pointer.target as Node) !== true) return;
       drag = { id: pointer.pointerId, x: pointer.clientX, left: element.scrollLeft, moving: false, toward: 0 };
@@ -240,14 +263,24 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       const share = Math.abs(now) / Math.max(1, parts[side]?.offsetWidth ?? 1);
       const opening = toward === Math.sign(now);
       const open = Math.abs(now) > MOVED && (opening ? share > DECIDE : share > 1 - DECIDE);
-      // Snapping stays off until the row arrives, or the browser would first snap it to wherever is nearest.
-      const release = (): void => {
-        if (!drag) mark("dragging", false);
+      // Snapping stays off until the row arrives, or the browser would first snap it to wherever is nearest. Safari
+      // may still report the end of the drag itself after this, so an end counts once the row is where it goes.
+      const goal = open ? side : null;
+      const round = ++drags;
+      let stop = (): void => undefined;
+      const release = (force: boolean): void => {
+        if (drag || round !== drags || (!force && Math.abs(distance(element, goal)) > 1)) return;
+        stop();
+        mark("dragging", false);
       };
-      if (scroll(element, distance(element, open ? side : null), true)) {
-        scope.listen(element, "scrollend", release, { once: true });
-        setTimeout(release, SETTLE);
-      } else release();
+      if (scroll(element, distance(element, goal), true)) {
+        stop = scope.listen(element, "scrollend", () => {
+          release(false);
+        });
+        setTimeout(() => {
+          release(true);
+        }, SETTLE);
+      } else release(true);
     };
     scope.listen(element, "pointerup", end);
     scope.listen(element, "pointercancel", end);
