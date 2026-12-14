@@ -198,6 +198,36 @@
     overscroll-behavior: contain;
   }
 
+  /* Action sheet: a few choices about something the person just did, rising from the bottom within reach of the
+     thumb. <dialog class="sheet sheet-actions"> holds a <form method="dialog" class="sheet-body"> with an optional
+     .sheet-title and message, then one button per choice, Cancel last. */
+  .sheet-actions {
+    --ab-sheet-size: 28rem;
+    --ab-sheet-padding: calc(var(--ab-space) * 4);
+    --ab-sheet-wide: 20rem;
+  }
+  .sheet-actions > .sheet-body {
+    --ab-btn-radius: var(--ab-radius-pill);
+    --ab-private-height: var(--ab-control-height-lg);
+
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ab-space) * 2);
+    padding-block-start: var(--ab-sheet-padding);
+  }
+  .sheet-actions > .sheet-body > :where(.sheet-title, p) {
+    margin: 0;
+    color: var(--ab-color-muted);
+    font-size: var(--ab-type-footnote-size);
+    line-height: var(--ab-type-footnote-leading);
+    text-align: center;
+    text-wrap: pretty;
+    white-space: normal;
+  }
+  .sheet-actions > .sheet-body > :where(.sheet-title, p) + :where(:not(.sheet-title, p)) {
+    margin-block-start: calc(var(--ab-space) * 2);
+  }
+
   /* Wide screens: a card in the middle, as iPad shows a form sheet. */
   @media (min-width: 48rem) {
     .sheet,
@@ -213,6 +243,9 @@
     }
     .sheet-medium {
       block-size: fit-content;
+    }
+    .sheet-actions {
+      --ab-sheet-size: var(--ab-sheet-wide);
     }
   }
 
