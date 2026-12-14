@@ -16,6 +16,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
   stepper: ["stepper", async () => (await import("./stepper.ts")).stepper],
+  swipe: ["swipe", async () => (await import("./swipe.ts")).swipe],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],

@@ -96,6 +96,10 @@
       "types": "./dist/stepper.d.ts",
       "default": "./dist/stepper.js"
     },
+    "./swipe": {
+      "types": "./dist/swipe.d.ts",
+      "default": "./dist/swipe.js"
+    },
     "./tabbar": {
       "types": "./dist/tabbar.d.ts",
       "default": "./dist/tabbar.js"

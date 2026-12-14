@@ -302,6 +302,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   appbar: ["appbar", "behavior"],
   toggle: ["toggle", "behavior", "direction"],
   stepper: ["stepper", "behavior", "live-region"],
+  swipe: ["swipe", "behavior"],
 };
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }

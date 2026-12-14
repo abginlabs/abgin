@@ -156,6 +156,11 @@
       "budget": 2900,
       "accepted": 2626
     },
+    "js-swipe": {
+      "what": "One behavior with its runtime: swipe",
+      "budget": 2700,
+      "accepted": 2402
+    },
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
       "budget": 700,
@@ -175,6 +180,11 @@
       "what": "Optional component CSS: stepper (increment)",
       "budget": 1200,
       "accepted": 1058
+    },
+    "css-swipe": {
+      "what": "Optional component CSS: swipe (increment)",
+      "budget": 500,
+      "accepted": 340
     },
     "css-display-text": {
       "what": "Optional component CSS: display-text (increment)",
@@ -488,13 +498,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 15000,
-      "accepted": 14533
+      "budget": 16500,
+      "accepted": 15404
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 2250,
-      "accepted": 2218
+      "budget": 2400,
+      "accepted": 2254
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -539,7 +549,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3150,
-      "accepted": 3047
+      "accepted": 3073
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",

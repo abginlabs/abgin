@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/sheet.css" />
+    <link rel="stylesheet" href="@abgin/css/components/swipe.css" />
     <link rel="stylesheet" href="@abgin/css/glass/search.css" />
     <link rel="stylesheet" href="@abgin/css/glass/appbar.css" />
     <link rel="stylesheet" href="@abgin/css/glass/sheet.css" />
@@ -77,6 +78,36 @@
               ></a>
             </li>
           </ul>
+        </section>
+
+        <section id="devices" class="list-section" aria-labelledby="devices-title">
+          <h2 id="devices-title" class="list-header">My devices</h2>
+          <ul class="list">
+            <li class="swipe">
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-blue"
+                  ><span data-icon="bluetooth" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Headphones</span></span
+                ><span class="list-trailing">Connected</span></a
+              >
+              <div class="swipe-actions">
+                <button class="btn btn-neutral" type="button" data-device="disconnect">Disconnect</button>
+                <button class="btn btn-error" type="button" data-device="forget">Forget</button>
+              </div>
+            </li>
+            <li class="swipe">
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-blue"
+                  ><span data-icon="bluetooth" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Car</span></span
+                ><span class="list-trailing">Not connected</span></a
+              >
+              <div class="swipe-actions">
+                <button class="btn btn-error" type="button" data-device="forget">Forget</button>
+              </div>
+            </li>
+          </ul>
+          <p class="list-footer">Swipe a device to disconnect it or forget it.</p>
         </section>
 
         <section class="list-section" aria-labelledby="general-title">

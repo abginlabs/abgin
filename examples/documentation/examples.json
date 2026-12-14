@@ -246,6 +246,10 @@
         "sheet": {
           "anchor": "profile",
           "interaction": "enhanced"
+        },
+        "swipe": {
+          "anchor": "devices",
+          "interaction": "enhanced"
         }
       }
     },

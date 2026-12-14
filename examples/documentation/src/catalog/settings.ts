@@ -1,6 +1,7 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { appbar } from "@abgin/ui/appbar";
 import { sheet } from "@abgin/ui/sheet";
+import { swipe } from "@abgin/ui/swipe";
 import { drawIcons } from "./icons.ts";
 
 drawIcons();
@@ -11,6 +12,26 @@ appbar.mount(bar);
 scope.onDispose(() => appbar.unmount(bar));
 sheet.mount(document);
 scope.onDispose(() => sheet.unmount(document));
+
+// Swipe a paired device to disconnect it or forget it.
+for (const row of document.querySelectorAll<HTMLElement>(".swipe")) {
+  swipe.mount(row);
+  scope.onDispose(() => swipe.unmount(row));
+}
+scope.listen(document, "click", (event) => {
+  const action = (event.target as Element).closest<HTMLButtonElement>("[data-device]");
+  const row = action?.closest<HTMLElement>(".swipe");
+  if (!action || !row) return;
+  if (action.dataset["device"] === "forget") {
+    const list = row.parentElement!;
+    swipe.unmount(row);
+    row.remove();
+    if (!list.querySelector("li")) list.closest<HTMLElement>(".list-section")!.hidden = true;
+  } else {
+    row.querySelector(".list-trailing")!.textContent = "Not connected";
+    action.remove();
+  }
+});
 
 // The checkmark lists switch the theme and the material of the page.
 const root = document.documentElement;

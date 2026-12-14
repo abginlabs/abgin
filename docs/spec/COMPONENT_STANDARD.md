@@ -162,6 +162,7 @@ fail when a component has neither the classes nor a reason.
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
+| swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
 | table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
@@ -408,7 +409,7 @@ Most people will meet Abgin on a phone, so every component follows these rules:
 4. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
 5. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
 6. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
-   and a row you can swipe also has its actions in a menu.
+   and the actions of a row you can swipe are buttons that Tab and screen readers reach without swiping.
 
 ## 6. JavaScript requirements in the standard appearance
 
@@ -720,6 +721,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
+| Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
 | Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
 | Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |

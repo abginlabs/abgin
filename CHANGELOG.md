@@ -60,6 +60,10 @@
   the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
   input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
   capsule is a glass bar ([stepper](docs/components/stepper.md)).
+- New swipe actions (`swipe`, `swipe-actions`): swipe a row to the side and a few buttons appear behind it, at its
+  end, its start, or both, as in Mail on iPhone. The row scrolls sideways and snaps, so a finger, a trackpad, and the
+  Tab key open it without a script. `@abgin/ui/swipe` adds a mouse drag, keeps one row open at a time, and closes it
+  with a tap, Escape, or an action ([swipe actions](docs/components/swipe.md)).
 - New `sheet-actions`, for the action sheet of a phone: a few choices about something the person just did, rising
   from the bottom. Its title and message are small and quiet, and each choice is a capsule across the sheet. On a wide
   screen it is a small card in the middle, as wide as `--ab-sheet-wide` ([sheet](docs/components/sheet.md#action-sheets)).
