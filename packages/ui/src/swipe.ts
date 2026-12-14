@@ -66,12 +66,31 @@ function distance(swipe: HTMLElement, side: "start" | "end" | null): number {
   // The actions show when their outer edge meets the edge of the swipe on their side.
   return own.left >= parts.row.getBoundingClientRect().right - 1 ? own.right - box.right : own.left - box.left;
 }
+/** Where each swipe glides to, while it glides. */
+const gliding = new WeakMap<HTMLElement, { left: number; timer: ReturnType<typeof setTimeout> }>();
+function stopGlide(swipe: HTMLElement): void {
+  clearTimeout(gliding.get(swipe)?.timer);
+  gliding.delete(swipe);
+}
 /** Scrolls by `by`; returns whether it moves smoothly, so there is an end to wait for. */
 function scroll(swipe: HTMLElement, by: number, smooth: boolean): boolean {
   if (Math.abs(by) <= 0.5) return false;
+  const left = swipe.scrollLeft + by;
   const behavior = scrollBehavior(swipe, smooth);
-  swipe.scrollBy({ left: by, behavior });
-  return behavior === "smooth";
+  const going = gliding.get(swipe);
+  // Safari stops a glide halfway when a second one starts, even to the same place, so that one is left out.
+  if (behavior === "smooth" && going && Math.abs(going.left - left) <= 1) return true;
+  stopGlide(swipe);
+  swipe.scrollTo({ left, behavior });
+  if (behavior !== "smooth") return false;
+  // Safari can also stop a glide early without a word. The row then goes the rest of the way at once.
+  const timer = setTimeout(() => {
+    if (gliding.get(swipe)?.timer !== timer) return;
+    gliding.delete(swipe);
+    if (Math.abs(swipe.scrollLeft - left) > 1) swipe.scrollTo({ left, behavior: "instant" });
+  }, SETTLE);
+  gliding.set(swipe, { left, timer });
+  return true;
 }
 
 /** Puts the row back in place, hiding the actions. */
@@ -222,9 +241,23 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
     let drag: Drag | null = null;
     /** Drags so far; only the last one's arrival turns snapping back on. */
     let drags = 0;
+    // A finger, a mouse, or a trackpad takes over from a glide.
+    for (const type of ["touchstart", "wheel"])
+      scope.listen(
+        element,
+        type,
+        () => {
+          stopGlide(element);
+        },
+        { passive: true },
+      );
+    scope.onDispose(() => {
+      stopGlide(element);
+    });
     scope.listen(element, "pointerdown", (event) => {
       const pointer = event as PointerEvent;
       swallow = false;
+      if (partsOf(element)?.row.contains(pointer.target as Node) === true) stopGlide(element);
       pressedOpen = opened.has(element) && partsOf(element)?.row.contains(pointer.target as Node) === true;
       if (pointer.pointerType !== "mouse" || pointer.button !== 0 || drag) return;
       if (partsOf(element)?.row.contains(pointer.target as Node) !== true) return;

@@ -50,10 +50,11 @@ const mount = (page: Page): Promise<void> =>
     const { swipe } = await import("@abgin/ui/swipe");
     for (const element of document.querySelectorAll<HTMLElement>(".swipe")) swipe.mount(element);
   });
-/** A mouse drag across the first row by `dx` CSS pixels. */
+/** A mouse drag across a row by `dx` CSS pixels, from the middle of the part of it that shows. */
 const drag = async (page: Page, dx: number, id = "a1"): Promise<void> => {
   const box = (await page.locator(`#${id}`).boundingBox())!;
-  const x = box.x + box.width / 2;
+  const frame = (await page.locator(`#${id}`).locator("xpath=..").boundingBox())!;
+  const x = (Math.max(box.x, frame.x) + Math.min(box.x + box.width, frame.x + frame.width)) / 2;
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
