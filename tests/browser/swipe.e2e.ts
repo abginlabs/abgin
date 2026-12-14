@@ -152,7 +152,7 @@ test.describe("with @abgin/ui/swipe", () => {
     page,
     browserName,
   }) => {
-    await open(page, SHEETS, markup());
+    await open(page, SHEETS, `<button type="button" id="before">Before</button>${markup()}`);
     await mount(page);
     await page.evaluate(() => {
       document.getElementById("f1")!.addEventListener("click", () => {
@@ -174,12 +174,12 @@ test.describe("with @abgin/ui/swipe", () => {
     await expect(page.locator("#a1")).toBeFocused();
     await first(page, 0);
 
-    // Shift+Tab back to the row closes it too. Safari leaves links out of the Tab order, so there the focus goes to the
-    // page, and the row closes all the same.
+    // Shift+Tab back to the row closes it too. Safari leaves links out of the Tab order, so there the focus goes on to
+    // the button before the list, and the row closes all the same.
     await page.keyboard.press("Tab");
     await first(page, actions);
     await page.keyboard.press("Shift+Tab");
-    if (browserName !== "webkit") await expect(page.locator("#a1")).toBeFocused();
+    await expect(page.locator(browserName === "webkit" ? "#before" : "#a1")).toBeFocused();
     await first(page, 0);
 
     // Tab past the last action closes the row behind it.
