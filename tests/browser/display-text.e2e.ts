@@ -110,7 +110,8 @@ test("the glass draws inside the letters only, and shows the page behind them", 
             return context.getImageData(0, 0, canvas.width, canvas.height).data;
           }),
         );
-        return pixels[0].reduce((most, value, i) => Math.max(most, Math.abs(value - pixels[1][i])), 0);
+        const [first, second] = pixels as [Uint8ClampedArray, Uint8ClampedArray];
+        return first.reduce((most, value, i) => Math.max(most, Math.abs(value - (second[i] ?? 0))), 0);
       },
       [a, b].map((buffer) => `data:image/png;base64,${buffer.toString("base64")}`),
     );
