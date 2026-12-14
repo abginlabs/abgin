@@ -269,9 +269,14 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       const round = ++drags;
       let stop = (): void => undefined;
       const release = (force: boolean): void => {
-        if (drag || round !== drags || (!force && Math.abs(distance(element, goal)) > 1)) return;
+        if (drag || round !== drags || !tokens.has("dragging")) return;
+        if (!force && Math.abs(distance(element, goal)) > 1) return;
         stop();
         mark("dragging", false);
+        // Safari may snap to the side the drag went, rather than where the row is: it goes back where it belongs.
+        requestAnimationFrame(() => {
+          if (!drag && round === drags && !tokens.has("dragging")) scroll(element, distance(element, goal), false);
+        });
       };
       if (scroll(element, distance(element, goal), true)) {
         stop = scope.listen(element, "scrollend", () => {
