@@ -5,6 +5,8 @@ reach of your thumb. It floats over the content as a rounded capsule, and the cu
 slides over when people switch tabs. Search can live in its own round button beside it, and a small accessory, such
 as a mini player or a draft in progress, can sit above it.
 
+**Best on phones.** On wide screens, a [sidebar](sidebar.md) usually serves better.
+
 Import `@abgin/css/components/tabbar.css` or `abgin/components/tabbar.css` alongside the tokens and base stylesheet,
 and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/css/glass/tabbar.css`.
 

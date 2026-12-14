@@ -5,6 +5,8 @@ the `icon` class makes every icon fit. It sizes the icon to the text next to it,
 up with the baseline, so a Hugeicons glyph, a Font Awesome symbol, or an SVG from your designer all look at home in a
 button, a menu, or a sidebar.
 
+**Any screen.**
+
 Import `@abgin/css/components/icon.css` or `abgin/components/icon.css` alongside the tokens and base stylesheet.
 
 ```html

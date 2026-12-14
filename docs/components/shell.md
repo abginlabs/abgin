@@ -5,6 +5,8 @@ middle, and an optional column on the end side for an outline or details. It han
 wrong. The sidebar and the outline stay in view while the page scrolls, and on a phone the sidebar moves out of the
 row and slides in from a menu button. You write the markup once, and it works at every width without JavaScript.
 
+**Any screen.** It changes its layout by itself, from a phone to a wide desktop.
+
 Import `@abgin/css/components/shell.css` or `abgin/components/shell.css` alongside the tokens and base stylesheet,
 together with the [Sidebar](sidebar.md).
 

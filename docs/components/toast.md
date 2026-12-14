@@ -2,6 +2,8 @@
 
 Use a toast for a brief notification that appears above the page without interrupting the current task.
 
+**Any screen.**
+
 ```js
 import { createToaster } from "@abgin/ui/toast";
 import { createScope } from "@abgin/core/lifecycle";

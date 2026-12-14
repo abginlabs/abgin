@@ -2,6 +2,8 @@
 
 Use a spinner as a visual cue while a task is busy. Pair it with a status message.
 
+**Any screen.**
+
 ```html
 <div aria-busy="true">
   <span class="spinner" aria-hidden="true"></span>

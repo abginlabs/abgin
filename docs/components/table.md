@@ -2,6 +2,8 @@
 
 Use a table for data that readers compare across rows and columns.
 
+**Any screen.** On a narrow screen, a wide table scrolls sideways inside its wrapper.
+
 ```html
 <div class="table-scroll" role="region" aria-label="Invoices" tabindex="0">
   <table class="table table-zebra">

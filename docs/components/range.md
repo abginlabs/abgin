@@ -2,6 +2,8 @@
 
 Use a range input to adjust a bounded value along a track.
 
+**Any screen.**
+
 ```html
 <label for="volume">Volume</label>
 <input class="range" type="range" id="volume" min="0" max="100" value="60" />

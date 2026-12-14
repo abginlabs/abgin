@@ -2,6 +2,8 @@
 
 Use a textarea for free-form text that can span multiple lines.
 
+**Any screen.**
+
 ```html
 <label for="message">Message</label>
 <textarea class="textarea" id="message" name="message" rows="3"></textarea>

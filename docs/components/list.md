@@ -4,6 +4,8 @@ A grouped list is the screen you know from iPhone Settings: rows in a rounded ca
 each row, a value and a chevron at the end, and thin separators that start where the text starts. Use it for
 settings, account pages, and any menu of places to go.
 
+**Any screen.**
+
 Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside the tokens and base stylesheet.
 
 ```html

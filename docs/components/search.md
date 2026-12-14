@@ -4,6 +4,8 @@ A search field is where people type to find something: a song, a setting, a page
 capsule with a magnifying glass, as on iOS, and once there is text a small clear button appears at the end. It is a
 real search form, so pressing Enter submits it, and it works without JavaScript.
 
+**Any screen.**
+
 Import `@abgin/css/components/search.css` or `abgin/components/search.css` alongside the tokens and base
 stylesheet. For Glass, also import `@abgin/css/glass/search.css`.
 
