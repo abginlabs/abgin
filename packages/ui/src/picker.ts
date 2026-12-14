@@ -142,6 +142,14 @@ export const picker: Behavior = /* @__PURE__ */ defineBehavior({
       element.removeAttribute(PICKER_ATTRIBUTE);
       for (const wheel of wheels) wheel.removeAttribute(PICKER_ATTRIBUTE);
     });
+    // Firefox stops Tab on anything that scrolls, and a wheel scrolls. Its checked row is the one stop it needs.
+    for (const wheel of wheels)
+      if (!wheel.hasAttribute("tabindex")) {
+        wheel.tabIndex = -1;
+        scope.onDispose(() => {
+          wheel.removeAttribute("tabindex");
+        });
+      }
 
     const drags = new Map<HTMLElement, Drag>();
     /** What ends the drag of a wheel once it arrives where the drag threw it. */
