@@ -53,6 +53,13 @@
     A plain alert and a plain list still take the size of the text around them.
   - The label of the current tab in a tab bar, and a colored spinner, are darkened just enough to stand out from the page,
     so a yellow tab is still readable.
+- New optional stepper: a − and a + button around a number, for small counts like tickets or guests. The value lives in an
+  `<input type="number">`, so `min`, `max`, `step`, forms, and the arrow keys work as usual. With `@abgin/ui/stepper` the
+  buttons step it, and holding one keeps stepping, slowly at first and then faster, as on a phone. A mouse steps when you
+  press and a touch when you lift your finger, so a page that scrolls under your thumb changes nothing. At either end of
+  the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
+  input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
+  capsule is a glass bar ([stepper](docs/components/stepper.md)).
 - Fixed: in Glass with less transparency, outline buttons stayed see-through over pictures and were hard to read. They now
   get the page color as their fill, as the rest of the glass turns solid ([button](docs/components/button.md)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon

@@ -118,6 +118,10 @@
           "anchor": "select",
           "interaction": "native"
         },
+        "stepper": {
+          "anchor": "stepper",
+          "interaction": "enhanced"
+        },
         "table": {
           "anchor": "table",
           "interaction": "enhanced"

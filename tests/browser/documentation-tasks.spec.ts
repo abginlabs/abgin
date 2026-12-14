@@ -25,6 +25,11 @@ test("the review form exposes, clears, and submits its validation state", async 
   await expect(next).toBeChecked();
   await page.getByRole("slider", { name: "Preferred review length in minutes" }).press("ArrowRight");
   await expect(page.locator("#review-length")).toHaveText("45 minutes");
+  const reviewers = page.getByRole("spinbutton", { name: "Reviewers" });
+  await page.getByRole("button", { name: "More reviewers" }).click();
+  await expect(reviewers).toHaveValue("3");
+  await reviewers.press("ArrowDown");
+  await expect(reviewers).toHaveValue("2");
   await page.getByRole("textbox", { name: "Notes" }).fill("Review visible focus.\nCheck the document outline.");
   const include = page.getByRole("checkbox", { name: "Include the draft" });
   await include.press("Space");

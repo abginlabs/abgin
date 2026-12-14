@@ -478,6 +478,10 @@
           "types": "./dist/sidebar.d.ts",
           "default": "./dist/sidebar.js"
         },
+        "./stepper": {
+          "types": "./dist/stepper.d.ts",
+          "default": "./dist/stepper.js"
+        },
         "./tabbar": {
           "types": "./dist/tabbar.d.ts",
           "default": "./dist/tabbar.js"
@@ -608,6 +612,11 @@
           "SidebarToggleDetail",
           "setCollapsed",
           "sidebar"
+        ],
+        "./stepper": [
+          "STEPPER_ATTRIBUTE",
+          "step",
+          "stepper"
         ],
         "./tabbar": [
           "TabbarDetail",
@@ -1153,6 +1162,24 @@
       "spinner-warning",
       "spinner-xl",
       "spinner-xs"
+    ],
+    "stepper": [
+      "stepper",
+      "stepper-accent",
+      "stepper-button",
+      "stepper-error",
+      "stepper-info",
+      "stepper-input",
+      "stepper-lg",
+      "stepper-md",
+      "stepper-neutral",
+      "stepper-primary",
+      "stepper-secondary",
+      "stepper-sm",
+      "stepper-success",
+      "stepper-warning",
+      "stepper-xl",
+      "stepper-xs"
     ],
     "tabbar": [
       "tabbar",
@@ -1839,6 +1866,14 @@
     "--ab-state-disabled-opacity",
     "--ab-state-hover-mix",
     "--ab-state-soft-mix",
+    "--ab-stepper-bg",
+    "--ab-stepper-button-width",
+    "--ab-stepper-color",
+    "--ab-stepper-font-size",
+    "--ab-stepper-height",
+    "--ab-stepper-input-width",
+    "--ab-stepper-radius",
+    "--ab-stepper-shadow",
     "--ab-tabbar-bg",
     "--ab-tabbar-bottom",
     "--ab-tabbar-color",

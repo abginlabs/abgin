@@ -151,6 +151,11 @@
       "budget": 3700,
       "accepted": 3421
     },
+    "js-stepper": {
+      "what": "One behavior with its runtime: stepper",
+      "budget": 2900,
+      "accepted": 2627
+    },
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
       "budget": 700,
@@ -165,6 +170,11 @@
       "what": "Optional component CSS: sidebar (increment)",
       "budget": 2000,
       "accepted": 1648
+    },
+    "css-stepper": {
+      "what": "Optional component CSS: stepper (increment)",
+      "budget": 1200,
+      "accepted": 1058
     },
     "css-display-text": {
       "what": "Optional component CSS: display-text (increment)",
@@ -351,6 +361,11 @@
       "budget": 400,
       "accepted": 148
     },
+    "css-glass-stepper": {
+      "what": "Optional glass rules: stepper (increment)",
+      "budget": 300,
+      "accepted": 132
+    },
     "css-glass-toolbar": {
       "what": "Glass rules of one component: toolbar (increment)",
       "budget": 400,
@@ -473,13 +488,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 13700,
-      "accepted": 13436
+      "budget": 15000,
+      "accepted": 14508
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2250,
-      "accepted": 2207
+      "accepted": 2224
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -524,12 +539,12 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3150,
-      "accepted": 3030
+      "accepted": 3047
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
       "budget": 3300,
-      "accepted": 3051
+      "accepted": 3060
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",

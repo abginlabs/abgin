@@ -62,6 +62,7 @@ const OPTIONAL = [
   "sheet",
   "shell",
   "sidebar",
+  "stepper",
   "tabbar",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
@@ -158,6 +159,7 @@ describe("the component registry (D-88)", () => {
       "segmented",
       "sheet",
       "sidebar",
+      "stepper",
       "tabbar",
       "tabs",
       "toast",

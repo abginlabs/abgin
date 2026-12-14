@@ -92,6 +92,10 @@
       "types": "./dist/sheet.d.ts",
       "default": "./dist/sheet.js"
     },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "default": "./dist/stepper.js"
+    },
     "./tabbar": {
       "types": "./dist/tabbar.d.ts",
       "default": "./dist/tabbar.js"

@@ -103,6 +103,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".sheet", role: "overlay" },
         { selector: ".sheet-button", role: "control" },
         { selector: ".sidebar", role: "bar" },
+        { selector: ".stepper", role: "bar" },
         { selector: ".tabbar", role: "bar" },
         { selector: ".tabbar-accessory", role: "bar" },
         { selector: ".tabbar-search", role: "bar" },

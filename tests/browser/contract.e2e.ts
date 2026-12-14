@@ -64,6 +64,8 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}" role="status"><span>Saved</span></div>`;
     case "toast":
       return `<div class="${cls}" role="status"><span>Saved</span></div>`;
+    case "stepper":
+      return `<div class="${cls}"><button type="button" class="stepper-button probe" aria-label="Less">−</button><input class="stepper-input probe" type="number" value="1" aria-label="x"><button type="button" class="stepper-button" aria-label="More">+</button></div>`;
     case "spinner":
       return `<span class="${cls}" aria-hidden="true"></span>`;
     case "search":

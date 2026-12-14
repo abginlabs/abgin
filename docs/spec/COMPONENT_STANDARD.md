@@ -43,7 +43,7 @@ Without a color modifier, a component shows its default color. Each component na
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card, stepper | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb and the stepper plain − and + signs, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -702,6 +702,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
 | Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
+| Stepper | `stepper`, `stepper-button`, `stepper-input` | `<input type="number">` between two `<button>` | Required (the buttons step the input) | bar | color, size | Implemented optional |
 | File input | `file-input` | `<input type="file">` | None | container | color, size, variant | Optional |
 | Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
 | Combobox | `combobox` | `<input>` with a listbox | Required | overlay | size | Deferred |
