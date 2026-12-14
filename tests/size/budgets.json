@@ -154,7 +154,7 @@
     "js-stepper": {
       "what": "One behavior with its runtime: stepper",
       "budget": 2900,
-      "accepted": 2627
+      "accepted": 2626
     },
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
@@ -204,7 +204,7 @@
     "css-modal": {
       "what": "One component's CSS: modal (increment)",
       "budget": 850,
-      "accepted": 616
+      "accepted": 814
     },
     "css-navbar": {
       "what": "One component's CSS: navbar (increment)",
@@ -319,7 +319,7 @@
     "css-glass-modal": {
       "what": "Glass rules of one component: modal (increment)",
       "budget": 350,
-      "accepted": 142
+      "accepted": 135
     },
     "css-glass-navbar": {
       "what": "Glass rules of one component: navbar (increment)",
@@ -389,22 +389,22 @@
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
       "budget": 8200,
-      "accepted": 7958
+      "accepted": 8103
     },
     "css-standard": {
       "what": "Complete standard CSS",
       "budget": 16400,
-      "accepted": 15880
+      "accepted": 16045
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3250,
-      "accepted": 3107
+      "accepted": 3126
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
       "budget": 19600,
-      "accepted": 18987
+      "accepted": 19171
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -434,7 +434,7 @@
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
       "budget": 17500,
-      "accepted": 16982
+      "accepted": 17147
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -489,12 +489,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 15000,
-      "accepted": 14508
+      "accepted": 14533
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2250,
-      "accepted": 2224
+      "accepted": 2218
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",

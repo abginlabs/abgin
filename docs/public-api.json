@@ -956,6 +956,7 @@
     "modal": [
       "modal",
       "modal-actions",
+      "modal-alert",
       "modal-box",
       "modal-lg",
       "modal-md",
@@ -1661,6 +1662,7 @@
     "--ab-modal-border",
     "--ab-modal-padding",
     "--ab-modal-radius",
+    "--ab-modal-rise",
     "--ab-modal-scrim",
     "--ab-modal-shadow",
     "--ab-modal-size",

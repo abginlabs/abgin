@@ -5,7 +5,8 @@
   "native": "<dialog>",
   "parts": ["box", "title", "actions"],
   "modifiers": {
-    "size": ["xs", "sm", "md", "lg", "xl"]
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["alert"]
   },
   "exceptions": {
     "color": "An overlay has no semantic color of its own. Its content carries the color."

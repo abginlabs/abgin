@@ -6,6 +6,8 @@
   .modal {
     --ab-modal-size: 32rem;
     --ab-modal-scrim: var(--ab-color-scrim);
+    /* How far the box rises into place as it opens. */
+    --ab-modal-rise: calc(var(--ab-space) * 4);
 
     inline-size: min(var(--ab-modal-size), 100vi - var(--ab-space) * 8);
     max-inline-size: none;
@@ -19,7 +21,8 @@
     opacity: 1;
     transition:
       opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+      translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   .modal::backdrop {
     background-color: var(--ab-modal-scrim);
@@ -33,7 +36,7 @@
   @starting-style {
     .modal:where([open]) {
       opacity: 0;
-      translate: 0 calc(var(--ab-space) * 4 * var(--ab-motion-scale));
+      translate: 0 calc(var(--ab-modal-rise) * var(--ab-motion-scale));
     }
     .modal:where([open])::backdrop {
       opacity: 0;
@@ -44,6 +47,7 @@
       transition:
         opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
         translate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+        scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
         display calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete,
         overlay calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete;
     }
@@ -96,6 +100,48 @@
     justify-content: end;
     gap: calc(var(--ab-space) * 2);
     margin-block-start: auto;
+  }
+
+  /* An alert: a short question and two or three answers, as on a phone. <dialog class="modal modal-alert"
+     role="alertdialog">. A narrow, round box with the text at the start, and the buttons as capsules across its width:
+     side by side when two fit, one above the other when there are more. It pops in instead of rising, and a size class
+     after it still sets its width. */
+  .modal-alert {
+    --ab-modal-size: 18.75rem;
+    --ab-modal-rise: 0px;
+  }
+  @starting-style {
+    .modal-alert:where([open]) {
+      scale: calc(1 + 0.1 * var(--ab-motion-scale));
+    }
+  }
+  .modal-alert > .modal-box {
+    --ab-modal-padding: calc(var(--ab-space) * 5);
+    --ab-modal-radius: calc(var(--ab-radius-container) * 2);
+
+    gap: calc(var(--ab-space) * 2);
+    font-size: var(--ab-type-subheadline-size);
+    line-height: var(--ab-type-subheadline-leading);
+    text-wrap: pretty;
+  }
+  .modal-alert > .modal-box > .modal-title {
+    font-size: var(--ab-type-headline-size);
+    font-weight: var(--ab-type-headline-weight);
+    line-height: var(--ab-type-headline-leading);
+  }
+  .modal-alert > .modal-box > .modal-actions {
+    --ab-btn-radius: var(--ab-radius-pill);
+    --ab-private-height: var(--ab-control-height-lg);
+
+    margin-block-start: calc(var(--ab-space) * 3);
+  }
+  /* Each button takes half the width, or a whole line once its label needs more. */
+  .modal-alert > .modal-box > .modal-actions > * {
+    flex: 1 1 auto;
+    min-inline-size: calc(50% - var(--ab-space));
+  }
+  .modal-alert > .modal-box > .modal-actions:where(:has(> :nth-child(3))) {
+    flex-direction: column;
   }
 
   .modal-xs {
