@@ -1,0 +1,232 @@
+/* Calendar: the month of a date picker on iPhone, with the days in a grid and arrows to the months around it.
+   <div class="calendar"> holds an <input type="date">, which keeps the value and is what you see without a script.
+   @abgin/ui/calendar draws the month from it in the language and the calendar of the page, such as the Persian calendar
+   for Persian, and makes the days a grid you move through with the arrow keys. The classes below are what it draws, so
+   a page can also print a month on the server. */
+
+@layer abgin.components {
+  /* A new month slides in from the side it comes from. */
+  @keyframes ab-calendar-month {
+    from {
+      opacity: 0;
+      translate: calc(var(--ab-private-calendar-way) * var(--ab-private-calendar-side) * var(--ab-calendar-day) * 0.75)
+        0;
+    }
+  }
+
+  .calendar {
+    --ab-calendar-day: 2.75rem;
+    --ab-calendar-gap: calc(var(--ab-space) * 2);
+    --ab-calendar-chevron: 1.25rem;
+    --ab-calendar-color: var(--ab-color-primary);
+    --ab-calendar-content: var(--ab-color-primary-content);
+    /* The color in text: deep enough to read on the page. */
+    --ab-calendar-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-calendar-ink, var(--ab-private-ink-primary)),
+      var(--ab-calendar-color)
+    );
+    --ab-calendar-soft: color-mix(in oklab, var(--ab-calendar-color) 16%, transparent);
+
+    display: inline-grid;
+    gap: var(--ab-calendar-gap);
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
+  }
+  .calendar:where([data-abgin-calendar]) > :where(input[type="date"]) {
+    display: none;
+  }
+
+  .calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ab-calendar-gap);
+    padding-inline-start: calc(var(--ab-space) * 3);
+  }
+  .calendar-title {
+    font-size: var(--ab-type-headline-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-type-headline-leading);
+  }
+  .calendar-header > :where(:not(.calendar-title)) {
+    display: flex;
+  }
+
+  /* The arrows to the month before and after. */
+  .calendar-button {
+    --ab-private-calendar-press: 0%;
+
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--ab-calendar-day);
+    block-size: var(--ab-calendar-day);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-calendar-text) var(--ab-private-calendar-press), transparent);
+    color: var(--ab-calendar-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .calendar-button::before {
+    content: "";
+    inline-size: var(--ab-calendar-chevron);
+    block-size: var(--ab-calendar-chevron);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  /* The first button goes back a month and the last one on. Each arrow points the way the months go, so right to left
+     they trade places. */
+  .calendar-button:where(:last-child)::before,
+  .calendar:where(:dir(rtl)) .calendar-button:where(:first-child)::before {
+    scale: -1 1;
+  }
+  .calendar:where(:dir(rtl)) .calendar-button:where(:last-child)::before {
+    scale: 1;
+  }
+
+  .calendar-grid {
+    display: grid;
+    align-content: start;
+  }
+  /* A new month slides in from beside the grid, not over the arrows. Only then, so the focus ring of a day at the edge
+     shows whole. */
+  .calendar-grid:where(:has(> [data-abgin-calendar])) {
+    overflow: clip;
+  }
+  .calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, var(--ab-calendar-day));
+    justify-content: center;
+  }
+  .calendar-weeks {
+    --ab-private-calendar-way: 0;
+    --ab-private-calendar-side: 1;
+
+    display: grid;
+    align-content: start;
+    /* Room for the longest month, six weeks, so the calendar keeps its height. */
+    min-block-size: calc(var(--ab-calendar-day) * 6);
+  }
+  .calendar-weeks:where([data-abgin-calendar="next"]) {
+    --ab-private-calendar-way: 1;
+
+    animation: ab-calendar-month calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .calendar-weeks:where([data-abgin-calendar="previous"]) {
+    --ab-private-calendar-way: -1;
+
+    animation: ab-calendar-month calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* Right to left, the next month comes from the left. */
+  .calendar:where(:dir(rtl)) .calendar-weeks {
+    --ab-private-calendar-side: -1;
+  }
+
+  .calendar-weekday {
+    padding-block-end: var(--ab-space);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-type-footnote-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-type-footnote-leading);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* A day: a circle, filled softly in the color when you choose it, and solid when the day you choose is today. */
+  .calendar-day {
+    --ab-private-calendar-press: 0%;
+
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--ab-calendar-day);
+    block-size: var(--ab-calendar-day);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-calendar-press), transparent);
+    color: inherit;
+    font: inherit;
+    font-size: var(--ab-type-title-3-size);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .calendar-day:where([aria-current="date"]) {
+    color: var(--ab-calendar-text);
+    font-weight: var(--ab-weight-semibold);
+  }
+  :where([aria-selected="true"]) > .calendar-day {
+    background-color: var(--ab-calendar-soft);
+    color: var(--ab-calendar-text);
+    font-weight: var(--ab-weight-semibold);
+  }
+  :where([aria-selected="true"]) > .calendar-day:where([aria-current="date"]) {
+    background-color: var(--ab-calendar-color);
+    color: var(--ab-calendar-content);
+  }
+  @media (hover: hover) {
+    .calendar-day:where(:hover:not([aria-disabled="true"], :disabled)) {
+      --ab-private-calendar-press: calc(var(--ab-state-hover-mix) * 100%);
+    }
+    .calendar-button:where(:hover:not([aria-disabled="true"], :disabled)) {
+      --ab-private-calendar-press: calc(var(--ab-state-hover-mix) * 100%);
+    }
+  }
+  .calendar-day:where(:active:not([aria-disabled="true"], :disabled)),
+  .calendar-button:where(:active:not([aria-disabled="true"], :disabled)) {
+    --ab-private-calendar-press: calc(var(--ab-state-active-mix) * 100%);
+    scale: calc(1 - 0.08 * var(--ab-motion-scale));
+  }
+  /* A day before min or after max shows, but you cannot choose it. */
+  .calendar-day:where([aria-disabled="true"]) {
+    color: color-mix(in oklab, var(--ab-color-base-content) 35%, transparent);
+    cursor: not-allowed;
+  }
+  .calendar-button:where([aria-disabled="true"], :disabled) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* The whole calendar, when its input is disabled. */
+  .calendar:where(:has(> input:disabled), [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .calendar:where(:has(> input:disabled), [aria-disabled="true"]) :where(.calendar-day, .calendar-button) {
+    pointer-events: none;
+  }
+
+  /* @colors */
+
+  @media (prefers-contrast: more) {
+    :where([aria-selected="true"]) > .calendar-day {
+      outline: var(--ab-border-width-strong) solid currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    :where([aria-selected="true"]) > .calendar-day {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .calendar-day:where([aria-current="date"]) {
+      text-decoration: underline;
+    }
+    .calendar-day:where([aria-disabled="true"]) {
+      color: GrayText;
+    }
+  }
+}

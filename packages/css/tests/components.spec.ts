@@ -52,6 +52,7 @@ const REQUIRED = [
 ];
 const OPTIONAL = [
   "appbar",
+  "calendar",
   "code",
   "context-menu",
   "display-text",

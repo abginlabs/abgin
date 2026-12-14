@@ -306,6 +306,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   toggle: ["toggle", "behavior", "direction"],
   stepper: ["stepper", "behavior", "live-region"],
   picker: ["picker", "behavior"],
+  calendar: ["calendar", "behavior", "direction"],
   swipe: ["swipe", "behavior"],
 };
 const COMPONENTS_WITH_JS = (

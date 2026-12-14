@@ -166,6 +166,11 @@
       "budget": 6400,
       "accepted": 5815
     },
+    "js-calendar": {
+      "what": "One behavior with its runtime: calendar",
+      "budget": 4000,
+      "accepted": 3604
+    },
     "js-picker": {
       "what": "One behavior with its runtime: picker",
       "budget": 2900,
@@ -200,6 +205,11 @@
       "what": "Optional component CSS: context-menu (increment)",
       "budget": 700,
       "accepted": 519
+    },
+    "css-calendar": {
+      "what": "Optional component CSS: calendar (increment)",
+      "budget": 1300,
+      "accepted": 1186
     },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
@@ -523,13 +533,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 19500,
-      "accepted": 17694
+      "budget": 21500,
+      "accepted": 19754
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2400,
-      "accepted": 2307
+      "accepted": 2316
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -573,8 +583,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 3150,
-      "accepted": 3124
+      "budget": 3300,
+      "accepted": 3149
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -598,23 +608,23 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 3100,
-      "accepted": 3053
+      "budget": 3250,
+      "accepted": 3098
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1150,
-      "accepted": 870
+      "accepted": 875
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 16968
+      "accepted": 17037
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21766
+      "accepted": 21794
     }
   }
 }

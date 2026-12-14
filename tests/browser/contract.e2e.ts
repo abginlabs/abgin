@@ -97,6 +97,9 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}"><button type="button" class="btn probe">x</button></div>`;
     case "tabs":
       return `<div class="${cls}"><div class="tabs-list probe" role="tablist"><button type="button" class="tab probe" role="tab" aria-selected="true">x</button><button type="button" class="tab probe" role="tab" aria-selected="false">y</button></div></div>`;
+    case "calendar":
+      // What @abgin/ui/calendar draws: an arrow, a chosen day, and today chosen.
+      return `<div class="${cls}"><div class="calendar-header"><span class="calendar-title">x</span><span><button type="button" class="calendar-button probe" aria-label="x"></button></span></div><div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row"><span role="gridcell" aria-selected="true"><button type="button" class="calendar-day probe">1</button></span><span role="gridcell" aria-selected="true"><button type="button" class="calendar-day probe" aria-current="date">2</button></span></div></div></div></div>`;
     case "breadcrumbs":
     case "pagination":
       return `<nav class="${cls}"><ol><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;

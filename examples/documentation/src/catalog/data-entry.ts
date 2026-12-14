@@ -1,4 +1,5 @@
 import { createScope } from "@abgin/core/lifecycle";
+import { calendar } from "@abgin/ui/calendar";
 import { picker } from "@abgin/ui/picker";
 import { stepper } from "@abgin/ui/stepper";
 
@@ -12,6 +13,9 @@ const length = document.querySelector<HTMLOutputElement>("#review-length")!;
 const rows = document.querySelector<HTMLTableElement>("#table")!;
 const selected = document.querySelector<HTMLElement>("#selection-status")!;
 const reviewers = document.querySelector<HTMLElement>("#stepper")!;
+const day = document.querySelector<HTMLElement>("#calendar")!;
+const dayInput = document.querySelector<HTMLInputElement>("#review-day")!;
+const dayText = document.querySelector<HTMLOutputElement>("#review-date")!;
 const time = document.querySelector<HTMLFieldSetElement>("#picker")!;
 const timeText = document.querySelector<HTMLOutputElement>("#review-time")!;
 
@@ -43,6 +47,17 @@ scope.listen(form, "submit", (event) => {
 scope.listen(email, "input", () => {
   result.textContent = "";
   if (email.validity.valid) showError(false);
+});
+
+calendar.mount(day);
+scope.onDispose(() => {
+  calendar.unmount(day);
+});
+scope.listen(dayInput, "change", () => {
+  const date = dayInput.valueAsDate;
+  dayText.value = date
+    ? date.toLocaleDateString(undefined, { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" })
+    : "";
 });
 
 picker.mount(time);
