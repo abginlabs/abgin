@@ -189,6 +189,7 @@ const CONTENT: Record<string, string> = {
   progress: "content",
   shell: "a layout",
   spinner: "content",
+  swipe: "a row that slides; its actions are buttons",
   table: "content",
   toast: "content; its actions are buttons",
   toolbar: "groups buttons, which have their own",
