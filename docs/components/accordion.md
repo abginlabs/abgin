@@ -3,6 +3,8 @@
 Use an accordion to group related sections that readers can expand individually. Native `<details>` elements supply the
 disclosure behavior.
 
+**Any screen.**
+
 ```html
 <div class="accordion">
   <details class="accordion-item" name="faq" open>

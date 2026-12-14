@@ -2,6 +2,8 @@
 
 Use menu styles for navigation links or for a list of application commands.
 
+**Any screen.**
+
 ```html
 <nav aria-label="Section">
   <ul class="menu">

@@ -2,6 +2,8 @@
 
 Use an input for a single line of text or a native text-like field such as email or search.
 
+**Any screen.**
+
 ```html
 <label for="name">Name</label>
 <input class="input" type="text" id="name" name="name" autocomplete="name" />

@@ -2,6 +2,8 @@
 
 Use a modal when a decision or task needs the user’s attention before they return to the page.
 
+**Any screen.**
+
 ```html
 <button type="button" class="btn btn-error" command="show-modal" commandfor="delete-file">Delete</button>
 

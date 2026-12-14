@@ -4,6 +4,8 @@ A sheet is the card that slides up from the bottom of an iPhone: to share someth
 setting without leaving the page. At half height it floats, with its corners tucked inside the corners of the
 screen. Pull it up and it fills the screen. Pull it down, tap outside, or press Escape, and it goes away.
 
+**Any screen.** On a screen wider than `48rem` it becomes a card in the middle, as on iPad.
+
 Import `@abgin/css/components/sheet.css` or `abgin/components/sheet.css` alongside the tokens and base stylesheet.
 For Glass, also import `@abgin/css/glass/sheet.css`. For the drag, mount `@abgin/ui/sheet`.
 

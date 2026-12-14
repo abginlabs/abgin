@@ -2,6 +2,8 @@
 
 Use pagination to navigate result pages. Your server or application generates the page links and marks the current page.
 
+**Any screen.**
+
 ```html
 <nav class="pagination" aria-label="Results pages">
   <ul>

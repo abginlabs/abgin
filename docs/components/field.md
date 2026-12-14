@@ -2,6 +2,8 @@
 
 Use a field to lay out a form control with its label, hint, and validation message.
 
+**Any screen.**
+
 ```html
 <div class="field">
   <label class="field-label" for="email">Email</label>

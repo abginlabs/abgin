@@ -1,9 +1,10 @@
 # Components
 
-Abgin includes 31 required components and nine optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 17 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
-appearance. For shared rules, see the [component standard](../spec/COMPONENT_STANDARD.md).
+appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
+instead. For shared rules, see the [component standard](../spec/COMPONENT_STANDARD.md).
 The [runnable catalog](../../examples/documentation/README.md) shows the components in complete pages.
 
 Import `@abgin/css/abgin.css` for the default catalog with Glass CSS or `@abgin/css/standard.css` for the default
