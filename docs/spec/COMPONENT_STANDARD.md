@@ -574,6 +574,9 @@ The label element contains only the label text, so the hint and error are descri
 </dialog>
 ```
 
+For a short question with two or three answers, add `modal-alert` to the dialog and `role="alertdialog"`. The box gets
+narrow and round, and its buttons become capsules across its width, as alerts on a phone are.
+
 ### 10.7 Dropdown menu
 
 ```html
@@ -756,7 +759,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Modal | `modal`, `modal-box`, `modal-title`, `modal-actions` | `<dialog>` | Optional | overlay | size | Required |
+| Modal | `modal`, `modal-box`, `modal-title`, `modal-actions`, `modal-alert` | `<dialog>` | Optional | overlay | size | Required |
 | Drawer | `drawer`, `drawer-end`, `drawer-block-end` | `<dialog>`, or an element with the `popover` attribute when it is not modal | Optional | overlay | size | Required |
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |

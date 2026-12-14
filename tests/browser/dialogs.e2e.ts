@@ -511,3 +511,116 @@ test.describe("drawer", () => {
       }
   });
 });
+
+const ALERT = (answers: string): string => `
+  <button type="button" class="btn" command="show-modal" commandfor="a" id="open">Delete</button>
+  <dialog class="modal modal-alert" id="a" role="alertdialog" aria-labelledby="a-title" aria-describedby="a-text">
+    <form class="modal-box" method="dialog">
+      <h2 class="modal-title" id="a-title">Delete this photo?</h2>
+      <p id="a-text">It will be deleted from all your devices.</p>
+      <div class="modal-actions">${answers}</div>
+    </form>
+  </dialog>`;
+const CANCEL = '<button class="btn btn-soft" value="cancel" id="cancel" autofocus>Cancel</button>';
+const showAlert = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    (document.getElementById("a") as HTMLDialogElement).showModal();
+  });
+
+test.describe("alert", () => {
+  test("a narrow, round box whose two answers are capsules side by side, in both directions", async ({ page }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await overlayPage(
+        page,
+        [CSS.all],
+        `<div dir="${dir}">${ALERT(`${CANCEL}<button class="btn btn-error" value="delete" id="ok">Delete</button>`)}</div>`,
+      );
+      await showAlert(page);
+      await expect(page.getByRole("alertdialog", { name: "Delete this photo?" })).toHaveAccessibleDescription(
+        "It will be deleted from all your devices.",
+      );
+      expect(await active(page)).toBe("cancel");
+      const box = await rect(page, "#a .modal-box");
+      expect(box.right - box.left, dir).toBeCloseTo(300, 0);
+      expect(await page.locator("#a .modal-box").evaluate((b) => getComputedStyle(b).textAlign)).toBe("start");
+      const [cancel, ok] = [await rect(page, "#cancel"), await rect(page, "#ok")];
+      expect(cancel.top, dir).toBe(ok.top);
+      expect(Math.abs(cancel.right - cancel.left - (ok.right - ok.left)), dir).toBeLessThan(1);
+      expect(dir === "ltr" ? cancel.left < ok.left : cancel.left > ok.left, dir).toBe(true);
+      const button = await page.locator("#ok").evaluate((b) => ({
+        radius: Number.parseFloat(getComputedStyle(b).borderTopLeftRadius),
+        height: (b as HTMLElement).offsetHeight,
+      }));
+      expect(button.radius).toBeGreaterThanOrEqual(button.height / 2);
+      expect(button.height).toBeGreaterThanOrEqual(48);
+      await page.keyboard.press("Escape");
+      expect(await isOpen(page, "a")).toBe(false);
+    }
+  });
+
+  test("three answers go one above the other, and a long label takes a line of its own", async ({ page }) => {
+    await overlayPage(
+      page,
+      [CSS.all],
+      ALERT(
+        `<button class="btn btn-primary" value="save" id="one">Save</button><button class="btn btn-error" value="discard" id="two">Discard</button>${CANCEL}`,
+      ),
+    );
+    await showAlert(page);
+    const [one, two, three] = [await rect(page, "#one"), await rect(page, "#two"), await rect(page, "#cancel")];
+    expect(one.top).toBeLessThan(two.top);
+    expect(two.top).toBeLessThan(three.top);
+    expect(one.left).toBe(three.left);
+    expect(one.right).toBe(three.right);
+
+    await overlayPage(
+      page,
+      [CSS.all],
+      ALERT(`${CANCEL}<button class="btn btn-primary" value="keep" id="ok">Keep a copy on this phone only</button>`),
+    );
+    await showAlert(page);
+    const [cancel, ok] = [await rect(page, "#cancel"), await rect(page, "#ok")];
+    expect(ok.top).toBeGreaterThan(cancel.top);
+    expect(
+      await page.evaluate(
+        () => document.getElementById("ok")!.scrollWidth <= document.getElementById("ok")!.clientWidth,
+      ),
+    ).toBe(true);
+  });
+
+  test("pops in from a little larger instead of rising, and appears at once with reduced motion", async ({ page }) => {
+    for (const reduced of [false, true]) {
+      await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+      await overlayPage(page, [CSS.all], ALERT(CANCEL), { motion: true });
+      const frames = await page.evaluate(async () => {
+        const d = document.getElementById("a") as HTMLDialogElement;
+        const seen: { scale: number; rise: number }[] = [];
+        d.showModal();
+        for (let i = 0; i < 4; i++) {
+          await new Promise(requestAnimationFrame);
+          const style = getComputedStyle(d);
+          seen.push({
+            scale: Number.parseFloat(style.scale) || 1,
+            rise: Number.parseFloat(style.translate.split(" ")[1] ?? "0") || 0,
+          });
+        }
+        return seen;
+      });
+      const label = `reduced: ${String(reduced)} ${JSON.stringify(frames)}`;
+      expect(
+        frames.every((f) => Math.abs(f.rise) < 0.5),
+        label,
+      ).toBe(true);
+      if (reduced)
+        expect(
+          frames.every((f) => Math.abs(f.scale - 1) < 0.001),
+          label,
+        ).toBe(true);
+      else
+        expect(
+          frames.some((f) => f.scale > 1.01),
+          label,
+        ).toBe(true);
+    }
+  });
+});
