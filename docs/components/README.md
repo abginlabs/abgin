@@ -94,6 +94,7 @@ is `@abgin/css/components.json`.
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
+| [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |
 | [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/css/glass/tabbar.css`, and `@abgin/ui/tabbar` |
 | [Sidebar](sidebar.md) | `sidebar` | `@abgin/css/components/sidebar.css`, `@abgin/css/glass/sidebar.css`, and `@abgin/ui/sidebar` |

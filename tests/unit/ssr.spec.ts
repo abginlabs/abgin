@@ -101,6 +101,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/position",
       "@abgin/ui/sheet",
       "@abgin/ui/sidebar",
+      "@abgin/ui/stepper",
       "@abgin/ui/tabbar",
       "@abgin/ui/tabs",
       "@abgin/ui/toast",

@@ -149,6 +149,20 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    component: "stepper",
+    html: `<div class="stepper"><button type="button" class="stepper-button" aria-label="Less">−</button>
+      <input class="stepper-input" type="number" value="2" min="1" aria-label="Tickets">
+      <button type="button" class="stepper-button" id="p" aria-label="More" {off}>+</button></div>`,
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "stepper",
+    html: `<div class="stepper" id="p"><button type="button" class="stepper-button" aria-label="Less">−</button>
+      <input class="stepper-input" type="number" value="2" aria-label="Tickets" {off}>
+      <button type="button" class="stepper-button" aria-label="More">+</button></div>`,
+    off: "disabled",
+  },
+  {
     component: "sheet",
     html: `<div class="sheet-header"><button type="submit" class="sheet-button" id="p" {off}>Done</button></div>`,
     off: "disabled",

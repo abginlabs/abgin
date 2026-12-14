@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Form validation and table selection with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/data-entry.ts"></script>
   </head>
@@ -55,6 +57,14 @@
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
           <output for="range" id="review-length" class="field-hint">30 minutes</output>
+        </div>
+        <div class="field">
+          <label for="reviewers" class="field-label">Reviewers</label>
+          <div class="stepper" id="stepper">
+            <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer reviewers">−</button>
+            <input id="reviewers" class="stepper-input" name="reviewers" type="number" value="2" min="1" max="5" />
+            <button type="button" class="stepper-button" tabindex="-1" aria-label="More reviewers">+</button>
+          </div>
         </div>
         <div class="field">
           <label for="textarea" class="field-label">Notes</label>
