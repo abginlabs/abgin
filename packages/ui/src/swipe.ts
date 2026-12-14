@@ -74,18 +74,10 @@ function stopGlide(swipe: HTMLElement): void {
 }
 /** Scrolls by `by`; returns whether it moves smoothly, so there is an end to wait for. */
 function scroll(swipe: HTMLElement, by: number, smooth: boolean): boolean {
-  const going = gliding.get(swipe);
-  if (Math.abs(by) <= 0.5) {
-    // Already there, such as when the focus brought an action into view: a glide still on its way elsewhere is over,
-    // and so is its fallback.
-    if (going) {
-      stopGlide(swipe);
-      if (Math.abs(going.left - swipe.scrollLeft) > 1) swipe.scrollTo({ left: swipe.scrollLeft, behavior: "instant" });
-    }
-    return false;
-  }
+  if (Math.abs(by) <= 0.5) return false;
   const left = swipe.scrollLeft + by;
   const behavior = scrollBehavior(swipe, smooth);
+  const going = gliding.get(swipe);
   // Safari stops a glide halfway when a second one starts, even to the same place, so that one is left out.
   if (behavior === "smooth" && going && Math.abs(going.left - left) <= 1) return true;
   stopGlide(swipe);
@@ -261,7 +253,13 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
       // An action that takes the focus shows. The browser scrolls it into view by itself, unless the row is gliding
       // back: then Safari stops short and Firefox carries on, so the row glides to the action instead.
       const side = parts?.start?.contains(target) ? "start" : parts?.end?.contains(target) ? "end" : null;
-      if (side && gliding.has(element)) openSwipe(element, side);
+      if (!side || !gliding.has(element)) return;
+      if (Math.abs(distance(element, side)) > 0.5) openSwipe(element, side);
+      else {
+        // The browser brought it into view already: the glide is over, in the browser too.
+        stopGlide(element);
+        element.scrollTo({ left: element.scrollLeft, behavior: "instant" });
+      }
     });
 
     // A mouse cannot scroll sideways by dragging, so the script moves the row with it.
@@ -335,7 +333,9 @@ export const swipe: Behavior = /* @__PURE__ */ defineBehavior({
         mark("dragging", false);
         // Safari may snap to the side the drag went, rather than where the row is: it goes back where it belongs.
         requestAnimationFrame(() => {
-          if (!drag && round === drags && !tokens.has("dragging")) scroll(element, distance(element, goal), false);
+          // Unless something sent it elsewhere meanwhile, such as Escape.
+          if (!drag && round === drags && !tokens.has("dragging") && !gliding.has(element))
+            scroll(element, distance(element, goal), false);
         });
       };
       if (scroll(element, distance(element, goal), true)) {
