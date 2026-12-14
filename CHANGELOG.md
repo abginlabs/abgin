@@ -60,6 +60,12 @@
   the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
   input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
   capsule is a glass bar ([stepper](docs/components/stepper.md)).
+- New picker (`picker`, `picker-wheel`, `picker-item`, `picker-label`): wheels you turn to choose a value, like setting
+  an alarm on iPhone. Each wheel is a group of radio buttons, so a form sends its value, and it scrolls and snaps without
+  a script. Where the browser can link an animation to scrolling, the rows lean back on a drum as they turn away.
+  `@abgin/ui/picker` checks the row that stops on the band, turns a wheel to the row you click or reach with the arrow
+  keys, lets a mouse drag a wheel, and moves past rows you can't choose, such as the 31st in a short month
+  ([picker](docs/components/picker.md)).
 - New context menu (`context-menu`): the menu a right click or a long press opens on an item, as on a Mac and on
   iPhone. Name it with `data-context-menu` on the item. `@abgin/ui/context-menu` opens it at the pointer, or under the
   item for a long press, Shift+F10, or the menu key, keeps it inside the window, and gives it the keys of a menu. The

@@ -106,6 +106,10 @@
           "anchor": "input",
           "interaction": "native"
         },
+        "picker": {
+          "anchor": "picker",
+          "interaction": "enhanced"
+        },
         "radio": {
           "anchor": "radio",
           "interaction": "native"

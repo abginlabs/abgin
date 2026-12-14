@@ -305,6 +305,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   appbar: ["appbar", "behavior"],
   toggle: ["toggle", "behavior", "direction"],
   stepper: ["stepper", "behavior", "live-region"],
+  picker: ["picker", "behavior"],
   swipe: ["swipe", "behavior"],
 };
 const COMPONENTS_WITH_JS = (
