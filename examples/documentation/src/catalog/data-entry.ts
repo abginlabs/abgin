@@ -1,4 +1,5 @@
 import { createScope } from "@abgin/core/lifecycle";
+import { stepper } from "@abgin/ui/stepper";
 
 const scope = createScope();
 const form = document.querySelector<HTMLFormElement>("#review-form")!;
@@ -9,6 +10,12 @@ const range = document.querySelector<HTMLInputElement>("#range")!;
 const length = document.querySelector<HTMLOutputElement>("#review-length")!;
 const rows = document.querySelector<HTMLTableElement>("#table")!;
 const selected = document.querySelector<HTMLElement>("#selection-status")!;
+const reviewers = document.querySelector<HTMLElement>("#stepper")!;
+
+stepper.mount(reviewers);
+scope.onDispose(() => {
+  stepper.unmount(reviewers);
+});
 
 // The browser supplies the email validity check. This form presents and clears its own message.
 form.noValidate = true;
