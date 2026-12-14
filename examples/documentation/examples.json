@@ -141,6 +141,10 @@
       "page": "overlays.html",
       "sources": ["src/catalog.css", "src/catalog/overlays.ts"],
       "components": {
+        "context-menu": {
+          "anchor": "context-menu",
+          "interaction": "enhanced"
+        },
         "drawer": {
           "anchor": "drawer",
           "interaction": "enhanced"

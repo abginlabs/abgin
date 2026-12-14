@@ -53,6 +53,7 @@ const REQUIRED = [
 const OPTIONAL = [
   "appbar",
   "code",
+  "context-menu",
   "display-text",
   "icon",
   "kbd",
@@ -147,6 +148,7 @@ describe("the component registry (D-88)", () => {
       "button",
       "card",
       "checkbox",
+      "context-menu",
       "display-text",
       "drawer",
       "dropdown",

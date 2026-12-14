@@ -52,6 +52,10 @@
       "types": "./dist/drawer.d.ts",
       "default": "./dist/drawer.js"
     },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "default": "./dist/context-menu.js"
+    },
     "./dropdown": {
       "types": "./dist/dropdown.d.ts",
       "default": "./dist/dropdown.js"
