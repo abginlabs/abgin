@@ -191,6 +191,41 @@ test.describe("with @abgin/ui/swipe", () => {
     await first(page, 0);
   });
 
+  test("a row that glided shut opens again at once when an action takes the focus", async ({ page }) => {
+    await open(page, SHEETS, markup());
+    await mount(page);
+    const actions = await width(page, "e1");
+    await drag(page, -actions * 0.6);
+    await first(page, actions);
+    // Close it, and the moment it arrives, focus an action. The glide that closed it is over, so the row stays open.
+    await page.evaluate(async () => {
+      const { closeSwipe } = await import("@abgin/ui/swipe");
+      const r1 = document.getElementById("r1")!;
+      closeSwipe(r1);
+      await new Promise<void>((done) => {
+        const check = (): void => {
+          if (Math.abs(r1.scrollLeft) <= 1) done();
+          else requestAnimationFrame(check);
+        };
+        requestAnimationFrame(check);
+      });
+      document.getElementById("f1")!.focus();
+    });
+    await first(page, actions);
+    await page.waitForTimeout(1000);
+    await first(page, actions);
+    // The same while it is still on its way back: the focus wins.
+    await page.evaluate(async () => {
+      const { closeSwipe } = await import("@abgin/ui/swipe");
+      document.getElementById("a1")!.focus({ preventScroll: true });
+      closeSwipe(document.getElementById("r1")!);
+      await new Promise((done) => requestAnimationFrame(done));
+      document.getElementById("d1")!.focus();
+    });
+    await page.waitForTimeout(1000);
+    await first(page, actions);
+  });
+
   test("actions at the start rest beside the row, and a drag the other way shows them", async ({ page }) => {
     await open(page, SHEETS, markup("ltr", true));
     await mount(page);

@@ -77,6 +77,8 @@ function scrollBehavior(wheel: HTMLElement, smooth: boolean): ScrollBehavior {
 
 /** Rows each wheel is on its way to, so a stop on the way does not count as a choice. */
 const heading = new WeakMap<HTMLElement, HTMLElement>();
+/** The fallback that finishes each wheel's last smooth turn. */
+const finishing = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
 /** Turns the wheel until `item` sits on the band; returns whether it moves smoothly, so there is an end to wait for. */
 function turn(wheel: HTMLElement, item: HTMLElement, smooth: boolean): boolean {
@@ -90,13 +92,20 @@ function turn(wheel: HTMLElement, item: HTMLElement, smooth: boolean): boolean {
   if (behavior === "smooth" && heading.get(wheel) === item) return true;
   if (behavior === "smooth") heading.set(wheel, item);
   else heading.delete(wheel);
+  // Only the last turn may finish the job, or an old one could jump a wheel that is gliding to the same row again.
+  clearTimeout(finishing.get(wheel));
+  finishing.delete(wheel);
   wheel.scrollTo({ top, behavior });
   if (behavior !== "smooth") return false;
   // Safari can also stop one early without a word. The wheel then goes the rest of the way at once.
-  setTimeout(() => {
-    if (heading.get(wheel) === item && Math.abs(offsetOf(wheel, item) - wheel.scrollTop) > 1)
-      wheel.scrollTo({ top: offsetOf(wheel, item), behavior: "instant" });
-  }, SETTLE);
+  finishing.set(
+    wheel,
+    setTimeout(() => {
+      finishing.delete(wheel);
+      if (heading.get(wheel) === item && Math.abs(offsetOf(wheel, item) - wheel.scrollTop) > 1)
+        wheel.scrollTo({ top: offsetOf(wheel, item), behavior: "instant" });
+    }, SETTLE),
+  );
   return true;
 }
 
