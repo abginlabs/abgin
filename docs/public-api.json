@@ -429,6 +429,10 @@
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
         },
+        "./context-menu": {
+          "types": "./dist/context-menu.d.ts",
+          "default": "./dist/context-menu.js"
+        },
         "./direction": {
           "types": "./dist/direction.d.ts",
           "default": "./dist/direction.js"
@@ -533,6 +537,11 @@
         "./clipboard": [
           "ClipboardOptions",
           "mountClipboard"
+        ],
+        "./context-menu": [
+          "CONTEXT_MENU_ATTRIBUTE",
+          "contextMenu",
+          "openContextMenu"
         ],
         "./direction": [
           "Direction",
@@ -800,6 +809,9 @@
       "code-line-highlight",
       "code-line-removed",
       "code-scroll"
+    ],
+    "context-menu": [
+      "context-menu"
     ],
     "display-text": [
       "display-text",
@@ -1529,6 +1541,13 @@
     "--ab-color-success-content",
     "--ab-color-warning",
     "--ab-color-warning-content",
+    "--ab-context-menu-bg",
+    "--ab-context-menu-border",
+    "--ab-context-menu-fg",
+    "--ab-context-menu-max-size",
+    "--ab-context-menu-min-size",
+    "--ab-context-menu-radius",
+    "--ab-context-menu-shadow",
     "--ab-contrast-border-width",
     "--ab-control-height-lg",
     "--ab-control-height-md",

@@ -176,6 +176,7 @@ const CONTENT: Record<string, string> = {
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
   code: "content; its copy button is a button",
+  "context-menu": "a container; its items are menu items",
   divider: "content",
   "display-text": "content; large text, not a control",
   drawer: "a container; its controls are buttons and menu items",

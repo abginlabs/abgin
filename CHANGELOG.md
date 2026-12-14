@@ -60,6 +60,11 @@
   the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
   input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
   capsule is a glass bar ([stepper](docs/components/stepper.md)).
+- New context menu (`context-menu`): the menu a right click or a long press opens on an item, as on a Mac and on
+  iPhone. Name it with `data-context-menu` on the item. `@abgin/ui/context-menu` opens it at the pointer, or under the
+  item for a long press, Shift+F10, or the menu key, keeps it inside the window, and gives it the keys of a menu. The
+  long press is its own, so it works on iPhone too, and the item sinks a little while you hold it
+  ([context menu](docs/components/context-menu.md)).
 - New swipe actions (`swipe`, `swipe-actions`): swipe a row to the side and a few buttons appear behind it, at its
   end, its start, or both, as in Mail on iPhone. The row scrolls sideways and snaps, so a finger, a trackpad, and the
   Tab key open it without a script. `@abgin/ui/swipe` adds a mouse drag, keeps one row open at a time, and closes it
