@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Form validation and table selection with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
@@ -58,6 +59,20 @@
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
           <output for="range" id="review-length" class="field-hint">30 minutes</output>
+        </div>
+        <div class="field">
+          <label for="review-day" class="field-label">Review date</label>
+          <div class="calendar" id="calendar">
+            <input
+              id="review-day"
+              type="date"
+              name="day"
+              value="2026-12-18"
+              min="2026-12-01"
+              aria-describedby="review-date"
+            />
+          </div>
+          <output id="review-date" class="field-hint">Friday, December 18</output>
         </div>
         <div class="field">
           <p class="field-label" id="time-title">Review time</p>

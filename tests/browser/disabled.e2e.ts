@@ -167,6 +167,35 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    // The whole calendar, when its input is disabled. The days are what @abgin/ui/calendar draws.
+    component: "calendar",
+    html: `<div class="calendar" id="p" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day" {off}>
+      <div class="calendar-header"><span class="calendar-title">December 2026</span><span>
+      <button type="button" class="calendar-button" aria-label="last month"></button></span></div>
+      <div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row">
+      <span role="gridcell" aria-selected="false"><button type="button" class="calendar-day">1</button></span>
+      <span role="gridcell" aria-selected="true"><button type="button" class="calendar-day">2</button></span></div></div></div></div>`,
+    off: "disabled",
+  },
+  {
+    // A day before min or after max stays readable, in gray, and does nothing.
+    component: "calendar",
+    html: `<div class="calendar" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day">
+      <div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row">
+      <span role="gridcell" aria-selected="false"><button type="button" class="calendar-day" id="p" {off}>1</button></span>
+      <span role="gridcell" aria-selected="true"><button type="button" class="calendar-day">2</button></span></div></div></div></div>`,
+    off: 'aria-disabled="true"',
+    legible: true,
+  },
+  {
+    // The arrow to a month past min or max.
+    component: "calendar",
+    html: `<div class="calendar" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day">
+      <div class="calendar-header"><span class="calendar-title">December 2026</span><span>
+      <button type="button" class="calendar-button" aria-label="last month" id="p" {off}></button></span></div></div>`,
+    off: 'aria-disabled="true"',
+  },
+  {
     component: "stepper",
     html: `<div class="stepper"><button type="button" class="stepper-button" aria-label="Less">−</button>
       <input class="stepper-input" type="number" value="2" min="1" aria-label="Tickets">

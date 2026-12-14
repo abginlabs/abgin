@@ -425,6 +425,10 @@
           "types": "./dist/behavior.d.ts",
           "default": "./dist/behavior.js"
         },
+        "./calendar": {
+          "types": "./dist/calendar.d.ts",
+          "default": "./dist/calendar.js"
+        },
         "./clipboard": {
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
@@ -537,6 +541,10 @@
           "Behavior",
           "BehaviorDefinition",
           "defineBehavior"
+        ],
+        "./calendar": [
+          "CALENDAR_ATTRIBUTE",
+          "calendar"
         ],
         "./clipboard": [
           "ClipboardOptions",
@@ -767,6 +775,25 @@
       "btn-wide",
       "btn-xl",
       "btn-xs"
+    ],
+    "calendar": [
+      "calendar",
+      "calendar-accent",
+      "calendar-button",
+      "calendar-day",
+      "calendar-error",
+      "calendar-grid",
+      "calendar-header",
+      "calendar-info",
+      "calendar-neutral",
+      "calendar-primary",
+      "calendar-secondary",
+      "calendar-success",
+      "calendar-title",
+      "calendar-warning",
+      "calendar-week",
+      "calendar-weekday",
+      "calendar-weeks"
     ],
     "card": [
       "card",
@@ -1515,6 +1542,13 @@
     "--ab-btn-radius",
     "--ab-btn-target",
     "--ab-btn-text",
+    "--ab-calendar-chevron",
+    "--ab-calendar-color",
+    "--ab-calendar-content",
+    "--ab-calendar-day",
+    "--ab-calendar-gap",
+    "--ab-calendar-soft",
+    "--ab-calendar-text",
     "--ab-card-bg",
     "--ab-card-border",
     "--ab-card-color",
