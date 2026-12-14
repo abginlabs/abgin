@@ -100,6 +100,8 @@ test.describe("without a script", () => {
       return getComputedStyle(text).backgroundColor;
     });
     expect(marked).not.toBe("rgba(0, 0, 0, 0)");
+    // Safari does not focus a radio you click, so the keys start from the focused row, as they do after Tab.
+    await page.locator("#time input[name=minute][value='31']").focus();
     await page.keyboard.press("ArrowDown");
     expect(await checked(page)).toEqual(["7", "32", "AM"]);
   });
@@ -133,6 +135,8 @@ test.describe("with @abgin/ui/picker", () => {
     await mount(page);
     await settled(page, ["7", "30", "AM"]);
     expect(await page.locator("#time").getAttribute("data-abgin-picker")).toBe("");
+    // The wheels scroll, but Tab skips them for their checked rows, in Firefox too.
+    await expect(page.locator("#time .picker-wheel[tabindex='-1']")).toHaveCount(3);
     await listen(page);
     // A scroll, as from a finger or a trackpad, that stops between two rows.
     await page
@@ -298,5 +302,6 @@ test.describe("with @abgin/ui/picker", () => {
       picker.unmount(document.getElementById("time")!);
     });
     await expect(page.locator("#time")).not.toHaveAttribute("data-abgin-picker");
+    await expect(page.locator("#time .picker-wheel[tabindex]")).toHaveCount(0);
   });
 });
