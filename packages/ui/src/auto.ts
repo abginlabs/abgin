@@ -15,6 +15,7 @@ type Loader<E extends object> = () => Promise<Behavior<E>>;
 const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTMLElement>]>> = {
   appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
+  picker: ["picker", async () => (await import("./picker.ts")).picker],
   stepper: ["stepper", async () => (await import("./stepper.ts")).stepper],
   swipe: ["swipe", async () => (await import("./swipe.ts")).swipe],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],

@@ -65,8 +65,9 @@ export default defineConfig({
     {
       // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
       // component contract, the disabled states, how the controls move, the glass letters of display text, the presses
-      // of the stepper, the sideways scroll of swipe actions, and the long press of the context menu, which catch a
-      // style or a gesture that only works in Chromium and Firefox; real Safari stays a release check.
+      // of the stepper, the sideways scroll of swipe actions, the long press of the context menu, and the wheels of the
+      // picker, which catch a style or a gesture that only works in Chromium and Firefox; real Safari stays a release
+      // check.
       name: "webkit",
       testMatch: [
         "context-menu.e2e.ts",
@@ -74,6 +75,7 @@ export default defineConfig({
         "controls-motion.e2e.ts",
         "disabled.e2e.ts",
         "display-text.e2e.ts",
+        "picker.e2e.ts",
         "stepper.e2e.ts",
         "swipe.e2e.ts",
         "toggle.e2e.ts",

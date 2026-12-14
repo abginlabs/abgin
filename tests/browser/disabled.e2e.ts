@@ -149,6 +149,24 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    component: "picker",
+    html: `<fieldset class="picker" id="p" {off}><legend class="visually-hidden">Hour</legend>
+      <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+      <label class="picker-item"><input type="radio" name="h" value="1" checked><span>1</span></label>
+      <label class="picker-item"><input type="radio" name="h" value="2"><span>2</span></label></div></fieldset>`,
+    off: "disabled",
+  },
+  {
+    // A day the month does not have: it stays readable, in gray, and the wheel moves past it.
+    component: "picker",
+    html: `<fieldset class="picker"><legend class="visually-hidden">Day</legend>
+      <div class="picker-wheel" role="radiogroup" aria-label="Day">
+      <label class="picker-item"><input type="radio" name="d" value="28" checked><span>28</span></label>
+      <label class="picker-item" id="p"><input type="radio" name="d" value="31" {off}><span>31</span></label></div></fieldset>`,
+    off: "disabled",
+    legible: true,
+  },
+  {
     component: "stepper",
     html: `<div class="stepper"><button type="button" class="stepper-button" aria-label="Less">−</button>
       <input class="stepper-input" type="number" value="2" min="1" aria-label="Tickets">

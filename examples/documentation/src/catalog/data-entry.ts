@@ -1,4 +1,5 @@
 import { createScope } from "@abgin/core/lifecycle";
+import { picker } from "@abgin/ui/picker";
 import { stepper } from "@abgin/ui/stepper";
 
 const scope = createScope();
@@ -11,6 +12,8 @@ const length = document.querySelector<HTMLOutputElement>("#review-length")!;
 const rows = document.querySelector<HTMLTableElement>("#table")!;
 const selected = document.querySelector<HTMLElement>("#selection-status")!;
 const reviewers = document.querySelector<HTMLElement>("#stepper")!;
+const time = document.querySelector<HTMLFieldSetElement>("#picker")!;
+const timeText = document.querySelector<HTMLOutputElement>("#review-time")!;
 
 stepper.mount(reviewers);
 scope.onDispose(() => {
@@ -40,6 +43,15 @@ scope.listen(form, "submit", (event) => {
 scope.listen(email, "input", () => {
   result.textContent = "";
   if (email.validity.valid) showError(false);
+});
+
+picker.mount(time);
+scope.onDispose(() => {
+  picker.unmount(time);
+});
+scope.listen(time, "change", () => {
+  const data = new FormData(form);
+  timeText.value = `${String(data.get("hour"))}:${String(data.get("minute"))} ${String(data.get("half")).toUpperCase()}`;
 });
 
 scope.listen(range, "input", () => {

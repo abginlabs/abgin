@@ -160,6 +160,7 @@ fail when a component has neither the classes nor a reason.
 | list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| picker | The value sits on a gray band and the text keeps the color around it, as on iOS. | A picker has one size, as on iOS; --ab-picker-row and --ab-picker-text change it. |
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
@@ -434,6 +435,7 @@ reasoning for the components whose needs are not obvious.
 | Dropdown menu (`role="menu"`) | `popover` + `<button popovertarget>` | Required | Menu keyboard pattern (arrow keys, typeahead) needs script; positioning is CSS anchor positioning, with a script where it is missing or wrong (D-94) |
 | Disclosure dropdown (list of links) | `popover` | None (positioning script optional) | Native show and hide |
 | Context menu | `popover` with `role="menu"` | Required | The browser has no way to open a popover from a right click or a long press; the script also places it at the point and gives it the menu keys |
+| Picker (wheels) | radio inputs in a `<fieldset>` | Optional | Each wheel scrolls and snaps without a script, and a click or the arrow keys check a row. The browser cannot tell which row stopped in the middle, so `@abgin/ui/picker` checks it, turns a wheel to the row you pick, lets a mouse drag a wheel, and moves past rows you cannot choose |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
 | Toast | live region | Required | Timing and queueing |
@@ -712,6 +714,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | File input | `file-input` | `<input type="file">` | None | container | color, size, variant | Optional |
 | Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
 | Combobox | `combobox` | `<input>` with a listbox | Required | overlay | size | Deferred |
+| Picker (wheels) | `picker`, `picker-wheel`, `picker-item`, `picker-label` | radio inputs in a `<fieldset>`, one group per wheel | Optional (checks the row that stops on the band, mouse drag, moves past rows you cannot choose) | none | none | Implemented optional |
 | Date picker | (uses `input`) | `<input type="date">` | None | container | as `input` | Deferred: the native input covers 1.0 |
 
 ### Data display

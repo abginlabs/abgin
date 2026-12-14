@@ -466,6 +466,10 @@
           "default": "./dist/overlay.js"
         },
         "./package.json": "./package.json",
+        "./picker": {
+          "types": "./dist/picker.d.ts",
+          "default": "./dist/picker.js"
+        },
         "./popover": {
           "types": "./dist/popover.d.ts",
           "default": "./dist/popover.js"
@@ -598,6 +602,11 @@
           "openFrom",
           "triggersOf",
           "watchOverlays"
+        ],
+        "./picker": [
+          "PICKER_ATTRIBUTE",
+          "picker",
+          "turnPicker"
         ],
         "./popover": [
           "popover"
@@ -1017,6 +1026,12 @@
       "pagination-warning",
       "pagination-xl",
       "pagination-xs"
+    ],
+    "picker": [
+      "picker",
+      "picker-item",
+      "picker-label",
+      "picker-wheel"
     ],
     "popover": [
       "popover",
@@ -1784,6 +1799,14 @@
     "--ab-palette-violet-48",
     "--ab-palette-violet-74",
     "--ab-palette-violet-985",
+    "--ab-picker-band",
+    "--ab-picker-band-radius",
+    "--ab-picker-fade",
+    "--ab-picker-gap",
+    "--ab-picker-inset",
+    "--ab-picker-row",
+    "--ab-picker-rows",
+    "--ab-picker-text",
     "--ab-popover-bg",
     "--ab-popover-border",
     "--ab-popover-fg",
