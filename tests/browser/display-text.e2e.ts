@@ -93,13 +93,35 @@ test("the glass draws inside the letters only, and shows the page behind them", 
     width: Math.round(box.width),
     height: Math.round(box.height),
   };
+  // The largest difference in any color channel between two screenshots of the same size.
+  const difference = (a: Buffer, b: Buffer): Promise<number> =>
+    page.evaluate(
+      async (urls) => {
+        const pixels = await Promise.all(
+          urls.map(async (url) => {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
+            const canvas = document.createElement("canvas");
+            canvas.width = image.width;
+            canvas.height = image.height;
+            const context = canvas.getContext("2d")!;
+            context.drawImage(image, 0, 0);
+            return context.getImageData(0, 0, canvas.width, canvas.height).data;
+          }),
+        );
+        return pixels[0].reduce((most, value, i) => Math.max(most, Math.abs(value - pixels[1][i])), 0);
+      },
+      [a, b].map((buffer) => `data:image/png;base64,${buffer.toString("base64")}`),
+    );
   const before = { corner: await shot(corner), whole: await shot(whole) };
   await page.locator("#t").evaluate((el) => {
     el.style.visibility = "hidden";
   });
   // Without the letters the corner looks the same (nothing is drawn outside them), the whole box does not.
-  expect((await shot(corner)).equals(before.corner)).toBe(true);
-  expect((await shot(whole)).equals(before.whole)).toBe(false);
+  // Chrome 159 dithers the gradient behind afresh on each paint, so a pixel can move by 1; allow 2.
+  expect(await difference(await shot(corner), before.corner)).toBeLessThanOrEqual(2);
+  expect(await difference(await shot(whole), before.whole)).toBeGreaterThan(20);
 });
 
 test("a color tints the glass, and colors the solid text in Standard", async ({ page }) => {
