@@ -2,6 +2,8 @@
 
 Use a link for navigation within a sentence or paragraph.
 
+**Any screen.**
+
 ```html
 <p>Read the <a class="link" href="/terms">terms</a>.</p>
 ```

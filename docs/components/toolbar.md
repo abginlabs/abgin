@@ -2,6 +2,8 @@
 
 Use a toolbar to group related commands into one Tab stop, with arrow keys to move between controls.
 
+**Any screen.**
+
 ```html
 <div class="toolbar" role="toolbar" aria-label="Formatting">
   <div role="group" aria-label="Style">

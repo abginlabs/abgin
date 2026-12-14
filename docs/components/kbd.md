@@ -3,6 +3,8 @@
 Import `@abgin/css/components/kbd.css` or `abgin/components/kbd.css` alongside the tokens and base stylesheet.
 Use native `kbd` elements for individual keyboard keys.
 
+**Any screen.**
+
 ```html
 <p>
   Press <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span> to open search.

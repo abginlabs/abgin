@@ -2,6 +2,8 @@
 
 Use a progress bar to show a task’s completion, with or without a known total.
 
+**Any screen.**
+
 ```html
 <label for="upload">Upload</label>
 <progress class="progress" id="upload" value="40" max="100">40 %</progress>

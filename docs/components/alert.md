@@ -2,6 +2,8 @@
 
 Use an alert for feedback that belongs next to a page section or task, such as the result of saving a form.
 
+**Any screen.**
+
 ```html
 <div class="alert alert-success" role="status">
   <svg aria-hidden="true" width="20" height="20">...</svg>

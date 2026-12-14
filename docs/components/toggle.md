@@ -2,6 +2,8 @@
 
 Use a toggle for an on or off setting that takes effect immediately, like Wi-Fi in the iPhone settings.
 
+**Any screen.**
+
 ```html
 <label class="field-inline">
   <input class="toggle" type="checkbox" role="switch" switch name="mail" />

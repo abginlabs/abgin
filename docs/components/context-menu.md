@@ -4,6 +4,8 @@ A context menu shows what you can do with one thing on the page, right where it 
 press and hold a photo on iPhone. Use it for actions on an item that don't need a button of their own, such as Copy,
 Rename, or Delete.
 
+**Any screen.** A right click opens it on a desktop, and a long press on a phone.
+
 Import `@abgin/css/components/context-menu.css` or `abgin/components/context-menu.css` alongside the tokens and base
 stylesheet. For Glass, also import `@abgin/css/glass/context-menu.css`. It needs `@abgin/ui/context-menu`, or
 `@abgin/ui/auto`, which loads it when a page has a context menu.

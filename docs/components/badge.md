@@ -2,6 +2,8 @@
 
 Use a badge for a short status or count next to the item it describes.
 
+**Any screen.**
+
 ```html
 <span class="badge badge-success badge-soft">Paid</span>
 <a href="/inbox">Inbox <span class="badge badge-error">7 <span class="visually-hidden">unread</span></span></a>

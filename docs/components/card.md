@@ -2,6 +2,8 @@
 
 Use a card to group related content such as a report summary, image, and actions.
 
+**Any screen.**
+
 ```html
 <article class="card">
   <img class="card-media" src="report.jpg" alt="" width="640" height="320" />

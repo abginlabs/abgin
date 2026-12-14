@@ -337,6 +337,10 @@ describe("the documentation (docs/components)", () => {
       for (const cls of classes(c)) expect(text, `${c.name}: ${cls}`).toContain(`\`${cls}\``);
       for (const section of ["## Classes", "## Accessibility", "## Direction", "## Standard and glass", "```html"])
         expect(text, `${c.name}: ${section}`).toContain(section);
+      // Where it fits, before anything else: a web designer can tell a phone-only pattern at a glance.
+      expect(text.split("\n\n").slice(0, 4).join("\n\n"), `${c.name}: screen note`).toMatch(
+        /^\*\*(Any screen|Best on phones)\b/m,
+      );
       expect(index, c.name).toContain(`(${c.name}.md)`);
     }
   });

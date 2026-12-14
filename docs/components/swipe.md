@@ -3,6 +3,9 @@
 Swipe a row to the side and a few buttons appear behind it, as in Mail on iPhone: Flag and Delete at the end, Unread
 at the start. Use it for quick actions on items in a list, such as messages, saved places, or paired devices.
 
+**Best on phones.** A mouse can drag a row too, but few people think to try, so on a desktop offer the same actions
+another way as well, such as in a [context menu](context-menu.md).
+
 Import `@abgin/css/components/swipe.css` or `abgin/components/swipe.css` alongside the tokens and base stylesheet. It
 works without a script. For a mouse drag and the rest of what a phone does, mount `@abgin/ui/swipe`, or use
 `@abgin/ui/auto`, which loads it when a page has a swipe row.

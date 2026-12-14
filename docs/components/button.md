@@ -2,6 +2,8 @@
 
 Use `<button>` for an action and an `<a href>` with the same classes when the control leads to another page.
 
+**Any screen.**
+
 ```html
 <button type="button" class="btn btn-primary">Save changes</button>
 <a class="btn btn-outline" href="/plans">Compare plans</a>

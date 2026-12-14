@@ -3,6 +3,9 @@
 Turn a wheel to choose a value, like setting an alarm on iPhone. Use it for times, dates, durations, and short lists
 whose choices follow an order. For a long list with no order, a [select](select.md) is quicker.
 
+**Best on phones.** With a keyboard, typing is quicker, so on a desktop a [date or time input](input.md) often fits
+better, or a [calendar](calendar.md) for dates.
+
 Import `@abgin/css/components/picker.css` or `abgin/components/picker.css` alongside the tokens and base stylesheet. It
 works without a script. For the full iPhone feel, mount `@abgin/ui/picker`, or use `@abgin/ui/auto`, which loads it
 when a page has a picker.

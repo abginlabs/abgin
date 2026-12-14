@@ -4,6 +4,8 @@ A sidebar holds the main navigation of an app or a documentation site: a few sec
 label, and room for a logo, a main action, and a footer. On wide screens it sits beside the content. When space is
 tight, people can collapse it to a slim rail of icons and still reach every page.
 
+**Any screen.** On a phone, the [application shell](shell.md) slides it in from a menu button.
+
 Import `@abgin/css/components/sidebar.css` or `abgin/components/sidebar.css` alongside the tokens and base stylesheet.
 For Glass, also import `@abgin/css/glass/sidebar.css`.
 
