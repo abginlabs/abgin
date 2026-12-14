@@ -63,6 +63,7 @@ const OPTIONAL = [
   "shell",
   "sidebar",
   "stepper",
+  "swipe",
   "tabbar",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();

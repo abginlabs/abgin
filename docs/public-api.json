@@ -482,6 +482,10 @@
           "types": "./dist/stepper.d.ts",
           "default": "./dist/stepper.js"
         },
+        "./swipe": {
+          "types": "./dist/swipe.d.ts",
+          "default": "./dist/swipe.js"
+        },
         "./tabbar": {
           "types": "./dist/tabbar.d.ts",
           "default": "./dist/tabbar.js"
@@ -617,6 +621,12 @@
           "STEPPER_ATTRIBUTE",
           "step",
           "stepper"
+        ],
+        "./swipe": [
+          "SWIPE_ATTRIBUTE",
+          "closeSwipe",
+          "openSwipe",
+          "swipe"
         ],
         "./tabbar": [
           "TabbarDetail",
@@ -1182,6 +1192,10 @@
       "stepper-warning",
       "stepper-xl",
       "stepper-xs"
+    ],
+    "swipe": [
+      "swipe",
+      "swipe-actions"
     ],
     "tabbar": [
       "tabbar",
@@ -1878,6 +1892,11 @@
     "--ab-stepper-input-width",
     "--ab-stepper-radius",
     "--ab-stepper-shadow",
+    "--ab-swipe-action-size",
+    "--ab-swipe-gap",
+    "--ab-swipe-padding",
+    "--ab-swipe-radius",
+    "--ab-swipe-text",
     "--ab-tabbar-bg",
     "--ab-tabbar-bottom",
     "--ab-tabbar-color",
