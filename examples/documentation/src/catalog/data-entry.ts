@@ -18,6 +18,7 @@ const dayInput = document.querySelector<HTMLInputElement>("#review-day")!;
 const dayText = document.querySelector<HTMLOutputElement>("#review-date")!;
 const time = document.querySelector<HTMLFieldSetElement>("#picker")!;
 const timeText = document.querySelector<HTMLOutputElement>("#review-time")!;
+const watchers = document.querySelector<HTMLElement>("#watchers")!;
 
 stepper.mount(reviewers);
 scope.onDispose(() => {
@@ -42,6 +43,18 @@ scope.listen(form, "submit", (event) => {
   showError(invalid);
   result.textContent = invalid ? "" : "Review request recorded for this demonstration.";
   if (invalid) email.focus();
+});
+
+// Removing a watcher moves the focus to the next one, so the keyboard stays in the list.
+scope.listen(watchers, "click", (event) => {
+  const remove = (event.target as Element).closest(".chip-remove");
+  const chip = remove?.closest<HTMLElement>(".chip");
+  if (!chip) return;
+  const next = chip.nextElementSibling ?? chip.previousElementSibling;
+  const name = chip.textContent.trim();
+  chip.remove();
+  (next?.querySelector<HTMLElement>(".chip-remove") ?? watchers).focus();
+  result.textContent = `${name} is no longer watching.`;
 });
 
 scope.listen(email, "input", () => {

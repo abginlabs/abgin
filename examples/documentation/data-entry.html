@@ -6,6 +6,7 @@
     <title>Form validation and table selection with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
@@ -55,6 +56,29 @@
             ></label
           >
         </fieldset>
+        <fieldset class="field" id="chip">
+          <legend class="field-label">Check for</legend>
+          <div class="chip-group">
+            <label class="chip"><input type="checkbox" name="check" value="spelling" checked /> Spelling</label>
+            <label class="chip"><input type="checkbox" name="check" value="links" /> Broken links</label>
+            <label class="chip"><input type="checkbox" name="check" value="contrast" checked /> Color contrast</label>
+            <label class="chip"><input type="checkbox" name="check" value="alt-text" /> Alt text</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field-label" id="watchers-title">Watchers</span>
+          <div class="chip-group" id="watchers" role="list" aria-labelledby="watchers-title" tabindex="-1">
+            <span class="chip" role="listitem"
+              >Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button
+            ></span>
+            <span class="chip" role="listitem"
+              >Arash Karimi<button type="button" class="chip-remove" aria-label="Remove Arash Karimi"></button
+            ></span>
+            <span class="chip" role="listitem"
+              >Sara Nouri<button type="button" class="chip-remove" aria-label="Remove Sara Nouri"></button
+            ></span>
+          </div>
+        </div>
         <div class="field">
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />

@@ -86,6 +86,16 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    component: "chip",
+    html: '<label class="chip" id="p"><input type="checkbox" checked {off}> Unread</label>',
+    off: "disabled",
+  },
+  {
+    component: "chip",
+    html: '<button type="button" class="chip" aria-pressed="true" id="p" {off}>Unread</button>',
+    off: 'aria-disabled="true"',
+  },
+  {
     component: "segmented",
     html: `<fieldset class="segmented"><legend class="visually-hidden">View</legend>
       <label class="segmented-item"><input type="radio" name="s" checked>Day</label>
