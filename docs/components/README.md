@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 19 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 20 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -100,6 +100,7 @@ is `@abgin/css/components.json`.
 | [Picker](picker.md) | `picker` | `@abgin/css/components/picker.css`, and `@abgin/ui/picker` for the value on the band |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
+| [Skeleton](skeleton.md) | `skeleton` | `@abgin/css/components/skeleton.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swipe actions](swipe.md) | `swipe` | `@abgin/css/components/swipe.css`, and `@abgin/ui/swipe` for a mouse drag |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |

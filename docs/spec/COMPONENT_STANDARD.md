@@ -166,6 +166,7 @@ fail when a component has neither the classes nor a reason.
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
+| skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
 | swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
@@ -764,7 +765,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color, size | Required |
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
 | Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
-| Skeleton | `skeleton` | decorative element with `aria-hidden="true"` | None | none | shape | Optional |
+| Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
 | Meter | `meter` | `<meter>` | None | none | color, size | Optional |
 
 ### Overlays
