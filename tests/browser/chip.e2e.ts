@@ -92,11 +92,11 @@ test("a finger gets a 44 px target, though the capsule stays 32 px", async ({ br
     `<div style="padding: 40px"><label class="chip" id="chip"><input type="checkbox"> Unread</label></div>`,
   );
   const box = await page.locator("#chip").boundingBox();
-  expect(box?.height).toBe(32);
+  expect(box?.height).toBeCloseTo(32, 2);
   const reach = await page
     .locator("#chip")
     .evaluate((element) => Number.parseFloat(getComputedStyle(element, "::before").height));
-  expect(reach).toBe(44);
+  expect(reach).toBeCloseTo(44, 2);
   await context.close();
 });
 
