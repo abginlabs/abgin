@@ -110,6 +110,10 @@
           "anchor": "checkbox",
           "interaction": "native"
         },
+        "chip": {
+          "anchor": "chip",
+          "interaction": "native"
+        },
         "field": {
           "anchor": "field",
           "interaction": "enhanced"

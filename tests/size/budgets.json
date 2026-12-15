@@ -206,6 +206,11 @@
       "budget": 500,
       "accepted": 340
     },
+    "css-chip": {
+      "what": "Optional component CSS: chip (increment)",
+      "budget": 1850,
+      "accepted": 1460
+    },
     "css-context-menu": {
       "what": "Optional component CSS: context-menu (increment)",
       "budget": 700,
