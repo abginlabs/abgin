@@ -52,6 +52,7 @@ const REQUIRED = [
 ];
 const OPTIONAL = [
   "appbar",
+  "avatar",
   "calendar",
   "code",
   "context-menu",
@@ -203,7 +204,7 @@ describe("the component registry (D-88)", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
     expect(
-      all.filter((c) => /^(file-input|rating|combobox|avatar|stat|steps|skeleton|meter|stack|footer)(-|$)/.test(c)),
+      all.filter((c) => /^(file-input|rating|combobox|stat|steps|skeleton|meter|stack|footer)(-|$)/.test(c)),
     ).toEqual([]);
   });
 

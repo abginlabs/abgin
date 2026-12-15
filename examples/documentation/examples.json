@@ -10,6 +10,10 @@
           "anchor": "accordion",
           "interaction": "native"
         },
+        "avatar": {
+          "anchor": "avatar",
+          "interaction": "static"
+        },
         "badge": {
           "anchor": "badge",
           "interaction": "static"

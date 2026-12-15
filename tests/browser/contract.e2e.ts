@@ -100,6 +100,8 @@ function markup(c: Published, cls: string): string {
     case "calendar":
       // What @abgin/ui/calendar draws: an arrow, a chosen day, and today chosen.
       return `<div class="${cls}"><div class="calendar-header"><span class="calendar-title">x</span><span><button type="button" class="calendar-button probe" aria-label="x"></button></span></div><div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row"><span role="gridcell" aria-selected="true"><button type="button" class="calendar-day probe">1</button></span><span role="gridcell" aria-selected="true"><button type="button" class="calendar-day probe" aria-current="date">2</button></span></div></div></div></div>`;
+    case "avatar":
+      return `<span class="${cls}" role="img" aria-label="x">AB</span>`;
     case "page-control":
       return `<nav class="${cls}" aria-label="x"><a class="page-control-dot probe" href="#x" aria-current="true" aria-label="1"></a><a class="page-control-dot probe" href="#y" aria-label="2"></a></nav>`;
     case "breadcrumbs":

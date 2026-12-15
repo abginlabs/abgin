@@ -72,6 +72,10 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New avatar (`avatar`, `avatar-group`): a person's picture in a circle, or their initials on a soft gray when there is
+  no picture, as in Contacts on iPhone. A color class tints the initials circle, the sizes match buttons, and
+  `avatar-square` rounds the corners for a team or an app. `avatar-group` stacks a few avatars with a ring between them
+  ([avatar](docs/components/avatar.md)).
 - New page control (`page-control`, `page-control-dot`): the row of dots under pages you swipe through, as under the
   screenshots of an app in the App Store. Each dot is a link to its page, so a click scrolls there without a script.
   `@abgin/ui/page-control` lights the dot of the page on show as you swipe, glides to a page without changing the

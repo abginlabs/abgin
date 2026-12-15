@@ -219,6 +219,7 @@ const CASES: Case[] = [
 /** Components with nothing to disable of their own, and why. */
 const CONTENT: Record<string, string> = {
   alert: "content; its actions are buttons",
+  avatar: "content; an avatar you can press is inside a link or a button",
   badge: "content",
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
