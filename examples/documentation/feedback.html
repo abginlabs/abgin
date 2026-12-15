@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Task feedback with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/skeleton.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/feedback.ts"></script>
   </head>
@@ -31,6 +33,33 @@
         </p>
       </section>
       <p id="task-result" role="status" aria-atomic="true">Ready to check the release.</p>
+
+      <section id="skeleton" aria-labelledby="people-title">
+        <h2 id="people-title">Reviewers</h2>
+        <p>Gray shapes hold the place of the list while it loads, so nothing jumps when the names arrive.</p>
+        <ul class="example-people" id="people" aria-labelledby="people-title" aria-busy="true">
+          <li aria-hidden="true">
+            <span class="skeleton skeleton-circle"></span>
+            <span
+              ><span class="skeleton">A reviewer's full name</span><br /><span class="skeleton">Their role</span></span
+            >
+          </li>
+          <li aria-hidden="true">
+            <span class="skeleton skeleton-circle"></span>
+            <span
+              ><span class="skeleton">A reviewer's full name</span><br /><span class="skeleton">Their role</span></span
+            >
+          </li>
+          <li aria-hidden="true">
+            <span class="skeleton skeleton-circle"></span>
+            <span
+              ><span class="skeleton">A reviewer's full name</span><br /><span class="skeleton">Their role</span></span
+            >
+          </li>
+        </ul>
+        <p class="visually-hidden" id="people-status" role="status">Loading reviewers…</p>
+        <button type="button" class="btn" id="load-people">Load again</button>
+      </section>
 
       <section id="toast" aria-labelledby="toast-title">
         <h2 id="toast-title">Send a completion notice</h2>

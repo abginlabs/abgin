@@ -226,6 +226,11 @@
       "budget": 800,
       "accepted": 597
     },
+    "css-skeleton": {
+      "what": "Optional component CSS: skeleton (increment)",
+      "budget": 600,
+      "accepted": 296
+    },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
       "budget": 1200,
@@ -624,22 +629,22 @@
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3250,
-      "accepted": 3133
+      "accepted": 3200
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1150,
-      "accepted": 868
+      "accepted": 870
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 16997
+      "accepted": 17066
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21782
+      "accepted": 21900
     }
   }
 }

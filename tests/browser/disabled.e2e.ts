@@ -238,6 +238,7 @@ const CONTENT: Record<string, string> = {
   popover: "a container",
   progress: "content",
   shell: "a layout",
+  skeleton: "content; a placeholder has nothing to press",
   spinner: "content",
   swipe: "a row that slides; its actions are buttons",
   table: "content",

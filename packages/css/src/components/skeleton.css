@@ -1,0 +1,77 @@
+/* Skeleton: a gray shape where content will be once it loads, like the placeholders iOS draws before a list fills in.
+   On a block, such as <div class="skeleton" aria-hidden="true"></div>, it is a box one line tall and as wide as it can
+   be, or the size you give it. Around text, such as <span class="skeleton">Somebody's name</span>, each line of the text
+   turns into a gray bar of its own length and the letters hide. Around a picture it keeps the picture's size and hides
+   it. .skeleton-circle is a round placeholder for an avatar. It pulses slowly while it waits, and stays still with
+   reduced motion. */
+
+@layer abgin.components {
+  @keyframes ab-skeleton {
+    /* A slow breath, close to a sine wave: full, dim, full. */
+    from,
+    to {
+      opacity: 1;
+    }
+    12.5%,
+    87.5% {
+      opacity: calc(1 - (1 - var(--ab-skeleton-dim)) * 0.146);
+    }
+    25%,
+    75% {
+      opacity: calc(1 - (1 - var(--ab-skeleton-dim)) * 0.5);
+    }
+    37.5%,
+    62.5% {
+      opacity: calc(1 - (1 - var(--ab-skeleton-dim)) * 0.854);
+    }
+    50% {
+      opacity: var(--ab-skeleton-dim);
+    }
+  }
+
+  .skeleton {
+    /* See-through, so it works on any surface, glass included. */
+    --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+    --ab-skeleton-radius: var(--ab-radius-indicator);
+    --ab-skeleton-dim: 0.5;
+
+    min-block-size: 1lh;
+    border-radius: var(--ab-skeleton-radius);
+    background-color: var(--ab-skeleton-fill);
+    color: transparent;
+    /* Around text, every line gets its own rounded bar. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    pointer-events: none;
+    user-select: none;
+    animation: ab-skeleton calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
+  }
+  /* What is inside keeps its size but doesn't show. */
+  .skeleton * {
+    visibility: hidden;
+  }
+
+  .skeleton-circle {
+    --ab-skeleton-radius: var(--ab-radius-pill);
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ab-skeleton-size, var(--ab-control-height-md));
+    min-block-size: 0;
+    aspect-ratio: 1;
+    vertical-align: middle;
+  }
+
+  @media (prefers-contrast: more) {
+    .skeleton {
+      --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-base-content) 25%, transparent);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .skeleton {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+  }
+}
