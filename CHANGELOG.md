@@ -84,7 +84,8 @@
   gray is see-through, so it works on glass ([skeleton](docs/components/skeleton.md)).
 - New avatar (`avatar`, `avatar-group`): a person's picture in a circle, or their initials on a soft gray when there is
   no picture, as in Contacts on iPhone. A color class tints the initials circle, the sizes match buttons, and
-  `avatar-square` rounds the corners for a team or an app. `avatar-group` stacks a few avatars with a ring between them
+  `avatar-square` rounds the corners for a team or an app. `avatar-group` stacks a few avatars, each tucked under the one before it, with a gap
+  cut out between them so that it shows whatever is behind
   ([avatar](docs/components/avatar.md)).
 - New page control (`page-control`, `page-control-dot`): the row of dots under pages you swipe through, as under the
   screenshots of an app in the App Store. Each dot is a link to its page, so a click scrolls there without a script.
