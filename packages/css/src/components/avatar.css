@@ -1,8 +1,8 @@
 /* Avatar: a person's picture in a circle, or their initials when there is none, as in Contacts on iPhone.
    <img class="avatar" alt="Mina Rahimi"> for a picture, <span class="avatar" role="img" aria-label="Mina Rahimi">MR</span>
    for initials, or a <span class="avatar"> around an <img>. Without a color the initials sit on a soft gray, as on
-   iOS; a color class tints it. .avatar-group stacks a few avatars, each one over the one before, parted by a ring in the
-   color of the page. A size on the group sizes every avatar in it. */
+   iOS; a color class tints it. .avatar-group stacks a few avatars, each tucked under the one before, with a thin gap.
+   A size on the group sizes every avatar in it. */
 
 @layer abgin.components {
   .avatar,
@@ -41,6 +41,8 @@
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
+    /* A count such as +2 keeps its sign in front in a right-to-left page. */
+    unicode-bidi: plaintext;
     object-fit: cover;
     vertical-align: middle;
     user-select: none;
@@ -75,21 +77,35 @@
     --ab-avatar-size: var(--ab-control-height-xl);
   }
 
-  /* A stack of avatars. Each one after the first overlaps the one before it by a quarter of its width, with a ring in
-     the color of the page between them. */
+  /* A stack of avatars. Each one after the first tucks a quarter of its width under the one before it: that quarter is
+     cut out, with a thin gap around the circle before it, so every face and every set of initials stays whole, and
+     whatever is behind the group shows through the gap, glass included. */
   .avatar-group {
-    --ab-avatar-ring: var(--ab-color-base-100);
-    --ab-avatar-ring-width: var(--ab-border-width-strong);
+    --ab-avatar-gap: var(--ab-border-width-strong);
 
     display: inline-flex;
     align-items: center;
     vertical-align: middle;
   }
-  .avatar-group > .avatar {
-    box-shadow: 0 0 0 var(--ab-avatar-ring-width) var(--ab-avatar-ring);
-  }
   .avatar-group > .avatar + .avatar {
+    /* Where the center of the avatar before it is, seen from this one: a quarter of a width before its start. */
+    --ab-private-avatar-before: calc(var(--ab-private-avatar-size) * -0.25);
+    --ab-private-avatar-cut: calc(var(--ab-private-avatar-size) / 2 + var(--ab-avatar-gap));
+    --ab-private-avatar-edge: 0.5px;
+
     margin-inline-start: calc(var(--ab-private-avatar-size) * -0.25);
+    mask-image: radial-gradient(
+      circle at var(--ab-private-avatar-before) 50%,
+      transparent var(--ab-private-avatar-cut),
+      black calc(var(--ab-private-avatar-cut) + var(--ab-private-avatar-edge))
+    );
+  }
+  /* Initials move into the part that shows, so no letter is cut. A picture stays centered. */
+  .avatar-group > .avatar + .avatar:not(img, :has(> :where(img, svg, video))) {
+    padding-inline-start: calc(var(--ab-private-avatar-size) * 0.25);
+  }
+  .avatar-group:dir(rtl) > .avatar + .avatar {
+    --ab-private-avatar-before: calc(var(--ab-private-avatar-size) * 1.25);
   }
 
   @media (forced-colors: active) {

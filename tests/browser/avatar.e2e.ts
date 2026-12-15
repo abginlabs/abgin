@@ -1,5 +1,5 @@
 // Avatar (docs/components/avatar.md): a picture in a circle, or initials on a soft gray when there is none. A color
-// tints the circle, a size on a group sizes every avatar in it, and a group overlaps its avatars with a ring between.
+// tints the circle, a size on a group sizes every avatar in it, and a group tucks each avatar under the one before it.
 
 import { expect, test } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
@@ -90,16 +90,14 @@ test("avatar-square rounds the corners instead of a circle", async ({ page }) =>
 });
 
 for (const dir of ["ltr", "rtl"]) {
-  test(`a group overlaps each avatar on the one before it by a quarter, with a ring between (${dir})`, async ({
-    page,
-  }) => {
+  test(`a group tucks each avatar a quarter under the one before it, which stays whole (${dir})`, async ({ page }) => {
     await open(
       page,
       SHEETS,
       `<div dir="${dir}"><div class="avatar-group" id="group" role="group" aria-label="Reviewers">
         <span class="avatar" role="img" aria-label="A">A</span>
         <span class="avatar" role="img" aria-label="B">B</span>
-        <span class="avatar" role="img" aria-label="C">C</span>
+        <span class="avatar" role="img" aria-label="Two more">+2</span>
       </div></div>`,
     );
     const boxes = await page
@@ -112,7 +110,20 @@ for (const dir of ["ltr", "rtl"]) {
     // The second one starts three quarters along the first, toward the end of the line.
     const step = dir === "ltr" ? second.left - first.left : first.left - second.left;
     expect(step).toBeCloseTo(first.width * 0.75, 0);
-    await expect(page.locator("#group .avatar").nth(1)).toHaveCSS("box-shadow", /px/);
+    // The first one is whole; the next ones have the part under the one before cut out, on the side it comes from.
+    const masks = await page
+      .locator("#group .avatar")
+      .evaluateAll((avatars) => avatars.map((a) => getComputedStyle(a).maskImage));
+    expect(masks[0]).toBe("none");
+    expect(masks[1]).toContain("radial-gradient");
+    const center = Number.parseFloat(/at (-?[\d.]+)px/.exec(masks[1] ?? "")?.[1] ?? "NaN");
+    expect(center).toBeCloseTo(dir === "ltr" ? -first.width / 4 : first.width * 1.25, 0);
+    // Initials sit in the part that shows, and a count keeps its sign in front in either direction.
+    await expect(page.locator("#group .avatar").nth(1)).toHaveCSS(
+      "padding-inline-start",
+      `${String(first.width / 4)}px`,
+    );
+    await expect(page.locator("#group .avatar").nth(2)).toHaveCSS("unicode-bidi", "plaintext");
     await expect(page.getByRole("group", { name: "Reviewers" }).getByRole("img")).toHaveCount(3);
   });
 }

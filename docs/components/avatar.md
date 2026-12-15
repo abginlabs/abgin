@@ -29,7 +29,7 @@ Element: `<img>`, or a `<span>` with initials. JavaScript: none.
 | `avatar-primary`, `avatar-secondary`, `avatar-accent`, `avatar-neutral`, `avatar-info`, `avatar-success`, `avatar-warning`, `avatar-error` | Color for the initials circle. Without one the initials sit on a soft gray, as on iOS |
 | `avatar-xs`, `avatar-sm`, `avatar-md`, `avatar-lg`, `avatar-xl` | Size, the same heights as buttons; `md` is the default. On `avatar-group` it sizes every avatar in it |
 | `avatar-square` | Rounded square corners, for a team, a shop, or an app instead of a person |
-| `avatar-group` | A stack of avatars, each one overlapping the one before it by a quarter |
+| `avatar-group` | A stack of avatars, each one tucked a quarter under the one before it, with a thin gap |
 
 ## How it moves
 
@@ -45,8 +45,7 @@ Element: `<img>`, or a `<span>` with initials. JavaScript: none.
 | `--ab-avatar-radius` | `--ab-radius-pill` | The corners |
 | `--ab-avatar-color` | none | The circle's color behind initials |
 | `--ab-avatar-content` | none | The color of the initials |
-| `--ab-avatar-ring` | `--ab-color-base-100` | In a group, the ring between avatars. Set it to the color of the surface the group sits on |
-| `--ab-avatar-ring-width` | `--ab-border-width-strong` | In a group, how thick that ring is |
+| `--ab-avatar-gap` | `--ab-border-width-strong` | In a group, the gap around each avatar where the next one tucks under it |
 
 Initials take two fifths of the circle and are always capitals, so `mr` and `MR` look the same. Use one or two letters.
 
@@ -64,13 +63,13 @@ Initials take two fifths of the circle and are always capitals, so `mr` and `MR`
 
 ## Direction
 
-Right to left, a group starts on the right and each avatar overlaps the one to its right.
+Right to left, a group starts on the right and each avatar tucks under the one to its right. A count such as `+2`
+keeps its plus sign in front, and initials in Persian or Arabic read right to left inside the circle.
 
 ## Standard and glass
 
-An avatar is a picture, not a surface, so it looks the same in both appearances. On glass, such as a
-[sheet](sheet.md), set `--ab-avatar-ring` to `transparent` or to the color of the glass, since the page color would
-show as a hard ring.
+An avatar is a picture, not a surface, so it looks the same in both appearances. The gap in a group is cut out, not
+painted, so on glass, such as a [sheet](sheet.md), or over a picture, whatever is behind shows through it.
 
 ## Disabled
 
