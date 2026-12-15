@@ -16,6 +16,8 @@
 
   .calendar {
     --ab-calendar-day: 2.75rem;
+    /* The widest the calendar gets when its box stretches, as in a form; the days spread out up to there. */
+    --ab-calendar-max: 28rem;
     --ab-calendar-gap: calc(var(--ab-space) * 2);
     --ab-calendar-chevron: 1.25rem;
     --ab-calendar-color: var(--ab-color-primary);
@@ -31,7 +33,7 @@
     display: inline-grid;
     gap: var(--ab-calendar-gap);
     box-sizing: border-box;
-    max-inline-size: 100%;
+    max-inline-size: min(100%, var(--ab-calendar-max));
     color: var(--ab-color-base-content);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
   }
@@ -102,10 +104,14 @@
   .calendar-grid:where(:has(> [data-abgin-calendar])) {
     overflow: clip;
   }
+  /* Seven columns, a day wide or more: in a wider calendar they spread out, so the days line up under the header. */
   .calendar-week {
     display: grid;
-    grid-template-columns: repeat(7, var(--ab-calendar-day));
-    justify-content: center;
+    grid-template-columns: repeat(7, minmax(var(--ab-calendar-day), 1fr));
+  }
+  .calendar-week > * {
+    display: grid;
+    place-items: center;
   }
   .calendar-weeks {
     --ab-private-calendar-way: 0;

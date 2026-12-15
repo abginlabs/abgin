@@ -90,6 +90,28 @@ test.describe("with @abgin/ui/calendar", () => {
     expect(errors).toEqual([]);
   });
 
+  test("in a wide form the days spread out under the header, up to a width", async ({ page }) => {
+    // A field lays out its label and control in a grid, which stretches the calendar.
+    await start(
+      page,
+      `<div style="display: grid; inline-size: 670px"><div class="calendar" id="cal" lang="en-US"><input type="date" aria-label="Day" value="2026-12-18"></div></div>`,
+    );
+    const box = await page.evaluate(() => {
+      const right = (selector: string): number => document.querySelector(selector)!.getBoundingClientRect().right;
+      const left = (selector: string): number => document.querySelector(selector)!.getBoundingClientRect().left;
+      return {
+        width: document.getElementById("cal")!.getBoundingClientRect().width,
+        header: [left("#cal .calendar-header"), right("#cal .calendar-header")],
+        week: [left("#cal .calendar-week"), right("#cal .calendar-week")],
+        day: document.querySelector("#cal .calendar-day")!.getBoundingClientRect().width,
+      };
+    });
+    // 28rem at most, and the rows of days as wide as the header, with each day still a circle.
+    expect(box.width).toBe(448);
+    expect(box.week).toEqual(box.header);
+    expect(box.day).toBe(44);
+  });
+
   test("starts the week where the region does", async ({ page }) => {
     await start(page, markup(undefined, 'lang="en-GB"'));
     await expect(page.locator("#cal [role=columnheader]").first()).toHaveAttribute("aria-label", "Monday");
