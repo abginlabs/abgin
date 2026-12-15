@@ -1,0 +1,19 @@
+{
+  "name": "page-control",
+  "base": "page-control",
+  "category": "navigation",
+  "native": "<nav> of links to the pages of a row that scrolls sideways",
+  "optional": true,
+  "parts": ["dot"],
+  "modifiers": {
+    "color": true
+  },
+  "defaults": { "color": "none" },
+  "color": ["ink"],
+  "exceptions": {
+    "size": "A page control has one size, as on iOS; --ab-page-control-dot changes the size of a dot."
+  },
+  "javascript": "optional",
+  "module": "page-control",
+  "surfaces": []
+}

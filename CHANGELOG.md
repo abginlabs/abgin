@@ -72,6 +72,11 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New page control (`page-control`, `page-control-dot`): the row of dots under pages you swipe through, as under the
+  screenshots of an app in the App Store. Each dot is a link to its page, so a click scrolls there without a script.
+  `@abgin/ui/page-control` lights the dot of the page on show as you swipe, glides to a page without changing the
+  address, and makes the dots one Tab stop with the arrow keys. With more than nine dots, the row of dots follows the lit
+  one and shrinks toward its ends, as on iOS ([page control](docs/components/page-control.md)).
 - New context menu (`context-menu`): the menu a right click or a long press opens on an item, as on a Mac and on
   iPhone. Name it with `data-context-menu` on the item. `@abgin/ui/context-menu` opens it at the pointer, or under the
   item for a long press, Shift+F10, or the menu key, keeps it inside the window, and gives it the keys of a menu. The

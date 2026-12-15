@@ -43,7 +43,7 @@ Without a color modifier, a component shows its default color. Each component na
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card, stepper | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb and the stepper plain − and + signs, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, and the page control dots in the text color, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -161,6 +161,7 @@ fail when a component has neither the classes nor a reason.
 | list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| page-control | Yes | A page control has one size, as on iOS; --ab-page-control-dot changes the size of a dot. |
 | picker | The value sits on a gray band and the text keeps the color around it, as on iOS. | A picker has one size, as on iOS; --ab-picker-row and --ab-picker-text change it. |
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
@@ -437,6 +438,7 @@ reasoning for the components whose needs are not obvious.
 | Disclosure dropdown (list of links) | `popover` | None (positioning script optional) | Native show and hide |
 | Context menu | `popover` with `role="menu"` | Required | The browser has no way to open a popover from a right click or a long press; the script also places it at the point and gives it the menu keys |
 | Picker (wheels) | radio inputs in a `<fieldset>` | Optional | Each wheel scrolls and snaps without a script, and a click or the arrow keys check a row. The browser cannot tell which row stopped in the middle, so `@abgin/ui/picker` checks it, turns a wheel to the row you pick, lets a mouse drag a wheel, and moves past rows you cannot choose |
+| Page control | `<nav>` of links to the pages of a row that scrolls sideways | Optional | Each dot is a link, so a click scrolls the row to its page without a script. The browser cannot tell which page is on show, so `@abgin/ui/page-control` lights its dot as the row scrolls, glides to a page without changing the address, and makes the dots one Tab stop with the arrow keys |
 | Calendar (date picker) | `<input type="date">` | Required | The browser's own date input opens a month in a popup it draws itself, and only for a moment. `@abgin/ui/calendar` keeps a month on the page instead, drawn from the input in the page's language and calendar, and keeps the two in step; without it the native input shows |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
@@ -752,6 +754,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Steps | `steps` | `<ol>` | None | none | color, size | Optional |
 | Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | color | Implemented optional |
 | Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
+| Page control | `page-control`, `page-control-dot` | `<nav>` of links to the pages of a row that scrolls sideways | Optional (lights the dot of the page on show, glides to a page, arrow keys) | none | color | Implemented optional |
 
 ### Feedback
 

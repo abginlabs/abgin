@@ -233,6 +233,7 @@ const CONTENT: Record<string, string> = {
   kbd: "content",
   modal: "a container; its controls are buttons",
   navbar: "site navigation: hide a page you can't open instead of showing it disabled",
+  "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
   progress: "content",
   shell: "a layout",
