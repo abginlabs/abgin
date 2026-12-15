@@ -60,6 +60,10 @@
           "anchor": "modal",
           "interaction": "enhanced"
         },
+        "page-control": {
+          "anchor": "page-control",
+          "interaction": "enhanced"
+        },
         "pagination": {
           "anchor": "pagination",
           "interaction": "native"

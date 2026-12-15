@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 17 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 18 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -95,6 +95,7 @@ is `@abgin/css/components.json`.
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
 | [Picker](picker.md) | `picker` | `@abgin/css/components/picker.css`, and `@abgin/ui/picker` for the value on the band |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |

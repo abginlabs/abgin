@@ -59,6 +59,7 @@ const OPTIONAL = [
   "icon",
   "kbd",
   "list",
+  "page-control",
   "picker",
   "search",
   "segmented",
