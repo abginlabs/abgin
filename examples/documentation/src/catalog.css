@@ -34,3 +34,18 @@ main > form {
 .example-wide-table {
   min-inline-size: 39rem;
 }
+
+/* A row of cards you swipe through, one at a time, for the page control. */
+.example-pages {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.example-pages > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
