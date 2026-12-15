@@ -1,0 +1,16 @@
+{
+  "name": "avatar",
+  "base": "avatar",
+  "category": "data",
+  "native": "<img>, or a <span> with initials",
+  "optional": true,
+  "parts": ["group"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "shape": ["square"]
+  },
+  "defaults": { "color": "none" },
+  "color": ["content"],
+  "surfaces": []
+}

@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 18 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 19 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -88,6 +88,7 @@ is `@abgin/css/components.json`.
 |---|---|---|
 | [App bar](appbar.md) | `appbar` | `@abgin/css/components/appbar.css`, `@abgin/css/glass/appbar.css`, and `@abgin/ui/appbar` |
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
+| [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/css/glass/context-menu.css`, and `@abgin/ui/context-menu` |
