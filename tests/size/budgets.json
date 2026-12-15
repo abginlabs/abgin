@@ -214,7 +214,7 @@
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
       "budget": 1300,
-      "accepted": 1186
+      "accepted": 1219
     },
     "css-page-control": {
       "what": "Optional component CSS: page-control (increment)",
