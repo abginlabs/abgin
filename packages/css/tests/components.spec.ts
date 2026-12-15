@@ -54,6 +54,7 @@ const OPTIONAL = [
   "appbar",
   "avatar",
   "calendar",
+  "chip",
   "code",
   "context-menu",
   "display-text",
