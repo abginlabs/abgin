@@ -184,6 +184,10 @@
           "anchor": "progress",
           "interaction": "enhanced"
         },
+        "skeleton": {
+          "anchor": "skeleton",
+          "interaction": "enhanced"
+        },
         "spinner": {
           "anchor": "spinner",
           "interaction": "enhanced"

@@ -1251,6 +1251,10 @@
       "sidebar-xl",
       "sidebar-xs"
     ],
+    "skeleton": [
+      "skeleton",
+      "skeleton-circle"
+    ],
     "spinner": [
       "spinner",
       "spinner-accent",
@@ -1993,6 +1997,10 @@
     "--ab-sidebar-rail-width",
     "--ab-sidebar-shadow",
     "--ab-sidebar-width",
+    "--ab-skeleton-dim",
+    "--ab-skeleton-fill",
+    "--ab-skeleton-radius",
+    "--ab-skeleton-size",
     "--ab-space",
     "--ab-spinner-color",
     "--ab-spinner-size",
