@@ -1567,6 +1567,7 @@
     "--ab-calendar-content",
     "--ab-calendar-day",
     "--ab-calendar-gap",
+    "--ab-calendar-max",
     "--ab-calendar-soft",
     "--ab-calendar-text",
     "--ab-card-bg",
