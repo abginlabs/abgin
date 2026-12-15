@@ -76,7 +76,8 @@ test("skeleton-circle is round and as big as a medium avatar", async ({ page }) 
     radius: parseFloat(getComputedStyle(element).borderTopLeftRadius),
   }));
   const medium = await page.locator("#medium").boundingBox();
-  expect(circle.width).toBe(medium?.width);
+  // Firefox measures the two boxes a hair apart, such as 40 and 39.999996.
+  expect(circle.width).toBeCloseTo(medium?.width ?? 0, 2);
   expect(circle.height).toBe(circle.width);
   expect(circle.radius).toBeGreaterThanOrEqual(circle.width / 2);
 });
