@@ -43,7 +43,7 @@ Without a color modifier, a component shows its default color. Each component na
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, and the page control dots in the text color, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -729,7 +729,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Table | `table`, `table-scroll`, `table-zebra` | `<table>` | None | container | size | Required |
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
-| Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
+| Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
 | Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
 | Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |

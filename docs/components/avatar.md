@@ -1,0 +1,87 @@
+# Avatar
+
+Use an avatar to show who someone is: their picture in a circle, or their initials when there is no picture, as in
+Contacts on iPhone.
+
+**Any screen.**
+
+```html
+<img class="avatar" src="/people/mina.jpg" alt="Mina Rahimi" />
+<span class="avatar" role="img" aria-label="Mina Rahimi">MR</span>
+
+<div class="avatar-group" role="group" aria-label="Reviewers">
+  <span class="avatar avatar-primary" role="img" aria-label="Mina Rahimi">MR</span>
+  <img class="avatar" src="/people/arash.jpg" alt="Arash Karimi" />
+  <span class="avatar" role="img" aria-label="Two more reviewers">+2</span>
+</div>
+```
+
+The [release card example](../../examples/documentation/reading.html#avatar) shows who is reviewing a release as a small
+stack of avatars.
+
+## Classes
+
+Element: `<img>`, or a `<span>` with initials. JavaScript: none.
+
+| Class | Meaning |
+|---|---|
+| `avatar` | Base class. Put it on an `<img>`, or on a `<span>` with initials or with an `<img>` or `<svg>` inside |
+| `avatar-primary`, `avatar-secondary`, `avatar-accent`, `avatar-neutral`, `avatar-info`, `avatar-success`, `avatar-warning`, `avatar-error` | Color for the initials circle. Without one the initials sit on a soft gray, as on iOS |
+| `avatar-xs`, `avatar-sm`, `avatar-md`, `avatar-lg`, `avatar-xl` | Size, the same heights as buttons; `md` is the default. On `avatar-group` it sizes every avatar in it |
+| `avatar-square` | Rounded square corners, for a team, a shop, or an app instead of a person |
+| `avatar-group` | A stack of avatars, each one overlapping the one before it by a quarter |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | An avatar doesn't move. When its picture or initials change, they change at once |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-avatar-size` | `--ab-control-height-md` | The width and height of the circle |
+| `--ab-avatar-radius` | `--ab-radius-pill` | The corners |
+| `--ab-avatar-color` | none | The circle's color behind initials |
+| `--ab-avatar-content` | none | The color of the initials |
+| `--ab-avatar-ring` | `--ab-color-base-100` | In a group, the ring between avatars. Set it to the color of the surface the group sits on |
+| `--ab-avatar-ring-width` | `--ab-border-width-strong` | In a group, how thick that ring is |
+
+Initials take two fifths of the circle and are always capitals, so `mr` and `MR` look the same. Use one or two letters.
+
+## Accessibility
+
+- Give a picture `alt` with the person's name. Give a `<span>` with initials `role="img"` and an `aria-label` with the
+  full name, so screen readers say "Mina Rahimi" and not "M R".
+- When the name is already next to the avatar, such as in a list of people, the avatar repeats it. Use `alt=""` on the
+  picture, or `aria-hidden="true"` on the initials.
+- Give a group `role="group"` and a name, such as "Reviewers". Name the last avatar for what it stands for, such as
+  "Two more reviewers", when it shows a count.
+- An avatar you can press, such as one that opens a profile, goes inside a [link](link.md) or a [button](button.md),
+  which then needs the name.
+- In forced colors each avatar gets a border, so the circle still shows.
+
+## Direction
+
+Right to left, a group starts on the right and each avatar overlaps the one to its right.
+
+## Standard and glass
+
+An avatar is a picture, not a surface, so it looks the same in both appearances. On glass, such as a
+[sheet](sheet.md), set `--ab-avatar-ring` to `transparent` or to the color of the glass, since the page color would
+show as a hard ring.
+
+## Disabled
+
+An avatar has no disabled state. When the link or button around it is off, that is where it shows.
+
+## Unsupported
+
+`soft`, `outline`, `ghost`, and `link` variants. A presence dot or a badge on the corner is not built in: place a
+[badge](badge.md) next to the avatar instead.
+
+## Limits
+
+More than two letters of initials get cramped in `xs` and `sm`. A group has no "show more" of its own: count the rest
+in the last avatar yourself.

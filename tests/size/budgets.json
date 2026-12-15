@@ -211,6 +211,11 @@
       "budget": 700,
       "accepted": 519
     },
+    "css-avatar": {
+      "what": "Optional component CSS: avatar (increment)",
+      "budget": 700,
+      "accepted": 519
+    },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
       "budget": 1300,
