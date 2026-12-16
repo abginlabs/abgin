@@ -114,6 +114,10 @@
           "anchor": "chip",
           "interaction": "native"
         },
+        "combobox": {
+          "anchor": "combobox",
+          "interaction": "enhanced"
+        },
         "field": {
           "anchor": "field",
           "interaction": "enhanced"

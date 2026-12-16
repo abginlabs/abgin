@@ -56,6 +56,7 @@ const OPTIONAL = [
   "calendar",
   "chip",
   "code",
+  "combobox",
   "context-menu",
   "display-text",
   "empty-state",
@@ -156,6 +157,7 @@ describe("the component registry (D-88)", () => {
       "button",
       "card",
       "checkbox",
+      "combobox",
       "context-menu",
       "display-text",
       "drawer",
@@ -207,7 +209,7 @@ describe("the component registry (D-88)", () => {
   it("has one class for both appearances and excludes unimplemented components", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
-    expect(all.filter((c) => /^(file-input|rating|combobox|stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
+    expect(all.filter((c) => /^(file-input|rating|stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
   });
 
   it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {

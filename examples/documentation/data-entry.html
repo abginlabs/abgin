@@ -7,8 +7,10 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/data-entry.ts"></script>
@@ -77,6 +79,24 @@
             <span class="chip" role="listitem"
               >Sara Nouri<button type="button" class="chip-remove" aria-label="Remove Sara Nouri"></button
             ></span>
+          </div>
+          <div class="combobox" id="combobox">
+            <input
+              class="input"
+              id="add-watcher"
+              list="people"
+              placeholder="Add a watcher"
+              aria-label="Add a watcher"
+            />
+            <datalist id="people">
+              <option value="Mina Rahimi" disabled>Design</option>
+              <option value="Arash Karimi" disabled>Engineering</option>
+              <option value="Sara Nouri" disabled>Writing</option>
+              <option value="Leila Ahmadi">Research</option>
+              <option value="Omid Farahani">Support</option>
+              <option value="Neda Sadeghi">Marketing</option>
+              <option value="Kian Moradi">Product</option>
+            </datalist>
           </div>
         </div>
         <div class="field">

@@ -72,6 +72,12 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New combobox (`combobox`): a text field that suggests what to type, from a list that gets shorter as you type. The
+  suggestions are a plain `<datalist>`, so the browser's own popup works without a script. `@abgin/ui/combobox` shows
+  them in a list in the look of the page instead, in Standard or Glass: it matches anywhere in a word, ignoring capitals
+  and accents, the arrow keys move through it, and Enter or a tap fills the field while the focus stays there. Change
+  the datalist at any time, for example with results from a server, and the list follows. The data entry example uses
+  it to add watchers ([combobox](docs/components/combobox.md)).
 - New empty state (`empty-state`): what a list, a search, or a screen shows when it has nothing yet, like "No
   Results" on iPhone. A big gray picture, a short title, a line that says what to do, and maybe a button, in the middle
   of the space, fading in as it appears. Each line takes its direction from its own text, so an English search reads

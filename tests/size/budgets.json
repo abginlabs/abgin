@@ -176,6 +176,11 @@
       "budget": 2600,
       "accepted": 2200
     },
+    "js-combobox": {
+      "what": "One behavior with its runtime: combobox",
+      "budget": 4600,
+      "accepted": 4235
+    },
     "js-picker": {
       "what": "One behavior with its runtime: picker",
       "budget": 2900,
@@ -245,6 +250,11 @@
       "what": "Optional component CSS: skeleton (increment)",
       "budget": 600,
       "accepted": 296
+    },
+    "css-combobox": {
+      "what": "Optional component CSS: combobox (increment)",
+      "budget": 1300,
+      "accepted": 1072
     },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
@@ -441,6 +451,11 @@
       "budget": 300,
       "accepted": 156
     },
+    "css-glass-combobox": {
+      "what": "Optional glass rules: combobox (increment)",
+      "budget": 300,
+      "accepted": 191
+    },
     "css-glass-context-menu": {
       "what": "Optional glass rules: context-menu (increment)",
       "budget": 300,
@@ -568,13 +583,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 21500,
-      "accepted": 20398
+      "budget": 22500,
+      "accepted": 21191
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2400,
-      "accepted": 2350
+      "accepted": 2364
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -619,12 +634,12 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3300,
-      "accepted": 3186
+      "accepted": 3209
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
       "budget": 3300,
-      "accepted": 3070
+      "accepted": 3074
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",

@@ -234,6 +234,7 @@ const CONTENT: Record<string, string> = {
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
   code: "content; its copy button is a button",
+  combobox: "a wrapper; its field is an input, which has its own disabled look and then shows no list",
   "context-menu": "a container; its items are menu items",
   divider: "content",
   "display-text": "content; large text, not a control",

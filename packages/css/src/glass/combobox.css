@@ -1,0 +1,9 @@
+/* Combobox, glass: the list of suggestions is an overlay surface, like a dropdown menu. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass combobox-list */
+  .combobox-list {
+    border-radius: var(--ab-private-shape-radius, var(--ab-combobox-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

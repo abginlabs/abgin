@@ -1,5 +1,6 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { calendar } from "@abgin/ui/calendar";
+import { combobox } from "@abgin/ui/combobox";
 import { picker } from "@abgin/ui/picker";
 import { stepper } from "@abgin/ui/stepper";
 
@@ -19,6 +20,9 @@ const dayText = document.querySelector<HTMLOutputElement>("#review-date")!;
 const time = document.querySelector<HTMLFieldSetElement>("#picker")!;
 const timeText = document.querySelector<HTMLOutputElement>("#review-time")!;
 const watchers = document.querySelector<HTMLElement>("#watchers")!;
+const people = document.querySelector<HTMLElement>("#combobox")!;
+const addWatcher = document.querySelector<HTMLInputElement>("#add-watcher")!;
+const peopleList = document.querySelector<HTMLDataListElement>("#people")!;
 
 stepper.mount(reviewers);
 scope.onDispose(() => {
@@ -55,6 +59,36 @@ scope.listen(watchers, "click", (event) => {
   chip.remove();
   (next?.querySelector<HTMLElement>(".chip-remove") ?? watchers).focus();
   result.textContent = `${name} is no longer watching.`;
+  // They can be added again.
+  for (const option of peopleList.options) if (option.value === name) option.disabled = false;
+});
+
+// Picking a person in the combobox adds them as a watcher. People who watch already are disabled in the list.
+combobox.mount(people);
+scope.onDispose(() => {
+  combobox.unmount(people);
+});
+const add = (): boolean => {
+  const option = [...peopleList.options].find((o) => !o.disabled && o.value === addWatcher.value.trim());
+  if (!option) return false;
+  const chip = document.createElement("span");
+  const remove = document.createElement("button");
+  chip.className = "chip";
+  chip.setAttribute("role", "listitem");
+  remove.type = "button";
+  remove.className = "chip-remove";
+  remove.setAttribute("aria-label", `Remove ${option.value}`);
+  chip.append(option.value, remove);
+  watchers.append(chip);
+  option.disabled = true;
+  addWatcher.value = "";
+  result.textContent = `${option.value} is watching now.`;
+  return true;
+};
+scope.listen(addWatcher, "change", add);
+// Enter with a whole name adds it, instead of sending the form.
+scope.listen(addWatcher, "keydown", (event) => {
+  if ((event as KeyboardEvent).key === "Enter" && add()) event.preventDefault();
 });
 
 scope.listen(email, "input", () => {
