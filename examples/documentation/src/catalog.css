@@ -6,7 +6,7 @@ body > main {
 
 main > * + *,
 main > section > * + *,
-main > form > * + * {
+main > form:not(.search) > * + * {
   margin-block-start: 1rem;
 }
 
