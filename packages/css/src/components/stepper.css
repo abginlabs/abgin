@@ -31,6 +31,8 @@
     isolation: isolate;
     display: inline-flex;
     align-items: stretch;
+    /* As wide as its buttons, also in a grid such as a field, which would stretch it. */
+    inline-size: fit-content;
     max-inline-size: 100%;
     block-size: var(--ab-stepper-height);
     border-radius: var(--ab-stepper-radius);

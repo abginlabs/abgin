@@ -199,7 +199,7 @@
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
       "budget": 1200,
-      "accepted": 1058
+      "accepted": 1069
     },
     "css-swipe": {
       "what": "Optional component CSS: swipe (increment)",
@@ -244,7 +244,7 @@
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
       "budget": 1200,
-      "accepted": 1018
+      "accepted": 1053
     },
     "css-display-text": {
       "what": "Optional component CSS: display-text (increment)",
@@ -434,7 +434,7 @@
     "css-glass-stepper": {
       "what": "Optional glass rules: stepper (increment)",
       "budget": 300,
-      "accepted": 132
+      "accepted": 156
     },
     "css-glass-context-menu": {
       "what": "Optional glass rules: context-menu (increment)",

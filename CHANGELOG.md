@@ -64,8 +64,8 @@
   an alarm on iPhone. Each wheel is a group of radio buttons, so a form sends its value, and it scrolls and snaps without
   a script. Where the browser can link an animation to scrolling, the rows lean back on a drum as they turn away.
   `@abgin/ui/picker` checks the row that stops on the band, turns a wheel to the row you click or reach with the arrow
-  keys, lets a mouse drag a wheel, and moves past rows you can't choose, such as the 31st in a short month
-  ([picker](docs/components/picker.md)).
+  keys, lets a mouse drag a wheel, and moves past rows you can't choose, such as the 31st in a short month. In a wide
+  form it stops at about the width of a phone ([picker](docs/components/picker.md)).
 - New calendar (`calendar`): a month of days to pick a date from, as in Calendar on iPhone. It is drawn from an
   `<input type="date">`, which keeps the value for the form and is what people get without a script.
   `@abgin/ui/calendar` draws the month in the language and calendar of the page, so a Persian page gets the Persian
