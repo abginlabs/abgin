@@ -176,6 +176,11 @@
       "budget": 2600,
       "accepted": 2200
     },
+    "js-file-input": {
+      "what": "One behavior with its runtime: file-input",
+      "budget": 2500,
+      "accepted": 2090
+    },
     "js-combobox": {
       "what": "One behavior with its runtime: combobox",
       "budget": 4600,
@@ -250,6 +255,11 @@
       "what": "Optional component CSS: skeleton (increment)",
       "budget": 600,
       "accepted": 287
+    },
+    "css-file-input": {
+      "what": "Optional component CSS: file-input (increment)",
+      "budget": 2300,
+      "accepted": 1867
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
@@ -584,12 +594,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 22500,
-      "accepted": 21191
+      "accepted": 21834
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 2400,
-      "accepted": 2364
+      "budget": 2500,
+      "accepted": 2395
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -634,7 +644,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3300,
-      "accepted": 3209
+      "accepted": 3233
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -669,12 +679,12 @@
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 17128
+      "accepted": 17104
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21900
+      "accepted": 21882
     }
   }
 }

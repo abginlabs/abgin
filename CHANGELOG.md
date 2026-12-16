@@ -72,6 +72,12 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
+  the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
+  that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it
+  up while files are dragged over it, and lists the chosen files under it: a preview of a picture or the type of
+  another file, the name, the size in the page's language, and a button that takes the file out
+  ([file input](docs/components/file-input.md)).
 - New combobox (`combobox`): a text field that suggests what to type, from a list that gets shorter as you type. The
   suggestions are a plain `<datalist>`, so the browser's own popup works without a script. `@abgin/ui/combobox` shows
   them in a list in the look of the page instead, in Standard or Glass: it matches anywhere in a word, ignoring capitals
