@@ -9,6 +9,9 @@ Use a badge for a short status or count next to the item it describes.
 <a href="/inbox">Inbox <span class="badge badge-error">7 <span class="visually-hidden">unread</span></span></a>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=badge), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [release card example](../../examples/documentation/reading.html#badge) labels a pending review in text and uses an outline badge for emphasis.
 
 ## Classes

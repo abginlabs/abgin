@@ -9,6 +9,9 @@ Use a range input to adjust a bounded value along a track.
 <input class="range" type="range" id="volume" min="0" max="100" value="60" />
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=range), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [range in the form example](../../examples/documentation/data-entry.html#range) with the pointer and arrow keys. The input's label identifies the value it adjusts.
 
 ## Classes

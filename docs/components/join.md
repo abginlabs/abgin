@@ -11,6 +11,9 @@ Use a button group to give adjacent controls a shared outline, such as view togg
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=join), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```html
 <form class="join" role="search" aria-label="Site">
   <label class="visually-hidden" for="q">Search</label>

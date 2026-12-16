@@ -27,6 +27,9 @@ works without a script. For a mouse drag and the rest of what a phone does, moun
 </ul>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=swipe), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { swipe } from "@abgin/ui/swipe";
 

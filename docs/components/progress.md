@@ -9,6 +9,9 @@ Use a progress bar to show a task’s completion, with or without a known total.
 <progress class="progress" id="upload" value="40" max="100">40 %</progress>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=progress), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#progress) uses a local demonstration to compare progress with a known total and activity with an unknown total.
 
 ## Classes

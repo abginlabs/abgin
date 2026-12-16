@@ -28,6 +28,9 @@ Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside
 </ul>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=list), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Each row is a `.list-item`. Make it an `<a>` when it opens another page, a `<button>` when it does something on the
 spot, and a `<label>` when it holds a switch or a choice. Those rows darken when pressed, as on iOS. A row that only
 shows a value can be any element.

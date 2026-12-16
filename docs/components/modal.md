@@ -19,6 +19,9 @@ Use a modal when a decision or task needs the user’s attention before they ret
 </dialog>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=modal), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [review commands example](../../examples/documentation/navigation.html#modal) asks for confirmation before resetting local state. Focus starts on **Cancel** and returns to the trigger after dismissal.
 
 ## Classes

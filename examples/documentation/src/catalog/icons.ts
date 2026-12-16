@@ -188,11 +188,11 @@ export function drawIcons(root: ParentNode = document): void {
     const shape = ICONS[slot.dataset["icon"] ?? ""];
     if (!shape) continue;
     const svg = document.createElementNS(SVG, "svg");
+    if (slot.className) svg.setAttribute("class", slot.className);
     svg.setAttribute("viewBox", shape.viewBox);
     if (shape.fill) svg.setAttribute("fill", shape.fill);
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
-    if (slot.className) svg.setAttribute("class", slot.className);
     svg.innerHTML = shape.body;
     slot.replaceWith(svg);
   }

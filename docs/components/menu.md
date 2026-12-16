@@ -18,6 +18,9 @@ Use menu styles for navigation links or for a list of application commands.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=menu), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [reading example](../../examples/documentation/reading.html#menu) uses a native disclosure for a group of navigational links. Open it with Enter or Space.
 
 ## Classes

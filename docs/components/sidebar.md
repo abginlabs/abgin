@@ -52,6 +52,9 @@ For Glass, also import `@abgin/css/glass/sidebar.css`.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=sidebar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The example uses inline SVG so it works anywhere. In a real project, render icons from the set you use with
 [`@abgin/icons`](icon.md#use-the-icons-from-your-set), for example Hugeicons or Font Awesome.
 

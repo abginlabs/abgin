@@ -17,6 +17,9 @@ Use a card to group related content such as a report summary, image, and actions
 </article>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=card), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [release card example](../../examples/documentation/reading.html#release-card) groups a status, text, and actions inside a reading page.
 
 ## Classes

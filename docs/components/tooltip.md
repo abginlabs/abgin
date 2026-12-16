@@ -9,6 +9,9 @@ Use a tooltip for a short, supplemental description of a control. It appears on 
 <span class="tooltip" role="tooltip" popover="manual" id="save-tip">Saves the document (Ctrl+S)</span>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=tooltip), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [Tooltip example](../../examples/documentation/overlays.html#tooltip) covers pointer and keyboard activation plus the native description when enhancement is unavailable.
 
 ## Classes

@@ -16,6 +16,9 @@ the content arrives. iPhone apps do the same before a list fills in.
 <div class="skeleton" aria-hidden="true" style="block-size: 10rem"></div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=skeleton), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#skeleton) shows a list of reviewers as gray shapes
 for a moment, then fills it in. Press **Load again** to see it once more.
 

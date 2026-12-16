@@ -350,6 +350,9 @@ describe("the documentation (docs/components)", () => {
         /^\*\*(Any screen|Best on phones)\b/m,
       );
       expect(index, c.name).toContain(`(${c.name}.md)`);
+      expect(text, `${c.name}: playground`).toContain(
+        `(../../examples/documentation/playground.html?component=${c.name})`,
+      );
     }
   });
 

@@ -12,6 +12,9 @@ Use radio buttons for one choice from a set, such as a billing interval.
 </fieldset>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=radio), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [radio group in the form example](../../examples/documentation/data-entry.html#radio). The legend gives the group context and the browser handles arrow-key selection.
 
 ## Classes

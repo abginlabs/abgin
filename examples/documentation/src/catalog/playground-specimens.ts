@@ -1,0 +1,823 @@
+// What the playground shows for each component: the markup, the states you can switch on, and what to try. Every element
+// that carries the component's base class takes the color, size, variant, and shape you pick. An icon is a
+// <span data-icon="name">; the playground draws the SVG there, in the preview and in the code alike.
+
+export interface Specimen {
+  /** The markup, as people would write it. */
+  readonly html: string;
+  /** Each state changes the markup: it sets the attributes a real page would set. */
+  readonly states?: Readonly<Record<string, (root: ParentNode) => void>>;
+  /** CSS of your own that the markup needs. It is part of the code. */
+  readonly css?: string;
+  /** What to try, shown above the preview. */
+  readonly hint?: string;
+  /**
+   * How it sits in the preview. `center` (the default): in the middle. `fill`: as wide as a column of text. `page`: it
+   * lays out the whole frame, as bars and screens do.
+   */
+  readonly layout?: "center" | "fill" | "page";
+  /** Start on a screen as wide as a phone. */
+  readonly phone?: boolean;
+  /** The layout and extra classes offered as options. By default, all that the component has. */
+  readonly options?: readonly string[];
+  /** The height of the frame in pixels: the least height, or the height of a `page`. */
+  readonly height?: number;
+}
+
+type Change = (root: ParentNode) => void;
+
+/** Sets an attribute on everything the selector finds. */
+const set =
+  (selector: string, name: string, value = ""): Change =>
+  (root) => {
+    for (const element of root.querySelectorAll(selector)) element.setAttribute(name, value);
+  };
+/** Removes an attribute from everything the selector finds. */
+const unset =
+  (selector: string, name: string): Change =>
+  (root) => {
+    for (const element of root.querySelectorAll(selector)) element.removeAttribute(name);
+  };
+const both =
+  (...changes: Change[]): Change =>
+  (root) => {
+    for (const change of changes) change(root);
+  };
+
+const disabled = (selector: string): Change => set(selector, "disabled");
+const invalid = (selector: string): Change => set(selector, "aria-invalid", "true");
+
+const SCROLL = `<ul class="list" aria-label="Recently played">
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Morning walk</span><span class="list-subtitle">24 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Deep focus</span><span class="list-subtitle">51 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Road trip</span><span class="list-subtitle">38 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Rainy Sunday</span><span class="list-subtitle">17 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Dinner party</span><span class="list-subtitle">42 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Workout</span><span class="list-subtitle">29 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Late night</span><span class="list-subtitle">33 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Cooking</span><span class="list-subtitle">20 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+</ul>`;
+
+export const SPECIMENS: Readonly<Record<string, Specimen>> = {
+  accordion: {
+    layout: "fill",
+    html: `<div class="accordion">
+  <details class="accordion-item" name="faq" open>
+    <summary>What is included?</summary>
+    <p>Everything in the list, and the support.</p>
+  </details>
+  <details class="accordion-item" name="faq">
+    <summary>Can I cancel?</summary>
+    <p>At any time, from your account.</p>
+  </details>
+</div>`,
+  },
+  alert: {
+    layout: "fill",
+    html: `<div class="alert alert-success" role="status">
+  <span class="icon" data-icon="check"></span>
+  <span>Your changes are saved.</span>
+  <button type="button" class="btn btn-sm">Undo</button>
+</div>`,
+  },
+  appbar: {
+    phone: true,
+    layout: "page",
+    hint: "Scroll the list. The large title moves into the bar.",
+    html: `<header class="appbar">
+  <div class="appbar-leading">
+    <a class="appbar-button" href="#" aria-label="Back to Library"><span class="icon" data-icon="back"></span></a>
+  </div>
+  <h1 class="appbar-title">Playlists</h1>
+  <div class="appbar-trailing">
+    <div class="appbar-group">
+      <button class="appbar-button" type="button" aria-label="Share"><span class="icon" data-icon="share"></span></button>
+      <button class="appbar-button" type="button" aria-label="More"><span class="icon" data-icon="more"></span></button>
+    </div>
+  </div>
+</header>
+<h2 class="appbar-large-title" aria-hidden="true">Playlists</h2>
+${SCROLL}`,
+  },
+  avatar: {
+    html: `<span class="avatar" role="img" aria-label="Mina Rahimi">MR</span>
+
+<div class="avatar-group" role="group" aria-label="Reviewers">
+  <span class="avatar" role="img" aria-label="Arash Karimi">AK</span>
+  <span class="avatar" role="img" aria-label="Sara Ahmadi">SA</span>
+  <span class="avatar" role="img" aria-label="Two more reviewers">+2</span>
+</div>`,
+  },
+  badge: {
+    html: `<span class="badge badge-success">Paid</span>`,
+  },
+  breadcrumbs: {
+    html: `<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Documentation</a></li>
+    <li><a href="#" aria-current="page">Breadcrumbs</a></li>
+  </ol>
+</nav>`,
+  },
+  button: {
+    html: `<button type="button" class="btn btn-primary">Save changes</button>`,
+    states: {
+      disabled: disabled(".btn"),
+      unavailable: set(".btn", "aria-disabled", "true"),
+      pressed: set(".btn", "aria-pressed", "true"),
+      busy: set(".btn", "aria-busy", "true"),
+    },
+  },
+  calendar: {
+    html: `<div class="calendar">
+  <input type="date" name="check-in" value="2026-12-18" min="2026-12-01" aria-label="Check-in" />
+</div>`,
+    states: { disabled: disabled("input") },
+  },
+  card: {
+    layout: "fill",
+    html: `<article class="card">
+  <div class="card-body">
+    <h2 class="card-title">Quarterly report</h2>
+    <p>Revenue grew in every region.</p>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" href="#">Open</a>
+    </div>
+  </div>
+</article>`,
+    states: { "glass surface": set(".card", "data-surface", "overlay") },
+  },
+  checkbox: {
+    layout: "fill",
+    html: `<label class="field-inline">
+  <input class="checkbox" type="checkbox" name="news" />
+  <span class="field-label">Send me the news</span>
+</label>`,
+    states: {
+      checked: set("input", "checked"),
+      disabled: disabled("input"),
+      invalid: invalid("input"),
+    },
+  },
+  chip: {
+    html: `<fieldset class="chip-group">
+  <legend class="visually-hidden">Show</legend>
+  <label class="chip"><input type="checkbox" name="show" value="unread" checked /> Unread</label>
+  <label class="chip"><input type="checkbox" name="show" value="flagged" /> Flagged</label>
+</fieldset>
+
+<span class="chip">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>`,
+    states: { disabled: both(disabled("input"), disabled("button")) },
+  },
+  code: {
+    layout: "fill",
+    html: `<p>Run <code class="code-inline" dir="ltr">pnpm dev</code> to start the server.</p>
+
+<figure class="code-block code-block-terminal">
+  <figcaption class="code-caption">Install Abgin <span class="code-label" dir="ltr">Shell</span></figcaption>
+  <pre class="code-scroll" dir="ltr"><code><span class="code-line">pnpm add abgin</span>
+<span class="code-line">pnpm dev</span></code></pre>
+</figure>`,
+  },
+  combobox: {
+    height: 320,
+    hint: "Type a letter to filter the cities.",
+    html: `<div class="field">
+  <label for="city" class="field-label">City</label>
+  <div class="combobox">
+    <input class="input" id="city" name="city" list="cities" autocomplete="off" />
+    <datalist id="cities">
+      <option value="Tehran"></option>
+      <option value="Tabriz"></option>
+      <option value="Isfahan"></option>
+      <option value="Shiraz"></option>
+    </datalist>
+  </div>
+</div>`,
+    states: { disabled: disabled("input") },
+  },
+  "context-menu": {
+    layout: "fill",
+    height: 300,
+    hint: "Right-click Beach, or press and hold it.",
+    html: `<ul class="list" aria-label="Photos">
+  <li><a class="list-item" href="#" data-context-menu="photo-menu">Beach</a></li>
+</ul>
+
+<div class="context-menu" popover id="photo-menu" role="menu" aria-label="Photo">
+  <ul class="menu" role="none">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Copy</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Share</button></li>
+    <li role="separator"></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Delete</button></li>
+  </ul>
+</div>`,
+  },
+  "display-text": {
+    hint: "Switch to Glass to see the numbers turn to glass.",
+    html: `<p>Thursday 3 December</p>
+<time class="display-text display-text-xl" datetime="09:41">9:41</time>`,
+  },
+  divider: {
+    layout: "fill",
+    html: `<p>Signed in as Mina</p>
+<hr class="divider" />
+<p>Not you? Sign in with another account.</p>
+<div class="divider">or</div>
+<p>Continue as a guest.</p>`,
+  },
+  drawer: {
+    height: 420,
+    html: `<button type="button" class="btn" command="show-modal" commandfor="site-menu">Menu</button>
+
+<dialog class="drawer" id="site-menu" aria-label="Site menu" closedby="any">
+  <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" autofocus>Close</button></form>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a class="menu-item" href="#" aria-current="page">Home</a></li>
+      <li><a class="menu-item" href="#">Reports</a></li>
+      <li><a class="menu-item" href="#">Settings</a></li>
+    </ul>
+  </nav>
+</dialog>`,
+  },
+  dropdown: {
+    height: 320,
+    html: `<div class="dropdown">
+  <button type="button" class="btn" popovertarget="file-menu" aria-haspopup="menu">File</button>
+  <div class="dropdown-menu" popover id="file-menu" role="menu" aria-label="File">
+    <ul class="menu" role="none">
+      <li role="none"><button type="button" class="menu-item" role="menuitem">New</button></li>
+      <li role="none"><button type="button" class="menu-item" role="menuitem">Open</button></li>
+      <li role="separator"></li>
+      <li role="none"><button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true">Word wrap</button></li>
+    </ul>
+  </div>
+</div>`,
+    states: { disabled: disabled(".dropdown > .btn") },
+  },
+  "empty-state": {
+    layout: "fill",
+    html: `<div class="empty-state">
+  <span class="empty-state-icon" data-icon="search-thin"></span>
+  <h2 class="empty-state-title">No results for “jazz”</h2>
+  <p>Check the spelling or try a new search.</p>
+  <div class="empty-state-actions">
+    <button type="button" class="btn btn-soft btn-primary">Clear search</button>
+  </div>
+</div>`,
+  },
+  field: {
+    html: `<div class="field">
+  <label class="field-label" for="email">Email</label>
+  <input class="input" id="email" type="email" required aria-describedby="email-hint" />
+  <p class="field-hint" id="email-hint">We write once a month.</p>
+</div>`,
+    states: {
+      invalid: (root) => {
+        const input = root.querySelector("input");
+        const hint = root.querySelector(".field-hint");
+        input?.setAttribute("aria-invalid", "true");
+        input?.setAttribute("value", "mina@");
+        if (hint) {
+          hint.className = "field-error";
+          hint.textContent = "Enter an email address, like mina@example.com.";
+        }
+      },
+      disabled: disabled("input"),
+    },
+  },
+  "file-input": {
+    layout: "fill",
+    html: `<div class="field">
+  <label for="photo" class="field-label">Profile photo</label>
+  <input type="file" class="file-input" id="photo" accept="image/*" />
+</div>
+
+<label class="file-input-zone">
+  <input type="file" class="file-input" name="attachments" multiple />
+  <span data-icon="folder"></span>
+  <strong>Drop photos or files here</strong>
+  <span>or click to choose them</span>
+</label>`,
+    states: { disabled: disabled("input") },
+  },
+  icon: {
+    options: ["flip", "spin"],
+    html: `<span class="icon" data-icon="leaf"></span>
+<span class="icon" data-icon="drop"></span>
+<span class="icon" data-icon="bell"></span>`,
+  },
+  indicator: {
+    html: `<span class="indicator">
+  <button type="button" class="btn btn-square" aria-label="Inbox, 3 unread"><span class="icon" data-icon="bell"></span></button>
+  <span class="indicator-item" aria-hidden="true">3</span>
+</span>`,
+  },
+  input: {
+    html: `<div class="field">
+  <label class="field-label" for="name">Name</label>
+  <input class="input" type="text" id="name" name="name" autocomplete="name" value="Mina Rahimi" />
+</div>`,
+    states: {
+      disabled: disabled("input"),
+      readonly: set("input", "readonly"),
+      invalid: invalid("input"),
+      required: set("input", "required"),
+    },
+  },
+  join: {
+    html: `<div class="join" role="group" aria-label="View">
+  <button type="button" class="btn join-item" aria-pressed="true">Day</button>
+  <button type="button" class="btn join-item" aria-pressed="false">Week</button>
+  <button type="button" class="btn join-item" aria-pressed="false">Month</button>
+</div>`,
+  },
+  kbd: {
+    html: `<p>
+  Press <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span> to open search.
+</p>`,
+  },
+  link: {
+    html: `<p>Read the <a class="link" href="#">terms</a> before you sign.</p>`,
+    states: {
+      unavailable: both(unset(".link", "href"), set(".link", "role", "link"), set(".link", "aria-disabled", "true")),
+    },
+  },
+  list: {
+    phone: true,
+    layout: "fill",
+    html: `<ul class="list">
+  <li>
+    <a class="list-item" href="#">
+      <span class="list-leading"><span data-icon="wifi"></span></span>
+      <span class="list-content"><span class="list-title">Wi-Fi</span></span>
+      <span class="list-trailing">Home</span>
+      <span class="list-chevron" aria-hidden="true"></span>
+    </a>
+  </li>
+  <li>
+    <a class="list-item" href="#">
+      <span class="list-leading"><span data-icon="bluetooth"></span></span>
+      <span class="list-content"><span class="list-title">Bluetooth</span></span>
+      <span class="list-trailing">On</span>
+      <span class="list-chevron" aria-hidden="true"></span>
+    </a>
+  </li>
+  <li>
+    <a class="list-item" href="#">
+      <span class="list-leading"><span data-icon="bell-bold"></span></span>
+      <span class="list-content"><span class="list-title">Notifications</span></span>
+      <span class="list-chevron" aria-hidden="true"></span>
+    </a>
+  </li>
+</ul>`,
+  },
+  menu: {
+    html: `<nav aria-label="Section">
+  <ul class="menu">
+    <li><a class="menu-item" href="#" aria-current="page">Overview</a></li>
+    <li>
+      <a class="menu-item" href="#">Settings</a>
+      <ul class="menu">
+        <li><a class="menu-item" href="#">Members</a></li>
+        <li><a class="menu-item" href="#">Billing</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>`,
+  },
+  modal: {
+    height: 360,
+    html: `<button type="button" class="btn btn-error" command="show-modal" commandfor="delete-file">Delete</button>
+
+<dialog class="modal" id="delete-file" aria-labelledby="delete-title" aria-describedby="delete-text">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="delete-title">Delete this file?</h2>
+    <p id="delete-text">This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
+      <button class="btn btn-error" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>`,
+  },
+  navbar: {
+    layout: "page",
+    height: 240,
+    html: `<nav class="navbar" aria-label="Main">
+  <a class="navbar-brand" href="#">Abgin</a>
+  <button type="button" class="btn btn-ghost navbar-toggle" popovertarget="main-links">Menu</button>
+  <ul class="navbar-items" id="main-links" popover>
+    <li><a class="navbar-link" href="#" aria-current="page">Docs</a></li>
+    <li><a class="navbar-link" href="#">Blog</a></li>
+    <li><a class="navbar-link" href="#">Pricing</a></li>
+  </ul>
+  <div class="navbar-end">
+    <button type="button" class="btn btn-primary">Sign up</button>
+  </div>
+</nav>`,
+  },
+  "page-control": {
+    phone: true,
+    layout: "fill",
+    hint: "Swipe the cards, or press a dot.",
+    css: `#tips {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#tips > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}`,
+    html: `<div id="tips" role="region" aria-label="Tips" tabindex="0">
+  <article class="card" id="tip-1"><div class="card-body"><h2 class="card-title">Water in the morning</h2><p>The soil dries slower, and the leaves have the whole day to dry.</p></div></article>
+  <article class="card" id="tip-2"><div class="card-body"><h2 class="card-title">Feel the soil</h2><p>If the top two centimeters are dry, it is time.</p></div></article>
+  <article class="card" id="tip-3"><div class="card-body"><h2 class="card-title">Less in winter</h2><p>Most plants rest and need about half as much.</p></div></article>
+</div>
+<nav class="page-control" aria-label="Tips">
+  <a class="page-control-dot" href="#tip-1" aria-label="Tip 1 of 3" aria-current="true"></a>
+  <a class="page-control-dot" href="#tip-2" aria-label="Tip 2 of 3"></a>
+  <a class="page-control-dot" href="#tip-3" aria-label="Tip 3 of 3"></a>
+</nav>`,
+  },
+  pagination: {
+    html: `<nav class="pagination" aria-label="Results pages">
+  <ul>
+    <li><a role="link" aria-disabled="true">Previous</a></li>
+    <li><a href="#" aria-label="Page 1" aria-current="page">1</a></li>
+    <li><a href="#" aria-label="Page 2">2</a></li>
+    <li><span>…</span></li>
+    <li><a href="#" aria-label="Page 9">9</a></li>
+    <li><a href="#">Next</a></li>
+  </ul>
+</nav>`,
+  },
+  picker: {
+    phone: true,
+    hint: "Scroll a wheel, or use the arrow keys.",
+    html: `<fieldset class="picker">
+  <legend class="visually-hidden">Alarm</legend>
+  <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+    <label class="picker-item"><input type="radio" name="hour" value="5" /><span>5</span></label>
+    <label class="picker-item"><input type="radio" name="hour" value="6" /><span>6</span></label>
+    <label class="picker-item"><input type="radio" name="hour" value="7" checked /><span>7</span></label>
+    <label class="picker-item"><input type="radio" name="hour" value="8" /><span>8</span></label>
+    <label class="picker-item"><input type="radio" name="hour" value="9" /><span>9</span></label>
+  </div>
+  <div class="picker-wheel" role="radiogroup" aria-label="Minute">
+    <label class="picker-item"><input type="radio" name="minute" value="20" /><span>20</span></label>
+    <label class="picker-item"><input type="radio" name="minute" value="25" /><span>25</span></label>
+    <label class="picker-item"><input type="radio" name="minute" value="30" checked /><span>30</span></label>
+    <label class="picker-item"><input type="radio" name="minute" value="35" /><span>35</span></label>
+    <label class="picker-item"><input type="radio" name="minute" value="40" /><span>40</span></label>
+  </div>
+  <div class="picker-wheel" role="radiogroup" aria-label="AM or PM">
+    <label class="picker-item"><input type="radio" name="half" value="am" checked /><span>AM</span></label>
+    <label class="picker-item"><input type="radio" name="half" value="pm" /><span>PM</span></label>
+  </div>
+</fieldset>`,
+  },
+  popover: {
+    height: 300,
+    html: `<button type="button" class="btn" popovertarget="share">Share</button>
+<div class="popover" popover id="share" role="dialog" aria-label="Share">
+  <p>Anyone with the link can view this.</p>
+  <button type="button" class="btn btn-sm btn-primary">Copy link</button>
+</div>`,
+  },
+  progress: {
+    layout: "fill",
+    html: `<div class="field">
+  <label class="field-label" for="upload">Upload</label>
+  <progress class="progress" id="upload" value="40" max="100">40%</progress>
+</div>`,
+    states: { indeterminate: unset("progress", "value") },
+  },
+  radio: {
+    layout: "fill",
+    html: `<fieldset class="field">
+  <legend class="field-label">Plan</legend>
+  <label class="field-inline"><input class="radio" type="radio" name="plan" value="month" checked /><span class="field-label">Monthly</span></label>
+  <label class="field-inline"><input class="radio" type="radio" name="plan" value="year" /><span class="field-label">Yearly</span></label>
+</fieldset>`,
+    states: { disabled: disabled("input"), invalid: invalid("input") },
+  },
+  range: {
+    layout: "fill",
+    html: `<div class="field">
+  <label class="field-label" for="volume">Volume</label>
+  <input class="range" type="range" id="volume" min="0" max="100" value="60" />
+</div>`,
+    states: { disabled: disabled("input") },
+  },
+  screen: {
+    phone: true,
+    layout: "page",
+    hint: "Open the message, then go back with the button or a swipe from the edge.",
+    html: `<section class="screen" id="inbox" aria-labelledby="inbox-title">
+  <header class="appbar">
+    <h1 class="appbar-title" id="inbox-title">Inbox</h1>
+  </header>
+  <ul class="list">
+    <li><a class="list-item" href="#lunch"><span class="list-content"><span class="list-title">Lunch on Friday</span><span class="list-subtitle">Are we still on for noon?</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
+  </ul>
+</section>
+
+<section class="screen" id="lunch" aria-labelledby="lunch-title">
+  <header class="appbar">
+    <div class="appbar-leading">
+      <a class="appbar-button screen-back" href="#inbox" aria-label="Inbox"><span class="icon" data-icon="back"></span></a>
+    </div>
+    <h1 class="appbar-title" id="lunch-title">Lunch on Friday</h1>
+  </header>
+  <p>Are we still on for noon? I booked a table by the window.</p>
+</section>`,
+  },
+  search: {
+    layout: "fill",
+    html: `<form class="search" role="search">
+  <span class="search-icon" data-icon="search"></span>
+  <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search" />
+  <button class="search-clear" type="reset" aria-label="Clear search"><span data-icon="clear"></span></button>
+</form>`,
+    states: { disabled: disabled("input") },
+  },
+  segmented: {
+    html: `<fieldset class="segmented" aria-label="Show templates as">
+  <label class="segmented-item"><input type="radio" name="view" value="grid" checked />Grid</label>
+  <label class="segmented-item"><input type="radio" name="view" value="list" />List</label>
+  <label class="segmented-item"><input type="radio" name="view" value="board" />Board</label>
+</fieldset>`,
+    states: { disabled: disabled("input[value=board]") },
+  },
+  select: {
+    html: `<div class="field">
+  <label class="field-label" for="country">Country</label>
+  <select class="select" id="country" name="country">
+    <option>Iran</option>
+    <option>Germany</option>
+    <option>Japan</option>
+  </select>
+</div>`,
+    states: { disabled: disabled("select"), invalid: invalid("select"), required: set("select", "required") },
+  },
+  sheet: {
+    phone: true,
+    options: ["medium", "expanded"],
+    hint: "Open the sheet, then drag it by the grabber.",
+    html: `<button class="btn" type="button" command="show-modal" commandfor="share-sheet">Share</button>
+
+<dialog id="share-sheet" class="sheet sheet-medium" aria-labelledby="share-title" closedby="any">
+  <span class="sheet-grabber" aria-hidden="true"></span>
+  <div class="sheet-header">
+    <div>
+      <button class="sheet-button" type="button" command="close" commandfor="share-sheet" aria-label="Close"><span class="icon" data-icon="close"></span></button>
+    </div>
+    <h2 id="share-title" class="sheet-title">Share</h2>
+  </div>
+  <div class="sheet-body">
+    <p>Anyone with the link can see this album.</p>
+    <button class="btn btn-primary btn-block" type="button">Copy link</button>
+  </div>
+</dialog>`,
+  },
+  shell: {
+    layout: "page",
+    height: 480,
+    html: `<div class="shell shell-inset">
+  <nav class="sidebar sidebar-floating shell-sidebar" id="docs-sidebar" aria-label="Documentation" popover>
+    <ul class="sidebar-menu">
+      <li><a class="sidebar-item" href="#" aria-current="page"><span class="sidebar-label">Overview</span></a></li>
+      <li><a class="sidebar-item" href="#"><span class="sidebar-label">Installation</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="shell-main">
+    <header class="shell-header">
+      <button class="btn btn-ghost btn-square shell-toggle" type="button" popovertarget="docs-sidebar" aria-label="Menu"><span class="icon" data-icon="menu"></span></button>
+      <span>Overview</span>
+    </header>
+    <main>
+      <h1>Overview</h1>
+      <p>Your page content.</p>
+    </main>
+  </div>
+
+  <aside class="shell-aside" aria-label="On this page">
+    <a class="link" href="#">Install</a>
+  </aside>
+</div>`,
+  },
+  sidebar: {
+    layout: "page",
+    height: 440,
+    html: `<nav class="sidebar sidebar-floating" id="app-sidebar" aria-label="Main">
+  <div class="sidebar-header">
+    <a class="sidebar-brand" href="#">
+      <span class="icon" data-icon="leaf"></span>
+      <span class="sidebar-label">Fern <small>Pro plan</small></span>
+    </a>
+    <button class="btn btn-ghost btn-square btn-sm sidebar-toggle" type="button" aria-label="Collapse sidebar"><span class="icon" data-icon="collapse"></span></button>
+  </div>
+
+  <a class="btn btn-primary sidebar-action" href="#">
+    <span class="icon" data-icon="plus"></span>
+    <span class="sidebar-label">New project</span>
+  </a>
+
+  <ul class="sidebar-menu">
+    <li>
+      <a class="sidebar-item" href="#" aria-current="page">
+        <span class="icon" data-icon="grid"></span>
+        <span class="sidebar-label">Templates</span>
+      </a>
+    </li>
+    <li>
+      <a class="sidebar-item" href="#">
+        <span class="icon" data-icon="receipt"></span>
+        <span class="sidebar-label">Billing</span>
+        <span class="badge badge-outline badge-success badge-sm sidebar-badge">Trial</span>
+      </a>
+    </li>
+  </ul>
+</nav>`,
+  },
+  skeleton: {
+    html: `<ul aria-busy="true" aria-label="Reviewers">
+  <li aria-hidden="true">
+    <span class="skeleton skeleton-circle"></span>
+    <span class="skeleton">A reviewer's full name</span>
+  </li>
+  <li aria-hidden="true">
+    <span class="skeleton skeleton-circle"></span>
+    <span class="skeleton">Another reviewer</span>
+  </li>
+</ul>`,
+    css: `[aria-label="Reviewers"] {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+[aria-label="Reviewers"] li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}`,
+  },
+  spinner: {
+    html: `<div aria-busy="true">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Loading results</span>
+</div>`,
+  },
+  stepper: {
+    html: `<div class="stepper">
+  <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer tickets">−</button>
+  <input class="stepper-input" type="number" name="tickets" value="2" min="1" max="10" aria-label="Tickets" />
+  <button type="button" class="stepper-button" tabindex="-1" aria-label="More tickets">+</button>
+</div>`,
+    states: { disabled: disabled("input") },
+  },
+  swipe: {
+    phone: true,
+    layout: "fill",
+    hint: "Swipe the message sideways, or press Tab to reach its buttons.",
+    html: `<ul class="list" aria-label="Inbox">
+  <li class="swipe">
+    <a class="list-item" href="#">
+      <span class="list-content">
+        <span class="list-title">Lunch on Friday</span>
+        <span class="list-subtitle">Are we still on for noon?</span>
+      </span>
+    </a>
+    <div class="swipe-actions">
+      <button class="btn btn-warning" type="button">Flag</button>
+      <button class="btn btn-error" type="button">Delete</button>
+    </div>
+  </li>
+  <li class="swipe">
+    <a class="list-item" href="#">
+      <span class="list-content">
+        <span class="list-title">Your order is on its way</span>
+        <span class="list-subtitle">It arrives on Tuesday.</span>
+      </span>
+    </a>
+    <div class="swipe-actions">
+      <button class="btn btn-warning" type="button">Flag</button>
+      <button class="btn btn-error" type="button">Delete</button>
+    </div>
+  </li>
+</ul>`,
+  },
+  tabbar: {
+    phone: true,
+    layout: "page",
+    options: ["fixed", "minimized"],
+    hint: "Scroll down to shrink the bar, and up to bring it back.",
+    html: `${SCROLL}
+
+<div class="tabbar-dock tabbar-fixed" data-minimize="scroll">
+  <nav class="tabbar" aria-label="Main">
+    <a class="tabbar-item" href="#" aria-current="page">
+      <span class="icon" data-icon="home"></span>
+      <span class="tabbar-label">Home</span>
+    </a>
+    <a class="tabbar-item" href="#">
+      <span class="icon" data-icon="library"></span>
+      <span class="tabbar-label">Library</span>
+      <span class="tabbar-badge">3</span>
+    </a>
+    <a class="tabbar-item" href="#">
+      <span class="icon" data-icon="radio"></span>
+      <span class="tabbar-label">Radio</span>
+    </a>
+  </nav>
+  <a class="tabbar-search" href="#" aria-label="Search"><span data-icon="search"></span></a>
+</div>`,
+  },
+  table: {
+    layout: "fill",
+    html: `<div class="table-scroll" role="region" aria-label="Invoices" tabindex="0">
+  <table class="table">
+    <caption>Invoices, last 30 days</caption>
+    <thead>
+      <tr><th scope="col">Number</th><th scope="col">Customer</th><th scope="col">Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1042</th><td>Northwind</td><td>120.00</td></tr>
+      <tr><th scope="row">1043</th><td>Contoso</td><td>80.50</td></tr>
+      <tr><th scope="row">1044</th><td>Fabrikam</td><td>2,310.00</td></tr>
+    </tbody>
+  </table>
+</div>`,
+    states: { "selected row": set("tbody tr:nth-child(2)", "aria-selected", "true") },
+  },
+  tabs: {
+    layout: "fill",
+    html: `<div class="tabs">
+  <div class="tabs-list" role="tablist" aria-label="Account">
+    <button type="button" class="tab" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
+    <button type="button" class="tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false">Security</button>
+    <button type="button" class="tab" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false">Billing</button>
+  </div>
+  <div class="tabs-panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile">Your name and photo.</div>
+  <div class="tabs-panel" role="tabpanel" id="panel-security" aria-labelledby="tab-security" hidden>Your password and passkeys.</div>
+  <div class="tabs-panel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden>Your plan and invoices.</div>
+</div>`,
+    states: {
+      vertical: set(".tabs-list", "aria-orientation", "vertical"),
+      "disabled tab": disabled("#tab-billing"),
+    },
+  },
+  textarea: {
+    layout: "fill",
+    html: `<div class="field">
+  <label class="field-label" for="message">Message</label>
+  <textarea class="textarea" id="message" name="message" rows="3"></textarea>
+</div>`,
+    states: {
+      disabled: disabled("textarea"),
+      readonly: set("textarea", "readonly"),
+      invalid: invalid("textarea"),
+      required: set("textarea", "required"),
+    },
+  },
+  toast: {
+    hint: "This is the markup the toast script writes. createToaster() from @abgin/ui/toast shows and hides it for you.",
+    html: `<div class="toast toast-success" dir="auto">
+  <div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div>
+  <button type="button" class="btn btn-ghost btn-square btn-sm" aria-label="Dismiss">×</button>
+</div>`,
+  },
+  toggle: {
+    layout: "fill",
+    html: `<label class="field-inline">
+  <input class="toggle" type="checkbox" role="switch" switch name="mail" />
+  <span class="field-label">Mail me</span>
+</label>`,
+    states: { checked: set("input", "checked"), disabled: disabled("input"), invalid: invalid("input") },
+  },
+  toolbar: {
+    html: `<div class="toolbar" role="toolbar" aria-label="Formatting">
+  <div role="group" aria-label="Style">
+    <button type="button" class="btn btn-ghost btn-square" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+    <button type="button" class="btn btn-ghost btn-square" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+  </div>
+  <div role="separator" aria-orientation="vertical"></div>
+  <button type="button" class="btn btn-ghost">Link</button>
+  <button type="button" class="btn btn-ghost" disabled>Undo</button>
+</div>`,
+    states: { vertical: set(".toolbar", "aria-orientation", "vertical") },
+  },
+  tooltip: {
+    height: 200,
+    hint: "Point at the button, or move the focus to it.",
+    html: `<button type="button" class="btn" aria-describedby="save-tip">Save</button>
+<span class="tooltip" role="tooltip" popover="manual" id="save-tip">Saves the document (Ctrl+S)</span>`,
+  },
+};

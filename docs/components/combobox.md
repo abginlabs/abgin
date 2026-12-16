@@ -23,6 +23,9 @@ stylesheet. For the glass look, also import `@abgin/css/glass/combobox.css`. The
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=combobox), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { combobox } from "@abgin/ui/combobox";
 

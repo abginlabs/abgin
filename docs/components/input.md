@@ -9,6 +9,9 @@ Use an input for a single line of text or a native text-like field such as email
 <input class="input" type="text" id="name" name="name" autocomplete="name" />
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=input), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [form example](../../examples/documentation/data-entry.html#input) pairs native text entry with an explicit label and a description that can include an error.
 
 ## Classes
