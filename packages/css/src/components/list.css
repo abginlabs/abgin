@@ -160,6 +160,19 @@
     block-size: 100%;
     object-fit: cover;
   }
+  /* A person instead of an icon: an avatar, an avatar with an indicator, or a few avatars. The avatar draws its own
+     circle and color at the size of the tile, so the tile has none, and an indicator may stand out over its edge. */
+  .list-leading:where(:has(> :is([class~="avatar"], [class~="avatar-group"], [class~="indicator"]))) {
+    --ab-avatar-size: var(--ab-list-leading-size);
+
+    inline-size: auto;
+    min-inline-size: var(--ab-list-leading-size);
+    overflow: visible;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
 
   .list-content {
     display: flex;
