@@ -2,6 +2,8 @@
 
 Use radio buttons for one choice from a set, such as a billing interval.
 
+**Any screen.**
+
 ```html
 <fieldset class="field">
   <legend class="field-label">Plan</legend>

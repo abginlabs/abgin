@@ -1,0 +1,19 @@
+{
+  "name": "calendar",
+  "base": "calendar",
+  "category": "forms",
+  "native": "<input type=\"date\">, which the script turns into a month of days",
+  "optional": true,
+  "parts": ["header", "title", "button", "grid", "week", "weekday", "weeks", "day"],
+  "modifiers": {
+    "color": true
+  },
+  "defaults": { "color": "primary" },
+  "color": ["content", "ink"],
+  "exceptions": {
+    "size": "A calendar has one size, as on iOS; --ab-calendar-day changes the size of a day."
+  },
+  "javascript": "required",
+  "module": "calendar",
+  "surfaces": []
+}

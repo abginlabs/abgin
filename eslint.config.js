@@ -23,6 +23,8 @@ export default defineConfig(
       "artifacts/verification/**",
       ".review/**",
       "tests/size/.build/**",
+      // Built by the browser tests' setup.
+      "tests/browser/.generated/**",
       "test-results/**",
       "playwright-report/**",
       // Sources of other projects, in their languages: read as text by the class selection tests.

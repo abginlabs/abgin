@@ -64,14 +64,33 @@ export default defineConfig({
     },
     {
       // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
-      // component contract, the disabled states, how the controls move, and the glass letters of display text, which catch
-      // a style or a gesture that only works in Chromium and Firefox; real Safari stays a release check.
+      // component contract, the disabled states, how the controls move, the glass letters of display text, the presses
+      // of the stepper, the sideways scroll of swipe actions, the long press of the context menu, the wheels of the
+      // picker, the days of the calendar, the dots of the page control, the circles of avatars, the bars of skeletons,
+      // the capsules of chips, the corners of indicators, empty states, the suggestions of a combobox, the files of a
+      // file input, the moves between screens, and Fern, the sample app that puts them all together, which catch a style
+      // or a gesture that only works in Chromium and Firefox; real Safari stays a release check.
       name: "webkit",
       testMatch: [
+        "avatar.e2e.ts",
+        "calendar.e2e.ts",
+        "chip.e2e.ts",
+        "combobox.e2e.ts",
+        "context-menu.e2e.ts",
         "contract.e2e.ts",
         "controls-motion.e2e.ts",
         "disabled.e2e.ts",
         "display-text.e2e.ts",
+        "empty-state.e2e.ts",
+        "file-input.e2e.ts",
+        "indicator.e2e.ts",
+        "page-control.e2e.ts",
+        "picker.e2e.ts",
+        "sample-app.e2e.ts",
+        "screen.e2e.ts",
+        "skeleton.e2e.ts",
+        "stepper.e2e.ts",
+        "swipe.e2e.ts",
         "toggle.e2e.ts",
       ],
       use: { ...devices["Desktop Safari"] },

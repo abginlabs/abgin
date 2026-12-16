@@ -1,0 +1,107 @@
+/* Screen: one screen of an app that lives in a single page, as on iPhone. Give each <section class="screen"> an id; a
+   link to #that-id opens it. Without a script, the screen the address names shows (the first one otherwise), and the
+   browser's back button goes back. @abgin/ui/screen moves between them the iOS way: a new screen slides in from the end
+   side over the one before it, which drifts a little and darkens; back slides it away again; a swipe from the start
+   edge follows the finger; a link in a .screen-zoom card grows the card into its screen; and reduced motion fades. */
+
+@layer abgin.components {
+  /* How far the deeper screen covers the other one, set by the script in every frame. It does not inherit, so nothing
+     inside a screen restyles while it moves. */
+  @property --ab-private-screen-progress {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .screen {
+    --ab-screen-background: var(--ab-color-base-100);
+    --ab-screen-shadow: 0 0 2rem rgb(0 0 0 / 0.18);
+    --ab-screen-parallax: 30%;
+    --ab-screen-dim: 0.88;
+
+    /* Its own formatting context, so that the margin of a first heading stays inside it, moving or not. */
+    display: flow-root;
+    background-color: var(--ab-screen-background);
+  }
+  /* The screen takes the focus when it opens, so a screen reader starts there; it is not a control. */
+  .screen:focus {
+    outline: none;
+  }
+
+  /* The link back to the screen before: a chevron and that screen's title, side by side. In an app bar, the
+     appbar-button look wins. With the script it is also where a swipe back goes after a shared link opened the screen. */
+  :where(.screen-back) {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 0.5);
+  }
+  /* A card that grows into its screen gives a little under the finger first, as on iOS. */
+  .screen-zoom {
+    -webkit-tap-highlight-color: transparent;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .screen-zoom:where(:active:not([aria-disabled="true"])) {
+    scale: calc(1 - 0.03 * var(--ab-motion-scale));
+  }
+
+  /* Without the script: the screen the address names, or the first one. */
+  :where(.screen ~ .screen):not(:target, [data-abgin-screen]) {
+    display: none;
+  }
+  .screen:not([data-abgin-screen]):has(~ .screen:target) {
+    display: none;
+  }
+
+  /* With the script, a horizontal swipe is the page's, so a swipe back can start; scrolling and zooming stay the
+     browser's, and so do rows inside that scroll sideways. */
+  .screen[data-abgin-screen] {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* While two screens move, the one leaving stays where it was: held in place over the page at its own scroll. */
+  .screen[data-abgin-screen~="frozen"] {
+    position: fixed;
+    inset-block: var(--ab-private-screen-top, 0) 0;
+    inset-inline-start: var(--ab-private-screen-start, 0);
+    inline-size: var(--ab-private-screen-size, 100%);
+    overflow: hidden;
+  }
+  .screen[data-abgin-screen~="moving"] {
+    pointer-events: none;
+    will-change: translate, filter;
+  }
+  /* The deeper screen is in front: it covers the other one as the progress goes from 0 to 1. */
+  .screen[data-abgin-screen~="front"] {
+    position: relative;
+    z-index: 2;
+  }
+  .screen[data-abgin-screen~="front"][data-abgin-screen~="frozen"] {
+    position: fixed;
+  }
+  .screen[data-abgin-screen~="behind"] {
+    z-index: 1;
+  }
+  .screen[data-abgin-screen~="front"][data-abgin-screen~="slide"] {
+    box-shadow: var(--ab-screen-shadow);
+    translate: calc((1 - var(--ab-private-screen-progress, 0)) * 100% * var(--ab-direction-sign)) 0;
+  }
+  .screen[data-abgin-screen~="behind"][data-abgin-screen~="slide"] {
+    translate: calc(var(--ab-private-screen-progress, 0) * var(--ab-screen-parallax) * -1 * var(--ab-direction-sign)) 0;
+  }
+  .screen[data-abgin-screen~="behind"]:not([data-abgin-screen~="fade"]) {
+    filter: brightness(calc(1 - (1 - var(--ab-screen-dim)) * var(--ab-private-screen-progress, 0)));
+  }
+  .screen[data-abgin-screen~="front"][data-abgin-screen~="fade"] {
+    opacity: var(--ab-private-screen-progress, 0);
+  }
+  /* The script places, scales, and clips a growing screen; it starts at the size and the corners of its card. */
+  .screen[data-abgin-screen~="front"][data-abgin-screen~="zoom"] {
+    transform-origin: 0 0;
+  }
+
+  @media (forced-colors: active) {
+    .screen[data-abgin-screen~="behind"] {
+      filter: none;
+    }
+  }
+}

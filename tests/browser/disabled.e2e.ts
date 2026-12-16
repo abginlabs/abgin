@@ -68,6 +68,12 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    component: "file-input",
+    html: '<input type="file" class="file-input" aria-label="x" id="p" {off}>',
+    off: "disabled",
+    legible: true,
+  },
+  {
     component: "select",
     html: '<select class="select" aria-label="x" id="p" {off}><option>x</option></select>',
     off: "disabled",
@@ -84,6 +90,16 @@ const CASES: Case[] = [
     html: '<label class="field-inline"><input class="checkbox" type="checkbox" {off}><span class="field-label" id="p">Mail me</span></label>',
     off: "disabled",
     legible: true,
+  },
+  {
+    component: "chip",
+    html: '<label class="chip" id="p"><input type="checkbox" checked {off}> Unread</label>',
+    off: "disabled",
+  },
+  {
+    component: "chip",
+    html: '<button type="button" class="chip" aria-pressed="true" id="p" {off}>Unread</button>',
+    off: 'aria-disabled="true"',
   },
   {
     component: "segmented",
@@ -149,6 +165,67 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    component: "picker",
+    html: `<fieldset class="picker" id="p" {off}><legend class="visually-hidden">Hour</legend>
+      <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+      <label class="picker-item"><input type="radio" name="h" value="1" checked><span>1</span></label>
+      <label class="picker-item"><input type="radio" name="h" value="2"><span>2</span></label></div></fieldset>`,
+    off: "disabled",
+  },
+  {
+    // A day the month does not have: it stays readable, in gray, and the wheel moves past it.
+    component: "picker",
+    html: `<fieldset class="picker"><legend class="visually-hidden">Day</legend>
+      <div class="picker-wheel" role="radiogroup" aria-label="Day">
+      <label class="picker-item"><input type="radio" name="d" value="28" checked><span>28</span></label>
+      <label class="picker-item" id="p"><input type="radio" name="d" value="31" {off}><span>31</span></label></div></fieldset>`,
+    off: "disabled",
+    legible: true,
+  },
+  {
+    // The whole calendar, when its input is disabled. The days are what @abgin/ui/calendar draws.
+    component: "calendar",
+    html: `<div class="calendar" id="p" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day" {off}>
+      <div class="calendar-header"><span class="calendar-title">December 2026</span><span>
+      <button type="button" class="calendar-button" aria-label="last month"></button></span></div>
+      <div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row">
+      <span role="gridcell" aria-selected="false"><button type="button" class="calendar-day">1</button></span>
+      <span role="gridcell" aria-selected="true"><button type="button" class="calendar-day">2</button></span></div></div></div></div>`,
+    off: "disabled",
+  },
+  {
+    // A day before min or after max stays readable, in gray, and does nothing.
+    component: "calendar",
+    html: `<div class="calendar" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day">
+      <div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row">
+      <span role="gridcell" aria-selected="false"><button type="button" class="calendar-day" id="p" {off}>1</button></span>
+      <span role="gridcell" aria-selected="true"><button type="button" class="calendar-day">2</button></span></div></div></div></div>`,
+    off: 'aria-disabled="true"',
+    legible: true,
+  },
+  {
+    // The arrow to a month past min or max.
+    component: "calendar",
+    html: `<div class="calendar" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day">
+      <div class="calendar-header"><span class="calendar-title">December 2026</span><span>
+      <button type="button" class="calendar-button" aria-label="last month" id="p" {off}></button></span></div></div>`,
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "stepper",
+    html: `<div class="stepper"><button type="button" class="stepper-button" aria-label="Less">−</button>
+      <input class="stepper-input" type="number" value="2" min="1" aria-label="Tickets">
+      <button type="button" class="stepper-button" id="p" aria-label="More" {off}>+</button></div>`,
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "stepper",
+    html: `<div class="stepper" id="p"><button type="button" class="stepper-button" aria-label="Less">−</button>
+      <input class="stepper-input" type="number" value="2" aria-label="Tickets" {off}>
+      <button type="button" class="stepper-button" aria-label="More">+</button></div>`,
+    off: "disabled",
+  },
+  {
     component: "sheet",
     html: `<div class="sheet-header"><button type="submit" class="sheet-button" id="p" {off}>Done</button></div>`,
     off: "disabled",
@@ -158,23 +235,32 @@ const CASES: Case[] = [
 /** Components with nothing to disable of their own, and why. */
 const CONTENT: Record<string, string> = {
   alert: "content; its actions are buttons",
+  avatar: "content; an avatar you can press is inside a link or a button",
   badge: "content",
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
   code: "content; its copy button is a button",
+  combobox: "a wrapper; its field is an input, which has its own disabled look and then shows no list",
+  "context-menu": "a container; its items are menu items",
   divider: "content",
   "display-text": "content; large text, not a control",
   drawer: "a container; its controls are buttons and menu items",
   dropdown: "a container; its trigger is a button and its items are menu items",
+  "empty-state": "content; its button has its own disabled look",
   icon: "content",
   join: "groups buttons and fields, which have their own",
+  indicator: "content; it marks something else, which has its own disabled look",
   kbd: "content",
   modal: "a container; its controls are buttons",
   navbar: "site navigation: hide a page you can't open instead of showing it disabled",
+  "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
   progress: "content",
+  screen: "a whole screen of an app; its links and buttons have their own disabled look",
   shell: "a layout",
+  skeleton: "content; a placeholder has nothing to press",
   spinner: "content",
+  swipe: "a row that slides; its actions are buttons",
   table: "content",
   toast: "content; its actions are buttons",
   toolbar: "groups buttons, which have their own",

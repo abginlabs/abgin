@@ -2,6 +2,8 @@
 
 Use a checkbox for a choice that can be checked, unchecked, or mixed.
 
+**Any screen.**
+
 ```html
 <label class="field-inline">
   <input class="checkbox" type="checkbox" name="news" />

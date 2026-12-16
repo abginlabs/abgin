@@ -2,6 +2,8 @@
 
 Use a native select when a user chooses from a predefined list.
 
+**Any screen.**
+
 ```html
 <label for="country">Country</label>
 <select class="select" id="country" name="country">

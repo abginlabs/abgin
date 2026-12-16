@@ -1,0 +1,15 @@
+{
+  "name": "skeleton",
+  "base": "skeleton",
+  "category": "feedback",
+  "native": "a <div> or <span> with aria-hidden=\"true\", or around placeholder text",
+  "optional": true,
+  "modifiers": {
+    "shape": ["circle"]
+  },
+  "exceptions": {
+    "color": "A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface.",
+    "size": "A skeleton takes the size of what it stands in for: the text inside it, or the size you give it."
+  },
+  "surfaces": []
+}

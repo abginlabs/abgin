@@ -1,0 +1,272 @@
+/* Chip: a small capsule for a filter you turn on and off, a choice among a few, or a value you can remove, like the
+   filter capsules and the tokens in a search field on iPhone. A badge only shows something; a chip is pressed.
+   - Filter: <label class="chip"><input type="checkbox" name="unread"> Unread</label>. The checkbox covers the chip,
+     takes the clicks and the focus, and a form sends it. A radio button instead makes one choice among the chips of a
+     group. <button class="chip" aria-pressed="false"> works too, for a filter a script applies.
+   - Value: <span class="chip">Mina Rahimi <button class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>.
+     An empty chip-remove draws a cross.
+   Off, a chip is a soft gray capsule; on, it fills with its color, primary unless a color class says otherwise.
+   .chip-group lines chips up and wraps them. */
+
+@layer abgin.components {
+  .chip {
+    --ab-chip-color: initial;
+    --ab-chip-content: initial;
+    /* Off: a see-through gray, so a chip sits on any surface, glass included. */
+    --ab-chip-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, transparent);
+    --ab-chip-border: transparent;
+    --ab-chip-height: var(--ab-control-height-sm);
+    --ab-chip-padding: var(--ab-control-padding-sm);
+    --ab-chip-font-size: var(--ab-control-text-sm);
+    --ab-chip-target: var(--ab-target-min);
+    --ab-chip-icon: 1.15em;
+    /* An avatar inside fits in the capsule with a little room around it. */
+    --ab-avatar-size: calc(var(--ab-chip-height) - var(--ab-space) * 1.5);
+    /* On: the color, primary when there is none. */
+    --ab-private-chip-on: var(--ab-chip-color, var(--ab-color-primary));
+    --ab-private-chip-on-content: var(--ab-chip-content, var(--ab-color-primary-content));
+    /* The color as text, deep enough to read on the page, for the soft and outline looks. */
+    --ab-private-chip-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-chip-ink, var(--ab-private-ink-primary)),
+      var(--ab-private-chip-on)
+    );
+    --ab-private-chip-bg: var(--ab-chip-fill);
+    --ab-private-chip-fg: var(--ab-color-base-content);
+    --ab-private-state-mix: 0%;
+    /* How far the target reaches past the capsule, above and below, from inside its border: only as far as the
+       border when the capsule is tall enough. */
+    --ab-private-chip-reach: calc(
+      min(0px, (var(--ab-chip-height) - var(--ab-chip-target)) / 2) - var(--ab-border-width)
+    );
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ab-space) * 1.5);
+    box-sizing: border-box;
+    min-block-size: var(--ab-chip-height);
+    max-inline-size: 100%;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ab-chip-padding);
+    border: var(--ab-border-width) solid var(--ab-chip-border);
+    border-radius: var(--ab-chip-radius, var(--ab-radius-pill));
+    background-color: color-mix(
+      in oklch,
+      var(--ab-private-chip-fg) var(--ab-private-state-mix),
+      var(--ab-private-chip-bg)
+    );
+    color: var(--ab-private-chip-fg);
+    font: var(--ab-weight-medium) var(--ab-chip-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* A finger gets a target as tall as the rules ask, above and below the capsule, without making it look bigger. */
+  .chip::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--ab-private-chip-reach);
+    inset-inline: 0;
+  }
+  .chip:where(button, a, label) {
+    cursor: pointer;
+  }
+
+  /* The checkbox or radio button covers the chip: it takes the clicks and the focus, and stays invisible. */
+  .chip > :where(input[type="checkbox"], input[type="radio"]) {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    border-radius: inherit;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* On: the chip fills with its color. */
+  .chip:where([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --ab-private-chip-bg: var(--ab-private-chip-on);
+    --ab-private-chip-fg: var(--ab-private-chip-on-content);
+  }
+
+  @media (hover: hover) {
+    .chip:where(button, a, label):where(:hover:not(:disabled, [aria-disabled="true"], :has(> input:disabled))) {
+      --ab-private-state-mix: calc(var(--ab-state-hover-mix) * 100%);
+    }
+  }
+  /* A press squeezes it a little and springs back. Reduced motion keeps the color only (--ab-motion-scale is 0). */
+  .chip:where(button, a, label):where(:active:not(:disabled, [aria-disabled="true"], :has(> input:disabled))) {
+    --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
+    transform: scale(calc(1 - 0.04 * var(--ab-motion-scale)));
+  }
+
+  /* The ring of the focused checkbox, around the capsule, with the same halo as every focus ring. */
+  .chip:where(:has(> input:focus-visible)) {
+    --ab-private-chip-halo: calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px);
+
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+    box-shadow: 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo);
+  }
+
+  .chip:where(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* A picture or an avatar at the start hugs the round end of the capsule. */
+  .chip > :where(img, [class~="avatar"]):first-child {
+    inline-size: var(--ab-avatar-size);
+    block-size: var(--ab-avatar-size);
+    margin-inline-start: calc(var(--ab-chip-padding) * -0.75);
+    border-radius: var(--ab-radius-pill);
+    object-fit: cover;
+  }
+  .chip > :where(svg) {
+    flex: none;
+    inline-size: var(--ab-icon-size, var(--ab-chip-icon));
+    block-size: var(--ab-icon-size, var(--ab-chip-icon));
+  }
+
+  /* The remove button of a value, at the end. Its target is the height of the chip. */
+  .chip-remove {
+    --ab-private-chip-cross: 0.75em;
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ab-chip-height);
+    block-size: var(--ab-chip-height);
+    margin-block: calc(var(--ab-border-width) * -1);
+    margin-inline: calc(var(--ab-chip-padding) * -0.5) calc(var(--ab-chip-padding) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @media (hover: hover) {
+    .chip-remove:where(:hover:not(:disabled)) {
+      opacity: 1;
+    }
+  }
+  .chip-remove:where(:empty)::after {
+    content: "";
+    inline-size: var(--ab-private-chip-cross);
+    block-size: var(--ab-private-chip-cross);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .chip-remove:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+
+  /* A row of chips that wraps. */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* @colors */
+
+  /* Soft: on is a light wash of the color, with the color as text. */
+  .chip-soft:where([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --ab-private-chip-bg: color-mix(
+      in oklab,
+      var(--ab-private-chip-on) calc(var(--ab-state-soft-mix) * 100% + 6%),
+      transparent
+    );
+    --ab-private-chip-fg: var(--ab-private-chip-text);
+  }
+  /* Outline: off is a thin line instead of the gray; on is a line in the color. */
+  .chip-outline {
+    --ab-chip-fill: transparent;
+    --ab-chip-border: var(--ab-color-border);
+  }
+  .chip-outline:where([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --ab-chip-border: var(--ab-private-chip-on);
+  }
+
+  .chip-xs {
+    --ab-chip-height: var(--ab-control-height-xs);
+    --ab-chip-padding: var(--ab-control-padding-xs);
+    --ab-chip-font-size: var(--ab-control-text-xs);
+  }
+  .chip-sm {
+    --ab-chip-height: calc((var(--ab-control-height-xs) + var(--ab-control-height-sm)) / 2);
+    --ab-chip-padding: calc((var(--ab-control-padding-xs) + var(--ab-control-padding-sm)) / 2);
+    --ab-chip-font-size: var(--ab-control-text-xs);
+  }
+  .chip-md {
+    --ab-chip-height: var(--ab-control-height-sm);
+    --ab-chip-padding: var(--ab-control-padding-sm);
+    --ab-chip-font-size: var(--ab-control-text-sm);
+  }
+  .chip-lg {
+    --ab-chip-height: var(--ab-control-height-md);
+    --ab-chip-padding: var(--ab-control-padding-md);
+    --ab-chip-font-size: var(--ab-control-text-lg);
+  }
+  .chip-xl {
+    --ab-chip-height: var(--ab-control-height-lg);
+    --ab-chip-padding: var(--ab-control-padding-lg);
+    --ab-chip-font-size: var(--ab-control-text-xl);
+  }
+
+  @media (pointer: coarse) {
+    .chip {
+      --ab-chip-target: var(--ab-target-coarse);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .chip {
+      --ab-chip-border: currentcolor;
+    }
+  }
+
+  /* Fills are the system's: on is the highlight color, and every chip has a border. */
+  @media (forced-colors: active) {
+    .chip {
+      --ab-chip-border: ButtonText;
+    }
+    .chip:where([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .chip:where(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+      --ab-chip-border: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+    .chip-remove:where(:empty)::after {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}

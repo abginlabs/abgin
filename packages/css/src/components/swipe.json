@@ -1,0 +1,15 @@
+{
+  "name": "swipe",
+  "base": "swipe",
+  "category": "data",
+  "native": "<li> or <div> around a row and its <button> actions",
+  "optional": true,
+  "parts": ["actions"],
+  "exceptions": {
+    "color": "The actions are buttons, and each takes its own color, such as btn-error for Delete.",
+    "size": "A swipe row is as tall as the row inside it."
+  },
+  "javascript": "optional",
+  "module": "swipe",
+  "surfaces": []
+}

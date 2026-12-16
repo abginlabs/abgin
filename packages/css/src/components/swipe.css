@@ -1,0 +1,64 @@
+/* Swipe actions: a row that slides aside to show a few buttons, as in Mail on iPhone. <li class="swipe"> holds the row
+   itself (any element, such as a .list-item) and a .swipe-actions with the buttons. Put the actions after the row to
+   show them at the end, before it to show them at the start, or both. The row scrolls sideways and snaps, so a finger,
+   a trackpad and the Tab key open it without a script. @abgin/ui/swipe adds a mouse drag, keeps one row open at a
+   time, and closes it with Escape or a tap. */
+
+@layer abgin.components {
+  .swipe {
+    --ab-swipe-gap: calc(var(--ab-space) * 2);
+    --ab-swipe-padding: calc(var(--ab-space) * 2);
+    --ab-swipe-action-size: 4.5rem;
+    --ab-swipe-radius: var(--ab-radius-pill);
+    --ab-swipe-text: var(--ab-type-footnote-size);
+
+    display: flex;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  /* The row: as wide as the swipe, and where it rests. A fling from one side stops at the row before the other. */
+  .swipe > :where(:not(.swipe-actions)) {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-initial-target: nearest;
+  }
+  /* A mouse drag moves the row freely; the script snaps it when you let go. */
+  .swipe:where([data-abgin-swipe~="dragging"]) {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .swipe-actions {
+    --ab-btn-radius: var(--ab-swipe-radius);
+    --ab-btn-target: 0px;
+    --ab-private-height: 0px;
+    --ab-private-text: var(--ab-swipe-text);
+
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    gap: var(--ab-swipe-gap);
+    box-sizing: border-box;
+    padding: var(--ab-swipe-padding);
+    scroll-snap-align: end;
+  }
+  .swipe-actions:where(:first-child) {
+    scroll-snap-align: start;
+  }
+  .swipe-actions > * {
+    min-inline-size: var(--ab-swipe-action-size);
+    margin: 0;
+  }
+
+  /* Without the script, a browser that cannot start the row in place would show the actions at the start; they wait
+     for the script there. */
+  @supports not (scroll-initial-target: nearest) {
+    .swipe:where(:not([data-abgin-swipe])) > .swipe-actions:first-child {
+      display: none;
+    }
+  }
+}
