@@ -1,10 +1,12 @@
 /* Tab bar, glass: the capsule, the search button, and the accessory are bar surfaces, as on iOS. Each is its own glass
-   surface, side by side, never one over another. The lens of the current tab is a lighter wash in the capsule. */
+   surface, side by side, never one over another. The lens of the current tab is a lighter wash in the capsule; while it
+   moves to another tab, or while you hold the current one, it turns into clear glass and grows out of the bar. */
 
 @layer abgin.appearance {
   /* @include bar-glass tabbar */
   /* @include bar-glass tabbar-search */
   /* @include bar-glass tabbar-accessory */
+  /* @include lens tabbar::before */
   .tabbar,
   .tabbar-search,
   .tabbar-accessory {
@@ -19,5 +21,17 @@
       var(--ab-color-base-content) calc((0.09 + var(--ab-private-gw) * 0.05) * 100%),
       transparent
     );
+  }
+  .tabbar::before {
+    --ab-private-lens-amount: var(--ab-private-tabbar-moving);
+
+    background-color: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill)
+        calc(var(--ab-private-tabbar-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 100%),
+      var(--ab-tabbar-lens)
+    );
+    box-shadow: var(--ab-private-lens-edge, none);
+    scale: calc((1 + var(--ab-private-lens-scale)) / 2) var(--ab-private-lens-scale);
   }
 }

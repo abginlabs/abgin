@@ -36,11 +36,26 @@
     color: var(--ab-color-base-content);
   }
 
+  /* A link or summary has no disabled attribute. With aria-disabled="true" the pointer can't follow or open it, and
+     @abgin/ui/auto stops Enter too; it stays focusable, so people can still find it. */
+  :where(a, summary):where([aria-disabled="true"]) {
+    pointer-events: none;
+  }
+
+  /* The focus ring fades in and grows out from the edge, in every component. */
+  @keyframes ab-focus-in {
+    from {
+      outline-color: transparent;
+      outline-offset: 0;
+    }
+  }
+
   /* Two-toned focus indicator: ring and halo keep 3:1 against any adjacent color (DESIGN_TOKENS.md, Focus). */
   :where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: var(--ab-focus-offset);
     box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    animation: ab-focus-in calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
   @media (forced-colors: active) {

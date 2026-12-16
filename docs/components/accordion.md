@@ -28,6 +28,29 @@ Element: `<details name> with <summary>`. JavaScript: none.
 | `accordion-item` | One section, a `<details>` element |
 | `accordion-xs`, `accordion-sm`, `accordion-md`, `accordion-lg`, `accordion-xl` | Size; `md` is the default |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open or close an item | The chevron turns over. The content shows or hides at once |
+| Hover | The summary row tints under the pointer |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, and it doesn't open |
+
+With reduced motion the chevron flips at once.
+
+## Disabled
+
+An item you can't open yet takes `aria-disabled="true"` on its summary. It fades, and it doesn't open from a click, a tap,
+or Enter (Enter needs `@abgin/ui/auto`). It stays in the Tab order, so people can still find it.
+
+```html
+<details class="accordion-item">
+  <summary aria-disabled="true">Export to PDF</summary>
+  <p>Available on the Pro plan.</p>
+</details>
+```
+
 ## Accessibility
 
 - The browser exposes disclosure semantics for `<details>` and `<summary>`. Focus the summary and press Enter or Space

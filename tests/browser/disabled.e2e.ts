@@ -1,0 +1,310 @@
+// Disabled (COMPONENT_STANDARD.md section 2.5): every component you can use has a disabled look, through the `disabled`
+// attribute or aria-disabled="true", never a class. It fades by --ab-state-disabled-opacity (text fields stay legible
+// instead), and it no longer answers the pointer: no hover, no press, no glass. A new interactive component fails here until
+// it has one, or until it is listed as content with a reason.
+
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { CSS, open } from "./helpers.ts";
+
+interface Published {
+  name: string;
+  css: string;
+  glass: string | null;
+  optional?: true;
+}
+const components = (
+  JSON.parse(readFileSync(new URL("../../packages/css/dist/components.json", import.meta.url), "utf8")) as {
+    components: Published[];
+  }
+).components;
+const DIST = "/packages/css/dist";
+
+const ICON =
+  '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor"/></svg>';
+
+interface Case {
+  /** The component whose disabled look this is. */
+  component: string;
+  /** The markup; `#p` is the part that fades, `{off}` the attribute that disables it. */
+  html: string;
+  off: "disabled" | 'aria-disabled="true"';
+  /** Text, or a text field: it keeps its contrast and turns muted, or loses its field, instead of fading. */
+  legible?: true;
+}
+
+const CASES: Case[] = [
+  {
+    component: "button",
+    html: '<button type="button" class="btn btn-primary" id="p" {off}>Save</button>',
+    off: "disabled",
+  },
+  {
+    component: "button",
+    html: '<button type="button" class="btn btn-primary" id="p" {off}>Save</button>',
+    off: 'aria-disabled="true"',
+  },
+  { component: "link", html: '<a class="link" href="#x" id="p" {off}>Read more</a>', off: 'aria-disabled="true"' },
+  {
+    component: "checkbox",
+    html: '<input class="checkbox" type="checkbox" checked aria-label="x" id="p" {off}>',
+    off: "disabled",
+  },
+  {
+    component: "radio",
+    html: '<input class="radio" type="radio" checked aria-label="x" id="p" {off}>',
+    off: "disabled",
+  },
+  {
+    component: "toggle",
+    html: '<input class="toggle" type="checkbox" role="switch" switch checked aria-label="x" id="p" {off}>',
+    off: "disabled",
+  },
+  { component: "range", html: '<input class="range" type="range" aria-label="x" id="p" {off}>', off: "disabled" },
+  {
+    component: "input",
+    html: '<input class="input" aria-label="x" value="x" id="p" {off}>',
+    off: "disabled",
+    legible: true,
+  },
+  {
+    component: "select",
+    html: '<select class="select" aria-label="x" id="p" {off}><option>x</option></select>',
+    off: "disabled",
+    legible: true,
+  },
+  {
+    component: "textarea",
+    html: '<textarea class="textarea" aria-label="x" id="p" {off}>x</textarea>',
+    off: "disabled",
+    legible: true,
+  },
+  {
+    component: "field",
+    html: '<label class="field-inline"><input class="checkbox" type="checkbox" {off}><span class="field-label" id="p">Mail me</span></label>',
+    off: "disabled",
+    legible: true,
+  },
+  {
+    component: "segmented",
+    html: `<fieldset class="segmented"><legend class="visually-hidden">View</legend>
+      <label class="segmented-item"><input type="radio" name="s" checked>Day</label>
+      <label class="segmented-item" id="p"><input type="radio" name="s" {off}>Week</label></fieldset>`,
+    off: "disabled",
+  },
+  {
+    component: "tabs",
+    html: `<div class="tabs"><div class="tabs-list" role="tablist" aria-label="x">
+      <button type="button" class="tab" role="tab" aria-selected="true">One</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" id="p" {off}>Two</button></div></div>`,
+    off: "disabled",
+  },
+  {
+    component: "menu",
+    html: '<ul class="menu" role="menu" aria-label="x"><li role="none"><button type="button" class="menu-item" role="menuitem" id="p" {off}>Print</button></li></ul>',
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "pagination",
+    html: '<nav class="pagination" aria-label="x"><ul><li><a href="#x" id="p" {off}>Previous</a></li><li><a href="#x" aria-current="page">1</a></li></ul></nav>',
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "accordion",
+    html: '<div class="accordion"><details class="accordion-item"><summary id="p" {off}>Can I cancel?</summary><p>At any time.</p></details></div>',
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "appbar",
+    html: `<header class="appbar"><h1 class="appbar-title">Notes</h1><div class="appbar-trailing">
+      <button type="button" class="appbar-button" aria-label="Share" id="p" {off}>${ICON}</button></div></header>`,
+    off: "disabled",
+  },
+  {
+    component: "sidebar",
+    html: `<nav class="sidebar" aria-label="x"><ul class="sidebar-menu"><li><a class="sidebar-item" href="#x" id="p" {off}>${ICON}<span class="sidebar-label">Reports</span></a></li></ul></nav>`,
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "list",
+    html: '<ul class="list"><li><button type="button" class="list-item" id="p" {off}><span class="list-content"><span class="list-title">Wi-Fi</span></span></button></li></ul>',
+    off: "disabled",
+  },
+  {
+    component: "search",
+    html: '<form class="search" role="search" id="p"><input class="search-input" type="search" aria-label="Search" value="x" {off}></form>',
+    off: "disabled",
+  },
+  {
+    component: "tabbar",
+    html: `<div class="tabbar-dock"><nav class="tabbar" aria-label="x">
+      <a class="tabbar-item" href="#x" aria-current="page">${ICON}<span class="tabbar-label">Home</span></a>
+      <a class="tabbar-item" href="#x" id="p" {off}>${ICON}<span class="tabbar-label">Library</span></a></nav></div>`,
+    off: 'aria-disabled="true"',
+  },
+  {
+    component: "tabbar",
+    html: `<div class="tabbar-dock"><nav class="tabbar" aria-label="x"><a class="tabbar-item" href="#x" aria-current="page">${ICON}<span class="tabbar-label">Home</span></a></nav>
+      <button type="button" class="tabbar-search" aria-label="Search" id="p" {off}>${ICON}</button></div>`,
+    off: "disabled",
+  },
+  {
+    component: "sheet",
+    html: `<div class="sheet-header"><button type="submit" class="sheet-button" id="p" {off}>Done</button></div>`,
+    off: "disabled",
+  },
+];
+
+/** Components with nothing to disable of their own, and why. */
+const CONTENT: Record<string, string> = {
+  alert: "content; its actions are buttons",
+  badge: "content",
+  breadcrumbs: "links to where you are; there is nothing to disable",
+  card: "content; its actions are buttons and links",
+  code: "content; its copy button is a button",
+  divider: "content",
+  "display-text": "content; large text, not a control",
+  drawer: "a container; its controls are buttons and menu items",
+  dropdown: "a container; its trigger is a button and its items are menu items",
+  icon: "content",
+  join: "groups buttons and fields, which have their own",
+  kbd: "content",
+  modal: "a container; its controls are buttons",
+  navbar: "site navigation: hide a page you can't open instead of showing it disabled",
+  popover: "a container",
+  progress: "content",
+  shell: "a layout",
+  spinner: "content",
+  table: "content",
+  toast: "content; its actions are buttons",
+  toolbar: "groups buttons, which have their own",
+  tooltip: "content",
+};
+
+test("every component is either covered here or listed as content", () => {
+  const covered = new Set(CASES.map((c) => c.component));
+  const missing = components.map((c) => c.name).filter((name) => !covered.has(name) && !(name in CONTENT));
+  expect(missing).toEqual([]);
+  const stale = Object.keys(CONTENT).filter((name) => !components.some((c) => c.name === name) || covered.has(name));
+  expect(stale).toEqual([]);
+});
+
+interface Look {
+  opacity: string;
+  cursor: string;
+  pointer: string;
+  background: string;
+  color: string;
+  scale: string;
+  transform: string;
+  knob: string;
+}
+
+const look = (page: Page, id: string): Promise<Look> =>
+  page.evaluate((id) => {
+    const el = document.getElementById(id)!;
+    const s = getComputedStyle(el);
+    const knob = getComputedStyle(el, "::before");
+    return {
+      opacity: s.opacity,
+      cursor: s.cursor,
+      pointer: s.pointerEvents,
+      background: s.backgroundColor,
+      color: s.color,
+      scale: s.scale,
+      transform: s.transform,
+      knob: `${knob.scale} ${knob.boxShadow} ${knob.backgroundColor}`,
+    };
+  }, id);
+
+for (const appearance of ["standard", "glass"] as const)
+  test(`disabled components fade and stop answering the pointer (${appearance})`, async ({ page }) => {
+    const optional = components.filter((c) => c.optional);
+    const sheets = [
+      appearance === "standard" ? CSS.standard : CSS.all,
+      ...optional.flatMap((c) => [
+        `${DIST}/${c.css}`,
+        ...(appearance === "glass" && c.glass ? [`${DIST}/${c.glass}`] : []),
+      ]),
+    ];
+    await open(page, sheets, "");
+    const token = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue("--ab-state-disabled-opacity").trim(),
+    );
+    expect(Number(token)).toBe(0.5);
+
+    const problems: string[] = [];
+    for (const [i, c] of CASES.entries()) {
+      const name = `${c.component} (${c.off})`;
+      await page.evaluate(
+        ([on, off, appearance]) => {
+          document.body.innerHTML = `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>
+            <div data-appearance="${appearance}" style="padding: 2rem; inline-size: 30rem">
+              <div id="on">${on}</div><div id="off">${off}</div></div>`;
+          document.querySelector("#on #p")!.id = "enabled";
+          document.querySelector("#off #p")!.id = "disabled";
+        },
+        [c.html.replace(" {off}", ""), c.html.replace("{off}", c.off), appearance] as const,
+      );
+      const enabled = await look(page, "enabled");
+      const rest = await look(page, "disabled");
+
+      if (c.legible) {
+        if (rest.opacity !== "1") problems.push(`${name}: a text field should stay legible, not fade`);
+        if (rest.background === enabled.background && rest.color === enabled.color)
+          problems.push(`${name}: it should look disabled`);
+      } else if (Number(rest.opacity) !== 0.5 || enabled.opacity !== "1")
+        problems.push(`${name}: opacity ${rest.opacity} (enabled ${enabled.opacity}), expected 0.5`);
+      if (rest.cursor !== "not-allowed" && rest.pointer !== "none")
+        problems.push(`${name}: neither a not-allowed cursor nor out of the pointer's reach`);
+
+      // Hover, then press: nothing changes. Elements out of the pointer's reach are hovered through their box.
+      const box = await page.locator("#disabled").boundingBox();
+      if (!box) {
+        problems.push(`${name}: not drawn`);
+        continue;
+      }
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      const hovered = await look(page, "disabled");
+      await page.mouse.down();
+      const pressed = await look(page, "disabled");
+      await page.mouse.up();
+      await page.mouse.move(0, 0);
+      for (const [moment, now] of [
+        ["hover", hovered],
+        ["press", pressed],
+      ] as const) {
+        const changed = (Object.keys(rest) as (keyof Look)[]).filter((k) => now[k] !== rest[k]);
+        if (changed.length) problems.push(`${name}: ${moment} changes ${changed.join(", ")}`);
+      }
+      expect(i).toBeLessThan(CASES.length);
+    }
+    expect(problems).toEqual([]);
+  });
+
+test("an unavailable link or summary does nothing from the keyboard either, with @abgin/ui/auto", async ({ page }) => {
+  await open(
+    page,
+    [CSS.all],
+    `<a class="link" href="#moved" id="a" aria-disabled="true">Read more</a>
+     <div class="accordion"><details class="accordion-item" id="d"><summary id="s" aria-disabled="true">Can I cancel?</summary><p>At any time.</p></details></div>
+     <a class="link" href="#works" id="b">Works</a>`,
+  );
+  await page.evaluate(async () => {
+    const { createScope } = await import("@abgin/core/lifecycle");
+    const { autoInit } = await import("@abgin/ui/auto");
+    await autoInit(createScope()).ready;
+  });
+  await page.locator("#a").focus();
+  await page.keyboard.press("Enter");
+  await page.locator("#s").focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  expect(await page.evaluate(() => [location.hash, (document.getElementById("d") as HTMLDetailsElement).open])).toEqual(
+    ["", false],
+  );
+  // Everything else still works.
+  await page.locator("#b").focus();
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => location.hash)).toBe("#works");
+});

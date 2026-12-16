@@ -14,7 +14,8 @@ import { build } from "../../packages/tailwind/tests/compile.ts";
 const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
 
 async function verifyHostedWebGL(config: FullConfig) {
-  for (const project of config.projects) {
+  // WebKit runs only the component contract, which draws no WebGL.
+  for (const project of config.projects.filter((p) => p.name !== "webkit")) {
     const { channel, headless, launchOptions } = project.use;
     const type = project.name === "firefox" ? firefox : chromium;
     const browser = await type.launch({

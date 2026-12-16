@@ -17,6 +17,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
+  toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {
@@ -134,6 +135,20 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     }),
   );
   observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
+  scope.listen(root, "touchstart", () => undefined, { passive: true });
+  // An unavailable link or summary (aria-disabled="true") stays focusable, so Enter would still follow or open it. Nothing
+  // happens instead, as with a disabled button. The stylesheets already keep the pointer from reaching it.
+  scope.listen(
+    root,
+    "click",
+    (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a[aria-disabled="true"], summary[aria-disabled="true"]'))
+        event.preventDefault();
+    },
+    { capture: true },
+  );
   scope.onDispose(() => {
     for (const [element, own] of mounted) for (const behavior of own.values()) behavior.unmount(element);
     mounted.clear();

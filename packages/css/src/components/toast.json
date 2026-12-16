@@ -5,11 +5,20 @@
   "native": "<div> in a live region",
   "parts": ["region", "body"],
   "modifiers": {
-    "color": true
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": {
+    "color": "none"
   },
   "color": ["ink"],
   "javascript": "required",
   "module": "toast",
   "requires": ["button"],
-  "surfaces": [{ "selector": ".toast", "role": "overlay" }]
+  "surfaces": [
+    {
+      "selector": ".toast",
+      "role": "overlay"
+    }
+  ]
 }

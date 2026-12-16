@@ -54,7 +54,7 @@ Put a [Toggle](toggle.md) in the trailing part of a `<label class="list-item">`.
   <label class="list-item">
     <span class="list-leading" style="--ab-list-leading-bg: orange"><svg>…</svg></span>
     <span class="list-content"><span class="list-title">Airplane mode</span></span>
-    <span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" /></span>
+    <span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" switch /></span>
   </label>
 </li>
 ```
@@ -116,6 +116,18 @@ When a row has a tile, its separator starts after the tile, so the tiles read as
 | `list-header` | The title above a list. |
 | `list-footer` | A note under a list. |
 | `list-plain` | Rows without the card behind them. |
+| `list-xs`, `list-sm`, `list-md`, `list-lg`, `list-xl` | Row density, as on iOS: row height, icon tile, and text size. `md` is the default, and its text takes the size of the text around it. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Press a row that acts | The row darkens at once, and lets go softly when you lift your finger |
+| Hover a row that acts | It tints a little |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+A switch or a check in a row moves the way the [toggle](toggle.md) and the [checkbox](checkbox.md) do.
 
 ## Customize it
 
@@ -141,6 +153,11 @@ body {
   --ab-list-bg: light-dark(var(--ab-color-base-100), color-mix(in oklab, var(--ab-color-base-content) 9%, var(--ab-color-base-100)));
 }
 ```
+
+## Disabled
+
+A row that can't be used right now takes `disabled` (a button row) or `aria-disabled="true"` (a link or label row). It
+fades and ignores presses. A switch inside a row has its own `disabled`.
 
 ## Accessibility
 

@@ -1,0 +1,52 @@
+/* Display text, glass: the letters are made of frosted glass. The page behind shows through them, blurred, brighter, and more
+   colorful, under a light from above in the tint of its color (white without one), with a rim of light along the edges.
+   It needs no script and works over anything: a picture, a background scene, or the page itself. The backdrop is cut to
+   the shape of the letters with `-webkit-mask-clip: text` (Chrome, Edge, Safari). Where that is missing (Firefox), the
+   letters brighten what is behind them instead, which needs no blur. With reduced transparency, more contrast, or forced
+   colors it is solid text again. Like every backdrop, it sees the page only up to the nearest ancestor with a filter,
+   opacity, a mask, or a backdrop of its own: put it straight on a picture or a background, not in a glass panel. */
+
+@layer abgin.appearance {
+  .display-text {
+    /* Empty while the letters are glass, invalid otherwise: every glass value below falls back to the solid text. */
+    --ab-private-display-text-on: var(--ab-private-if-glass) var(--ab-private-if-transparent);
+    --ab-private-display-text-tint: var(--ab-display-text-color, white);
+
+    color: var(--ab-private-display-text-ink, var(--ab-display-text-color, currentcolor));
+    -webkit-text-stroke: var(--ab-private-display-text-on) var(--ab-display-text-rim-width) var(--ab-display-text-rim);
+  }
+
+  @supports (-webkit-mask-clip: text) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .display-text {
+      --ab-private-display-text-ink: var(--ab-private-display-text-on) transparent;
+      --ab-private-display-text-filter: var(--ab-private-display-text-on) blur(var(--ab-display-text-blur))
+        brightness(1.2) saturate(1.5);
+
+      background-image: var(--ab-private-display-text-on)
+        linear-gradient(
+          175deg,
+          color-mix(in oklab, var(--ab-private-display-text-tint) 40%, transparent),
+          color-mix(in oklab, var(--ab-private-display-text-tint) 10%, transparent) 60%
+        );
+      -webkit-backdrop-filter: var(--ab-private-display-text-filter, none);
+      backdrop-filter: var(--ab-private-display-text-filter, none);
+      -webkit-mask-image: var(--ab-private-display-text-on) linear-gradient(#000, #000);
+      -webkit-mask-clip: text;
+    }
+  }
+
+  @supports not ((-webkit-mask-clip: text) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))) {
+    .display-text {
+      --ab-private-display-text-ink: var(--ab-private-display-text-on)
+        color-mix(in oklab, var(--ab-private-display-text-tint) 35%, transparent);
+
+      mix-blend-mode: var(--ab-private-display-text-on) plus-lighter;
+    }
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .display-text {
+      --ab-private-display-text-on: initial;
+    }
+  }
+}

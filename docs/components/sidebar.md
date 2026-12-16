@@ -114,6 +114,20 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 | `sidebar-collapsed` | Shows the rail of icons. |
 | `sidebar-floating`, `sidebar-sticky` | Placement. |
 | `sidebar-xs`, `sidebar-sm`, `sidebar-md`, `sidebar-lg`, `sidebar-xl` | Item height and text size from the control scale. `md` is the default. |
+| `sidebar-primary`, `sidebar-secondary`, `sidebar-accent`, `sidebar-neutral`, `sidebar-info`, `sidebar-success`, `sidebar-warning`, `sidebar-error` | Color of the current page's pill. `primary` is the default. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Collapse or expand | The sidebar narrows to a rail or widens again, and the page follows. The toggle's chevrons turn around |
+| Open a group | The chevron turns. The items show at once |
+| Hover an item | It tints |
+| Press an item | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+With reduced motion the width and the chevrons change at once.
 
 ## Customize it
 
@@ -138,6 +152,11 @@ or on any ancestor.
   --ab-sidebar-current-bg: color-mix(in oklab, var(--ab-color-accent) 20%, transparent);
 }
 ```
+
+## Disabled
+
+An item people can't open yet takes `aria-disabled="true"`. It fades and doesn't follow its link, but it stays in the
+list, so people know it exists.
 
 ## Accessibility
 

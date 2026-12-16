@@ -73,6 +73,7 @@ describe("SSR-safe imports", () => {
       "@abgin/core/config",
       "@abgin/core/features",
       "@abgin/core/lifecycle",
+      "@abgin/core/motion",
       "@abgin/core/scheduler",
       "@abgin/css/select",
       "@abgin/glass",
@@ -103,6 +104,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/tabbar",
       "@abgin/ui/tabs",
       "@abgin/ui/toast",
+      "@abgin/ui/toggle",
       "@abgin/ui/toolbar",
       "@abgin/ui/tooltip",
     ]);

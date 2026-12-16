@@ -10,6 +10,7 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "layout": ["block"]
   },
+  "defaults": { "color": "none" },
   "color": ["content"],
   "scale": ["height", "padding", "font-size"],
   "surfaces": [{ "selector": ".segmented", "role": "bar" }]

@@ -2,6 +2,80 @@
 
 ## Unreleased
 
+- Every component that takes colors now names its default color, and every component that skips the colors or the sizes
+  says why ([standard, sections 2.1 and 2.8](docs/spec/COMPONENT_STANDARD.md#28-colors-and-sizes-for-every-component), D-107).
+  `@abgin/css/components.json` publishes both as `defaults` and `exceptions`, and the tests fail when a component has
+  neither the classes nor a reason.
+- Wrote down how components move ([standard, section 5.1](docs/spec/COMPONENT_STANDARD.md#51-motion)): one kind of motion
+  per moment, movement with `transform` and `opacity`, and every time and curve from the motion tokens. The tests now check
+  this for every stylesheet. Busy indicators share the new `--ab-duration-loop` token, so the spinning icon turns as fast
+  as the spinner (800 ms instead of 1 s).
+- Added iOS-like text styles, from `large-title` to `caption-2`, as `--ab-type-<style>-size`, `-leading`, `-weight`, and
+  `-tracking` tokens ([design tokens](docs/spec/DESIGN_TOKENS.md#text-styles)).
+- Wrote down the touch rules every component follows: target sizes, safe areas, press feedback, no double-tap zoom, `dvh`,
+  and an alternative to every drag ([standard, section 5.2](docs/spec/COMPONENT_STANDARD.md#52-touch)).
+- The browser tests now check every color, size, and variant of every component in both appearances, both themes, and both
+  directions: each one must change what it draws, the default color must look like no color class, the eight colors must
+  look different, and sizes must grow from `xs` to `xl`. A unit test also stops new raw lengths and times from creeping into
+  the stylesheets; the 182 that are left can only go down.
+- That color, size, and variant test now runs in WebKit too, the engine behind Safari (D-108). Run
+  `pnpm run browsers:install` once to get it. It is not a Safari test: releases are still checked on a real iPhone.
+- The toggle now moves like the switch on an iPhone. Hold it and the knob stretches toward where it will go; in Glass it
+  also turns into a clear lens over the track. With the new optional `@abgin/ui/toggle` you can drag the knob, a flick
+  decides early, and a quick second tap turns it around mid-way without losing speed. Without the script it still slides
+  and stretches. Add `switch` to the input for the haptic tick in Safari on iPhone ([toggle](docs/components/toggle.md)).
+- Checkboxes and radio buttons give a little when pressed and spring back, and their mark springs in. In Glass, the range
+  thumb turns into a clear lens while you drag it, like the toggle's knob; `--ab-range-lens-scale` sets how much it grows.
+  `@abgin/ui/auto` now listens for touches, which Safari on iPhone needs before it shows any press.
+- In Glass, a button with glass of its own lights up from the middle when you press it, as iPhone glass lights up under
+  your finger. Ghost and link buttons, and buttons inside a glass bar, stay as they were. Tabs give way a little when pressed, and with `@abgin/ui/tabs` their
+  mark stretches toward the tab you pick and then catches up, like the segmented control
+  ([button](docs/components/button.md), [tabs](docs/components/tabs.md)).
+- New optional display text, for one big thing on a screen such as a clock or a number. In Glass its letters turn into
+  glass, like the clock on a phone's lock screen: the picture or page behind shows through them, blurred and brighter,
+  with a rim of light. It needs no script and works over anything in Chrome, Edge, and Safari; Firefox gets letters
+  that brighten what is behind them. It stays real text, and turns solid with reduced transparency, more contrast, or
+  forced colors. It is an inline block, as wide as its letters, so that Safari keeps the glass inside them
+  ([display text](docs/components/display-text.md)).
+- Menus and popovers grow out of the button that opened them, on a spring, and shrink back toward it when they close, as on
+  iOS. They grow from the side they open on, also when there was no room and they flipped above the button. Tooltips swell
+  a little instead of sliding. With `@abgin/ui/dropdown`, `popover`, or `tooltip` the panel grows out of the middle of its
+  control. Firefox can't keep a closing panel on top of the page yet, so there it disappears at once
+  ([dropdown](docs/components/dropdown.md#how-it-moves), [popover](docs/components/popover.md#how-it-moves),
+  [tooltip](docs/components/tooltip.md#how-it-moves)).
+- Thirteen components that were missing colors or sizes now have them, so every component takes the eight colors and
+  the five sizes, or says why not ([standard, section 2.8](docs/spec/COMPONENT_STANDARD.md#28-colors-and-sizes-for-every-component)).
+  - Colors for the current item, in your brand color by default: tabs, tab bar (the iOS tint), sidebar, menu, and
+    pagination.
+  - Colors with no default: spinner (it keeps the text color, as on iOS, so it fits inside any button), divider, tooltip (a
+    solid tag of that color, in Glass too), and card (a callout: a colored border, a soft fill, or an outline).
+  - Sizes from `xs` to `xl`: alert, toast, tooltip, keyboard key (it had only `sm` and `lg`), and list, as row densities.
+    A plain alert and a plain list still take the size of the text around them.
+  - The label of the current tab in a tab bar, and a colored spinner, are darkened just enough to stand out from the page,
+    so a yellow tab is still readable.
+- Fixed: in Glass with less transparency, outline buttons stayed see-through over pictures and were hard to read. They now
+  get the page color as their fill, as the rest of the glass turns solid ([button](docs/components/button.md)).
+- Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon
+  stylesheet was loaded. The spinner now takes the place of the icons. A bare SVG in a button, without a `width`, is now
+  drawn at icon size instead of filling the button.
+- The selection of a segmented control and of a tab bar stretches toward the item you pick, its leading edge first, and
+  then catches up, instead of sliding stiffly. Holding the selected segment presses its thumb in a little, as on iOS. In
+  Glass both turn into a clear lens while they move or while you hold them, and grow past the bar for a moment;
+  `--ab-segmented-lens-scale` and `--ab-tabbar-lens-scale` set how much
+  ([segmented control](docs/components/segmented.md), [tab bar](docs/components/tabbar.md)).
+- Every component you can use now has a disabled state, with `disabled` or `aria-disabled="true"`. They all fade by the
+  same new `--ab-state-disabled-opacity` token (0.5) instead of four different amounts. Accordion items, tab bar tabs, the
+  search field, sheet buttons, and inline field labels didn't have one before. A disabled control no longer answers
+  hover, presses, or the glass lens. An unavailable link or summary can't be followed or opened by the pointer, and with
+  `@abgin/ui/auto` not by Enter either. Menu and pagination items fade instead of turning gray, and sidebar items fade
+  instead of looking muted.
+- Focus rings now fade in and grow out from the edge over 120 ms in every component, instead of appearing at once.
+  Optical glass treats outline changes as paint, so a focused surface keeps its glass while the ring fades in.
+- New `--ab-lens-scale`, `--ab-lens-opacity`, and `--ab-lens-highlight` tokens tune the glass lens,
+  `--ab-toggle-lens-scale` how big the toggle's lens gets (it grows past the track so you see it around your thumb), and
+  `--ab-toggle-stretch` how far the knob stretches ([design tokens](docs/spec/DESIGN_TOKENS.md#lens)).
+- The spring solver and the drag math moved from the Glass engine to `@abgin/core/motion` (D-109), so component scripts
+  move exactly like Optical glass. `readSpring()` reads the same spring tokens the stylesheets use.
 - Use successful CI for the tagged commit during npm release so the test suite runs once.
 - Update the public Quick Start to install from npm and keep its exact package pin in sync with release version updates.
 

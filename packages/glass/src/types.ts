@@ -5,12 +5,12 @@ import type { Quality } from "@abgin/core/config";
 import type { QualityLevel } from "./governor.ts";
 import type { OpticalParameters, OpticalQuality } from "./optics.ts";
 import type { ShapeKind } from "./shape.ts";
-import type { SpringParameters } from "./spring.ts";
+import type { SpringParameters } from "@abgin/core/motion";
 
 export type { QualityLevel } from "./governor.ts";
 export type { OpticalParameters, OpticalQuality } from "./optics.ts";
 export type { ShapeKind } from "./shape.ts";
-export type { SpringParameters } from "./spring.ts";
+export type { SpringParameters } from "@abgin/core/motion";
 
 export type SurfaceRole = "bar" | "control" | "overlay" | "container";
 

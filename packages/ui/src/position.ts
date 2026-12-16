@@ -1,5 +1,6 @@
 // Placement of floating content beside an anchor (D-94). CSS anchor positioning does it where the browser has it, with the
-// rules of the component stylesheets; nothing here runs then, except naming an anchor the browser does not know. Elsewhere a
+// rules of the component stylesheets; nothing here runs then, except naming an anchor the browser does not know, and measuring
+// where the content ended up, so that it grows out of its anchor (`transform-origin`), also when it was flipped. Elsewhere a
 // small script does the same, with the same `data-placement`, while the content is open; also for content in a part
 // of the page with another direction, where the browser gets that wrong. Logical sides are resolved whenever it places, so a direction change is
 // followed.
@@ -128,6 +129,24 @@ export function computePosition(input: PositionInput): Position {
   };
 }
 
+/** Where content grows out of its anchor: the point of its box that is nearest to the middle of the anchor, as a `transform-origin`. */
+export function originOf(anchor: Box, floating: Box): string {
+  const x = clamp(anchor.left + anchor.width / 2 - floating.left, 0, floating.width);
+  const y = clamp(anchor.top + anchor.height / 2 - floating.top, 0, floating.height);
+  return `${String(Math.round(x))}px ${String(Math.round(y))}px`;
+}
+
+/** The box of content without its own scale: a panel is scaled while it opens and closes (panel.css). */
+function unscaledBox(element: HTMLElement): Box {
+  const r = element.getBoundingClientRect();
+  const width = element.offsetWidth;
+  const height = element.offsetHeight;
+  const [ox = 0, oy = 0] = getComputedStyle(element).transformOrigin.split(" ").map(parseFloat);
+  const sx = width ? r.width / width : 1;
+  const sy = height ? r.height / height : 1;
+  return { left: r.left - ox * (1 - sx), top: r.top - oy * (1 - sy), width, height };
+}
+
 /** Whether the browser positions popovers with the rules of the component stylesheets. */
 export function supportsAnchors(): boolean {
   return typeof CSS !== "undefined" && CSS.supports("position-area", "self-block-end span-self-inline-end");
@@ -181,7 +200,10 @@ const SET = [
   "position-anchor",
 ];
 const styled = new WeakSet<HTMLElement>();
+/** Content whose `transform-origin` the script set. An origin of the author's own is left alone. */
+const grown = new WeakSet<HTMLElement>();
 function clear(floating: HTMLElement): void {
+  if (grown.delete(floating)) floating.style.removeProperty("transform-origin");
   if (!styled.delete(floating)) return;
   for (const property of SET) floating.style.removeProperty(property);
 }
@@ -189,18 +211,28 @@ function clear(floating: HTMLElement): void {
 /** Keeps `floating` beside `anchor` until the scope is disposed. */
 export function anchorTo(floating: HTMLElement, anchor: HTMLElement, scope: Scope, options: AnchorOptions): void {
   const doc = floating.ownerDocument;
+  // It grows out of its anchor where it ended up, also after the browser flipped it to the other side.
+  const grow = (): void => {
+    if (!floating.isConnected || !anchor.isConnected) return;
+    if (!grown.has(floating) && floating.style.getPropertyValue("transform-origin")) return;
+    floating.style.setProperty("transform-origin", originOf(anchor.getBoundingClientRect(), unscaledBox(floating)));
+    grown.add(floating);
+  };
   scope.onDispose(() => {
-    // While it fades out it stays where it is.
+    // It shrinks back toward its anchor, and stays where it is while it fades out.
+    if (floating.matches(":popover-open")) grow();
     whenClosed(floating, () => {
       clear(floating);
     });
   });
   if (!supportsAnchors()) {
     byScript(floating, anchor, scope, options);
+    grow();
     return;
   }
   if (anchorsMixed(doc)) {
     byBrowser(floating, anchor, scope, options);
+    grow();
     return;
   }
   let own: Scope | null = null;
@@ -212,6 +244,7 @@ export function anchorTo(floating: HTMLElement, anchor: HTMLElement, scope: Scop
     own?.dispose();
     own = scope.child();
     (same ? byBrowser : byScript)(floating, anchor, own, options);
+    grow();
   };
   choose();
   scope

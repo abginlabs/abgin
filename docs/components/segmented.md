@@ -48,6 +48,18 @@ the thumb that color and the selected label its matching text color.
 | `segmented-primary`, `segmented-secondary`, `segmented-accent`, `segmented-neutral`, `segmented-info`, `segmented-success`, `segmented-warning`, `segmented-error` | The color of the thumb. |
 | `segmented-xs`, `segmented-sm`, `segmented-md`, `segmented-lg`, `segmented-xl` | Height and text size from the control scale. `md` is the default. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Pick another segment | The thumb stretches toward it, leading edge first, and the other edge catches up a moment later. In Glass it turns into a clear lens on the way and grows a little past the track |
+| Hold the selected segment | The thumb presses in a little. In Glass it lifts into a lens instead, taller than the track, and settles when you let go |
+| Hover | The label of a segment you could pick darkens |
+| Keyboard focus | A focus ring around the segment |
+| Disabled | Faded to `--ab-state-disabled-opacity`, nothing moves |
+
+With reduced motion the thumb jumps to the new segment, and it never presses in or grows.
+
 ## Customize it
 
 | Token | Default | What it changes |
@@ -56,6 +68,7 @@ the thumb that color and the selected label its matching text color.
 | `--ab-segmented-color`, `--ab-segmented-content` | base 100, text color | The thumb and the selected label |
 | `--ab-segmented-inset` | 2 px | Space between the track and the thumb |
 | `--ab-segmented-radius` | pill | Corners of the track. The thumb follows, concentric. |
+| `--ab-segmented-lens-scale` | 1.3 | How much taller the thumb gets in Glass while it moves or you hold it. Its width grows half as much. `1` keeps it inside the track. |
 
 ## Accessibility
 
@@ -74,5 +87,6 @@ slides the other way.
 ## Standard and glass
 
 In Standard, the track is a soft gray groove with a raised white thumb. With `data-appearance="glass"`, the track is a
-glass bar and the thumb a brighter lens inside it. Put the control on a glass toolbar or navbar and it draws no glass
-of its own, so there is never glass on glass.
+glass bar and the thumb a brighter lens inside it. While the thumb moves, or while you hold it, it turns clear, gets a
+bright rim, and grows past the track; a colored thumb keeps some of its color. Put the control on a glass toolbar or
+navbar and it draws no glass of its own, so there is never glass on glass.

@@ -12,6 +12,8 @@
     --ab-segmented-inset: 2px;
     --ab-segmented-radius: var(--ab-radius-pill);
     --ab-segmented-shadow: none;
+    /* In glass the thumb turns into a lens while it moves or you hold it, and grows this much (taller than the track). */
+    --ab-segmented-lens-scale: 1.3;
     --ab-private-segmented-fill: var(--ab-color-base-200);
     --ab-segmented-bg: var(--ab-private-segmented-fill);
     --ab-private-segmented-count: 1;
@@ -37,26 +39,29 @@
     display: grid;
   }
 
-  /* The thumb: one segment wide, moved by the index of the checked item. */
+  /* The thumb: one segment wide, at the index of the checked item. It stretches on its way there (shared/slide.css).
+     Holding the checked segment presses the thumb in a little, as on iOS; glass grows it into a lens instead. */
+  /* @include slide */
   .segmented::before {
+    --ab-private-segmented-slot: calc((100% - var(--ab-segmented-inset) * 2) / var(--ab-private-segmented-count));
+
     content: "";
     position: absolute;
     z-index: -1;
     inset-block: var(--ab-segmented-inset);
     inset-inline-start: var(--ab-segmented-inset);
-    inline-size: calc((100% - var(--ab-segmented-inset) * 2) / var(--ab-private-segmented-count));
     border-radius: calc(var(--ab-segmented-radius) - var(--ab-segmented-inset));
     background-color: var(--ab-segmented-color);
     box-shadow: var(--ab-private-segmented-thumb-edge, var(--ab-elevation-1));
     opacity: 0;
-    translate: calc(var(--ab-private-segmented-index) * 100% * var(--ab-direction-sign)) 0;
+    scale: calc(1 - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale));
     pointer-events: none;
-    transition:
-      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   .segmented:where(:has(> .segmented-item > input:checked))::before {
     opacity: 1;
+  }
+  .segmented:where(:has(> .segmented-item > input:checked:active:not(:disabled)))::before {
+    --ab-private-segmented-held: 1;
   }
 
   .segmented:where(:has(> .segmented-item:nth-of-type(2):last-of-type)) {
@@ -142,7 +147,7 @@
     outline-offset: calc(-1 * var(--ab-focus-width));
   }
   .segmented-item:where(:has(> input:disabled)) {
-    opacity: 0.5;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
   /* A label of a segment keeps its own width in the grid; long text is cut. */

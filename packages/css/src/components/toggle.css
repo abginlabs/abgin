@@ -1,4 +1,6 @@
-/* Toggle: <input class="toggle" type="checkbox" role="switch">. The place of the knob is the state; the color adds to it. */
+/* Toggle: <input class="toggle" type="checkbox" role="switch" switch>. The place of the knob is the state; the color adds
+   to it. The knob slides on a spring, and stretches toward where it will go while you press it. @abgin/ui/toggle makes it
+   follow your finger, turn around mid-way, and keep its speed; without the script it still moves. */
 
 @layer abgin.components {
   .toggle {
@@ -14,8 +16,18 @@
     --ab-toggle-border: var(--ab-color-border-strong);
     --ab-toggle-knob: var(--ab-color-border-strong);
     --ab-toggle-target: var(--ab-target-min);
+    --ab-toggle-stretch: 1.3;
+    /* In glass the held knob grows past the track, as on iOS, so it shows around your thumb. */
+    --ab-toggle-lens-scale: 1.4;
     --ab-private-toggle-inset: max(2px, calc(var(--ab-toggle-size) * 0.125));
     --ab-private-toggle-width: calc(var(--ab-toggle-size) * 1.75);
+    --ab-private-toggle-knob: calc(var(--ab-toggle-size) - 2 * var(--ab-private-toggle-inset));
+    /* Where the knob is (0 off, 1 on) and how far it has stretched (0 to 1). The script writes both while it moves the knob. */
+    --ab-private-toggle-at: 0;
+    --ab-private-toggle-grow: 0;
+    --ab-private-toggle-extra: calc(
+      var(--ab-private-toggle-knob) * (var(--ab-toggle-stretch) - 1) * var(--ab-private-toggle-grow)
+    );
 
     appearance: none;
     position: relative;
@@ -29,6 +41,9 @@
     background-color: var(--ab-toggle-bg);
     vertical-align: middle;
     cursor: pointer;
+    /* A sideways drag belongs to the knob; scrolling the page still works. */
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
     transition:
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
@@ -40,30 +55,50 @@
     inset: calc((var(--ab-toggle-size) - max(var(--ab-toggle-size), var(--ab-toggle-target))) / 2 - 1.5px);
   }
 
-  /* The knob. Its travel is inline, so the direction sign turns it around. */
+  /* The knob. Its travel is inline, so the direction sign turns it around. Stretched, it grows toward the other end, so an
+     "on" knob grows back toward "off". */
   .toggle::before {
     content: "";
     position: absolute;
-    inset-block: calc(var(--ab-private-toggle-inset) - 1.5px);
+    inset-block-start: calc(var(--ab-private-toggle-inset) - 1.5px);
     inset-inline-start: calc(var(--ab-private-toggle-inset) - 1.5px);
-    aspect-ratio: 1;
+    block-size: var(--ab-private-toggle-knob);
+    inline-size: calc(var(--ab-private-toggle-knob) + var(--ab-private-toggle-extra));
     border-radius: inherit;
     background-color: var(--ab-toggle-knob);
+    translate: calc(
+        var(--ab-private-toggle-at) *
+          (var(--ab-private-toggle-width) - var(--ab-toggle-size) - var(--ab-private-toggle-extra)) *
+          var(--ab-direction-sign)
+      )
+      0;
     transition:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   .toggle:where(:checked) {
+    --ab-private-toggle-at: 1;
     --ab-toggle-bg: var(--ab-toggle-color);
     --ab-toggle-border: var(--ab-toggle-text);
     --ab-toggle-knob: var(--ab-toggle-content);
   }
-  .toggle:where(:checked)::before {
-    translate: calc((var(--ab-private-toggle-width) - var(--ab-toggle-size)) * var(--ab-direction-sign)) 0;
+  /* Press: the knob stretches. With reduced motion (--ab-motion-scale is 0) it stays round. */
+  .toggle:where(:active:not(:disabled, [aria-disabled="true"])) {
+    --ab-private-toggle-grow: var(--ab-motion-scale);
+  }
+  /* The script moves the knob and stretches it on its springs; the stylesheet only fades the colors. */
+  .toggle:where([data-abgin-toggle~="moving"])::before {
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 
   @media (hover: hover) {
-    .toggle:where(:hover:not(:disabled)) {
+    .toggle:where(:hover:not(:disabled, [aria-disabled="true"])) {
       border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-toggle-border));
     }
   }
@@ -80,7 +115,7 @@
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
   }
   .toggle:where(:disabled, [aria-disabled="true"]) {
-    opacity: 0.5;
+    opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
   }
 
