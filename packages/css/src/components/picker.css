@@ -40,6 +40,8 @@
     --ab-picker-band-radius: var(--ab-radius-control);
     /* How faint a row gets at the top and bottom of the drum. */
     --ab-picker-fade: 0.35;
+    /* The widest the picker gets when its box stretches, as in a form: about the width of a phone. */
+    --ab-picker-max: 24rem;
     /* The drum: its radius is half the height of the picker, and half its turn is as tall as a wheel scrolls. */
     --ab-private-picker-radius: calc(var(--ab-picker-row) * var(--ab-picker-rows) / 2);
     --ab-private-picker-span: calc(var(--ab-private-picker-radius) * pi);
@@ -52,6 +54,7 @@
     gap: var(--ab-picker-gap);
     box-sizing: border-box;
     min-inline-size: 0;
+    max-inline-size: min(100%, var(--ab-picker-max));
     block-size: calc(var(--ab-picker-row) * var(--ab-picker-rows));
     margin: 0;
     padding: 0 var(--ab-picker-inset);

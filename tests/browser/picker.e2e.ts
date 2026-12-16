@@ -309,3 +309,18 @@ test.describe("with @abgin/ui/picker", () => {
     await expect(page.locator("#time .picker-wheel[tabindex]")).toHaveCount(0);
   });
 });
+
+test("in a wide form it stops at about the width of a phone", async ({ page }) => {
+  await open(
+    page,
+    SHEETS,
+    `<div class="field" style="inline-size: 900px"><fieldset class="picker" id="wide">
+      <legend class="visually-hidden">Time</legend>
+      <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+        <label class="picker-item"><input type="radio" name="h" value="1" checked /><span>1</span></label>
+      </div></fieldset></div>`,
+  );
+  const width = await page.locator("#wide").evaluate((picker) => picker.getBoundingClientRect().width);
+  const rem = await page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).fontSize));
+  expect(width).toBeCloseTo(24 * rem, 0);
+});
