@@ -2,6 +2,8 @@
 
 Use breadcrumbs to show the path from a parent section to the current page.
 
+**Any screen.**
+
 ```html
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>

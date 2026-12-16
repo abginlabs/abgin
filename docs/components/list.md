@@ -4,6 +4,8 @@ A grouped list is the screen you know from iPhone Settings: rows in a rounded ca
 each row, a value and a chevron at the end, and thin separators that start where the text starts. Use it for
 settings, account pages, and any menu of places to go.
 
+**Any screen.**
+
 Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside the tokens and base stylesheet.
 
 ```html
@@ -91,6 +93,14 @@ white. Set its color per row with `--ab-list-leading-bg`, or put a picture in it
 
 ```html
 <span class="list-leading"><img src="/ava.jpg" alt="" /></span>
+```
+
+For a person, put an [avatar](avatar.md) in the tile instead. The tile then draws nothing of its own: the avatar
+takes the size of the tile with its own circle and color, and an [indicator](indicator.md) on it can show a dot
+without being cut off.
+
+```html
+<span class="list-leading"><span class="avatar avatar-primary" aria-hidden="true">MR</span></span>
 ```
 
 When a row has a tile, its separator starts after the tile, so the tiles read as one column.

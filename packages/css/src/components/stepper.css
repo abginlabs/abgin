@@ -1,0 +1,204 @@
+/* Stepper: a number between a − and a + button, in one capsule, like the stepper on a phone or the quantity field of a
+   shop. <div class="stepper"> holds a <button class="stepper-button">, an <input class="stepper-input" type="number">,
+   and another button. The input keeps the value, so the stepper works in forms and with the arrow keys; @abgin/ui/stepper
+   makes the buttons step it, and keeps stepping while you hold one. Without an input inside, the buttons step the input
+   their aria-controls names, and a thin line parts them, as on iOS. */
+
+@layer abgin.components {
+  .stepper {
+    --ab-stepper-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-stepper-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-stepper-color: initial;
+    --ab-stepper-radius: var(--ab-radius-pill);
+    --ab-stepper-shadow: none;
+    /* The buttons are a little wider than tall, so a thumb hits the right one. */
+    --ab-stepper-button-width: calc(var(--ab-stepper-height) * 1.25);
+    /* Room for this many digits; the input does not grow with its value. */
+    --ab-stepper-input-width: 3ch;
+    --ab-private-stepper-fill: var(--ab-color-base-200);
+    /* How far the target of a button reaches past the capsule, above and below. */
+    --ab-private-stepper-reach: 0px;
+    --ab-stepper-bg: var(--ab-private-stepper-fill);
+    /* The − and + in a color, deep enough to read as text. Without a color the value is invalid, and they have the text
+       color. */
+    --ab-private-stepper-symbol: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-stepper-ink, 0%),
+      var(--ab-stepper-color)
+    );
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: stretch;
+    /* As wide as its buttons, also in a grid such as a field, which would stretch it. */
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    block-size: var(--ab-stepper-height);
+    border-radius: var(--ab-stepper-radius);
+    background-color: var(--ab-stepper-bg);
+    box-shadow: var(--ab-stepper-shadow);
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-medium) var(--ab-stepper-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    vertical-align: middle;
+  }
+
+  .stepper-button {
+    --ab-private-stepper-press: 0%;
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ab-stepper-button-width);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-stepper-radius);
+    background-color: color-mix(
+      in oklab,
+      var(--ab-private-stepper-symbol, var(--ab-color-base-content)) var(--ab-private-stepper-press),
+      transparent
+    );
+    color: var(--ab-private-stepper-symbol, var(--ab-color-base-content));
+    font: inherit;
+    font-size: calc(var(--ab-stepper-font-size) * 1.3);
+    font-weight: var(--ab-weight-semibold);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* Icons in place of the − and + characters take the size of the text. */
+  .stepper-button > :where(svg) {
+    --ab-private-stepper-icon: 1em;
+
+    inline-size: var(--ab-private-stepper-icon);
+    block-size: var(--ab-private-stepper-icon);
+  }
+  /* On a touch screen the target reaches the comfortable size above and below the capsule, which keeps its look. */
+  .stepper-button::after {
+    content: "";
+    position: absolute;
+    inset-block: var(--ab-private-stepper-reach);
+    inset-inline: 0;
+  }
+  @media (hover: hover) {
+    .stepper-button:where(:hover:not(:disabled, [aria-disabled="true"])) {
+      --ab-private-stepper-press: calc(var(--ab-state-hover-mix) * 100%);
+    }
+  }
+  /* A press lights the half of the capsule under your finger and sinks it a little. The script marks the press itself,
+     because it keeps the focus in the input, and holding a button keeps stepping. Reduced motion keeps the light only. */
+  .stepper-button:where(:active, [data-abgin-stepper~="pressed"]):where(:not(:disabled, [aria-disabled="true"])) {
+    --ab-private-stepper-press: calc(var(--ab-state-active-mix) * 100%);
+    scale: calc(1 - 0.06 * var(--ab-motion-scale));
+  }
+  .stepper-button:where(:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  /* At the end of the range a button rests: aria-disabled, so it keeps the focus if it had it. */
+  .stepper-button:where(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Without an input inside, a thin line parts the two buttons. */
+  .stepper-button + .stepper-button::before {
+    content: "";
+    position: absolute;
+    inset-block: 25%;
+    inset-inline-start: 0;
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-border);
+  }
+
+  .stepper-input {
+    appearance: textfield;
+    flex: none;
+    inline-size: calc(var(--ab-stepper-input-width) + var(--ab-space) * 2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  /* The buttons step the value, so the browser's own arrows go. */
+  .stepper-input::-webkit-inner-spin-button,
+  .stepper-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  /* The whole capsule is the field: the ring goes around it, also after a click, as on other fields. */
+  .stepper-input:where(:focus-visible) {
+    outline: none;
+  }
+  .stepper:where(:has(> .stepper-input:focus-visible)) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+  .stepper:where(:has(> .stepper-input:user-invalid, > .stepper-input[aria-invalid="true"])) {
+    --ab-stepper-shadow: inset 0 0 0 var(--ab-border-width-strong)
+      color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
+  }
+
+  /* A disabled input fades the whole stepper once; its buttons are disabled with it and do not fade again. */
+  .stepper:where(:has(> .stepper-input:disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .stepper:where(:has(> .stepper-input:disabled)) > .stepper-button {
+    opacity: 1;
+  }
+
+  /* @colors */
+
+  /* @sizes */
+
+  @media (pointer: coarse) {
+    .stepper {
+      --ab-private-stepper-reach: calc((var(--ab-stepper-height) - var(--ab-target-coarse)) / 2);
+      /* Smaller text makes some phones zoom the page when the input takes the focus. */
+      --ab-private-stepper-input-text: max(1rem, var(--ab-stepper-font-size));
+    }
+    .stepper-button {
+      min-inline-size: var(--ab-target-coarse);
+    }
+    .stepper-input {
+      font-size: var(--ab-private-stepper-input-text);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .stepper {
+      outline: var(--ab-border-width) solid var(--ab-color-border-strong);
+    }
+    .stepper-button + .stepper-button::before {
+      border-color: currentcolor;
+    }
+  }
+  @media (forced-colors: active) {
+    .stepper {
+      outline: var(--ab-border-width) solid CanvasText;
+    }
+    .stepper-button {
+      color: ButtonText;
+    }
+    .stepper-button:where(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+    .stepper-button + .stepper-button::before {
+      border-color: CanvasText;
+    }
+  }
+}

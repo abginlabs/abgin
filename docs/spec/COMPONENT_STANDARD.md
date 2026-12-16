@@ -41,9 +41,10 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -148,10 +149,14 @@ fail when a component has neither the classes nor a reason.
 | accordion | A disclosure takes the colors of the surface it sits on. Put color on its content instead. | Yes |
 | appbar | Bars take their colors from the theme and the material, so every screen matches. | Bars have one height, as on iOS. Their content sets the rest. |
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
+| calendar | Yes | A calendar has one size, as on iOS; --ab-calendar-day changes the size of a day. |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
+| combobox | The field takes the colors of an input, such as input-primary, and the list those of a menu. | The field takes the sizes of an input, such as input-sm. The list has one size, like a menu. |
+| context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
 | kbd | A key should look like a key wherever it appears. | Yes |
@@ -159,9 +164,14 @@ fail when a component has neither the classes nor a reason.
 | list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| page-control | Yes | A page control has one size, as on iOS; --ab-page-control-dot changes the size of a dot. |
+| picker | The value sits on a gray band and the text keeps the color around it, as on iOS. | A picker has one size, as on iOS; --ab-picker-row and --ab-picker-text change it. |
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| screen | A screen is a whole page of the app, on the page's own background; color goes on what is inside it. | A screen is as wide as the place you give it and as tall as its content. |
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
+| skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
+| swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
 | table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
@@ -408,7 +418,7 @@ Most people will meet Abgin on a phone, so every component follows these rules:
 4. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
 5. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
 6. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
-   and a row you can swipe also has its actions in a menu.
+   and the actions of a row you can swipe are buttons that Tab and screen readers reach without swiping.
 
 ## 6. JavaScript requirements in the standard appearance
 
@@ -431,6 +441,13 @@ reasoning for the components whose needs are not obvious.
 | Modal | `<dialog>` | Optional | Invoker commands (`command="show-modal"`, Newly available 2025-12) open dialogs without script; `@abgin/ui/modal` provides a fallback and light dismiss (`closedby` is Limited: not in Safari) |
 | Dropdown menu (`role="menu"`) | `popover` + `<button popovertarget>` | Required | Menu keyboard pattern (arrow keys, typeahead) needs script; positioning is CSS anchor positioning, with a script where it is missing or wrong (D-94) |
 | Disclosure dropdown (list of links) | `popover` | None (positioning script optional) | Native show and hide |
+| Context menu | `popover` with `role="menu"` | Required | The browser has no way to open a popover from a right click or a long press; the script also places it at the point and gives it the menu keys |
+| Picker (wheels) | radio inputs in a `<fieldset>` | Optional | Each wheel scrolls and snaps without a script, and a click or the arrow keys check a row. The browser cannot tell which row stopped in the middle, so `@abgin/ui/picker` checks it, turns a wheel to the row you pick, lets a mouse drag a wheel, and moves past rows you cannot choose |
+| Screen | a `<section>` with an id for each screen, opened by links to `#its-id` | Optional | The address picks the screen with `:target`, and the back button goes back, without a script. Moving between screens the iOS way needs both on the page at once, each at its own scroll, so `@abgin/ui/screen` slides them, follows a swipe from the edge, grows a card into its screen, and keeps the way back and the scroll positions in the history |
+| Page control | `<nav>` of links to the pages of a row that scrolls sideways | Optional | Each dot is a link, so a click scrolls the row to its page without a script. The browser cannot tell which page is on show, so `@abgin/ui/page-control` lights its dot as the row scrolls, glides to a page without changing the address, and makes the dots one Tab stop with the arrow keys |
+| Combobox | `<input list>` with a `<datalist>` | Optional | The browser shows the datalist in a popup of its own, with no way to style it. `@abgin/ui/combobox` shows the suggestions in a list of the page instead, filters them as you type, and moves through them with the arrow keys, while the focus stays in the field |
+| File input | `<input type="file">` | Optional | The field opens the picker and takes dropped files by itself, in a zone too. The browser shows only the name of one file, or how many, so `@abgin/ui/file-input` lists the chosen files with a preview, the size, and a button to remove each, and lets a drop land anywhere in the zone |
+| Calendar (date picker) | `<input type="date">` | Required | The browser's own date input opens a month in a popup it draws itself, and only for a moment. `@abgin/ui/calendar` keeps a month on the page instead, drawn from the input in the page's language and calendar, and keeps the two in step; without it the native input shows |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
 | Toast | live region | Required | Timing and queueing |
@@ -574,6 +591,9 @@ The label element contains only the label text, so the hint and error are descri
 </dialog>
 ```
 
+For a short question with two or three answers, add `modal-alert` to the dialog and `role="alertdialog"`. The box gets
+narrow and round, and its buttons become capsules across its width, as alerts on a phone are.
+
 ### 10.7 Dropdown menu
 
 ```html
@@ -685,6 +705,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Button | `btn` | `<button>`, `<a>` | None | control | color, size, variant, shape, layout | Required |
+| Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
 | Link | `link` | `<a>` | None | none | color | Required |
 | Segmented control | `segmented`, `segmented-item` | radio inputs in a `<fieldset>` | None | bar | color, size, layout | Implemented optional |
@@ -702,10 +723,12 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
 | Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
-| File input | `file-input` | `<input type="file">` | None | container | color, size, variant | Optional |
+| Stepper | `stepper`, `stepper-button`, `stepper-input` | `<input type="number">` between two `<button>` | Required (the buttons step the input) | bar | color, size | Implemented optional |
+| File input | `file-input`, `file-input-zone`, `file-input-list`, `file-input-item`, `file-input-thumb`, `file-input-name`, `file-input-remove` | `<input type="file">`, in a `<label>` for a drop zone | Optional (the whole zone takes drops and lights up, the chosen files are listed and can be removed) | container | color, size, variant | Implemented optional |
 | Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
-| Combobox | `combobox` | `<input>` with a listbox | Required | overlay | size | Deferred |
-| Date picker | (uses `input`) | `<input type="date">` | None | container | as `input` | Deferred: the native input covers 1.0 |
+| Combobox | `combobox`, `combobox-list`, `combobox-option` | `<input list>` with a `<datalist>` | Optional (a list of the page instead of the browser's popup, filtering, arrow keys) | overlay | none | Implemented optional |
+| Picker (wheels) | `picker`, `picker-wheel`, `picker-item`, `picker-label` | radio inputs in a `<fieldset>`, one group per wheel | Optional (checks the row that stops on the band, mouse drag, moves past rows you cannot choose) | none | none | Implemented optional |
+| Date picker (calendar) | `calendar`, `calendar-header`, `calendar-title`, `calendar-button`, `calendar-grid`, `calendar-week`, `calendar-weekday`, `calendar-weeks`, `calendar-day` | `<input type="date">`, which the script turns into a month of days | Required (draws the month from the input, moves with the keys, keeps the two in step) | none | color | Implemented optional |
 
 ### Data display
 
@@ -715,7 +738,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Table | `table`, `table-scroll`, `table-zebra` | `<table>` | None | container | size | Required |
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
-| Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
+| Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
+| Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
 | Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
 | Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
@@ -739,6 +763,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Steps | `steps` | `<ol>` | None | none | color, size | Optional |
 | Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | color | Implemented optional |
 | Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
+| Page control | `page-control`, `page-control-dot` | `<nav>` of links to the pages of a row that scrolls sideways | Optional (lights the dot of the page on show, glides to a page, arrow keys) | none | color | Implemented optional |
+| Screen | `screen`, `screen-back`, `screen-zoom` | a `<section>` with an id for each screen of an app, opened by links to `#its-id` | Optional (slides between screens, swipe back from the edge, a card that grows into its screen, history and scroll) | none | none | Implemented optional |
 
 ### Feedback
 
@@ -748,20 +774,22 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color, size | Required |
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
 | Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
-| Skeleton | `skeleton` | decorative element with `aria-hidden="true"` | None | none | shape | Optional |
+| Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
+| Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
+| Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
 | Meter | `meter` | `<meter>` | None | none | color, size | Optional |
 
 ### Overlays
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Modal | `modal`, `modal-box`, `modal-title`, `modal-actions` | `<dialog>` | Optional | overlay | size | Required |
+| Modal | `modal`, `modal-box`, `modal-title`, `modal-actions`, `modal-alert` | `<dialog>` | Optional | overlay | size | Required |
 | Drawer | `drawer`, `drawer-end`, `drawer-block-end` | `<dialog>`, or an element with the `popover` attribute when it is not modal | Optional | overlay | size | Required |
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
-| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
-| Context menu | | | Required | overlay | | Deferred |
+| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
+| Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |
 | Command palette | | | Required | overlay | | Deferred |
 
 ### Layout

@@ -1,0 +1,10 @@
+/* Stepper, glass: the capsule is a bar surface, like the track of a segmented control, and a press lights the half under
+   your finger. With the glass weight 0 everything is as in Standard. */
+
+@layer abgin.appearance {
+  /* @include bar-glass stepper */
+  .stepper {
+    border-radius: var(--ab-private-shape-radius, var(--ab-stepper-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

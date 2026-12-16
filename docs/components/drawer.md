@@ -2,6 +2,8 @@
 
 Use a drawer for navigation, filters, or details that open from the edge of the viewport.
 
+**Any screen.**
+
 ```html
 <button type="button" class="btn" command="show-modal" commandfor="site-menu">Menu</button>
 

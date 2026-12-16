@@ -53,6 +53,102 @@
     A plain alert and a plain list still take the size of the text around them.
   - The label of the current tab in a tab bar, and a colored spinner, are darkened just enough to stand out from the page,
     so a yellow tab is still readable.
+- New optional stepper: a − and a + button around a number, for small counts like tickets or guests. The value lives in an
+  `<input type="number">`, so `min`, `max`, `step`, forms, and the arrow keys work as usual. With `@abgin/ui/stepper` the
+  buttons step it, and holding one keeps stepping, slowly at first and then faster, as on a phone. A mouse steps when you
+  press and a touch when you lift your finger, so a page that scrolls under your thumb changes nothing. At either end of
+  the range that button fades and stops, the focus stays in the input, and screen readers hear the new value. Leave the
+  input out and point the buttons at one elsewhere for the iOS look, two buttons parted by a thin line. In Glass the
+  capsule is a glass bar ([stepper](docs/components/stepper.md)).
+- New picker (`picker`, `picker-wheel`, `picker-item`, `picker-label`): wheels you turn to choose a value, like setting
+  an alarm on iPhone. Each wheel is a group of radio buttons, so a form sends its value, and it scrolls and snaps without
+  a script. Where the browser can link an animation to scrolling, the rows lean back on a drum as they turn away.
+  `@abgin/ui/picker` checks the row that stops on the band, turns a wheel to the row you click or reach with the arrow
+  keys, lets a mouse drag a wheel, and moves past rows you can't choose, such as the 31st in a short month. In a wide
+  form it stops at about the width of a phone ([picker](docs/components/picker.md)).
+- New calendar (`calendar`): a month of days to pick a date from, as in Calendar on iPhone. It is drawn from an
+  `<input type="date">`, which keeps the value for the form and is what people get without a script.
+  `@abgin/ui/calendar` draws the month in the language and calendar of the page, so a Persian page gets the Persian
+  calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
+  chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
+  ([calendar](docs/components/calendar.md)).
+- New screen (`screen`, `screen-back`, `screen-zoom`): the screens of an app in one page, each a `<section>` with an
+  id that a link to `#its-id` opens. Without a script the address picks the screen and the back button goes back.
+  `@abgin/ui/screen` moves between them as on iPhone: a new screen slides in over the one before it, which drifts and
+  darkens, back slides it away, a swipe from the start edge follows the finger, a `screen-zoom` card grows into its
+  screen, and tab bar links switch with a fade. Reduced motion fades every change. The history keeps the way back and
+  where each screen was scrolled, so the back button, a reload, and a shared link all work
+  ([screen](docs/components/screen.md)).
+- In an app of several screens, each app bar follows the large title of its own screen.
+- New sample app in the examples: Fern, a plant care app for phones made only from Abgin components
+  ([sample-app.html](examples/documentation/sample-app.html)). It has a Today screen with the plants that need water,
+  a grid of plant cards that grow into their plant, and Settings, with a tab bar, large titles, grouped lists, swipe
+  actions, a context menu, an action sheet, an alert, sheets with a picker and a calendar, toggles, steppers, chips, and
+  glass text. It works in Standard and Glass, light and dark, and in English or Persian, right to left.
+- An avatar in a list row's leading tile now takes the size of the tile and keeps its own circle and color, and an
+  indicator on it is no longer cut off ([list](docs/components/list.md#icon-tiles)).
+- New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
+  the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
+  that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it
+  up while files are dragged over it, and lists the chosen files under it: a preview of a picture or the type of
+  another file, the name, the size in the page's language, and a button that takes the file out
+  ([file input](docs/components/file-input.md)).
+- New combobox (`combobox`): a text field that suggests what to type, from a list that gets shorter as you type. The
+  suggestions are a plain `<datalist>`, so the browser's own popup works without a script. `@abgin/ui/combobox` shows
+  them in a list in the look of the page instead, in Standard or Glass: it matches anywhere in a word, ignoring capitals
+  and accents, the arrow keys move through it, and Enter or a tap fills the field while the focus stays there. Change
+  the datalist at any time, for example with results from a server, and the list follows. The data entry example uses
+  it to add watchers ([combobox](docs/components/combobox.md)).
+- New empty state (`empty-state`): what a list, a search, or a screen shows when it has nothing yet, like "No
+  Results" on iPhone. A big gray picture, a short title, a line that says what to do, and maybe a button, in the middle
+  of the space, fading in as it appears. Each line takes its direction from its own text, so an English search reads
+  right on a Persian page. The tab bar example shows it when a search finds no mixes
+  ([empty state](docs/components/empty-state.md)).
+- New indicator (`indicator`, `indicator-item`): a count or a dot on the corner of an icon, a tab, or an avatar, like
+  the red count on an app icon or the green dot of someone who is online on iPhone. It is red unless you pick a color,
+  a longer count grows toward the start, and it pops in on a spring when it appears. `indicator-circle` moves it onto
+  the edge of an avatar, and `indicator-bottom` and `indicator-start` move it to another corner. The avatar page now
+  points to it for a presence dot ([indicator](docs/components/indicator.md)).
+- New chip (`chip`, `chip-remove`, `chip-group`): a small capsule for a filter you turn on and off, a choice among a
+  few, or a value you can remove, like the filter capsules and search tokens on iPhone. Put a checkbox or a radio button
+  inside the label and it works with no script and sends its value with the form; `aria-pressed` on a button works too.
+  Off it is a soft gray, on it fills with its color, and a press squeezes it a little. An empty `chip-remove` draws a
+  cross, and a picture or avatar at the start hugs the edge. `chip-soft` and `chip-outline` give two quieter looks
+  ([chip](docs/components/chip.md)).
+- New skeleton (`skeleton`, `skeleton-circle`): gray shapes that hold the place of content while it loads, so nothing
+  jumps when it arrives. An empty one is a line-tall bar, placeholder text inside one turns into a bar for each line,
+  and one around a picture keeps its size. It fades slowly while it waits, stays still with reduced motion, and its
+  gray is see-through, so it works on glass ([skeleton](docs/components/skeleton.md)).
+- New avatar (`avatar`, `avatar-group`): a person's picture in a circle, or their initials on a soft gray when there is
+  no picture, as in Contacts on iPhone. A color class tints the initials circle, the sizes match buttons, and
+  `avatar-square` rounds the corners for a team or an app. `avatar-group` stacks a few avatars, each tucked under the one before it, with a gap
+  cut out between them so that it shows whatever is behind
+  ([avatar](docs/components/avatar.md)).
+- New page control (`page-control`, `page-control-dot`): the row of dots under pages you swipe through, as under the
+  screenshots of an app in the App Store. Each dot is a link to its page, so a click scrolls there without a script.
+  `@abgin/ui/page-control` lights the dot of the page on show as you swipe, glides to a page without changing the
+  address, and makes the dots one Tab stop with the arrow keys. With more than nine dots, the row of dots follows the lit
+  one and shrinks toward its ends, as on iOS ([page control](docs/components/page-control.md)).
+- New context menu (`context-menu`): the menu a right click or a long press opens on an item, as on a Mac and on
+  iPhone. Name it with `data-context-menu` on the item. `@abgin/ui/context-menu` opens it at the pointer, or under the
+  item for a long press, Shift+F10, or the menu key, keeps it inside the window, and gives it the keys of a menu. The
+  long press is its own, so it works on iPhone too, and the item sinks a little while you hold it
+  ([context menu](docs/components/context-menu.md)).
+- New swipe actions (`swipe`, `swipe-actions`): swipe a row to the side and a few buttons appear behind it, at its
+  end, its start, or both, as in Mail on iPhone. The row scrolls sideways and snaps, so a finger, a trackpad, and the
+  Tab key open it without a script. `@abgin/ui/swipe` adds a mouse drag, keeps one row open at a time, and closes it
+  with a tap, Escape, or an action ([swipe actions](docs/components/swipe.md)).
+- New `sheet-actions`, for the action sheet of a phone: a few choices about something the person just did, rising
+  from the bottom. Its title and message are small and quiet, and each choice is a capsule across the sheet. On a wide
+  screen it is a small card in the middle, as wide as `--ab-sheet-wide` ([sheet](docs/components/sheet.md#action-sheets)).
+- New `modal-alert`, for a short question with two or three answers, like the alerts on a phone. Add it to a modal
+  with `role="alertdialog"`: the box gets narrow and round, the text starts at the reading edge, and the buttons become
+  capsules across its width, side by side when two fit and one above the other when there are more. It pops in from a
+  little larger instead of rising. The new `--ab-modal-rise` token sets how far any modal rises as it opens
+  ([modal](docs/components/modal.md#alerts)).
+- Fixed: the `hidden` attribute did nothing on 37 components, such as a card, a button, or an empty state, because
+  their own `display` won over the browser's. It now always hides, from the base styles. `hidden="until-found"` keeps
+  the browser's own way of hiding, so find in page can still open it.
 - Fixed: in Glass with less transparency, outline buttons stayed see-through over pictures and were hard to read. They now
   get the page color as their fill, as the rest of the glass turns solid ([button](docs/components/button.md)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon

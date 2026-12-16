@@ -1,9 +1,10 @@
 # Components
 
-Abgin includes 31 required components and nine optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 26 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
-appearance. For shared rules, see the [component standard](../spec/COMPONENT_STANDARD.md).
+appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
+instead. For shared rules, see the [component standard](../spec/COMPONENT_STANDARD.md).
 The [runnable catalog](../../examples/documentation/README.md) shows the components in complete pages.
 
 Import `@abgin/css/abgin.css` for the default catalog with Glass CSS or `@abgin/css/standard.css` for the default
@@ -87,13 +88,27 @@ is `@abgin/css/components.json`.
 |---|---|---|
 | [App bar](appbar.md) | `appbar` | `@abgin/css/components/appbar.css`, `@abgin/css/glass/appbar.css`, and `@abgin/ui/appbar` |
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
+| [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
+| [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
+| [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css` |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
+| [Combobox](combobox.md) | `combobox` | `@abgin/css/components/combobox.css`, `@abgin/css/glass/combobox.css`, and `@abgin/ui/combobox` for a list in the look of the page |
+| [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/css/glass/context-menu.css`, and `@abgin/ui/context-menu` |
 | [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/css/glass/display-text.css` |
+| [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
+| [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
+| [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
+| [Picker](picker.md) | `picker` | `@abgin/css/components/picker.css`, and `@abgin/ui/picker` for the value on the band |
+| [Screen](screen.md) | `screen` | `@abgin/css/components/screen.css`, and `@abgin/ui/screen` for the iOS motion between screens |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
+| [Skeleton](skeleton.md) | `skeleton` | `@abgin/css/components/skeleton.css` |
+| [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |
+| [Swipe actions](swipe.md) | `swipe` | `@abgin/css/components/swipe.css`, and `@abgin/ui/swipe` for a mouse drag |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |
 | [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/css/glass/tabbar.css`, and `@abgin/ui/tabbar` |
 | [Sidebar](sidebar.md) | `sidebar` | `@abgin/css/components/sidebar.css`, `@abgin/css/glass/sidebar.css`, and `@abgin/ui/sidebar` |

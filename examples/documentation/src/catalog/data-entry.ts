@@ -1,4 +1,9 @@
 import { createScope } from "@abgin/core/lifecycle";
+import { calendar } from "@abgin/ui/calendar";
+import { combobox } from "@abgin/ui/combobox";
+import { fileInput } from "@abgin/ui/file-input";
+import { picker } from "@abgin/ui/picker";
+import { stepper } from "@abgin/ui/stepper";
 
 const scope = createScope();
 const form = document.querySelector<HTMLFormElement>("#review-form")!;
@@ -9,6 +14,22 @@ const range = document.querySelector<HTMLInputElement>("#range")!;
 const length = document.querySelector<HTMLOutputElement>("#review-length")!;
 const rows = document.querySelector<HTMLTableElement>("#table")!;
 const selected = document.querySelector<HTMLElement>("#selection-status")!;
+const reviewers = document.querySelector<HTMLElement>("#stepper")!;
+const day = document.querySelector<HTMLElement>("#calendar")!;
+const dayInput = document.querySelector<HTMLInputElement>("#review-day")!;
+const dayText = document.querySelector<HTMLOutputElement>("#review-date")!;
+const time = document.querySelector<HTMLFieldSetElement>("#picker")!;
+const timeText = document.querySelector<HTMLOutputElement>("#review-time")!;
+const watchers = document.querySelector<HTMLElement>("#watchers")!;
+const people = document.querySelector<HTMLElement>("#combobox")!;
+const attachments = document.querySelector<HTMLElement>("#file-input")!;
+const addWatcher = document.querySelector<HTMLInputElement>("#add-watcher")!;
+const peopleList = document.querySelector<HTMLDataListElement>("#people")!;
+
+stepper.mount(reviewers);
+scope.onDispose(() => {
+  stepper.unmount(reviewers);
+});
 
 // The browser supplies the email validity check. This form presents and clears its own message.
 form.noValidate = true;
@@ -30,9 +51,77 @@ scope.listen(form, "submit", (event) => {
   if (invalid) email.focus();
 });
 
+// Removing a watcher moves the focus to the next one, so the keyboard stays in the list.
+scope.listen(watchers, "click", (event) => {
+  const remove = (event.target as Element).closest(".chip-remove");
+  const chip = remove?.closest<HTMLElement>(".chip");
+  if (!chip) return;
+  const next = chip.nextElementSibling ?? chip.previousElementSibling;
+  const name = chip.textContent.trim();
+  chip.remove();
+  (next?.querySelector<HTMLElement>(".chip-remove") ?? watchers).focus();
+  result.textContent = `${name} is no longer watching.`;
+  // They can be added again.
+  for (const option of peopleList.options) if (option.value === name) option.disabled = false;
+});
+
+// The attachments are listed under their zone, each with a button that takes it out.
+fileInput.mount(attachments);
+scope.onDispose(() => {
+  fileInput.unmount(attachments);
+});
+
+// Picking a person in the combobox adds them as a watcher. People who watch already are disabled in the list.
+combobox.mount(people);
+scope.onDispose(() => {
+  combobox.unmount(people);
+});
+const add = (): boolean => {
+  const option = [...peopleList.options].find((o) => !o.disabled && o.value === addWatcher.value.trim());
+  if (!option) return false;
+  const chip = document.createElement("span");
+  const remove = document.createElement("button");
+  chip.className = "chip";
+  chip.setAttribute("role", "listitem");
+  remove.type = "button";
+  remove.className = "chip-remove";
+  remove.setAttribute("aria-label", `Remove ${option.value}`);
+  chip.append(option.value, remove);
+  watchers.append(chip);
+  option.disabled = true;
+  addWatcher.value = "";
+  result.textContent = `${option.value} is watching now.`;
+  return true;
+};
+scope.listen(addWatcher, "change", add);
+// Enter with a whole name adds it, instead of sending the form.
+scope.listen(addWatcher, "keydown", (event) => {
+  if ((event as KeyboardEvent).key === "Enter" && add()) event.preventDefault();
+});
+
 scope.listen(email, "input", () => {
   result.textContent = "";
   if (email.validity.valid) showError(false);
+});
+
+calendar.mount(day);
+scope.onDispose(() => {
+  calendar.unmount(day);
+});
+scope.listen(dayInput, "change", () => {
+  const date = dayInput.valueAsDate;
+  dayText.value = date
+    ? date.toLocaleDateString(undefined, { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" })
+    : "";
+});
+
+picker.mount(time);
+scope.onDispose(() => {
+  picker.unmount(time);
+});
+scope.listen(time, "change", () => {
+  const data = new FormData(form);
+  timeText.value = `${String(data.get("hour"))}:${String(data.get("minute"))} ${String(data.get("half")).toUpperCase()}`;
 });
 
 scope.listen(range, "input", () => {
