@@ -330,6 +330,30 @@
       "features": {
         "background": "background"
       }
+    },
+    {
+      "id": "sample-app",
+      "page": "sample-app.html",
+      "sources": [
+        "src/catalog/icons.ts",
+        "src/catalog/sample-app.ts",
+        "src/catalog/sample-app-fa.ts",
+        "src/catalog/sample-app.css"
+      ],
+      "components": {
+        "display-text": {
+          "anchor": "due-count",
+          "interaction": "static"
+        },
+        "empty-state": {
+          "anchor": "all-watered",
+          "interaction": "static"
+        },
+        "segmented": {
+          "anchor": "settings",
+          "interaction": "native"
+        }
+      }
     }
   ]
 }
