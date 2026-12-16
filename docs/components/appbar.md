@@ -59,7 +59,8 @@ and keep the `.appbar-title` in the bar, with the same text:
 ```
 
 The small title stays hidden until the large one has gone under the bar. Hide the large one from screen readers, as
-above, so the name is read once.
+above, so the name is read once. In an app of several [screens](screen.md), each screen has its own bar and large
+title, and each bar follows the title of its own screen.
 
 ## Show the scroll edge
 

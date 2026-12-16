@@ -310,6 +310,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   calendar: ["calendar", "behavior", "direction"],
   "page-control": ["page-control", "behavior", "direction"],
   "file-input": ["file-input", "behavior"],
+  screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],
 };
 const COMPONENTS_WITH_JS = (
