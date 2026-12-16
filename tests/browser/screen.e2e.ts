@@ -280,8 +280,9 @@ async function swipe(page: Page, from: number, to: number, pause = 0): Promise<v
         });
       fire("pointerdown", from);
       for (let i = 1; i <= 8; i++) {
+        // A finger lifts as it makes its last move, unless it pauses first.
+        if (i > 1) await frame();
         fire("pointermove", from + ((to - from) * i) / 8);
-        await frame();
       }
       if (pause) await new Promise((resolve) => setTimeout(resolve, pause));
       fire("pointerup", to);

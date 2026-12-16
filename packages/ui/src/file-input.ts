@@ -14,7 +14,8 @@ export const FILE_INPUT_ATTRIBUTE = "data-abgin-file-input";
 
 const UNITS = ["byte", "kilobyte", "megabyte", "gigabyte"] as const;
 
-/** A size the way the page's language writes it, in steps of 1000 as phones and Macs count: "2.4 MB". */
+/** A size the way the page's language writes it, in steps of 1000 as phones and Macs count: "2.4 MB". Bytes are
+ * spelled out, "12 bytes", since the short unit of some languages reads oddly ("12 byte"). */
 export function formatSize(bytes: number, locale?: string): string {
   let unit = 0;
   while (bytes >= 1000 && unit < UNITS.length - 1) {
@@ -24,7 +25,7 @@ export function formatSize(bytes: number, locale?: string): string {
   return new Intl.NumberFormat(locale, {
     style: "unit",
     unit: UNITS[unit],
-    unitDisplay: "short",
+    unitDisplay: unit === 0 ? "long" : "short",
     maximumFractionDigits: unit > 1 ? 1 : 0,
   }).format(bytes);
 }

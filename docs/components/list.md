@@ -95,6 +95,14 @@ white. Set its color per row with `--ab-list-leading-bg`, or put a picture in it
 <span class="list-leading"><img src="/ava.jpg" alt="" /></span>
 ```
 
+For a person, put an [avatar](avatar.md) in the tile instead. The tile then draws nothing of its own: the avatar
+takes the size of the tile with its own circle and color, and an [indicator](indicator.md) on it can show a dot
+without being cut off.
+
+```html
+<span class="list-leading"><span class="avatar avatar-primary" aria-hidden="true">MR</span></span>
+```
+
 When a row has a tile, its separator starts after the tile, so the tiles read as one column.
 
 ## Plain lists

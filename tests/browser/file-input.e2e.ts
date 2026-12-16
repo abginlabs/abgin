@@ -108,7 +108,7 @@ test("with the script the field covers the zone, out of sight, and the chosen fi
   await expect(items.nth(1).locator(".file-input-thumb")).toHaveText("pdf");
   await expect(items.nth(1).locator(".file-input-name")).toContainText("Lease agreement.pdf");
   await expect(items.nth(1).locator("small")).toHaveText("2.4 MB");
-  await expect(items.nth(2).locator("small")).toHaveText("12 byte");
+  await expect(items.nth(2).locator("small")).toHaveText("12 bytes");
   await expect(items.nth(0).locator(".file-input-remove")).toHaveAttribute("aria-label", "Remove beach.png");
   expect(errors).toEqual([]);
 });

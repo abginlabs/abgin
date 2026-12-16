@@ -127,3 +127,35 @@ for (const dir of ["ltr", "rtl"]) {
     await expect(page.getByRole("group", { name: "Reviewers" }).getByRole("img")).toHaveCount(3);
   });
 }
+
+test("in the leading tile of a list row, an avatar takes the size of the tile, and its indicator is not cut off", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await open(
+    page,
+    [...SHEETS, "/packages/css/dist/components/list.css", "/packages/css/dist/components/indicator.css"],
+    `<ul class="list" style="inline-size: 20rem">
+       <li><div class="list-item"><span class="list-leading" id="tile"><span class="avatar avatar-primary" id="person">MR</span></span>
+         <span class="list-content"><span class="list-title">Mina Rahimi</span></span></div></li>
+       <li><div class="list-item"><span class="list-leading" id="dot-tile"><span class="indicator indicator-circle indicator-error">
+         <span class="avatar" id="late">AK</span><span class="indicator-item" id="dot"></span></span></span>
+         <span class="list-content"><span class="list-title">Arash Karimi</span></span></div></li>
+     </ul>`,
+  );
+  const tile = await page.locator("#tile").evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { size: parseFloat(style.getPropertyValue("--ab-list-leading-size")) * 16, bg: style.backgroundColor };
+  });
+  // The tile draws nothing of its own: the avatar is the picture.
+  expect(tile.bg).toBe("rgba(0, 0, 0, 0)");
+  const person = await page.locator("#person").boundingBox();
+  expect(person?.width).toBeCloseTo(tile.size, 0);
+  expect(person?.height).toBeCloseTo(tile.size, 0);
+  // The dot of the indicator sits on the edge of the circle, with its ring, and the tile clips nothing.
+  await expect(page.locator("#dot-tile")).toHaveCSS("overflow", "visible");
+  const late = await page.locator("#late").boundingBox();
+  expect(late?.width).toBeCloseTo(tile.size, 0);
+  await expect(page.locator("#dot")).toBeVisible();
+  expect(errors).toEqual([]);
+});

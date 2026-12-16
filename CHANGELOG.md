@@ -80,6 +80,13 @@
   where each screen was scrolled, so the back button, a reload, and a shared link all work
   ([screen](docs/components/screen.md)).
 - In an app of several screens, each app bar follows the large title of its own screen.
+- New sample app in the examples: Fern, a plant care app for phones made only from Abgin components
+  ([sample-app.html](examples/documentation/sample-app.html)). It has a Today screen with the plants that need water,
+  a grid of plant cards that grow into their plant, and Settings, with a tab bar, large titles, grouped lists, swipe
+  actions, a context menu, an action sheet, an alert, sheets with a picker and a calendar, toggles, steppers, chips, and
+  glass text. It works in Standard and Glass, light and dark, and in English or Persian, right to left.
+- An avatar in a list row's leading tile now takes the size of the tile and keeps its own circle and color, and an
+  indicator on it is no longer cut off ([list](docs/components/list.md#icon-tiles)).
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

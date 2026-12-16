@@ -42,6 +42,9 @@ const EDGE = 24;
 const SLOP = 10;
 /** Release speed in CSS pixels per second that finishes a swipe back, however short. */
 const FLICK = 400;
+/** When the finger was there: the time of the event, not of the moment it is handled, so a slow frame between the last
+ * move and the lift does not look like a finger that stopped. */
+const timeOf = (event: Event): number => event.timeStamp || performance.now();
 /** Part of a zoom in which the growing screen fades in over its card. */
 const ZOOM_FADE = 0.25;
 
@@ -476,8 +479,7 @@ export const screen: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
             return;
           }
         }
-        const now = performance.now();
-        p.samples.push({ t: now, x: e.clientX, y: e.clientY });
+        p.samples.push({ t: timeOf(e), x: e.clientX, y: e.clientY });
         if (p.samples.length > 8) p.samples.shift();
         const m = p.move;
         m.spring.set(m.end === 0 ? 1 - dx / p.width : dx / p.width);
@@ -492,7 +494,7 @@ export const screen: Behavior<Root> = /* @__PURE__ */ defineBehavior<Root>({
       press = null;
       const m = p.move;
       if (!m) return;
-      const [vx] = velocityOf(p.samples, performance.now());
+      const [vx] = velocityOf(p.samples, timeOf(e));
       const v = vx * p.sign;
       const arrive = e.type === "pointerup" && (v > FLICK || (v > -FLICK && Math.abs(m.spring.value - m.end) < 0.5));
       m.done = (arrived) => {

@@ -104,7 +104,7 @@
     "css-list": {
       "what": "Optional component CSS: list (increment)",
       "budget": 1500,
-      "accepted": 1287
+      "accepted": 1336
     },
     "css-sheet": {
       "what": "Optional component CSS: sheet (increment)",
@@ -179,12 +179,12 @@
     "js-file-input": {
       "what": "One behavior with its runtime: file-input",
       "budget": 2500,
-      "accepted": 2090
+      "accepted": 2096
     },
     "js-screen": {
       "what": "One behavior with its runtime: screen",
       "budget": 5600,
-      "accepted": 5141
+      "accepted": 5154
     },
     "js-combobox": {
       "what": "One behavior with its runtime: combobox",
@@ -609,7 +609,7 @@
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2500,
-      "accepted": 2422
+      "accepted": 2411
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -654,7 +654,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3300,
-      "accepted": 3253
+      "accepted": 3248
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
