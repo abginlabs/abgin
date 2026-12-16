@@ -92,7 +92,8 @@
   .field-inline:where(:has(> :disabled)) {
     cursor: not-allowed;
   }
-  .field:where(:disabled, :has(> :disabled)) > .field-label {
+  .field:where(:disabled, :has(> :disabled)) > .field-label,
+  .field-inline:where(:has(> :disabled)) > .field-label {
     color: var(--ab-color-muted);
   }
 
@@ -130,7 +131,8 @@
   }
 
   @media (forced-colors: active) {
-    .field:where(:disabled, :has(> :disabled)) > .field-label {
+    .field:where(:disabled, :has(> :disabled)) > .field-label,
+    .field-inline:where(:has(> :disabled)) > .field-label {
       color: GrayText;
     }
   }

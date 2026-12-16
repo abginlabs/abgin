@@ -1,0 +1,42 @@
+/* The selection of a segmented control or a tab bar (NAME's ::before), one slot wide, at the slot of
+   --ab-private-NAME-index. It moves on two springs: its leading edge on snappy and its trailing edge on smooth, so it
+   stretches toward where it goes and then catches up, like a drop of water. --ab-private-NAME-slot is one slot's width.
+   The component sets --ab-private-NAME-held to 1 on the ::before while the current item is pressed. Glass reads
+   --ab-private-NAME-moving, 0 at rest and 1 while it is held or on its way, to turn the selection into a lens. */
+@property --ab-private-NAME-lead {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --ab-private-NAME-tail {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --ab-private-NAME-held {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.NAME::before {
+  --ab-private-NAME-lead: var(--ab-private-NAME-index);
+  --ab-private-NAME-tail: var(--ab-private-NAME-index);
+  /* How far apart the edges are, in slots: 0 at rest. */
+  --ab-private-NAME-span: max(
+    var(--ab-private-NAME-lead) - var(--ab-private-NAME-tail),
+    var(--ab-private-NAME-tail) - var(--ab-private-NAME-lead)
+  );
+  --ab-private-NAME-moving: min(1, max(var(--ab-private-NAME-held), var(--ab-private-NAME-span) * 4));
+
+  inline-size: calc(var(--ab-private-NAME-slot) * (1 + var(--ab-private-NAME-span)));
+  translate: calc(
+      min(var(--ab-private-NAME-lead), var(--ab-private-NAME-tail)) * 100% / (1 + var(--ab-private-NAME-span)) *
+        var(--ab-direction-sign)
+    )
+    0;
+  transition:
+    opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    --ab-private-NAME-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+    --ab-private-NAME-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+    --ab-private-NAME-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+}

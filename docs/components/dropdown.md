@@ -105,6 +105,19 @@ The panel fits within the viewport, and excess content scrolls inside it.
 
 Placement, submenus, and arrow keys follow the direction, also when it changes while a menu is open.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | The menu grows out of its button, from half its size, on the smooth spring, and fades in quickly |
+| Close | It shrinks back toward the button and fades out, faster than it came |
+| Submenu | Grows out of its item, beside it |
+
+The menu grows from the side it sits on: below the button it grows downward, and when there is no room and it opens above,
+it grows upward. With `@abgin/ui/dropdown` it grows out of the middle of the button, wherever the browser put it. Without
+the script it grows from the corner that lines up with the button. With reduced motion it appears in place, at full size.
+Firefox can't keep a closing menu on top of the page yet, so there it disappears at once instead of shrinking.
+
 ## Standard and glass
 
 The panel uses the `overlay` surface role. In glass appearance the built-in text material targets 4.5:1 for panel text.

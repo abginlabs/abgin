@@ -66,6 +66,75 @@
     "semibold": { "$value": 600 },
     "bold": { "$value": 700 }
   },
+  "type": {
+    "$description": "Text styles modeled on iOS Dynamic Type at its default size. Sizes are in rem, so they follow the user's text size; tracking is in em.",
+    "large-title": {
+      "size": { "$type": "dimension", "$value": { "value": 2.125, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.21 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.bold}" },
+      "tracking": { "$type": "number", "$value": -0.022 }
+    },
+    "title-1": {
+      "size": { "$type": "dimension", "$value": { "value": 1.75, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.21 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.bold}" },
+      "tracking": { "$type": "number", "$value": -0.018 }
+    },
+    "title-2": {
+      "size": { "$type": "dimension", "$value": { "value": 1.375, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.27 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.bold}" },
+      "tracking": { "$type": "number", "$value": -0.012 }
+    },
+    "title-3": {
+      "size": { "$type": "dimension", "$value": { "value": 1.25, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.25 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.semibold}" },
+      "tracking": { "$type": "number", "$value": -0.008 }
+    },
+    "headline": {
+      "size": { "$type": "dimension", "$value": { "value": 1.0625, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.29 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.semibold}" },
+      "tracking": { "$type": "number", "$value": -0.004 }
+    },
+    "body": {
+      "size": { "$type": "dimension", "$value": { "value": 1.0625, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.29 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.regular}" },
+      "tracking": { "$type": "number", "$value": -0.004 }
+    },
+    "callout": {
+      "size": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.31 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.regular}" },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "subheadline": {
+      "size": { "$type": "dimension", "$value": { "value": 0.9375, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.33 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.regular}" },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "footnote": {
+      "size": { "$type": "dimension", "$value": { "value": 0.8125, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.38 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.regular}" },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "caption-1": {
+      "size": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.33 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.regular}" },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "caption-2": {
+      "size": { "$type": "dimension", "$value": { "value": 0.6875, "unit": "rem" } },
+      "leading": { "$type": "number", "$value": 1.18 },
+      "weight": { "$type": "fontWeight", "$value": "{weight.regular}" },
+      "tracking": { "$type": "number", "$value": 0.005 }
+    }
+  },
   "focus": {
     "$type": "dimension",
     "width": { "$value": { "value": 2, "unit": "px" } },
@@ -111,7 +180,11 @@
     "fast": { "$value": { "value": 120, "unit": "ms" } },
     "normal": { "$value": { "value": 200, "unit": "ms" } },
     "slow": { "$value": { "value": 320, "unit": "ms" } },
-    "reduced": { "$value": { "value": 80, "unit": "ms" } }
+    "reduced": { "$value": { "value": 80, "unit": "ms" } },
+    "loop": {
+      "$value": { "value": 800, "unit": "ms" },
+      "$description": "One turn of a busy indicator. The indeterminate progress bar takes two."
+    }
   },
   "ease": {
     "$type": "cubicBezier",
@@ -122,7 +195,18 @@
     "$type": "number",
     "hover-mix": { "$value": 0.08, "$description": "Share of the content color mixed into a fill on hover." },
     "active-mix": { "$value": 0.14 },
-    "soft-mix": { "$value": 0.12, "$description": "Share of a semantic color in the fill of soft variants." }
+    "soft-mix": { "$value": 0.12, "$description": "Share of a semantic color in the fill of soft variants." },
+    "disabled-opacity": {
+      "$value": 0.5,
+      "$description": "How faded a disabled control is. Text fields stay legible instead (DESIGN_TOKENS.md, States)."
+    }
+  },
+  "lens": {
+    "$type": "number",
+    "$description": "What a knob or thumb turns into in glass while you hold it (DESIGN_TOKENS.md, Lens).",
+    "scale": { "$value": 1.15, "$description": "How much the knob grows while you hold it." },
+    "opacity": { "$value": 0.15, "$description": "How much white the clear knob keeps." },
+    "highlight": { "$value": 0.8, "$description": "Strength of its bright rim." }
   },
   "spring": {
     "$description": "Spring presets: response is the undamped period; damping is the damping ratio. The build generates linear() easing and a settle duration for each.",

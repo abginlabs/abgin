@@ -7,7 +7,8 @@
 //   /* @sizes */          one rule per size, from the control scale
 //   /* @floors */         one rule per semantic color with its legibility floor (glass stylesheets)
 //   /* @include name */   src/shared/name.css, with NAME replaced by the component's base class
-//   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`)
+//   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`), or by
+//                                one of its pseudo-elements (`segmented::before`)
 
 import { validateComponent, type ComponentMeta } from "./surfaces.ts";
 
@@ -61,7 +62,25 @@ export interface Component extends ComponentMeta {
   readonly color?: readonly ("content" | "ink")[];
   /** Component tokens a size sets from the control scale: `height`, `padding`, `font-size`. */
   readonly scale?: readonly ("height" | "padding" | "font-size")[];
+  /**
+   * What the component looks like without a modifier. `color` is a semantic role, or `none` when the component uses the
+   * theme's base colors until you pick one (an input, an alert). Every component that takes colors names it.
+   */
+  readonly defaults?: Defaults;
+  /** Why the component does not take the colors or the sizes, in a sentence for the reader of the standard. */
+  readonly exceptions?: Exceptions;
 }
+
+export type DefaultColor = (typeof SEMANTIC_ROLES)[number] | "none";
+
+export interface Defaults {
+  readonly color?: DefaultColor;
+}
+
+/** The families every component takes unless it gives a reason (COMPONENT_STANDARD.md section 2.8). */
+export const CORE_FAMILIES = ["color", "size"] as const;
+
+export type Exceptions = Readonly<Partial<Record<(typeof CORE_FAMILIES)[number], string>>>;
 
 const VOCABULARY: Readonly<Record<string, readonly string[]>> = {
   size: SIZES,
@@ -95,6 +114,17 @@ export function validate(meta: Component, file: string): void {
   }
   if (Boolean(meta.color) !== Boolean(meta.modifiers?.color)) problem("`color` and `modifiers.color` disagree");
   if (meta.scale && !meta.modifiers?.size) problem("`scale` without sizes");
+  const fallback = meta.defaults?.color;
+  if (meta.modifiers?.color && fallback === undefined) problem("a component with colors names its default color");
+  if (fallback !== undefined && !meta.modifiers?.color) problem("a default color without colors");
+  if (fallback !== undefined && fallback !== "none" && !SEMANTIC_ROLES.includes(fallback))
+    problem(`unknown default color "${fallback}"`);
+  for (const [family, reason] of Object.entries(meta.exceptions ?? {})) {
+    if (!(CORE_FAMILIES as readonly string[]).includes(family)) problem(`no exception is possible for "${family}"`);
+    if (typeof reason !== "string" || reason.trim().length < 20) problem(`the ${family} exception needs a reason`);
+    const has = family === "color" ? Boolean(meta.modifiers?.color) : (meta.modifiers?.size ?? []).length > 0;
+    if (has) problem(`an exception for ${family}, which the component takes`);
+  }
   for (const s of meta.surfaces)
     if (!isOwn(s.selector.slice(1), meta)) problem(`surface ${s.selector} is not a class of ${meta.base}`);
 }
@@ -154,7 +184,7 @@ function floors(meta: Component): string {
 
 /** Replaces the markers of a component stylesheet; `shared` reads a file of src/shared. */
 export function expand(css: string, meta: Component, shared: (name: string) => string): string {
-  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+))?) \*\//g;
+  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+(?:::[a-z-]+)?))?) \*\//g;
   return css.replace(marker, (_, kind: string, name?: string, cls?: string) => {
     if (kind === "colors") return colors(meta, css);
     if (kind === "sizes") return sizes(meta);
@@ -177,6 +207,8 @@ export interface PublishedComponent {
   /** Classes that do not start with the base class. */
   readonly classes: readonly string[];
   readonly modifiers: Required<Modifiers>;
+  readonly defaults: Defaults;
+  readonly exceptions: Exceptions;
   readonly surfaces: ComponentMeta["surfaces"];
   /** JavaScript the component needs, and the entry point that has it (`@abgin/ui/tabs`). */
   readonly javascript: "none" | "optional" | "required";
@@ -204,6 +236,8 @@ export function publish(meta: Component, glass: boolean): PublishedComponent {
       layout: m.layout ?? [],
       own: m.own ?? [],
     },
+    defaults: meta.defaults ?? {},
+    exceptions: meta.exceptions ?? {},
     surfaces: meta.surfaces,
     javascript: meta.javascript ?? "none",
     module: meta.module ? `@abgin/ui/${meta.module}` : null,

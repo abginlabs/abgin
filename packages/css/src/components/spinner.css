@@ -1,9 +1,12 @@
 /* Spinner: <span class="spinner" aria-hidden="true"></span>. A picture of activity; the text next to it or the aria-busy
-   element around it is what assistive technology gets. It has the color of the text. */
+   element around it is what assistive technology gets. It has the color of the text, as on iOS, so it fits inside any
+   button; a color class gives it a color of its own. */
 
 @layer abgin.components {
   .spinner {
     --ab-spinner-size: 1.25rem;
+    /* No color: the color of the text around it. */
+    --ab-spinner-color: initial;
 
     display: inline-block;
     flex: none;
@@ -13,8 +16,13 @@
     border-block-start-color: currentcolor;
     border-radius: var(--ab-radius-pill);
     vertical-align: middle;
-    animation: ab-spin 0.8s linear infinite;
+    /* A color is darkened toward the text color as far as it needs to stand out from the page. Without one the value is
+       invalid, and the spinner inherits the color of the text. */
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-spinner-ink, 0%), var(--ab-spinner-color));
+    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
+
+  /* @colors */
 
   .spinner-xs {
     --ab-spinner-size: 0.75rem;

@@ -43,18 +43,19 @@ export const STATES: Readonly<Record<string, readonly string[]>> = {
   radio: ["checked", "disabled", "invalid"],
   toggle: ["checked", "disabled", "invalid"],
   range: ["disabled"],
+  link: ["unavailable"],
   field: ["invalid", "required", "disabled"],
-  accordion: ["open"],
+  accordion: ["open", "unavailable"],
   progress: ["indeterminate"],
   card: ["glass surface"],
   table: ["selected row"],
   toolbar: ["vertical", "glass group"],
-  tabs: ["vertical", "manual activation", "glass mark"],
+  tabs: ["vertical", "manual activation", "glass mark", "disabled tab"],
   menu: ["commands"],
   pagination: ["buttons"],
   modal: ["closes outside"],
   drawer: ["not modal"],
-  dropdown: ["links", "submenu", "grows"],
+  dropdown: ["links", "submenu", "grows", "disabled"],
   popover: ["grows"],
   toast: ["title", "action"],
 };
@@ -161,7 +162,7 @@ export function specimen(c: Component, choice: Choice, id = "demo", label = ""):
     case "join":
       return `<div class="${cls}" role="group" aria-label="View">\n${["Day", "Week", "Month"].map((t, i) => `  <button type="button" class="btn join-item" aria-pressed="${String(i === 0)}">${t}</button>`).join("\n")}\n</div>`;
     case "link":
-      return `<a class="${cls}" href="#main">${name || "Read the terms"}</a>`;
+      return `<a class="${cls}" href="#main"${is("unavailable") ? ' aria-disabled="true"' : ""}>${name || "Read the terms"}</a>`;
     case "field": {
       const invalid = is("invalid");
       const describedby = invalid ? `${id}-error` : `${id}-hint`;
@@ -184,7 +185,7 @@ export function specimen(c: Component, choice: Choice, id = "demo", label = ""):
     case "radio":
     case "toggle": {
       const type = c.name === "radio" ? "radio" : "checkbox";
-      const role = c.name === "toggle" ? ' role="switch"' : "";
+      const role = c.name === "toggle" ? ' role="switch" switch' : "";
       const group = c.name === "radio" ? ` name="${id}"` : "";
       return `<label class="field-inline">\n  <input class="${cls}" type="${type}"${role}${group}${controls}>\n  <span class="field-label">${name || "Remember me"}</span>\n</label>`;
     }
@@ -206,7 +207,7 @@ export function specimen(c: Component, choice: Choice, id = "demo", label = ""):
     case "badge":
       return `<span class="${cls}">${name || "Draft"}</span>`;
     case "accordion":
-      return `<div class="${cls}">\n  <details class="accordion-item" name="${id}"${is("open") ? " open" : ""}>\n    <summary>What is included?</summary>\n    <p>Everything in the list, and the support.</p>\n  </details>\n  <details class="accordion-item" name="${id}">\n    <summary>Can I cancel?</summary>\n    <p>At any time.</p>\n  </details>\n</div>`;
+      return `<div class="${cls}">\n  <details class="accordion-item" name="${id}"${is("open") ? " open" : ""}>\n    <summary>What is included?</summary>\n    <p>Everything in the list, and the support.</p>\n  </details>\n  <details class="accordion-item" name="${id}">\n    <summary${is("unavailable") ? ' aria-disabled="true"' : ""}>Can I cancel?</summary>\n    <p>At any time.</p>\n  </details>\n</div>`;
     case "alert":
       return `<div class="${cls}">\n  ${INFO}\n  <span>${name ? `${name}: the message says what happened.` : "The message says what happened."}</span>\n  <button type="button" class="btn btn-sm">Undo</button>\n</div>`;
     case "code":
@@ -256,7 +257,7 @@ export function specimen(c: Component, choice: Choice, id = "demo", label = ""):
       const all = ["Profile", "Security", "Billing"];
       return `<div class="${cls}"${manual}>
   <div class="tabs-list" role="tablist" aria-label="${unique("Account")}"${vertical}${mark}>
-${all.map((t, i) => `    <button type="button" class="tab" role="tab" id="${id}-tab${String(i)}" aria-controls="${id}-panel${String(i)}" aria-selected="${String(i === 0)}">${t}</button>`).join("\n")}
+${all.map((t, i) => `    <button type="button" class="tab" role="tab" id="${id}-tab${String(i)}" aria-controls="${id}-panel${String(i)}" aria-selected="${String(i === 0)}"${is("disabled tab") && i === 2 ? " disabled" : ""}>${t}</button>`).join("\n")}
   </div>
 ${all.map((t, i) => `  <div class="tabs-panel" role="tabpanel" id="${id}-panel${String(i)}" aria-labelledby="${id}-tab${String(i)}"${i ? " hidden" : ""}>${t}: the panel of this tab.</div>`).join("\n")}
 </div>`;
@@ -332,7 +333,7 @@ ${menu}
 </dialog>`;
     }
     case "dropdown": {
-      const button = `<button type="button" class="btn" popovertarget="${id}-menu"${is("links") ? "" : ' aria-haspopup="menu"'}>${label || "File"}</button>`;
+      const button = `<button type="button" class="btn" popovertarget="${id}-menu"${is("links") ? "" : ' aria-haspopup="menu"'}${is("disabled") ? " disabled" : ""}>${label || "File"}</button>`;
       if (is("links"))
         return `<div class="${cls}">
   ${button}

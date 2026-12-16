@@ -10,6 +10,7 @@
     "shape": ["pill", "square", "circle"],
     "layout": ["block", "wide"]
   },
+  "defaults": { "color": "neutral" },
   "color": ["content", "ink"],
   "scale": ["height", "padding", "font-size"],
   "surfaces": [

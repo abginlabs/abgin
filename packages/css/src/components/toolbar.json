@@ -6,6 +6,9 @@
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "exceptions": {
+    "color": "Bars take their colors from the theme and the material, so every screen matches."
+  },
   "javascript": "required",
   "module": "toolbar",
   "surfaces": [{ "selector": ".toolbar", "role": "bar" }]

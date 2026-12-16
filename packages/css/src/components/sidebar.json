@@ -6,12 +6,22 @@
   "optional": true,
   "parts": ["header", "brand", "toggle", "action", "menu", "item", "label", "badge", "title", "group", "footer"],
   "modifiers": {
+    "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["floating", "collapsed", "sticky"]
   },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": [],
   "scale": ["height", "padding", "font-size"],
   "javascript": "optional",
   "module": "sidebar",
   "requires": ["tooltip"],
-  "surfaces": [{ "selector": ".sidebar", "role": "bar" }]
+  "surfaces": [
+    {
+      "selector": ".sidebar",
+      "role": "bar"
+    }
+  ]
 }

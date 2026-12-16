@@ -1552,6 +1552,42 @@ Deviations from D-33 and their reasons:
   and scrolls natively. A floating sheet is a glass overlay; at full height it is solid. `drawer-block-end` stays the plain bottom panel.
 
 
+### D-107 Default colors and written exceptions (Accepted, 2026-12-04)
+
+- **Problem:** the standard named default colors for a few families only, and nothing said why some components have no colors
+  or no sizes. A missing `toggle-success` or `alert-lg` could be a choice or a mistake, and nobody could tell which.
+- **Decision:** every component with colors names its default in its metadata (`defaults.color`: a semantic role, or `none`
+  for the theme's base colors). A component without the colors or without all five sizes gives a one-sentence reason
+  (`exceptions`). Both are published in `components.json` and repeated in sections 2.1 and 2.8 of the standard. The unit tests
+  check that the stylesheet uses the named default, that the standard matches the metadata word for word, and that every
+  component either takes a family, explains why not, or is on the short list of known gaps that a coming release fills.
+- **Chosen by the maintainer** as the first step of the Phase 1 plan.
+
+### D-108 WebKit runs the component contract (Accepted, 2026-12-04)
+
+- **Problem:** iPhone users see Abgin through WebKit, yet no test ran in WebKit (D-65). A color or size that works in Chrome
+  and Firefox but not in WebKit would only show up on a phone.
+- **Decision:** a `webkit` project in `playwright.config.ts` runs `contract.e2e.ts`, the test that draws every color, size,
+  and variant of every component, locally and in CI. `pnpm run browsers:install` now installs WebKit too. The other browser
+  tests stay on Chromium and Firefox for now.
+- **What it does not mean:** Playwright's WebKit is not Safari (RENDERING_STRATEGY.md section 12). A pass here is not a
+  Safari result, and releases are still checked in real Safari and on a real iPhone.
+- **Part of the Phase 1 plan** the maintainer agreed to.
+
+### D-109 One motion engine in @abgin/core (Accepted, 2026-12-04; changes D-79 "Where")
+
+- **Problem:** the spring solver and the drag arithmetic lived in the Glass engine, so only Optical glass could move like
+  iOS. In Standard and CSS Glass a toggle flipped twice restarted from rest, and nothing could follow a finger.
+- **Decision:** the solver, the release speed of a pointer, the rubber band, a token reader (`readSpring`,
+  `motionScale`), and one frame loop for the page (`animate`) move to `@abgin/core/motion`. The Glass engine imports
+  them from there, and component scripts in `@abgin/ui` use them too, starting with `@abgin/ui/toggle`.
+- **CSS stays the base.** Every component moves without a script, on the CSS springs of the same tokens. A script only
+  takes over the moments that need physics (dragging, keeping speed when turned around) and hands the part back to the
+  stylesheet when it comes to rest. It writes custom properties and transforms only, and loads lazily through
+  `@abgin/ui/auto`.
+- **Size:** each behavior that uses it has a budget in `tests/size/budgets.json` (`js-toggle`).
+- **Part of the Phase 1 plan** (step 4, the Toggle pilot) the maintainer agreed to.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

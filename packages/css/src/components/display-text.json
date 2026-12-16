@@ -1,0 +1,14 @@
+{
+  "name": "display-text",
+  "base": "display-text",
+  "category": "data",
+  "native": "Any text element, such as <time> or <h1>",
+  "optional": true,
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": { "color": "none" },
+  "color": [],
+  "surfaces": []
+}

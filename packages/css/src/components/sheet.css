@@ -175,8 +175,13 @@
     inline-size: var(--ab-icon-size);
     block-size: var(--ab-icon-size);
   }
-  .sheet-button:where(:active) {
+  .sheet-button:where(:active:not(:disabled, [aria-disabled="true"])) {
     scale: 0.92;
+  }
+  /* Done before there is anything to save: faded, as on iOS. */
+  .sheet-button:where(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
   }
   /* The button that confirms, such as Done or a checkmark, is a submit button and takes the primary color. */
   .sheet-button:where([type="submit"]) {

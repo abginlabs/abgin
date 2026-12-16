@@ -20,6 +20,13 @@
   white-space: normal;
 }
 
+/* In CSS Glass the clock's letters turn into glass over the picture. */
+.optical-example-clock {
+  margin-block: 0.75rem 0;
+  color: white;
+  text-align: center;
+}
+
 .optical-conditions {
   margin-block-start: 0.75rem;
 }

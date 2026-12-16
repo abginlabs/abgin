@@ -21,6 +21,7 @@
   .popover:where(:not([data-placement~="start"], [data-placement~="end"])) {
     --ab-private-align-block: span-all;
     --ab-private-align-inline: span-all;
+    --ab-private-origin-cross: 0;
   }
 
   /* @include anchored-mixed popover */

@@ -5,9 +5,14 @@
   "native": "<article>, <section>, <div>",
   "parts": ["media", "body", "title", "actions"],
   "modifiers": {
+    "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
     "variant": ["soft", "outline"]
   },
+  "defaults": {
+    "color": "none"
+  },
+  "color": ["ink"],
   "surfaces": [
     {
       "selector": ".card",

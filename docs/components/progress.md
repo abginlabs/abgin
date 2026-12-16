@@ -21,6 +21,15 @@ Element: `<progress>`. JavaScript: none.
 
 The default color is primary. Without `value` the progress is indeterminate.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| The value changes | The fill grows or shrinks to the new value |
+| No value | A stripe moves along the track, one pass every 1.6 s |
+
+With reduced motion the fill jumps to the new value and the stripe stands still, as a pattern that still says "busy".
+
 ## Accessibility
 
 - Name the native element with `<label for>` or `aria-label` so the browser can report the progress with context.

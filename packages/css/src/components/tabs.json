@@ -3,17 +3,28 @@
   "base": "tabs",
   "category": "navigation",
   "native": "<div role=\"tablist\"> of <button role=\"tab\">",
-  "classes": ["tab"],
   "parts": ["list", "panel", "indicator"],
+  "classes": ["tab"],
   "modifiers": {
+    "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
     "variant": ["soft", "outline"]
   },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": [],
   "scale": ["height", "padding", "font-size"],
   "javascript": "required",
   "module": "tabs",
   "surfaces": [
-    { "selector": ".tabs-list", "role": "bar" },
-    { "selector": ".tabs-indicator", "role": "control" }
+    {
+      "selector": ".tabs-list",
+      "role": "bar"
+    },
+    {
+      "selector": ".tabs-indicator",
+      "role": "control"
+    }
   ]
 }

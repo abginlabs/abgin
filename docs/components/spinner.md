@@ -18,7 +18,16 @@ Element: `<span aria-hidden="true">`. JavaScript: none.
 | Class | Meaning |
 |---|---|
 | `spinner` | Base class |
+| `spinner-primary`, `spinner-secondary`, `spinner-accent`, `spinner-neutral`, `spinner-info`, `spinner-success`, `spinner-warning`, `spinner-error` | Color. Without one it has the color of the text around it, so it fits inside any button |
 | `spinner-xs`, `spinner-sm`, `spinner-md`, `spinner-lg`, `spinner-xl` | Size; `md` is the default |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Busy | It turns steadily, one turn every 800 ms (`--ab-duration-loop`) |
+
+It keeps turning with reduced motion, because it reports that something is happening.
 
 ## Accessibility
 

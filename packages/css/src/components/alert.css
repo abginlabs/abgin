@@ -14,18 +14,23 @@
     --ab-alert-bg: var(--ab-alert-color, var(--ab-color-base-200));
     --ab-alert-fg: var(--ab-alert-content, var(--ab-color-base-content));
     --ab-alert-border: var(--ab-alert-color, var(--ab-color-border));
+    /* No font size of its own: an alert takes the size of the text around it, unless a size class says otherwise. */
+    --ab-alert-font-size: initial;
+    --ab-alert-padding-block: calc(var(--ab-space) * 3);
+    --ab-alert-padding-inline: calc(var(--ab-space) * 4);
 
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
     min-inline-size: 0;
-    padding-block: calc(var(--ab-space) * 3);
-    padding-inline: calc(var(--ab-space) * 4);
+    padding-block: var(--ab-alert-padding-block);
+    padding-inline: var(--ab-alert-padding-inline);
     border: var(--ab-border-width) solid var(--ab-alert-border);
     border-radius: var(--ab-alert-radius, var(--ab-radius-control));
     background-color: var(--ab-alert-bg);
     color: var(--ab-alert-fg);
+    font-size: var(--ab-alert-font-size);
     line-height: var(--ab-leading-normal);
     overflow-wrap: anywhere;
   }
@@ -62,6 +67,33 @@
     --ab-alert-bg: transparent;
     --ab-alert-fg: var(--ab-alert-text, var(--ab-color-base-content));
     --ab-alert-border: var(--ab-alert-text, var(--ab-color-border-strong));
+  }
+
+  /* Sizes. md is the plain alert, in the size of the text around it. */
+  .alert-xs {
+    --ab-alert-font-size: var(--ab-text-xs);
+    --ab-alert-padding-block: calc(var(--ab-space) * 2);
+    --ab-alert-padding-inline: calc(var(--ab-space) * 3);
+  }
+  .alert-sm {
+    --ab-alert-font-size: var(--ab-text-sm);
+    --ab-alert-padding-block: calc(var(--ab-space) * 2.5);
+    --ab-alert-padding-inline: calc(var(--ab-space) * 3.5);
+  }
+  .alert-md {
+    --ab-alert-font-size: initial;
+    --ab-alert-padding-block: calc(var(--ab-space) * 3);
+    --ab-alert-padding-inline: calc(var(--ab-space) * 4);
+  }
+  .alert-lg {
+    --ab-alert-font-size: var(--ab-text-lg);
+    --ab-alert-padding-block: calc(var(--ab-space) * 4);
+    --ab-alert-padding-inline: calc(var(--ab-space) * 5);
+  }
+  .alert-xl {
+    --ab-alert-font-size: var(--ab-text-xl);
+    --ab-alert-padding-block: calc(var(--ab-space) * 5);
+    --ab-alert-padding-inline: calc(var(--ab-space) * 6);
   }
 
   @media (prefers-contrast: more) {

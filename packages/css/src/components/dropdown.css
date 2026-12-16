@@ -33,6 +33,8 @@
   .dropdown-menu :where(.dropdown-menu:not([data-placement])) {
     --ab-private-side: self-inline-end;
     --ab-private-align: var(--ab-private-align-inline);
+    --ab-private-origin-inline: -1;
+    --ab-private-origin-block: var(--ab-private-origin-cross);
   }
   @supports (position-area: self-block-end) {
     .dropdown-menu .dropdown-menu:where([popover]:not([data-placement])) {

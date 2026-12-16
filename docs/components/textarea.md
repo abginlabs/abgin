@@ -24,6 +24,17 @@ Element: `<textarea>`. JavaScript: none.
 Modifiers and states match the [input](input.md) styles. The size modifier changes text and padding. Set `rows` for the
 initial number of visible lines.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover | The border gets a little stronger. A ghost field tints instead |
+| Keyboard or pointer focus | A focus ring fades in, also after a click, because the field takes text |
+| Invalid | The border turns to the error color |
+| Disabled | Faded, nothing answers the pointer |
+
+Fields never move or grow, so text stays where you are typing.
+
 ## Accessibility
 
 Follow the [input labeling and focus guidance](input.md#accessibility). Users can resize the field in the block

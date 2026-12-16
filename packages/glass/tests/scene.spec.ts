@@ -167,7 +167,16 @@ describe("selector prefixing", () => {
 
 describe("animated properties (D-73)", () => {
   it("paint-only properties do not move geometry; layout, transform, and position properties do", () => {
-    for (const name of ["opacity", "color", "background-color", "backgroundColor", "box-shadow", "outline-color"])
+    for (const name of [
+      "opacity",
+      "color",
+      "background-color",
+      "backgroundColor",
+      "box-shadow",
+      "outline-color",
+      "outline-offset",
+      "outlineWidth",
+    ])
       expect(movesGeometry(name), name).toBe(false);
     for (const name of ["transform", "translate", "object-position", "objectFit", "width", "left", "inset", "all"])
       expect(movesGeometry(name), name).toBe(true);

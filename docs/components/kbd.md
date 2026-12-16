@@ -16,8 +16,14 @@ The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays 
 | Class | Use |
 |---|---|
 | `kbd` | Default key face. |
-| `kbd-sm`, `kbd-lg` | Small or large key face. Combine with `kbd`. |
+| `kbd-xs`, `kbd-sm`, `kbd-md`, `kbd-lg`, `kbd-xl` | Size of the key face. `md` is the default, a little smaller than body text. Combine with `kbd`. |
 | `kbd-group` | Directional boundary for a key combination that can wrap on narrow screens. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A key doesn't move |
 
 ## Accessibility
 
