@@ -20,12 +20,13 @@
   <body class="screens-example-page">
     <section class="screen" id="trips" aria-labelledby="trips-title">
       <header class="appbar">
-        <div class="appbar-leading">
+        <h1 class="appbar-title" id="trips-title">Trips</h1>
+        <!-- The first screen has no back button: an arrow here would read as a step back inside the app. -->
+        <div class="appbar-trailing">
           <a class="appbar-button" href="./index.html" aria-label="All examples">
-            <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+            <span class="icon" data-icon="grid" aria-hidden="true"></span>
           </a>
         </div>
-        <h1 class="appbar-title" id="trips-title">Trips</h1>
       </header>
       <div class="screens-example-body">
         <h2 class="appbar-large-title" aria-hidden="true">Trips</h2>
