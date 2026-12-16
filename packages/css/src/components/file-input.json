@@ -1,0 +1,19 @@
+{
+  "name": "file-input",
+  "base": "file-input",
+  "category": "forms",
+  "native": "<input type=\"file\">",
+  "optional": true,
+  "parts": ["zone", "list", "item", "thumb", "name", "remove"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["outline", "ghost"]
+  },
+  "defaults": { "color": "none" },
+  "color": ["ink"],
+  "scale": ["height", "padding", "font-size"],
+  "javascript": "optional",
+  "module": "file-input",
+  "surfaces": []
+}

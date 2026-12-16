@@ -60,6 +60,7 @@ const OPTIONAL = [
   "context-menu",
   "display-text",
   "empty-state",
+  "file-input",
   "icon",
   "indicator",
   "kbd",
@@ -209,7 +210,7 @@ describe("the component registry (D-88)", () => {
   it("has one class for both appearances and excludes unimplemented components", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
-    expect(all.filter((c) => /^(file-input|rating|stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
+    expect(all.filter((c) => /^(rating|stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
   });
 
   it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {
@@ -481,7 +482,7 @@ describe("component stylesheets", () => {
   });
 
   it("are free of glass, of !important, and of physical directions", () => {
-    const withStateMix = new Set(["button", "input", "select", "tabs", "textarea"]);
+    const withStateMix = new Set(["button", "file-input", "input", "select", "tabs", "textarea"]);
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
     for (const name of IMPLEMENTED) {

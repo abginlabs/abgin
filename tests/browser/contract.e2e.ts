@@ -106,6 +106,8 @@ function markup(c: Published, cls: string): string {
     case "indicator":
       // Without a host it has no box of its own, so its size shows in the item.
       return `<span class="${cls}"><span class="indicator-item probe">3</span></span>`;
+    case "file-input":
+      return `<input type="file" class="${cls}" aria-label="x">`;
     case "skeleton":
       return `<div class="${cls}" aria-hidden="true"></div>`;
     case "avatar":

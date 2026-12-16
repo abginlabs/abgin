@@ -453,6 +453,10 @@
           "types": "./dist/dropdown.d.ts",
           "default": "./dist/dropdown.js"
         },
+        "./file-input": {
+          "types": "./dist/file-input.d.ts",
+          "default": "./dist/file-input.js"
+        },
         "./focus": {
           "types": "./dist/focus.d.ts",
           "default": "./dist/focus.js"
@@ -581,6 +585,11 @@
         ],
         "./dropdown": [
           "dropdown"
+        ],
+        "./file-input": [
+          "FILE_INPUT_ATTRIBUTE",
+          "fileInput",
+          "formatSize"
         ],
         "./focus": [
           "FocusReturn",
@@ -970,6 +979,30 @@
       "field-sm",
       "field-xl",
       "field-xs"
+    ],
+    "file-input": [
+      "file-input",
+      "file-input-accent",
+      "file-input-error",
+      "file-input-ghost",
+      "file-input-info",
+      "file-input-item",
+      "file-input-lg",
+      "file-input-list",
+      "file-input-md",
+      "file-input-name",
+      "file-input-neutral",
+      "file-input-outline",
+      "file-input-primary",
+      "file-input-remove",
+      "file-input-secondary",
+      "file-input-sm",
+      "file-input-success",
+      "file-input-thumb",
+      "file-input-warning",
+      "file-input-xl",
+      "file-input-xs",
+      "file-input-zone"
     ],
     "icon": [
       "icon",
@@ -1780,6 +1813,20 @@
     "--ab-empty-state-min",
     "--ab-field-font-size",
     "--ab-field-gap",
+    "--ab-file-input-bg",
+    "--ab-file-input-border",
+    "--ab-file-input-color",
+    "--ab-file-input-fg",
+    "--ab-file-input-font-size",
+    "--ab-file-input-height",
+    "--ab-file-input-inset",
+    "--ab-file-input-padding",
+    "--ab-file-input-radius",
+    "--ab-file-input-target",
+    "--ab-file-input-text",
+    "--ab-file-input-thumb",
+    "--ab-file-input-zone-border",
+    "--ab-file-input-zone-icon",
     "--ab-fit",
     "--ab-focus-color",
     "--ab-focus-halo",

@@ -1,6 +1,7 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { calendar } from "@abgin/ui/calendar";
 import { combobox } from "@abgin/ui/combobox";
+import { fileInput } from "@abgin/ui/file-input";
 import { picker } from "@abgin/ui/picker";
 import { stepper } from "@abgin/ui/stepper";
 
@@ -21,6 +22,7 @@ const time = document.querySelector<HTMLFieldSetElement>("#picker")!;
 const timeText = document.querySelector<HTMLOutputElement>("#review-time")!;
 const watchers = document.querySelector<HTMLElement>("#watchers")!;
 const people = document.querySelector<HTMLElement>("#combobox")!;
+const attachments = document.querySelector<HTMLElement>("#file-input")!;
 const addWatcher = document.querySelector<HTMLInputElement>("#add-watcher")!;
 const peopleList = document.querySelector<HTMLDataListElement>("#people")!;
 
@@ -61,6 +63,12 @@ scope.listen(watchers, "click", (event) => {
   result.textContent = `${name} is no longer watching.`;
   // They can be added again.
   for (const option of peopleList.options) if (option.value === name) option.disabled = false;
+});
+
+// The attachments are listed under their zone, each with a button that takes it out.
+fileInput.mount(attachments);
+scope.onDispose(() => {
+  fileInput.unmount(attachments);
 });
 
 // Picking a person in the combobox adds them as a watcher. People who watch already are disabled in the list.
