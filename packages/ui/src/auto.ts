@@ -33,6 +33,7 @@ const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>
   popover: ["popover", async () => (await import("./popover.ts")).popover],
   tooltip: ["tooltip", async () => (await import("./tooltip.ts")).tooltip],
   modal: ["modal", async () => (await import("./modal.ts")).modal],
+  screen: ["screen", async () => (await import("./screen.ts")).screen],
   drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
   sheet: ["sheet", async () => (await import("./sheet.ts")).sheet],
 };

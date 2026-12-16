@@ -99,7 +99,7 @@
     "js-appbar": {
       "what": "One behavior with its runtime: appbar",
       "budget": 1700,
-      "accepted": 1424
+      "accepted": 1449
     },
     "css-list": {
       "what": "Optional component CSS: list (increment)",
@@ -181,6 +181,11 @@
       "budget": 2500,
       "accepted": 2090
     },
+    "js-screen": {
+      "what": "One behavior with its runtime: screen",
+      "budget": 5600,
+      "accepted": 5141
+    },
     "js-combobox": {
       "what": "One behavior with its runtime: combobox",
       "budget": 4600,
@@ -260,6 +265,11 @@
       "what": "Optional component CSS: file-input (increment)",
       "budget": 2300,
       "accepted": 1867
+    },
+    "css-screen": {
+      "what": "Optional component CSS: screen (increment)",
+      "budget": 850,
+      "accepted": 517
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
@@ -593,13 +603,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 22500,
-      "accepted": 21834
+      "budget": 25000,
+      "accepted": 24238
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2500,
-      "accepted": 2395
+      "accepted": 2422
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -644,7 +654,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3300,
-      "accepted": 3233
+      "accepted": 3253
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -669,22 +679,22 @@
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3250,
-      "accepted": 3235
+      "accepted": 3232
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1150,
-      "accepted": 891
+      "accepted": 873
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 17104
+      "accepted": 17140
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21882
+      "accepted": 21832
     }
   }
 }

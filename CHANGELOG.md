@@ -72,6 +72,14 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New screen (`screen`, `screen-back`, `screen-zoom`): the screens of an app in one page, each a `<section>` with an
+  id that a link to `#its-id` opens. Without a script the address picks the screen and the back button goes back.
+  `@abgin/ui/screen` moves between them as on iPhone: a new screen slides in over the one before it, which drifts and
+  darkens, back slides it away, a swipe from the start edge follows the finger, a `screen-zoom` card grows into its
+  screen, and tab bar links switch with a fade. Reduced motion fades every change. The history keeps the way back and
+  where each screen was scrolled, so the back button, a reload, and a shared link all work
+  ([screen](docs/components/screen.md)).
+- In an app of several screens, each app bar follows the large title of its own screen.
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

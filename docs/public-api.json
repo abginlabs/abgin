@@ -494,6 +494,10 @@
           "types": "./dist/position.d.ts",
           "default": "./dist/position.js"
         },
+        "./screen": {
+          "types": "./dist/screen.d.ts",
+          "default": "./dist/screen.js"
+        },
         "./sheet": {
           "types": "./dist/sheet.d.ts",
           "default": "./dist/sheet.js"
@@ -656,6 +660,12 @@
           "originOf",
           "parsePlacement",
           "supportsAnchors"
+        ],
+        "./screen": [
+          "SCREEN_ATTRIBUTE",
+          "ScreenDetail",
+          "openScreen",
+          "screen"
         ],
         "./sheet": [
           "SheetDetail",
@@ -1244,6 +1254,11 @@
       "range-warning",
       "range-xl",
       "range-xs"
+    ],
+    "screen": [
+      "screen",
+      "screen-back",
+      "screen-zoom"
     ],
     "search": [
       "search",
@@ -2069,6 +2084,10 @@
     "--ab-range-thumb",
     "--ab-range-track",
     "--ab-range-track-size",
+    "--ab-screen-background",
+    "--ab-screen-dim",
+    "--ab-screen-parallax",
+    "--ab-screen-shadow",
     "--ab-scroll-gutter",
     "--ab-search-bg",
     "--ab-search-font-size",

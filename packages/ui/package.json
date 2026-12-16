@@ -116,6 +116,10 @@
       "types": "./dist/picker.d.ts",
       "default": "./dist/picker.js"
     },
+    "./screen": {
+      "types": "./dist/screen.d.ts",
+      "default": "./dist/screen.js"
+    },
     "./stepper": {
       "types": "./dist/stepper.d.ts",
       "default": "./dist/stepper.js"

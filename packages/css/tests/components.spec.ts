@@ -67,6 +67,7 @@ const OPTIONAL = [
   "list",
   "page-control",
   "picker",
+  "screen",
   "search",
   "segmented",
   "sheet",
@@ -485,6 +486,7 @@ describe("component stylesheets", () => {
     const withStateMix = new Set(["button", "file-input", "input", "select", "tabs", "textarea"]);
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
+    // A moving screen changes its progress in every frame; it does not inherit, so nothing inside the screen restyles.
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
@@ -495,6 +497,7 @@ describe("component stylesheets", () => {
             ? ["lead-start", "lead-end", "tail-start", "tail-end"].map((e) => `--ab-private-tabs-${e}`)
             : []),
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
+          ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
         ]),
       );
       expect(css, name).not.toMatch(/!important/);
