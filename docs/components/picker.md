@@ -151,6 +151,7 @@ flat and fades out at the top and bottom.
 | `--ab-picker-band` | the text color at 9% | The color of the band |
 | `--ab-picker-band-radius` | control radius | The corners of the band |
 | `--ab-picker-fade` | `0.35` | How faint the rows get at the top and bottom |
+| `--ab-picker-max` | `24rem` | The widest the picker gets in a wide form, about the width of a phone |
 
 A wheel centers its text. For a wheel of words, such as months, set `text-align: start` on it so they line up.
 

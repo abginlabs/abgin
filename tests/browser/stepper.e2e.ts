@@ -262,3 +262,18 @@ test("in right-to-left text the − is on the right; in glass the capsule is a g
   });
   expect(await page.locator("#s").evaluate((s) => getComputedStyle(s).backdropFilter)).toBe("none");
 });
+
+test("in a form field it is as wide as its buttons, not the whole field", async ({ page }) => {
+  await open(
+    page,
+    SHEETS,
+    `<div class="field" style="inline-size: 900px"><label class="field-label" for="n">Reviewers</label>
+      <div class="stepper" id="narrow">
+        <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer">−</button>
+        <input class="stepper-input" id="n" type="number" value="2" />
+        <button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button>
+      </div></div>`,
+  );
+  const width = await page.locator("#narrow").evaluate((stepper) => stepper.getBoundingClientRect().width);
+  expect(width).toBeLessThan(200);
+});

@@ -1950,6 +1950,7 @@
     "--ab-picker-fade",
     "--ab-picker-gap",
     "--ab-picker-inset",
+    "--ab-picker-max",
     "--ab-picker-row",
     "--ab-picker-rows",
     "--ab-picker-text",
