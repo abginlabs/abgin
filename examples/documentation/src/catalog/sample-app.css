@@ -53,6 +53,7 @@
   display: flex;
   flex-direction: column;
   align-items: start;
+  gap: 0.5rem;
   margin: 0;
   font-weight: 600;
   line-height: 1.2;
@@ -172,6 +173,11 @@
 /* The wheels of the time sheet sit in the middle, as on a phone. */
 .fern .picker {
   margin-inline: auto;
+}
+
+/* Messages sit above the tab bar. */
+.fern .toast-region {
+  inset-block-end: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 
 .fern-destructive {

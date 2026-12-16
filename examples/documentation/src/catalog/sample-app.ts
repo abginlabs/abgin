@@ -386,7 +386,8 @@ function render(): void {
 }
 
 // What you can do to a plant, from a swipe, its menu, its screen or the sheet of actions.
-const toaster = createToaster(scope, { placement: "block-start center", max: 2 });
+// Messages rise from the bottom, above the tab bar, where they cover no back button.
+const toaster = createToaster(scope, { placement: "block-end center", max: 2 });
 const toast = (message: string, undo?: () => void): void => {
   toaster.show({
     message,
