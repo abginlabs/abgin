@@ -102,6 +102,14 @@ test("a plant opened from Today goes back to Today, and shows how late it is", a
   await expect(page.locator("#plant-days")).toHaveText("5");
   await expect(page.locator("#plant-days-text")).toHaveText("days until it needs water");
   await expect(page.locator("#plant-back")).toHaveAttribute("aria-label", "Today");
+  // The message sits above the tab bar, so it covers neither the back button nor a tab.
+  const [message, back, bar] = await Promise.all(
+    [page.locator(".toast").first(), page.locator("#plant-back"), page.locator("#tabbar .tabbar")].map((l) =>
+      l.boundingBox(),
+    ),
+  );
+  expect(message!.y).toBeGreaterThan(back!.y + back!.height);
+  expect(message!.y + message!.height).toBeLessThanOrEqual(bar!.y);
   await page.locator("#plant-back").click();
   await settled(page);
   await expect(screen(page, "today")).toBeVisible();
