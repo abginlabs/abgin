@@ -272,16 +272,15 @@ async function swipe(page: Page, from: number, to: number, pause = 0): Promise<v
           }),
         );
       };
-      const frame = (): Promise<void> =>
+      // A finger moves about every 16 ms. Frames can't pace it: under test, WebKit may draw only a few a second.
+      const tick = (): Promise<void> =>
         new Promise((resolve) => {
-          requestAnimationFrame(() => {
-            resolve();
-          });
+          setTimeout(resolve, 16);
         });
       fire("pointerdown", from);
       for (let i = 1; i <= 8; i++) {
         // A finger lifts as it makes its last move, unless it pauses first.
-        if (i > 1) await frame();
+        if (i > 1) await tick();
         fire("pointermove", from + ((to - from) * i) / 8);
       }
       if (pause) await new Promise((resolve) => setTimeout(resolve, pause));
