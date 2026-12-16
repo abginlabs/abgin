@@ -21,6 +21,9 @@ Use a table for data that readers compare across rows and columns.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=table), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [selection example](../../examples/documentation/data-entry.html#table) uses a checkbox in each row, with application code updating the selected-row presentation. At narrow widths, the wrapper scrolls horizontally.
 
 ## Classes

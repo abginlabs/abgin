@@ -32,6 +32,9 @@ The toaster generates the DOM below. Applications can style these elements.
 </section>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=toast), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Use the [task feedback example](../../examples/documentation/feedback.html#toast) to see completion posted to a local toaster without moving focus.
 
 ## Classes

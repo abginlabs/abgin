@@ -26,6 +26,9 @@ For Glass, also import `@abgin/css/glass/sheet.css`. For the drag, mount `@abgin
 </dialog>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=sheet), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 It is a real `<dialog>`, so the browser opens it, keeps focus inside, returns focus when it closes, and closes it
 with Escape. `closedby="any"` lets a tap outside close it too.
 

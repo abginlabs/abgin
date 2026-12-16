@@ -15,6 +15,9 @@ a drop zone.
 <input type="file" class="file-input" id="photo" accept="image/*">
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=file-input), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 It looks like a [text field](input.md) with a soft button at its start. The browser writes the name of the chosen
 file after the button, or how many files there are, in its own words and language.
 

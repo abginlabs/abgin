@@ -16,6 +16,9 @@ Use a dropdown to open a nearby panel of commands, links, or form controls.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=dropdown), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 In the [review commands example](../../examples/documentation/navigation.html#dropdown), press Down Arrow on **Review status**, choose a command, and check where focus returns.
 
 ## Classes

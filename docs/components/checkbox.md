@@ -11,6 +11,9 @@ Use a checkbox for a choice that can be checked, unchecked, or mixed.
 </label>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=checkbox), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [native checkbox in the form example](../../examples/documentation/data-entry.html#checkbox). Its label and Space key both toggle the same control.
 
 ## Classes

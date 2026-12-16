@@ -39,6 +39,9 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
 </header>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=appbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## Group the buttons
 
 A button on its own is a round surface of its own. Put related icon buttons in a `.appbar-group` and they share one

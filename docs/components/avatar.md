@@ -16,6 +16,9 @@ Contacts on iPhone.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=avatar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [release card example](../../examples/documentation/reading.html#avatar) shows who is reviewing a release as a small
 stack of avatars.
 

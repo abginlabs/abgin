@@ -12,6 +12,9 @@ Use an alert for feedback that belongs next to a page section or task, such as t
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=alert), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#alert) keeps its instructions next to the controls. Use the same placement when the message belongs to a single task.
 
 ## Classes

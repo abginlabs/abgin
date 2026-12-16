@@ -17,6 +17,9 @@ Use a drawer for navigation, filters, or details that open from the edge of the 
 </dialog>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=drawer), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [Drawer example](../../examples/documentation/overlays.html#drawer) for native and enhanced opening, closing, and focus behavior.
 
 ## Classes

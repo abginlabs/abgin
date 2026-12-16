@@ -87,6 +87,16 @@
   glass text. It works in Standard and Glass, light and dark, and in English or Persian, right to left.
 - An avatar in a list row's leading tile now takes the size of the tile and keeps its own circle and color, and an
   indicator on it is no longer cut off ([list](docs/components/list.md#icon-tiles)).
+- New component playground in the examples ([playground.html](examples/documentation/playground.html)). Pick any of
+  the 57 components and change its color, size, variant, shape, and state, switch between Standard and Glass, light and
+  dark, left to right and right to left, and a phone or a wide screen. The code below it is written from what the
+  preview shows, for plain HTML, React, and Vue, ready to copy. The token table lists every custom property of the
+  component with its default; type a value and the preview changes, and the CSS tab shows what to add to your
+  stylesheet. Every component page links to it, and the docs website can embed it
+  ([how](docs/website-handoff/documentation-consumption-guide.md#embed-the-playground-on-component-pages)).
+- The browser tests now run the automated accessibility checks on every component in the playground, in eight looks and
+  in each of its states. They found that a disabled calendar faded without saying so: `@abgin/ui/calendar` now marks it
+  `aria-disabled="true"` as well ([calendar](docs/components/calendar.md#disabled)).
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

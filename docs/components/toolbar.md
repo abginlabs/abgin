@@ -15,6 +15,9 @@ Use a toolbar to group related commands into one Tab stop, with arrow keys to mo
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=toolbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [review commands example](../../examples/documentation/navigation.html#toolbar) keeps commands in one Tab stop. Use the arrows to reach the next command.
 
 ## Classes

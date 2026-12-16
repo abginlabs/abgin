@@ -17,6 +17,9 @@ For the glass look, also import `@abgin/css/glass/stepper.css`. The buttons need
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=stepper), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { stepper } from "@abgin/ui/stepper";
 

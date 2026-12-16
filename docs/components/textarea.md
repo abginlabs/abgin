@@ -9,6 +9,9 @@ Use a textarea for free-form text that can span multiple lines.
 <textarea class="textarea" id="message" name="message" rows="3"></textarea>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=textarea), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [form example](../../examples/documentation/data-entry.html#textarea) includes a labeled textarea for notes that may span several lines.
 
 ## Classes

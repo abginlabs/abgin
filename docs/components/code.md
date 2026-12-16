@@ -16,6 +16,9 @@ The same optional sheet styles inline literals, filenames, examples, and command
 </figure>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=code), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [annotated source example](../../examples/documentation/code.html#code) shows how to keep Clipboard text exact while styling lines and displaying a language label.
 
 ## Classes

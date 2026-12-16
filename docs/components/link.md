@@ -8,6 +8,9 @@ Use a link for navigation within a sentence or paragraph.
 <p>Read the <a class="link" href="/terms">terms</a>.</p>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=link), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Follow the [release summary link](../../examples/documentation/reading.html#link) to see inline navigation alongside ordinary text.
 
 ## Classes

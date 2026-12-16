@@ -249,10 +249,13 @@ test.describe("with @abgin/ui/calendar", () => {
     await expect(page.locator("#cal .calendar-day:not(:disabled)")).toHaveCount(0);
     await expect(page.locator("#cal .calendar-button:not(:disabled)")).toHaveCount(0);
     expect(await page.locator("#cal").evaluate((el) => getComputedStyle(el).opacity)).toBe("0.5");
+    // Disabled as a whole for a screen reader too, the month and the weekday names included.
+    await expect(page.locator("#cal")).toHaveAttribute("aria-disabled", "true");
     await page.locator("#cal input").evaluate((input) => {
       input.removeAttribute("disabled");
     });
     await expect(page.locator("#cal .calendar-day:disabled")).toHaveCount(0);
+    await expect(page.locator("#cal")).not.toHaveAttribute("aria-disabled");
     await page.locator("form").evaluate((form: HTMLFormElement) => {
       form.reset();
     });

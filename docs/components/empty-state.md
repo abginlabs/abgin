@@ -16,6 +16,9 @@ why the space is empty and what to do next, so an empty screen never looks broke
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=empty-state), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The [tab bar example](../../examples/documentation/tabbar.html#empty-state) shows it when a search finds no mixes, with
 a button that clears the search.
 

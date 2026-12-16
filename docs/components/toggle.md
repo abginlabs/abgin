@@ -11,6 +11,9 @@ Use a toggle for an on or off setting that takes effect immediately, like Wi-Fi 
 </label>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=toggle), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [setting in the form example](../../examples/documentation/data-entry.html#toggle). Its name stays the same while the browser announces the checked state.
 
 It is a real checkbox, so forms, labels, Space, and `checked` work as usual. The `switch` attribute makes Safari on

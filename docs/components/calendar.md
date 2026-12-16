@@ -15,6 +15,9 @@ stylesheet, and mount `@abgin/ui/calendar`, or use `@abgin/ui/auto`, which loads
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=calendar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { calendar } from "@abgin/ui/calendar";
 
@@ -153,7 +156,8 @@ their look in each appearance. Its circles are tints of the color, so they read 
 
 ## Disabled
 
-Disable the input to stop the whole calendar. It fades, and the days and arrows stop answering. A `readonly` input
+Disable the input to stop the whole calendar. It fades, and the days and arrows stop answering. The script also marks
+the calendar `aria-disabled="true"`, so a screen reader says the month and the days are unavailable. A `readonly` input
 keeps its month browsable but its value fixed.
 
 ```html

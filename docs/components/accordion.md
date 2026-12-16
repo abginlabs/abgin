@@ -18,6 +18,9 @@ disclosure behavior.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=accordion), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 Open the [release questions example](../../examples/documentation/reading.html#accordion). The two disclosures share a `name`, so opening one closes the other in browsers that support named groups.
 
 ## Classes

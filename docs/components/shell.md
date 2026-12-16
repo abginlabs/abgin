@@ -49,6 +49,9 @@ together with the [Sidebar](sidebar.md).
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=shell), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## How it adapts
 
 | Width of the shell  | Sidebar                                      | Outline (`shell-aside`) | Menu button (`shell-toggle`) |

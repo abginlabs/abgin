@@ -12,6 +12,9 @@ Use a popover to reveal supplementary content or controls beside a trigger.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=popover), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [review criteria example](../../examples/documentation/navigation.html#popover) shows a short panel with a close button. The trigger opens it with native popover markup.
 
 ## Classes

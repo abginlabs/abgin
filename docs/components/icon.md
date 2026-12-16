@@ -18,6 +18,9 @@ Import `@abgin/css/components/icon.css` or `abgin/components/icon.css` alongside
 </button>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=icon), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Any SVG works this way. You can also use an icon font: load the font's stylesheet and add `icon` next to the font's
 own classes on its `<i>` element, for example beside Font Awesome's `fa-solid fa-house`.
 

@@ -10,6 +10,9 @@ Use a divider to separate sections or items in a row. It can also display a shor
 <div class="divider" role="separator" aria-orientation="vertical"></div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=divider), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 In the [reading example](../../examples/documentation/reading.html#divider), a thematic break separates the release summary from the questions below.
 
 ## Classes

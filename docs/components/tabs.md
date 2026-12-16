@@ -15,6 +15,9 @@ Use tabs to switch between panels that share a place on the page.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=tabs), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 In the [release updates example](../../examples/documentation/navigation.html#tabs), press Right Arrow from **Added** to bring **Fixed** into view.
 
 ## Classes

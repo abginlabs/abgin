@@ -17,6 +17,9 @@ stylesheet. For the glass letters, also import `@abgin/css/glass/display-text.cs
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=display-text), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 It needs no JavaScript. The letters stay real text, so screen readers read them, and people can select and copy them.
 To keep a clock current, change the text as you would anywhere else; the glass follows the new digits.
 

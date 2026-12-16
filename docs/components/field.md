@@ -12,6 +12,9 @@ Use a field to lay out a form control with its label, hint, and validation messa
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=field), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 A group of controls is a `<fieldset>` with a `<legend>`:
 
 ```html

@@ -354,6 +354,24 @@
           "interaction": "native"
         }
       }
+    },
+    {
+      "id": "playground",
+      "page": "playground.html",
+      "sources": [
+        "src/catalog/playground.css",
+        "src/catalog/playground.ts",
+        "src/catalog/playground-code.ts",
+        "src/catalog/playground-specimens.ts",
+        "src/catalog/icons.ts"
+      ],
+      "components": {}
+    },
+    {
+      "id": "playground-stage",
+      "page": "playground-stage.html",
+      "sources": ["src/catalog/playground-stage.css", "src/catalog/playground-stage.ts"],
+      "components": {}
     }
   ]
 }

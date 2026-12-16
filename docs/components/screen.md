@@ -35,6 +35,9 @@ it when a page has a screen.
 </section>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=screen), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { screen } from "@abgin/ui/screen";
 

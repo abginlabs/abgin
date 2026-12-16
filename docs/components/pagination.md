@@ -17,6 +17,9 @@ Use pagination to navigate result pages. Your server or application generates th
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=pagination), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 Follow **Next** in the [release updates example](../../examples/documentation/navigation.html#pagination). Page 2 marks itself current and disables Next at the boundary.
 
 ## Classes

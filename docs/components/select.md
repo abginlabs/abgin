@@ -12,6 +12,9 @@ Use a native select when a user chooses from a predefined list.
 </select>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=select), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [native select in the form example](../../examples/documentation/data-entry.html#select) to choose one option with the browser's built-in controls.
 
 ## Classes

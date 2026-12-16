@@ -15,6 +15,9 @@ and the search tokens on iPhone. A [badge](badge.md) only shows something; a chi
 <span class="chip">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=chip), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [data entry example](../../examples/documentation/data-entry.html#chip) picks what to check for with filter chips
 and lists the watchers of a review as chips you can remove.
 

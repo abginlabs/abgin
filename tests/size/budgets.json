@@ -169,7 +169,7 @@
     "js-calendar": {
       "what": "One behavior with its runtime: calendar",
       "budget": 4000,
-      "accepted": 3604
+      "accepted": 3656
     },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
@@ -604,12 +604,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 25000,
-      "accepted": 24238
+      "accepted": 24269
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2500,
-      "accepted": 2411
+      "accepted": 2424
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -654,7 +654,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3300,
-      "accepted": 3248
+      "accepted": 3250
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
