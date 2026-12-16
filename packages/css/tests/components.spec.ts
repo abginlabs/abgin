@@ -59,6 +59,7 @@ const OPTIONAL = [
   "context-menu",
   "display-text",
   "icon",
+  "indicator",
   "kbd",
   "list",
   "page-control",

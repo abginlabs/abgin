@@ -184,6 +184,10 @@
           "anchor": "alert",
           "interaction": "static"
         },
+        "indicator": {
+          "anchor": "indicator",
+          "interaction": "static"
+        },
         "progress": {
           "anchor": "progress",
           "interaction": "enhanced"

@@ -6,6 +6,7 @@
     <title>Task feedback with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
     <link rel="stylesheet" href="@abgin/css/components/skeleton.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/feedback.ts"></script>
@@ -59,6 +60,30 @@
         </ul>
         <p class="visually-hidden" id="people-status" role="status">Loading reviewers…</p>
         <button type="button" class="btn" id="load-people">Load again</button>
+      </section>
+
+      <section id="indicator" aria-labelledby="notices-title">
+        <h2 id="notices-title">Notifications</h2>
+        <p>A count or a dot on a corner says that something is waiting. The news is in the name of what it marks.</p>
+        <div class="example-row">
+          <span class="indicator">
+            <button type="button" class="btn btn-square" aria-label="Inbox, 3 unread">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 13h4l1.5 2.5h5L16 13h4M5.5 6.5 4 13v5h16v-5l-1.5-6.5h-13Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="indicator-item" aria-hidden="true">3</span>
+          </span>
+          <span class="indicator indicator-circle indicator-bottom indicator-success">
+            <span class="avatar" role="img" aria-label="Mina Rahimi, online">MR</span>
+            <span class="indicator-item" aria-hidden="true"></span>
+          </span>
+        </div>
       </section>
 
       <section id="toast" aria-labelledby="toast-title">
