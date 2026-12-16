@@ -64,6 +64,8 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}" role="status"><span>Saved</span></div>`;
     case "toast":
       return `<div class="${cls}" role="status"><span>Saved</span></div>`;
+    case "stepper":
+      return `<div class="${cls}"><button type="button" class="stepper-button probe" aria-label="Less">−</button><input class="stepper-input probe" type="number" value="1" aria-label="x"><button type="button" class="stepper-button" aria-label="More">+</button></div>`;
     case "spinner":
       return `<span class="${cls}" aria-hidden="true"></span>`;
     case "search":
@@ -95,6 +97,23 @@ function markup(c: Published, cls: string): string {
       return `<div class="${cls}"><button type="button" class="btn probe">x</button></div>`;
     case "tabs":
       return `<div class="${cls}"><div class="tabs-list probe" role="tablist"><button type="button" class="tab probe" role="tab" aria-selected="true">x</button><button type="button" class="tab probe" role="tab" aria-selected="false">y</button></div></div>`;
+    case "calendar":
+      // What @abgin/ui/calendar draws: an arrow, a chosen day, and today chosen.
+      return `<div class="${cls}"><div class="calendar-header"><span class="calendar-title">x</span><span><button type="button" class="calendar-button probe" aria-label="x"></button></span></div><div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row"><span role="gridcell" aria-selected="true"><button type="button" class="calendar-day probe">1</button></span><span role="gridcell" aria-selected="true"><button type="button" class="calendar-day probe" aria-current="date">2</button></span></div></div></div></div>`;
+    case "chip":
+      // On, so that it shows its color.
+      return `<label class="${cls}"><input type="checkbox" checked>On</label>`;
+    case "indicator":
+      // Without a host it has no box of its own, so its size shows in the item.
+      return `<span class="${cls}"><span class="indicator-item probe">3</span></span>`;
+    case "file-input":
+      return `<input type="file" class="${cls}" aria-label="x">`;
+    case "skeleton":
+      return `<div class="${cls}" aria-hidden="true"></div>`;
+    case "avatar":
+      return `<span class="${cls}" role="img" aria-label="x">AB</span>`;
+    case "page-control":
+      return `<nav class="${cls}" aria-label="x"><a class="page-control-dot probe" href="#x" aria-current="true" aria-label="1"></a><a class="page-control-dot probe" href="#y" aria-label="2"></a></nav>`;
     case "breadcrumbs":
     case "pagination":
       return `<nav class="${cls}"><ol><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;
@@ -237,3 +256,33 @@ for (const appearance of ["standard", "glass"] as const)
         expect(checked).toBeGreaterThan(200);
         expect(problems).toEqual([]);
       });
+
+test("the hidden attribute hides every component, also one that sets its own display", async ({ page }) => {
+  const sheets = components.flatMap((c) =>
+    c.optional ? [`${DIST}/${c.css}`, ...(c.glass ? [`${DIST}/${c.glass}`] : [])] : [],
+  );
+  await open(page, [CSS.all, ...sheets], '<div id="host"></div>');
+  const shown = await page.evaluate(
+    (list) => {
+      const host = document.getElementById("host") as HTMLElement;
+      return list
+        .filter(([, html]) => {
+          host.innerHTML = html;
+          const root = host.firstElementChild as Element;
+          root.setAttribute("hidden", "");
+          return getComputedStyle(root).display !== "none";
+        })
+        .map(([name]) => name);
+    },
+    components.map((c) => [c.base, markup(c, c.base)] as const),
+  );
+  expect(shown).toEqual([]);
+
+  // hidden="until-found" keeps the browser's own way of hiding, so find in page can still open it.
+  const found = await page.evaluate(() => {
+    const host = document.getElementById("host") as HTMLElement;
+    host.innerHTML = '<div class="card" hidden="until-found">x</div>';
+    return "onbeforematch" in host ? getComputedStyle(host.firstElementChild as Element).display : "flex";
+  });
+  expect(found).toBe("flex");
+});

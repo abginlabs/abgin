@@ -1,0 +1,108 @@
+/* Indicator: a count or a dot on the corner of something, like the red count on an app icon or a tab on iPhone, or the
+   green dot on the picture of someone who is online.
+   <span class="indicator"><button class="btn" aria-label="Inbox, 3 unread">…</button>
+     <span class="indicator-item" aria-hidden="true">3</span></span>
+   The item sits with its middle on the top end corner. With text it is a capsule that grows toward the start; empty, it
+   is a dot. indicator-bottom and indicator-start move it to another corner, and indicator-circle moves it onto the edge
+   of a round thing, such as an avatar. It is red unless a color class says otherwise, and it pops in when it appears. */
+
+@layer abgin.components {
+  .indicator {
+    --ab-indicator-color: initial;
+    --ab-indicator-content: initial;
+    /* How tall a count is; a dot is half as big. */
+    --ab-indicator-size: 1.25rem;
+    --ab-indicator-dot: calc(var(--ab-indicator-size) / 2);
+    /* How far in from the corner the middle of the item sits: none on a square, onto the edge on a circle. */
+    --ab-indicator-inset: 0%;
+    --ab-indicator-ring: var(--ab-color-base-100);
+    --ab-indicator-ring-width: var(--ab-border-width-strong);
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    vertical-align: middle;
+  }
+
+  .indicator-item {
+    --ab-private-indicator-half: calc(var(--ab-indicator-size) / 2);
+    --ab-private-indicator-reach: calc(var(--ab-indicator-inset) - var(--ab-private-indicator-half));
+
+    position: absolute;
+    inset-block-start: var(--ab-private-indicator-reach);
+    inset-inline-end: var(--ab-private-indicator-reach);
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--ab-indicator-size);
+    block-size: var(--ab-indicator-size);
+    /* Narrow enough that one digit stays a circle. */
+    padding-inline: calc(var(--ab-indicator-size) * 0.25);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-indicator-color, var(--ab-color-error));
+    box-shadow: 0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring);
+    color: var(--ab-indicator-content, var(--ab-color-error-content));
+    font: var(--ab-weight-semibold) calc(var(--ab-indicator-size) * 0.65) / 1 var(--ab-font-sans);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    /* 99+ keeps its plus sign at the end in a right-to-left page. */
+    unicode-bidi: plaintext;
+    pointer-events: none;
+    /* It pops in when it appears, on the snappy spring. Reduced motion shows it at once. */
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  @starting-style {
+    .indicator-item {
+      scale: 0;
+    }
+  }
+  .indicator-item:empty {
+    --ab-private-indicator-half: calc(var(--ab-indicator-dot) / 2);
+
+    min-inline-size: 0;
+    inline-size: var(--ab-indicator-dot);
+    block-size: var(--ab-indicator-dot);
+    padding: 0;
+  }
+
+  .indicator-bottom > .indicator-item {
+    inset-block-start: auto;
+    inset-block-end: var(--ab-private-indicator-reach);
+  }
+  .indicator-start > .indicator-item {
+    inset-inline-end: auto;
+    inset-inline-start: var(--ab-private-indicator-reach);
+  }
+  /* On a circle the corner is outside it: move in to where the edge crosses the diagonal (1 - 1/√2 of the size). */
+  .indicator-circle {
+    --ab-indicator-inset: 14.6%;
+  }
+
+  /* @colors */
+
+  .indicator-xs {
+    --ab-indicator-size: 0.875rem;
+  }
+  .indicator-sm {
+    --ab-indicator-size: 1rem;
+  }
+  .indicator-md {
+    --ab-indicator-size: 1.25rem;
+  }
+  .indicator-lg {
+    --ab-indicator-size: 1.5rem;
+  }
+  .indicator-xl {
+    --ab-indicator-size: 1.75rem;
+  }
+
+  @media (forced-colors: active) {
+    .indicator-item {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      box-shadow: 0 0 0 var(--ab-indicator-ring-width) Canvas;
+      color: HighlightText;
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Use a popover to reveal supplementary content or controls beside a trigger.
 
+**Any screen.**
+
 ```html
 <button type="button" class="btn" popovertarget="share">Share</button>
 <div class="popover" popover id="share" role="dialog" aria-label="Share">

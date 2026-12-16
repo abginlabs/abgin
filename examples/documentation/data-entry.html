@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Form validation and table selection with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
+    <link rel="stylesheet" href="@abgin/css/components/picker.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/data-entry.ts"></script>
   </head>
@@ -51,14 +59,132 @@
             ></label
           >
         </fieldset>
+        <fieldset class="field" id="chip">
+          <legend class="field-label">Check for</legend>
+          <div class="chip-group">
+            <label class="chip"><input type="checkbox" name="check" value="spelling" checked /> Spelling</label>
+            <label class="chip"><input type="checkbox" name="check" value="links" /> Broken links</label>
+            <label class="chip"><input type="checkbox" name="check" value="contrast" checked /> Color contrast</label>
+            <label class="chip"><input type="checkbox" name="check" value="alt-text" /> Alt text</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field-label" id="watchers-title">Watchers</span>
+          <div class="chip-group" id="watchers" role="list" aria-labelledby="watchers-title" tabindex="-1">
+            <span class="chip" role="listitem"
+              >Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button
+            ></span>
+            <span class="chip" role="listitem"
+              >Arash Karimi<button type="button" class="chip-remove" aria-label="Remove Arash Karimi"></button
+            ></span>
+            <span class="chip" role="listitem"
+              >Sara Nouri<button type="button" class="chip-remove" aria-label="Remove Sara Nouri"></button
+            ></span>
+          </div>
+          <div class="combobox" id="combobox">
+            <input
+              class="input"
+              id="add-watcher"
+              list="people"
+              placeholder="Add a watcher"
+              aria-label="Add a watcher"
+            />
+            <datalist id="people">
+              <option value="Mina Rahimi" disabled>Design</option>
+              <option value="Arash Karimi" disabled>Engineering</option>
+              <option value="Sara Nouri" disabled>Writing</option>
+              <option value="Leila Ahmadi">Research</option>
+              <option value="Omid Farahani">Support</option>
+              <option value="Neda Sadeghi">Marketing</option>
+              <option value="Kian Moradi">Product</option>
+            </datalist>
+          </div>
+        </div>
         <div class="field">
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
           <output for="range" id="review-length" class="field-hint">30 minutes</output>
         </div>
         <div class="field">
+          <label for="review-day" class="field-label">Review date</label>
+          <div class="calendar" id="calendar">
+            <input
+              id="review-day"
+              type="date"
+              name="day"
+              value="2026-12-18"
+              min="2026-12-01"
+              aria-describedby="review-date"
+            />
+          </div>
+          <output id="review-date" class="field-hint">Friday, December 18</output>
+        </div>
+        <div class="field">
+          <p class="field-label" id="time-title">Review time</p>
+          <fieldset class="picker" id="picker" aria-labelledby="time-title" aria-describedby="review-time">
+            <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+              <label class="picker-item"><input type="radio" name="hour" value="1" /><span>1</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="2" /><span>2</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="3" /><span>3</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="4" /><span>4</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="5" /><span>5</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="6" /><span>6</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="7" /><span>7</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="8" /><span>8</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="9" checked /><span>9</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="10" /><span>10</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="11" /><span>11</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="12" /><span>12</span></label>
+            </div>
+            <div class="picker-wheel" role="radiogroup" aria-label="Minute">
+              <label class="picker-item"><input type="radio" name="minute" value="00" /><span>00</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="05" /><span>05</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="10" /><span>10</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="15" /><span>15</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="20" /><span>20</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="25" /><span>25</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="30" checked /><span>30</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="35" /><span>35</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="40" /><span>40</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="45" /><span>45</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="50" /><span>50</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="55" /><span>55</span></label>
+            </div>
+            <div class="picker-wheel" role="radiogroup" aria-label="AM or PM">
+              <label class="picker-item"><input type="radio" name="half" value="am" checked /><span>AM</span></label>
+              <label class="picker-item"><input type="radio" name="half" value="pm" /><span>PM</span></label>
+            </div>
+          </fieldset>
+          <output id="review-time" class="field-hint">9:30 AM</output>
+        </div>
+        <div class="field">
+          <label for="reviewers" class="field-label">Reviewers</label>
+          <div class="stepper" id="stepper">
+            <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer reviewers">−</button>
+            <input id="reviewers" class="stepper-input" name="reviewers" type="number" value="2" min="1" max="5" />
+            <button type="button" class="stepper-button" tabindex="-1" aria-label="More reviewers">+</button>
+          </div>
+        </div>
+        <div class="field">
           <label for="textarea" class="field-label">Notes</label>
           <textarea id="textarea" class="textarea" name="notes" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <span class="field-label" id="attachments-title">Attachments</span>
+          <label class="file-input-zone" id="file-input">
+            <input type="file" class="file-input" name="attachments" multiple aria-labelledby="attachments-title" />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <strong>Drop screenshots or files here</strong>
+            <span>or click to choose them</span>
+          </label>
         </div>
         <label class="field-inline"
           ><input id="checkbox" class="checkbox" type="checkbox" name="include-draft" /><span class="field-label"

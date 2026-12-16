@@ -52,9 +52,21 @@
       "types": "./dist/drawer.d.ts",
       "default": "./dist/drawer.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "default": "./dist/combobox.js"
+    },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "default": "./dist/context-menu.js"
+    },
     "./dropdown": {
       "types": "./dist/dropdown.d.ts",
       "default": "./dist/dropdown.js"
+    },
+    "./file-input": {
+      "types": "./dist/file-input.d.ts",
+      "default": "./dist/file-input.js"
     },
     "./focus": {
       "types": "./dist/focus.d.ts",
@@ -91,6 +103,30 @@
     "./sheet": {
       "types": "./dist/sheet.d.ts",
       "default": "./dist/sheet.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
+    },
+    "./page-control": {
+      "types": "./dist/page-control.d.ts",
+      "default": "./dist/page-control.js"
+    },
+    "./picker": {
+      "types": "./dist/picker.d.ts",
+      "default": "./dist/picker.js"
+    },
+    "./screen": {
+      "types": "./dist/screen.d.ts",
+      "default": "./dist/screen.js"
+    },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "default": "./dist/stepper.js"
+    },
+    "./swipe": {
+      "types": "./dist/swipe.d.ts",
+      "default": "./dist/swipe.js"
     },
     "./tabbar": {
       "types": "./dist/tabbar.d.ts",

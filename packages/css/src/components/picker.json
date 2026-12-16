@@ -1,0 +1,15 @@
+{
+  "name": "picker",
+  "base": "picker",
+  "category": "forms",
+  "native": "<fieldset> of wheels, each a group of <label> with <input type=\"radio\">",
+  "optional": true,
+  "parts": ["wheel", "item", "label"],
+  "exceptions": {
+    "color": "The value sits on a gray band and the text keeps the color around it, as on iOS.",
+    "size": "A picker has one size, as on iOS; --ab-picker-row and --ab-picker-text change it."
+  },
+  "javascript": "optional",
+  "module": "picker",
+  "surfaces": []
+}

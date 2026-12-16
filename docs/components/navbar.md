@@ -2,6 +2,8 @@
 
 Use a navbar for a site’s brand, main links, and actions. Mark the current page from your application.
 
+**Any screen.**
+
 ```html
 <nav class="navbar" aria-label="Main">
   <a class="navbar-brand" href="/">Abgin</a>

@@ -2,6 +2,8 @@
 
 Use a tooltip for a short, supplemental description of a control. It appears on hover or keyboard focus.
 
+**Any screen**, but phones have no hover, so never put anything only in a tooltip.
+
 ```html
 <button type="button" class="btn btn-square" aria-label="Save" aria-describedby="save-tip">S</button>
 <span class="tooltip" role="tooltip" popover="manual" id="save-tip">Saves the document (Ctrl+S)</span>

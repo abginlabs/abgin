@@ -2,6 +2,8 @@
 
 Use a modal when a decision or task needs the user’s attention before they return to the page.
 
+**Any screen.**
+
 ```html
 <button type="button" class="btn btn-error" command="show-modal" commandfor="delete-file">Delete</button>
 
@@ -29,20 +31,69 @@ Element: `<dialog>`. JavaScript: optional (`@abgin/ui/modal`).
 | `modal-box` | The visible box |
 | `modal-title` | The heading |
 | `modal-actions` | A row of buttons at the end |
+| `modal-alert` | An alert: a short question and two or three answers, as on a phone. See [Alerts](#alerts) |
 | `modal-xs`, `modal-sm`, `modal-md`, `modal-lg`, `modal-xl` | Size; `md` is the default |
 
 Opening a native `<dialog>` modally puts it in the top layer and makes the background inert. The browser manages focus
 and Escape. Use `closedby="any"` to allow an outside press to close it, or `closedby="none"` to require an explicit
 close action.
 
+## Alerts
+
+An alert asks one short question and offers two or three answers, like the alerts on a phone. Add `modal-alert` to
+the dialog and `role="alertdialog"`, so screen readers announce it as an alert.
+
+```html
+<button type="button" class="btn btn-error" command="show-modal" commandfor="delete-photo">Delete photo</button>
+
+<dialog class="modal modal-alert" id="delete-photo" role="alertdialog" aria-labelledby="delete-photo-title"
+  aria-describedby="delete-photo-text">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="delete-photo-title">Delete this photo?</h2>
+    <p id="delete-photo-text">It will be deleted from all your devices.</p>
+    <div class="modal-actions">
+      <button class="btn btn-soft" value="cancel" autofocus>Cancel</button>
+      <button class="btn btn-error" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+```
+
+The box is 300 px wide, with round corners and the text at the start. The buttons become capsules across its width.
+Two sit side by side, and three or more go one above the other. A button whose label needs more than half the width
+gets a line of its own.
+
+- Write the title as the question, such as "Delete this photo?", and keep the message to a sentence or two.
+- Label the buttons with what they do, such as "Delete", not "Yes" and "OK".
+- Use the button colors to say what each answer is: `btn-soft` for Cancel, `btn-error` for an action that destroys
+  something, and `btn-primary` for the answer most people choose.
+- Put Cancel first and start on it with `autofocus`, so Enter never destroys anything by accident. With three or more
+  answers, put Cancel last.
+- Leave out `closedby="any"`: an alert waits for an answer, and Escape still cancels it.
+
+The text starts at the reading edge, as alerts on current phones do. For centered text, add `style="text-align:
+center"` to the box. A size class after `modal-alert`, such as `modal-sm`, makes the box wider.
+
 ## How it moves
 
 | Moment | What you see |
 |---|---|
 | Open | The box fades in and rises a little into place, and the scrim fades in behind it |
+| An alert opens | The box fades in and settles from a little larger, with a quick spring, instead of rising |
 | Close | The box and the scrim fade out |
 
 With reduced motion it appears and disappears at once.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-modal-size` | 512 px, 300 px for an alert | The width of the box. The size classes set it. |
+| `--ab-modal-scrim` | the theme's scrim | The dimmed page behind. It is lighter in Glass. |
+| `--ab-modal-rise` | 16 px, none for an alert | How far the box rises into place as it opens. |
+| `--ab-modal-padding` | 24 px, 20 px for an alert | The space inside the box. |
+| `--ab-modal-radius` | 16 px, 32 px for an alert | The corners of the box. |
+| `--ab-modal-bg`, `--ab-modal-border`, `--ab-modal-shadow` | `base-100`, the border color, a high shadow | The box itself. |
 
 ## JavaScript
 

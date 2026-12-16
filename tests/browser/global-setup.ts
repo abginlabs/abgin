@@ -1,6 +1,7 @@
 // Generates the stylesheets that the prefix and Tailwind tests load (BUILD_AND_DISTRIBUTION.md sections 5 and 7): the
 // prefixed @abgin/css, and the output of the Tailwind CSS plugin for every Abgin class, as Tailwind writes it in
-// development (nested) and as its production build writes it (flattened and minified by Lightning CSS).
+// development (nested) and as its production build writes it (flattened and minified by Lightning CSS). It also builds
+// Fern, the sample app of the examples, against the built packages.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -9,6 +10,7 @@ import { chromium, firefox, type FullConfig } from "@playwright/test";
 import { transform } from "lightningcss";
 import { prefixCss } from "../../packages/css/scripts/prefix.ts";
 import { build } from "../../packages/tailwind/tests/compile.ts";
+import { buildSampleApp } from "./sample-app-build.ts";
 
 /** The browsers Tailwind CSS 4.3 optimizes its output for (`@tailwindcss/node`): Safari 16.4, Chrome 111, Firefox 128. */
 const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
@@ -46,6 +48,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const out = join(root, "tests", "browser", ".generated");
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "abgin.ab.css"), prefixCss(source, "ab-"));
+  await buildSampleApp(root, out);
 
   const classes = JSON.parse(readFileSync(join(root, "packages", "css", "dist", "classes.json"), "utf8")) as {
     components: Record<string, { classes: string[] }>;

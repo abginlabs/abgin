@@ -11,7 +11,44 @@ const result = document.querySelector<HTMLElement>("#task-result")!;
 const knownTotal = document.querySelector<HTMLButtonElement>("#known-total")!;
 const unknownTotal = document.querySelector<HTMLButtonElement>("#unknown-total")!;
 const showNotice = document.querySelector<HTMLButtonElement>("#show-notice")!;
+const people = document.querySelector<HTMLUListElement>("#people")!;
+const peopleStatus = document.querySelector<HTMLElement>("#people-status")!;
+const loadPeople = document.querySelector<HTMLButtonElement>("#load-people")!;
+const placeholders = people.innerHTML;
+const REVIEWERS = [
+  { name: "Mina Rahimi", role: "Design", initials: "MR", color: "avatar-primary" },
+  { name: "Arash Karimi", role: "Engineering", initials: "AK", color: "avatar-success" },
+  { name: "Sara Nouri", role: "Writing", initials: "SN", color: "avatar-accent" },
+];
 let timer: number | undefined;
+let peopleTimer: number | undefined;
+
+/** Shows the placeholders, then the reviewers a moment later, as if they came from a server. */
+function showReviewers() {
+  window.clearTimeout(peopleTimer);
+  people.innerHTML = placeholders;
+  people.setAttribute("aria-busy", "true");
+  peopleStatus.textContent = "Loading reviewers…";
+  peopleTimer = window.setTimeout(() => {
+    people.replaceChildren(
+      ...REVIEWERS.map(({ name, role, initials, color }) => {
+        const item = document.createElement("li");
+        const avatar = document.createElement("span");
+        avatar.className = `avatar ${color}`;
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = initials;
+        const text = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = name;
+        text.append(strong, document.createElement("br"), role);
+        item.append(avatar, text);
+        return item;
+      }),
+    );
+    people.setAttribute("aria-busy", "false");
+    peopleStatus.textContent = "Three reviewers loaded.";
+  }, 1500);
+}
 
 function showCompletionNotice() {
   toaster.show({
@@ -53,7 +90,12 @@ function runTask(determinate: boolean) {
 scope.listen(knownTotal, "click", () => runTask(true));
 scope.listen(unknownTotal, "click", () => runTask(false));
 scope.listen(showNotice, "click", showCompletionNotice);
-scope.onDispose(() => window.clearInterval(timer));
+scope.listen(loadPeople, "click", showReviewers);
+scope.onDispose(() => {
+  window.clearInterval(timer);
+  window.clearTimeout(peopleTimer);
+});
+showReviewers();
 window.addEventListener(
   "pagehide",
   (event) => {

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
     <link rel="stylesheet" href="@abgin/css/components/tabbar.css" />
     <link rel="stylesheet" href="@abgin/css/glass/search.css" />
@@ -135,6 +136,19 @@
             <p>Songs for a slow morning, picked for you.</p>
           </div>
         </article>
+      </div>
+      <div role="status" id="no-results">
+        <div class="empty-state" id="empty-state" hidden>
+          <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <h2 class="empty-state-title" id="no-results-title">No results</h2>
+          <p>Check the spelling or try a new search.</p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-soft btn-primary" id="clear-search">Clear search</button>
+          </div>
+        </div>
       </div>
     </main>
     <div id="tabbar" class="tabbar-dock tabbar-fixed" data-minimize="scroll" data-material="vivid">

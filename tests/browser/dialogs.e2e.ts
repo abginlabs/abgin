@@ -511,3 +511,226 @@ test.describe("drawer", () => {
       }
   });
 });
+
+const ALERT = (answers: string): string => `
+  <button type="button" class="btn" command="show-modal" commandfor="a" id="open">Delete</button>
+  <dialog class="modal modal-alert" id="a" role="alertdialog" aria-labelledby="a-title" aria-describedby="a-text">
+    <form class="modal-box" method="dialog">
+      <h2 class="modal-title" id="a-title">Delete this photo?</h2>
+      <p id="a-text">It will be deleted from all your devices.</p>
+      <div class="modal-actions">${answers}</div>
+    </form>
+  </dialog>`;
+const CANCEL = '<button class="btn btn-soft" value="cancel" id="cancel" autofocus>Cancel</button>';
+const showAlert = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    (document.getElementById("a") as HTMLDialogElement).showModal();
+  });
+
+test.describe("alert", () => {
+  test("a narrow, round box whose two answers are capsules side by side, in both directions", async ({ page }) => {
+    for (const dir of ["ltr", "rtl"] as const) {
+      await overlayPage(
+        page,
+        [CSS.all],
+        `<div dir="${dir}">${ALERT(`${CANCEL}<button class="btn btn-error" value="delete" id="ok">Delete</button>`)}</div>`,
+      );
+      await showAlert(page);
+      await expect(page.getByRole("alertdialog", { name: "Delete this photo?" })).toHaveAccessibleDescription(
+        "It will be deleted from all your devices.",
+      );
+      expect(await active(page)).toBe("cancel");
+      const box = await rect(page, "#a .modal-box");
+      expect(box.right - box.left, dir).toBeCloseTo(300, 0);
+      expect(await page.locator("#a .modal-box").evaluate((b) => getComputedStyle(b).textAlign)).toBe("start");
+      const [cancel, ok] = [await rect(page, "#cancel"), await rect(page, "#ok")];
+      expect(cancel.top, dir).toBe(ok.top);
+      expect(Math.abs(cancel.right - cancel.left - (ok.right - ok.left)), dir).toBeLessThan(1);
+      expect(dir === "ltr" ? cancel.left < ok.left : cancel.left > ok.left, dir).toBe(true);
+      const button = await page.locator("#ok").evaluate((b) => ({
+        radius: Number.parseFloat(getComputedStyle(b).borderTopLeftRadius),
+        height: (b as HTMLElement).offsetHeight,
+      }));
+      expect(button.radius).toBeGreaterThanOrEqual(button.height / 2);
+      expect(button.height).toBeGreaterThanOrEqual(48);
+      await page.keyboard.press("Escape");
+      expect(await isOpen(page, "a")).toBe(false);
+    }
+  });
+
+  test("three answers go one above the other, and a long label takes a line of its own", async ({ page }) => {
+    await overlayPage(
+      page,
+      [CSS.all],
+      ALERT(
+        `<button class="btn btn-primary" value="save" id="one">Save</button><button class="btn btn-error" value="discard" id="two">Discard</button>${CANCEL}`,
+      ),
+    );
+    await showAlert(page);
+    const [one, two, three] = [await rect(page, "#one"), await rect(page, "#two"), await rect(page, "#cancel")];
+    expect(one.top).toBeLessThan(two.top);
+    expect(two.top).toBeLessThan(three.top);
+    expect(one.left).toBe(three.left);
+    expect(one.right).toBe(three.right);
+
+    await overlayPage(
+      page,
+      [CSS.all],
+      ALERT(`${CANCEL}<button class="btn btn-primary" value="keep" id="ok">Keep a copy on this phone only</button>`),
+    );
+    await showAlert(page);
+    const [cancel, ok] = [await rect(page, "#cancel"), await rect(page, "#ok")];
+    expect(ok.top).toBeGreaterThan(cancel.top);
+    expect(
+      await page.evaluate(
+        () => document.getElementById("ok")!.scrollWidth <= document.getElementById("ok")!.clientWidth,
+      ),
+    ).toBe(true);
+  });
+
+  test("pops in from a little larger instead of rising, and appears at once with reduced motion", async ({ page }) => {
+    for (const reduced of [false, true]) {
+      await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+      await overlayPage(page, [CSS.all], ALERT(CANCEL), { motion: true });
+      const frames = await page.evaluate(async () => {
+        const d = document.getElementById("a") as HTMLDialogElement;
+        const seen: { scale: number; rise: number }[] = [];
+        d.showModal();
+        for (let i = 0; i < 4; i++) {
+          await new Promise(requestAnimationFrame);
+          const style = getComputedStyle(d);
+          seen.push({
+            scale: Number.parseFloat(style.scale) || 1,
+            rise: Number.parseFloat(style.translate.split(" ")[1] ?? "0") || 0,
+          });
+        }
+        return seen;
+      });
+      const label = `reduced: ${String(reduced)} ${JSON.stringify(frames)}`;
+      expect(
+        frames.every((f) => Math.abs(f.rise) < 0.5),
+        label,
+      ).toBe(true);
+      if (reduced)
+        expect(
+          frames.every((f) => Math.abs(f.scale - 1) < 0.001),
+          label,
+        ).toBe(true);
+      else
+        expect(
+          frames.some((f) => f.scale > 1.01),
+          label,
+        ).toBe(true);
+    }
+  });
+});
+
+const SHEET_CSS = [CSS.all, "/packages/css/dist/components/sheet.css", "/packages/css/dist/glass/sheet.css"];
+const ACTIONS = `
+  <button type="button" class="btn" command="show-modal" commandfor="s" id="open">Close</button>
+  <div id="viewport" style="position: fixed; inset: 0; pointer-events: none"></div>
+  <dialog class="sheet sheet-actions" id="s" aria-labelledby="s-title" closedby="any">
+    <form class="sheet-body" method="dialog">
+      <h2 class="sheet-title" id="s-title">Save this draft?</h2>
+      <p id="s-text">You can finish it later from Drafts.</p>
+      <button class="btn btn-soft btn-error" value="delete" id="delete">Delete draft</button>
+      <button class="btn btn-soft btn-primary" value="save" id="save">Save draft</button>
+      <button class="btn btn-soft" value="cancel" id="cancel" autofocus>Cancel</button>
+    </form>
+  </dialog>`;
+const showSheet = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    (document.getElementById("s") as HTMLDialogElement).showModal();
+  });
+
+test.describe("action sheet", () => {
+  test("rises within reach of the thumb, its choices capsules across it, in both directions", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const dir of ["ltr", "rtl"] as const) {
+      await overlayPage(page, SHEET_CSS, `<div dir="${dir}">${ACTIONS}</div>`);
+      await showSheet(page);
+      await expect(page.getByRole("dialog", { name: "Save this draft?" })).toBeVisible();
+      expect(await active(page)).toBe("cancel");
+      const sheet = await rect(page, "#s");
+      // The width the sheet has to sit in: the page keeps room for a scrollbar while a sheet is open.
+      const { right: width } = await rect(page, "#viewport");
+      expect(sheet.left, dir).toBeCloseTo(8, 0);
+      expect(width - sheet.right, dir).toBeCloseTo(8, 0);
+      expect(844 - sheet.bottom, dir).toBeLessThanOrEqual(12);
+      const choices = [await rect(page, "#delete"), await rect(page, "#save"), await rect(page, "#cancel")];
+      for (const [i, c] of choices.entries()) {
+        expect(c.left, `${dir} ${String(i)}`).toBeCloseTo(sheet.left + 16, 0);
+        expect(c.right, `${dir} ${String(i)}`).toBeCloseTo(sheet.right - 16, 0);
+        if (i > 0) expect(c.top, `${dir} ${String(i)}`).toBeGreaterThan(choices[i - 1]!.bottom);
+      }
+      const look = await page.locator("#save").evaluate((b) => ({
+        radius: Number.parseFloat(getComputedStyle(b).borderTopLeftRadius),
+        height: (b as HTMLElement).offsetHeight,
+      }));
+      expect(look.radius).toBeGreaterThanOrEqual(look.height / 2);
+      expect(look.height).toBeGreaterThanOrEqual(48);
+      const text = await page.locator("#s-text").evaluate((p) => {
+        const title = getComputedStyle(document.getElementById("s-title")!);
+        const style = getComputedStyle(p);
+        return {
+          align: [style.textAlign, title.textAlign],
+          message: Number.parseFloat(style.fontSize),
+          title: Number.parseFloat(title.fontSize),
+          body: Number.parseFloat(getComputedStyle(document.body).fontSize),
+        };
+      });
+      expect(text.align).toEqual(["center", "center"]);
+      expect(text.message).toBe(text.title);
+      expect(text.message).toBeLessThan(text.body);
+    }
+  });
+
+  test("a choice closes it and says which one; Escape closes it and says nothing", async ({ page }) => {
+    await overlayPage(page, SHEET_CSS, ACTIONS);
+    await page.evaluate(() => {
+      const sheet = document.getElementById("s")!;
+      sheet.addEventListener("submit", (event) => {
+        const chosen = sheet.getAttribute("data-chosen") ?? "";
+        sheet.setAttribute("data-chosen", `${chosen}${(event.submitter as HTMLButtonElement).value} `);
+      });
+    });
+    await page.locator("#open").click();
+    await page.locator("#save").click();
+    expect(await isOpen(page, "s")).toBe(false);
+    await page.locator("#open").click();
+    await page.keyboard.press("Escape");
+    expect(await isOpen(page, "s")).toBe(false);
+    await page.locator("#open").click();
+    await page.keyboard.press("Enter");
+    expect(await isOpen(page, "s")).toBe(false);
+    expect(await page.locator("#s").getAttribute("data-chosen")).toBe("save cancel ");
+    expect(await active(page)).toBe("open");
+  });
+
+  test("a small card in the middle of a wide screen, and glass that turns solid with less transparency", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await overlayPage(page, SHEET_CSS, ACTIONS);
+    await showSheet(page);
+    const sheet = await rect(page, "#s");
+    const { right: width } = await rect(page, "#viewport");
+    expect(sheet.right - sheet.left).toBeCloseTo(320, 0);
+    expect(Math.abs(sheet.left + sheet.right - width)).toBeLessThan(2);
+    expect(Math.abs(sheet.top + sheet.bottom - 768)).toBeLessThan(2);
+
+    const filter = (): Promise<string> =>
+      page.locator("#s").evaluate((s) => {
+        const style = getComputedStyle(s);
+        return style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
+      });
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-appearance", "glass");
+    });
+    expect(await filter()).not.toBe("none");
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-transparency", "reduced");
+    });
+    expect(await filter()).toBe("none");
+  });
+});

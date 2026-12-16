@@ -1,0 +1,15 @@
+{
+  "name": "context-menu",
+  "base": "context-menu",
+  "category": "overlays",
+  "native": "<div popover role=\"menu\"> opened by a right click or a long press",
+  "optional": true,
+  "parts": [],
+  "exceptions": {
+    "color": "An overlay has no semantic color of its own. Its content carries the color.",
+    "size": "A context menu has one size, as on iOS: its items take the size of a menu."
+  },
+  "javascript": "required",
+  "module": "context-menu",
+  "surfaces": [{ "selector": ".context-menu", "role": "overlay" }]
+}

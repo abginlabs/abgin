@@ -1,0 +1,9 @@
+/* Context menu, glass: an overlay surface, like a dropdown menu. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass context-menu */
+  .context-menu {
+    border-radius: var(--ab-private-shape-radius, var(--ab-context-menu-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

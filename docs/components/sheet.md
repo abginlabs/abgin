@@ -4,6 +4,8 @@ A sheet is the card that slides up from the bottom of an iPhone: to share someth
 setting without leaving the page. At half height it floats, with its corners tucked inside the corners of the
 screen. Pull it up and it fills the screen. Pull it down, tap outside, or press Escape, and it goes away.
 
+**Any screen.** On a screen wider than `48rem` it becomes a card in the middle, as on iPad.
+
 Import `@abgin/css/components/sheet.css` or `abgin/components/sheet.css` alongside the tokens and base stylesheet.
 For Glass, also import `@abgin/css/glass/sheet.css`. For the drag, mount `@abgin/ui/sheet`.
 
@@ -79,6 +81,45 @@ for the action that confirms, such as Done.
 
 A form with `method="dialog"` closes the sheet when it is submitted.
 
+## Action sheets
+
+When someone does something that needs one more choice, such as closing a message they haven't sent, an action sheet
+rises from the bottom with the few ways forward. Add `sheet-actions` and put the choices in a `<form method="dialog">`,
+so a press closes the sheet. The pressed button arrives as `event.submitter` in the form's `submit` event.
+
+```html
+<button class="btn" type="button" command="show-modal" commandfor="draft">Close</button>
+
+<dialog id="draft" class="sheet sheet-actions" aria-labelledby="draft-title" closedby="any">
+  <form class="sheet-body" method="dialog">
+    <h2 id="draft-title" class="sheet-title">Save this draft?</h2>
+    <p>You can finish it later from Drafts.</p>
+    <button class="btn btn-soft btn-error" value="delete">Delete draft</button>
+    <button class="btn btn-soft btn-primary" value="save">Save draft</button>
+    <button class="btn btn-soft" value="cancel" autofocus>Cancel</button>
+  </form>
+</dialog>
+```
+
+```js
+document.getElementById("draft").addEventListener("submit", (event) => {
+  if (event.submitter.value === "delete") deleteDraft();
+  if (event.submitter.value === "save") saveDraft();
+});
+```
+
+The title and message are small and quiet, and each choice is a capsule across the whole sheet, easy to reach with a
+thumb. On a wide screen it becomes a small card in the middle.
+
+- Keep it to a few choices, so nothing needs to scroll. Three plus Cancel is plenty.
+- Put a choice that deletes or throws something away first, in red.
+- End with Cancel, and give it `autofocus`, so Enter never picks the choice that deletes.
+- The title is optional. Leave it out when the button that opened the sheet already says enough, and name the sheet
+  with `aria-label` instead.
+- Keep `closedby="any"`: a tap outside or Escape works like Cancel and sends no `submit` event. Don't read
+  `returnValue` in a `close` listener instead, because the browser keeps the last answer there when the next one is
+  Escape.
+
 ## Classes
 
 | Class | Use |
@@ -91,6 +132,7 @@ A form with `method="dialog"` closes the sheet when it is submitted.
 | `sheet-body` | The content. It scrolls when it is taller than the sheet. |
 | `sheet-medium` | Opens at half the screen. |
 | `sheet-expanded` | Full height. |
+| `sheet-actions` | An action sheet: a few choices, stacked as capsules. |
 
 ## How it moves
 
@@ -114,6 +156,7 @@ With reduced motion it appears, changes height, and closes at once.
 | `--ab-sheet-medium` | `50dvb` | The half height |
 | `--ab-sheet-size` | `36rem` | The widest a sheet gets |
 | `--ab-sheet-padding` | `1rem` | The space inside the header and the body |
+| `--ab-sheet-wide` | `20rem` | How wide an action sheet is on a wide screen |
 | `--ab-sheet-scrim` | a soft dark shade | The shade over the page |
 
 For rounded content inside the sheet, take the sheet's corners minus its padding, so the corners nest:
@@ -131,6 +174,7 @@ Make Done `disabled` until there's something to save. It fades and stops respond
 
 - Name the sheet with `aria-labelledby` pointing at its title.
 - Hide the grabber from screen readers. Give every sheet a close button, because not everyone can drag.
+- An action sheet needs no grabber or close button: its Cancel button is the way out.
 - The browser keeps focus inside while the sheet is open and moves it back to the button that opened it.
 - With reduced motion the sheet appears without sliding.
 

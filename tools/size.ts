@@ -287,10 +287,14 @@ for (const [name, markup] of Object.entries(APPLICATIONS)) {
  * besides the lifecycle and configuration of `@abgin/core`.
  */
 const FOCUS = ["focus", "keyboard", "direction"];
+/** The export of a behavior module: `context-menu` exports `contextMenu`. */
+const exportOf = (module: string): string => module.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 const BEHAVIORS: Record<string, readonly string[]> = {
   tabs: ["tabs", "behavior", ...FOCUS],
   toolbar: ["toolbar", "behavior", ...FOCUS],
   dropdown: ["dropdown", "behavior", "menu", "overlay", "position", ...FOCUS],
+  combobox: ["combobox", "behavior", "position", "direction"],
+  "context-menu": ["context-menu", "behavior", "menu", "overlay", "position", ...FOCUS],
   popover: ["popover", "behavior", "overlay", "position", "focus", "direction"],
   tooltip: ["tooltip", "behavior", "overlay", "position", "focus", "direction"],
   modal: ["modal", "dialog", "behavior", "overlay", "focus"],
@@ -301,6 +305,13 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   tabbar: ["tabbar", "behavior"],
   appbar: ["appbar", "behavior"],
   toggle: ["toggle", "behavior", "direction"],
+  stepper: ["stepper", "behavior", "live-region"],
+  picker: ["picker", "behavior"],
+  calendar: ["calendar", "behavior", "direction"],
+  "page-control": ["page-control", "behavior", "direction"],
+  "file-input": ["file-input", "behavior"],
+  screen: ["screen", "behavior", "direction"],
+  swipe: ["swipe", "behavior"],
 };
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }
@@ -330,7 +341,7 @@ for (const [name, allowed] of Object.entries(BEHAVIORS)) {
   const use =
     name === "toast"
       ? `import { createScope } from "@abgin/core/lifecycle";\nimport { createToaster } from "@abgin/ui/toast";\nglobalThis.app = createToaster(createScope());\n`
-      : `import { ${name} } from "@abgin/ui/${name}";\nglobalThis.app = ${name};\n`;
+      : `import { ${exportOf(name)} } from "@abgin/ui/${name}";\nglobalThis.app = ${exportOf(name)};\n`;
   for (const chunk of await behavior(name, use))
     for (const id of chunk.modules) {
       const module = uiModule.exec(id)?.[1];
@@ -359,11 +370,13 @@ await behavior(
   "all",
   Object.keys(BEHAVIORS)
     .map((n) =>
-      n === "toast" ? 'import { createToaster } from "@abgin/ui/toast";' : `import { ${n} } from "@abgin/ui/${n}";`,
+      n === "toast"
+        ? 'import { createToaster } from "@abgin/ui/toast";'
+        : `import { ${exportOf(n)} } from "@abgin/ui/${n}";`,
     )
     .join("\n") +
     `\nglobalThis.app = [${Object.keys(BEHAVIORS)
-      .map((n) => (n === "toast" ? "createToaster" : n))
+      .map((n) => (n === "toast" ? "createToaster" : exportOf(n)))
       .join(", ")}];\n`,
 );
 const componentMotion = await behavior(

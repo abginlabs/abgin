@@ -1,0 +1,126 @@
+# File input
+
+A file input lets people pick files from their device: a photo for a profile, a document to attach. It is the
+browser's own `<input type="file">`, so on a phone it opens the photo library, the camera, or Files, and on a computer
+the usual file window.
+
+**Any screen.**
+
+Import `@abgin/css/components/file-input.css` or `abgin/components/file-input.css` alongside the tokens and base
+stylesheet. The list of chosen files needs `@abgin/ui/file-input`, or `@abgin/ui/auto`, which loads it when a page has
+a drop zone.
+
+```html
+<label for="photo" class="field-label">Profile photo</label>
+<input type="file" class="file-input" id="photo" accept="image/*">
+```
+
+It looks like a [text field](input.md) with a soft button at its start. The browser writes the name of the chosen
+file after the button, or how many files there are, in its own words and language.
+
+## A zone to drop files on
+
+For attachments, a bigger target is easier to hit and to drop files on. Put the field in a `<label>` with a picture and
+a line of text.
+
+```html
+<label class="file-input-zone">
+  <input type="file" class="file-input" name="attachments" multiple>
+  <svg aria-hidden="true">…</svg>
+  <strong>Drop photos or files here</strong>
+  <span>or click to choose them</span>
+</label>
+```
+
+```js
+import { fileInput } from "@abgin/ui/file-input";
+
+for (const zone of document.querySelectorAll(".file-input-zone")) fileInput.mount(zone);
+```
+
+Without the script, a click anywhere in the zone opens the picker, and the field shows inside it and takes files
+dropped on it. With the script:
+
+- The field covers the whole zone, out of sight, so a drop anywhere in it counts.
+- The zone lights up in the primary color while files are dragged over it, and comes forward a little.
+- The chosen files are listed under the zone, one row each: a preview of a picture, or the type of another file
+  such as PDF, the name, the size in the page's language ("2.4 MB"), and a × button that takes the file out.
+
+The files stay in the field, so they go with the form as usual. Removing one fires `input` and `change` on the field,
+as a new choice would. A form reset empties the list too.
+
+## When to use it
+
+- The plain field for one file, in a form with other fields.
+- The zone for several files, or where people often drag files from their desktop.
+- To take a photo right away on a phone, add `accept="image/*" capture="environment"`.
+
+## Color, size, and look
+
+The field takes the classes of an [input](input.md): a color such as `file-input-primary` colors its border and tints
+its button, a size from `file-input-xs` to `file-input-xl` changes its height and text, and `file-input-outline` or
+`file-input-ghost` changes its fill. Without a color the button is a soft gray.
+
+## Classes
+
+Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional, `@abgin/ui/file-input` for the zone.
+
+| Class | Use |
+|---|---|
+| `file-input` | Base class, on the `<input type="file">`. |
+| `file-input-primary`, `file-input-secondary`, `file-input-accent`, `file-input-neutral`, `file-input-info`, `file-input-success`, `file-input-warning`, `file-input-error` | Semantic color: the border, and a wash of it on the button |
+| `file-input-xs`, `file-input-sm`, `file-input-md`, `file-input-lg`, `file-input-xl` | Size; `md` is the default |
+| `file-input-outline` | No fill |
+| `file-input-ghost` | Neither fill nor border at rest |
+| `file-input-zone` | On a `<label>` around the field, for a dashed zone to drop files on. An `<svg>` or `<img>` in it is the picture, and `<strong>` text is darker. |
+| `file-input-list` | The list of chosen files under the zone. The script makes it, with the classes below. |
+| `file-input-item` | One chosen file. |
+| `file-input-thumb` | Its preview, or the type of the file. |
+| `file-input-name` | Its name, with the size under it. |
+| `file-input-remove` | The × button that takes it out. |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-file-input-inset` | 3 px | The space between the button and the edges of the field. |
+| `--ab-file-input-zone-border` | `--ab-color-border-strong` | The color of the dashed line. |
+| `--ab-file-input-zone-icon` | `2.5rem` | The size of the picture in the zone. |
+| `--ab-file-input-thumb` | `2.5rem` | The size of a preview in the list. |
+
+The field also takes every token of an input, such as `--ab-file-input-radius`.
+
+The remove buttons say "Remove" and the name of the file to screen readers. On a page in another language, give the
+field the word to use: `data-remove-label="حذف"`.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover over the field | Its button gets a little deeper (`--ab-duration-fast`) |
+| Files are dragged over the zone | It lights up and comes forward a little, on the snappy spring |
+| A file joins the list | Its row fades in and rises into place, on the smooth spring |
+
+With reduced motion everything changes at once.
+
+## Accessibility
+
+- Give the field a label: a `<label for>`, the zone's own text, or `aria-label`.
+- The field keeps the focus ring. In a zone with the script, where the field is out of sight, the whole zone shows
+  it.
+- Each × button names the file it removes. After a removal the focus moves to the next ×, or back to the field when
+  the list is empty, so the keyboard never gets lost.
+- Previews are decoration (`alt=""`): the name is right next to them.
+- Each × is a 44 px target on touch screens.
+- A disabled field fades the zone and takes no drops.
+
+## Direction
+
+The button sits at the start of the field: on the left in left-to-right text, on the right in right-to-left. In the
+list, the preview is at the start and the × at the end. A file name and a size each read in their own direction, so
+an English "2.4 MB" stays whole on a Persian page.
+
+## Standard and glass
+
+The field has the look of an input in both appearances. The zone and the list are drawn with see-through grays, so
+they sit on any surface, glass included.

@@ -6,7 +6,7 @@ body > main {
 
 main > * + *,
 main > section > * + *,
-main > form > * + * {
+main > form:not(.search) > * + * {
   margin-block-start: 1rem;
 }
 
@@ -33,4 +33,34 @@ main > form {
 
 .example-wide-table {
   min-inline-size: 39rem;
+}
+
+/* A row of cards you swipe through, one at a time, for the page control. */
+.example-pages {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.example-pages > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+/* A short list of people, for the skeleton in the feedback example. */
+.example-people {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.example-people > li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.4;
 }

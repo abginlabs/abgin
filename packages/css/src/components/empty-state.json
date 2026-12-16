@@ -1,0 +1,13 @@
+{
+  "name": "empty-state",
+  "base": "empty-state",
+  "category": "feedback",
+  "native": "a <div> in the place of the empty content, with a heading",
+  "optional": true,
+  "parts": ["icon", "title", "actions"],
+  "exceptions": {
+    "color": "An empty state is quiet gray text so that its button stands out. Color goes on the button.",
+    "size": "An empty state has one look, from the iOS text styles; it fills the space it is given."
+  },
+  "surfaces": []
+}

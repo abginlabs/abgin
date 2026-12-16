@@ -425,9 +425,21 @@
           "types": "./dist/behavior.d.ts",
           "default": "./dist/behavior.js"
         },
+        "./calendar": {
+          "types": "./dist/calendar.d.ts",
+          "default": "./dist/calendar.js"
+        },
         "./clipboard": {
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
+        },
+        "./combobox": {
+          "types": "./dist/combobox.d.ts",
+          "default": "./dist/combobox.js"
+        },
+        "./context-menu": {
+          "types": "./dist/context-menu.d.ts",
+          "default": "./dist/context-menu.js"
         },
         "./direction": {
           "types": "./dist/direction.d.ts",
@@ -440,6 +452,10 @@
         "./dropdown": {
           "types": "./dist/dropdown.d.ts",
           "default": "./dist/dropdown.js"
+        },
+        "./file-input": {
+          "types": "./dist/file-input.d.ts",
+          "default": "./dist/file-input.js"
         },
         "./focus": {
           "types": "./dist/focus.d.ts",
@@ -462,6 +478,14 @@
           "default": "./dist/overlay.js"
         },
         "./package.json": "./package.json",
+        "./page-control": {
+          "types": "./dist/page-control.d.ts",
+          "default": "./dist/page-control.js"
+        },
+        "./picker": {
+          "types": "./dist/picker.d.ts",
+          "default": "./dist/picker.js"
+        },
         "./popover": {
           "types": "./dist/popover.d.ts",
           "default": "./dist/popover.js"
@@ -470,6 +494,10 @@
           "types": "./dist/position.d.ts",
           "default": "./dist/position.js"
         },
+        "./screen": {
+          "types": "./dist/screen.d.ts",
+          "default": "./dist/screen.js"
+        },
         "./sheet": {
           "types": "./dist/sheet.d.ts",
           "default": "./dist/sheet.js"
@@ -477,6 +505,14 @@
         "./sidebar": {
           "types": "./dist/sidebar.d.ts",
           "default": "./dist/sidebar.js"
+        },
+        "./stepper": {
+          "types": "./dist/stepper.d.ts",
+          "default": "./dist/stepper.js"
+        },
+        "./swipe": {
+          "types": "./dist/swipe.d.ts",
+          "default": "./dist/swipe.js"
         },
         "./tabbar": {
           "types": "./dist/tabbar.d.ts",
@@ -522,9 +558,21 @@
           "BehaviorDefinition",
           "defineBehavior"
         ],
+        "./calendar": [
+          "CALENDAR_ATTRIBUTE",
+          "calendar"
+        ],
         "./clipboard": [
           "ClipboardOptions",
           "mountClipboard"
+        ],
+        "./combobox": [
+          "combobox"
+        ],
+        "./context-menu": [
+          "CONTEXT_MENU_ATTRIBUTE",
+          "contextMenu",
+          "openContextMenu"
         ],
         "./direction": [
           "Direction",
@@ -541,6 +589,11 @@
         ],
         "./dropdown": [
           "dropdown"
+        ],
+        "./file-input": [
+          "FILE_INPUT_ATTRIBUTE",
+          "fileInput",
+          "formatSize"
         ],
         "./focus": [
           "FocusReturn",
@@ -582,6 +635,15 @@
           "triggersOf",
           "watchOverlays"
         ],
+        "./page-control": [
+          "PAGE_CONTROL_ATTRIBUTE",
+          "pageControl"
+        ],
+        "./picker": [
+          "PICKER_ATTRIBUTE",
+          "picker",
+          "turnPicker"
+        ],
         "./popover": [
           "popover"
         ],
@@ -599,6 +661,12 @@
           "parsePlacement",
           "supportsAnchors"
         ],
+        "./screen": [
+          "SCREEN_ATTRIBUTE",
+          "ScreenDetail",
+          "openScreen",
+          "screen"
+        ],
         "./sheet": [
           "SheetDetail",
           "setExpanded",
@@ -608,6 +676,17 @@
           "SidebarToggleDetail",
           "setCollapsed",
           "sidebar"
+        ],
+        "./stepper": [
+          "STEPPER_ATTRIBUTE",
+          "step",
+          "stepper"
+        ],
+        "./swipe": [
+          "SWIPE_ATTRIBUTE",
+          "closeSwipe",
+          "openSwipe",
+          "swipe"
         ],
         "./tabbar": [
           "TabbarDetail",
@@ -680,6 +759,24 @@
       "appbar-title",
       "appbar-trailing"
     ],
+    "avatar": [
+      "avatar",
+      "avatar-accent",
+      "avatar-error",
+      "avatar-group",
+      "avatar-info",
+      "avatar-lg",
+      "avatar-md",
+      "avatar-neutral",
+      "avatar-primary",
+      "avatar-secondary",
+      "avatar-sm",
+      "avatar-square",
+      "avatar-success",
+      "avatar-warning",
+      "avatar-xl",
+      "avatar-xs"
+    ],
     "badge": [
       "badge",
       "badge-accent",
@@ -731,6 +828,25 @@
       "btn-xl",
       "btn-xs"
     ],
+    "calendar": [
+      "calendar",
+      "calendar-accent",
+      "calendar-button",
+      "calendar-day",
+      "calendar-error",
+      "calendar-grid",
+      "calendar-header",
+      "calendar-info",
+      "calendar-neutral",
+      "calendar-primary",
+      "calendar-secondary",
+      "calendar-success",
+      "calendar-title",
+      "calendar-warning",
+      "calendar-week",
+      "calendar-weekday",
+      "calendar-weeks"
+    ],
     "card": [
       "card",
       "card-accent",
@@ -769,6 +885,26 @@
       "checkbox-xl",
       "checkbox-xs"
     ],
+    "chip": [
+      "chip",
+      "chip-accent",
+      "chip-error",
+      "chip-group",
+      "chip-info",
+      "chip-lg",
+      "chip-md",
+      "chip-neutral",
+      "chip-outline",
+      "chip-primary",
+      "chip-remove",
+      "chip-secondary",
+      "chip-sm",
+      "chip-soft",
+      "chip-success",
+      "chip-warning",
+      "chip-xl",
+      "chip-xs"
+    ],
     "code": [
       "code-block",
       "code-block-numbered",
@@ -781,6 +917,14 @@
       "code-line-highlight",
       "code-line-removed",
       "code-scroll"
+    ],
+    "combobox": [
+      "combobox",
+      "combobox-list",
+      "combobox-option"
+    ],
+    "context-menu": [
+      "context-menu"
     ],
     "display-text": [
       "display-text",
@@ -828,6 +972,12 @@
       "dropdown-xl",
       "dropdown-xs"
     ],
+    "empty-state": [
+      "empty-state",
+      "empty-state-actions",
+      "empty-state-icon",
+      "empty-state-title"
+    ],
     "field": [
       "field",
       "field-error",
@@ -839,6 +989,30 @@
       "field-sm",
       "field-xl",
       "field-xs"
+    ],
+    "file-input": [
+      "file-input",
+      "file-input-accent",
+      "file-input-error",
+      "file-input-ghost",
+      "file-input-info",
+      "file-input-item",
+      "file-input-lg",
+      "file-input-list",
+      "file-input-md",
+      "file-input-name",
+      "file-input-neutral",
+      "file-input-outline",
+      "file-input-primary",
+      "file-input-remove",
+      "file-input-secondary",
+      "file-input-sm",
+      "file-input-success",
+      "file-input-thumb",
+      "file-input-warning",
+      "file-input-xl",
+      "file-input-xs",
+      "file-input-zone"
     ],
     "icon": [
       "icon",
@@ -858,6 +1032,26 @@
       "icon-warning",
       "icon-xl",
       "icon-xs"
+    ],
+    "indicator": [
+      "indicator",
+      "indicator-accent",
+      "indicator-bottom",
+      "indicator-circle",
+      "indicator-error",
+      "indicator-info",
+      "indicator-item",
+      "indicator-lg",
+      "indicator-md",
+      "indicator-neutral",
+      "indicator-primary",
+      "indicator-secondary",
+      "indicator-sm",
+      "indicator-start",
+      "indicator-success",
+      "indicator-warning",
+      "indicator-xl",
+      "indicator-xs"
     ],
     "input": [
       "input",
@@ -947,6 +1141,7 @@
     "modal": [
       "modal",
       "modal-actions",
+      "modal-alert",
       "modal-box",
       "modal-lg",
       "modal-md",
@@ -970,6 +1165,18 @@
       "navbar-xl",
       "navbar-xs"
     ],
+    "page-control": [
+      "page-control",
+      "page-control-accent",
+      "page-control-dot",
+      "page-control-error",
+      "page-control-info",
+      "page-control-neutral",
+      "page-control-primary",
+      "page-control-secondary",
+      "page-control-success",
+      "page-control-warning"
+    ],
     "pagination": [
       "pagination",
       "pagination-accent",
@@ -985,6 +1192,12 @@
       "pagination-warning",
       "pagination-xl",
       "pagination-xs"
+    ],
+    "picker": [
+      "picker",
+      "picker-item",
+      "picker-label",
+      "picker-wheel"
     ],
     "popover": [
       "popover",
@@ -1042,6 +1255,11 @@
       "range-xl",
       "range-xs"
     ],
+    "screen": [
+      "screen",
+      "screen-back",
+      "screen-zoom"
+    ],
     "search": [
       "search",
       "search-clear",
@@ -1091,6 +1309,7 @@
     ],
     "sheet": [
       "sheet",
+      "sheet-actions",
       "sheet-body",
       "sheet-button",
       "sheet-expanded",
@@ -1138,6 +1357,10 @@
       "sidebar-xl",
       "sidebar-xs"
     ],
+    "skeleton": [
+      "skeleton",
+      "skeleton-circle"
+    ],
     "spinner": [
       "spinner",
       "spinner-accent",
@@ -1153,6 +1376,28 @@
       "spinner-warning",
       "spinner-xl",
       "spinner-xs"
+    ],
+    "stepper": [
+      "stepper",
+      "stepper-accent",
+      "stepper-button",
+      "stepper-error",
+      "stepper-info",
+      "stepper-input",
+      "stepper-lg",
+      "stepper-md",
+      "stepper-neutral",
+      "stepper-primary",
+      "stepper-secondary",
+      "stepper-sm",
+      "stepper-success",
+      "stepper-warning",
+      "stepper-xl",
+      "stepper-xs"
+    ],
+    "swipe": [
+      "swipe",
+      "swipe-actions"
     ],
     "tabbar": [
       "tabbar",
@@ -1410,6 +1655,11 @@
     "--ab-appbar-height",
     "--ab-appbar-inset",
     "--ab-appbar-shadow",
+    "--ab-avatar-color",
+    "--ab-avatar-content",
+    "--ab-avatar-gap",
+    "--ab-avatar-radius",
+    "--ab-avatar-size",
     "--ab-background-color",
     "--ab-background-image",
     "--ab-background-position",
@@ -1445,6 +1695,14 @@
     "--ab-btn-radius",
     "--ab-btn-target",
     "--ab-btn-text",
+    "--ab-calendar-chevron",
+    "--ab-calendar-color",
+    "--ab-calendar-content",
+    "--ab-calendar-day",
+    "--ab-calendar-gap",
+    "--ab-calendar-max",
+    "--ab-calendar-soft",
+    "--ab-calendar-text",
     "--ab-card-bg",
     "--ab-card-border",
     "--ab-card-color",
@@ -1461,6 +1719,16 @@
     "--ab-checkbox-size",
     "--ab-checkbox-target",
     "--ab-checkbox-text",
+    "--ab-chip-border",
+    "--ab-chip-color",
+    "--ab-chip-content",
+    "--ab-chip-fill",
+    "--ab-chip-font-size",
+    "--ab-chip-height",
+    "--ab-chip-icon",
+    "--ab-chip-padding",
+    "--ab-chip-radius",
+    "--ab-chip-target",
     "--ab-color-accent",
     "--ab-color-accent-content",
     "--ab-color-base-100",
@@ -1486,6 +1754,22 @@
     "--ab-color-success-content",
     "--ab-color-warning",
     "--ab-color-warning-content",
+    "--ab-combobox-bg",
+    "--ab-combobox-border",
+    "--ab-combobox-fg",
+    "--ab-combobox-inset",
+    "--ab-combobox-max-block",
+    "--ab-combobox-max-size",
+    "--ab-combobox-offset",
+    "--ab-combobox-radius",
+    "--ab-combobox-shadow",
+    "--ab-context-menu-bg",
+    "--ab-context-menu-border",
+    "--ab-context-menu-fg",
+    "--ab-context-menu-max-size",
+    "--ab-context-menu-min-size",
+    "--ab-context-menu-radius",
+    "--ab-context-menu-shadow",
     "--ab-contrast-border-width",
     "--ab-control-height-lg",
     "--ab-control-height-md",
@@ -1538,8 +1822,26 @@
     "--ab-elevation-2",
     "--ab-elevation-3",
     "--ab-elevation-4",
+    "--ab-empty-state-gap",
+    "--ab-empty-state-icon",
+    "--ab-empty-state-max",
+    "--ab-empty-state-min",
     "--ab-field-font-size",
     "--ab-field-gap",
+    "--ab-file-input-bg",
+    "--ab-file-input-border",
+    "--ab-file-input-color",
+    "--ab-file-input-fg",
+    "--ab-file-input-font-size",
+    "--ab-file-input-height",
+    "--ab-file-input-inset",
+    "--ab-file-input-padding",
+    "--ab-file-input-radius",
+    "--ab-file-input-target",
+    "--ab-file-input-text",
+    "--ab-file-input-thumb",
+    "--ab-file-input-zone-border",
+    "--ab-file-input-zone-icon",
     "--ab-fit",
     "--ab-focus-color",
     "--ab-focus-halo",
@@ -1559,6 +1861,13 @@
     "--ab-icon-color",
     "--ab-icon-size",
     "--ab-icon-src",
+    "--ab-indicator-color",
+    "--ab-indicator-content",
+    "--ab-indicator-dot",
+    "--ab-indicator-inset",
+    "--ab-indicator-ring",
+    "--ab-indicator-ring-width",
+    "--ab-indicator-size",
     "--ab-input-bg",
     "--ab-input-border",
     "--ab-input-color",
@@ -1634,6 +1943,7 @@
     "--ab-modal-border",
     "--ab-modal-padding",
     "--ab-modal-radius",
+    "--ab-modal-rise",
     "--ab-modal-scrim",
     "--ab-modal-shadow",
     "--ab-modal-size",
@@ -1668,6 +1978,13 @@
     "--ab-optics-specular",
     "--ab-optics-thickness",
     "--ab-optics-tint",
+    "--ab-page-control-color",
+    "--ab-page-control-dim",
+    "--ab-page-control-dot",
+    "--ab-page-control-edge",
+    "--ab-page-control-gap",
+    "--ab-page-control-max",
+    "--ab-page-control-target",
     "--ab-pagination-color",
     "--ab-pagination-content",
     "--ab-pagination-font-size",
@@ -1721,6 +2038,15 @@
     "--ab-palette-violet-48",
     "--ab-palette-violet-74",
     "--ab-palette-violet-985",
+    "--ab-picker-band",
+    "--ab-picker-band-radius",
+    "--ab-picker-fade",
+    "--ab-picker-gap",
+    "--ab-picker-inset",
+    "--ab-picker-max",
+    "--ab-picker-row",
+    "--ab-picker-rows",
+    "--ab-picker-text",
     "--ab-popover-bg",
     "--ab-popover-border",
     "--ab-popover-fg",
@@ -1758,6 +2084,10 @@
     "--ab-range-thumb",
     "--ab-range-track",
     "--ab-range-track-size",
+    "--ab-screen-background",
+    "--ab-screen-dim",
+    "--ab-screen-parallax",
+    "--ab-screen-shadow",
     "--ab-scroll-gutter",
     "--ab-search-bg",
     "--ab-search-font-size",
@@ -1795,6 +2125,7 @@
     "--ab-sheet-shadow",
     "--ab-sheet-size",
     "--ab-sheet-top",
+    "--ab-sheet-wide",
     "--ab-shell-aside-width",
     "--ab-shell-gap",
     "--ab-shell-height",
@@ -1820,6 +2151,10 @@
     "--ab-sidebar-rail-width",
     "--ab-sidebar-shadow",
     "--ab-sidebar-width",
+    "--ab-skeleton-dim",
+    "--ab-skeleton-fill",
+    "--ab-skeleton-radius",
+    "--ab-skeleton-size",
     "--ab-space",
     "--ab-spinner-color",
     "--ab-spinner-size",
@@ -1839,6 +2174,19 @@
     "--ab-state-disabled-opacity",
     "--ab-state-hover-mix",
     "--ab-state-soft-mix",
+    "--ab-stepper-bg",
+    "--ab-stepper-button-width",
+    "--ab-stepper-color",
+    "--ab-stepper-font-size",
+    "--ab-stepper-height",
+    "--ab-stepper-input-width",
+    "--ab-stepper-radius",
+    "--ab-stepper-shadow",
+    "--ab-swipe-action-size",
+    "--ab-swipe-gap",
+    "--ab-swipe-padding",
+    "--ab-swipe-radius",
+    "--ab-swipe-text",
     "--ab-tabbar-bg",
     "--ab-tabbar-bottom",
     "--ab-tabbar-color",

@@ -10,6 +10,10 @@
           "anchor": "accordion",
           "interaction": "native"
         },
+        "avatar": {
+          "anchor": "avatar",
+          "interaction": "static"
+        },
         "badge": {
           "anchor": "badge",
           "interaction": "static"
@@ -60,6 +64,10 @@
           "anchor": "modal",
           "interaction": "enhanced"
         },
+        "page-control": {
+          "anchor": "page-control",
+          "interaction": "enhanced"
+        },
         "pagination": {
           "anchor": "pagination",
           "interaction": "native"
@@ -94,17 +102,37 @@
       "page": "data-entry.html",
       "sources": ["src/catalog.css", "src/catalog/data-entry.ts"],
       "components": {
+        "calendar": {
+          "anchor": "calendar",
+          "interaction": "enhanced"
+        },
         "checkbox": {
           "anchor": "checkbox",
           "interaction": "native"
+        },
+        "chip": {
+          "anchor": "chip",
+          "interaction": "native"
+        },
+        "combobox": {
+          "anchor": "combobox",
+          "interaction": "enhanced"
         },
         "field": {
           "anchor": "field",
           "interaction": "enhanced"
         },
+        "file-input": {
+          "anchor": "file-input",
+          "interaction": "enhanced"
+        },
         "input": {
           "anchor": "input",
           "interaction": "native"
+        },
+        "picker": {
+          "anchor": "picker",
+          "interaction": "enhanced"
         },
         "radio": {
           "anchor": "radio",
@@ -117,6 +145,10 @@
         "select": {
           "anchor": "select",
           "interaction": "native"
+        },
+        "stepper": {
+          "anchor": "stepper",
+          "interaction": "enhanced"
         },
         "table": {
           "anchor": "table",
@@ -137,6 +169,10 @@
       "page": "overlays.html",
       "sources": ["src/catalog.css", "src/catalog/overlays.ts"],
       "components": {
+        "context-menu": {
+          "anchor": "context-menu",
+          "interaction": "enhanced"
+        },
         "drawer": {
           "anchor": "drawer",
           "interaction": "enhanced"
@@ -156,8 +192,16 @@
           "anchor": "alert",
           "interaction": "static"
         },
+        "indicator": {
+          "anchor": "indicator",
+          "interaction": "static"
+        },
         "progress": {
           "anchor": "progress",
+          "interaction": "enhanced"
+        },
+        "skeleton": {
+          "anchor": "skeleton",
           "interaction": "enhanced"
         },
         "spinner": {
@@ -220,12 +264,27 @@
           "anchor": "appbar",
           "interaction": "enhanced"
         },
+        "empty-state": {
+          "anchor": "empty-state",
+          "interaction": "enhanced"
+        },
         "search": {
           "anchor": "search",
           "interaction": "native"
         },
         "tabbar": {
           "anchor": "tabbar",
+          "interaction": "enhanced"
+        }
+      }
+    },
+    {
+      "id": "screens",
+      "page": "screens.html",
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/screens.ts", "src/catalog/screens.css"],
+      "components": {
+        "screen": {
+          "anchor": "trips",
           "interaction": "enhanced"
         }
       }
@@ -241,6 +300,10 @@
         },
         "sheet": {
           "anchor": "profile",
+          "interaction": "enhanced"
+        },
+        "swipe": {
+          "anchor": "devices",
           "interaction": "enhanced"
         }
       }
@@ -266,6 +329,30 @@
       },
       "features": {
         "background": "background"
+      }
+    },
+    {
+      "id": "sample-app",
+      "page": "sample-app.html",
+      "sources": [
+        "src/catalog/icons.ts",
+        "src/catalog/sample-app.ts",
+        "src/catalog/sample-app-fa.ts",
+        "src/catalog/sample-app.css"
+      ],
+      "components": {
+        "display-text": {
+          "anchor": "due-count",
+          "interaction": "static"
+        },
+        "empty-state": {
+          "anchor": "all-watered",
+          "interaction": "static"
+        },
+        "segmented": {
+          "anchor": "settings",
+          "interaction": "native"
+        }
       }
     }
   ]

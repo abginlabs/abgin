@@ -14,17 +14,26 @@ type Loader<E extends object> = () => Promise<Behavior<E>>;
 /** Behaviors of single elements, and behaviors that serve a whole root. */
 const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTMLElement>]>> = {
   appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
+  calendar: ["calendar", async () => (await import("./calendar.ts")).calendar],
+  combobox: ["combobox", async () => (await import("./combobox.ts")).combobox],
+  "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
+  "page-control": ["page-control", async () => (await import("./page-control.ts")).pageControl],
+  picker: ["picker", async () => (await import("./picker.ts")).picker],
+  stepper: ["stepper", async () => (await import("./stepper.ts")).stepper],
+  swipe: ["swipe", async () => (await import("./swipe.ts")).swipe],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {
+  "context-menu": ["context-menu", async () => (await import("./context-menu.ts")).contextMenu],
   dropdown: ["dropdown-menu", async () => (await import("./dropdown.ts")).dropdown],
   popover: ["popover", async () => (await import("./popover.ts")).popover],
   tooltip: ["tooltip", async () => (await import("./tooltip.ts")).tooltip],
   modal: ["modal", async () => (await import("./modal.ts")).modal],
+  screen: ["screen", async () => (await import("./screen.ts")).screen],
   drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
   sheet: ["sheet", async () => (await import("./sheet.ts")).sheet],
 };

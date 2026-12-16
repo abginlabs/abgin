@@ -1,0 +1,17 @@
+{
+  "name": "indicator",
+  "base": "indicator",
+  "category": "feedback",
+  "native": "a <span> around the thing it marks, with a count or a dot",
+  "optional": true,
+  "parts": ["item"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "shape": ["circle"],
+    "own": ["bottom", "start"]
+  },
+  "defaults": { "color": "error" },
+  "color": ["content"],
+  "surfaces": []
+}

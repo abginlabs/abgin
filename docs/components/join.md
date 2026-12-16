@@ -2,6 +2,8 @@
 
 Use a button group to give adjacent controls a shared outline, such as view toggles or a search input and submit button.
 
+**Any screen.**
+
 ```html
 <div class="join" role="group" aria-label="View">
   <button type="button" class="btn join-item" aria-pressed="true">Day</button>

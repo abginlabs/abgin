@@ -52,16 +52,30 @@ const REQUIRED = [
 ];
 const OPTIONAL = [
   "appbar",
+  "avatar",
+  "calendar",
+  "chip",
   "code",
+  "combobox",
+  "context-menu",
   "display-text",
+  "empty-state",
+  "file-input",
   "icon",
+  "indicator",
   "kbd",
   "list",
+  "page-control",
+  "picker",
+  "screen",
   "search",
   "segmented",
   "sheet",
   "shell",
   "sidebar",
+  "skeleton",
+  "stepper",
+  "swipe",
   "tabbar",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
@@ -145,6 +159,8 @@ describe("the component registry (D-88)", () => {
       "button",
       "card",
       "checkbox",
+      "combobox",
+      "context-menu",
       "display-text",
       "drawer",
       "dropdown",
@@ -158,6 +174,7 @@ describe("the component registry (D-88)", () => {
       "segmented",
       "sheet",
       "sidebar",
+      "stepper",
       "tabbar",
       "tabs",
       "toast",
@@ -194,9 +211,7 @@ describe("the component registry (D-88)", () => {
   it("has one class for both appearances and excludes unimplemented components", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
-    expect(
-      all.filter((c) => /^(file-input|rating|combobox|avatar|stat|steps|skeleton|meter|stack|footer)(-|$)/.test(c)),
-    ).toEqual([]);
+    expect(all.filter((c) => /^(rating|stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
   });
 
   it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {
@@ -330,6 +345,10 @@ describe("the documentation (docs/components)", () => {
       for (const cls of classes(c)) expect(text, `${c.name}: ${cls}`).toContain(`\`${cls}\``);
       for (const section of ["## Classes", "## Accessibility", "## Direction", "## Standard and glass", "```html"])
         expect(text, `${c.name}: ${section}`).toContain(section);
+      // Where it fits, before anything else: a web designer can tell a phone-only pattern at a glance.
+      expect(text.split("\n\n").slice(0, 4).join("\n\n"), `${c.name}: screen note`).toMatch(
+        /^\*\*(Any screen|Best on phones)\b/m,
+      );
       expect(index, c.name).toContain(`(${c.name}.md)`);
     }
   });
@@ -464,9 +483,10 @@ describe("component stylesheets", () => {
   });
 
   it("are free of glass, of !important, and of physical directions", () => {
-    const withStateMix = new Set(["button", "input", "select", "tabs", "textarea"]);
+    const withStateMix = new Set(["button", "file-input", "input", "select", "tabs", "textarea"]);
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
+    // A moving screen changes its progress in every frame; it does not inherit, so nothing inside the screen restyles.
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
@@ -477,6 +497,7 @@ describe("component stylesheets", () => {
             ? ["lead-start", "lead-end", "tail-start", "tail-end"].map((e) => `--ab-private-tabs-${e}`)
             : []),
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
+          ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
         ]),
       );
       expect(css, name).not.toMatch(/!important/);

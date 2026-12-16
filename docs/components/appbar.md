@@ -5,6 +5,8 @@ and the name of the screen. It has no background of its own. Its buttons float o
 scrolls right under them. Once something is under the bar, a soft fade appears at the top edge so the buttons stay easy
 to read.
 
+**Any screen.**
+
 Use it for the screens of an app. For the header of a website, with a logo and links, use the [Navbar](navbar.md).
 
 Import `@abgin/css/components/appbar.css` or `abgin/components/appbar.css` alongside the tokens and base stylesheet,
@@ -57,7 +59,8 @@ and keep the `.appbar-title` in the bar, with the same text:
 ```
 
 The small title stays hidden until the large one has gone under the bar. Hide the large one from screen readers, as
-above, so the name is read once.
+above, so the name is read once. In an app of several [screens](screen.md), each screen has its own bar and large
+title, and each bar follows the title of its own screen.
 
 ## Show the scroll edge
 

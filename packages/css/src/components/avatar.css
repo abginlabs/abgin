@@ -1,0 +1,116 @@
+/* Avatar: a person's picture in a circle, or their initials when there is none, as in Contacts on iPhone.
+   <img class="avatar" alt="Mina Rahimi"> for a picture, <span class="avatar" role="img" aria-label="Mina Rahimi">MR</span>
+   for initials, or a <span class="avatar"> around an <img>. Without a color the initials sit on a soft gray, as on
+   iOS; a color class tints it. .avatar-group stacks a few avatars, each tucked under the one before, with a thin gap.
+   A size on the group sizes every avatar in it. */
+
+@layer abgin.components {
+  .avatar,
+  .avatar-group {
+    /* Medium, unless a size class here or on the group says otherwise. */
+    --ab-private-avatar-size: var(--ab-avatar-size, var(--ab-control-height-md));
+  }
+
+  .avatar {
+    --ab-avatar-color: initial;
+    --ab-avatar-content: initial;
+    /* The soft gray of an avatar without a color: lighter at the top, as on iOS. */
+    --ab-private-avatar-top: color-mix(in oklab, var(--ab-color-base-content) 10%, var(--ab-color-base-100));
+    --ab-private-avatar-bottom: color-mix(in oklab, var(--ab-color-base-content) 22%, var(--ab-color-base-100));
+    --ab-private-avatar-ink: color-mix(in oklab, var(--ab-color-base-content) 72%, var(--ab-color-base-100));
+    /* A color tints the circle, lighter at the top. Without one these are invalid, and the gray stays. */
+    --ab-private-avatar-tint-top: color-mix(in oklab, var(--ab-avatar-color) 82%, white);
+    --ab-private-avatar-tint-bottom: var(--ab-avatar-color);
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--ab-private-avatar-size);
+    block-size: var(--ab-private-avatar-size);
+    border-radius: var(--ab-avatar-radius, var(--ab-radius-pill));
+    background-image: linear-gradient(
+      var(--ab-private-avatar-tint-top, var(--ab-private-avatar-top)),
+      var(--ab-private-avatar-tint-bottom, var(--ab-private-avatar-bottom))
+    );
+    color: var(--ab-avatar-content, var(--ab-private-avatar-ink));
+    font-family: var(--ab-font-sans);
+    /* Initials take two fifths of the circle, as a monogram does on iOS. */
+    font-size: calc(var(--ab-private-avatar-size) * 0.4);
+    font-weight: var(--ab-weight-semibold);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    /* A count such as +2 keeps its sign in front in a right-to-left page. */
+    unicode-bidi: plaintext;
+    object-fit: cover;
+    vertical-align: middle;
+    user-select: none;
+  }
+  .avatar > :where(img, svg, video) {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  .avatar-square {
+    --ab-avatar-radius: calc(var(--ab-private-avatar-size) * 0.25);
+  }
+
+  /* @colors */
+
+  .avatar-xs {
+    --ab-avatar-size: var(--ab-control-height-xs);
+  }
+  .avatar-sm {
+    --ab-avatar-size: var(--ab-control-height-sm);
+  }
+  .avatar-md {
+    --ab-avatar-size: var(--ab-control-height-md);
+  }
+  .avatar-lg {
+    --ab-avatar-size: var(--ab-control-height-lg);
+  }
+  .avatar-xl {
+    --ab-avatar-size: var(--ab-control-height-xl);
+  }
+
+  /* A stack of avatars. Each one after the first tucks a quarter of its width under the one before it: that quarter is
+     cut out, with a thin gap around the circle before it, so every face and every set of initials stays whole, and
+     whatever is behind the group shows through the gap, glass included. */
+  .avatar-group {
+    --ab-avatar-gap: var(--ab-border-width-strong);
+
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .avatar-group > .avatar + .avatar {
+    /* Where the center of the avatar before it is, seen from this one: a quarter of a width before its start. */
+    --ab-private-avatar-before: calc(var(--ab-private-avatar-size) * -0.25);
+    --ab-private-avatar-cut: calc(var(--ab-private-avatar-size) / 2 + var(--ab-avatar-gap));
+    --ab-private-avatar-edge: 0.5px;
+
+    margin-inline-start: calc(var(--ab-private-avatar-size) * -0.25);
+    mask-image: radial-gradient(
+      circle at var(--ab-private-avatar-before) 50%,
+      transparent var(--ab-private-avatar-cut),
+      black calc(var(--ab-private-avatar-cut) + var(--ab-private-avatar-edge))
+    );
+  }
+  /* Initials move into the part that shows, so no letter is cut. A picture stays centered. */
+  .avatar-group > .avatar + .avatar:not(img, :has(> :where(img, svg, video))) {
+    padding-inline-start: calc(var(--ab-private-avatar-size) * 0.25);
+  }
+  .avatar-group:dir(rtl) > .avatar + .avatar {
+    --ab-private-avatar-before: calc(var(--ab-private-avatar-size) * 1.25);
+  }
+
+  @media (forced-colors: active) {
+    .avatar {
+      border: var(--ab-border-width) solid CanvasText;
+    }
+  }
+}

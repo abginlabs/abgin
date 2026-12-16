@@ -2,6 +2,8 @@
 
 Use a divider to separate sections or items in a row. It can also display a short label.
 
+**Any screen.**
+
 ```html
 <hr class="divider" />
 <div class="divider">or</div>

@@ -9,6 +9,12 @@
   :where(body) {
     margin: 0;
   }
+
+  /* The hidden attribute always hides, also on a component that sets its own display, such as a card or an empty
+     state. hidden="until-found" keeps the browser's own way of hiding, so find in page can still open it. */
+  :where([hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
 }
 
 @layer abgin.base {

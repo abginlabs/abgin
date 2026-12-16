@@ -4,6 +4,8 @@ A segmented control lets people pick one option from a short set, with every opt
 Week, or Month. The selected segment sits on a thumb that slides over when the choice changes. Use it to switch how
 content is shown. For moving between pages, use [Tabs](tabs.md) or links instead.
 
+**Any screen.**
+
 Import `@abgin/css/components/segmented.css` or `abgin/components/segmented.css` alongside the tokens and base
 stylesheet. For Glass, also import `@abgin/css/glass/segmented.css`.
 

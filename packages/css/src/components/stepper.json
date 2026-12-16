@@ -1,0 +1,18 @@
+{
+  "name": "stepper",
+  "base": "stepper",
+  "category": "forms",
+  "native": "<input type=\"number\"> between two <button>",
+  "optional": true,
+  "parts": ["button", "input"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": { "color": "none" },
+  "color": ["ink"],
+  "scale": ["height", "font-size"],
+  "javascript": "required",
+  "module": "stepper",
+  "surfaces": [{ "selector": ".stepper", "role": "bar" }]
+}

@@ -2,6 +2,8 @@
 
 Use tabs to switch between panels that share a place on the page.
 
+**Any screen.**
+
 ```html
 <div class="tabs">
   <div class="tabs-list" role="tablist" aria-label="Account">

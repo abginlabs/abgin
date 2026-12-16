@@ -2,6 +2,8 @@
 
 Use a dropdown to open a nearby panel of commands, links, or form controls.
 
+**Any screen.**
+
 ```html
 <div class="dropdown">
   <button type="button" class="btn" popovertarget="file-menu" aria-haspopup="menu">File</button>

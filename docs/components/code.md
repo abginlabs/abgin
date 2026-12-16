@@ -3,6 +3,8 @@
 Import `@abgin/css/components/code.css` or `abgin/components/code.css` alongside the tokens and base stylesheet.
 The same optional sheet styles inline literals, filenames, examples, and commands.
 
+**Any screen.**
+
 ```html
 <p>Run <code class="code-inline" dir="ltr">pnpm dev</code> to start the server.</p>
 

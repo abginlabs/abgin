@@ -1,0 +1,163 @@
+# Calendar
+
+A month of days to pick a date from, like the date picker in Calendar on iPhone. Use it when the date matters more
+than typing speed: booking a stay, picking a delivery day, setting a reminder. For a birthday, or another date far from
+today, a plain [date input](input.md) or a [picker](picker.md) gets there faster.
+
+**Any screen.** It works the same with a finger, a mouse, and the keyboard.
+
+Import `@abgin/css/components/calendar.css` or `abgin/components/calendar.css` alongside the tokens and base
+stylesheet, and mount `@abgin/ui/calendar`, or use `@abgin/ui/auto`, which loads it when a page has a calendar.
+
+```html
+<div class="calendar">
+  <input type="date" name="check-in" value="2026-12-18" min="2026-12-01" aria-label="Check-in" />
+</div>
+```
+
+```js
+import { calendar } from "@abgin/ui/calendar";
+
+for (const element of document.querySelectorAll(".calendar")) calendar.mount(element);
+```
+
+The input keeps the value, so a form sends it as `yyyy-mm-dd`, whatever the calendar shows. `min` and `max` work as
+usual. Without the script, people get the browser's own date input instead, so nobody is left without a way to pick a
+date.
+
+## What the script draws
+
+- The month of the input's value, or of today when it is empty, with arrows to the months before and after.
+- The days of the week across the top, starting on the day the region starts its week: Sunday in the United States,
+  Monday in most of Europe, Saturday in Iran.
+- Today in the color, the chosen day in a soft circle of it, and both together as a solid circle.
+- Days before `min` or after `max` in gray. You can see them, but not choose them, and the arrows stop there.
+
+## Languages and calendars
+
+The calendar speaks the language of the page, from the nearest `lang`. A Persian page gets the Persian calendar with
+Persian digits, a Thai page the Buddhist calendar, and the month names, the days of the week, and what screen readers
+hear all follow. The value in the input stays an ordinary `yyyy-mm-dd` date, so your server needs nothing new.
+
+```html
+<!-- 14 December 2026 shows as 23 Azar 1405, and the week starts on Saturday. -->
+<div class="calendar" lang="fa-IR" dir="rtl">
+  <input type="date" name="day" value="2026-12-14" aria-label="تاریخ" />
+</div>
+```
+
+To pick a calendar or a first day yourself, add it to the language tag: `lang="en-u-ca-persian"` shows the Persian
+calendar in English, and `lang="en-US-u-fw-mon"` starts an American week on Monday where the browser supports it.
+
+## How you choose
+
+- **Finger or mouse:** tap a day. The arrows go a month back or on.
+- **Keyboard:** Tab to the grid, which lands on the chosen day. The arrow keys move a day or a week, Home and End go to
+  the start and end of the week, Page Up and Page Down go a month, and with Shift a year. Enter or Space chooses the
+  day. Moving past the edge of the month turns it.
+
+Choosing a day sets the input and fires `input` and `change`, as typing a date would.
+
+## Read and set the value
+
+Read it from the input or the form, as with any field:
+
+```js
+const input = document.querySelector(".calendar input");
+
+input.addEventListener("change", () => console.log(input.value)); // "2026-12-24"
+```
+
+To set it from your own code, set the input's value and fire `change`; the calendar turns to its month. Changing `min`,
+`max`, or `disabled` updates the calendar by itself, and so does resetting the form.
+
+```js
+input.value = "2027-03-05";
+input.dispatchEvent(new Event("change", { bubbles: true }));
+```
+
+## A compact date field
+
+The calendar fits in a [popover](popover.md) under a button that shows the date, which is how iOS shows a compact date
+picker:
+
+```html
+<button type="button" class="btn" popovertarget="when">Dec 18, 2026</button>
+<div class="popover" id="when" popover>
+  <div class="calendar">
+    <input type="date" name="when" value="2026-12-18" aria-label="Delivery day" />
+  </div>
+</div>
+```
+
+Update the button's text on `change`, and close the popover with `hidePopover()` if a choice should end it.
+
+## Classes
+
+The script draws everything but the `calendar` itself. The classes are here so you can style the parts.
+
+| Class | Use |
+|---|---|
+| `calendar` | The `<div>` around the date input. |
+| `calendar-primary`, `calendar-secondary`, `calendar-accent`, `calendar-neutral`, `calendar-info`, `calendar-success`, `calendar-warning`, `calendar-error` | The color of today, the chosen day, and the arrows. Primary when you add none. |
+| `calendar-header` | The row with the month and the arrows. |
+| `calendar-title` | The month and year. |
+| `calendar-button` | An arrow: the first goes back a month, the last goes on. |
+| `calendar-grid` | The grid of days, with the days of the week on top. |
+| `calendar-week` | One row: the days of the week, or a week of the month. |
+| `calendar-weekday` | The short name of a day of the week. |
+| `calendar-weeks` | The weeks of the month, which slide when the month turns. |
+| `calendar-day` | A day, as a button. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| You point at a day or an arrow | A faint circle fades in behind it |
+| You press a day or an arrow | It shrinks a little, then springs back |
+| You choose a day | The circle fades out of the old day and into the new one |
+| The month turns | The new month slides in from the side it comes from, and fades in |
+
+With reduced motion the month changes at once and nothing shrinks.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-calendar-day` | `2.75rem` | The size of a day, and so of the whole calendar |
+| `--ab-calendar-max` | `28rem` | The widest it gets when its box stretches, as in a form; the days spread out up to there |
+| `--ab-calendar-gap` | 8 px | The space between the header and the grid |
+| `--ab-calendar-chevron` | `1.25rem` | The size of the arrows |
+| `--ab-calendar-color` | primary | The color of today, the chosen day, and the arrows |
+| `--ab-calendar-content` | primary content | The text on the solid circle |
+
+## Accessibility
+
+- The calendar is a grid, named by the month, and the month is read out when it changes. The calendar as a whole is
+  named after the input, so give the input an `aria-label` or a `<label>`.
+- Each day is a button that says its full date, such as "Friday, December 18, 2026". Screen readers also hear which
+  day is chosen and which one is today.
+- Only one day is a Tab stop, so Tab moves past the grid in one step. The arrow keys move inside it.
+- Days you can't choose say so, and the keys don't stop on them.
+- The arrows are named "last month" and "next month" in the language of the page.
+
+## Direction
+
+Right to left, the week runs from right to left, the arrows trade places and point the other way, and the left arrow
+key moves to the next day. The new month slides in from the left.
+
+## Standard and glass
+
+The calendar has no surface of its own. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
+their look in each appearance. Its circles are tints of the color, so they read on solid and glass alike.
+
+## Disabled
+
+Disable the input to stop the whole calendar. It fades, and the days and arrows stop answering. A `readonly` input
+keeps its month browsable but its value fixed.
+
+```html
+<div class="calendar">
+  <input type="date" value="2026-12-18" aria-label="Check-in" disabled />
+</div>
+```
