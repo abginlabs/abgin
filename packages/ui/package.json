@@ -64,6 +64,10 @@
       "types": "./dist/dropdown.d.ts",
       "default": "./dist/dropdown.js"
     },
+    "./file-input": {
+      "types": "./dist/file-input.d.ts",
+      "default": "./dist/file-input.js"
+    },
     "./focus": {
       "types": "./dist/focus.d.ts",
       "default": "./dist/focus.js"

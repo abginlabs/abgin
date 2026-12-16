@@ -122,6 +122,10 @@
           "anchor": "field",
           "interaction": "enhanced"
         },
+        "file-input": {
+          "anchor": "file-input",
+          "interaction": "enhanced"
+        },
         "input": {
           "anchor": "input",
           "interaction": "native"

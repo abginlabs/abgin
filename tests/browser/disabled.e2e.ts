@@ -68,6 +68,12 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    component: "file-input",
+    html: '<input type="file" class="file-input" aria-label="x" id="p" {off}>',
+    off: "disabled",
+    legible: true,
+  },
+  {
     component: "select",
     html: '<select class="select" aria-label="x" id="p" {off}><option>x</option></select>',
     off: "disabled",
