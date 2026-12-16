@@ -58,6 +58,7 @@ const OPTIONAL = [
   "code",
   "context-menu",
   "display-text",
+  "empty-state",
   "icon",
   "indicator",
   "kbd",

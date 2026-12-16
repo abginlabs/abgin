@@ -27,10 +27,22 @@ for (const item of dock.querySelectorAll<HTMLElement>(".tabbar-item")) {
 // The search filters the mixes as people type.
 const search = document.querySelector<HTMLFormElement>("#search")!;
 const field = search.querySelector<HTMLInputElement>(".search-input")!;
+const empty = document.querySelector<HTMLElement>("#empty-state")!;
+const emptyTitle = document.querySelector<HTMLElement>("#no-results-title")!;
 const filter = (text: string): void => {
-  for (const card of document.querySelectorAll<HTMLElement>(".tabbar-example-card"))
+  let shown = 0;
+  for (const card of document.querySelectorAll<HTMLElement>(".tabbar-example-card")) {
     card.hidden = !card.textContent.toLowerCase().includes(text.trim().toLowerCase());
+    if (!card.hidden) shown++;
+  }
+  // Nothing matches: say so where the mixes were, with a way back.
+  emptyTitle.textContent = `No results for “${text.trim()}”`;
+  empty.hidden = shown > 0;
 };
+scope.listen(document.querySelector<HTMLButtonElement>("#clear-search")!, "click", () => {
+  search.reset();
+  field.focus();
+});
 scope.listen(field, "input", () => filter(field.value));
 scope.listen(search, "reset", () => filter(""));
 scope.listen(search, "submit", (event) => event.preventDefault());

@@ -239,6 +239,7 @@ const CONTENT: Record<string, string> = {
   "display-text": "content; large text, not a control",
   drawer: "a container; its controls are buttons and menu items",
   dropdown: "a container; its trigger is a button and its items are menu items",
+  "empty-state": "content; its button has its own disabled look",
   icon: "content",
   join: "groups buttons and fields, which have their own",
   indicator: "content; it marks something else, which has its own disabled look",
