@@ -30,6 +30,9 @@ when a page has a picker.
 </fieldset>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=picker), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { picker } from "@abgin/ui/picker";
 

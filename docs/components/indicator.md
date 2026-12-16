@@ -19,6 +19,9 @@ like the red count on an app icon or the green dot of someone who is online on i
 </span>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=indicator), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#indicator) puts a count on an inbox button and
 a dot on the avatar of someone who is online.
 

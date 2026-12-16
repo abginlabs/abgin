@@ -138,6 +138,7 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       header.remove();
       grid.remove();
       element.removeAttribute(CALENDAR_ATTRIBUTE);
+      if (disabledByInput) element.removeAttribute("aria-disabled");
       if (named && name) {
         element.removeAttribute("role");
         element.removeAttribute("aria-label");
@@ -166,6 +167,8 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
     const day = (ms: number): HTMLButtonElement | null =>
       weeks.querySelector<HTMLButtonElement>(`[data-date="${iso(ms)}"]`);
 
+    /** Whether aria-disabled on the calendar comes from its disabled input, and not from the page. */
+    let disabledByInput = false;
     /** Marks the chosen day, today, the days out of range, and the one Tab reaches. */
     const paint = (): void => {
       const chosen = parse(input.value);
@@ -181,6 +184,14 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
         else button.removeAttribute("aria-disabled");
         button.tabIndex = ms === active ? 0 : -1;
         button.disabled = off;
+      }
+      // A disabled calendar is disabled as a whole for assistive technology too, month and weekday names included.
+      if (off && !element.hasAttribute("aria-disabled")) {
+        element.setAttribute("aria-disabled", "true");
+        disabledByInput = true;
+      } else if (!off && disabledByInput) {
+        element.removeAttribute("aria-disabled");
+        disabledByInput = false;
       }
       const end = calc.next(view);
       previous.disabled = next.disabled = off;

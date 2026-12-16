@@ -24,6 +24,9 @@ use `@abgin/ui/auto`, which loads it when a page has a page control.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=page-control), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The pages are yours: any row that scrolls sideways and snaps, with one page per child. For example:
 
 ```css

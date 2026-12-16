@@ -17,6 +17,9 @@ stylesheet. For Glass, also import `@abgin/css/glass/segmented.css`.
 </fieldset>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=segmented), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 It is a group of ordinary radio buttons, so it needs no JavaScript. The thumb moves with CSS, the arrow keys move the
 choice, and the value is sent with a form like any radio group. Listen for `change` on the fieldset to react in your
 own code.

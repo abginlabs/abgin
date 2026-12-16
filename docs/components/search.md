@@ -24,6 +24,9 @@ stylesheet. For Glass, also import `@abgin/css/glass/search.css`.
 </form>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=search), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The clear button is a reset button, so it clears the field by itself. Keep the search input the only field in the
 form, so the reset clears nothing else.
 

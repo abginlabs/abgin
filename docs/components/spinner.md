@@ -11,6 +11,9 @@ Use a spinner as a visual cue while a task is busy. Pair it with a status messag
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=spinner), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#spinner) pairs the spinner with text so users can tell what is happening while the task is busy.
 
 ## Classes

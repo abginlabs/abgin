@@ -10,6 +10,9 @@ Use `<button>` for an action and an `<a href>` with the same classes when the co
 <button type="button" class="btn btn-square" aria-label="Add"><svg aria-hidden="true">...</svg></button>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=button), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## Icons
 
 A button can hold an icon, text, or both. Put the icon before the text, or after it for something that moves forward.

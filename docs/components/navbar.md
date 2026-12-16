@@ -18,6 +18,9 @@ Use a navbar for a site’s brand, main links, and actions. Mark the current pag
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=navbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [Background and Navbar example](../../examples/documentation/optical.html#navbar) shows a Standard bar, CSS Glass, and explicit optical rendering over a declared image.
 
 ## Classes

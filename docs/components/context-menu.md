@@ -27,6 +27,9 @@ stylesheet. For Glass, also import `@abgin/css/glass/context-menu.css`. It needs
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=context-menu), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 ```js
 import { contextMenu } from "@abgin/ui/context-menu";
 

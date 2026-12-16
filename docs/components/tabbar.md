@@ -36,6 +36,9 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=tabbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The example uses inline SVG so it works anywhere. In a real app, render the icons from your set with
 [`@abgin/icons`](icon.md#use-the-icons-from-your-set).
 

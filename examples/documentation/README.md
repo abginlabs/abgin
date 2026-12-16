@@ -13,6 +13,7 @@ packages. The catalog groups the component examples by task.
 | [Code and Clipboard](code.html) | Scroll and copy an annotated source listing. Compare the displayed annotation marks with the copied text. |
 | [Background and optical Navbar](optical.html) | Enable the optical renderer, change the Background composition, and check CSS fallback and recovery. |
 | [Sample app: Fern](sample-app.html) | A whole phone app. Water a plant with a swipe, open one from its card, change its care in sheets, and switch to Glass, dark, or Persian in Settings. Best at phone width. |
+| [Component playground](playground.html?component=button) | Pick any component, change its color, size, state, and look, try its tokens, and copy the code for HTML, React, or Vue. |
 
 ## Run the catalog with the private candidate
 

@@ -11,6 +11,9 @@ Use native `kbd` elements for individual keyboard keys.
 </p>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=kbd), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays key names alongside source. The [reading example](../../examples/documentation/reading.html#prose) also shows keys and code in an Arabic sentence.
 
 ## Classes

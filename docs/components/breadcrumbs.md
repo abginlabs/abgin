@@ -14,6 +14,9 @@ Use breadcrumbs to show the path from a parent section to the current page.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=breadcrumbs), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The [release navigation example](../../examples/documentation/navigation.html#breadcrumbs) marks its current destination with `aria-current="page"` and keeps the parent link reachable.
 
 ## Classes
