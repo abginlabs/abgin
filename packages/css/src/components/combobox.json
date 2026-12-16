@@ -1,0 +1,15 @@
+{
+  "name": "combobox",
+  "base": "combobox",
+  "category": "forms",
+  "native": "<input list> with a <datalist>",
+  "optional": true,
+  "parts": ["list", "option"],
+  "exceptions": {
+    "color": "The field takes the colors of an input, such as input-primary, and the list those of a menu.",
+    "size": "The field takes the sizes of an input, such as input-sm. The list has one size, like a menu."
+  },
+  "javascript": "optional",
+  "module": "combobox",
+  "surfaces": [{ "selector": ".combobox-list", "role": "overlay" }]
+}
