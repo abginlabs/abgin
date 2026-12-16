@@ -51,10 +51,12 @@ test("the title is in the text color, the rest is gray, and the picture lighter 
 
 test("it fades in as it appears, and at once with reduced motion", async ({ page }) => {
   await open(page, SHEETS, MARKUP.replace('id="empty"', 'id="empty" hidden'));
-  await page.locator("#empty").evaluate((empty) => {
+  await expect(page.locator("#empty")).toBeHidden();
+  // Read in the same step that shows it, so a busy machine can't finish the fade first.
+  const early = await page.locator("#empty").evaluate((empty) => {
     empty.removeAttribute("hidden");
+    return Number(getComputedStyle(empty).opacity);
   });
-  const early = Number(await page.locator("#empty").evaluate((empty) => getComputedStyle(empty).opacity));
   expect(early).toBeLessThan(1);
   await expect(page.locator("#empty")).toHaveCSS("opacity", "1");
 

@@ -125,6 +125,9 @@
   capsules across its width, side by side when two fit and one above the other when there are more. It pops in from a
   little larger instead of rising. The new `--ab-modal-rise` token sets how far any modal rises as it opens
   ([modal](docs/components/modal.md#alerts)).
+- Fixed: the `hidden` attribute did nothing on 37 components, such as a card, a button, or an empty state, because
+  their own `display` won over the browser's. It now always hides, from the base styles. `hidden="until-found"` keeps
+  the browser's own way of hiding, so find in page can still open it.
 - Fixed: in Glass with less transparency, outline buttons stayed see-through over pictures and were hard to read. They now
   get the page color as their fill, as the rest of the glass turns solid ([button](docs/components/button.md)).
 - Fixed: a busy button with an icon showed the spinner next to the icon, squeezed into icon-only buttons when the icon

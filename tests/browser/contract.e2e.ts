@@ -254,3 +254,33 @@ for (const appearance of ["standard", "glass"] as const)
         expect(checked).toBeGreaterThan(200);
         expect(problems).toEqual([]);
       });
+
+test("the hidden attribute hides every component, also one that sets its own display", async ({ page }) => {
+  const sheets = components.flatMap((c) =>
+    c.optional ? [`${DIST}/${c.css}`, ...(c.glass ? [`${DIST}/${c.glass}`] : [])] : [],
+  );
+  await open(page, [CSS.all, ...sheets], '<div id="host"></div>');
+  const shown = await page.evaluate(
+    (list) => {
+      const host = document.getElementById("host") as HTMLElement;
+      return list
+        .filter(([, html]) => {
+          host.innerHTML = html;
+          const root = host.firstElementChild as Element;
+          root.setAttribute("hidden", "");
+          return getComputedStyle(root).display !== "none";
+        })
+        .map(([name]) => name);
+    },
+    components.map((c) => [c.base, markup(c, c.base)] as const),
+  );
+  expect(shown).toEqual([]);
+
+  // hidden="until-found" keeps the browser's own way of hiding, so find in page can still open it.
+  const found = await page.evaluate(() => {
+    const host = document.getElementById("host") as HTMLElement;
+    host.innerHTML = '<div class="card" hidden="until-found">x</div>';
+    return "onbeforematch" in host ? getComputedStyle(host.firstElementChild as Element).display : "flex";
+  });
+  expect(found).toBe("flex");
+});
