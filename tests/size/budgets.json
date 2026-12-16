@@ -221,6 +221,11 @@
       "budget": 850,
       "accepted": 649
     },
+    "css-indicator": {
+      "what": "Optional component CSS: indicator (increment)",
+      "budget": 800,
+      "accepted": 546
+    },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
       "budget": 1300,
