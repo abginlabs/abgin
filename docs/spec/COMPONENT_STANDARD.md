@@ -155,6 +155,7 @@ fail when a component has neither the classes nor a reason.
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
 | kbd | A key should look like a key wherever it appears. | Yes |
@@ -768,6 +769,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
 | Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
+| Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
 | Meter | `meter` | `<meter>` | None | none | color, size | Optional |
 

@@ -72,6 +72,11 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New empty state (`empty-state`): what a list, a search, or a screen shows when it has nothing yet, like "No
+  Results" on iPhone. A big gray picture, a short title, a line that says what to do, and maybe a button, in the middle
+  of the space, fading in as it appears. Each line takes its direction from its own text, so an English search reads
+  right on a Persian page. The tab bar example shows it when a search finds no mixes
+  ([empty state](docs/components/empty-state.md)).
 - New indicator (`indicator`, `indicator-item`): a count or a dot on the corner of an icon, a tab, or an avatar, like
   the red count on an app icon or the green dot of someone who is online on iPhone. It is red unless you pick a color,
   a longer count grows toward the start, and it pops in on a spring when it appears. `indicator-circle` moves it onto

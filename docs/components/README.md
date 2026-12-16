@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 22 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 23 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -94,6 +94,7 @@ is `@abgin/css/components.json`.
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/css/glass/context-menu.css`, and `@abgin/ui/context-menu` |
 | [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/css/glass/display-text.css` |
+| [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |

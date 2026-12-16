@@ -221,6 +221,11 @@
       "budget": 850,
       "accepted": 649
     },
+    "css-empty-state": {
+      "what": "Optional component CSS: empty-state (increment)",
+      "budget": 700,
+      "accepted": 348
+    },
     "css-indicator": {
       "what": "Optional component CSS: indicator (increment)",
       "budget": 800,

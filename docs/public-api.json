@@ -941,6 +941,12 @@
       "dropdown-xl",
       "dropdown-xs"
     ],
+    "empty-state": [
+      "empty-state",
+      "empty-state-actions",
+      "empty-state-icon",
+      "empty-state-title"
+    ],
     "field": [
       "field",
       "field-error",
@@ -1747,6 +1753,10 @@
     "--ab-elevation-2",
     "--ab-elevation-3",
     "--ab-elevation-4",
+    "--ab-empty-state-gap",
+    "--ab-empty-state-icon",
+    "--ab-empty-state-max",
+    "--ab-empty-state-min",
     "--ab-field-font-size",
     "--ab-field-gap",
     "--ab-fit",

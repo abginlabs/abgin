@@ -256,6 +256,10 @@
           "anchor": "appbar",
           "interaction": "enhanced"
         },
+        "empty-state": {
+          "anchor": "empty-state",
+          "interaction": "enhanced"
+        },
         "search": {
           "anchor": "search",
           "interaction": "native"

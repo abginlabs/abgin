@@ -1,0 +1,77 @@
+/* Empty state: what a list, a search, or a screen shows when it has nothing yet, like "No Results" on iPhone. A gray
+   picture, a short title, a line that says what to do, and maybe a button, in the middle of the space.
+   <div class="empty-state">
+     <svg class="empty-state-icon" aria-hidden="true">…</svg>
+     <h2 class="empty-state-title">No results for "jazz"</h2>
+     <p>Check the spelling or try a new search.</p>
+     <div class="empty-state-actions"><button class="btn btn-soft btn-primary">Clear search</button></div>
+   </div>
+   It fades in when it appears. */
+
+@layer abgin.components {
+  .empty-state {
+    --ab-empty-state-icon: 3.5rem;
+    --ab-empty-state-gap: calc(var(--ab-space) * 2);
+    /* The widest the text gets, so a line stays short enough to read at a glance. */
+    --ab-empty-state-max: 24rem;
+    /* Set a height, such as 100%, to center it in the space of an empty list. */
+    --ab-empty-state-min: auto;
+
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--ab-empty-state-gap);
+    box-sizing: border-box;
+    min-block-size: var(--ab-empty-state-min);
+    padding: calc(var(--ab-space) * 10) calc(var(--ab-space) * 4);
+    color: var(--ab-color-muted);
+    font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
+    text-align: center;
+    transition: opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .empty-state {
+      opacity: 0;
+    }
+  }
+  /* Each line takes its direction from its own first letter, so a search typed in English reads right on a Persian
+     page. The lines are centered, so nothing shifts. */
+  .empty-state > * {
+    max-inline-size: var(--ab-empty-state-max);
+    margin: 0;
+    unicode-bidi: plaintext;
+  }
+
+  /* A big gray picture, lighter than the text. */
+  .empty-state-icon {
+    inline-size: var(--ab-empty-state-icon);
+    block-size: var(--ab-empty-state-icon);
+    margin-block-end: var(--ab-space);
+    color: color-mix(in oklab, var(--ab-color-base-content) 45%, transparent);
+    font-size: var(--ab-empty-state-icon);
+    line-height: 1;
+  }
+  .empty-state-title {
+    --ab-private-empty-state-tracking: calc(var(--ab-type-title-2-tracking) * 1em);
+
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-type-title-2-size);
+    font-weight: var(--ab-type-title-2-weight);
+    line-height: var(--ab-type-title-2-leading);
+    letter-spacing: var(--ab-private-empty-state-tracking);
+    text-wrap: balance;
+  }
+  .empty-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--ab-empty-state-gap);
+    margin-block-start: var(--ab-empty-state-gap);
+  }
+
+  @media (forced-colors: active) {
+    .empty-state-icon {
+      color: GrayText;
+    }
+  }
+}
