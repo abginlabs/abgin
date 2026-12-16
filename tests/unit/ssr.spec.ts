@@ -90,6 +90,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/behavior",
       "@abgin/ui/calendar",
       "@abgin/ui/clipboard",
+      "@abgin/ui/combobox",
       "@abgin/ui/context-menu",
       "@abgin/ui/direction",
       "@abgin/ui/drawer",

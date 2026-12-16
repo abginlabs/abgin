@@ -433,6 +433,10 @@
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
         },
+        "./combobox": {
+          "types": "./dist/combobox.d.ts",
+          "default": "./dist/combobox.js"
+        },
         "./context-menu": {
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
@@ -553,6 +557,9 @@
         "./clipboard": [
           "ClipboardOptions",
           "mountClipboard"
+        ],
+        "./combobox": [
+          "combobox"
         ],
         "./context-menu": [
           "CONTEXT_MENU_ATTRIBUTE",
@@ -891,6 +898,11 @@
       "code-line-highlight",
       "code-line-removed",
       "code-scroll"
+    ],
+    "combobox": [
+      "combobox",
+      "combobox-list",
+      "combobox-option"
     ],
     "context-menu": [
       "context-menu"
@@ -1694,6 +1706,15 @@
     "--ab-color-success-content",
     "--ab-color-warning",
     "--ab-color-warning-content",
+    "--ab-combobox-bg",
+    "--ab-combobox-border",
+    "--ab-combobox-fg",
+    "--ab-combobox-inset",
+    "--ab-combobox-max-block",
+    "--ab-combobox-max-size",
+    "--ab-combobox-offset",
+    "--ab-combobox-radius",
+    "--ab-combobox-shadow",
     "--ab-context-menu-bg",
     "--ab-context-menu-border",
     "--ab-context-menu-fg",

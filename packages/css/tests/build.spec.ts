@@ -89,6 +89,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".btn", role: "control" },
         { selector: ".card", role: "container" },
         { selector: ".checkbox", role: "control", layer: false },
+        { selector: ".combobox-list", role: "overlay" },
         { selector: ".context-menu", role: "overlay" },
         { selector: ".drawer", role: "overlay" },
         { selector: ".dropdown-menu", role: "overlay" },
