@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES, type BuildOutput } from "../scripts/build.ts";
 import { composite, contrast, mixOklab, oklchToSrgb, type Oklch, type Rgb } from "../scripts/color.ts";
@@ -9,6 +9,7 @@ import {
   validate,
   VARIANTS,
   type Component,
+  type Exceptions,
   type PublishedComponent,
 } from "../scripts/components.ts";
 import { prefixCss } from "../scripts/prefix.ts";
@@ -52,6 +53,7 @@ const REQUIRED = [
 const OPTIONAL = [
   "appbar",
   "code",
+  "display-text",
   "icon",
   "kbd",
   "list",
@@ -113,7 +115,9 @@ describe("the component registry (D-88)", () => {
       for (const [bundle, combined] of defaults)
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
-      if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
+      // Display text is no surface, but its letters turn into glass.
+      if (c.name === "display-text") expect(c.glass, c.name).toBe("glass/display-text.css");
+      else if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
       else {
         const glass = file(c.glass ?? "");
         for (const s of c.surfaces) {
@@ -134,13 +138,14 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, and to the group whose corners glass rules reset", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, and to display text", () => {
     const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
       "button",
       "card",
       "checkbox",
+      "display-text",
       "drawer",
       "dropdown",
       "join",
@@ -217,7 +222,7 @@ describe("the component registry (D-88)", () => {
         ...(m.layout.length ? ["layout"] : []),
       ];
       expect(has, c.name).toEqual(listed);
-      if (m.size.length) expect(m.size, c.name).toEqual(c.name === "kbd" ? ["sm", "lg"] : SIZES);
+      if (m.size.length) expect(m.size, c.name).toEqual(SIZES);
       // The parts of the standard's table are the parts of the registry; a class of its own is documented there, too.
       for (const cls of row?.[2]?.match(/`([a-z-]+)`/g) ?? []) expect(classes(c), c.name).toContain(cls.slice(1, -1));
     }
@@ -258,6 +263,60 @@ describe("the component registry (D-88)", () => {
     for (const c of components)
       expect(c.modifiers.variant, c.name).toEqual(VARIANTS.filter((v) => c.modifiers.variant.includes(v)));
   });
+
+  it("gives every component the colors and all five sizes, or a written reason", () => {
+    for (const family of ["color", "size"] as const)
+      for (const c of components) {
+        const takes = family === "color" ? c.modifiers.color : c.modifiers.size.length === SIZES.length;
+        const answers = [takes, c.exceptions[family] !== undefined];
+        expect(answers.filter(Boolean), `${c.name}: ${family}`).toHaveLength(1);
+      }
+  });
+
+  it("names the default color of every component with colors, and the stylesheet uses it", () => {
+    for (const c of components) {
+      if (!c.modifiers.color) {
+        expect(c.defaults.color, c.name).toBeUndefined();
+        continue;
+      }
+      // The base rule comes before the generated color rules.
+      const css = file(c.css);
+      const base = css.slice(0, css.indexOf(`.${c.base}-primary`));
+      const used = SEMANTIC_ROLES.filter(
+        (role) =>
+          base.includes(`--ab-${c.base}-color: var(--ab-color-${role})`) ||
+          base.includes(`var(--ab-${c.base}-color, var(--ab-color-${role}))`),
+      );
+      expect(used, c.name).toEqual(c.defaults.color === "none" ? [] : [c.defaults.color]);
+    }
+  });
+
+  it("writes every default color and every reason into the standard, word for word", () => {
+    const standard = readFileSync(new URL("../../../docs/spec/COMPONENT_STANDARD.md", import.meta.url), "utf8");
+    const section = (from: string, to: string): string[][] =>
+      standard
+        .slice(standard.indexOf(from), standard.indexOf(to))
+        .split("\n")
+        .filter((line) => line.startsWith("| ") && !line.startsWith("|---"))
+        .map((line) =>
+          line
+            .split("|")
+            .slice(1, -1)
+            .map((cell) => cell.trim()),
+        );
+    const defaults = new Map(
+      section("### 2.1", "### 2.2").flatMap(([color = "", names = ""]) =>
+        names.split(", ").map((name) => [name, color.replaceAll("`", "")] as const),
+      ),
+    );
+    const reasons = new Map(section("### 2.8", "## 3.").map(([name = "", ...cells]) => [name, cells] as const));
+    for (const c of components) {
+      expect(defaults.get(c.name), c.name).toBe(c.defaults.color);
+      const cells = reasons.get(c.name);
+      if (!c.exceptions.color && !c.exceptions.size) expect(cells, c.name).toBeUndefined();
+      else expect(cells, c.name).toEqual((["color", "size"] as const).map((family) => c.exceptions[family] ?? "Yes"));
+    }
+  });
 });
 
 describe("the documentation (docs/components)", () => {
@@ -273,6 +332,11 @@ describe("the documentation (docs/components)", () => {
         expect(text, `${c.name}: ${section}`).toContain(section);
       expect(index, c.name).toContain(`(${c.name}.md)`);
     }
+  });
+
+  it("tells how every component moves, in a table (COMPONENT_STANDARD.md section 5.1)", () => {
+    for (const name of IMPLEMENTED)
+      expect(page(name), name).toMatch(/^## How it moves\n\n\| Moment \| What you see \|$/m);
   });
 
   it("uses classes that exist, in all examples", () => {
@@ -309,6 +373,7 @@ describe("metadata validation", () => {
         meta({
           color: ["ink"],
           modifiers: { color: true, size: ["sm"], variant: ["soft"], own: ["tall"] },
+          defaults: { color: "primary" },
           parts: ["title"],
         }),
         "thing.json",
@@ -327,6 +392,15 @@ describe("metadata validation", () => {
     ["surface selector must be one class", { surfaces: [{ selector: ".thing .x", role: "control" }] }],
     ["invalid base class", { base: "Thing" }],
     ["`javascript` without a module", { javascript: "required" }],
+    ["names its default color", { color: ["ink"], modifiers: { color: true } }],
+    ["a default color without colors", { defaults: { color: "primary" } }],
+    ["unknown default color", { color: ["ink"], modifiers: { color: true }, defaults: { color: "brand" as "none" } }],
+    [
+      "which the component takes",
+      { modifiers: { size: SIZES }, exceptions: { size: "Bars have one height, as on iOS." } },
+    ],
+    ["the color exception needs a reason", { exceptions: { color: "No." } }],
+    ["no exception is possible", { exceptions: { variant: "Variants are optional anyway." } as Exceptions }],
   ])("rejects what the grammar does not have: %s", (message, over) => {
     expect(() => {
       validate(meta(over), "thing.json");
@@ -391,11 +465,19 @@ describe("component stylesheets", () => {
 
   it("are free of glass, of !important, and of physical directions", () => {
     const withStateMix = new Set(["button", "input", "select", "tabs", "textarea"]);
+    // A sliding selection animates its two edges and its press (shared/slide.css).
+    const withSlide = new Set(["segmented", "tabbar"]);
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
       expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
-        new Set(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+        new Set([
+          ...(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+          ...(name === "tabs"
+            ? ["lead-start", "lead-end", "tail-start", "tail-end"].map((e) => `--ab-private-tabs-${e}`)
+            : []),
+          ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
+        ]),
       );
       expect(css, name).not.toMatch(/!important/);
       expect(css, name).not.toMatch(
@@ -477,6 +559,133 @@ describe("semantic colors as text (D-89)", () => {
       expect(worst(mixOklab(content, page, theme.glass.border)), `${theme.name} border`).toBeGreaterThanOrEqual(3);
       expect(theme.floors.soft).toBeGreaterThanOrEqual(theme.floors.text);
       expect(theme.floors.text).toBeGreaterThan(theme.floors.neutral);
+    }
+  });
+});
+
+describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
+  // Size and position may animate only where nothing around the element is pushed (rule 1). Each entry says why.
+  const MOVES_LAYOUT: Readonly<Record<string, readonly string[]>> = {
+    // The fill grows inside its track.
+    "components/progress.css": ["inline-size"],
+    // The sheet floats above the page, and its height follows its detent.
+    "components/sheet.css": ["block-size", "inset"],
+    // Collapsing the sidebar is meant to widen the page.
+    "components/sidebar.css": ["inline-size"],
+    // The tab bar floats above the page and shrinks when it minimizes.
+    "components/tabbar.css": ["block-size", "inline-size", "flex-grow", "min-block-size"],
+    // The indicator floats over the tabs and glides to the selected one.
+    "components/tabs.css": ["inset-block-start", "inset-inline-start", "inline-size", "block-size"],
+    // The thumb grows into a lens while you drag it (glass), inside the input, which clips it.
+    "components/range.css": ["inline-size", "block-size", "margin-block-start"],
+    // The knob stretches inside its track while you press it.
+    "components/toggle.css": ["inline-size"],
+  };
+  const PAINT_ONLY = new Set([
+    "transform",
+    "translate",
+    "scale",
+    "rotate",
+    "opacity",
+    "color",
+    "background-color",
+    "border-color",
+    "outline-color",
+    "text-decoration-color",
+    "fill",
+    "stroke",
+    "box-shadow",
+    "border-radius",
+    "filter",
+    "backdrop-filter",
+    "display",
+    "overlay",
+    "visibility",
+  ]);
+  /** The parts of a comma-separated value, ignoring commas inside parentheses. */
+  const parts = (value: string): string[] => {
+    const out: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < value.length; i++) {
+      const ch = value[i];
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      else if (ch === "," && depth === 0) {
+        out.push(value.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    out.push(value.slice(start).trim());
+    return out.filter(Boolean);
+  };
+  const stylesheets = (): [string, string][] =>
+    [...out.files].filter(
+      ([name]) => /^(components|glass)\/[a-z-]+\.css$/.test(name) || ["base.css", "utilities.css"].includes(name),
+    );
+
+  it("moves with transform and opacity, and animates size or position only where nothing is pushed", () => {
+    for (const [name, css] of stylesheets())
+      for (const [, value = ""] of css.matchAll(/(?<![\w-])transition(?:-property)?:\s*([^;]+);/g)) {
+        if (value.trim() === "none") continue;
+        for (const part of parts(value)) {
+          const property = /^(calc|var)\(/.test(part) ? "all" : (part.split(/\s+/)[0] ?? "");
+          if (property.startsWith("--") || PAINT_ONLY.has(property)) continue;
+          expect(MOVES_LAYOUT[name] ?? [], `${name}: ${part}`).toContain(property);
+        }
+      }
+  });
+
+  it("takes every time and curve from the motion tokens, scaled by the motion preference", () => {
+    const time = /(?<![\w-])\d*\.?\d+m?s\b/;
+    const curve = /(?<![\w-])(ease|ease-in|ease-out|ease-in-out|cubic-bezier\(|steps\()/;
+    for (const [name, css] of stylesheets()) {
+      for (const [, value = ""] of css.matchAll(/(?<![\w-])transition:\s*([^;]+);/g)) {
+        if (value.trim() === "none") continue;
+        for (const part of parts(value)) {
+          expect(part, name).not.toMatch(time);
+          expect(part, name).not.toMatch(curve);
+          expect(part, name).toContain("var(--ab-motion-scale)");
+        }
+      }
+      for (const [, value = ""] of css.matchAll(/(?<![\w-])animation:\s*([^;]+);/g)) {
+        expect(value, name).not.toMatch(time);
+        expect(value, name).not.toMatch(curve);
+        expect(value, name).toMatch(/var\(--ab-(duration|spring)-[a-z-]+\)/);
+      }
+    }
+  });
+});
+
+describe("tokens instead of raw values (DESIGN_TOKENS.md)", () => {
+  // Lengths and times written straight into a declaration, such as `padding: 0.375rem`, cannot be changed by a theme.
+  // Component tokens (`--ab-sheet-inset: 0.75rem`) are fine: that is where a default belongs. raw-values.json holds what
+  // each stylesheet has today; the numbers may only go down, so new raw values cannot creep in.
+  const baseline = JSON.parse(readFileSync(new URL("raw-values.json", import.meta.url), "utf8")) as Record<
+    string,
+    number
+  >;
+  const count = (css: string): number => {
+    let n = 0;
+    for (const [, property = "", value = ""] of css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .matchAll(/(?<![\w-])([a-z-]+)\s*:\s*([^;{}]+);/g))
+      if (!property.startsWith("--")) n += value.match(/(?<![\w.-])-?\d*\.?\d+(?:px|rem|em|ms|s)\b/g)?.length ?? 0;
+    return n;
+  };
+
+  it("adds no raw lengths or times to any stylesheet", () => {
+    const src = new URL("../src/", import.meta.url);
+    const files = ["components", "glass", "shared"].flatMap((dir) =>
+      readdirSync(new URL(`${dir}/`, src))
+        .filter((name) => name.endsWith(".css"))
+        .map((name) => `${dir}/${name}`),
+    );
+    for (const file of files) {
+      const now = count(readFileSync(new URL(file, src), "utf8"));
+      const allowed = baseline[file] ?? 0;
+      expect(now, `${file}: use a token instead of a raw value`).toBeLessThanOrEqual(allowed);
+      expect(now, `${file}: fewer raw values, well done. Lower its number in raw-values.json`).toBe(allowed);
     }
   });
 });

@@ -15,8 +15,10 @@
     --ab-tabbar-icon-size: 1.625rem;
     --ab-tabbar-label-size: 0.625rem;
     --ab-tabbar-fg: var(--ab-color-base-content);
-    --ab-tabbar-current: var(--ab-color-primary);
+    --ab-tabbar-current: var(--ab-tabbar-color, var(--ab-color-primary));
     --ab-tabbar-lens: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
+    /* In glass the lens turns clear while it moves or you hold the current tab, and grows this much. */
+    --ab-tabbar-lens-scale: 1.2;
 
     display: grid;
     grid-template-areas:
@@ -71,26 +73,27 @@
       inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
 
-  /* The lens behind the current tab. */
+  /* The lens behind the current tab. It stretches on its way to another tab (shared/slide.css), and hides when the bar
+     shrinks. */
+  /* @include slide */
   .tabbar::before {
+    --ab-private-tabbar-slot: calc((100% - var(--ab-tabbar-inset) * 2) / var(--ab-private-tabbar-count));
+
     content: "";
     position: absolute;
     z-index: -1;
     inset-block: var(--ab-tabbar-inset);
     inset-inline-start: var(--ab-tabbar-inset);
-    inline-size: calc((100% - var(--ab-tabbar-inset) * 2) / var(--ab-private-tabbar-count));
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-tabbar-lens);
     opacity: 0;
-    translate: calc(var(--ab-private-tabbar-index) * 100% * var(--ab-direction-sign)) 0;
     pointer-events: none;
-    transition:
-      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
-      inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
   .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"])))::before {
     opacity: 1;
+  }
+  .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"]):active))::before {
+    --ab-private-tabbar-held: 1;
   }
   .tabbar:where(:has(> .tabbar-item:nth-of-type(2):last-of-type)) {
     --ab-private-tabbar-count: 2;
@@ -150,12 +153,25 @@
     inline-size: var(--ab-tabbar-icon-size);
     block-size: var(--ab-tabbar-icon-size);
   }
+  /* The current tab is tinted, as on iOS, and its label stays readable: the tint moves toward the text color as far as
+     it needs. A color class can sit on the dock or on the bar. */
   .tabbar-item:where([aria-current]:not([aria-current="false"])) {
-    color: var(--ab-tabbar-current);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-tabbar-ink, var(--ab-private-ink-primary)),
+      var(--ab-tabbar-color, var(--ab-tabbar-current, var(--ab-color-primary)))
+    );
   }
+
+  /* @colors */
+
   /* Pressing gives way, like a key: the item sinks a little and springs back. */
-  .tabbar-item:where(:active) {
+  .tabbar-item:where(:active:not([aria-disabled="true"])) {
     scale: 0.92;
+  }
+  /* An unavailable tab fades, and can't be followed (base.css). */
+  .tabbar-item:where([aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
   }
   .tabbar-item:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));
@@ -209,8 +225,12 @@
       block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  .tabbar-search:where(:active) {
+  .tabbar-search:where(:active:not(:disabled, [aria-disabled="true"])) {
     scale: 0.92;
+  }
+  .tabbar-search:where(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
   }
   .tabbar-search > :where(svg, img) {
     inline-size: var(--ab-icon-size);

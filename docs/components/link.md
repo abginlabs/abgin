@@ -19,6 +19,14 @@ Element: `<a>`. JavaScript: none.
 
 The default color is primary.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover or press | The underline gets thicker, at once |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, and it can't be followed |
+
 ## Accessibility
 
 - The underline identifies a link independently of color and thickens on hover.

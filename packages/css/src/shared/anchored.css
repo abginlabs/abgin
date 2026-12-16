@@ -7,6 +7,10 @@
   --ab-private-align-inline: span-self-block-end;
   --ab-private-side: self-block-end;
   --ab-private-align: var(--ab-private-align-block);
+  /* Where it grows from (panel.css): the side toward the anchor, and on the other axis the edge it is aligned with. */
+  --ab-private-origin-cross: -1;
+  --ab-private-origin-inline: var(--ab-private-origin-cross);
+  --ab-private-origin-block: -1;
 }
 @supports (position-area: self-block-end) {
   .CLASS:where([popover]) {
@@ -32,29 +36,39 @@
 .CLASS:where([data-placement~="start"]) {
   --ab-private-align-block: span-self-inline-end;
   --ab-private-align-inline: span-self-block-end;
+  --ab-private-origin-cross: -1;
 }
 .CLASS:where([data-placement~="center"]) {
   --ab-private-align-block: span-all;
   --ab-private-align-inline: span-all;
+  --ab-private-origin-cross: 0;
 }
 .CLASS:where([data-placement~="end"]) {
   --ab-private-align-block: span-self-inline-start;
   --ab-private-align-inline: span-self-block-start;
+  --ab-private-origin-cross: 1;
 }
 .CLASS:where([data-placement~="block-start"]) {
   --ab-private-side: self-block-start;
   --ab-private-align: var(--ab-private-align-block);
-  --ab-private-enter: 1;
+  --ab-private-origin-inline: var(--ab-private-origin-cross);
+  --ab-private-origin-block: 1;
 }
 .CLASS:where([data-placement~="block-end"]) {
   --ab-private-side: self-block-end;
   --ab-private-align: var(--ab-private-align-block);
+  --ab-private-origin-inline: var(--ab-private-origin-cross);
+  --ab-private-origin-block: -1;
 }
 .CLASS:where([data-placement~="inline-start"]) {
   --ab-private-side: self-inline-start;
   --ab-private-align: var(--ab-private-align-inline);
+  --ab-private-origin-inline: 1;
+  --ab-private-origin-block: var(--ab-private-origin-cross);
 }
 .CLASS:where([data-placement~="inline-end"]) {
   --ab-private-side: self-inline-end;
   --ab-private-align: var(--ab-private-align-inline);
+  --ab-private-origin-inline: -1;
+  --ab-private-origin-block: var(--ab-private-origin-cross);
 }

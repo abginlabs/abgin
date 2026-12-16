@@ -42,9 +42,19 @@ Element: `<div> in a live region`. JavaScript: required (`@abgin/ui/toast`).
 | `toast-region` | Where toasts are; created by the script |
 | `toast-body` | Title and message |
 | `toast-primary`, `toast-secondary`, `toast-accent`, `toast-neutral`, `toast-info`, `toast-success`, `toast-warning`, `toast-error` | Semantic color; `neutral` is the default |
+| `toast-xs`, `toast-sm`, `toast-md`, `toast-lg`, `toast-xl` | Size of the text and the padding; `md` is the default |
 
 Use an [alert](alert.md) for feedback tied to a section and a [modal](modal.md) when the user must respond before
 proceeding.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Appears | It fades in and rises a little into place |
+| Goes away | It disappears at once, when you dismiss it or its time is up |
+
+With reduced motion it appears at once.
 
 ## JavaScript
 

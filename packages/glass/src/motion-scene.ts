@@ -11,7 +11,8 @@
 import type { Scope } from "@abgin/core/lifecycle";
 import { MOTION_ATTRIBUTE } from "./dom.ts";
 import { parseScale } from "./geometry.ts";
-import { createGestures, rubberBand, type Gestures, type GestureTarget } from "./gestures.ts";
+import { rubberBand, springFromResponse, type SpringParameters } from "@abgin/core/motion";
+import { createGestures, type Gestures, type GestureTarget } from "./gestures.ts";
 import {
   createMotion,
   MAX_STEP,
@@ -22,7 +23,6 @@ import {
 } from "./motion.ts";
 import type { MotionConfig } from "./motion-config.ts";
 import type { Deformation } from "./shape.ts";
-import { springFromResponse, type SpringParameters } from "./spring.ts";
 import type {
   MotionAnimateOptions,
   MotionController,

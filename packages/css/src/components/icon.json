@@ -9,6 +9,7 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["mask", "flip", "spin"]
   },
+  "defaults": { "color": "none" },
   "color": [],
   "surfaces": []
 }

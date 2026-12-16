@@ -6,6 +6,9 @@
   "optional": true,
   "parts": ["icon", "input", "clear"],
   "modifiers": { "size": ["xs", "sm", "md", "lg", "xl"] },
+  "exceptions": {
+    "color": "The search field takes the look of the bar or page it sits in, as it does on iOS."
+  },
   "scale": ["height", "font-size"],
   "surfaces": [{ "selector": ".search", "role": "bar" }]
 }

@@ -60,6 +60,16 @@ The panel fits within the viewport, and excess content scrolls inside it.
 
 Sides and alignments are those of the panel's direction, also when it changes while the panel is open.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | The panel grows out of its button, from half its size, on the smooth spring, and fades in quickly |
+| Close | It shrinks back toward the button and fades out, faster than it came |
+
+It grows the same way as a [dropdown menu](dropdown.md#how-it-moves), also when it flips to the other side. With reduced
+motion it appears in place, at full size.
+
 ## Standard and glass
 
 The panel uses the `overlay` surface role. In glass appearance it follows the

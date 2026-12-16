@@ -163,13 +163,15 @@ test("direction, theme, and appearance change while overlays are open", async ({
   await page.keyboard.press("ArrowLeft");
   await expect.poll(() => focused(page)).toBe("open-filter");
   await page.getByRole("button", { name: "Actions of Annual report" }).click();
-  const menu = await page.locator('[popover]:popover-open[role="menu"]').evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    const b = document.querySelector(`[popovertarget="${el.id}"]`)!.getBoundingClientRect();
-    return { direction: getComputedStyle(el).direction, aligned: Math.abs(r.left - b.left) };
-  });
-  expect(menu.direction).toBe("rtl");
-  expect(menu.aligned).toBeLessThan(2);
+  const menu = (): Promise<{ direction: string; aligned: number }> =>
+    page.locator('[popover]:popover-open[role="menu"]').evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const b = document.querySelector(`[popovertarget="${el.id}"]`)!.getBoundingClientRect();
+      return { direction: getComputedStyle(el).direction, aligned: Math.abs(r.left - b.left) };
+    });
+  expect((await menu()).direction).toBe("rtl");
+  // Once it has grown out of its button.
+  await expect.poll(async () => (await menu()).aligned).toBeLessThan(2);
   expect(errors).toEqual([]);
 });
 

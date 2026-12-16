@@ -15,5 +15,9 @@
     "code-line-removed"
   ],
   "modifiers": { "own": ["terminal", "numbered"] },
+  "exceptions": {
+    "color": "Code uses the colors of its syntax theme.",
+    "size": "Code follows the font size of the text around it."
+  },
   "surfaces": []
 }

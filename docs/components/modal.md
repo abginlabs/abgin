@@ -35,6 +35,15 @@ Opening a native `<dialog>` modally puts it in the top layer and makes the backg
 and Escape. Use `closedby="any"` to allow an outside press to close it, or `closedby="none"` to require an explicit
 close action.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | The box fades in and rises a little into place, and the scrim fades in behind it |
+| Close | The box and the scrim fade out |
+
+With reduced motion it appears and disappears at once.
+
 ## JavaScript
 
 The example uses browser invoker commands. In browsers that support `<dialog>` but lack invoker commands, call

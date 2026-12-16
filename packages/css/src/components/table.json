@@ -8,6 +8,9 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["zebra"]
   },
+  "exceptions": {
+    "color": "Tables take the colors of the surface. Color the content of a cell instead."
+  },
   "surfaces": [
     {
       "selector": ".table",

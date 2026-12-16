@@ -80,6 +80,15 @@ and the content column grows into the space.
 | `shell-toggle`  | Added to the menu button with `popovertarget` naming the sidebar. Shown only on narrow screens.                                                                                   |
 | `shell-inset`   | Leaves space around the panels, for floating and glass sidebars.                                                                                                                  |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open the sidebar on a narrow screen | It slides in from the start edge on the smooth spring, over a scrim |
+| Collapse to a rail | The sidebar narrows, and the page widens with it |
+
+With reduced motion the sidebar appears and changes width at once.
+
 ## Customize it
 
 | Token                    | Default                         | What it changes                                                                              |

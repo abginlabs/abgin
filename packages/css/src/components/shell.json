@@ -8,5 +8,9 @@
   "modifiers": {
     "own": ["inset"]
   },
+  "exceptions": {
+    "color": "The shell is the layout of the page, not a control, so it has neither colors nor sizes.",
+    "size": "The shell is the layout of the page, not a control, so it has neither colors nor sizes."
+  },
   "surfaces": []
 }

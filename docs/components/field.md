@@ -37,6 +37,12 @@ Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaSc
 
 The field size sets the label and descendant control sizes. An explicit size on a control takes precedence.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | The field doesn't move. The control inside shows hover and focus, and an error message appears at once |
+
 ## Validation
 
 Check values in the browser or on the server. To present a validation error, set `aria-invalid="true"`, show the
@@ -51,6 +57,11 @@ the error, remove `aria-invalid`, and keep the hint IDs.
 ```
 
 Without `aria-invalid`, controls show the browser's own state after the user's input (`:user-invalid`).
+
+## Disabled
+
+A field follows its control: when the input, select, or checkbox inside it is `disabled`, the label turns muted. Text
+fields stay readable instead of fading, so people can still read what was entered.
 
 ## Accessibility
 

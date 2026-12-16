@@ -46,7 +46,7 @@
 
   /* Activity, like the spinner: it keeps turning when motion is reduced, because it reports a state. */
   .icon-spin {
-    animation: ab-spin 1s linear infinite;
+    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
 
   /* @colors */

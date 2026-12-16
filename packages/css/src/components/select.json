@@ -8,6 +8,7 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "variant": ["outline", "ghost"]
   },
+  "defaults": { "color": "none" },
   "color": ["ink"],
   "scale": ["height", "padding", "font-size"],
   "surfaces": [

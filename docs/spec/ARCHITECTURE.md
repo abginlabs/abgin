@@ -246,7 +246,7 @@ already the bundler inside Vite 8, so one bundler covers distribution files and 
 | Kind | Tool | Notes |
 |---|---|---|
 | Unit (pure logic: config, springs, SDF math) | Vitest 5 | Runs in Node |
-| Behavior and component tests in real browsers | Playwright Test | Local Chrome, Edge, and Playwright Firefox, with Chromium and Firefox in hosted CI |
+| Behavior and component tests in real browsers | Playwright Test | Local Chrome, Edge, and Playwright Firefox, with Chromium and Firefox in hosted CI. Playwright WebKit runs the component contract (D-108) |
 | End-to-end, keyboard, RTL/LTR, visual regression | Playwright Test 1.65 | `toHaveScreenshot` per browser, appearance, theme, and direction |
 | Accessibility automation | axe-core 4.14 through `@axe-core/playwright` | Supplements, never replaces, manual screen-reader testing |
 | Real Safari | `safaridriver` (ships with macOS) through WebDriver | Playwright WebKit is not Safari ([RENDERING_STRATEGY.md](RENDERING_STRATEGY.md#12-browser-support-policy)) |

@@ -85,6 +85,19 @@ pane of your own.
 | `appbar-large-title` | The large title at the top of the content. |
 | `appbar-scrolled` | Content is under the bar: shows the scroll edge, and the small title when there is a large one. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Content scrolls under the bar | The edge under the bar fades in |
+| A large title scrolls away | The small title fades in and rises into the bar |
+| Press a button | The button gives way to 90% on a spring and comes back |
+| Hover a button | It tints |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+With reduced motion the edge and the title change at once, and buttons don't press in.
+
 ## Customize it
 
 | Token | Default | What it changes |
@@ -94,6 +107,11 @@ pane of your own.
 | `--ab-appbar-inset` | 16 px or the safe area | Distance of the buttons from the screen edges. The large title lines up with your content instead. |
 | `--ab-appbar-edge` | page color | The color the scroll edge fades from |
 | `--ab-appbar-blur` | 12 px | How much the scroll edge blurs the content, in Glass |
+
+## Disabled
+
+Give an app bar button `disabled`, or `aria-disabled="true"` when it must stay focusable. It fades and stops responding
+to hover and presses.
 
 ## Accessibility
 

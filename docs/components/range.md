@@ -21,6 +21,25 @@ Element: `<input type="range">`. JavaScript: none.
 
 The default color is primary.
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Drag | The thumb follows the browser's own slider. In Glass it turns into a clear lens and grows, so the track shows through it, and settles back when you let go |
+| Hover and press | The thumb takes on some of the range color |
+| Keyboard focus | The focus ring fades in and grows out from the edge |
+| Disabled | Faded to `--ab-state-disabled-opacity`, nothing moves |
+
+With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
+
+## Customize
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-range-color` | `--ab-color-primary` | The filled part and the thumb's ring |
+| `--ab-range-size` | from the size class | The thumb |
+| `--ab-range-lens-scale` | `1.4` | How much the glass lens grows while you drag. It never grows past the input's height (24 px, or 44 px on touch screens) |
+
 ## Accessibility
 
 - The browser handles native arrow, Page Up, Page Down, Home, and End keys where supported.
@@ -36,7 +55,9 @@ The value increases from the inline start. Native keyboard handling follows the 
 
 ## Standard and glass
 
-In glass appearance, the thumb uses CSS material. The track stays opaque so the selected value remains visible.
+In glass appearance, the thumb uses CSS material. The track stays opaque so the selected value remains visible. While
+you drag, the thumb becomes the same clear lens as the toggle's knob. On iPhone, Safari shows the press only when the page
+listens for touches; `@abgin/ui/auto` does that for you.
 
 ## Unsupported
 

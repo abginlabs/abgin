@@ -19,6 +19,7 @@ interface Published {
   css: string;
   optional?: true;
   modifiers: { color: boolean; size: string[]; variant: string[]; shape: string[]; layout: string[]; own: string[] };
+  defaults: { color?: string };
 }
 const required = (
   JSON.parse(readFileSync(new URL("../../packages/css/dist/components.json", import.meta.url), "utf8")) as {
@@ -244,7 +245,7 @@ test.describe("modifiers", () => {
       if (c.base === "card")
         return `<div class="${cls}"><div class="card-body probe"><h3 class="card-title probe">x</h3></div></div>`;
       if (c.base === "menu")
-        return `<ul class="${cls}"><li><button type="button" class="menu-item probe">x</button></li></ul>`;
+        return `<ul class="${cls}"><li><a class="menu-item probe" href="#x" aria-current="page">x</a></li></ul>`;
       if (c.base === "dropdown")
         return `<div class="${cls}"><button type="button" class="btn probe">x</button><div class="dropdown-menu"><ul class="menu"><li><button type="button" class="menu-item probe">x</button></li></ul></div></div>`;
       if (c.base === "navbar" || c.base === "toolbar")
@@ -252,7 +253,7 @@ test.describe("modifiers", () => {
       if (c.base === "tabs")
         return `<div class="${cls}"><div class="tabs-list probe" role="tablist"><button type="button" class="tab probe" role="tab" aria-selected="true">x</button></div></div>`;
       if (c.base === "breadcrumbs" || c.base === "pagination")
-        return `<nav class="${cls}"><ol><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x">y</a></li></ol></nav>`;
+        return `<nav class="${cls}"><ol><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;
       if (c.base === "link") return `<a class="${cls}" href="#x">x</a>`;
       if (c.base === "btn") return `<button type="button" class="${cls}">xx</button>`;
       return `<div class="${cls}">x</div>`;
@@ -289,6 +290,11 @@ test.describe("modifiers", () => {
                   style.position,
                   style.inset,
                   mark.borderTopWidth,
+                  // The mark of a selected tab or a current menu item, and the lines of a divider, carry the color.
+                  mark.borderTopColor,
+                  mark.borderBottomColor,
+                  mark.borderLeftColor,
+                  mark.borderRightColor,
                 ].join(";");
               })
               .join("/");
@@ -305,19 +311,10 @@ test.describe("modifiers", () => {
         if (word === "md") expect(r, `${c.base}-md is the default size`).toBe(base);
       });
     }
-    // Neutral is the default color of solid buttons, badges, and toasts, and primary that of selection controls and progress.
-    const defaults = [
-      "badge-neutral",
-      "btn-neutral",
-      "checkbox-primary",
-      "progress-primary",
-      "radio-primary",
-      "range-primary",
-      "toast-neutral",
-      "toggle-primary",
-    ];
+    // The default color of each component looks like no color class (a neutral toast does too, though toasts have none).
+    const defaults = [...required.map((c) => `${c.base}-${c.defaults.color ?? ""}`), "toast-neutral"];
     expect(modifiers).toBeGreaterThan(150);
-    expect(unchanged.filter((name) => !defaults.includes(name)).filter((name) => name !== "link-primary")).toEqual([]);
+    expect(unchanged.filter((name) => !defaults.includes(name))).toEqual([]);
   });
 
   test("color, size, variant, and shape compose in any order", async ({ page }) => {
@@ -1038,6 +1035,48 @@ test.describe("native behavior", () => {
       .locator("#c")
       .evaluate((el) => [el.getAttribute("role"), el.getAttribute("aria-live"), el.getAttribute("aria-hidden")]);
     expect(tree).toEqual([null, null, "true"]);
+  });
+
+  test("a busy button shows the spinner in the place of its icons, also with the icon stylesheet", async ({ page }) => {
+    await open(
+      page,
+      [CSS.all, "/packages/css/dist/components/icon.css"],
+      `<button type="button" class="btn btn-circle" aria-busy="true" aria-label="Add" id="a"><svg class="icon" viewBox="0 0 24 24"></svg></button>
+       <button type="button" class="btn" aria-busy="true" id="b"><svg class="icon" viewBox="0 0 24 24"></svg>Download</button>
+       <button type="button" class="btn" aria-busy="true" id="c">Next<svg viewBox="0 0 24 24"></svg></button>`,
+    );
+    for (const id of ["a", "b", "c"]) await expect(page.locator(`#${id} svg`), id).toBeHidden();
+    await expect(page.locator("#b")).toHaveText("Download");
+  });
+
+  test("a bare SVG in a button takes the size of an icon; the icon class and a width of its own win", async ({
+    page,
+  }) => {
+    await open(
+      page,
+      [CSS.all],
+      `<button type="button" class="btn" id="a"><svg viewBox="0 0 24 24"></svg>New file</button>
+       <button type="button" class="btn" id="b"><svg width="16" height="16" viewBox="0 0 24 24"></svg>Small</button>
+       <button type="button" class="btn" id="c" style="--ab-icon-size: 2rem"><svg viewBox="0 0 24 24"></svg>Big</button>`,
+    );
+    const size = (id: string) =>
+      page.locator(`#${id} svg`).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          width: r.width,
+          height: r.height,
+          font: Number.parseFloat(getComputedStyle(el.parentElement!).fontSize),
+        };
+      });
+    const bare = await size("a");
+    expect(bare.width).toBeCloseTo(bare.font * 1.25, 1);
+    expect(bare.height).toBeCloseTo(bare.font * 1.25, 1);
+    const own = await size("b");
+    expect([own.width, own.height]).toEqual([16, 16]);
+    expect((await size("c")).width).toBeCloseTo(32, 1);
+    // The label stays on one line.
+    const lines = await page.locator("#a").evaluate((el) => Math.round(el.getBoundingClientRect().height));
+    expect(lines).toBeLessThan(60);
   });
 });
 

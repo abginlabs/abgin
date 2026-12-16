@@ -5,6 +5,7 @@
 // focus, scrolling, text selection, and form input keep their native behavior.
 
 import type { Scope } from "@abgin/core/lifecycle";
+import { velocityOf, type PointerSample } from "@abgin/core/motion";
 import { isElement } from "./dom.ts";
 
 export type DragAxis = "x" | "y" | "both";
@@ -47,45 +48,11 @@ export interface Gestures {
 const DRAG_THRESHOLD = { mouse: 4, pen: 6, touch: 10 } as const;
 /** A press is released when its pointer is this far outside the surface, in CSS px. */
 const PRESS_MARGIN = 12;
-/** Pointer samples older than this do not count toward the release velocity, in milliseconds. */
-const VELOCITY_WINDOW = 100;
-/** A pointer that rested this long before its release has no velocity, in milliseconds. */
-const VELOCITY_PAUSE = 60;
 /** A pointer click this long after a drag belongs to it, in milliseconds. */
 const CLICK_AFTER_DRAG = 500;
-/** Release velocity bound, CSS px per second. */
-const MAX_VELOCITY = 4000;
 
 /** Controls that keep their own pointer behavior inside a draggable surface. */
 const OWN_POINTER = 'input, textarea, select, option, [contenteditable=""], [contenteditable="true"], video, audio';
-
-export interface PointerSample {
-  readonly t: number;
-  readonly x: number;
-  readonly y: number;
-}
-
-/** Velocity (px per second) at time `now` from recent pointer samples, oldest first; 0 after a pause. */
-export function velocityOf(samples: readonly PointerSample[], now: number): readonly [number, number] {
-  const recent = samples.filter((s) => now - s.t <= VELOCITY_WINDOW);
-  const first = recent[0];
-  const last = recent[recent.length - 1];
-  if (!first || !last || now - last.t > VELOCITY_PAUSE) return [0, 0];
-  const dt = (last.t - first.t) / 1000;
-  if (!(dt > 0)) return [0, 0];
-  const bound = (v: number): number => Math.min(MAX_VELOCITY, Math.max(-MAX_VELOCITY, v));
-  return [bound((last.x - first.x) / dt), bound((last.y - first.y) / dt)];
-}
-
-/**
- * Displacement of a dragged surface for a pointer distance: it follows the pointer by `elasticity` (0 to 1) at first and
- * approaches, but never reaches, `limit`.
- */
-export function rubberBand(distance: number, limit: number, elasticity: number): number {
-  if (!(limit > 0) || !(elasticity > 0) || !Number.isFinite(distance)) return 0;
-  const d = Math.abs(distance) * elasticity;
-  return Math.sign(distance) * limit * (1 - 1 / (d / limit + 1));
-}
 
 interface Press {
   readonly id: number;

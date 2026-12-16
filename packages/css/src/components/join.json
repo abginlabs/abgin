@@ -8,5 +8,8 @@
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["vertical"]
   },
+  "exceptions": {
+    "color": "Join only groups other components, and each of them keeps its own color."
+  },
   "surfaces": []
 }

@@ -36,8 +36,17 @@ reserved word: it was approved with the catalog (section 13), and the field has 
 
 `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`.
 
-No color modifier means the component's default: neutral for buttons and badges, primary for selection controls, ranges, progress, and
-links, and the border or base colors for fields and alerts.
+Without a color modifier, a component shows its default color. Each component names it in its metadata (`defaults.color`), and
+`@abgin/css/components.json` publishes it, so tools and documentation can show it:
+
+| Default | Components | Why |
+|---|---|---|
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
+| `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+
+For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
+green one. Section 2.8 lists the components that take no colors, and why.
 
 Variants that use a color as text (`soft`, `outline`, `ghost`, `link`, and links themselves) mix it with the text color of the theme
 until it has 4.5:1 on every base color and on its own soft fill (D-89).
@@ -71,7 +80,7 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 
 | State | Expressed with | Notes |
 |---|---|---|
-| Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class |
+| Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class. Every component you can use has one: it fades to `--ab-state-disabled-opacity` and stops answering hover, presses, glass, and drags. Text fields stay readable instead. A link or summary with `aria-disabled="true"` can't be followed or opened (with `@abgin/ui/auto`, not from the keyboard either). `disabled.e2e.ts` fails for an interactive component without it |
 | Pressed (toggle button) | `aria-pressed="true"` | A ring supplements the color cue in both appearances |
 | Selected | `aria-selected="true"` (tabs, options) | |
 | Current (navigation) | `aria-current="page"` or another token | |
@@ -127,6 +136,38 @@ may reuse them.
 With prefix `ab-`, classes become `ab-btn ab-btn-primary` and prefixed appearance attributes include
 `data-ab-theme` and `data-ab-appearance`. Keep `dir`, `data-copy-from`, and `data-copy-status` literal.
 Custom properties always use `--ab-`.
+
+### 2.8 Colors and sizes for every component
+
+Every component takes the eight semantic colors and the five sizes, unless there is a good reason not to. That reason is
+written in the component's metadata (`exceptions`) and repeated here, so a missing class is never an accident. The unit tests
+fail when a component has neither the classes nor a reason.
+
+| Component | Colors | Sizes |
+|---|---|---|
+| accordion | A disclosure takes the colors of the surface it sits on. Put color on its content instead. | Yes |
+| appbar | Bars take their colors from the theme and the material, so every screen matches. | Bars have one height, as on iOS. Their content sets the rest. |
+| breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
+| code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
+| divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
+| drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
+| join | Join only groups other components, and each of them keeps its own color. | Yes |
+| kbd | A key should look like a key wherever it appears. | Yes |
+| link | Yes | A link takes the size of the text it sits in. |
+| list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
+| modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
+| sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
+| shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
+| tabbar | Yes | The tab bar has one height, as on iOS. |
+| table | Tables take the colors of the surface. Color the content of a cell instead. | Yes |
+| toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+
+Every other component takes both. A component that takes colors names its default in section 2.1.
 
 ## 3. Theme and appearance inheritance
 
@@ -319,6 +360,56 @@ any role can use any preset.
 - Appearance changes never change element size, layout, or focus order. Glass effects are painted in a
   layer that does not affect layout.
 
+### 5.1 Motion
+
+Motion tells you the interface heard you. In Abgin it is short, quiet, and the same in every component, in both
+appearances. Each kind of moment gets one kind of motion:
+
+| Moment | What moves | Timing | Example |
+|---|---|---|---|
+| Hover | Color and light only | `--ab-duration-fast`, `--ab-ease-standard` | A list row tints under the pointer |
+| Press | The control shrinks a little, or its moving part grows | `snappy` spring, and back on release | A button scales to 97% while held |
+| Change of state | The part that shows the state travels, and colors fade | `snappy` spring for movement, `--ab-duration-fast` for color | A toggle's knob slides, a tab's indicator glides |
+| Keyboard focus | The focus ring fades in | `--ab-duration-fast` | Pressing Tab lands on a field |
+| Open | The panel grows out of what opened it | `smooth` spring, or `--ab-duration-normal` with `--ab-ease-emphasized` | A menu grows out of its button, a sheet slides up |
+| Close | The same way back, faster | `--ab-duration-fast` | A popover fades and shrinks toward its button |
+| Busy | A steady loop | `--ab-duration-loop`, linear | A spinner turns |
+
+Every component follows these rules:
+
+1. **Move with `transform` and `opacity`.** Size and position animate only where nothing around the element is pushed: a
+   progress fill inside its track, a toggle's knob, a tab indicator, the floating tab bar, a sheet. The sidebar is the one exception, because
+   collapsing it is meant to widen the page.
+2. **Take every time and curve from the motion tokens,** and multiply durations by `--ab-motion-scale`. A value such as `0.2s`
+   or `ease-in-out` in a component stylesheet is a bug.
+3. **Keep it short.** Nothing takes longer than `--ab-duration-slow` (320 ms), except a spring settling and the busy loops.
+4. **Close faster than you open,** and leave the way you came in.
+5. **Never block input.** A control works while it still moves, and a new change turns the motion around from where it is.
+6. **`bouncy` is never a default.** A page or a section can choose it with `data-glass-motion="bouncy"`.
+7. **Follow the direction.** Inline movement is multiplied by `--ab-direction-sign`, so it reverses in right-to-left pages.
+8. **Reduced motion always wins.** With `data-motion="reduced"` or the system setting, `--ab-motion-scale` is 0: movement
+   stops, and only short fades remain.
+
+The unit tests check rules 1 and 2 for every stylesheet. The [design tokens](DESIGN_TOKENS.md#motion) list the durations,
+curves, and springs.
+
+### 5.2 Touch
+
+Most people will meet Abgin on a phone, so every component follows these rules:
+
+1. **Big enough to hit.** A control's target is at least `--ab-target-min` (24 px), and `--ab-target-coarse` (44 px) on a
+   touch screen, even when the control looks smaller. Fields, checkboxes, radios, the segmented control, the sidebar, and
+   the navbar do this today.
+2. **Clear of the notch and the home indicator.** Bars, sheets, drawers, and toasts add `env(safe-area-inset-*)` to their
+   padding or offsets. The page needs `viewport-fit=cover` in its viewport meta tag for the insets to apply.
+3. **Press feedback comes from the component,** not from the browser's gray tap highlight. A control that turns the
+   highlight off (`-webkit-tap-highlight-color: transparent`) shows its own press state, and that state works on iPhone,
+   where `:active` alone is not reliable. The app bar, tab bar, and list do this today.
+4. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
+5. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
+6. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
+   and a row you can swipe also has its actions in a menu.
+
 ## 6. JavaScript requirements in the standard appearance
 
 The release catalog (section 13) lists the JavaScript need of every component. This table gives the
@@ -329,7 +420,7 @@ reasoning for the components whose needs are not obvious.
 | Button | `<button>`, `<a>` | None | Native semantics |
 | Input | `<input>`, `<textarea>` | None | Native; `field-sizing` auto-growth is progressive (Newly available 2026-06) |
 | Select | `<select>` | None | Native; customizable select (`appearance: base-select`) is progressive (Limited: not in Firefox) |
-| Toggle | `<input type="checkbox" role="switch">` | None | Native checkbox with switch role; Safari's `switch` attribute is not required (Limited) |
+| Toggle | `<input type="checkbox" role="switch" switch>` | Optional | A native checkbox with the switch role. `@abgin/ui/toggle` lets you drag the knob and keeps its speed when you flip it twice; without it the knob still slides. Safari's `switch` attribute adds the haptic tick on iPhone (Limited) |
 | Checkbox, radio | `<input>` | None | Native |
 | Field (label, hint, and error wrapper) | `<label>` | None | Static |
 | Card | `<article>` or `<div>` | None | Static |
@@ -445,10 +536,12 @@ The label element contains only the label text, so the hint and error are descri
 
 ```html
 <label class="field field-inline">
-  <input class="toggle toggle-success" type="checkbox" role="switch" checked>
+  <input class="toggle toggle-success" type="checkbox" role="switch" switch checked>
   <span class="field-label">Notifications</span>
 </label>
 ```
+
+`switch` turns on the haptic tick in Safari on iPhone; other browsers ignore it.
 
 ### 10.5 Card
 
@@ -607,7 +700,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Select | `select` | `<select>` | None | container | color, size, variant | Required |
 | Checkbox | `checkbox` | `<input type="checkbox">` | None | control | color, size | Required |
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
-| Toggle | `toggle` | `<input type="checkbox" role="switch">` | None | control | color, size | Required |
+| Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
 | File input | `file-input` | `<input type="file">` | None | container | color, size, variant | Optional |
 | Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
@@ -618,15 +711,16 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Card | `card`, `card-media`, `card-body`, `card-title`, `card-actions` | `<article>` | None | container | size, variant | Required |
+| Card | `card`, `card-media`, `card-body`, `card-title`, `card-actions` | `<article>` | None | container | color, size, variant | Required |
 | Table | `table`, `table-scroll`, `table-zebra` | `<table>` | None | container | size | Required |
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar` | `<img>` | None | none | size, shape | Optional |
-| Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | none | Implemented optional |
+| Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
-| Keyboard key | `kbd`, `kbd-sm`, `kbd-lg`, `kbd-group` | `<kbd>` | None | none | size | Implemented optional |
+| Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
 | Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
+| Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
 | Statistic | `stat` | `<dl>` | None | container | size | Optional |
 | Carousel | | | Required | | | Deferred |
 | Tree view | | | Required | | | Deferred |
@@ -638,22 +732,22 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-button`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
-| Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | size, variant | Required |
-| Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | size | Required |
+| Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |
+| Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | color, size | Required |
 | Breadcrumbs | `breadcrumbs` | `<nav>` with `<ol>` | None | none | size | Required |
-| Pagination | `pagination` | `<nav>` with links | None | none | size | Required |
+| Pagination | `pagination` | `<nav>` with links | None | none | color, size | Required |
 | Steps | `steps` | `<ol>` | None | none | color, size | Optional |
-| Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | none | Implemented optional |
-| Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | size | Implemented optional |
+| Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | color | Implemented optional |
+| Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
 
 ### Feedback
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Alert | `alert` | element with `role="status"` or `role="alert"` | None | container | color, variant | Required |
-| Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color | Required |
+| Alert | `alert` | element with `role="status"` or `role="alert"` | None | container | color, size, variant | Required |
+| Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color, size | Required |
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
-| Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | size | Required |
+| Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
 | Skeleton | `skeleton` | decorative element with `aria-hidden="true"` | None | none | shape | Optional |
 | Meter | `meter` | `<meter>` | None | none | color, size | Optional |
 
@@ -665,7 +759,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Drawer | `drawer`, `drawer-end`, `drawer-block-end` | `<dialog>`, or an element with the `popover` attribute when it is not modal | Optional | overlay | size | Required |
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
-| Tooltip | `tooltip` | `popover="manual"` | Required | overlay | none | Required |
+| Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | | | Required | overlay | | Deferred |
 | Command palette | | | Required | overlay | | Deferred |
@@ -674,7 +768,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Divider | `divider` | `<hr>` or `role="separator"` | None | none | none | Required |
+| Divider | `divider` | `<hr>` or `role="separator"` | None | none | color | Required |
 | Stack | `stack` | `<div>` | None | none | none | Optional |
 | Footer | `footer` | `<footer>` | None | bar | size | Optional |
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |

@@ -183,6 +183,8 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
   the share into the color they were given, so a color set for a subtree or one element follows. Neutral has no hue to keep: where it
   must stand out from the page (soft fills, range and progress), its text color takes the place.
 - **Soft fills** are `--ab-state-soft-mix` (12 %) of the color in base-100.
+- **Disabled** controls fade to `--ab-state-disabled-opacity` (0.5), the same in every component. Text fields and the labels
+  of disabled fields turn muted instead, so what was entered stays readable.
 - **Muted text and control borders** (72 % and 56 % of the text color) are declared on `:root` and every theme boundary, so custom themes
   derive their own; the build checks both built-in themes.
 - **Contrast.** Every content color must meet WCAG 2.2 contrast against its fill: at least 4.5:1 for
@@ -201,6 +203,38 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | `--ab-weight-regular`, `-medium`, `-semibold`, `-bold` | Font weights | 400, 500, 600, 700 |
 
 Sizes use `rem` so user font-size settings scale the interface.
+
+### Text styles
+
+Named text styles, modeled on iOS Dynamic Type at its default size. Use them for app screens, where a large title, a
+headline, and a footnote should look the same everywhere. Each style has four tokens, `--ab-type-<style>-size`, `-leading`,
+`-weight`, and `-tracking` (in `em`):
+
+```css
+.screen-title {
+  font-size: var(--ab-type-large-title-size);
+  line-height: var(--ab-type-large-title-leading);
+  font-weight: var(--ab-type-large-title-weight);
+  letter-spacing: calc(var(--ab-type-large-title-tracking) * 1em);
+}
+```
+
+| Style | Name | Size | Line height | Weight | Tracking |
+|---|---|---|---|---|---|
+| Large title | `large-title` | 2.125 rem (34 px) | 1.21 | bold | -0.022 |
+| Title 1 | `title-1` | 1.75 rem (28 px) | 1.21 | bold | -0.018 |
+| Title 2 | `title-2` | 1.375 rem (22 px) | 1.27 | bold | -0.012 |
+| Title 3 | `title-3` | 1.25 rem (20 px) | 1.25 | semibold | -0.008 |
+| Headline | `headline` | 1.0625 rem (17 px) | 1.29 | semibold | -0.004 |
+| Body | `body` | 1.0625 rem (17 px) | 1.29 | regular | -0.004 |
+| Callout | `callout` | 1 rem (16 px) | 1.31 | regular | 0 |
+| Subheadline | `subheadline` | 0.9375 rem (15 px) | 1.33 | regular | 0 |
+| Footnote | `footnote` | 0.8125 rem (13 px) | 1.38 | regular | 0 |
+| Caption 1 | `caption-1` | 0.75 rem (12 px) | 1.33 | regular | 0 |
+| Caption 2 | `caption-2` | 0.6875 rem (11 px) | 1.18 | regular | 0.005 |
+
+Body text on iOS is 17 points, so `body` is 1.0625 rem, a step above `--ab-text-md`. Because the sizes are in `rem`, a
+larger text setting in the browser or the system makes every style larger, and layouts should still work at 200%.
 
 ## Spacing
 
@@ -454,6 +488,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 | Token | Type | Meaning | Default |
 |---|---|---|---|
 | `--ab-duration-fast`, `-normal`, `-slow` | `<time>` | Transition durations | 120ms, 200ms, 320ms |
+| `--ab-duration-loop` | `<time>` | One turn of a busy indicator: the spinner, a loading button, a spinning icon. The indeterminate progress bar takes two | 800ms |
 | `--ab-ease-standard`, `-emphasized` | easing function | Non-spring transitions | `cubic-bezier()` values in `tokens.json` |
 | `--ab-spring-<name>-response` | `<time>` | Period of the undamped oscillation; natural frequency ω₀ = 2π / response | see presets |
 | `--ab-spring-<name>-damping` | `<number>`, 0 < ζ ≤ 1 | Damping ratio; 1 is critically damped (no overshoot) | see presets |
@@ -465,11 +500,28 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 Spring presets are `snappy` (response 0.3s, damping 0.86), `smooth` (0.45s, 1.0), and `bouncy`
 (0.5s, 0.7). Mass is normalized to 1. The generator samples the analytic step response of a damped
 harmonic oscillator to produce `linear()` stops (`linear()` is Widely available since 2026-06 [K2]); the
-glass engine uses the same parameters in its solver, so CSS and JavaScript motion agree.
+glass engine and the component scripts use the same parameters in the solver of `@abgin/core/motion` (D-109), so CSS and
+JavaScript motion agree. `readSpring(element, "snappy")` reads them as an element sees them.
 
 Reduced motion: springs become critically damped, inline translations become opacity changes, and
 `--ab-motion-scale` multiplies durations to zero except for a minimal opacity transition
 (`--ab-duration-reduced`, 80ms).
+
+### Lens
+
+In glass, a knob turns into a lens while you hold it: clear glass that shows the color under it, with a bright rim, a lit
+top edge, a slightly darker bottom edge, and a soft shadow, and a little larger. The toggle uses it first; the range thumb
+and the selection marks of the segmented control, tabs, and tab bar use the same recipe next. In the standard appearance
+the knob stays solid.
+
+A component can grow its lens more than the rest with its own `--ab-<component>-lens-scale`. The toggle does
+(`--ab-toggle-lens-scale`, `1.4`): your thumb covers its knob, so the lens grows past the track, as on iOS.
+
+| Token | Type | Meaning | Default |
+|---|---|---|---|
+| `--ab-lens-scale` | `<number>` | How much the knob grows while you hold it; `1` keeps its size | `1.15` |
+| `--ab-lens-opacity` | `<number>`, 0 to 1 | How much white the clear knob keeps | `0.15` |
+| `--ab-lens-highlight` | `<number>`, 0 to 1 | Strength of its bright rim | `0.8` |
 
 ## Optical tokens
 
@@ -604,7 +656,8 @@ preference always win: no springs, deformation, movement, or drag. Invalid value
 | `--ab-focus-color` | Indicator color | `var(--ab-color-focus)` |
 | `--ab-focus-halo` | Contrasting outer ring | Theme-dependent |
 
-The indicator applies to focusable elements. Components that set `box-shadow` keep the halo in their
+The indicator applies to focusable elements. It fades in and grows out from the element's edge over
+`--ab-duration-fast`, and appears at once with reduced motion. Components that set `box-shadow` keep the halo in their
 `:focus-visible` rule. It is two-toned (color plus halo) so it keeps at least 3:1 contrast against unknown
 backdrops, including glass [K3]. It is never translucent and never blurred. Over an unknown adjacent color the
 indicator is weakest where that color's luminance lies between the two tones; it then keeps the square root of

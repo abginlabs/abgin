@@ -60,9 +60,10 @@ test("color, variant, size, shape, and state change the preview and its markup",
   await expect(page.locator("#markup")).toHaveText(
     `<button type="button" class="btn btn-error btn-outline btn-lg btn-pill btn-wide" disabled>Error</button>`,
   );
-  // Families the component does not have are not offered.
+  // Families the component does not have are not offered: a divider has colors, and nothing else.
   await page.selectOption("#component", "divider");
-  for (const family of ["color", "variant", "size", "shape", "state", "placement"])
+  await expect(page.locator(`[data-family="color"]`)).toBeVisible();
+  for (const family of ["variant", "size", "shape", "state", "placement"])
     await expect(page.locator(`[data-family="${family}"]`)).toBeHidden();
   await page.selectOption("#component", "checkbox");
   await page.selectOption("#state", "indeterminate");
@@ -125,13 +126,16 @@ test("behaviors work in the preview: menus, dialogs, tabs, tooltips, and toasts,
   await page.keyboard.press("ArrowDown");
   await expect.poll(() => page.evaluate(() => document.activeElement?.textContent)).toBe("New");
   await expect(page.locator("#engine")).toContainText("demo-menu");
-  expect(
-    await page.evaluate(() => {
-      const button = document.querySelector("#specimen .btn")!.getBoundingClientRect();
-      const panel = document.getElementById("demo-menu")!.getBoundingClientRect();
-      return panel.bottom <= button.top && Math.abs(panel.right - button.right) < 1.5;
-    }),
-  ).toBe(true);
+  // Where it is once it has grown out of its button.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const button = document.querySelector("#specimen .btn")!.getBoundingClientRect();
+        const panel = document.getElementById("demo-menu")!.getBoundingClientRect();
+        return panel.bottom <= button.top && Math.abs(panel.right - button.right) < 1.5;
+      }),
+    )
+    .toBe(true);
   await page.keyboard.press("Escape");
   await page.selectOption("#direction", "rtl");
   await page.selectOption("#state", "submenu");

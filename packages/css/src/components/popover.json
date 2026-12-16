@@ -6,6 +6,9 @@
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
+  "exceptions": {
+    "color": "An overlay has no semantic color of its own. Its content carries the color."
+  },
   "javascript": "optional",
   "module": "popover",
   "surfaces": [{ "selector": ".popover", "role": "overlay" }]
