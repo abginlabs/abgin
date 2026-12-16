@@ -77,8 +77,8 @@ An avatar has no disabled state. When the link or button around it is off, that 
 
 ## Unsupported
 
-`soft`, `outline`, `ghost`, and `link` variants. A presence dot or a badge on the corner is not built in: place a
-[badge](badge.md) next to the avatar instead.
+`soft`, `outline`, `ghost`, and `link` variants. For a dot or a count on the corner, such as someone being online,
+wrap the avatar in an [indicator](indicator.md) with `indicator-circle`.
 
 ## Limits
 

@@ -42,6 +42,7 @@ Without a color modifier, a component shows its default color. Each component na
 | Default | Components | Why |
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
 | `none` | alert, icon, input, select, textarea, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
@@ -767,6 +768,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
 | Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
+| Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
 | Meter | `meter` | `<meter>` | None | none | color, size | Optional |
 
 ### Overlays

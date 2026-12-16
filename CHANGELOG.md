@@ -72,6 +72,11 @@
   calendar and a week that starts on Saturday, while the value stays a plain `yyyy-mm-dd`. Today is in the color, the
   chosen day in a soft circle, days outside `min` and `max` in gray, and the keys move a day, a week, a month, or a year
   ([calendar](docs/components/calendar.md)).
+- New indicator (`indicator`, `indicator-item`): a count or a dot on the corner of an icon, a tab, or an avatar, like
+  the red count on an app icon or the green dot of someone who is online on iPhone. It is red unless you pick a color,
+  a longer count grows toward the start, and it pops in on a spring when it appears. `indicator-circle` moves it onto
+  the edge of an avatar, and `indicator-bottom` and `indicator-start` move it to another corner. The avatar page now
+  points to it for a presence dot ([indicator](docs/components/indicator.md)).
 - New chip (`chip`, `chip-remove`, `chip-group`): a small capsule for a filter you turn on and off, a choice among a
   few, or a value you can remove, like the filter capsules and search tokens on iPhone. Put a checkbox or a radio button
   inside the label and it works with no script and sends its value with the form; `aria-pressed` on a button works too.

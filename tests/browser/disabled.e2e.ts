@@ -241,6 +241,7 @@ const CONTENT: Record<string, string> = {
   dropdown: "a container; its trigger is a button and its items are menu items",
   icon: "content",
   join: "groups buttons and fields, which have their own",
+  indicator: "content; it marks something else, which has its own disabled look",
   kbd: "content",
   modal: "a container; its controls are buttons",
   navbar: "site navigation: hide a page you can't open instead of showing it disabled",

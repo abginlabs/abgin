@@ -103,6 +103,9 @@ function markup(c: Published, cls: string): string {
     case "chip":
       // On, so that it shows its color.
       return `<label class="${cls}"><input type="checkbox" checked>On</label>`;
+    case "indicator":
+      // Without a host it has no box of its own, so its size shows in the item.
+      return `<span class="${cls}"><span class="indicator-item probe">3</span></span>`;
     case "skeleton":
       return `<div class="${cls}" aria-hidden="true"></div>`;
     case "avatar":

@@ -67,8 +67,8 @@ export default defineConfig({
       // component contract, the disabled states, how the controls move, the glass letters of display text, the presses
       // of the stepper, the sideways scroll of swipe actions, the long press of the context menu, the wheels of the
       // picker, the days of the calendar, the dots of the page control, the circles of avatars, the bars of skeletons,
-      // and the capsules of chips, which catch a style or a gesture that only works in Chromium and Firefox; real
-      // Safari stays a release check.
+      // the capsules of chips, and the corners of indicators, which catch a style or a gesture that only works in
+      // Chromium and Firefox; real Safari stays a release check.
       name: "webkit",
       testMatch: [
         "avatar.e2e.ts",
@@ -79,6 +79,7 @@ export default defineConfig({
         "controls-motion.e2e.ts",
         "disabled.e2e.ts",
         "display-text.e2e.ts",
+        "indicator.e2e.ts",
         "page-control.e2e.ts",
         "picker.e2e.ts",
         "skeleton.e2e.ts",
