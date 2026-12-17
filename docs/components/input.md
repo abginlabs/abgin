@@ -49,6 +49,21 @@ Fields never move or grow, so text stays where you are typing.
 | Required | `required` | The mark is the [field's](field.md) |
 | Invalid | `aria-invalid="true"`, `:user-invalid` | A thicker border in the error color; the message is the field's |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-input-color` | none | A color for the line, such as red for an error. The color classes set it |
+| `--ab-input-text` | the color, deep enough to see | The line when the field has a color |
+| `--ab-input-bg` | base 100 | The fill |
+| `--ab-input-fg` | the text color | The text |
+| `--ab-input-border` | the strong border color | The line around it |
+| `--ab-input-height` | `--ab-control-height-md` | The least height. The size classes set it |
+| `--ab-input-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-input-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-input-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-input-radius` | `--ab-radius-control` | The corners |
+
 ## Accessibility
 
 - Associate the input with a visible `<label for>`. See [Field](field.md) to attach a hint or error. The built-in themes

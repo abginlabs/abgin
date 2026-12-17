@@ -74,6 +74,10 @@ With reduced motion the thumb jumps to the new segment, and it never presses in 
 | `--ab-segmented-inset` | 2 px | Space between the track and the thumb |
 | `--ab-segmented-radius` | pill | Corners of the track. The thumb follows, concentric. |
 | `--ab-segmented-lens-scale` | 1.3 | How much taller the thumb gets in Glass while it moves or you hold it. Its width grows half as much. `1` keeps it inside the track. |
+| `--ab-segmented-height` | `--ab-control-height-md` | How tall the track is. The size classes set it |
+| `--ab-segmented-padding` | `--ab-control-padding-md` | The space at each end of a label. The size classes set it |
+| `--ab-segmented-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
+| `--ab-segmented-shadow` | none | A shadow under the track |
 
 ## Accessibility
 

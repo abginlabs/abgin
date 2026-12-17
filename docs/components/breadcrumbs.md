@@ -39,6 +39,13 @@ A [dropdown](dropdown.md) may stand in for the middle of a long path: put its bu
 
 Breadcrumbs don't move. The trail is the same on every visit.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-breadcrumbs-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-breadcrumbs-gap` | 12 px | The space around each separator |
+
 ## Accessibility
 
 - Give the `<nav>` a distinct name and use an ordered list. Set `aria-current="page"` on the current page link.

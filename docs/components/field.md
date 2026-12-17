@@ -68,6 +68,13 @@ Without `aria-invalid`, controls show the browser's own state after the user's i
 A field follows its control: when the input, select, or checkbox inside it is `disabled`, the label turns muted. Text
 fields stay readable instead of fading, so people can still read what was entered.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-field-font-size` | `--ab-control-text-md` | The size of the label. The error is a little smaller. The size classes set it |
+| `--ab-field-gap` | 6 px | The space between the label, the control, and the hint |
+
 ## Accessibility
 
 - Connect labels and messages using `for` and `aria-describedby` with existing IDs. Use `<fieldset>` and `<legend>` to

@@ -62,6 +62,17 @@ being added, removed, disabled, or hidden. If the page leaves each control in th
 Text fields keep their own arrow keys. Navigation skips `disabled` controls and can reach controls marked
 `aria-disabled="true"`. Controls inside the toolbar’s popovers have their own keyboard navigation.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toolbar-gap` | 4 px | The space between items |
+| `--ab-toolbar-padding` | 4 px | The space inside |
+| `--ab-toolbar-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-toolbar-border` | the border color | The line around it |
+| `--ab-toolbar-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-toolbar-radius` | the control radius plus the padding | The corners, so the buttons inside sit concentric |
+
 ## Accessibility
 
 - Name the toolbar and use it for a group of three or more controls.

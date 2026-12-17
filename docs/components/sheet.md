@@ -161,6 +161,10 @@ With reduced motion it appears, changes height, and closes at once.
 | `--ab-sheet-padding` | `1rem` | The space inside the header and the body |
 | `--ab-sheet-wide` | `20rem` | How wide an action sheet is on a wide screen |
 | `--ab-sheet-scrim` | a soft dark shade | The shade over the page |
+| `--ab-sheet-top` | 12 px below the safe area | The gap above a full-height sheet, where the page still shows |
+| `--ab-sheet-shadow` | `--ab-elevation-4` | The shadow |
+| `--ab-sheet-button-bg` | a soft gray, primary for the submit button | The fill of the round buttons in the header |
+| `--ab-sheet-button-shadow` | none | A shadow under the header buttons |
 
 For rounded content inside the sheet, take the sheet's corners minus its padding, so the corners nest:
 `border-radius: calc(var(--ab-sheet-radius) - var(--ab-sheet-padding))`.

@@ -34,6 +34,13 @@ Element: `<span aria-hidden="true">`. JavaScript: none.
 
 It keeps turning with reduced motion, because it reports that something is happening.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-spinner-size` | `1.25rem` | The size. The size classes set it |
+| `--ab-spinner-color` | none, so the text color | The color. The color classes set it |
+
 ## Accessibility
 
 - Hide the decorative spinner with `aria-hidden="true"`. Set `aria-busy="true"` on the region being updated and use a

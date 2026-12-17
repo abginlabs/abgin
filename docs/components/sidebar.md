@@ -150,6 +150,12 @@ or on any ancestor.
 | `--ab-sidebar-bg`, `--ab-sidebar-fg`, `--ab-sidebar-border`, `--ab-sidebar-shadow` | theme colors | Panel colors |
 | `--ab-sidebar-current-bg`, `--ab-sidebar-current-fg` | soft primary | The current page |
 | `--ab-sidebar-badge-margin` | `0` | Set to `auto` to push badges to the end of the row |
+| `--ab-sidebar-color` | primary | The tint of the current page. The color classes set it |
+| `--ab-sidebar-height` | `--ab-control-height-md` | The height of a row, and the width of the collapsed rail. The size classes set it |
+| `--ab-sidebar-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-sidebar-muted` | the quiet text color | Section titles, the second line of the brand, and disabled rows |
+| `--ab-sidebar-item-bg` | `transparent` | The fill of a row. Hover, press, and the current page change it |
+| `--ab-sidebar-brand-size` | 1.2 × the row height | The size of the logo |
 
 ```css
 .sidebar {

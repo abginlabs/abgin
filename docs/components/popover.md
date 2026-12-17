@@ -52,6 +52,19 @@ fallback positioning, and manages focus and position when the trigger or panel c
 
 Enter and Space on the button; Tab goes from the button into the panel; Escape closes the innermost popover and returns focus.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-popover-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-popover-fg` | the text color | The text |
+| `--ab-popover-border` | the border color | The line around it |
+| `--ab-popover-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-popover-radius` | `--ab-radius-container` | The corners |
+| `--ab-popover-padding` | 16 px | The space inside |
+| `--ab-popover-max-size` | `20rem` | The widest it gets |
+| `--ab-popover-offset` | 6 px | The space between the button and the popover |
+
 ## Accessibility
 
 - A panel with controls has a role and a name (`role="dialog"` or `role="group"`, `aria-label`). A panel of text needs none.

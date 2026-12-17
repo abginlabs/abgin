@@ -56,6 +56,15 @@ or Enter (Enter needs `@abgin/ui/auto`). It stays in the Tab order, so people ca
 </details>
 ```
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-accordion-padding-block` | 12 px | The space above and below each title, and under the open content |
+| `--ab-accordion-padding-inline` | 16 px | The space at the start and end of titles and content |
+| `--ab-accordion-font-size` | `--ab-text-md` | The size of the text. The size classes set it |
+| `--ab-accordion-radius` | `--ab-radius-control` | The corners |
+
 ## Accessibility
 
 - The browser exposes disclosure semantics for `<details>` and `<summary>`. Focus the summary and press Enter or Space
