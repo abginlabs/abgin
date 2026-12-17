@@ -356,6 +356,32 @@ describe("the documentation (docs/components)", () => {
     }
   });
 
+  it("lists every public token of a component in a table on its page, with its default and what it changes", () => {
+    const api = JSON.parse(readFileSync(new URL("../../../docs/public-api.json", import.meta.url), "utf8")) as {
+      customProperties: string[];
+    };
+    for (const c of components) {
+      const prefixes = [...new Set([c.base, c.name])].map((word) => `--ab-${word}-`);
+      const rows = page(c.name)
+        .split("\n")
+        .filter((line) => line.startsWith("| `--ab-"))
+        .map((line) =>
+          line
+            .split("|")
+            .slice(1, -1)
+            .map((cell) => cell.trim()),
+        );
+      for (const token of api.customProperties.filter((p) => prefixes.some((prefix) => p.startsWith(prefix)))) {
+        const row = rows.find(([names = ""]) => names.split(", ").includes(`\`${token}\``));
+        expect(row, `${c.name}: ${token}`).toBeDefined();
+        expect(
+          row?.filter((cell) => cell !== ""),
+          `${c.name}: ${token}`,
+        ).toHaveLength(3);
+      }
+    }
+  });
+
   it("tells how every component moves, in a table (COMPONENT_STANDARD.md section 5.1)", () => {
     for (const name of IMPLEMENTED)
       expect(page(name), name).toMatch(/^## How it moves\n\n\| Moment \| What you see \|$/m);

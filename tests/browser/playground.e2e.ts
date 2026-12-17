@@ -21,9 +21,16 @@ async function open(page: Page, query: string): Promise<string[]> {
   return errors;
 }
 const stage = (page: Page): FrameLocator => page.frameLocator("#frame iframe");
-/** Presses the chip, segment, or tab that holds the input with this name and value. */
+/** Picks the chip, segment, or tab that holds the input with this name and value. A click on its label can wait for
+ * long in a busy WebKit while a segmented thumb still glides, so the radio is clicked from the page: the same change
+ * event, without the wait. */
 const press = (page: Page, name: string, value: string) =>
-  page.locator(`label:has(> input[name="${name}"][value="${value}"])`).click();
+  page
+    .locator(`input[name="${name}"][value="${value}"]`)
+    .first()
+    .evaluate((input: HTMLInputElement) => {
+      input.click();
+    });
 const code = (page: Page) => page.locator("#snippet");
 /** Waits until the markup in the frame is the markup the code shows. */
 const rendered = (page: Page) => page.locator("html[data-ready]").waitFor({ state: "attached" });
@@ -206,7 +213,7 @@ test("every token of the component is listed, and a value you type changes it", 
   expect(errors).toEqual([]);
 });
 
-test("the look, the theme, the direction, and the width apply to the frame", async ({ page }) => {
+test("the look, the theme, the direction, and the width apply to the frame and the address", async ({ page }) => {
   await open(page, "component=segmented");
   const frame = page.locator("#frame iframe");
   const html = stage(page).locator("html");
@@ -217,10 +224,12 @@ test("the look, the theme, the direction, and the width apply to the frame", asy
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await press(page, "dir", "rtl");
   await expect(html).toHaveAttribute("dir", "rtl");
+  await expect(page).toHaveURL(/\?component=segmented&look=glass&theme=dark&dir=rtl$/);
   await press(page, "width", "phone");
   await expect.poll(async () => (await frame.boundingBox())?.width).toBe(390);
   await press(page, "width", "wide");
   await expect.poll(async () => (await frame.boundingBox())?.width).toBeGreaterThan(390);
+  await expect(page).toHaveURL(/&width=wide$/);
 });
 
 test("a component made for phones starts on a phone-wide screen", async ({ page }) => {
@@ -273,7 +282,8 @@ test("Copy puts the code on the clipboard", async ({ page, context, browserName 
   await open(page, "component=badge");
   await page.getByRole("button", { name: "Copy" }).click();
   await expect(page.locator("#copied")).toHaveText("Copied.");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+  // Windows hands the text back with its own line endings.
+  expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n")).toBe(
     '<span class="badge badge-success">Paid</span>\n',
   );
 });

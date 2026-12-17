@@ -57,7 +57,7 @@ Or use `@abgin/ui/auto`, which loads it the first time a page has a toggle. With
 and still slides; the script adds the drag and lets the knob keep its speed. After a drag the script sets `checked` and
 fires `input` and `change`, the same events a click fires.
 
-## Customize
+## Customize it
 
 | Token | Default | What it changes |
 |---|---|---|
@@ -67,6 +67,13 @@ fires `input` and `change`, the same events a click fires.
 | `--ab-toggle-lens-scale` | `1.4` | How much the glass lens grows while you hold the knob. It is bigger than other lenses because your thumb covers the knob |
 | `--ab-lens-opacity`, `--ab-lens-highlight` | `0.15`, `0.8` | How clear the glass lens is and how bright its rim is, for every control that has one |
 | `--ab-spring-snappy-response`, `--ab-spring-snappy-damping` | `300ms`, `0.86` | The spring of the slide, in CSS and in the script |
+| `--ab-toggle-content` | primary content | The knob when on |
+| `--ab-toggle-knob` | the strong border color | The knob when off. When on it takes the content color |
+| `--ab-toggle-bg` | base 100 | The track when off |
+| `--ab-toggle-border` | the strong border color | The line around the track when off |
+| `--ab-toggle-text` | the color, deep enough to see | The line around the track when on |
+| `--ab-toggle-radius` | `--ab-radius-pill` | The corners |
+| `--ab-toggle-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the track without making it look bigger |
 
 ```css
 .settings .toggle {

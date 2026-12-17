@@ -40,6 +40,21 @@ initial number of visible lines.
 
 Fields never move or grow, so text stays where you are typing.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-textarea-color` | none | A color for the line, such as red for an error. The color classes set it |
+| `--ab-textarea-text` | the color, deep enough to see | The line when the field has a color |
+| `--ab-textarea-bg` | base 100 | The fill |
+| `--ab-textarea-fg` | the text color | The text |
+| `--ab-textarea-border` | the strong border color | The line around it |
+| `--ab-textarea-height` | `--ab-control-height-md` | The least height of the box. The size classes set it |
+| `--ab-textarea-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-textarea-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-textarea-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-textarea-radius` | `--ab-radius-control` | The corners |
+
 ## Accessibility
 
 Follow the [input labeling and focus guidance](input.md#accessibility). Users can resize the field in the block

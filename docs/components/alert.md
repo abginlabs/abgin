@@ -40,6 +40,20 @@ space, and actions wrap below it when space is tight.
 
 A message that arrives later, after something happened, belongs in a [toast](toast.md), which slides in.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-alert-color` | none | The color. The color classes set it. A plain alert takes it as its fill and line |
+| `--ab-alert-content` | none | The text on that color |
+| `--ab-alert-text` | the color, deep enough to read | The text and line of `alert-soft` and `alert-outline` |
+| `--ab-alert-bg` | the color, or base 200 without one | The fill |
+| `--ab-alert-fg` | the content color, or the text color | The text |
+| `--ab-alert-border` | the color, or the border color | The line around it |
+| `--ab-alert-font-size` | the size of the text around it | The size of the text. The size classes set it |
+| `--ab-alert-padding-block`, `--ab-alert-padding-inline` | 12 px, 16 px | The space inside |
+| `--ab-alert-radius` | `--ab-radius-control` | The corners |
+
 ## Accessibility
 
 - Use `role="status"` for polite live updates and reserve `role="alert"` for urgent updates. A message present on

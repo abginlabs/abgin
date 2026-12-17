@@ -113,6 +113,8 @@ With reduced motion the edge and the title change at once, and buttons don't pre
 | `--ab-appbar-inset` | 16 px or the safe area | Distance of the buttons from the screen edges. The large title lines up with your content instead. |
 | `--ab-appbar-edge` | page color | The color the scroll edge fades from |
 | `--ab-appbar-blur` | 12 px | How much the scroll edge blurs the content, in Glass |
+| `--ab-appbar-bg` | base 200 | The fill of the round buttons and of button groups |
+| `--ab-appbar-shadow` | none | A shadow under the round buttons and groups |
 
 ## Disabled
 

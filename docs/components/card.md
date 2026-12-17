@@ -47,6 +47,19 @@ and a small shadow.
 |---|---|
 | Anything | A card doesn't move. Buttons and links inside it move the way they always do |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-card-color` | none | A tint for the line, and for the fill of `card-soft`. The color classes set it |
+| `--ab-card-bg` | base 100 | The fill |
+| `--ab-card-border` | the border color, or the tint | The line around it |
+| `--ab-card-shadow` | `--ab-elevation-1` | The shadow |
+| `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
+| `--ab-card-padding` | 20 px | The space inside |
+| `--ab-card-gap` | 12 px | The space between the parts |
+| `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
+
 ## Accessibility
 
 - Choose the element by meaning: `<article>` for something that stands alone, `<section>` with a heading, `<li>` in a list of cards,

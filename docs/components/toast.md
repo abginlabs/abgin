@@ -86,6 +86,23 @@ With reduced motion it appears at once.
 closes visible and queued toasts. Disposing the scope removes the toaster and its resources. Toast styles depend on
 [button](button.md) styles, and class selection includes that dependency.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toast-color` | the strong border color | The color. The color classes set it |
+| `--ab-toast-text` | the color, deep enough to read | The stripe at the start and the status mark |
+| `--ab-toast-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-toast-fg` | the text color | The text |
+| `--ab-toast-border` | the border color | The line around it |
+| `--ab-toast-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-toast-radius` | `--ab-radius-control` | The corners |
+| `--ab-toast-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+| `--ab-toast-padding-block` | 12 px | The space above and below the text |
+| `--ab-toast-padding-start`, `--ab-toast-padding-end` | 16 px, 8 px | The space at the start and the end. The end is smaller because the close button has room of its own |
+| `--ab-toast-gap` | 8 px | The space between toasts in a stack |
+| `--ab-toast-inset` | 16 px, or the safe area | The distance from the edges of the screen |
+
 ## Accessibility
 
 - The toaster creates separate polite and assertive live regions before adding messages. Errors are assertive by

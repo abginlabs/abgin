@@ -75,6 +75,18 @@ Call `drawer.unmount(document)` when disposing the document's behavior scope.
 Modal drawers use the same keyboard behavior as [modals](modal.md#keyboard). Tab can leave an automatic popover drawer,
 and Escape dismisses it.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-drawer-size` | `20rem` | How wide it is. It always leaves 48 px of the page in sight |
+| `--ab-drawer-padding` | 20 px, or the safe area | The space inside |
+| `--ab-drawer-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-drawer-border` | the border color | The line along its edge |
+| `--ab-drawer-shadow` | `--ab-elevation-4` | The shadow |
+| `--ab-drawer-radius` | `--ab-radius-container` | The corners on the side away from the screen edge |
+| `--ab-drawer-scrim` | `--ab-color-scrim` | The shade over the page |
+
 ## Accessibility
 
 - Name the dialog, or give a popover drawer an appropriate role and name. Provide a visible close button.

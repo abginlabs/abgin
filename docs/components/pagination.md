@@ -43,6 +43,16 @@ Use `<button type="button">` when changing pages in place. Use a `<span>` for no
 | Keyboard focus | A focus ring fades in |
 | Disabled | Faded, no press |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-pagination-color` | primary | The fill and line of the current page. The color classes set it |
+| `--ab-pagination-content` | primary content | The number on the current page |
+| `--ab-pagination-height` | `--ab-control-height-md` | The size of each button. The size classes set it |
+| `--ab-pagination-font-size` | `--ab-control-text-md` | The size of the numbers. The size classes set it |
+| `--ab-pagination-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
+
 ## Accessibility
 
 - Name the `<nav>` after the content it pages. Give numbered links names such as `aria-label="Page 2"`.

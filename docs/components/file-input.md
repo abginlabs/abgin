@@ -90,8 +90,16 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 | `--ab-file-input-zone-border` | `--ab-color-border-strong` | The color of the dashed line. |
 | `--ab-file-input-zone-icon` | `2.5rem` | The size of the picture in the zone. |
 | `--ab-file-input-thumb` | `2.5rem` | The size of a preview in the list. |
-
-The field also takes every token of an input, such as `--ab-file-input-radius`.
+| `--ab-file-input-color` | none | A color for the line and the button. The color classes set it |
+| `--ab-file-input-text` | the color, deep enough to read | The line when the field has a color, and the button's text |
+| `--ab-file-input-bg` | base 100 | The fill |
+| `--ab-file-input-fg` | the quiet text color | The name of the chosen file |
+| `--ab-file-input-border` | the strong border color | The line around it |
+| `--ab-file-input-height` | `--ab-control-height-md` | How tall it is. The size classes set it |
+| `--ab-file-input-padding` | `--ab-control-padding-md` | The space inside the button and after it. The size classes set it |
+| `--ab-file-input-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-file-input-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-file-input-radius` | `--ab-radius-control` | The corners. The button follows them |
 
 The remove buttons say "Remove" and the name of the file to screen readers. On a page in another language, give the
 field the word to use: `data-remove-label="حذف"`.

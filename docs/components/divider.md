@@ -30,6 +30,13 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 |---|---|
 | Anything | A divider is a line and doesn't move |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-divider-color` | the border color | The line. The color classes set it |
+| `--ab-divider-space` | 16 px | The space on each side of the line |
+
 ## Accessibility
 
 - Use `<hr>` for a thematic break. A labeled `<div>` renders text between two lines.

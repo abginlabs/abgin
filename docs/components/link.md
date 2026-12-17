@@ -32,6 +32,13 @@ The default color is primary.
 | Keyboard focus | A focus ring fades in |
 | Disabled | Faded, and it can't be followed |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-link-color` | primary | The color. The color classes set it |
+| `--ab-link-text` | the color, deep enough to read | The color of the text as drawn |
+
 ## Accessibility
 
 - The underline identifies a link independently of color and thickens on hover.

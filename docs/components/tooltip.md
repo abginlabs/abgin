@@ -45,6 +45,22 @@ to configure timing for a root. Call `tooltip.unmount(document)` when disposing 
 Keyboard focus on the control shows its tooltip. Escape dismisses the tooltip first, leaving any enclosing dialog open.
 Focus stays on the control.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tooltip-color` | none, so the text color | The fill. The color classes set it |
+| `--ab-tooltip-content` | none, so the page color | The text on that fill |
+| `--ab-tooltip-bg` | the color | The fill as drawn. Glass makes it see-through |
+| `--ab-tooltip-fg` | the content color | The text |
+| `--ab-tooltip-border` | `transparent` | The line around it |
+| `--ab-tooltip-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-tooltip-radius` | `--ab-radius-control` | The corners |
+| `--ab-tooltip-font-size` | `--ab-text-xs` | The size of the text. The size classes set it |
+| `--ab-tooltip-padding-block`, `--ab-tooltip-padding-inline` | 4 px, 8 px | The space inside |
+| `--ab-tooltip-max-size` | `18rem` | The widest it gets |
+| `--ab-tooltip-offset` | 6 px | The space between the element and the tooltip |
+
 ## Accessibility
 
 - A tooltip referenced by `aria-describedby` supplies description text even when visually hidden.
