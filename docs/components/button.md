@@ -74,6 +74,31 @@ Set `aria-busy="true"` on the submit button during that request to show the spin
 Ghost and link buttons, and buttons inside a glass bar, have no glass of their own, so they don't light up. With reduced
 motion the button doesn't move; the color and the light still change.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-btn-color` | none, so neutral gray | The color. The color classes set it, and Glass tints with it |
+| `--ab-btn-content` | none, so the neutral text | The text on that color |
+| `--ab-btn-text` | the color, deep enough to read | The text of the soft, outline, ghost, and link looks, and the outline's line |
+| `--ab-btn-bg` | the color | The fill |
+| `--ab-btn-fg` | the content color | The text and icons |
+| `--ab-btn-border` | `transparent` | The line around it |
+| `--ab-btn-height` | `--ab-control-height-md` | How tall it is. The size classes set it |
+| `--ab-btn-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-btn-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-btn-radius` | `--ab-radius-control` | The corners. `btn-pill` and `btn-circle` make it a capsule |
+| `--ab-btn-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
+
+Set them on a class of your own to change some buttons and not others:
+
+```css
+.checkout .btn {
+  --ab-btn-height: 3rem;
+  --ab-btn-radius: var(--ab-radius-pill);
+}
+```
+
 ## Accessibility
 
 - Set `type="button"` for an action that should leave its form untouched. The native default is `submit`.

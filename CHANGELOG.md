@@ -97,6 +97,12 @@
 - The browser tests now run the automated accessibility checks on every component in the playground, in eight looks and
   in each of its states. They found that a disabled calendar faded without saying so: `@abgin/ui/calendar` now marks it
   `aria-disabled="true"` as well ([calendar](docs/components/calendar.md#disabled)).
+- The playground keeps its look, theme, direction, and width in the address, so a copied link opens the same view.
+- Every component page now has a "Customize it" table with every token of the component, its default, and what it
+  changes. 240 tokens were missing before; a unit test now fails when a page leaves one out.
+- `--ab-file-input-fg` now changes the color of the file name. It did nothing before, because the field set its text
+  color directly.
+- Removed `--ab-sidebar-padding`. Nothing in the sidebar read it, so no page changes.
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

@@ -30,6 +30,12 @@ The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays 
 |---|---|
 | Anything | A key doesn't move |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-kbd-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+
 ## Accessibility
 
 Key labels stay out of the Tab order. Use readable key names. If you show a symbol such as an arrow, include the

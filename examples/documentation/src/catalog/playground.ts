@@ -115,9 +115,10 @@ let source = document.createElement("template");
 let initial: Choice = blank();
 let choice: Choice = blank();
 const tokens = new Map<string, string>();
+const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 const view = {
   look: params.get("look") === "glass" ? "glass" : "standard",
-  theme: params.get("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+  theme: params.get("theme") ?? systemTheme,
   dir: params.get("dir") === "rtl" ? "rtl" : "ltr",
   width: params.get("width") ?? "",
   code: "html",
@@ -295,6 +296,7 @@ scope.listen(find("view"), "change", (event) => {
   const input = event.target as HTMLInputElement;
   (view as Record<string, string>)[input.name] = input.value;
   look();
+  address();
 });
 
 // ---- Code ----
@@ -506,9 +508,20 @@ for (const [category, label] of Object.entries(CATEGORIES)) {
 scope.listen(picker, "change", () => {
   const next = components.find((c) => c.name === picker.value);
   if (!next) return;
-  history.replaceState(null, "", `?component=${next.name}`);
   open(next);
+  address();
 });
+
+/** Keeps the address in step with the screen, so a copied link opens the same view. */
+function address(): void {
+  const parts = [`component=${component.name}`];
+  if (embedded) parts.push("embed");
+  if (view.look !== "standard") parts.push(`look=${view.look}`);
+  if (view.theme !== systemTheme || params.has("theme")) parts.push(`theme=${view.theme}`);
+  if (view.dir !== "ltr") parts.push(`dir=${view.dir}`);
+  if (view.width) parts.push(`width=${view.width}`);
+  history.replaceState(null, "", `?${parts.join("&")}`);
+}
 
 if (embedded) {
   document.documentElement.dataset["embed"] = "";

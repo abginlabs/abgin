@@ -35,6 +35,17 @@ The default color is primary. Without `value` the progress is indeterminate.
 
 With reduced motion the fill jumps to the new value and the stripe stands still, as a pattern that still says "busy".
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-progress-color` | primary | The color. The color classes set it |
+| `--ab-progress-fill` | the color | The filled part |
+| `--ab-progress-text` | the color, deep enough to see | A thin edge around the filled part, so light colors stay visible |
+| `--ab-progress-track` | a soft gray from the text color | The empty part |
+| `--ab-progress-size` | `0.5rem` | How thick the bar is. The size classes set it |
+| `--ab-progress-radius` | `--ab-radius-pill` | The corners |
+
 ## Accessibility
 
 - Name the native element with `<label for>` or `aria-label` so the browser can report the progress with context.

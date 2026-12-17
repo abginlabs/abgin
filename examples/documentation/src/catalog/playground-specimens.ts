@@ -614,7 +614,7 @@ ${SCROLL}`,
   },
   sidebar: {
     layout: "page",
-    height: 440,
+    height: 480,
     html: `<nav class="sidebar sidebar-floating" id="app-sidebar" aria-label="Main">
   <div class="sidebar-header">
     <a class="sidebar-brand" href="#">

@@ -32,6 +32,21 @@ Element: `<span>`. JavaScript: none.
 |---|---|
 | Anything | A badge doesn't move. When its color or text changes, it changes at once |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-badge-color` | none, so neutral gray | The color. The color classes set it |
+| `--ab-badge-content` | none, so the neutral text | The text on that color |
+| `--ab-badge-text` | the color, deep enough to read | The text and line of `badge-soft` and `badge-outline` |
+| `--ab-badge-bg` | the color | The fill |
+| `--ab-badge-fg` | the content color | The text |
+| `--ab-badge-border` | `transparent` | The line around it |
+| `--ab-badge-height` | `1.5rem` | How tall it is, and the narrowest it gets, so one digit makes a circle |
+| `--ab-badge-padding` | 8 px | The space at each end |
+| `--ab-badge-font-size` | `--ab-text-xs` | The size of the text |
+| `--ab-badge-radius` | `--ab-radius-pill` | The corners |
+
 ## Accessibility
 
 - Name the status in the text and use color as a secondary cue.

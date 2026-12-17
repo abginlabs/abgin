@@ -95,6 +95,19 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | Escape | Closes one menu and returns focus |
 | Tab | Closes all menus and goes on from the button |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-dropdown-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-dropdown-fg` | the text color | The text |
+| `--ab-dropdown-border` | the border color | The line around it |
+| `--ab-dropdown-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-dropdown-radius` | `--ab-radius-container` | The corners |
+| `--ab-dropdown-min-size` | `10rem` | The narrowest the menu gets. It is never narrower than its button |
+| `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
+| `--ab-dropdown-offset` | 6 px | The space between the button and the menu |
+
 ## Accessibility
 
 - Give a command menu a name and put `aria-haspopup="menu"` on its trigger. For ordinary content, use the native popover

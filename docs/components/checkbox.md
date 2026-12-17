@@ -45,6 +45,19 @@ the input’s `indeterminate` property in JavaScript to display the mixed state.
 
 With reduced motion the box doesn't move; the colors still change.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-checkbox-color` | primary | The fill when checked. The color classes set it |
+| `--ab-checkbox-content` | primary content | The check mark |
+| `--ab-checkbox-text` | the color, deep enough to see | The line when checked |
+| `--ab-checkbox-size` | `1.25rem` | The size of the box. The size classes set it, from `0.875rem` to `1.75rem` |
+| `--ab-checkbox-bg` | base 100 | The fill when not checked |
+| `--ab-checkbox-border` | the strong border color | The line when not checked |
+| `--ab-checkbox-radius` | `--ab-radius-indicator` | The corners |
+| `--ab-checkbox-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the box without making it look bigger |
+
 ## Accessibility
 
 - Space toggles the native input. The browser includes it in form submission and reset as appropriate.

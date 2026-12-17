@@ -92,6 +92,7 @@ can link an animation to scrolling, such as Chrome, Edge, and Safari 26.
 | `--ab-page-control-max` | `9` | How many dots show at most |
 | `--ab-page-control-dim` | `0.3` | How bright the other dots are |
 | `--ab-page-control-edge` | `0.5` | How small the dots at the ends of a long row get |
+| `--ab-page-control-color` | none, so the text color | The color of the dots. The color classes set it |
 
 ## Accessibility
 

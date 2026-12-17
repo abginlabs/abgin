@@ -42,6 +42,21 @@ Modifiers match the [input](input.md) styles. Use `multiple` or a `size` greater
 
 The list that opens is the browser's own, and moves the way the system does.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-select-color` | none | A color for the line, such as red for an error. The color classes set it |
+| `--ab-select-text` | the color, deep enough to see | The line when the field has a color |
+| `--ab-select-bg` | base 100 | The fill |
+| `--ab-select-fg` | the text color | The text |
+| `--ab-select-border` | the strong border color | The line around it |
+| `--ab-select-height` | `--ab-control-height-md` | The least height. The size classes set it |
+| `--ab-select-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-select-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-select-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-select-radius` | `--ab-radius-control` | The corners |
+
 ## Accessibility
 
 - Associate the native element with a visible label. The browser provides keyboard behavior and announcements.

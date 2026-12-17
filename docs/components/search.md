@@ -75,6 +75,7 @@ form.addEventListener("reset", () => filter(""));
 | `--ab-search-bg` | a soft gray from the text color | The fill of the capsule |
 | `--ab-search-radius` | pill | The corners |
 | `--ab-search-height`, `--ab-search-font-size` | from the size | Height and text size |
+| `--ab-search-shadow` | none | A shadow under the capsule |
 
 ## Disabled
 

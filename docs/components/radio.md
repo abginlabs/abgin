@@ -41,6 +41,19 @@ The default color is primary.
 
 With reduced motion the circle doesn't move; the colors still change.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-radio-color` | primary | The fill when chosen. The color classes set it |
+| `--ab-radio-content` | primary content | The dot |
+| `--ab-radio-text` | the color, deep enough to see | The line when chosen |
+| `--ab-radio-size` | `1.25rem` | The size of the circle. The size classes set it, from `0.875rem` to `1.75rem` |
+| `--ab-radio-bg` | base 100 | The fill when not chosen |
+| `--ab-radio-border` | the strong border color | The line when not chosen |
+| `--ab-radio-radius` | `--ab-radius-pill` | The corners. Keep it round: a square reads as a checkbox |
+| `--ab-radio-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the circle without making it look bigger |
+
 ## Accessibility
 
 - Give radios in a group the same `name` and each option its own label. Use `<fieldset>` and `<legend>` for a group

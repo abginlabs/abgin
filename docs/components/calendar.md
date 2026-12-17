@@ -133,6 +133,8 @@ With reduced motion the month changes at once and nothing shrinks.
 | `--ab-calendar-chevron` | `1.25rem` | The size of the arrows |
 | `--ab-calendar-color` | primary | The color of today, the chosen day, and the arrows |
 | `--ab-calendar-content` | primary content | The text on the solid circle |
+| `--ab-calendar-text` | the color, deep enough to read | Today, the arrows, and the number of the chosen day |
+| `--ab-calendar-soft` | the color at 16% | The circle behind the chosen day |
 
 ## Accessibility
 

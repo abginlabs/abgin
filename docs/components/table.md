@@ -45,6 +45,15 @@ Size modifiers set the row density. Use `table-scroll` to keep a wide table’s 
 |---|---|
 | Anything | A table doesn't move. A wide one scrolls inside its wrapper |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-table-padding-block` | 10 px | The space above and below the text of a cell |
+| `--ab-table-padding-inline` | 16 px | The space at the start and end of a cell |
+| `--ab-table-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+| `--ab-table-border` | the border color | The lines between rows |
+
 ## Accessibility
 
 - Preserve table semantics by keeping the native `display` of table elements. Use `<caption>` and `<th scope>` to

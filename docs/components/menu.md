@@ -115,6 +115,16 @@ A command menu has one Tab stop. Use ArrowUp and ArrowDown to move with wrapping
 Home and End to jump, and Enter or Space to activate an item. The arrow toward the inline end opens a submenu. Type the
 first letters of an item to move to it. Typeahead uses `aria-label` when present and otherwise matches the text.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-menu-color` | primary | The tint of the current item and the bar at its start. The color classes set it |
+| `--ab-menu-height` | `--ab-control-height-md` | The height of an item, a little less than a button's. The size classes set it |
+| `--ab-menu-padding` | `--ab-control-padding-md` | The space at each end of an item. The size classes set it |
+| `--ab-menu-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-menu-inset` | 6 px | The space between the edge of the menu and its items |
+
 ## Accessibility
 
 - Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight.

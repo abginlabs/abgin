@@ -14,7 +14,7 @@
     "color": "primary"
   },
   "color": [],
-  "scale": ["height", "padding", "font-size"],
+  "scale": ["height", "font-size"],
   "javascript": "optional",
   "module": "sidebar",
   "requires": ["tooltip"],

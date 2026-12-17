@@ -63,6 +63,17 @@ The bar is a size container. Below 40rem of its own width:
 `navbar-sticky` sticks to the top of its scroll container. To pin a bar to the viewport, set `position: fixed` and
 reserve space for it in your layout.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-navbar-height` | a control height plus 16 px | The least height. The size classes set it |
+| `--ab-navbar-gap` | 16 px | The space between the groups |
+| `--ab-navbar-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-navbar-border` | the border color | The line under it |
+| `--ab-navbar-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-navbar-radius` | `0` | The corners. `navbar-floating` rounds them |
+
 ## Accessibility
 
 - Give the `<nav>` a distinct name with `aria-label`. A page-level `<header>` can surround it as the banner.

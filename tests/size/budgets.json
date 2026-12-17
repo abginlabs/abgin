@@ -209,7 +209,7 @@
     "css-sidebar": {
       "what": "Optional component CSS: sidebar (increment)",
       "budget": 2000,
-      "accepted": 1626
+      "accepted": 1624
     },
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
@@ -264,7 +264,7 @@
     "css-file-input": {
       "what": "Optional component CSS: file-input (increment)",
       "budget": 2300,
-      "accepted": 1867
+      "accepted": 1840
     },
     "css-screen": {
       "what": "Optional component CSS: screen (increment)",
@@ -464,7 +464,7 @@
     "css-glass-sidebar": {
       "what": "Glass rules of one component: sidebar (increment)",
       "budget": 400,
-      "accepted": 146
+      "accepted": 116
     },
     "css-glass-stepper": {
       "what": "Optional glass rules: stepper (increment)",

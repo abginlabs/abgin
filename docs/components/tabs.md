@@ -79,6 +79,19 @@ into place immediately and nothing presses in.
 | Home, End | The first, the last tab |
 | Enter, Space | Selects the tab |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tabs-color` | primary | The mark of the selected tab. The color classes set it |
+| `--ab-tabs-height` | `--ab-control-height-md` | The least height of a tab. The size classes set it |
+| `--ab-tabs-padding` | `--ab-control-padding-md` | The space at each end of a tab. The size classes set it |
+| `--ab-tabs-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
+| `--ab-tabs-gap` | 16 px | The space between the tabs and the panel |
+| `--ab-tabs-bg` | `transparent`, base 200 in `tabs-soft` | The fill behind the tabs |
+| `--ab-tabs-radius` | `0`, rounded in `tabs-soft` | The corners of that fill |
+| `--ab-tabs-indicator` | base 100 | The pill behind the selected tab in `tabs-soft` |
+
 ## Accessibility
 
 - Name the tablist and connect each tab to its panel with `aria-controls`. The behavior adds `aria-labelledby` to a
