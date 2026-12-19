@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New timeline (`timeline`, `timeline-icon`): what happened, and when, in order, such as the history of an order or a
+  release. An `<ol>` where each item is an event with a dot on a line: a `<time>` shows first, small and gray, a
+  `<strong>` or a heading names the event, and a `<p>` adds quiet words. `aria-current="time"` marks now with a ring,
+  and the events after it get hollow dots and a dashed line. A `timeline-icon` takes the place of a dot, and a color
+  class on one item colors that event alone. The reading example has a release history
+  ([timeline](docs/components/timeline.md)).
 - New statistic (`stat`, `stat-plain`): a few key figures at a glance, such as revenue, orders, and new customers. A
   `<dl>` with a `<div>` for each figure: the `<dt>` names it, the first `<dd>` is the number, and any other `<dd>` is a
   note. No classes inside. The figures share one surface with thin lines between them, and wrap onto more rows on a

@@ -838,6 +838,30 @@ ${SCROLL}`,
       required: set("textarea", "required"),
     },
   },
+  timeline: {
+    layout: "fill",
+    hint: "Move aria-current to another event: the ones after it turn hollow, with a dashed line.",
+    html: `<ol class="timeline">
+  <li>
+    <time datetime="2026-07-01">July 1</time>
+    <strong>Notes written</strong>
+    <p>Mina wrote the first draft.</p>
+  </li>
+  <li>
+    <time datetime="2026-07-02">July 2</time>
+    <strong>Preview shared</strong>
+    <p>The whole team can open it.</p>
+  </li>
+  <li aria-current="time">
+    <time datetime="2026-07-03">July 3</time>
+    <strong>In review</strong>
+  </li>
+  <li>
+    <time datetime="2026-07-08">July 8</time>
+    <strong>Publish</strong>
+  </li>
+</ol>`,
+  },
   toast: {
     hint: "This is the markup the toast script writes. createToaster() from @abgin/ui/toast shows and hides it for you.",
     html: `<div class="toast toast-success" dir="auto">
