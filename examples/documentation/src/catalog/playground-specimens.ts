@@ -252,6 +252,35 @@ ${SCROLL}`,
 </div>`,
     states: { disabled: disabled("input") },
   },
+  command: {
+    height: 460,
+    hint: "Press the button, or Ctrl+K (⌘K on a Mac), and type. Up and Down pick a row, Enter runs it.",
+    html: `<button type="button" class="btn" command="show-modal" commandfor="commands">
+  Search <kbd class="kbd kbd-sm">Ctrl K</kbd>
+</button>
+
+<dialog class="command" id="commands" aria-label="Commands" closedby="any">
+  <input class="command-input" type="search" placeholder="Search notes and actions" aria-label="Search notes and actions" />
+  <div class="command-list">
+    <section class="command-group" aria-labelledby="recent-title">
+      <h2 id="recent-title">Recent</h2>
+      <ul>
+        <li><button type="button" class="command-item">Trip to Lisbon <small>Travel</small></button></li>
+        <li><button type="button" class="command-item">Groceries <small>Home</small></button></li>
+      </ul>
+    </section>
+    <section class="command-group" aria-labelledby="actions-title">
+      <h2 id="actions-title">Actions</h2>
+      <ul>
+        <li><button type="button" class="command-item">New note <kbd>N</kbd></button></li>
+        <li><button type="button" class="command-item" data-keywords="theme night">Switch to dark mode</button></li>
+        <li><button type="button" class="command-item" disabled>Share with family <small>Family plan</small></button></li>
+      </ul>
+    </section>
+  </div>
+  <p class="command-empty">No results</p>
+</dialog>`,
+  },
   "context-menu": {
     layout: "fill",
     height: 300,
