@@ -94,7 +94,8 @@ test("hero-cover fills the section with the picture and sets the text on it, at 
     const hero = await box(page, "#hero");
     const media = await box(page, "#media");
     const content = await box(page, "#content");
-    expect(media).toEqual(hero);
+    // Safari places the picture a few millionths of a pixel off (its scroll-linked drift, at rest).
+    for (const side of ["x", "y", "width", "height"] as const) expect(media[side], side).toBeCloseTo(hero[side], 1);
     expect(hero.height).toBeGreaterThanOrEqual(Math.min(0.8 * page.viewportSize()!.height, 42 * 16) - 0.5);
     // At the bottom, with the room of the padding below it.
     const below = hero.y + hero.height - (content.y + content.height);
