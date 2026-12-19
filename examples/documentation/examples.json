@@ -400,6 +400,10 @@
       "page": "dashboard.html",
       "sources": ["src/catalog/dashboard.css", "src/catalog/dashboard.ts", "src/catalog/icons.ts"],
       "components": {
+        "fab": {
+          "anchor": "fab",
+          "interaction": "native"
+        },
         "stat": {
           "anchor": "stat",
           "interaction": "static"

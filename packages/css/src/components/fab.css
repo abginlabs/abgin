@@ -1,0 +1,48 @@
+/* Floating action button: the one main action of a screen, such as New note, in a round button that floats over the
+   page in the bottom corner. It is a button with one more class:
+   <button type="button" class="btn btn-primary btn-circle btn-xl fab" aria-label="New note"><svg …></svg></button>
+   The button classes give it its color, size, and shape; fab floats it. It keeps clear of the screen's rounded corners
+   and home indicator, and rises above a fixed tab bar. fab-start puts it in the other corner. It pops in when it
+   appears, on the button's own spring. */
+
+@layer abgin.components {
+  .fab {
+    --ab-fab-margin: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --ab-fab-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    --ab-fab-shadow: var(--ab-elevation-3);
+
+    position: fixed;
+    z-index: 30;
+    inset-block-end: var(--ab-fab-bottom);
+    inset-inline-end: var(--ab-fab-margin);
+  }
+
+  /* The shadow lifts it off the page. It is drawn by a layer of its own, because the button's box-shadow belongs to
+     its material: the edge of the glass. The focus ring of the button takes its place while it has the keyboard focus,
+     and the ring of a pressed button, which uses the same layer, too. */
+  .fab:where(:not(:focus-visible, [aria-pressed="true"]))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--ab-fab-shadow);
+    pointer-events: none;
+  }
+
+  /* It pops in from half its size when it is added or loses hidden. Reduced motion shows it at once. */
+  @starting-style {
+    .fab {
+      transform: scale(0.5);
+    }
+  }
+
+  .fab-start {
+    inset-inline: var(--ab-fab-margin) auto;
+  }
+
+  /* Above a fixed tab bar: the bar's own distance from the bottom, its height, and the gap of the tab bar's dock. */
+  :where(:root:has([class~="tabbar-fixed"])) .fab {
+    --ab-fab-bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 3.875rem + 0.75rem);
+  }
+}
