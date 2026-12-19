@@ -249,3 +249,16 @@ html[data-appearance="glass"] .dash::before {
     transition: none;
   }
 }
+
+/* The floating New order button is for phones, where the sidebar is tucked away. The page leaves room under the last
+   card, so the button never covers it. */
+@media (width >= 48rem) {
+  .dash-fab {
+    display: none;
+  }
+}
+@media (width < 48rem) {
+  .dash-page {
+    padding-block-end: calc(var(--ab-control-height-xl) + var(--ab-space) * 8);
+  }
+}

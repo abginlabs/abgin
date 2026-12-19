@@ -157,6 +157,7 @@ fail when a component has neither the classes nor a reason.
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
+| fab | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape. |
 | empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
@@ -710,6 +711,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Button | `btn` | `<button>`, `<a>` | None | control | color, size, variant, shape, layout | Required |
 | Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
+| Floating action button | `fab`, `fab-start` | `<button>` or `<a>`, with `btn` | None | none; the button is the control | none | Implemented optional |
 | Link | `link` | `<a>` | None | none | color | Required |
 | Segmented control | `segmented`, `segmented-item` | radio inputs in a `<fieldset>` | None | bar | color, size, layout | Implemented optional |
 
@@ -806,7 +808,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 63 implemented components, with 31 required and 32 implemented optional. The remaining entries
+The registry has 64 implemented components, with 31 required and 33 implemented optional. The remaining entries
 include one unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors

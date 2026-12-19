@@ -96,6 +96,7 @@ is `@abgin/css/components.json`.
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/css/glass/context-menu.css`, and `@abgin/ui/context-menu` |
 | [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/css/glass/display-text.css` |
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
+| [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |

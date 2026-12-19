@@ -1045,6 +1045,10 @@
       "empty-state-icon",
       "empty-state-title"
     ],
+    "fab": [
+      "fab",
+      "fab-start"
+    ],
     "field": [
       "field",
       "field-error",
@@ -1983,6 +1987,9 @@
     "--ab-empty-state-icon",
     "--ab-empty-state-max",
     "--ab-empty-state-min",
+    "--ab-fab-bottom",
+    "--ab-fab-margin",
+    "--ab-fab-shadow",
     "--ab-field-font-size",
     "--ab-field-gap",
     "--ab-file-input-bg",

@@ -50,6 +50,8 @@ function markup(c: Published, cls: string): string {
       return `<textarea class="${cls}" aria-label="x">x</textarea>`;
     case "meter":
       return `<meter class="${cls}" value="0.5" aria-label="x"></meter>`;
+    case "fab":
+      return `<button type="button" class="btn ${cls}" aria-label="x">+</button>`;
     case "stack":
       // Two things one under the other: the space between them shows in the height.
       return `<div class="${cls}"><span>x</span><span>y</span></div>`;

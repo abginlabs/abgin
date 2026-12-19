@@ -265,6 +265,7 @@ const CONTENT: Record<string, string> = {
   indicator: "content; it marks something else, which has its own disabled look",
   kbd: "content",
   meter: "content; it shows a value and has nothing to press",
+  fab: "it is a button, and a disabled one takes the look of a disabled button",
   stack: "layout; it only places what is inside it, and each thing keeps its own disabled look",
   stat: "content; it shows figures and has nothing to press",
   timeline: "content; it shows events in order and has nothing to press",
