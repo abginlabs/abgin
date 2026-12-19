@@ -1,8 +1,6 @@
 /* Drawer, glass: an overlay surface. */
 
 @layer abgin.design {
-  /* @include overlay-glass drawer */
-
   .drawer {
     --ab-drawer-scrim: color-mix(
       in oklab,

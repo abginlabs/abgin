@@ -9,7 +9,7 @@
     --ab-private-drawer-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-drawer-bg: var(--ab-private-drawer-fill);
     --ab-drawer-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
-    --ab-drawer-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-4));
+    --ab-drawer-shadow: var(--ab-elevation-4);
     --ab-drawer-radius: var(--ab-radius-container);
     --ab-private-away: calc(-100% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
 
@@ -30,7 +30,8 @@
     border-end-end-radius: var(--ab-drawer-radius);
     border-end-start-radius: 0;
     background-color: var(--ab-drawer-bg);
-    box-shadow: var(--ab-drawer-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow,) var(--ab-drawer-shadow);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-color-base-content);
     overflow: auto;
     overflow-wrap: break-word;

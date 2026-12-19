@@ -52,7 +52,7 @@
     --ab-toast-bg: var(--ab-private-toast-fill);
     --ab-toast-fg: var(--ab-color-base-content);
     --ab-toast-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
-    --ab-toast-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-3));
+    --ab-toast-shadow: var(--ab-elevation-3);
     --ab-toast-radius: var(--ab-radius-control);
     --ab-toast-font-size: var(--ab-text-sm);
     --ab-toast-padding-block: calc(var(--ab-space) * 3);
@@ -70,7 +70,8 @@
     border-inline-start: 4px solid var(--ab-toast-text);
     border-radius: var(--ab-toast-radius);
     background-color: var(--ab-toast-bg);
-    box-shadow: var(--ab-toast-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow,) var(--ab-toast-shadow);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-toast-fg);
     font-size: var(--ab-toast-font-size);
     line-height: var(--ab-leading-normal);

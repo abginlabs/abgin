@@ -558,7 +558,9 @@ describe("component stylesheets", () => {
     // A meter's ring turns its value into a number that can animate; it does not inherit either.
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
-      expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
+      expect(css, name).not.toMatch(
+        /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material/,
+      );
       expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
         new Set([
           ...(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),

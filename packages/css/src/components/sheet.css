@@ -15,7 +15,7 @@
     --ab-sheet-scrim: color-mix(in oklab, var(--ab-color-scrim) 70%, transparent);
     --ab-private-sheet-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-sheet-bg: var(--ab-private-sheet-fill);
-    --ab-sheet-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-4));
+    --ab-sheet-shadow: var(--ab-elevation-4);
     --ab-private-sheet-away: 0 calc(100dvb * var(--ab-motion-scale));
 
     position: fixed;
@@ -31,7 +31,8 @@
     border: 0;
     border-radius: var(--ab-sheet-radius);
     background-color: var(--ab-sheet-bg);
-    box-shadow: var(--ab-sheet-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow,) var(--ab-sheet-shadow);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-color-base-content);
     overscroll-behavior: contain;
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
@@ -148,7 +149,7 @@
       color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
     );
     --ab-sheet-button-bg: var(--ab-private-sheet-button-fill);
-    --ab-sheet-button-shadow: var(--ab-surface-control-shadow, none);
+    --ab-sheet-button-shadow: none;
     --ab-icon-size: 1.25rem;
 
     display: inline-flex;
@@ -163,7 +164,7 @@
     border: 0;
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-sheet-button-bg);
-    box-shadow: var(--ab-sheet-button-shadow);
+    box-shadow: var(--ab-surface-control-shadow,) var(--ab-sheet-button-shadow);
     color: var(--ab-color-base-content);
     font: inherit;
     font-weight: 600;

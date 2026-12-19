@@ -1703,7 +1703,11 @@ Deviations from D-33 and their reasons:
   is the top layer.
 - **Components:** a surface rule reads the slots of its role, with today's value as the fallback, so Standard sets no
   slot and looks the same. The focus ring is an `outline` already; its halo stays a `box-shadow` and goes in front of
-  the component's own shadow instead of replacing it, so it never competes with a pack's shadows. (The first draft
+  the component's own shadow instead of replacing it, so it never competes with a pack's shadows. The `shadow` slot
+  works the same way: it holds layers that go in front of the component's own shadow, which comes from its height
+  (`--ab-elevation-1` to `-4`, which a pack may redefine), and a surface without a shadow of its own stays flat.
+  (Step 3 first built it as a replacement. Glass then showed why that fails: it adds an edge light and keeps each
+  surface's own height, which a replacement would have had to repeat per component.) (The first draft
   moved the halo to `outline` as well. An element has only one outline, so the ring and the halo couldn't both live
   there.) Pseudo-elements stay the component's own (the button's spinner and pressed
   ring); a pack paints gloss and texture with `sheen`, which needs no element. Variants (`soft`, `outline`, `ghost`,
@@ -1717,7 +1721,9 @@ Deviations from D-33 and their reasons:
   the theme maker already works out (D-110). Color stays `data-theme`. Motion stays tokens for now. Language presets
   sit in an earlier cascade sublayer than the dials, so what the application sets wins.
 - **Glass:** Glass is the first pack. Its values move out of the shared formulas, its per-component files shrink to
-  patches, and the 0-or-1 weight goes. Its optical engine loads as before, now because the pack's manifest names it.
+  patches, and no shared formula reads its 0-or-1 weight any more. (Built in step 4: Glass declares the overlay and
+  bar slots on each surface, from the surface manifest, because its values depend on where a surface sits. The weight
+  stays inside the Glass stylesheet, where it turns Glass off for reduced transparency; a new pack never meets it.) Its optical engine loads as before, now because the pack's manifest names it.
   `data-material`, `data-quality`, and the legibility floors (D-58, D-75) stay, as options of the Glass pack.
 - **For every pack, once:** reduced transparency, more contrast, forced colors, and reduced motion are handled in one
   place. Each pack names its opaque fallback; forced colors always uses system colors.

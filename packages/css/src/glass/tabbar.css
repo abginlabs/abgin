@@ -3,9 +3,6 @@
    moves to another tab, or while you hold the current one, it turns into clear glass and grows out of the bar. */
 
 @layer abgin.design {
-  /* @include bar-glass tabbar */
-  /* @include bar-glass tabbar-search */
-  /* @include bar-glass tabbar-accessory */
   /* @include lens tabbar::before */
   .tabbar,
   .tabbar-search,

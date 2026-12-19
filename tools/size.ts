@@ -20,6 +20,10 @@ import { checkMarkup, importCss, selectCss, type ClassManifest } from "../packag
 import { build as buildTailwind } from "../packages/tailwind/tests/compile.ts";
 import { accept, evaluate, failures, table, type BudgetFile } from "./size-budgets.ts";
 
+/** Glass in a stylesheet. A component reading a pack's backdrop slot (D-113) is not glass: Standard leaves it unset. */
+const GLASS_RULES =
+  /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material/;
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = join(ROOT, "tests", "size", "fixtures");
 const BUILD = join(ROOT, "tests", "size", ".build");
@@ -128,7 +132,7 @@ for (const name of readdirSync(FIXTURES).sort()) {
   if (existsSync(join(dir, "entry.css"))) {
     const built = await buildCss(name, join(dir, "entry.css"));
     css = built.sizes;
-    if (standardOnly && /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(built.code)) {
+    if (standardOnly && GLASS_RULES.test(built.code)) {
       violations.push(`${name}: standard CSS contains glass rules`);
     }
   }
@@ -221,8 +225,7 @@ const componentSizes: ComponentSize[] = [];
 const componentViolations: string[] = [];
 for (const c of registry) {
   const own = await generated(c.name, imports("tokens.css", "base.css", `components/${c.name}.css`));
-  if (/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(own.code))
-    componentViolations.push(`components/${c.name}.css contains glass rules`);
+  if (GLASS_RULES.test(own.code)) componentViolations.push(`components/${c.name}.css contains glass rules`);
   // Importing one component brings the classes of that component and of no other. Conditions (`:where(.btn)`) define nothing.
   let selectors = own.code;
   while (/\([^()]*\)/.test(selectors)) selectors = selectors.replace(/\([^()]*\)/g, "");
@@ -435,10 +438,7 @@ async function tailwind(candidates: readonly string[], options = ""): Promise<Si
     minify: true,
     targets: TAILWIND_TARGETS,
   });
-  if (
-    !options.includes("glass") &&
-    /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(code.toString())
-  )
+  if (!options.includes("glass") && GLASS_RULES.test(code.toString()))
     distributionViolations.push("@abgin/tailwind: standard output contains glass rules");
   return measure(code.toString());
 }

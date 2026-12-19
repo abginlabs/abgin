@@ -8,7 +8,7 @@
     --ab-private-toolbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-toolbar-bg: var(--ab-private-toolbar-fill);
     --ab-toolbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
-    --ab-toolbar-shadow: var(--ab-surface-bar-shadow, var(--ab-elevation-2));
+    --ab-toolbar-shadow: var(--ab-elevation-2);
     --ab-toolbar-radius: calc(var(--ab-radius-control) + var(--ab-toolbar-padding));
 
     display: flex;
@@ -22,7 +22,8 @@
     border: var(--ab-border-width) solid var(--ab-toolbar-border);
     border-radius: var(--ab-toolbar-radius);
     background-color: var(--ab-toolbar-bg);
-    box-shadow: var(--ab-toolbar-shadow);
+    box-shadow: var(--ab-surface-bar-shadow,) var(--ab-toolbar-shadow);
+    backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-color-base-content);
     font-size: var(--ab-private-text, var(--ab-control-text-md));
   }
