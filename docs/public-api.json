@@ -503,6 +503,10 @@
           "types": "./dist/combobox.d.ts",
           "default": "./dist/combobox.js"
         },
+        "./command": {
+          "types": "./dist/command.d.ts",
+          "default": "./dist/command.js"
+        },
         "./context-menu": {
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
@@ -657,6 +661,14 @@
         ],
         "./combobox": [
           "combobox"
+        ],
+        "./command": [
+          "COMMAND_ATTRIBUTE",
+          "Shortcut",
+          "command",
+          "commandScore",
+          "matchesShortcut",
+          "parseShortcuts"
         ],
         "./context-menu": [
           "CONTEXT_MENU_ATTRIBUTE",
@@ -1070,6 +1082,14 @@
       "combobox",
       "combobox-list",
       "combobox-option"
+    ],
+    "command": [
+      "command",
+      "command-empty",
+      "command-group",
+      "command-input",
+      "command-item",
+      "command-list"
     ],
     "context-menu": [
       "context-menu"
@@ -2053,6 +2073,18 @@
     "--ab-combobox-offset",
     "--ab-combobox-radius",
     "--ab-combobox-shadow",
+    "--ab-command-active",
+    "--ab-command-bg",
+    "--ab-command-border",
+    "--ab-command-font-size",
+    "--ab-command-input-size",
+    "--ab-command-max-block",
+    "--ab-command-offset",
+    "--ab-command-padding",
+    "--ab-command-radius",
+    "--ab-command-scrim",
+    "--ab-command-shadow",
+    "--ab-command-size",
     "--ab-context-menu-bg",
     "--ab-context-menu-border",
     "--ab-context-menu-fg",

@@ -70,9 +70,9 @@ export default defineConfig({
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
       // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rings of
       // color wells, the boxes of code entry, the pages of a carousel, the pull of pull to refresh, the suggestions of
-      // a combobox, the files of a file input, the moves between screens, Fern, the sample app that puts them all
-      // together, and every component in the playground, which catch a style or a gesture that only works in Chromium
-      // and Firefox; real Safari stays a release check.
+      // a combobox, the search of a command palette, the files of a file input, the moves between screens, Fern, the
+      // sample app that puts them all together, and every component in the playground, which catch a style or a gesture
+      // that only works in Chromium and Firefox; real Safari stays a release check.
       name: "webkit",
       testMatch: [
         "avatar.e2e.ts",
@@ -82,6 +82,7 @@ export default defineConfig({
         "code-entry.e2e.ts",
         "color-well.e2e.ts",
         "combobox.e2e.ts",
+        "command.e2e.ts",
         "context-menu.e2e.ts",
         "contract.e2e.ts",
         "controls-motion.e2e.ts",

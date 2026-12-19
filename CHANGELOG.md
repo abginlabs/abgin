@@ -134,6 +134,13 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New command palette (`command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty`):
+  type a few letters to reach any page or action, like Spotlight on a Mac. It is a `<dialog>` of links and buttons; the
+  new `@abgin/ui/command` makes its field search them, ignoring case and accents, marks the best match so Enter runs it,
+  moves the mark with the arrow keys while the keyboard stays in the field, and opens it with ⌘K or Ctrl+K from anywhere
+  (other keys with `aria-keyshortcuts`). A row runs as a click would, after the palette closes, so it can open another
+  dialog. In Glass the palette is a panel of glass. The overlays example has one for the page
+  ([command palette](docs/components/command.md)).
 - New tree view (`tree`, `tree-item`, `tree-lines`): folders that open and close, with the current file marked, as in
   the Files sidebar on iPad. Folders are `<details>` and files are links or buttons, so it works without a script; the
   chevrons turn and the rows of an opening folder fade in. The optional `@abgin/ui/tree` makes a long tree one Tab stop,

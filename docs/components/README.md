@@ -119,6 +119,7 @@ is `@abgin/css/components.json`.
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swipe actions](swipe.md) | `swipe` | `@abgin/css/components/swipe.css`, and `@abgin/ui/swipe` for a mouse drag |
+| [Command palette](command.md) | `command` | `@abgin/css/components/command.css`, `@abgin/css/glass/command.css`, and `@abgin/ui/command` to search |
 | [Timeline](timeline.md) | `timeline` | `@abgin/css/components/timeline.css` |
 | [Tree view](tree.md) | `tree` | `@abgin/css/components/tree.css`, and `@abgin/ui/tree` for the arrow keys |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |

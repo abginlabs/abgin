@@ -191,6 +191,11 @@
       "budget": 2300,
       "accepted": 1962
     },
+    "js-command": {
+      "what": "One behavior with its runtime: command palette",
+      "budget": 5400,
+      "accepted": 5020
+    },
     "js-tree": {
       "what": "One behavior with its runtime: tree view",
       "budget": 3200,
@@ -295,6 +300,16 @@
       "what": "Optional component CSS: pull to refresh (increment)",
       "budget": 950,
       "accepted": 601
+    },
+    "css-command": {
+      "what": "Optional component CSS: command palette (increment)",
+      "budget": 1850,
+      "accepted": 1497
+    },
+    "css-glass-command": {
+      "what": "Optional glass rules: command palette (increment)",
+      "budget": 450,
+      "accepted": 173
     },
     "css-tree": {
       "what": "Optional component CSS: tree view (increment)",
@@ -693,13 +708,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 26800,
-      "accepted": 26434
+      "budget": 28200,
+      "accepted": 27848
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2700,
-      "accepted": 2531
+      "accepted": 2540
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
