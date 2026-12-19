@@ -36,9 +36,10 @@
       -webkit-mask-clip: text;
 
       /* Over a declared source the Optical engine draws the letters as glass that bends the picture at their edges
-         (D-112): the same tint, blur, and brightness, and glass as thick as the letters are large. */
-      --ab-private-glass-fill: color-mix(in oklab, var(--ab-private-display-text-tint) 25%, transparent);
-      --ab-optics-blur: var(--ab-display-text-blur);
+         (D-112). That glass is clear, not frosted: a light tint and almost no blur, so the picture reads through and
+         its bending shows. The glass is as thick as the letters are large. */
+      --ab-private-glass-fill: color-mix(in oklab, var(--ab-private-display-text-tint) 12%, transparent);
+      --ab-optics-blur: 0.015em;
       --ab-optics-bevel: 0.1em;
       --ab-optics-thickness: 0.15em;
       --ab-material-brightness: 1.2;

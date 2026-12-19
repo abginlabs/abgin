@@ -583,10 +583,13 @@ test("optical demo page (apps/playground/optics.html): the WebGL 2 backend rende
   await expect(status).toContainText("webgl2 ready", { timeout: 10000 });
   for (const label of ["image", "lens", "video", "canvas"])
     await expect(diagnostics).toContainText(new RegExp(label + String.raw`\s+layer\s+layer`), { timeout: 8000 });
-  // Glass letters (D-112), in Latin and Persian, once their scene is on screen.
+  // Glass letters (D-112), in Latin and Persian, once their scene is on screen. Firefox can't cut a backdrop to
+  // letters, so its letters keep the CSS material there.
   await page.locator('[data-label="letters-fa"]').scrollIntoViewIfNeeded();
+  const letters =
+    test.info().project.name === "firefox" ? String.raw`css\s+css-material-inactive` : String.raw`layer\s+layer`;
   for (const label of ["letters", "letters-fa"])
-    await expect(diagnostics).toContainText(new RegExp(label + String.raw`\s+layer\s+layer`), { timeout: 8000 });
+    await expect(diagnostics).toContainText(new RegExp(String.raw`${label}\s+${letters}`), { timeout: 8000 });
   const layered = () =>
     page.evaluate(
       () =>

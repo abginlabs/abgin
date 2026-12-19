@@ -10,15 +10,23 @@
   font-family: ui-monospace, monospace;
 }
 
-.parameters {
+/* A whole row of the controls, with the sliders in columns. `.controls fieldset` made it a flex row that stood every
+   slider side by side, as wide as all of them. */
+.controls .parameters {
+  flex: 1 1 100%;
+  min-inline-size: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 0.25rem 1rem;
 }
 
+.parameters input {
+  min-inline-size: 0;
+}
+
 .parameters label {
   display: grid;
-  grid-template-columns: 9rem 1fr 4rem;
+  grid-template-columns: 9rem minmax(0, 1fr) 4rem;
   align-items: center;
   gap: 0.5rem;
 }
