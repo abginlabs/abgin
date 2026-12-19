@@ -108,6 +108,10 @@
       "types": "./dist/calendar.d.ts",
       "default": "./dist/calendar.js"
     },
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
     "./code-entry": {
       "types": "./dist/code-entry.d.ts",
       "default": "./dist/code-entry.js"

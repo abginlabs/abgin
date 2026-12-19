@@ -487,6 +487,10 @@
           "types": "./dist/calendar.d.ts",
           "default": "./dist/calendar.js"
         },
+        "./carousel": {
+          "types": "./dist/carousel.d.ts",
+          "default": "./dist/carousel.js"
+        },
         "./clipboard": {
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
@@ -627,6 +631,12 @@
         "./calendar": [
           "CALENDAR_ATTRIBUTE",
           "calendar"
+        ],
+        "./carousel": [
+          "CAROUSEL_ATTRIBUTE",
+          "Track",
+          "carousel",
+          "pageTo"
         ],
         "./clipboard": [
           "ClipboardOptions",
@@ -944,6 +954,14 @@
       "card-warning",
       "card-xl",
       "card-xs"
+    ],
+    "carousel": [
+      "carousel",
+      "carousel-center",
+      "carousel-item",
+      "carousel-next",
+      "carousel-previous",
+      "carousel-track"
     ],
     "checkbox": [
       "checkbox",
@@ -1914,6 +1932,14 @@
     "--ab-card-radius",
     "--ab-card-shadow",
     "--ab-card-title-size",
+    "--ab-carousel-bg",
+    "--ab-carousel-button-inset",
+    "--ab-carousel-button-size",
+    "--ab-carousel-gap",
+    "--ab-carousel-inset",
+    "--ab-carousel-radius",
+    "--ab-carousel-shadow",
+    "--ab-carousel-size",
     "--ab-checkbox-bg",
     "--ab-checkbox-border",
     "--ab-checkbox-color",

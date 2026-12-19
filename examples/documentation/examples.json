@@ -56,6 +56,10 @@
           "anchor": "breadcrumbs",
           "interaction": "native"
         },
+        "carousel": {
+          "anchor": "carousel",
+          "interaction": "enhanced"
+        },
         "dropdown": {
           "anchor": "dropdown",
           "interaction": "enhanced"

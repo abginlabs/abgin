@@ -90,6 +90,7 @@ is `@abgin/css/components.json`.
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
 | [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
+| [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, `@abgin/css/glass/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons |
 | [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css` |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Combobox](combobox.md) | `combobox` | `@abgin/css/components/combobox.css`, `@abgin/css/glass/combobox.css`, and `@abgin/ui/combobox` for a list in the look of the page |

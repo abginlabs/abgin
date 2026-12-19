@@ -1,0 +1,7 @@
+/* Carousel, glass: the previous and next buttons are small glass surfaces floating over the items, as on iOS. With the
+   glass weight 0 everything is as in Standard. */
+
+@layer abgin.appearance {
+  /* @include bar-glass carousel-previous */
+  /* @include bar-glass carousel-next */
+}
