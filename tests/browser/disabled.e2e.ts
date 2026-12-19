@@ -293,6 +293,7 @@ const CONTENT: Record<string, string> = {
   "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
   progress: "content",
+  refresh: "a gesture and a spinner over content; where nothing can update, leave the script off",
   screen: "a whole screen of an app; its links and buttons have their own disabled look",
   shell: "a layout",
   skeleton: "content; a placeholder has nothing to press",

@@ -168,6 +168,7 @@ fail when a component has neither the classes nor a reason.
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
 | page-control | Yes | A page control has one size, as on iOS; --ab-page-control-dot changes the size of a dot. |
+| refresh | The spinner is gray, as on iOS, so it never competes with the content; --ab-refresh-color changes it. | The spinner has one size, as on iOS; --ab-refresh-size and --ab-refresh-height change it. |
 | picker | The value sits on a gray band and the text keeps the color around it, as on iOS. | A picker has one size, as on iOS; --ab-picker-row and --ab-picker-text change it. |
 | popover | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | screen | A screen is a whole page of the app, on the page's own background; color goes on what is inside it. | A screen is as wide as the place you give it and as tall as its content. |
@@ -451,6 +452,7 @@ reasoning for the components whose needs are not obvious.
 | Screen | a `<section>` with an id for each screen, opened by links to `#its-id` | Optional | The address picks the screen with `:target`, and the back button goes back, without a script. Moving between screens the iOS way needs both on the page at once, each at its own scroll, so `@abgin/ui/screen` slides them, follows a swipe from the edge, grows a card into its screen, and keeps the way back and the scroll positions in the history |
 | Carousel | `<section>` around a row that scrolls sideways | Optional | The row scrolls and stops at each item without a script, with a finger, a trackpad, or the arrow keys. A mouse has no way to scroll it a page at a time, so `@abgin/ui/carousel` shows previous and next buttons, glides a page with each, and turns off the one that can go no further |
 | Page control | `<nav>` of links to the pages of a row that scrolls sideways | Optional | Each dot is a link, so a click scrolls the row to its page without a script. The browser cannot tell which page is on show, so `@abgin/ui/page-control` lights its dot as the row scrolls, glides to a page without changing the address, and makes the dots one Tab stop with the arrow keys |
+| Pull to refresh | a `<div>` with `aria-busy` | Optional | `aria-busy="true"` makes room above the content and turns the spinner without a script, so a Refresh button can show it. The browser has no gesture for a list of the page, only its own reload of the whole page, so `@abgin/ui/refresh` follows a finger that pulls the top of the list down, starts the update once the pull is far enough, and tells the page with `abgin:refresh` |
 | Combobox | `<input list>` with a `<datalist>` | Optional | The browser shows the datalist in a popup of its own, with no way to style it. `@abgin/ui/combobox` shows the suggestions in a list of the page instead, filters them as you type, and moves through them with the arrow keys, while the focus stays in the field |
 | File input | `<input type="file">` | Optional | The field opens the picker and takes dropped files by itself, in a zone too. The browser shows only the name of one file, or how many, so `@abgin/ui/file-input` lists the chosen files with a preview, the size, and a button to remove each, and lets a drop land anywhere in the zone |
 | Calendar (date picker) | `<input type="date">` | Required | The browser's own date input opens a month in a popup it draws itself, and only for a moment. `@abgin/ui/calendar` keeps a month on the page instead, drawn from the input in the page's language and calendar, and keeps the two in step; without it the native input shows |
@@ -788,6 +790,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
 | Meter | `meter`, `meter-circle` | `<meter>`, or `<progress>` for the ring of a task under way | Optional (the value of the ring, where the browser can't read it in CSS) | none | color, size, shape | Implemented optional |
+| Pull to refresh | `refresh`, `refresh-indicator` | a `<div>` around the content at the top of something that scrolls, with `aria-busy="true"` while it updates | Optional (follows the finger, starts the update, and sends `abgin:refresh`) | none | none | Implemented optional |
 
 ### Overlays
 
@@ -812,7 +815,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 67 implemented components, with 31 required and 36 implemented optional. The remaining entries
+The registry has 68 implemented components, with 31 required and 37 implemented optional. The remaining entries
 include one unimplemented optional and three deferred components.
 
 ### Optional styles and behaviors

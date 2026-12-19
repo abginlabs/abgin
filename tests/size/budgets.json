@@ -186,6 +186,11 @@
       "budget": 2700,
       "accepted": 2346
     },
+    "js-refresh": {
+      "what": "One behavior with its runtime: pull to refresh",
+      "budget": 2300,
+      "accepted": 1962
+    },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
       "budget": 2600,
@@ -280,6 +285,11 @@
       "what": "Optional glass rules: carousel (increment)",
       "budget": 350,
       "accepted": 105
+    },
+    "css-refresh": {
+      "what": "Optional component CSS: pull to refresh (increment)",
+      "budget": 950,
+      "accepted": 601
     },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
@@ -673,13 +683,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 25700,
-      "accepted": 25385
+      "budget": 26300,
+      "accepted": 25940
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2700,
-      "accepted": 2494
+      "accepted": 2504
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -724,7 +734,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3500,
-      "accepted": 3345
+      "accepted": 3335
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",

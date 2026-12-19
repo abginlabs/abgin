@@ -312,6 +312,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "code-entry": ["code-entry", "behavior"],
   carousel: ["carousel", "behavior", "direction"],
   "page-control": ["page-control", "behavior", "direction"],
+  refresh: ["refresh", "behavior"],
   "file-input": ["file-input", "behavior"],
   screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],

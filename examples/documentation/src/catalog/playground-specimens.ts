@@ -481,6 +481,20 @@ ${SCROLL}`,
   </div>
 </nav>`,
   },
+  refresh: {
+    phone: true,
+    layout: "fill",
+    hint: "Switch on Updating to see the spinner turn. On a touch screen, pull the list down.",
+    states: { updating: set(".refresh", "aria-busy", "true") },
+    html: `<div class="refresh" id="inbox">
+  <div class="refresh-indicator" aria-hidden="true"></div>
+  <ul class="list" aria-label="Inbox">
+    <li><div class="list-item"><span class="list-content"><span class="list-title">Lee Park</span><span class="list-subtitle">Lunch on Friday?</span></span></div></li>
+    <li><div class="list-item"><span class="list-content"><span class="list-title">Robin Shah</span><span class="list-subtitle">The review is ready</span></span></div></li>
+    <li><div class="list-item"><span class="list-content"><span class="list-title">Mina Rahimi</span><span class="list-subtitle">Photos from the trip</span></span></div></li>
+  </ul>
+</div>`,
+  },
   "page-control": {
     phone: true,
     layout: "fill",

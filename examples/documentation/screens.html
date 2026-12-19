@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/refresh.css" />
     <link rel="stylesheet" href="@abgin/css/components/screen.css" />
     <link rel="stylesheet" href="@abgin/css/components/tabbar.css" />
     <link rel="stylesheet" href="@abgin/css/glass/appbar.css" />
@@ -28,11 +29,13 @@
           </a>
         </div>
       </header>
-      <div class="screens-example-body">
+      <div class="screens-example-body refresh" id="refresh">
+        <div class="refresh-indicator" aria-hidden="true"></div>
         <h2 class="appbar-large-title" aria-hidden="true">Trips</h2>
         <p>
           Tap a trip and its card grows into the trip. Tap a saved place and it slides in from the side. To go back, use
-          the button at the top, the browser's back button, or on a phone swipe from the left edge.
+          the button at the top, the browser's back button, or on a phone swipe from the left edge. Pull the screen down
+          to check for new trips.
         </p>
         <div class="screens-example-cards">
           <a class="card screen-zoom screens-example-trip screens-example-lisbon" href="#trip" data-trip="lisbon">
@@ -82,6 +85,10 @@
             </li>
           </ul>
         </section>
+        <p class="screens-example-status">
+          <span id="refresh-status" role="status">Pull down to check for new trips.</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="refresh-now">Check now</button>
+        </p>
       </div>
     </section>
 

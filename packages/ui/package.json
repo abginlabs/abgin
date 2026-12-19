@@ -128,6 +128,10 @@
       "types": "./dist/picker.d.ts",
       "default": "./dist/picker.js"
     },
+    "./refresh": {
+      "types": "./dist/refresh.d.ts",
+      "default": "./dist/refresh.js"
+    },
     "./screen": {
       "types": "./dist/screen.d.ts",
       "default": "./dist/screen.js"
