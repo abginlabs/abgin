@@ -113,10 +113,11 @@ Makes the design language a setting: one attribute, `data-design`, over a shared
 Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked before the next one starts.
 
 1. Record the decision and the target architecture ([section 11](spec/ARCHITECTURE.md#11-design-languages)).
-2. Rename `data-design` to `data-design` everywhere, and add the surface slots with values that keep Standard
-   exactly as it looks now. Gate: no screenshot differs, and Standard grows by 150 bytes (Brotli) at most.
-3. Move the components onto the slots, and the focus ring onto `outline`. Gate: no screenshot differs in four
-   browsers, and the accessibility tests pass.
+2. Rename `data-appearance` to `data-design` everywhere, and turn the Glass light angle into the page's one light,
+   `--ab-light-angle`. Gate: every test passes in four browsers.
+3. Add the surface slots with today's values and move the components onto them, with the focus ring on `outline`.
+   The slots arrive together with the components that read them, so no token ships unused. Gate: no screenshot
+   differs in four browsers, Standard grows by 150 bytes (Brotli) at most, and the accessibility tests pass.
 4. Rebuild Glass as the first pack, with patches only where a component really differs. Gate: Glass screenshots are
    unchanged, Glass lite stays at or under 3.1 KB, and the engine tests pass.
 5. Open the switch: pack manifests, `languages` in `selectCss()`, size fixtures and a conformance test for packs.

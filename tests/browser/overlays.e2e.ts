@@ -474,11 +474,10 @@ test.describe("placement", () => {
     await withoutAnchors(page);
     await mountRoot(page, "popover");
     await page.locator("#open").click();
-    expect(describePlace(await rect(page, "#open"), await rect(page, "#p"), false)).toEqual({
-      side: "block-start",
-      gap: 6,
-      align: "end",
-    });
+    // The script places the panel in the frame after the click, so wait for it.
+    await expect
+      .poll(async () => describePlace(await rect(page, "#open"), await rect(page, "#p"), false))
+      .toEqual({ side: "block-start", gap: 6, align: "end" });
   });
 
   test("the script leaves no styles on a panel that closed", async ({ page }) => {

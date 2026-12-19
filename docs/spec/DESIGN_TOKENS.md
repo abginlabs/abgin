@@ -538,7 +538,7 @@ with `@property`.
 | `--ab-optics-dispersion` | `<number>`, 0 to 1 | Relative spread of per-channel refractive index; 0 disables chromatic dispersion (`ultra` only) | `0.15` |
 | `--ab-optics-specular` | `<number>`, 0 to 1 | Specular highlight intensity | `0.6` |
 | `--ab-optics-rim-light` | `<number>`, 0 to 1 | Edge light intensity | `0.4` |
-| `--ab-optics-light-angle` | `<angle>` | Direction toward the virtual light, clockwise from the top of the viewport; physical, not mirrored in RTL | `-45deg` |
+| `--ab-light-angle` | `<angle>` | The one light of the page (D-113): direction toward it, clockwise from the top of the viewport; physical, not mirrored in RTL. Not an optics-only token: future packs draw their shadows from it | `-45deg` |
 | `--ab-optics-lens` | `<number>`, 0 to 1 | Interior magnification `1 + lens / 2` about the center | `0.1` |
 | `--ab-optics-blur` | `<length>`, CSS px, 0 to 48 | Optical scattering radius, approximated with mipmaps and taps | `6px` |
 | `--ab-optics-tint` | `<number>`, 0 to 1 | Scales the design fill alpha. The per-pixel legibility floor still applies | `1` |
