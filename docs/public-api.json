@@ -1477,6 +1477,15 @@
       "spinner-xl",
       "spinner-xs"
     ],
+    "stat": [
+      "stat",
+      "stat-lg",
+      "stat-md",
+      "stat-plain",
+      "stat-sm",
+      "stat-xl",
+      "stat-xs"
+    ],
     "stepper": [
       "stepper",
       "stepper-accent",
@@ -2304,6 +2313,17 @@
     "--ab-spring-snappy-damping",
     "--ab-spring-snappy-duration",
     "--ab-spring-snappy-response",
+    "--ab-stat-bg",
+    "--ab-stat-border",
+    "--ab-stat-gap",
+    "--ab-stat-label-size",
+    "--ab-stat-line",
+    "--ab-stat-min",
+    "--ab-stat-note-size",
+    "--ab-stat-padding",
+    "--ab-stat-radius",
+    "--ab-stat-shadow",
+    "--ab-stat-value-size",
     "--ab-state-active-mix",
     "--ab-state-disabled-opacity",
     "--ab-state-hover-mix",

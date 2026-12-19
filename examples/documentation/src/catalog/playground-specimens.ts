@@ -696,6 +696,27 @@ ${SCROLL}`,
   <span>Loading results</span>
 </div>`,
   },
+  stat: {
+    layout: "fill",
+    hint: "Make the frame narrow: the figures wrap, and the lines stay between them.",
+    html: `<dl class="stat">
+  <div>
+    <dt>Revenue</dt>
+    <dd>$10,980</dd>
+    <dd>Up 11% from last week</dd>
+  </div>
+  <div>
+    <dt>Orders</dt>
+    <dd>412</dd>
+    <dd>Up 6% from last week</dd>
+  </div>
+  <div>
+    <dt>Rating</dt>
+    <dd>4.8<small> / 5</small></dd>
+    <dd>1,204 reviews</dd>
+  </div>
+</dl>`,
+  },
   steps: {
     layout: "fill",
     html: `<ol class="steps" aria-label="Checkout">
