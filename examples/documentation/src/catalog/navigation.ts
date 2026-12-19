@@ -6,6 +6,7 @@ import { pageControl } from "@abgin/ui/page-control";
 import { popover } from "@abgin/ui/popover";
 import { tabs } from "@abgin/ui/tabs";
 import { toolbar } from "@abgin/ui/toolbar";
+import { tree } from "@abgin/ui/tree";
 
 const scope = createScope();
 const tabSet = document.querySelector<HTMLElement>("#tabs")!;
@@ -30,6 +31,22 @@ scope.onDispose(() => tabs.unmount(tabSet));
 scope.onDispose(() => toolbar.unmount(commandBar));
 scope.onDispose(() => pageControl.unmount(dots));
 scope.onDispose(() => carousel.unmount(highlights));
+
+// The tree needs no script to open folders; this adds its arrow keys, and shows which file was picked.
+const files = document.querySelector<HTMLElement>("#tree")!;
+const filesStatus = document.querySelector<HTMLElement>("#tree-status")!;
+tree.mount(files);
+scope.onDispose(() => tree.unmount(files));
+scope.listen(files, "click", (event) => {
+  const file = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button.tree-item") : null;
+  if (!file) return;
+  for (const other of files.querySelectorAll("button.tree-item[aria-current]")) other.removeAttribute("aria-current");
+  file.setAttribute("aria-current", "true");
+  const folders = [...files.querySelectorAll("details")]
+    .filter((folder) => folder.contains(file))
+    .map((folder) => folder.querySelector(":scope > summary")?.textContent ?? "");
+  filesStatus.textContent = `Showing ${[...folders, file.textContent].join("/")}`;
+});
 
 // Steps need no script; this one only moves aria-current with Back and Next.
 const steps = [...document.querySelectorAll<HTMLElement>("#steps > li")];

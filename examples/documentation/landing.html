@@ -7,6 +7,8 @@
     <meta name="description" content="Cove keeps your team's notes, plans and decisions in one calm place." />
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/footer.css" />
+    <link rel="stylesheet" href="@abgin/css/components/hero.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/rating.css" />
@@ -49,22 +51,22 @@
     </header>
 
     <main id="main">
-      <section class="land-hero" aria-labelledby="hero-title">
-        <div class="land-hero-text">
+      <section class="hero hero-lg" id="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
           <span class="badge badge-soft badge-primary">New: notes that work offline</span>
-          <h1 class="land-title" id="hero-title">Notes your whole team can actually find.</h1>
-          <p class="land-lead">
+          <h1 class="hero-title" id="hero-title">Notes your whole team can actually find.</h1>
+          <p class="hero-lead">
             Cove keeps meeting notes, plans and decisions in one calm place. Write together, find anything in a second,
             and stop asking where that thing was.
           </p>
-          <div class="stack stack-horizontal" id="stack">
+          <div class="hero-actions stack stack-horizontal" id="stack">
             <a class="btn btn-primary btn-lg" href="#start">Start free</a>
             <a class="btn btn-lg" href="#how">See how it works</a>
           </div>
           <p class="land-note">Free for up to 5 people. No card needed.</p>
         </div>
 
-        <div class="card land-preview" aria-hidden="true">
+        <div class="card hero-media land-preview" aria-hidden="true">
           <div class="card-body">
             <div class="land-preview-head">
               <span class="land-dots"><span></span><span></span><span></span></span>
@@ -348,22 +350,25 @@
       </section>
     </main>
 
-    <footer class="land-footer">
-      <div>
-        <a class="land-footer-brand" href="#main"><span class="land-logo" aria-hidden="true"></span>Cove</a>
-        <p>Shared notes for small teams. A sample page made with Abgin.</p>
+    <footer class="footer land-footer" id="footer">
+      <div class="footer-brand">
+        <a href="#main"><span class="land-logo" aria-hidden="true"></span>Cove</a>
+        <p>Shared notes for small teams.</p>
       </div>
-      <nav aria-label="Footer">
+      <nav class="footer-nav" aria-label="Footer">
         <ul>
-          <li><a class="link" href="#features">Features</a></li>
-          <li><a class="link" href="#pricing">Pricing</a></li>
-          <li><a class="link" href="#faq">Questions</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">Questions</a></li>
         </ul>
       </nav>
-      <fieldset class="segmented segmented-sm" aria-label="Look" id="look">
-        <label class="segmented-item"><input type="radio" name="look" value="standard" checked />Standard</label>
-        <label class="segmented-item"><input type="radio" name="look" value="glass" />Glass</label>
-      </fieldset>
+      <div class="footer-bottom">
+        <small>A sample page made with Abgin.</small>
+        <fieldset class="segmented segmented-sm" aria-label="Look" id="look">
+          <label class="segmented-item"><input type="radio" name="look" value="standard" checked />Standard</label>
+          <label class="segmented-item"><input type="radio" name="look" value="glass" />Glass</label>
+        </fieldset>
+      </div>
     </footer>
   </body>
 </html>

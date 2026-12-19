@@ -252,6 +252,35 @@ ${SCROLL}`,
 </div>`,
     states: { disabled: disabled("input") },
   },
+  command: {
+    height: 460,
+    hint: "Press the button, or Ctrl+K (⌘K on a Mac), and type. Up and Down pick a row, Enter runs it.",
+    html: `<button type="button" class="btn" command="show-modal" commandfor="commands">
+  Search <kbd class="kbd kbd-sm">Ctrl K</kbd>
+</button>
+
+<dialog class="command" id="commands" aria-label="Commands" closedby="any">
+  <input class="command-input" type="search" placeholder="Search notes and actions" aria-label="Search notes and actions" />
+  <div class="command-list">
+    <section class="command-group" aria-labelledby="recent-title">
+      <h2 id="recent-title">Recent</h2>
+      <ul>
+        <li><button type="button" class="command-item">Trip to Lisbon <small>Travel</small></button></li>
+        <li><button type="button" class="command-item">Groceries <small>Home</small></button></li>
+      </ul>
+    </section>
+    <section class="command-group" aria-labelledby="actions-title">
+      <h2 id="actions-title">Actions</h2>
+      <ul>
+        <li><button type="button" class="command-item">New note <kbd>N</kbd></button></li>
+        <li><button type="button" class="command-item" data-keywords="theme night">Switch to dark mode</button></li>
+        <li><button type="button" class="command-item" disabled>Share with family <small>Family plan</small></button></li>
+      </ul>
+    </section>
+  </div>
+  <p class="command-empty">No results</p>
+</dialog>`,
+  },
   "context-menu": {
     layout: "fill",
     height: 300,
@@ -372,6 +401,82 @@ ${SCROLL}`,
   <span>or click to choose them</span>
 </label>`,
     states: { disabled: disabled("input") },
+  },
+  footer: {
+    layout: "page",
+    height: 420,
+    hint: "Point at a link. Pick Phone to see the columns wrap under the name, or center for a small site.",
+    css: `.footer {
+  margin-inline: 1.25rem;
+}`,
+    html: `<footer class="footer">
+  <div class="footer-brand">
+    <a href="#">Cove</a>
+    <p>Shared notes for small teams. Write together and find anything in a second.</p>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <div>
+      <h2 class="footer-title">Product</h2>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">What's new</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Company</h2>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Help</h2>
+      <ul>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <small>© 2026 Cove</small>
+    <ul>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+    </ul>
+  </div>
+</footer>`,
+  },
+  hero: {
+    layout: "page",
+    height: 560,
+    hint: "Pick cover to put the words on the picture, or center for one column. On a phone, the picture goes under the words.",
+    css: `.hero {
+  margin-inline: 1.25rem;
+}
+
+/* Hills at sunrise, drawn with gradients in place of a photo. With a real one, use <img class="hero-media">. */
+.hero-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ab-hero-radius);
+  background:
+    radial-gradient(120% 45% at 20% 100%, #2b2445 60%, transparent 61%),
+    radial-gradient(110% 55% at 85% 100%, #4f3f6e 60%, transparent 61%),
+    radial-gradient(circle at 68% 56%, #ffe2a8 0 9%, transparent 9.5%),
+    linear-gradient(#3b4e8c, #c77d8e 60%, #f6c27a);
+}`,
+    html: `<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <h1 class="hero-title" id="hero-title">Wake up somewhere new.</h1>
+    <p class="hero-lead">Quiet cabins in the hills, two hours from the city. Book a weekend in a minute.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary btn-lg">Find a cabin</button>
+      <button type="button" class="btn btn-lg">Gift a stay</button>
+    </div>
+  </div>
+  <div class="hero-media" role="img" aria-label="Hills at sunrise"></div>
+</section>`,
   },
   icon: {
     options: ["flip", "spin"],
@@ -988,5 +1093,42 @@ ${SCROLL}`,
     hint: "Point at the button, or move the focus to it.",
     html: `<button type="button" class="btn" aria-describedby="save-tip">Save</button>
 <span class="tooltip" role="tooltip" popover="manual" id="save-tip">Saves the document (Ctrl+S)</span>`,
+  },
+  tree: {
+    layout: "fill",
+    options: ["lines"],
+    hint: "Open and close the folders. Tab into the tree, then use the arrow keys, or type the first letters of a name.",
+    css: `.tree {
+  max-inline-size: 18rem;
+}`,
+    html: `<ul class="tree" aria-label="Project">
+  <li>
+    <details open>
+      <summary class="tree-item">src</summary>
+      <ul>
+        <li>
+          <details open>
+            <summary class="tree-item">components</summary>
+            <ul>
+              <li><button type="button" class="tree-item">button.ts</button></li>
+              <li><button type="button" class="tree-item" aria-current="true">card.ts</button></li>
+              <li><button type="button" class="tree-item">dialog.ts</button></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary class="tree-item">styles</summary>
+            <ul>
+              <li><button type="button" class="tree-item">base.css</button></li>
+            </ul>
+          </details>
+        </li>
+        <li><button type="button" class="tree-item">main.ts</button></li>
+      </ul>
+    </details>
+  </li>
+  <li><button type="button" class="tree-item">README.md</button></li>
+</ul>`,
   },
 };

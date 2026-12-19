@@ -58,6 +58,12 @@ function markup(c: Published, cls: string): string {
       return `<input class="${cls}" type="radio" checked aria-label="x">`;
     case "fab":
       return `<button type="button" class="btn ${cls}" aria-label="x">+</button>`;
+    case "footer":
+      // A column of links is probed: the size shows in its text, and in the room above and below the footer.
+      return `<footer class="${cls}"><nav class="footer-nav" aria-label="x"><div><h2 class="footer-title probe">x</h2></div></nav></footer>`;
+    case "hero":
+      // The title is probed: the size shows in its font, and in the room above and below.
+      return `<section class="${cls}"><h2 class="hero-title probe">x</h2></section>`;
     case "stack":
       // Two things one under the other: the space between them shows in the height.
       return `<div class="${cls}"><span>x</span><span>y</span></div>`;
@@ -66,6 +72,10 @@ function markup(c: Published, cls: string): string {
     case "timeline":
       // The first event is probed: the color shows in its dot.
       return `<ol class="${cls}"><li class="probe"><time>x</time>y</li><li>z</li></ol>`;
+    case "tree":
+      // An open folder with the current file in it: the size shows in the rows, the color in the current one, and the
+      // guide line beside the folder's rows.
+      return `<ul class="${cls}"><li><details open><summary class="tree-item probe">x</summary><ul class="probe"><li><a class="tree-item probe" href="#x" aria-current="page">y</a></li></ul></details></li></ul>`;
     case "progress":
       return `<progress class="${cls}" value="1" max="2" aria-label="x"></progress>`;
     case "btn":

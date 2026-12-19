@@ -1,0 +1,299 @@
+/* Command palette: a search field over everything an app can do, opened with ⌘K or Ctrl+K, like Spotlight on a Mac.
+   <dialog class="command" id="commands" aria-label="Commands" closedby="any">
+     <input class="command-input" type="search" placeholder="Search" aria-label="Search commands">
+     <div class="command-list">
+       <section class="command-group" aria-labelledby="pages-title">
+         <h2 id="pages-title">Pages</h2>
+         <ul>
+           <li><a class="command-item" href="/orders">Orders</a></li>
+           <li><button type="button" class="command-item">New order <kbd>N</kbd></button></li>
+         </ul>
+       </section>
+     </div>
+     <p class="command-empty" role="status">No results</p>
+   </dialog>
+   @abgin/ui/command makes the field filter the rows as you type, the arrow keys move through them, Enter runs the one that
+   is marked, and the shortcut opens it from anywhere. Without the script it is a dialog of links and buttons, and the field
+   stays hidden, because it can't search. */
+
+@layer abgin.components {
+  .command {
+    --ab-command-size: 40rem;
+    /* How far from the top it sits, so the field stays put while the list gets shorter. */
+    --ab-command-offset: min(12dvb, calc(var(--ab-space) * 24));
+    --ab-command-max-block: 22rem;
+    --ab-command-padding: calc(var(--ab-space) * 2);
+    --ab-command-font-size: var(--ab-type-body-size);
+    --ab-command-input-size: var(--ab-text-lg);
+    --ab-command-scrim: color-mix(in oklab, var(--ab-color-scrim) 60%, transparent);
+    --ab-private-command-fill: var(--ab-color-base-100);
+    --ab-command-bg: var(--ab-private-command-fill);
+    --ab-command-border: var(--ab-color-border);
+    --ab-command-shadow: var(--ab-elevation-4);
+    --ab-command-radius: calc(var(--ab-radius-container) * 1.5);
+    --ab-command-active: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+    --ab-icon-size: 1.25em;
+
+    --ab-private-command-icon: 1.1em;
+    --ab-private-command-start: calc(var(--ab-command-padding) * 2.5);
+
+    position: fixed;
+    flex-direction: column;
+    inline-size: min(var(--ab-command-size), 100vi - var(--ab-space) * 4);
+    max-inline-size: none;
+    max-block-size: calc(100dvb - var(--ab-command-offset) - var(--ab-space) * 4);
+    margin: var(--ab-command-offset) auto auto;
+    padding: 0;
+    border: var(--ab-border-width) solid var(--ab-command-border);
+    border-radius: var(--ab-command-radius);
+    background-color: var(--ab-command-bg);
+    box-shadow: var(--ab-command-shadow);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-command-font-size);
+    line-height: var(--ab-leading-tight);
+    overflow: clip;
+    opacity: 1;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .command:where([open]) {
+    display: flex;
+    transition:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .command::backdrop {
+    background-color: var(--ab-command-scrim);
+    opacity: 1;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  /* It grows a little out of the middle as it opens, and fades back as it closes, faster. */
+  .command:where(:not([open])),
+  .command:where(:not([open]))::backdrop {
+    opacity: 0;
+  }
+  .command:where(:not([open])) {
+    scale: calc(1 - 0.02 * var(--ab-motion-scale));
+  }
+  @starting-style {
+    .command:where([open]) {
+      opacity: 0;
+      scale: calc(1 - 0.04 * var(--ab-motion-scale));
+    }
+    .command:where([open])::backdrop {
+      opacity: 0;
+    }
+  }
+  @supports (overlay: auto) {
+    .command {
+      transition:
+        opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete;
+    }
+    .command::backdrop {
+      transition:
+        opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-duration-fast) * var(--ab-motion-scale)) allow-discrete;
+    }
+  }
+
+  /* The field: large, with a magnifying glass in front and a hairline under it. It shows once the script can search. */
+  .command-input {
+    flex: none;
+    display: none;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: max(var(--ab-control-height-xl), var(--ab-target-min));
+    margin: 0;
+    padding-block: var(--ab-command-padding);
+    padding-inline: calc(var(--ab-private-command-start) + var(--ab-private-command-icon) + var(--ab-command-padding))
+      var(--ab-private-command-start);
+    border: 0;
+    border-block-end: var(--ab-border-width) solid var(--ab-command-border);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--ab-command-input-size);
+    appearance: none;
+  }
+  .command:where([data-abgin-command]) > .command-input {
+    display: block;
+  }
+  /* The field is where the keyboard always is while the palette is open, and the marked row shows where Enter goes. */
+  .command-input:where(:focus) {
+    outline: 0;
+    box-shadow: none;
+  }
+  .command-input::placeholder {
+    color: var(--ab-color-muted);
+    opacity: 1;
+  }
+  .command-input::-webkit-search-cancel-button,
+  .command-input::-webkit-search-decoration {
+    appearance: none;
+  }
+  .command:where([data-abgin-command]:has(> .command-input:first-child))::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(
+      (max(var(--ab-control-height-xl), var(--ab-target-min)) - var(--ab-private-command-icon)) / 2
+    );
+    inset-inline-start: var(--ab-private-command-start);
+    inline-size: var(--ab-private-command-icon);
+    block-size: var(--ab-private-command-icon);
+    background-color: var(--ab-color-muted);
+    font-size: var(--ab-command-input-size);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.75' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='m15.5 15.5 5 5' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    pointer-events: none;
+  }
+  .command:where([data-abgin-command]:dir(rtl))::before {
+    scale: -1 1;
+  }
+
+  /* The rows. Six or seven show at once; the rest scroll. */
+  .command-list {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    max-block-size: var(--ab-command-max-block);
+    padding: var(--ab-command-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--ab-command-padding);
+  }
+  .command-list :where(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .command-group + .command-group,
+  .command-list > :where(ul, ol) + .command-group,
+  .command-group + :where(ul, ol) {
+    margin-block-start: var(--ab-command-padding);
+  }
+  /* The name of a group: small and gray, over its rows. */
+  .command-group > :where(h1, h2, h3, h4, h5, h6, p):first-child {
+    margin: 0;
+    padding-block: var(--ab-command-padding) calc(var(--ab-command-padding) * 0.5);
+    padding-inline: calc(var(--ab-private-command-start) - var(--ab-command-padding));
+    color: var(--ab-color-muted);
+    font-size: var(--ab-type-footnote-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-type-footnote-leading);
+  }
+
+  .command-item {
+    --ab-private-command-item: transparent;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 3);
+    inline-size: 100%;
+    min-block-size: max(var(--ab-control-height-lg), var(--ab-target-min));
+    margin: 0;
+    padding-block: calc(var(--ab-space) * 1.5);
+    padding-inline: calc(var(--ab-private-command-start) - var(--ab-command-padding));
+    border: 0;
+    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-command-radius) - var(--ab-command-padding)));
+    background-color: var(--ab-private-command-item);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  /* A picture in front: an icon of the size of the text, in gray. */
+  .command-item > :where(svg, img, [data-icon]):first-child {
+    flex: none;
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+    color: var(--ab-color-muted);
+  }
+  /* Words after the name, such as where a page is, in gray. */
+  .command-item > :where(small) {
+    color: var(--ab-color-muted);
+    font-size: var(--ab-type-footnote-size);
+  }
+  /* A shortcut, at the end of the row. */
+  .command-item > :where(kbd) {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--ab-color-muted);
+    font-family: inherit;
+    font-size: var(--ab-type-footnote-size);
+  }
+  @media (hover: hover) {
+    .command-item:where(:hover:not([aria-disabled="true"], :disabled)) {
+      --ab-private-command-item: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  /* The row Enter runs: the best match, or the one the arrow keys or the pointer are on. */
+  .command-item:where([aria-selected="true"]) {
+    --ab-private-command-item: var(--ab-command-active);
+  }
+  .command-item:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  .command-item:where([aria-disabled="true"], :disabled) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Nothing matches: a quiet line in the middle, where the rows were. */
+  .command-empty {
+    display: none;
+    margin: 0;
+    padding: calc(var(--ab-space) * 8) var(--ab-command-padding);
+    color: var(--ab-color-muted);
+    text-align: center;
+  }
+  .command:where([data-abgin-command="empty"]) > .command-empty {
+    display: block;
+  }
+  .command:where([data-abgin-command="empty"]) > .command-list {
+    display: none;
+  }
+
+  /* The page behind doesn't scroll while the palette is open. The rule ends with it, however it closes. */
+  :root:has(.command:modal) {
+    overflow: hidden;
+    scrollbar-gutter: var(--ab-scroll-gutter, stable);
+  }
+
+  @media (pointer: coarse) {
+    .command-item {
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+  @media (prefers-contrast: more) {
+    .command {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .command {
+      border-color: CanvasText;
+    }
+    .command:where([data-abgin-command])::before {
+      background-color: CanvasText;
+    }
+    .command-item:where([aria-selected="true"]) {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .command-item:where([aria-selected="true"]) > * {
+      color: inherit;
+    }
+  }
+}
