@@ -57,6 +57,13 @@ With reduced motion it stays still. Its shape already says that something is on 
 | `--ab-skeleton-dim` | `0.5` | How far it fades as it pulses |
 | `--ab-skeleton-size` | `--ab-control-height-md` | The size of `skeleton-circle` |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Match the shape of what is coming, so the page doesn't jump when it arrives. | Flash a skeleton for a moment. Show it only when loading takes a while. |
+| Use it for content that loads in parts, like lists and cards. | Draw skeletons for buttons and fields people need to use right away. |
+
 ## Accessibility
 
 - A skeleton is a picture of loading, not content. Hide it with `aria-hidden="true"` on it or on the row around it, so

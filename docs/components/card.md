@@ -60,6 +60,14 @@ and a small shadow.
 | `--ab-card-gap` | 12 px | The space between the parts |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Give each card one clear action. | Fill a card with many links and buttons that do different things. |
+| Keep the cards of a grid the same shape, with their parts in the same order. | Put a card inside a card. |
+| Use `card-soft` or `card-outline` on busy pages to keep them calm. | Wrap a single line of text in a card. |
+
 ## Accessibility
 
 - Choose the element by meaning: `<article>` for something that stands alone, `<section>` with a heading, `<li>` in a list of cards,

@@ -122,6 +122,14 @@ motion, because it tells them that something is still happening.
 
 A spinning icon keeps turning with reduced motion, because it reports that something is busy.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Put a word next to an icon, unless the icon is clear on its own, like search or close. | Leave people to guess what an icon-only button does. |
+| Give an icon-only button an `aria-label`. | Give a decorative icon a label. Hide it with `aria-hidden="true"`. |
+| Use one icon set across the product. | Mix outline and filled icons in one bar. |
+
 ## Accessibility
 
 - Most icons sit next to a label that already says what they mean. Hide them from screen readers with

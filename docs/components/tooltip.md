@@ -61,6 +61,13 @@ Focus stays on the control.
 | `--ab-tooltip-max-size` | `18rem` | The widest it gets |
 | `--ab-tooltip-offset` | 6 px | The space between the element and the tooltip |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it to name an icon button or to give a short hint. | Put anything to press, or to read for long, in a tooltip. |
+| Keep it to a few words. | Hide something people need on a phone in a tooltip. There is no hover there. |
+
 ## Accessibility
 
 - A tooltip referenced by `aria-describedby` supplies description text even when visually hidden.

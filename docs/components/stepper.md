@@ -101,6 +101,13 @@ Changes to `min`, `max`, `step`, `disabled`, and `readonly` are noticed by thems
 
 To step from a script, use `step(input, up)`. It steps like a button would and fires `input`.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for small numbers people change by one, like guests or tickets. | Use it for a big range like a price. People would press a hundred times. |
+| Set `min` and `max`, so the buttons fade at the ends. | Leave it without a visible label. |
+
 ## Accessibility
 
 - The input is a spin button for screen readers, with its own label. Give it one with `aria-label` or a `<label>`.

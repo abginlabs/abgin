@@ -63,6 +63,14 @@ With reduced motion it appears at once.
 | `--ab-indicator-ring` | `--ab-color-base-100` | The ring around the item that parts it from what it marks. Set it to the color behind, or `transparent` on glass |
 | `--ab-indicator-ring-width` | `--ab-border-width-strong` | How thick that ring is |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a count, or a dot that means "new" or "online". | Put an indicator on everything. It stops meaning anything. |
+| Cap a long count, such as "99+". | Let the dot speak alone. Give screen readers the words, like "3 unread". |
+| Clear it once people have seen what it points to. | Use the error color for good news. |
+
 ## Accessibility
 
 - The item is a picture of the news. Put the news in the name of what it marks, such as "Inbox, 3 unread" or "Mina

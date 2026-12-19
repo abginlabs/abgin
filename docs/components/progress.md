@@ -46,6 +46,13 @@ With reduced motion the fill jumps to the new value and the stripe stands still,
 | `--ab-progress-size` | `0.5rem` | How thick the bar is. The size classes set it |
 | `--ab-progress-radius` | `--ab-radius-pill` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show how far along it is when you know. | Show a bar for work that takes less than a second. |
+| Put words next to it: "Uploading 3 of 8 files". | Let the bar run backward. |
+
 ## Accessibility
 
 - Name the native element with `<label for>` or `aria-label` so the browser can report the progress with context.

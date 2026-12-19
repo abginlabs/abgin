@@ -74,6 +74,13 @@ reserve space for it in your layout.
 | `--ab-navbar-shadow` | `--ab-elevation-2` | The shadow |
 | `--ab-navbar-radius` | `0` | The corners. `navbar-floating` rounds them |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep it to about five main links. | Put every page of the site in the bar. |
+| Show where people are with `aria-current="page"`. | Show a row of links that runs off a phone screen. Move them into a [drawer](drawer.md), or use a [tab bar](tabbar.md). |
+
 ## Accessibility
 
 - Give the `<nav>` a distinct name with `aria-label`. A page-level `<header>` can surround it as the banner.

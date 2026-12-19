@@ -103,6 +103,13 @@ With reduced motion the sidebar appears and changes width at once.
 | `--ab-shell-aside-width` | `15rem`                         | Width of the end column                                                                      |
 | `--ab-shell-scrim`       | theme scrim                     | The dimmed page behind the slide-in sidebar                                                  |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use one shell as the frame of the whole app: sidebar, content, and outline. | Put a shell inside a card or a section of a page. |
+| Put the page's own content in the middle column. | Add a second sidebar of your own next to the shell's. |
+
 ## Accessibility
 
 - Keep one `<main>` in `shell-main`, and label the sidebar `<nav>` and the `shell-aside` so the landmarks are easy to

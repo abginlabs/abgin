@@ -108,6 +108,14 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
 | `--ab-dropdown-offset` | 6 px | The space between the button and the menu |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for actions on one thing: Rename, Duplicate, Delete. | Use it to choose a value in a form. A [select](select.md) does that and sends it. |
+| Label the button with what it opens, such as "More actions". | Put more than about seven items in one menu. |
+| Put destructive actions last. | Open a menu from inside a menu. |
+
 ## Accessibility
 
 - Give a command menu a name and put `aria-haspopup="menu"` on its trigger. For ordinary content, use the native popover

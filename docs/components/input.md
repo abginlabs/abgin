@@ -64,6 +64,14 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-input-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
 | `--ab-input-radius` | `--ab-radius-control` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Set the right `type` and `autocomplete`, so phones show the right keyboard and fill the field in. | Ask for the same thing twice. |
+| Size the field for what goes in it, such as a short field for a postal code. | Use the placeholder as the label. |
+| Use the error color together with a message that says how to fix it. | Color a field for decoration. |
+
 ## Accessibility
 
 - Associate the input with a visible `<label for>`. See [Field](field.md) to attach a hint or error. The built-in themes
