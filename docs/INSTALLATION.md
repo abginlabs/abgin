@@ -205,7 +205,8 @@ Set theme, direction, and appearance independently on the root element or a subt
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
-Define custom theme tokens under `[data-theme="<name>"]` and set `color-scheme` for native controls. Put `dir="auto"` or
+To use your brand colors, make a theme with the [theme builder or `@abgin/css/theme`](THEMES.md): it works out the
+text colors, the dark version, and the glass floors, and checks the contrast. Put `dir="auto"` or
 `<bdi>` on user-provided mixed-direction text. See the [theme and direction contract](spec/DESIGN_TOKENS.md) and
 [component configuration](spec/COMPONENT_STANDARD.md).
 

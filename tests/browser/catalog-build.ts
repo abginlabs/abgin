@@ -1,6 +1,6 @@
-// Builds pages of the docs catalog (examples/documentation) for the browser tests: Fern, the sample app, and the
-// component playground with its frame. Their stylesheets come from the built packages, and each script is bundled with
-// the packages into one file, the way the docs catalog bundles it with the published packages.
+// Builds pages of the docs catalog (examples/documentation) for the browser tests: Fern, the sample app, the
+// component playground with its frame, and the theme builder. Their stylesheets come from the built packages, and each
+// script is bundled with the packages into one file, the way the docs catalog bundles it with the published packages.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -19,6 +19,8 @@ export async function buildCatalogPage(root: string, out: string, name: string):
         resolveId(id) {
           const json = /^@abgin\/css\/([a-z-]+\.json)$/.exec(id);
           if (json) return join(root, "packages", "css", "dist", json[1]!);
+          const script = /^@abgin\/css\/(select|theme)$/.exec(id);
+          if (script) return join(root, "packages", "css", "dist", `${script[1]!}.js`);
           const match = /^@abgin\/(core|ui)\/(.+)$/.exec(id);
           return match ? join(root, "packages", match[1]!, "dist", `${match[2]!}.js`) : null;
         },
