@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/color-well.css" />
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/sheet.css" />
     <link rel="stylesheet" href="@abgin/css/components/swipe.css" />
@@ -208,6 +209,51 @@
       <form id="profile-form" class="sheet-body settings-example-sheet" method="dialog">
         <span class="settings-example-avatar settings-example-avatar-large" aria-hidden="true">AB</span>
         <p class="settings-example-name">Ava Brooks</p>
+        <fieldset id="color-well" class="color-well-group settings-example-colors">
+          <legend class="visually-hidden">Profile color</legend>
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.55 0.2 270)"
+            aria-label="Indigo"
+            style="--ab-color-well-color: oklch(0.55 0.2 270)"
+            checked
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.6 0.16 165)"
+            aria-label="Green"
+            style="--ab-color-well-color: oklch(0.6 0.16 165)"
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.72 0.17 55)"
+            aria-label="Orange"
+            style="--ab-color-well-color: oklch(0.72 0.17 55)"
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.63 0.22 15)"
+            aria-label="Pink"
+            style="--ab-color-well-color: oklch(0.63 0.22 15)"
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.5 0.02 260)"
+            aria-label="Graphite"
+            style="--ab-color-well-color: oklch(0.5 0.02 260)"
+          />
+          <input class="color-well color-well-lg" type="color" value="#0a84ff" aria-label="Any color" />
+        </fieldset>
         <ul class="list" aria-label="Account">
           <li>
             <div class="list-item">

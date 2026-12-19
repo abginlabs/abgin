@@ -56,6 +56,7 @@ const OPTIONAL = [
   "calendar",
   "chip",
   "code",
+  "color-well",
   "combobox",
   "context-menu",
   "display-text",
