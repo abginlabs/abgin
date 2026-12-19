@@ -95,6 +95,10 @@
         "toolbar": {
           "anchor": "toolbar",
           "interaction": "enhanced"
+        },
+        "tree": {
+          "anchor": "tree",
+          "interaction": "enhanced"
         }
       }
     },

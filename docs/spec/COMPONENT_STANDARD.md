@@ -41,7 +41,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
@@ -451,6 +451,7 @@ reasoning for the components whose needs are not obvious.
 | Picker (wheels) | radio inputs in a `<fieldset>` | Optional | Each wheel scrolls and snaps without a script, and a click or the arrow keys check a row. The browser cannot tell which row stopped in the middle, so `@abgin/ui/picker` checks it, turns a wheel to the row you pick, lets a mouse drag a wheel, and moves past rows you cannot choose |
 | Screen | a `<section>` with an id for each screen, opened by links to `#its-id` | Optional | The address picks the screen with `:target`, and the back button goes back, without a script. Moving between screens the iOS way needs both on the page at once, each at its own scroll, so `@abgin/ui/screen` slides them, follows a swipe from the edge, grows a card into its screen, and keeps the way back and the scroll positions in the history |
 | Carousel | `<section>` around a row that scrolls sideways | Optional | The row scrolls and stops at each item without a script, with a finger, a trackpad, or the arrow keys. A mouse has no way to scroll it a page at a time, so `@abgin/ui/carousel` shows previous and next buttons, glides a page with each, and turns off the one that can go no further |
+| Tree view | `<ul>` of folders made of `<details>`, and files that are links or buttons | Optional | Folders open and close with a click or Enter, and Tab goes from row to row, without a script. A long tree then takes many Tab presses to get past, and the browser has no arrow keys for it, so `@abgin/ui/tree` makes it one Tab stop, moves from row to row with Up and Down, opens and closes folders with the arrows along the line, and goes to a row when you type its first letters |
 | Page control | `<nav>` of links to the pages of a row that scrolls sideways | Optional | Each dot is a link, so a click scrolls the row to its page without a script. The browser cannot tell which page is on show, so `@abgin/ui/page-control` lights its dot as the row scrolls, glides to a page without changing the address, and makes the dots one Tab stop with the arrow keys |
 | Pull to refresh | a `<div>` with `aria-busy` | Optional | `aria-busy="true"` makes room above the content and turns the spinner without a script, so a Refresh button can show it. The browser has no gesture for a list of the page, only its own reload of the whole page, so `@abgin/ui/refresh` follows a finger that pulls the top of the list down, starts the update once the pull is far enough, and tells the page with `abgin:refresh` |
 | Combobox | `<input list>` with a `<datalist>` | Optional | The browser shows the datalist in a popup of its own, with no way to style it. `@abgin/ui/combobox` shows the suggestions in a list of the page instead, filters them as you type, and moves through them with the arrow keys, while the focus stays in the field |
@@ -759,7 +760,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
 | Timeline | `timeline`, `timeline-icon` | `<ol>`, with a `<time>` in each item and `aria-current="time"` on now | None | none | color, size | Implemented optional |
 | Carousel | `carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`, `carousel-center` | `<section>` around a row of items that scrolls sideways, with `<button>`s for previous and next | Optional (shows the previous and next buttons and makes them go a page at a time) | control (buttons) | none | Implemented optional |
-| Tree view | | | Required | | | Deferred |
+| Tree view | `tree`, `tree-item`, `tree-lines` | `<ul>` of `<li>`s: a folder is a `<details>` with a `<summary>`, a file a link or a button | Optional (one Tab stop, the arrow keys of a file list, typing a name) | none | color, size | Implemented optional |
 
 ### Navigation
 
@@ -815,8 +816,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 68 implemented components, with 31 required and 37 implemented optional. The remaining entries
-include one unimplemented optional and three deferred components.
+The registry has 69 implemented components, with 31 required and 38 implemented optional. The remaining entries
+include one unimplemented optional and two deferred components.
 
 ### Optional styles and behaviors
 
