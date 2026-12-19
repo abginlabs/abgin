@@ -14,7 +14,7 @@ test.describe.configure({ timeout: 120000 });
 const STAGE = (n: number) => `
   <div id="stage" style="position: relative; width: 1200px; height: 640px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 1200px; height: 640px">
-    <div id="region" data-appearance="glass" data-theme="light">
+    <div id="region" data-design="glass" data-theme="light">
       ${Array.from(
         { length: n },
         (_, i) =>
@@ -197,7 +197,7 @@ test("scale and zoom evidence: DOM bounds, bitmap, and painted bounds of the ori
     await page.mouse.move(1275, 715);
     await glassPage(
       page,
-      `<div style="position: relative; width: 500px; height: 240px; margin: 20px"><img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 500px; height: 240px"><div data-appearance="glass" data-theme="light"><button type="button" class="btn" id="s" style="position: absolute; left: 60px; top: 60px; width: 100px; height: 40px; padding: 0; border: 0; border-radius: 12px; box-shadow: none !important; transform-origin: 0 0; ${css}"></button></div></div>`,
+      `<div style="position: relative; width: 500px; height: 240px; margin: 20px"><img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 500px; height: 240px"><div data-design="glass" data-theme="light"><button type="button" class="btn" id="s" style="position: absolute; left: 60px; top: 60px; width: 100px; height: 40px; padding: 0; border: 0; border-radius: 12px; box-shadow: none !important; transform-origin: 0 0; ${css}"></button></div></div>`,
     );
     await page.evaluate(async () => {
       const h = await import("glass-harness");
@@ -295,7 +295,7 @@ test("reference screenshots: rest, pressed, hovered, dragged, morphing, merging,
   const html = (attrs: string) => `
     <div id="wrap" style="width: 760px; height: 330px; position: relative; padding: 0">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 760px; height: 330px">
-      <div id="region" data-appearance="glass" data-theme="light" ${attrs}>
+      <div id="region" data-design="glass" data-theme="light" ${attrs}>
         <button type="button" class="btn btn-lg" id="p" style="position: absolute; left: 30px; top: 30px; width: 180px; height: 64px; border-radius: 32px">Press</button>
         <button type="button" class="btn btn-primary btn-lg" id="h" style="position: absolute; left: 250px; top: 30px; width: 200px; height: 64px; border-radius: 18px; --ab-motion-glow: 1">Hover</button>
         <button type="button" class="btn btn-lg" id="d" data-glass-drag="both" style="position: absolute; left: 500px; top: 30px; width: 180px; height: 64px; border-radius: 32px; --ab-motion-stretch: 0.2">Drag</button>

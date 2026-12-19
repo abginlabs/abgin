@@ -3,7 +3,7 @@ import { open, pageErrors } from "./helpers.ts";
 
 const PAGE = "/apps/playground/dist/reading.html";
 const LONG_URL =
-  "https://example.test/packages/framework/setup/reference/appearance/advanced-configuration-and-rendering-options#choose-a-theme";
+  "https://example.test/packages/framework/setup/reference/design/advanced-configuration-and-rendering-options#choose-a-theme";
 const SOURCE = ["const options = {", '  theme: "dark",', `  docs: "${LONG_URL}",`, "};", ""].join("\n");
 
 declare global {
@@ -89,9 +89,9 @@ test("Code line decoration leaves an explicit final source and readable theme co
           return { opaque: contrast.alpha, minimum: Math.min(contrast.black, contrast.white) };
         }),
       );
-    await page.getByLabel("Appearance").selectOption("standard");
+    await page.getByLabel("Design").selectOption("standard");
     const standard = await measures();
-    await page.getByLabel("Appearance").selectOption("glass");
+    await page.getByLabel("Design").selectOption("glass");
     expect(await measures()).toEqual(standard);
     for (const { opaque, minimum } of standard.filter((measure) => measure.opaque > 0)) {
       expect(opaque).toBe(1);
@@ -126,7 +126,7 @@ test("Prose isolates nested component styles and inherited typography in a neutr
   expect(semantic).toEqual(["h2", "blockquote", "ol", "ul", "dl", "hr", "figure", "table", "figcaption"]);
   await expect(page.getByRole("table", { name: "Stylesheet entry points" })).toBeVisible();
 
-  for (const [theme, direction, appearance] of [
+  for (const [theme, direction, design] of [
     ["light", "ltr", "standard"],
     ["dark", "rtl", "standard"],
     ["light", "rtl", "glass"],
@@ -134,7 +134,7 @@ test("Prose isolates nested component styles and inherited typography in a neutr
   ] as const) {
     await page.getByLabel("Theme").selectOption(theme);
     await page.getByLabel("Direction").selectOption(direction);
-    await page.getByLabel("Appearance").selectOption(appearance);
+    await page.getByLabel("Design").selectOption(design);
     const mismatches = await page.locator("#excluded-preview").evaluate((sample) => {
       const outside = sample.cloneNode(true) as HTMLElement;
       outside.removeAttribute("id");
@@ -226,7 +226,7 @@ test("Kbd is noninteractive, sizes scale, and a long chord wraps in the availabl
 
   const light = await small.evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.getByLabel("Theme").selectOption("dark");
-  await page.getByLabel("Appearance").selectOption("glass");
+  await page.getByLabel("Design").selectOption("glass");
   expect(await small.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(light);
   await expect(small).toHaveCSS("backdrop-filter", "none");
 });

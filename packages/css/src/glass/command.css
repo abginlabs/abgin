@@ -1,7 +1,6 @@
 /* Command palette, glass: an overlay surface, like Spotlight on a Mac. */
 
-@layer abgin.appearance {
-  /* @include overlay-glass command */
+@layer abgin.design {
   .command {
     border-radius: var(--ab-private-shape-radius, var(--ab-command-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));

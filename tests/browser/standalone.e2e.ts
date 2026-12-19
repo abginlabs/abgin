@@ -86,7 +86,7 @@ test("start({ glass }) loads the glass chunk; the engine only where a glass surf
   }, MODULE);
   await expect.poll(() => requested.some((p) => /^chunks\/glass-/.test(p))).toBe(true);
   await page.waitForTimeout(300);
-  // No element has the glass appearance: the loader does not import the engine.
+  // No element has the glass design: the loader does not import the engine.
   expect(requested.filter((p) => /^chunks\/(engine|webgl-backend|motion-scene)-/.test(p))).toEqual([]);
   await page.evaluate(() => {
     window.app.stop();

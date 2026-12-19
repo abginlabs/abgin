@@ -16,7 +16,7 @@ if (form) {
     const data = new FormData(form);
     configure({
       theme: data.get("theme") === "dark" ? "dark" : "light",
-      appearance: data.get("appearance") === "glass" ? "glass" : "standard",
+      design: data.get("design") === "glass" ? "glass" : "standard",
       direction: data.get("direction") === "rtl" ? "rtl" : "ltr",
     });
   });

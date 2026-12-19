@@ -1,7 +1,7 @@
 // Material comparison page script (Phase 05). Builds the same markup for every preset over each declared source,
 // runs the production loader with the WebGL 2 backend or none (CSS material only), and binds the controls to real
 // renderer inputs: the custom preset's tokens are set inline on its elements, adaptation tokens on the scenes, and
-// theme, direction, quality, appearance, and transparency are the usual attributes. `?software` accepts software
+// theme, direction, quality, design, and transparency are the usual attributes. `?software` accepts software
 // WebGL renderers (machines without a GPU, such as CI). Media is generated in the page.
 
 import { configure, type Direction } from "@abgin/core/config";
@@ -248,7 +248,7 @@ document.querySelector("#controls")?.addEventListener("change", (event) => {
     renderer = input.value;
     start();
   }
-  if (input.name === "appearance") scenes?.setAttribute("data-appearance", input.value);
+  if (input.name === "design") scenes?.setAttribute("data-design", input.value);
   if (input.name === "quality") scenes?.setAttribute("data-quality", input.value);
   if (input.name === "transparency") scenes?.setAttribute("data-transparency", input.value);
   if (input.name === "theme") document.documentElement.dataset["theme"] = input.value;

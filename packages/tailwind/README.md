@@ -39,7 +39,7 @@ Tailwind emits Code and Kbd styles when it finds their classes. Include `code` a
 ```css
 @plugin "@abgin/tailwind" {
   components: button, modal, tabs; /* default: all; what a component requires is added (toast adds button) */
-  glass: true;                     /* the glass appearance, CSS only; default: false */
+  languages: glass;                /* design packs to add: the Glass pack, CSS only; default: none */
   prefix: "ab-";                   /* .ab-btn and [data-ab-theme]; default: none */
 }
 ```
@@ -91,6 +91,6 @@ The mark of tabs (`.tabs-indicator`), which the tabs behavior creates, comes wit
 ## Limits
 
 - Tailwind's preflight styles the root element (its font family, for example), and takes precedence over Abgin's base styles there.
-- With `glass: true`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
+- With `languages: glass`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
   minified and 70 B Brotli each).
 - The output nests component rules in cascade layers (up to 17 deep); Tailwind's production build flattens and merges them.

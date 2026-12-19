@@ -1,8 +1,7 @@
 /* Sheet, glass: a floating sheet is a glass overlay, so the page shows through it. Pulled up to full height it turns
    solid, as on iOS. Its header buttons are glass of their own only outside a glass sheet. */
 
-@layer abgin.appearance {
-  /* @include overlay-glass sheet */
+@layer abgin.design {
   /* @include bar-glass sheet-button */
 
   .sheet {
@@ -13,7 +12,7 @@
     );
   }
   .sheet-expanded {
-    --ab-sheet-bg: var(--ab-private-sheet-fill);
+    --ab-surface-overlay-fill: initial;
   }
   .sheet-button:where([type="submit"]) {
     --ab-sheet-button-bg: var(--ab-color-primary);

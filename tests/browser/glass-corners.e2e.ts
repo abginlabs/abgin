@@ -2,7 +2,7 @@
 // plain box in a separate page without Abgin gets only the surface's computed corner values, the browser rasterizes
 // it, and the pixels of the GPU layer (over an opaque source, its alpha is the coverage of its shape) are compared
 // with it: every legal circular radius, CSS overlap scaling, shapes that change or morph, groups, both directions,
-// device pixel ratio 2, the three appearances, and the CSS fallback for corners outside the supported geometry.
+// device pixel ratio 2, the three designs, and the CSS fallback for corners outside the supported geometry.
 
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import type { CssGeometry, MaskError } from "glass-harness";
@@ -33,7 +33,7 @@ function pageErrors(page: Page): string[] {
 const STAGE = (inner: string, attrs = "") => `
   <div id="stage" ${attrs} style="position: relative; width: 900px; height: 560px; margin: 10px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 900px; height: 560px; object-fit: none; object-position: 0 0">
-    <div id="region" data-appearance="glass" data-theme="light">${inner}</div>
+    <div id="region" data-design="glass" data-theme="light">${inner}</div>
   </div>`;
 
 const at = (id: string, x: number, y: number, w: number, h: number, css = "", attrs = "") =>
@@ -804,7 +804,7 @@ test("modes: standard, lite, and WebGL render the same CSS corners; nothing is d
     );
     await page.evaluate((mode) => {
       const region = document.getElementById("region")!;
-      if (mode === "standard") region.dataset["appearance"] = "standard";
+      if (mode === "standard") region.dataset["design"] = "standard";
       if (mode === "lite") region.dataset["quality"] = "lite";
     }, mode);
     if (mode === "webgl") await start(page);

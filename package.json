@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "test": "pnpm run test:unit",
     "test:unit": "vitest run",
-    "test:browser": "pnpm --filter @abgin/playground run build && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "test:browser": "pnpm --filter @abgin/playground --filter @abgin/showcase run build && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "bench": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c playwright.bench.config.ts",
     "bench:release": "pnpm --filter @abgin/playground run build && ABGIN_RELEASE_BENCH=1 pnpm run bench --grep \"release scenarios\"",
     "browsers:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install firefox webkit",
@@ -28,6 +28,7 @@
     "handoff:dispatch": "node tools/website-handoff/cli.ts dispatch",
     "size": "node tools/size.ts",
     "dev": "pnpm --filter @abgin/playground run dev",
+    "showcase": "pnpm --filter @abgin/showcase run dev",
     "verify": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:boundaries && pnpm run check:exports && pnpm run check:api && pnpm run size"
   },
   "devDependencies": {

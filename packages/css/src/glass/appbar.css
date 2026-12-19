@@ -2,7 +2,7 @@
    share its glass. The scroll edge becomes a progressive blur: content softens as it goes under the bar. It is not a
    surface, so it has no tint or edge of its own. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include bar-glass appbar-group */
   /* @include bar-glass appbar-button */
   .appbar {

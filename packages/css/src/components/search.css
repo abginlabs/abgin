@@ -6,9 +6,12 @@
   .search {
     --ab-search-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-search-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-private-search-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-private-search-fill: var(
+      --ab-surface-well-fill,
+      color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
+    );
     --ab-search-bg: var(--ab-private-search-fill);
-    --ab-search-shadow: none;
+    --ab-search-shadow: var(--ab-surface-well-shadow, none);
     --ab-search-radius: var(--ab-radius-pill);
     --ab-icon-size: 1.15em;
 

@@ -220,7 +220,7 @@ Changes take effect at the next measurement (style and class changes are observe
 | `--ab-optics-blur` | Scattering radius | 0 to 48px | 6px |
 | `--ab-optics-specular` | Highlight intensity | 0 to 1 | 0.6 |
 | `--ab-optics-rim-light` | Rim light intensity | 0 to 1 | 0.4 |
-| `--ab-optics-light-angle` | Direction toward the light, clockwise from the top (physical in RTL) | angle | -45deg |
+| `--ab-light-angle` | Direction toward the light, clockwise from the top (physical in RTL) | angle | -45deg |
 | `--ab-optics-tint` | Tint strength: scales the design fill's alpha | 0 to 1 | 1 |
 | `--ab-optics-dispersion` | Chromatic dispersion (`ultra` only) | 0 to 1 | 0.15 |
 

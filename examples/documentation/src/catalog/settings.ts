@@ -38,7 +38,7 @@ const root = document.documentElement;
 for (const input of document.querySelectorAll<HTMLInputElement>(".list-check")) {
   scope.listen(input, "change", () => {
     if (input.name === "theme") root.dataset["theme"] = input.value;
-    if (input.name === "appearance") root.dataset["appearance"] = input.value;
+    if (input.name === "design") root.dataset["design"] = input.value;
   });
 }
 

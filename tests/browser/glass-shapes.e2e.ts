@@ -22,7 +22,7 @@ function pageErrors(page: Page): string[] {
 const STAGE = (inner: string, extra = "") => `
   <div id="stage" style="position: relative; width: 600px; height: 260px; margin: 10px; ${extra}">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 600px; height: 260px; object-fit: none; object-position: 0 0">
-    <div id="region" data-appearance="glass" data-theme="light">${inner}</div>
+    <div id="region" data-design="glass" data-theme="light">${inner}</div>
   </div>`;
 
 /** Absolutely positioned glass button. */
@@ -676,7 +676,7 @@ test("direction: groups and morph origins mirror in RTL with the same markup", a
   expect(errors).toEqual([]);
 });
 
-test("standard appearance: geometry attributes are inert and no engine module or GPU context is loaded", async ({
+test("standard design: geometry attributes are inert and no engine module or GPU context is loaded", async ({
   page,
 }) => {
   const errors = pageErrors(page);
@@ -689,7 +689,7 @@ test("standard appearance: geometry attributes are inert and no engine module or
        <button type="button" class="btn" id="shaped" data-glass-shape="capsule" style="--ab-glass-radius: 30px; --ab-glass-corner-smoothing: 1">A</button>
        <button type="button" class="btn" id="morphing" data-glass-morph="circle" style="--ab-glass-morph-progress: 0">A</button>
      </div>`;
-  await glassPage(page, markup('data-appearance="standard"'));
+  await glassPage(page, markup('data-design="standard"'));
   requests.length = 0;
   const r = await page.evaluate(async () => {
     const h = await import("glass-harness");

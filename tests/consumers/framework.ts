@@ -42,7 +42,7 @@ export function frameworkTests(url: string, name: string): void {
     await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", "none");
     await page.addStyleTag({ url: `${STATIC}/${name}/node_modules/@abgin/css/dist/glass.css` });
     await page.locator("html").evaluate((element) => {
-      element.setAttribute("data-appearance", "glass");
+      element.setAttribute("data-design", "glass");
     });
     await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", /blur\(/);
     await tabsWork(page, "#reports", "#tab-week", "#tab-month");

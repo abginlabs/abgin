@@ -1,0 +1,103 @@
+# Design languages
+
+One page, many looks. A design language decides what surfaces are made of: solid and plain in Standard, a material
+that lets the page show through in Glass. Your markup stays the same. You switch the language with one attribute, and
+you can switch it for the whole page or for one part of it.
+
+```html
+<html data-design="glass">
+```
+
+Abgin comes with two languages:
+
+| Language | What it looks like | When to use it |
+|---|---|---|
+| Standard (`standard`, the default) | Solid surfaces, clear edges, nothing in the way | Anything. It is the smallest build and works everywhere |
+| Glass (`glass`) | Bars and controls float on a material that blurs and bends what is behind them | Apps with pictures, maps, or video behind the controls, and phone-style apps |
+
+To see both side by side, run `pnpm run showcase` in the repository. Every page there shows the same small app with
+the same markup.
+
+## Switch the language
+
+Set `data-design` on the root element, or call `configure()`:
+
+```js
+import { configure } from "@abgin/core/config";
+
+configure({ design: "glass" });
+```
+
+A region can have its own language. A Standard settings panel inside a Glass app keeps solid surfaces, and a Glass
+player inside a Standard page gets the material:
+
+```html
+<html data-design="standard">
+  …
+  <section class="player" data-design="glass">…</section>
+</html>
+```
+
+Colors don't change with the language. They come from the theme (`data-theme`), so your brand colors, light and dark,
+and contrast checks are the same in every language.
+
+## Turn the dials
+
+Two dials change the feel of a page without changing its language:
+
+| Dial | Values | What it changes |
+|---|---|---|
+| `data-shape` | `square`, `soft`, `regular` (default), `round` | How round the corners of controls, cards, lists, and sheets are |
+| `data-density` | `compact`, `regular` (default), `roomy` | How tall controls are, how much padding they have, and the gaps between things |
+
+```html
+<html data-design="glass" data-shape="round" data-density="compact">
+  …
+  <aside data-density="roomy">…</aside>
+</html>
+```
+
+Like the language, each dial works on any element and everything inside it. Pills and circles keep their shape on
+every setting, because a radio mark or a page dot means something by being round.
+
+A language may come with its own starting point for the dials. What you set always wins. A theme from the
+[theme builder](THEMES.md) can set them too (`roundness` and `density`).
+
+## Load only what you use
+
+Standard needs nothing extra. Every other language is one more stylesheet, plus small patches for the few components
+that really look different in it.
+
+- With the full stylesheet, `abgin.css` already holds Glass. `standard.css` holds Standard only.
+- With `@abgin/css/select`, name the languages you use. Leave the option out to get every built-in one, or pass an
+  empty list for Standard only:
+
+  ```js
+  import { selectCss, importCss } from "@abgin/css/select";
+
+  const selection = selectCss({ manifest, sources, languages: ["glass"] });
+  writeFileSync("abgin-selected.css", importCss(selection));
+  ```
+
+- With Tailwind, add `languages: glass` to the plugin's options.
+
+A language from another package ships its own stylesheet. Load it after Abgin's. Then `data-design` takes its name
+like any built-in one.
+
+Glass can also draw with the GPU where the device can afford it. That is its engine, a separate package you start
+yourself; the CSS material works without it. See [Glass](INSTALLATION.md#5-glass).
+
+## What every language keeps
+
+Whatever the language, these stay the same, so you can switch without checking your app again:
+
+- The markup and class names of every component.
+- Colors, text sizes, and layout.
+- Keyboard behavior, focus rings, and what screen readers hear.
+- Reduced motion, reduced transparency, more contrast, and forced colors. A language that uses transparency gives
+  solid surfaces when people ask for less of it.
+
+## Make your own
+
+A language is one stylesheet that fills in a short list of tokens. [Write a design language](PACKS.md) walks through
+it.

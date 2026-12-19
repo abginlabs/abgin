@@ -1,6 +1,6 @@
 /* Search field, glass: a bar surface, like the search field iOS keeps at the bottom of the screen. In a glass bar it
    draws no glass of its own. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include bar-glass search */
 }

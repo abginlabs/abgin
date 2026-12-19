@@ -4,11 +4,11 @@ from .forms import ContactForm
 
 
 def _page(request):
-    """Theme, direction, and appearance are attributes; the query string chooses them in this example."""
+    """Theme, direction, and design are attributes; the query string chooses them in this example."""
     return {
         "dir": "rtl" if request.GET.get("dir") == "rtl" else "ltr",
         "theme": request.GET.get("theme") if request.GET.get("theme") in ("light", "dark") else "auto",
-        "appearance": "glass" if request.GET.get("appearance") == "glass" else "standard",
+        "design": "glass" if request.GET.get("design") == "glass" else "standard",
     }
 
 
