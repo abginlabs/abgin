@@ -131,7 +131,9 @@ Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked befor
    raised to match.)
 7. Build `apps/showcase` with the Standard and Glass pages. Gate: no package fixture holds showcase code. (Done:
    `pnpm run showcase`. The size check also fails if a package lists it as a dependency.)
-8. Write the guides: design languages, and how to write a pack.
+8. Write the guides: design languages, and how to write a pack. (Done: [DESIGN_LANGUAGES.md](DESIGN_LANGUAGES.md) and
+   [PACKS.md](PACKS.md). Following the pack guide with a see-through pack showed that the conformance test refused
+   the reduced transparency rules the guide asks for; it accepts them now, and Frosty joins Legible as a test pack.)
 
 ## Phase gate
 

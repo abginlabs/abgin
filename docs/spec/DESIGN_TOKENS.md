@@ -362,7 +362,8 @@ without either, like Legible, has nothing to add. Packs set no motion.
 `tests/browser/design-packs.e2e.ts` is the conformance test. It checks every pack in `tests/packs/`: one stylesheet in
 the design layer, no component selector, every slot set and reset, no empty shadow, text contrast of at least 4.5:1 on
 each role in light and dark, opaque fills with reduced transparency, no backdrop in forced colors, the focus halo of a
-text field, and Standard and Glass regions nested inside it. The Legible test pack (253 B Brotli) passes it.
+text field, and Standard and Glass regions nested inside it. Two test packs pass it: Legible (253 B Brotli), solid,
+and Frosty, with a see-through bar that turns solid with reduced transparency.
 
 ## Surface materials
 
