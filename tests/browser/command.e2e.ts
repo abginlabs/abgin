@@ -377,6 +377,10 @@ for (const appearance of ["standard", "glass"] as const)
       await mount(page);
       await showModal(page);
       await page.keyboard.type("o");
+      // The palette fades in; read its colors once it is all there, not halfway.
+      await page
+        .locator("#p")
+        .evaluate((dialog) => Promise.all(dialog.getAnimations({ subtree: true }).map((a) => a.finished)));
       const results = await new AxeBuilder({ page }).disableRules(["page-has-heading-one"]).analyze();
       expect(results.violations).toEqual([]);
     });
