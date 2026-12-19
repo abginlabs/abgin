@@ -57,7 +57,7 @@ describe("stable npm release receipt", () => {
       receiptJson: bytes.toString("utf8"),
     });
     expect(identity.run).toEqual({ id: 1024, attempt: 2, workflowId: 439709868, conclusion: "success" });
-    expect(receipt.packages).toHaveLength(7);
+    expect(receipt.packages).toHaveLength(releasePackages.length);
   });
 
   it("rejects prereleases, unrelated repositories and workflow revisions before notification", () => {

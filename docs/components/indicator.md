@@ -19,6 +19,9 @@ like the red count on an app icon or the green dot of someone who is online on i
 </span>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=indicator), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#indicator) puts a count on an inbox button and
 a dot on the avatar of someone who is online.
 
@@ -59,6 +62,14 @@ With reduced motion it appears at once.
 | `--ab-indicator-inset` | `0%`, `14.6%` with `indicator-circle` | How far in from the corner the middle of the item sits |
 | `--ab-indicator-ring` | `--ab-color-base-100` | The ring around the item that parts it from what it marks. Set it to the color behind, or `transparent` on glass |
 | `--ab-indicator-ring-width` | `--ab-border-width-strong` | How thick that ring is |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a count, or a dot that means "new" or "online". | Put an indicator on everything. It stops meaning anything. |
+| Cap a long count, such as "99+". | Let the dot speak alone. Give screen readers the words, like "3 unread". |
+| Clear it once people have seen what it points to. | Use the error color for good news. |
 
 ## Accessibility
 

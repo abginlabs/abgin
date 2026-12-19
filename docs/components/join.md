@@ -11,6 +11,9 @@ Use a button group to give adjacent controls a shared outline, such as view togg
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=join), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```html
 <form class="join" role="search" aria-label="Site">
   <label class="visually-hidden" for="q">Search</label>
@@ -40,6 +43,13 @@ its own size modifier. Other children, such as a visually hidden label, sit outs
 | Moment | What you see |
 |---|---|
 | Anything | A group doesn't move. Each button in it presses on its own |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Join controls that work together, like a search field and its button. | Join buttons that do unrelated things. |
+| Keep joined items the same size. | Join a long row of buttons. A [toolbar](toolbar.md) or a [segmented control](segmented.md) fits better. |
 
 ## Accessibility
 

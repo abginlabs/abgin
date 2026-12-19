@@ -27,6 +27,9 @@ stylesheet. For Glass, also import `@abgin/css/glass/context-menu.css`. It needs
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=context-menu), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 ```js
 import { contextMenu } from "@abgin/ui/context-menu";
 
@@ -80,6 +83,16 @@ With reduced motion the menu appears and disappears at once, and the item doesn'
 | `--ab-context-menu-min-size` | `13.75rem` | The narrowest it gets |
 | `--ab-context-menu-max-size` | `20rem` | The widest it gets |
 | `--ab-context-menu-hold` | `500ms` | How long a finger holds an item before the menu opens. Set it on the item or the page. |
+| `--ab-context-menu-fg` | the text color | The text |
+| `--ab-context-menu-border` | the border color | The line around it |
+| `--ab-context-menu-shadow` | `--ab-elevation-3` | The shadow |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for shortcuts. Every action in it must also be reachable another way. | Make a long press the only way to delete or share. |
+| Put the most used actions first and the destructive ones last. | Put more than about seven items in one menu. |
 
 ## Accessibility
 

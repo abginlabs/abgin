@@ -1,8 +1,9 @@
 // Package-boundary check (ARCHITECTURE.md sections 4 and 5). Reads every workspace package manifest and every
 // import in packages/*/src (static, re-export, and dynamic), and fails on a prohibited dependency, an import of
-// an undeclared package, an import of a non-exported (internal) path, a Node.js built-in in browser code, a
-// framework dependency, or an export that points outside the build output. A bundling package (`@abgin/abgin`, D-100) declares
-// the Abgin packages its build output contains as devDependencies and must not depend on them at run time.
+// an undeclared package, an import of a non-exported (internal) path, a Node.js built-in in browser code (only the
+// command line package @abgin/create may use them), a framework dependency, or an export that points outside the build
+// output. A bundling package (`@abgin/abgin`, D-100) declares the Abgin packages its build output contains as
+// devDependencies and must not depend on them at run time.
 // Usage: node tools/check-boundaries.ts (writes artifacts/verification/package-graph.json)
 
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -57,7 +58,10 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/glass": ["@abgin/core"],
   "@abgin/tailwind": ["@abgin/css"],
   "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/ui", "@abgin/glass"],
+  "@abgin/create": ["@abgin/css"],
 };
+/** Command line packages: they run in Node.js and may use its built-ins (D-111). Everything else runs in browsers. */
+export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create"]);
 /** Packages whose build output contains the Abgin packages they import (D-100). */
 export const BUNDLES: ReadonlySet<string> = new Set(["@abgin/abgin"]);
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
@@ -147,6 +151,7 @@ export function checkBoundaries(root: string): BoundaryReport {
           continue;
         }
         if (specifier.startsWith("node:")) {
+          if (NODE_PACKAGES.has(name)) continue;
           violations.push(`${where}: imports ${specifier} (browser packages must not depend on Node.js built-ins)`);
           continue;
         }

@@ -12,6 +12,9 @@ Use a popover to reveal supplementary content or controls beside a trigger.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=popover), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [review criteria example](../../examples/documentation/navigation.html#popover) shows a short panel with a close button. The trigger opens it with native popover markup.
 
 ## Classes
@@ -48,6 +51,26 @@ fallback positioning, and manages focus and position when the trigger or panel c
 ## Keyboard
 
 Enter and Space on the button; Tab goes from the button into the panel; Escape closes the innermost popover and returns focus.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-popover-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-popover-fg` | the text color | The text |
+| `--ab-popover-border` | the border color | The line around it |
+| `--ab-popover-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-popover-radius` | `--ab-radius-container` | The corners |
+| `--ab-popover-padding` | `16px` | The space inside |
+| `--ab-popover-max-size` | `20rem` | The widest it gets |
+| `--ab-popover-offset` | `6px` | The space between the button and the popover |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a little more about something, or a small form tied to a button. | Put a long form or a step people must not miss in a popover. |
+| Keep it small enough to read at a glance. | Open it on hover. A [tooltip](tooltip.md) does that. |
 
 ## Accessibility
 

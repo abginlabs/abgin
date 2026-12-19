@@ -18,6 +18,9 @@ Use a navbar for a site’s brand, main links, and actions. Mark the current pag
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=navbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [Background and Navbar example](../../examples/documentation/optical.html#navbar) shows a Standard bar, CSS Glass, and explicit optical rendering over a declared image.
 
 ## Classes
@@ -59,6 +62,24 @@ The bar is a size container. Below 40rem of its own width:
 
 `navbar-sticky` sticks to the top of its scroll container. To pin a bar to the viewport, set `position: fixed` and
 reserve space for it in your layout.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-navbar-height` | a control height plus `16px` | The least height. The size classes set it |
+| `--ab-navbar-gap` | `16px` | The space between the groups |
+| `--ab-navbar-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-navbar-border` | the border color | The line under it |
+| `--ab-navbar-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-navbar-radius` | `0` | The corners. `navbar-floating` rounds them |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep it to about five main links. | Put every page of the site in the bar. |
+| Show where people are with `aria-current="page"`. | Show a row of links that runs off a phone screen. Move them into a [drawer](drawer.md), or use a [tab bar](tabbar.md). |
 
 ## Accessibility
 

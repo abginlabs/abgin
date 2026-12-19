@@ -42,6 +42,10 @@
       "types": "./dist/select.d.ts",
       "default": "./dist/select.js"
     },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
     "./classes.json": "./dist/classes.json",
     "./components.json": "./dist/components.json",
     "./surfaces.json": "./dist/surfaces.json",

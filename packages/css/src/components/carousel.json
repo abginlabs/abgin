@@ -1,0 +1,21 @@
+{
+  "name": "carousel",
+  "base": "carousel",
+  "category": "data",
+  "native": "<section> around a row of items that scrolls sideways, with <button>s for previous and next",
+  "optional": true,
+  "parts": ["track", "item", "previous", "next"],
+  "modifiers": {
+    "own": ["center"]
+  },
+  "exceptions": {
+    "color": "The items are yours and keep their own colors; the buttons take the page's colors.",
+    "size": "An item is as wide as --ab-carousel-size says, and as tall as what is in it."
+  },
+  "javascript": "optional",
+  "module": "carousel",
+  "surfaces": [
+    { "selector": ".carousel-previous", "role": "control" },
+    { "selector": ".carousel-next", "role": "control" }
+  ]
+}

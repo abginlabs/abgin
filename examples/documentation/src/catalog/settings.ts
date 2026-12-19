@@ -42,6 +42,15 @@ for (const input of document.querySelectorAll<HTMLInputElement>(".list-check")) 
   });
 }
 
+// The profile color: a swatch, or any color from the well, which then leaves no swatch chosen.
+const colors = document.querySelector<HTMLFieldSetElement>("#color-well")!;
+scope.listen(colors, "input", (event) => {
+  const input = event.target as HTMLInputElement;
+  if (input.type === "color")
+    for (const swatch of colors.querySelectorAll<HTMLInputElement>("[type=radio]")) swatch.checked = false;
+  root.style.setProperty("--settings-profile", input.value);
+});
+
 // The search hides the rows that do not match, and the sections left with none.
 const search = document.querySelector<HTMLFormElement>("#search")!;
 const field = search.querySelector<HTMLInputElement>(".search-input")!;

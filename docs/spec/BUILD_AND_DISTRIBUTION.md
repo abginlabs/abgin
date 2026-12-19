@@ -15,6 +15,7 @@ boundaries are defined in [ARCHITECTURE.md](ARCHITECTURE.md); class names in
 | npm packages (`@abgin/*`) | Projects with a bundler | ESM JavaScript, type declarations, CSS entry points |
 | `@abgin/abgin` package files on public CDNs | Plain HTML, Blade, Django, prototypes | Prebuilt CSS, ES module bundles with lazy chunks |
 | `@abgin/tailwind` | Tailwind CSS v4 projects | Plugin that generates only the Abgin classes found in sources |
+| `@abgin/create` | People starting a new app | `npm create @abgin` writes a Vite project from a starter (D-111) |
 
 All JavaScript output is ESM (D-25). Node.js versions that `@abgin/tailwind`
 supports can load ES modules from CommonJS through `require(esm)`. The packed-consumer check verifies this path.
@@ -68,6 +69,7 @@ Rules:
 | `@abgin/css/glass/<name>.css` | Glass rules for one component |
 | `@abgin/css/surfaces.json` | Surface manifest for the glass engine |
 | `@abgin/css/select` | JavaScript for build scripts: which entry points an application needs (section 4.2) |
+| `@abgin/css/theme` | JavaScript that makes a theme from a few choices and checks its contrast ([themes](../THEMES.md), D-110) |
 | `@abgin/css/classes.json` | The classes of every component and of `utilities.css`, for `select` |
 | `@abgin/css/components.json` | The component registry, including base class, parts, modifier families, element, behavior, surface role, and files |
 
@@ -405,7 +407,7 @@ of `pnpm run verify` and of CI.
 
 ## 11. Versioning and compatibility
 
-- Follow the [release procedure](../RELEASING.md) for coordinated versioning and publication of the seven distribution
+- Follow the [release procedure](../RELEASING.md) for coordinated versioning and publication of the eight distribution
   packages. Release approval applies to the exact tagged commit and package versions.
 - Public API: class names, attribute names and values, custom property names, JavaScript exports, and
   the surface manifest format (see [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md#12-public-api-surface)).
@@ -420,7 +422,8 @@ of `pnpm run verify` and of CI.
 package would publish tests, scripts, or configuration, and installs the tarballs with npm into copies of `examples/` in a
 temporary directory outside the workspace. It builds each example, measures the built files, imports every JavaScript entry
 point in Node.js without a DOM (no global may be added; `@abgin/tailwind` is loaded with `import` and `require`), and runs
-`tests/consumers` in Chrome, Edge, and Firefox. Laravel needs PHP 8.3 and Composer; Django needs Python 3.12 (`ABGIN_PYTHON`);
+`tests/consumers` in Chrome, Edge, and Firefox. It also installs the packed `@abgin/create`, makes an app from each
+starter with its command, installs that app from the tarballs, and runs its `npm run build`. Laravel needs PHP 8.3 and Composer; Django needs Python 3.12 (`ABGIN_PYTHON`);
 the runner records missing prerequisites as not run. This network-dependent check runs separately from `pnpm run verify`
 and writes `consumers.json` and `consumers.md` under `artifacts/verification/`.
 

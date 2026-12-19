@@ -1,0 +1,17 @@
+{
+  "name": "meter",
+  "base": "meter",
+  "category": "feedback",
+  "native": "<meter>, or <progress> for the ring of a task under way",
+  "optional": true,
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "shape": ["circle"]
+  },
+  "defaults": { "color": "primary" },
+  "color": ["ink"],
+  "javascript": "optional",
+  "module": "meter",
+  "surfaces": []
+}

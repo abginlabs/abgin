@@ -48,6 +48,24 @@ function markup(c: Published, cls: string): string {
       return `<select class="${cls}" aria-label="x"><option>x</option></select>`;
     case "textarea":
       return `<textarea class="${cls}" aria-label="x">x</textarea>`;
+    case "meter":
+      return `<meter class="${cls}" value="0.5" aria-label="x"></meter>`;
+    case "code-entry":
+      // The field is probed: the size shows in its font.
+      return `<div class="${cls}"><input class="probe" maxlength="6" aria-label="x" value="12"></div>`;
+    case "color-well":
+      // A chosen swatch: the color shows in its ring and its fill.
+      return `<input class="${cls}" type="radio" checked aria-label="x">`;
+    case "fab":
+      return `<button type="button" class="btn ${cls}" aria-label="x">+</button>`;
+    case "stack":
+      // Two things one under the other: the space between them shows in the height.
+      return `<div class="${cls}"><span>x</span><span>y</span></div>`;
+    case "stat":
+      return `<dl class="${cls}"><div><dt>x</dt><dd>1</dd></div></dl>`;
+    case "timeline":
+      // The first event is probed: the color shows in its dot.
+      return `<ol class="${cls}"><li class="probe"><time>x</time>y</li><li>z</li></ol>`;
     case "progress":
       return `<progress class="${cls}" value="1" max="2" aria-label="x"></progress>`;
     case "btn":
@@ -106,6 +124,12 @@ function markup(c: Published, cls: string): string {
     case "indicator":
       // Without a host it has no box of its own, so its size shows in the item.
       return `<span class="${cls}"><span class="indicator-item probe">3</span></span>`;
+    case "rating":
+      // Two stars of five chosen, so the color shows; the second star is probed for the size.
+      return `<fieldset class="${cls}"><legend>x</legend><input type="radio" name="r" aria-label="1"><input class="probe" type="radio" name="r" aria-label="2" checked><input type="radio" name="r" aria-label="3"></fieldset>`;
+    case "steps":
+      // A done step and the current one, so the color shows; the current step is probed for the size.
+      return `<ol class="${cls}"><li>x</li><li class="probe" aria-current="step">y</li><li>z</li></ol>`;
     case "file-input":
       return `<input type="file" class="${cls}" aria-label="x">`;
     case "skeleton":
@@ -164,13 +188,14 @@ async function draw(
             return PROPS.map((p) => style.getPropertyValue(p)).join(";");
           }),
         )
-        // The parts of range and progress are not computable; their tokens are, resolved by an element of the same class.
+        // The parts of range, progress, and meter are not computable; their tokens are, resolved by an element of the
+        // same class.
         .concat(
           (() => {
             const probe = document.createElement("i");
             probe.className = root.getAttribute("class") ?? "";
             probe.style.cssText =
-              "display: block; color: var(--ab-range-color, var(--ab-progress-color)); inline-size: var(--ab-range-size, 0px)";
+              "display: block; color: var(--ab-range-color, var(--ab-progress-color, var(--ab-meter-color))); inline-size: var(--ab-range-size, var(--ab-meter-size, 0px))";
             host.append(probe);
             const { color, width } = getComputedStyle(probe);
             probe.remove();

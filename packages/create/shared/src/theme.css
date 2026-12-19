@@ -1,0 +1,5 @@
+/* Your theme goes here. This file is empty, so the app looks like Abgin's built-in light and dark themes.
+
+   To change the colors, corners, density, glass, or motion, make a theme with the theme builder or with
+   @abgin/css/theme (https://github.com/abginlabs/abgin/blob/main/docs/THEMES.md) and paste its CSS here.
+   main.ts loads this file after the Abgin stylesheets, so your theme wins. */

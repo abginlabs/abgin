@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Glass check: app scene</title>
+    <link rel="stylesheet" href="./src/device-scene.css" />
+  </head>
+  <body>
+    <header class="appbar appbar-scrolled">
+      <h1 class="appbar-title">Albums</h1>
+      <div class="appbar-trailing">
+        <button class="appbar-button" type="button">Select</button>
+      </div>
+    </header>
+    <main class="scene-list" id="list"></main>
+    <div class="tabbar-dock tabbar-fixed">
+      <nav class="tabbar" aria-label="Scene">
+        <a class="tabbar-item" href="#list" aria-current="page"><span class="tabbar-label">Library</span></a>
+        <a class="tabbar-item" href="#list"><span class="tabbar-label">For you</span></a>
+        <a class="tabbar-item" href="#list"><span class="tabbar-label">Albums</span></a>
+      </nav>
+    </div>
+    <script type="module" src="./src/device-scene.ts"></script>
+  </body>
+</html>

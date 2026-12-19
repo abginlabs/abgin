@@ -1,0 +1,16 @@
+{
+  "name": "stack",
+  "base": "stack",
+  "category": "layout",
+  "native": "<div>, or any element that holds other things",
+  "optional": true,
+  "parts": ["spacer"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["horizontal", "layered", "start", "center", "end"]
+  },
+  "exceptions": {
+    "color": "A stack only lays out what is inside it, and each thing keeps its own color."
+  },
+  "surfaces": []
+}

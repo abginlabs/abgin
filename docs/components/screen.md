@@ -35,6 +35,9 @@ it when a page has a screen.
 </section>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=screen), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { screen } from "@abgin/ui/screen";
 
@@ -126,6 +129,13 @@ With reduced motion every change fades instead of sliding or growing. A swipe st
 | `--ab-screen-dim` | `0.88` | How bright the screen underneath gets once it is covered |
 
 The motion follows the smooth spring of the theme, `--ab-spring-smooth-response`, and the fades the snappy one.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use screens to go deeper: a list that opens a detail. | Use screens to switch between tabs. Tabs change without a slide. |
+| Give every screen after the first a Back link. | Nest so deep that people lose their way. Three levels is plenty. |
 
 ## Accessibility
 

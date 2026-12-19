@@ -52,6 +52,9 @@ For Glass, also import `@abgin/css/glass/sidebar.css`.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=sidebar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The example uses inline SVG so it works anywhere. In a real project, render icons from the set you use with
 [`@abgin/icons`](icon.md#use-the-icons-from-your-set), for example Hugeicons or Font Awesome.
 
@@ -140,13 +143,19 @@ or on any ancestor.
 |---|---|---|
 | `--ab-sidebar-width` | `17rem` | Width when expanded |
 | `--ab-sidebar-rail-width` | item height plus padding | Width when collapsed |
-| `--ab-sidebar-inset` | 12 px | Padding inside the panel |
-| `--ab-sidebar-gap` | 4 px | Space between items |
+| `--ab-sidebar-inset` | `12px` | Padding inside the panel |
+| `--ab-sidebar-gap` | `4px` | Space between items |
 | `--ab-sidebar-icon-size` | `1.25em` | Size of icons in items |
 | `--ab-sidebar-radius`, `--ab-sidebar-item-radius` | `0`, concentric | Corners of the panel and of the items |
 | `--ab-sidebar-bg`, `--ab-sidebar-fg`, `--ab-sidebar-border`, `--ab-sidebar-shadow` | theme colors | Panel colors |
 | `--ab-sidebar-current-bg`, `--ab-sidebar-current-fg` | soft primary | The current page |
 | `--ab-sidebar-badge-margin` | `0` | Set to `auto` to push badges to the end of the row |
+| `--ab-sidebar-color` | primary | The tint of the current page. The color classes set it |
+| `--ab-sidebar-height` | `--ab-control-height-md` | The height of a row, and the width of the collapsed rail. The size classes set it |
+| `--ab-sidebar-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-sidebar-muted` | the quiet text color | Section titles, the second line of the brand, and disabled rows |
+| `--ab-sidebar-item-bg` | `transparent` | The fill of a row. Hover, press, and the current page change it |
+| `--ab-sidebar-brand-size` | 1.2 × the row height | The size of the logo |
 
 ```css
 .sidebar {
@@ -159,6 +168,13 @@ or on any ancestor.
 
 An item people can't open yet takes `aria-disabled="true"`. It fades and doesn't follow its link, but it stays in the
 list, so people know it exists.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Group links under short section titles. | Nest links more than one level deep. |
+| Mark the current page. | Show icons without words, unless the sidebar is collapsed to a rail. |
 
 ## Accessibility
 

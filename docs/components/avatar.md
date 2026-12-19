@@ -16,6 +16,9 @@ Contacts on iPhone.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=avatar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [release card example](../../examples/documentation/reading.html#avatar) shows who is reviewing a release as a small
 stack of avatars.
 
@@ -48,6 +51,14 @@ Element: `<img>`, or a `<span>` with initials. JavaScript: none.
 | `--ab-avatar-gap` | `--ab-border-width-strong` | In a group, the gap around each avatar where the next one tucks under it |
 
 Initials take two fifths of the circle and are always capitals, so `mr` and `MR` look the same. Use one or two letters.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show initials when there is no photo. | Let an avatar be the only way to tell people apart. Show the name next to it. |
+| Give the image the person's name as `alt`, or `alt=""` when the name is right next to it. | Squeeze a long group into one row. Show a few and a "+5". |
+| Use `avatar-square` for teams, apps, and companies, and round avatars for people. | Mix sizes in one group. |
 
 ## Accessibility
 

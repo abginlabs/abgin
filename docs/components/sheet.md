@@ -26,6 +26,9 @@ For Glass, also import `@abgin/css/glass/sheet.css`. For the drag, mount `@abgin
 </dialog>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=sheet), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 It is a real `<dialog>`, so the browser opens it, keeps focus inside, returns focus when it closes, and closes it
 with Escape. `closedby="any"` lets a tap outside close it too.
 
@@ -158,6 +161,10 @@ With reduced motion it appears, changes height, and closes at once.
 | `--ab-sheet-padding` | `1rem` | The space inside the header and the body |
 | `--ab-sheet-wide` | `20rem` | How wide an action sheet is on a wide screen |
 | `--ab-sheet-scrim` | a soft dark shade | The shade over the page |
+| `--ab-sheet-top` | `12px` below the safe area | The gap above a full-height sheet, where the page still shows |
+| `--ab-sheet-shadow` | `--ab-elevation-4` | The shadow |
+| `--ab-sheet-button-bg` | a soft gray, primary for the submit button | The fill of the round buttons in the header |
+| `--ab-sheet-button-shadow` | none | A shadow under the header buttons |
 
 For rounded content inside the sheet, take the sheet's corners minus its padding, so the corners nest:
 `border-radius: calc(var(--ab-sheet-radius) - var(--ab-sheet-padding))`.
@@ -169,6 +176,14 @@ Make Done `disabled` until there's something to save. It fades and stops respond
 ```html
 <button class="sheet-button" type="submit" disabled>Done</button>
 ```
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use a sheet for a short task that belongs to the screen behind it, like sharing. | Put the main content of a screen in a sheet. |
+| Give it one way to cancel and one way to finish. | Open a sheet from a sheet. |
+| Open it at medium height when people may want to see the screen behind. | Fill a medium sheet with a long form that needs the whole height. |
 
 ## Accessibility
 

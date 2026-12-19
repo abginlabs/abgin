@@ -18,6 +18,9 @@ Import `@abgin/css/components/icon.css` or `abgin/components/icon.css` alongside
 </button>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=icon), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Any SVG works this way. You can also use an icon font: load the font's stylesheet and add `icon` next to the font's
 own classes on its `<i>` element, for example beside Font Awesome's `fa-solid fa-house`.
 
@@ -118,6 +121,14 @@ motion, because it tells them that something is still happening.
 | Everything else | An icon is still |
 
 A spinning icon keeps turning with reduced motion, because it reports that something is busy.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Put a word next to an icon, unless the icon is clear on its own, like search or close. | Leave people to guess what an icon-only button does. |
+| Give an icon-only button an `aria-label`. | Give a decorative icon a label. Hide it with `aria-hidden="true"`. |
+| Use one icon set across the product. | Mix outline and filled icons in one bar. |
 
 ## Accessibility
 
