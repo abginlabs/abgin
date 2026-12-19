@@ -1,0 +1,15 @@
+{
+  "name": "stat",
+  "base": "stat",
+  "category": "data",
+  "native": "<dl>, with a <div> around the <dt> and <dd> of each figure",
+  "optional": true,
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["plain"]
+  },
+  "exceptions": {
+    "color": "Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change."
+  },
+  "surfaces": []
+}

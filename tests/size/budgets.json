@@ -174,7 +174,7 @@
     "js-meter": {
       "what": "One behavior with its runtime: meter",
       "budget": 1900,
-      "accepted": 1527
+      "accepted": 1530
     },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
@@ -250,6 +250,11 @@
       "what": "Optional component CSS: meter (increment)",
       "budget": 1400,
       "accepted": 1047
+    },
+    "css-stat": {
+      "what": "Optional component CSS: stat (increment)",
+      "budget": 900,
+      "accepted": 531
     },
     "css-steps": {
       "what": "Optional component CSS: steps (increment)",
@@ -624,12 +629,12 @@
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
       "budget": 25000,
-      "accepted": 24471
+      "accepted": 24474
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2500,
-      "accepted": 2451
+      "accepted": 2450
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -674,7 +679,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3300,
-      "accepted": 3278
+      "accepted": 3271
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
