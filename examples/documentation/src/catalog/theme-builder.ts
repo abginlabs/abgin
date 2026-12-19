@@ -237,8 +237,9 @@ function update(): void {
     field.placeholder = builtIn(role);
   }
   const roundness = choices.roundness;
+  const percent = `${String(Math.round(roundness * 100))}%`;
   $("#roundness-value").textContent =
-    roundness === 1 ? "Built-in" : roundness === 0 ? "Square" : `${String(Math.round(roundness * 100))}% of built-in`;
+    roundness === 1 ? `${percent}, as built in` : roundness === 0 ? `${percent}, square` : percent;
 
   const theme = createTheme(choices, data);
   // The page loads the theme the way a site would: after the Abgin stylesheets, in place of light and dark.

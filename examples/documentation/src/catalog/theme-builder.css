@@ -19,6 +19,9 @@ body {
   #builder {
     grid-template-areas: "top top" "choices preview" "report preview" "code code";
     grid-template-columns: 20rem 1fr;
+    /* The preview spans both rows on the left; the report's row takes what it needs beyond the choices, so no gap opens
+       between them. */
+    grid-template-rows: auto auto 1fr auto;
     align-items: start;
   }
 }
@@ -126,6 +129,11 @@ h2 {
   color: var(--ab-color-muted);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
+}
+
+.choice {
+  display: grid;
+  gap: 0.375rem;
 }
 
 #start-over {
