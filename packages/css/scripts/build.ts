@@ -432,8 +432,9 @@ ${declarations(model.material, (t) => t.path.startsWith("material.")).replace(/^
   /* Text on glass (D-89): semantic colors, muted text, and borders move toward the text color, as far as the floor for
      text of any kind needs. */
 ${themeBlocks(model, glassTextTokens)}
-  /* Design switch: a weight and a space toggle (empty = on, initial = off). */
-  :root, [data-design="standard"] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
+  /* Design switch: a weight and a space toggle (empty = on, initial = off). Any other design, Standard or a pack,
+     turns Glass off for its subtree (D-113). */
+  :root, [data-design]:not([data-design="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; }
   [data-design="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
   /* Material presets (data-material); custom presets set the same properties. */
 ${presets
@@ -528,7 +529,8 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
 /**
  * Glass as a pack (D-113): the slots of overlays and bars, declared on each surface so they resolve there, against its
  * nesting and its own material tokens. Outside glass, or with reduced transparency, every slot is invalid and the
- * component keeps its own value. Nested in glass, an overlay is opaque and a bar has no material of its own.
+ * component keeps its own value. Nested in glass, an overlay is opaque and a bar has no material of its own. Inside
+ * another pack the rules don't match, so the surface inherits that pack's slots.
  */
 export function glassSlotRules(entries: readonly SurfaceEntry[]): string {
   const of = (role: SurfaceRole): string =>
@@ -538,23 +540,27 @@ export function glassSlotRules(entries: readonly SurfaceEntry[]): string {
       .join(", ");
   const glassFill = (thickness: string): string =>
     `color-mix(in oklab, var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-${thickness}-thickness)) * 100%), transparent)`;
+  // Only where Glass is the nearest design: a surface inside another pack keeps the slots that pack set, unless a
+  // glass region sits between them. (Exact for two levels of nesting; @scope would make it exact for any depth.)
+  const pack = '[data-design]:not([data-design="glass"], [data-design="standard"])';
+  const gate = `:where(:not(${pack}, ${pack} *), ${pack} [data-design="glass"], ${pack} [data-design="glass"] *)`;
   const rules: string[] = [];
   const overlays = of("overlay");
   if (overlays)
-    rules.push(`  :where(${overlays}) {
+    rules.push(`  :where(${overlays})${gate} {
     --ab-private-overlay-opaque: var(--ab-private-in-glass) var(--ab-color-base-100);
     --ab-surface-overlay-fill: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-private-overlay-opaque, var(--ab-material-text-fill));
-    --ab-surface-overlay-shadow: var(--ab-private-control-edge),;
+    --ab-surface-overlay-shadow: var(--ab-private-control-edge);
     --ab-surface-overlay-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter));
     --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-private-glass-fill: ${glassFill("overlay")};
   }`);
   const bars = of("bar");
   if (bars)
-    rules.push(`  :where(${bars}) {
-    --ab-private-bar-nested: var(--ab-private-in-glass) none,;
+    rules.push(`  :where(${bars})${gate} {
+    --ab-private-bar-nested: var(--ab-private-in-glass) none;
     --ab-surface-bar-fill: var(--ab-private-in-glass, var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill));
-    --ab-surface-bar-shadow: var(--ab-private-bar-nested, var(--ab-private-control-edge),);
+    --ab-surface-bar-shadow: var(--ab-private-bar-nested, var(--ab-private-control-edge));
     --ab-surface-bar-backdrop: var(--ab-private-in-glass, var(--ab-private-bar-filter));
     --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-private-glass-fill: ${glassFill("bar")};
@@ -714,17 +720,25 @@ export function buildCss(): BuildOutput {
   files.set("surfaces.json", `${JSON.stringify(manifest(components.map((c) => c.meta)), null, 2)}\n`);
   // The classes of every entry point, for `@abgin/css/select` (D-86).
   const classes: ClassManifest = {
-    version: 1,
+    version: 2,
     components: Object.fromEntries(
       components.map((c) => [
         c.meta.name,
-        {
-          classes: classesOf(c.meta).sort(),
-          glass: c.glass !== null,
-          ...(c.meta.requires ? { requires: c.meta.requires } : {}),
-        },
+        { classes: classesOf(c.meta).sort(), ...(c.meta.requires ? { requires: c.meta.requires } : {}) },
       ]),
     ),
+    designs: {
+      glass: {
+        version: 1,
+        name: "glass",
+        label: "Glass",
+        css: "glass/base.css",
+        patches: Object.fromEntries(
+          components.filter((c) => c.glass !== null).map((c) => [c.meta.name, `glass/${c.meta.name}.css`]),
+        ),
+        engine: "@abgin/glass",
+      },
+    },
     utilities: classesIn(utilities),
   };
   files.set("classes.json", `${JSON.stringify(classes, null, 2)}\n`);

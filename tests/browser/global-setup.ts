@@ -75,7 +75,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
       `@layer theme, base, components, utilities;
        @import "tailwindcss/theme.css" layer(theme);
        @import "tailwindcss/utilities.css" layer(utilities);
-       @plugin "@abgin/tailwind" { glass: true; prefix: "${prefix}"; }`,
+       @plugin "@abgin/tailwind" { languages: glass; prefix: "${prefix}"; }`,
       names.map((n) => `${prefix}${n}`),
     );
     writeFileSync(join(out, `${file}.css`), css);

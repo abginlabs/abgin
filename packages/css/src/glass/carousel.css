@@ -4,4 +4,10 @@
 @layer abgin.design {
   /* @include bar-glass carousel-previous */
   /* @include bar-glass carousel-next */
+
+  /* Outside glass the buttons keep what a design language adds in front of their shadow (D-113). */
+  .carousel-previous,
+  .carousel-next {
+    box-shadow: var(--ab-private-carousel-edge, var(--ab-surface-control-shadow, 0 0), var(--ab-carousel-shadow));
+  }
 }

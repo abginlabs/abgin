@@ -5,7 +5,8 @@
 // state, and nothing touches a browser global until a function is called, so importing this module is safe
 // in Node.js and in server-rendered pages.
 
-export type Design = "standard" | "glass";
+/** Built-in design languages plus any pack an application loads (D-113). */
+export type Design = "standard" | "glass" | (string & {});
 export type Quality = "lite" | "balanced" | "ultra" | "auto";
 export type Direction = "ltr" | "rtl";
 export type Preference = "auto" | "reduced";
@@ -16,7 +17,7 @@ export type MaterialName = "regular" | "clear" | "frosted" | "vivid" | (string &
 
 export type Dimension = "design" | "theme" | "quality" | "material" | "transparency" | "motion";
 
-export const DESIGNS: readonly Design[] = ["standard", "glass"];
+export const BUILT_IN_DESIGNS: readonly Design[] = ["standard", "glass"];
 export const QUALITIES: readonly Quality[] = ["lite", "balanced", "ultra", "auto"];
 export const PREFERENCES: readonly Preference[] = ["auto", "reduced"];
 export const BUILT_IN_THEMES: readonly ThemeName[] = ["light", "dark", "auto"];
@@ -91,9 +92,6 @@ export function attributeName(dimension: Dimension, prefix = ""): string {
   return `data-${assertPrefix(prefix)}${dimension}`;
 }
 
-function isDesign(value: string): value is Design {
-  return (DESIGNS as readonly string[]).includes(value);
-}
 function isQuality(value: string): value is Quality {
   return (QUALITIES as readonly string[]).includes(value);
 }
@@ -170,7 +168,7 @@ export function resolve(node: ConfigNode, options: ResolveOptions = {}): Resolve
   const colorScheme =
     theme === "light" || theme === "dark" ? theme : theme === "auto" ? (media(MEDIA.dark) ? "dark" : "light") : null;
   return {
-    design: nearest(node, attributeName("design", prefix), isDesign) ?? DEFAULTS.design,
+    design: nearest(node, attributeName("design", prefix), isName) ?? DEFAULTS.design,
     theme,
     colorScheme,
     direction: resolveDirection(node, options),
@@ -224,15 +222,13 @@ function isConfigurable(dimension: string): dimension is keyof ConfigureOptions 
 function validate(dimension: keyof ConfigureOptions, value: unknown): asserts value is string {
   const ok =
     typeof value === "string" &&
-    (dimension === "design"
-      ? isDesign(value)
-      : dimension === "quality"
-        ? isQuality(value)
-        : dimension === "transparency" || dimension === "motion"
-          ? isPreference(value)
-          : dimension === "direction"
-            ? value === "ltr" || value === "rtl" || value === "auto"
-            : isName(value));
+    (dimension === "quality"
+      ? isQuality(value)
+      : dimension === "transparency" || dimension === "motion"
+        ? isPreference(value)
+        : dimension === "direction"
+          ? value === "ltr" || value === "rtl" || value === "auto"
+          : isName(value));
   if (!ok) throw new TypeError(`Invalid value ${JSON.stringify(value)} for ${dimension}.`);
 }
 

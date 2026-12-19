@@ -92,7 +92,6 @@
   }
   .appbar-group > .appbar-button {
     --ab-appbar-bg: transparent;
-    --ab-appbar-shadow: none;
   }
   .appbar-button {
     --ab-private-appbar-fill: var(--ab-surface-control-fill, var(--ab-color-base-200));
@@ -108,7 +107,6 @@
     margin: 0;
     padding: 0;
     border: 0;
-    box-shadow: var(--ab-surface-control-shadow,) var(--ab-appbar-shadow);
     color: inherit;
     font: var(--ab-weight-medium) 1.0625rem / 1 var(--ab-font-sans);
     text-decoration: none;
