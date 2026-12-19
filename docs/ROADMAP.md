@@ -129,7 +129,8 @@ Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked befor
 6. Add the `data-shape` and `data-density` dials. Gate: dial tests in both languages, and budgets hold. (Done:
    `tests/browser/dials.e2e.ts`. Standard grows by 114 bytes for them; the budgets of the smallest fixtures were
    raised to match.)
-7. Build `apps/showcase` with the Standard and Glass pages. Gate: no package fixture holds showcase code.
+7. Build `apps/showcase` with the Standard and Glass pages. Gate: no package fixture holds showcase code. (Done:
+   `pnpm run showcase`. The size check also fails if a package lists it as a dependency.)
 8. Write the guides: design languages, and how to write a pack.
 
 ## Phase gate

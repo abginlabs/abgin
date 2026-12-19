@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-design="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Standard · Abgin showcase</title>
+    <link rel="stylesheet" href="./src/standard.css" />
+    <script type="module" src="./src/standard.ts"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="intro">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="./index.html">Showcase</a></li>
+            <li><a href="./standard.html" aria-current="page">Standard</a></li>
+          </ol>
+        </nav>
+        <h1>Standard</h1>
+        <p>
+          Solid surfaces, clear edges, and nothing in the way. Standard is the language every page starts with, and it
+          is the one that costs the least: this page loads no Glass at all.
+        </p>
+        <form id="dials" aria-label="Look"></form>
+      </header>
+      <main class="stage">
+        <div id="scene" role="region" aria-label="Pocket, a budget app"></div>
+        <section class="closeups" aria-label="Close-ups">
+          <div>
+            <button type="button" class="btn btn-primary">Add</button>
+            <button type="button" class="btn btn-soft">Later</button>
+            <button type="button" class="btn btn-outline">Details</button>
+          </div>
+          <div>
+            <label class="field-inline">
+              <input class="toggle" type="checkbox" role="switch" switch checked />
+              <span class="field-label">Every month</span>
+            </label>
+            <fieldset class="segmented" aria-label="Close-up period">
+              <label class="segmented-item"><input type="radio" name="closeup-period" checked />Month</label>
+              <label class="segmented-item"><input type="radio" name="closeup-period" />Year</label>
+            </fieldset>
+          </div>
+          <div>
+            <input class="input" aria-label="Close-up amount" value="$32.15" />
+            <progress class="progress progress-primary" value="62" max="100" aria-label="Close-up progress">
+              62%
+            </progress>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

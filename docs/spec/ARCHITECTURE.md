@@ -337,6 +337,10 @@ Blocks, layouts, and templates cost nothing until an application uses one, becau
 scene built from public components only, and a stage of the language's own (backdrop, headline, close-ups). No
 package imports it, and the size check fails if a package fixture holds its code.
 
+The scene lives in `src/scene.ts` and every page draws it the same way; a page adds only its own stylesheet, stage,
+and, for Glass, the engine. A new language gets a page by copying `glass.html` and its two `src/` files and changing
+the attribute, the stylesheet, and the words. Run it with `pnpm run showcase`.
+
 ## References
 
 - Node.js release index. https://nodejs.org/dist/index.json

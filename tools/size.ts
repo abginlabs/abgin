@@ -121,6 +121,10 @@ async function buildCss(name: string, entry: string): Promise<{ sizes: Sizes; co
   return { sizes: measure(css), code: css };
 }
 
+// The showcase (D-113) is an application: no package and no fixture may hold its code.
+const SHOWCASE_MODULE = /apps\/showcase\/|@abgin\/showcase/;
+const SHOWCASE_RULES = /\.scene-body\b|\.closeups\b/;
+
 rmSync(BUILD, { recursive: true, force: true });
 const results: FixtureResult[] = [];
 for (const name of readdirSync(FIXTURES).sort()) {
@@ -135,12 +139,13 @@ for (const name of readdirSync(FIXTURES).sort()) {
     if (standardOnly && GLASS_RULES.test(built.code)) {
       violations.push(`${name}: standard CSS contains glass rules`);
     }
+    if (SHOWCASE_RULES.test(built.code)) violations.push(`${name}: CSS contains showcase rules`);
   }
   if (existsSync(join(dir, "entry.ts"))) {
     js = await buildJs(name, join(dir, "entry.ts"));
     for (const chunk of js) {
       for (const id of chunk.modules) {
-        if (/^experiments\//.test(id) || (standardOnly && /@abgin\/glass/.test(id)))
+        if (/^experiments\//.test(id) || SHOWCASE_MODULE.test(id) || (standardOnly && /@abgin\/glass/.test(id)))
           violations.push(`${name}: ${chunk.file} contains ${id}`);
         if (
           LOADER_FIXTURES.has(name) &&
@@ -423,6 +428,13 @@ for (const chunk of standalone.chunks.filter((c) => c.kind === "entry")) {
   if (chunk.imports.length) distributionViolations.push(`abgin: ${chunk.file} imports ${chunk.imports.join(", ")}`);
   for (const id of chunk.modules)
     if (/@abgin\/glass/.test(id)) distributionViolations.push(`abgin: ${chunk.file} contains ${id}`);
+}
+for (const name of readdirSync(join(ROOT, "packages"))) {
+  const manifest = join(ROOT, "packages", name, "package.json");
+  if (!existsSync(manifest)) continue;
+  const pkg = JSON.parse(readFileSync(manifest, "utf8")) as Record<string, Record<string, string> | undefined>;
+  for (const field of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"])
+    if (pkg[field]?.["@abgin/showcase"]) distributionViolations.push(`${name}: ${field} names @abgin/showcase`);
 }
 const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
 // Keep the default catalog fixture comparable with earlier builds. Optional components are measured separately.
