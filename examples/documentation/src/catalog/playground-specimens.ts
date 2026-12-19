@@ -514,6 +514,19 @@ ${SCROLL}`,
 </div>`,
     states: { disabled: disabled("input") },
   },
+  rating: {
+    hint: "Pick a star. The second row shows a score of 4.5.",
+    html: `<fieldset class="rating">
+  <legend>How was your stay?</legend>
+  <input type="radio" name="stay" value="1" aria-label="1 star" />
+  <input type="radio" name="stay" value="2" aria-label="2 stars" />
+  <input type="radio" name="stay" value="3" aria-label="3 stars" />
+  <input type="radio" name="stay" value="4" aria-label="4 stars" checked />
+  <input type="radio" name="stay" value="5" aria-label="5 stars" />
+</fieldset>
+<p><meter class="rating" value="4.5" max="5" aria-label="Average rating">4.5 out of 5</meter> 4.5 · 1,204 reviews</p>`,
+    states: { disabled: disabled("fieldset") },
+  },
   screen: {
     phone: true,
     layout: "page",
