@@ -231,6 +231,11 @@
       "budget": 700,
       "accepted": 543
     },
+    "css-footer": {
+      "what": "Optional component CSS: footer (increment)",
+      "budget": 1000,
+      "accepted": 637
+    },
     "css-hero": {
       "what": "Optional component CSS: hero (increment)",
       "budget": 1250,

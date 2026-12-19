@@ -402,6 +402,52 @@ ${SCROLL}`,
 </label>`,
     states: { disabled: disabled("input") },
   },
+  footer: {
+    layout: "page",
+    height: 420,
+    hint: "Point at a link. Pick Phone to see the columns wrap under the name, or center for a small site.",
+    css: `.footer {
+  margin-inline: 1.25rem;
+}`,
+    html: `<footer class="footer">
+  <div class="footer-brand">
+    <a href="#">Cove</a>
+    <p>Shared notes for small teams. Write together and find anything in a second.</p>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <div>
+      <h2 class="footer-title">Product</h2>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">What's new</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Company</h2>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Help</h2>
+      <ul>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <small>© 2026 Cove</small>
+    <ul>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+    </ul>
+  </div>
+</footer>`,
+  },
   hero: {
     layout: "page",
     height: 560,

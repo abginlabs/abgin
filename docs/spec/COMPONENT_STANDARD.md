@@ -162,6 +162,7 @@ fail when a component has neither the classes nor a reason.
 | fab | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape. |
 | empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
+| footer | A footer takes the colors of the page, in quieter text. --ab-footer-bg gives it a band of its own color. | Yes |
 | hero | A hero takes the colors of the page. The buttons and badges in it keep their own. | Yes |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
 | kbd | A key should look like a key wherever it appears. | Yes |
@@ -816,11 +817,11 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Divider | `divider` | `<hr>` or `role="separator"` | None | none | color | Required |
 | Stack | `stack`, `stack-horizontal`, `stack-layered`, `stack-spacer` | `<div>` | None | none | size | Implemented optional |
 | Hero | `hero`, `hero-content`, `hero-title`, `hero-lead`, `hero-actions`, `hero-media`, `hero-center`, `hero-cover` | `<section>` or `<header>` with a heading | None | none | size | Implemented optional |
-| Footer | `footer` | `<footer>` | None | bar | size | Optional |
+| Footer | `footer`, `footer-brand`, `footer-nav`, `footer-title`, `footer-bottom`, `footer-center` | `<footer>` | None | none | size | Implemented optional |
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 
-The registry has 71 implemented components, with 31 required and 40 implemented optional. The remaining entry is one
-unimplemented optional component.
+The registry has 72 implemented components, with 31 required and 41 implemented optional. Every entry in the catalog
+is implemented.
 
 ### Optional styles and behaviors
 
