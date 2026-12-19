@@ -30,7 +30,7 @@ test.describe("text on glass, without the engine", () => {
         await open(
           page,
           [CSS.all],
-          `${still}<div data-theme="${theme}" data-appearance="glass" data-material="${preset}" id="root">
+          `${still}<div data-theme="${theme}" data-design="glass" data-material="${preset}" id="root">
             ${NAVBAR()}${TOOLBAR()}${TABS()}
             <div class="dropdown-menu">${MENU}</div><div class="popover">${ITEMS}</div><span class="tooltip">Tooltip</span>
             <div class="modal-box"><h2 class="modal-title">Title</h2>${ITEMS}</div><div class="drawer" style="position: static">${ITEMS}${MENU}</div>
@@ -82,7 +82,7 @@ test.describe("text on glass, without the engine", () => {
   }) => {
     const markup = `${NAVBAR()}${TOOLBAR()}<div class="popover" id="popover">x ${TOOLBAR().replaceAll('id="', 'id="in-')}</div>
       <div class="card" data-surface="overlay" id="card"><div class="popover" id="nested">x</div><div class="toolbar" id="bar-in">x</div></div>`;
-    await open(page, [CSS.all], `${still}<div data-appearance="glass">${markup}</div>`);
+    await open(page, [CSS.all], `${still}<div data-design="glass">${markup}</div>`);
     const read = (): Promise<Record<string, string>> =>
       page.evaluate(() =>
         Object.fromEntries(
@@ -109,7 +109,7 @@ test.describe("text on glass, without the engine", () => {
       nested: "- opaque",
       "bar-in": "- clear",
     });
-    await open(page, [CSS.all], `${still}<div data-appearance="glass" data-transparency="reduced">${markup}</div>`);
+    await open(page, [CSS.all], `${still}<div data-design="glass" data-transparency="reduced">${markup}</div>`);
     const reduced = await read();
     for (const id of ["navbar", "toolbar", "popover", "nested"]) expect(reduced[id], id).toBe("- opaque");
     await open(page, [CSS.all], `${still}<div>${markup}</div>`);
@@ -122,7 +122,7 @@ test.describe("text on glass, without the engine", () => {
 /** A page with a picture as its declared backdrop; `fixed` for what is in the top layer. */
 const stage = (content: string, { fixed = false, attributes = "" } = {}): string => `
   <img id="src" data-backdrop-source alt="" style="position: ${fixed ? "fixed" : "absolute"}; inset: 0; width: 1000px; height: 1400px; object-fit: cover">
-  <div id="region" data-appearance="glass" ${attributes} style="position: relative; inline-size: 800px; padding: 16px; display: grid; gap: 12px; justify-items: start">${content}</div>`;
+  <div id="region" data-design="glass" ${attributes} style="position: relative; inline-size: 800px; padding: 16px; display: grid; gap: 12px; justify-items: start">${content}</div>`;
 
 /** What the page keeps while a test drives it. */
 async function start(page: Page): Promise<void> {
@@ -554,13 +554,13 @@ test.describe("motion the engine drives", () => {
     expect(errors).toEqual([]);
   });
 
-  test("appearance changes while a panel is open: the material goes, the panel stays", async ({ page }) => {
+  test("design changes while a panel is open: the material goes, the panel stays", async ({ page }) => {
     await glassPage(page, stage(PANEL, { fixed: true }));
     await start(page);
     await page.locator("#open").click();
     await expect.poll(() => info(page, "m"), { timeout: 8000 }).toBe("overlay layer");
     await page.evaluate(() => {
-      document.getElementById("region")!.dataset["appearance"] = "standard";
+      document.getElementById("region")!.dataset["design"] = "standard";
     });
     await expect.poll(() => layers(page)).toBe(0);
     expect(await page.locator("#m").evaluate((el) => el.matches(":popover-open"))).toBe(true);
@@ -568,7 +568,7 @@ test.describe("motion the engine drives", () => {
       1,
     );
     await page.evaluate(() => {
-      document.getElementById("region")!.dataset["appearance"] = "glass";
+      document.getElementById("region")!.dataset["design"] = "glass";
     });
     await expect.poll(() => info(page, "m")).toBe("overlay layer");
   });

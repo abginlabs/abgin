@@ -1,6 +1,6 @@
 /* Popover, glass: an overlay surface. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include overlay-glass popover */
   .popover {
     border-radius: var(--ab-private-shape-radius, var(--ab-popover-radius));

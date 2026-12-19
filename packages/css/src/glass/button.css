@@ -5,7 +5,7 @@
    standard fill (the glass weight is 0), so loading glass CSS never changes standard rendering. Inside a glass
    surface (--ab-private-in-glass is empty) the button draws no material of its own: no glass on glass. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   .btn {
     /* Semantic tint: the modifier's color at its glass alpha, raised to the legibility floor (D-58). Invalid
        (and therefore skipped) when the button has no semantic color. Floors are raise-only: the derived private

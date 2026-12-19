@@ -1,9 +1,9 @@
-// The app scene of the Glass check (device-check.ts). `?appearance=glass` turns glass on, `&transparency=reduced` takes
+// The app scene of the Glass check (device-check.ts). `?design=glass` turns glass on, `&transparency=reduced` takes
 // the blur away. The check page scrolls it with `window.scene.measure()` and reads the time between frames.
 
 const parameters = new URLSearchParams(location.search);
 const root = document.documentElement;
-root.dataset["appearance"] = parameters.get("appearance") === "glass" ? "glass" : "standard";
+root.dataset["design"] = parameters.get("design") === "glass" ? "glass" : "standard";
 if (parameters.get("transparency") === "reduced") root.dataset["transparency"] = "reduced";
 
 export interface Scene {

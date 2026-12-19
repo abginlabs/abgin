@@ -147,7 +147,7 @@ test("documentation backgrounds fall back and recover without disturbing the adj
       return {
         contexts: idle.after.contexts,
         textures: idle.after.textures,
-        // Recovery can upload once per eviction if a composed appearance outlasts texture retention.
+        // Recovery can upload once per eviction if a composed design outlasts texture retention.
         uploadsBeyondEvictions: idle.after.uploads! - (await textureTrace.evaluate((trace) => trace.deletions)),
       };
     })

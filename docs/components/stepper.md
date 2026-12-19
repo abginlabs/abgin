@@ -129,7 +129,7 @@ number reads the same in both.
 
 ## Standard and glass
 
-In Standard the capsule is a soft gray fill. With `data-appearance="glass"` it is a glass bar, like the track of a
+In Standard the capsule is a soft gray fill. With `data-design="glass"` it is a glass bar, like the track of a
 [segmented control](segmented.md), and a press lights the half under your finger. With reduced transparency it turns
 back into a solid fill.
 

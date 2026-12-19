@@ -62,7 +62,7 @@ test("classification: B0, B1, and B2 are deterministic and uncertain cases fall 
   const cell = (id: string, backdrop: string, left = 30) => `
     <div style="position: relative; width: 260px; height: 120px; margin: 8px">
       ${backdrop}
-      <div data-appearance="glass" style="position: absolute; left: ${left}px; top: 30px"><button type="button" class="btn" id="${id}">Glass</button></div>
+      <div data-design="glass" style="position: absolute; left: ${left}px; top: 30px"><button type="button" class="btn" id="${id}">Glass</button></div>
     </div>`;
   await glassPage(
     page,

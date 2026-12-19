@@ -113,7 +113,7 @@ Makes the design language a setting: one attribute, `data-design`, over a shared
 Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked before the next one starts.
 
 1. Record the decision and the target architecture ([section 11](spec/ARCHITECTURE.md#11-design-languages)).
-2. Rename `data-appearance` to `data-design` everywhere, and add the surface slots with values that keep Standard
+2. Rename `data-design` to `data-design` everywhere, and add the surface slots with values that keep Standard
    exactly as it looks now. Gate: no screenshot differs, and Standard grows by 150 bytes (Brotli) at most.
 3. Move the components onto the slots, and the focus ring onto `outline`. Gate: no screenshot differs in four
    browsers, and the accessibility tests pass.

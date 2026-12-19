@@ -44,9 +44,8 @@ import {
   type TokenSet,
 } from "./tokens.ts";
 
-export const LAYERS =
-  "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.appearance, abgin.utilities;";
-/** Standard-appearance targets (D-24); the release date is added when a release is cut (Phase 13). */
+export const LAYERS = "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;";
+/** Standard-design targets (D-24); the release date is added when a release is cut (Phase 13). */
 export const TARGET_QUERY = "baseline widely available with downstream";
 export const OPTIONAL_STYLESHEETS = ["prose.css", "background.css"] as const;
 export { SEMANTIC_ROLES } from "./components.ts";
@@ -267,7 +266,7 @@ function glassTextTokens(theme: ThemeTokens): string {
 }
 
 /**
- * Text tokens on glass: redeclared where the theme, the appearance, or the transparency can change. Every share is read
+ * Text tokens on glass: redeclared where the theme, the design, or the transparency can change. Every share is read
  * from the theme, so a theme made with @abgin/css/theme gets its own.
  */
 function glassTextRules(boundaries: string): string {
@@ -327,9 +326,9 @@ ${floors.map((suffix) => `    --ab-material-legibility-floor${suffix}: var(--ab-
   }
 }
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* Labels in the full text color on glass, muted text and control borders too; semantic text takes its share. */
-  [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-appearance], [data-transparency]) {
+  [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-design], [data-transparency]) {
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share(MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share(BORDER_STRONG)}, var(--ab-color-base-100));
 ${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: calc(var(--ab-private-ink-${role}-base) + var(--ab-private-${name}-ink-${role}) * var(--ab-private-gw));`).join("\n")}
@@ -338,7 +337,7 @@ ${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: calc(var(--ab-private
 `;
 }
 
-/** glass/base.css body: appearance switch, presets, preferences, derived material tokens, nested surfaces. */
+/** glass/base.css body: design switch, presets, preferences, derived material tokens, nested surfaces. */
 export function glassBaseBody(model: TokenModel, components: readonly ComponentMeta[]): string {
   const presets = [
     ...new Set(
@@ -432,9 +431,9 @@ ${declarations(model.material, (t) => t.path.startsWith("material.")).replace(/^
   /* Text on glass (D-89): semantic colors, muted text, and borders move toward the text color, as far as the floor for
      text of any kind needs. */
 ${themeBlocks(model, glassTextTokens)}
-  /* Appearance switch: a weight and a space toggle (empty = on, initial = off). */
-  :root, [data-appearance="standard"] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
-  [data-appearance="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
+  /* Design switch: a weight and a space toggle (empty = on, initial = off). */
+  :root, [data-design="standard"] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
+  [data-design="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
   /* Material presets (data-material); custom presets set the same properties. */
 ${presets
   .filter((name) => !(NARROW_PRESETS as readonly string[]).includes(name))
@@ -451,13 +450,13 @@ ${presets
   }
   /* Forced colors removes every glass effect. */
   @media (forced-colors: active) {
-    :root, [data-appearance] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
+    :root, [data-design] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
   }
   /* Without backdrop-filter the tint carries legibility alone. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root, [data-material] { --ab-material-opacity: 0.88; }
   }
-${surfaceTokenRules(":root, [data-theme], [data-appearance], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
+${surfaceTokenRules(":root, [data-theme], [data-design], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -471,8 +470,8 @@ ${motionPresets}
 ${surfaceShapeRules(surfaceBoundaries)}
 }
 
-@layer abgin.appearance {
-${glassTextRules(":root, [data-theme], [data-appearance], [data-transparency]")}
+@layer abgin.design {
+${glassTextRules(":root, [data-theme], [data-design], [data-transparency]")}
   /* The engine draws this surface's material itself: a member of a glass group's shared layer, or a morphing
      surface (D-76). The CSS material would double it, so it is hidden through properties that never transition
      (no transition starts, D-61); the focus halo stays. */
@@ -505,7 +504,7 @@ const filter = (thickness: string): string =>
 
 /** The derived material tokens, redeclared on the configuration roots and on surfaces (\`roots\` ends with ", " or is empty). */
 function surfaceTokenRules(roots: string, surfaces: string, large: string): string {
-  return `  /* Derived tokens combine theme, appearance, material, and transparency inputs, so they are redeclared on
+  return `  /* Derived tokens combine theme, design, material, and transparency inputs, so they are redeclared on
      every element where one of those can change (DESIGN_TOKENS.md, Theme resolution). */
   ${roots}${surfaces} {
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
@@ -526,7 +525,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
 
 /** The glass shape tokens, resolved on each surface. */
 function surfaceShapeRules(surfaces: string): string {
-  return `  /* Resolved on each surface, so the shape applies in the glass appearance only: in the standard appearance both
+  return `  /* Resolved on each surface, so the shape applies in the glass design only: in the standard design both
      are invalid and components keep their own radius and circular corners. */
   ${surfaces} {
     --ab-private-shape-radius: var(--ab-private-if-glass) var(--ab-glass-radius);

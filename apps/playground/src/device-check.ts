@@ -35,9 +35,9 @@ interface Run {
 }
 
 const RUNS: readonly Run[] = [
-  { name: "Standard", url: "./device-scene.html?appearance=standard" },
-  { name: "Glass", url: "./device-scene.html?appearance=glass" },
-  { name: "Glass without blur", url: "./device-scene.html?appearance=glass&transparency=reduced" },
+  { name: "Standard", url: "./device-scene.html?design=standard" },
+  { name: "Glass", url: "./device-scene.html?design=glass" },
+  { name: "Glass without blur", url: "./device-scene.html?design=glass&transparency=reduced" },
   {
     name: "Optical glass, full quality",
     url: `./performance-scene.html?quality=balanced&surfaces=8${software}`,

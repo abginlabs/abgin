@@ -112,9 +112,9 @@ an adapter, or application code). It does not import `css`.
 
 ### 6.1 Configuration resolution
 
-- Attributes on any element: `data-appearance`, `data-theme`, `data-quality`, `data-material`,
+- Attributes on any element: `data-design`, `data-theme`, `data-quality`, `data-material`,
   `data-transparency`, `data-motion`, plus the standard `dir`. Names gain the class prefix when one is configured
-  (`data-ab-appearance`). Values are listed in [DESIGN_TOKENS.md](DESIGN_TOKENS.md#dimensions).
+  (`data-ab-design`). Values are listed in [DESIGN_TOKENS.md](DESIGN_TOKENS.md#dimensions).
 - CSS resolves appearance and theme by custom-property inheritance; no JavaScript is involved.
 - JavaScript resolves the same values with `element.closest()` and reads computed custom properties
   when it must agree exactly with CSS.

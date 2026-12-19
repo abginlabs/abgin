@@ -35,7 +35,7 @@ interface Plant {
 }
 
 interface Settings {
-  appearance: string;
+  design: string;
   theme: string;
   language: Language;
   reduceMotion: boolean;
@@ -123,7 +123,7 @@ const store = {
 };
 let plants: Plant[] = store.read<Plant[]>("fern-plants") ?? samples();
 const settings: Settings = {
-  appearance: "standard",
+  design: "standard",
   theme: "auto",
   language: "en",
   reduceMotion: false,
@@ -679,7 +679,7 @@ function startLoading(): void {
 
 // The look, the theme, the language and the motion, from Settings.
 function applySettings(): void {
-  html.dataset["appearance"] = settings.appearance;
+  html.dataset["design"] = settings.design;
   html.dataset["theme"] = settings.theme;
   if (settings.reduceMotion) html.dataset["motion"] = "reduced";
   else delete html.dataset["motion"];
@@ -700,13 +700,13 @@ const choose = (name: string, value: string): void => {
   const radio = doc.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
   if (radio) radio.checked = true;
 };
-choose("appearance", settings.appearance);
+choose("design", settings.design);
 choose("theme", settings.theme);
 choose("language", settings.language);
 $<HTMLInputElement>("reduce-motion").checked = settings.reduceMotion;
 scope.listen($("settings"), "change", (event) => {
   const input = event.target as HTMLInputElement;
-  if (input.name === "appearance") settings.appearance = input.value;
+  if (input.name === "design") settings.design = input.value;
   else if (input.name === "theme") settings.theme = input.value;
   else if (input.name === "language") settings.language = input.value === "fa" ? "fa" : "en";
   else if (input.id === "reduce-motion") settings.reduceMotion = input.checked;

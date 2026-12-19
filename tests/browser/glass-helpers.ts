@@ -5,7 +5,7 @@ import { CSS, open } from "./helpers.ts";
 export const IMAGE_STAGE = `
   <div id="stage" style="position: relative; width: 600px; height: 300px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 300px; object-fit: cover">
-    <div id="region" data-appearance="glass" style="position: absolute; left: 40px; top: 40px">
+    <div id="region" data-design="glass" style="position: absolute; left: 40px; top: 40px">
       <button type="button" class="btn" id="s1">Glass</button>
     </div>
   </div>`;

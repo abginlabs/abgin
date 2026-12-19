@@ -16,11 +16,11 @@
 }
 
 /* Glass needs something behind it to show, all the way down the page. */
-html[data-appearance="glass"] .land {
+html[data-design="glass"] .land {
   background: none;
 }
 
-html[data-appearance="glass"] .land::before {
+html[data-design="glass"] .land::before {
   content: "";
   position: fixed;
   inset: 0;

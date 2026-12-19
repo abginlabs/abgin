@@ -65,7 +65,7 @@ describe("@abgin/tailwind", () => {
 
   it("adds the tokens, themes, and base styles to Tailwind's base layer, in Abgin's layers", async () => {
     const out = await build(css(), []);
-    expect(out).toMatch(/@layer base \{\s*@layer abgin\.reset, abgin\.tokens, abgin\.base, abgin\.appearance;/);
+    expect(out).toMatch(/@layer base \{\s*@layer abgin\.reset, abgin\.tokens, abgin\.base, abgin\.design;/);
     expect(out).toContain("@layer abgin.tokens");
     expect(out).toContain('[data-theme="dark"]');
     expect(out).toContain("@media (prefers-color-scheme: dark)");
@@ -113,7 +113,7 @@ describe("@abgin/tailwind", () => {
     expect(out).toContain(".tw\\:hover\\:ab-btn-outline:hover");
     expect(out).toContain(".tw\\:px-8");
     expect(out).toContain("background-color: var(--ab-color-primary)");
-    expect(out).toContain('[data-ab-appearance="glass"]');
+    expect(out).toContain('[data-ab-design="glass"]');
     expect(out).not.toContain(".ab-btn {");
   });
 
@@ -133,7 +133,7 @@ describe("@abgin/tailwind", () => {
     expect(standard).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
     const glass = await build(css("glass: true;"), ["btn", "navbar"]);
     expect(glass).toContain("@property --ab-material-opacity");
-    expect(glass).toContain('[data-appearance="glass"]');
+    expect(glass).toContain('[data-design="glass"]');
     expect(glass).toContain("backdrop-filter");
   });
 

@@ -152,4 +152,4 @@ right-to-left. Near the bottom of the window it opens above the field instead.
 ## Standard and glass
 
 In Standard the list is a solid panel with a shadow, like a [dropdown](dropdown.md) menu. With
-`data-appearance="glass"` it is a glass panel. With reduced transparency it turns back into a solid one.
+`data-design="glass"` it is a glass panel. With reduced transparency it turns back into a solid one.

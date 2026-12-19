@@ -1,5 +1,5 @@
 // The Phase 02 reference page (apps/playground, built by `pnpm run test:browser`): no GPU API is touched and
-// no glass or experiment module is requested; the root controls change theme, direction, and appearance; the
+// no glass or experiment module is requested; the root controls change theme, direction, and design; the
 // CSS-only page works with JavaScript disabled.
 
 import { expect, test } from "@playwright/test";
@@ -39,7 +39,7 @@ test("reference page loads no GPU, glass, or experiment code", async ({ page }) 
   expect(requests.filter((p) => p.endsWith(".js") && !/\/assets\/(index|config)-[\w-]+\.js$/.test(p))).toEqual([]);
 });
 
-test("root controls change theme, direction, and appearance through configure()", async ({ page }) => {
+test("root controls change theme, direction, and design through configure()", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto(PAGE);
   await page.locator("html[data-ready]").waitFor({ state: "attached" });
@@ -49,8 +49,8 @@ test("root controls change theme, direction, and appearance through configure()"
   await page.getByLabel("dark").check();
   await expect(root).toHaveAttribute("data-theme", "dark");
   expect(await root.evaluate((el) => getComputedStyle(el).colorScheme)).toBe("dark");
-  await expect(page.locator("#resolved")).toContainText(/root\s+appearance=standard theme=dark scheme=dark/);
-  await expect(page.locator("#resolved")).toContainText(/light-in-dark\s+appearance=standard theme=light scheme=light/);
+  await expect(page.locator("#resolved")).toContainText(/root\s+design=standard theme=dark scheme=dark/);
+  await expect(page.locator("#resolved")).toContainText(/light-in-dark\s+design=standard theme=light scheme=light/);
 
   await page.getByLabel("rtl").check();
   await expect(root).toHaveAttribute("dir", "rtl");
@@ -58,9 +58,9 @@ test("root controls change theme, direction, and appearance through configure()"
 
   expect(await primary.evaluate((el) => getComputedStyle(el).backdropFilter)).toBe("none");
   await page.getByLabel("glass (CSS lite)").check();
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-design", "glass");
   expect(await primary.evaluate((el) => getComputedStyle(el).backdropFilter)).toMatch(/blur\(/);
-  await expect(page.locator("#resolved")).toContainText(/standard-in-glass\s+appearance=standard/);
+  await expect(page.locator("#resolved")).toContainText(/standard-in-glass\s+design=standard/);
 });
 
 test.describe("CSS-only page", () => {

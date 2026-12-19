@@ -326,7 +326,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     .map((entry) => ({ selector: prefixSelector(entry.selector, prefix), role: entry.role }));
   const surfaceSelector = `:is(${[...manifest.map((m) => m.selector), `[${N.surface}]`].join(", ")}):not(${HOSTLESS})`;
   const sourceSelector = `[${N.source}]`;
-  const glassSelector = `[${N.appearance}="glass"]`;
+  const glassSelector = `[${N.design}="glass"]`;
   const grace = options.gracePeriod ?? 2000;
   const descriptor: BackendDescriptor | undefined = options.backend;
   const aboveLite = (quality: Quality): boolean => quality !== "lite" && options.maxQuality !== "lite";
@@ -642,7 +642,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
 
   /** Attributes that need handling beyond layout and Background paint checks. */
   const attributeNames = new Set<string>([
-    N.appearance,
+    N.design,
     N.quality,
     N.transparency,
     N.material,
@@ -662,7 +662,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     "open",
     ...MEDIA_ATTRIBUTES,
   ]);
-  const configAttributes = new Set([N.appearance, N.quality, N.transparency, N.material, N.motion, "open"]);
+  const configAttributes = new Set([N.design, N.quality, N.transparency, N.material, N.motion, "open"]);
 
   function onMutations(records: MutationRecord[]): void {
     let relevant = false;
@@ -958,7 +958,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     }
     const explicit = explicitRoles.get(el);
     const role = explicit ?? roleOf(el);
-    const glass = explicit !== undefined || resolve(el, resolveOptions).appearance === "glass";
+    const glass = explicit !== undefined || resolve(el, resolveOptions).design === "glass";
     if (!role || !glass) {
       if (existing) unregisterSurface(existing);
       return;
@@ -1056,9 +1056,9 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   }
 
   function discoverRegions(root: Document | ShadowRoot): void {
-    // Only glass regions are searched; a shadow root inherits the appearance of its host.
+    // Only glass regions are searched; a shadow root inherits the design of its host.
     const host = "host" in root ? root.host : null;
-    if (host && resolve(host, resolveOptions).appearance === "glass") {
+    if (host && resolve(host, resolveOptions).design === "glass") {
       discoverWithin(root);
       return;
     }
@@ -1067,7 +1067,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
 
   function discoverAdded(el: Element): void {
     if (el.matches(sourceSelector) || el.querySelector(sourceSelector)) discoverSources(el);
-    if (resolve(el, resolveOptions).appearance === "glass") discoverWithin(el);
+    if (resolve(el, resolveOptions).design === "glass") discoverWithin(el);
     else for (const region of el.querySelectorAll(glassSelector)) discoverWithin(region);
   }
 

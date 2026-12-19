@@ -277,7 +277,7 @@ test("CSS Glass retains its material with WebGL unavailable", async ({ page }) =
   await page.goto(playground);
   const trigger = page.getByRole("button", { name: "Show details" });
   await expect(trigger).toHaveCSS("backdrop-filter", "none");
-  await page.getByLabel("Appearance").selectOption("glass");
+  await page.getByLabel("Design").selectOption("glass");
   await expect(trigger).not.toHaveCSS("backdrop-filter", "none");
   await expect(page.locator("#image-scene img")).toHaveJSProperty("naturalWidth", 480);
   await trigger.click();

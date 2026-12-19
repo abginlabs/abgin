@@ -60,7 +60,7 @@ In a bundled reading page, import Standard CSS and opt into the article and exam
 For selective CSS, start with `/layers.css`, `/tokens.css`, and `/base.css`. Add `/utilities.css`, theme
 files under `/themes/`, and individual `/components/*.css` as needed. Add `/background.css` for decorative
 scenes. `/abgin.css` includes Standard and CSS Glass together. For a selective Glass build, use `/glass.css`
-or the matching `/glass/base.css` and component files under `/glass/`. Apply `data-appearance="glass"`
+or the matching `/glass/base.css` and component files under `/glass/`. Apply `data-design="glass"`
 where the page uses that appearance. The `abgin` package exports the same named CSS subpaths, including
 `/abgin.css`, `/standard.css`, and the optional sheets. When serving its standalone module directly, retain
 the `chunks/` directory next to `abgin.js`.

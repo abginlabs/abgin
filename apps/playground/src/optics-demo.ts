@@ -163,7 +163,7 @@ document.querySelector("#controls")?.addEventListener("change", (event) => {
     mode = input.value as WebGLOutput;
     if (renderer === "webgl") start();
   }
-  if (input.name === "appearance") scenes?.setAttribute("data-appearance", input.value);
+  if (input.name === "design") scenes?.setAttribute("data-design", input.value);
   if (input.name === "quality") scenes?.setAttribute("data-quality", input.value);
   if (input.name === "theme") document.documentElement.dataset["theme"] = input.value;
   if (input.name === "direction") configure({ direction: input.value as Direction });

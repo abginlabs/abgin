@@ -31,7 +31,7 @@ your HTML file. Use the stylesheet and a button class.
 ```
 
 - Set `data-theme` to `light`, `dark`, or `auto` on the page or a section. Use `dir="rtl"` for right-to-left content.
-- For Glass, load `./abgin/css/abgin.css` and add `data-appearance="glass"` to the page or section. CSS Glass works
+- For Glass, load `./abgin/css/abgin.css` and add `data-design="glass"` to the page or section. CSS Glass works
   without JavaScript. The optical WebGL 2 renderer is optional.
 - Most components work with CSS or native HTML behavior. For keyboard behaviors such as tabs and command menus,
   follow the [behavior setup](docs/INSTALLATION.md#3-behaviors) for a browser module or bundler.

@@ -102,7 +102,7 @@ slides the other way.
 
 ## Standard and glass
 
-In Standard, the track is a soft gray groove with a raised white thumb. With `data-appearance="glass"`, the track is a
+In Standard, the track is a soft gray groove with a raised white thumb. With `data-design="glass"`, the track is a
 glass bar and the thumb a brighter lens inside it. While the thumb moves, or while you hold it, it turns clear, gets a
 bright rim, and grows past the track; a colored thumb keeps some of its color. Put the control on a glass toolbar or
 navbar and it draws no glass of its own, so there is never glass on glass.

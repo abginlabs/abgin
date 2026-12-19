@@ -236,8 +236,8 @@ export const SHEETS: Readonly<Record<string, string>> = {
 export const SHEET_STYLE = (pause = false, selector = ".sheet"): string => `<style>
   ${selector} { display: grid; gap: 1rem; padding: 1rem; background: var(--ab-color-base-100); color: var(--ab-color-base-content) }
   /* Something for the glass to show, light or dark like the theme, so that text beside the surfaces stays legible. */
-  ${selector}[data-appearance="glass"] { background: linear-gradient(90deg, #fde68a 25%, #bfdbfe 25% 50%, #fbcfe8 50% 75%, #ecfccb 75%) }
-  ${selector}[data-appearance="glass"][data-theme="dark"] { background: linear-gradient(90deg, #7c2d12 25%, #1e3a8a 25% 50%, #581c87 50% 75%, #14532d 75%) }
+  ${selector}[data-design="glass"] { background: linear-gradient(90deg, #fde68a 25%, #bfdbfe 25% 50%, #fbcfe8 50% 75%, #ecfccb 75%) }
+  ${selector}[data-design="glass"][data-theme="dark"] { background: linear-gradient(90deg, #7c2d12 25%, #1e3a8a 25% 50%, #581c87 50% 75%, #14532d 75%) }
   ${selector} .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center }
   ${selector} .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; align-items: start }
   ${selector} > p { margin: 0 }

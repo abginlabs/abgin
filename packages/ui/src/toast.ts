@@ -41,7 +41,7 @@ export interface ToasterOptions {
   /** Default label of the buttons that close a toast (default `Dismiss`). */
   readonly dismissLabel?: string;
   readonly duration?: number;
-  /** Where the region is, for its theme, appearance, and direction (default: the body; a modal dialog while one is open). */
+  /** Where the region is, for its theme, design, and direction (default: the body; a modal dialog while one is open). */
   readonly container?: HTMLElement;
   readonly document?: Document;
 }

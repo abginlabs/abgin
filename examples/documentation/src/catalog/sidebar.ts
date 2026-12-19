@@ -23,10 +23,10 @@ const name = (): void => {
 name();
 scope.listen(element, "abgin:sidebar", name);
 
-for (const choice of document.querySelectorAll<HTMLButtonElement>("[data-appearance-choice]")) {
+for (const choice of document.querySelectorAll<HTMLButtonElement>("[data-design-choice]")) {
   scope.listen(choice, "click", () => {
-    scene.dataset["appearance"] = choice.dataset["appearanceChoice"];
-    for (const other of document.querySelectorAll("[data-appearance-choice]"))
+    scene.dataset["design"] = choice.dataset["designChoice"];
+    for (const other of document.querySelectorAll("[data-design-choice]"))
       other.setAttribute("aria-pressed", String(other === choice));
   });
 }

@@ -47,10 +47,10 @@ scope.listen(field, "input", () => filter(field.value));
 scope.listen(search, "reset", () => filter(""));
 scope.listen(search, "submit", (event) => event.preventDefault());
 
-for (const choice of document.querySelectorAll<HTMLButtonElement>("[data-appearance-choice]")) {
+for (const choice of document.querySelectorAll<HTMLButtonElement>("[data-design-choice]")) {
   scope.listen(choice, "click", () => {
-    document.documentElement.dataset["appearance"] = choice.dataset["appearanceChoice"];
-    for (const other of document.querySelectorAll("[data-appearance-choice]"))
+    document.documentElement.dataset["design"] = choice.dataset["designChoice"];
+    for (const other of document.querySelectorAll("[data-design-choice]"))
       other.setAttribute("aria-pressed", String(other === choice));
   });
 }

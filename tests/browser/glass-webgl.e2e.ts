@@ -1,7 +1,7 @@
 // Phase 04: the WebGL 2 optical backend in the production engine. Isolation (standard and lite load nothing),
 // one context for many surfaces, texture lifecycle, source replacement and removal, dynamic geometry, context
 // loss and recovery, disposal, unsupported environments, video and canvas sources, scrolling, resizing,
-// visibility, and appearance switching. Optical correctness and legibility are in glass-optics.e2e.ts.
+// visibility, and design switching. Optical correctness and legibility are in glass-optics.e2e.ts.
 
 import { expect, test, type Page } from "@playwright/test";
 import { glassPage, IMAGE_STAGE } from "./glass-helpers.ts";
@@ -22,8 +22,8 @@ test("isolation: standard and lite pages with the WebGL backend configured impor
   const errors = pageErrors(page);
   const requests: string[] = [];
   page.on("request", (request) => requests.push(new URL(request.url()).pathname));
-  for (const attrs of ['data-appearance="standard"', 'data-appearance="glass" data-quality="lite"']) {
-    await glassPage(page, IMAGE_STAGE.replace('data-appearance="glass"', attrs));
+  for (const attrs of ['data-design="standard"', 'data-design="glass" data-quality="lite"']) {
+    await glassPage(page, IMAGE_STAGE.replace('data-design="glass"', attrs));
     requests.length = 0;
     const r = await page.evaluate(async () => {
       const h = await import("glass-harness");
@@ -63,7 +63,7 @@ test("one context for many surfaces: textures per source, one upload per change,
     ).join("");
   await glassPage(
     page,
-    `<div data-appearance="glass">
+    `<div data-design="glass">
        <div style="position: relative; width: 400px; height: 200px"><img id="a" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 400px; height: 200px">${buttons("a")}</div>
        <div style="position: relative; width: 400px; height: 200px"><img id="b" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 400px; height: 200px">${buttons("b")}</div>
      </div>`,
@@ -168,7 +168,7 @@ test("dynamic geometry: an object-position change re-samples the source correctl
     page,
     `<div id="stage" style="position: relative; width: 600px; height: 300px; margin: 20px; --ab-optics-blur: 0px">
        <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 300px; object-fit: none; object-position: left top">
-       <div id="region" data-appearance="glass" style="position: absolute; left: 260px; top: 10px">
+       <div id="region" data-design="glass" style="position: absolute; left: 260px; top: 10px">
          <button type="button" class="btn" id="s1" style="width: 120px; height: 70px; border-radius: 20px; padding: 0"></button>
        </div>
      </div>`,
@@ -317,12 +317,12 @@ test("disposal: the grace period and stop() release every GPU resource; restarti
     await h.waitFor(() => controller.inspect(surface)?.path === "layer", 5000);
     const first = state.backend!;
     // Standard: layers go at once; the backend is released after the grace period.
-    region.dataset["appearance"] = "standard";
+    region.dataset["design"] = "standard";
     await Promise.resolve();
     const atOnce = surface.querySelector("[data-abgin-layer]") !== null;
     await new Promise((resolve) => setTimeout(resolve, 700));
     const released = { state: controller.stats().backend.state, stats: first.stats(), resources: first.resources };
-    region.dataset["appearance"] = "glass";
+    region.dataset["design"] = "glass";
     await h.waitFor(() => controller.inspect(surface)?.path === "layer", 5000);
     const second = state.backend!;
     controller.stop();
@@ -407,7 +407,7 @@ test("video and canvas sources: video frames upload only while playing; canvas d
   const errors = pageErrors(page);
   await glassPage(
     page,
-    `<div data-appearance="glass">
+    `<div data-design="glass">
        <div style="position: relative; width: 400px; height: 200px"><video id="v" data-backdrop-source muted loop playsinline style="position: absolute; inset: 0; width: 400px; height: 200px; object-fit: cover"></video>
          <button type="button" class="btn" id="sv" style="position: absolute; left: 40px; top: 40px">Video</button></div>
        <div style="position: relative; width: 400px; height: 200px"><canvas id="c" data-backdrop-source width="200" height="100" style="position: absolute; inset: 0; width: 400px; height: 200px"></canvas>
@@ -463,13 +463,13 @@ test("video and canvas sources: video frames upload only while playing; canvas d
   expect(errors).toEqual([]);
 });
 
-test("scrolling, resizing, visibility, and appearance switching with the WebGL backend", async ({ page }) => {
+test("scrolling, resizing, visibility, and design switching with the WebGL backend", async ({ page }) => {
   const errors = pageErrors(page);
   await glassPage(
     page,
     `<div id="fluid" style="position: relative; width: 60%; height: 220px; margin: 20px">
        <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
-       <div id="region" data-appearance="glass" style="position: absolute; left: 10%; top: 40px; width: 50%">
+       <div id="region" data-design="glass" style="position: absolute; left: 10%; top: 40px; width: 50%">
          <button type="button" class="btn" id="s1" style="width: 100%">Glass</button>
        </div>
      </div>
@@ -542,12 +542,12 @@ test("scrolling, resizing, visibility, and appearance switching with the WebGL b
   const visibleAgain = await settle((s) => s.path === "layer" && s.regionOk);
   // Standard and glass.
   await page.evaluate(() => {
-    document.getElementById("region")!.dataset["appearance"] = "standard";
+    document.getElementById("region")!.dataset["design"] = "standard";
   });
   const standard = await settle((s) => s.path === undefined);
   const noLayer = await page.evaluate(() => document.querySelectorAll("[data-abgin-layer]").length);
   await page.evaluate(() => {
-    document.getElementById("region")!.dataset["appearance"] = "glass";
+    document.getElementById("region")!.dataset["design"] = "glass";
   });
   const glass = await settle((s) => s.path === "layer" && s.regionOk);
   test.info().annotations.push({

@@ -94,8 +94,8 @@ const choose = (attribute: string, apply: (value: string) => void): void => {
     });
   }
 };
-choose("data-appearance-choice", (value) => {
-  document.documentElement.dataset["appearance"] = value;
+choose("data-design-choice", (value) => {
+  document.documentElement.dataset["design"] = value;
 });
 choose("data-direction-choice", (value) => {
   document.documentElement.dir = value;

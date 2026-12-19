@@ -24,7 +24,7 @@ test("CSS only: Glass uses the packed stylesheet and native controls", async ({ 
   await page.route(url, async (route) => {
     const response = await route.fetch();
     const body = (await response.text())
-      .replace('data-theme="auto"', 'data-theme="auto" data-appearance="glass"')
+      .replace('data-theme="auto"', 'data-theme="auto" data-design="glass"')
       .replace("/dist/css/standard.css", "/dist/css/abgin.css");
     await route.fulfill({ response, body });
   });
@@ -58,7 +58,7 @@ test("plain JavaScript: behaviors load when the page needs them; the GPU engine 
   await page.locator('[data-value="rtl"]').click();
   await mirrored(page, "#view-button");
   await page.evaluate(() => {
-    document.documentElement.dataset["appearance"] = "glass";
+    document.documentElement.dataset["design"] = "glass";
     document.documentElement.dataset["theme"] = "dark";
   });
   await shot(page, info.project.name, "html-app-glass-dark-rtl");

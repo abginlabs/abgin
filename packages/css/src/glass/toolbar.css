@@ -1,7 +1,7 @@
 /* Toolbar, glass: a bar surface. With data-surface="container" and data-glass-group the toolbar has no material, and its buttons
    are the surfaces, which merge. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include bar-glass toolbar */
   .toolbar {
     border-radius: var(--ab-private-shape-radius, var(--ab-toolbar-radius));

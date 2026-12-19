@@ -145,7 +145,7 @@ form?.addEventListener("change", (event) => {
       renderer = input.value;
       start();
     }
-    if (input.name === "appearance") scenes?.setAttribute("data-appearance", input.value);
+    if (input.name === "design") scenes?.setAttribute("data-design", input.value);
     if (input.name === "theme") document.documentElement.dataset["theme"] = input.value;
     if (input.name === "direction") configure({ direction: input.value as Direction });
     return;

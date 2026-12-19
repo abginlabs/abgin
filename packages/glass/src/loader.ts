@@ -64,10 +64,10 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
 
   // Reduced observer set (glass regions, three attributes, three media queries).
   const prefix = doc ? (options.prefix ?? readPrefix(doc.documentElement)) : "";
-  const appearance = attributeName("appearance", prefix);
+  const design = attributeName("design", prefix);
   const quality = attributeName("quality", prefix);
   const transparency = attributeName("transparency", prefix);
-  const tracked = `[${appearance}="glass"], [${quality}]`;
+  const tracked = `[${design}="glass"], [${quality}]`;
   // Containers are opaque content, and native controls have a CSS material only: neither needs the engine.
   const surfaceSelector = `:is(${[
     ...options.surfaces
@@ -89,11 +89,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
     for (const el of regions) {
       if (!el.isConnected || !visible.has(el)) continue;
       const config = resolve(el, { prefix });
-      if (
-        config.appearance !== "glass" ||
-        !qualityAllows(config.quality, options.maxQuality) ||
-        config.reducedTransparency
-      )
+      if (config.design !== "glass" || !qualityAllows(config.quality, options.maxQuality) || config.reducedTransparency)
         continue;
       if (el.matches(surfaceSelector) || el.querySelector(surfaceSelector)) return true;
     }
@@ -169,7 +165,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: [appearance, quality, transparency],
+      attributeFilter: [design, quality, transparency],
     });
     for (const el of doc.querySelectorAll(tracked)) track(el, io);
     for (const query of [MEDIA.forcedColors, MEDIA.reducedTransparency, MEDIA.moreContrast]) {

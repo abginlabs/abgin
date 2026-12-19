@@ -131,7 +131,7 @@ script follows the same direction.
 ## Standard and glass
 
 The actions are buttons, so they look like buttons in each appearance: solid in Standard and glass with
-`data-appearance="glass"`. The row itself keeps the look of its list.
+`data-design="glass"`. The row itself keeps the look of its list.
 
 ## Disabled
 

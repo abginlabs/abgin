@@ -104,7 +104,7 @@ async function load(): Promise<void> {
   status.textContent = "Loading the scene";
   fill("measurement", []);
   const parameters = new URLSearchParams(location.search);
-  for (const name of ["surfaces", "quality", "appearance", "source", "motion", "direction"]) {
+  for (const name of ["surfaces", "quality", "design", "source", "motion", "direction"]) {
     const text = value(name);
     if (text) parameters.set(name, text);
   }

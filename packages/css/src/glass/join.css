@@ -1,5 +1,5 @@
 /* Button group, glass: the glass rules of its items set their radius again, so the group joins the corners again. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include join-corners */
 }

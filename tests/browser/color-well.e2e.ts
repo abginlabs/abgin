@@ -188,15 +188,15 @@ test("right to left, a row of swatches starts on the right", async ({ page }) =>
   expect((await inputs.nth(0).boundingBox())!.x).toBeGreaterThan((await inputs.nth(2).boundingBox())!.x);
 });
 
-for (const appearance of ["standard", "glass"] as const)
+for (const design of ["standard", "glass"] as const)
   for (const theme of ["light", "dark"] as const)
-    test(`wells and swatches meet automated accessibility checks (${appearance}, ${theme})`, async ({ page }) => {
+    test(`wells and swatches meet automated accessibility checks (${design}, ${theme})`, async ({ page }) => {
       await open(page, SHEETS);
       await page.evaluate(
-        ([appearance, theme]) => {
-          Object.assign(document.documentElement.dataset, { appearance, theme });
+        ([design, theme]) => {
+          Object.assign(document.documentElement.dataset, { design, theme });
         },
-        [appearance, theme] as const,
+        [design, theme] as const,
       );
       await page.evaluate(
         (html) => {

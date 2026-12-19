@@ -49,7 +49,7 @@ the code for each behavior from the neighboring `chunks/` directory when the pag
 - Automatic mounting follows insertions, removals, and class changes, including those made by Livewire, htmx, and
   Turbo. Call `app.refresh(node)` for a shadow root or after replacing the internal parts of a mounted component.
 - **`app.stop()`** releases every behavior, observer, toaster, and the glass engine.
-- For CSS Glass, load `css/abgin.css` and set `data-appearance="glass"`. To opt in to optical rendering, use
+- For CSS Glass, load `css/abgin.css` and set `data-design="glass"`. To opt in to optical rendering, use
   `start({ glass: true })`. The engine starts when a visible surface and the device meet its loading conditions.
   Tests can opt in to software rendering with `start({ glass: { allowSoftware: true } })`.
 - A local [Background scene](../../docs/BACKGROUND.md#using-the-image-with-optical-glass) can use its visible image

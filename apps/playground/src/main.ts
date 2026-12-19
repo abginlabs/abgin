@@ -1,7 +1,7 @@
 // Reference page script: writes root attributes with `configure()` and shows what `resolve()` reports for
 // each sample region. It imports only `@abgin/core/config`; no glass module is ever loaded.
 
-import { configure, resolve, type Appearance, type Direction } from "@abgin/core/config";
+import { configure, resolve, type Design, type Direction } from "@abgin/core/config";
 
 const form = document.querySelector<HTMLFormElement>("#controls");
 const output = document.querySelector<HTMLElement>("#resolved");
@@ -12,7 +12,7 @@ function render(): void {
   output.textContent = samples
     .map((el) => {
       const r = resolve(el);
-      return `${(el.dataset["sample"] ?? "").padEnd(18)} appearance=${r.appearance} theme=${r.theme} scheme=${String(r.colorScheme)} dir=${r.direction}`;
+      return `${(el.dataset["sample"] ?? "").padEnd(18)} design=${r.design} theme=${r.theme} scheme=${String(r.colorScheme)} dir=${r.direction}`;
     })
     .join("\n");
 }
@@ -26,7 +26,7 @@ form?.addEventListener("change", () => {
   configure({
     theme: value("theme"),
     direction: value("direction") as Direction,
-    appearance: value("appearance") as Appearance,
+    design: value("design") as Design,
   });
   render();
 });
