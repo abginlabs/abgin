@@ -265,7 +265,7 @@ export function derivedDeclarations(derived: DerivedTheme): string[] {
 export const INKED_ROLES: readonly Role[] = ROLES.filter((role) => role !== "neutral");
 
 /**
- * Shares of the text color on glass, for the glass stylesheet: what a theme block declares so the appearance rules can
+ * Shares of the text color on glass, for the glass stylesheet: what a theme block declares so the design rules can
  * add them where glass is on (D-89).
  */
 export function glassDeclarations(derived: DerivedTheme): string[] {

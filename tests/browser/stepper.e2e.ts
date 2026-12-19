@@ -252,13 +252,13 @@ test("a press lights and sinks its half of the capsule; reduced motion keeps onl
 });
 
 test("in right-to-left text the − is on the right; in glass the capsule is a glass bar", async ({ page }) => {
-  await open(page, SHEETS, markup(undefined, 'dir="rtl" data-appearance="glass"'));
+  await open(page, SHEETS, markup(undefined, 'dir="rtl" data-design="glass"'));
   const [down, up] = await Promise.all([page.locator("#down").boundingBox(), page.locator("#up").boundingBox()]);
   expect(down!.x).toBeGreaterThan(up!.x);
   const glass = await page.locator("#s").evaluate((s) => getComputedStyle(s).backdropFilter);
   expect(glass).not.toBe("none");
   await page.evaluate(() => {
-    document.querySelector("[data-appearance]")!.setAttribute("data-appearance", "standard");
+    document.querySelector("[data-design]")!.setAttribute("data-design", "standard");
   });
   expect(await page.locator("#s").evaluate((s) => getComputedStyle(s).backdropFilter)).toBe("none");
 });

@@ -8,7 +8,7 @@ describe("defaults", () => {
   it("is standard, auto theme, auto quality, regular material, ltr without any attribute", () => {
     const [el] = chain({});
     expect(resolve(el!, opts)).toEqual({
-      appearance: "standard",
+      design: "standard",
       theme: "auto",
       colorScheme: "light",
       direction: "ltr",
@@ -17,19 +17,19 @@ describe("defaults", () => {
       reducedTransparency: false,
       reducedMotion: false,
     });
-    expect(DEFAULTS.appearance).toBe("standard");
+    expect(DEFAULTS.design).toBe("standard");
   });
 });
 
 describe("inheritance and overrides", () => {
   it("takes the nearest attribute for every dimension independently", () => {
     const [, , leaf] = chain(
-      { "data-appearance": "glass", "data-theme": "dark", "data-quality": "ultra", dir: "rtl" },
+      { "data-design": "glass", "data-theme": "dark", "data-quality": "ultra", dir: "rtl" },
       { "data-theme": "light", "data-material": "frosted" },
       {},
     );
     const r = resolve(leaf!, opts);
-    expect(r.appearance).toBe("glass");
+    expect(r.design).toBe("glass");
     expect(r.theme).toBe("light");
     expect(r.colorScheme).toBe("light");
     expect(r.quality).toBe("ultra");
@@ -38,14 +38,8 @@ describe("inheritance and overrides", () => {
   });
 
   it("supports standard inside glass and glass inside standard at any depth", () => {
-    const levels = chain(
-      { "data-appearance": "glass" },
-      { "data-appearance": "standard" },
-      {},
-      { "data-appearance": "glass" },
-      {},
-    );
-    expect(levels.map((n) => resolve(n, opts).appearance)).toEqual(["glass", "standard", "standard", "glass", "glass"]);
+    const levels = chain({ "data-design": "glass" }, { "data-design": "standard" }, {}, { "data-design": "glass" }, {});
+    expect(levels.map((n) => resolve(n, opts).design)).toEqual(["glass", "standard", "standard", "glass", "glass"]);
   });
 
   it("resolves alternating theme boundaries, with auto following the system at every depth", () => {
@@ -72,20 +66,20 @@ describe("inheritance and overrides", () => {
 
   it("skips unrecognized values, as CSS does", () => {
     const [, leaf] = chain(
-      { "data-appearance": "glass", "data-quality": "lite" },
-      { "data-appearance": "shiny", "data-quality": "max", "data-theme": "Not Valid" },
+      { "data-design": "glass", "data-quality": "lite" },
+      { "data-design": "shiny", "data-quality": "max", "data-theme": "Not Valid" },
     );
     const r = resolve(leaf!, opts);
-    expect(r.appearance).toBe("glass");
+    expect(r.design).toBe("glass");
     expect(r.quality).toBe("lite");
     expect(r.theme).toBe("auto");
   });
 
   it("crosses shadow-root boundaries through the host (CSS inheritance follows the flat tree)", () => {
-    const host = new FakeElement({ "data-appearance": "glass", "data-theme": "dark" });
+    const host = new FakeElement({ "data-design": "glass", "data-theme": "dark" });
     const inside = host.attachShadowChild(new FakeElement());
     const leaf = inside.append(new FakeElement());
-    expect(resolve(leaf, opts)).toMatchObject({ appearance: "glass", theme: "dark" });
+    expect(resolve(leaf, opts)).toMatchObject({ design: "glass", theme: "dark" });
   });
 });
 
@@ -100,9 +94,9 @@ describe("direction", () => {
     expect(resolve(none!, opts).direction).toBe("ltr");
   });
 
-  it("is independent of appearance and theme (no separate markup)", () => {
-    const [, leaf] = chain({ dir: "rtl", "data-appearance": "glass" }, { "data-theme": "dark" });
-    expect(resolve(leaf!, opts)).toMatchObject({ direction: "rtl", appearance: "glass", theme: "dark" });
+  it("is independent of design and theme (no separate markup)", () => {
+    const [, leaf] = chain({ dir: "rtl", "data-design": "glass" }, { "data-theme": "dark" });
+    expect(resolve(leaf!, opts)).toMatchObject({ direction: "rtl", design: "glass", theme: "dark" });
   });
 });
 
@@ -144,10 +138,10 @@ describe("prefix", () => {
 describe("configure", () => {
   it("writes attributes only (no hidden state), removes with null, leaves omitted dimensions", () => {
     const root = new FakeElement({ "data-material": "clear" });
-    configure({ appearance: "glass", theme: "dark", direction: "rtl", quality: null }, { root });
+    configure({ design: "glass", theme: "dark", direction: "rtl", quality: null }, { root });
     expect(Object.fromEntries(root.attributes)).toEqual({
       "data-material": "clear",
-      "data-appearance": "glass",
+      "data-design": "glass",
       "data-theme": "dark",
       dir: "rtl",
     });
@@ -159,7 +153,7 @@ describe("configure", () => {
   it("validates values and uses the prefix", () => {
     const root = new FakeElement();
     expect(() => {
-      configure({ appearance: "shiny" as never }, { root });
+      configure({ design: "shiny" as never }, { root });
     }).toThrow(TypeError);
     expect(() => {
       configure({ theme: "Bad Name" }, { root });
@@ -171,7 +165,7 @@ describe("configure", () => {
 
   it("needs an explicit root outside a browser and never loads anything", () => {
     expect(() => {
-      configure({ appearance: "glass" });
+      configure({ design: "glass" });
     }).toThrow(TypeError);
   });
 });
@@ -190,14 +184,14 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
     }
   }
 
-  const existing = { "data-appearance": "standard", "data-theme": "light", "data-material": "clear", dir: "ltr" };
+  const existing = { "data-design": "standard", "data-theme": "light", "data-material": "clear", dir: "ltr" };
   const snapshot = (el: FakeElement) => Object.fromEntries(el.attributes);
 
   it("applies a valid configuration", () => {
     const root = new RecordingElement(existing);
     configure(
       {
-        appearance: "glass",
+        design: "glass",
         theme: "dark",
         quality: "balanced",
         material: "frosted",
@@ -208,7 +202,7 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
       { root },
     );
     expect(snapshot(root)).toEqual({
-      "data-appearance": "glass",
+      "data-design": "glass",
       "data-theme": "dark",
       "data-quality": "balanced",
       "data-material": "frosted",
@@ -221,7 +215,7 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
   it("the review reproduction: a valid value followed by an invalid one changes nothing", () => {
     const root = new RecordingElement(existing);
     expect(() => {
-      configure({ appearance: "glass", theme: "Not-A-Theme" }, { root });
+      configure({ design: "glass", theme: "Not-A-Theme" }, { root });
     }).toThrow(TypeError);
     expect(root.calls).toEqual([]);
     expect(snapshot(root)).toEqual(existing);
@@ -230,11 +224,8 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
   it("several invalid values: the first is reported and nothing is written", () => {
     const root = new RecordingElement(existing);
     expect(() => {
-      configure(
-        { direction: "rtl", appearance: "liquid" as never, quality: "max" as never, theme: "Bad Name" },
-        { root },
-      );
-    }).toThrow(/appearance/);
+      configure({ direction: "rtl", design: "liquid" as never, quality: "max" as never, theme: "Bad Name" }, { root });
+    }).toThrow(/design/);
     expect(root.calls).toEqual([]);
     expect(snapshot(root)).toEqual(existing);
   });
@@ -244,7 +235,7 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
     for (const options of [
       { theme: "dark", colour: "red" },
       { theme: "dark", foo: null },
-      { appearance: 1 },
+      { design: 1 },
       { theme: {} },
     ]) {
       expect(() => {
@@ -258,7 +249,7 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
     const root = new RecordingElement(existing);
     for (const prefix of ["Bad", "ab", "-ab-", "ab_", "1ab-"]) {
       expect(() => {
-        configure({ direction: "rtl", theme: null, appearance: "glass" }, { root, prefix });
+        configure({ direction: "rtl", theme: null, design: "glass" }, { root, prefix });
       }).toThrow(TypeError);
     }
     expect(root.calls).toEqual([]);
@@ -272,7 +263,7 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
     }).toThrow(TypeError);
     expect(snapshot(root)).toEqual(existing);
     configure({ theme: null, material: null, direction: null }, { root });
-    expect(snapshot(root)).toEqual({ "data-appearance": "standard" });
+    expect(snapshot(root)).toEqual({ "data-design": "standard" });
     expect(resolve(root, opts)).toMatchObject({ theme: "auto", material: "regular", direction: "ltr" });
   });
 
@@ -289,24 +280,24 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
 
   it("writes prefixed configuration attributes, never a prefixed dir", () => {
     const root = new RecordingElement();
-    configure({ appearance: "glass", theme: "dark", direction: "rtl" }, { root, prefix: "ab-" });
-    expect(snapshot(root)).toEqual({ "data-ab-appearance": "glass", "data-ab-theme": "dark", dir: "rtl" });
+    configure({ design: "glass", theme: "dark", direction: "rtl" }, { root, prefix: "ab-" });
+    expect(snapshot(root)).toEqual({ "data-ab-design": "glass", "data-ab-theme": "dark", dir: "rtl" });
     expect(() => {
-      configure({ appearance: "standard", theme: "Not-A-Theme" }, { root, prefix: "ab-" });
+      configure({ design: "standard", theme: "Not-A-Theme" }, { root, prefix: "ab-" });
     }).toThrow(TypeError);
-    expect(snapshot(root)).toEqual({ "data-ab-appearance": "glass", "data-ab-theme": "dark", dir: "rtl" });
+    expect(snapshot(root)).toEqual({ "data-ab-design": "glass", "data-ab-theme": "dark", dir: "rtl" });
   });
 
   it("switches between standard and glass after a rejected call, independently of theme and direction", () => {
     const root = new RecordingElement({ "data-theme": "dark", dir: "rtl" });
     expect(() => {
-      configure({ appearance: "glass", theme: "Not-A-Theme" }, { root });
+      configure({ design: "glass", theme: "Not-A-Theme" }, { root });
     }).toThrow(TypeError);
-    expect(resolve(root, opts).appearance).toBe("standard");
-    configure({ appearance: "glass" }, { root });
-    expect(resolve(root, opts)).toMatchObject({ appearance: "glass", theme: "dark", direction: "rtl" });
-    configure({ appearance: "standard" }, { root });
-    expect(resolve(root, opts)).toMatchObject({ appearance: "standard", theme: "dark", direction: "rtl" });
+    expect(resolve(root, opts).design).toBe("standard");
+    configure({ design: "glass" }, { root });
+    expect(resolve(root, opts)).toMatchObject({ design: "glass", theme: "dark", direction: "rtl" });
+    configure({ design: "standard" }, { root });
+    expect(resolve(root, opts)).toMatchObject({ design: "standard", theme: "dark", direction: "rtl" });
   });
 
   it("uses the document root by default and an explicit target when given", () => {
@@ -317,11 +308,11 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
     global.document = { documentElement: documentRoot };
     try {
       expect(() => {
-        configure({ appearance: "glass", theme: "Not-A-Theme" });
+        configure({ design: "glass", theme: "Not-A-Theme" });
       }).toThrow(TypeError);
       expect(documentRoot.calls).toEqual([]);
-      configure({ appearance: "glass" });
-      expect(documentRoot.getAttribute("data-appearance")).toBe("glass");
+      configure({ design: "glass" });
+      expect(documentRoot.getAttribute("data-design")).toBe("glass");
       configure({ theme: "dark" }, { root: target });
       expect(target.getAttribute("data-theme")).toBe("dark");
       expect(documentRoot.getAttribute("data-theme")).toBe("light");

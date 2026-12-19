@@ -1,6 +1,6 @@
 // Core components page. The component registry of `@abgin/css` decides what can be chosen; the preview shows real
-// components with their behaviors, and the glass loader draws them when the glass appearance asks for it. Public API only. The
-// page itself always has the standard appearance. `?software` accepts software WebGL renderers (CI).
+// components with their behaviors, and the glass loader draws them when the glass design asks for it. Public API only. The
+// page itself always has the standard design. `?software` accepts software WebGL renderers (CI).
 
 import { configure, type Direction } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
@@ -151,17 +151,13 @@ function draw(): void {
 }
 
 function configurePreview(): void {
-  const appearance = value("appearance");
+  const design = value("design");
   for (const region of [preview, gallery]) {
     configure(
       {
-        appearance: appearance === "standard" ? "standard" : "glass",
+        design: design === "standard" ? "standard" : "glass",
         quality:
-          appearance === "lite"
-            ? "lite"
-            : value("quality") === "auto"
-              ? null
-              : (value("quality") as "balanced" | "ultra"),
+          design === "lite" ? "lite" : value("quality") === "auto" ? null : (value("quality") as "balanced" | "ultra"),
         theme: value("theme"),
         direction: value("direction") as Direction,
         material: value("material"),

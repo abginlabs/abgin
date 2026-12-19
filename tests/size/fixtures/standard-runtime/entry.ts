@@ -1,4 +1,4 @@
-// Standard appearance with minimal runtime configuration: a theme toggle that only writes attributes.
+// Standard design with minimal runtime configuration: a theme toggle that only writes attributes.
 import { configure, resolve } from "@abgin/core/config";
 
 document.addEventListener("click", (event) => {

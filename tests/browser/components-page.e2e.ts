@@ -1,5 +1,5 @@
 // Core components page (apps/playground/components.html): every component can be chosen, every family of its modifiers changes
-// the preview, the markup shown is the markup that is drawn, behaviors work in it, and the glass appearance uses the engine only
+// the preview, the markup shown is the markup that is drawn, behaviors work in it, and the glass design uses the engine only
 // when it is asked for. The page is also an application of the components: its own controls are tested here.
 
 import AxeBuilder from "@axe-core/playwright";
@@ -70,7 +70,7 @@ test("color, variant, size, shape, and state change the preview and its markup",
   expect(await page.locator("#specimen input").evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(true);
 });
 
-test("appearance, theme, direction, and material configure the preview only", async ({ page }) => {
+test("design, theme, direction, and material configure the preview only", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => requests.push(new URL(r.url()).pathname));
   await openPage(page, "#button");
@@ -82,7 +82,7 @@ test("appearance, theme, direction, and material configure the preview only", as
   const before = [await fill(), await panel()];
   await page.selectOption("#theme", "dark");
   await page.selectOption("#direction", "rtl");
-  await page.selectOption("#appearance", "lite");
+  await page.selectOption("#design", "lite");
   expect(
     await page
       .locator("#specimen .btn")
@@ -99,17 +99,15 @@ test("appearance, theme, direction, and material configure the preview only", as
   expect(await page.locator("#specimen .btn").evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe("16px");
 });
 
-test("the glass appearance is drawn by the engine, the backend is shown, and Standard releases it", async ({
-  page,
-}) => {
+test("the glass design is drawn by the engine, the backend is shown, and Standard releases it", async ({ page }) => {
   const errors = await openPage(page, "?software#card");
   await page.selectOption("#state", "glass surface");
-  await page.selectOption("#appearance", "glass");
+  await page.selectOption("#design", "glass");
   await expect(page.locator("#engine")).toContainText("webgl2 (ready)", { timeout: 15_000 });
   await expect(page.locator("#engine")).toContainText("overlay: layer", { timeout: 15_000 });
   await page.selectOption("#component", "button");
   await expect(page.locator("#engine")).toContainText("control: layer", { timeout: 15_000 });
-  await page.selectOption("#appearance", "standard");
+  await page.selectOption("#design", "standard");
   await expect(page.locator("[data-abgin-layer]")).toHaveCount(0);
   await expect(page.locator("#engine")).toContainText("idle", { timeout: 15_000 });
   expect(errors).toEqual([]);
@@ -173,7 +171,7 @@ test("behaviors work in the preview: menus, dialogs, tabs, tooltips, and toasts,
   await page.selectOption("#component", "toast");
   await page.selectOption("#color", "success");
   await page.selectOption("#placement", "block-start start");
-  await page.selectOption("#appearance", "lite");
+  await page.selectOption("#design", "lite");
   await page.locator("#toast").click();
   const toast = page.locator(".toast-region .toast");
   await expect(toast).toHaveClass("toast toast-success");

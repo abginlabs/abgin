@@ -80,14 +80,12 @@ test("server-side validation and a right-to-left page", async ({ page }) => {
   await mirrored(page, "#account-button");
 });
 
-test("theme and appearance are attributes the server sets; glass needs no script of its own", async ({
-  page,
-}, info) => {
+test("theme and design are attributes the server sets; glass needs no script of its own", async ({ page }, info) => {
   await open(page, "/");
   await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", "none");
   const light = await page.locator("body").evaluate((el) => getComputedStyle(el).color);
-  await open(page, "/?appearance=glass&theme=dark");
-  await expect(page.locator("html")).toHaveAttribute("data-appearance", "glass");
+  await open(page, "/?design=glass&theme=dark");
+  await expect(page.locator("html")).toHaveAttribute("data-design", "glass");
   await expect(page.locator(".navbar")).not.toHaveCSS("backdrop-filter", "none");
   await expect(page.locator("body")).not.toHaveCSS("color", light);
   await tabsWork(page, "#task-tabs", "#tab-open", "#tab-done");

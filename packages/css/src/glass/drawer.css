@@ -1,6 +1,6 @@
 /* Drawer, glass: an overlay surface. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include overlay-glass drawer */
 
   .drawer {

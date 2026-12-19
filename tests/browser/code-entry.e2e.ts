@@ -198,15 +198,15 @@ test("forced colors keep every box", async ({ page, browserName }) => {
   expect(await page.locator("#boxes").evaluate((el) => getComputedStyle(el, "::before").boxShadow)).not.toBe("none");
 });
 
-for (const appearance of ["standard", "glass"] as const)
+for (const design of ["standard", "glass"] as const)
   for (const theme of ["light", "dark"] as const)
-    test(`code entry meets automated accessibility checks (${appearance}, ${theme})`, async ({ page }) => {
+    test(`code entry meets automated accessibility checks (${design}, ${theme})`, async ({ page }) => {
       await open(page, SHEETS);
       await page.evaluate(
-        ([appearance, theme]) => {
-          Object.assign(document.documentElement.dataset, { appearance, theme });
+        ([design, theme]) => {
+          Object.assign(document.documentElement.dataset, { design, theme });
         },
-        [appearance, theme] as const,
+        [design, theme] as const,
       );
       await page.evaluate(
         (html) => {

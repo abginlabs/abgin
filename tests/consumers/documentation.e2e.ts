@@ -59,7 +59,7 @@ for (const variant of ["selective", "standalone", "tailwind"] as const) {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.evaluate((isStandalone) => {
       document.documentElement.dir = "rtl";
-      if (isStandalone) document.documentElement.dataset["appearance"] = "glass";
+      if (isStandalone) document.documentElement.dataset["design"] = "glass";
     }, variant === "standalone");
     if (variant === "standalone")
       await expect(page.locator(".background .card")).toHaveCSS("backdrop-filter", /blur\(/);

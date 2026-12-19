@@ -111,7 +111,7 @@ ${rows.map(([file, what]) => `| \`${file!}\` | ${what!} |`).join("\n")}
 - Change the brand color: make a theme with the
   [theme builder](https://github.com/abginlabs/abgin/blob/main/docs/THEMES.md) and paste its CSS into
   \`src/theme.css\`.
-- Try the other looks: set \`data-appearance="glass"\` or \`data-theme="dark"\` on \`<html>\` in \`index.html\`.
+- Try the other looks: set \`data-design="glass"\` or \`data-theme="dark"\` on \`<html>\` in \`index.html\`.
 - Look up any component, its classes, and its tokens in the
   [component pages](https://github.com/abginlabs/abgin/tree/main/docs/components).
 - Replace the sample data in \`src/main.ts\` with your own.

@@ -21,26 +21,22 @@ const CONFIGURATIONS = [
 test.use({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 1 });
 
 for (const name of Object.keys(SHEETS))
-  for (const [appearance, theme, dir] of CONFIGURATIONS) {
+  for (const [design, theme, dir] of CONFIGURATIONS) {
     // Right-to-left pictures of the sheets in which direction decides most.
     if (dir === "rtl" && !["actions", "forms", "navigation", "overlays"].includes(name)) continue;
-    test(`${name}: ${appearance}, ${theme}, ${dir}`, async ({ page }, info) => {
+    test(`${name}: ${design}, ${theme}, ${dir}`, async ({ page }, info) => {
       test.skip(
         process.platform !== "win32" || Boolean(process.env["CI"]),
         "reference pictures exist for Windows with the installed browsers",
       );
       test.skip(info.project.name === "msedge", "the engine of Chrome, which is compared");
-      await open(
-        page,
-        [CSS.all],
-        sheet(name, `data-theme="${theme}" data-appearance="${appearance}" dir="${dir}"`, true),
-      );
+      await open(page, [CSS.all], sheet(name, `data-theme="${theme}" data-design="${design}" dir="${dir}"`, true));
       await page.evaluate(async () => {
         const mixed = document.querySelectorAll<HTMLInputElement>(".checkbox")[2];
         if (mixed) mixed.indeterminate = true;
         await Promise.all([...document.images].map((img) => img.decode()));
       });
-      await expect(page.locator(".sheet")).toHaveScreenshot(`${name}-${appearance}-${theme}-${dir}.png`, {
+      await expect(page.locator(".sheet")).toHaveScreenshot(`${name}-${design}-${theme}-${dir}.png`, {
         // Absolute, not a share of the sheet: one small mark (a radio button's, about 150 pixels) must never pass.
         maxDiffPixels: 30,
         threshold: 0.15,

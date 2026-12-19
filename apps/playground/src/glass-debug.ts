@@ -113,7 +113,7 @@ const render = (): void => {
 
 document.querySelector("#controls")?.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
-  if (input.name === "appearance") document.querySelector("#scenes")?.setAttribute("data-appearance", input.value);
+  if (input.name === "design") document.querySelector("#scenes")?.setAttribute("data-design", input.value);
   if (input.name === "direction") configure({ direction: input.value as Direction });
   setTimeout(render, 300);
 });

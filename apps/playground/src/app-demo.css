@@ -28,12 +28,12 @@ body {
 }
 
 /* Below the picture. */
-:root[data-appearance="glass"] .tabs {
+:root[data-design="glass"] .tabs {
   margin-block-start: 8rem;
 }
 
 /* The picture is for glass. */
-:root:not([data-appearance="glass"]) .photo {
+:root:not([data-design="glass"]) .photo {
   display: none;
 }
 
@@ -46,7 +46,7 @@ body {
   margin-block: 0;
 }
 
-:root[data-appearance="glass"] .title {
+:root[data-design="glass"] .title {
   padding: 0.5rem 1rem;
   border-radius: var(--ab-radius-container);
   background-color: var(--ab-color-base-100);

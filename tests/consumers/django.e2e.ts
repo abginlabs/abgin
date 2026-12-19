@@ -36,15 +36,15 @@ test("right to left", async ({ page }) => {
   await mirrored(page, "#language-button");
 });
 
-test("theme and appearance: the same templates, dark and glass", async ({ page }, info) => {
+test("theme and design: the same templates, dark and glass", async ({ page }, info) => {
   await page.goto(`${APP}/`);
   await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", "none");
-  await page.goto(`${APP}/?appearance=glass&theme=dark`);
+  await page.goto(`${APP}/?design=glass&theme=dark`);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator(".navbar")).not.toHaveCSS("backdrop-filter", "none");
   await page.locator("#send").click();
   await expect(page.locator("#id_name-error")).toBeVisible();
-  await page.goto(`${APP}/?appearance=glass&theme=dark&dir=rtl`);
+  await page.goto(`${APP}/?design=glass&theme=dark&dir=rtl`);
   await page.locator("#load-report").click();
   await expect(page.locator("#report-tabs .tabs-indicator")).toHaveCount(1);
   await shot(page, info.project.name, "django-glass-dark-rtl");

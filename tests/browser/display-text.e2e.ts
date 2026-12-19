@@ -9,8 +9,8 @@ import { CSS, open } from "./helpers.ts";
 const DIST = "/packages/css/dist";
 const SHEETS = [CSS.all, `${DIST}/components/display-text.css`, `${DIST}/glass/display-text.css`];
 
-const scene = (appearance: string, cls = "display-text display-text-xl", attributes = ""): string => `
-  <div id="scene" data-appearance="${appearance}" ${attributes}
+const scene = (design: string, cls = "display-text display-text-xl", attributes = ""): string => `
+  <div id="scene" data-design="${design}" ${attributes}
     style="padding: 2rem; color: rgb(20, 30, 40); background: linear-gradient(120deg, #f97316, #06b6d4 50%, #db2777)">
     <time id="t" class="${cls}" datetime="09:41">9:41</time>
   </div>`;

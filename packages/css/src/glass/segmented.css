@@ -2,7 +2,7 @@
    tabs. A semantic color sets the thumb color itself, so it stays solid. While the thumb moves to another segment, or
    while you hold it, it turns into a clear lens that grows past the track, as on iOS, and settles back when it stops. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include bar-glass segmented */
   /* @include lens segmented::before */
   .segmented {

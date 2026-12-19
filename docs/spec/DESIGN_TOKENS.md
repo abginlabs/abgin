@@ -37,7 +37,7 @@ names gain the class prefix when one is configured
 | Dimension | Attribute | Values | Default | Changes | Never changes |
 |---|---|---|---|---|---|
 | Theme | `data-theme` | `light`, `dark`, `auto`, custom | `auto` | Color, elevation colors, material tint colors | Layout, size, shape, behavior |
-| Appearance | `data-appearance` | `standard`, `glass` | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
+| Design | `data-design` | `standard`, `glass` | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
 | Quality | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` | Glass effect fidelity only | Anything in the standard appearance; layout |
 | Material preset | `data-material` | `regular`, `clear`, `frosted`, `vivid`, or a custom name | `regular` | Glass material parameters ([Material presets](#material-presets)) | Anything in the standard appearance; color roles; layout |
@@ -91,14 +91,14 @@ element where any of its inputs can change:
 
 ```css
 @layer abgin.tokens {
-  :root, [data-theme], [data-appearance], [data-material], [data-transparency] {
+  :root, [data-theme], [data-design], [data-material], [data-transparency] {
     --ab-material-bar-fill: color-mix(in oklch, var(--ab-material-bar-tint)
       calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%), transparent);
   }
 }
 ```
 
-Declaring derived tokens only where they are introduced (for example only on `[data-appearance="glass"]`)
+Declaring derived tokens only where they are introduced (for example only on `[data-design="glass"]`)
 makes a nested theme override keep the ancestor's resolved fill.
 
 **Verification matrix.** Expected theme of an element (`nested`) inside a parent (`outer`), for a document
@@ -118,7 +118,7 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 ## CSS custom-property strategy
 
 1. **Layers.** All Abgin CSS lives in cascade layers, declared once in every file:
-   `@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.appearance, abgin.utilities;`
+   `@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;`
    Unlayered application CSS overrides any Abgin rule without specificity contests.
 2. **Inheritance-based switching.** Theme, appearance, material, and preference attributes set tokens on
    the element that carries the attribute; descendants inherit them. Component rules read tokens and never
@@ -428,7 +428,7 @@ Rules:
   reduced transparency, increased contrast, and forced colors override it like any preset. Colors (the tint and
   the label) are theme tokens, not preset tokens: a custom theme keeps its own contrast (D-66).
 - **Override hierarchy.** From lowest to highest precedence: framework defaults (`:root`), the theme, the
-  appearance and material preset (`data-appearance`, `data-material`; the nearest ancestor wins), subtree
+  appearance and material preset (`data-design`, `data-material`; the nearest ancestor wins), subtree
   configuration (an attribute or tokens on an element inside that preset), and component overrides (an attribute
   or tokens on the surface itself). A preset sets its tokens on its own element, so a token set on an ancestor
   applies until a nearer `data-material` sets it again. Surfaces (`.btn`, `[data-surface]`) redeclare the derived
@@ -688,7 +688,7 @@ size of everything inside through inherited private tokens, and a control's own 
 | `--ab-contrast-border-width` | Border width under increased contrast | `var(--ab-border-width-strong)` |
 | `--ab-motion-scale` | See Motion | `1` |
 
-Preference handling, in the `abgin.appearance` layer:
+Preference handling, in the `abgin.design` layer:
 
 - Reduced transparency swaps every material fill to its `-fill-opaque` value and sets blur to `0px`.
 - Increased contrast does the same, adds borders of `--ab-contrast-border-width`, and uses the content
@@ -725,15 +725,15 @@ Preference handling, in the `abgin.appearance` layer:
   }
 
   /* Appearance: a numeric switch only (1 = glass). */
-  :root, [data-appearance="standard"] { --ab-private-glass: 0; }
-  [data-appearance="glass"] { --ab-private-glass: 1; }
+  :root, [data-design="standard"] { --ab-private-glass: 0; }
+  [data-design="glass"] { --ab-private-glass: 1; }
 
   /* Material presets. */
   :root, [data-material="regular"] { --ab-material-opacity: 0.55; --ab-material-blur: 12px; }
   [data-material="clear"] { --ab-material-opacity: 0.15; --ab-material-blur: 2px; }
 
   /* Derived tokens: redeclared at every boundary. */
-  :root, [data-theme], [data-appearance], [data-material], [data-transparency] {
+  :root, [data-theme], [data-design], [data-material], [data-transparency] {
     --ab-material-bar-fill: color-mix(in oklch,
       color-mix(in oklch, var(--ab-material-bar-tint)
         calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%), transparent)

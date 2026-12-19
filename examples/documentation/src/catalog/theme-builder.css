@@ -174,7 +174,7 @@ h2 {
 }
 
 /* A picture behind the kit in Glass, so the glass has something to show. */
-.pane[data-appearance="glass"] {
+.pane[data-design="glass"] {
   background:
     radial-gradient(55% 45% at 15% 10%, oklch(0.86 0.13 70), transparent 70%),
     radial-gradient(50% 50% at 90% 25%, oklch(0.74 0.15 310), transparent 70%),
@@ -182,7 +182,7 @@ h2 {
     linear-gradient(160deg, oklch(0.94 0.04 85), oklch(0.84 0.07 265));
 }
 
-.pane[data-appearance="glass"][data-theme="dark"] {
+.pane[data-design="glass"][data-theme="dark"] {
   background:
     radial-gradient(55% 45% at 15% 10%, oklch(0.45 0.12 70), transparent 70%),
     radial-gradient(50% 50% at 90% 25%, oklch(0.4 0.14 310), transparent 70%),

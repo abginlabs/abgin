@@ -16,7 +16,7 @@ test("layout measurements: cost of a comparison, of unrelated changes, and of fo
       page,
       `<style>#tr { height: 10px; transition: height 0.5s linear } #tr.open { height: 70px }</style>
        <div style="position: relative; width: 1200px; height: 640px"><img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 1200px; height: 640px; object-fit: fill">
-       <div style="position: relative"><div id="tr"></div><div data-appearance="glass" data-theme="light" style="display: flex; flex-wrap: wrap; gap: 12px; padding: 12px">
+       <div style="position: relative"><div id="tr"></div><div data-design="glass" data-theme="light" style="display: flex; flex-wrap: wrap; gap: 12px; padding: 12px">
        ${Array.from({ length: n }, (_, i) => `<button type="button" class="btn" style="width: 120px; height: 48px">${i}</button>`).join("")}
        </div></div></div><p id="clock">0</p>`,
     );

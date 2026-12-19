@@ -8,7 +8,7 @@
    Over a picture marked `data-backdrop-source`, the Optical engine goes further: each stroke becomes a rounded piece of
    glass that bends the picture at its edges (D-112). The letters stay real text; the engine only paints behind them. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   .display-text {
     /* Empty while the letters are glass, invalid otherwise: every glass value below falls back to the solid text. */
     --ab-private-display-text-on: var(--ab-private-if-glass) var(--ab-private-if-transparent);
