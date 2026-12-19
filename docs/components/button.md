@@ -99,6 +99,14 @@ Set them on a class of your own to change some buttons and not others:
 }
 ```
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Start the label with a verb: "Save changes", "Send invoice". | Write "Click here" or "OK" when a verb would say more. |
+| Give each screen one primary button, for its main action. | Make every button colorful. Then nothing stands out. |
+| Use `<a class="btn">` to go somewhere and `<button>` to do something. | Turn a button off without saying why. Tell people what is missing. |
+
 ## Accessibility
 
 - Set `type="button"` for an action that should leave its form untouched. The native default is `submit`.

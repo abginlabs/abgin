@@ -127,6 +127,13 @@ fire. A form, a validator, or a framework sees no difference.
 | `--ab-combobox-radius` | `--ab-radius-container` | The corners of the list. |
 | `--ab-combobox-bg`, `--ab-combobox-fg`, `--ab-combobox-border`, `--ab-combobox-shadow` | the menu's | The colors and shadow of the list. |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it when there are too many options to scroll and people know what to type, like a city. | Use it for a handful of options. A [select](select.md) or a [segmented control](segmented.md) is quicker. |
+| Give it a visible label. | Use the placeholder as the label. It disappears as soon as people type. |
+
 ## Accessibility
 
 - The field becomes a combobox for screen readers, which say when the list is open. The list gets the name of the

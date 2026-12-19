@@ -75,6 +75,14 @@ fields stay readable instead of fading, so people can still read what was entere
 | `--ab-field-font-size` | `--ab-control-text-md` | The size of the label. The error is a little smaller. The size classes set it |
 | `--ab-field-gap` | 6 px | The space between the label, the control, and the hint |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Give every control a visible label. | Use a placeholder as the label. It disappears when people type. |
+| Put a hint under the control before a mistake happens: "At least 8 characters". | Show an error before people have finished typing. |
+| Say how to fix an error: "Enter a date after today". | Write only "Invalid". |
+
 ## Accessibility
 
 - Connect labels and messages using `for` and `aria-describedby` with existing IDs. Use `<fieldset>` and `<legend>` to

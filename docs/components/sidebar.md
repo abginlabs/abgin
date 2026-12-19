@@ -169,6 +169,13 @@ or on any ancestor.
 An item people can't open yet takes `aria-disabled="true"`. It fades and doesn't follow its link, but it stays in the
 list, so people know it exists.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Group links under short section titles. | Nest links more than one level deep. |
+| Mark the current page. | Show icons without words, unless the sidebar is collapsed to a rail. |
+
 ## Accessibility
 
 - Give the `<nav>` an `aria-label` that says what it navigates, such as "Main" or "Documentation".

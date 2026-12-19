@@ -136,6 +136,14 @@ With reduced motion the month changes at once and nothing shrinks.
 | `--ab-calendar-text` | the color, deep enough to read | Today, the arrows, and the number of the chosen day |
 | `--ab-calendar-soft` | the color at 16% | The circle behind the chosen day |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Set `min` and `max` on the input when only some dates make sense. | Use it for a birth date. Typing a date far in the past is quicker. |
+| Keep the `<input type="date">` inside. The form sends it, and it works without JavaScript. | Build your own grid of day buttons. The calendar already handles keys, languages, and calendars such as Persian. |
+| Set `lang` on the page, so months and weekdays come in the reader's language. | Translate the month names yourself. The calendar takes them from the browser. |
+
 ## Accessibility
 
 - The calendar is a grid, named by the month, and the month is read out when it changes. The calendar as a whole is

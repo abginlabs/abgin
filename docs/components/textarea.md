@@ -55,6 +55,13 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-textarea-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
 | `--ab-textarea-radius` | `--ab-radius-control` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Size it for the answer you expect. | Use a textarea for one line, like a name. |
+| Show a count when there is a limit. | Cut what people typed without saying so. |
+
 ## Accessibility
 
 Follow the [input labeling and focus guidance](input.md#accessibility). Users can resize the field in the block

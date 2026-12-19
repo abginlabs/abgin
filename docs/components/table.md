@@ -54,6 +54,14 @@ Size modifiers set the row density. Use `table-scroll` to keep a wide table’s 
 | `--ab-table-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
 | `--ab-table-border` | the border color | The lines between rows |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Line up numbers at the end, so the digits line up. | Put long paragraphs in cells. |
+| Give the table a caption or a heading. | Use a table to lay out a page. |
+| Let a wide table scroll sideways on a phone. | Squeeze every column into a phone screen until it can't be read. |
+
 ## Accessibility
 
 - Preserve table semantics by keeping the native `display` of table elements. Use `<caption>` and `<th scope>` to

@@ -114,6 +114,13 @@ field the word to use: `data-remove-label="حذف"`.
 
 With reduced motion everything changes at once.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say which files work and how big they may be, and set `accept`: "PNG or JPG, up to 5 MB". | Turn a file away without saying why. |
+| Use the drop zone when adding files is the main task of the page. | Use a big zone for an optional attachment. The plain field is enough. |
+
 ## Accessibility
 
 - Give the field a label: a `<label for>`, the zone's own text, or `aria-label`.

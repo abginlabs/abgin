@@ -87,6 +87,14 @@ and Escape dismisses it.
 | `--ab-drawer-radius` | `--ab-radius-container` | The corners on the side away from the screen edge |
 | `--ab-drawer-scrim` | `--ab-color-scrim` | The shade over the page |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for navigation or filters that people open now and then. | Put the main content of the page in a drawer. |
+| Give it a heading and a close button. | Open a drawer from another drawer. |
+| On a wide screen, show the [sidebar](sidebar.md) in place instead. | Make the drawer so wide that the page behind it disappears. |
+
 ## Accessibility
 
 - Name the dialog, or give a popover drawer an appropriate role and name. Provide a visible close button.

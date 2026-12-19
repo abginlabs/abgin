@@ -65,6 +65,14 @@ or Enter (Enter needs `@abgin/ui/auto`). It stays in the Tab order, so people ca
 | `--ab-accordion-font-size` | `--ab-text-md` | The size of the text. The size classes set it |
 | `--ab-accordion-radius` | `--ab-radius-control` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Write titles people can scan, like "Shipping and returns". | Hide what everyone needs, such as a price or an error, inside a closed panel. |
+| Give the items one `name` when only one should be open at a time. | Put an accordion inside another accordion. |
+| Open the first item when most people will need it. | Fold up a few lines of text that fit on the screen anyway. |
+
 ## Accessibility
 
 - The browser exposes disclosure semantics for `<details>` and `<summary>`. Focus the summary and press Enter or Space

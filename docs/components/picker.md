@@ -158,6 +158,13 @@ flat and fades out at the top and bottom.
 
 A wheel centers its text. For a wheel of words, such as months, set `text-align: start` on it so they line up.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it on phones for a few short values, like a time or a duration. | Use wheels for long lists like countries. A list with a search is quicker. |
+| Start on a likely value, such as the current time. | Use it on a desktop where typing the value would be quicker. |
+
 ## Accessibility
 
 - Each wheel is a radio group. Name it with `aria-label`, such as "Hour", and name the whole picker with a `<legend>`.

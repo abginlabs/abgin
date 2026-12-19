@@ -137,6 +137,14 @@ its link. The search button takes `disabled` like any button.
 <a class="tabbar-item" href="/library" aria-disabled="true">…<span class="tabbar-label">Library</span></a>
 ```
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use three to five tabs for the main parts of a phone app. | Use a tab for an action, like "New post". |
+| Keep each tab where people left it when they come back. | Hide the tab bar on screens where people need to switch. |
+| Use one short word and an icon for each tab. | Use it on a wide desktop page. A [sidebar](sidebar.md) fits there. |
+
 ## Accessibility
 
 - Label the `<nav>` with `aria-label`, and mark the current tab with `aria-current="page"`. The current tab also has

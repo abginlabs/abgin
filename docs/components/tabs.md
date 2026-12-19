@@ -92,6 +92,13 @@ into place immediately and nothing presses in.
 | `--ab-tabs-radius` | `0`, rounded in `tabs-soft` | The corners of that fill |
 | `--ab-tabs-indicator` | base 100 | The pill behind the selected tab in `tabs-soft` |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use tabs to switch between views of related content on one page. | Use tabs for steps people must take in order. |
+| Keep tab names short and clear. | Show more than about six tabs. Group them, or use a [select](select.md). |
+
 ## Accessibility
 
 - Name the tablist and connect each tab to its panel with `aria-controls`. The behavior adds `aria-labelledby` to a

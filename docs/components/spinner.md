@@ -41,6 +41,13 @@ It keeps turning with reduced motion, because it reports that something is happe
 | `--ab-spinner-size` | `1.25rem` | The size. The size classes set it |
 | `--ab-spinner-color` | none, so the text color | The color. The color classes set it |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a short wait when you can't tell how long it will take. | Use a spinner when you know how far along it is. A [progress bar](progress.md) says more. |
+| Put it where the result will appear, or in the button that started it. | Cover the whole page with a spinner for a small update. |
+
 ## Accessibility
 
 - Hide the decorative spinner with `aria-hidden="true"`. Set `aria-busy="true"` on the region being updated and use a

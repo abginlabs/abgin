@@ -44,6 +44,13 @@ its own size modifier. Other children, such as a visually hidden label, sit outs
 |---|---|
 | Anything | A group doesn't move. Each button in it presses on its own |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Join controls that work together, like a search field and its button. | Join buttons that do unrelated things. |
+| Keep joined items the same size. | Join a long row of buttons. A [toolbar](toolbar.md) or a [segmented control](segmented.md) fits better. |
+
 ## Accessibility
 
 - Give the group a role and name. Use `role="group"` with `aria-label`, or use a named form with `role="search"` for a

@@ -175,6 +175,14 @@ body {
 A row that can't be used right now takes `disabled` (a button row) or `aria-disabled="true"` (a link or label row). It
 fades and ignores presses. A switch inside a row has its own `disabled`.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use grouped lists for settings and menus of places to go. | Use a list for rows of numbers to compare. A [table](table.md) fits that. |
+| Keep a row to one line, with its value at the end. | Pack several buttons into a row. [Swipe actions](swipe.md) or a [context menu](context-menu.md) hold the rest. |
+| Give every row of a group the same kind of leading tile. | Mix rows with and without tiles in one group. |
+
 ## Accessibility
 
 - A row is one link, button, or label, so people reach it with one Tab and screen readers read it as one thing.

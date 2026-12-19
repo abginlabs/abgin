@@ -65,6 +65,13 @@ Enter and Space on the button; Tab goes from the button into the panel; Escape c
 | `--ab-popover-max-size` | `20rem` | The widest it gets |
 | `--ab-popover-offset` | 6 px | The space between the button and the popover |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a little more about something, or a small form tied to a button. | Put a long form or a step people must not miss in a popover. |
+| Keep it small enough to read at a glance. | Open it on hover. A [tooltip](tooltip.md) does that. |
+
 ## Accessibility
 
 - A panel with controls has a role and a name (`role="dialog"` or `role="group"`, `aria-label`). A panel of text needs none.

@@ -73,6 +73,13 @@ Text fields keep their own arrow keys. Navigation skips `disabled` controls and 
 | `--ab-toolbar-shadow` | `--ab-elevation-2` | The shadow |
 | `--ab-toolbar-radius` | the control radius plus the padding | The corners, so the buttons inside sit concentric |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the tools people use most in the bar, in the same order on every screen. | Put every action in the bar. Move rare ones into a "More" menu. |
+| Give icon-only buttons an `aria-label` and a [tooltip](tooltip.md). | Mix tools for different things in one toolbar. |
+
 ## Accessibility
 
 - Name the toolbar and use it for a group of three or more controls.

@@ -86,6 +86,13 @@ away.
 <input class="search-input" type="search" aria-label="Search" disabled />
 ```
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Put it where people look for it: at the top of a list, or in the bar. | Hide search behind an icon when finding things is the main task. |
+| Say what can be found in the placeholder: "Search songs". | Clear what people typed when nothing is found. |
+
 ## Accessibility
 
 - Give the input a name with `aria-label`, such as "Search" or "Search the docs". The placeholder is not a name.

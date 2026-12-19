@@ -54,6 +54,14 @@ With reduced motion the circle doesn't move; the colors still change.
 | `--ab-radio-radius` | `--ab-radius-pill` | The corners. Keep it round: a square reads as a checkbox |
 | `--ab-radio-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the circle without making it look bigger |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use radios for two to six options where people pick one, all in sight. | Use a radio for one on-or-off choice. A [checkbox](checkbox.md) or a [toggle](toggle.md) fits that. |
+| Put them in a `fieldset` whose `legend` asks the question. | Use radios for a long list. A [select](select.md) is shorter. |
+| Check a sensible default when there is one. | Make a radio square. People read that as a checkbox. |
+
 ## Accessibility
 
 - Give radios in a group the same `name` and each option its own label. Use `<fieldset>` and `<legend>` for a group

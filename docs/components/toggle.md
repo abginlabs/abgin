@@ -81,6 +81,13 @@ fires `input` and `change`, the same events a click fires.
 }
 ```
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a setting that takes effect at once, like Wi-Fi. | Use a toggle in a form that waits for a Save button. A [checkbox](checkbox.md) fits there. |
+| Label what it turns on: "Notifications". | Change the label when it flips, like "On" and "Off". |
+
 ## Accessibility
 
 - A native checkbox with `role="switch"` supports Space and normal form behavior. Give it a stable label that describes

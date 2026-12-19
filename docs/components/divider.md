@@ -37,6 +37,13 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 | `--ab-divider-color` | the border color | The line. The color classes set it |
 | `--ab-divider-space` | 16 px | The space on each side of the line |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it to split groups that are different. | Put a divider between every item. Space separates things more quietly. |
+| Use a labeled divider for a choice between two ways, like "or" between sign-in buttons. | Use a divider as decoration under every heading. |
+
 ## Accessibility
 
 - Use `<hr>` for a thematic break. A labeled `<div>` renders text between two lines.

@@ -36,6 +36,13 @@ The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays 
 |---|---|---|
 | `--ab-kbd-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Write keys as they look on the keyboard: Ctrl, Shift, Enter. | Use `kbd` for anything people don't press. |
+| Wrap each key in its own `kbd`: `<kbd>Ctrl</kbd> + <kbd>K</kbd>`. | Show only the Mac keys to everyone. Show ⌘ K and Ctrl K when they differ. |
+
 ## Accessibility
 
 Key labels stay out of the Tab order. Use readable key names. If you show a symbol such as an arrow, include the

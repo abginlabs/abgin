@@ -119,6 +119,14 @@ shifts. Use the native `showModal()`, `close(value)`, `returnValue`, and `close`
 Tab and Shift+Tab stay inside (the browser's own controls may be in between), Escape closes the topmost dialog or popover, Enter submits a
 form.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for something that must be done or decided before going on. | Use a modal for something people may want to read while they work. |
+| Write buttons that say what they do: "Delete file" and "Keep file". | Write "Yes" and "No". |
+| Keep it short. A long form belongs on a page or in a [sheet](sheet.md). | Open a modal from a modal. |
+
 ## Accessibility
 
 - Name the dialog with `aria-labelledby`. Use `aria-describedby` for a short description.

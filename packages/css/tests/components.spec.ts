@@ -382,6 +382,22 @@ describe("the documentation (docs/components)", () => {
     }
   });
 
+  it("says what to do and what not to do with every component, in pairs", () => {
+    for (const c of components) {
+      const section = /^## Do and don't\n\n\| Do \| Don't \|\n\|---\|---\|\n((?:\|.*\|\n)+)/m.exec(page(c.name));
+      expect(section, c.name).not.toBeNull();
+      const rows = (section?.[1] ?? "").trim().split("\n");
+      expect(rows.length, c.name).toBeGreaterThanOrEqual(2);
+      for (const row of rows) {
+        const cells = row
+          .split("|")
+          .slice(1, -1)
+          .map((cell) => cell.trim());
+        expect(cells.filter(Boolean), `${c.name}: ${row}`).toHaveLength(2);
+      }
+    }
+  });
+
   it("tells how every component moves, in a table (COMPONENT_STANDARD.md section 5.1)", () => {
     for (const name of IMPLEMENTED)
       expect(page(name), name).toMatch(/^## How it moves\n\n\| Moment \| What you see \|$/m);

@@ -76,6 +76,14 @@ With reduced motion the colors still change, but it doesn't squeeze.
 | `--ab-chip-icon` | `1.15em` | The size of an icon inside |
 | `--ab-chip-target` | `24px`, `44px` for a finger | The height that reacts to a press. It reaches past the capsule without making it look bigger |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use chips to filter a list or to show what someone picked, like tags. | Use a chip as the main action of a screen. That is a [button](button.md). |
+| Keep labels to one or two words. | Mix filter chips and removable chips in one group. |
+| Give a remove button a label that names the chip: "Remove Mina". | Show so many chips that they wrap over several lines. Add a search instead. |
+
 ## Accessibility
 
 - Name a group of filters with a `<fieldset>` and a `<legend>`, which can be visually hidden, such as "Show". A screen

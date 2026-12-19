@@ -125,6 +125,13 @@ first letters of an item to move to it. Typeahead uses `aria-label` when present
 | `--ab-menu-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
 | `--ab-menu-inset` | 6 px | The space between the edge of the menu and its items |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a list of places to go, or of commands, in a panel. | Use it for actions on one thing. A [dropdown](dropdown.md) fits that. |
+| Mark the current page with `aria-current="page"`. | Nest more than two levels. |
+
 ## Accessibility
 
 - Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight.

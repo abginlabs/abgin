@@ -51,6 +51,13 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-text` | the color, deep enough to see | The ring around the thumb |
 | `--ab-range-target` | `24px`, `44px` for a finger | The height that reacts to a press |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it when the feel matters more than the exact number, like volume. | Use it for an exact number such as an age. A number field or a [stepper](stepper.md) fits that. |
+| Show the value next to it when the number matters. | Make the steps so small that a finger can't land on one. |
+
 ## Accessibility
 
 - The browser handles native arrow, Page Up, Page Down, Home, and End keys where supported.

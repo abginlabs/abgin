@@ -47,6 +47,14 @@ Element: `<span>`. JavaScript: none.
 | `--ab-badge-font-size` | `--ab-text-xs` | The size of the text |
 | `--ab-badge-radius` | `--ab-radius-pill` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep it to a word or a number: "New", "3". | Put a sentence or a button in a badge. |
+| Use the same color for the same status everywhere. | Use a different color for every badge in a list. Then none of them stands out. |
+| Use `badge-soft` in busy tables, so badges don't shout. | Make a badge look clickable. People will try to press it. |
+
 ## Accessibility
 
 - Name the status in the text and use color as a secondary cue.

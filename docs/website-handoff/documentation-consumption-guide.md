@@ -75,6 +75,15 @@ each component page in a frame, near the top:
 
 Every component guide also links to its playground, so the link works on GitHub as well.
 
+## Two sections worth a style of their own
+
+Every component guide has the same two tables, in the same form, so the website can find them by their heading:
+
+- `## Customize it`: one row per token, with the columns Token, Default, and What it changes. It lists every token
+  of the component in `docs/public-api.json`.
+- `## Do and don't`: pairs of advice, with the columns Do and Don't. It reads well as two cards side by side, marked
+  in green and red, as long as the words Do and Don't stay visible and the meaning never rests on the color alone.
+
 ## Present the changelog from Core
 
 Render `CHANGELOG.md` directly from the pinned revision. Group or filter the release entries as the Website needs,

@@ -103,6 +103,8 @@
 - `--ab-file-input-fg` now changes the color of the file name. It did nothing before, because the field set its text
   color directly.
 - Removed `--ab-sidebar-padding`. Nothing in the sidebar read it, so no page changes.
+- Every component page now has a "Do and don't" section: short pairs of advice on when to use the component, how to
+  word it, and what to use instead. A unit test checks that each page has one.
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

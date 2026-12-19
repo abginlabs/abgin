@@ -130,6 +130,13 @@ With reduced motion every change fades instead of sliding or growing. A swipe st
 
 The motion follows the smooth spring of the theme, `--ab-spring-smooth-response`, and the fades the snappy one.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use screens to go deeper: a list that opens a detail. | Use screens to switch between tabs. Tabs change without a slide. |
+| Give every screen after the first a Back link. | Nest so deep that people lose their way. Three levels is plenty. |
+
 ## Accessibility
 
 - Every screen is a real part of the page, and the address names the one you see, so links, bookmarks, and the back

@@ -108,6 +108,13 @@ With reduced motion the script moves the row at once. A finger still moves it, b
 | `--ab-swipe-radius` | pill | The corners of the actions |
 | `--ab-swipe-text` | footnote size | The size of the action labels |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use swipe actions for quick, common actions on rows, like archive or delete. | Make swiping the only way. Offer the same actions in a menu or on the detail screen. |
+| Put the destructive action at the far end, in red. | Put more than three actions on one side. |
+
 ## Accessibility
 
 - The actions are real buttons in the page, after the row. Tab, screen readers, and voice control reach them without
