@@ -95,10 +95,10 @@ never plain inline text: Safari would spread the glass over the whole box of the
 ### Letters that bend the picture (Optical)
 
 With the Optical glass engine running and a picture marked `data-backdrop-source` behind the text, the letters become
-thick glass. Each stroke is a rounded piece of glass: its edges bend the picture inward, its middle shows it as it is,
-and a highlight catches the top edges. The engine paints this inside the text, behind the letters, so they stay real
-text. Nothing changes in your markup. Put the text in a [background scene](../BACKGROUND.md) whose picture has
-`data-backdrop-source`:
+thick, clear glass. Each stroke is a rounded piece of glass: its edges bend the picture inward, its middle shows it as
+it is, and a highlight catches the top edges. This glass is clearer than the CSS glass, so the bending shows. The engine
+paints this inside the text, behind the letters, so they stay real text. Nothing changes in your markup. Put the text in
+a [background scene](../BACKGROUND.md) whose picture has `data-backdrop-source`:
 
 ```html
 <time class="display-text display-text-xl" datetime="09:41">9:41</time>
