@@ -18,6 +18,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   combobox: ["combobox", async () => (await import("./combobox.ts")).combobox],
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
+  meter: ["meter-circle", async () => (await import("./meter.ts")).meter],
   "page-control": ["page-control", async () => (await import("./page-control.ts")).pageControl],
   picker: ["picker", async () => (await import("./picker.ts")).picker],
   stepper: ["stepper", async () => (await import("./stepper.ts")).stepper],

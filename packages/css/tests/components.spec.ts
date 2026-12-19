@@ -65,6 +65,7 @@ const OPTIONAL = [
   "indicator",
   "kbd",
   "list",
+  "meter",
   "page-control",
   "picker",
   "rating",
@@ -213,7 +214,7 @@ describe("the component registry (D-88)", () => {
   it("has one class for both appearances and excludes unimplemented components", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
-    expect(all.filter((c) => /^(stat|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
+    expect(all.filter((c) => /^(stat|stack|footer)(-|$)/.test(c))).toEqual([]);
   });
 
   it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {
@@ -534,6 +535,7 @@ describe("component stylesheets", () => {
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
     // A moving screen changes its progress in every frame; it does not inherit, so nothing inside the screen restyles.
+    // A meter's ring turns its value into a number that can animate; it does not inherit either.
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
@@ -545,6 +547,7 @@ describe("component stylesheets", () => {
             : []),
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
           ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
+          ...(name === "meter" ? ["--ab-meter-value"] : []),
         ]),
       );
       expect(css, name).not.toMatch(/!important/);
@@ -636,6 +639,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
   const MOVES_LAYOUT: Readonly<Record<string, readonly string[]>> = {
     // The fill grows inside its track.
     "components/progress.css": ["inline-size"],
+    // So does the value of a meter bar.
+    "components/meter.css": ["inline-size"],
     // The sheet floats above the page, and its height follows its detent.
     "components/sheet.css": ["block-size", "inset"],
     // Collapsing the sidebar is meant to widen the page.

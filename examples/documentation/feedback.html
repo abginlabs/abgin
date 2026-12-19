@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
     <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
+    <link rel="stylesheet" href="@abgin/css/components/meter.css" />
     <link rel="stylesheet" href="@abgin/css/components/skeleton.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/feedback.ts"></script>
@@ -34,6 +35,39 @@
         </p>
       </section>
       <p id="task-result" role="status" aria-atomic="true">Ready to check the release.</p>
+
+      <section id="meter" aria-labelledby="storage-title">
+        <h2 id="storage-title">Release storage</h2>
+        <p>A meter shows how much there is. It turns amber as the space runs low, and red when it is almost full.</p>
+        <div class="example-row">
+          <meter
+            class="meter meter-circle meter-lg"
+            id="storage-ring"
+            value="7.8"
+            min="0"
+            max="10"
+            aria-labelledby="storage-title"
+          ></meter>
+          <div class="field">
+            <label for="storage" class="field-label" id="storage-text">7.8 GB of 10 GB used</label>
+            <meter
+              class="meter"
+              id="storage"
+              value="7.8"
+              min="0"
+              max="10"
+              low="6"
+              high="9"
+              optimum="2"
+              aria-describedby="storage-text"
+            ></meter>
+          </div>
+        </div>
+        <div class="example-row">
+          <button type="button" class="btn" id="storage-free">Delete old builds</button>
+          <button type="button" class="btn btn-outline" id="storage-add">Add a build</button>
+        </div>
+      </section>
 
       <section id="skeleton" aria-labelledby="people-title">
         <h2 id="people-title">Reviewers</h2>

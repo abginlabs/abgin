@@ -108,6 +108,10 @@
       "types": "./dist/calendar.d.ts",
       "default": "./dist/calendar.js"
     },
+    "./meter": {
+      "types": "./dist/meter.d.ts",
+      "default": "./dist/meter.js"
+    },
     "./page-control": {
       "types": "./dist/page-control.d.ts",
       "default": "./dist/page-control.js"
