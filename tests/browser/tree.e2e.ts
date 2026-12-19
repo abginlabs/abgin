@@ -10,7 +10,7 @@ const SHEETS = [CSS.all, "/packages/css/dist/components/tree.css"];
 /** A project: src (open) with main.ts and a closed lib folder, a closed docs folder, and README.md. */
 const TREE = (extra = "", attributes = ""): string =>
   `<style>body { margin: 0; padding: 20px } #t { inline-size: 320px }</style>
-   <button type="button" id="before">Before</button>
+   <button type="button" class="btn" id="before">Before</button>
    <ul class="tree ${extra}" id="t" aria-label="Project" ${attributes}>
      <li>
        <details id="src" open>
@@ -37,7 +37,7 @@ const TREE = (extra = "", attributes = ""): string =>
      </li>
      <li><button type="button" class="tree-item" id="readme">README.md</button></li>
    </ul>
-   <button type="button" id="after">After</button>`;
+   <button type="button" class="btn" id="after">After</button>`;
 
 const mount = (page: Page): Promise<void> =>
   page.evaluate(async () => {
