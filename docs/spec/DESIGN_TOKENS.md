@@ -38,7 +38,7 @@ names gain the class prefix when one is configured
 |---|---|---|---|---|---|
 | Theme | `data-theme` | `light`, `dark`, `auto`, custom | `auto` | Color, elevation colors, material tint colors | Layout, size, shape, behavior |
 | Design | `data-design` | `standard`, `glass`, or a pack name | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
-| Shape dial | `data-shape` | `square`, `soft`, `regular`, `round` | `regular`, or the design's own | Control, container, and indicator radii | Pills, color, size |
+| Shape dial | `data-shape` | `square`, `soft`, `regular`, `round` | `regular`, or the design's own | Control, container, and indicator radii | Pills and circles, color, size |
 | Density dial | `data-density` | `compact`, `regular`, `roomy` | `regular`, or the design's own | Control heights and padding, the spacing unit | Text size, radii, color |
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
 | Quality | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` | Glass effect fidelity only | Anything in the standard appearance; layout |
@@ -766,7 +766,7 @@ Two numbers change the feel of a whole page or any part of it without touching c
 
 | Dial | Number | Attribute | What one step does |
 |---|---|---|---|
-| Roundness | `--ab-roundness`, `0` to `2`, built-in `1` | `data-shape`: `square` 0, `soft` 0.5, `regular` 1, `round` 2 | Multiplies `--ab-radius-control`, `--ab-radius-container`, and `--ab-radius-indicator` |
+| Roundness | `--ab-roundness`, `0` to `2`, built-in `1` | `data-shape`: `square` 0, `soft` 0.5, `regular` 1, `round` 2 | Multiplies `--ab-radius-control`, `--ab-radius-container`, `--ab-radius-indicator`, and the corners of lists and sheets |
 | Density | `--ab-density`, `-1`, `0`, or `1` | `data-density`: `compact` -1, `regular` 0, `roomy` 1 | Moves every `--ab-control-height-<size>` by 0.25rem, every `--ab-control-padding-<size>` by 0.125rem, and `--ab-space` by 0.05rem |
 
 ```html
@@ -775,8 +775,9 @@ Two numbers change the feel of a whole page or any part of it without touching c
 ```
 
 The radius and size tokens are formulas of the two numbers, worked out again on every element that carries
-`data-design`, `data-shape`, or `data-density`, so a nested region follows its own dials. The pill radius stays a
-capsule. `configure({ shape, density })` from `@abgin/core/config` writes the attributes, and a theme from
+`data-design`, `data-shape`, or `data-density`, so a nested region follows its own dials. Pills and circles keep
+their shape: many of them carry meaning (a radio mark, a page dot, a slider thumb), so `--ab-radius-pill` is not a
+dial. A pack that wants square capsules sets the component tokens, such as `--ab-segmented-radius`. `configure({ shape, density })` from `@abgin/core/config` writes the attributes, and a theme from
 `@abgin/css/theme` sets the numbers themselves (`roundness`, `density`).
 
 A pack can give the dials a starting point by setting `--ab-roundness` or `--ab-density` on its `[data-design]` rule.

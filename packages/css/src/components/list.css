@@ -7,7 +7,7 @@
 @layer abgin.components {
   .list {
     --ab-list-bg: color-mix(in oklab, var(--ab-color-base-content) 5%, var(--ab-color-base-100));
-    --ab-list-radius: 1.625rem;
+    --ab-list-radius: calc(1.625rem * var(--ab-roundness, 1));
     --ab-list-separator: color-mix(in oklab, var(--ab-color-base-content) 14%, transparent);
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
     --ab-list-padding: 1rem;
@@ -17,7 +17,7 @@
     --ab-list-font-size: initial;
     --ab-list-gap: 0.75rem;
     --ab-list-leading-size: 1.875rem;
-    --ab-list-leading-radius: 0.5rem;
+    --ab-list-leading-radius: calc(0.5rem * var(--ab-roundness, 1));
     --ab-list-leading-bg: var(--ab-color-primary);
     --ab-list-leading-color: var(--ab-color-primary-content);
 
