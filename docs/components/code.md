@@ -16,6 +16,9 @@ The same optional sheet styles inline literals, filenames, examples, and command
 </figure>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=code), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [annotated source example](../../examples/documentation/code.html#code) shows how to keep Clipboard text exact while styling lines and displaying a language label.
 
 ## Classes
@@ -37,6 +40,13 @@ The [annotated source example](../../examples/documentation/code.html#code) show
 |---|---|
 | Anything | Code doesn't move. Long lines scroll inside the block |
 | Copy | The copy button presses like any [button](button.md) |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep examples short and ready to paste. | Paste a whole file where three lines make the point. |
+| Use `code-block-terminal` for commands, and keep the prompt out of the copied text. | Use a code block for one word. Inline `<code>` fits there. |
 
 ## Accessibility
 

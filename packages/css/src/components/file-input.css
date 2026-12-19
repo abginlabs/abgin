@@ -18,10 +18,11 @@
     /* A soft wash of the field's color, gray without one. */
     --ab-private-file-input-wash: var(--ab-file-input-color, var(--ab-color-base-content));
     --ab-private-file-input-mix: var(--ab-state-soft-mix);
+    /* The name of the chosen file is quiet, beside the button. */
+    --ab-file-input-fg: var(--ab-color-muted);
 
     padding-block: var(--ab-file-input-inset);
     padding-inline-start: var(--ab-file-input-inset);
-    color: var(--ab-color-muted);
     cursor: pointer;
   }
   .file-input::file-selector-button {

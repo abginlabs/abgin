@@ -1,0 +1,15 @@
+{
+  "name": "steps",
+  "base": "steps",
+  "category": "navigation",
+  "native": "<ol> with aria-current=\"step\" on the current item",
+  "optional": true,
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["vertical"]
+  },
+  "defaults": { "color": "primary" },
+  "color": ["content"],
+  "surfaces": []
+}

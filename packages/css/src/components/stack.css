@@ -1,0 +1,77 @@
+/* Stack: things in a column or a row, with even space between them, like the stacks of SwiftUI.
+   <div class="stack">…</div>                   one under the other, as wide as the stack
+   <div class="stack stack-horizontal">…</div>  side by side, centered on one line, wrapping when there isn't room
+   <div class="stack stack-layered">…</div>     on top of each other, such as text over a picture
+   A <span class="stack-spacer"></span> takes all the room that is left, so what comes after it goes to the far end.
+   stack-start, stack-center, and stack-end line things up across the stack. The size is the space between. */
+
+@layer abgin.components {
+  .stack {
+    --ab-stack-gap: calc(var(--ab-space) * 3);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-stack-gap);
+    min-inline-size: 0;
+  }
+
+  .stack-horizontal {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  /* Every child in the same place; the last one on top. */
+  .stack-layered {
+    display: grid;
+    grid-template-areas: "layer";
+    place-items: stretch;
+  }
+  .stack-layered > * {
+    grid-area: layer;
+    min-inline-size: 0;
+  }
+
+  .stack-spacer {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+  .stack-layered > .stack-spacer {
+    display: none;
+  }
+
+  .stack-start {
+    align-items: start;
+  }
+  .stack-center {
+    align-items: center;
+  }
+  .stack-end {
+    align-items: end;
+  }
+  .stack-layered:where(.stack-start) {
+    place-items: start;
+  }
+  .stack-layered:where(.stack-center) {
+    place-items: center;
+  }
+  .stack-layered:where(.stack-end) {
+    place-items: end;
+  }
+
+  .stack-xs {
+    --ab-stack-gap: calc(var(--ab-space) * 1);
+  }
+  .stack-sm {
+    --ab-stack-gap: calc(var(--ab-space) * 2);
+  }
+  .stack-md {
+    --ab-stack-gap: calc(var(--ab-space) * 3);
+  }
+  .stack-lg {
+    --ab-stack-gap: calc(var(--ab-space) * 5);
+  }
+  .stack-xl {
+    --ab-stack-gap: calc(var(--ab-space) * 8);
+  }
+}

@@ -1588,6 +1588,49 @@ Deviations from D-33 and their reasons:
 - **Size:** each behavior that uses it has a budget in `tests/size/budgets.json` (`js-toggle`).
 - **Part of the Phase 1 plan** (step 4, the Toggle pilot) the maintainer agreed to.
 
+### D-110 Themes made from a few choices (Accepted, 2026-12-19)
+
+- **Problem:** a custom theme could set color tokens, but the legibility floors, the text shares of colored text, and
+  the glass shares were worked out by the token build for the built-in themes only. A custom primary kept the floors
+  of the built-in blue, and nothing checked its contrast.
+- **Decision:** `@abgin/css/theme` makes a complete light and dark theme from a few choices (three colors, grays,
+  roundness, density, glass preset, motion pace) and the built-in tokens in `@abgin/css/tokens.json`. The derivation
+  moves from the build script into `src/theme.ts` (`deriveTheme`), and the build uses it for the built-in themes, so
+  both always measure the same way. The color math moves to `src/color.ts` with it.
+- **Glass reads every share from the theme.** The glass and vivid rules used to write a share into the rule when both
+  built-in themes had the same value, which a custom theme couldn't change. They now always read
+  `--ab-private-ink-<role>-base`, `-glass`, and the vivid shares, which every theme block declares.
+- **Colors:** in light a picked color stays as it is unless its text can't reach 4.5:1; in dark, colors darker than
+  72% lightness are lifted to it, as the built-in dark colors are. The text on a color is the light or dark one that
+  reads. The focus ring takes the primary hue at 9:1 against its halo.
+- **Output:** without a name the CSS takes the place of the built-in themes and lists only what differs from them; with
+  a name it is a complete pair of themes (`<name>`, `<name>-dark`). The theme builder page in the examples shows the
+  kit live and reports every check.
+- **Part of the Phase 2 plan** (step 2, the theme builder) the maintainer agreed to.
+
+### D-111 Starters and a create command (Accepted, 2026-12-19; adds a package to ARCHITECTURE.md section 3)
+
+- **Problem:** a new user had to copy files from the quick start and pick stylesheets by hand before seeing anything
+  that looked like an app. The examples held good starting points (Fern, and now a dashboard and a landing page), but
+  nothing turned them into a project.
+- **Decision:** a new package, `@abgin/create`, so `npm create @abgin@latest my-app` writes a small Vite project from
+  one of three starters (`app`, `dashboard`, `landing`) and prints the next commands. `--color` writes
+  `src/theme.css` with `@abgin/css/theme` (D-110). `createApp()` does the same from code.
+- **One source:** each starter is an example page in `examples/documentation`, with its own browser tests (axe in four
+  looks). The package build copies the page, its script, its stylesheet, and the local modules the script imports
+  into `templates/`. The Abgin stylesheets the page links become imports at the top of `src/main.ts`, because the
+  Vite dev server does not resolve package names in `<link>`. The build fails if a page names a file a starter can't
+  carry.
+- **Node.js only:** it is the one package that runs in Node.js and never in a browser, so the boundary check lets its
+  source use Node.js built-ins, and its only Abgin dependency is `@abgin/css`. It ships `templates/` beside `dist/`.
+- **Versions:** a new app pins `@abgin/css`, `@abgin/core`, and `@abgin/ui` at the version of the command (they are
+  released together), and Vite and TypeScript at the versions in the workspace catalog.
+- **Evidence:** unit tests make every starter and compare it with its page; `tools/consumers.ts` installs the packed
+  command, makes an app from each starter, installs it from the packed packages, and runs its `npm run build`.
+- **Release:** the release list has eight packages. npm can't set up trusted publishing for a package that doesn't
+  exist yet, so the maintainer publishes `@abgin/create` by hand once (see [releasing](RELEASING.md)).
+- **Part of the Phase 2 plan** (step 3, starters and a create command) the maintainer agreed to.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

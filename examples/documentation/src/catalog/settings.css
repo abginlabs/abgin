@@ -36,10 +36,20 @@
   margin-block-end: 1.5rem;
 }
 
+:root {
+  /* The profile color, picked in the account sheet: a swatch, or any color from the well. */
+  --settings-profile: oklch(0.55 0.2 270);
+  --settings-profile-fill: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--settings-profile) 60%, white),
+    var(--settings-profile)
+  );
+}
+
 .settings-example-avatar {
   --ab-list-leading-size: 3.75rem;
   --ab-list-leading-radius: 50%;
-  --ab-list-leading-bg: linear-gradient(160deg, oklch(0.78 0.12 220), oklch(0.55 0.2 270));
+  --ab-list-leading-bg: var(--settings-profile-fill);
   --ab-list-leading-color: white;
 
   background: var(--ab-list-leading-bg);
@@ -75,7 +85,7 @@
   inline-size: 5.5rem;
   block-size: 5.5rem;
   border-radius: 50%;
-  background: linear-gradient(160deg, oklch(0.78 0.12 220), oklch(0.55 0.2 270));
+  background: var(--settings-profile-fill);
   color: white;
   font-size: 2rem;
   font-weight: 600;
@@ -83,10 +93,16 @@
 
 .settings-example-name {
   flex: none;
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-size: 1.375rem;
   font-weight: 700;
   text-align: center;
+}
+
+.settings-example-colors {
+  flex: none;
+  justify-content: center;
+  margin-block-end: 0.5rem;
 }
 
 .settings-tile-orange {

@@ -18,6 +18,19 @@ main > form {
   max-inline-size: 42rem;
 }
 
+/* A title with buttons at its end, such as the previous and next buttons of a carousel. */
+.example-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+
+.example-heading-row > :first-child {
+  flex: 1;
+  margin: 0;
+}
+
 .example-list {
   display: grid;
   gap: 0.5rem;
@@ -33,21 +46,6 @@ main > form {
 
 .example-wide-table {
   min-inline-size: 39rem;
-}
-
-/* A row of cards you swipe through, one at a time, for the page control. */
-.example-pages {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.example-pages > * {
-  flex: 0 0 100%;
-  scroll-snap-align: center;
 }
 
 /* A short list of people, for the skeleton in the feedback example. */

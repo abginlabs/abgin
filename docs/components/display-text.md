@@ -17,6 +17,9 @@ stylesheet. For the glass letters, also import `@abgin/css/glass/display-text.cs
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=display-text), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 It needs no JavaScript. The letters stay real text, so screen readers read them, and people can select and copy them.
 To keep a clock current, change the text as you would anywhere else; the glass follows the new digits.
 
@@ -50,12 +53,19 @@ Without a color class the glass is clear, with a white light from above. Add a s
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-display-text-size` | 72 px | The text size. The size classes set it. |
+| `--ab-display-text-size` | `72px` | The text size. The size classes set it. |
 | `--ab-display-text-weight` | bold | The weight. Heavy weights give the glass more room to show. |
 | `--ab-display-text-tracking` | -0.03em | Space between letters. |
 | `--ab-display-text-color` | text color | The tint in Glass and the text color in Standard. The color classes set it. |
 | `--ab-display-text-blur` | 0.05em | How much the page behind the letters is blurred. `0` makes them clear. |
 | `--ab-display-text-rim`, `--ab-display-text-rim-width` | white at 60%, 0.016em | The rim of light along the edges. |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for one big thing on a screen: a time, a price, a score. | Set paragraphs or headings people read in it. |
+| Keep it to a few characters. | Put glass letters over a busy, low-contrast picture where they get hard to read. |
 
 ## Accessibility
 

@@ -17,6 +17,9 @@ For the glass look, also import `@abgin/css/glass/stepper.css`. The buttons need
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=stepper), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { stepper } from "@abgin/ui/stepper";
 
@@ -79,8 +82,8 @@ With reduced motion the light stays and nothing sinks.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-stepper-height` | 40 px | The height. The size classes set it. |
-| `--ab-stepper-font-size` | 14 px | The size of the number. The − and + are a little larger. |
+| `--ab-stepper-height` | `40px` | The height. The size classes set it. |
+| `--ab-stepper-font-size` | `14px` | The size of the number. The − and + are a little larger. |
 | `--ab-stepper-color` | text color | The color of the − and +. The color classes set it. |
 | `--ab-stepper-bg` | `base-200` | The fill of the capsule. |
 | `--ab-stepper-radius` | pill | The corners. |
@@ -97,6 +100,13 @@ If a script sets `input.value` itself, fire an `input` event after it, so the bu
 Changes to `min`, `max`, `step`, `disabled`, and `readonly` are noticed by themselves.
 
 To step from a script, use `step(input, up)`. It steps like a button would and fires `input`.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for small numbers people change by one, like guests or tickets. | Use it for a big range like a price. People would press a hundred times. |
+| Set `min` and `max`, so the buttons fade at the ends. | Leave it without a visible label. |
 
 ## Accessibility
 

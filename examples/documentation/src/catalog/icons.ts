@@ -173,6 +173,31 @@ const ICONS: Readonly<Record<string, IconShape>> = {
     fill: "none",
     body: '<path d="M5.5 19.5C5 11 10 5 19.5 4.5 20 14 14 19.5 6.5 19M5.5 19.5l8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
   },
+  chart: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />',
+  },
+  box: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5zM4 7.5l8 3.5 8-3.5M12 11v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />',
+  },
+  sun: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />',
+  },
+  sparkle: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 3.5c.6 4.4 2.4 6.3 7 7-4.6.7-6.4 2.6-7 7-.6-4.4-2.4-6.3-7-7 4.6-.7 6.4-2.6 7-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />',
+  },
+  shield: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6zM9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
   "search-thin": {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -188,11 +213,11 @@ export function drawIcons(root: ParentNode = document): void {
     const shape = ICONS[slot.dataset["icon"] ?? ""];
     if (!shape) continue;
     const svg = document.createElementNS(SVG, "svg");
+    if (slot.className) svg.setAttribute("class", slot.className);
     svg.setAttribute("viewBox", shape.viewBox);
     if (shape.fill) svg.setAttribute("fill", shape.fill);
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
-    if (slot.className) svg.setAttribute("class", slot.className);
     svg.innerHTML = shape.body;
     slot.replaceWith(svg);
   }

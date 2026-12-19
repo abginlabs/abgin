@@ -13,6 +13,21 @@
   margin-block-start: 1rem;
 }
 
+/* The spinner of pull to refresh sits above the content, out of the flow. */
+.screens-example-body > .refresh-indicator + * {
+  margin-block-start: 0;
+}
+
+.screens-example-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--ab-color-muted);
+  font-size: 0.875rem;
+}
+
 .screens-example-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));

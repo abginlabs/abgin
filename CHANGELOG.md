@@ -87,6 +87,121 @@
   glass text. It works in Standard and Glass, light and dark, and in English or Persian, right to left.
 - An avatar in a list row's leading tile now takes the size of the tile and keeps its own circle and color, and an
   indicator on it is no longer cut off ([list](docs/components/list.md#icon-tiles)).
+- New component playground in the examples ([playground.html](examples/documentation/playground.html)). Pick any of
+  the 57 components and change its color, size, variant, shape, and state, switch between Standard and Glass, light and
+  dark, left to right and right to left, and a phone or a wide screen. The code below it is written from what the
+  preview shows, for plain HTML, React, and Vue, ready to copy. The token table lists every custom property of the
+  component with its default; type a value and the preview changes, and the CSS tab shows what to add to your
+  stylesheet. Every component page links to it, and the docs website can embed it
+  ([how](docs/website-handoff/documentation-consumption-guide.md#embed-the-playground-on-component-pages)).
+- The browser tests now run the automated accessibility checks on every component in the playground, in eight looks and
+  in each of its states. They found that a disabled calendar faded without saying so: `@abgin/ui/calendar` now marks it
+  `aria-disabled="true"` as well ([calendar](docs/components/calendar.md#disabled)).
+- The playground keeps its look, theme, direction, and width in the address, so a copied link opens the same view.
+- Every component page now has a "Customize it" table with every token of the component, its default, and what it
+  changes. 240 tokens were missing before; a unit test now fails when a page leaves one out.
+- `--ab-file-input-fg` now changes the color of the file name. It did nothing before, because the field set its text
+  color directly.
+- Removed `--ab-sidebar-padding`. Nothing in the sidebar read it, so no page changes.
+- Every component page now has a "Do and don't" section: short pairs of advice on when to use the component, how to
+  word it, and what to use instead. A unit test checks that each page has one.
+- The sidebar preview in the playground no longer scrolls by 12px. The sidebar's top margin went through the page and
+  made it taller than the frame; the browser tests now check that no preview scrolls inside its frame. Token defaults in
+  the "Customize it" tables are all written as code now (`12px`, not 12 px).
+- New theme builder in the examples ([theme-builder.html](examples/documentation/theme-builder.html)). Pick your brand
+  colors, the grays, corners, density, glass, and motion, and watch the whole kit change in light and dark, in Standard
+  and Glass. Every color is checked for contrast as you go, and the theme comes out as CSS to load after Abgin, or as
+  the JavaScript that makes it ([make your own theme](docs/THEMES.md)).
+- New `@abgin/css/theme`: `createTheme` makes a complete light and dark theme from a few choices, and `themeCss` writes
+  it. It works out what your colors need (their text colors, a dark version, the glass floors, and how much text color
+  colored text mixes in) the same way the build does for the built-in themes, which now use it too (D-110).
+- Glass and the vivid material now read every share of the text color from the theme, so a theme of your own changes
+  them as well. Before, shares that were the same in both built-in themes were written into the rules.
+- The theme builder names every row of options (Grays, Density, Glass, Motion), its reset button says "Use built-in",
+  and the corners show a percentage. Its browser tests now run in WebKit too.
+- Two new starter pages in the examples, built only from Abgin components: a dashboard
+  ([dashboard.html](examples/documentation/dashboard.html)) with figures, a sales chart, best sellers, and a table of
+  orders you can search, page through, and change from a menu on each row; and a landing page
+  ([landing.html](examples/documentation/landing.html)) with a hero, features, steps, stories, prices that switch
+  between monthly and yearly, questions, and a sign-up form. Both work in Standard and Glass, light and dark, and fit a
+  phone. With Fern, they are the starters for new apps.
+- Text hidden with `visually-hidden` inside a `table-scroll` no longer makes the page wider on a phone. The scroller is
+  positioned now, so the hidden text stays inside it.
+- In a shell on a narrow screen, the slide-in sidebar no longer shows its collapse button. The panel closes instead of
+  folding into a rail, so the button had nothing to do there.
+- New `@abgin/create`: start a new app with `npm create @abgin@latest my-app`. It asks for a starter (the Fern phone
+  app, the dashboard, or the landing page), writes a small Vite project, and says what to type next. `--color` starts
+  the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
+  so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
+  placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New Glass check for real phones (`apps/playground/device-check.html`). Press Start and it scrolls a small app in
+  Standard, in Glass, in Glass without blur, and with the optical engine at full and at automatic quality, then says in
+  plain words how smooth each was and whether automatic quality stepped down in time. A cloud machine can't stand in for
+  a weak phone, so releases are now checked this way on a low-end Android phone and an older iPhone
+  ([checking a real device](docs/spec/RENDERING_STRATEGY.md#checking-a-real-device)). The optical scene of the
+  performance lab no longer needs `OffscreenCanvas`, which Safari before 16.4 lacks.
+- New pull to refresh (`refresh`, `refresh-indicator`): pull the top of a list down to check for new things, as in
+  Mail on iPhone. While the area has `aria-busy="true"`, the content moves down to make room and a spinner of eight
+  spokes turns above it, so the CSS works with any script. The optional `@abgin/ui/refresh` adds the pull itself: the
+  content follows the finger, harder the further it goes, the spokes appear one by one, and past the spinner's height
+  it sends an `abgin:refresh` event. Hand your work to `event.detail.waitUntil()` and the spinner stops when it is
+  done. Pulling only works on touch screens, so keep a Refresh button for a mouse; `startRefresh()` runs the same
+  update from it. The Trips example checks for new trips this way ([pull to refresh](docs/components/refresh.md)).
+- New carousel (`carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`,
+  `carousel-center`): a row of things you swipe through sideways, such as featured apps, photos, or a shelf of cards,
+  that stops at each item as on iPhone. It scrolls with a finger, a trackpad, or the arrow keys without a script.
+  `--ab-carousel-size` makes items narrower so the next one peeks in, and `carousel-center` stops each in the middle.
+  The optional `@abgin/ui/carousel` adds previous and next buttons for a mouse, glass ones in Glass, that glide a page
+  at a time and fade out at the ends. The highlights in the navigation example are a carousel now, with the page
+  control under it ([carousel](docs/components/carousel.md)).
+- New code entry (`code-entry`): a box for each character of a short code, such as the six digits a text message
+  sends when you sign in. It is one ordinary field inside a `<div class="code-entry">`, so typing, deleting, pasting,
+  and the code the phone offers from a message all work, and a screen reader hears one field. `maxlength` sets how many
+  boxes, from 4 to 8. The optional `@abgin/ui/code-entry` rings the box the next character goes in and blinks a caret
+  in its middle, as on iPhone; a refused code turns the boxes red and shakes them once. The data entry example has a
+  "Confirm it's you" form ([code entry](docs/components/code-entry.md)).
+- New color well (`color-well`, `color-well-group`): pick a color, as on iOS. On `<input type="color">` it is a round
+  well with a rainbow ring around the color picked so far, and a tap opens the system's picker. On radio buttons it
+  makes swatches, a few ready colors, where a color class or `--ab-color-well-color` gives each its color and the
+  chosen one gets a ring. The settings example has profile colors in the account sheet, and the theme builder uses a
+  well beside each color ([color well](docs/components/color-well.md)).
+- New floating action button (`fab`, `fab-start`): the one main action of a screen, such as New note, in a button that
+  floats over the page in the bottom corner. Add `fab` to a button; the button classes give it its color, size, and
+  round shape. It keeps clear of the screen's safe areas, rises above a fixed tab bar, lifts off the page with a shadow,
+  and pops in when it appears. The dashboard starter shows a New order button at phone width
+  ([floating action button](docs/components/fab.md)).
+- New stack (`stack`, `stack-horizontal`, `stack-layered`, `stack-spacer`): things in a column, a row, or on top of
+  each other, with even space between them, like the stacks of SwiftUI. A row centers things on the line and wraps when
+  there isn't room; layers put every child in the same place, such as a caption over a photo. A `stack-spacer` takes the
+  room that is left and pushes what follows to the far end. `stack-start`, `stack-center`, and `stack-end` line things
+  up, and the sizes set the space between, from 4 to 32 px. The landing starter uses stacks for its buttons and plan
+  names ([stack](docs/components/stack.md)).
+- New timeline (`timeline`, `timeline-icon`): what happened, and when, in order, such as the history of an order or a
+  release. An `<ol>` where each item is an event with a dot on a line: a `<time>` shows first, small and gray, a
+  `<strong>` or a heading names the event, and a `<p>` adds quiet words. `aria-current="time"` marks now with a ring,
+  and the events after it get hollow dots and a dashed line. A `timeline-icon` takes the place of a dot, and a color
+  class on one item colors that event alone. The reading example has a release history
+  ([timeline](docs/components/timeline.md)).
+- New statistic (`stat`, `stat-plain`): a few key figures at a glance, such as revenue, orders, and new customers. A
+  `<dl>` with a `<div>` for each figure: the `<dt>` names it, the first `<dd>` is the number, and any other `<dd>` is a
+  note. No classes inside. The figures share one surface with thin lines between them, and wrap onto more rows on a
+  phone without leaving a stray line at an edge. `stat-plain` leaves the surface out. The dashboard starter's four
+  figures use it now ([statistic](docs/components/stat.md)).
+- New meter (`meter`, `meter-circle`): how much of something there is, such as storage or a battery. On a `<meter>`
+  it is a bar that keeps its color in the good region and turns amber and red in the fair and poor ones, from the
+  meter's `low`, `high`, and `optimum`. `meter-circle` makes a ring with round ends, like the rings of Apple Watch, on a
+  `<meter>` or on a `<progress>` for a download; without a value, a progress ring turns. Chrome and Edge read the
+  value of the ring in CSS; the new `@abgin/ui/meter` passes it on in Firefox and Safari, as `--ab-meter-value`. The
+  dashboard starter's best sellers are meters now ([meter](docs/components/meter.md)).
+- New steps (`steps`, `steps-vertical`): where someone is in a task of a few parts, such as a checkout. An `<ol>` with
+  `aria-current="step"` on the current step is all it takes: the steps before it show a check and the line between them
+  fills, the current one takes the color with a soft ring, and the rest wait in gray. A link in a step makes the whole
+  step a link, and `steps-vertical` stacks them with the name beside each circle ([steps](docs/components/steps.md)).
+- New rating (`rating`): stars to pick from, or stars that show a score. Put radio buttons in a `<fieldset
+  class="rating">`, one per star: the chosen star and the ones before it fill, a mouse lights them up before the click,
+  and a form sends the value without a script. `<meter class="rating" value="4.5" max="5">` shows a score, with part of
+  a star for a half. Gold by default, with the other colors and sizes xs to xl; empty stars are outlined, as on iPhone
+  ([rating](docs/components/rating.md)).
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

@@ -12,6 +12,9 @@ Use radio buttons for one choice from a set, such as a billing interval.
 </fieldset>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=radio), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [radio group in the form example](../../examples/documentation/data-entry.html#radio). The legend gives the group context and the browser handles arrow-key selection.
 
 ## Classes
@@ -37,6 +40,27 @@ The default color is primary.
 | Disabled | Faded to `--ab-state-disabled-opacity`, nothing moves |
 
 With reduced motion the circle doesn't move; the colors still change.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-radio-color` | primary | The fill when chosen. The color classes set it |
+| `--ab-radio-content` | primary content | The dot |
+| `--ab-radio-text` | the color, deep enough to see | The line when chosen |
+| `--ab-radio-size` | `1.25rem` | The size of the circle. The size classes set it, from `0.875rem` to `1.75rem` |
+| `--ab-radio-bg` | base 100 | The fill when not chosen |
+| `--ab-radio-border` | the strong border color | The line when not chosen |
+| `--ab-radio-radius` | `--ab-radius-pill` | The corners. Keep it round: a square reads as a checkbox |
+| `--ab-radio-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the circle without making it look bigger |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use radios for two to six options where people pick one, all in sight. | Use a radio for one on-or-off choice. A [checkbox](checkbox.md) or a [toggle](toggle.md) fits that. |
+| Put them in a `fieldset` whose `legend` asks the question. | Use radios for a long list. A [select](select.md) is shorter. |
+| Check a sensible default when there is one. | Make a radio square. People read that as a checkbox. |
 
 ## Accessibility
 

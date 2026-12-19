@@ -183,6 +183,37 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    component: "rating",
+    html: `<fieldset class="rating" id="p" {off}><legend class="visually-hidden">Stay</legend>
+      <input type="radio" name="r" value="1" aria-label="1 star"><input type="radio" name="r" value="2" aria-label="2 stars" checked></fieldset>`,
+    off: "disabled",
+  },
+  {
+    // One star of a rating.
+    component: "rating",
+    html: `<fieldset class="rating"><legend class="visually-hidden">Stay</legend>
+      <input type="radio" name="r" value="1" aria-label="1 star" checked><input type="radio" name="r" value="2" aria-label="2 stars" id="p" {off}></fieldset>`,
+    off: "disabled",
+  },
+  {
+    component: "code-entry",
+    html: '<div class="code-entry" id="p"><input maxlength="6" aria-label="Code" value="12" {off}></div>',
+    off: "disabled",
+  },
+  {
+    component: "color-well",
+    html: '<input class="color-well" type="color" value="#0a84ff" aria-label="Color" id="p" {off}>',
+    off: "disabled",
+  },
+  {
+    // One swatch of a row.
+    component: "color-well",
+    html: `<fieldset class="color-well-group"><legend class="visually-hidden">Tag</legend>
+      <input class="color-well color-well-primary" type="radio" name="c" aria-label="Blue" checked>
+      <input class="color-well color-well-error" type="radio" name="c" aria-label="Red" id="p" {off}></fieldset>`,
+    off: "disabled",
+  },
+  {
     // The whole calendar, when its input is disabled. The days are what @abgin/ui/calendar draws.
     component: "calendar",
     html: `<div class="calendar" id="p" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day" {off}>
@@ -239,6 +270,7 @@ const CONTENT: Record<string, string> = {
   badge: "content",
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
+  carousel: "a row of your own items; at either end the script turns off the button that can go no further",
   code: "content; its copy button is a button",
   combobox: "a wrapper; its field is an input, which has its own disabled look and then shows no list",
   "context-menu": "a container; its items are menu items",
@@ -251,15 +283,22 @@ const CONTENT: Record<string, string> = {
   join: "groups buttons and fields, which have their own",
   indicator: "content; it marks something else, which has its own disabled look",
   kbd: "content",
+  meter: "content; it shows a value and has nothing to press",
+  fab: "it is a button, and a disabled one takes the look of a disabled button",
+  stack: "layout; it only places what is inside it, and each thing keeps its own disabled look",
+  stat: "content; it shows figures and has nothing to press",
+  timeline: "content; it shows events in order and has nothing to press",
   modal: "a container; its controls are buttons",
   navbar: "site navigation: hide a page you can't open instead of showing it disabled",
   "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
   progress: "content",
+  refresh: "a gesture and a spinner over content; where nothing can update, leave the script off",
   screen: "a whole screen of an app; its links and buttons have their own disabled look",
   shell: "a layout",
   skeleton: "content; a placeholder has nothing to press",
   spinner: "content",
+  steps: "content; a step people can't open yet is plain text instead of a link",
   swipe: "a row that slides; its actions are buttons",
   table: "content",
   toast: "content; its actions are buttons",

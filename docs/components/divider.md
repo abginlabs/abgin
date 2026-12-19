@@ -10,6 +10,9 @@ Use a divider to separate sections or items in a row. It can also display a shor
 <div class="divider" role="separator" aria-orientation="vertical"></div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=divider), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 In the [reading example](../../examples/documentation/reading.html#divider), a thematic break separates the release summary from the questions below.
 
 ## Classes
@@ -26,6 +29,20 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 | Moment | What you see |
 |---|---|
 | Anything | A divider is a line and doesn't move |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-divider-color` | the border color | The line. The color classes set it |
+| `--ab-divider-space` | `16px` | The space on each side of the line |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it to split groups that are different. | Put a divider between every item. Space separates things more quietly. |
+| Use a labeled divider for a choice between two ways, like "or" between sign-in buttons. | Use a divider as decoration under every heading. |
 
 ## Accessibility
 

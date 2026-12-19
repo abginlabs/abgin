@@ -21,6 +21,9 @@ Use a table for data that readers compare across rows and columns.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=table), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [selection example](../../examples/documentation/data-entry.html#table) uses a checkbox in each row, with application code updating the selected-row presentation. At narrow widths, the wrapper scrolls horizontally.
 
 ## Classes
@@ -41,6 +44,23 @@ Size modifiers set the row density. Use `table-scroll` to keep a wide table’s 
 | Moment | What you see |
 |---|---|
 | Anything | A table doesn't move. A wide one scrolls inside its wrapper |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-table-padding-block` | `10px` | The space above and below the text of a cell |
+| `--ab-table-padding-inline` | `16px` | The space at the start and end of a cell |
+| `--ab-table-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+| `--ab-table-border` | the border color | The lines between rows |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Line up numbers at the end, so the digits line up. | Put long paragraphs in cells. |
+| Give the table a caption or a heading. | Use a table to lay out a page. |
+| Let a wide table scroll sideways on a phone. | Squeeze every column into a phone screen until it can't be read. |
 
 ## Accessibility
 

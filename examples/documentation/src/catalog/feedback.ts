@@ -1,4 +1,5 @@
 import { createScope } from "@abgin/core/lifecycle";
+import { meter } from "@abgin/ui/meter";
 import { createToaster } from "@abgin/ui/toast";
 
 const scope = createScope();
@@ -86,6 +87,24 @@ function runTask(determinate: boolean) {
     }
   }, 450);
 }
+
+// Storage: both meters follow the same number. The ring needs @abgin/ui/meter in browsers that can't read its value in
+// CSS yet. The bar finds its own region from low and high; the ring takes the same color from a class.
+const ring = document.querySelector<HTMLMeterElement>("#storage-ring")!;
+const storage = document.querySelector<HTMLMeterElement>("#storage")!;
+const storageText = document.querySelector<HTMLElement>("#storage-text")!;
+meter.mount(ring);
+scope.onDispose(() => meter.unmount(ring));
+function useStorage(gigabytes: number): void {
+  const used = Math.round(Math.min(10, Math.max(0, gigabytes)) * 10) / 10;
+  ring.value = used;
+  ring.classList.toggle("meter-warning", used > storage.low && used <= storage.high);
+  ring.classList.toggle("meter-error", used > storage.high);
+  storage.value = used;
+  storageText.textContent = `${used.toFixed(1)} GB of 10 GB used`;
+}
+scope.listen(document.querySelector("#storage-free")!, "click", () => useStorage(storage.value - 3.4));
+scope.listen(document.querySelector("#storage-add")!, "click", () => useStorage(storage.value + 1.2));
 
 scope.listen(knownTotal, "click", () => runTask(true));
 scope.listen(unknownTotal, "click", () => runTask(false));

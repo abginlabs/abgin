@@ -4,9 +4,25 @@ Install the standalone distribution with `npm install @abgin/abgin` or
 [choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
 follow the [repository setup](../README.md#setup).
 
+## Start a new app
+
+The fastest way to begin is a starter. Run this with Node.js 22.12 or later and npm:
+
+```sh
+npm create @abgin@latest my-app
+cd my-app
+npm install
+npm run dev
+```
+
+The command asks which starter you want: a phone app (Fern), a dashboard, or a landing page. Each is a complete Vite
+project that works in Standard and Glass, in light and dark, and on a phone. Add `-- --color "#0a84ff"` to start with
+your own brand color. The [@abgin/create guide](../packages/create/README.md) lists every option and what each file
+of a new app holds.
+
 ## Quick Start
 
-This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
+To add Abgin to a page by hand instead, start here. This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
 24.15 or later and npm. Create a directory outside an Abgin checkout and save the complete
 [package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
@@ -53,6 +69,7 @@ If the example looks unstyled, use the Vite server URL so it can resolve the pac
 
 | You have | Install | Use |
 |---|---|---|
+| Nothing yet | Nothing: run `npm create @abgin@latest` | A new Vite app from a starter ([above](#start-a-new-app)) |
 | A page without a build step (HTML, Blade, Django) | `@abgin/abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
 | A bundler (Vite, webpack, Rollup) | `@abgin/css`, with `@abgin/ui` for behaviors | Bundled or selective CSS and behavior modules by name |
 | Tailwind CSS 4 | `@abgin/tailwind` (and `@abgin/ui` for behaviors) | `@plugin "@abgin/tailwind";` |
@@ -205,7 +222,8 @@ Set theme, direction, and appearance independently on the root element or a subt
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
-Define custom theme tokens under `[data-theme="<name>"]` and set `color-scheme` for native controls. Put `dir="auto"` or
+To use your brand colors, make a theme with the [theme builder or `@abgin/css/theme`](THEMES.md): it works out the
+text colors, the dark version, and the glass floors, and checks the contrast. Put `dir="auto"` or
 `<bdi>` on user-provided mixed-direction text. See the [theme and direction contract](spec/DESIGN_TOKENS.md) and
 [component configuration](spec/COMPONENT_STANDARD.md).
 

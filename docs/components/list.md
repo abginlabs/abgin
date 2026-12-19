@@ -28,6 +28,9 @@ Import `@abgin/css/components/list.css` or `abgin/components/list.css` alongside
 </ul>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=list), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Each row is a `.list-item`. Make it an `<a>` when it opens another page, a `<button>` when it does something on the
 spot, and a `<label>` when it holds a switch or a choice. Those rows darken when pressed, as on iOS. A row that only
 shows a value can be any element.
@@ -151,6 +154,9 @@ A switch or a check in a row moves the way the [toggle](toggle.md) and the [chec
 | `--ab-list-pressed` | a faint shade from the text color | The fill of a pressed row |
 | `--ab-list-leading-bg`, `--ab-list-leading-color` | primary | The tile and its icon |
 | `--ab-list-leading-size`, `--ab-list-leading-radius` | `1.875rem`, `0.5rem` | The size and corners of the tile |
+| `--ab-list-row-padding` | `0.625rem` | The space above and below the text of a row |
+| `--ab-list-gap` | `0.75rem` | The space between the tile and the text |
+| `--ab-list-font-size` | the size of the text around it | The size of the text. `list-xs` and `list-sm` make it smaller |
 
 For the exact iOS look, make the page gray and the cards white in light, and the page the darkest with the cards a
 step lighter in dark:
@@ -168,6 +174,14 @@ body {
 
 A row that can't be used right now takes `disabled` (a button row) or `aria-disabled="true"` (a link or label row). It
 fades and ignores presses. A switch inside a row has its own `disabled`.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use grouped lists for settings and menus of places to go. | Use a list for rows of numbers to compare. A [table](table.md) fits that. |
+| Keep a row to one line, with its value at the end. | Pack several buttons into a row. [Swipe actions](swipe.md) or a [context menu](context-menu.md) hold the rest. |
+| Give every row of a group the same kind of leading tile. | Mix rows with and without tiles in one group. |
 
 ## Accessibility
 

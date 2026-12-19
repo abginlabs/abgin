@@ -7,9 +7,11 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
     <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
+    <link rel="stylesheet" href="@abgin/css/components/rating.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
@@ -200,6 +202,41 @@
         <p>This example confirms the request locally.</p>
         <button class="btn btn-primary" type="submit">Request review</button>
         <p id="form-status" role="status" aria-atomic="true"></p>
+      </form>
+
+      <form id="rate-form" aria-labelledby="rate-title">
+        <h2 id="rate-title">Rate your last review</h2>
+        <fieldset class="rating rating-lg" id="rating">
+          <legend>How helpful was it?</legend>
+          <input type="radio" name="helpful" value="1" aria-label="1 star" />
+          <input type="radio" name="helpful" value="2" aria-label="2 stars" />
+          <input type="radio" name="helpful" value="3" aria-label="3 stars" />
+          <input type="radio" name="helpful" value="4" aria-label="4 stars" />
+          <input type="radio" name="helpful" value="5" aria-label="5 stars" />
+        </fieldset>
+        <p id="rate-status" role="status"></p>
+      </form>
+
+      <form id="code-form" aria-labelledby="code-title">
+        <h2 id="code-title">Confirm it's you</h2>
+        <div class="field">
+          <label class="field-label" for="code">Enter the code we sent to ••• 4567</label>
+          <div class="code-entry" id="code-entry">
+            <input
+              id="code"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              required
+              aria-describedby="code-hint"
+            />
+          </div>
+          <p class="field-hint" id="code-hint">Six digits. This example takes 123456.</p>
+        </div>
+        <p id="code-status" role="status"></p>
       </form>
 
       <section aria-labelledby="selection-title">

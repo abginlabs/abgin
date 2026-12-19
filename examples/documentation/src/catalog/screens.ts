@@ -1,5 +1,6 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { appbar } from "@abgin/ui/appbar";
+import { refresh, startRefresh, type RefreshDetail } from "@abgin/ui/refresh";
 import { screen, type ScreenDetail } from "@abgin/ui/screen";
 import { drawIcons } from "./icons.ts";
 
@@ -56,6 +57,23 @@ fill("day", (opener) => {
 });
 fill("place", (opener) => {
   $("place-title").textContent = opener.dataset["place"] ?? "Place";
+});
+
+// Pull the Trips screen down, or press Check now, to look for new trips. This example has none to find.
+const trips = $("refresh");
+refresh.mount(trips);
+scope.onDispose(() => refresh.unmount(trips));
+scope.listen(trips, "abgin:refresh", (event) => {
+  $("refresh-status").textContent = "Checking for new trips…";
+  const check = new Promise((resolve) => setTimeout(resolve, 1200));
+  (event as CustomEvent<RefreshDetail>).detail.waitUntil(
+    check.then(() => {
+      $("refresh-status").textContent = "Updated just now. No new trips.";
+    }),
+  );
+});
+scope.listen($("refresh-now"), "click", () => {
+  startRefresh(trips);
 });
 
 // The tab bar shows which tab you are in.

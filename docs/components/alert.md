@@ -12,6 +12,9 @@ Use an alert for feedback that belongs next to a page section or task, such as t
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=alert), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#alert) keeps its instructions next to the controls. Use the same placement when the message belongs to a single task.
 
 ## Classes
@@ -36,6 +39,28 @@ space, and actions wrap below it when space is tight.
 | It appears | Nothing moves. An alert is part of the page and shows up where it is |
 
 A message that arrives later, after something happened, belongs in a [toast](toast.md), which slides in.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-alert-color` | none | The color. The color classes set it. A plain alert takes it as its fill and line |
+| `--ab-alert-content` | none | The text on that color |
+| `--ab-alert-text` | the color, deep enough to read | The text and line of `alert-soft` and `alert-outline` |
+| `--ab-alert-bg` | the color, or base 200 without one | The fill |
+| `--ab-alert-fg` | the content color, or the text color | The text |
+| `--ab-alert-border` | the color, or the border color | The line around it |
+| `--ab-alert-font-size` | the size of the text around it | The size of the text. The size classes set it |
+| `--ab-alert-padding-block`, `--ab-alert-padding-inline` | `12px`, `16px` | The space inside |
+| `--ab-alert-radius` | `--ab-radius-control` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say what happened and what to do next: "Payment failed. Check your card details." | Show an alert for things that went fine and need nothing from anyone. |
+| Pick the color by meaning: error for a failure, warning for a risk, success for finished work. | Let the color carry the meaning alone. The words must say it too. |
+| Put it next to what it is about, such as above the form. | Stack several alerts. Merge them into one. |
 
 ## Accessibility
 

@@ -24,6 +24,9 @@ use `@abgin/ui/auto`, which loads it when a page has a page control.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=page-control), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The pages are yours: any row that scrolls sideways and snaps, with one page per child. For example:
 
 ```css
@@ -89,6 +92,14 @@ can link an animation to scrolling, such as Chrome, Edge, and Safari 26.
 | `--ab-page-control-max` | `9` | How many dots show at most |
 | `--ab-page-control-dim` | `0.3` | How bright the other dots are |
 | `--ab-page-control-edge` | `0.5` | How small the dots at the ends of a long row get |
+| `--ab-page-control-color` | none, so the text color | The color of the dots. The color classes set it |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it under a few pages that people swipe through, like an introduction. | Use it for more than about ten pages. Nobody counts that many dots. |
+| Let people swipe the pages, not only press the dots. | Use dots for the steps of a form. |
 
 ## Accessibility
 

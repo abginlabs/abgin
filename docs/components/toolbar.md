@@ -15,6 +15,9 @@ Use a toolbar to group related commands into one Tab stop, with arrow keys to mo
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=toolbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [review commands example](../../examples/documentation/navigation.html#toolbar) keeps commands in one Tab stop. Use the arrows to reach the next command.
 
 ## Classes
@@ -58,6 +61,24 @@ being added, removed, disabled, or hidden. If the page leaves each control in th
 
 Text fields keep their own arrow keys. Navigation skips `disabled` controls and can reach controls marked
 `aria-disabled="true"`. Controls inside the toolbar’s popovers have their own keyboard navigation.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toolbar-gap` | `4px` | The space between items |
+| `--ab-toolbar-padding` | `4px` | The space inside |
+| `--ab-toolbar-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-toolbar-border` | the border color | The line around it |
+| `--ab-toolbar-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-toolbar-radius` | the control radius plus the padding | The corners, so the buttons inside sit concentric |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the tools people use most in the bar, in the same order on every screen. | Put every action in the bar. Move rare ones into a "More" menu. |
+| Give icon-only buttons an `aria-label` and a [tooltip](tooltip.md). | Mix tools for different things in one toolbar. |
 
 ## Accessibility
 

@@ -11,6 +11,9 @@ Use native `kbd` elements for individual keyboard keys.
 </p>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=kbd), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays key names alongside source. The [reading example](../../examples/documentation/reading.html#prose) also shows keys and code in an Arabic sentence.
 
 ## Classes
@@ -26,6 +29,19 @@ The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays 
 | Moment | What you see |
 |---|---|
 | Anything | A key doesn't move |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-kbd-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Write keys as they look on the keyboard: Ctrl, Shift, Enter. | Use `kbd` for anything people don't press. |
+| Wrap each key in its own `kbd`: `<kbd>Ctrl</kbd> + <kbd>K</kbd>`. | Show only the Mac keys to everyone. Show ⌘ K and Ctrl K when they differ. |
 
 ## Accessibility
 
