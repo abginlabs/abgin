@@ -57,6 +57,13 @@ The list that opens is the browser's own, and moves the way the system does.
 | `--ab-select-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
 | `--ab-select-radius` | `--ab-radius-control` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use a select for about five to fifteen options. | Use a select for two options. [Radios](radio.md) or a [segmented control](segmented.md) show both at once. |
+| Order options the way people expect: by name, by size, or by how often they are used. | Fill a select with hundreds of options. A [combobox](combobox.md) lets people type. |
+
 ## Accessibility
 
 - Associate the native element with a visible label. The browser provides keyboard behavior and announcements.

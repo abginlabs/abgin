@@ -60,6 +60,13 @@ Without a color class the glass is clear, with a white light from above. Add a s
 | `--ab-display-text-blur` | 0.05em | How much the page behind the letters is blurred. `0` makes them clear. |
 | `--ab-display-text-rim`, `--ab-display-text-rim-width` | white at 60%, 0.016em | The rim of light along the edges. |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for one big thing on a screen: a time, a price, a score. | Set paragraphs or headings people read in it. |
+| Keep it to a few characters. | Put glass letters over a busy, low-contrast picture where they get hard to read. |
+
 ## Accessibility
 
 - It is ordinary text, so headings, `<time>`, and labels work as usual, and nothing extra is announced.

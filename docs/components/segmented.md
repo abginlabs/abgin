@@ -79,6 +79,13 @@ With reduced motion the thumb jumps to the new segment, and it never presses in 
 | `--ab-segmented-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
 | `--ab-segmented-shadow` | none | A shadow under the track |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it to switch between two to five views of the same thing. | Use it to send a form or to go to another page. |
+| Keep the labels short and about the same length. | Mix icons and words in one control. |
+
 ## Accessibility
 
 - Name the group with `aria-label` on the fieldset or a `<legend>`, so screen readers announce "Show templates as,

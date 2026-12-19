@@ -46,6 +46,13 @@ Breadcrumbs don't move. The trail is the same on every visit.
 | `--ab-breadcrumbs-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
 | `--ab-breadcrumbs-gap` | 12 px | The space around each separator |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show the path from the home page to this page, ending with this page. | Use breadcrumbs for the steps of a checkout. They show where a page lives, not what comes next. |
+| Mark the last item with `aria-current="page"`. | Add them to a site that is only one or two levels deep. |
+
 ## Accessibility
 
 - Give the `<nav>` a distinct name and use an ordered list. Set `aria-current="page"` on the current page link.

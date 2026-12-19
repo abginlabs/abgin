@@ -52,6 +52,14 @@ Element: `<img>`, or a `<span>` with initials. JavaScript: none.
 
 Initials take two fifths of the circle and are always capitals, so `mr` and `MR` look the same. Use one or two letters.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show initials when there is no photo. | Let an avatar be the only way to tell people apart. Show the name next to it. |
+| Give the image the person's name as `alt`, or `alt=""` when the name is right next to it. | Squeeze a long group into one row. Show a few and a "+5". |
+| Use `avatar-square` for teams, apps, and companies, and round avatars for people. | Mix sizes in one group. |
+
 ## Accessibility
 
 - Give a picture `alt` with the person's name. Give a `<span>` with initials `role="img"` and an `aria-label` with the

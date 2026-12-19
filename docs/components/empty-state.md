@@ -58,6 +58,13 @@ With reduced motion it appears at once.
 | `--ab-empty-state-max` | `24rem` | The widest a line of text gets |
 | `--ab-empty-state-min` | `auto` | The least height. Set it to `100%` to center it in the space of an empty list |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say why it is empty and what to do: "No invoices yet. Create your first one." | Leave a blank space, or just "No data". |
+| Offer one clear button that fixes it. | Use a big picture for a search with no results. Keep it short there. |
+
 ## Accessibility
 
 - Make the title a heading at the right level for the page, so people can find it with the heading keys.

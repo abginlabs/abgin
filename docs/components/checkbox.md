@@ -58,6 +58,14 @@ With reduced motion the box doesn't move; the colors still change.
 | `--ab-checkbox-radius` | `--ab-radius-indicator` | The corners |
 | `--ab-checkbox-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the box without making it look bigger |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use checkboxes for choices that can be on together, and for "I agree". | Use a checkbox to change something at once. A [toggle](toggle.md) fits that. |
+| Write the label as what is true when it is checked: "Email me about replies". | Write a label that says the opposite of the box: "Don't email me". |
+| Wrap the box and its words in one `<label>`, so the words can be pressed too. | Use a lone checkbox for one of several choices. Use [radios](radio.md). |
+
 ## Accessibility
 
 - Space toggles the native input. The browser includes it in form submission and reset as appropriate.

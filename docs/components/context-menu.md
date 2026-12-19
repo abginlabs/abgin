@@ -87,6 +87,13 @@ With reduced motion the menu appears and disappears at once, and the item doesn'
 | `--ab-context-menu-border` | the border color | The line around it |
 | `--ab-context-menu-shadow` | `--ab-elevation-3` | The shadow |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for shortcuts. Every action in it must also be reachable another way. | Make a long press the only way to delete or share. |
+| Put the most used actions first and the destructive ones last. | Put more than about seven items in one menu. |
+
 ## Accessibility
 
 - The menu is a real `role="menu"`: focus moves to its first item, the arrow keys, Home, End, and typing move

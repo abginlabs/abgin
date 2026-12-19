@@ -54,6 +54,14 @@ A message that arrives later, after something happened, belongs in a [toast](toa
 | `--ab-alert-padding-block`, `--ab-alert-padding-inline` | 12 px, 16 px | The space inside |
 | `--ab-alert-radius` | `--ab-radius-control` | The corners |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say what happened and what to do next: "Payment failed. Check your card details." | Show an alert for things that went fine and need nothing from anyone. |
+| Pick the color by meaning: error for a failure, warning for a risk, success for finished work. | Let the color carry the meaning alone. The words must say it too. |
+| Put it next to what it is about, such as above the form. | Stack several alerts. Merge them into one. |
+
 ## Accessibility
 
 - Use `role="status"` for polite live updates and reserve `role="alert"` for urgent updates. A message present on

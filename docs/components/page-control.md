@@ -94,6 +94,13 @@ can link an animation to scrolling, such as Chrome, Edge, and Safari 26.
 | `--ab-page-control-edge` | `0.5` | How small the dots at the ends of a long row get |
 | `--ab-page-control-color` | none, so the text color | The color of the dots. The color classes set it |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it under a few pages that people swipe through, like an introduction. | Use it for more than about ten pages. Nobody counts that many dots. |
+| Let people swipe the pages, not only press the dots. | Use dots for the steps of a form. |
+
 ## Accessibility
 
 - Name the `<nav>`, such as "Screenshots", and each dot with where it leads, such as "Screenshot 2 of 3". Screen readers

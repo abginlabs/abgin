@@ -41,6 +41,13 @@ The [annotated source example](../../examples/documentation/code.html#code) show
 | Anything | Code doesn't move. Long lines scroll inside the block |
 | Copy | The copy button presses like any [button](button.md) |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep examples short and ready to paste. | Paste a whole file where three lines make the point. |
+| Use `code-block-terminal` for commands, and keep the prompt out of the copied text. | Use a code block for one word. Inline `<code>` fits there. |
+
 ## Accessibility
 
 Use native `pre` and `code`. When a block can overflow, give the scrollport a name and add `tabindex="0"` so a

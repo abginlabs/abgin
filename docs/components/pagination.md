@@ -53,6 +53,13 @@ Use `<button type="button">` when changing pages in place. Use a `<span>` for no
 | `--ab-pagination-font-size` | `--ab-control-text-md` | The size of the numbers. The size classes set it |
 | `--ab-pagination-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show where people are, and keep Previous and Next in the same place on every page. | Show every page number of a long list. Show the first, the last, and a few around this one. |
+| Keep the page in the address, so a link and the Back button work. | Split a short list into pages. |
+
 ## Accessibility
 
 - Name the `<nav>` after the content it pages. Give numbered links names such as `aria-label="Page 2"`.

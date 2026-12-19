@@ -177,6 +177,14 @@ Make Done `disabled` until there's something to save. It fades and stops respond
 <button class="sheet-button" type="submit" disabled>Done</button>
 ```
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use a sheet for a short task that belongs to the screen behind it, like sharing. | Put the main content of a screen in a sheet. |
+| Give it one way to cancel and one way to finish. | Open a sheet from a sheet. |
+| Open it at medium height when people may want to see the screen behind. | Fill a medium sheet with a long form that needs the whole height. |
+
 ## Accessibility
 
 - Name the sheet with `aria-labelledby` pointing at its title.

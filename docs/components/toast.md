@@ -103,6 +103,14 @@ closes visible and queued toasts. Disposing the scope removes the toaster and it
 | `--ab-toast-gap` | 8 px | The space between toasts in a stack |
 | `--ab-toast-inset` | 16 px, or the safe area | The distance from the edges of the screen |
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use a toast to confirm what just happened: "Message sent". | Put an error that needs action in a toast that goes away. Use an [alert](alert.md). |
+| Add Undo when the action can be taken back. | Show several toasts at once for one action. |
+| Keep it to one short line. | Put a form or a long message in a toast. |
+
 ## Accessibility
 
 - The toaster creates separate polite and assertive live regions before adding messages. Errors are assertive by

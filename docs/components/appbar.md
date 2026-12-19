@@ -121,6 +121,14 @@ With reduced motion the edge and the title change at once, and buttons don't pre
 Give an app bar button `disabled`, or `aria-disabled="true"` when it must stay focusable. It fades and stops responding
 to hover and presses.
 
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the title short, and let the large title shrink into the bar as the page scrolls. | Fill the bar with buttons. Two or three on each side is plenty. |
+| Put Back at the start and the actions of the screen at the end. | Use it as the top bar of a wide desktop page. A [navbar](navbar.md) fits there. |
+| Group icon buttons that belong together in one `appbar-group`. | Give an icon button no `aria-label`. |
+
 ## Accessibility
 
 - Give every icon button an accessible name with `aria-label`, such as "Back to Library" or "Share".
