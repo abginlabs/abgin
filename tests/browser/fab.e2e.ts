@@ -77,6 +77,8 @@ test("it pops in from half its size when it appears, and at once with reduced mo
     page.evaluate(async () => {
       const button = document.getElementById("fab")!;
       button.hidden = false;
+      // Two frames: in Firefox the first one can come before the pop-in shows in the computed style.
+      await new Promise(requestAnimationFrame);
       await new Promise(requestAnimationFrame);
       return new DOMMatrix(getComputedStyle(button).transform).a;
     });
