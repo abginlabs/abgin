@@ -45,7 +45,7 @@ Without a color modifier, a component shows its default color. Each component na
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well, code-entry | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), code entry has the edges of a text field and the focus color, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -733,6 +733,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Rating | `rating` | radio inputs in a `<fieldset>`, or a `<meter>` to show a score | None | none | color, size | Implemented optional |
 | Combobox | `combobox`, `combobox-list`, `combobox-option` | `<input list>` with a `<datalist>` | Optional (a list of the page instead of the browser's popup, filtering, arrow keys) | overlay | none | Implemented optional |
 | Picker (wheels) | `picker`, `picker-wheel`, `picker-item`, `picker-label` | radio inputs in a `<fieldset>`, one group per wheel | Optional (checks the row that stops on the band, mouse drag, moves past rows you cannot choose) | none | none | Implemented optional |
+| Code entry | `code-entry` | `<input inputmode="numeric" autocomplete="one-time-code" maxlength>` in a `<div>` | Optional (rings the box the next character goes in, with a caret in the middle) | none | color, size | Implemented optional |
 | Color well | `color-well`, `color-well-group` | `<input type="color">`, or radio inputs in a `<fieldset>` for a few colors to choose from | None | none | color, size | Implemented optional |
 | Date picker (calendar) | `calendar`, `calendar-header`, `calendar-title`, `calendar-button`, `calendar-grid`, `calendar-week`, `calendar-weekday`, `calendar-weeks`, `calendar-day` | `<input type="date">`, which the script turns into a month of days | Required (draws the month from the input, moves with the keys, keeps the two in step) | none | color | Implemented optional |
 
@@ -809,7 +810,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 65 implemented components, with 31 required and 34 implemented optional. The remaining entries
+The registry has 66 implemented components, with 31 required and 35 implemented optional. The remaining entries
 include one unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors

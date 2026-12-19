@@ -56,6 +56,7 @@ const OPTIONAL = [
   "calendar",
   "chip",
   "code",
+  "code-entry",
   "color-well",
   "combobox",
   "context-menu",
@@ -370,6 +371,10 @@ describe("the documentation (docs/components)", () => {
     };
     for (const c of components) {
       const prefixes = [...new Set([c.base, c.name])].map((word) => `--ab-${word}-`);
+      // The tokens of code-entry start with --ab-code- too: they belong on its own page, not on the page of code.
+      const longer = components
+        .filter((other) => prefixes.some((prefix) => `--ab-${other.name}-`.startsWith(prefix)) && other !== c)
+        .map((other) => `--ab-${other.name}-`);
       const rows = page(c.name)
         .split("\n")
         .filter((line) => line.startsWith("| `--ab-"))
@@ -379,7 +384,10 @@ describe("the documentation (docs/components)", () => {
             .slice(1, -1)
             .map((cell) => cell.trim()),
         );
-      for (const token of api.customProperties.filter((p) => prefixes.some((prefix) => p.startsWith(prefix)))) {
+      const tokens = api.customProperties.filter(
+        (p) => prefixes.some((prefix) => p.startsWith(prefix)) && !longer.some((prefix) => p.startsWith(prefix)),
+      );
+      for (const token of tokens) {
         const row = rows.find(([names = ""]) => names.split(", ").includes(`\`${token}\``));
         expect(row, `${c.name}: ${token}`).toBeDefined();
         expect(

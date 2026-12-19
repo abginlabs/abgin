@@ -587,9 +587,11 @@ export function classesIn(css: string, filename = "classes.css"): string[] {
 export function readComponents(): { meta: Component; css: string; glass: string | null }[] {
   const dir = join(SRC, "components");
   const shared = (name: string): string => readText(join(SRC, "shared", `${name}.css`));
+  // Sorted by name, so code comes before code-entry ("code.json" sorts after "code-entry.json").
+  const nameOf = (file: string): string => file.slice(0, -".json".length);
   return readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
-    .sort()
+    .sort((a, b) => (nameOf(a) < nameOf(b) ? -1 : 1))
     .map((file) => {
       const meta = JSON.parse(readText(join(dir, file))) as Component;
       validate(meta, file);

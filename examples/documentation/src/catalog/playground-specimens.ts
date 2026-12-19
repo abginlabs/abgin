@@ -180,6 +180,14 @@ ${SCROLL}`,
 <span class="code-line">pnpm dev</span></code></pre>
 </figure>`,
   },
+  "code-entry": {
+    hint: "Type, delete, or paste a code. The ring moves to the box the next digit goes in.",
+    html: `<label for="code">Enter the code we sent to ••• 4567</label>
+<div class="code-entry">
+  <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" />
+</div>`,
+    states: { disabled: disabled("input"), invalid: invalid("input") },
+  },
   "color-well": {
     hint: "The well opens your system's color picker. A color class colors the first swatch; the others bring their own.",
     html: `<input class="color-well" type="color" value="#0a84ff" aria-label="Highlight color" />
