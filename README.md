@@ -40,6 +40,8 @@ The [installation guide](docs/INSTALLATION.md) covers selective CSS imports, opt
 and the [public npm Quick Start](docs/INSTALLATION.md#quick-start).
 The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
 To use your brand colors, [make your own theme](docs/THEMES.md) with the theme builder or `@abgin/css/theme`.
+[Design languages](docs/DESIGN_LANGUAGES.md) explains how one attribute switches the look between Standard and Glass,
+and [Write a design language](docs/PACKS.md) shows how to make your own.
 The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.
 
 ## Requirements

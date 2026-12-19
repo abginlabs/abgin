@@ -82,6 +82,8 @@ for (const pack of packs) {
         const rest = selector
           .replaceAll(`:where([data-design]:not([data-design="${pack.name}"]))`, "")
           .replaceAll(`[data-design="${pack.name}"]`, "")
+          // A pack with transparency answers the reduced transparency setting, on its region or around it.
+          .replaceAll(`[data-transparency="reduced"]`, "")
           .replace(/[\s,]/g, "");
         expect(rest, `"${selector}" selects something besides the pack's own region`).toBe("");
       }

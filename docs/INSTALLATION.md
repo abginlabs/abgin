@@ -225,7 +225,8 @@ rounder, and `data-density` (`compact`, `regular`, `roomy`) makes controls and g
 <html data-design="glass" data-shape="round" data-density="compact">
 ```
 
-`configure({ theme, direction, design, shape, density })` from `@abgin/core/config` writes them. `auto` follows the system color scheme.
+`configure({ theme, direction, design, shape, density })` from `@abgin/core/config` writes them. See
+[Design languages](DESIGN_LANGUAGES.md) for what each language and dial does. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
