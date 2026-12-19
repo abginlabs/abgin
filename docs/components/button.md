@@ -105,7 +105,8 @@ Set them on a class of your own to change some buttons and not others:
 |---|---|
 | Start the label with a verb: "Save changes", "Send invoice". | Write "Click here" or "OK" when a verb would say more. |
 | Give each screen one primary button, for its main action. | Make every button colorful. Then nothing stands out. |
-| Use `<a class="btn">` to go somewhere and `<button>` to do something. | Turn a button off without saying why. Tell people what is missing. |
+| Use `<a class="btn">` to go somewhere and `<button>` to do something. | Use a `<button>` with a click handler to open another page. |
+| Say what is missing when a button can't be used yet. | Turn a button off without saying why. |
 
 ## Accessibility
 

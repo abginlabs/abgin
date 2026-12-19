@@ -54,7 +54,7 @@ With reduced motion it appears at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-empty-state-icon` | `3.5rem` | The size of the picture |
-| `--ab-empty-state-gap` | 8 px | The space between the parts |
+| `--ab-empty-state-gap` | `8px` | The space between the parts |
 | `--ab-empty-state-max` | `24rem` | The widest a line of text gets |
 | `--ab-empty-state-min` | `auto` | The least height. Set it to `100%` to center it in the space of an empty list |
 

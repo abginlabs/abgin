@@ -91,11 +91,11 @@ With reduced motion it appears and disappears at once.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-modal-size` | 512 px, 300 px for an alert | The width of the box. The size classes set it. |
+| `--ab-modal-size` | `512px`, `300px` for an alert | The width of the box. The size classes set it. |
 | `--ab-modal-scrim` | the theme's scrim | The dimmed page behind. It is lighter in Glass. |
-| `--ab-modal-rise` | 16 px, none for an alert | How far the box rises into place as it opens. |
-| `--ab-modal-padding` | 24 px, 20 px for an alert | The space inside the box. |
-| `--ab-modal-radius` | 16 px, 32 px for an alert | The corners of the box. |
+| `--ab-modal-rise` | `16px`, none for an alert | How far the box rises into place as it opens. |
+| `--ab-modal-padding` | `24px`, `20px` for an alert | The space inside the box. |
+| `--ab-modal-radius` | `16px`, `32px` for an alert | The corners of the box. |
 | `--ab-modal-bg`, `--ab-modal-border`, `--ab-modal-shadow` | `base-100`, the border color, a high shadow | The box itself. |
 
 ## JavaScript

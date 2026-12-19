@@ -80,7 +80,7 @@ and Escape dismisses it.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-drawer-size` | `20rem` | How wide it is. It always leaves 48 px of the page in sight |
-| `--ab-drawer-padding` | 20 px, or the safe area | The space inside |
+| `--ab-drawer-padding` | `20px`, or the safe area | The space inside |
 | `--ab-drawer-bg` | the page color | The fill. Glass makes it see-through |
 | `--ab-drawer-border` | the border color | The line along its edge |
 | `--ab-drawer-shadow` | `--ab-elevation-4` | The shadow |

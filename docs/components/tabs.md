@@ -87,7 +87,7 @@ into place immediately and nothing presses in.
 | `--ab-tabs-height` | `--ab-control-height-md` | The least height of a tab. The size classes set it |
 | `--ab-tabs-padding` | `--ab-control-padding-md` | The space at each end of a tab. The size classes set it |
 | `--ab-tabs-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
-| `--ab-tabs-gap` | 16 px | The space between the tabs and the panel |
+| `--ab-tabs-gap` | `16px` | The space between the tabs and the panel |
 | `--ab-tabs-bg` | `transparent`, base 200 in `tabs-soft` | The fill behind the tabs |
 | `--ab-tabs-radius` | `0`, rounded in `tabs-soft` | The corners of that fill |
 | `--ab-tabs-indicator` | base 100 | The pill behind the selected tab in `tabs-soft` |

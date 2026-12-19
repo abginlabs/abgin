@@ -82,8 +82,8 @@ With reduced motion the light stays and nothing sinks.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-stepper-height` | 40 px | The height. The size classes set it. |
-| `--ab-stepper-font-size` | 14 px | The size of the number. The − and + are a little larger. |
+| `--ab-stepper-height` | `40px` | The height. The size classes set it. |
+| `--ab-stepper-font-size` | `14px` | The size of the number. The − and + are a little larger. |
 | `--ab-stepper-color` | text color | The color of the − and +. The color classes set it. |
 | `--ab-stepper-bg` | `base-200` | The fill of the capsule. |
 | `--ab-stepper-radius` | pill | The corners. |

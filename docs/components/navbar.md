@@ -67,8 +67,8 @@ reserve space for it in your layout.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-navbar-height` | a control height plus 16 px | The least height. The size classes set it |
-| `--ab-navbar-gap` | 16 px | The space between the groups |
+| `--ab-navbar-height` | a control height plus `16px` | The least height. The size classes set it |
+| `--ab-navbar-gap` | `16px` | The space between the groups |
 | `--ab-navbar-bg` | the page color | The fill. Glass makes it see-through |
 | `--ab-navbar-border` | the border color | The line under it |
 | `--ab-navbar-shadow` | `--ab-elevation-2` | The shadow |
