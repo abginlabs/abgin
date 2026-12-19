@@ -108,6 +108,7 @@ export default defineConfig({
         "stat.e2e.ts",
         "stepper.e2e.ts",
         "steps.e2e.ts",
+        "surface-slots.e2e.ts",
         "swipe.e2e.ts",
         "theme-builder.e2e.ts",
         "timeline.e2e.ts",

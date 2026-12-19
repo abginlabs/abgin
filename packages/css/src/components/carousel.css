@@ -20,9 +20,12 @@
     --ab-carousel-radius: var(--ab-radius-container);
     --ab-carousel-button-size: 2.25rem;
     --ab-carousel-button-inset: 0.75rem;
-    --ab-private-carousel-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-private-carousel-fill: var(
+      --ab-surface-control-fill,
+      color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
+    );
     --ab-carousel-bg: var(--ab-private-carousel-fill);
-    --ab-carousel-shadow: var(--ab-elevation-2);
+    --ab-carousel-shadow: var(--ab-surface-control-shadow, var(--ab-elevation-2));
     --ab-private-carousel-chevron-width: 0.5rem;
     --ab-private-carousel-chevron-height: 0.875rem;
 
