@@ -402,6 +402,36 @@ ${SCROLL}`,
 </label>`,
     states: { disabled: disabled("input") },
   },
+  hero: {
+    layout: "page",
+    height: 560,
+    hint: "Pick cover to put the words on the picture, or center for one column. On a phone, the picture goes under the words.",
+    css: `.hero {
+  margin-inline: 1.25rem;
+}
+
+/* Hills at sunrise, drawn with gradients in place of a photo. With a real one, use <img class="hero-media">. */
+.hero-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ab-hero-radius);
+  background:
+    radial-gradient(120% 45% at 20% 100%, #2b2445 60%, transparent 61%),
+    radial-gradient(110% 55% at 85% 100%, #4f3f6e 60%, transparent 61%),
+    radial-gradient(circle at 68% 56%, #ffe2a8 0 9%, transparent 9.5%),
+    linear-gradient(#3b4e8c, #c77d8e 60%, #f6c27a);
+}`,
+    html: `<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <h1 class="hero-title" id="hero-title">Wake up somewhere new.</h1>
+    <p class="hero-lead">Quiet cabins in the hills, two hours from the city. Book a weekend in a minute.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary btn-lg">Find a cabin</button>
+      <button type="button" class="btn btn-lg">Gift a stay</button>
+    </div>
+  </div>
+  <div class="hero-media" role="img" aria-label="Hills at sunrise"></div>
+</section>`,
+  },
   icon: {
     options: ["flip", "spin"],
     html: `<span class="icon" data-icon="leaf"></span>

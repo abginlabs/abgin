@@ -101,6 +101,7 @@ is `@abgin/css/components.json`.
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
 | [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
+| [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
