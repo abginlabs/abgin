@@ -12,7 +12,7 @@ const STAGE = (width = 400, start = 100, extra = "") => `
   <div id="wrap">
     <div id="stage" style="position: relative; width: ${width}px; height: 240px; margin: 20px; --ab-optics-blur: 0px; ${extra}">
       <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: ${width}px; height: 240px; object-fit: none; object-position: 0 0">
-      <div id="region" data-appearance="glass" style="position: absolute; inset-inline-start: ${start}px; top: 60px">
+      <div id="region" data-design="glass" style="position: absolute; inset-inline-start: ${start}px; top: 60px">
         <button type="button" class="btn" id="s1" style="width: 180px; height: 96px; border-radius: 24px; padding: 0"></button>
       </div>
     </div>
@@ -389,7 +389,7 @@ test("optical parameters change the rendered output, and restoring them restores
       ["--ab-optics-blur", "20px"],
       ["--ab-optics-specular", "0"],
       ["--ab-optics-rim-light", "1"],
-      ["--ab-optics-light-angle", "135deg"],
+      ["--ab-light-angle", "135deg"],
       ["--ab-optics-tint", "0"],
       ["--ab-optics-max-shift", "4px"],
     ];

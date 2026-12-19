@@ -1,24 +1,24 @@
 <!doctype html>
 <!-- Abgin from plain JavaScript, without a bundler: the standalone module starts the behaviors of what the page contains,
-     loading each the first time it is needed. Glass is CSS (data-appearance="glass"); the GPU engine loads only when the
+     loading each the first time it is needed. Glass is CSS (data-design="glass"); the GPU engine loads only when the
      page asks for it, and only where a glass surface needs it. -->
-<html lang="en" dir="ltr" data-theme="auto" data-appearance="standard">
+<html lang="en" dir="ltr" data-theme="auto" data-design="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Abgin: plain JavaScript</title>
-    <!-- abgin.css is standard.css with the glass appearance; standard.css alone is enough without glass. -->
+    <!-- abgin.css is standard.css with the glass design; standard.css alone is enough without glass. -->
     <link rel="stylesheet" href="./node_modules/@abgin/abgin/dist/css/abgin.css" />
     <style>
       /* Something for the glass to show, light or dark like the theme. */
-      :root[data-appearance="glass"] {
+      :root[data-design="glass"] {
         --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a);
       }
-      :root[data-appearance="glass"][data-theme="dark"] {
+      :root[data-design="glass"][data-theme="dark"] {
         --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
       }
       @media (prefers-color-scheme: dark) {
-        :root[data-appearance="glass"]:not([data-theme="light"]) {
+        :root[data-design="glass"]:not([data-theme="light"]) {
           --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
         }
       }
@@ -79,12 +79,12 @@
                   </button>
                 </li>
                 <li role="none">
-                  <button type="button" class="menu-item" role="menuitem" data-set="appearance" data-value="glass">
+                  <button type="button" class="menu-item" role="menuitem" data-set="design" data-value="glass">
                     Glass
                   </button>
                 </li>
                 <li role="none">
-                  <button type="button" class="menu-item" role="menuitem" data-set="appearance" data-value="standard">
+                  <button type="button" class="menu-item" role="menuitem" data-set="design" data-value="standard">
                     Standard
                   </button>
                 </li>
@@ -164,7 +164,7 @@
               `<div class="tabs-panel" role="tabpanel" id="${id}-pa">A</div><div class="tabs-panel" role="tabpanel" id="${id}-pb" hidden>B</div></div>`,
           );
       });
-      // Theme, direction, and appearance are attributes; changing one changes nothing else.
+      // Theme, direction, and design are attributes; changing one changes nothing else.
       document.getElementById("view").addEventListener("click", (event) => {
         const item = event.target.closest("[data-set]");
         if (!item) return;

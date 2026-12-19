@@ -293,14 +293,16 @@
       "$type": "number",
       "$value": 0.4
     },
-    "light-angle": {
-      "$type": "number",
-      "$value": -45,
-      "$description": "Degrees clockwise from the top of the viewport; registered as <angle>."
-    },
     "tint": {
       "$type": "number",
       "$value": 1
+    }
+  },
+  "light": {
+    "angle": {
+      "$type": "number",
+      "$value": -45,
+      "$description": "The one light of the page (D-113): degrees clockwise from the top of the viewport, toward the light; physical, not mirrored in RTL. Glass highlights read it, and packs that draw shadows from light read it too. Registered as <angle>."
     }
   },
   "glass": {

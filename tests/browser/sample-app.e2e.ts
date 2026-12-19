@@ -248,8 +248,8 @@ test("Settings switch the look, the theme, the language and the motion, and keep
     await page.keyboard.press("Space");
   };
   await expect(tab(page, "Settings")).toHaveAttribute("aria-current", "page");
-  await choose('input[name="appearance"][value="glass"]');
-  await expect(html).toHaveAttribute("data-appearance", "glass");
+  await choose('input[name="design"][value="glass"]');
+  await expect(html).toHaveAttribute("data-design", "glass");
   await choose('input[name="theme"][value="dark"]');
   await expect(html).toHaveAttribute("data-theme", "dark");
   await choose("#reduce-motion");
@@ -266,7 +266,7 @@ test("Settings switch the look, the theme, the language and the motion, and keep
 
   await page.reload();
   await page.locator("html[data-ready]").waitFor({ state: "attached" });
-  await expect(html).toHaveAttribute("data-appearance", "glass");
+  await expect(html).toHaveAttribute("data-design", "glass");
   await expect(html).toHaveAttribute("data-motion", "reduced");
   await expect(html).toHaveAttribute("dir", "rtl");
   await expect(page.locator("#due-list .list-title").first()).toHaveText("پوتوس طلایی");
@@ -295,10 +295,10 @@ test("Our home opens from Settings and goes back", async ({ page }) => {
 });
 
 for (const look of [
-  { appearance: "standard", theme: "light", language: "en" },
-  { appearance: "glass", theme: "dark", language: "fa" },
+  { design: "standard", theme: "light", language: "en" },
+  { design: "glass", theme: "dark", language: "fa" },
 ]) {
-  test(`every screen meets automated accessibility checks (${look.appearance}, ${look.theme}, ${look.language})`, async ({
+  test(`every screen meets automated accessibility checks (${look.design}, ${look.theme}, ${look.language})`, async ({
     page,
   }) => {
     await page.addInitScript((settings) => {

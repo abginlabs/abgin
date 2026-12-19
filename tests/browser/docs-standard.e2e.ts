@@ -53,7 +53,7 @@ test.describe("documentation with JavaScript disabled", () => {
       "abgin.tokens",
       "abgin.base",
       "abgin.components",
-      "abgin.appearance",
+      "abgin.design",
       "abgin.utilities",
     ]);
     for (const selector of [".code-block", ".kbd-group", ".menu-item", ".table-scroll", ".prose", ".background"]) {

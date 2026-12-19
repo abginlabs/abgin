@@ -30,14 +30,16 @@ the configured class prefix to JavaScript
 
 ## Dimensions
 
-Four independent dimensions, a glass material preset, and two accessibility preferences. Attribute
+Four independent dimensions, two dials, a glass material preset, and two accessibility preferences. Attribute
 names gain the class prefix when one is configured
 ([COMPONENT_STANDARD.md](COMPONENT_STANDARD.md#26-configuration-attributes)).
 
 | Dimension | Attribute | Values | Default | Changes | Never changes |
 |---|---|---|---|---|---|
 | Theme | `data-theme` | `light`, `dark`, `auto`, custom | `auto` | Color, elevation colors, material tint colors | Layout, size, shape, behavior |
-| Appearance | `data-appearance` | `standard`, `glass` | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
+| Design | `data-design` | `standard`, `glass`, or a pack name | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
+| Shape dial | `data-shape` | `square`, `soft`, `regular`, `round` | `regular`, or the design's own | Control, container, and indicator radii | Pills and circles, color, size |
+| Density dial | `data-density` | `compact`, `regular`, `roomy` | `regular`, or the design's own | Control heights and padding, the spacing unit | Text size, radii, color |
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
 | Quality | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` | Glass effect fidelity only | Anything in the standard appearance; layout |
 | Material preset | `data-material` | `regular`, `clear`, `frosted`, `vivid`, or a custom name | `regular` | Glass material parameters ([Material presets](#material-presets)) | Anything in the standard appearance; color roles; layout |
@@ -91,14 +93,14 @@ element where any of its inputs can change:
 
 ```css
 @layer abgin.tokens {
-  :root, [data-theme], [data-appearance], [data-material], [data-transparency] {
+  :root, [data-theme], [data-design], [data-material], [data-transparency] {
     --ab-material-bar-fill: color-mix(in oklch, var(--ab-material-bar-tint)
       calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%), transparent);
   }
 }
 ```
 
-Declaring derived tokens only where they are introduced (for example only on `[data-appearance="glass"]`)
+Declaring derived tokens only where they are introduced (for example only on `[data-design="glass"]`)
 makes a nested theme override keep the ancestor's resolved fill.
 
 **Verification matrix.** Expected theme of an element (`nested`) inside a parent (`outer`), for a document
@@ -118,7 +120,7 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 ## CSS custom-property strategy
 
 1. **Layers.** All Abgin CSS lives in cascade layers, declared once in every file:
-   `@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.appearance, abgin.utilities;`
+   `@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;`
    Unlayered application CSS overrides any Abgin rule without specificity contests.
 2. **Inheritance-based switching.** Theme, appearance, material, and preference attributes set tokens on
    the element that carries the attribute; descendants inherit them. Component rules read tokens and never
@@ -259,6 +261,8 @@ padding). A nested surface that opts into concentricity uses:
 border-radius: max(var(--ab-radius-min, 0.25rem), calc(var(--ab-radius-outer) - var(--ab-inset)));
 ```
 
+The `data-shape` dial scales the first three ([Dials](#dials)).
+
 `corner-shape` (Limited) may refine corner curvature as progressive enhancement. The glass `squircle` shape uses it
 where supported (Geometry tokens, below).
 
@@ -283,6 +287,83 @@ Elevation levels describe distance from the content plane; each level maps to a 
 
 Values are `box-shadow` lists in OKLCH with alpha. Both appearances use the authored elevation values.
 Optical adaptation changes tint, dimming, edge light, and scattering (D-75).
+
+## Surface slots
+
+A design language paints components through these slots (D-113). Nothing sets them in Standard: each component reads
+them with its own value as the fallback, so Standard looks exactly as before and costs a few bytes.
+
+| Slot | Read by |
+|---|---|
+| `--ab-surface-overlay-fill`, `-edge`, `-shadow`, `-backdrop` | menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette; tooltips read the shadow and the backdrop only (their fill is inverted) |
+| `--ab-surface-bar-fill`, `-edge`, `-shadow`, `-backdrop` | navbar, toolbar, tab bar, sidebar |
+| `--ab-surface-control-fill`, `-shadow` | carousel buttons, sheet buttons, app bar buttons (fill only); buttons read the shadow only (their fill is their color) |
+| `--ab-surface-control-shadow-pressed` | buttons while pressed |
+| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) |
+| `--ab-surface-well-fill`, `-edge`, `-shadow` | surfaces pressed into the page: text fields (input, textarea, select, file input), search field, segmented control, stepper; only text fields have an edge |
+
+`fill` and `edge` replace the component's own fill and border color. `backdrop` is a `backdrop-filter`. `shadow` adds
+layers in front of the component's own shadow: `--ab-surface-bar-shadow: inset 0 1px 0 white` gives every bar that
+highlight on top of its height. The component's own shadow comes from its height, the `--ab-elevation-1` to `-4`
+tokens, which a pack redefines to change how every raised surface looks. A surface with no shadow of its own (`none`:
+sidebar, sheet and app bar buttons) stays flat: the pack adds nothing to it. `shadow-pressed` takes the place of
+`shadow` while a button is pressed.
+
+Wells are different: they have no height, so `--ab-surface-well-shadow` is their whole shadow, usually inset.
+
+To add nothing, leave a shadow slot unset or set it to `initial`. Never leave it empty (`--ab-surface-bar-shadow: ;`)
+or set it to `none`: the component would get a shadow list with a gap in it, which the browser drops, and the surface
+would lose its own shadow and the focus halo. (A first version asked packs to end the value with a comma. Prettier
+removes that comma, so the components now put a clear layer with no size there instead.)
+
+A slot sets the whole role: a pack that sets `--ab-surface-overlay-fill` gives menus and modals the same fill.
+
+Glass is the first pack to set them. It declares the overlay and bar slots on each surface, so they resolve against
+the surface's nesting and its own material tokens: nested in glass, an overlay is opaque and a bar has no material of
+its own. Outside glass, or with reduced transparency, each of its slots is invalid and the component keeps its own
+value. Inside another pack its rules don't match, so a navbar in a Clay region inside a Glass page takes Clay's slots.
+That holds for two levels of nesting; a third (a pack inside Glass inside a pack) gets Standard surfaces.
+
+Not on slots: tab lists, the app bar group, checkboxes, radios, and toggles. Glass still paints the wells, and the
+round carousel, sheet, and app bar buttons, with patches. The `sheen` and `depth` slots come with the first shipped pack
+that needs them; the test packs did without.
+
+### Packs
+
+A pack is one stylesheet and a JSON manifest (`DesignPack` in `@abgin/css/select`):
+
+```json
+{ "version": 1, "name": "legible", "label": "Legible", "css": "legible.css" }
+```
+
+`patches` (component name to stylesheet) and `engine` (a package with rendering code) are optional; Glass has both.
+
+```css
+@layer abgin.design {
+  [data-design="legible"] {
+    --ab-surface-overlay-fill: var(--ab-color-base-100);
+    --ab-surface-overlay-edge: var(--ab-color-base-content);
+    /* ...every slot in the table above... */
+  }
+  :where([data-design]:not([data-design="legible"])) {
+    --ab-surface-overlay-fill: initial;
+    /* ...every slot again, so a Standard or Glass region inside the pack starts clean... */
+  }
+}
+```
+
+The reset has no specificity, so several packs can be loaded at once and each region keeps its own. A pack selects no
+component. It may also change shared tokens, such as the elevations and radii; those reach everything inside its
+region, nested regions too, because only the slots are reset. Colors stay with the theme. A pack that uses
+transparency or blur also gives opaque fills under `[data-transparency="reduced"]` and
+`@media (prefers-reduced-transparency: reduce)`, and drops its backdrop under `@media (forced-colors: active)`; a pack
+without either, like Legible, has nothing to add. Packs set no motion.
+
+`tests/browser/design-packs.e2e.ts` is the conformance test. It checks every pack in `tests/packs/`: one stylesheet in
+the design layer, no component selector, every slot set and reset, no empty shadow, text contrast of at least 4.5:1 on
+each role in light and dark, opaque fills with reduced transparency, no backdrop in forced colors, the focus halo of a
+text field, and Standard and Glass regions nested inside it. Two test packs pass it: Legible (253 B Brotli), solid,
+and Frosty, with a see-through bar that turns solid with reduced transparency.
 
 ## Surface materials
 
@@ -428,7 +509,7 @@ Rules:
   reduced transparency, increased contrast, and forced colors override it like any preset. Colors (the tint and
   the label) are theme tokens, not preset tokens: a custom theme keeps its own contrast (D-66).
 - **Override hierarchy.** From lowest to highest precedence: framework defaults (`:root`), the theme, the
-  appearance and material preset (`data-appearance`, `data-material`; the nearest ancestor wins), subtree
+  appearance and material preset (`data-design`, `data-material`; the nearest ancestor wins), subtree
   configuration (an attribute or tokens on an element inside that preset), and component overrides (an attribute
   or tokens on the surface itself). A preset sets its tokens on its own element, so a token set on an ancestor
   applies until a nearer `data-material` sets it again. Surfaces (`.btn`, `[data-surface]`) redeclare the derived
@@ -538,7 +619,7 @@ with `@property`.
 | `--ab-optics-dispersion` | `<number>`, 0 to 1 | Relative spread of per-channel refractive index; 0 disables chromatic dispersion (`ultra` only) | `0.15` |
 | `--ab-optics-specular` | `<number>`, 0 to 1 | Specular highlight intensity | `0.6` |
 | `--ab-optics-rim-light` | `<number>`, 0 to 1 | Edge light intensity | `0.4` |
-| `--ab-optics-light-angle` | `<angle>` | Direction toward the virtual light, clockwise from the top of the viewport; physical, not mirrored in RTL | `-45deg` |
+| `--ab-light-angle` | `<angle>` | The one light of the page (D-113): direction toward it, clockwise from the top of the viewport; physical, not mirrored in RTL. Not an optics-only token: future packs draw their shadows from it | `-45deg` |
 | `--ab-optics-lens` | `<number>`, 0 to 1 | Interior magnification `1 + lens / 2` about the center | `0.1` |
 | `--ab-optics-blur` | `<length>`, CSS px, 0 to 48 | Optical scattering radius, approximated with mipmaps and taps | `6px` |
 | `--ab-optics-tint` | `<number>`, 0 to 1 | Scales the design fill alpha. The per-pixel legibility floor still applies | `1` |
@@ -659,7 +740,8 @@ preference always win: no springs, deformation, movement, or drag. Invalid value
 
 The indicator applies to focusable elements. It fades in and grows out from the element's edge over
 `--ab-duration-fast`, and appears at once with reduced motion. Components that set `box-shadow` keep the halo in their
-`:focus-visible` rule. It is two-toned (color plus halo) so it keeps at least 3:1 contrast against unknown
+`:focus-visible` rule, in front of their own shadow, so a design language's shadow and a field's invalid ring stay
+visible while the element has focus (D-113). It is two-toned (color plus halo) so it keeps at least 3:1 contrast against unknown
 backdrops, including glass [K3]. It is never translucent and never blurred. Over an unknown adjacent color the
 indicator is weakest where that color's luminance lies between the two tones; it then keeps the square root of
 the ring-to-halo ratio. The ring must therefore contrast at least 9:1 with the halo (Phase 01 R01: the light
@@ -679,6 +761,30 @@ Controls use one shared scale (D-91).
 Buttons, inputs, and selects take all three; marks, knobs, and tracks are fractions of the height. A field or a button group sets the
 size of everything inside through inherited private tokens, and a control's own size wins.
 
+## Dials
+
+Two numbers change the feel of a whole page or any part of it without touching color or material.
+
+| Dial | Number | Attribute | What one step does |
+|---|---|---|---|
+| Roundness | `--ab-roundness`, `0` to `2`, built-in `1` | `data-shape`: `square` 0, `soft` 0.5, `regular` 1, `round` 2 | Multiplies `--ab-radius-control`, `--ab-radius-container`, `--ab-radius-indicator`, and the corners of lists and sheets |
+| Density | `--ab-density`, `-1`, `0`, or `1` | `data-density`: `compact` -1, `regular` 0, `roomy` 1 | Moves every `--ab-control-height-<size>` by 0.25rem, every `--ab-control-padding-<size>` by 0.125rem, and `--ab-space` by 0.05rem |
+
+```html
+<html data-design="glass" data-shape="round" data-density="compact">
+<aside data-density="roomy">…</aside>
+```
+
+The radius and size tokens are formulas of the two numbers, worked out again on every element that carries
+`data-design`, `data-shape`, or `data-density`, so a nested region follows its own dials. Pills and circles keep
+their shape: many of them carry meaning (a radio mark, a page dot, a slider thumb), so `--ab-radius-pill` is not a
+dial. A pack that wants square capsules sets the component tokens, such as `--ab-segmented-radius`. `configure({ shape, density })` from `@abgin/core/config` writes the attributes, and a theme from
+`@abgin/css/theme` sets the numbers themselves (`roundness`, `density`).
+
+A pack can give the dials a starting point by setting `--ab-roundness` or `--ab-density` on its `[data-design]` rule.
+The attribute presets live in the `abgin.utilities` layer, after `abgin.design`, so an application's `data-shape` or
+`data-density` always wins over the pack. A component token, such as `--ab-btn-radius`, still wins over both.
+
 ## Accessibility tokens
 
 | Token | Meaning | Default |
@@ -688,7 +794,7 @@ size of everything inside through inherited private tokens, and a control's own 
 | `--ab-contrast-border-width` | Border width under increased contrast | `var(--ab-border-width-strong)` |
 | `--ab-motion-scale` | See Motion | `1` |
 
-Preference handling, in the `abgin.appearance` layer:
+Preference handling, in the `abgin.design` layer:
 
 - Reduced transparency swaps every material fill to its `-fill-opaque` value and sets blur to `0px`.
 - Increased contrast does the same, adds borders of `--ab-contrast-border-width`, and uses the content
@@ -725,15 +831,15 @@ Preference handling, in the `abgin.appearance` layer:
   }
 
   /* Appearance: a numeric switch only (1 = glass). */
-  :root, [data-appearance="standard"] { --ab-private-glass: 0; }
-  [data-appearance="glass"] { --ab-private-glass: 1; }
+  :root, [data-design="standard"] { --ab-private-glass: 0; }
+  [data-design="glass"] { --ab-private-glass: 1; }
 
   /* Material presets. */
   :root, [data-material="regular"] { --ab-material-opacity: 0.55; --ab-material-blur: 12px; }
   [data-material="clear"] { --ab-material-opacity: 0.15; --ab-material-blur: 2px; }
 
   /* Derived tokens: redeclared at every boundary. */
-  :root, [data-theme], [data-appearance], [data-material], [data-transparency] {
+  :root, [data-theme], [data-design], [data-material], [data-transparency] {
     --ab-material-bar-fill: color-mix(in oklch,
       color-mix(in oklch, var(--ab-material-bar-tint)
         calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%), transparent)

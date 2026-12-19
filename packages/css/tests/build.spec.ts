@@ -52,7 +52,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
     for (const name of ["standard.css", "tokens.css", "base.css", "utilities.css", "components/button.css"]) {
       const code = file(name);
       expect(code, name).not.toMatch(
-        /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+--ab-private-(?:state-mix|tabs-(?:lead|tail)-(?:start|end))\s*\{)/,
+        /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+--ab-private-(?:state-mix|tabs-(?:lead|tail)-(?:start|end))\s*\{)/,
       );
     }
     expect(file("glass.css")).toMatch(/backdrop-filter/);
@@ -150,7 +150,7 @@ describe("theme resolution pattern (DESIGN_TOKENS.md)", () => {
 
   it("redeclares derived material tokens on every boundary that can change their inputs, surfaces included", () => {
     expect(file("glass/base.css")).toMatch(
-      /:root, \[data-theme\], \[data-appearance\], \[data-material\], \[data-transparency\], \.btn, (?:\.[a-z-]+, )+\[data-surface\] \{[^}]*--ab-material-control-fill/,
+      /:root, \[data-theme\], \[data-design\], \[data-material\], \[data-transparency\], \.btn, (?:\.[a-z-]+, )+\[data-surface\] \{[^}]*--ab-material-control-fill/,
     );
   });
 

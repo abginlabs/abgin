@@ -48,7 +48,7 @@ test("a narrow RTL table scrolls locally and selectable rows keep native semanti
   await page.evaluate(() => {
     document.documentElement.dir = "rtl";
     document.documentElement.dataset["theme"] = "dark";
-    document.documentElement.dataset["appearance"] = "glass";
+    document.documentElement.dataset["design"] = "glass";
   });
   const region = page.getByRole("region", { name: "Scrollable reports table" });
   const table = page.getByRole("table", { name: "Release reports" });

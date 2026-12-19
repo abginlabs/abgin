@@ -32,7 +32,7 @@ export const HOSTLESS = "input, select, textarea, progress, meter, img, video, c
 
 export interface Names {
   readonly prefix: string;
-  readonly appearance: string;
+  readonly design: string;
   readonly quality: string;
   readonly transparency: string;
   readonly material: string;
@@ -54,7 +54,7 @@ export function names(prefix: string): Names {
   const p = assertPrefix(prefix);
   return {
     prefix: p,
-    appearance: attributeName("appearance", p),
+    design: attributeName("design", p),
     quality: attributeName("quality", p),
     transparency: attributeName("transparency", p),
     material: attributeName("material", p),

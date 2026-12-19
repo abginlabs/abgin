@@ -76,7 +76,7 @@ main:focus {
 }
 
 /* The picture is for glass: standard components are judged on the page color. */
-.preview:not([data-appearance="glass"]) .photo,
+.preview:not([data-design="glass"]) .photo,
 .preview.plain .photo {
   display: none;
 }
@@ -117,7 +117,7 @@ main:focus {
 }
 
 /* Text and components without a fill of their own get the page color over the picture. */
-.preview[data-appearance="glass"]:not(.plain)
+.preview[data-design="glass"]:not(.plain)
   :is(
     h3:not(.card-title),
     .field-inline,

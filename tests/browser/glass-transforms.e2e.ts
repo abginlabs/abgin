@@ -38,7 +38,7 @@ interface Case {
 const PAGE = (c: Omit<Case, "id" | "size">) => `
   <div id="stage" ${c.attrs ?? ""} style="position: relative; width: 600px; height: 300px; margin: 20px; transform-origin: 0 0; ${c.stage ?? ""}">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 600px; height: 300px; object-fit: none; object-position: 0 0; ${c.image ?? ""}">
-    <div id="region" data-appearance="glass" data-theme="light" style="position: absolute; left: 0; top: 0; width: 600px; height: 300px; transform-origin: 0 0; ${c.region ?? ""}">
+    <div id="region" data-design="glass" data-theme="light" style="position: absolute; left: 0; top: 0; width: 600px; height: 300px; transform-origin: 0 0; ${c.region ?? ""}">
       <button type="button" class="btn" id="s" style="position: absolute; left: 160px; top: 100px; width: 100px; height: 40px; padding: 0; border: 0; border-radius: 12px; box-shadow: none !important; transform-origin: 0 0; ${c.surface ?? ""}"></button>
     </div>
   </div>`;
@@ -578,7 +578,7 @@ test("groups and morphs under a scale: the shared layer covers its members, and 
       page,
       `<div id="stage" style="position: relative; width: 600px; height: 300px; margin: 20px; transform-origin: 0 0; ${stage}">
         <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 600px; height: 300px">
-        <div id="region" data-appearance="glass" data-theme="light">
+        <div id="region" data-design="glass" data-theme="light">
           <div id="group" data-glass-group style="position: absolute; left: 60px; top: 60px; display: flex; gap: 8px">
             ${["g0", "g1", "g2"].map((g) => `<button type="button" class="btn btn-circle" id="${g}" style="width: 56px; height: 56px; border: 0"></button>`).join("")}
           </div>

@@ -1,5 +1,5 @@
 // Application demo: navigation and overlay components as an application uses them. Rows, menus, and pages are rendered again and
-// again, behaviors are mounted by `@abgin/ui/auto`, and the glass loader draws what the appearance asks for. Public API only.
+// again, behaviors are mounted by `@abgin/ui/auto`, and the glass loader draws what the design asks for. Public API only.
 // `?software` accepts software WebGL renderers (CI).
 
 import { configure, type Direction } from "@abgin/core/config";
@@ -178,10 +178,10 @@ scope.listen(create, "close", () => {
 });
 scope.listen(find("settings-form"), "change", (event) => {
   const data = new FormData(event.currentTarget as HTMLFormElement);
-  const appearance = data.get("appearance");
+  const design = data.get("design");
   configure({
-    appearance: appearance === "standard" ? "standard" : "glass",
-    quality: appearance === "lite" ? "lite" : null,
+    design: design === "standard" ? "standard" : "glass",
+    quality: design === "lite" ? "lite" : null,
     theme: data.get("theme") as string,
     direction: data.get("direction") as Direction,
   });

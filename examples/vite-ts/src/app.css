@@ -1,13 +1,13 @@
 /* Layout of the example; the components bring their own styles. */
 /* Something for the glass to show, light or dark like the theme. */
-:root[data-appearance="glass"] {
+:root[data-design="glass"] {
   --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a);
 }
-:root[data-appearance="glass"][data-theme="dark"] {
+:root[data-design="glass"][data-theme="dark"] {
   --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-appearance="glass"]:not([data-theme="light"]) {
+  :root[data-design="glass"]:not([data-theme="light"]) {
     --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
   }
 }

@@ -9,7 +9,7 @@ import { glassPage } from "./glass-helpers.ts";
 const STAGE = `
   <div id="stage" style="position: relative; width: 600px; height: 300px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 300px">
-    <div id="region" data-appearance="glass" style="position: absolute">
+    <div id="region" data-design="glass" style="position: absolute">
       <button type="button" class="btn" id="s1">Glass</button>
     </div>
   </div>`;
@@ -352,7 +352,7 @@ const DYNAMIC_STAGE = `
   <div id="wrap">
     <div id="stage" style="position: relative; width: 600px; height: 300px; margin: 20px">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 300px">
-      <div id="region" data-appearance="glass" style="position: absolute; inset-inline-start: 320px; top: 20px">
+      <div id="region" data-design="glass" style="position: absolute; inset-inline-start: 320px; top: 20px">
         <button type="button" class="btn" id="s1" style="width: 60px">Glass</button>
       </div>
     </div>

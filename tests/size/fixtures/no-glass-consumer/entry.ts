@@ -15,4 +15,4 @@ for (const element of document.querySelectorAll<HTMLElement>("[data-counter]")) 
 scope.onDispose(() => {
   counter.dispose();
 });
-document.documentElement.dataset["appearanceResolved"] = resolve(document.documentElement).appearance;
+document.documentElement.dataset["designResolved"] = resolve(document.documentElement).design;

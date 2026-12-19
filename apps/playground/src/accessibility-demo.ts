@@ -1,5 +1,5 @@
 // Accessibility page script (Phase 08). Uses the public API only: configuration attributes, the glass loader (idle in the
-// standard appearance), and the `@abgin/ui` utilities. Everything on the page also works without this script, except the
+// standard design), and the `@abgin/ui` utilities. Everything on the page also works without this script, except the
 // demonstrations it adds. `?software` accepts software WebGL renderers (CI).
 
 import { configure, resolve, type Direction, type Preference } from "@abgin/core/config";
@@ -31,7 +31,7 @@ function describe(): void {
   const config = resolve(document.documentElement);
   const controller = loader.controller;
   const lines = [
-    `appearance ${config.appearance}, quality ${config.quality}, theme ${config.theme} (${String(config.colorScheme)}), direction ${config.direction}`,
+    `design ${config.design}, quality ${config.quality}, theme ${config.theme} (${String(config.colorScheme)}), direction ${config.direction}`,
     `reduced motion ${String(config.reducedMotion)}, reduced transparency ${String(config.reducedTransparency)}, contrast more ${media("(prefers-contrast: more)")}, forced colors ${media("(forced-colors: active)")}, coarse pointer ${media("(pointer: coarse)")}`,
     `loader ${loader.state}, engine ${controller ? `${controller.stats().backend.state}, ${String(controller.stats().layered)} layers` : "not loaded"}`,
   ];
@@ -52,10 +52,10 @@ scope.listen(form, "change", () => {
     const entry = data.get(name);
     return typeof entry === "string" ? entry : "";
   };
-  const appearance = value("appearance");
+  const design = value("design");
   configure({
-    appearance: appearance === "standard" ? "standard" : "glass",
-    quality: appearance === "lite" ? "lite" : null,
+    design: design === "standard" ? "standard" : "glass",
+    quality: design === "lite" ? "lite" : null,
     direction: value("direction") as Direction,
     theme: value("theme"),
     motion: value("motion") as Preference,

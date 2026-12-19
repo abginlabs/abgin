@@ -1,7 +1,17 @@
 /* Carousel, glass: the previous and next buttons are small glass surfaces floating over the items, as on iOS. With the
    glass weight 0 everything is as in Standard. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include bar-glass carousel-previous */
   /* @include bar-glass carousel-next */
+
+  /* Outside glass the buttons keep what a design language adds in front of their shadow (D-113). */
+  .carousel-previous,
+  .carousel-next {
+    box-shadow: var(
+      --ab-private-carousel-edge,
+      var(--ab-surface-control-shadow, 0 0 transparent),
+      var(--ab-carousel-shadow)
+    );
+  }
 }

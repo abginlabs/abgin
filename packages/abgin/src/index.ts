@@ -17,7 +17,7 @@ export interface GlassStartOptions {
 export interface StartOptions {
   /** Where components are: the document, or a shadow root (default: the document). */
   readonly root?: Document | ShadowRoot;
-  /** Loads the GPU glass engine where a glass surface needs it. CSS glass (`data-appearance="glass"`) needs none of this. */
+  /** Loads the GPU glass engine where a glass surface needs it. CSS glass (`data-design="glass"`) needs none of this. */
   readonly glass?: boolean | GlassStartOptions;
   /** Receives errors of loading and starting; by default they are logged. */
   readonly onError?: (error: unknown) => void;
@@ -48,7 +48,7 @@ export interface ToasterOptions {
   readonly label?: string;
   readonly dismissLabel?: string;
   readonly duration?: number;
-  /** The element the region is in, for its theme, appearance, and direction (default: the body). */
+  /** The element the region is in, for its theme, design, and direction (default: the body). */
   readonly container?: HTMLElement;
 }
 

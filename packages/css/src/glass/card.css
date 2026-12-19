@@ -1,7 +1,7 @@
 /* Card, glass: cards are content and stay opaque (role `container`). `data-surface="overlay"` makes one a glass surface:
    <article class="card" data-surface="overlay">. Its fill is the one for text of any kind (D-89). */
 
-@layer abgin.appearance {
+@layer abgin.design {
   .card:where([data-surface="bar"], [data-surface="control"], [data-surface="overlay"]) {
     --ab-card-bg: var(
       --ab-private-in-glass,
@@ -16,7 +16,7 @@
     );
 
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-overlay-filter));
-    box-shadow: var(--ab-private-card-edge, var(--ab-card-shadow));
+    box-shadow: var(--ab-private-card-edge, var(--ab-surface-container-shadow, 0 0 transparent), var(--ab-card-shadow));
     border-radius: var(--ab-private-shape-radius, var(--ab-card-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
   }

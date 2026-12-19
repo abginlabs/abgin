@@ -67,7 +67,7 @@ describe("parameter model", () => {
       style({
         "--ab-optics-ior": "1.7",
         "--ab-optics-bevel": "20px",
-        "--ab-optics-light-angle": "90deg",
+        "--ab-light-angle": "90deg",
         "--ab-optics-lens": "x",
       }),
     );
@@ -88,7 +88,7 @@ describe("parameter model", () => {
     for (const [key, spec] of Object.entries(OPTICAL_PARAMETERS)) {
       expect(spec.min, key).toBeLessThanOrEqual(spec.default);
       expect(spec.max, key).toBeGreaterThanOrEqual(spec.default);
-      expect(spec.token, key).toMatch(/^--ab-(optics|material)-/);
+      expect(spec.token, key).toMatch(/^--ab-(optics|material|light)-/);
     }
   });
 
@@ -100,9 +100,11 @@ describe("parameter model", () => {
     for (const [key, spec] of Object.entries(OPTICAL_PARAMETERS)) {
       const path = spec.token.startsWith("--ab-optics-")
         ? `optics.${spec.token.slice("--ab-optics-".length)}`
-        : ["--ab-material-edge-width", "--ab-material-min-contrast", "--ab-material-adaptivity"].includes(spec.token)
-          ? `material.${spec.token.slice("--ab-material-".length)}`
-          : `presets.regular.${spec.token.slice("--ab-material-".length)}`;
+        : spec.token.startsWith("--ab-light-")
+          ? `light.${spec.token.slice("--ab-light-".length)}`
+          : ["--ab-material-edge-width", "--ab-material-min-contrast", "--ab-material-adaptivity"].includes(spec.token)
+            ? `material.${spec.token.slice("--ab-material-".length)}`
+            : `presets.regular.${spec.token.slice("--ab-material-".length)}`;
       const value = css[path];
       expect(value, `${key} (${path})`).toBeDefined();
       expect(parseToken(spec.unit === "deg" ? `${value ?? ""}deg` : (value ?? ""), spec.unit), key).toBe(spec.default);

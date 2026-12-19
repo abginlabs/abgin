@@ -42,11 +42,10 @@ export const styles = `<style>
 </style>`;
 
 export async function openBackground(page: Page, body: string): Promise<void> {
-  await glassPage(
-    page,
-    `${styles}<main class="test-scenes" data-appearance="glass" data-quality="ultra">${body}</main>`,
-    [CSS.all, backgroundCSS],
-  );
+  await glassPage(page, `${styles}<main class="test-scenes" data-design="glass" data-quality="ultra">${body}</main>`, [
+    CSS.all,
+    backgroundCSS,
+  ]);
 }
 
 export async function startBackground(

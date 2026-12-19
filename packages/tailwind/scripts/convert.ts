@@ -346,7 +346,7 @@ export function writeSelector(selector: Complex, options: WriteOptions, inNot = 
 // Cascade levels
 
 export interface Rule {
-  /** Position in the cascade layer order of @abgin/css: components 0, appearance 1, utilities 2. */
+  /** Position in the cascade layer order of @abgin/css: components 0, design 1, utilities 2. */
   readonly layer: number;
   /** The component (or another source) the rule belongs to. */
   readonly group: string;

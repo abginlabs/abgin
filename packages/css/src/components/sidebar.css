@@ -13,11 +13,11 @@
     --ab-sidebar-gap: calc(var(--ab-space) * 1);
     --ab-sidebar-icon-size: 1.25em;
     --ab-sidebar-rail-width: calc(var(--ab-sidebar-height) + var(--ab-sidebar-inset) * 2 + var(--ab-border-width) * 2);
-    --ab-private-sidebar-fill: var(--ab-color-base-100);
+    --ab-private-sidebar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-sidebar-bg: var(--ab-private-sidebar-fill);
     --ab-sidebar-fg: var(--ab-color-base-content);
     --ab-sidebar-muted: var(--ab-color-muted);
-    --ab-sidebar-border: var(--ab-color-border);
+    --ab-sidebar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
     --ab-sidebar-shadow: none;
     --ab-sidebar-radius: 0;
     --ab-sidebar-item-radius: max(var(--ab-radius-indicator), calc(var(--ab-sidebar-radius) - var(--ab-sidebar-inset)));
@@ -44,7 +44,8 @@
     border-inline-end-width: var(--ab-border-width);
     border-radius: var(--ab-sidebar-radius);
     background-color: var(--ab-sidebar-bg);
-    box-shadow: var(--ab-sidebar-shadow);
+    box-shadow: var(--ab-surface-bar-shadow, 0 0 transparent), var(--ab-sidebar-shadow);
+    backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-sidebar-fg);
     font-size: var(--ab-sidebar-font-size);
     overflow: hidden auto;

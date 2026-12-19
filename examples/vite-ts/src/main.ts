@@ -66,12 +66,12 @@ byId("direction").addEventListener("click", () => {
   configure({ direction: document.documentElement.dir === "rtl" ? "ltr" : "rtl" });
 });
 
-// Glass is an appearance of the same markup: its CSS and, where the device allows it, the GPU engine load on demand.
+// Glass is an design of the same markup: its CSS and, where the device allows it, the GPU engine load on demand.
 let glass: Promise<void> | null = null;
 byId("glass").addEventListener("click", () => {
   glass ??= startGlass();
   void glass.then(() => {
-    configure({ appearance: "glass" });
+    configure({ design: "glass" });
   });
 });
 

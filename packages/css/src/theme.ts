@@ -265,7 +265,7 @@ export function derivedDeclarations(derived: DerivedTheme): string[] {
 export const INKED_ROLES: readonly Role[] = ROLES.filter((role) => role !== "neutral");
 
 /**
- * Shares of the text color on glass, for the glass stylesheet: what a theme block declares so the appearance rules can
+ * Shares of the text color on glass, for the glass stylesheet: what a theme block declares so the design rules can
  * add them where glass is on (D-89).
  */
 export function glassDeclarations(derived: DerivedTheme): string[] {
@@ -336,7 +336,7 @@ export interface Theme {
   readonly choices: Readonly<Required<ThemeChoices>>;
   readonly light: ThemeScheme;
   readonly dark: ThemeScheme;
-  /** Tokens shared by both schemes (corners and density), by CSS name. Only those that differ from the defaults. */
+  /** The dials shared by both schemes (`--ab-roundness`, `--ab-density`), by CSS name, where they differ from the defaults. */
   readonly globals: Readonly<Record<string, string>>;
   /** The glass material's parameters, by CSS name, where it differs from the built-in regular glass. */
   readonly material: Readonly<Record<string, string>>;
@@ -500,31 +500,17 @@ function scheme(choices: Required<ThemeChoices>, data: TokenData, name: "light" 
   return { scheme: name, tokens, colors, derived: deriveTheme(colors, rulesOf(data)) };
 }
 
-const DENSITY: Readonly<Record<Density, { space: number; height: number; padding: number }>> = {
-  compact: { space: 0.2, height: -0.25, padding: -0.125 },
-  regular: { space: 0.25, height: 0, padding: 0 },
-  roomy: { space: 0.3, height: 0.25, padding: 0.125 },
-};
-const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+/** One step of the density dial in rem (D-113): `--ab-density: -1` is compact, `1` is roomy. */
+export const DENSITY_STEP = { space: 0.05, height: 0.25, padding: 0.125 } as const;
+const DENSITY: Readonly<Record<Density, number>> = { compact: -1, regular: 0, roomy: 1 };
 const MOTION: Readonly<Record<MotionPace, number>> = { relaxed: 1.25, regular: 1, quick: 0.8 };
 
-const rem = (n: number): string => `${String(Number(n.toFixed(4)))}rem`;
-
-function globalsOf(choices: Required<ThemeChoices>, data: TokenData): Record<string, string> {
+function globalsOf(choices: Required<ThemeChoices>): Record<string, string> {
+  // The dials work the radii and sizes out from these two numbers (tokens.css), in every region of the page.
   const globals: Record<string, string> = {};
-  const remOf = (key: string): number => Number.parseFloat(data.system[key] ?? "0");
   const roundness = Math.min(2, Math.max(0, choices.roundness));
-  if (roundness !== 1)
-    for (const key of ["--ab-radius-control", "--ab-radius-container", "--ab-radius-indicator"])
-      globals[key] = rem(remOf(key) * roundness);
-  const density = DENSITY[choices.density];
-  if (choices.density !== "regular") {
-    globals["--ab-space"] = rem(density.space);
-    for (const size of SIZES) {
-      globals[`--ab-control-height-${size}`] = rem(remOf(`--ab-control-height-${size}`) + density.height);
-      globals[`--ab-control-padding-${size}`] = rem(remOf(`--ab-control-padding-${size}`) + density.padding);
-    }
-  }
+  if (roundness !== 1) globals["--ab-roundness"] = String(Number(roundness.toFixed(4)));
+  if (choices.density !== "regular") globals["--ab-density"] = String(DENSITY[choices.density]);
   return globals;
 }
 
@@ -576,7 +562,7 @@ export function createTheme(choices: ThemeChoices, data: TokenData): Theme {
     light,
     dark,
     builtIn: { light: builtIn("light"), dark: builtIn("dark") },
-    globals: globalsOf(picked, data),
+    globals: globalsOf(picked),
     material: materialOf(picked, data),
     motionScale: MOTION[picked.motion],
     problems: [...light.derived.problems.map((p) => `light: ${p}`), ...dark.derived.problems.map((p) => `dark: ${p}`)],

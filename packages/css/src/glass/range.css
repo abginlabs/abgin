@@ -1,7 +1,7 @@
 /* Range, glass: the thumb. The track stays opaque, so its value is legible. While you drag it, the thumb turns into a clear
    lens that grows, as on iOS, and the filled track shows through it. Let go and it settles back. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include lens */
 
   .range {

@@ -82,7 +82,7 @@ test("presets: regular, clear, frosted, and a custom preset set the CSS material
   page,
 }) => {
   const group = (scheme: Scheme) =>
-    `<div data-theme="${scheme}" data-appearance="glass">${PRESETS.map((p) =>
+    `<div data-theme="${scheme}" data-design="glass">${PRESETS.map((p) =>
       VARIANTS.map(
         (v) =>
           `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${scheme}-${p}-${v || "neutral"}">Save</button>`,
@@ -129,7 +129,7 @@ test("override hierarchy: defaults, theme, global preset, subtree, and component
   await open(
     page,
     [CSS.all],
-    `<div data-theme="light" data-appearance="glass">
+    `<div data-theme="light" data-design="glass">
        <button type="button" class="btn" id="default">A</button>
        <div data-theme="dark"><button type="button" class="btn" id="theme">A</button></div>
        <div data-material="frosted" id="global">
@@ -187,8 +187,8 @@ test("override hierarchy: defaults, theme, global preset, subtree, and component
 });
 
 test("standard ignores every material setting; glass uses the same markup", async ({ page }) => {
-  const markup = (appearance: string) =>
-    `<div data-theme="light" data-appearance="${appearance}">
+  const markup = (design: string) =>
+    `<div data-theme="light" data-design="${design}">
        <button type="button" class="btn" id="plain">A</button>
        ${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">A</button>`).join("")}
        <button type="button" class="btn" id="tokens" style="--ab-material-opacity: 0.1; --ab-material-blur: 40px; --ab-material-dim: 0.9">A</button>
@@ -222,7 +222,7 @@ test("themes: auto follows the color scheme for every preset", async ({ page }) 
   await open(
     page,
     [CSS.all],
-    `<style>${BRAND}</style><div data-theme="auto" data-appearance="glass">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}" id="${p}-primary">Save</button>`).join("")}</div>`,
+    `<style>${BRAND}</style><div data-theme="auto" data-design="glass">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}" id="${p}-primary">Save</button>`).join("")}</div>`,
   );
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -266,7 +266,7 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
     )
       .map(
         (scheme) =>
-          `<div class="backdrop" data-theme="${scheme}" data-appearance="glass" style="padding: 12px; display: grid; grid-template-columns: repeat(3, 120px); gap: 12px">${PRESETS.map(
+          `<div class="backdrop" data-theme="${scheme}" data-design="glass" style="padding: 12px; display: grid; grid-template-columns: repeat(3, 120px); gap: 12px">${PRESETS.map(
             (p) =>
               VARIANTS.map(
                 (v) =>
@@ -370,7 +370,7 @@ const GPU_STAGES = (body = "") =>
       (scheme) => `
   <div class="stage" data-theme="${scheme}" style="position: relative; width: 520px; height: 300px; margin: 8px">
     <img class="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 520px; height: 300px; object-fit: none; object-position: 0 0">
-    <div class="region" data-appearance="glass" style="position: absolute; left: 12px; top: 10px; display: grid; grid-template-columns: repeat(3, 150px); gap: 10px 16px">
+    <div class="region" data-design="glass" style="position: absolute; left: 12px; top: 10px; display: grid; grid-template-columns: repeat(3, 150px); gap: 10px 16px">
       ${PRESETS.map((p) =>
         VARIANTS.map(
           (v) =>
@@ -497,7 +497,7 @@ test("GPU presets: each preset reaches the shader; clear scatters least and fros
 const ADAPT_STAGE = (extra = "") => `<style>${BRAND}</style>
   <div id="stage" data-theme="light" style="position: relative; width: 400px; height: 200px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 400px; height: 200px; object-fit: none; object-position: 0 0">
-    <div id="region" data-appearance="glass" style="position: absolute; left: 80px; top: 50px; ${extra}">
+    <div id="region" data-design="glass" style="position: absolute; left: 80px; top: 50px; ${extra}">
       <button type="button" class="btn" id="s1" style="width: 240px; height: 100px; padding: 0">Label</button>
     </div>
   </div>`;
@@ -1019,7 +1019,7 @@ test("preferences for every preset: reduced transparency, increased contrast, an
 }) => {
   const errors = pageErrors(page);
   const markup = (attrs = "") =>
-    `<style>${BRAND}</style><div data-theme="light" data-appearance="glass" id="region" ${attrs}>${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}" id="${p}-primary">Save</button>`).join("")}</div>`;
+    `<style>${BRAND}</style><div data-theme="light" data-design="glass" id="region" ${attrs}>${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button><button type="button" class="btn btn-primary" data-material="${p}" id="${p}-primary">Save</button>`).join("")}</div>`;
   // Each preference is set before the page loads: Firefox reports a prefers-contrast change made after load in
   // matchMedia but does not apply it to the cascade under Playwright emulation (observed in Phase 05).
   await open(page, [CSS.all], markup('data-transparency="reduced"'));
@@ -1050,7 +1050,7 @@ test("preferences for every preset: reduced transparency, increased contrast, an
     page,
     `<style>${BRAND}</style><div id="stage" style="position: relative; width: 600px; height: 200px">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 200px; object-fit: none; object-position: 0 0">
-      <div id="region" data-appearance="glass" data-theme="light" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button>`).join("")}</div></div>`,
+      <div id="region" data-design="glass" data-theme="light" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button>`).join("")}</div></div>`,
   );
   await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -1110,7 +1110,7 @@ test("safeguards: a custom material cannot lower the contrast target or the legi
     `<style>${UNSAFE}${RAISE}</style>${(["light", "dark"] as const)
       .map(
         (scheme) =>
-          `<div data-theme="${scheme}" data-appearance="glass">${VARIANTS.map((v) => `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="unsafe" id="${scheme}-${v || "neutral"}">Save</button>`).join("")}<button type="button" class="btn" data-material="raise" id="${scheme}-raise">Save</button></div>`,
+          `<div data-theme="${scheme}" data-design="glass">${VARIANTS.map((v) => `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="unsafe" id="${scheme}-${v || "neutral"}">Save</button>`).join("")}<button type="button" class="btn" data-material="raise" id="${scheme}-raise">Save</button></div>`,
       )
       .join("")}`,
   );
@@ -1210,7 +1210,7 @@ test("object-fit crop: scattering and adaptation never use the cropped part of t
     page,
     `<div id="stage" style="position: relative; width: 400px; height: 240px; margin: 20px">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 400px; height: 240px; object-fit: cover">
-      <div id="region" data-appearance="glass" data-theme="light" style="--ab-optics-blur: 24px">
+      <div id="region" data-design="glass" data-theme="light" style="--ab-optics-blur: 24px">
         <button type="button" class="btn" id="top" style="position: absolute; left: 40px; top: 2px; width: 200px; height: 60px">Top</button>
         <button type="button" class="btn" id="bottom" style="position: absolute; left: 140px; bottom: 2px; width: 200px; height: 60px">Bottom</button>
       </div>
@@ -1272,7 +1272,7 @@ test("GPU unavailable: every preset keeps its CSS material without errors", asyn
     page,
     `<style>${BRAND}</style><div id="stage" style="position: relative; width: 600px; height: 200px">
       <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 200px">
-      <div data-appearance="glass" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button>`).join("")}</div></div>`,
+      <div data-design="glass" style="position: absolute; left: 10px; top: 20px; display: flex; gap: 10px">${PRESETS.map((p) => `<button type="button" class="btn" data-material="${p}" id="${p}">Save</button>`).join("")}</div></div>`,
   );
   const r = await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -1313,7 +1313,7 @@ test("focus: the ring and halo keep 9:1 and do not change with the preset, in bo
     `<style>${BRAND}</style>${(["light", "dark"] as const)
       .map(
         (scheme) =>
-          `<div data-theme="${scheme}" data-appearance="glass">${PRESETS.map((p) => `<button type="button" class="btn btn-primary" data-material="${p}" id="${scheme}-${p}">Save</button>`).join("")}</div>`,
+          `<div data-theme="${scheme}" data-design="glass">${PRESETS.map((p) => `<button type="button" class="btn btn-primary" data-material="${p}" id="${scheme}-${p}">Save</button>`).join("")}</div>`,
       )
       .join("")}`,
   );

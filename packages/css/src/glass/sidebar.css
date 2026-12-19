@@ -1,7 +1,6 @@
 /* Sidebar, glass: a bar surface. Large glass surfaces read best with data-material="frosted" (the design reference). */
 
-@layer abgin.appearance {
-  /* @include bar-glass sidebar */
+@layer abgin.design {
   .sidebar {
     border-radius: var(--ab-private-shape-radius, var(--ab-sidebar-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));

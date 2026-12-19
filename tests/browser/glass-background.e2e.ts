@@ -207,15 +207,15 @@ test("adjacent and nested scenes own their image, including after a control move
 
 test("an optical Playground control labels the real path and keeps its CSS fallback", async ({ page }) => {
   await page.goto(`${playground}?software`);
-  const appearance = page.getByLabel("Appearance");
+  const design = page.getByLabel("Design");
   const coverage = page.locator('[data-rendering-for="glass-cover-control"]');
   const tint = page.locator('[data-rendering-for="glass-tint-control"]');
   const opticalButton = page.getByRole("button", { name: "Explore the image" });
-  await expect(coverage).toHaveText("Standard appearance");
-  await appearance.selectOption("glass");
+  await expect(coverage).toHaveText("Standard design");
+  await design.selectOption("glass");
   await expect(coverage).toHaveText("CSS Glass");
   await expect(page.locator("[data-backdrop-source], [data-abgin-layer]")).toHaveCount(0);
-  await appearance.selectOption("optical");
+  await design.selectOption("optical");
   await opticalButton.scrollIntoViewIfNeeded();
   await expect(coverage).toHaveText("WebGL · Sampling the visible image");
   await expect(opticalButton.locator("canvas[data-abgin-layer]")).toBeVisible();
@@ -391,7 +391,7 @@ test("prefixed source and classes retain ownership within an observed shadow roo
   );
   await glassPage(page, '<div id="host"></div>', [CSS.prefixed, path]);
   const markup = `${styles}
-    <main data-ab-appearance="glass" data-ab-quality="ultra">${scene("shadow")
+    <main data-ab-design="glass" data-ab-quality="ultra">${scene("shadow")
       .replaceAll(/([ "])((?:background|btn)[\w-]*)(?=[ "])/g, "$1ab-$2")
       .replace("data-backdrop-source", "data-ab-backdrop-source")}</main>`;
   await startBackground(page, "material", "ab-");

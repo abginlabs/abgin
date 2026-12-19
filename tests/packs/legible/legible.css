@@ -1,0 +1,49 @@
+/*
+  Legible, a test pack for the design language contract (D-113). Solid surfaces, strong edges, no transparency: the
+  plainest pack there can be, so the conformance test (tests/browser/design-packs.e2e.ts) has a pack that passes for
+  the right reasons. It is not shipped.
+
+  A pack is one stylesheet in the design layer. It sets the surface slots on [data-design="<name>"] and resets them on
+  every other design, so a Standard or Glass region inside it is untouched. It never selects a component.
+*/
+@layer abgin.design {
+  [data-design="legible"] {
+    --ab-surface-overlay-fill: var(--ab-color-base-100);
+    --ab-surface-overlay-edge: var(--ab-color-base-content);
+    --ab-surface-overlay-shadow: 0 0 0 1px var(--ab-color-base-content);
+    --ab-surface-overlay-backdrop: none;
+    --ab-surface-bar-fill: var(--ab-color-base-100);
+    --ab-surface-bar-edge: var(--ab-color-base-content);
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: none;
+    --ab-surface-control-fill: var(--ab-color-base-200);
+    --ab-surface-control-shadow: inset 0 0 0 1px var(--ab-color-base-content);
+    --ab-surface-control-shadow-pressed: inset 0 2px 0 var(--ab-color-base-content);
+    --ab-surface-container-fill: var(--ab-color-base-100);
+    --ab-surface-container-edge: var(--ab-color-base-content);
+    --ab-surface-container-shadow: initial;
+    --ab-surface-well-fill: var(--ab-color-base-100);
+    --ab-surface-well-edge: var(--ab-color-base-content);
+    --ab-surface-well-shadow: inset 0 0 0 1px var(--ab-color-base-content);
+  }
+
+  :where([data-design]:not([data-design="legible"])) {
+    --ab-surface-overlay-fill: initial;
+    --ab-surface-overlay-edge: initial;
+    --ab-surface-overlay-shadow: initial;
+    --ab-surface-overlay-backdrop: initial;
+    --ab-surface-bar-fill: initial;
+    --ab-surface-bar-edge: initial;
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: initial;
+    --ab-surface-control-fill: initial;
+    --ab-surface-control-shadow: initial;
+    --ab-surface-control-shadow-pressed: initial;
+    --ab-surface-container-fill: initial;
+    --ab-surface-container-edge: initial;
+    --ab-surface-container-shadow: initial;
+    --ab-surface-well-fill: initial;
+    --ab-surface-well-edge: initial;
+    --ab-surface-well-shadow: initial;
+  }
+}

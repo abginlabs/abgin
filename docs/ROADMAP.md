@@ -24,6 +24,7 @@ maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.
 | 12 | Framework Integration and Distribution | Accepted |
 | 13 | Quality Assurance and Release Readiness | Accepted |
 | 14 | Official Website, Documentation Portal, Playground, and Donations | Not started |
+| 15 | Design Languages | In progress |
 
 <a id="agreed-and-unvalidated"></a>
 
@@ -105,6 +106,34 @@ The [release-readiness summary](RELEASE_READINESS.md) records the outstanding G5
 
 The planned public site includes a component gallery, live playground, documentation, changelog, and contribution
 and sponsorship information. It remains a separate future project after Phase 13.
+
+### 15 Design Languages
+
+Makes the design language a setting: one attribute, `data-design`, over a shared surface contract, with Standard and
+Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked before the next one starts.
+
+1. Record the decision and the target architecture ([section 11](spec/ARCHITECTURE.md#11-design-languages)).
+2. Rename `data-appearance` to `data-design` everywhere, and turn the Glass light angle into the page's one light,
+   `--ab-light-angle`. Gate: every test passes in four browsers.
+3. Add the surface slots with today's values and move the components onto them, with the focus halo in front of a
+   component's own shadow. The slots arrive together with the components that read them, so no token ships unused:
+   `backdrop` comes with step 4, `sheen` and `depth` with the first pack that sets them, and the recessed surfaces
+   (wells) wait for step 5. Gate: no screenshot differs in four browsers, Standard grows by 150 bytes (Brotli) at
+   most, and the accessibility tests pass.
+4. Rebuild Glass as the first pack, with patches only where a component really differs. Gate: Glass screenshots are
+   unchanged, Glass lite stays at or under 3.1 KB, and the engine tests pass.
+5. Open the switch: pack manifests, `languages` in `selectCss()`, size fixtures and a conformance test for packs.
+   A Legible test pack and a rough Clay and Neumorphism, thrown away afterwards, must pass with no component file
+   changed. (Done. They needed one contract change first: a `well` role for surfaces pressed into the page. Glass now
+   steps aside inside any other pack, and shadow slots no longer end with a comma.)
+6. Add the `data-shape` and `data-density` dials. Gate: dial tests in both languages, and budgets hold. (Done:
+   `tests/browser/dials.e2e.ts`. Standard grows by 114 bytes for them; the budgets of the smallest fixtures were
+   raised to match.)
+7. Build `apps/showcase` with the Standard and Glass pages. Gate: no package fixture holds showcase code. (Done:
+   `pnpm run showcase`. The size check also fails if a package lists it as a dependency.)
+8. Write the guides: design languages, and how to write a pack. (Done: [DESIGN_LANGUAGES.md](DESIGN_LANGUAGES.md) and
+   [PACKS.md](PACKS.md). Following the pack guide with a see-through pack showed that the conformance test refused
+   the reduced transparency rules the guide asks for; it accepts them now, and Frosty joins Legible as a test pack.)
 
 ## Phase gate
 

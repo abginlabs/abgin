@@ -31,7 +31,7 @@ your HTML file. Use the stylesheet and a button class.
 ```
 
 - Set `data-theme` to `light`, `dark`, or `auto` on the page or a section. Use `dir="rtl"` for right-to-left content.
-- For Glass, load `./abgin/css/abgin.css` and add `data-appearance="glass"` to the page or section. CSS Glass works
+- For Glass, load `./abgin/css/abgin.css` and add `data-design="glass"` to the page or section. CSS Glass works
   without JavaScript. The optical WebGL 2 renderer is optional.
 - Most components work with CSS or native HTML behavior. For keyboard behaviors such as tabs and command menus,
   follow the [behavior setup](docs/INSTALLATION.md#3-behaviors) for a browser module or bundler.
@@ -40,6 +40,8 @@ The [installation guide](docs/INSTALLATION.md) covers selective CSS imports, opt
 and the [public npm Quick Start](docs/INSTALLATION.md#quick-start).
 The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
 To use your brand colors, [make your own theme](docs/THEMES.md) with the theme builder or `@abgin/css/theme`.
+[Design languages](docs/DESIGN_LANGUAGES.md) explains how one attribute switches the look between Standard and Glass,
+and [Write a design language](docs/PACKS.md) shows how to make your own.
 The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.
 
 ## Requirements
@@ -91,6 +93,7 @@ pnpm --version
 | `pnpm run bench` | Benchmarks, one browser at a time; compare two versions with `tools/bench-compare.ts` |
 | `pnpm run bench:release` | Builds and measures representative Standard, CSS Glass, and optical pages |
 | `pnpm run dev` | Reference page development server (`apps/playground`) |
+| `pnpm run showcase` | The design languages side by side (`apps/showcase`) |
 | `pnpm run verify` | Build, type check, lint, formatting check, unit tests, boundaries, exports, API inventory, and size |
 
 ### Documentation examples
@@ -115,6 +118,7 @@ packages/create/     @abgin/create: `npm create @abgin`, a new app from a starte
 examples/            example projects: HTML, Vite and TypeScript, Tailwind, React, Vue, Laravel and Livewire, Django
 docs/components/     one page per component
 apps/playground/     components, application demo, reference, glass debug, optical, material, geometry, motion, accessibility, and performance pages (private, not published)
+apps/showcase/       one page for each design language around the same small app (private, not published)
 tests/unit/          cross-package unit tests (SSR imports, boundary checker, budgets, statistics)
 tests/browser/       Playwright tests, fixtures, and reference pictures
 tests/consumers/     smoke tests of the examples as installed from the packed packages

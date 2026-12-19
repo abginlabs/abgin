@@ -6,14 +6,14 @@
 
 @layer abgin.components {
   .sheet {
-    --ab-sheet-radius: 2.375rem;
+    --ab-sheet-radius: calc(2.375rem * var(--ab-roundness, 1));
     --ab-sheet-inset: 0.5rem;
     --ab-sheet-size: 36rem;
     --ab-sheet-medium: 50dvb;
     --ab-sheet-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
     --ab-sheet-padding: 1rem;
     --ab-sheet-scrim: color-mix(in oklab, var(--ab-color-scrim) 70%, transparent);
-    --ab-private-sheet-fill: var(--ab-color-base-100);
+    --ab-private-sheet-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-sheet-bg: var(--ab-private-sheet-fill);
     --ab-sheet-shadow: var(--ab-elevation-4);
     --ab-private-sheet-away: 0 calc(100dvb * var(--ab-motion-scale));
@@ -31,7 +31,8 @@
     border: 0;
     border-radius: var(--ab-sheet-radius);
     background-color: var(--ab-sheet-bg);
-    box-shadow: var(--ab-sheet-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-sheet-shadow);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-color-base-content);
     overscroll-behavior: contain;
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
@@ -143,7 +144,10 @@
 
   /* Header buttons: round for an icon, a capsule for a word, as on iOS. */
   .sheet-button {
-    --ab-private-sheet-button-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-private-sheet-button-fill: var(
+      --ab-surface-control-fill,
+      color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
+    );
     --ab-sheet-button-bg: var(--ab-private-sheet-button-fill);
     --ab-sheet-button-shadow: none;
     --ab-icon-size: 1.25rem;

@@ -1672,6 +1672,108 @@ Deviations from D-33 and their reasons:
   `documentation-optical.spec.ts` change with that move, as part of the website update.
 - **Part of the Phase 3 plan** (Optical glass text with refraction) the maintainer agreed to.
 
+### D-113 Design languages are packs over a surface contract (Accepted, 2026-12-19; built in ROADMAP.md phase 15)
+
+- **Problem:** Abgin has two looks, and Glass is wired in as a switch. `--ab-private-glass` is 0 or 1, and the shared
+  formulas mix "the standard value or the glass value" by that weight. A third look would need a third weight in every
+  formula. Glass is also written mostly per component (28 files in `packages/css/src/glass/`), so each new look would
+  repeat that work for every component.
+- **Decision:** a design language is data. Components paint their surfaces only through a fixed set of tokens, the
+  surface contract. A language is a pack: one CSS file that sets those tokens, and a JSON manifest. Components never
+  name a language, and a pack has no component selectors.
+- **The switch:** `data-design` on any element picks the language for it and everything inside it
+  (`<html data-design="glass">`; `data-ab-design` with the `ab-` prefix). It replaces `data-appearance`, which is
+  removed, with no alias, while the framework is still in development. `standard` and `glass` keep their names. Any
+  other value is a pack the application loaded. `configure({ appearance })` becomes `configure({ design })`.
+- **The contract:** each surface role (`bar`, `control`, `overlay`, `container`, `text`) has the same slots. (Built: no
+  component reads a `text` slot yet; `well`, added in step 5, has `fill`, `edge`, and `shadow`. `edge` is a color;
+  the border width stays the component's.)
+
+  | Token | What it paints |
+  |---|---|
+  | `--ab-surface-<role>-fill` | The base color |
+  | `--ab-surface-<role>-sheen` | Background layers over the fill: gloss, gradient, texture |
+  | `--ab-surface-<role>-edge` | The border color and width |
+  | `--ab-surface-<role>-shadow` | Outer and inner shadows at rest |
+  | `--ab-surface-<role>-shadow-pressed` | Shadows while pressed or selected |
+  | `--ab-surface-<role>-backdrop` | The `backdrop-filter` |
+  | `--ab-surface-<role>-depth` | How high the surface sits, 0 to 5 |
+
+- **Light and depth:** the page has one light direction, `--ab-light-angle`, which the Glass optics read too (it takes
+  the place of `--ab-optics-light-angle`). A pack works its shadows out from the depth of a surface and that angle, so
+  most packs set a few numbers and no shadow lists. In Standard, depth 1 to 4 are today's elevations, 0 is flat, and 5
+  is the top layer.
+- **Components:** a surface rule reads the slots of its role, with today's value as the fallback, so Standard sets no
+  slot and looks the same. The focus ring is an `outline` already; its halo stays a `box-shadow` and goes in front of
+  the component's own shadow instead of replacing it, so it never competes with a pack's shadows. The `shadow` slot
+  works the same way: it holds layers that go in front of the component's own shadow, which comes from its height
+  (`--ab-elevation-1` to `-4`, which a pack may redefine), and a surface without a shadow of its own stays flat.
+  (Step 3 first built it as a replacement. Glass then showed why that fails: it adds an edge light and keeps each
+  surface's own height, which a replacement would have had to repeat per component.) (Step 4 had packs end the value
+  with a comma, so the component's shadow could follow. Prettier removes that comma, so since step 5 the components
+  put a clear layer with no size, `0 0 transparent`, where the slot is unset (without the color it
+  takes the text color, and Firefox lets that show at rounded corners), and a pack writes a plain list.) (The first draft
+  moved the halo to `outline` as well. An element has only one outline, so the ring and the halo couldn't both live
+  there.) Pseudo-elements stay the component's own (the button's spinner and pressed
+  ring); a pack paints gloss and texture with `sheen`, which needs no element. Variants (`soft`, `outline`, `ghost`,
+  `link`) and the semantic colors keep their shared formulas and read the slots. A variant changes structure; a
+  language changes material.
+- **Patches:** a pack may carry one small stylesheet for a component whose look really differs, as the press glow of
+  the Glass button does. A patch is selected only when both the component and the pack are. If a pack needs many
+  patches, the contract is missing a slot, and the contract is what changes.
+- **Dials:** a language is a preset of dials, and an application can turn each one by itself. `data-shape` sets the
+  radius scale and the corner shape, and `data-density` sets control heights, padding, and gaps; both use the values
+  the theme maker already works out (D-110). Color stays `data-theme`. Motion stays tokens for now. Language presets
+  sit in an earlier cascade sublayer than the dials, so what the application sets wins. (Built in step 6 as two
+  numbers, `--ab-roundness` and `--ab-density`: the radius and size tokens are formulas of them, so a theme, a pack,
+  and the attributes all turn the same two knobs. Packs set them in `abgin.design`, the attribute presets sit in
+  `abgin.utilities`. The corner shape is not part of the dial: `corner-shape` is still in few browsers, and Glass
+  keeps its own `data-glass-shape`.)
+- **Glass:** Glass is the first pack. Its values move out of the shared formulas, its per-component files shrink to
+  patches, and no shared formula reads its 0-or-1 weight any more. (Built in step 4: Glass declares the overlay and
+  bar slots on each surface, from the surface manifest, because its values depend on where a surface sits. The weight
+  stays inside the Glass stylesheet, where it turns Glass off for reduced transparency; a new pack never meets it.) Its optical engine loads as before, now because the pack's manifest names it.
+  `data-material`, `data-quality`, and the legibility floors (D-58, D-75) stay, as options of the Glass pack.
+- **For every pack, once:** reduced transparency, more contrast, forced colors, and reduced motion are checked in one
+  place, the conformance test. (Handling them in the framework for every pack would cost Standard bytes for packs a
+  page may never load, so a pack with transparency or blur handles them in its own stylesheet; forced colors always
+  uses system colors.)
+- **Size:** a build holds the components it uses, the packs it lists, and the patches where the two meet.
+  `selectCss()` takes `languages`. A standard-only build holds no byte of any pack, which the size check asserts.
+  Budgets (Brotli): Standard grows by 150 bytes at most, Glass as a pack stays at or under today's 3.1 KB, and a
+  CSS-only pack aims for about 1.5 KB. (Step 5 ends at 151 bytes, with the well role and shadows that survive Prettier. Glass
+  lite is at 3112 B and the Legible pack at 253 B. The dials of step 6 add 114 bytes more, because every radius and
+  size token becomes a formula; Standard is then 265 bytes over the phase start, at 16331 B. The dials were part of
+  the plan, but not of the 150-byte promise, which was about the slots.)
+- **Layers:** foundations, primitives, and components are library code in the packages. Blocks, layouts, and templates
+  are compositions: markup an application copies or the create command writes (D-111), so they cost nothing until
+  used. Whatever needs its own CSS or JavaScript is a component, whatever its size.
+- **Showcase:** `apps/showcase` is a private app with one shared scene and one stage for each language, Standard and
+  Glass first. No package imports it, and the size check fails if a package fixture holds its code. (Built in step 7:
+  the scene is Pocket, a small budget app; the dials sit at the top of each page and live in the address. The Standard
+  page loads no Glass, and `tests/browser/showcase.e2e.ts` checks that and the accessibility of each page in light
+  and dark. Building it showed that lists and sheets had fixed corners; they follow the shape dial now. Pills and
+  circles keep their shape on purpose.)
+- **Tested before it is fixed:** once Glass is a pack, a test pack ("Legible": solid surfaces, strong edges) and a
+  rough Clay and Neumorphism are built against the contract. Clay and Neumorphism are thrown away. If any of them
+  needs a change to a component file, the contract changes first, while that is still cheap. (Built in step 5. The
+  rough packs needed three changes: a `well` role for surfaces pressed into the page (text fields, search field,
+  segmented control, stepper), because Neumorphism draws them inset; shadow slots without the trailing comma; and a
+  reset with no specificity, so two packs on one page don't cancel each other. They also showed a limit that stays:
+  a surface with no shadow of its own, such as an app bar button, stays flat in every pack. The pictures and the two
+  packs are kept outside the repository.)
+- **Experimental for one release:** the slot names and the pack format may still change in the release that
+  introduces them. They become stable API in the release after.
+- **Evidence planned:** screenshots of every component before and after each move, in four browsers, must not differ;
+  a conformance test checks that a pack sets every slot and holds contrast for each role in light and dark.
+- **The specifications follow the code:** DESIGN_TOKENS.md, COMPONENT_STANDARD.md, and BUILD_AND_DISTRIBUTION.md keep
+  describing what is built, and each step of phase 15 updates them when it makes a part of this decision true.
+  ARCHITECTURE.md section 11 describes the target.
+- **Not part of this decision:** any new language that ships, engines other than Glass, a visual configurator, a
+  marketplace, loading packs on demand, and new blocks, layouts, or templates.
+- **Agreed with the maintainer** on 2026-12-19, who chose the attribute name, building the dials now, the place of the
+  showcase, light and depth in the contract, and the Clay and Neumorphism test.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

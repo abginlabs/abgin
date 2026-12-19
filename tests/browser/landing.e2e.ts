@@ -16,21 +16,21 @@ async function open(page: Page): Promise<string[]> {
   return errors;
 }
 
-for (const [appearance, theme] of [
+for (const [design, theme] of [
   ["standard", "light"],
   ["standard", "dark"],
   ["glass", "light"],
   ["glass", "dark"],
 ] as const) {
-  test(`the page meets automated accessibility checks (${appearance}, ${theme})`, async ({ page }) => {
+  test(`the page meets automated accessibility checks (${design}, ${theme})`, async ({ page }) => {
     const errors = await open(page);
     await page.evaluate(
       ([a, t]) => {
-        document.documentElement.dataset["appearance"] = a;
+        document.documentElement.dataset["design"] = a;
         document.documentElement.dataset["theme"] = t;
         document.documentElement.dataset["motion"] = "reduced";
       },
-      [appearance, theme],
+      [design, theme],
     );
     const result = await new AxeBuilder({ page }).withTags(TAGS).exclude(".toast-region").analyze();
     expect(

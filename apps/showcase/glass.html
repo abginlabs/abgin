@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-design="glass" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Glass · Abgin showcase</title>
+    <link rel="stylesheet" href="./src/glass.css" />
+    <script type="module" src="./src/glass.ts"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="intro">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="./index.html">Showcase</a></li>
+            <li><a href="./glass.html" aria-current="page">Glass</a></li>
+          </ol>
+        </nav>
+        <h1>Glass</h1>
+        <p>
+          Bars and controls float on a material that lets the page show through, bends light at its edges, and stays
+          readable over any picture. The same app as on the Standard page, with one attribute changed.
+        </p>
+        <form id="dials" aria-label="Look"></form>
+      </header>
+      <main class="stage">
+        <img class="backdrop" src="./backdrop.svg" alt="" data-backdrop-source />
+        <div id="scene" role="region" aria-label="Pocket, a budget app"></div>
+        <section class="closeups" aria-label="Close-ups">
+          <div>
+            <button type="button" class="btn btn-primary">Add</button>
+            <button type="button" class="btn btn-soft">Later</button>
+            <button type="button" class="btn btn-outline">Details</button>
+          </div>
+          <div>
+            <label class="field-inline">
+              <input class="toggle" type="checkbox" role="switch" switch checked />
+              <span class="field-label">Every month</span>
+            </label>
+            <fieldset class="segmented" aria-label="Close-up period">
+              <label class="segmented-item"><input type="radio" name="closeup-period" checked />Month</label>
+              <label class="segmented-item"><input type="radio" name="closeup-period" />Year</label>
+            </fieldset>
+          </div>
+          <div>
+            <input class="input" aria-label="Close-up amount" value="$32.15" />
+            <progress class="progress progress-primary" value="62" max="100" aria-label="Close-up progress">
+              62%
+            </progress>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

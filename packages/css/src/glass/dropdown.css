@@ -1,7 +1,6 @@
 /* Dropdown, glass: an overlay surface. */
 
-@layer abgin.appearance {
-  /* @include overlay-glass dropdown-menu */
+@layer abgin.design {
   .dropdown-menu {
     border-radius: var(--ab-private-shape-radius, var(--ab-dropdown-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));

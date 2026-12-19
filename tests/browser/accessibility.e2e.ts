@@ -1,7 +1,7 @@
 // Automated accessibility audit (axe-core) of the reference pages in every configuration the controls offer.
 // axe covers a subset of WCAG; it does not replace the manual checks in QUALITY_STRATEGY.md, and passing it is
 // not a conformance claim. Contrast over translucent glass is reported by axe as "incomplete" (it cannot see the
-// backdrop); appearance.e2e.ts measures that contrast instead.
+// backdrop); design.e2e.ts measures that contrast instead.
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
@@ -21,10 +21,10 @@ async function audit(page: Page, label: string): Promise<void> {
 }
 
 const CONFIGURATIONS = [
-  { label: "light", theme: "light", direction: "ltr", appearance: "standard" },
-  { label: "dark", theme: "dark", direction: "ltr", appearance: "standard" },
-  { label: "dark rtl", theme: "dark", direction: "rtl", appearance: "standard" },
-  { label: "light glass", theme: "light", direction: "ltr", appearance: "glass" },
+  { label: "light", theme: "light", direction: "ltr", design: "standard" },
+  { label: "dark", theme: "dark", direction: "ltr", design: "standard" },
+  { label: "dark rtl", theme: "dark", direction: "rtl", design: "standard" },
+  { label: "light glass", theme: "light", direction: "ltr", design: "glass" },
 ] as const;
 
 /**
@@ -45,10 +45,10 @@ for (const config of CONFIGURATIONS) {
     await page.locator("html[data-ready]").waitFor({ state: "attached" });
     await select(page, "theme", config.theme);
     await select(page, "direction", config.direction);
-    await select(page, "appearance", config.appearance);
+    await select(page, "design", config.design);
     await expect(page.locator("html")).toHaveAttribute("data-theme", config.theme);
     await expect(page.locator("html")).toHaveAttribute("dir", config.direction);
-    await expect(page.locator("html")).toHaveAttribute("data-appearance", config.appearance);
+    await expect(page.locator("html")).toHaveAttribute("data-design", config.design);
     await audit(page, config.label);
   });
 }

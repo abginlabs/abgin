@@ -107,7 +107,7 @@ copyFileSync(join(DIST, "types", "index.d.ts"), join(DIST, "index.d.ts"));
 // Style sheets: every file of @abgin/css, minified, under the same names. The minifier shortens the layer order statement
 // to the layers a file defines later; the whole statement is restored, so that the order is the same whichever file a page
 // loads first and whatever layers the page declares in between (BUILD_AND_DISTRIBUTION.md section 4).
-const ORDER = "@layer abgin.reset,abgin.tokens,abgin.base,abgin.components,abgin.appearance,abgin.utilities;";
+const ORDER = "@layer abgin.reset,abgin.tokens,abgin.base,abgin.components,abgin.design,abgin.utilities;";
 for (const source of files(CSS).filter((f) => f.endsWith(".css"))) {
   const name = relative(CSS, source).replaceAll("\\", "/");
   const original = readFileSync(source, "utf8");

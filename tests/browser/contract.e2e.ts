@@ -1,7 +1,7 @@
-// The component contract (COMPONENT_STANDARD.md sections 2.1, 2.2, 2.3, and 2.8), for every component in every appearance,
+// The component contract (COMPONENT_STANDARD.md sections 2.1, 2.2, 2.3, and 2.8), for every component in every design,
 // theme, and direction. Each color, size, and variant a component claims in its metadata must change what it draws; the
 // default color must look like no color class at all; the eight colors must look different from each other; and the sizes
-// must grow from xs to xl. components.e2e.ts checks the same idea once, in the standard appearance; this file checks the
+// must grow from xs to xl. components.e2e.ts checks the same idea once, in the standard design; this file checks the
 // whole grid, so a modifier that only works in light mode, or only in Standard, fails here.
 
 import { readFileSync } from "node:fs";
@@ -219,21 +219,21 @@ async function draw(
   }, items);
 }
 
-for (const appearance of ["standard", "glass"] as const)
+for (const design of ["standard", "glass"] as const)
   for (const theme of ["light", "dark"] as const)
     for (const dir of ["ltr", "rtl"] as const)
-      test(`every color, size, and variant works (${appearance}, ${theme}, ${dir})`, async ({ page }) => {
+      test(`every color, size, and variant works (${design}, ${theme}, ${dir})`, async ({ page }) => {
         // Optional components are not in the bundles: each brings its own stylesheet, and a glass one if it has surfaces.
         const optional = components.filter((c) => c.optional);
         const sheets =
-          appearance === "standard"
+          design === "standard"
             ? [CSS.standard, ...optional.map((c) => `${DIST}/${c.css}`)]
             : [CSS.all, ...optional.flatMap((c) => [`${DIST}/${c.css}`, ...(c.glass ? [`${DIST}/${c.glass}`] : [])])];
         await open(
           page,
           sheets,
           `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>
-           <div data-appearance="${appearance}" data-theme="${theme}" dir="${dir}" style="padding: 1rem">
+           <div data-design="${design}" data-theme="${theme}" dir="${dir}" style="padding: 1rem">
              <div id="host" style="inline-size: 40rem"></div>
            </div>`,
         );
@@ -257,12 +257,12 @@ for (const appearance of ["standard", "glass"] as const)
             checked++;
             const name = `${c.base}-${word}`;
             const same = of(word).look === base.look;
-            // md is the default size. The default color looks like no color class in the standard appearance; glass may
+            // md is the default size. The default color looks like no color class in the standard design; glass may
             // tint a named color where the plain component stays clear.
             if (word === "md") {
               if (!same) problems.push(`${name} should look like ${c.base}`);
             } else if (word === c.defaults.color) {
-              if (appearance === "standard" && !same)
+              if (design === "standard" && !same)
                 problems.push(`${name} is the default and should look like ${c.base}`);
             } else if (same && !LOOKS_LIKE_DEFAULT.includes(name)) problems.push(`${name} changes nothing`);
           }

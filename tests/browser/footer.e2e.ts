@@ -171,22 +171,22 @@ test("the sizes grow the text and the room around it", async ({ page }) => {
 test("a footer has no glass of its own: it scrolls with the page, like the content", async ({ page }) => {
   await open(page, SHEETS, FOOTER());
   await page.evaluate(() => {
-    document.documentElement.dataset["appearance"] = "glass";
+    document.documentElement.dataset["design"] = "glass";
   });
   expect(await style(page, "#footer", "backdrop-filter")).toBe("none");
   expect(await style(page, "#footer", "background-color")).toBe("rgba(0, 0, 0, 0)");
 });
 
-for (const appearance of ["standard", "glass"] as const)
+for (const design of ["standard", "glass"] as const)
   for (const theme of ["light", "dark"] as const)
-    test(`footers meet automated accessibility checks (${appearance}, ${theme})`, async ({ page }) => {
+    test(`footers meet automated accessibility checks (${design}, ${theme})`, async ({ page }) => {
       await open(page, SHEETS);
       await page.evaluate(
-        ([appearance, theme, html]) => {
-          Object.assign(document.documentElement.dataset, { appearance, theme });
+        ([design, theme, html]) => {
+          Object.assign(document.documentElement.dataset, { design, theme });
           document.body.innerHTML = html!;
         },
-        [appearance, theme, `<main><h1>Cove</h1></main>${FOOTER()}`],
+        [design, theme, `<main><h1>Cove</h1></main>${FOOTER()}`],
       );
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);

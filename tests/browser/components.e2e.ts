@@ -97,7 +97,7 @@ async function emulate(page: Page, media: Parameters<Page["emulateMedia"]>[0]): 
   await page.emulateMedia(media);
 }
 
-test.describe("standard appearance", () => {
+test.describe("standard design", () => {
   for (const theme of THEMES)
     test(`every component renders the same with and without the glass CSS (${theme})`, async ({ page }) => {
       await open(page, [CSS.standard], all(`data-theme="${theme}"`));
@@ -105,11 +105,11 @@ test.describe("standard appearance", () => {
       expect(standard.length).toBeGreaterThan(300);
       await open(page, [CSS.all], all(`data-theme="${theme}"`));
       expect(await styles(page, ".sheet *")).toEqual(standard);
-      // Glass that is switched off by a preference is the standard appearance in an outer glass region, too.
+      // Glass that is switched off by a preference is the standard design in an outer glass region, too.
       await open(
         page,
         [CSS.all],
-        `<div data-appearance="glass">${all(`data-theme="${theme}" data-appearance="standard"`)}</div>`,
+        `<div data-design="glass">${all(`data-theme="${theme}" data-design="standard"`)}</div>`,
       );
       expect(await styles(page, ".sheet *")).toEqual(standard);
     });
@@ -174,8 +174,8 @@ test.describe("standard appearance", () => {
           const own = (n: string): string => (/^(sheet|row|grid)$/.test(n) ? n : `ab-${n}`);
           return `class="${names.split(/\s+/).map(own).join(" ")}"`;
         })
-        .replace(/data-(theme|appearance|surface)=/g, "data-ab-$1=");
-    for (const attributes of [`data-theme="light"`, `data-theme="dark" data-appearance="glass"`]) {
+        .replace(/data-(theme|design|surface)=/g, "data-ab-$1=");
+    for (const attributes of [`data-theme="light"`, `data-theme="dark" data-design="glass"`]) {
       await open(page, [CSS.all], all(attributes));
       const plain = await styles(page, ".sheet *");
       await open(page, [CSS.prefixed], prefixed(all(attributes)));
@@ -468,7 +468,7 @@ test.describe("contrast", () => {
         await open(
           page,
           [CSS.all],
-          `${still}<div data-theme="${theme}" data-appearance="glass" data-material="${preset}">${markup}</div>`,
+          `${still}<div data-theme="${theme}" data-design="glass" data-material="${preset}">${markup}</div>`,
         );
         const measure = (): Promise<{ id: string; alpha: number; worst: number }[]> =>
           page.evaluate(() =>
@@ -500,7 +500,7 @@ test.describe("contrast", () => {
       await open(
         page,
         [CSS.all],
-        `${still}<div data-theme="${theme}" data-appearance="glass"><article class="card" data-surface="overlay" id="card"><div class="card-body">
+        `${still}<div data-theme="${theme}" data-design="glass"><article class="card" data-surface="overlay" id="card"><div class="card-body">
           <h3 class="card-title">Title</h3><p>Text</p><p class="field-hint">Hint</p><p class="field-error">Error</p>
           <a class="link" href="#x">Link</a>${ROLES.map((r) => `<a class="link link-${r}" href="#x">${r}</a> <button type="button" class="btn btn-outline btn-${r}">${r}</button> <button type="button" class="btn btn-ghost btn-${r}">${r}</button> <span class="badge badge-outline badge-${r}">${r}</span>`).join(" ")}
           <label class="field field-inline"><input class="checkbox" type="checkbox" id="check"><span class="field-label">Label</span></label>
@@ -611,13 +611,11 @@ test.describe("contrast", () => {
 });
 
 test.describe("focus and targets", () => {
-  test("everything that takes focus shows the two-tone indicator, in both appearances and directions", async ({
-    page,
-  }) => {
+  test("everything that takes focus shows the two-tone indicator, in both designs and directions", async ({ page }) => {
     for (const attributes of [
       `data-theme="light"`,
       `data-theme="dark" dir="rtl"`,
-      `data-theme="light" data-appearance="glass"`,
+      `data-theme="light" data-design="glass"`,
     ]) {
       await open(page, [CSS.all], all(attributes));
       const missing = await page.evaluate(() => {
@@ -788,12 +786,12 @@ test.describe("native behavior", () => {
       <button class="btn btn-primary" id="save">Save</button><button type="reset" class="btn" id="reset">Reset</button>
     </form>`;
 
-  for (const [appearance, direction] of [
+  for (const [design, direction] of [
     ["standard", "ltr"],
     ["glass", "rtl"],
   ] as const)
-    test(`a form works with the keyboard alone (${appearance}, ${direction})`, async ({ page }) => {
-      await open(page, [CSS.all], `<div data-appearance="${appearance}" dir="${direction}">${FORM}</div>`);
+    test(`a form works with the keyboard alone (${design}, ${direction})`, async ({ page }) => {
+      await open(page, [CSS.all], `<div data-design="${design}" dir="${direction}">${FORM}</div>`);
       const data = (): Promise<Record<string, unknown>> =>
         page.evaluate(() => Object.fromEntries(new FormData(document.getElementById("form") as HTMLFormElement)));
       await page.evaluate(() => {
@@ -938,14 +936,14 @@ test.describe("native behavior", () => {
     expect(new Set([off, on, mixed]).size).toBe(3);
   });
 
-  test("radio: a group without a choice shows none, and one choice shows one mark, in both appearances", async ({
+  test("radio: a group without a choice shows none, and one choice shows one mark, in both designs", async ({
     page,
   }) => {
-    for (const appearance of ["standard", "glass"]) {
+    for (const design of ["standard", "glass"]) {
       await open(
         page,
         [CSS.all],
-        `${still}<div data-appearance="${appearance}">${["a", "b", "c"].map((v) => `<input class="radio" type="radio" name="g" value="${v}" id="${v}" aria-label="${v}">`).join("")}<input class="toggle" type="checkbox" role="switch" id="t" aria-label="t"></div>`,
+        `${still}<div data-design="${design}">${["a", "b", "c"].map((v) => `<input class="radio" type="radio" name="g" value="${v}" id="${v}" aria-label="${v}">`).join("")}<input class="toggle" type="checkbox" role="switch" id="t" aria-label="t"></div>`,
       );
       const marks = (): Promise<string[]> =>
         page.locator(".radio").evaluateAll((list) => list.map((el) => getComputedStyle(el, "::before").scale));
@@ -1107,12 +1105,12 @@ test.describe("direction", () => {
       }),
     );
 
-  for (const [appearance, theme] of [
+  for (const [design, theme] of [
     ["standard", "light"],
     ["glass", "dark"],
   ] as const)
-    test(`RTL is the mirror image of LTR, element by element (${appearance})`, async ({ page }) => {
-      const attributes = `data-theme="${theme}" data-appearance="${appearance}"`;
+    test(`RTL is the mirror image of LTR, element by element (${design})`, async ({ page }) => {
+      const attributes = `data-theme="${theme}" data-design="${design}"`;
       await open(page, [CSS.all], all(`${attributes} dir="ltr"`));
       const ltr = await boxes(page);
       // The direction is switched on the page itself: no component keeps state about it.
@@ -1226,7 +1224,7 @@ test.describe("preferences", () => {
     await open(
       page,
       [CSS.all],
-      SHEET_STYLE() + NAMES.map((n) => `<div class="sheet" data-appearance="glass">${SHEETS[n] ?? ""}</div>`).join(""),
+      SHEET_STYLE() + NAMES.map((n) => `<div class="sheet" data-design="glass">${SHEETS[n] ?? ""}</div>`).join(""),
     );
     await page.waitForTimeout(600);
     const animated = async (): Promise<string[]> => {
@@ -1266,11 +1264,11 @@ test.describe("preferences", () => {
               : [];
           }),
       );
-    await open(page, [CSS.all], all(`data-appearance="glass" data-transparency="reduced"`));
+    await open(page, [CSS.all], all(`data-design="glass" data-transparency="reduced"`));
     expect(await opaque()).toEqual([]);
     if (browserName !== "firefox") {
       await emulate(page, { contrast: "more" });
-      await open(page, [CSS.all], all(`data-appearance="glass"`));
+      await open(page, [CSS.all], all(`data-design="glass"`));
       expect(await opaque()).toEqual([]);
       const borders = await page.evaluate(
         () =>
@@ -1284,7 +1282,7 @@ test.describe("preferences", () => {
 
   test("forced colors: no material, visible boundaries, and states that do not depend on fills", async ({ page }) => {
     await emulate(page, { forcedColors: "active" });
-    await open(page, [CSS.all], all(`data-appearance="glass"`));
+    await open(page, [CSS.all], all(`data-design="glass"`));
     const active = await page.evaluate(() => matchMedia("(forced-colors: active)").matches);
     test.skip(!active, "this browser does not emulate forced colors");
     const result = await page.evaluate(() => {
@@ -1361,9 +1359,9 @@ test.describe("responsive layout", () => {
     });
 
   for (const width of [320, 375, 768, 1024, 1440])
-    test(`no overflow at ${String(width)} px, in both appearances and directions`, async ({ page }) => {
+    test(`no overflow at ${String(width)} px, in both designs and directions`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
-      for (const attributes of [`dir="ltr"`, `dir="rtl" data-appearance="glass"`]) {
+      for (const attributes of [`dir="ltr"`, `dir="rtl" data-design="glass"`]) {
         await open(page, [CSS.all], all(attributes));
         expect(await overflow(page), attributes).toEqual([]);
       }
@@ -1419,23 +1417,19 @@ test.describe("automated accessibility (axe); one part of the evidence", () => {
     );
   };
   for (const name of NAMES)
-    for (const [appearance, theme, dir] of [
+    for (const [design, theme, dir] of [
       ["standard", "light", "ltr"],
       ["standard", "dark", "rtl"],
       ["glass", "light", "rtl"],
       ["glass", "dark", "ltr"],
     ] as const)
-      test(`no violations: ${name}, ${appearance}, ${theme}, ${dir}`, async ({ page }) => {
-        await open(
-          page,
-          [CSS.all],
-          sheet(name, `data-theme="${theme}" data-appearance="${appearance}" dir="${dir}"`, true),
-        );
+      test(`no violations: ${name}, ${design}, ${theme}, ${dir}`, async ({ page }) => {
+        await open(page, [CSS.all], sheet(name, `data-theme="${theme}" data-design="${design}" dir="${dir}"`, true));
         expect(await audit(page)).toEqual([]);
       });
 });
 
-test.describe("appearance switching", () => {
+test.describe("design switching", () => {
   test("standard to glass and back restores every element, without reloading anything", async ({ page }) => {
     const requests: string[] = [];
     await open(page, [CSS.all], `<div id="root">${all(`data-theme="light"`)}</div>`);
@@ -1443,7 +1437,7 @@ test.describe("appearance switching", () => {
     const before = await styles(page, ".sheet *");
     const set = (value: string): Promise<void> =>
       page.evaluate((value) => {
-        (document.getElementById("root") as HTMLElement).dataset["appearance"] = value;
+        (document.getElementById("root") as HTMLElement).dataset["design"] = value;
       }, value);
     await set("glass");
     const glass = await styles(page, ".sheet *");
@@ -1477,7 +1471,7 @@ test.describe("appearance switching", () => {
     await name.focus();
     await page.evaluate(() => {
       const root = document.getElementById("root") as HTMLElement;
-      root.dataset["appearance"] = "glass";
+      root.dataset["design"] = "glass";
       root.dataset["theme"] = "dark";
       root.dir = "rtl";
     });
@@ -1490,7 +1484,7 @@ test.describe("appearance switching", () => {
     await open(
       page,
       [CSS.all],
-      `<div data-appearance="glass"><article class="card" data-surface="overlay" id="outer"><div class="card-body">
+      `<div data-design="glass"><article class="card" data-surface="overlay" id="outer"><div class="card-body">
         <button type="button" class="btn" id="plain">A</button><button type="button" class="btn btn-primary" id="color">B</button><button type="button" class="btn btn-soft btn-error" id="soft">C</button>
         <input class="toggle" type="checkbox" id="toggle" aria-label="x"><article class="card" data-surface="overlay" id="inner">D</article></div></article></div>`,
     );
@@ -1511,10 +1505,8 @@ test.describe("appearance switching", () => {
     expect(soft).toBeLessThan(0.2);
   });
 
-  test("content stays opaque in the glass appearance: cards, tables, fields, alerts, and accordions", async ({
-    page,
-  }) => {
-    await open(page, [CSS.all], all(`data-appearance="glass"`));
+  test("content stays opaque in the glass design: cards, tables, fields, alerts, and accordions", async ({ page }) => {
+    await open(page, [CSS.all], all(`data-design="glass"`));
     const translucent = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
