@@ -75,6 +75,14 @@ each component page in a frame, near the top:
 
 Every component guide also links to its playground, so the link works on GitHub as well.
 
+## Host the theme builder
+
+`examples/documentation/theme-builder.html` makes a theme from a few choices and shows the kit in it, in light and
+dark, Standard and Glass, with every contrast check and the CSS to copy. It is a page of its own, not a frame: link to
+it from the theming guide ([make your own theme](../THEMES.md)) and the top navigation. It keeps the choices in its
+address, such as `?primary=%230a84ff&grays=warm&look=glass`, so the website can link to a ready-made theme. It loads
+the theme into its own page, so it needs no frame and no messages. Build it from `examples.json` with the others.
+
 ## Two sections worth a style of their own
 
 Every component guide has the same two tables, in the same form, so the website can find them by their heading:

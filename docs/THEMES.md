@@ -1,0 +1,95 @@
+# Make your own theme
+
+Abgin comes with a light and a dark theme. To make it look like your brand, pick your colors and a few other things,
+and let Abgin work out the rest: the text color on your buttons, a dark version of each color, and how much glass a
+label needs to stay readable. Every color is checked for contrast the way the built-in themes are, so whatever you
+pick, text stays readable in light, in dark, and on glass.
+
+## The quick way: the theme builder
+
+Open the theme builder (`examples/documentation/theme-builder.html` in the repository). Pick a primary color and, if
+you like, a secondary and an accent; choose the grays, corners, density, glass, and motion. Both previews, light and
+dark, change as you go, in Standard and in Glass. Then copy the CSS, save it as `theme.css`, and load it after the
+Abgin stylesheets:
+
+```html
+<link rel="stylesheet" href="./abgin/css/abgin.css" />
+<link rel="stylesheet" href="./theme.css" />
+```
+
+The address of the builder keeps your choices (`?primary=%230a84ff&grays=warm`), so you can send a link to the theme
+to someone else.
+
+## In your build
+
+The builder runs `@abgin/css/theme`, and so can your build. It needs the tokens of the Abgin version you install, which
+come with the package:
+
+```js
+import { createTheme, themeCss } from "@abgin/css/theme";
+import tokens from "@abgin/css/tokens.json" with { type: "json" };
+import { writeFileSync } from "node:fs";
+
+const theme = createTheme({ primary: "#0a84ff", grays: "warm", roundness: 1.5 }, tokens);
+if (theme.problems.length) throw new Error(theme.problems.join("\n"));
+writeFileSync("theme.css", themeCss(theme));
+```
+
+Making the theme in your build means it follows any change to the built-in themes when you update Abgin.
+
+## What you can pick
+
+| Choice | Values | What it changes |
+|---|---|---|
+| `primary` | a color: `#0a84ff`, `rgb(10 132 255)`, or `oklch(62% 0.2 255)` | Buttons, links, selection, and the focus ring |
+| `secondary`, `accent` | a color | The `secondary` and `accent` colors of every component |
+| `grays` | `cool` (built-in), `neutral`, `warm`, `brand` | The tint of the page, the grays, the borders, and the shadows. `brand` takes the hue of your primary |
+| `roundness` | `0` (square) to `2`, built-in `1` | Every corner: controls, containers, and small marks |
+| `density` | `compact`, `regular` (built-in), `roomy` | The height and padding of controls, and the spacing unit |
+| `glass` | `clear`, `regular` (built-in), `frosted` | How see-through the Glass material is. A `data-material` attribute still picks another one for part of a page |
+| `motion` | `relaxed`, `regular` (built-in), `quick` | How fast things move. Reduced motion still turns motion off |
+
+Anything you leave out stays as the built-in themes have it.
+
+## What it does with your colors
+
+- **In light, your color stays as you picked it**, as long as its text can be read on it. White text needs a color
+  dark enough; a light color such as yellow gets dark text instead, as on an iPhone. If neither reads at 4.5:1, the
+  color gets just a little deeper.
+- **In dark, a dark color gets lighter**, so it stands out on the dark page. Navy becomes a soft blue; colors that are
+  already light stay as they are.
+- **The focus ring takes the hue of your primary** and keeps 9:1 against its halo, so it shows next to any color.
+- **Colored text, such as links, mixes in some of the text color** where it needs to, so it reads on every background
+  and on glass. The more your color needs, the more it gets; on a white page, a yellow link turns olive.
+- **Glass gets its own floors.** The fill behind labels on glass is as opaque as your colors need, in every material,
+  `vivid` included.
+
+`theme.problems` lists anything that fails, and `theme.hints` anything that passes but may not look as you meant, such
+as a primary so close to the page color that solid buttons barely show. The builder shows both, with every check and
+its ratio.
+
+## A theme of its own
+
+By default a theme takes the place of the built-in light and dark themes, and `data-theme="auto"` follows the system.
+To keep the built-in themes and add yours next to them, give it a name:
+
+```js
+themeCss(theme, { name: "ocean" });
+```
+
+```html
+<section data-theme="ocean">…</section>
+<section data-theme="ocean-dark">…</section>
+```
+
+A named theme declares every token, so it looks the same inside a light or a dark page.
+
+## A few rules
+
+- **Load the theme last**, after every Abgin stylesheet, the glass ones and `glass/vivid.css` included. It writes into
+  the same `abgin.tokens` layer, and the later rule wins.
+- **Change colors through the theme, not by hand.** A color token set in your own CSS keeps the floors and text shares
+  worked out for the built-in color, and those can be wrong for yours. Setting `--ab-color-primary` on one part of a
+  page is fine for a quick test, but make the theme for anything people will see.
+- **Reduced motion and reduced transparency still win.** The motion choice only applies where people allow motion, and
+  the glass choice only where the browser can blur.

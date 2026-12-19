@@ -7,18 +7,23 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import browserslist from "browserslist";
 import { browserslistToTargets, transform } from "lightningcss";
-import {
-  composite,
-  contrast,
-  legibilityFloor,
-  mixOklab,
-  mixOklch,
-  oklchToSrgb,
-  type Oklch,
-  type Rgb,
-} from "./color.ts";
+import { oklchToSrgb, type Oklch } from "./color.ts";
 import { classesOf, expand, isOwn, publish, SEMANTIC_ROLES, validate, type Component } from "./components.ts";
 import type { ClassManifest } from "../src/select.ts";
+import {
+  BORDER_STRONG,
+  deriveTheme,
+  derivedDeclarations,
+  glassDeclarations,
+  INKED_ROLES,
+  MUTED,
+  narrowDeclarations,
+  ROLES,
+  type ColorName,
+  type DerivedTheme,
+  type ThemeColors,
+  type ThemeRules,
+} from "../src/theme.ts";
 import { manifest, materialSurfaces, nestedSurfaceCss, type ComponentMeta, type SurfaceEntry } from "./surfaces.ts";
 import {
   cssName,
@@ -39,9 +44,6 @@ export const TARGET_QUERY = "baseline widely available with downstream";
 export const OPTIONAL_STYLESHEETS = ["prose.css", "background.css"] as const;
 export { SEMANTIC_ROLES } from "./components.ts";
 const THEMES = ["light", "dark"] as const;
-/** Shares of the text color in muted text and in the borders of form controls. */
-const MUTED = 0.72;
-const BORDER_STRONG = 0.56;
 const PRESET_PARAMS = ["opacity", "blur", "saturation", "brightness", "dim", "contrast", "edge-strength"] as const;
 /** Presets whose floors are derived over the backdrop range their own filter leaves (the vivid material). */
 const NARROW_PRESETS = ["vivid"] as const;
@@ -50,31 +52,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
 const TOKENS = join(ROOT, "tokens");
 
-export interface ThemeTokens {
+/** A built-in theme: its tokens, and the floors and text shares derived from its colors (src/theme.ts). */
+export interface ThemeTokens extends DerivedTheme {
   name: string;
   tokens: TokenSet;
-  /** Derived at build time from the theme colors (D-58): neutral surfaces, the strictest semantic color, and
-   *  each semantic color. */
-  floors: { neutral: number; color: number; text: number; soft: number; roles: Record<Role, number> };
-  /** Share of the text color in each semantic color when it is used as text (0 to 1, D-89). */
-  ink: Record<Role, number>;
-  /** Shares of the text color on glass (0 to 1, D-89): semantic colors as text, muted text, and control borders. */
-  glass: { ink: Record<Role, number>; muted: number; border: number };
-  /** Floors of the presets in NARROW_PRESETS, derived over the backdrop range their filter leaves. Labels on them use
-   *  the full text color (muted text and borders too), and semantic text the share `ink` it needs there. */
-  narrow: Record<
-    string,
-    {
-      neutral: number;
-      color: number;
-      text: number;
-      soft: number;
-      roles: Record<Role, number>;
-      ink: Record<Role, number>;
-    }
-  >;
 }
-type Role = (typeof SEMANTIC_ROLES)[number];
 
 export interface TokenModel {
   system: TokenSet;
@@ -86,15 +68,35 @@ function oklch(token: Token): Oklch {
   const v = token.value as ColorValue;
   return { l: v.components[0], c: v.components[1], h: v.components[2], alpha: v.alpha ?? 1 };
 }
-function rgb(token: Token): Rgb {
-  return oklchToSrgb(oklch(token)).rgb;
+/** The colors a theme is checked with, by their names in src/theme.ts. */
+function colorsOf(tokens: TokenSet): ThemeColors {
+  const paths: Record<ColorName, string> = {
+    ...(Object.fromEntries(
+      ROLES.flatMap((role) => [
+        [role, `color.${role}`],
+        [`${role}-content`, `color.${role}-content`],
+      ]),
+    ) as Record<
+      Exclude<ColorName, "base-100" | "base-200" | "base-300" | "base-content" | "tint" | "focus" | "halo">,
+      string
+    >),
+    "base-100": "color.base-100",
+    "base-200": "color.base-200",
+    "base-300": "color.base-300",
+    "base-content": "color.base-content",
+    tint: "material.tint",
+    focus: "color.focus",
+    halo: "focus.halo",
+  };
+  return Object.fromEntries(
+    Object.entries(paths).map(([name, path]) => [name, oklch(get(tokens, path))]),
+  ) as ThemeColors;
 }
 function get(set: TokenSet, path: string): Token {
   const token = set.get(path);
   if (!token) throw new Error(`missing token ${path}`);
   return token;
 }
-const ceil2 = (n: number): number => Math.ceil(n * 100 - 1e-9) / 100;
 
 /** Loads and validates every token file; throws with every problem found. */
 export function loadTokens(): TokenModel {
@@ -104,10 +106,25 @@ export function loadTokens(): TokenModel {
     "reference.tokens.json": reference,
   });
   const material = resolveTokens({ "material.tokens.json": readTokenFile(join(TOKENS, "material.tokens.json")) });
-  const target = get(material, "material.min-contrast").value as number;
-  const textTarget = get(material, "material.text-contrast").value as number;
-  const hoverMix = get(system, "state.hover-mix").value as number;
+  const number = (set: TokenSet, path: string): number => get(set, path).value as number;
+  const rules: ThemeRules = {
+    minContrast: number(material, "material.min-contrast"),
+    textContrast: number(material, "material.text-contrast"),
+    hoverMix: number(system, "state.hover-mix"),
+    softMix: number(system, "state.soft-mix"),
+    narrow: Object.fromEntries(
+      NARROW_PRESETS.map((preset) => [
+        preset,
+        {
+          brightness: number(material, `presets.${preset}.brightness`),
+          dim: number(material, `presets.${preset}.dim`),
+          contrast: number(material, `presets.${preset}.contrast`),
+        },
+      ]),
+    ),
+  };
   const problems: string[] = [];
+  if (ROLES.join() !== SEMANTIC_ROLES.join()) problems.push("src/theme.ts lists the semantic colors differently");
   const themes = THEMES.map((name) => {
     const all = resolveTokens({
       [`themes/${name}.tokens.json`]: readTokenFile(join(TOKENS, "themes", `${name}.tokens.json`)),
@@ -118,176 +135,9 @@ export function loadTokens(): TokenModel {
       if (token.type === "color" && !oklchToSrgb(oklch(token)).inGamut)
         problems.push(`${name}: ${token.path} is outside the sRGB gamut`);
     }
-    const check = (label: string, a: string, b: string, min: number): void => {
-      const value = contrast(rgb(get(tokens, a)), rgb(get(tokens, b)));
-      if (value < min) problems.push(`${name}: ${label} ${value.toFixed(2)}:1 is below ${min}:1`);
-    };
-    for (const fill of ["color.base-100", "color.base-200", "color.base-300"])
-      check(`base-content on ${fill}`, "color.base-content", fill, 4.5);
-    for (const role of SEMANTIC_ROLES)
-      check(`${role}-content on ${role}`, `color.${role}-content`, `color.${role}`, 4.5);
-    // A two-tone focus indicator keeps sqrt(ring/halo) against any adjacent color, so 9:1 guarantees 3:1.
-    check("focus ring against halo", "color.focus", "focus.halo", 9);
-    check("focus ring against base-100", "color.focus", "color.base-100", 3);
-    // Legibility floors of the CSS material, including the hover tint.
-    const tint = oklch(get(tokens, "material.tint"));
-    const tints = [tint, mixOklch(oklch(get(tokens, "color.neutral-content")), tint, hoverMix)].map(
-      (t) => oklchToSrgb(t).rgb,
-    );
-    const neutral = Math.max(
-      ...["color.base-content", "color.neutral-content"].flatMap((fg) =>
-        tints.map((t) => legibilityFloor(rgb(get(tokens, fg)), t, target * 1.02)),
-      ),
-    );
-    const roles = Object.fromEntries(
-      SEMANTIC_ROLES.map((role) => {
-        const fill = oklch(get(tokens, `color.${role}`));
-        const hovered = mixOklch(oklch(get(tokens, `color.${role}-content`)), fill, hoverMix);
-        const floor = Math.max(
-          ...[fill, hovered].map((f) =>
-            legibilityFloor(rgb(get(tokens, `color.${role}-content`)), oklchToSrgb(f).rgb, target * 1.02),
-          ),
-        );
-        return [role, ceil2(floor)];
-      }),
-    ) as Record<(typeof SEMANTIC_ROLES)[number], number>;
-    // Semantic colors as text (D-89): the smallest share of the text color that keeps 4.5:1 on every base color and on
-    // the soft fill of the color, hovered or not.
-    const base = oklch(get(tokens, "color.base-100"));
-    const content = oklch(get(tokens, "color.base-content"));
-    const softMix = get(system, "state.soft-mix").value as number;
-    const soft = (role: Role): Oklch => mixOklab(oklch(get(tokens, `color.${role}`)), base, softMix);
-    const inkColor = (role: Role, share: number): Oklch =>
-      mixOklab(content, oklch(get(tokens, `color.${role}`)), share);
-    const toRgb = (c: Oklch): Rgb => oklchToSrgb(c).rgb;
-    const smallest = (label: string, from: number, holds: (share: number) => boolean): number => {
-      for (let share = from; share <= 1.0001; share += 0.01) if (holds(share)) return Math.round(share * 100) / 100;
-      problems.push(`${name}: no share of base-content makes ${label} legible`);
-      return 1;
-    };
-    const perRole = (share: (role: Role) => number): Record<Role, number> =>
-      Object.fromEntries(SEMANTIC_ROLES.map((role) => [role, share(role)])) as Record<Role, number>;
-    const ink = perRole((role) => {
-      const fills = ["color.base-100", "color.base-200", "color.base-300"].map((p) => rgb(get(tokens, p)));
-      // Neutral has no hue of its own: its text is the text color.
-      return smallest(`${role} text`, role === "neutral" ? 1 : 0, (share) => {
-        const text = inkColor(role, share);
-        const hovered = mixOklab(text, soft(role), hoverMix);
-        return [...fills, toRgb(soft(role)), toRgb(hovered)].every((fill) => contrast(toRgb(text), fill) >= 4.6);
-      });
-    });
-    const muted = mixOklab(content, base, MUTED);
-    for (const fill of ["color.base-100", "color.base-200", "color.base-300"]) {
-      const value = contrast(toRgb(muted), rgb(get(tokens, fill)));
-      if (value < 4.5) problems.push(`${name}: muted text on ${fill} ${value.toFixed(2)}:1 is below 4.5:1`);
-      const line = contrast(toRgb(mixOklab(content, base, BORDER_STRONG)), rgb(get(tokens, fill)));
-      if (line < 3) problems.push(`${name}: the control border on ${fill} ${line.toFixed(2)}:1 is below 3:1`);
-    }
-    // Text of any kind on glass (D-89). The floor holds the label color to a higher contrast; what that leaves decides
-    // how much of the label color semantic text, muted text, and control borders need on such a surface.
-    const textFloor = ceil2(legibilityFloor(rgb(get(tokens, "color.base-content")), toRgb(tint), textTarget * 1.02));
-    const worst = (text: Oklch, fill: Oklch): number =>
-      Math.min(...([0, 1] as const).map((v) => contrast(toRgb(text), composite(toRgb(fill), textFloor, [v, v, v]))));
-    const onGlass = (text: Oklch, fills: readonly Oklch[], min: number): boolean =>
-      fills.every((fill) => worst(text, fill) >= min * 1.02);
-    const glass = {
-      ink: perRole((role) =>
-        smallest(`${role} text on glass`, ink[role], (share) => onGlass(inkColor(role, share), [tint], target)),
-      ),
-      muted: smallest("muted text on glass", MUTED, (share) => onGlass(mixOklab(content, base, share), [tint], target)),
-      border: smallest("control borders on glass", BORDER_STRONG, (share) =>
-        onGlass(mixOklab(content, base, share), [tint], 3),
-      ),
-    };
-    // Soft and outline variants: that text on its own soft fill and on the tint, hovered or not.
-    const softFloor = Math.max(
-      textFloor,
-      ...SEMANTIC_ROLES.flatMap((role) => {
-        const text = inkColor(role, glass.ink[role]);
-        const fills = [tint, soft(role)];
-        return [...fills, ...fills.map((fill) => mixOklab(text, fill, hoverMix))].map((fill) =>
-          ceil2(legibilityFloor(toRgb(text), toRgb(fill), target * 1.02)),
-        );
-      }),
-    );
-    // Narrow presets: the same floors, over the darkest and lightest gray their filter leaves. The filter ends with
-    // brightness and contrast, so whatever blur and saturation did, the backdrop lies within that range.
-    const narrow = Object.fromEntries(
-      NARROW_PRESETS.map((preset) => {
-        const param = (p: string): number => get(material, `presets.${preset}.${p}`).value as number;
-        const clamp = (v: number): number => Math.min(1, Math.max(0, v));
-        const squeeze = (v: number): number =>
-          clamp((clamp(v * param("brightness") * (1 - param("dim"))) - 0.5) * param("contrast") + 0.5);
-        const range = [squeeze(0), squeeze(1)] as const;
-        const floorOf = (fg: Rgb, fill: Rgb, min: number): number => ceil2(legibilityFloor(fg, fill, min, range));
-        const worstOf = (text: Oklch, fill: Oklch, floor: number): number =>
-          Math.min(...range.map((v) => contrast(toRgb(text), composite(toRgb(fill), floor, [v, v, v]))));
-        const label = Math.max(
-          ...["color.base-content", "color.neutral-content"].flatMap((fg) =>
-            tints.map((t) => floorOf(rgb(get(tokens, fg)), t, target * 1.02)),
-          ),
-        );
-        const roleFloors = Object.fromEntries(
-          SEMANTIC_ROLES.map((role) => {
-            const fill = oklch(get(tokens, `color.${role}`));
-            const hovered = mixOklch(oklch(get(tokens, `color.${role}-content`)), fill, hoverMix);
-            return [
-              role,
-              Math.max(
-                ...[fill, hovered].map((f) =>
-                  floorOf(rgb(get(tokens, `color.${role}-content`)), toRgb(f), target * 1.02),
-                ),
-              ),
-            ];
-          }),
-        ) as Record<Role, number>;
-        // Text of any kind: labels at 4.5:1 over the narrowed backdrop. Semantic text takes as much more of the text
-        // color as it needs to keep 4.5:1 there too, at least its share on other glass.
-        const text = Math.max(label, floorOf(toRgb(content), toRgb(tint), target * 1.02));
-        const narrowInk = perRole((role) =>
-          smallest(
-            `${role} text on ${preset} glass`,
-            glass.ink[role],
-            (share) => worstOf(inkColor(role, share), tint, text) >= target * 1.02,
-          ),
-        );
-        const softFloor = Math.max(
-          text,
-          ...SEMANTIC_ROLES.flatMap((role) => {
-            const ink = inkColor(role, narrowInk[role]);
-            const fills = [tint, soft(role)];
-            return [...fills, ...fills.map((f) => mixOklab(ink, f, hoverMix))].map((f) =>
-              floorOf(toRgb(ink), toRgb(f), target * 1.02),
-            );
-          }),
-        );
-        return [
-          preset,
-          {
-            neutral: label,
-            color: Math.max(...Object.values(roleFloors)),
-            text,
-            soft: softFloor,
-            roles: roleFloors,
-            ink: narrowInk,
-          },
-        ];
-      }),
-    );
-    return {
-      name,
-      tokens,
-      narrow,
-      floors: {
-        neutral: ceil2(neutral),
-        color: Math.max(...Object.values(roles)),
-        text: textFloor,
-        soft: softFloor,
-        roles,
-      },
-      ink,
-      glass,
-    };
+    const derived = deriveTheme(colorsOf(tokens), rules);
+    problems.push(...derived.problems.map((problem) => `${name}: ${problem}`));
+    return { name, tokens, ...derived };
   });
   // Theme rule 4: every theme declares the complete set.
   const [first, ...rest] = themes;
@@ -325,19 +175,9 @@ function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true)
 }
 
 function themeBody(theme: ThemeTokens, scheme: string): string {
-  const floors: [string, number][] = [
-    ["", theme.floors.neutral],
-    ["-color", theme.floors.color],
-    ["-text", theme.floors.text],
-    ["-soft", theme.floors.soft],
-    ...SEMANTIC_ROLES.map((role): [string, number] => [`-${role}`, theme.floors.roles[role]]),
-  ];
-  // The public floors may be raised by an application; the private copies keep the derived values, and every fill
-  // uses the higher of the two, so no material, preset, or override can lower a floor (D-75).
-  return `  color-scheme: ${scheme};\n${declarations(theme.tokens)}
-${floors.map(([suffix, value]) => `  --ab-material-legibility-floor${suffix}: ${value};`).join("\n")}
-${floors.map(([suffix, value]) => `  --ab-private-floor${suffix}: ${value};`).join("\n")}
-${SEMANTIC_ROLES.map((role) => `  --ab-private-ink-${role}: ${Math.round(theme.ink[role] * 100)}%;`).join("\n")}`;
+  return `  color-scheme: ${scheme};\n${declarations(theme.tokens)}\n${derivedDeclarations(theme)
+    .map((line) => `  ${line}`)
+    .join("\n")}`;
 }
 
 function springs(system: TokenSet): string {
@@ -412,68 +252,26 @@ function themeBlocks(model: TokenModel, body: (theme: ThemeTokens) => string): s
   }`;
 }
 
+/** Shares of the text color on glass, declared by every theme block of the glass stylesheet (D-89). */
+function glassTextTokens(theme: ThemeTokens): string {
+  return glassDeclarations(theme)
+    .map((line) => `    ${line}`)
+    .join("\n");
+}
+
 /**
- * Shares of the text color, by token: in standard regions, and what glass adds (D-89). Values that are the same in every theme
- * are written where they are used, so themes declare only what differs between them.
+ * Text tokens on glass: redeclared where the theme, the appearance, or the transparency can change. Every share is read
+ * from the theme, so a theme made with @abgin/css/theme gets its own.
  */
-function glassShares(
-  model: TokenModel,
-): { name: string; base: string | null; add: string | null; declare: string[] }[] {
-  const names = [...SEMANTIC_ROLES.map((role) => `ink-${role}`), "muted", "border"];
-  const standard = (theme: ThemeTokens, name: string): number =>
-    name === "muted" ? MUTED : name === "border" ? BORDER_STRONG : theme.ink[name.slice(4) as Role];
-  const onGlass = (theme: ThemeTokens, name: string): number =>
-    name === "muted" || name === "border" ? theme.glass[name] : theme.glass.ink[name.slice(4) as Role];
-  const percent = (value: number): string => `${String(Math.round(value * 100))}%`;
-  return names.map((name) => {
-    const base = model.themes.map((t) => percent(standard(t, name)));
-    const add = model.themes.map((t) => percent(onGlass(t, name) - standard(t, name)));
-    const same = (values: string[]): string | null => (new Set(values).size === 1 ? (values[0] ?? null) : null);
-    return {
-      name,
-      base: same(base),
-      add: same(add),
-      declare: model.themes.map((_, t) =>
-        [
-          same(base) === null ? `    --ab-private-${name}-base: ${base[t] ?? ""};` : "",
-          same(add) === null ? `    --ab-private-${name}-glass: ${add[t] ?? ""};` : "",
-        ]
-          .filter(Boolean)
-          .join("\n"),
-      ),
-    };
-  });
-}
-
-/** Whether semantic text of a role needs another share of the text color on a narrow preset than on other glass. */
-function narrowInkVaries(model: TokenModel, preset: string, role: Role): boolean {
-  return model.themes.some(
-    (t) => Math.round((t.narrow[preset]?.ink[role] ?? 0) * 100) !== Math.round(t.glass.ink[role] * 100),
-  );
-}
-
-function glassTextTokens(model: TokenModel): (theme: ThemeTokens) => string {
-  const shares = glassShares(model);
-  return (theme) => [...shares.map((share) => share.declare[model.themes.indexOf(theme)])].filter(Boolean).join("\n");
-}
-
-/** Text tokens on glass: redeclared where the theme, the appearance, or the transparency can change. */
-function glassTextRules(model: TokenModel, boundaries: string): string {
-  const shares = glassShares(model).filter((share) => share.add !== "0%");
-  const value = (share: (typeof shares)[number]): string => {
-    const add = `${share.add ?? `var(--ab-private-${share.name}-glass)`} * var(--ab-private-gw)`;
-    return share.base === "0%"
-      ? `calc(${add})`
-      : `calc(${share.base ?? `var(--ab-private-${share.name}-base)`} + ${add})`;
-  };
+function glassTextRules(boundaries: string): string {
+  const value = (name: string): string =>
+    `calc(var(--ab-private-${name}-base) + var(--ab-private-${name}-glass) * var(--ab-private-gw))`;
+  const share = (name: string, standard: number): string =>
+    `calc(${String(Math.round(standard * 100))}% + var(--ab-private-${name}-glass) * var(--ab-private-gw))`;
   return `  ${boundaries} {
-${shares
-  .map((share) =>
-    share.name.startsWith("ink-")
-      ? `    --ab-private-${share.name}: ${value(share)};`
-      : `    --ab-color-${share.name === "muted" ? "muted" : "border-strong"}: color-mix(in oklab, var(--ab-color-base-content) ${value(share)}, var(--ab-color-base-100));`,
-  )
-  .join("\n")}
+${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: ${value(`ink-${role}`)};`).join("\n")}
+    --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share("muted", MUTED)}, var(--ab-color-base-100));
+    --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share("border", BORDER_STRONG)}, var(--ab-color-base-100));
   }`;
 }
 
@@ -496,22 +294,10 @@ function presetBlock(model: TokenModel, name: string): string {
  */
 export function narrowPresetBody(model: TokenModel, name: string): string {
   const floors = ["", "-text", "-soft"] as const;
-  const value = (f: ThemeTokens["narrow"][string], suffix: (typeof floors)[number]): number =>
-    suffix === "" ? f.neutral : suffix === "-text" ? f.text : f.soft;
-  const inks = glassShares(model).filter(
-    (share) => share.name.startsWith("ink-") && narrowInkVaries(model, name, share.name.slice(4) as Role),
-  );
-  const tokens = (theme: ThemeTokens): string => {
-    const f = theme.narrow[name];
-    if (!f) throw new Error(`no floors for the preset ${name}`);
-    return [
-      ...floors.map((suffix) => `    --ab-private-${name}-floor${suffix}: ${String(value(f, suffix))};`),
-      ...inks.map((share) => {
-        const role = share.name.slice(4) as Role;
-        return `    --ab-private-${name}-${share.name}: ${String(Math.round((f.ink[role] - theme.ink[role]) * 100))}%;`;
-      }),
-    ].join("\n");
-  };
+  const tokens = (theme: ThemeTokens): string =>
+    narrowDeclarations(theme, name)
+      .map((line) => `    ${line}`)
+      .join("\n");
   const share = (standard: number): string =>
     `calc((${String(standard)} + ${String(Math.round((1 - standard) * 100) / 100)} * var(--ab-private-gw)) * 100%)`;
   return `/* The ${name} material (D-105): generated by packages/css/scripts/build.ts. Load it after the glass stylesheet. */
@@ -539,7 +325,7 @@ ${floors.map((suffix) => `    --ab-material-legibility-floor${suffix}: var(--ab-
   [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-appearance], [data-transparency]) {
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share(MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share(BORDER_STRONG)}, var(--ab-color-base-100));
-${inks.map((s) => `    --ab-private-${s.name}: calc(${s.base ?? `var(--ab-private-${s.name}-base)`} + var(--ab-private-${name}-${s.name}) * var(--ab-private-gw));`).join("\n")}
+${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: calc(var(--ab-private-ink-${role}-base) + var(--ab-private-${name}-ink-${role}) * var(--ab-private-gw));`).join("\n")}
   }
 }
 `;
@@ -638,7 +424,7 @@ ${declarations(model.material, (t) => t.path.startsWith("material.")).replace(/^
   }
   /* Text on glass (D-89): semantic colors, muted text, and borders move toward the text color, as far as the floor for
      text of any kind needs. */
-${themeBlocks(model, glassTextTokens(model))}
+${themeBlocks(model, glassTextTokens)}
   /* Appearance switch: a weight and a space toggle (empty = on, initial = off). */
   :root, [data-appearance="standard"] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
   [data-appearance="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
@@ -679,7 +465,7 @@ ${surfaceShapeRules(surfaceBoundaries)}
 }
 
 @layer abgin.appearance {
-${glassTextRules(model, ":root, [data-theme], [data-appearance], [data-transparency]")}
+${glassTextRules(":root, [data-theme], [data-appearance], [data-transparency]")}
   /* The engine draws this surface's material itself: a member of a glass group's shared layer, or a morphing
      surface (D-76). The CSS material would double it, so it is hidden through properties that never transition
      (no transition starts, D-61); the focus halo stays. */

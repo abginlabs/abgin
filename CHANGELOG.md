@@ -108,6 +108,15 @@
 - The sidebar preview in the playground no longer scrolls by 12px. The sidebar's top margin went through the page and
   made it taller than the frame; the browser tests now check that no preview scrolls inside its frame. Token defaults in
   the "Customize it" tables are all written as code now (`12px`, not 12 px).
+- New theme builder in the examples ([theme-builder.html](examples/documentation/theme-builder.html)). Pick your brand
+  colors, the grays, corners, density, glass, and motion, and watch the whole kit change in light and dark, in Standard
+  and Glass. Every color is checked for contrast as you go, and the theme comes out as CSS to load after Abgin, or as
+  the JavaScript that makes it ([make your own theme](docs/THEMES.md)).
+- New `@abgin/css/theme`: `createTheme` makes a complete light and dark theme from a few choices, and `themeCss` writes
+  it. It works out what your colors need (their text colors, a dark version, the glass floors, and how much text color
+  colored text mixes in) the same way the build does for the built-in themes, which now use it too (D-110).
+- Glass and the vivid material now read every share of the text color from the theme, so a theme of your own changes
+  them as well. Before, shares that were the same in both built-in themes were written into the rules.
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme builder</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/segmented.css" />
+    <link rel="stylesheet" href="./src/catalog/theme-builder.css" />
+    <script type="module" src="./src/catalog/theme-builder.ts"></script>
+  </head>
+  <body>
+    <main id="builder">
+      <header id="top">
+        <h1>Theme builder</h1>
+        <p>
+          Pick your brand color and a few other things, and the whole kit follows in light and dark. Every color is
+          checked for contrast as you go, so whatever you pick, text stays readable.
+        </p>
+      </header>
+
+      <form id="choices" aria-label="Your theme">
+        <fieldset class="group">
+          <legend>Colors</legend>
+          <div class="color-row" data-role="primary">
+            <label class="field-label" for="primary">Primary</label>
+            <input class="swatch" type="color" id="primary-picker" aria-label="Pick the primary color" />
+            <input
+              class="input input-sm"
+              type="text"
+              id="primary"
+              spellcheck="false"
+              autocomplete="off"
+              aria-describedby="primary-hint color-forms"
+            />
+            <button type="button" class="btn btn-sm btn-ghost" data-reset aria-describedby="primary">Built-in</button>
+            <p class="field-hint" id="primary-hint">Buttons, links, selection, and the focus ring.</p>
+          </div>
+          <div class="color-row" data-role="secondary">
+            <label class="field-label" for="secondary">Secondary</label>
+            <input class="swatch" type="color" id="secondary-picker" aria-label="Pick the secondary color" />
+            <input
+              class="input input-sm"
+              type="text"
+              id="secondary"
+              spellcheck="false"
+              autocomplete="off"
+              aria-describedby="secondary-hint color-forms"
+            />
+            <button type="button" class="btn btn-sm btn-ghost" data-reset aria-describedby="secondary">Built-in</button>
+            <p class="field-hint" id="secondary-hint">A second color for things that go with the primary.</p>
+          </div>
+          <div class="color-row" data-role="accent">
+            <label class="field-label" for="accent">Accent</label>
+            <input class="swatch" type="color" id="accent-picker" aria-label="Pick the accent color" />
+            <input
+              class="input input-sm"
+              type="text"
+              id="accent"
+              spellcheck="false"
+              autocomplete="off"
+              aria-describedby="accent-hint color-forms"
+            />
+            <button type="button" class="btn btn-sm btn-ghost" data-reset aria-describedby="accent">Built-in</button>
+            <p class="field-hint" id="accent-hint">A color that stands out, used sparingly.</p>
+          </div>
+          <p class="field-hint" id="color-forms">Type a hex color like #0a84ff, or rgb() or oklch().</p>
+        </fieldset>
+
+        <fieldset class="segmented segmented-sm" id="grays" aria-label="Grays">
+          <label class="segmented-item"><input type="radio" name="grays" value="cool" checked />Cool</label>
+          <label class="segmented-item"><input type="radio" name="grays" value="neutral" />Neutral</label>
+          <label class="segmented-item"><input type="radio" name="grays" value="warm" />Warm</label>
+          <label class="segmented-item"><input type="radio" name="grays" value="brand" />Brand</label>
+        </fieldset>
+
+        <div class="field" id="corners">
+          <label class="field-label" for="roundness">Corners</label>
+          <input
+            class="range range-sm"
+            type="range"
+            id="roundness"
+            min="0"
+            max="2"
+            step="0.25"
+            value="1"
+            aria-describedby="roundness-value"
+          />
+          <output id="roundness-value" for="roundness">Built-in</output>
+        </div>
+
+        <fieldset class="segmented segmented-sm" id="density" aria-label="Density">
+          <label class="segmented-item"><input type="radio" name="density" value="compact" />Compact</label>
+          <label class="segmented-item"><input type="radio" name="density" value="regular" checked />Regular</label>
+          <label class="segmented-item"><input type="radio" name="density" value="roomy" />Roomy</label>
+        </fieldset>
+
+        <fieldset class="segmented segmented-sm" id="glass" aria-label="Glass">
+          <label class="segmented-item"><input type="radio" name="glass" value="clear" />Clear</label>
+          <label class="segmented-item"><input type="radio" name="glass" value="regular" checked />Regular</label>
+          <label class="segmented-item"><input type="radio" name="glass" value="frosted" />Frosted</label>
+        </fieldset>
+
+        <fieldset class="segmented segmented-sm" id="motion" aria-label="Motion">
+          <label class="segmented-item"><input type="radio" name="motion" value="relaxed" />Relaxed</label>
+          <label class="segmented-item"><input type="radio" name="motion" value="regular" checked />Regular</label>
+          <label class="segmented-item"><input type="radio" name="motion" value="quick" />Quick</label>
+        </fieldset>
+
+        <button type="button" class="btn btn-sm" id="start-over">Start over</button>
+      </form>
+
+      <section id="preview" aria-labelledby="preview-title">
+        <div class="bar">
+          <h2 id="preview-title">Preview</h2>
+          <fieldset class="segmented segmented-sm" aria-label="Look">
+            <label class="segmented-item"><input type="radio" name="look" value="standard" checked />Standard</label>
+            <label class="segmented-item"><input type="radio" name="look" value="glass" />Glass</label>
+          </fieldset>
+        </div>
+        <div id="panes">
+          <section class="pane" data-theme="light" aria-label="Light"></section>
+          <section class="pane" data-theme="dark" aria-label="Dark"></section>
+        </div>
+      </section>
+
+      <section id="report" aria-labelledby="report-title">
+        <h2 id="report-title">Contrast</h2>
+        <p id="summary" role="status"></p>
+        <ul id="notes"></ul>
+        <div class="table-scroll" role="region" aria-label="Your colors" tabindex="0">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th scope="col">Color</th>
+                <th scope="col">Light</th>
+                <th scope="col">Dark</th>
+              </tr>
+            </thead>
+            <tbody id="color-rows"></tbody>
+          </table>
+        </div>
+        <details id="checks">
+          <summary>Every check</summary>
+          <div class="table-scroll" role="region" aria-label="Every check" tabindex="0">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th scope="col">What</th>
+                  <th scope="col">Light</th>
+                  <th scope="col">Dark</th>
+                  <th scope="col">Needs</th>
+                </tr>
+              </thead>
+              <tbody id="check-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section id="code" aria-labelledby="code-title">
+        <div class="bar">
+          <h2 id="code-title">Your theme</h2>
+          <fieldset class="segmented segmented-sm" aria-label="Write it as">
+            <label class="segmented-item"><input type="radio" name="format" value="css" checked />CSS</label>
+            <label class="segmented-item"><input type="radio" name="format" value="js" />JavaScript</label>
+          </fieldset>
+          <button type="button" class="btn btn-sm" data-copy-from="theme-code" data-copy-status="copied">Copy</button>
+          <span id="copied" role="status"></span>
+        </div>
+        <fieldset class="segmented segmented-sm" aria-label="Use it">
+          <label class="segmented-item"
+            ><input type="radio" name="use" value="replace" checked />Instead of light and dark</label
+          >
+          <label class="segmented-item"><input type="radio" name="use" value="named" />As a theme of its own</label>
+        </fieldset>
+        <div class="field" id="name-field" hidden>
+          <label class="field-label" for="theme-name">Name</label>
+          <input
+            class="input input-sm"
+            type="text"
+            id="theme-name"
+            value="brand"
+            spellcheck="false"
+            autocomplete="off"
+            aria-describedby="name-hint"
+          />
+          <p class="field-hint" id="name-hint"></p>
+        </div>
+        <figure class="code-block">
+          <pre
+            class="code-scroll"
+            dir="ltr"
+            tabindex="0"
+            aria-labelledby="code-title"
+          ><code id="theme-code"></code></pre>
+        </figure>
+        <p id="how"></p>
+      </section>
+    </main>
+
+    <template id="kit">
+      <div class="kit">
+        <article class="card">
+          <div class="card-body">
+            <div class="kit-head">
+              <span class="avatar avatar-primary" role="img" aria-label="Mina Rahimi">MR</span>
+              <div>
+                <h3 class="card-title">Lisbon, 12 to 15 May</h3>
+                <p class="kit-muted">Booked by Mina, 3 nights</p>
+              </div>
+            </div>
+            <p>Your room is ready from 3 pm. <a class="link" href="#plan">See the plan</a></p>
+            <div class="row">
+              <span class="badge badge-success">Paid</span>
+              <span class="badge">3 nights</span>
+              <span class="badge badge-soft badge-warning">Late check-in</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary">Check in</button>
+              <button type="button" class="btn">Share</button>
+              <button type="button" class="btn btn-ghost">Cancel</button>
+            </div>
+          </div>
+        </article>
+
+        <fieldset class="segmented" aria-label="Show">
+          <label class="segmented-item"><input type="radio" name="kit-view" value="day" checked />Day</label>
+          <label class="segmented-item"><input type="radio" name="kit-view" value="week" />Week</label>
+          <label class="segmented-item"><input type="radio" name="kit-view" value="month" />Month</label>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="kit-name">Guest name</label>
+          <input class="input" id="kit-name" type="text" value="Mina Rahimi" aria-describedby="kit-name-hint" />
+          <p class="field-hint" id="kit-name-hint">As it is written in the passport.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="kit-room">Room</label>
+          <select class="select" id="kit-room">
+            <option>Double, city view</option>
+            <option>Twin, garden view</option>
+          </select>
+        </div>
+        <label class="field-inline"
+          ><input class="checkbox" type="checkbox" checked /><span class="field-label">Breakfast</span></label
+        >
+        <label class="field-inline"
+          ><input class="toggle" type="checkbox" role="switch" switch checked /><span class="field-label"
+            >Remind me the day before</span
+          ></label
+        >
+        <div class="field">
+          <label class="field-label" for="kit-budget">Budget</label>
+          <input class="range range-primary" type="range" id="kit-budget" min="0" max="100" value="60" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="kit-upload">Uploading your ticket</label>
+          <progress class="progress progress-primary" id="kit-upload" value="65" max="100">65%</progress>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-primary">Primary</button>
+          <button type="button" class="btn btn-sm btn-secondary">Secondary</button>
+          <button type="button" class="btn btn-sm btn-accent">Accent</button>
+          <button type="button" class="btn btn-sm btn-soft btn-primary">Soft</button>
+          <button type="button" class="btn btn-sm btn-outline btn-primary">Outline</button>
+          <button type="button" class="btn btn-sm" disabled>Off</button>
+        </div>
+
+        <div class="row" role="group" aria-label="Filters">
+          <label class="chip"><input type="checkbox" checked />Museums</label>
+          <label class="chip"><input type="checkbox" />Food</label>
+          <label class="chip"><input type="checkbox" checked />Beaches</label>
+        </div>
+
+        <div class="alert alert-soft alert-info" role="status"><span>Trams are free on Sundays.</span></div>
+        <div class="alert alert-soft alert-error" role="status">
+          <span>The card was declined. Try another one.</span>
+        </div>
+
+        <ul class="list">
+          <li>
+            <a class="list-item" href="#flights">
+              <span class="list-content"><span class="list-title">Flights</span></span>
+              <span class="list-trailing">2</span>
+              <span class="list-chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="list-item" href="#documents">
+              <span class="list-content"><span class="list-title">Documents</span></span>
+              <span class="list-chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="row">
+          <span class="badge badge-primary">primary</span>
+          <span class="badge badge-secondary">secondary</span>
+          <span class="badge badge-accent">accent</span>
+          <span class="badge badge-neutral">neutral</span>
+          <span class="badge badge-info">info</span>
+          <span class="badge badge-success">success</span>
+          <span class="badge badge-warning">warning</span>
+          <span class="badge badge-error">error</span>
+        </div>
+        <p class="row">
+          <a class="link link-secondary" href="#secondary">A secondary link</a>
+          <a class="link link-accent" href="#accent">An accent link</a>
+          <a class="link link-error" href="#error">An error link</a>
+        </p>
+      </div>
+    </template>
+  </body>
+</html>
