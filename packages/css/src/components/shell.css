@@ -100,6 +100,11 @@
     margin: 0;
     transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
+  /* In the panel, the button that folds the sidebar into a rail has nothing to fold: the panel closes instead. A sidebar
+     that is a rail already keeps it, so it can open up again. */
+  .shell > .shell-sidebar:where(:popover-open):not([class~="sidebar-collapsed"]) [class~="sidebar-toggle"] {
+    display: none;
+  }
   .shell > .shell-sidebar:where([popover])::backdrop {
     background-color: var(--ab-shell-scrim);
   }

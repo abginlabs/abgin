@@ -127,6 +127,8 @@
   phone. With Fern, they are the starters for new apps.
 - Text hidden with `visually-hidden` inside a `table-scroll` no longer makes the page wider on a phone. The scroller is
   positioned now, so the hidden text stays inside it.
+- In a shell on a narrow screen, the slide-in sidebar no longer shows its collapse button. The panel closes instead of
+  folding into a rail, so the button had nothing to do there.
 - New `@abgin/create`: start a new app with `npm create @abgin@latest my-app`. It asks for a starter (the Fern phone
   app, the dashboard, or the landing page), writes a small Vite project, and says what to type next. `--color` starts
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,

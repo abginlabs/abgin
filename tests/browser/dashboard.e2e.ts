@@ -127,6 +127,8 @@ test.describe("on a phone", () => {
     await expect(sidebar).toBeHidden();
     await page.getByRole("button", { name: "Menu" }).click();
     await expect(sidebar).toBeVisible();
+    // The panel closes; it has no rail to fold into.
+    await expect(sidebar.locator(".sidebar-toggle")).toBeHidden();
     await sidebar.getByRole("link", { name: "Orders" }).click();
     await expect(sidebar).toBeHidden();
     await expect(sidebar.locator('a[href="#orders"]')).toHaveAttribute("aria-current", "page");

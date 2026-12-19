@@ -199,7 +199,7 @@
     "css-shell": {
       "what": "Optional component CSS: shell (increment)",
       "budget": 700,
-      "accepted": 502
+      "accepted": 543
     },
     "css-icon": {
       "what": "Optional component CSS: icon (increment)",

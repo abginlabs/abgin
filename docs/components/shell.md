@@ -66,7 +66,7 @@ Show the outline somewhere else on narrow screens if you need it, for example in
 The slide-in panel is the same sidebar element, opened with the native `popover` attribute: the browser handles
 Escape, clicks outside, and focus return. People who prefer reduced motion get the panel without the slide. A
 sidebar without the `popover` attribute is simply hidden on narrow screens, so add the attribute when you use a menu
-button.
+button. The sidebar's collapse button is hidden in the panel, since the panel closes instead of folding.
 
 ## Collapse to a rail
 
