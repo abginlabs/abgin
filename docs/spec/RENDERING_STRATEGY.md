@@ -177,7 +177,32 @@ surfaces whose resolved quality is `auto` only: `lite`, `balanced`, and `ultra` 
 - **Limits:** the CPU time of a pass includes layout the application left for it to flush, so an application that dirties
   layout in every frame can lower the level; a 30 Hz display counts as late, so there 50 % of 16.7 ms decides; the GPU time
   itself is not measured, only a growing backlog; thresholds come from one machine and from tests with an artificially slow
-  backend. Reference-device performance remains an open release check.
+  backend. Reference-device performance remains an open release check: see the Glass check below.
+
+### Checking a real device
+
+Thresholds like these only prove themselves on real hardware, and a desktop browser can't stand in for a weak phone: a
+cloud machine with a software GPU and the CPU slowed six times still scrolled every scene at 60 frames a second. So the
+check runs on the device itself.
+
+Open `apps/playground/device-check.html` (after `pnpm --filter @abgin/playground run build`, or from the Glass check
+artifact) on the phone and press **Start**. It scrolls two scenes in a frame, five times in all, about half a minute:
+
+| Run | What it shows |
+|---|---|
+| Standard | The device's own pace, the yardstick for the rest |
+| Glass | A list scrolling under a glass app bar and a floating glass tab bar, the common case |
+| Glass without blur | The same with `data-transparency="reduced"`, so a gap to Glass is the cost of the blur |
+| Optical glass, full quality | The optical engine at `balanced` over a picture: what it costs when nothing adapts |
+| Optical glass, automatic quality | The same at `auto`, for twice as long, and the level it ended at |
+
+A frame counts as slow when it takes more than one and a half frames of the display, measured while nothing moves, so
+120 Hz and 60 Hz screens are judged alike. Up to 5 % slow frames is smooth, up to 15 % a few hitches, above that it
+stutters. The page sums it up in plain words and gives the results as text, with the browser, screen, and GPU, to copy.
+
+Before a release, run it on a low-end Android phone and on an older iPhone. Glass passes when it is as smooth as
+Standard, or the blur alone is the cost and that is written down; automatic quality passes when it ends smooth wherever
+full quality is not. The device details in the results are for reading them, never for choosing a level (D-84).
 
 ## 7. Renderer architecture and shared context
 

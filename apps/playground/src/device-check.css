@@ -1,0 +1,40 @@
+/* The Glass check: a short page around the measured frame. */
+@import "@abgin/css/standard.css";
+
+body {
+  margin: 0;
+  padding: 1rem;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+.check h1 {
+  margin-block: 0 0.5rem;
+}
+
+.check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Phone sized on a computer, the whole width on a phone, so a phone draws as much as it does in an app. */
+#scene {
+  justify-self: center;
+  inline-size: min(100%, 26.875rem);
+  block-size: min(75vb, 50rem);
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+}
+
+#text {
+  box-sizing: border-box;
+  inline-size: 100%;
+  font: 0.8125rem/1.5 var(--ab-font-mono);
+}

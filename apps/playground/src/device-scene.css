@@ -1,0 +1,26 @@
+/* The app scene of the Glass check: a list of cards that scrolls under a glass app bar and a floating tab bar, the
+   most common place glass costs something on a phone. */
+@import "@abgin/css/abgin.css";
+@import "@abgin/css/components/appbar.css";
+@import "@abgin/css/glass/appbar.css";
+@import "@abgin/css/components/tabbar.css";
+@import "@abgin/css/glass/tabbar.css";
+
+body {
+  margin: 0;
+}
+
+.scene-list {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1rem 7rem;
+}
+
+.scene-tile {
+  block-size: 9rem;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 30%, oklch(90% 0.08 var(--scene-hue)), transparent 60%),
+    linear-gradient(135deg, oklch(70% 0.16 var(--scene-hue)), oklch(45% 0.14 calc(var(--scene-hue) + 60)));
+}

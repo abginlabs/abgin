@@ -58,7 +58,9 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
 [private security reports](../SECURITY.md).
 
 1. Run the required release checks on the exact commit, including the hosted CI matrix, browser tests, advisory
-   audit, packed consumers, and the performance measurements required by the quality strategy.
+   audit, packed consumers, and the performance measurements required by the quality strategy. Run the Glass check
+   on a low-end Android phone and an older iPhone, and keep the copied results with the release notes
+   ([checking a real device](spec/RENDERING_STRATEGY.md#checking-a-real-device)).
 2. Push a signed, annotated Git tag for the approved commit. Its name must match the package version with a
    `v` prefix, for example `v0.1.1`. Verify that the tag resolves to the reviewed commit.
 3. In GitHub, create a release for that tag and click **Publish release**. Mark a prerelease as a prerelease in

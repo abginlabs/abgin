@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glass check</title>
+    <link rel="stylesheet" href="./src/device-check.css" />
+  </head>
+  <body>
+    <main class="check">
+      <header>
+        <h1>Glass check</h1>
+        <p>
+          Open this page on the phone or computer you want to check and press Start. It scrolls a small app five times,
+          in Standard, in Glass and with the optical engine, and says how smooth each one was. It takes about half a
+          minute. Leave the screen on and don't touch it until it's done.
+        </p>
+        <p class="check-actions">
+          <button type="button" class="btn btn-primary" id="start">Start</button>
+          <button type="button" class="btn" id="copy" disabled>Copy results</button>
+        </p>
+        <p id="status" role="status">Ready.</p>
+      </header>
+
+      <iframe id="scene" title="The scene being measured" tabindex="-1" hidden></iframe>
+
+      <section aria-labelledby="results-title" id="results" hidden>
+        <h2 id="results-title">Results</h2>
+        <p id="summary"></p>
+        <div class="table-scroll" role="region" aria-label="Each run" tabindex="0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Run</th>
+                <th scope="col">Frames a second</th>
+                <th scope="col">Slow frames</th>
+                <th scope="col">How it felt</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Results as text</summary>
+          <textarea id="text" readonly rows="14" aria-label="Results as text"></textarea>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./src/device-check.ts"></script>
+  </body>
+</html>

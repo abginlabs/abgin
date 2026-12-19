@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New Glass check for real phones (`apps/playground/device-check.html`). Press Start and it scrolls a small app in
+  Standard, in Glass, in Glass without blur, and with the optical engine at full and at automatic quality, then says in
+  plain words how smooth each was and whether automatic quality stepped down in time. A cloud machine can't stand in for
+  a weak phone, so releases are now checked this way on a low-end Android phone and an older iPhone
+  ([checking a real device](docs/spec/RENDERING_STRATEGY.md#checking-a-real-device)). The optical scene of the
+  performance lab no longer needs `OffscreenCanvas`, which Safari before 16.4 lacks.
 - New pull to refresh (`refresh`, `refresh-indicator`): pull the top of a list down to check for new things, as in
   Mail on iPhone. While the area has `aria-busy="true"`, the content moves down to make room and a spinner of eight
   spokes turns above it, so the CSS works with any script. The optional `@abgin/ui/refresh` adds the pull itself: the
