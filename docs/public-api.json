@@ -376,6 +376,7 @@
           "SurfaceManifest",
           "SurfaceManifestEntry",
           "SurfaceRole",
+          "TextField",
           "createEngine",
           "startGlass"
         ],
@@ -1891,7 +1892,7 @@
     },
     {
       "name": "data-surface",
-      "values": "`bar`, `control`, `overlay`, `container`"
+      "values": "`bar`, `control`, `overlay`, `container`, `text`"
     },
     {
       "name": "data-backdrop-source",

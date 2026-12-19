@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { composite, contrast, legibilityFloor, luminance, oklchToSrgb, ratio, type Rgb } from "../scripts/color.ts";
 import { prefixCss } from "../scripts/prefix.ts";
-import { manifest, nestedSurfaceCss } from "../scripts/surfaces.ts";
+import { hostsMaterial, manifest, nestedSurfaceCss } from "../scripts/surfaces.ts";
 import { cssName, cssValue, resolveTokens, springEasing } from "../scripts/tokens.ts";
 
 describe("token compiler (DTCG 2025.10 subset)", () => {
@@ -127,6 +127,19 @@ describe("surface manifest and nested-surface block", () => {
     expect(css.indexOf("> * { --ab-private-in-glass: var(--ab-private-parent-glass); }")).toBeLessThan(
       css.indexOf(":where(:popover-open, :modal)"),
     );
+  });
+
+  it("gives letters (the text role) none of the rules of a glass box", () => {
+    expect(hostsMaterial({ selector: ".display-text", role: "text" })).toBe(false);
+    expect(hostsMaterial({ selector: ".card", role: "container" })).toBe(false);
+    expect(hostsMaterial({ selector: ".checkbox", role: "control", layer: false })).toBe(false);
+    expect(hostsMaterial({ selector: ".btn", role: "control" })).toBe(true);
+    const css = nestedSurfaceCss([
+      { selector: ".btn", role: "control" },
+      { selector: ".display-text", role: "text" },
+    ]);
+    expect(css).not.toContain("display-text");
+    expect(css).not.toContain('"text"');
   });
 });
 

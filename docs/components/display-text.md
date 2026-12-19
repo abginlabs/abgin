@@ -48,6 +48,7 @@ Without a color class the glass is clear, with a white light from above. Add a s
 |---|---|
 | The text changes | The new letters are glass at once. Nothing slides or fades, so a ticking clock stays calm |
 | The page scrolls under it | The letters keep showing what is behind them, as real glass would |
+| A font finishes loading | With the Optical engine, the glass takes the new letter shapes at once |
 
 ## Customize it
 
@@ -90,3 +91,28 @@ glass of its own. Put display text straight on a picture or a background, not in
 
 Display text is an inline block, so it is as wide as its letters, even on a heading. If you change that, make it a block,
 never plain inline text: Safari would spread the glass over the whole box of the text, not only the letters.
+
+### Letters that bend the picture (Optical)
+
+With the Optical glass engine running and a picture marked `data-backdrop-source` behind the text, the letters become
+thick glass. Each stroke is a rounded piece of glass: its edges bend the picture inward, its middle shows it as it is,
+and a highlight catches the top edges. The engine paints this inside the text, behind the letters, so they stay real
+text. Nothing changes in your markup. Put the text in a [background scene](../BACKGROUND.md) whose picture has
+`data-backdrop-source`:
+
+```html
+<time class="display-text display-text-xl" datetime="09:41">9:41</time>
+```
+
+The engine reads where the browser put each letter, draws the same letters again, and measures how far every pixel is
+from the nearest edge. That is done again only when the text, its font, or its size changes, so a ticking clock costs one
+small redraw a second. The glass is as thick as the letters are large, and a thin stroke bends the picture less than a
+thick one, so the effect is strongest on large, bold letters. To change it, set `--ab-optics-bevel` and
+`--ab-optics-thickness` on the display text (they default to `0.1em` and `0.15em`).
+
+This needs WebGL 2 and a browser that cuts a backdrop to letters (Chrome, Edge, Safari). Everywhere else, over a picture
+that isn't marked, and with vertical writing, the letters keep the CSS glass above.
+
+The engine draws the letters with a canvas, which can't use every font feature. Where a font draws a letter differently
+for a feature the canvas lacks, such as the `1` of some fonts with the equal-width figures display text uses, the edge
+that doesn't match shows the CSS glass instead of the bent picture.
