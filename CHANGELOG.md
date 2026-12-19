@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New footer (`footer`, `footer-brand`, `footer-nav`, `footer-title`, `footer-bottom`, `footer-center`): the band at
+  the end of a page, with the site's name, columns of links, and the small print on the last line. The columns sit at
+  the far end beside the name and wrap under it on a phone; a list straight inside the nav is one row of links. Links
+  are quiet until you point at them, and links and lists with a class of their own keep their look. A footer has no
+  glass: it scrolls with the page, so it is content, and glass is for what floats above it. The landing starter ends
+  with a footer. With it, every component in the catalog is implemented ([footer](docs/components/footer.md)).
 - New hero (`hero`, `hero-content`, `hero-title`, `hero-lead`, `hero-actions`, `hero-media`): the big opening section
   of a page, with a title, a line or two about it, its main buttons, and a picture. The text and the picture sit side
   by side when there is room and one above the other on a phone, with no breakpoint to set. `hero-center` makes one
