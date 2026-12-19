@@ -173,7 +173,9 @@ void (async () => {
   const image = document.querySelector<HTMLImageElement>("#image");
   const video = document.querySelector<HTMLVideoElement>("#video");
   const canvas = document.querySelector<HTMLCanvasElement>("#canvas");
+  const letters = document.querySelector<HTMLImageElement>("#letters-image");
   if (image) image.src = await pattern(960, 480);
+  if (letters && image) letters.src = image.src;
   if (video) startVideo(video);
   if (canvas) {
     drawCanvas(canvas);

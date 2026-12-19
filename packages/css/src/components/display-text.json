@@ -10,5 +10,5 @@
   },
   "defaults": { "color": "none" },
   "color": [],
-  "surfaces": []
+  "surfaces": [{ "selector": ".display-text", "role": "text" }]
 }

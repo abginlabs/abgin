@@ -112,7 +112,7 @@ indeterminate, pressed, selected, and busy states.
 | `data-transparency` | `auto`, `reduced` | Element and descendants |
 | `data-motion` | `auto`, `reduced` | Element and descendants |
 | `dir` | `ltr`, `rtl`, `auto` (standard HTML) | Element and descendants |
-| `data-surface` | `bar`, `control`, `overlay`, `container` | Gives a custom element a material role |
+| `data-surface` | `bar`, `control`, `overlay`, `container`, `text` | Gives a custom element a material role |
 | `data-backdrop-source` | (boolean) | Declares an image, picture, video, or canvas as a potential optical backdrop |
 | `data-glass-group` | a name, or empty | Groups surfaces for shared rendering and merging |
 | `data-glass-merge` | `off` | Excludes a surface or subtree from its group's shared surface |
@@ -221,6 +221,7 @@ Each component is assigned a role. Roles decide material treatment in both appea
 | `overlay` | dropdown menu, popover, tooltip, modal box, drawer, toast | Opaque surface with elevation 3 or 4 | Glass, thicker material |
 | `control` | button, toggle, segmented control, slider knob | Solid fills | Glass, tinted by the semantic color modifier. A control placed on another glass surface (for example, a button in a glass navbar) draws no material of its own, only its tint or label |
 | `container` | card, table, list, input field background | Opaque surface | Standard material by default (content layer), per the reference guidance against glass in the content layer |
+| `text` | display text | Solid text | Glass letters. The Optical engine draws them in the shape of their own letters, never as a box; they get none of the box rules below and mark no children (D-112) |
 
 The role list and its selectors are published as `@abgin/css/surfaces.json`. `data-surface` gives a custom
 element a role, or overrides the default role of a component.
@@ -293,9 +294,9 @@ How it works:
    element's parent.
 2. The children of a surface set `--ab-private-in-glass` from `--ab-private-parent-glass`. The flag
    therefore turns on exactly when the surface itself renders glass, whatever appearance the child declares.
-   Descendants inherit it through any number of wrappers. Every role except `container` marks its children:
-   the selector lists every bar, control, and overlay class of the surface manifest and every
-   `data-surface` value except `container`. An explicit `data-surface` replaces the role implied by the class
+   Descendants inherit it through any number of wrappers. Every role except `container` and `text` marks its
+   children: the selector lists every bar, control, and overlay class of the surface manifest and every
+   `data-surface` value except `container` and `text`. An explicit `data-surface` replaces the role implied by the class
    (`:not([data-surface])`), so `<nav class="navbar" data-surface="container">` marks nothing.
 3. A `standard` boundary resets the flag, so standard rendering returns at any depth. A `glass` boundary
    keeps the inherited flag: inside a glass surface it stays on, so a redundant `data-appearance="glass"`

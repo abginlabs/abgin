@@ -1,4 +1,6 @@
 /* Layout of the optical demo page only (logical properties only). */
+@import "@abgin/css/components/display-text.css";
+@import "@abgin/css/glass/display-text.css";
 .status {
   display: inline-block;
   padding-block: 0.25rem;
@@ -32,4 +34,15 @@
   inline-size: 9rem;
   block-size: 8rem;
   border-radius: 2rem;
+}
+
+/* Glass letters (D-112): the clock and a Persian line, one under the other. */
+.optics-letters {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.optics-letters > p {
+  margin: 0;
 }
