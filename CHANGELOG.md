@@ -127,6 +127,11 @@
   phone. With Fern, they are the starters for new apps.
 - Text hidden with `visually-hidden` inside a `table-scroll` no longer makes the page wider on a phone. The scroller is
   positioned now, so the hidden text stays inside it.
+- New `@abgin/create`: start a new app with `npm create @abgin@latest my-app`. It asks for a starter (the Fern phone
+  app, the dashboard, or the landing page), writes a small Vite project, and says what to type next. `--color` starts
+  the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
+  so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
+  placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

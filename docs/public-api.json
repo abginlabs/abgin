@@ -209,6 +209,27 @@
       }
     },
     {
+      "name": "@abgin/create",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "declarations": {
+        ".": [
+          "CreateOptions",
+          "CreateResult",
+          "StarterInfo",
+          "createApp",
+          "packageNameOf",
+          "starters",
+          "themeFor"
+        ]
+      }
+    },
+    {
       "name": "@abgin/css",
       "exports": {
         ".": "./dist/abgin.css",

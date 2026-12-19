@@ -7,6 +7,8 @@ pnpm-lock.yaml
 **/dist/
 /artifacts/verification/
 packages/css/tests/fixtures/
+# Starters of @abgin/create, copied from examples/documentation by its build.
+packages/create/templates/
 tests/size/.build/
 test-results/
 playwright-report/

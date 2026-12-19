@@ -48,12 +48,13 @@ Related specifications: [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md) (public c
 | Renderer backends | WebGL 2 optical rendering and a non-optical diagnostic backend | `@abgin/glass/webgl`, `@abgin/glass/diagnostic` |
 | Tailwind integration | Tailwind CSS v4 plugin and theme bridge | `@abgin/tailwind` |
 | Distribution bundle | Prebuilt CDN files and a lazy loader | `@abgin/abgin` |
+| Starters | `npm create @abgin`: a new Vite app from a phone app, dashboard, or landing page starter (D-111) | `@abgin/create` (Node.js only) |
 | Documentation | Guides, component reference, and specifications | `docs/` |
 | Playground | Reference pages, demos, browser fixtures, and rendering diagnostics | `apps/playground` |
 
 ## 3. Packages
 
-The seven distribution packages follow the [release procedure](../RELEASING.md).
+The eight distribution packages follow the [release procedure](../RELEASING.md).
 
 | Package | Contents | Depends on | Side effects | Why a separate package |
 |---|---|---|---|---|
@@ -64,6 +65,7 @@ The seven distribution packages follow the [release procedure](../RELEASING.md).
 | `@abgin/tailwind` | Tailwind v4 plugin | none at run time (its data is generated from `@abgin/css` when it is built); peer: `tailwindcss` | none | Keeps the Tailwind peer dependency out of every other package |
 | `@abgin/icons` | SVG rendering and icon set adapters | None | None on import | Use an icon set with Abgin or render icons on the server |
 | `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, and Glass at build time | CSS files only | Prebuilt files for use without a build step |
+| `@abgin/create` | The `npm create @abgin` command and `createApp()`, with three starters built from the example pages (D-111) | `@abgin/css` (for `--color`) | none on import; the command writes files | Runs in Node.js only, never in a browser |
 
 Notes:
 

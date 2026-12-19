@@ -1,7 +1,9 @@
 # Runnable documentation examples
 
 Use the [Quick Start](../../docs/INSTALLATION.md#quick-start) to build your first Standard page with public npm
-packages. The catalog groups the component examples by task.
+packages. The catalog groups the component examples by task. Fern, the dashboard, and the landing page are also the
+starters of `npm create @abgin` ([@abgin/create](../../packages/create/README.md)): change them here, and new apps
+change with them.
 
 | Example | What to try |
 | --- | --- |
@@ -13,6 +15,8 @@ packages. The catalog groups the component examples by task.
 | [Code and Clipboard](code.html) | Scroll and copy an annotated source listing. Compare the displayed annotation marks with the copied text. |
 | [Background and optical Navbar](optical.html) | Enable the optical renderer, change the Background composition, and check CSS fallback and recovery. |
 | [Sample app: Fern](sample-app.html) | A whole phone app. Water a plant with a swipe, open one from its card, change its care in sheets, and switch to Glass, dark, or Persian in Settings. Best at phone width. |
+| [Starter: dashboard](dashboard.html) | A shop's back office. Switch the period, search and page through the orders, ship one from its row menu, and add one with New order. |
+| [Starter: landing page](landing.html) | A product page. Switch the prices to yearly, open a question, and sign up. On a phone, open the menu. |
 | [Component playground](playground.html?component=button) | Pick any component, change its color, size, state, and look, try its tokens, and copy the code for HTML, React, or Vue. |
 | [Theme builder](theme-builder.html) | Pick your brand colors, grays, corners, density, glass, and motion, see the kit in light and dark, and copy the theme as CSS. Every color is checked for contrast. |
 
