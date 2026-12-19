@@ -42,6 +42,7 @@ Without a color modifier, a component shows its default color. Each component na
 | Default | Components | Why |
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
 | `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
@@ -251,7 +252,7 @@ boundaries keep working at any depth. The mechanism is CSS only, so it holds in 
 
   /* Generated from the surface manifest: children of a glass surface (every role except container) are
      inside glass. An explicit data-surface replaces the role implied by the class. */
-  :where(:is(.navbar, .toolbar, .tabs-list, .tabbar, .sidebar, .btn, .toggle, .segmented, .checkbox, .radio, .range, .rating, .dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]),
+  :where(:is(.navbar, .toolbar, .tabs-list, .tabbar, .sidebar, .btn, .toggle, .segmented, .checkbox, .radio, .range, .dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]),
     [data-surface="bar"], [data-surface="control"], [data-surface="overlay"]) > * {
     --ab-private-in-glass: var(--ab-private-parent-glass);
   }
@@ -725,7 +726,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
 | Stepper | `stepper`, `stepper-button`, `stepper-input` | `<input type="number">` between two `<button>` | Required (the buttons step the input) | bar | color, size | Implemented optional |
 | File input | `file-input`, `file-input-zone`, `file-input-list`, `file-input-item`, `file-input-thumb`, `file-input-name`, `file-input-remove` | `<input type="file">`, in a `<label>` for a drop zone | Optional (the whole zone takes drops and lights up, the chosen files are listed and can be removed) | container | color, size, variant | Implemented optional |
-| Rating | `rating` | radio inputs in a `<fieldset>` | None | control | color, size | Optional |
+| Rating | `rating` | radio inputs in a `<fieldset>`, or a `<meter>` to show a score | None | none | color, size | Implemented optional |
 | Combobox | `combobox`, `combobox-list`, `combobox-option` | `<input list>` with a `<datalist>` | Optional (a list of the page instead of the browser's popup, filtering, arrow keys) | overlay | none | Implemented optional |
 | Picker (wheels) | `picker`, `picker-wheel`, `picker-item`, `picker-label` | radio inputs in a `<fieldset>`, one group per wheel | Optional (checks the row that stops on the band, mouse drag, moves past rows you cannot choose) | none | none | Implemented optional |
 | Date picker (calendar) | `calendar`, `calendar-header`, `calendar-title`, `calendar-button`, `calendar-grid`, `calendar-week`, `calendar-weekday`, `calendar-weeks`, `calendar-day` | `<input type="date">`, which the script turns into a month of days | Required (draws the month from the input, moves with the keys, keeps the two in step) | none | color | Implemented optional |
@@ -802,8 +803,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 42 implemented components, with 31 required and 11 implemented optional. The remaining entries
-include 10 unimplemented optional and seven deferred components.
+The registry has 58 implemented components, with 31 required and 27 implemented optional. The remaining entries
+include five unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors
 

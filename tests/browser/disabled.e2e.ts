@@ -183,6 +183,19 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    component: "rating",
+    html: `<fieldset class="rating" id="p" {off}><legend class="visually-hidden">Stay</legend>
+      <input type="radio" name="r" value="1" aria-label="1 star"><input type="radio" name="r" value="2" aria-label="2 stars" checked></fieldset>`,
+    off: "disabled",
+  },
+  {
+    // One star of a rating.
+    component: "rating",
+    html: `<fieldset class="rating"><legend class="visually-hidden">Stay</legend>
+      <input type="radio" name="r" value="1" aria-label="1 star" checked><input type="radio" name="r" value="2" aria-label="2 stars" id="p" {off}></fieldset>`,
+    off: "disabled",
+  },
+  {
     // The whole calendar, when its input is disabled. The days are what @abgin/ui/calendar draws.
     component: "calendar",
     html: `<div class="calendar" id="p" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day" {off}>

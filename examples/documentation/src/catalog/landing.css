@@ -178,6 +178,12 @@ main > section,
   color: var(--ab-color-muted);
 }
 
+.land-head .land-score {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ab-space) * 2);
+}
+
 .land-head .land-kicker {
   color: var(--ab-color-primary);
   font-size: var(--ab-text-sm);

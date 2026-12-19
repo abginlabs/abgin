@@ -142,6 +142,10 @@
           "anchor": "range",
           "interaction": "native"
         },
+        "rating": {
+          "anchor": "rating",
+          "interaction": "native"
+        },
         "select": {
           "anchor": "select",
           "interaction": "native"
@@ -389,7 +393,12 @@
       "id": "landing",
       "page": "landing.html",
       "sources": ["src/catalog/landing.css", "src/catalog/landing.ts", "src/catalog/icons.ts"],
-      "components": {}
+      "components": {
+        "rating": {
+          "anchor": "rating",
+          "interaction": "static"
+        }
+      }
     }
   ]
 }

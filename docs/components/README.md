@@ -102,6 +102,7 @@ is `@abgin/css/components.json`.
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
 | [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
+| [Rating](rating.md) | `rating` | `@abgin/css/components/rating.css` |
 | [Picker](picker.md) | `picker` | `@abgin/css/components/picker.css`, and `@abgin/ui/picker` for the value on the band |
 | [Screen](screen.md) | `screen` | `@abgin/css/components/screen.css`, and `@abgin/ui/screen` for the iOS motion between screens |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |

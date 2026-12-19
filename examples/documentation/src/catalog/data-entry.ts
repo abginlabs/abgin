@@ -51,6 +51,14 @@ scope.listen(form, "submit", (event) => {
   if (invalid) email.focus();
 });
 
+// A rating needs no script; this one only says thanks.
+const rate = document.querySelector<HTMLFormElement>("#rate-form")!;
+const rateStatus = document.querySelector<HTMLElement>("#rate-status")!;
+scope.listen(rate, "change", () => {
+  const stars = new FormData(rate).get("helpful");
+  rateStatus.textContent = stars ? `Thanks! You gave it ${String(stars)} of 5 stars.` : "";
+});
+
 // Removing a watcher moves the focus to the next one, so the keyboard stays in the list.
 scope.listen(watchers, "click", (event) => {
   const remove = (event.target as Element).closest(".chip-remove");

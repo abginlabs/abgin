@@ -134,6 +134,11 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New rating (`rating`): stars to pick from, or stars that show a score. Put radio buttons in a `<fieldset
+  class="rating">`, one per star: the chosen star and the ones before it fill, a mouse lights them up before the click,
+  and a form sends the value without a script. `<meter class="rating" value="4.5" max="5">` shows a score, with part of
+  a star for a half. Gold by default, with the other colors and sizes xs to xl; empty stars are outlined, as on iPhone
+  ([rating](docs/components/rating.md)).
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it
