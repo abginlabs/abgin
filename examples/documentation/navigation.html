@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="@abgin/css/components/carousel.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
     <link rel="stylesheet" href="@abgin/css/components/steps.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tree.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/navigation.ts"></script>
   </head>
@@ -128,6 +129,40 @@
             <li><a href="./navigation-next.html">Next</a></li>
           </ul>
         </nav>
+      </section>
+
+      <section aria-labelledby="navigation-files-title">
+        <h2 id="navigation-files-title">Release files</h2>
+        <ul class="tree example-tree" id="tree" aria-label="Release files">
+          <li>
+            <details open>
+              <summary class="tree-item">notes</summary>
+              <ul>
+                <li><button type="button" class="tree-item" aria-current="true">summary.md</button></li>
+                <li>
+                  <details>
+                    <summary class="tree-item">translations</summary>
+                    <ul>
+                      <li><button type="button" class="tree-item">de.md</button></li>
+                      <li><button type="button" class="tree-item">fa.md</button></li>
+                    </ul>
+                  </details>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary class="tree-item">assets</summary>
+              <ul>
+                <li><button type="button" class="tree-item">cover.png</button></li>
+                <li><button type="button" class="tree-item">tour.mp4</button></li>
+              </ul>
+            </details>
+          </li>
+          <li><button type="button" class="tree-item">CHANGELOG.md</button></li>
+        </ul>
+        <p id="tree-status" role="status">Showing notes/summary.md</p>
       </section>
 
       <section aria-labelledby="navigation-publish-title">

@@ -121,6 +121,16 @@ const CASES: Case[] = [
     off: 'aria-disabled="true"',
   },
   {
+    component: "command",
+    html: '<div class="command-list"><button type="button" class="command-item" id="p" {off}>Export to PDF</button></div>',
+    off: "disabled",
+  },
+  {
+    component: "tree",
+    html: '<ul class="tree" aria-label="x"><li><a class="tree-item" href="#x" id="p" {off}>notes.md</a></li></ul>',
+    off: 'aria-disabled="true"',
+  },
+  {
     component: "pagination",
     html: '<nav class="pagination" aria-label="x"><ul><li><a href="#x" id="p" {off}>Previous</a></li><li><a href="#x" aria-current="page">1</a></li></ul></nav>',
     off: 'aria-disabled="true"',
@@ -279,6 +289,8 @@ const CONTENT: Record<string, string> = {
   drawer: "a container; its controls are buttons and menu items",
   dropdown: "a container; its trigger is a button and its items are menu items",
   "empty-state": "content; its button has its own disabled look",
+  footer: "content; leave out a link to a page people can't open",
+  hero: "layout; it only places a title, words, and buttons, and each button keeps its own disabled look",
   icon: "content",
   join: "groups buttons and fields, which have their own",
   indicator: "content; it marks something else, which has its own disabled look",

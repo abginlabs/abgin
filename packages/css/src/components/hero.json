@@ -1,0 +1,16 @@
+{
+  "name": "hero",
+  "base": "hero",
+  "category": "layout",
+  "native": "<section> or <header> holding a heading",
+  "optional": true,
+  "parts": ["content", "title", "lead", "actions", "media"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["center", "cover"]
+  },
+  "exceptions": {
+    "color": "A hero takes the colors of the page. The buttons and badges in it keep their own."
+  },
+  "surfaces": []
+}
