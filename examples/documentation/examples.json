@@ -76,6 +76,10 @@
           "anchor": "popover",
           "interaction": "enhanced"
         },
+        "steps": {
+          "anchor": "steps",
+          "interaction": "static"
+        },
         "tabs": {
           "anchor": "tabs",
           "interaction": "enhanced"

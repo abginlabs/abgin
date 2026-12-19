@@ -41,7 +41,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
@@ -761,7 +761,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | color, size | Required |
 | Breadcrumbs | `breadcrumbs` | `<nav>` with `<ol>` | None | none | size | Required |
 | Pagination | `pagination` | `<nav>` with links | None | none | color, size | Required |
-| Steps | `steps` | `<ol>` | None | none | color, size | Optional |
+| Steps | `steps`, `steps-vertical` | `<ol>` with `aria-current="step"` on the current item | None | none | color, size | Implemented optional |
 | Tab bar (bottom navigation) | `tabbar`, `tabbar-dock`, `tabbar-item`, `tabbar-search`, `tabbar-accessory` | `<nav>` | Optional (minimize on scroll) | bar | color | Implemented optional |
 | Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
 | Page control | `page-control`, `page-control-dot` | `<nav>` of links to the pages of a row that scrolls sideways | Optional (lights the dot of the page on show, glides to a page, arrow keys) | none | color | Implemented optional |
@@ -803,8 +803,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 58 implemented components, with 31 required and 27 implemented optional. The remaining entries
-include five unimplemented optional and four deferred components.
+The registry has 59 implemented components, with 31 required and 28 implemented optional. The remaining entries
+include four unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors
 

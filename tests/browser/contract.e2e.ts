@@ -109,6 +109,9 @@ function markup(c: Published, cls: string): string {
     case "rating":
       // Two stars of five chosen, so the color shows; the second star is probed for the size.
       return `<fieldset class="${cls}"><legend>x</legend><input type="radio" name="r" aria-label="1"><input class="probe" type="radio" name="r" aria-label="2" checked><input type="radio" name="r" aria-label="3"></fieldset>`;
+    case "steps":
+      // A done step and the current one, so the color shows; the current step is probed for the size.
+      return `<ol class="${cls}"><li>x</li><li class="probe" aria-current="step">y</li><li>z</li></ol>`;
     case "file-input":
       return `<input type="file" class="${cls}" aria-label="x">`;
     case "skeleton":

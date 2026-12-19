@@ -76,6 +76,7 @@ const OPTIONAL = [
   "sidebar",
   "skeleton",
   "stepper",
+  "steps",
   "swipe",
   "tabbar",
 ];
@@ -212,7 +213,7 @@ describe("the component registry (D-88)", () => {
   it("has one class for both appearances and excludes unimplemented components", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
-    expect(all.filter((c) => /^(stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
+    expect(all.filter((c) => /^(stat|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
   });
 
   it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {

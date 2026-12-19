@@ -688,6 +688,15 @@ ${SCROLL}`,
   <span>Loading results</span>
 </div>`,
   },
+  steps: {
+    layout: "fill",
+    html: `<ol class="steps" aria-label="Checkout">
+  <li>Cart</li>
+  <li>Shipping</li>
+  <li aria-current="step">Payment</li>
+  <li>Review</li>
+</ol>`,
+  },
   stepper: {
     html: `<div class="stepper">
   <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer tickets">−</button>

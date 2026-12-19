@@ -6,6 +6,7 @@
     <title>Navigation and commands with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
+    <link rel="stylesheet" href="@abgin/css/components/steps.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/navigation.ts"></script>
   </head>
@@ -96,6 +97,21 @@
             <li><a href="./navigation-next.html">Next</a></li>
           </ul>
         </nav>
+      </section>
+
+      <section aria-labelledby="navigation-publish-title">
+        <h2 id="navigation-publish-title">Publish the release</h2>
+        <ol class="steps" id="steps" aria-label="Publishing steps">
+          <li>Notes</li>
+          <li aria-current="step">Review</li>
+          <li>Translate</li>
+          <li>Publish</li>
+        </ol>
+        <p id="steps-status" role="status">Step 2 of 4: Review</p>
+        <div class="join">
+          <button type="button" class="btn join-item" id="steps-back">Back</button>
+          <button type="button" class="btn btn-primary join-item" id="steps-next">Next</button>
+        </div>
       </section>
 
       <section aria-labelledby="navigation-actions-title">
