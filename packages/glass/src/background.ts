@@ -300,14 +300,15 @@ export function createBackgroundCache(
     });
   }
 
-  function geometrySupported(element: Element): boolean {
+  /** `own`: the surface itself, whose mask or clip cuts its layer (a child) the same way as its CSS material. */
+  function geometrySupported(element: Element, own = false): boolean {
     const style = cache.style(element);
     const containment = style.contain.split(" ");
     const clipMargin = style.getPropertyValue("overflow-clip-margin");
     // The image rectangle is already clipped to its content box, including the browser's default image clip.
     const clipsOverflow = element.localName !== "img" && (style.overflowX === "clip" || style.overflowY === "clip");
     return (
-      !clipped(style) &&
+      (own || !clipped(style)) &&
       !containment.some((value) => value === "paint" || value === "strict" || value === "content") &&
       (!clipsOverflow || clipMargin === "" || clipMargin === "0px") &&
       style.transformStyle !== "preserve-3d" &&
@@ -379,7 +380,8 @@ export function createBackgroundCache(
     for (let element: Element | null = surface; element; element = parentOf(element)) {
       const s = cache.style(element);
       if (element.assignedSlot || topLayer(element)) return "background-ownership";
-      if (s.position === "fixed" || s.position === "sticky" || !geometrySupported(element))
+      // Glass letters are cut to their own shape with a mask (D-112).
+      if (s.position === "fixed" || s.position === "sticky" || !geometrySupported(element, element === surface))
         return "background-geometry";
       if (element !== surface && (composited(s) || element.getAnimations().length > 0)) return "background-composition";
       if (inside && element !== scene && element.parentElement === scene && !element.classList.contains(contentClass))

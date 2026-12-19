@@ -5,14 +5,20 @@ import type { Quality } from "@abgin/core/config";
 import type { QualityLevel } from "./governor.ts";
 import type { OpticalParameters, OpticalQuality } from "./optics.ts";
 import type { ShapeKind } from "./shape.ts";
+import type { TextField } from "./text-field.ts";
 import type { SpringParameters } from "@abgin/core/motion";
 
 export type { QualityLevel } from "./governor.ts";
 export type { OpticalParameters, OpticalQuality } from "./optics.ts";
 export type { ShapeKind } from "./shape.ts";
+export type { TextField } from "./text-field.ts";
 export type { SpringParameters } from "@abgin/core/motion";
 
-export type SurfaceRole = "bar" | "control" | "overlay" | "container";
+/**
+ * `text`: the surface is drawn in the shape of its own letters (display text, D-112); the other roles are drawn in the
+ * shape of their box.
+ */
+export type SurfaceRole = "bar" | "control" | "overlay" | "container" | "text";
 
 /** One entry of `@abgin/css/surfaces.json`, which callers pass in; the engine never imports CSS. */
 export interface SurfaceManifestEntry {
@@ -361,6 +367,8 @@ export interface BackendSurface {
   readonly merge?: Readonly<{ k: number; p: number }>;
   /** The pointer over the layer, in layer device pixels, and the radius of its light (D-79). */
   readonly pointer?: Readonly<{ x: number; y: number; radius: number }>;
+  /** A `text` surface: the distance field of its letters, which replaces `shapes` (D-112). */
+  readonly text?: TextField;
 }
 
 export interface BackendHost {
