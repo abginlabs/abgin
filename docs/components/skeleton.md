@@ -16,6 +16,9 @@ the content arrives. iPhone apps do the same before a list fills in.
 <div class="skeleton" aria-hidden="true" style="block-size: 10rem"></div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=skeleton), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#skeleton) shows a list of reviewers as gray shapes
 for a moment, then fills it in. Press **Load again** to see it once more.
 
@@ -53,6 +56,13 @@ With reduced motion it stays still. Its shape already says that something is on 
 | `--ab-skeleton-radius` | `--ab-radius-indicator` | The corners |
 | `--ab-skeleton-dim` | `0.5` | How far it fades as it pulses |
 | `--ab-skeleton-size` | `--ab-control-height-md` | The size of `skeleton-circle` |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Match the shape of what is coming, so the page doesn't jump when it arrives. | Flash a skeleton for a moment. Show it only when loading takes a while. |
+| Use it for content that loads in parts, like lists and cards. | Draw skeletons for buttons and fields people need to use right away. |
 
 ## Accessibility
 

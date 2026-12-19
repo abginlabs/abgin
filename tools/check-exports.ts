@@ -44,6 +44,9 @@ interface SourceMap {
 const localOnly =
   /(^|\/)(?:\.(?:env|git|github|review|npmrc)(?:[./]|$)|(?:node_modules|experiments|scripts|tests?)(?:\/|$))|\.(?:pem|key|p12|pfx|tsbuildinfo)$|(?:^|\/)tsconfig[^/]*\.json$/i;
 const expectedFile = /^(?:(?:dist|src)\/|(?:package\.json|README\.md|LICENSE)$)/;
+/** Files a package ships beside dist/ and src/: the starters of @abgin/create, which are whole apps (D-111). */
+const extraFiles: Readonly<Record<string, RegExp>> = { "@abgin/create": /^templates\// };
+const secret = /(^|\/)(?:\.(?:env|git|npmrc)(?:[./]|$)|node_modules\/)|\.(?:pem|key|p12|pfx)$/i;
 const absoluteSource = /^(?:[a-z][a-z0-9+.-]*:|[\\/])/i;
 
 function checkSourceMaps(files: ReadonlyMap<string, Buffer>): { count: number; embedded: number; issues: string[] } {
@@ -172,7 +175,9 @@ for (const { directory, name } of releasePackages) {
     failures.push(`${manifest.name}: a release package must allow public publication`);
   if (manifest.license !== "MIT" || !files.has("LICENSE") || !files.has("README.md") || manifest.type !== "module")
     failures.push(`${manifest.name}: required ESM, license, or README metadata is missing`);
-  const unexpected = [...files.keys()].filter((file) => !expectedFile.test(file) || localOnly.test(file));
+  const unexpected = [...files.keys()].filter((file) =>
+    extraFiles[manifest.name]?.test(file) ? secret.test(file) : !expectedFile.test(file) || localOnly.test(file),
+  );
   if (unexpected.length) failures.push(`${manifest.name}: unexpected archive files: ${unexpected.join(", ")}`);
 
   const runtime = { ...manifest.dependencies, ...manifest.peerDependencies, ...manifest.optionalDependencies };

@@ -1,0 +1,15 @@
+{
+  "name": "color-well",
+  "base": "color-well",
+  "category": "forms",
+  "native": "<input type=\"color\">, or radio inputs in a <fieldset> for a few colors to choose from",
+  "optional": true,
+  "parts": ["group"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": { "color": "none" },
+  "color": [],
+  "surfaces": []
+}

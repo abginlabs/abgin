@@ -9,6 +9,9 @@ Use a tooltip for a short, supplemental description of a control. It appears on 
 <span class="tooltip" role="tooltip" popover="manual" id="save-tip">Saves the document (Ctrl+S)</span>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=tooltip), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [Tooltip example](../../examples/documentation/overlays.html#tooltip) covers pointer and keyboard activation plus the native description when enhancement is unavailable.
 
 ## Classes
@@ -41,6 +44,29 @@ to configure timing for a root. Call `tooltip.unmount(document)` when disposing 
 
 Keyboard focus on the control shows its tooltip. Escape dismisses the tooltip first, leaving any enclosing dialog open.
 Focus stays on the control.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tooltip-color` | none, so the text color | The fill. The color classes set it |
+| `--ab-tooltip-content` | none, so the page color | The text on that fill |
+| `--ab-tooltip-bg` | the color | The fill as drawn. Glass makes it see-through |
+| `--ab-tooltip-fg` | the content color | The text |
+| `--ab-tooltip-border` | `transparent` | The line around it |
+| `--ab-tooltip-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-tooltip-radius` | `--ab-radius-control` | The corners |
+| `--ab-tooltip-font-size` | `--ab-text-xs` | The size of the text. The size classes set it |
+| `--ab-tooltip-padding-block`, `--ab-tooltip-padding-inline` | `4px`, `8px` | The space inside |
+| `--ab-tooltip-max-size` | `18rem` | The widest it gets |
+| `--ab-tooltip-offset` | `6px` | The space between the element and the tooltip |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it to name an icon button or to give a short hint. | Put anything to press, or to read for long, in a tooltip. |
+| Keep it to a few words. | Hide something people need on a phone in a tooltip. There is no hover there. |
 
 ## Accessibility
 

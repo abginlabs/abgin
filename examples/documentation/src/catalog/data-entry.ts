@@ -1,5 +1,6 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { calendar } from "@abgin/ui/calendar";
+import { codeEntry } from "@abgin/ui/code-entry";
 import { combobox } from "@abgin/ui/combobox";
 import { fileInput } from "@abgin/ui/file-input";
 import { picker } from "@abgin/ui/picker";
@@ -49,6 +50,48 @@ scope.listen(form, "submit", (event) => {
   showError(invalid);
   result.textContent = invalid ? "" : "Review request recorded for this demonstration.";
   if (invalid) email.focus();
+});
+
+// A rating needs no script; this one only says thanks.
+const rate = document.querySelector<HTMLFormElement>("#rate-form")!;
+const rateStatus = document.querySelector<HTMLElement>("#rate-status")!;
+scope.listen(rate, "change", () => {
+  const stars = new FormData(rate).get("helpful");
+  rateStatus.textContent = stars ? `Thanks! You gave it ${String(stars)} of 5 stars.` : "";
+});
+
+// The code is checked as soon as all six digits are in. A wrong one turns the boxes red, they shake, and then they
+// empty for another try, as on iPhone.
+const codeForm = document.querySelector<HTMLFormElement>("#code-form")!;
+const code = document.querySelector<HTMLInputElement>("#code")!;
+const codeBoxes = document.querySelector<HTMLElement>("#code-entry")!;
+const codeStatus = document.querySelector<HTMLElement>("#code-status")!;
+codeEntry.mount(codeBoxes);
+scope.onDispose(() => {
+  codeEntry.unmount(codeBoxes);
+});
+scope.listen(code, "input", () => {
+  if (!code.value) return;
+  code.removeAttribute("aria-invalid");
+  codeStatus.textContent = "";
+  if (code.validity.valid) codeForm.requestSubmit();
+});
+scope.listen(codeForm, "submit", (event) => {
+  event.preventDefault();
+  if (code.value === "123456") {
+    codeStatus.textContent = "Confirmed. Welcome back.";
+    return;
+  }
+  code.setAttribute("aria-invalid", "true");
+  codeStatus.textContent = "That code didn't work. Check it, or wait for a new one.";
+  // Empty the boxes once the shake is over (at once with reduced motion). Typing during the shake stops it.
+  Promise.all(codeBoxes.getAnimations().map((animation) => animation.finished)).then(
+    () => {
+      code.value = "";
+      code.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    () => undefined,
+  );
 });
 
 // Removing a watcher moves the focus to the next one, so the keyboard stays in the list.

@@ -9,6 +9,9 @@ Use a progress bar to show a task’s completion, with or without a known total.
 <progress class="progress" id="upload" value="40" max="100">40 %</progress>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=progress), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#progress) uses a local demonstration to compare progress with a known total and activity with an unknown total.
 
 ## Classes
@@ -31,6 +34,24 @@ The default color is primary. Without `value` the progress is indeterminate.
 | No value | A stripe moves along the track, one pass every 1.6 s |
 
 With reduced motion the fill jumps to the new value and the stripe stands still, as a pattern that still says "busy".
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-progress-color` | primary | The color. The color classes set it |
+| `--ab-progress-fill` | the color | The filled part |
+| `--ab-progress-text` | the color, deep enough to see | A thin edge around the filled part, so light colors stay visible |
+| `--ab-progress-track` | a soft gray from the text color | The empty part |
+| `--ab-progress-size` | `0.5rem` | How thick the bar is. The size classes set it |
+| `--ab-progress-radius` | `--ab-radius-pill` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show how far along it is when you know. | Show a bar for work that takes less than a second. |
+| Put words next to it: "Uploading 3 of 8 files". | Let the bar run backward. |
 
 ## Accessibility
 

@@ -7,7 +7,6 @@
 @layer abgin.components {
   .sidebar {
     --ab-sidebar-height: var(--ab-control-height-md);
-    --ab-sidebar-padding: var(--ab-control-padding-md);
     --ab-sidebar-font-size: var(--ab-control-text-md);
     --ab-sidebar-width: 17rem;
     --ab-sidebar-inset: calc(var(--ab-space) * 3);

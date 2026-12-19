@@ -1,0 +1,15 @@
+{
+  "name": "fab",
+  "base": "fab",
+  "category": "actions",
+  "native": "<button> or <a>, with the btn class",
+  "optional": true,
+  "modifiers": {
+    "own": ["start"]
+  },
+  "exceptions": {
+    "color": "It is a button: btn-primary and the other button colors give it its color.",
+    "size": "It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape."
+  },
+  "surfaces": []
+}

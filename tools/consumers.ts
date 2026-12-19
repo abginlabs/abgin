@@ -32,7 +32,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const WORK = mkdtempSync(join(tmpdir(), "abgin-consumers-"));
 const TARBALLS = join(WORK, "tarballs");
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
-const EXAMPLES = ["html", "vite-ts", "tailwind", "documentation", "react", "vue", "laravel", "django"] as const;
+const EXAMPLES = [
+  "html",
+  "vite-ts",
+  "tailwind",
+  "documentation",
+  "react",
+  "vue",
+  "create",
+  "laravel",
+  "django",
+] as const;
 const LARAVEL = { skeleton: "laravel/laravel:13.11.0", livewire: "livewire/livewire:4.4.10" };
 
 const args = process.argv.slice(2);
@@ -178,6 +188,11 @@ function prepare(name: string, into = join(WORK, name)): string {
     recursive: true,
     filter: (src) => !/[\\/](node_modules|dist|dist-server|static[\\/]abgin)([\\/]|$)/.test(src),
   });
+  return useTarballs(into);
+}
+
+/** Points the Abgin dependencies of the project in `into` at the tarballs. */
+function useTarballs(into: string): string {
   const path = join(into, "package.json");
   const manifest = JSON.parse(readFileSync(path, "utf8")) as Record<string, Record<string, string> | undefined>;
   const spec = (p: (typeof packages)[number]): string => `file:${relative(into, p.tarball).replaceAll("\\", "/")}`;
@@ -353,6 +368,10 @@ const ready: Record<string, boolean> = {};
 
 for (const name of selected) {
   console.log(`\n${name}`);
+  if (name === "create") {
+    create();
+    continue;
+  }
   const result: ExampleResult = { name, steps: [], assets: [], abginPackages: {} };
   results.push(result);
   if (name === "laravel") {
@@ -363,6 +382,7 @@ for (const name of selected) {
     django(result);
     continue;
   }
+
   const dir = prepare(name);
   if (!install(result, dir)) continue;
   if (name === "documentation" && !step(result, "prepare documentation variants", () => prepareDocumentation(dir)))
@@ -399,6 +419,52 @@ for (const name of selected) {
       );
       return run(process.execPath, ["prerender.js", "dist-strict", "dist-server-strict"], dir, env).trim();
     });
+  }
+}
+
+/**
+ * Installs the packed @abgin/create, makes an app from each of its starters with its own command, installs each app
+ * from the tarballs, and builds it the way a new user would (`npm run build`: type check, then Vite).
+ */
+function create(): void {
+  const tool: ExampleResult = { name: "create", steps: [], assets: [], abginPackages: {} };
+  results.push(tool);
+  const cli = join(WORK, "create");
+  mkdirSync(cli, { recursive: true });
+  writeFileSync(
+    join(cli, "package.json"),
+    `${JSON.stringify({ name: "abgin-consumer-create", private: true, dependencies: { "@abgin/create": "*" } }, null, 2)}\n`,
+  );
+  useTarballs(cli);
+  if (!install(tool, cli)) return;
+  const command = join(cli, "node_modules", "@abgin", "create", "dist", "cli.js");
+  const starters = JSON.parse(
+    readFileSync(join(cli, "node_modules", "@abgin", "create", "templates", "templates.json"), "utf8"),
+  ) as { starters: { name: string }[] };
+  for (const { name } of starters.starters) {
+    const result: ExampleResult = { name: `create-${name}`, steps: [], assets: [], abginPackages: {} };
+    results.push(result);
+    const dir = join(WORK, `create-${name}`);
+    if (
+      !step(
+        result,
+        `npm create @abgin -- --template ${name}`,
+        () => run(process.execPath, [command, dir, "--template", name], WORK).trim().split("\n")[1],
+      )
+    )
+      continue;
+    useTarballs(dir);
+    if (!install(result, dir)) continue;
+    if (
+      !step(result, "npm run build", () => {
+        run("npm", ["run", "build"], dir);
+        return undefined;
+      })
+    )
+      continue;
+    result.assets = files(join(dir, "dist"))
+      .filter((f) => /\.(js|css)$/.test(f))
+      .map((f) => ({ ...sizes(f), file: relative(dir, f).replaceAll("\\", "/") }));
   }
 }
 

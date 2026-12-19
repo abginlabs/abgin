@@ -8,6 +8,9 @@ Use a link for navigation within a sentence or paragraph.
 <p>Read the <a class="link" href="/terms">terms</a>.</p>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=link), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Follow the [release summary link](../../examples/documentation/reading.html#link) to see inline navigation alongside ordinary text.
 
 ## Classes
@@ -28,6 +31,21 @@ The default color is primary.
 | Hover or press | The underline gets thicker, at once |
 | Keyboard focus | A focus ring fades in |
 | Disabled | Faded, and it can't be followed |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-link-color` | primary | The color. The color classes set it |
+| `--ab-link-text` | the color, deep enough to read | The color of the text as drawn |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Make the words say where the link goes: "Read the refund policy". | Write "click here" or "more". |
+| Keep links in running text underlined, so people see them without the color. | Use a link for an action like Save. That is a [button](button.md). |
+| Say when a link opens a file or another site. | Open every link in a new tab. |
 
 ## Accessibility
 

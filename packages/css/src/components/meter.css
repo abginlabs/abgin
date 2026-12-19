@@ -1,0 +1,215 @@
+/* Meter: how much of something there is, such as storage, a battery, or a score, on a bar or a ring.
+   - A bar: <meter class="meter" value="0.6" aria-label="Storage">. With low, high, and optimum, the browser sorts the
+     value into a good, a fair, or a poor region, and the bar turns amber in the fair one and red in the poor one.
+   - A ring: add meter-circle, on a <meter>, or on a <progress> for a task under way, like the ring of a download on
+     iPhone. A <progress> without a value spins.
+   The ring needs the value as a number in CSS. Chromium reads it from the attributes; @abgin/ui/meter passes it on in
+   the other browsers, as --ab-meter-value from 0 to 1, which you can also set yourself. */
+
+@layer abgin.components {
+  /* The value of the ring, registered so that a change sweeps round instead of jumping. */
+  @property --ab-meter-value {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @keyframes ab-meter-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  .meter {
+    --ab-meter-color: var(--ab-color-primary);
+    --ab-meter-fair: var(--ab-color-warning);
+    --ab-meter-poor: var(--ab-color-error);
+    --ab-meter-track: color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100));
+    --ab-meter-size: 0.5rem;
+    --ab-meter-ring: 2.5rem;
+    --ab-meter-thickness: calc(var(--ab-meter-ring) * 0.14);
+    /* The line at the end of the bar keeps 3:1 against the track, for light colors too. */
+    --ab-private-meter-edge: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-meter-ink, var(--ab-private-ink-primary)),
+      var(--ab-meter-color)
+    );
+    --ab-private-meter-fair-edge: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-warning),
+      var(--ab-meter-fair)
+    );
+    --ab-private-meter-poor-edge: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-error),
+      var(--ab-meter-poor)
+    );
+
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--ab-meter-size);
+    margin: 0;
+    border: 0;
+    border-radius: var(--ab-meter-radius, var(--ab-radius-pill));
+    background: var(--ab-meter-track);
+    overflow: hidden;
+    vertical-align: middle;
+  }
+
+  /* The bar. Chromium draws its own in the middle half of the meter; it gets all of it here. */
+  .meter::-webkit-meter-inner-element {
+    grid-template-rows: [line1] 1fr [line2];
+    border-radius: inherit;
+  }
+  .meter::-webkit-meter-bar {
+    block-size: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+  }
+  .meter::-webkit-meter-optimum-value,
+  .meter::-webkit-meter-suboptimum-value,
+  .meter::-webkit-meter-even-less-good-value {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--ab-meter-color);
+    box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-edge);
+    transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .meter::-webkit-meter-suboptimum-value {
+    background: var(--ab-meter-fair);
+    box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-fair-edge);
+  }
+  .meter::-webkit-meter-even-less-good-value {
+    background: var(--ab-meter-poor);
+    box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-poor-edge);
+  }
+  .meter::-moz-meter-bar {
+    border-radius: inherit;
+    background: var(--ab-meter-color);
+    box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-edge);
+  }
+  .meter:-moz-meter-sub-optimum::-moz-meter-bar {
+    background: var(--ab-meter-fair);
+    box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-fair-edge);
+  }
+  .meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+    background: var(--ab-meter-poor);
+    box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-poor-edge);
+  }
+
+  /* The ring: a band of the track with the color sweeping clockwise from the top, and round ends, like the rings on
+     iPhone and Apple Watch. The browser's own bar stays hidden. */
+  .meter-circle {
+    --ab-private-meter-turn: clamp(0, var(--ab-meter-value), 1);
+    --ab-private-meter-angle: calc(var(--ab-private-meter-turn) * 1turn);
+    /* From the middle to the middle of the band, where the round ends sit. */
+    --ab-private-meter-mid: calc((var(--ab-meter-ring) - var(--ab-meter-thickness)) / 2);
+    /* The round ends, gone when there is nothing to show. */
+    --ab-private-meter-cap: calc(var(--ab-meter-thickness) / 2 * min(1, var(--ab-private-meter-turn) * 1000));
+    --ab-private-meter-hole: calc(100% - var(--ab-meter-thickness));
+    /* A soft edge of a pixel, so the band is smooth. */
+    --ab-private-meter-soft: 1px;
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ab-meter-ring);
+    block-size: var(--ab-meter-ring);
+    border-radius: var(--ab-radius-pill);
+    background:
+      radial-gradient(
+        circle var(--ab-private-meter-cap) at 50% calc(var(--ab-meter-thickness) / 2),
+        var(--ab-meter-color) 92%,
+        transparent
+      ),
+      radial-gradient(
+        circle var(--ab-private-meter-cap) at
+          calc(50% + sin(var(--ab-private-meter-angle)) * var(--ab-private-meter-mid))
+          calc(50% - cos(var(--ab-private-meter-angle)) * var(--ab-private-meter-mid)),
+        var(--ab-meter-color) 92%,
+        transparent
+      ),
+      conic-gradient(var(--ab-meter-color) var(--ab-private-meter-angle), var(--ab-meter-track) 0);
+    mask: radial-gradient(
+      closest-side,
+      transparent calc(var(--ab-private-meter-hole) - var(--ab-private-meter-soft)),
+      #000 var(--ab-private-meter-hole)
+    );
+    transition: --ab-meter-value calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .meter-circle::-webkit-meter-bar,
+  .meter-circle::-webkit-meter-optimum-value,
+  .meter-circle::-webkit-meter-suboptimum-value,
+  .meter-circle::-webkit-meter-even-less-good-value,
+  .meter-circle::-webkit-progress-bar,
+  .meter-circle::-webkit-progress-value {
+    background: none;
+    box-shadow: none;
+  }
+  .meter-circle::-moz-meter-bar,
+  .meter-circle::-moz-progress-bar {
+    background: none;
+    box-shadow: none;
+  }
+  /* Where the browser can read the value in CSS, the ring needs no script. */
+  @supports (z-index: attr(x type(<integer>), 0)) {
+    .meter-circle {
+      --ab-meter-value: calc(
+        (attr(value type(<number>), 0) - attr(min type(<number>), 0)) /
+          (attr(max type(<number>), 1) - attr(min type(<number>), 0))
+      );
+    }
+  }
+  /* A task with no end in sight: a quarter of the ring goes round. Reduced motion holds it still. */
+  progress.meter-circle:where(:indeterminate) {
+    --ab-meter-value: 0.25;
+
+    animation: ab-meter-spin calc(var(--ab-duration-loop) * var(--ab-motion-scale)) linear infinite;
+  }
+
+  /* @colors */
+
+  .meter-xs {
+    --ab-meter-size: 0.25rem;
+    --ab-meter-ring: 1.25rem;
+  }
+  .meter-sm {
+    --ab-meter-size: 0.375rem;
+    --ab-meter-ring: 1.75rem;
+  }
+  .meter-md {
+    --ab-meter-size: 0.5rem;
+    --ab-meter-ring: 2.5rem;
+  }
+  .meter-lg {
+    --ab-meter-size: 0.75rem;
+    --ab-meter-ring: 3.5rem;
+  }
+  .meter-xl {
+    --ab-meter-size: 1rem;
+    --ab-meter-ring: 5rem;
+  }
+
+  @media (forced-colors: active) {
+    .meter {
+      border: var(--ab-border-width) solid CanvasText;
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+    .meter::-webkit-meter-optimum-value,
+    .meter::-webkit-meter-suboptimum-value,
+    .meter::-webkit-meter-even-less-good-value,
+    .meter::-moz-meter-bar {
+      background: Highlight;
+      box-shadow: none;
+    }
+    .meter-circle {
+      border: 0;
+      background: conic-gradient(Highlight var(--ab-private-meter-angle), Canvas 0);
+      outline: var(--ab-border-width) solid CanvasText;
+    }
+  }
+}

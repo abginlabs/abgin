@@ -1,0 +1,190 @@
+/* Timeline: what happened, and when, in order: the history of an order, a release, or an account.
+   <ol class="timeline">
+     <li><time datetime="2026-07-02">July 2</time><strong>Preview shared</strong><p>With the whole team.</p></li>
+     <li aria-current="time"><time datetime="2026-07-03">July 3</time><strong>In review</strong></li>
+     <li><time datetime="2026-07-08">July 8</time><strong>Publish</strong></li>
+   </ol>
+   Each item is an event, with a dot on a line that joins it to the next. Inside an item, a <time> is small and gray, a
+   <strong> or a heading is the name of the event, and a <p> is quiet text. aria-current="time" marks now: its dot gets a
+   ring, and the events after it, still to come, get hollow dots and a dashed line. A .timeline-icon as the first thing
+   in an item takes the place of its dot. Gray unless a color class says otherwise; a color class on one item colors that
+   item alone. */
+
+@layer abgin.components {
+  .timeline {
+    --ab-timeline-color: initial;
+    --ab-timeline-track: var(--ab-color-border);
+    --ab-timeline-dot: 0.75rem;
+    --ab-timeline-icon: 1.75rem;
+    --ab-timeline-line: 2px;
+    --ab-timeline-gap: calc(var(--ab-space) * 6);
+    --ab-timeline-font-size: var(--ab-text-md);
+
+    margin: 0;
+    padding: 0;
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-timeline-font-size);
+    line-height: var(--ab-leading-normal);
+    list-style: none;
+  }
+
+  .timeline > li {
+    /* The plain gray of a dot without a color, and the color of a dot with one. */
+    --ab-private-timeline-dot: var(--ab-timeline-color, var(--ab-color-border-strong));
+    /* The dot sits on the middle of the first line. */
+    --ab-private-timeline-lift: max(0rem, (1lh - var(--ab-timeline-dot)) / 2);
+    --ab-private-timeline-icon-lift: max(0rem, (1lh - var(--ab-timeline-icon)) / 2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ab-space) * 0.5);
+    min-inline-size: 0;
+    padding-inline-start: calc(var(--ab-timeline-icon) + var(--ab-space) * 3);
+    overflow-wrap: anywhere;
+  }
+  .timeline > li:where(:not(:last-child)) {
+    padding-block-end: var(--ab-timeline-gap);
+  }
+  .timeline > li > * {
+    margin: 0;
+  }
+
+  /* The dot, in the middle of the room an icon would take. */
+  .timeline > li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--ab-private-timeline-lift);
+    inset-inline-start: calc((var(--ab-timeline-icon) - var(--ab-timeline-dot)) / 2);
+    box-sizing: border-box;
+    inline-size: var(--ab-timeline-dot);
+    block-size: var(--ab-timeline-dot);
+    border: var(--ab-timeline-line) solid var(--ab-private-timeline-dot);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-private-timeline-dot);
+  }
+
+  /* The line down to the next event, with a little space at both ends. */
+  .timeline > li:where(:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--ab-private-timeline-lift) + var(--ab-timeline-dot) + var(--ab-space) * 1.5)
+      calc(var(--ab-space) * 1.5 - var(--ab-private-timeline-lift));
+    inset-inline-start: calc((var(--ab-timeline-icon) - var(--ab-timeline-line)) / 2);
+    inline-size: var(--ab-timeline-line);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-timeline-track);
+  }
+
+  /* An icon in place of the dot: a circle of a soft tint of the color, with the icon in the color. */
+  .timeline-icon {
+    position: absolute;
+    inset-block-start: var(--ab-private-timeline-icon-lift);
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: var(--ab-timeline-icon);
+    block-size: var(--ab-timeline-icon);
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-private-timeline-dot) 18%, var(--ab-color-base-100));
+    /* Deepened enough to read on the tint, for light colors such as amber too. */
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-timeline-ink, 0%),
+      var(--ab-timeline-color, var(--ab-color-muted))
+    );
+  }
+  .timeline-icon > :where(svg, img, [class~="icon"]) {
+    inline-size: 60%;
+    block-size: 60%;
+  }
+  .timeline > li:where(:has(> .timeline-icon))::before {
+    content: none;
+  }
+  .timeline > li:where(:has(> .timeline-icon)):where(:not(:last-child))::after {
+    inset-block-start: calc(var(--ab-private-timeline-icon-lift) + var(--ab-timeline-icon) + var(--ab-space) * 1.5);
+  }
+
+  /* When it happened: small and gray, with digits of one width. */
+  .timeline > li > time {
+    order: -1;
+    color: var(--ab-color-muted);
+    font-size: smaller;
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline > li > :where(strong, h2, h3, h4, h5, h6) {
+    color: var(--ab-color-base-content);
+    font-size: inherit;
+    font-weight: var(--ab-weight-semibold);
+    line-height: inherit;
+  }
+  .timeline > li > p {
+    color: var(--ab-color-muted);
+  }
+
+  /* Now: a ring around the dot. */
+  .timeline > li[aria-current="time"]::before {
+    box-shadow: 0 0 0 calc(var(--ab-timeline-line) * 2)
+      color-mix(in oklab, var(--ab-private-timeline-dot) 25%, transparent);
+  }
+  /* Still to come: a hollow dot, and a dashed line to it. */
+  .timeline > li:where([aria-current="time"] ~ li)::before {
+    background-color: var(--ab-color-base-100);
+  }
+  /* One dash and one gap, as a tile repeated down the line: Firefox draws a repeating gradient on so thin a line as
+     faint specks. */
+  .timeline > li:where([aria-current="time"], [aria-current="time"] ~ li)::after {
+    background: linear-gradient(var(--ab-timeline-track) 50%, transparent 0) 0 0 / 100%
+      calc(var(--ab-timeline-line) * 4) repeat-y;
+  }
+
+  /* @colors */
+
+  .timeline-xs {
+    --ab-timeline-dot: 0.5rem;
+    --ab-timeline-icon: 1.25rem;
+    --ab-timeline-gap: calc(var(--ab-space) * 3);
+    --ab-timeline-font-size: var(--ab-text-xs);
+  }
+  .timeline-sm {
+    --ab-timeline-dot: 0.625rem;
+    --ab-timeline-icon: 1.5rem;
+    --ab-timeline-gap: calc(var(--ab-space) * 4);
+    --ab-timeline-font-size: var(--ab-text-sm);
+  }
+  .timeline-md {
+    --ab-timeline-dot: 0.75rem;
+    --ab-timeline-icon: 1.75rem;
+    --ab-timeline-gap: calc(var(--ab-space) * 6);
+    --ab-timeline-font-size: var(--ab-text-md);
+  }
+  .timeline-lg {
+    --ab-timeline-dot: 0.875rem;
+    --ab-timeline-icon: 2rem;
+    --ab-timeline-gap: calc(var(--ab-space) * 7);
+    --ab-timeline-font-size: var(--ab-text-lg);
+  }
+  .timeline-xl {
+    --ab-timeline-dot: 1rem;
+    --ab-timeline-icon: 2.5rem;
+    --ab-timeline-gap: calc(var(--ab-space) * 8);
+    --ab-timeline-font-size: var(--ab-text-xl);
+  }
+
+  /* The system colors: the dots and the lines in the text color, now in the highlight. */
+  @media (forced-colors: active) {
+    .timeline > li::before {
+      border-color: CanvasText;
+      background-color: CanvasText;
+    }
+    .timeline > li:where([aria-current="time"] ~ li)::before {
+      background-color: Canvas;
+    }
+    .timeline > li[aria-current="time"]::before {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+    .timeline > li::after {
+      background: CanvasText;
+    }
+  }
+}

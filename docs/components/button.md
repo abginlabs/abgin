@@ -10,6 +10,9 @@ Use `<button>` for an action and an `<a href>` with the same classes when the co
 <button type="button" class="btn btn-square" aria-label="Add"><svg aria-hidden="true">...</svg></button>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=button), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## Icons
 
 A button can hold an icon, text, or both. Put the icon before the text, or after it for something that moves forward.
@@ -70,6 +73,40 @@ Set `aria-busy="true"` on the submit button during that request to show the spin
 
 Ghost and link buttons, and buttons inside a glass bar, have no glass of their own, so they don't light up. With reduced
 motion the button doesn't move; the color and the light still change.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-btn-color` | none, so neutral gray | The color. The color classes set it, and Glass tints with it |
+| `--ab-btn-content` | none, so the neutral text | The text on that color |
+| `--ab-btn-text` | the color, deep enough to read | The text of the soft, outline, ghost, and link looks, and the outline's line |
+| `--ab-btn-bg` | the color | The fill |
+| `--ab-btn-fg` | the content color | The text and icons |
+| `--ab-btn-border` | `transparent` | The line around it |
+| `--ab-btn-height` | `--ab-control-height-md` | How tall it is. The size classes set it |
+| `--ab-btn-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-btn-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-btn-radius` | `--ab-radius-control` | The corners. `btn-pill` and `btn-circle` make it a capsule |
+| `--ab-btn-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
+
+Set them on a class of your own to change some buttons and not others:
+
+```css
+.checkout .btn {
+  --ab-btn-height: 3rem;
+  --ab-btn-radius: var(--ab-radius-pill);
+}
+```
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Start the label with a verb: "Save changes", "Send invoice". | Write "Click here" or "OK" when a verb would say more. |
+| Give each screen one primary button, for its main action. | Make every button colorful. Then nothing stands out. |
+| Use `<a class="btn">` to go somewhere and `<button>` to do something. | Use a `<button>` with a click handler to open another page. |
+| Say what is missing when a button can't be used yet. | Turn a button off without saying why. |
 
 ## Accessibility
 

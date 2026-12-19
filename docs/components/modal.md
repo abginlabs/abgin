@@ -19,6 +19,9 @@ Use a modal when a decision or task needs the user’s attention before they ret
 </dialog>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=modal), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [review commands example](../../examples/documentation/navigation.html#modal) asks for confirmation before resetting local state. Focus starts on **Cancel** and returns to the trigger after dismissal.
 
 ## Classes
@@ -88,11 +91,11 @@ With reduced motion it appears and disappears at once.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-modal-size` | 512 px, 300 px for an alert | The width of the box. The size classes set it. |
+| `--ab-modal-size` | `512px`, `300px` for an alert | The width of the box. The size classes set it. |
 | `--ab-modal-scrim` | the theme's scrim | The dimmed page behind. It is lighter in Glass. |
-| `--ab-modal-rise` | 16 px, none for an alert | How far the box rises into place as it opens. |
-| `--ab-modal-padding` | 24 px, 20 px for an alert | The space inside the box. |
-| `--ab-modal-radius` | 16 px, 32 px for an alert | The corners of the box. |
+| `--ab-modal-rise` | `16px`, none for an alert | How far the box rises into place as it opens. |
+| `--ab-modal-padding` | `24px`, `20px` for an alert | The space inside the box. |
+| `--ab-modal-radius` | `16px`, `32px` for an alert | The corners of the box. |
 | `--ab-modal-bg`, `--ab-modal-border`, `--ab-modal-shadow` | `base-100`, the border color, a high shadow | The box itself. |
 
 ## JavaScript
@@ -115,6 +118,14 @@ shifts. Use the native `showModal()`, `close(value)`, `returnValue`, and `close`
 
 Tab and Shift+Tab stay inside (the browser's own controls may be in between), Escape closes the topmost dialog or popover, Enter submits a
 form.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for something that must be done or decided before going on. | Use a modal for something people may want to read while they work. |
+| Write buttons that say what they do: "Delete file" and "Keep file". | Write "Yes" and "No". |
+| Keep it short. A long form belongs on a page or in a [sheet](sheet.md). | Open a modal from a modal. |
 
 ## Accessibility
 

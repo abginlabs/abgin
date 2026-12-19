@@ -12,6 +12,9 @@ Use a native select when a user chooses from a predefined list.
 </select>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=select), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [native select in the form example](../../examples/documentation/data-entry.html#select) to choose one option with the browser's built-in controls.
 
 ## Classes
@@ -38,6 +41,28 @@ Modifiers match the [input](input.md) styles. Use `multiple` or a `size` greater
 | Disabled | Faded, nothing answers the pointer |
 
 The list that opens is the browser's own, and moves the way the system does.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-select-color` | none | A color for the line, such as red for an error. The color classes set it |
+| `--ab-select-text` | the color, deep enough to see | The line when the field has a color |
+| `--ab-select-bg` | base 100 | The fill |
+| `--ab-select-fg` | the text color | The text |
+| `--ab-select-border` | the strong border color | The line around it |
+| `--ab-select-height` | `--ab-control-height-md` | The least height. The size classes set it |
+| `--ab-select-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-select-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-select-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-select-radius` | `--ab-radius-control` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use a select for about five to fifteen options. | Use a select for two options. [Radios](radio.md) or a [segmented control](segmented.md) show both at once. |
+| Order options the way people expect: by name, by size, or by how often they are used. | Fill a select with hundreds of options. A [combobox](combobox.md) lets people type. |
 
 ## Accessibility
 

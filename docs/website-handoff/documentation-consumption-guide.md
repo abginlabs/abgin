@@ -52,6 +52,46 @@ Where a route shows both a preview and its code, derive both from the same sourc
 pinned revision. Show any imports or setup a reader needs to run an excerpt, and test the result against the packaged
 exports. This keeps a copied snippet and its preview in sync without maintaining a second example application.
 
+## Embed the playground on component pages
+
+`examples/documentation/playground.html` shows any component live. People change its color, size, variant, shape, and
+state, switch between Standard and Glass, light and dark, the two directions, and a phone or a wide screen, try its
+tokens, and copy its code for plain HTML, React, or Vue. The preview and the code come from the same markup. Put it on
+each component page in a frame, near the top:
+
+```html
+<iframe src="/examples/playground.html?component=chip&embed&theme=dark" title="Chip playground"></iframe>
+```
+
+- `component` is the component's `name` in `@abgin/css/components.json`. `embed` hides the playground's own title and
+  component picker, because the page around it has them.
+- `theme` (`light` or `dark`), `look` (`standard` or `glass`), `dir` (`ltr` or `rtl`), and `width` (`phone` or `wide`)
+  set where the switches start. Pass the page's own theme, so the playground matches it.
+- The playground tells the page around it how tall it is with a message, `{ abginPlayground: { height } }`. Set the
+  frame's height from it, so the frame never scrolls.
+- The component itself runs in a frame of the playground, `playground-stage.html` in the same folder, so bars, sheets,
+  and phone widths act as they do on a real page. The playground makes that frame with a script, so neither page has an
+  `<iframe>` in its HTML. Build both: they are both in `examples.json`.
+
+Every component guide also links to its playground, so the link works on GitHub as well.
+
+## Host the theme builder
+
+`examples/documentation/theme-builder.html` makes a theme from a few choices and shows the kit in it, in light and
+dark, Standard and Glass, with every contrast check and the CSS to copy. It is a page of its own, not a frame: link to
+it from the theming guide ([make your own theme](../THEMES.md)) and the top navigation. It keeps the choices in its
+address, such as `?primary=%230a84ff&grays=warm&look=glass`, so the website can link to a ready-made theme. It loads
+the theme into its own page, so it needs no frame and no messages. Build it from `examples.json` with the others.
+
+## Two sections worth a style of their own
+
+Every component guide has the same two tables, in the same form, so the website can find them by their heading:
+
+- `## Customize it`: one row per token, with the columns Token, Default, and What it changes. It lists every token
+  of the component in `docs/public-api.json`.
+- `## Do and don't`: pairs of advice, with the columns Do and Don't. It reads well as two cards side by side, marked
+  in green and red, as long as the words Do and Don't stay visible and the meaning never rests on the color alone.
+
 ## Present the changelog from Core
 
 Render `CHANGELOG.md` directly from the pinned revision. Group or filter the release entries as the Website needs,

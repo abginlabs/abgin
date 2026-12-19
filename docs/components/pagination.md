@@ -17,6 +17,9 @@ Use pagination to navigate result pages. Your server or application generates th
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=pagination), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 Follow **Next** in the [release updates example](../../examples/documentation/navigation.html#pagination). Page 2 marks itself current and disables Next at the boundary.
 
 ## Classes
@@ -39,6 +42,23 @@ Use `<button type="button">` when changing pages in place. Use a `<span>` for no
 | Press a page | It tints a little more |
 | Keyboard focus | A focus ring fades in |
 | Disabled | Faded, no press |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-pagination-color` | primary | The fill and line of the current page. The color classes set it |
+| `--ab-pagination-content` | primary content | The number on the current page |
+| `--ab-pagination-height` | `--ab-control-height-md` | The size of each button. The size classes set it |
+| `--ab-pagination-font-size` | `--ab-control-text-md` | The size of the numbers. The size classes set it |
+| `--ab-pagination-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show where people are, and keep Previous and Next in the same place on every page. | Show every page number of a long list. Show the first, the last, and a few around this one. |
+| Keep the page in the address, so a link and the Back button work. | Split a short list into pages. |
 
 ## Accessibility
 

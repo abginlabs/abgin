@@ -31,6 +31,8 @@ export default defineConfig(
       "packages/css/tests/fixtures/**",
       // Projects of their own with their own dependencies; tools/consumers.ts builds and type-checks them.
       "examples/**",
+      // The starters of @abgin/create, copied from examples/ by its build.
+      "packages/create/templates/**",
     ],
   },
   js.configs.recommended,
@@ -92,6 +94,12 @@ export default defineConfig(
       internal,
       frameworks,
     ]),
+  },
+  {
+    // A command line tool: it runs in Node.js, never in a browser (D-111).
+    files: ["packages/create/src/**/*.ts"],
+    languageOptions: { globals: globals.node },
+    rules: restrict([internal, frameworks]),
   },
   {
     files: [

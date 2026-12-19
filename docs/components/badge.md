@@ -9,6 +9,9 @@ Use a badge for a short status or count next to the item it describes.
 <a href="/inbox">Inbox <span class="badge badge-error">7 <span class="visually-hidden">unread</span></span></a>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=badge), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [release card example](../../examples/documentation/reading.html#badge) labels a pending review in text and uses an outline badge for emphasis.
 
 ## Classes
@@ -28,6 +31,29 @@ Element: `<span>`. JavaScript: none.
 | Moment | What you see |
 |---|---|
 | Anything | A badge doesn't move. When its color or text changes, it changes at once |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-badge-color` | none, so neutral gray | The color. The color classes set it |
+| `--ab-badge-content` | none, so the neutral text | The text on that color |
+| `--ab-badge-text` | the color, deep enough to read | The text and line of `badge-soft` and `badge-outline` |
+| `--ab-badge-bg` | the color | The fill |
+| `--ab-badge-fg` | the content color | The text |
+| `--ab-badge-border` | `transparent` | The line around it |
+| `--ab-badge-height` | `1.5rem` | How tall it is, and the narrowest it gets, so one digit makes a circle |
+| `--ab-badge-padding` | `8px` | The space at each end |
+| `--ab-badge-font-size` | `--ab-text-xs` | The size of the text |
+| `--ab-badge-radius` | `--ab-radius-pill` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep it to a word or a number: "New", "3". | Put a sentence or a button in a badge. |
+| Use the same color for the same status everywhere. | Use a different color for every badge in a list. Then none of them stands out. |
+| Use `badge-soft` in busy tables, so badges don't shout. | Make a badge look clickable. People will try to press it. |
 
 ## Accessibility
 

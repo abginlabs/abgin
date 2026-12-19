@@ -15,6 +15,9 @@ and the search tokens on iPhone. A [badge](badge.md) only shows something; a chi
 <span class="chip">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=chip), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [data entry example](../../examples/documentation/data-entry.html#chip) picks what to check for with filter chips
 and lists the watchers of a review as chips you can remove.
 
@@ -72,6 +75,14 @@ With reduced motion the colors still change, but it doesn't squeeze.
 | `--ab-chip-radius` | `--ab-radius-pill` | The corners |
 | `--ab-chip-icon` | `1.15em` | The size of an icon inside |
 | `--ab-chip-target` | `24px`, `44px` for a finger | The height that reacts to a press. It reaches past the capsule without making it look bigger |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use chips to filter a list or to show what someone picked, like tags. | Use a chip as the main action of a screen. That is a [button](button.md). |
+| Keep labels to one or two words. | Mix filter chips and removable chips in one group. |
+| Give a remove button a label that names the chip: "Remove Mina". | Show so many chips that they wrap over several lines. Add a search instead. |
 
 ## Accessibility
 

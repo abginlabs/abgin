@@ -29,6 +29,8 @@ export default defineConfig({
         app: resolve(import.meta.dirname, "app.html"),
         performance: resolve(import.meta.dirname, "performance.html"),
         "performance-scene": resolve(import.meta.dirname, "performance-scene.html"),
+        "device-check": resolve(import.meta.dirname, "device-check.html"),
+        "device-scene": resolve(import.meta.dirname, "device-scene.html"),
       },
     },
   },

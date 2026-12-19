@@ -54,19 +54,26 @@ const OPTIONAL = [
   "appbar",
   "avatar",
   "calendar",
+  "carousel",
   "chip",
   "code",
+  "code-entry",
+  "color-well",
   "combobox",
   "context-menu",
   "display-text",
   "empty-state",
+  "fab",
   "file-input",
   "icon",
   "indicator",
   "kbd",
   "list",
+  "meter",
   "page-control",
   "picker",
+  "rating",
+  "refresh",
   "screen",
   "search",
   "segmented",
@@ -74,9 +81,13 @@ const OPTIONAL = [
   "shell",
   "sidebar",
   "skeleton",
+  "stack",
+  "stat",
   "stepper",
+  "steps",
   "swipe",
   "tabbar",
+  "timeline",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
 
@@ -158,6 +169,7 @@ describe("the component registry (D-88)", () => {
       "appbar",
       "button",
       "card",
+      "carousel",
       "checkbox",
       "combobox",
       "context-menu",
@@ -211,7 +223,7 @@ describe("the component registry (D-88)", () => {
   it("has one class for both appearances and excludes unimplemented components", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
-    expect(all.filter((c) => /^(rating|stat|steps|meter|stack|footer)(-|$)/.test(c))).toEqual([]);
+    expect(all.filter((c) => /^footer(-|$)/.test(c))).toEqual([]);
   });
 
   it("has the shared modifier families the standard lists for each component, in the shared vocabulary", () => {
@@ -350,6 +362,58 @@ describe("the documentation (docs/components)", () => {
         /^\*\*(Any screen|Best on phones)\b/m,
       );
       expect(index, c.name).toContain(`(${c.name}.md)`);
+      expect(text, `${c.name}: playground`).toContain(
+        `(../../examples/documentation/playground.html?component=${c.name})`,
+      );
+    }
+  });
+
+  it("lists every public token of a component in a table on its page, with its default and what it changes", () => {
+    const api = JSON.parse(readFileSync(new URL("../../../docs/public-api.json", import.meta.url), "utf8")) as {
+      customProperties: string[];
+    };
+    for (const c of components) {
+      const prefixes = [...new Set([c.base, c.name])].map((word) => `--ab-${word}-`);
+      // The tokens of code-entry start with --ab-code- too: they belong on its own page, not on the page of code.
+      const longer = components
+        .filter((other) => prefixes.some((prefix) => `--ab-${other.name}-`.startsWith(prefix)) && other !== c)
+        .map((other) => `--ab-${other.name}-`);
+      const rows = page(c.name)
+        .split("\n")
+        .filter((line) => line.startsWith("| `--ab-"))
+        .map((line) =>
+          line
+            .split("|")
+            .slice(1, -1)
+            .map((cell) => cell.trim()),
+        );
+      const tokens = api.customProperties.filter(
+        (p) => prefixes.some((prefix) => p.startsWith(prefix)) && !longer.some((prefix) => p.startsWith(prefix)),
+      );
+      for (const token of tokens) {
+        const row = rows.find(([names = ""]) => names.split(", ").includes(`\`${token}\``));
+        expect(row, `${c.name}: ${token}`).toBeDefined();
+        expect(
+          row?.filter((cell) => cell !== ""),
+          `${c.name}: ${token}`,
+        ).toHaveLength(3);
+      }
+    }
+  });
+
+  it("says what to do and what not to do with every component, in pairs", () => {
+    for (const c of components) {
+      const section = /^## Do and don't\n\n\| Do \| Don't \|\n\|---\|---\|\n((?:\|.*\|\n)+)/m.exec(page(c.name));
+      expect(section, c.name).not.toBeNull();
+      const rows = (section?.[1] ?? "").trim().split("\n");
+      expect(rows.length, c.name).toBeGreaterThanOrEqual(2);
+      for (const row of rows) {
+        const cells = row
+          .split("|")
+          .slice(1, -1)
+          .map((cell) => cell.trim());
+        expect(cells.filter(Boolean), `${c.name}: ${row}`).toHaveLength(2);
+      }
     }
   });
 
@@ -487,6 +551,7 @@ describe("component stylesheets", () => {
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
     // A moving screen changes its progress in every frame; it does not inherit, so nothing inside the screen restyles.
+    // A meter's ring turns its value into a number that can animate; it does not inherit either.
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       expect(css, name).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
@@ -498,6 +563,7 @@ describe("component stylesheets", () => {
             : []),
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
           ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
+          ...(name === "meter" ? ["--ab-meter-value"] : []),
         ]),
       );
       expect(css, name).not.toMatch(/!important/);
@@ -589,6 +655,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
   const MOVES_LAYOUT: Readonly<Record<string, readonly string[]>> = {
     // The fill grows inside its track.
     "components/progress.css": ["inline-size"],
+    // So does the value of a meter bar.
+    "components/meter.css": ["inline-size"],
     // The sheet floats above the page, and its height follows its detent.
     "components/sheet.css": ["block-size", "inset"],
     // Collapsing the sidebar is meant to widen the page.

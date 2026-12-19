@@ -39,6 +39,9 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
 </header>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=appbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## Group the buttons
 
 A button on its own is a round surface of its own. Put related icon buttons in a `.appbar-group` and they share one
@@ -105,16 +108,26 @@ With reduced motion the edge and the title change at once, and buttons don't pre
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-appbar-button-size` | 44 px | Size of the buttons and the height of groups |
-| `--ab-appbar-height` | 56 px | Minimum height of the bar |
-| `--ab-appbar-inset` | 16 px or the safe area | Distance of the buttons from the screen edges. The large title lines up with your content instead. |
+| `--ab-appbar-button-size` | `44px` | Size of the buttons and the height of groups |
+| `--ab-appbar-height` | `56px` | Minimum height of the bar |
+| `--ab-appbar-inset` | `16px` or the safe area | Distance of the buttons from the screen edges. The large title lines up with your content instead. |
 | `--ab-appbar-edge` | page color | The color the scroll edge fades from |
-| `--ab-appbar-blur` | 12 px | How much the scroll edge blurs the content, in Glass |
+| `--ab-appbar-blur` | `12px` | How much the scroll edge blurs the content, in Glass |
+| `--ab-appbar-bg` | base 200 | The fill of the round buttons and of button groups |
+| `--ab-appbar-shadow` | none | A shadow under the round buttons and groups |
 
 ## Disabled
 
 Give an app bar button `disabled`, or `aria-disabled="true"` when it must stay focusable. It fades and stops responding
 to hover and presses.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the title short, and let the large title shrink into the bar as the page scrolls. | Fill the bar with buttons. Two or three on each side is plenty. |
+| Put Back at the start and the actions of the screen at the end. | Use it as the top bar of a wide desktop page. A [navbar](navbar.md) fits there. |
+| Group icon buttons that belong together in one `appbar-group`. | Give an icon button no `aria-label`. |
 
 ## Accessibility
 

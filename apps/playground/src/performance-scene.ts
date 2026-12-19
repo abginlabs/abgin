@@ -70,7 +70,7 @@ region.append(
 );
 const buttons = [...region.querySelectorAll<HTMLElement>(".btn")];
 
-function paint(x: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null, t: number): void {
+function paint(x: CanvasRenderingContext2D | null, t: number): void {
   if (!x) return;
   const g = x.createLinearGradient(0, 0, WIDTH, HEIGHT);
   g.addColorStop(0, `hsl(${String((200 + t / 20) % 360)} 60% 70%)`);
@@ -86,9 +86,10 @@ let canvas: HTMLCanvasElement | null = null;
 async function addSource(): Promise<void> {
   let element: HTMLElement;
   if (source === "image") {
-    const pixels = new OffscreenCanvas(WIDTH, HEIGHT);
+    // A canvas, not an OffscreenCanvas, which Safari before 16.4 lacks: the Glass check runs this on older iPhones.
+    const pixels = Object.assign(document.createElement("canvas"), { width: WIDTH, height: HEIGHT });
     paint(pixels.getContext("2d"), 0);
-    const img = Object.assign(new Image(), { alt: "", src: URL.createObjectURL(await pixels.convertToBlob()) });
+    const img = Object.assign(new Image(), { alt: "", src: pixels.toDataURL("image/png") });
     await img.decode();
     element = img;
   } else {

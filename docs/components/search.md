@@ -24,6 +24,9 @@ stylesheet. For Glass, also import `@abgin/css/glass/search.css`.
 </form>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=search), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The clear button is a reset button, so it clears the field by itself. Keep the search input the only field in the
 form, so the reset clears nothing else.
 
@@ -72,6 +75,7 @@ form.addEventListener("reset", () => filter(""));
 | `--ab-search-bg` | a soft gray from the text color | The fill of the capsule |
 | `--ab-search-radius` | pill | The corners |
 | `--ab-search-height`, `--ab-search-font-size` | from the size | Height and text size |
+| `--ab-search-shadow` | none | A shadow under the capsule |
 
 ## Disabled
 
@@ -81,6 +85,13 @@ away.
 ```html
 <input class="search-input" type="search" aria-label="Search" disabled />
 ```
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Put it where people look for it: at the top of a list, or in the bar. | Hide search behind an icon when finding things is the main task. |
+| Say what can be found in the placeholder: "Search songs". | Clear what people typed when nothing is found. |
 
 ## Accessibility
 

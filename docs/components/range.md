@@ -9,6 +9,9 @@ Use a range input to adjust a bounded value along a track.
 <input class="range" type="range" id="volume" min="0" max="100" value="60" />
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=range), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [range in the form example](../../examples/documentation/data-entry.html#range) with the pointer and arrow keys. The input's label identifies the value it adjusts.
 
 ## Classes
@@ -34,13 +37,26 @@ The default color is primary.
 
 With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 
-## Customize
+## Customize it
 
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-range-color` | `--ab-color-primary` | The filled part and the thumb's ring |
 | `--ab-range-size` | from the size class | The thumb |
 | `--ab-range-lens-scale` | `1.4` | How much the glass lens grows while you drag. It never grows past the input's height (24 px, or 44 px on touch screens) |
+| `--ab-range-fill` | the color | The filled part of the track |
+| `--ab-range-track` | a soft gray from the text color | The empty part of the track |
+| `--ab-range-track-size` | 30% of the thumb | How thick the track is |
+| `--ab-range-thumb` | base 100 | The fill of the thumb |
+| `--ab-range-text` | the color, deep enough to see | The ring around the thumb |
+| `--ab-range-target` | `24px`, `44px` for a finger | The height that reacts to a press |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it when the feel matters more than the exact number, like volume. | Use it for an exact number such as an age. A number field or a [stepper](stepper.md) fits that. |
+| Show the value next to it when the number matters. | Make the steps so small that a finger can't land on one. |
 
 ## Accessibility
 

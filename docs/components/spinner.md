@@ -11,6 +11,9 @@ Use a spinner as a visual cue while a task is busy. Pair it with a status messag
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=spinner), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [task feedback example](../../examples/documentation/feedback.html#spinner) pairs the spinner with text so users can tell what is happening while the task is busy.
 
 ## Classes
@@ -30,6 +33,20 @@ Element: `<span aria-hidden="true">`. JavaScript: none.
 | Busy | It turns steadily, one turn every 800 ms (`--ab-duration-loop`) |
 
 It keeps turning with reduced motion, because it reports that something is happening.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-spinner-size` | `1.25rem` | The size. The size classes set it |
+| `--ab-spinner-color` | none, so the text color | The color. The color classes set it |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a short wait when you can't tell how long it will take. | Use a spinner when you know how far along it is. A [progress bar](progress.md) says more. |
+| Put it where the result will appear, or in the button that started it. | Cover the whole page with a spinner for a small update. |
 
 ## Accessibility
 

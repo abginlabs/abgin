@@ -6,4 +6,5 @@ export const releasePackages = [
   { directory: "tailwind", name: "@abgin/tailwind" },
   { directory: "icons", name: "@abgin/icons" },
   { directory: "abgin", name: "@abgin/abgin" },
+  { directory: "create", name: "@abgin/create" },
 ] as const;

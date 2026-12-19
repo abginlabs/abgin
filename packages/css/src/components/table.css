@@ -2,7 +2,9 @@
    scrolls instead of the page. Density is the size. */
 
 @layer abgin.components {
+  /* Positioned, so text hidden with visually-hidden inside the table stays in the scroller and never widens the page. */
   .table-scroll {
+    position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
     border: var(--ab-border-width) solid var(--ab-color-border);

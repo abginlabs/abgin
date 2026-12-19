@@ -49,6 +49,9 @@ together with the [Sidebar](sidebar.md).
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=shell), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## How it adapts
 
 | Width of the shell  | Sidebar                                      | Outline (`shell-aside`) | Menu button (`shell-toggle`) |
@@ -63,7 +66,7 @@ Show the outline somewhere else on narrow screens if you need it, for example in
 The slide-in panel is the same sidebar element, opened with the native `popover` attribute: the browser handles
 Escape, clicks outside, and focus return. People who prefer reduced motion get the panel without the slide. A
 sidebar without the `popover` attribute is simply hidden on narrow screens, so add the attribute when you use a menu
-button.
+button. The sidebar's collapse button is hidden in the panel, since the panel closes instead of folding.
 
 ## Collapse to a rail
 
@@ -96,9 +99,16 @@ With reduced motion the sidebar appears and changes width at once.
 | Token                    | Default                         | What it changes                                                                              |
 | ------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------- |
 | `--ab-shell-height`      | `100dvb`                        | Height of the layout and of its sticky columns. Use a fixed height to put a shell in a pane. |
-| `--ab-shell-gap`         | `0px`, 12 px with `shell-inset` | Space around the panels                                                                      |
+| `--ab-shell-gap`         | `0px`, `12px` with `shell-inset` | Space around the panels                                                                      |
 | `--ab-shell-aside-width` | `15rem`                         | Width of the end column                                                                      |
 | `--ab-shell-scrim`       | theme scrim                     | The dimmed page behind the slide-in sidebar                                                  |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use one shell as the frame of the whole app: sidebar, content, and outline. | Put a shell inside a card or a section of a page. |
+| Put the page's own content in the middle column. | Add a second sidebar of your own next to the shell's. |
 
 ## Accessibility
 

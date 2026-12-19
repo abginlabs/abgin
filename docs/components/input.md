@@ -9,6 +9,9 @@ Use an input for a single line of text or a native text-like field such as email
 <input class="input" type="text" id="name" name="name" autocomplete="name" />
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=input), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [form example](../../examples/documentation/data-entry.html#input) pairs native text entry with an explicit label and a description that can include an error.
 
 ## Classes
@@ -45,6 +48,29 @@ Fields never move or grow, so text stays where you are typing.
 | Read-only | `readonly` | A dashed border; the text can be focused, selected, and copied |
 | Required | `required` | The mark is the [field's](field.md) |
 | Invalid | `aria-invalid="true"`, `:user-invalid` | A thicker border in the error color; the message is the field's |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-input-color` | none | A color for the line, such as red for an error. The color classes set it |
+| `--ab-input-text` | the color, deep enough to see | The line when the field has a color |
+| `--ab-input-bg` | base 100 | The fill |
+| `--ab-input-fg` | the text color | The text |
+| `--ab-input-border` | the strong border color | The line around it |
+| `--ab-input-height` | `--ab-control-height-md` | The least height. The size classes set it |
+| `--ab-input-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-input-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-input-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-input-radius` | `--ab-radius-control` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Set the right `type` and `autocomplete`, so phones show the right keyboard and fill the field in. | Ask for the same thing twice. |
+| Size the field for what goes in it, such as a short field for a postal code. | Use the placeholder as the label. |
+| Use the error color together with a message that says how to fix it. | Color a field for decoration. |
 
 ## Accessibility
 

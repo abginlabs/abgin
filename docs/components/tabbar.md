@@ -36,6 +36,9 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=tabbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The example uses inline SVG so it works anywhere. In a real app, render the icons from your set with
 [`@abgin/icons`](icon.md#use-the-icons-from-your-set).
 
@@ -111,13 +114,19 @@ page load it is already in place. With reduced motion the lens and the bar chang
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-tabbar-height`, `--ab-tabbar-mini-height` | 62 px, 48 px | Height of the bar, expanded and minimized |
-| `--ab-tabbar-icon-size`, `--ab-tabbar-label-size` | 26 px, 10 px | Icons and labels |
+| `--ab-tabbar-height`, `--ab-tabbar-mini-height` | `62px`, `48px` | Height of the bar, expanded and minimized |
+| `--ab-tabbar-icon-size`, `--ab-tabbar-label-size` | `26px`, `10px` | Icons and labels |
 | `--ab-tabbar-current` | primary | Color of the current tab |
 | `--ab-tabbar-lens` | soft text color | The lens behind the current tab |
 | `--ab-tabbar-lens-scale` | 1.2 | How much taller the lens gets in Glass while it moves or you hold it. Its width grows half as much. |
-| `--ab-tabbar-margin`, `--ab-tabbar-bottom` | 20 px or the safe area | Distance from the screen edges with `tabbar-fixed` |
+| `--ab-tabbar-margin`, `--ab-tabbar-bottom` | `20px` or the safe area | Distance from the screen edges with `tabbar-fixed` |
 | `--ab-tabbar-max-width` | `30rem` | Width of the dock on large screens |
+| `--ab-tabbar-color` | none, so primary | The color. The color classes set it, and the current tab takes it |
+| `--ab-tabbar-fg` | the text color | The icons and labels of the other tabs |
+| `--ab-tabbar-bg` | the page color | The fill of the bar. Glass makes it see-through |
+| `--ab-tabbar-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-tabbar-inset` | `0.25rem` | The space between the edge of the bar and the tabs |
+| `--ab-tabbar-gap` | `0.75rem` | The space between the bar and the button or accessory beside it |
 
 ## Disabled
 
@@ -127,6 +136,14 @@ its link. The search button takes `disabled` like any button.
 ```html
 <a class="tabbar-item" href="/library" aria-disabled="true">…<span class="tabbar-label">Library</span></a>
 ```
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use three to five tabs for the main parts of a phone app. | Use a tab for an action, like "New post". |
+| Keep each tab where people left it when they come back. | Hide the tab bar on screens where people need to switch. |
+| Use one short word and an icon for each tab. | Use it on a wide desktop page. A [sidebar](sidebar.md) fits there. |
 
 ## Accessibility
 

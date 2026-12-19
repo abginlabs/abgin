@@ -11,6 +11,9 @@ Use a checkbox for a choice that can be checked, unchecked, or mixed.
 </label>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=checkbox), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Try the [native checkbox in the form example](../../examples/documentation/data-entry.html#checkbox). Its label and Space key both toggle the same control.
 
 ## Classes
@@ -41,6 +44,27 @@ the input’s `indeterminate` property in JavaScript to display the mixed state.
 | Disabled | Faded to `--ab-state-disabled-opacity`, nothing moves |
 
 With reduced motion the box doesn't move; the colors still change.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-checkbox-color` | primary | The fill when checked. The color classes set it |
+| `--ab-checkbox-content` | primary content | The check mark |
+| `--ab-checkbox-text` | the color, deep enough to see | The line when checked |
+| `--ab-checkbox-size` | `1.25rem` | The size of the box. The size classes set it, from `0.875rem` to `1.75rem` |
+| `--ab-checkbox-bg` | base 100 | The fill when not checked |
+| `--ab-checkbox-border` | the strong border color | The line when not checked |
+| `--ab-checkbox-radius` | `--ab-radius-indicator` | The corners |
+| `--ab-checkbox-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the box without making it look bigger |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use checkboxes for choices that can be on together, and for "I agree". | Use a checkbox to change something at once. A [toggle](toggle.md) fits that. |
+| Write the label as what is true when it is checked: "Email me about replies". | Write a label that says the opposite of the box: "Don't email me". |
+| Wrap the box and its words in one `<label>`, so the words can be pressed too. | Use a lone checkbox for one of several choices. Use [radios](radio.md). |
 
 ## Accessibility
 

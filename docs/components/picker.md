@@ -30,6 +30,9 @@ when a page has a picker.
 </fieldset>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=picker), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { picker } from "@abgin/ui/picker";
 
@@ -146,14 +149,21 @@ flat and fades out at the top and bottom.
 | `--ab-picker-row` | `2rem` | The height of a row |
 | `--ab-picker-rows` | `7` | How many rows tall the picker is |
 | `--ab-picker-text` | title 3 size | The size of the text |
-| `--ab-picker-gap` | 8 px | The space between wheels |
-| `--ab-picker-inset` | 8 px | The space between the band and the sides of the picker |
+| `--ab-picker-gap` | `8px` | The space between wheels |
+| `--ab-picker-inset` | `8px` | The space between the band and the sides of the picker |
 | `--ab-picker-band` | the text color at 9% | The color of the band |
 | `--ab-picker-band-radius` | control radius | The corners of the band |
 | `--ab-picker-fade` | `0.35` | How faint the rows get at the top and bottom |
 | `--ab-picker-max` | `24rem` | The widest the picker gets in a wide form, about the width of a phone |
 
 A wheel centers its text. For a wheel of words, such as months, set `text-align: start` on it so they line up.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it on phones for a few short values, like a time or a duration. | Use wheels for long lists like countries. A list with a search is quicker. |
+| Start on a likely value, such as the current time. | Use it on a desktop where typing the value would be quicker. |
 
 ## Accessibility
 

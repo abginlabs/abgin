@@ -23,6 +23,9 @@ stylesheet. For the glass look, also import `@abgin/css/glass/combobox.css`. The
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=combobox), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { combobox } from "@abgin/ui/combobox";
 
@@ -119,10 +122,17 @@ fire. A form, a validator, or a framework sees no difference.
 |---|---|---|
 | `--ab-combobox-max-block` | `18rem` | The tallest the list gets before it scrolls. |
 | `--ab-combobox-max-size` | `24rem` | The widest the list gets. It is never narrower than the field. |
-| `--ab-combobox-inset` | 6 px | The space around the suggestions inside the list. |
-| `--ab-combobox-offset` | 6 px | The gap between the field and the list. |
+| `--ab-combobox-inset` | `6px` | The space around the suggestions inside the list. |
+| `--ab-combobox-offset` | `6px` | The gap between the field and the list. |
 | `--ab-combobox-radius` | `--ab-radius-container` | The corners of the list. |
 | `--ab-combobox-bg`, `--ab-combobox-fg`, `--ab-combobox-border`, `--ab-combobox-shadow` | the menu's | The colors and shadow of the list. |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it when there are too many options to scroll and people know what to type, like a city. | Use it for a handful of options. A [select](select.md) or a [segmented control](segmented.md) is quicker. |
+| Give it a visible label. | Use the placeholder as the label. It disappears as soon as people type. |
 
 ## Accessibility
 

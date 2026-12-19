@@ -16,6 +16,9 @@ why the space is empty and what to do next, so an empty screen never looks broke
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=empty-state), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 The [tab bar example](../../examples/documentation/tabbar.html#empty-state) shows it when a search finds no mixes, with
 a button that clears the search.
 
@@ -51,9 +54,16 @@ With reduced motion it appears at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-empty-state-icon` | `3.5rem` | The size of the picture |
-| `--ab-empty-state-gap` | 8 px | The space between the parts |
+| `--ab-empty-state-gap` | `8px` | The space between the parts |
 | `--ab-empty-state-max` | `24rem` | The widest a line of text gets |
 | `--ab-empty-state-min` | `auto` | The least height. Set it to `100%` to center it in the space of an empty list |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say why it is empty and what to do: "No invoices yet. Create your first one." | Leave a blank space, or just "No data". |
+| Offer one clear button that fixes it. | Use a big picture for a search with no results. Keep it short there. |
 
 ## Accessibility
 

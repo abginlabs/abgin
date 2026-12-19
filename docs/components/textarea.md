@@ -9,6 +9,9 @@ Use a textarea for free-form text that can span multiple lines.
 <textarea class="textarea" id="message" name="message" rows="3"></textarea>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=textarea), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [form example](../../examples/documentation/data-entry.html#textarea) includes a labeled textarea for notes that may span several lines.
 
 ## Classes
@@ -36,6 +39,28 @@ initial number of visible lines.
 | Disabled | Faded, nothing answers the pointer |
 
 Fields never move or grow, so text stays where you are typing.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-textarea-color` | none | A color for the line, such as red for an error. The color classes set it |
+| `--ab-textarea-text` | the color, deep enough to see | The line when the field has a color |
+| `--ab-textarea-bg` | base 100 | The fill |
+| `--ab-textarea-fg` | the text color | The text |
+| `--ab-textarea-border` | the strong border color | The line around it |
+| `--ab-textarea-height` | `--ab-control-height-md` | The least height of the box. The size classes set it |
+| `--ab-textarea-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
+| `--ab-textarea-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
+| `--ab-textarea-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-textarea-radius` | `--ab-radius-control` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Size it for the answer you expect. | Use a textarea for one line, like a name. |
+| Show a count when there is a limit. | Cut what people typed without saying so. |
 
 ## Accessibility
 

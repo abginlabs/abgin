@@ -8,7 +8,7 @@ and [release-readiness summary](RELEASE_READINESS.md).
 ## Configure Trusted Publishing
 
 After merging the workflow into `abginlabs/abgin`, use **Settings → Trusted Publisher → GitHub Actions** on
-each of the seven npm package pages. Configure the following values for each package.
+each of the eight npm package pages. Configure the following values for each package.
 
 | Setting | Value |
 |---|---|
@@ -25,6 +25,19 @@ complete its first publish within two days. The source repository and npm packag
 automatic provenance. Confirm maintainer 2FA and recovery access. See the [npm setup guide](https://docs.npmjs.com/trusted-publishers/#for-github-actions)
 and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-dist-tags-with-trusted-publishing).
 
+### A package that isn't on npm yet
+
+npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. `@abgin/create`
+(D-111) is new, so before the first release that includes it, publish a placeholder by hand once. In an empty folder,
+write a `package.json` with `"name": "@abgin/create"` and `"version": "0.0.0-placeholder.0"`, then run:
+
+```sh
+npm publish --access public --tag placeholder
+```
+
+Then configure Trusted Publishing on its page with the values above. The release workflow publishes the real version
+and moves `latest` to it like the other packages.
+
 ## Prepare a version
 
 Set the next version once from the repository root.
@@ -33,7 +46,7 @@ Set the next version once from the repository root.
 pnpm run release:version 0.1.3
 ```
 
-The command updates all seven distribution manifests and the exact npm dependency pins in the example projects.
+The command updates all eight distribution manifests and the exact npm dependency pins in the example projects.
 Commit these changes before creating the release tag. The workspace root, playground, and test fixtures use private
 manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for additions and approved
 incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public API. A public prerelease can use
@@ -45,7 +58,9 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
 [private security reports](../SECURITY.md).
 
 1. Run the required release checks on the exact commit, including the hosted CI matrix, browser tests, advisory
-   audit, packed consumers, and the performance measurements required by the quality strategy.
+   audit, packed consumers, and the performance measurements required by the quality strategy. Run the Glass check
+   on a low-end Android phone and an older iPhone, and keep the copied results with the release notes
+   ([checking a real device](spec/RENDERING_STRATEGY.md#checking-a-real-device)).
 2. Push a signed, annotated Git tag for the approved commit. Its name must match the package version with a
    `v` prefix, for example `v0.1.1`. Verify that the tag resolves to the reviewed commit.
 3. In GitHub, create a release for that tag and click **Publish release**. Mark a prerelease as a prerelease in

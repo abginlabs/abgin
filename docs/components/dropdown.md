@@ -16,6 +16,9 @@ Use a dropdown to open a nearby panel of commands, links, or form controls.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=dropdown), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 In the [review commands example](../../examples/documentation/navigation.html#dropdown), press Down Arrow on **Review status**, choose a command, and check where focus returns.
 
 ## Classes
@@ -91,6 +94,27 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | Arrow key towards the end of the line | Opens a submenu; towards the start closes it |
 | Escape | Closes one menu and returns focus |
 | Tab | Closes all menus and goes on from the button |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-dropdown-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-dropdown-fg` | the text color | The text |
+| `--ab-dropdown-border` | the border color | The line around it |
+| `--ab-dropdown-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-dropdown-radius` | `--ab-radius-container` | The corners |
+| `--ab-dropdown-min-size` | `10rem` | The narrowest the menu gets. It is never narrower than its button |
+| `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
+| `--ab-dropdown-offset` | `6px` | The space between the button and the menu |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for actions on one thing: Rename, Duplicate, Delete. | Use it to choose a value in a form. A [select](select.md) does that and sends it. |
+| Label the button with what it opens, such as "More actions". | Put more than about seven items in one menu. |
+| Put destructive actions last. | Open a menu from inside a menu. |
 
 ## Accessibility
 

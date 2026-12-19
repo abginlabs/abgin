@@ -15,6 +15,9 @@ stylesheet, and mount `@abgin/ui/calendar`, or use `@abgin/ui/auto`, which loads
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=calendar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { calendar } from "@abgin/ui/calendar";
 
@@ -126,10 +129,20 @@ With reduced motion the month changes at once and nothing shrinks.
 |---|---|---|
 | `--ab-calendar-day` | `2.75rem` | The size of a day, and so of the whole calendar |
 | `--ab-calendar-max` | `28rem` | The widest it gets when its box stretches, as in a form; the days spread out up to there |
-| `--ab-calendar-gap` | 8 px | The space between the header and the grid |
+| `--ab-calendar-gap` | `8px` | The space between the header and the grid |
 | `--ab-calendar-chevron` | `1.25rem` | The size of the arrows |
 | `--ab-calendar-color` | primary | The color of today, the chosen day, and the arrows |
 | `--ab-calendar-content` | primary content | The text on the solid circle |
+| `--ab-calendar-text` | the color, deep enough to read | Today, the arrows, and the number of the chosen day |
+| `--ab-calendar-soft` | the color at 16% | The circle behind the chosen day |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Set `min` and `max` on the input when only some dates make sense. | Use it for a birth date. Typing a date far in the past is quicker. |
+| Keep the `<input type="date">` inside. The form sends it, and it works without JavaScript. | Build your own grid of day buttons. The calendar already handles keys, languages, and calendars such as Persian. |
+| Set `lang` on the page, so months and weekdays come in the reader's language. | Translate the month names yourself. The calendar takes them from the browser. |
 
 ## Accessibility
 
@@ -153,7 +166,8 @@ their look in each appearance. Its circles are tints of the color, so they read 
 
 ## Disabled
 
-Disable the input to stop the whole calendar. It fades, and the days and arrows stop answering. A `readonly` input
+Disable the input to stop the whole calendar. It fades, and the days and arrows stop answering. The script also marks
+the calendar `aria-disabled="true"`, so a screen reader says the month and the days are unavailable. A `readonly` input
 keeps its month browsable but its value fixed.
 
 ```html

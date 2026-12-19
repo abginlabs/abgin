@@ -15,6 +15,9 @@ Use tabs to switch between panels that share a place on the page.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=tabs), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 In the [release updates example](../../examples/documentation/navigation.html#tabs), press Right Arrow from **Added** to bring **Fixed** into view.
 
 ## Classes
@@ -75,6 +78,26 @@ into place immediately and nothing presses in.
 | Arrow keys along the list | The next or the previous tab, around the ends; it is selected unless activation is manual |
 | Home, End | The first, the last tab |
 | Enter, Space | Selects the tab |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tabs-color` | primary | The mark of the selected tab. The color classes set it |
+| `--ab-tabs-height` | `--ab-control-height-md` | The least height of a tab. The size classes set it |
+| `--ab-tabs-padding` | `--ab-control-padding-md` | The space at each end of a tab. The size classes set it |
+| `--ab-tabs-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
+| `--ab-tabs-gap` | `16px` | The space between the tabs and the panel |
+| `--ab-tabs-bg` | `transparent`, base 200 in `tabs-soft` | The fill behind the tabs |
+| `--ab-tabs-radius` | `0`, rounded in `tabs-soft` | The corners of that fill |
+| `--ab-tabs-indicator` | base 100 | The pill behind the selected tab in `tabs-soft` |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use tabs to switch between views of related content on one page. | Use tabs for steps people must take in order. |
+| Keep tab names short and clear. | Show more than about six tabs. Group them, or use a [select](select.md). |
 
 ## Accessibility
 

@@ -12,6 +12,9 @@ Use a field to lay out a form control with its label, hint, and validation messa
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=field), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 A group of controls is a `<fieldset>` with a `<legend>`:
 
 ```html
@@ -64,6 +67,21 @@ Without `aria-invalid`, controls show the browser's own state after the user's i
 
 A field follows its control: when the input, select, or checkbox inside it is `disabled`, the label turns muted. Text
 fields stay readable instead of fading, so people can still read what was entered.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-field-font-size` | `--ab-control-text-md` | The size of the label. The error is a little smaller. The size classes set it |
+| `--ab-field-gap` | `6px` | The space between the label, the control, and the hint |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Give every control a visible label. | Use a placeholder as the label. It disappears when people type. |
+| Put a hint under the control before a mistake happens: "At least 8 characters". | Show an error before people have finished typing. |
+| Say how to fix an error: "Enter a date after today". | Write only "Invalid". |
 
 ## Accessibility
 

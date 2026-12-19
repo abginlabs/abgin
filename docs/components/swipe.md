@@ -27,6 +27,9 @@ works without a script. For a mouse drag and the rest of what a phone does, moun
 </ul>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=swipe), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ```js
 import { swipe } from "@abgin/ui/swipe";
 
@@ -100,10 +103,17 @@ With reduced motion the script moves the row at once. A finger still moves it, b
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-swipe-action-size` | `4.5rem` | The narrowest an action gets |
-| `--ab-swipe-gap` | 8 px | The space between the actions |
-| `--ab-swipe-padding` | 8 px | The space around the actions, inside the row |
+| `--ab-swipe-gap` | `8px` | The space between the actions |
+| `--ab-swipe-padding` | `8px` | The space around the actions, inside the row |
 | `--ab-swipe-radius` | pill | The corners of the actions |
 | `--ab-swipe-text` | footnote size | The size of the action labels |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use swipe actions for quick, common actions on rows, like archive or delete. | Make swiping the only way. Offer the same actions in a menu or on the detail screen. |
+| Put the destructive action at the far end, in red. | Put more than three actions on one side. |
 
 ## Accessibility
 

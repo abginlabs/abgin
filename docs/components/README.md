@@ -90,25 +90,36 @@ is `@abgin/css/components.json`.
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
 | [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
+| [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, `@abgin/css/glass/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons |
 | [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css` |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Combobox](combobox.md) | `combobox` | `@abgin/css/components/combobox.css`, `@abgin/css/glass/combobox.css`, and `@abgin/ui/combobox` for a list in the look of the page |
+| [Code entry](code-entry.md) | `code-entry` | `@abgin/css/components/code-entry.css`, and `@abgin/ui/code-entry` to ring the box the next digit goes in |
+| [Color well](color-well.md) | `color-well` | `@abgin/css/components/color-well.css` |
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/css/glass/context-menu.css`, and `@abgin/ui/context-menu` |
 | [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/css/glass/display-text.css` |
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
+| [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |
 | [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
+| [Pull to refresh](refresh.md) | `refresh` | `@abgin/css/components/refresh.css`, and `@abgin/ui/refresh` for the pull |
+| [Rating](rating.md) | `rating` | `@abgin/css/components/rating.css` |
 | [Picker](picker.md) | `picker` | `@abgin/css/components/picker.css`, and `@abgin/ui/picker` for the value on the band |
 | [Screen](screen.md) | `screen` | `@abgin/css/components/screen.css`, and `@abgin/ui/screen` for the iOS motion between screens |
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
 | [Skeleton](skeleton.md) | `skeleton` | `@abgin/css/components/skeleton.css` |
+| [Stack](stack.md) | `stack` | `@abgin/css/components/stack.css` |
+| [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
+| [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swipe actions](swipe.md) | `swipe` | `@abgin/css/components/swipe.css`, and `@abgin/ui/swipe` for a mouse drag |
+| [Timeline](timeline.md) | `timeline` | `@abgin/css/components/timeline.css` |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |
 | [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/css/glass/tabbar.css`, and `@abgin/ui/tabbar` |
 | [Sidebar](sidebar.md) | `sidebar` | `@abgin/css/components/sidebar.css`, `@abgin/css/glass/sidebar.css`, and `@abgin/ui/sidebar` |

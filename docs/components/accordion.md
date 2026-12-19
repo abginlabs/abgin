@@ -18,6 +18,9 @@ disclosure behavior.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=accordion), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 Open the [release questions example](../../examples/documentation/reading.html#accordion). The two disclosures share a `name`, so opening one closes the other in browsers that support named groups.
 
 ## Classes
@@ -52,6 +55,23 @@ or Enter (Enter needs `@abgin/ui/auto`). It stays in the Tab order, so people ca
   <p>Available on the Pro plan.</p>
 </details>
 ```
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-accordion-padding-block` | `12px` | The space above and below each title, and under the open content |
+| `--ab-accordion-padding-inline` | `16px` | The space at the start and end of titles and content |
+| `--ab-accordion-font-size` | `--ab-text-md` | The size of the text. The size classes set it |
+| `--ab-accordion-radius` | `--ab-radius-control` | The corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Write titles people can scan, like "Shipping and returns". | Hide what everyone needs, such as a price or an error, inside a closed panel. |
+| Give the items one `name` when only one should be open at a time. | Put an accordion inside another accordion. |
+| Open the first item when most people will need it. | Fold up a few lines of text that fit on the screen anyway. |
 
 ## Accessibility
 
