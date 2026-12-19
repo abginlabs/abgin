@@ -333,6 +333,19 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  packages/create:
+    dependencies:
+      '@abgin/css':
+        specifier: workspace:*
+        version: link:../css
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   packages/css:
     devDependencies:
       browserslist:

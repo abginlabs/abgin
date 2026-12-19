@@ -38,3 +38,6 @@ dist-server/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Starters of @abgin/create, built from examples/documentation by its build
+/packages/create/templates/

@@ -1,0 +1,56 @@
+{
+  "name": "@abgin/create",
+  "version": "0.1.2",
+  "description": "Start a new Abgin app with one command: npm create @abgin@latest. Pick a phone app, a dashboard, or a landing page.",
+  "keywords": [
+    "abgin",
+    "create",
+    "starter",
+    "template",
+    "vite"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/create#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/create"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/cli.js"
+  ],
+  "bin": {
+    "create-abgin": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "dependencies": {
+    "@abgin/css": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}
