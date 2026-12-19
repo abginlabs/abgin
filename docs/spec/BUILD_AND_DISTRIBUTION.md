@@ -133,7 +133,8 @@ Not reliable automatically, and requires a safelist:
 **The plugin (D-101).** `@abgin/tailwind` adds the tokens, themes, reset, and base styles to Tailwind's `base`
 layer (in Abgin's own layers inside it), the color tokens as Tailwind colors, and every component, glass, and utility rule as a
 Tailwind component, so Tailwind emits a rule only for a class it finds and every variant applies (`md:btn-lg`). Options:
-`components` (a selection, with what each requires), `glass` (default off), and `prefix` (section 5). Its data is generated
+`components` (a selection, with what each requires), `languages` (design packs to add, such as `glass`; default
+none), and `prefix` (section 5). Its data is generated
 from the built @abgin/css when the package is built, so it has no run-time dependency but `tailwindcss`, a peer.
 
 - **Cascade.** Component rules are inside `@layer abgin` within Tailwind's `utilities` layer, so Tailwind's utilities
@@ -188,6 +189,10 @@ Contract:
   `class` attributes and the final stylesheet does not define. Run it on the pages of an end-to-end test; an empty result is
   the check that production CSS is complete for those pages. Classes added later by script are covered if the page is
   captured after they were added.
+- **Design packs (D-113):** `languages` names the packs to add; each brings its stylesheet and its patches for the
+  selected components. The default is every pack of @abgin/css (`["glass"]`), and `languages: []` builds Standard only.
+  An unknown name throws. A pack from another package is not in `classes.json`: the application imports its stylesheet
+  itself.
 - **Prefix:** `prefix: "ab-"` accepts prefixed names only. The prefixed stylesheets themselves are a build-time transform
   (section 5).
 
@@ -224,7 +229,7 @@ keep their order in every selection, because every entry point starts with the s
 | Runtime-switchable | `abgin.css` | Plus `@abgin/glass/loader` (small) | Lazy chunk, loaded only when needed |
 | CDN, standard only | `css/standard.css` from the `@abgin/abgin` package | `abgin.js` and `start()` | No: the glass chunk is never requested (D-100) |
 | CDN | `css/abgin.css` from the `@abgin/abgin` package | `abgin.js` and `start({ glass: true })` | Lazy chunks, loaded only when needed |
-| Tailwind CSS 4 | `@plugin "@abgin/tailwind"` (`glass: true` for the glass appearance) | As in the rows above | As in the rows above |
+| Tailwind CSS 4 | `@plugin "@abgin/tailwind"` (`languages: glass` adds the Glass pack) | As in the rows above | As in the rows above |
 
 A standard-only build must contain zero glass engine modules. `pnpm run size` fails otherwise, and also when the entry
 chunk of a glass page contains an engine module, when motion or a backend is not a chunk of its own, or when an export

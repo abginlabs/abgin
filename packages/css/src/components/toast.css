@@ -70,7 +70,7 @@
     border-inline-start: 4px solid var(--ab-toast-text);
     border-radius: var(--ab-toast-radius);
     background-color: var(--ab-toast-bg);
-    box-shadow: var(--ab-surface-overlay-shadow,) var(--ab-toast-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0), var(--ab-toast-shadow);
     backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-toast-fg);
     font-size: var(--ab-toast-font-size);

@@ -124,7 +124,8 @@ Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked befor
    unchanged, Glass lite stays at or under 3.1 KB, and the engine tests pass.
 5. Open the switch: pack manifests, `languages` in `selectCss()`, size fixtures and a conformance test for packs.
    A Legible test pack and a rough Clay and Neumorphism, thrown away afterwards, must pass with no component file
-   changed.
+   changed. (Done. They needed one contract change first: a `well` role for surfaces pressed into the page. Glass now
+   steps aside inside any other pack, and shadow slots no longer end with a comma.)
 6. Add the `data-shape` and `data-density` dials. Gate: dial tests in both languages, and budgets hold.
 7. Build `apps/showcase` with the Standard and Glass pages. Gate: no package fixture holds showcase code.
 8. Write the guides: design languages, and how to write a pack.

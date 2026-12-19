@@ -216,6 +216,10 @@ const registry = (
 const classes = published("classes.json") as ClassManifest;
 const bare = (await generated("empty", imports("tokens.css", "base.css"))).sizes;
 const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.css", "glass/base.css"))).sizes;
+/** A CSS-only design pack (D-113): the Legible test pack stands for any pack without patches. */
+const pack = (
+  await generated("pack-legible", readFileSync(join(ROOT, "tests", "packs", "legible", "legible.css"), "utf8"))
+).sizes;
 const minus = (a: Sizes, b: Sizes): Sizes => ({
   min: a.min - b.min,
   gzip: a.gzip - b.gzip,
@@ -277,7 +281,7 @@ interface ApplicationSize {
 const applicationSizes: ApplicationSize[] = [];
 for (const [name, markup] of Object.entries(APPLICATIONS)) {
   const sources = [{ name: "page.html", text: markup }];
-  const selection = selectCss({ manifest: classes, sources, glass: false });
+  const selection = selectCss({ manifest: classes, sources, languages: [] });
   const standard = await generated(`app-${name}`, importCss(selection));
   const withGlass = await generated(`app-${name}-glass`, importCss(selectCss({ manifest: classes, sources })));
   for (const missing of checkMarkup({ manifest: classes, css: standard.code, markup: sources }))
@@ -446,7 +450,7 @@ const tailwindSizes = {
   base: await tailwind([]),
   button: await tailwind(["btn", "btn-primary"]),
   all: await tailwind(allClasses),
-  glass: await tailwind(allClasses, "glass: true;"),
+  glass: await tailwind(allClasses, "languages: glass;"),
 };
 
 const byName = new Map(results.map((r) => [r.name, r]));
@@ -473,6 +477,7 @@ const measured: Record<string, number> = {
   ...Object.fromEntries(applicationSizes.map((a) => [`css-app-${a.name}`, a.standard.brotli])),
   "css-standard": cssBrotli("standard-css"),
   "css-glass-lite": cssBrotli("glass-lite") - cssBrotli("standard-css"),
+  "css-pack": pack.brotli,
   "css-all": cssBrotli("glass-lite"),
   "js-core": jsBrotli("core-only"),
   "js-core-root": jsBrotli("core-root"),

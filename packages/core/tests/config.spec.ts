@@ -64,10 +64,15 @@ describe("inheritance and overrides", () => {
     expect(r.material).toBe("studio");
   });
 
+  it("takes any pack name as a design (D-113)", () => {
+    const [, leaf] = chain({ "data-design": "glass" }, { "data-design": "clay" });
+    expect(resolve(leaf!, opts).design).toBe("clay");
+  });
+
   it("skips unrecognized values, as CSS does", () => {
     const [, leaf] = chain(
       { "data-design": "glass", "data-quality": "lite" },
-      { "data-design": "shiny", "data-quality": "max", "data-theme": "Not Valid" },
+      { "data-design": "Not Valid", "data-quality": "max", "data-theme": "Not Valid" },
     );
     const r = resolve(leaf!, opts);
     expect(r.design).toBe("glass");
@@ -153,7 +158,7 @@ describe("configure", () => {
   it("validates values and uses the prefix", () => {
     const root = new FakeElement();
     expect(() => {
-      configure({ design: "shiny" as never }, { root });
+      configure({ design: "Shiny Pack" }, { root });
     }).toThrow(TypeError);
     expect(() => {
       configure({ theme: "Bad Name" }, { root });
@@ -224,7 +229,7 @@ describe("configure: validation before any write (Phase 02 R01)", () => {
   it("several invalid values: the first is reported and nothing is written", () => {
     const root = new RecordingElement(existing);
     expect(() => {
-      configure({ direction: "rtl", design: "liquid" as never, quality: "max" as never, theme: "Bad Name" }, { root });
+      configure({ direction: "rtl", design: "Liquid!", quality: "max" as never, theme: "Bad Name" }, { root });
     }).toThrow(/design/);
     expect(root.calls).toEqual([]);
     expect(snapshot(root)).toEqual(existing);

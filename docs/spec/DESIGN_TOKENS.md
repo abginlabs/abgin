@@ -293,29 +293,72 @@ them with its own value as the fallback, so Standard looks exactly as before and
 |---|---|
 | `--ab-surface-overlay-fill`, `-edge`, `-shadow`, `-backdrop` | menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette; tooltips read the shadow and the backdrop only (their fill is inverted) |
 | `--ab-surface-bar-fill`, `-edge`, `-shadow`, `-backdrop` | navbar, toolbar, tab bar, sidebar |
-| `--ab-surface-control-fill`, `-shadow` | carousel, sheet and app bar buttons; buttons read the shadow only (their fill is their color) |
+| `--ab-surface-control-fill`, `-shadow` | carousel buttons, sheet buttons, app bar buttons (fill only); buttons read the shadow only (their fill is their color) |
 | `--ab-surface-control-shadow-pressed` | buttons while pressed |
 | `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) |
+| `--ab-surface-well-fill`, `-edge`, `-shadow` | surfaces pressed into the page: text fields (input, textarea, select, file input), search field, segmented control, stepper; only text fields have an edge |
 
-`fill` and `edge` replace the component's own fill and border color. `backdrop` is a `backdrop-filter`. `shadow` is
-different: it holds the layers a pack adds in front of the component's own shadow, written as a list that ends in a
-comma (`--ab-surface-bar-shadow: inset 0 1px 0 white,;`). The component's own shadow comes from its height, the
-`--ab-elevation-1` to `-4` tokens, which a pack redefines to change how every raised surface looks. A surface with no
-shadow of its own (`none`) stays flat: the pack adds nothing to it. `shadow-pressed` takes the place of `shadow` while
-a button is pressed.
+`fill` and `edge` replace the component's own fill and border color. `backdrop` is a `backdrop-filter`. `shadow` adds
+layers in front of the component's own shadow: `--ab-surface-bar-shadow: inset 0 1px 0 white` gives every bar that
+highlight on top of its height. The component's own shadow comes from its height, the `--ab-elevation-1` to `-4`
+tokens, which a pack redefines to change how every raised surface looks. A surface with no shadow of its own (`none`:
+sidebar, sheet and app bar buttons) stays flat: the pack adds nothing to it. `shadow-pressed` takes the place of
+`shadow` while a button is pressed.
+
+Wells are different: they have no height, so `--ab-surface-well-shadow` is their whole shadow, usually inset.
+
+To add nothing, leave a shadow slot unset or set it to `initial`. Never leave it empty (`--ab-surface-bar-shadow: ;`)
+or set it to `none`: the component would get a shadow list with a gap in it, which the browser drops, and the surface
+would lose its own shadow and the focus halo. (A first version asked packs to end the value with a comma. Prettier
+removes that comma, so the components now put a layer with no size there instead.)
 
 A slot sets the whole role: a pack that sets `--ab-surface-overlay-fill` gives menus and modals the same fill.
 
 Glass is the first pack to set them. It declares the overlay and bar slots on each surface, so they resolve against
 the surface's nesting and its own material tokens: nested in glass, an overlay is opaque and a bar has no material of
 its own. Outside glass, or with reduced transparency, each of its slots is invalid and the component keeps its own
-value.
+value. Inside another pack its rules don't match, so a navbar in a Clay region inside a Glass page takes Clay's slots.
+That holds for two levels of nesting; a third (a pack inside Glass inside a pack) gets Standard surfaces.
 
-Not on slots yet: recessed surfaces (search field, segmented control, stepper, tabs list, app bar group) and text
-fields, checkboxes, radios, and toggles. They are wells, pressed into the page, and the first test packs decide whether
-they become a role of their own (ROADMAP.md phase 15, step 5). Until then Glass paints them, and the round carousel,
-sheet, and app bar buttons, with patches. The `sheen` and `depth` slots arrive in step 5 with the first pack that sets
-them.
+Not on slots: tab lists, the app bar group, checkboxes, radios, and toggles. Glass still paints the wells, and the
+round carousel, sheet, and app bar buttons, with patches. The `sheen` and `depth` slots come with the first shipped pack
+that needs them; the test packs did without.
+
+### Packs
+
+A pack is one stylesheet and a JSON manifest (`DesignPack` in `@abgin/css/select`):
+
+```json
+{ "version": 1, "name": "legible", "label": "Legible", "css": "legible.css" }
+```
+
+`patches` (component name to stylesheet) and `engine` (a package with rendering code) are optional; Glass has both.
+
+```css
+@layer abgin.design {
+  [data-design="legible"] {
+    --ab-surface-overlay-fill: var(--ab-color-base-100);
+    --ab-surface-overlay-edge: var(--ab-color-base-content);
+    /* ...every slot in the table above... */
+  }
+  :where([data-design]:not([data-design="legible"])) {
+    --ab-surface-overlay-fill: initial;
+    /* ...every slot again, so a Standard or Glass region inside the pack starts clean... */
+  }
+}
+```
+
+The reset has no specificity, so several packs can be loaded at once and each region keeps its own. A pack selects no
+component. It may also change shared tokens, such as the elevations and radii; those reach everything inside its
+region, nested regions too, because only the slots are reset. Colors stay with the theme. A pack that uses
+transparency or blur also gives opaque fills under `[data-transparency="reduced"]` and
+`@media (prefers-reduced-transparency: reduce)`, and drops its backdrop under `@media (forced-colors: active)`; a pack
+without either, like Legible, has nothing to add. Packs set no motion.
+
+`tests/browser/design-packs.e2e.ts` is the conformance test. It checks every pack in `tests/packs/`: one stylesheet in
+the design layer, no component selector, every slot set and reset, no empty shadow, text contrast of at least 4.5:1 on
+each role in light and dark, opaque fills with reduced transparency, no backdrop in forced colors, the focus halo of a
+text field, and Standard and Glass regions nested inside it. The Legible test pack (253 B Brotli) passes it.
 
 ## Surface materials
 

@@ -8,14 +8,14 @@
     var(--ab-color-base-content) var(--ab-private-NAME-ink, 0%),
     var(--ab-NAME-color)
   );
-  --ab-NAME-bg: var(--ab-color-base-100);
+  --ab-NAME-bg: var(--ab-surface-well-fill, var(--ab-color-base-100));
   --ab-NAME-fg: var(--ab-color-base-content);
-  --ab-NAME-border: var(--ab-NAME-text, var(--ab-color-border-strong));
+  --ab-NAME-border: var(--ab-NAME-text, var(--ab-surface-well-edge, var(--ab-color-border-strong)));
   --ab-NAME-height: var(--ab-private-height, var(--ab-control-height-md));
   --ab-NAME-padding: var(--ab-private-padding, var(--ab-control-padding-md));
   --ab-NAME-font-size: var(--ab-private-text, var(--ab-control-text-md));
   --ab-NAME-target: var(--ab-target-min);
-  --ab-private-NAME-ring: 0 0 #0000;
+  --ab-private-NAME-ring: var(--ab-surface-well-shadow, 0 0 #0000);
 
   appearance: none;
   inline-size: 100%;

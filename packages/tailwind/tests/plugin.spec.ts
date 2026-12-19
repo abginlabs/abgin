@@ -105,7 +105,7 @@ describe("@abgin/tailwind", () => {
 
   it("compiles CSS-only components under both Tailwind and Abgin prefixes", async () => {
     const out = await build(
-      '@import "tailwindcss" prefix(tw); @plugin "@abgin/tailwind" { prefix: "ab-"; components: button; glass: true; }',
+      '@import "tailwindcss" prefix(tw); @plugin "@abgin/tailwind" { prefix: "ab-"; components: button; languages: glass; }',
       ["tw:ab-btn", "tw:ab-btn-primary", "tw:hover:ab-btn-outline", "tw:px-8", "tw:bg-primary", "ab-btn"],
     );
     expect(out).toContain(".tw\\:ab-btn {");
@@ -121,6 +121,7 @@ describe("@abgin/tailwind", () => {
     expect(selectComponents(["toast"])).toEqual(["button", "toast"]);
     expect(selectComponents("modal, tabs")).toEqual(["modal", "tabs"]);
     expect(() => selectComponents(["nope"])).toThrow(/unknown component "nope"/);
+    expect(() => styles({ languages: "glass, neon" })).toThrow(/unknown design pack "neon"/);
     const out = await build(css("components: modal;"), ["modal", "modal-box", "card", "btn"]);
     expect(out).toContain(".modal-box");
     expect(out).not.toMatch(/\.card\b/);
@@ -133,7 +134,7 @@ describe("@abgin/tailwind", () => {
     expect(standard).not.toMatch(
       /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material/,
     );
-    const glass = await build(css("glass: true;"), ["btn", "navbar"]);
+    const glass = await build(css("languages: glass;"), ["btn", "navbar"]);
     expect(glass).toContain("@property --ab-material-opacity");
     expect(glass).toContain('[data-design="glass"]');
     expect(glass).toContain("backdrop-filter");

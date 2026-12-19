@@ -295,7 +295,7 @@ inside it, so the same markup, classes, and behaviors serve every language, and 
 ```text
 Markup and behaviors      components (one stylesheet each), @abgin/ui behaviors
         | read
-Surface contract          bar, control, overlay, container, text
+Surface contract          bar, control, overlay, container, well
                           slots: fill, sheen, edge, shadow, shadow-pressed, backdrop, depth
         ^ fill in                              ^ override
 Language packs            standard, glass      Dials: data-theme, data-shape, data-density, motion tokens

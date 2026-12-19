@@ -230,7 +230,7 @@ text colors, the dark version, and the glass floors, and checks the contrast. Pu
 ## 5. Glass
 
 For Glass, keep the markup and add `data-design="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
-or enable the Tailwind plugin's `glass: true` option. CSS Glass works without JavaScript. To opt in to the GPU renderer
+or add `languages: glass` to the Tailwind plugin's options. CSS Glass works without JavaScript. To opt in to the GPU renderer
 with the standalone bundle, call `start()` with the Glass option.
 
 ```js

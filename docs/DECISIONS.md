@@ -1685,7 +1685,9 @@ Deviations from D-33 and their reasons:
   (`<html data-design="glass">`; `data-ab-design` with the `ab-` prefix). It replaces `data-appearance`, which is
   removed, with no alias, while the framework is still in development. `standard` and `glass` keep their names. Any
   other value is a pack the application loaded. `configure({ appearance })` becomes `configure({ design })`.
-- **The contract:** each surface role (`bar`, `control`, `overlay`, `container`, `text`) has the same slots.
+- **The contract:** each surface role (`bar`, `control`, `overlay`, `container`, `text`) has the same slots. (Built: no
+  component reads a `text` slot yet; `well`, added in step 5, has `fill`, `edge`, and `shadow`. `edge` is a color;
+  the border width stays the component's.)
 
   | Token | What it paints |
   |---|---|
@@ -1707,7 +1709,9 @@ Deviations from D-33 and their reasons:
   works the same way: it holds layers that go in front of the component's own shadow, which comes from its height
   (`--ab-elevation-1` to `-4`, which a pack may redefine), and a surface without a shadow of its own stays flat.
   (Step 3 first built it as a replacement. Glass then showed why that fails: it adds an edge light and keeps each
-  surface's own height, which a replacement would have had to repeat per component.) (The first draft
+  surface's own height, which a replacement would have had to repeat per component.) (Step 4 had packs end the value
+  with a comma, so the component's shadow could follow. Prettier removes that comma, so since step 5 the components
+  put a layer with no size, `0 0`, where the slot is unset, and a pack writes a plain list.) (The first draft
   moved the halo to `outline` as well. An element has only one outline, so the ring and the halo couldn't both live
   there.) Pseudo-elements stay the component's own (the button's spinner and pressed
   ring); a pack paints gloss and texture with `sheen`, which needs no element. Variants (`soft`, `outline`, `ghost`,
@@ -1725,12 +1729,15 @@ Deviations from D-33 and their reasons:
   bar slots on each surface, from the surface manifest, because its values depend on where a surface sits. The weight
   stays inside the Glass stylesheet, where it turns Glass off for reduced transparency; a new pack never meets it.) Its optical engine loads as before, now because the pack's manifest names it.
   `data-material`, `data-quality`, and the legibility floors (D-58, D-75) stay, as options of the Glass pack.
-- **For every pack, once:** reduced transparency, more contrast, forced colors, and reduced motion are handled in one
-  place. Each pack names its opaque fallback; forced colors always uses system colors.
+- **For every pack, once:** reduced transparency, more contrast, forced colors, and reduced motion are checked in one
+  place, the conformance test. (Handling them in the framework for every pack would cost Standard bytes for packs a
+  page may never load, so a pack with transparency or blur handles them in its own stylesheet; forced colors always
+  uses system colors.)
 - **Size:** a build holds the components it uses, the packs it lists, and the patches where the two meet.
   `selectCss()` takes `languages`. A standard-only build holds no byte of any pack, which the size check asserts.
   Budgets (Brotli): Standard grows by 150 bytes at most, Glass as a pack stays at or under today's 3.1 KB, and a
-  CSS-only pack aims for about 1.5 KB.
+  CSS-only pack aims for about 1.5 KB. (Step 5 ends at 159 bytes: 9 for the well role and 13 for shadows that survive
+  Prettier. Glass lite is at 3122 B and the Legible pack at 253 B.)
 - **Layers:** foundations, primitives, and components are library code in the packages. Blocks, layouts, and templates
   are compositions: markup an application copies or the create command writes (D-111), so they cost nothing until
   used. Whatever needs its own CSS or JavaScript is a component, whatever its size.
@@ -1738,7 +1745,12 @@ Deviations from D-33 and their reasons:
   Glass first. No package imports it, and the size check fails if a package fixture holds its code.
 - **Tested before it is fixed:** once Glass is a pack, a test pack ("Legible": solid surfaces, strong edges) and a
   rough Clay and Neumorphism are built against the contract. Clay and Neumorphism are thrown away. If any of them
-  needs a change to a component file, the contract changes first, while that is still cheap.
+  needs a change to a component file, the contract changes first, while that is still cheap. (Built in step 5. The
+  rough packs needed three changes: a `well` role for surfaces pressed into the page (text fields, search field,
+  segmented control, stepper), because Neumorphism draws them inset; shadow slots without the trailing comma; and a
+  reset with no specificity, so two packs on one page don't cancel each other. They also showed a limit that stays:
+  a surface with no shadow of its own, such as an app bar button, stays flat in every pack. The pictures and the two
+  packs are kept outside the repository.)
 - **Experimental for one release:** the slot names and the pack format may still change in the release that
   introduces them. They become stable API in the release after.
 - **Evidence planned:** screenshots of every component before and after each move, in four browsers, must not differ;

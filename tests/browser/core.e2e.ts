@@ -101,7 +101,7 @@ test("configure() writes attributes that CSS applies, removes them with null, an
     configure({ theme: null, design: null, material: null, motion: null });
     const cleared = { ...state(), attrs: html.getAttributeNames().filter((n) => n.startsWith("data-")) };
     const errors: string[] = [];
-    for (const bad of [{ design: "liquid" }, { theme: "Dark" }, { direction: "up" }, { quality: "max" }]) {
+    for (const bad of [{ design: "Liquid!" }, { theme: "Dark" }, { direction: "up" }, { quality: "max" }]) {
       try {
         configure(bad as never);
       } catch (error) {

@@ -1,7 +1,8 @@
 // Surface slots (D-113, DESIGN_TOKENS.md "Surface slots"): a design language paints components by setting
 // --ab-surface-<role>-* on the root, and every component of the role follows. Standard sets none, which the pixel
 // tests cover. Here the slots are set to marker values and read back from the computed styles. The shadow slot holds
-// layers that go in front of the component's own shadow, so it ends in a comma; the focus halo goes in front of both.
+// layers that go in front of the component's own shadow (without it, components put a clear layer there); the focus
+// halo goes in front of both.
 
 import { expect, test } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
@@ -17,8 +18,8 @@ const sheets = (component?: string): string[] =>
 
 /** The slots of a role, set to the marker values above (as a style attribute). */
 const SLOTS = (role: string, pressed = false): string =>
-  `--ab-surface-${role}-fill: ${FILL}; --ab-surface-${role}-edge: ${EDGE}; --ab-surface-${role}-shadow: 0 0 0 3px rgb(7, 8, 9),;` +
-  (pressed ? ` --ab-surface-${role}-shadow-pressed: inset 0 0 0 5px rgb(10, 11, 12),;` : "");
+  `--ab-surface-${role}-fill: ${FILL}; --ab-surface-${role}-edge: ${EDGE}; --ab-surface-${role}-shadow: 0 0 0 3px rgb(7, 8, 9);` +
+  (pressed ? ` --ab-surface-${role}-shadow-pressed: inset 0 0 0 5px rgb(10, 11, 12);` : "");
 
 /** Markup, the element to read, and the parts of the slot it takes (a tooltip's fill is inverted, a button's is its color). */
 const CASES: { role: string; html: string; reads: ("fill" | "edge" | "shadow")[]; css?: string }[] = [
