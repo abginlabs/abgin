@@ -56,6 +56,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
     "dashboard",
     "landing",
     "data-entry",
+    "navigation",
   ])
     await buildCatalogPage(root, out, name);
 

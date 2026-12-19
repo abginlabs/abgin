@@ -148,6 +148,23 @@ ${SCROLL}`,
 </article>`,
     states: { "glass surface": set(".card", "data-surface", "overlay") },
   },
+  carousel: {
+    layout: "fill",
+    hint: "Swipe the cards, or scroll sideways. With a mouse, point at the row and use the arrows.",
+    css: `.carousel {
+  --ab-carousel-size: 85%;
+}`,
+    html: `<section class="carousel" aria-roledescription="carousel" aria-label="Plant tips">
+  <div class="carousel-track" tabindex="0">
+    <article class="card carousel-item" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="card-body"><h2 class="card-title">Water in the morning</h2><p>The soil dries slower, and the leaves have the whole day to dry.</p></div></article>
+    <article class="card carousel-item" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="card-body"><h2 class="card-title">Feel the soil</h2><p>If the top two centimeters are dry, it is time.</p></div></article>
+    <article class="card carousel-item" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="card-body"><h2 class="card-title">Turn the pot</h2><p>A quarter turn each week, and the plant grows evenly.</p></div></article>
+    <article class="card carousel-item" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="card-body"><h2 class="card-title">Less in winter</h2><p>Most plants rest and need about half as much.</p></div></article>
+  </div>
+  <button class="carousel-previous" type="button" aria-label="Previous tip"></button>
+  <button class="carousel-next" type="button" aria-label="Next tip"></button>
+</section>`,
+  },
   checkbox: {
     layout: "fill",
     html: `<label class="field-inline">
