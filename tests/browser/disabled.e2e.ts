@@ -273,6 +273,7 @@ const CONTENT: Record<string, string> = {
   shell: "a layout",
   skeleton: "content; a placeholder has nothing to press",
   spinner: "content",
+  steps: "content; a step people can't open yet is plain text instead of a link",
   swipe: "a row that slides; its actions are buttons",
   table: "content",
   toast: "content; its actions are buttons",

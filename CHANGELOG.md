@@ -134,6 +134,10 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New steps (`steps`, `steps-vertical`): where someone is in a task of a few parts, such as a checkout. An `<ol>` with
+  `aria-current="step"` on the current step is all it takes: the steps before it show a check and the line between them
+  fills, the current one takes the color with a soft ring, and the rest wait in gray. A link in a step makes the whole
+  step a link, and `steps-vertical` stacks them with the name beside each circle ([steps](docs/components/steps.md)).
 - New rating (`rating`): stars to pick from, or stars that show a score. Put radio buttons in a `<fieldset
   class="rating">`, one per star: the chosen star and the ones before it fill, a mouse lights them up before the click,
   and a form sends the value without a script. `<meter class="rating" value="4.5" max="5">` shows a score, with part of
