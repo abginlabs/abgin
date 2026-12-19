@@ -130,7 +130,9 @@ describe("@abgin/tailwind", () => {
   it("adds glass only when asked", async () => {
     const standard = await build(css(), ["btn", "navbar"]);
     // The test of the standard-only size fixtures (tools/size.ts).
-    expect(standard).not.toMatch(/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/);
+    expect(standard).not.toMatch(
+      /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material/,
+    );
     const glass = await build(css("glass: true;"), ["btn", "navbar"]);
     expect(glass).toContain("@property --ab-material-opacity");
     expect(glass).toContain('[data-design="glass"]');

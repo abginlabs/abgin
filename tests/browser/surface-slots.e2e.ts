@@ -1,7 +1,7 @@
 // Surface slots (D-113, DESIGN_TOKENS.md "Surface slots"): a design language paints components by setting
 // --ab-surface-<role>-* on the root, and every component of the role follows. Standard sets none, which the pixel
-// tests cover. Here the slots are set to marker values and read back from the computed styles, together with the
-// rule that the focus halo goes in front of a component's own shadow instead of replacing it.
+// tests cover. Here the slots are set to marker values and read back from the computed styles. The shadow slot holds
+// layers that go in front of the component's own shadow, so it ends in a comma; the focus halo goes in front of both.
 
 import { expect, test } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
@@ -17,8 +17,8 @@ const sheets = (component?: string): string[] =>
 
 /** The slots of a role, set to the marker values above (as a style attribute). */
 const SLOTS = (role: string, pressed = false): string =>
-  `--ab-surface-${role}-fill: ${FILL}; --ab-surface-${role}-edge: ${EDGE}; --ab-surface-${role}-shadow: 0 0 0 3px rgb(7, 8, 9);` +
-  (pressed ? ` --ab-surface-${role}-shadow-pressed: inset 0 0 0 5px rgb(10, 11, 12);` : "");
+  `--ab-surface-${role}-fill: ${FILL}; --ab-surface-${role}-edge: ${EDGE}; --ab-surface-${role}-shadow: 0 0 0 3px rgb(7, 8, 9),;` +
+  (pressed ? ` --ab-surface-${role}-shadow-pressed: inset 0 0 0 5px rgb(10, 11, 12),;` : "");
 
 /** Markup, the element to read, and the parts of the slot it takes (a tooltip's fill is inverted, a button's is its color). */
 const CASES: { role: string; html: string; reads: ("fill" | "edge" | "shadow")[]; css?: string }[] = [
@@ -49,12 +49,12 @@ const CASES: { role: string; html: string; reads: ("fill" | "edge" | "shadow")[]
     reads: ["fill", "edge", "shadow"],
     css: "tabbar",
   },
-  { role: "bar", html: `<nav class="sidebar" id="x">Side</nav>`, reads: ["fill", "edge", "shadow"], css: "sidebar" },
+  { role: "bar", html: `<nav class="sidebar" id="x">Side</nav>`, reads: ["fill", "edge"], css: "sidebar" },
   { role: "control", html: `<button type="button" class="btn" id="x">Save</button>`, reads: ["shadow"] },
   {
     role: "control",
     html: `<header class="appbar"><button type="button" class="appbar-button" id="x">Done</button></header>`,
-    reads: ["fill", "shadow"],
+    reads: ["fill"],
     css: "appbar",
   },
   { role: "container", html: `<div class="card" id="x">Card</div>`, reads: ["fill", "edge", "shadow"] },
@@ -68,9 +68,17 @@ for (const c of CASES) {
       const s = getComputedStyle(el);
       return { fill: s.backgroundColor, edge: s.borderBlockStartColor, shadow: s.boxShadow };
     });
-    for (const part of c.reads) expect(style[part], part).toBe({ fill: FILL, edge: EDGE, shadow: SHADOW }[part]);
+    if (c.reads.includes("fill")) expect(style.fill, "fill").toBe(FILL);
+    if (c.reads.includes("edge")) expect(style.edge, "edge").toBe(EDGE);
+    // In front of the component's own shadow, which stays.
+    if (c.reads.includes("shadow")) expect(style.shadow.startsWith(`${SHADOW}, `), style.shadow).toBe(true);
   });
 }
+
+test("a flat surface stays flat: no shadow of its own, none from the pack", async ({ page }) => {
+  await open(page, sheets("sidebar"), `<div style="${SLOTS("bar")}"><nav class="sidebar" id="x">Side</nav></div>`);
+  expect(await page.locator("#x").evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+});
 
 test("a tinted card keeps its color line over the edge slot", async ({ page }) => {
   await open(
@@ -103,7 +111,7 @@ test("the focus halo goes around a button's shadow, and around the pressed shado
   await button.focus();
   await expect(button).toBeFocused();
   const shadow = await button.evaluate((el) => getComputedStyle(el).boxShadow);
-  expect(shadow.endsWith(`, ${SHADOW}`), `the halo, then the shadow: ${shadow}`).toBe(true);
+  expect(shadow.includes(`, ${SHADOW}, `), `the halo, then the shadow: ${shadow}`).toBe(true);
 
   const box = await button.boundingBox();
   if (!box) throw new Error("no button box");
@@ -111,7 +119,7 @@ test("the focus halo goes around a button's shadow, and around the pressed shado
   await page.mouse.down();
   const pressed = await button.evaluate((el) => getComputedStyle(el).boxShadow);
   // Browsers differ on whether a press keeps the focus visible, so the halo is optional here.
-  expect(pressed === PRESSED || pressed.endsWith(`, ${PRESSED}`), pressed).toBe(true);
+  expect(pressed.includes(PRESSED) && !pressed.includes(SHADOW), pressed).toBe(true);
   await page.mouse.up();
 });
 

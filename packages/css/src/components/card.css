@@ -25,7 +25,7 @@
     --ab-private-card-fill: var(--ab-surface-container-fill, var(--ab-color-base-100));
     --ab-card-bg: var(--ab-private-card-fill);
     --ab-card-border: var(--ab-private-card-tinted, var(--ab-surface-container-edge, var(--ab-color-border)));
-    --ab-card-shadow: var(--ab-surface-container-shadow, var(--ab-elevation-1));
+    --ab-card-shadow: var(--ab-elevation-1);
     --ab-radius-outer: var(--ab-card-radius);
     --ab-inset: var(--ab-card-padding);
 
@@ -36,7 +36,7 @@
     border: var(--ab-border-width) solid var(--ab-card-border);
     border-radius: var(--ab-card-radius);
     background-color: var(--ab-card-bg);
-    box-shadow: var(--ab-card-shadow);
+    box-shadow: var(--ab-surface-container-shadow,) var(--ab-card-shadow);
     color: var(--ab-color-base-content);
   }
 

@@ -46,12 +46,13 @@
   .tabbar-accessory {
     --ab-private-tabbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-tabbar-bg: var(--ab-private-tabbar-fill);
-    --ab-tabbar-shadow: var(--ab-surface-bar-shadow, var(--ab-elevation-2));
+    --ab-tabbar-shadow: var(--ab-elevation-2);
 
     border: var(--ab-border-width) solid var(--ab-surface-bar-edge, var(--ab-color-border));
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-tabbar-bg);
-    box-shadow: var(--ab-tabbar-shadow);
+    box-shadow: var(--ab-surface-bar-shadow,) var(--ab-tabbar-shadow);
+    backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-tabbar-fg);
     pointer-events: auto;
   }
