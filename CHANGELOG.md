@@ -134,6 +134,13 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New carousel (`carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`,
+  `carousel-center`): a row of things you swipe through sideways, such as featured apps, photos, or a shelf of cards,
+  that stops at each item as on iPhone. It scrolls with a finger, a trackpad, or the arrow keys without a script.
+  `--ab-carousel-size` makes items narrower so the next one peeks in, and `carousel-center` stops each in the middle.
+  The optional `@abgin/ui/carousel` adds previous and next buttons for a mouse, glass ones in Glass, that glide a page
+  at a time and fade out at the ends. The highlights in the navigation example are a carousel now, with the page
+  control under it ([carousel](docs/components/carousel.md)).
 - New code entry (`code-entry`): a box for each character of a short code, such as the six digits a text message
   sends when you sign in. It is one ordinary field inside a `<div class="code-entry">`, so typing, deleting, pasting,
   and the code the phone offers from a message all work, and a screen reader hears one field. `maxlength` sets how many

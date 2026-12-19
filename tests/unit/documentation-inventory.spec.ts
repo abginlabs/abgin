@@ -4,7 +4,7 @@ import { documentationInventory, validateDocumentationInventory } from "../../to
 describe("documentation example inventory", () => {
   it("covers the public catalog with canonical, hashed sources", () => {
     const report = validateDocumentationInventory(documentationInventory());
-    expect(report.componentCount).toBe(66);
+    expect(report.componentCount).toBe(67);
     expect(report.examples.every((example) => example.sources.every(({ sha256 }) => sha256.length === 64))).toBe(true);
   });
 

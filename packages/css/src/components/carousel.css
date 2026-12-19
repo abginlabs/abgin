@@ -1,0 +1,188 @@
+/* Carousel: a row of items you swipe through sideways, such as featured apps, photos, or the welcome screens of an app.
+   <section class="carousel" aria-roledescription="carousel" aria-label="Featured">
+     <div class="carousel-track" tabindex="0">
+       <article class="carousel-item" id="featured-1" role="group" aria-roledescription="slide" aria-label="1 of 4">…</article>
+       …
+     </div>
+     <button class="carousel-previous" type="button" aria-label="Previous"></button>
+     <button class="carousel-next" type="button" aria-label="Next"></button>
+   </section>
+   The track scrolls and stops at an item, with a finger, a trackpad, or the arrow keys once it has focus. An item is as
+   wide as the track; --ab-carousel-size makes items narrower, so the next one peeks in, and carousel-center stops each
+   item in the middle. @abgin/ui/carousel shows the previous and next buttons for a mouse and makes them go a page at a
+   time. Without it, the buttons stay hidden and a mouse gets a thin scroll bar instead. */
+
+@layer abgin.components {
+  .carousel {
+    --ab-carousel-size: 100%;
+    --ab-carousel-gap: 1rem;
+    --ab-carousel-inset: 0rem;
+    --ab-carousel-radius: var(--ab-radius-container);
+    --ab-carousel-button-size: 2.25rem;
+    --ab-carousel-button-inset: 0.75rem;
+    --ab-private-carousel-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-carousel-bg: var(--ab-private-carousel-fill);
+    --ab-carousel-shadow: var(--ab-elevation-2);
+    --ab-private-carousel-chevron-width: 0.5rem;
+    --ab-private-carousel-chevron-height: 0.875rem;
+
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+  }
+
+  /* The row that scrolls. Its scroll bar is hidden: a finger or a trackpad needs none, and the buttons serve a mouse. */
+  .carousel-track {
+    display: flex;
+    gap: var(--ab-carousel-gap);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ab-carousel-inset);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--ab-carousel-inset);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel-track:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+
+  .carousel-item {
+    flex: 0 0 var(--ab-carousel-size);
+    min-inline-size: 0;
+    border-radius: var(--ab-carousel-radius);
+    scroll-snap-align: start;
+  }
+  /* A photo or a video fills its item, with the same corners. */
+  .carousel-item > :where(img, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  /* Each item stops in the middle, with a little of the ones beside it showing. */
+  .carousel-center {
+    --ab-carousel-size: 80%;
+  }
+  .carousel-center > .carousel-track > .carousel-item {
+    scroll-snap-align: center;
+  }
+
+  /* Previous and next: round buttons, hidden until @abgin/ui/carousel makes them work. Right inside the carousel they
+     float at the sides of the track and show while the pointer is over the carousel or the keyboard is in it; placed
+     anywhere else inside it, such as beside a title, they always show, and the one that can go no further dims. */
+  .carousel-previous,
+  .carousel-next {
+    display: none;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ab-carousel-button-size);
+    block-size: var(--ab-carousel-button-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-carousel-bg);
+    box-shadow: var(--ab-carousel-shadow);
+    color: var(--ab-color-base-content);
+    cursor: pointer;
+    opacity: var(--ab-private-carousel-button-opacity, 1);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .carousel:where([data-abgin-carousel]:not([data-abgin-carousel="fits"])) :is(.carousel-previous, .carousel-next) {
+    display: inline-grid;
+  }
+  .carousel-previous:where([aria-disabled="true"]),
+  .carousel-next:where([aria-disabled="true"]) {
+    --ab-private-carousel-button-opacity: var(--ab-state-disabled-opacity);
+
+    cursor: not-allowed;
+  }
+  .carousel-previous:where(:active:not([aria-disabled="true"])),
+  .carousel-next:where(:active:not([aria-disabled="true"])) {
+    scale: 0.9;
+  }
+  @media (hover: hover) {
+    .carousel-previous:where(:hover:not([aria-disabled="true"])),
+    .carousel-next:where(:hover:not([aria-disabled="true"])) {
+      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), var(--ab-carousel-bg));
+    }
+  }
+  /* The chevron, unless the button holds an icon of its own. It points the way the row goes, so it turns around in a
+     right-to-left page. */
+  .carousel-previous:where(:not(:has(> *)))::before,
+  .carousel-next:where(:not(:has(> *)))::before {
+    content: "";
+    inline-size: var(--ab-private-carousel-chevron-width);
+    block-size: var(--ab-private-carousel-chevron-height);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .carousel-previous::before,
+  .carousel-next:dir(rtl)::before {
+    scale: -1 1;
+  }
+  .carousel-previous:dir(rtl)::before {
+    scale: 1;
+  }
+
+  /* Right inside the carousel: at the sides of the track, in the middle of its height. */
+  .carousel > :is(.carousel-previous, .carousel-next) {
+    position: absolute;
+    inset-block: 0;
+    z-index: 1;
+    margin-block: auto;
+    opacity: calc(var(--ab-private-carousel-shown, 0) * var(--ab-private-carousel-button-opacity, 1));
+  }
+  .carousel > .carousel-previous {
+    inset-inline-start: var(--ab-carousel-button-inset);
+  }
+  .carousel > .carousel-next {
+    inset-inline-end: var(--ab-carousel-button-inset);
+  }
+  .carousel:where(:hover, :focus-within) {
+    --ab-private-carousel-shown: 1;
+  }
+  /* There, the one that can go no further fades out altogether, unless the keyboard is on it. */
+  .carousel > :is(.carousel-previous, .carousel-next):where([aria-disabled="true"]:not(:focus-visible)) {
+    --ab-private-carousel-button-opacity: 0;
+
+    pointer-events: none;
+  }
+  /* A finger swipes, so a touch screen gets no buttons at the sides. */
+  @media (hover: none) {
+    .carousel > :is(.carousel-previous, .carousel-next) {
+      display: none;
+    }
+  }
+  /* Without the script, a mouse gets a thin scroll bar to reach the other items. */
+  @media (hover: hover) and (pointer: fine) {
+    .carousel:where(:not([data-abgin-carousel])) > .carousel-track {
+      scrollbar-width: thin;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .carousel-previous,
+    .carousel-next {
+      border: var(--ab-border-width) solid ButtonText;
+    }
+    .carousel-previous::before,
+    .carousel-next::before {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}
