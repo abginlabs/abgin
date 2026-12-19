@@ -200,11 +200,11 @@ $("best").replaceChildren(
     const id = `best-${i}`;
     const title = el("span", "dash-product-name", name);
     title.id = id;
-    const progress = el("progress", "progress progress-primary progress-sm");
-    progress.max = 100;
-    progress.value = share;
-    progress.setAttribute("aria-labelledby", id);
-    item.append(title, el("span", "dash-product-share", `${share}%`), progress);
+    const bar = el("meter", "meter meter-sm");
+    bar.max = 100;
+    bar.value = share;
+    bar.setAttribute("aria-labelledby", id);
+    item.append(title, el("span", "dash-product-share", `${share}%`), bar);
     return item;
   }),
 );

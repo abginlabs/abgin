@@ -48,6 +48,8 @@ function markup(c: Published, cls: string): string {
       return `<select class="${cls}" aria-label="x"><option>x</option></select>`;
     case "textarea":
       return `<textarea class="${cls}" aria-label="x">x</textarea>`;
+    case "meter":
+      return `<meter class="${cls}" value="0.5" aria-label="x"></meter>`;
     case "progress":
       return `<progress class="${cls}" value="1" max="2" aria-label="x"></progress>`;
     case "btn":
@@ -170,13 +172,14 @@ async function draw(
             return PROPS.map((p) => style.getPropertyValue(p)).join(";");
           }),
         )
-        // The parts of range and progress are not computable; their tokens are, resolved by an element of the same class.
+        // The parts of range, progress, and meter are not computable; their tokens are, resolved by an element of the
+        // same class.
         .concat(
           (() => {
             const probe = document.createElement("i");
             probe.className = root.getAttribute("class") ?? "";
             probe.style.cssText =
-              "display: block; color: var(--ab-range-color, var(--ab-progress-color)); inline-size: var(--ab-range-size, 0px)";
+              "display: block; color: var(--ab-range-color, var(--ab-progress-color, var(--ab-meter-color))); inline-size: var(--ab-range-size, var(--ab-meter-size, 0px))";
             host.append(probe);
             const { color, width } = getComputedStyle(probe);
             probe.remove();

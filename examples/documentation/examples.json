@@ -204,6 +204,10 @@
           "anchor": "indicator",
           "interaction": "static"
         },
+        "meter": {
+          "anchor": "meter",
+          "interaction": "enhanced"
+        },
         "progress": {
           "anchor": "progress",
           "interaction": "enhanced"

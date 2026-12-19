@@ -456,6 +456,14 @@ ${SCROLL}`,
   </ul>
 </nav>`,
   },
+  meter: {
+    layout: "fill",
+    hint: "The bar turns amber, then red, as the storage runs low. Pick the circle shape for a ring.",
+    html: `<div class="field">
+  <label class="field-label" for="storage">7.8 GB of 10 GB used</label>
+  <meter class="meter" id="storage" value="7.8" min="0" max="10" low="6" high="9" optimum="2"></meter>
+</div>`,
+  },
   picker: {
     phone: true,
     hint: "Scroll a wheel, or use the arrow keys.",

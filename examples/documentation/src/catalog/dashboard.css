@@ -222,7 +222,7 @@ html[data-appearance="glass"] .dash::before {
   font-size: var(--ab-text-sm);
 }
 
-.dash-products progress {
+.dash-products meter {
   grid-column: 1 / -1;
   inline-size: 100%;
 }

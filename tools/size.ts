@@ -308,6 +308,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   stepper: ["stepper", "behavior", "live-region"],
   picker: ["picker", "behavior"],
   calendar: ["calendar", "behavior", "direction"],
+  meter: ["meter", "behavior"],
   "page-control": ["page-control", "behavior", "direction"],
   "file-input": ["file-input", "behavior"],
   screen: ["screen", "behavior", "direction"],
