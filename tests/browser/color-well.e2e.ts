@@ -37,11 +37,17 @@ async function pixels(page: Page, selector: string, points: readonly [number, nu
 
 const near = (a: Pixel, b: Pixel, by = 12): boolean => a.every((v, i) => Math.abs(v - b[i]!) <= by);
 
+/** Playwright's WebKit on Windows has no color input at all: it makes a text field instead. Safari has one. */
+const colorInputs = (page: Page): Promise<boolean> =>
+  page.evaluate(() => Object.assign(document.createElement("input"), { type: "color" }).type === "color");
+
 test("a well shows the picked color inside a rainbow ring, with a clear gap between them", async ({
   page,
   browserName,
 }) => {
   const errors = pageErrors(page);
+  await open(page, SHEETS);
+  test.skip(!(await colorInputs(page)), "This browser has no color input");
   // A 48 px well: a ring of 4.8 px, then a gap of 3 px. The page is magenta; the surface token, which only Firefox
   // paints in the gap, is cyan.
   await open(

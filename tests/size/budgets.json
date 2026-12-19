@@ -269,7 +269,7 @@
     "css-color-well": {
       "what": "Optional component CSS: color well (increment)",
       "budget": 1200,
-      "accepted": 855
+      "accepted": 890
     },
     "css-code-entry": {
       "what": "Optional component CSS: code entry (increment)",
@@ -734,7 +734,7 @@
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
       "budget": 3500,
-      "accepted": 3335
+      "accepted": 3341
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
