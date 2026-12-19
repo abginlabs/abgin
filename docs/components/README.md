@@ -109,6 +109,7 @@ is `@abgin/css/components.json`.
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
 | [Skeleton](skeleton.md) | `skeleton` | `@abgin/css/components/skeleton.css` |
+| [Stack](stack.md) | `stack` | `@abgin/css/components/stack.css` |
 | [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |

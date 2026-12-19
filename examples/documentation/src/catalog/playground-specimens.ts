@@ -696,6 +696,16 @@ ${SCROLL}`,
   <span>Loading results</span>
 </div>`,
   },
+  stack: {
+    layout: "fill",
+    hint: "Pick horizontal for a row. The spacer pushes Save to the far end.",
+    html: `<div class="stack stack-horizontal">
+  <button type="button" class="btn btn-sm">Cancel</button>
+  <span class="stack-spacer"></span>
+  <button type="button" class="btn btn-sm">Save draft</button>
+  <button type="button" class="btn btn-primary btn-sm">Save</button>
+</div>`,
+  },
   stat: {
     layout: "fill",
     hint: "Make the frame narrow: the figures wrap, and the lines stay between them.",

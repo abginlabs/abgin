@@ -108,12 +108,6 @@ main > section,
   line-height: var(--ab-leading-relaxed);
 }
 
-.land-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--ab-space) * 3);
-}
-
 .land-note {
   margin: 0;
   color: var(--ab-color-muted);
@@ -308,13 +302,6 @@ main > section,
 
 .land-plans .card-title {
   margin: 0;
-}
-
-.land-plan-name {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--ab-space) * 2);
 }
 
 .land-plan-best {
