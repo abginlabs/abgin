@@ -1878,7 +1878,15 @@
     },
     {
       "name": "data-design",
-      "values": "`standard`, `glass`"
+      "values": "`standard`, `glass`, or the name of a loaded pack"
+    },
+    {
+      "name": "data-shape",
+      "values": "`square`, `soft`, `regular`, `round`"
+    },
+    {
+      "name": "data-density",
+      "values": "`compact`, `regular`, `roomy`"
     },
     {
       "name": "data-quality",
