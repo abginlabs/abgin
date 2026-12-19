@@ -36,6 +36,7 @@ your HTML file. Use the stylesheet and a button class.
 The [installation guide](docs/INSTALLATION.md) covers selective CSS imports, optional Glass rendering,
 and the [public npm Quick Start](docs/INSTALLATION.md#quick-start).
 The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
+To use your brand colors, [make your own theme](docs/THEMES.md) with the theme builder or `@abgin/css/theme`.
 The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.
 
 ## Requirements

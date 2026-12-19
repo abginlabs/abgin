@@ -22,6 +22,7 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css/glass.css` | Glass `lite` tier: material tokens, nested-surface rules, every component's glass rules |
 | `@abgin/css/glass/base.css`, `glass/<name>.css` | Glass material base, and the glass rules of button, card, checkbox, drawer, dropdown, join, modal, navbar, popover, radio, range, tabs, toast, toggle, toolbar, and tooltip |
 | `@abgin/css/select`, `@abgin/css/classes.json` | Build-time component selection and its class manifest |
+| `@abgin/css/theme` | [Makes a light and dark theme](../../docs/THEMES.md) from a few choices and checks its contrast |
 | `@abgin/css/surfaces.json` | Surface manifest (component selectors and their surface roles) |
 | `@abgin/css/components.json` | Component registry: classes, modifier families, elements, roles, files |
 | `@abgin/css/tokens.json` | Resolved token values and legibility floors per theme |
@@ -106,14 +107,21 @@ Import Prose and Background explicitly even when a build script selects componen
 .checkout { --ab-color-primary: oklch(55% 0.16 145); }
 .btn.square { --ab-btn-radius: 0; }
 
-/* A custom theme: set color tokens under a theme name. */
-@layer abgin.tokens {
-  [data-theme="brand"] { color-scheme: dark; --ab-color-primary: oklch(70% 0.15 145); }
-}
 ```
 
-A custom theme inherits every token it does not set from its parent, including the glass legibility floors, which
-the build computes for the built-in themes only. Verify the contrast of custom colors.
+For a theme of your own, use `@abgin/css/theme`, or the theme builder that runs it. It starts from the built-in
+themes, works out what your colors need (their text colors, a dark version, the glass legibility floors, and the
+share of the text color in colored text), and checks the contrast as the build checks the built-in themes:
+
+```js
+import { createTheme, themeCss } from "@abgin/css/theme";
+import tokens from "@abgin/css/tokens.json" with { type: "json" };
+
+const css = themeCss(createTheme({ primary: "#0a84ff", grays: "warm" }, tokens));
+```
+
+Load the CSS after the Abgin stylesheets. A color token you set by hand keeps the floors of the color it replaces, so
+check its contrast yourself. See [Make your own theme](../../docs/THEMES.md).
 
 ## Token workflow
 

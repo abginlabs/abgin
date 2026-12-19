@@ -68,6 +68,7 @@ Rules:
 | `@abgin/css/glass/<name>.css` | Glass rules for one component |
 | `@abgin/css/surfaces.json` | Surface manifest for the glass engine |
 | `@abgin/css/select` | JavaScript for build scripts: which entry points an application needs (section 4.2) |
+| `@abgin/css/theme` | JavaScript that makes a theme from a few choices and checks its contrast ([themes](../THEMES.md), D-110) |
 | `@abgin/css/classes.json` | The classes of every component and of `utilities.css`, for `select` |
 | `@abgin/css/components.json` | The component registry, including base class, parts, modifier families, element, behavior, surface role, and files |
 

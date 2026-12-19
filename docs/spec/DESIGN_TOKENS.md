@@ -343,7 +343,8 @@ The following defaults apply to the bundled themes (D-58, D-75).
   and saturation keep channels within 0 to 1, and the mixed luminance grows with every backdrop channel). The
   hover tint is included. The token build computes each role's floor from the theme colors, allowing light and dark
   semantic colors to have different floors. Desktop browser tests measure button label contrast over black and white.
-  Custom themes inherit their parent theme's floors (D-66). Verify the resulting contrast when changing colors.
+  Custom themes inherit their parent theme's floors (D-66), unless they are made with `@abgin/css/theme`, which
+  derives them the same way (D-110). Verify the resulting contrast when changing colors by hand.
 - **GPU tiers** start from the design fill, exposed as `--ab-private-glass-fill` (registered `<color>`, never
   transitioned), and add tint only on the pixels whose measured backdrop requires it; labels reach the same
   target with a clearer material where the backdrop allows. Glass buttons generate a design fill (the neutral

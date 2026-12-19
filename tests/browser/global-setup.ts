@@ -48,7 +48,8 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const out = join(root, "tests", "browser", ".generated");
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "abgin.ab.css"), prefixCss(source, "ab-"));
-  for (const name of ["sample-app", "playground", "playground-stage"]) await buildCatalogPage(root, out, name);
+  for (const name of ["sample-app", "playground", "playground-stage", "theme-builder"])
+    await buildCatalogPage(root, out, name);
 
   const classes = JSON.parse(readFileSync(join(root, "packages", "css", "dist", "classes.json"), "utf8")) as {
     components: Record<string, { classes: string[] }>;

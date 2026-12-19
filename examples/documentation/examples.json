@@ -372,6 +372,12 @@
       "page": "playground-stage.html",
       "sources": ["src/catalog/playground-stage.css", "src/catalog/playground-stage.ts"],
       "components": {}
+    },
+    {
+      "id": "theme-builder",
+      "page": "theme-builder.html",
+      "sources": ["src/catalog/theme-builder.css", "src/catalog/theme-builder.ts"],
+      "components": {}
     }
   ]
 }

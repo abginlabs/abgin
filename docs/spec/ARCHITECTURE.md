@@ -44,6 +44,7 @@ Related specifications: [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md) (public c
 | Motion | Spring solver and interaction response; a lazy chunk of its own (D-85) | `@abgin/glass` (see section 3, note 2) |
 | Adaptive quality | Level of `auto` surfaces from what drawing costs (D-84) | `@abgin/glass` |
 | Class discovery | Which stylesheets an application needs, for build scripts (D-86) | `@abgin/css/select` (no dependencies, no browser code) |
+| Theme making | A light and dark theme from a few choices, checked for contrast (D-110) | `@abgin/css/theme` (no dependencies, runs in browsers and Node.js) |
 | Renderer backends | WebGL 2 optical rendering and a non-optical diagnostic backend | `@abgin/glass/webgl`, `@abgin/glass/diagnostic` |
 | Tailwind integration | Tailwind CSS v4 plugin and theme bridge | `@abgin/tailwind` |
 | Distribution bundle | Prebuilt CDN files and a lazy loader | `@abgin/abgin` |

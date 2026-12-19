@@ -76,6 +76,7 @@ describe("SSR-safe imports", () => {
       "@abgin/core/motion",
       "@abgin/core/scheduler",
       "@abgin/css/select",
+      "@abgin/css/theme",
       "@abgin/glass",
       "@abgin/glass/components",
       "@abgin/glass/diagnostic",
