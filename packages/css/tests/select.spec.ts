@@ -13,14 +13,22 @@ const FIXTURES = fileURLToPath(new URL("./fixtures/sources/", import.meta.url));
 const source = (name: string): SourceText => ({ name, text: readFileSync(join(FIXTURES, name), "utf8") });
 const text = (t: string, name = "inline"): SourceText => ({ name, text: t });
 
+const glass = (...names: string[]) => ({
+  version: 1 as const,
+  name: "glass",
+  label: "Glass",
+  css: "glass/base.css",
+  patches: Object.fromEntries(names.map((n) => [n, `glass/${n}.css`])),
+});
 const manifest: ClassManifest = {
-  version: 1,
+  version: 2,
   components: {
-    button: { classes: ["btn", "btn-lg", "btn-primary", "btn-error"], glass: true },
-    card: { classes: ["card", "card-body", "card-compact"], glass: true },
-    modal: { classes: ["modal", "modal-box"], glass: false },
-    toggle: { classes: ["toggle", "toggle-primary"], glass: true },
+    button: { classes: ["btn", "btn-lg", "btn-primary", "btn-error"] },
+    card: { classes: ["card", "card-body", "card-compact"] },
+    modal: { classes: ["modal", "modal-box"] },
+    toggle: { classes: ["toggle", "toggle-primary"] },
   },
+  designs: { glass: glass("button", "card", "toggle") },
   utilities: ["visually-hidden", "skip-link"],
 };
 const select = (sources: SourceText[], include: string[] = []) => selectCss({ manifest, sources, include });
@@ -35,7 +43,7 @@ describe("opt-in presentation components", () => {
   it.each(["code-inline", "code-block"])("selects Code from %s in default and prefixed markup", (root) => {
     for (const prefix of ["", "ab-"]) {
       const markup = [text(`<div class="${prefix}${root}">`)];
-      const selected = selectCss({ manifest: built(), sources: markup, prefix, glass: false });
+      const selected = selectCss({ manifest: built(), sources: markup, prefix, languages: [] });
       expect(selected.components).toEqual(["code"]);
       expect(selected.files).toEqual(["tokens.css", "base.css", "components/code.css"]);
       const code = out.files.get("components/code.css") ?? "";
@@ -48,7 +56,7 @@ describe("opt-in presentation components", () => {
     const selected = selectCss({
       manifest: built(),
       sources: [text('<article class="prose"><kbd class="kbd kbd-sm">Ctrl</kbd></article>')],
-      glass: false,
+      languages: [],
     });
     expect(selected.components).toEqual(["kbd"]);
     expect(selected.files).toEqual(["tokens.css", "base.css", "components/kbd.css"]);
@@ -69,7 +77,7 @@ it("selects native disclosure styles through Menu, with or without a prefix", ()
         `<ul class="${prefix}menu"><li><details><summary class="${prefix}menu-item">Guides</summary></details></li></ul>`,
       ),
     ];
-    const selected = selectCss({ manifest, sources, prefix, glass: false });
+    const selected = selectCss({ manifest, sources, prefix, languages: [] });
     expect(selected.components).toEqual(["menu"]);
     expect(selected.files).toEqual(["tokens.css", "base.css", "components/menu.css"]);
     const css = prefix ? prefixCss(menu, prefix) : menu;
@@ -176,7 +184,7 @@ describe("prefix", () => {
 
 describe("output", () => {
   it("leaves out glass on request, and utilities unless used", () => {
-    const s = selectCss({ manifest, sources: [text("btn")], glass: false });
+    const s = selectCss({ manifest, sources: [text("btn")], languages: [] });
     expect(s.files).toEqual(["tokens.css", "base.css", "components/button.css"]);
     expect(select([text("skip-link")]).files).toEqual(["tokens.css", "base.css", "utilities.css"]);
     expect(select([]).files).toEqual(["tokens.css", "base.css"]);
@@ -187,7 +195,7 @@ describe("output", () => {
       ...manifest,
       components: {
         ...manifest.components,
-        toast: { classes: ["toast", "toast-region"], glass: true, requires: ["button"] },
+        toast: { classes: ["toast", "toast-region"], requires: ["button"] },
       },
     };
     const s = selectCss({ manifest: withToast, sources: [text('import { createToaster } from "@abgin/ui/toast";')] });
@@ -195,8 +203,34 @@ describe("output", () => {
     expect(s.files).toContain("components/button.css");
   });
 
+  it("adds the packs it is given, with their patches for the selected components only", () => {
+    const two: ClassManifest = {
+      ...manifest,
+      designs: {
+        ...manifest.designs,
+        clay: { version: 1, name: "clay", label: "Clay", css: "clay.css", patches: { card: "clay/card.css" } },
+      },
+    };
+    const files = (languages?: string[]) =>
+      selectCss({ manifest: two, sources: [text("btn card")], ...(languages ? { languages } : {}) }).files;
+    expect(files()).toEqual(
+      expect.arrayContaining(["glass/base.css", "glass/button.css", "clay.css", "clay/card.css"]),
+    );
+    expect(files(["clay"]).filter((f) => !f.startsWith("components/"))).toEqual([
+      "tokens.css",
+      "base.css",
+      "clay.css",
+      "clay/card.css",
+    ]);
+  });
+
+  it("refuses a pack it does not know, and Standard, which needs none", () => {
+    for (const name of ["neon", "standard"])
+      expect(() => selectCss({ manifest, sources: [text("btn")], languages: [name] })).toThrow(RangeError);
+  });
+
   it("writes imports of public entry points", () => {
-    expect(importCss(selectCss({ manifest, sources: [text("btn")], glass: false }))).toBe(
+    expect(importCss(selectCss({ manifest, sources: [text("btn")], languages: [] }))).toBe(
       '@import "@abgin/css/tokens.css";\n@import "@abgin/css/base.css";\n@import "@abgin/css/components/button.css";\n',
     );
   });
@@ -231,7 +265,7 @@ describe("the real stylesheets", () => {
     const m = built();
     expect(Object.keys(m.components)).toHaveLength(72);
     const base: Readonly<Record<string, string>> = { button: "btn" };
-    for (const [name, { classes, glass }] of Object.entries(m.components)) {
+    for (const [name, { classes }] of Object.entries(m.components)) {
       const defined = classesIn(out.files.get(`components/${name}.css`) ?? "");
       // A single tab of the tabs is a class of its own (COMPONENT_STANDARD.md section 13).
       const single: Readonly<Record<string, string>> = { tabs: "tab" };
@@ -248,7 +282,8 @@ describe("the real stylesheets", () => {
         toolbar: ["join"],
       };
       expect(defined.filter((c) => !own.includes(c))).toEqual(named[name] ?? []);
-      const inGlass = glass ? classesIn(out.files.get(`glass/${name}.css`) ?? "") : [];
+      const patch = m.designs["glass"]?.patches?.[name];
+      const inGlass = patch ? classesIn(out.files.get(patch) ?? "") : [];
       expect([...new Set([...own, ...inGlass])].sort()).toEqual(classes);
     }
     expect(classesIn(out.files.get("utilities.css") ?? "")).toEqual(m.utilities);

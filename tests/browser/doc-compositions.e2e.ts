@@ -47,14 +47,14 @@ test("static Alert callouts, lists, and nested Code stay readable in a Prose car
   await expect(link).toBeFocused();
   await expect(link).toHaveCSS("outline-style", "solid");
 
-  for (const [theme, appearance] of [
+  for (const [theme, design] of [
     ["light", "standard"],
     ["dark", "standard"],
     ["light", "glass"],
     ["dark", "glass"],
   ] as const) {
     await page.getByLabel("Theme").selectOption(theme);
-    await page.getByLabel("Appearance").selectOption(appearance);
+    await page.getByLabel("Design").selectOption(design);
     const contrast = await card.evaluate((element) => {
       const probe = window.probe;
       const cardBackground = probe.rgba(getComputedStyle(element).backgroundColor);
@@ -67,7 +67,7 @@ test("static Alert callouts, lists, and nested Code stay readable in a Prose car
         return probe.ratio(probe.rgba(style.color), background);
       });
     });
-    expect(Math.min(...contrast), `${theme} ${appearance} callout contrast`).toBeGreaterThanOrEqual(4.5);
+    expect(Math.min(...contrast), `${theme} ${design} callout contrast`).toBeGreaterThanOrEqual(4.5);
     await expectNoPageOverflow(page);
   }
   await expect(page.locator("canvas, [data-abgin-layer]")).toHaveCount(0);
@@ -236,19 +236,19 @@ for (const direction of ["ltr", "rtl"]) {
 
 test("the composition fixture passes an accessibility audit in Standard Light and dark CSS Glass", async ({ page }) => {
   await openCompositions(page);
-  for (const [theme, appearance, direction] of [
+  for (const [theme, design, direction] of [
     ["light", "standard", "ltr"],
     ["dark", "glass", "rtl"],
   ] as const) {
     await page.locator("html").evaluate(
-      (element, [theme, appearance, direction]) => {
+      (element, [theme, design, direction]) => {
         element.dataset["theme"] = theme;
-        element.dataset["appearance"] = appearance;
+        element.dataset["design"] = design;
         element.setAttribute("dir", direction);
       },
-      [theme, appearance, direction] as const,
+      [theme, design, direction] as const,
     );
-    // Audit the colors of the selected appearance once its transitions finish.
+    // Audit the colors of the selected design once its transitions finish.
     await page.waitForFunction(() =>
       document
         .getAnimations()
@@ -301,9 +301,9 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
         [standardDark, glassDark],
         [glassDark, standardDark],
       ] as const;
-      const setPalette = ([theme, appearance]: (typeof switches)[number][number]) => {
+      const setPalette = ([theme, design]: (typeof switches)[number][number]) => {
         root.dataset["theme"] = theme;
-        root.dataset["appearance"] = appearance;
+        root.dataset["design"] = design;
       };
       const read = (phase: string) => ({
         phase,

@@ -6,9 +6,7 @@ import { expect, test } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
 
 for (const prefix of ["", "ab-"]) {
-  test(`resolve() agrees with CSS for theme, appearance, and preferences (${prefix || "no prefix"})`, async ({
-    page,
-  }) => {
+  test(`resolve() agrees with CSS for theme, design, and preferences (${prefix || "no prefix"})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await open(page, [prefix ? CSS.prefixed : CSS.all]);
     const mismatches = await page.evaluate(async (prefix) => {
@@ -16,19 +14,19 @@ for (const prefix of ["", "ab-"]) {
       const p = readPrefix();
       const a = (d: string) => `data-${p}${d}`;
       const themes = [null, "light", "dark", "auto", "brand"];
-      const appearances = [null, "standard", "glass", "unknown"];
+      const designs = [null, "standard", "glass", "unknown"];
       const failures: string[] = [];
       if (p !== prefix) failures.push(`readPrefix() returned "${p}"`);
       for (const outerTheme of themes) {
         for (const innerTheme of themes) {
-          for (const outerAppearance of appearances) {
-            for (const innerAppearance of appearances) {
+          for (const outerDesign of designs) {
+            for (const innerDesign of designs) {
               const outer = document.createElement("div");
               const inner = document.createElement("div");
               if (outerTheme) outer.setAttribute(a("theme"), outerTheme);
               if (innerTheme) inner.setAttribute(a("theme"), innerTheme);
-              if (outerAppearance) outer.setAttribute(a("appearance"), outerAppearance);
-              if (innerAppearance) inner.setAttribute(a("appearance"), innerAppearance);
+              if (outerDesign) outer.setAttribute(a("design"), outerDesign);
+              if (innerDesign) inner.setAttribute(a("design"), innerDesign);
               outer.append(inner);
               document.body.append(outer);
               const r = resolve(inner, { prefix: p });
@@ -37,11 +35,11 @@ for (const prefix of ["", "ab-"]) {
               // A custom theme without CSS inherits the parent's scheme; resolve() reports colorScheme null.
               const cssScheme = style.colorScheme;
               const schemeOk = r.colorScheme === null || r.colorScheme === cssScheme;
-              const appearanceOk = (r.appearance === "glass") === (glass === "1");
-              if (!schemeOk || !appearanceOk) {
+              const designOk = (r.design === "glass") === (glass === "1");
+              if (!schemeOk || !designOk) {
                 failures.push(
-                  `${String(outerTheme)}/${String(innerTheme)} ${String(outerAppearance)}/${String(innerAppearance)}: ` +
-                    `resolve=${r.appearance},${String(r.colorScheme)} css=${glass},${cssScheme}`,
+                  `${String(outerTheme)}/${String(innerTheme)} ${String(outerDesign)}/${String(innerDesign)}: ` +
+                    `resolve=${r.design},${String(r.colorScheme)} css=${glass},${cssScheme}`,
                 );
               }
               outer.remove();
@@ -61,7 +59,7 @@ test("readPrefix() is empty without Abgin CSS", async ({ page }) => {
 });
 
 test("resolve() continues through shadow roots as CSS inheritance does", async ({ page }) => {
-  await open(page, [CSS.all], '<div id="host" data-theme="dark" data-appearance="glass" dir="rtl"></div>');
+  await open(page, [CSS.all], '<div id="host" data-theme="dark" data-design="glass" dir="rtl"></div>');
   const result = await page.evaluate(async () => {
     const { resolve } = await import("@abgin/core/config");
     const host = document.getElementById("host")!;
@@ -71,7 +69,7 @@ test("resolve() continues through shadow roots as CSS inheritance does", async (
     const r = resolve(inner);
     const style = getComputedStyle(inner);
     return {
-      resolved: [r.colorScheme, r.appearance, r.direction],
+      resolved: [r.colorScheme, r.design, r.direction],
       css: [style.colorScheme, style.getPropertyValue("--ab-private-glass").trim(), style.direction],
     };
   });
@@ -92,7 +90,7 @@ test("configure() writes attributes that CSS applies, removes them with null, an
       backdrop: getComputedStyle(el).backdropFilter,
       resolved: resolve(el),
     });
-    configure({ theme: "dark", appearance: "glass", material: "frosted", motion: "reduced" });
+    configure({ theme: "dark", design: "glass", material: "frosted", motion: "reduced" });
     const set = {
       ...state(),
       attrs: html
@@ -100,10 +98,10 @@ test("configure() writes attributes that CSS applies, removes them with null, an
         .filter((n) => n.startsWith("data-"))
         .sort(),
     };
-    configure({ theme: null, appearance: null, material: null, motion: null });
+    configure({ theme: null, design: null, material: null, motion: null });
     const cleared = { ...state(), attrs: html.getAttributeNames().filter((n) => n.startsWith("data-")) };
     const errors: string[] = [];
-    for (const bad of [{ appearance: "liquid" }, { theme: "Dark" }, { direction: "up" }, { quality: "max" }]) {
+    for (const bad of [{ design: "Liquid!" }, { theme: "Dark" }, { direction: "up" }, { quality: "max" }]) {
       try {
         configure(bad as never);
       } catch (error) {
@@ -116,16 +114,16 @@ test("configure() writes attributes that CSS applies, removes them with null, an
   expect(result.set.backdrop).toMatch(/blur\(/);
   expect(result.set.resolved).toMatchObject({
     theme: "dark",
-    appearance: "glass",
+    design: "glass",
     material: "frosted",
     reducedMotion: true,
   });
-  expect(result.set.attrs).toEqual(["data-appearance", "data-material", "data-motion", "data-ready", "data-theme"]);
+  expect(result.set.attrs).toEqual(["data-design", "data-material", "data-motion", "data-ready", "data-theme"]);
   expect(result.cleared.scheme).toBe("light");
   expect(result.cleared.backdrop).toBe("none");
   expect(result.cleared.resolved).toMatchObject({
     theme: "auto",
-    appearance: "standard",
+    design: "standard",
     material: "regular",
     reducedMotion: false,
   });

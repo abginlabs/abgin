@@ -154,7 +154,7 @@ With reduced motion it appears, changes height, and closes at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-sheet-bg` | the page color | The fill |
-| `--ab-sheet-radius` | `2.375rem` | The corners |
+| `--ab-sheet-radius` | `2.375rem`, times the shape dial | The corners |
 | `--ab-sheet-inset` | `0.5rem` | The space between a floating sheet and the edges of the screen |
 | `--ab-sheet-medium` | `50dvb` | The half height |
 | `--ab-sheet-size` | `36rem` | The widest a sheet gets |
@@ -199,6 +199,6 @@ The header follows the direction of the page: the close button sits at the start
 
 ## Standard and glass
 
-In Standard the sheet is solid. With `data-appearance="glass"`, a floating sheet is glass and the page shows through
+In Standard the sheet is solid. With `data-design="glass"`, a floating sheet is glass and the page shows through
 it softly, as on iOS. At full height it turns solid, so long content stays easy to read. The header buttons draw no
 glass of their own inside a glass sheet.

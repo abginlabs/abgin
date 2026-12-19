@@ -1,0 +1,11 @@
+@import "@abgin/css/standard.css";
+@import "./layout.css";
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}

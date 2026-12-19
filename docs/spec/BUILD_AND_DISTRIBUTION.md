@@ -133,7 +133,8 @@ Not reliable automatically, and requires a safelist:
 **The plugin (D-101).** `@abgin/tailwind` adds the tokens, themes, reset, and base styles to Tailwind's `base`
 layer (in Abgin's own layers inside it), the color tokens as Tailwind colors, and every component, glass, and utility rule as a
 Tailwind component, so Tailwind emits a rule only for a class it finds and every variant applies (`md:btn-lg`). Options:
-`components` (a selection, with what each requires), `glass` (default off), and `prefix` (section 5). Its data is generated
+`components` (a selection, with what each requires), `languages` (design packs to add, such as `glass`; default
+none), and `prefix` (section 5). Its data is generated
 from the built @abgin/css when the package is built, so it has no run-time dependency but `tailwindcss`, a peer.
 
 - **Cascade.** Component rules are inside `@layer abgin` within Tailwind's `utilities` layer, so Tailwind's utilities
@@ -188,6 +189,10 @@ Contract:
   `class` attributes and the final stylesheet does not define. Run it on the pages of an end-to-end test; an empty result is
   the check that production CSS is complete for those pages. Classes added later by script are covered if the page is
   captured after they were added.
+- **Design packs (D-113):** `languages` names the packs to add; each brings its stylesheet and its patches for the
+  selected components. The default is every pack of @abgin/css (`["glass"]`), and `languages: []` builds Standard only.
+  An unknown name throws. A pack from another package is not in `classes.json`: the application imports its stylesheet
+  itself.
 - **Prefix:** `prefix: "ab-"` accepts prefixed names only. The prefixed stylesheets themselves are a build-time transform
   (section 5).
 
@@ -200,7 +205,7 @@ keep their order in every selection, because every entry point starts with the s
 
 - The prefix is optional and empty by default.
 - Standalone CSS: the build rewrites class selectors (`.btn` becomes `.ab-btn`) and configuration
-  attributes (`[data-appearance]` becomes `[data-ab-appearance]`) with a Lightning CSS visitor.
+  attributes (`[data-design]` becomes `[data-ab-design]`) with a Lightning CSS visitor.
 - Tailwind: the plugin accepts a `prefix` option and applies the same rewrite.
 - The prefixed stylesheet declares `--ab-prefix: "ab-"` on `:root`. `@abgin/core` reads it by default.
   If the application supplies an explicit JavaScript prefix, use the same value as the stylesheet.
@@ -224,7 +229,7 @@ keep their order in every selection, because every entry point starts with the s
 | Runtime-switchable | `abgin.css` | Plus `@abgin/glass/loader` (small) | Lazy chunk, loaded only when needed |
 | CDN, standard only | `css/standard.css` from the `@abgin/abgin` package | `abgin.js` and `start()` | No: the glass chunk is never requested (D-100) |
 | CDN | `css/abgin.css` from the `@abgin/abgin` package | `abgin.js` and `start({ glass: true })` | Lazy chunks, loaded only when needed |
-| Tailwind CSS 4 | `@plugin "@abgin/tailwind"` (`glass: true` for the glass appearance) | As in the rows above | As in the rows above |
+| Tailwind CSS 4 | `@plugin "@abgin/tailwind"` (`languages: glass` adds the Glass pack) | As in the rows above | As in the rows above |
 
 A standard-only build must contain zero glass engine modules. `pnpm run size` fails otherwise, and also when the entry
 chunk of a glass page contains an engine module, when motion or a backend is not a chunk of its own, or when an export
@@ -249,7 +254,7 @@ source observation, and rendering resources.
 The loader imports the engine only when all of these hold, evaluated in this order:
 
 1. The application includes the loader (or imports the engine directly).
-2. At least one element resolves to the glass appearance (`data-appearance="glass"` on it or an ancestor).
+2. At least one element resolves to the glass appearance (`data-design="glass"` on it or an ancestor).
 3. The effective quality there is above `lite`.
 4. Reduced transparency (`data-transparency` or media query), increased contrast, and forced colors are
    all off for that element.
@@ -269,7 +274,7 @@ over and disconnects, so the document is never observed twice.
 | Initial DOM | One `querySelectorAll` for glass regions (loader) or surface selectors within glass regions (engine) at start | Yes | Yes |
 | Inserted nodes | `MutationObserver` (`childList`, `subtree`) on the document element; each added element is tested with `matches()` and searched with `querySelectorAll` **within that subtree only** | Yes | Yes |
 | Removed or replaced nodes | Same observer; no subtree walk. After each batch, registered surfaces and backdrop sources are checked with `isConnected` | No | Yes |
-| Configuration attributes | Same observer, `attributeFilter`: `data-appearance`, `data-quality`, `data-transparency` (loader); plus `data-material`, `data-motion`, `data-theme`, `dir`, `data-surface`, `data-backdrop-source`, `data-glass-group`, `data-glass-merge`, `data-glass-morph`, `data-glass-shape`, `data-glass-motion`, `data-glass-drag`, `class`, `open` (engine). Prefixed names when a prefix is configured | Partly | Yes |
+| Configuration attributes | Same observer, `attributeFilter`: `data-design`, `data-quality`, `data-transparency` (loader); plus `data-material`, `data-motion`, `data-theme`, `dir`, `data-surface`, `data-backdrop-source`, `data-glass-group`, `data-glass-merge`, `data-glass-morph`, `data-glass-shape`, `data-glass-motion`, `data-glass-drag`, `class`, `open` (engine). Prefixed names when a prefix is configured | Partly | Yes |
 | Media-query preferences | One `matchMedia` change listener each for `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`, `forced-colors`, `prefers-color-scheme`, and the current `resolution` (re-armed when the pixel ratio changes) | Transparency, contrast, forced colors | All |
 | Popover state | Capturing `toggle` listener on the document (popover state is not an attribute) | No | Yes |
 | Visibility | One `IntersectionObserver` for registered surfaces and sources; `visibilitychange`; `pagehide` and `pageshow` for the back/forward cache | Glass regions only | Yes |
@@ -298,7 +303,7 @@ over and disconnects, so the document is never observed twice.
 | Element inserted | Register matching surfaces and backdrop sources inside it |
 | Element removed | Unregister its surfaces after the batch if still disconnected. The loader releases the idle engine after its grace period, which defaults to two seconds |
 | Element replaced (new instance) | Old instance unregistered, new one registered; a morph runs between two shapes of one element (`data-glass-id`, which would link two elements, is reserved, D-97) |
-| `data-appearance`, `data-quality`, `data-material`, `data-transparency`, `data-motion` | Re-resolve configuration for registered surfaces inside E; run discovery inside E if E became glass |
+| `data-design`, `data-quality`, `data-material`, `data-transparency`, `data-motion` | Re-resolve configuration for registered surfaces inside E; run discovery inside E if E became glass |
 | `data-theme`, `dir` | Mark surfaces inside E dirty (re-read computed tokens and geometry); no discovery |
 | `data-surface` | Register, unregister, or change the role of E |
 | `data-backdrop-source` | Register or unregister E as a source; reclassify surfaces that overlap it |

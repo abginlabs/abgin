@@ -1,0 +1,140 @@
+/* Showcase layout. Only where things sit: what the components look like is the design language's. */
+
+body {
+  margin: 0;
+  background: var(--ab-color-base-200);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-font-sans, system-ui, sans-serif);
+}
+
+.page {
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vi, 3rem) clamp(0.75rem, 3vi, 2rem) 4rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vi, 3.25rem);
+  line-height: 1.1;
+}
+
+.intro p {
+  max-inline-size: 40rem;
+  margin-block: 0.75rem 0;
+}
+
+.intro nav {
+  margin-block-end: 1.5rem;
+}
+
+#dials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.dial {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dial-name {
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vi, 3rem);
+  align-items: start;
+  padding: clamp(1rem, 3vi, 2.5rem);
+  border-radius: var(--ab-radius-container);
+  isolation: isolate;
+}
+
+@media (width < 48rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The scene: one phone-sized app. */
+#scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 44rem;
+  overflow: auto;
+  border: 1px solid color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+  border-radius: calc(var(--ab-radius-container) * 2);
+  background: var(--ab-color-base-100);
+  overscroll-behavior: contain;
+
+  /* A phone shows no scroll bar at rest; the page scrolls with a wheel, touch, or keys as before. */
+  scrollbar-width: none;
+}
+
+#scene > .appbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.scene-body {
+  display: grid;
+  flex: 1;
+  gap: calc(var(--ab-space) * 4);
+  padding: calc(var(--ab-space) * 4);
+}
+
+.scene-heading {
+  margin: calc(var(--ab-space) * 2) 0 0;
+  font-size: 1rem;
+}
+
+.scene-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(var(--ab-space) * 3);
+  align-items: end;
+}
+
+.scene-form .card-body {
+  gap: calc(var(--ab-space) * 3);
+}
+
+#scene > .tabbar-dock {
+  position: sticky;
+  inset-block-end: 0;
+  padding: calc(var(--ab-space) * 3);
+}
+
+/* Close-ups: a few controls at a size where the material shows. */
+.closeups {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  zoom: 1.35;
+}
+
+/* Keep the label beside its switch. */
+.closeups .field-inline {
+  flex-wrap: nowrap;
+}
+
+.closeups > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.closeups h2 {
+  margin: 0;
+  font-size: 0.875rem;
+}

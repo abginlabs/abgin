@@ -1,11 +1,12 @@
 // Configuration model (ARCHITECTURE.md section 6.1, DESIGN_TOKENS.md "Dimensions").
 //
-// The DOM is the only source of truth: configuration lives in attributes, CSS resolves appearance and theme
+// The DOM is the only source of truth: configuration lives in attributes, CSS resolves design and theme
 // through custom-property inheritance, and these functions read the same attributes. Nothing here keeps
 // state, and nothing touches a browser global until a function is called, so importing this module is safe
 // in Node.js and in server-rendered pages.
 
-export type Appearance = "standard" | "glass";
+/** Built-in design languages plus any pack an application loads (D-113). */
+export type Design = "standard" | "glass" | (string & {});
 export type Quality = "lite" | "balanced" | "ultra" | "auto";
 export type Direction = "ltr" | "rtl";
 export type Preference = "auto" | "reduced";
@@ -14,9 +15,16 @@ export type ThemeName = "light" | "dark" | "auto" | (string & {});
 /** Built-in material presets plus any custom preset defined in CSS. */
 export type MaterialName = "regular" | "clear" | "frosted" | "vivid" | (string & {});
 
-export type Dimension = "appearance" | "theme" | "quality" | "material" | "transparency" | "motion";
+/** The shape dial (D-113): how round corners are, from square to twice the built-in radii. */
+export type Shape = "square" | "soft" | "regular" | "round";
+/** The density dial (D-113): control heights, padding, and spacing, a step down or up. */
+export type Density = "compact" | "regular" | "roomy";
 
-export const APPEARANCES: readonly Appearance[] = ["standard", "glass"];
+export type Dimension = "design" | "theme" | "shape" | "density" | "quality" | "material" | "transparency" | "motion";
+
+export const BUILT_IN_DESIGNS: readonly Design[] = ["standard", "glass"];
+export const SHAPES: readonly Shape[] = ["square", "soft", "regular", "round"];
+export const DENSITIES: readonly Density[] = ["compact", "regular", "roomy"];
 export const QUALITIES: readonly Quality[] = ["lite", "balanced", "ultra", "auto"];
 export const PREFERENCES: readonly Preference[] = ["auto", "reduced"];
 export const BUILT_IN_THEMES: readonly ThemeName[] = ["light", "dark", "auto"];
@@ -24,12 +32,22 @@ export const BUILT_IN_MATERIALS: readonly MaterialName[] = ["regular", "clear", 
 
 /** Values in effect when no element sets an attribute. */
 export const DEFAULTS: Readonly<{
-  appearance: Appearance;
+  design: Design;
   theme: ThemeName;
+  shape: Shape;
+  density: Density;
   quality: Quality;
   material: MaterialName;
   direction: Direction;
-}> = Object.freeze({ appearance: "standard", theme: "auto", quality: "auto", material: "regular", direction: "ltr" });
+}> = Object.freeze({
+  design: "standard",
+  theme: "auto",
+  shape: "regular",
+  density: "regular",
+  quality: "auto",
+  material: "regular",
+  direction: "ltr",
+});
 
 /** Media queries that reduce transparency or motion regardless of attributes (D-27: pages can only reduce). */
 export const MEDIA: Readonly<{
@@ -67,11 +85,15 @@ export interface ResolveOptions {
 }
 
 export interface ResolvedConfig {
-  appearance: Appearance;
+  design: Design;
   /** The nearest `data-theme` value (`auto` when none); see `colorScheme` for the scheme in effect. */
   theme: ThemeName;
   /** `light` or `dark` for built-in themes (`auto` follows the system); `null` for a custom theme. */
   colorScheme: "light" | "dark" | null;
+  /** The nearest `data-shape` (`regular` when none). A design pack may set its own roundness under it. */
+  shape: Shape;
+  /** The nearest `data-density` (`regular` when none). */
+  density: Density;
   direction: Direction;
   quality: Quality;
   material: MaterialName;
@@ -91,8 +113,11 @@ export function attributeName(dimension: Dimension, prefix = ""): string {
   return `data-${assertPrefix(prefix)}${dimension}`;
 }
 
-function isAppearance(value: string): value is Appearance {
-  return (APPEARANCES as readonly string[]).includes(value);
+function isShape(value: string): value is Shape {
+  return (SHAPES as readonly string[]).includes(value);
+}
+function isDensity(value: string): value is Density {
+  return (DENSITIES as readonly string[]).includes(value);
 }
 function isQuality(value: string): value is Quality {
   return (QUALITIES as readonly string[]).includes(value);
@@ -170,9 +195,11 @@ export function resolve(node: ConfigNode, options: ResolveOptions = {}): Resolve
   const colorScheme =
     theme === "light" || theme === "dark" ? theme : theme === "auto" ? (media(MEDIA.dark) ? "dark" : "light") : null;
   return {
-    appearance: nearest(node, attributeName("appearance", prefix), isAppearance) ?? DEFAULTS.appearance,
+    design: nearest(node, attributeName("design", prefix), isName) ?? DEFAULTS.design,
     theme,
     colorScheme,
+    shape: nearest(node, attributeName("shape", prefix), isShape) ?? DEFAULTS.shape,
+    density: nearest(node, attributeName("density", prefix), isDensity) ?? DEFAULTS.density,
     direction: resolveDirection(node, options),
     quality: nearest(node, attributeName("quality", prefix), isQuality) ?? DEFAULTS.quality,
     material: nearest(node, attributeName("material", prefix), isName) ?? DEFAULTS.material,
@@ -192,8 +219,10 @@ export interface ConfigTarget {
 
 /** `null` removes the attribute (the element then inherits); omitted dimensions are left unchanged. */
 export interface ConfigureOptions {
-  appearance?: Appearance | null;
+  design?: Design | null;
   theme?: ThemeName | null;
+  shape?: Shape | null;
+  density?: Density | null;
   quality?: Quality | null;
   material?: MaterialName | null;
   transparency?: Preference | null;
@@ -208,8 +237,10 @@ export interface ConfigureTarget {
 }
 
 const CONFIGURABLE: readonly (keyof ConfigureOptions)[] = [
-  "appearance",
+  "design",
   "theme",
+  "shape",
+  "density",
   "quality",
   "material",
   "transparency",
@@ -224,15 +255,17 @@ function isConfigurable(dimension: string): dimension is keyof ConfigureOptions 
 function validate(dimension: keyof ConfigureOptions, value: unknown): asserts value is string {
   const ok =
     typeof value === "string" &&
-    (dimension === "appearance"
-      ? isAppearance(value)
-      : dimension === "quality"
-        ? isQuality(value)
-        : dimension === "transparency" || dimension === "motion"
-          ? isPreference(value)
-          : dimension === "direction"
-            ? value === "ltr" || value === "rtl" || value === "auto"
-            : isName(value));
+    (dimension === "quality"
+      ? isQuality(value)
+      : dimension === "shape"
+        ? isShape(value)
+        : dimension === "density"
+          ? isDensity(value)
+          : dimension === "transparency" || dimension === "motion"
+            ? isPreference(value)
+            : dimension === "direction"
+              ? value === "ltr" || value === "rtl" || value === "auto"
+              : isName(value));
   if (!ok) throw new TypeError(`Invalid value ${JSON.stringify(value)} for ${dimension}.`);
 }
 

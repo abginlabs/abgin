@@ -1,0 +1,23 @@
+/* The Glass page: everything, and a picture behind the stage so the material has something to show. */
+@import "@abgin/css/abgin.css";
+@import "./scene.css";
+@import "@abgin/css/glass/appbar.css";
+@import "@abgin/css/glass/segmented.css";
+@import "@abgin/css/glass/stepper.css";
+@import "@abgin/css/glass/tabbar.css";
+@import "./layout.css";
+
+.stage > .backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* The picture shows through the scene. */
+#scene {
+  background: transparent;
+}

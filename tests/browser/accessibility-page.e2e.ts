@@ -1,4 +1,4 @@
-// The accessibility page (apps/playground/accessibility.html, Phase 08) with one markup in three appearances: standard, the
+// The accessibility page (apps/playground/accessibility.html, Phase 08) with one markup in three designs: standard, the
 // CSS-only glass `lite` tier, and GPU glass. Automated checks cover a part of WCAG 2.2; they are no conformance claim.
 // What needs a person or assistive technology is in docs/spec/ACCESSIBILITY.md.
 
@@ -10,9 +10,9 @@ import { pageErrors } from "./helpers.ts";
 test.describe.configure({ mode: "default", timeout: 120_000 });
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-type Appearance = "standard" | "lite" | "glass";
+type Design = "standard" | "lite" | "glass";
 interface Config {
-  readonly appearance?: Appearance;
+  readonly design?: Design;
   readonly direction?: "ltr" | "rtl";
   readonly theme?: "auto" | "light" | "dark";
   readonly motion?: "auto" | "reduced";
@@ -36,7 +36,7 @@ async function configurePage(page: Page, config: Config): Promise<void> {
   await settled(page);
 }
 
-/** Transitions ended, and in the GPU appearance the first surfaces are drawn. */
+/** Transitions ended, and in the GPU design the first surfaces are drawn. */
 async function settled(page: Page): Promise<void> {
   await page.waitForFunction(() =>
     document.getAnimations().every((a) => a.playState !== "running" || !("transitionProperty" in a)),
@@ -44,7 +44,7 @@ async function settled(page: Page): Promise<void> {
   const gpu = await page.evaluate(() => {
     const root = document.documentElement;
     return (
-      root.dataset["appearance"] === "glass" &&
+      root.dataset["design"] === "glass" &&
       root.dataset["quality"] !== "lite" &&
       root.dataset["transparency"] !== "reduced" &&
       !matchMedia("(forced-colors: active)").matches &&
@@ -78,12 +78,12 @@ async function audit(page: Page, label: string, disabled: string[] = []): Promis
 const AUDITS: readonly [string, Config][] = [
   ["standard light ltr", { theme: "light" }],
   ["standard dark rtl", { theme: "dark", direction: "rtl" }],
-  ["lite light rtl", { appearance: "lite", theme: "light", direction: "rtl" }],
-  ["lite dark ltr", { appearance: "lite", theme: "dark" }],
-  ["gpu light ltr", { appearance: "glass", theme: "light" }],
-  ["gpu dark rtl", { appearance: "glass", theme: "dark", direction: "rtl" }],
-  ["gpu reduced motion", { appearance: "glass", theme: "light", motion: "reduced" }],
-  ["reduced transparency", { appearance: "glass", theme: "light", transparency: "reduced" }],
+  ["lite light rtl", { design: "lite", theme: "light", direction: "rtl" }],
+  ["lite dark ltr", { design: "lite", theme: "dark" }],
+  ["gpu light ltr", { design: "glass", theme: "light" }],
+  ["gpu dark rtl", { design: "glass", theme: "dark", direction: "rtl" }],
+  ["gpu reduced motion", { design: "glass", theme: "light", motion: "reduced" }],
+  ["reduced transparency", { design: "glass", theme: "light", transparency: "reduced" }],
 ];
 for (const [label, config] of AUDITS) {
   test(`no axe violations: ${label}`, async ({ page }) => {
@@ -94,7 +94,7 @@ for (const [label, config] of AUDITS) {
 
 test("no axe violations: increased contrast and forced colors", async ({ page }) => {
   await page.emulateMedia({ contrast: "more" });
-  await openPage(page, { appearance: "glass", theme: "light" });
+  await openPage(page, { design: "glass", theme: "light" });
   await audit(page, "contrast more");
   await page.emulateMedia({ contrast: "no-preference", forcedColors: "active" });
   await settled(page);
@@ -103,7 +103,7 @@ test("no axe violations: increased contrast and forced colors", async ({ page })
   await audit(page, "forced colors", ["color-contrast"]);
 });
 
-test("accessibility tree: the same in every appearance and direction; GPU layers are not in it", async ({ page }) => {
+test("accessibility tree: the same in every design and direction; GPU layers are not in it", async ({ page }) => {
   const errors = pageErrors(page);
   const sections = ["states", "fa", "ar", "en"].map((name) => `[data-sample="${name}"]`);
   const parts = [...sections, "#toolbar", "#form", "#dynamic"];
@@ -116,8 +116,8 @@ test("accessibility tree: the same in every appearance and direction; GPU layers
   const standard = await tree();
   const out: Record<string, Awaited<ReturnType<typeof tree>>> = {};
   for (const [label, config] of [
-    ["lite", { appearance: "lite" }],
-    ["glass", { appearance: "glass" }],
+    ["lite", { design: "lite" }],
+    ["glass", { design: "glass" }],
     ["glass rtl", { direction: "rtl" }],
   ] as const) {
     await configurePage(page, config);
@@ -149,12 +149,12 @@ test("accessibility tree: the same in every appearance and direction; GPU layers
 
 const id = (page: Page) => page.evaluate(() => document.activeElement?.id ?? "");
 
-for (const appearance of ["standard", "lite", "glass"] as const) {
-  test(`keyboard (${appearance}): skip link, Tab order, native activation exactly once, dialog, form, and no focus loss`, async ({
+for (const design of ["standard", "lite", "glass"] as const) {
+  test(`keyboard (${design}): skip link, Tab order, native activation exactly once, dialog, form, and no focus loss`, async ({
     page,
   }) => {
     const errors = pageErrors(page);
-    await openPage(page, { appearance, theme: "light" });
+    await openPage(page, { design, theme: "light" });
     await page.evaluate(() => {
       const log: string[] = [];
       (window as unknown as { log: string[] }).log = log;
@@ -232,13 +232,13 @@ for (const appearance of ["standard", "lite", "glass"] as const) {
     await page.keyboard.press("Enter");
     await expect(page.locator("#sent")).toHaveText("Sent");
     await log();
-    // Focus stays through a change of appearance, theme, direction, and preferences.
+    // Focus stays through a change of design, theme, direction, and preferences.
     await page.locator("#below").focus();
     const kept = await page.evaluate(async () => {
       const root = document.documentElement;
       const changes: [string, string][] = [
-        ["data-appearance", "standard"],
-        ["data-appearance", "glass"],
+        ["data-design", "standard"],
+        ["data-design", "glass"],
         ["data-theme", "dark"],
         ["dir", "rtl"],
         ["data-transparency", "reduced"],
@@ -300,7 +300,7 @@ async function ringPixels(page: Page, target: Locator): Promise<{ changed: numbe
   );
 }
 
-test("focus indicators are visible in every appearance, direction, and preference, and only for keyboard focus", async ({
+test("focus indicators are visible in every design, direction, and preference, and only for keyboard focus", async ({
   page,
 }) => {
   const errors = pageErrors(page);
@@ -312,9 +312,9 @@ test("focus indicators are visible in every appearance, direction, and preferenc
       out[`${label} ${target}`] = await ringPixels(page, page.locator(target));
   };
   await look("standard");
-  await configurePage(page, { appearance: "lite" });
+  await configurePage(page, { design: "lite" });
   await look("lite");
-  await configurePage(page, { appearance: "glass" });
+  await configurePage(page, { design: "glass" });
   await look("glass");
   await configurePage(page, { theme: "dark", direction: "rtl" });
   await look("glass dark rtl");
@@ -342,7 +342,7 @@ test("focus indicators are visible in every appearance, direction, and preferenc
 
 test("forced colors: states stay distinguishable without fills, shadows, or opacity", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
-  await openPage(page, { appearance: "glass" });
+  await openPage(page, { design: "glass" });
   const states = await page.evaluate(() => {
     const probe = (color: string): string => {
       const el = document.createElement("i");
@@ -454,7 +454,7 @@ const problems = (page: Page, target: number) =>
     return list;
   }, target);
 
-test("reflow: no horizontal scrolling, clipped label, or small target from 320 to 1440 px, in both directions and appearances", async ({
+test("reflow: no horizontal scrolling, clipped label, or small target from 320 to 1440 px, in both directions and designs", async ({
   page,
 }, info) => {
   const errors = pageErrors(page);
@@ -462,18 +462,18 @@ test("reflow: no horizontal scrolling, clipped label, or small target from 320 t
   const chromium = info.project.name === "chromium";
   await page.setViewportSize({ width: 1440, height: 900 });
   await openPage(page, { theme: "light" });
-  for (const appearance of ["standard", "glass"] as const)
+  for (const design of ["standard", "glass"] as const)
     for (const direction of ["ltr", "rtl"] as const) {
       await page.setViewportSize({ width: 1440, height: 900 });
-      await configurePage(page, { appearance, direction });
+      await configurePage(page, { design, direction });
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
         await settled(page);
         await page.waitForTimeout(250);
-        out[`${appearance} ${direction} ${width}`] = await problems(page, 24);
+        out[`${design} ${direction} ${width}`] = await problems(page, 24);
         if (chromium && (width === 320 || width === 768 || width === 1440))
           await page.screenshot({
-            path: info.outputPath(`responsive-${width}-${appearance}-${direction}.png`),
+            path: info.outputPath(`responsive-${width}-${design}-${direction}.png`),
             fullPage: width !== 1440,
           });
       }
@@ -485,7 +485,7 @@ test("reflow: no horizontal scrolling, clipped label, or small target from 320 t
 
 test("text resized to 200%, text spacing (WCAG 1.4.12), and landscape phones lose nothing", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await openPage(page, { appearance: "glass", theme: "light" });
+  await openPage(page, { design: "glass", theme: "light" });
   const out: Record<string, string[]> = {};
   for (const [width, height] of [
     [1280, 800],
@@ -532,8 +532,8 @@ test.describe("touch", () => {
     await openPage(page, { theme: "light" });
     const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
     const out: Record<string, unknown> = { coarse };
-    for (const appearance of ["standard", "glass"] as const) {
-      await configurePage(page, { appearance });
+    for (const design of ["standard", "glass"] as const) {
+      await configurePage(page, { design });
       const list = await problems(page, coarse ? 44 : 24);
       await page.evaluate(() => {
         const log: string[] = [];
@@ -546,15 +546,15 @@ test.describe("touch", () => {
       await page.locator("#unpressed").tap();
       await page.locator("#scaled").tap();
       await page.locator("#drag").tap();
-      out[appearance] = {
+      out[design] = {
         problems: list,
         log: await page.evaluate(() => (window as unknown as { log: string[] }).log.splice(0)),
         touchAction: await page.locator("#primary").evaluate((el) => getComputedStyle(el).touchAction),
       };
     }
     test.info().annotations.push({ type: "touch", description: JSON.stringify(out) });
-    for (const appearance of ["standard", "glass"])
-      expect(out[appearance], appearance).toEqual({
+    for (const design of ["standard", "glass"])
+      expect(out[design], design).toEqual({
         problems: [],
         log: ["primary", "unpressed", "scaled", "drag"],
         touchAction: "auto",
@@ -565,7 +565,7 @@ test.describe("touch", () => {
 });
 
 test("text can be selected over and around glass, and drags stay opt-in", async ({ page }) => {
-  await openPage(page, { appearance: "glass", theme: "light" });
+  await openPage(page, { design: "glass", theme: "light" });
   const selected = await page.evaluate(() => {
     const selection = getSelection()!;
     selection.selectAllChildren(document.querySelector('[data-sample="states"]')!.closest("section")!);
@@ -592,7 +592,7 @@ test("text can be selected over and around glass, and drags stay opt-in", async 
 
 test("direction: mirrored layout and glyphs, physical drags, and mixed text in its own order", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
-  await openPage(page, { appearance: "glass", theme: "light" });
+  await openPage(page, { design: "glass", theme: "light" });
   const read = () =>
     page.evaluate(() => {
       const left = (id: string) => document.getElementById(id)!.getBoundingClientRect().left;
@@ -643,7 +643,7 @@ test("direction: mirrored layout and glyphs, physical drags, and mixed text in i
 test("the resizable frame and dynamic content keep every layer aligned", async ({ page }) => {
   const errors = pageErrors(page);
   await page.setViewportSize({ width: 1024, height: 900 });
-  await openPage(page, { appearance: "glass", theme: "light" });
+  await openPage(page, { design: "glass", theme: "light" });
   const out: Record<string, string[]> = {};
   const columns = () =>
     page.locator("#adaptive").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
@@ -681,9 +681,9 @@ test("standard and lite load no engine; the engine loads with GPU glass only", a
   await openPage(page, { theme: "light" });
   const engine = () => scripts.filter((s) => /engine|webgl-backend/.test(s)).length;
   expect(engine()).toBe(0);
-  await configurePage(page, { appearance: "lite" });
+  await configurePage(page, { design: "lite" });
   await page.waitForTimeout(500);
   expect(engine()).toBe(0);
-  await configurePage(page, { appearance: "glass" });
+  await configurePage(page, { design: "glass" });
   expect(engine()).toBeGreaterThan(0);
 });

@@ -61,9 +61,9 @@
 
   .modal-box {
     --ab-modal-padding: calc(var(--ab-space) * 6);
-    --ab-private-modal-fill: var(--ab-color-base-100);
+    --ab-private-modal-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-modal-bg: var(--ab-private-modal-fill);
-    --ab-modal-border: var(--ab-color-border);
+    --ab-modal-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
     --ab-modal-shadow: var(--ab-elevation-4);
     --ab-modal-radius: var(--ab-radius-container);
 
@@ -77,7 +77,8 @@
     border: var(--ab-border-width) solid var(--ab-modal-border);
     border-radius: var(--ab-modal-radius);
     background-color: var(--ab-modal-bg);
-    box-shadow: var(--ab-modal-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-modal-shadow);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: inherit;
     overflow: auto;
     overflow-wrap: break-word;

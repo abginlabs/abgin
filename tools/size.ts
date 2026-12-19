@@ -20,6 +20,10 @@ import { checkMarkup, importCss, selectCss, type ClassManifest } from "../packag
 import { build as buildTailwind } from "../packages/tailwind/tests/compile.ts";
 import { accept, evaluate, failures, table, type BudgetFile } from "./size-budgets.ts";
 
+/** Glass in a stylesheet. A component reading a pack's backdrop slot (D-113) is not glass: Standard leaves it unset. */
+const GLASS_RULES =
+  /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material/;
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = join(ROOT, "tests", "size", "fixtures");
 const BUILD = join(ROOT, "tests", "size", ".build");
@@ -117,6 +121,10 @@ async function buildCss(name: string, entry: string): Promise<{ sizes: Sizes; co
   return { sizes: measure(css), code: css };
 }
 
+// The showcase (D-113) is an application: no package and no fixture may hold its code.
+const SHOWCASE_MODULE = /apps\/showcase\/|@abgin\/showcase/;
+const SHOWCASE_RULES = /\.scene-body\b|\.closeups\b/;
+
 rmSync(BUILD, { recursive: true, force: true });
 const results: FixtureResult[] = [];
 for (const name of readdirSync(FIXTURES).sort()) {
@@ -128,15 +136,16 @@ for (const name of readdirSync(FIXTURES).sort()) {
   if (existsSync(join(dir, "entry.css"))) {
     const built = await buildCss(name, join(dir, "entry.css"));
     css = built.sizes;
-    if (standardOnly && /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(built.code)) {
+    if (standardOnly && GLASS_RULES.test(built.code)) {
       violations.push(`${name}: standard CSS contains glass rules`);
     }
+    if (SHOWCASE_RULES.test(built.code)) violations.push(`${name}: CSS contains showcase rules`);
   }
   if (existsSync(join(dir, "entry.ts"))) {
     js = await buildJs(name, join(dir, "entry.ts"));
     for (const chunk of js) {
       for (const id of chunk.modules) {
-        if (/^experiments\//.test(id) || (standardOnly && /@abgin\/glass/.test(id)))
+        if (/^experiments\//.test(id) || SHOWCASE_MODULE.test(id) || (standardOnly && /@abgin\/glass/.test(id)))
           violations.push(`${name}: ${chunk.file} contains ${id}`);
         if (
           LOADER_FIXTURES.has(name) &&
@@ -212,6 +221,10 @@ const registry = (
 const classes = published("classes.json") as ClassManifest;
 const bare = (await generated("empty", imports("tokens.css", "base.css"))).sizes;
 const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.css", "glass/base.css"))).sizes;
+/** A CSS-only design pack (D-113): the Legible test pack stands for any pack without patches. */
+const pack = (
+  await generated("pack-legible", readFileSync(join(ROOT, "tests", "packs", "legible", "legible.css"), "utf8"))
+).sizes;
 const minus = (a: Sizes, b: Sizes): Sizes => ({
   min: a.min - b.min,
   gzip: a.gzip - b.gzip,
@@ -221,8 +234,7 @@ const componentSizes: ComponentSize[] = [];
 const componentViolations: string[] = [];
 for (const c of registry) {
   const own = await generated(c.name, imports("tokens.css", "base.css", `components/${c.name}.css`));
-  if (/backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(own.code))
-    componentViolations.push(`components/${c.name}.css contains glass rules`);
+  if (GLASS_RULES.test(own.code)) componentViolations.push(`components/${c.name}.css contains glass rules`);
   // Importing one component brings the classes of that component and of no other. Conditions (`:where(.btn)`) define nothing.
   let selectors = own.code;
   while (/\([^()]*\)/.test(selectors)) selectors = selectors.replace(/\([^()]*\)/g, "");
@@ -274,7 +286,7 @@ interface ApplicationSize {
 const applicationSizes: ApplicationSize[] = [];
 for (const [name, markup] of Object.entries(APPLICATIONS)) {
   const sources = [{ name: "page.html", text: markup }];
-  const selection = selectCss({ manifest: classes, sources, glass: false });
+  const selection = selectCss({ manifest: classes, sources, languages: [] });
   const standard = await generated(`app-${name}`, importCss(selection));
   const withGlass = await generated(`app-${name}-glass`, importCss(selectCss({ manifest: classes, sources })));
   for (const missing of checkMarkup({ manifest: classes, css: standard.code, markup: sources }))
@@ -417,6 +429,13 @@ for (const chunk of standalone.chunks.filter((c) => c.kind === "entry")) {
   for (const id of chunk.modules)
     if (/@abgin\/glass/.test(id)) distributionViolations.push(`abgin: ${chunk.file} contains ${id}`);
 }
+for (const name of readdirSync(join(ROOT, "packages"))) {
+  const manifest = join(ROOT, "packages", name, "package.json");
+  if (!existsSync(manifest)) continue;
+  const pkg = JSON.parse(readFileSync(manifest, "utf8")) as Record<string, Record<string, string> | undefined>;
+  for (const field of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"])
+    if (pkg[field]?.["@abgin/showcase"]) distributionViolations.push(`${name}: ${field} names @abgin/showcase`);
+}
 const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
 // Keep the default catalog fixture comparable with earlier builds. Optional components are measured separately.
 const requiredClasses = registry.filter((c) => !c.optional).flatMap((c) => classes.components[c.name]?.classes ?? []);
@@ -435,10 +454,7 @@ async function tailwind(candidates: readonly string[], options = ""): Promise<Si
     minify: true,
     targets: TAILWIND_TARGETS,
   });
-  if (
-    !options.includes("glass") &&
-    /backdrop-filter|--ab-private-glass|--ab-private-in-glass|data-material/.test(code.toString())
-  )
+  if (!options.includes("glass") && GLASS_RULES.test(code.toString()))
     distributionViolations.push("@abgin/tailwind: standard output contains glass rules");
   return measure(code.toString());
 }
@@ -446,7 +462,7 @@ const tailwindSizes = {
   base: await tailwind([]),
   button: await tailwind(["btn", "btn-primary"]),
   all: await tailwind(allClasses),
-  glass: await tailwind(allClasses, "glass: true;"),
+  glass: await tailwind(allClasses, "languages: glass;"),
 };
 
 const byName = new Map(results.map((r) => [r.name, r]));
@@ -473,6 +489,7 @@ const measured: Record<string, number> = {
   ...Object.fromEntries(applicationSizes.map((a) => [`css-app-${a.name}`, a.standard.brotli])),
   "css-standard": cssBrotli("standard-css"),
   "css-glass-lite": cssBrotli("glass-lite") - cssBrotli("standard-css"),
+  "css-pack": pack.brotli,
   "css-all": cssBrotli("glass-lite"),
   "js-core": jsBrotli("core-only"),
   "js-core-root": jsBrotli("core-root"),

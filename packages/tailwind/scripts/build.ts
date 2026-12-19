@@ -32,7 +32,7 @@ const CSS = join(dirname(createRequire(import.meta.url).resolve("@abgin/css/pack
 export const PREFIX = "abginprefix0-";
 /** Stands for the base classes of the glass components the plugin includes. */
 export const ANCHORS = "%abgin-anchors%";
-const LAYERS = ["components", "appearance", "utilities"] as const;
+const LAYERS = ["components", "design", "utilities"] as const;
 /**
  * Classes that a behavior adds to the page, which no source file contains: their rules are registered under the base
  * class of the component (the tabs behavior creates the mark of the selected tab, `.tabs-indicator`).
@@ -231,7 +231,7 @@ for (let grown = true; grown;) {
   grown = more.length > 0;
 }
 glassAnchored.sort((a, b) => a.order - b.order);
-const glassAppearance = glassGlobal.filter((e) => !glassAnchored.includes(e));
+const glassDesign = glassGlobal.filter((e) => !glassAnchored.includes(e));
 
 const all: Entry[] = [
   ...standard.flatMap((c) => c.rules),
@@ -263,14 +263,14 @@ const data = {
   colors,
   // The order of Abgin's layers inside Tailwind's base layer, as @abgin/css declares it.
   base: [
-    { [`@layer ${GLOBAL_LAYERS.map((l) => `abgin.${l}`).join(", ")}, abgin.appearance`]: {} },
+    { [`@layer ${GLOBAL_LAYERS.map((l) => `abgin.${l}`).join(", ")}, abgin.design`]: {} },
     ...globalStyles(tokens),
     ...globalStyles(base),
   ],
   glassBase: [
     ...globalStyles(glassBaseNodes),
     {
-      "@layer abgin.appearance": glassAppearance.map((e) => {
+      "@layer abgin.design": glassDesign.map((e) => {
         let body: CssObject = declarations(e.declarations);
         for (const condition of [...e.conditions].reverse()) body = { [condition]: body };
         return { [prefixList(e.source)]: body };

@@ -1,6 +1,6 @@
 // Phase 07 motion in real browsers (D-79): press, hover, focus, drag, animated morph, merge, and scale, through the real
 // input events, the layer's pixels (against the CPU reference of the deformed shape), and the DOM. Also: no stuck states,
-// native activation, reduced motion, isolation from the standard and lite appearances, direction, context loss, removal,
+// native activation, reduced motion, isolation from the standard and lite designs, direction, context loss, removal,
 // and no frames, uploads, contexts, or listeners beyond what the motion needs.
 
 import { expect, test, type Page } from "@playwright/test";
@@ -19,7 +19,7 @@ function pageErrors(page: Page): string[] {
 const STAGE = (inner: string, attrs = "", region = "") => `
   <div id="stage" ${attrs} style="position: relative; width: 800px; height: 420px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 800px; height: 420px">
-    <div id="region" data-appearance="glass" data-theme="light" ${region}>${inner}</div>
+    <div id="region" data-design="glass" data-theme="light" ${region}>${inner}</div>
   </div>`;
 
 const at = (id: string, x: number, y: number, w: number, h: number, css = "", attrs = "") =>
@@ -1422,7 +1422,7 @@ test("isolation: standard and lite surfaces get no motion attributes, listeners,
     await glassPage(
       page,
       mode === "standard"
-        ? html.replace('data-appearance="glass"', 'data-appearance="standard"')
+        ? html.replace('data-design="glass"', 'data-design="standard"')
         : html.replace('id="region"', 'id="region" data-quality="lite"'),
     );
     requests.length = 0;
@@ -2002,7 +2002,7 @@ test("motion page (apps/playground/motion.html): every control drives the implem
   await action("scale").click();
   await expect(diagnostics).toContainText(/animated\s+layer\s+layer\s+1\.(?!00)/, { timeout: 4000 });
   await expect(diagnostics).toContainText(/animated\s+layer\s+layer\s+1\.00x1\.00/, { timeout: 6000 });
-  // Preference, preset, appearance, renderer.
+  // Preference, preset, design, renderer.
   const radio = (name: string) => page.getByRole("radio", { name, exact: true });
   await radio("reduced").check();
   await expect(diagnostics).toContainText(/button\s+layer.*reduced/);

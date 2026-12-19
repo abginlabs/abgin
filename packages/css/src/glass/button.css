@@ -5,7 +5,7 @@
    standard fill (the glass weight is 0), so loading glass CSS never changes standard rendering. Inside a glass
    surface (--ab-private-in-glass is empty) the button draws no material of its own: no glass on glass. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   .btn {
     /* Semantic tint: the modifier's color at its glass alpha, raised to the legibility floor (D-58). Invalid
        (and therefore skipped) when the button has no semantic color. Floors are raise-only: the derived private
@@ -50,7 +50,14 @@
     );
 
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
-    box-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+    box-shadow: var(
+      --ab-private-in-glass,
+      var(
+        --ab-private-control-edge,
+        var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
+        var(--ab-btn-shadow)
+      )
+    );
     /* Glass shape (D-76): data-glass-shape or --ab-glass-radius in the glass appearance, the component's radius
        otherwise. Squircle corners where the browser supports corner-shape (circular elsewhere). */
     border-radius: var(--ab-private-shape-radius, var(--ab-btn-radius, var(--ab-radius-control)));
@@ -164,7 +171,7 @@
     --ab-btn-bg: transparent;
     --ab-private-btn-lift: 0;
     backdrop-filter: none;
-    box-shadow: none;
+    box-shadow: var(--ab-private-btn-add), var(--ab-btn-shadow);
   }
   .btn-link:where(:hover, :active) {
     background-color: transparent;
@@ -172,7 +179,10 @@
 
   /* The focus halo must survive the edge highlight above. */
   .btn:where(:focus-visible) {
-    box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    box-shadow:
+      0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
+      var(--ab-btn-shadow);
   }
 
   @media (forced-colors: active) {

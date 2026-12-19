@@ -112,9 +112,9 @@ an adapter, or application code). It does not import `css`.
 
 ### 6.1 Configuration resolution
 
-- Attributes on any element: `data-appearance`, `data-theme`, `data-quality`, `data-material`,
+- Attributes on any element: `data-design`, `data-theme`, `data-quality`, `data-material`,
   `data-transparency`, `data-motion`, plus the standard `dir`. Names gain the class prefix when one is configured
-  (`data-ab-appearance`). Values are listed in [DESIGN_TOKENS.md](DESIGN_TOKENS.md#dimensions).
+  (`data-ab-design`). Values are listed in [DESIGN_TOKENS.md](DESIGN_TOKENS.md#dimensions).
 - CSS resolves appearance and theme by custom-property inheritance; no JavaScript is involved.
 - JavaScript resolves the same values with `element.closest()` and reads computed custom properties
   when it must agree exactly with CSS.
@@ -282,6 +282,64 @@ separate future project (D-36).
 | Attribute-based configuration conflicts with other libraries using `data-theme` | Prefix option also prefixes attributes |
 | `tsc` emit misses bundler features (asset imports) | Packages contain no non-JS asset imports; CSS ships as separate files |
 | Toolchain updates change type-aware lint support | Verify compiler and lint compatibility before upgrading (D-30) |
+
+## 11. Design languages
+
+This section describes the target that [D-113](../DECISIONS.md) sets. It is built in the steps of
+[roadmap phase 15](../ROADMAP.md#15-design-languages); until a step lands, the other specifications describe what is
+built.
+
+A design language is data, never component code. One attribute, `data-design`, picks it for an element and everything
+inside it, so the same markup, classes, and behaviors serve every language, and languages mix on one page.
+
+```text
+Markup and behaviors      components (one stylesheet each), @abgin/ui behaviors
+        | read
+Surface contract          bar, control, overlay, container, well
+                          slots: fill, sheen, edge, shadow, shadow-pressed, backdrop, depth
+        ^ fill in                              ^ override
+Language packs            standard, glass      Dials: data-theme, data-shape, data-density, motion tokens
+```
+
+| Part | What it is | Lives in |
+|---|---|---|
+| Surface contract | The slot tokens of each surface role, and the shared light direction `--ab-light-angle` | `@abgin/css` tokens |
+| Language pack | One CSS file of slot values, scoped to `[data-design="<name>"]`, and a JSON manifest: dial defaults, nesting, an optional engine, optional patches | `@abgin/css` for built-in packs; any package for others |
+| Patch | A small stylesheet for one component in one pack, selected only when both are | Beside its pack |
+| Engine | Optional rendering code a pack names in its manifest, loaded on demand (Glass: the optical engine) | Its own package |
+| Dials | `data-shape` and `data-density`; a pack sets their defaults and the application can override each | `@abgin/css` tokens |
+
+Rules:
+
+1. Components never name a language, and packs never select a component, except in a patch.
+2. A variant changes structure; a language changes material.
+3. Every pack passes the same conformance test: every slot set, contrast held for each role in light and dark, and
+   reduced transparency, more contrast, forced colors, and reduced motion handled.
+4. A build holds the components it uses, the packs it lists, and their patches; a standard-only build holds no byte
+   of any pack.
+
+### Layers
+
+| Layer | What it is | Ships as |
+|---|---|---|
+| Foundations | Tokens, themes, dials, the surface contract, base styles | `@abgin/css` |
+| Primitives | The smallest pieces: layout helpers, `data-surface`, and the focus, overlay, and positioning runtime | `@abgin/css`, `@abgin/ui` |
+| Components | Anything with its own CSS or behavior | One stylesheet and, if needed, one behavior module each |
+| Blocks | Arrangements of components with no CSS of their own | Markup an application copies or a command writes |
+| Layouts | Page skeletons; those that need CSS (shell, screen) are components | Markup, as blocks |
+| Templates | Whole pages | The starters of `@abgin/create` (D-111) |
+
+Blocks, layouts, and templates cost nothing until an application uses one, because they are its own markup.
+
+### Showcase
+
+`apps/showcase` is a private application, separate from the playground, with one page for each language: a shared
+scene built from public components only, and a stage of the language's own (backdrop, headline, close-ups). No
+package imports it, and the size check fails if a package fixture holds its code.
+
+The scene lives in `src/scene.ts` and every page draws it the same way; a page adds only its own stylesheet, stage,
+and, for Glass, the engine. A new language gets a page by copying `glass.html` and its two `src/` files and changing
+the attribute, the stylesheet, and the words. Run it with `pnpm run showcase`.
 
 ## References
 

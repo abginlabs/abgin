@@ -6,9 +6,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
 
-const page = (appearance: string): string => `
+const page = (design: string): string => `
   <style>*, *::before, *::after { transition: none !important }</style>
-  <div data-appearance="${appearance}" style="padding: 2rem; display: grid; gap: 2rem; justify-items: start">
+  <div data-design="${design}" style="padding: 2rem; display: grid; gap: 2rem; justify-items: start">
     <input class="checkbox" id="c" type="checkbox" aria-label="c">
     <input class="radio" id="o" type="radio" aria-label="o">
     <input class="range" id="r" type="range" value="50" aria-label="r" style="inline-size: 20rem">
@@ -45,9 +45,9 @@ const thumbSize = (p: Page): Promise<number> =>
     return width;
   });
 
-for (const appearance of ["standard", "glass"] as const)
-  test(`checkbox and radio give under a press and spring back (${appearance})`, async ({ page: p }) => {
-    await open(p, [CSS.all], page(appearance));
+for (const design of ["standard", "glass"] as const)
+  test(`checkbox and radio give under a press and spring back (${design})`, async ({ page: p }) => {
+    await open(p, [CSS.all], page(design));
     for (const id of ["c", "o"]) {
       expect(["none", "1"]).toContain(await scaleOf(p, id));
       expect(Number(await held(p, id, () => scaleOf(p, id)))).toBeCloseTo(0.9, 2);
@@ -86,9 +86,9 @@ const SELECTION = [
   `${DIST}/glass/tabbar.css`,
 ];
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>';
-const selection = (appearance: string, still = true): string => `
+const selection = (design: string, still = true): string => `
   ${still ? "<style>*, *::before, *::after { transition: none !important }</style>" : ""}
-  <div data-appearance="${appearance}" style="padding: 2rem; display: grid; gap: 2rem">
+  <div data-design="${design}" style="padding: 2rem; display: grid; gap: 2rem">
     <fieldset class="segmented" id="s" style="inline-size: 24rem"><legend class="visually-hidden">View</legend>
       <label class="segmented-item" id="day"><input type="radio" name="s" checked>Day</label>
       <label class="segmented-item"><input type="radio" name="s">Week</label>
@@ -110,9 +110,9 @@ const mark = (p: Page, id: string) =>
 /** A rim is drawn: the lens edge has a color you can see. */
 const rimmed = (shadow: string): boolean => !/^oklch\(0 0 none \/ 0\)/.test(shadow) && shadow !== "none";
 
-for (const appearance of ["standard", "glass"] as const)
-  test(`the selection stretches toward the segment you pick and settles on it (${appearance})`, async ({ page: p }) => {
-    await open(p, [CSS.all, ...SELECTION], selection(appearance, false));
+for (const design of ["standard", "glass"] as const)
+  test(`the selection stretches toward the segment you pick and settles on it (${design})`, async ({ page: p }) => {
+    await open(p, [CSS.all, ...SELECTION], selection(design, false));
     const rest = await mark(p, "s");
     await p.locator("#month").click();
     // Hold the transitions part way, while the leading edge is ahead of the trailing one.
@@ -129,7 +129,7 @@ for (const appearance of ["standard", "glass"] as const)
     expect(moving).toBe(2);
     const middle = await mark(p, "s");
     expect(middle.width).toBeGreaterThan(rest.width * 1.3);
-    if (appearance === "glass") {
+    if (design === "glass") {
       expect(middle.scale).not.toBe("1");
       expect(rimmed(middle.shadow)).toBe(true);
     } else {
@@ -189,8 +189,8 @@ test("with reduced motion the selection jumps to the new segment and never grows
   expect(await held(p, "month", async () => (await mark(p, "s")).scale)).toBe("1");
 });
 
-const tabsPage = (orientation: string, appearance = "standard"): string => `
-  <div data-appearance="${appearance}" style="padding: 2rem; inline-size: 36rem">
+const tabsPage = (orientation: string, design = "standard"): string => `
+  <div data-design="${design}" style="padding: 2rem; inline-size: 36rem">
     <div class="tabs tabs-soft" id="tabs">
       <div class="tabs-list" role="tablist" aria-label="Account" aria-orientation="${orientation}">
         <button type="button" class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Profile</button>
@@ -282,9 +282,9 @@ test("a tab gives a little under a press and springs back", async ({ page: p }) 
   expect(["none", "1"]).toContain(await scaleOf(p, "t2"));
 });
 
-const buttons = (appearance: string, theme = "light"): string => `
+const buttons = (design: string, theme = "light"): string => `
   <style>*, *::before, *::after { transition: none !important }</style>
-  <div data-appearance="${appearance}" data-theme="${theme}" style="padding: 2rem; display: flex; gap: 1rem">
+  <div data-design="${design}" data-theme="${theme}" style="padding: 2rem; display: flex; gap: 1rem">
     <button class="btn" id="n">Share</button>
     <button class="btn btn-primary" id="b">Save</button>
     <button class="btn btn-ghost" id="g">Cancel</button>
