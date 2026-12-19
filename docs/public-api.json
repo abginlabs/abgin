@@ -69,8 +69,6 @@
       },
       "declarations": {
         ".": [
-          "APPEARANCES",
-          "Appearance",
           "BUILT_IN_MATERIALS",
           "BUILT_IN_THEMES",
           "ConfigNode",
@@ -79,6 +77,8 @@
           "ConfigureTarget",
           "DEFAULTS",
           "DEFAULT_SPRING",
+          "DESIGNS",
+          "Design",
           "Dimension",
           "Direction",
           "FrameScheduler",
@@ -134,8 +134,6 @@
           "velocityOf"
         ],
         "./config": [
-          "APPEARANCES",
-          "Appearance",
           "BUILT_IN_MATERIALS",
           "BUILT_IN_THEMES",
           "ConfigNode",
@@ -143,6 +141,8 @@
           "ConfigureOptions",
           "ConfigureTarget",
           "DEFAULTS",
+          "DESIGNS",
+          "Design",
           "Dimension",
           "Direction",
           "MEDIA",
@@ -1867,7 +1867,7 @@
       "values": "`light`, `dark`, `auto`, or a custom name"
     },
     {
-      "name": "data-appearance",
+      "name": "data-design",
       "values": "`standard`, `glass`"
     },
     {

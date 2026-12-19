@@ -200,7 +200,7 @@ keep their order in every selection, because every entry point starts with the s
 
 - The prefix is optional and empty by default.
 - Standalone CSS: the build rewrites class selectors (`.btn` becomes `.ab-btn`) and configuration
-  attributes (`[data-appearance]` becomes `[data-ab-appearance]`) with a Lightning CSS visitor.
+  attributes (`[data-design]` becomes `[data-ab-design]`) with a Lightning CSS visitor.
 - Tailwind: the plugin accepts a `prefix` option and applies the same rewrite.
 - The prefixed stylesheet declares `--ab-prefix: "ab-"` on `:root`. `@abgin/core` reads it by default.
   If the application supplies an explicit JavaScript prefix, use the same value as the stylesheet.
@@ -249,7 +249,7 @@ source observation, and rendering resources.
 The loader imports the engine only when all of these hold, evaluated in this order:
 
 1. The application includes the loader (or imports the engine directly).
-2. At least one element resolves to the glass appearance (`data-appearance="glass"` on it or an ancestor).
+2. At least one element resolves to the glass appearance (`data-design="glass"` on it or an ancestor).
 3. The effective quality there is above `lite`.
 4. Reduced transparency (`data-transparency` or media query), increased contrast, and forced colors are
    all off for that element.
@@ -269,7 +269,7 @@ over and disconnects, so the document is never observed twice.
 | Initial DOM | One `querySelectorAll` for glass regions (loader) or surface selectors within glass regions (engine) at start | Yes | Yes |
 | Inserted nodes | `MutationObserver` (`childList`, `subtree`) on the document element; each added element is tested with `matches()` and searched with `querySelectorAll` **within that subtree only** | Yes | Yes |
 | Removed or replaced nodes | Same observer; no subtree walk. After each batch, registered surfaces and backdrop sources are checked with `isConnected` | No | Yes |
-| Configuration attributes | Same observer, `attributeFilter`: `data-appearance`, `data-quality`, `data-transparency` (loader); plus `data-material`, `data-motion`, `data-theme`, `dir`, `data-surface`, `data-backdrop-source`, `data-glass-group`, `data-glass-merge`, `data-glass-morph`, `data-glass-shape`, `data-glass-motion`, `data-glass-drag`, `class`, `open` (engine). Prefixed names when a prefix is configured | Partly | Yes |
+| Configuration attributes | Same observer, `attributeFilter`: `data-design`, `data-quality`, `data-transparency` (loader); plus `data-material`, `data-motion`, `data-theme`, `dir`, `data-surface`, `data-backdrop-source`, `data-glass-group`, `data-glass-merge`, `data-glass-morph`, `data-glass-shape`, `data-glass-motion`, `data-glass-drag`, `class`, `open` (engine). Prefixed names when a prefix is configured | Partly | Yes |
 | Media-query preferences | One `matchMedia` change listener each for `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`, `forced-colors`, `prefers-color-scheme`, and the current `resolution` (re-armed when the pixel ratio changes) | Transparency, contrast, forced colors | All |
 | Popover state | Capturing `toggle` listener on the document (popover state is not an attribute) | No | Yes |
 | Visibility | One `IntersectionObserver` for registered surfaces and sources; `visibilitychange`; `pagehide` and `pageshow` for the back/forward cache | Glass regions only | Yes |
@@ -298,7 +298,7 @@ over and disconnects, so the document is never observed twice.
 | Element inserted | Register matching surfaces and backdrop sources inside it |
 | Element removed | Unregister its surfaces after the batch if still disconnected. The loader releases the idle engine after its grace period, which defaults to two seconds |
 | Element replaced (new instance) | Old instance unregistered, new one registered; a morph runs between two shapes of one element (`data-glass-id`, which would link two elements, is reserved, D-97) |
-| `data-appearance`, `data-quality`, `data-material`, `data-transparency`, `data-motion` | Re-resolve configuration for registered surfaces inside E; run discovery inside E if E became glass |
+| `data-design`, `data-quality`, `data-material`, `data-transparency`, `data-motion` | Re-resolve configuration for registered surfaces inside E; run discovery inside E if E became glass |
 | `data-theme`, `dir` | Mark surfaces inside E dirty (re-read computed tokens and geometry); no discovery |
 | `data-surface` | Register, unregister, or change the role of E |
 | `data-backdrop-source` | Register or unregister E as a source; reclassify surfaces that overlap it |

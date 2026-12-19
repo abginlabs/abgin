@@ -354,14 +354,14 @@ const look = (page: Page, id: string): Promise<Look> =>
     };
   }, id);
 
-for (const appearance of ["standard", "glass"] as const)
-  test(`disabled components fade and stop answering the pointer (${appearance})`, async ({ page }) => {
+for (const design of ["standard", "glass"] as const)
+  test(`disabled components fade and stop answering the pointer (${design})`, async ({ page }) => {
     const optional = components.filter((c) => c.optional);
     const sheets = [
-      appearance === "standard" ? CSS.standard : CSS.all,
+      design === "standard" ? CSS.standard : CSS.all,
       ...optional.flatMap((c) => [
         `${DIST}/${c.css}`,
-        ...(appearance === "glass" && c.glass ? [`${DIST}/${c.glass}`] : []),
+        ...(design === "glass" && c.glass ? [`${DIST}/${c.glass}`] : []),
       ]),
     ];
     await open(page, sheets, "");
@@ -374,14 +374,14 @@ for (const appearance of ["standard", "glass"] as const)
     for (const [i, c] of CASES.entries()) {
       const name = `${c.component} (${c.off})`;
       await page.evaluate(
-        ([on, off, appearance]) => {
+        ([on, off, design]) => {
           document.body.innerHTML = `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>
-            <div data-appearance="${appearance}" style="padding: 2rem; inline-size: 30rem">
+            <div data-design="${design}" style="padding: 2rem; inline-size: 30rem">
               <div id="on">${on}</div><div id="off">${off}</div></div>`;
           document.querySelector("#on #p")!.id = "enabled";
           document.querySelector("#off #p")!.id = "disabled";
         },
-        [c.html.replace(" {off}", ""), c.html.replace("{off}", c.off), appearance] as const,
+        [c.html.replace(" {off}", ""), c.html.replace("{off}", c.off), design] as const,
       );
       const enabled = await look(page, "enabled");
       const rest = await look(page, "disabled");

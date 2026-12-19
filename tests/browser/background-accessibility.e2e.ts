@@ -84,14 +84,14 @@ test("a Standard Background has no script, GPU context, DOM observer, or animati
   await expect(page.locator("canvas, [data-abgin-layer]")).toHaveCount(0);
 });
 
-for (const appearance of ["standard", "glass"]) {
-  test(`Background examples retain accessible controls in ${appearance}`, async ({ page }) => {
+for (const design of ["standard", "glass"]) {
+  test(`Background examples retain accessible controls in ${design}`, async ({ page }) => {
     await page.goto("/apps/playground/dist/background.html");
-    // Set the appearance without a native select interaction, which can crash headless Firefox during axe.
+    // Set the design without a native select interaction, which can crash headless Firefox during axe.
     await page.locator("html").evaluate((root, value) => {
-      root.setAttribute("data-appearance", value);
-    }, appearance);
-    await expect(page.locator("html")).toHaveAttribute("data-appearance", appearance);
+      root.setAttribute("data-design", value);
+    }, design);
+    await expect(page.locator("html")).toHaveAttribute("data-design", design);
     await expect(page.getByRole("img")).toHaveCount(0);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations).toEqual([]);

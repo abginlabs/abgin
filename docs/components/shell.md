@@ -125,6 +125,6 @@ the slide-in panel comes from the right.
 
 ## Standard and glass
 
-The shell has no material of its own; it places the panels. With `data-appearance="glass"`, the sidebar is a glass bar
+The shell has no material of its own; it places the panels. With `data-design="glass"`, the sidebar is a glass bar
 over your [Background](../BACKGROUND.md), and `shell-inset` gives it the space to float. Keep the content column on the
 standard material for long reading, as Apple's guidance recommends.

@@ -225,7 +225,7 @@ describe("the component registry (D-88)", () => {
     }
   });
 
-  it("has one class for both appearances", () => {
+  it("has one class for both designs", () => {
     const all = Object.values(manifest.components).flatMap((c) => c.classes);
     expect(all.filter((c) => /glass|standard/.test(c))).toEqual([]);
   });

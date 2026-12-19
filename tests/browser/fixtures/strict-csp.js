@@ -10,7 +10,7 @@ document.addEventListener("securitypolicyviolation", (event) => {
 root.dataset.errors = "[]";
 
 if (mode !== "standard") {
-  root.dataset.appearance = "glass";
+  root.dataset.design = "glass";
   root.dataset.quality = mode;
 }
 

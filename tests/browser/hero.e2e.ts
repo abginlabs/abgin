@@ -190,17 +190,17 @@ test("in Windows high contrast a cover lays a plain backdrop under the text", as
   expect(shade).toBe("none");
 });
 
-for (const appearance of ["standard", "glass"] as const)
+for (const design of ["standard", "glass"] as const)
   for (const theme of ["light", "dark"] as const)
-    test(`heroes meet automated accessibility checks (${appearance}, ${theme})`, async ({ page }) => {
+    test(`heroes meet automated accessibility checks (${design}, ${theme})`, async ({ page }) => {
       await open(page, SHEETS);
       await page.evaluate(
-        ([appearance, theme, html]) => {
-          Object.assign(document.documentElement.dataset, { appearance, theme });
+        ([design, theme, html]) => {
+          Object.assign(document.documentElement.dataset, { design, theme });
           document.body.innerHTML = html!;
         },
         [
-          appearance,
+          design,
           theme,
           `<main>${HERO()}${HERO("hero-cover", "60rem", "cover-").replace("Wake up", "Slow down")}</main>`,
         ],

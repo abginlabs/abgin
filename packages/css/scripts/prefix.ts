@@ -6,7 +6,7 @@ import { transform, type Selector, type SelectorComponent } from "lightningcss";
 
 export const CONFIG_ATTRIBUTES: readonly string[] = [
   "data-theme",
-  "data-appearance",
+  "data-design",
   "data-quality",
   "data-material",
   "data-transparency",

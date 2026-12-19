@@ -111,7 +111,7 @@ test("pages, filter, details, tabs, and toolbar", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("loads the behaviors the page has, no engine in the standard appearance, and the engine for glass", async ({
+test("loads the behaviors the page has, no engine in the standard design, and the engine for glass", async ({
   page,
 }) => {
   const scripts: string[] = [];
@@ -127,7 +127,7 @@ test("loads the behaviors the page has, no engine in the standard appearance, an
       scripts.some((s) => s.startsWith(`${name}-`)),
       `${name} in ${scripts.join()}`,
     ).toBe(true);
-  await settings(page, { appearance: "glass" });
+  await settings(page, { design: "glass" });
   await expect(page.locator(".navbar > [data-abgin-layer]")).toHaveCount(1, { timeout: 15_000 });
   await expect.poll(() => page.locator("#tools [data-abgin-shared]").count(), { timeout: 15_000 }).toBeGreaterThan(1);
   // Overlays over the glass page work as before.
@@ -137,12 +137,12 @@ test("loads the behaviors the page has, no engine in the standard appearance, an
   await page.getByRole("button", { name: "Ada" }).click();
   await expect(page.locator("#account")).toBeVisible();
   await page.keyboard.press("Escape");
-  await settings(page, { appearance: "standard" });
+  await settings(page, { design: "standard" });
   await expect(page.locator("[data-abgin-layer]")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test("direction, theme, and appearance change while overlays are open", async ({ page }) => {
+test("direction, theme, and design change while overlays are open", async ({ page }) => {
   const errors = await openPage(page);
   await page.getByRole("button", { name: "Settings" }).click();
   const drawer = (): Promise<{ left: number; right: number }> =>
@@ -154,7 +154,7 @@ test("direction, theme, and appearance change while overlays are open", async ({
   await page.selectOption("#direction", "rtl");
   await expect.poll(async () => Math.round((await drawer()).left)).toBe(0);
   await page.selectOption("#theme", "dark");
-  await page.selectOption("#appearance", "lite");
+  await page.selectOption("#design", "lite");
   await expect(page.locator("#settings")).toBeVisible();
   expect(await page.locator("#settings").evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
   await page.getByRole("button", { name: "Done" }).click();
@@ -175,11 +175,11 @@ test("direction, theme, and appearance change while overlays are open", async ({
   expect(errors).toEqual([]);
 });
 
-for (const [appearance, theme, direction] of [
+for (const [design, theme, direction] of [
   ["standard", "light", "ltr"],
   ["lite", "dark", "rtl"],
 ] as const)
-  test(`no axe violations: ${appearance}, ${theme}, ${direction}, closed and with a dialog, a menu, and a toast`, async ({
+  test(`no axe violations: ${design}, ${theme}, ${direction}, closed and with a dialog, a menu, and a toast`, async ({
     page,
   }) => {
     // Four analyses of a whole page: slow where several browsers share the machine.
@@ -194,7 +194,7 @@ for (const [appearance, theme, direction] of [
       );
     };
     await openPage(page);
-    await settings(page, { appearance, theme, direction });
+    await settings(page, { design, theme, direction });
     expect(await audit()).toEqual([]);
     await page.locator("#new").focus();
     await page.keyboard.press("Enter");

@@ -193,7 +193,7 @@ other side, and the toggle's chevrons point the other way. Put it first in the r
 
 ## Standard and glass
 
-In Standard, the sidebar is a solid panel in the theme's base color. With `data-appearance="glass"`, it becomes a bar
+In Standard, the sidebar is a solid panel in the theme's base color. With `data-design="glass"`, it becomes a bar
 surface: CSS glass in the `lite` quality and optical glass in `balanced` and `ultra`, over a declared
 [Background](../BACKGROUND.md). Buttons and badges inside it draw no glass of their own, which avoids glass on glass.
 Large glass panels read best with `data-material="frosted"` on the sidebar. For the see-through look of iOS 27, use

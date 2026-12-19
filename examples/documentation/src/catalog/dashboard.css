@@ -6,11 +6,11 @@
 }
 
 /* Glass needs something behind it to show. */
-html[data-appearance="glass"] .dash {
+html[data-design="glass"] .dash {
   background: none;
 }
 
-html[data-appearance="glass"] .dash::before {
+html[data-design="glass"] .dash::before {
   content: "";
   position: fixed;
   inset: 0;

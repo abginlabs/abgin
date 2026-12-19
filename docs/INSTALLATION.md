@@ -46,7 +46,7 @@ npm run dev
 
 Open `http://127.0.0.1:4314/`. Select **Open the draft** to navigate to the release notes on the same page.
 The link uses `btn btn-primary`, `style.css` imports `@abgin/css/standard.css`, and the page sets
-`data-appearance="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
+`data-design="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
 HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the install with `npm ci`.
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
@@ -209,16 +209,16 @@ await app.ready;
 - **Clipboard:** Import `mountClipboard` from `@abgin/ui/clipboard` and mount it on your document or shadow root.
   See the [Clipboard usage](../packages/ui/README.md#clipboard) for secure-context requirements and lifecycle.
 
-## 4. Theme, direction, appearance
+## 4. Theme, direction, design
 
-Set theme, direction, and appearance independently on the root element or a subtree.
+Set theme, direction, and design independently on the root element or a subtree.
 
 ```html
-<html data-theme="auto" dir="rtl" data-appearance="standard">
+<html data-theme="auto" dir="rtl" data-design="standard">
 <section data-theme="dark">…</section>
 ```
 
-`configure({ theme, direction, appearance })` from `@abgin/core/config` writes them. `auto` follows the system color scheme.
+`configure({ theme, direction, design })` from `@abgin/core/config` writes them. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
@@ -229,7 +229,7 @@ text colors, the dark version, and the glass floors, and checks the contrast. Pu
 
 ## 5. Glass
 
-For Glass, keep the markup and add `data-appearance="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
+For Glass, keep the markup and add `data-design="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
 or enable the Tailwind plugin's `glass: true` option. CSS Glass works without JavaScript. To opt in to the GPU renderer
 with the standalone bundle, call `start()` with the Glass option.
 

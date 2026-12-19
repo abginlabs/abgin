@@ -50,7 +50,7 @@ export interface Component extends ComponentMeta {
   /** Further classes of the component whose names the catalog fixes (`tab` of the tabs). */
   readonly classes?: readonly string[];
   readonly modifiers?: Modifiers;
-  /** JavaScript the component needs, in both appearances, and the module of `@abgin/ui` that has it. */
+  /** JavaScript the component needs, in both designs, and the module of `@abgin/ui` that has it. */
   readonly javascript?: "none" | "optional" | "required";
   readonly module?: string;
   /** Components whose classes its JavaScript writes, so a scan of an application's sources cannot see them. */

@@ -1,7 +1,7 @@
 // `@abgin/tailwind`: the Tailwind CSS 4 plugin (D-101). `@plugin "@abgin/tailwind";` adds the tokens and themes as base
 // styles, the color tokens as Tailwind colors (`bg-primary`), and every component class as a Tailwind component: emitted
 // only when Tailwind finds the class in the sources, and usable with variants (`md:btn-lg`). Options select the
-// components, add the glass appearance, and set a class prefix. The CSS comes from @abgin/css when this package is built
+// components, add the glass design, and set a class prefix. The CSS comes from @abgin/css when this package is built
 // (scripts/build.ts); the plugin needs nothing else at run time.
 
 import plugin from "tailwindcss/plugin";
@@ -10,7 +10,7 @@ import data, { type CssObject, type Entry } from "#data";
 export interface AbginTailwindOptions {
   /** Components to include, by name (`button`, `modal`), as a list or a comma-separated string. Default: all. */
   readonly components?: readonly string[] | string;
-  /** Adds the glass appearance (`data-appearance="glass"`): its tokens and the glass rules of the components. */
+  /** Adds the glass design (`data-design="glass"`): its tokens and the glass rules of the components. */
   readonly glass?: boolean | "true" | "false";
   /** A class prefix, as `@abgin/css` applies it (`ab-` -> `.ab-btn`, `[data-ab-theme]`). Default: none. */
   readonly prefix?: string;

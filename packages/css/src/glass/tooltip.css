@@ -1,6 +1,6 @@
 /* Tooltip, glass: an overlay surface. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   /* @include overlay-glass tooltip */
   .tooltip {
     border-radius: var(--ab-private-shape-radius, var(--ab-tooltip-radius));

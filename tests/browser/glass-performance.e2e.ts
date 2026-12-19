@@ -57,7 +57,7 @@ const STAGE = ({ buttons = 8, attrs = "", source = "image", extra = "", css = ""
     ${source === "image" ? `<img id="src" data-backdrop-source alt="">` : `<canvas id="src" data-backdrop-source width="500" height="250"></canvas>`}
     ${extra}
     <div id="content"><div id="above"></div>
-      <div id="region" data-appearance="glass" data-theme="light" ${attrs}>
+      <div id="region" data-design="glass" data-theme="light" ${attrs}>
         ${list.map((style, i) => `<button type="button" class="btn" id="b${String(i)}" style="${style}">Button ${String(i)}</button>`).join("\n        ")}
       </div>
     </div>
@@ -560,10 +560,7 @@ test("modules: CSS-only pages request no script; repeated switching requests eve
   expect(await page.locator(".btn").evaluate((el) => getComputedStyle(el).backdropFilter)).not.toBe("none");
   expect(scripts).toEqual([]);
 
-  await glassPage(
-    page,
-    STAGE({ buttons: 4, attrs: "" }).replace('data-appearance="glass"', 'data-appearance="standard"'),
-  );
+  await glassPage(page, STAGE({ buttons: 4, attrs: "" }).replace('data-design="glass"', 'data-design="standard"'));
   scripts.length = 0;
   const r = await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -575,13 +572,13 @@ test("modules: CSS-only pages request no script; repeated switching requests eve
     const region = document.getElementById("region")!;
     const runs: unknown[] = [];
     for (let i = 0; i < 6; i++) {
-      region.dataset["appearance"] = "glass";
+      region.dataset["design"] = "glass";
       await h.waitFor(() => loader.controller?.stats().layered === 4, 8000);
       const glass = {
         listeners: h.documentListeners(),
         layers: document.querySelectorAll("[data-abgin-layer]").length,
       };
-      region.dataset["appearance"] = "standard";
+      region.dataset["design"] = "standard";
       await h.waitFor(() => loader.state === "idle", 8000);
       await h.frames(2);
       runs.push({
@@ -847,7 +844,7 @@ test("performance lab (apps/playground/performance.html): the controls build the
   await expect(term("Level of auto surfaces")).toHaveText(/^balanced \(initial, 0 changes\)$/);
   expect((await files()).filter((f) => /^(engine|webgl-backend|motion-scene)/.test(f))).toHaveLength(3);
 
-  // Without motion the motion chunk is not loaded; in the standard appearance, nothing is.
+  // Without motion the motion chunk is not loaded; in the standard design, nothing is.
   await page.getByLabel("without motion").check();
   await expect(status).toHaveText("Ready", { timeout: 20_000 });
   expect((await files()).filter((f) => /^(engine|webgl-backend|motion-scene)/.test(f))).toHaveLength(2);

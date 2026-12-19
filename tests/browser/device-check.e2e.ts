@@ -53,7 +53,7 @@ test("the app scene blurs its bars in Glass, and the run without blur has none",
       }),
     );
   };
-  expect(await filters("appearance=standard")).toEqual(["none", "none"]);
-  for (const filter of await filters("appearance=glass")) expect(filter).toContain("blur(");
-  expect(await filters("appearance=glass&transparency=reduced")).toEqual(["none", "none"]);
+  expect(await filters("design=standard")).toEqual(["none", "none"]);
+  for (const filter of await filters("design=glass")) expect(filter).toContain("blur(");
+  expect(await filters("design=glass&transparency=reduced")).toEqual(["none", "none"]);
 });

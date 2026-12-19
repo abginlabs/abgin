@@ -1,7 +1,7 @@
 /* Tabs, glass: the track of soft tabs is a bar surface, with the mark of the selection in it. With data-surface="container" the
    track has no material, and the mark itself is the glass, over whatever is behind the tabs. */
 
-@layer abgin.appearance {
+@layer abgin.design {
   .tabs-soft > .tabs-list:where(:not([data-surface="container"])) {
     --ab-tabs-bg: var(
       --ab-private-in-glass,

@@ -73,7 +73,7 @@ export async function setup({ n, source = "image", media = [1200, 640], quality 
     </style>
     <div id="stage" style="position: relative; width: 1200px; height: 640px">${element}
       <div style="position: relative"><div id="above"></div>
-        <div id="region" data-appearance="glass" data-theme="light" ${quality ? `data-quality="${quality}"` : ""}>
+        <div id="region" data-design="glass" data-theme="light" ${quality ? `data-quality="${quality}"` : ""}>
           <div id="grid">${Array.from({ length: n }, (_, i) => `<button type="button" class="btn">Button ${i}</button>`).join("")}</div>
         </div>
       </div>
