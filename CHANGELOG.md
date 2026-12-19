@@ -119,6 +119,14 @@
   them as well. Before, shares that were the same in both built-in themes were written into the rules.
 - The theme builder names every row of options (Grays, Density, Glass, Motion), its reset button says "Use built-in",
   and the corners show a percentage. Its browser tests now run in WebKit too.
+- Two new starter pages in the examples, built only from Abgin components: a dashboard
+  ([dashboard.html](examples/documentation/dashboard.html)) with figures, a sales chart, best sellers, and a table of
+  orders you can search, page through, and change from a menu on each row; and a landing page
+  ([landing.html](examples/documentation/landing.html)) with a hero, features, steps, stories, prices that switch
+  between monthly and yearly, questions, and a sign-up form. Both work in Standard and Glass, light and dark, and fit a
+  phone. With Fern, they are the starters for new apps.
+- Text hidden with `visually-hidden` inside a `table-scroll` no longer makes the page wider on a phone. The scroller is
+  positioned now, so the hidden text stays inside it.
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it
