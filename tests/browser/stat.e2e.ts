@@ -13,22 +13,27 @@ const FIGURES = (extra = ""): string =>
     <div><dt>Orders</dt><dd>412</dd><dd>Up 6% from last week</dd></div>
     <div><dt>Rating</dt><dd>4.8<small> / 5</small></dd><dd>1,204 reviews</dd></div>
   </dl>`;
-// Red lines on a white surface with no edge of its own, so the lines are easy to count.
-const RED_LINES = "#stat { --ab-stat-line: rgb(255 0 0); --ab-stat-border: transparent; --ab-stat-bg: #fff }";
+// Red lines on a white surface with no edge of its own, so the lines are easy to count. The text is hidden: Chrome on
+// Windows draws the edges of letters in color, and an orange edge would count as a line.
+const RED_LINES =
+  "#stat { --ab-stat-line: rgb(255 0 0); --ab-stat-border: transparent; --ab-stat-bg: #fff } #stat * { color: transparent }";
 
 /** How many separate red lines a one-pixel strip of the screen crosses. */
 async function redLines(page: Page, clip: { x: number; y: number; width: number; height: number }): Promise<number> {
   const png = await page.screenshot({ clip, animations: "disabled" });
   return page.evaluate(async (base64) => {
     const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${base64}`)).blob());
-    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    // Playwright's WebKit on Windows has no OffscreenCanvas.
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
     const context = canvas.getContext("2d")!;
     context.drawImage(bitmap, 0, 0);
     const pixels = context.getImageData(0, 0, bitmap.width, bitmap.height).data;
     let lines = 0;
     let inside = false;
     for (let i = 0; i < pixels.length; i += 4) {
-      const red = pixels[i]! > 180 && pixels[i + 1]! < 120 && pixels[i + 2]! < 120;
+      const red = pixels[i]! > 230 && pixels[i + 1]! < 60 && pixels[i + 2]! < 60;
       if (red && !inside) lines++;
       inside = red;
     }

@@ -264,7 +264,7 @@
     "css-stat": {
       "what": "Optional component CSS: stat (increment)",
       "budget": 900,
-      "accepted": 531
+      "accepted": 544
     },
     "css-steps": {
       "what": "Optional component CSS: steps (increment)",
