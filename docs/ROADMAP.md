@@ -117,9 +117,9 @@ Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked befor
    `--ab-light-angle`. Gate: every test passes in four browsers.
 3. Add the surface slots with today's values and move the components onto them, with the focus halo in front of a
    component's own shadow. The slots arrive together with the components that read them, so no token ships unused:
-   `sheen`, `backdrop`, and `depth` come with step 4, and the recessed surfaces (wells) wait for step 5. Gate: no
-   screenshot differs in four browsers, Standard grows by 150 bytes (Brotli) at most, and the accessibility tests
-   pass.
+   `backdrop` comes with step 4, `sheen` and `depth` with the first pack that sets them, and the recessed surfaces
+   (wells) wait for step 5. Gate: no screenshot differs in four browsers, Standard grows by 150 bytes (Brotli) at
+   most, and the accessibility tests pass.
 4. Rebuild Glass as the first pack, with patches only where a component really differs. Gate: Glass screenshots are
    unchanged, Glass lite stays at or under 3.1 KB, and the engine tests pass.
 5. Open the switch: pack manifests, `languages` in `selectCss()`, size fixtures and a conformance test for packs.

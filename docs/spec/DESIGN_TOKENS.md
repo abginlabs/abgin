@@ -289,21 +289,33 @@ Optical adaptation changes tint, dimming, edge light, and scattering (D-75).
 A design language paints components through these slots (D-113). Nothing sets them in Standard: each component reads
 them with its own value as the fallback, so Standard looks exactly as before and costs a few bytes.
 
-| Slot | Read by | Fallback |
-|---|---|---|
-| `--ab-surface-overlay-fill`, `-edge`, `-shadow` | menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette; tooltips read the shadow only (their fill is inverted) | `base-100`, `border`, `--ab-elevation-2` to `-4` |
-| `--ab-surface-bar-fill`, `-edge`, `-shadow` | navbar, toolbar, tab bar, sidebar | `base-100`, `border`, `--ab-elevation-2` (sidebar: none) |
-| `--ab-surface-control-fill`, `-shadow` | carousel, sheet and app bar buttons; buttons read the shadow only (their fill is their color) | each component's soft fill, `--ab-elevation-2` or none |
-| `--ab-surface-control-shadow-pressed` | buttons while pressed | the button's shadow |
-| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) | `base-100`, `border`, `--ab-elevation-1` |
+| Slot | Read by |
+|---|---|
+| `--ab-surface-overlay-fill`, `-edge`, `-shadow`, `-backdrop` | menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette; tooltips read the shadow and the backdrop only (their fill is inverted) |
+| `--ab-surface-bar-fill`, `-edge`, `-shadow`, `-backdrop` | navbar, toolbar, tab bar, sidebar |
+| `--ab-surface-control-fill`, `-shadow` | carousel, sheet and app bar buttons; buttons read the shadow only (their fill is their color) |
+| `--ab-surface-control-shadow-pressed` | buttons while pressed |
+| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) |
 
-A slot sets the whole role: a pack that sets `--ab-surface-overlay-shadow` gives menus and modals the same shadow.
-A pack that wants steps keeps the slot unset and redefines `--ab-elevation-1` to `-4` instead.
+`fill` and `edge` replace the component's own fill and border color. `backdrop` is a `backdrop-filter`. `shadow` is
+different: it holds the layers a pack adds in front of the component's own shadow, written as a list that ends in a
+comma (`--ab-surface-bar-shadow: inset 0 1px 0 white,;`). The component's own shadow comes from its height, the
+`--ab-elevation-1` to `-4` tokens, which a pack redefines to change how every raised surface looks. A surface with no
+shadow of its own (`none`) stays flat: the pack adds nothing to it. `shadow-pressed` takes the place of `shadow` while
+a button is pressed.
+
+A slot sets the whole role: a pack that sets `--ab-surface-overlay-fill` gives menus and modals the same fill.
+
+Glass is the first pack to set them. It declares the overlay and bar slots on each surface, so they resolve against
+the surface's nesting and its own material tokens: nested in glass, an overlay is opaque and a bar has no material of
+its own. Outside glass, or with reduced transparency, each of its slots is invalid and the component keeps its own
+value.
 
 Not on slots yet: recessed surfaces (search field, segmented control, stepper, tabs list, app bar group) and text
 fields, checkboxes, radios, and toggles. They are wells, pressed into the page, and the first test packs decide whether
-they become a role of their own (ROADMAP.md phase 15, step 5). The `sheen`, `backdrop`, and `depth` slots arrive with
-Glass as the first pack (step 4), which is the first to set them.
+they become a role of their own (ROADMAP.md phase 15, step 5). Until then Glass paints them, and the round carousel,
+sheet, and app bar buttons, with patches. The `sheen` and `depth` slots arrive in step 5 with the first pack that sets
+them.
 
 ## Surface materials
 

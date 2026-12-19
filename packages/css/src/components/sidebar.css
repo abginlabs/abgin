@@ -18,7 +18,7 @@
     --ab-sidebar-fg: var(--ab-color-base-content);
     --ab-sidebar-muted: var(--ab-color-muted);
     --ab-sidebar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
-    --ab-sidebar-shadow: var(--ab-surface-bar-shadow, none);
+    --ab-sidebar-shadow: none;
     --ab-sidebar-radius: 0;
     --ab-sidebar-item-radius: max(var(--ab-radius-indicator), calc(var(--ab-sidebar-radius) - var(--ab-sidebar-inset)));
     --ab-sidebar-item-bg: transparent;
@@ -44,7 +44,8 @@
     border-inline-end-width: var(--ab-border-width);
     border-radius: var(--ab-sidebar-radius);
     background-color: var(--ab-sidebar-bg);
-    box-shadow: var(--ab-sidebar-shadow);
+    box-shadow: var(--ab-surface-bar-shadow,) var(--ab-sidebar-shadow);
+    backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-sidebar-fg);
     font-size: var(--ab-sidebar-font-size);
     overflow: hidden auto;
@@ -240,7 +241,7 @@
   /* Floating: an inset panel with its own corners and shadow, as on iPadOS and macOS. */
   .sidebar-floating {
     --ab-sidebar-radius: var(--ab-radius-container);
-    --ab-sidebar-shadow: var(--ab-surface-bar-shadow, var(--ab-elevation-3));
+    --ab-sidebar-shadow: var(--ab-elevation-3);
 
     margin: calc(var(--ab-space) * 3);
     border-width: var(--ab-border-width);

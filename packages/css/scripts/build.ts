@@ -31,6 +31,7 @@ import {
   nestedSurfaceCss,
   type ComponentMeta,
   type SurfaceEntry,
+  type SurfaceRole,
 } from "./surfaces.ts";
 import {
   cssName,
@@ -489,7 +490,8 @@ ${glassTextRules(":root, [data-theme], [data-design], [data-transparency]")}
   :root [data-abgin-motion~="dragging"] { user-select: none; -webkit-user-select: none; }
 }
 
-${nestedSurfaceCss(materialSurfaces(components))}`;
+${nestedSurfaceCss(materialSurfaces(components))}
+${glassSlotRules(manifest(components).surfaces)}`;
 }
 
 const fill = (thickness: string, standard: string): string =>
@@ -523,6 +525,48 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
 `;
 }
 
+/**
+ * Glass as a pack (D-113): the slots of overlays and bars, declared on each surface so they resolve there, against its
+ * nesting and its own material tokens. Outside glass, or with reduced transparency, every slot is invalid and the
+ * component keeps its own value. Nested in glass, an overlay is opaque and a bar has no material of its own.
+ */
+export function glassSlotRules(entries: readonly SurfaceEntry[]): string {
+  const of = (role: SurfaceRole): string =>
+    entries
+      .filter((e) => hostsMaterial(e) && e.role === role)
+      .map((e) => e.selector)
+      .join(", ");
+  const glassFill = (thickness: string): string =>
+    `color-mix(in oklab, var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-${thickness}-thickness)) * 100%), transparent)`;
+  const rules: string[] = [];
+  const overlays = of("overlay");
+  if (overlays)
+    rules.push(`  :where(${overlays}) {
+    --ab-private-overlay-opaque: var(--ab-private-in-glass) var(--ab-color-base-100);
+    --ab-surface-overlay-fill: var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-private-overlay-opaque, var(--ab-material-text-fill));
+    --ab-surface-overlay-shadow: var(--ab-private-control-edge),;
+    --ab-surface-overlay-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter));
+    --ab-private-text-contrast: var(--ab-material-text-contrast);
+    --ab-private-glass-fill: ${glassFill("overlay")};
+  }`);
+  const bars = of("bar");
+  if (bars)
+    rules.push(`  :where(${bars}) {
+    --ab-private-bar-nested: var(--ab-private-in-glass) none,;
+    --ab-surface-bar-fill: var(--ab-private-in-glass, var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill));
+    --ab-surface-bar-shadow: var(--ab-private-bar-nested, var(--ab-private-control-edge),);
+    --ab-surface-bar-backdrop: var(--ab-private-in-glass, var(--ab-private-bar-filter));
+    --ab-private-text-contrast: var(--ab-material-text-contrast);
+    --ab-private-glass-fill: ${glassFill("bar")};
+  }`);
+  return rules.length
+    ? `@layer abgin.design {
+${rules.join("\n")}
+}
+`
+    : "";
+}
+
 /** The glass shape tokens, resolved on each surface. */
 function surfaceShapeRules(surfaces: string): string {
   return `  /* Resolved on each surface, so the shape applies in the glass design only: in the standard design both
@@ -550,7 +594,8 @@ export function optionalSurfaceCss(entries: readonly SurfaceEntry[]): string {
 @layer abgin.tokens {
 ${surfaceTokenRules("", surfaces, large || surfaces)}${surfaceShapeRules(surfaces)}}
 
-${nestedSurfaceCss(material, false)}`;
+${nestedSurfaceCss(material, false)}
+${glassSlotRules(material)}`;
 }
 
 /** Lightning CSS pass for the release targets; warnings fail the build. */

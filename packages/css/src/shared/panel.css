@@ -8,7 +8,7 @@
   --ab-NAME-bg: var(--ab-private-NAME-fill);
   --ab-NAME-fg: var(--ab-color-base-content);
   --ab-NAME-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
-  --ab-NAME-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-3));
+  --ab-NAME-shadow: var(--ab-elevation-3);
   --ab-NAME-radius: var(--ab-radius-container);
 
   max-inline-size: min(var(--ab-NAME-max-size), 100vi - var(--ab-space) * 4);
@@ -17,7 +17,8 @@
   border: var(--ab-border-width) solid var(--ab-NAME-border);
   border-radius: var(--ab-NAME-radius);
   background-color: var(--ab-NAME-bg);
-  box-shadow: var(--ab-NAME-shadow);
+  box-shadow: var(--ab-surface-overlay-shadow,) var(--ab-NAME-shadow);
+  backdrop-filter: var(--ab-surface-overlay-backdrop,);
   color: var(--ab-NAME-fg);
   font-size: var(--ab-text-sm);
   line-height: var(--ab-leading-normal);

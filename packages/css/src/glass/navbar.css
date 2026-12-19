@@ -1,7 +1,6 @@
 /* Navbar, glass: a bar surface. */
 
 @layer abgin.design {
-  /* @include bar-glass navbar */
   .navbar {
     border-radius: var(--ab-private-shape-radius, var(--ab-navbar-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));

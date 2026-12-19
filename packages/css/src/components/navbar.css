@@ -8,7 +8,7 @@
     --ab-private-navbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-navbar-bg: var(--ab-private-navbar-fill);
     --ab-navbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
-    --ab-navbar-shadow: var(--ab-surface-bar-shadow, var(--ab-elevation-2));
+    --ab-navbar-shadow: var(--ab-elevation-2);
     --ab-navbar-radius: 0;
 
     container: ab-navbar / inline-size;
@@ -24,7 +24,8 @@
     border-block-end-width: var(--ab-border-width);
     border-radius: var(--ab-navbar-radius);
     background-color: var(--ab-navbar-bg);
-    box-shadow: var(--ab-navbar-shadow);
+    box-shadow: var(--ab-surface-bar-shadow,) var(--ab-navbar-shadow);
+    backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-color-base-content);
     font-size: var(--ab-private-text, var(--ab-control-text-md));
   }
