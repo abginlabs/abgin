@@ -109,13 +109,15 @@ test("stacked, the circles line up on the start side and the line goes down", as
   await expect(items.nth(0).locator("small")).toHaveCSS("display", "block");
 });
 
-test("a link makes the whole step a link, circle included", async ({ page }) => {
+test("a link makes the whole step a link, circle included", async ({ page, browserName }) => {
   await open(
     page,
     SHEETS,
     `<ol class="steps" id="steps" aria-label="Setup"><li><a href="#account">Account</a></li><li aria-current="step">Profile</li></ol>`,
   );
-  await page.keyboard.press("Tab");
+  // Safari leaves links out of the Tab order, so there the link takes the focus from script.
+  if (browserName === "webkit") await page.getByRole("link", { name: "Account" }).focus();
+  else await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Account" })).toBeFocused();
   await expect(page.getByRole("link", { name: "Account" })).toHaveCSS("outline-style", "solid");
   const step = (await page.locator("#steps > li").first().boundingBox())!;
