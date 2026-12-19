@@ -284,6 +284,27 @@ Elevation levels describe distance from the content plane; each level maps to a 
 Values are `box-shadow` lists in OKLCH with alpha. Both appearances use the authored elevation values.
 Optical adaptation changes tint, dimming, edge light, and scattering (D-75).
 
+## Surface slots
+
+A design language paints components through these slots (D-113). Nothing sets them in Standard: each component reads
+them with its own value as the fallback, so Standard looks exactly as before and costs a few bytes.
+
+| Slot | Read by | Fallback |
+|---|---|---|
+| `--ab-surface-overlay-fill`, `-edge`, `-shadow` | menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette; tooltips read the shadow only (their fill is inverted) | `base-100`, `border`, `--ab-elevation-2` to `-4` |
+| `--ab-surface-bar-fill`, `-edge`, `-shadow` | navbar, toolbar, tab bar, sidebar | `base-100`, `border`, `--ab-elevation-2` (sidebar: none) |
+| `--ab-surface-control-fill`, `-shadow` | carousel, sheet and app bar buttons; buttons read the shadow only (their fill is their color) | each component's soft fill, `--ab-elevation-2` or none |
+| `--ab-surface-control-shadow-pressed` | buttons while pressed | the button's shadow |
+| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) | `base-100`, `border`, `--ab-elevation-1` |
+
+A slot sets the whole role: a pack that sets `--ab-surface-overlay-shadow` gives menus and modals the same shadow.
+A pack that wants steps keeps the slot unset and redefines `--ab-elevation-1` to `-4` instead.
+
+Not on slots yet: recessed surfaces (search field, segmented control, stepper, tabs list, app bar group) and text
+fields, checkboxes, radios, and toggles. They are wells, pressed into the page, and the first test packs decide whether
+they become a role of their own (ROADMAP.md phase 15, step 5). The `sheen`, `backdrop`, and `depth` slots arrive with
+Glass as the first pack (step 4), which is the first to set them.
+
 ## Surface materials
 
 Materials are defined per surface role (`bar`, `control`, `overlay`, `container`). The same tokens exist in
@@ -659,7 +680,8 @@ preference always win: no springs, deformation, movement, or drag. Invalid value
 
 The indicator applies to focusable elements. It fades in and grows out from the element's edge over
 `--ab-duration-fast`, and appears at once with reduced motion. Components that set `box-shadow` keep the halo in their
-`:focus-visible` rule. It is two-toned (color plus halo) so it keeps at least 3:1 contrast against unknown
+`:focus-visible` rule, in front of their own shadow, so a design language's shadow and a field's invalid ring stay
+visible while the element has focus (D-113). It is two-toned (color plus halo) so it keeps at least 3:1 contrast against unknown
 backdrops, including glass [K3]. It is never translucent and never blurred. Over an unknown adjacent color the
 indicator is weakest where that color's luminance lies between the two tones; it then keeps the square root of
 the ring-to-halo ratio. The ring must therefore contrast at least 9:1 with the halo (Phase 01 R01: the light

@@ -1701,8 +1701,11 @@ Deviations from D-33 and their reasons:
   the place of `--ab-optics-light-angle`). A pack works its shadows out from the depth of a surface and that angle, so
   most packs set a few numbers and no shadow lists. In Standard, depth 1 to 4 are today's elevations, 0 is flat, and 5
   is the top layer.
-- **Components:** a surface rule reads the slots of its role. The focus ring moves from `box-shadow` to `outline`, so
-  it never competes with a pack's shadows. Pseudo-elements stay the component's own (the button's spinner and pressed
+- **Components:** a surface rule reads the slots of its role, with today's value as the fallback, so Standard sets no
+  slot and looks the same. The focus ring is an `outline` already; its halo stays a `box-shadow` and goes in front of
+  the component's own shadow instead of replacing it, so it never competes with a pack's shadows. (The first draft
+  moved the halo to `outline` as well. An element has only one outline, so the ring and the halo couldn't both live
+  there.) Pseudo-elements stay the component's own (the button's spinner and pressed
   ring); a pack paints gloss and texture with `sheen`, which needs no element. Variants (`soft`, `outline`, `ghost`,
   `link`) and the semantic colors keep their shared formulas and read the slots. A variant changes structure; a
   language changes material.

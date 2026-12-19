@@ -61,10 +61,10 @@
 
   .modal-box {
     --ab-modal-padding: calc(var(--ab-space) * 6);
-    --ab-private-modal-fill: var(--ab-color-base-100);
+    --ab-private-modal-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-modal-bg: var(--ab-private-modal-fill);
-    --ab-modal-border: var(--ab-color-border);
-    --ab-modal-shadow: var(--ab-elevation-4);
+    --ab-modal-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
+    --ab-modal-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-4));
     --ab-modal-radius: var(--ab-radius-container);
 
     display: flex;

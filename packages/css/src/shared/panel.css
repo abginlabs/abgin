@@ -4,11 +4,11 @@
    the point a script measured (@abgin/ui/position sets transform-origin). */
 .CLASS {
   --ab-private-NAME-grow: 0.5;
-  --ab-private-NAME-fill: var(--ab-color-base-100);
+  --ab-private-NAME-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
   --ab-NAME-bg: var(--ab-private-NAME-fill);
   --ab-NAME-fg: var(--ab-color-base-content);
-  --ab-NAME-border: var(--ab-color-border);
-  --ab-NAME-shadow: var(--ab-elevation-3);
+  --ab-NAME-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
+  --ab-NAME-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-3));
   --ab-NAME-radius: var(--ab-radius-container);
 
   max-inline-size: min(var(--ab-NAME-max-size), 100vi - var(--ab-space) * 4);

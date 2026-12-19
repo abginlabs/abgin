@@ -92,8 +92,11 @@
   }
   .appbar-group > .appbar-button {
     --ab-appbar-bg: transparent;
+    --ab-appbar-shadow: none;
   }
   .appbar-button {
+    --ab-private-appbar-fill: var(--ab-surface-control-fill, var(--ab-color-base-200));
+    --ab-appbar-shadow: var(--ab-surface-control-shadow, none);
     --ab-icon-size: 1.375rem;
 
     display: inline-flex;
