@@ -310,6 +310,10 @@
       "page": "settings.html",
       "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/settings.ts", "src/catalog/settings.css"],
       "components": {
+        "color-well": {
+          "anchor": "color-well",
+          "interaction": "native"
+        },
         "list": {
           "anchor": "list",
           "interaction": "native"

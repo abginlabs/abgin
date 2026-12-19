@@ -196,6 +196,19 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    component: "color-well",
+    html: '<input class="color-well" type="color" value="#0a84ff" aria-label="Color" id="p" {off}>',
+    off: "disabled",
+  },
+  {
+    // One swatch of a row.
+    component: "color-well",
+    html: `<fieldset class="color-well-group"><legend class="visually-hidden">Tag</legend>
+      <input class="color-well color-well-primary" type="radio" name="c" aria-label="Blue" checked>
+      <input class="color-well color-well-error" type="radio" name="c" aria-label="Red" id="p" {off}></fieldset>`,
+    off: "disabled",
+  },
+  {
     // The whole calendar, when its input is disabled. The days are what @abgin/ui/calendar draws.
     component: "calendar",
     html: `<div class="calendar" id="p" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day" {off}>

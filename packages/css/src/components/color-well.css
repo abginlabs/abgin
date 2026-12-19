@@ -1,0 +1,188 @@
+/* Color well: a round button that shows a color and opens the system's color picker, as on iOS.
+   <input class="color-well" type="color" value="#0a84ff" aria-label="Highlight color">
+   A rainbow ring says "tap to pick any color", and the color you picked fills the middle. The same class on radio
+   buttons makes swatches, a few colors to choose from; a color class or --ab-color-well-color gives each its color:
+   <fieldset class="color-well-group">
+     <legend>Tag color</legend>
+     <input class="color-well color-well-primary" type="radio" name="tag" value="primary" aria-label="Blue" checked>
+     <input class="color-well" type="radio" name="tag" value="rose" aria-label="Rose" style="--ab-color-well-color: #e5484d">
+   </fieldset>
+   The chosen swatch gets a ring in its own color. Both draw the ring and the color inside the same circle, so a row of
+   swatches and a well end to end line up. */
+
+@layer abgin.components {
+  .color-well {
+    /* The color of a swatch. Gray until a color class or your own color sets it. */
+    --ab-color-well-color: initial;
+    --ab-color-well-size: 2rem;
+    --ab-color-well-ring: calc(var(--ab-color-well-size) / 10);
+    --ab-color-well-gap: calc(var(--ab-color-well-size) / 16);
+    /* What Firefox paints in the gap between the ring and the color: it has no inner box to cut a clear gap from. */
+    --ab-color-well-surface: var(--ab-color-base-100);
+    --ab-color-well-target: var(--ab-target-min);
+    /* The ring of the well: every hue once around. */
+    --ab-color-well-spectrum: conic-gradient(in oklch longer hue, oklch(72% 0.19 25), oklch(72% 0.19 25));
+
+    --ab-private-color-well-fill: var(--ab-color-well-color, var(--ab-color-border-strong));
+    /* An edge on the color, so white on a white page and black on a black one still show. */
+    --ab-private-color-well-edge: inset 0 0 0 var(--ab-border-width)
+      color-mix(in oklab, var(--ab-color-base-content) 15%, transparent);
+    /* The pointer target reaches past a small well, from a clear border that takes no room on the page. */
+    --ab-private-color-well-reach: max(0rem, (var(--ab-color-well-target) - var(--ab-color-well-size)) / 2);
+    --ab-private-color-well-halo: max(
+      0rem,
+      var(--ab-focus-offset) + var(--ab-focus-width) + 2px - var(--ab-private-color-well-reach)
+    );
+    /* Keeps the color and the ring, and cuts the gap between them, with soft edges. */
+    --ab-private-color-well-cut: radial-gradient(
+      closest-side,
+      #000 calc(100% - var(--ab-color-well-ring) - var(--ab-color-well-gap) - 1px),
+      #0000 calc(100% - var(--ab-color-well-ring) - var(--ab-color-well-gap)),
+      #0000 calc(100% - var(--ab-color-well-ring) - 0.5px),
+      #000 calc(100% - var(--ab-color-well-ring) + 0.5px)
+    );
+
+    appearance: none;
+    position: relative;
+    box-sizing: content-box;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ab-color-well-size);
+    block-size: var(--ab-color-well-size);
+    margin: calc(-1 * var(--ab-private-color-well-reach));
+    padding: 0;
+    border: var(--ab-private-color-well-reach) solid transparent;
+    border-radius: var(--ab-radius-pill);
+    background: none;
+    background-clip: padding-box;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* Press: the well gives a little under your finger and springs back. Reduced motion keeps it still. */
+  .color-well:where(:active:not(:disabled, [aria-disabled="true"])) {
+    scale: calc(1 - 0.08 * var(--ab-motion-scale));
+  }
+  /* The focus ring keeps its usual distance from the circle, not from the reach around it. */
+  .color-well:where(:focus-visible) {
+    outline-offset: calc(var(--ab-focus-offset) - var(--ab-private-color-well-reach));
+    box-shadow: 0 0 0 var(--ab-private-color-well-halo) var(--ab-focus-halo);
+  }
+  .color-well:where(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* The well. The ring is a rainbow on the box around the color, with a clear gap cut out between the two. */
+  .color-well::-webkit-color-swatch-wrapper {
+    padding: calc(var(--ab-color-well-ring) + var(--ab-color-well-gap));
+    border-radius: inherit;
+    background: var(--ab-color-well-spectrum);
+    mask: var(--ab-private-color-well-cut);
+  }
+  .color-well::-webkit-color-swatch {
+    border: 0;
+    border-radius: inherit;
+    box-shadow: var(--ab-private-color-well-edge);
+  }
+  /* Firefox: the ring on the well itself, and the gap painted in the color of the surface. */
+  @supports selector(::-moz-color-swatch) {
+    .color-well:where([type="color"]) {
+      padding: calc(var(--ab-color-well-ring) + var(--ab-color-well-gap));
+      background: var(--ab-color-well-spectrum) padding-box;
+    }
+  }
+  .color-well::-moz-color-swatch {
+    border: 0;
+    border-radius: var(--ab-radius-pill);
+    box-shadow:
+      var(--ab-private-color-well-edge),
+      0 0 0 var(--ab-color-well-gap) var(--ab-color-well-surface);
+  }
+
+  /* A swatch. Its ring shows when it is the one chosen, in its own color, a little deeper so a white swatch has one too. */
+  .color-well:where([type="radio"])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--ab-color-well-ring) solid
+      color-mix(in oklab, var(--ab-private-color-well-fill), var(--ab-color-base-content) 12%);
+    border-radius: inherit;
+    opacity: 0;
+    scale: 0.8;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .color-well:where([type="radio"])::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--ab-color-well-ring) + var(--ab-color-well-gap));
+    border-radius: inherit;
+    background-color: var(--ab-private-color-well-fill);
+    box-shadow: var(--ab-private-color-well-edge);
+  }
+  .color-well:where([type="radio"]:checked)::before {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* Hover shows a faint ring first, where a pointer can hover. */
+  @media (hover: hover) {
+    .color-well:where([type="radio"]:not(:checked, :disabled, [aria-disabled="true"]):hover)::before {
+      opacity: 0.35;
+      scale: 1;
+    }
+  }
+
+  /* A row of swatches, with room between them for a finger. */
+  .color-well-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--ab-space) * 3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* @colors */
+
+  .color-well-xs {
+    --ab-color-well-size: 1.25rem;
+  }
+  .color-well-sm {
+    --ab-color-well-size: 1.5rem;
+  }
+  .color-well-md {
+    --ab-color-well-size: 2rem;
+  }
+  .color-well-lg {
+    --ab-color-well-size: 2.5rem;
+  }
+  .color-well-xl {
+    --ab-color-well-size: 3rem;
+  }
+
+  @media (pointer: coarse) {
+    .color-well {
+      --ab-color-well-target: var(--ab-target-coarse);
+    }
+  }
+
+  /* Colors are the point, so the system keeps them; the ring of the chosen swatch takes the highlight color. */
+  @media (forced-colors: active) {
+    .color-well {
+      forced-color-adjust: none;
+    }
+    .color-well:where([type="radio"])::before {
+      border-color: Highlight;
+    }
+    .color-well:where(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

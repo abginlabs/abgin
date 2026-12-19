@@ -251,6 +251,11 @@
       "budget": 1400,
       "accepted": 1047
     },
+    "css-color-well": {
+      "what": "Optional component CSS: color well (increment)",
+      "budget": 1200,
+      "accepted": 855
+    },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
       "budget": 1200,
