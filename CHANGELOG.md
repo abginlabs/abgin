@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New code entry (`code-entry`): a box for each character of a short code, such as the six digits a text message
+  sends when you sign in. It is one ordinary field inside a `<div class="code-entry">`, so typing, deleting, pasting,
+  and the code the phone offers from a message all work, and a screen reader hears one field. `maxlength` sets how many
+  boxes, from 4 to 8. The optional `@abgin/ui/code-entry` rings the box the next character goes in and blinks a caret
+  in its middle, as on iPhone; a refused code turns the boxes red and shakes them once. The data entry example has a
+  "Confirm it's you" form ([code entry](docs/components/code-entry.md)).
 - New color well (`color-well`, `color-well-group`): pick a color, as on iOS. On `<input type="color">` it is a round
   well with a rainbow ring around the color picked so far, and a tap opens the system's picker. On radio buttons it
   makes swatches, a few ready colors, where a color class or `--ab-color-well-color` gives each its color and the

@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
     <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
@@ -214,6 +215,28 @@
           <input type="radio" name="helpful" value="5" aria-label="5 stars" />
         </fieldset>
         <p id="rate-status" role="status"></p>
+      </form>
+
+      <form id="code-form" aria-labelledby="code-title">
+        <h2 id="code-title">Confirm it's you</h2>
+        <div class="field">
+          <label class="field-label" for="code">Enter the code we sent to ••• 4567</label>
+          <div class="code-entry" id="code-entry">
+            <input
+              id="code"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              required
+              aria-describedby="code-hint"
+            />
+          </div>
+          <p class="field-hint" id="code-hint">Six digits. This example takes 123456.</p>
+        </div>
+        <p id="code-status" role="status"></p>
       </form>
 
       <section aria-labelledby="selection-title">

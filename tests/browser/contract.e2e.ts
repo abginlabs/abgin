@@ -50,6 +50,9 @@ function markup(c: Published, cls: string): string {
       return `<textarea class="${cls}" aria-label="x">x</textarea>`;
     case "meter":
       return `<meter class="${cls}" value="0.5" aria-label="x"></meter>`;
+    case "code-entry":
+      // The field is probed: the size shows in its font.
+      return `<div class="${cls}"><input class="probe" maxlength="6" aria-label="x" value="12"></div>`;
     case "color-well":
       // A chosen swatch: the color shows in its ring and its fill.
       return `<input class="${cls}" type="radio" checked aria-label="x">`;

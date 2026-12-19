@@ -1,0 +1,16 @@
+{
+  "name": "code-entry",
+  "base": "code-entry",
+  "category": "forms",
+  "native": "<input inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength> in a <div>",
+  "optional": true,
+  "javascript": "optional",
+  "module": "code-entry",
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": { "color": "none" },
+  "color": ["ink"],
+  "surfaces": []
+}

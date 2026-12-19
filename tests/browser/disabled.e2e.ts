@@ -196,6 +196,11 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    component: "code-entry",
+    html: '<div class="code-entry" id="p"><input maxlength="6" aria-label="Code" value="12" {off}></div>',
+    off: "disabled",
+  },
+  {
     component: "color-well",
     html: '<input class="color-well" type="color" value="#0a84ff" aria-label="Color" id="p" {off}>',
     off: "disabled",

@@ -491,6 +491,10 @@
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
         },
+        "./code-entry": {
+          "types": "./dist/code-entry.d.ts",
+          "default": "./dist/code-entry.js"
+        },
         "./combobox": {
           "types": "./dist/combobox.d.ts",
           "default": "./dist/combobox.js"
@@ -627,6 +631,11 @@
         "./clipboard": [
           "ClipboardOptions",
           "mountClipboard"
+        ],
+        "./code-entry": [
+          "CODE_ENTRY_PROPERTY",
+          "boxOf",
+          "codeEntry"
         ],
         "./combobox": [
           "combobox"
@@ -984,6 +993,22 @@
       "code-line-highlight",
       "code-line-removed",
       "code-scroll"
+    ],
+    "code-entry": [
+      "code-entry",
+      "code-entry-accent",
+      "code-entry-error",
+      "code-entry-info",
+      "code-entry-lg",
+      "code-entry-md",
+      "code-entry-neutral",
+      "code-entry-primary",
+      "code-entry-secondary",
+      "code-entry-sm",
+      "code-entry-success",
+      "code-entry-warning",
+      "code-entry-xl",
+      "code-entry-xs"
     ],
     "color-well": [
       "color-well",
@@ -1907,6 +1932,17 @@
     "--ab-chip-padding",
     "--ab-chip-radius",
     "--ab-chip-target",
+    "--ab-code-entry-at",
+    "--ab-code-entry-bg",
+    "--ab-code-entry-border",
+    "--ab-code-entry-box",
+    "--ab-code-entry-color",
+    "--ab-code-entry-font-size",
+    "--ab-code-entry-gap",
+    "--ab-code-entry-height",
+    "--ab-code-entry-radius",
+    "--ab-code-entry-ring",
+    "--ab-code-entry-text",
     "--ab-color-accent",
     "--ab-color-accent-content",
     "--ab-color-base-100",
