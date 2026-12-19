@@ -69,6 +69,7 @@
       },
       "declarations": {
         ".": [
+          "BUILT_IN_DESIGNS",
           "BUILT_IN_MATERIALS",
           "BUILT_IN_THEMES",
           "ConfigNode",
@@ -77,7 +78,6 @@
           "ConfigureTarget",
           "DEFAULTS",
           "DEFAULT_SPRING",
-          "DESIGNS",
           "Design",
           "Dimension",
           "Direction",
@@ -134,6 +134,7 @@
           "velocityOf"
         ],
         "./config": [
+          "BUILT_IN_DESIGNS",
           "BUILT_IN_MATERIALS",
           "BUILT_IN_THEMES",
           "ConfigNode",
@@ -141,7 +142,6 @@
           "ConfigureOptions",
           "ConfigureTarget",
           "DEFAULTS",
-          "DESIGNS",
           "Design",
           "Dimension",
           "Direction",
@@ -263,6 +263,7 @@
         "./select": [
           "CheckOptions",
           "ClassManifest",
+          "DesignPack",
           "Finding",
           "SelectOptions",
           "Selection",
@@ -2620,6 +2621,9 @@
     "--ab-surface-overlay-edge",
     "--ab-surface-overlay-fill",
     "--ab-surface-overlay-shadow",
+    "--ab-surface-well-edge",
+    "--ab-surface-well-fill",
+    "--ab-surface-well-shadow",
     "--ab-swipe-action-size",
     "--ab-swipe-gap",
     "--ab-swipe-padding",

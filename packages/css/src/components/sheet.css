@@ -31,7 +31,7 @@
     border: 0;
     border-radius: var(--ab-sheet-radius);
     background-color: var(--ab-sheet-bg);
-    box-shadow: var(--ab-surface-overlay-shadow,) var(--ab-sheet-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0), var(--ab-sheet-shadow);
     backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-color-base-content);
     overscroll-behavior: contain;
@@ -164,7 +164,7 @@
     border: 0;
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-sheet-button-bg);
-    box-shadow: var(--ab-surface-control-shadow,) var(--ab-sheet-button-shadow);
+    box-shadow: var(--ab-sheet-button-shadow);
     color: var(--ab-color-base-content);
     font: inherit;
     font-weight: 600;

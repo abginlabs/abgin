@@ -10,12 +10,12 @@
     --ab-stepper-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-stepper-color: initial;
     --ab-stepper-radius: var(--ab-radius-pill);
-    --ab-stepper-shadow: none;
+    --ab-stepper-shadow: var(--ab-surface-well-shadow, none);
     /* The buttons are a little wider than tall, so a thumb hits the right one. */
     --ab-stepper-button-width: calc(var(--ab-stepper-height) * 1.25);
     /* Room for this many digits; the input does not grow with its value. */
     --ab-stepper-input-width: 3ch;
-    --ab-private-stepper-fill: var(--ab-color-base-200);
+    --ab-private-stepper-fill: var(--ab-surface-well-fill, var(--ab-color-base-200));
     /* How far the target of a button reaches past the capsule, above and below. */
     --ab-private-stepper-reach: 0px;
     --ab-stepper-bg: var(--ab-private-stepper-fill);

@@ -105,8 +105,11 @@ test("standard is the default and renders identically with and without the glass
   expect(explicit).toEqual(standardOnly);
   for (const state of await read(page, "button")) {
     expect(state.backdrop, state.id).toBe("none");
-    // The button reads the control shadow slot, which Standard leaves unset: a shadow that draws nothing.
-    expect(state.shadow, state.id).toBe("rgba(0, 0, 0, 0) 0px 0px 0px 0px");
+    // The button reads the control shadow slot, which Standard leaves unset: a layer with no size (hidden under the
+    // button, whatever its color) and the button's own clear shadow.
+    expect(state.shadow.replace(/^\S+\([^)]*\)/, "any"), state.id).toBe(
+      "any 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    );
     expect(state.rgba[3], state.id).toBe(1);
   }
 });

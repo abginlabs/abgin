@@ -6,20 +6,40 @@
 // be assembled at runtime (`btn-${color}`). What scanning cannot see (names from a database, a CMS, or files that are not
 // passed) must be named in `include`; `checkMarkup()` finds what was missed in rendered pages.
 
-export interface ClassManifest {
+/**
+ * A design language pack (D-113): one stylesheet scoped to `[data-design="<name>"]`, and patches for the few components
+ * whose look really differs in it. The built-in packs are listed in `classes.json`; a pack from another package ships
+ * the same JSON beside its stylesheet. Experimental: the format may still change in the release that introduces it.
+ */
+export interface DesignPack {
   readonly version: 1;
+  /** The value of `data-design` that turns the pack on. */
+  readonly name: string;
+  /** Shown to people, for example in a design switcher. */
+  readonly label: string;
+  /** The pack's stylesheet, relative to the manifest. */
+  readonly css: string;
+  /** Component name to a patch stylesheet, selected only when the component is. */
+  readonly patches?: Readonly<Record<string, string>>;
+  /** A package with rendering code the pack can load, such as `@abgin/glass` for Glass. */
+  readonly engine?: string;
+}
+
+export interface ClassManifest {
+  readonly version: 2;
   /** Component name to the classes its stylesheets define, without a prefix. */
   readonly components: Readonly<
     Record<
       string,
       {
         readonly classes: readonly string[];
-        readonly glass: boolean;
         /** Components whose classes the component's JavaScript writes; they are selected with it. */
         readonly requires?: readonly string[];
       }
     >
   >;
+  /** The design packs of `@abgin/css`, by name, with paths relative to the package. */
+  readonly designs: Readonly<Record<string, DesignPack>>;
   /** Classes of `utilities.css`. */
   readonly utilities: readonly string[];
 }
@@ -36,8 +56,12 @@ export interface SelectOptions {
   readonly sources: Iterable<SourceText>;
   /** Components (`button`) and classes (`btn`, `btn-primary`) to include whether or not they are found. */
   readonly include?: readonly string[];
-  /** Adds the glass stylesheets of the selected components. Default: true. */
-  readonly glass?: boolean;
+  /**
+   * The design packs of `@abgin/css` to add, by name, with their patches for the selected components. Standard needs no
+   * pack, so `[]` builds Standard only. Default: every built-in pack (`["glass"]`). A pack from another package is
+   * imported by the application itself.
+   */
+  readonly languages?: readonly string[];
   /** The class prefix of the application, if it uses one (`ab-`). */
   readonly prefix?: string;
 }
@@ -135,7 +159,14 @@ export function selectCss(options: SelectOptions): Selection {
   // A set grows while it is iterated, so requirements of requirements are followed.
   for (const name of selected) for (const other of manifest.components[name]?.requires ?? []) selected.add(other);
   const components = Object.keys(manifest.components).filter((name) => selected.has(name));
-  const glass = options.glass ?? true;
+  const packs = (options.languages ?? Object.keys(manifest.designs)).map((name) => {
+    const pack = manifest.designs[name];
+    if (!pack || name === "standard")
+      throw new RangeError(
+        `"${name}" is not a design pack of @abgin/css (known: ${Object.keys(manifest.designs).join(", ")}).`,
+      );
+    return pack;
+  });
   return {
     components,
     utilities: utilities.size > 0,
@@ -143,8 +174,9 @@ export function selectCss(options: SelectOptions): Selection {
       "tokens.css",
       "base.css",
       ...components.map((name) => `components/${name}.css`),
-      ...(glass && components.length ? ["glass/base.css"] : []),
-      ...(glass ? components.filter((name) => manifest.components[name]?.glass).map((n) => `glass/${n}.css`) : []),
+      ...(components.length
+        ? packs.flatMap((pack) => [pack.css, ...components.flatMap((name) => pack.patches?.[name] ?? [])])
+        : []),
       ...(utilities.size > 0 ? ["utilities.css"] : []),
     ],
     classes: [...classes].sort(),
