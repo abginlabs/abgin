@@ -37,7 +37,10 @@ Element: a `<meter>`, or a `<progress>` for the ring of a task under way. JavaSc
 
 Give the meter `low`, `high`, and `optimum`, and the browser sorts the value into a region. The bar keeps its color in
 the good region, turns amber in the fair one, and red in the poor one. For storage, where less is better, set `optimum`
-below `low`: 7.8 GB of 10 with `low="6"` and `high="9"` is fair, and 9.5 GB is poor. A ring always keeps its color.
+below `low`: 7.8 GB of 10 with `low="6"` and `high="9"` is fair, and 9.5 GB is poor.
+
+A ring keeps one color, because browsers tell CSS the region of a bar only. To turn a ring amber or red, change its
+color class as the value changes, `meter-warning` and then `meter-error`, as the feedback example does.
 
 ## The ring
 
