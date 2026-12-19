@@ -1,0 +1,16 @@
+{
+  "name": "footer",
+  "base": "footer",
+  "category": "layout",
+  "native": "<footer>",
+  "optional": true,
+  "parts": ["brand", "nav", "title", "bottom"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["center"]
+  },
+  "exceptions": {
+    "color": "A footer takes the colors of the page, in quieter text. --ab-footer-bg gives it a band of its own color."
+  },
+  "surfaces": []
+}

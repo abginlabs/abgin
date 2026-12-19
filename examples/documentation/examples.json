@@ -95,6 +95,10 @@
         "toolbar": {
           "anchor": "toolbar",
           "interaction": "enhanced"
+        },
+        "tree": {
+          "anchor": "tree",
+          "interaction": "enhanced"
         }
       }
     },
@@ -189,6 +193,10 @@
       "page": "overlays.html",
       "sources": ["src/catalog.css", "src/catalog/overlays.ts"],
       "components": {
+        "command": {
+          "anchor": "command",
+          "interaction": "enhanced"
+        },
         "context-menu": {
           "anchor": "context-menu",
           "interaction": "enhanced"
@@ -431,6 +439,14 @@
       "page": "landing.html",
       "sources": ["src/catalog/landing.css", "src/catalog/landing.ts", "src/catalog/icons.ts"],
       "components": {
+        "footer": {
+          "anchor": "footer",
+          "interaction": "static"
+        },
+        "hero": {
+          "anchor": "hero",
+          "interaction": "static"
+        },
         "rating": {
           "anchor": "rating",
           "interaction": "static"

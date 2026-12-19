@@ -191,6 +191,16 @@
       "budget": 2300,
       "accepted": 1962
     },
+    "js-command": {
+      "what": "One behavior with its runtime: command palette",
+      "budget": 5400,
+      "accepted": 5020
+    },
+    "js-tree": {
+      "what": "One behavior with its runtime: tree view",
+      "budget": 3200,
+      "accepted": 2909
+    },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
       "budget": 2600,
@@ -220,6 +230,16 @@
       "what": "Optional component CSS: shell (increment)",
       "budget": 700,
       "accepted": 543
+    },
+    "css-footer": {
+      "what": "Optional component CSS: footer (increment)",
+      "budget": 1000,
+      "accepted": 637
+    },
+    "css-hero": {
+      "what": "Optional component CSS: hero (increment)",
+      "budget": 1250,
+      "accepted": 873
     },
     "css-icon": {
       "what": "Optional component CSS: icon (increment)",
@@ -290,6 +310,21 @@
       "what": "Optional component CSS: pull to refresh (increment)",
       "budget": 950,
       "accepted": 601
+    },
+    "css-command": {
+      "what": "Optional component CSS: command palette (increment)",
+      "budget": 1850,
+      "accepted": 1497
+    },
+    "css-glass-command": {
+      "what": "Optional glass rules: command palette (increment)",
+      "budget": 450,
+      "accepted": 173
+    },
+    "css-tree": {
+      "what": "Optional component CSS: tree view (increment)",
+      "budget": 1400,
+      "accepted": 1043
     },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
@@ -683,13 +718,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 26300,
-      "accepted": 25940
+      "budget": 28200,
+      "accepted": 27848
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2700,
-      "accepted": 2504
+      "accepted": 2540
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",

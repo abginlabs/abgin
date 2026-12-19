@@ -1,0 +1,15 @@
+{
+  "name": "command",
+  "base": "command",
+  "category": "overlays",
+  "native": "<dialog> with a search field and lists of links and buttons",
+  "optional": true,
+  "parts": ["input", "list", "group", "item", "empty"],
+  "exceptions": {
+    "color": "An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu.",
+    "size": "It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text."
+  },
+  "javascript": "required",
+  "module": "command",
+  "surfaces": [{ "selector": ".command", "role": "overlay" }]
+}

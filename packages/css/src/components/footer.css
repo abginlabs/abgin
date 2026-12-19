@@ -1,0 +1,188 @@
+/* Footer: the band at the end of a page, with who made it, links to the rest of the site, and the small print.
+   <footer class="footer">
+     <div class="footer-brand"><a href="/">Cove</a><p>Shared notes for small teams.</p></div>
+     <nav class="footer-nav" aria-label="Footer">
+       <div><h2 class="footer-title">Product</h2><ul><li><a href="/features">Features</a></li>…</ul></div>
+       …
+     </nav>
+     <div class="footer-bottom"><small>© 2026 Cove</small><ul><li><a href="/privacy">Privacy</a></li>…</ul></div>
+   </footer>
+   The name sits at the start and the columns of links take the rest of the line, wrapping under it on a phone. A list
+   straight inside footer-nav is one row of links. Lists, paragraphs, and links with a class of their own keep their
+   look. footer-bottom is the last line, across the whole width. footer-center puts everything on one centered column.
+   The size sets the text and the room around it. */
+
+@layer abgin.components {
+  .footer {
+    --ab-footer-font-size: var(--ab-text-sm);
+    --ab-footer-padding: calc(var(--ab-space) * 10);
+    --ab-footer-gap: calc(var(--ab-space) * 8);
+    --ab-footer-link-gap: calc(var(--ab-space) * 2.5);
+    --ab-footer-column: 9rem;
+    --ab-footer-brand-basis: 16rem;
+    --ab-footer-brand-measure: 24rem;
+    --ab-footer-bg: transparent;
+    --ab-footer-fg: var(--ab-color-muted);
+    --ab-footer-strong: var(--ab-color-base-content);
+    --ab-footer-border: var(--ab-border-width) solid var(--ab-color-border);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--ab-footer-gap);
+    padding-block: var(--ab-footer-padding) calc(var(--ab-footer-padding) * 1.25);
+    border-block-start: var(--ab-footer-border);
+    background-color: var(--ab-footer-bg);
+    color: var(--ab-footer-fg);
+    font-size: var(--ab-footer-font-size);
+    line-height: var(--ab-leading-normal);
+  }
+
+  .footer :where(ul:not([class])) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-footer-link-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer :where(p:not([class])) {
+    margin: 0;
+  }
+
+  /* Links without a class of their own: quiet until you point at them. */
+  .footer :where(a:not([class])) {
+    color: inherit;
+    text-decoration: none;
+    transition: color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @media (hover: hover) {
+    .footer :where(a:not([class]):hover) {
+      color: var(--ab-footer-strong);
+      text-decoration: underline;
+    }
+  }
+  .footer :where(a:not([class])[aria-current="page"]) {
+    color: var(--ab-footer-strong);
+  }
+
+  .footer-brand {
+    display: flex;
+    flex: 1 1 var(--ab-footer-brand-basis);
+    flex-direction: column;
+    align-items: start;
+    gap: calc(var(--ab-space) * 2);
+    max-inline-size: var(--ab-footer-brand-measure);
+  }
+  .footer-brand > :where(:first-child) {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 2);
+    color: var(--ab-footer-strong);
+    font-weight: var(--ab-weight-semibold);
+  }
+
+  /* As wide as its columns: beside the name it goes to the far end, and on a line of its own it starts at the start. */
+  .footer-nav {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--ab-footer-gap);
+  }
+  /* A column is at least --ab-footer-column wide, and wider for a long link. */
+  .footer-nav > :where(:not(ul:not([class]))) {
+    flex: 0 1 auto;
+    min-inline-size: var(--ab-footer-column);
+  }
+  .footer-nav > :where(ul:not([class])) {
+    flex-flow: row wrap;
+    column-gap: calc(var(--ab-footer-link-gap) * 2);
+  }
+
+  .footer-title {
+    margin: 0 0 calc(var(--ab-space) * 3);
+    color: var(--ab-footer-strong);
+    font-size: inherit;
+    font-weight: var(--ab-weight-semibold);
+    line-height: inherit;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ab-footer-link-gap) var(--ab-footer-gap);
+  }
+  .footer-bottom:where(:not(:first-child)) {
+    padding-block-start: calc(var(--ab-footer-gap) * 0.75);
+    border-block-start: var(--ab-footer-border);
+  }
+  .footer-bottom :where(ul:not([class])) {
+    flex-flow: row wrap;
+    column-gap: calc(var(--ab-footer-link-gap) * 2);
+  }
+  .footer-bottom :where(small) {
+    font-size: inherit;
+  }
+
+  /* One centered column: the name, the links, and the small print, each on its own line. */
+  .footer-center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-center > .footer-brand {
+    flex: none;
+    align-items: center;
+  }
+  .footer-center > .footer-nav {
+    flex: none;
+    justify-content: center;
+  }
+  .footer-center :where(ul:not([class])) {
+    align-items: center;
+  }
+  .footer-center .footer-nav > :where(ul),
+  .footer-center .footer-bottom,
+  .footer-center .footer-bottom :where(ul:not([class])) {
+    justify-content: center;
+  }
+  .footer-center > .footer-bottom {
+    flex: none;
+    align-self: stretch;
+  }
+
+  .footer-xs {
+    --ab-footer-font-size: var(--ab-text-xs);
+    --ab-footer-padding: calc(var(--ab-space) * 6);
+    --ab-footer-gap: calc(var(--ab-space) * 5);
+    --ab-footer-link-gap: calc(var(--ab-space) * 1.5);
+  }
+  .footer-sm {
+    --ab-footer-font-size: var(--ab-text-sm);
+    --ab-footer-padding: calc(var(--ab-space) * 8);
+    --ab-footer-gap: calc(var(--ab-space) * 6);
+    --ab-footer-link-gap: calc(var(--ab-space) * 2);
+  }
+  .footer-md {
+    --ab-footer-font-size: var(--ab-text-sm);
+    --ab-footer-padding: calc(var(--ab-space) * 10);
+    --ab-footer-gap: calc(var(--ab-space) * 8);
+    --ab-footer-link-gap: calc(var(--ab-space) * 2.5);
+  }
+  .footer-lg {
+    --ab-footer-font-size: var(--ab-text-md);
+    --ab-footer-padding: calc(var(--ab-space) * 12);
+    --ab-footer-gap: calc(var(--ab-space) * 10);
+    --ab-footer-link-gap: calc(var(--ab-space) * 3);
+  }
+  .footer-xl {
+    --ab-footer-font-size: var(--ab-text-lg);
+    --ab-footer-padding: calc(var(--ab-space) * 16);
+    --ab-footer-gap: calc(var(--ab-space) * 12);
+    --ab-footer-link-gap: calc(var(--ab-space) * 3.5);
+  }
+}

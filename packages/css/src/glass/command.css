@@ -1,0 +1,18 @@
+/* Command palette, glass: an overlay surface, like Spotlight on a Mac. */
+
+@layer abgin.appearance {
+  /* @include overlay-glass command */
+  .command {
+    border-radius: var(--ab-private-shape-radius, var(--ab-command-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+
+  /* Glass shows what is behind it: a lighter scrim. */
+  .command {
+    --ab-command-scrim: color-mix(
+      in oklab,
+      var(--ab-color-scrim) calc((1 - var(--ab-private-gw) * 0.5) * 60%),
+      transparent
+    );
+  }
+}

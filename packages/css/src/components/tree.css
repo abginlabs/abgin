@@ -1,0 +1,170 @@
+/* Tree view: folders that open and close, as in the Files sidebar of an iPad or the Finder.
+   <ul class="tree" aria-label="Project">
+     <li>
+       <details open>
+         <summary class="tree-item">src</summary>
+         <ul>
+           <li><a class="tree-item" href="#main" aria-current="page">main.ts</a></li>
+         </ul>
+       </details>
+     </li>
+   </ul>
+   A folder is a <details> with a .tree-item <summary>; a file is a link or a button with .tree-item. It works without a
+   script: a click or Enter opens a folder, and Tab goes from row to row. @abgin/ui/tree makes it one Tab stop with the
+   arrow keys of a file list. The current row, aria-current or aria-selected, takes the color: primary unless a color
+   class says otherwise. */
+
+@layer abgin.components {
+  .tree {
+    --ab-tree-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-tree-padding: var(--ab-private-padding, var(--ab-control-padding-md));
+    --ab-tree-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-tree-chevron: 0.75em;
+    --ab-tree-gap: calc(var(--ab-space) * 1.5);
+    /* How far a folder's rows sit in: so far that their chevrons line up under the folder's name. */
+    --ab-tree-indent: calc(var(--ab-tree-chevron) + var(--ab-tree-gap));
+    --ab-tree-guide: var(--ab-color-border);
+
+    --ab-private-tree-start: calc(var(--ab-tree-padding) * 0.5);
+    --ab-private-tree-halo: calc(var(--ab-focus-width) + 2px);
+
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+    font-size: var(--ab-tree-font-size);
+    list-style: none;
+  }
+  .tree :where(ul) {
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ab-tree-indent) 0;
+    list-style: none;
+  }
+  .tree :where(li) {
+    min-inline-size: 0;
+  }
+
+  .tree-item {
+    --ab-private-tree-item: transparent;
+
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--ab-tree-gap);
+    inline-size: 100%;
+    min-block-size: max(calc(var(--ab-tree-height) * 0.8), var(--ab-target-min));
+    margin: 0;
+    padding-block: calc(var(--ab-space) * 0.5);
+    padding-inline: calc(var(--ab-private-tree-start) + var(--ab-tree-chevron) + var(--ab-tree-gap))
+      calc(var(--ab-tree-padding) * 0.75);
+    border: 0;
+    border-radius: var(--ab-radius-indicator);
+    background-color: var(--ab-private-tree-item);
+    color: inherit;
+    font: inherit;
+    line-height: var(--ab-leading-tight);
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  /* A folder: a chevron in front, which points at the name while it is closed and turns down when it opens. */
+  summary.tree-item {
+    padding-inline-start: var(--ab-private-tree-start);
+  }
+  summary.tree-item::-webkit-details-marker {
+    display: none;
+  }
+  summary.tree-item::before {
+    content: "";
+    flex: none;
+    inline-size: var(--ab-tree-chevron);
+    block-size: var(--ab-tree-chevron);
+    background-color: currentcolor;
+    opacity: 0.6;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    rotate: -90deg;
+    transition: rotate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  summary.tree-item:dir(rtl)::before {
+    rotate: 90deg;
+  }
+  .tree :where(details[open]) > summary.tree-item::before {
+    rotate: 0deg;
+  }
+
+  /* A folder that opens shows its rows at once, so nothing below is pushed down slowly; they fade in and settle from a
+     little above. A folder that closes hides them at once, as an accordion does. */
+  .tree :where(details[open]) > :where(ul) {
+    animation: ab-tree-open calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  @keyframes ab-tree-open {
+    from {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * -1.5);
+    }
+  }
+
+  @media (hover: hover) {
+    .tree-item:where(:hover:not([aria-disabled="true"])) {
+      --ab-private-tree-item: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  .tree-item:where(:active:not([aria-disabled="true"])) {
+    --ab-private-tree-item: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+  /* Rows touch: the ring stays inside. */
+  .tree-item:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+    box-shadow: inset 0 0 0 var(--ab-private-tree-halo) var(--ab-focus-halo);
+  }
+
+  /* The current file or the chosen row: a soft wash of the color, and the weight besides it. */
+  .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    --ab-private-tree-item: color-mix(
+      in oklab,
+      var(--ab-tree-color, var(--ab-color-primary)) calc(var(--ab-state-soft-mix) * 100%),
+      transparent
+    );
+
+    font-weight: var(--ab-weight-semibold);
+  }
+
+  .tree-item:where([aria-disabled="true"]) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  /* Guide lines: a hairline down from each open folder's chevron, beside its rows. */
+  .tree-lines :where(ul) {
+    margin-inline-start: calc(var(--ab-private-tree-start) + (var(--ab-tree-chevron) - var(--ab-border-width)) / 2);
+    padding-inline-start: calc(
+      var(--ab-tree-indent) - var(--ab-private-tree-start) - (var(--ab-tree-chevron) + var(--ab-border-width)) / 2
+    );
+    border-inline-start: var(--ab-border-width) solid var(--ab-tree-guide);
+  }
+
+  /* The color of the current row. */
+  /* @colors */
+
+  /* @sizes */
+
+  @media (pointer: coarse) {
+    .tree-item {
+      min-block-size: var(--ab-target-coarse);
+    }
+  }
+  @media (forced-colors: active) {
+    .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+      outline: var(--ab-border-width) solid Highlight;
+      outline-offset: calc(-1 * var(--ab-border-width));
+    }
+    summary.tree-item::before {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

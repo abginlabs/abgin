@@ -134,6 +134,31 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New footer (`footer`, `footer-brand`, `footer-nav`, `footer-title`, `footer-bottom`, `footer-center`): the band at
+  the end of a page, with the site's name, columns of links, and the small print on the last line. The columns sit at
+  the far end beside the name and wrap under it on a phone; a list straight inside the nav is one row of links. Links
+  are quiet until you point at them, and links and lists with a class of their own keep their look. A footer has no
+  glass: it scrolls with the page, so it is content, and glass is for what floats above it. The landing starter ends
+  with a footer. With it, every component in the catalog is implemented ([footer](docs/components/footer.md)).
+- New hero (`hero`, `hero-content`, `hero-title`, `hero-lead`, `hero-actions`, `hero-media`): the big opening section
+  of a page, with a title, a line or two about it, its main buttons, and a picture. The text and the picture sit side
+  by side when there is room and one above the other on a phone, with no breakpoint to set. `hero-center` makes one
+  centered column; `hero-cover` lays the text over a picture that fills the section, on a shade, and the picture moves
+  a little slower than the page as you scroll past. The sizes set the title and the room around it. The landing
+  starter opens with a hero ([hero](docs/components/hero.md)).
+- New command palette (`command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty`):
+  type a few letters to reach any page or action, like Spotlight on a Mac. It is a `<dialog>` of links and buttons; the
+  new `@abgin/ui/command` makes its field search them, ignoring case and accents, marks the best match so Enter runs it,
+  moves the mark with the arrow keys while the keyboard stays in the field, and opens it with ⌘K or Ctrl+K from anywhere
+  (other keys with `aria-keyshortcuts`). A row runs as a click would, after the palette closes, so it can open another
+  dialog. In Glass the palette is a panel of glass. The overlays example has one for the page
+  ([command palette](docs/components/command.md)).
+- New tree view (`tree`, `tree-item`, `tree-lines`): folders that open and close, with the current file marked, as in
+  the Files sidebar on iPad. Folders are `<details>` and files are links or buttons, so it works without a script; the
+  chevrons turn and the rows of an opening folder fade in. The optional `@abgin/ui/tree` makes a long tree one Tab stop,
+  with the keys of a file list: Up and Down, Right to open a folder and go in, Left to close it and go up, and typing
+  the first letters of a name. `tree-lines` draws a line beside each open folder's rows. The navigation example lists
+  the files of a release this way ([tree view](docs/components/tree.md)).
 - New Glass check for real phones (`apps/playground/device-check.html`). Press Start and it scrolls a small app in
   Standard, in Glass, in Glass without blur, and with the optical engine at full and at automatic quality, then says in
   plain words how smooth each was and whether automatic quality stepped down in time. A cloud machine can't stand in for

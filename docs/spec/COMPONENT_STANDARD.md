@@ -41,7 +41,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
@@ -154,6 +154,7 @@ fail when a component has neither the classes nor a reason.
 | carousel | The items are yours and keep their own colors; the buttons take the page's colors. | An item is as wide as --ab-carousel-size says, and as tall as what is in it. |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
 | combobox | The field takes the colors of an input, such as input-primary, and the list those of a menu. | The field takes the sizes of an input, such as input-sm. The list has one size, like a menu. |
+| command | An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu. | It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text. |
 | context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
@@ -161,6 +162,8 @@ fail when a component has neither the classes nor a reason.
 | fab | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape. |
 | empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
+| footer | A footer takes the colors of the page, in quieter text. --ab-footer-bg gives it a band of its own color. | Yes |
+| hero | A hero takes the colors of the page. The buttons and badges in it keep their own. | Yes |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
 | kbd | A key should look like a key wherever it appears. | Yes |
 | link | Yes | A link takes the size of the text it sits in. |
@@ -451,11 +454,13 @@ reasoning for the components whose needs are not obvious.
 | Picker (wheels) | radio inputs in a `<fieldset>` | Optional | Each wheel scrolls and snaps without a script, and a click or the arrow keys check a row. The browser cannot tell which row stopped in the middle, so `@abgin/ui/picker` checks it, turns a wheel to the row you pick, lets a mouse drag a wheel, and moves past rows you cannot choose |
 | Screen | a `<section>` with an id for each screen, opened by links to `#its-id` | Optional | The address picks the screen with `:target`, and the back button goes back, without a script. Moving between screens the iOS way needs both on the page at once, each at its own scroll, so `@abgin/ui/screen` slides them, follows a swipe from the edge, grows a card into its screen, and keeps the way back and the scroll positions in the history |
 | Carousel | `<section>` around a row that scrolls sideways | Optional | The row scrolls and stops at each item without a script, with a finger, a trackpad, or the arrow keys. A mouse has no way to scroll it a page at a time, so `@abgin/ui/carousel` shows previous and next buttons, glides a page with each, and turns off the one that can go no further |
+| Tree view | `<ul>` of folders made of `<details>`, and files that are links or buttons | Optional | Folders open and close with a click or Enter, and Tab goes from row to row, without a script. A long tree then takes many Tab presses to get past, and the browser has no arrow keys for it, so `@abgin/ui/tree` makes it one Tab stop, moves from row to row with Up and Down, opens and closes folders with the arrows along the line, and goes to a row when you type its first letters |
 | Page control | `<nav>` of links to the pages of a row that scrolls sideways | Optional | Each dot is a link, so a click scrolls the row to its page without a script. The browser cannot tell which page is on show, so `@abgin/ui/page-control` lights its dot as the row scrolls, glides to a page without changing the address, and makes the dots one Tab stop with the arrow keys |
 | Pull to refresh | a `<div>` with `aria-busy` | Optional | `aria-busy="true"` makes room above the content and turns the spinner without a script, so a Refresh button can show it. The browser has no gesture for a list of the page, only its own reload of the whole page, so `@abgin/ui/refresh` follows a finger that pulls the top of the list down, starts the update once the pull is far enough, and tells the page with `abgin:refresh` |
 | Combobox | `<input list>` with a `<datalist>` | Optional | The browser shows the datalist in a popup of its own, with no way to style it. `@abgin/ui/combobox` shows the suggestions in a list of the page instead, filters them as you type, and moves through them with the arrow keys, while the focus stays in the field |
 | File input | `<input type="file">` | Optional | The field opens the picker and takes dropped files by itself, in a zone too. The browser shows only the name of one file, or how many, so `@abgin/ui/file-input` lists the chosen files with a preview, the size, and a button to remove each, and lets a drop land anywhere in the zone |
 | Calendar (date picker) | `<input type="date">` | Required | The browser's own date input opens a month in a popup it draws itself, and only for a moment. `@abgin/ui/calendar` keeps a month on the page instead, drawn from the input in the page's language and calendar, and keeps the two in step; without it the native input shows |
+| Command palette | `<dialog>` with a search field and lists of links and buttons | Required | A dialog opens without a script, but the browser can't search its rows or open it from a key on the keyboard. `@abgin/ui/command` keeps the rows that match what you type, marks the best one, moves the mark with the arrow keys while the keyboard stays in the field, runs the row on Enter, and opens the palette with ⌘K or Ctrl+K from anywhere on the page. Without the script the field stays hidden, and the dialog is a plain list of links and buttons |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
 | Toast | live region | Required | Timing and queueing |
@@ -759,7 +764,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
 | Timeline | `timeline`, `timeline-icon` | `<ol>`, with a `<time>` in each item and `aria-current="time"` on now | None | none | color, size | Implemented optional |
 | Carousel | `carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`, `carousel-center` | `<section>` around a row of items that scrolls sideways, with `<button>`s for previous and next | Optional (shows the previous and next buttons and makes them go a page at a time) | control (buttons) | none | Implemented optional |
-| Tree view | | | Required | | | Deferred |
+| Tree view | `tree`, `tree-item`, `tree-lines` | `<ul>` of `<li>`s: a folder is a `<details>` with a `<summary>`, a file a link or a button | Optional (one Tab stop, the arrow keys of a file list, typing a name) | none | color, size | Implemented optional |
 
 ### Navigation
 
@@ -803,7 +808,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |
-| Command palette | | | Required | overlay | | Deferred |
+| Command palette | `command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty` | `<dialog>` with a search field and lists of links and buttons | Required (searches the rows, the arrow keys, ⌘K or Ctrl+K from anywhere) | overlay | none | Implemented optional |
 
 ### Layout
 
@@ -811,12 +816,12 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 |---|---|---|---|---|---|---|
 | Divider | `divider` | `<hr>` or `role="separator"` | None | none | color | Required |
 | Stack | `stack`, `stack-horizontal`, `stack-layered`, `stack-spacer` | `<div>` | None | none | size | Implemented optional |
-| Footer | `footer` | `<footer>` | None | bar | size | Optional |
+| Hero | `hero`, `hero-content`, `hero-title`, `hero-lead`, `hero-actions`, `hero-media`, `hero-center`, `hero-cover` | `<section>` or `<header>` with a heading | None | none | size | Implemented optional |
+| Footer | `footer`, `footer-brand`, `footer-nav`, `footer-title`, `footer-bottom`, `footer-center` | `<footer>` | None | none | size | Implemented optional |
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
-| Hero | | | None | | | Deferred |
 
-The registry has 68 implemented components, with 31 required and 37 implemented optional. The remaining entries
-include one unimplemented optional and three deferred components.
+The registry has 72 implemented components, with 31 required and 41 implemented optional. Every entry in the catalog
+is implemented.
 
 ### Optional styles and behaviors
 

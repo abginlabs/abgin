@@ -503,6 +503,10 @@
           "types": "./dist/combobox.d.ts",
           "default": "./dist/combobox.js"
         },
+        "./command": {
+          "types": "./dist/command.d.ts",
+          "default": "./dist/command.js"
+        },
         "./context-menu": {
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
@@ -611,6 +615,10 @@
         "./tooltip": {
           "types": "./dist/tooltip.d.ts",
           "default": "./dist/tooltip.js"
+        },
+        "./tree": {
+          "types": "./dist/tree.d.ts",
+          "default": "./dist/tree.js"
         }
       },
       "declarations": {
@@ -653,6 +661,14 @@
         ],
         "./combobox": [
           "combobox"
+        ],
+        "./command": [
+          "COMMAND_ATTRIBUTE",
+          "Shortcut",
+          "command",
+          "commandScore",
+          "matchesShortcut",
+          "parseShortcuts"
         ],
         "./context-menu": [
           "CONTEXT_MENU_ATTRIBUTE",
@@ -815,6 +831,11 @@
           "TooltipOptions",
           "tooltip",
           "tooltips"
+        ],
+        "./tree": [
+          "TREE_ATTRIBUTE",
+          "tree",
+          "typeAhead"
         ]
       }
     }
@@ -1062,6 +1083,14 @@
       "combobox-list",
       "combobox-option"
     ],
+    "command": [
+      "command",
+      "command-empty",
+      "command-group",
+      "command-input",
+      "command-item",
+      "command-list"
+    ],
     "context-menu": [
       "context-menu"
     ],
@@ -1156,6 +1185,34 @@
       "file-input-xl",
       "file-input-xs",
       "file-input-zone"
+    ],
+    "footer": [
+      "footer",
+      "footer-bottom",
+      "footer-brand",
+      "footer-center",
+      "footer-lg",
+      "footer-md",
+      "footer-nav",
+      "footer-sm",
+      "footer-title",
+      "footer-xl",
+      "footer-xs"
+    ],
+    "hero": [
+      "hero",
+      "hero-actions",
+      "hero-center",
+      "hero-content",
+      "hero-cover",
+      "hero-lead",
+      "hero-lg",
+      "hero-md",
+      "hero-media",
+      "hero-sm",
+      "hero-title",
+      "hero-xl",
+      "hero-xs"
     ],
     "icon": [
       "icon",
@@ -1762,6 +1819,24 @@
       "tooltip-warning",
       "tooltip-xl",
       "tooltip-xs"
+    ],
+    "tree": [
+      "tree",
+      "tree-accent",
+      "tree-error",
+      "tree-info",
+      "tree-item",
+      "tree-lg",
+      "tree-lines",
+      "tree-md",
+      "tree-neutral",
+      "tree-primary",
+      "tree-secondary",
+      "tree-sm",
+      "tree-success",
+      "tree-warning",
+      "tree-xl",
+      "tree-xs"
     ]
   },
   "optionalStylesheets": {
@@ -2026,6 +2101,18 @@
     "--ab-combobox-offset",
     "--ab-combobox-radius",
     "--ab-combobox-shadow",
+    "--ab-command-active",
+    "--ab-command-bg",
+    "--ab-command-border",
+    "--ab-command-font-size",
+    "--ab-command-input-size",
+    "--ab-command-max-block",
+    "--ab-command-offset",
+    "--ab-command-padding",
+    "--ab-command-radius",
+    "--ab-command-scrim",
+    "--ab-command-shadow",
+    "--ab-command-size",
     "--ab-context-menu-bg",
     "--ab-context-menu-border",
     "--ab-context-menu-fg",
@@ -2115,6 +2202,17 @@
     "--ab-focus-width",
     "--ab-font-mono",
     "--ab-font-sans",
+    "--ab-footer-bg",
+    "--ab-footer-border",
+    "--ab-footer-brand-basis",
+    "--ab-footer-brand-measure",
+    "--ab-footer-column",
+    "--ab-footer-fg",
+    "--ab-footer-font-size",
+    "--ab-footer-gap",
+    "--ab-footer-link-gap",
+    "--ab-footer-padding",
+    "--ab-footer-strong",
     "--ab-glass-corner-smoothing",
     "--ab-glass-merge-distance",
     "--ab-glass-merge-smoothness",
@@ -2123,6 +2221,22 @@
     "--ab-glass-morph-radius",
     "--ab-glass-morph-width",
     "--ab-glass-radius",
+    "--ab-hero-center-measure",
+    "--ab-hero-content-basis",
+    "--ab-hero-content-gap",
+    "--ab-hero-cover-height",
+    "--ab-hero-cover-ink",
+    "--ab-hero-cover-padding",
+    "--ab-hero-drift",
+    "--ab-hero-gap",
+    "--ab-hero-lead-size",
+    "--ab-hero-measure",
+    "--ab-hero-media-basis",
+    "--ab-hero-padding",
+    "--ab-hero-radius",
+    "--ab-hero-scrim",
+    "--ab-hero-title-size",
+    "--ab-hero-title-tracking",
     "--ab-icon-align",
     "--ab-icon-color",
     "--ab-icon-size",
@@ -2590,6 +2704,14 @@
     "--ab-tooltip-padding-inline",
     "--ab-tooltip-radius",
     "--ab-tooltip-shadow",
+    "--ab-tree-chevron",
+    "--ab-tree-color",
+    "--ab-tree-font-size",
+    "--ab-tree-gap",
+    "--ab-tree-guide",
+    "--ab-tree-height",
+    "--ab-tree-indent",
+    "--ab-tree-padding",
     "--ab-type-body-leading",
     "--ab-type-body-size",
     "--ab-type-body-tracking",

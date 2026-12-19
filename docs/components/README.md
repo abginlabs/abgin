@@ -101,6 +101,8 @@ is `@abgin/css/components.json`.
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
 | [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
+| [Footer](footer.md) | `footer` | `@abgin/css/components/footer.css` |
+| [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
@@ -119,7 +121,9 @@ is `@abgin/css/components.json`.
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/css/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swipe actions](swipe.md) | `swipe` | `@abgin/css/components/swipe.css`, and `@abgin/ui/swipe` for a mouse drag |
+| [Command palette](command.md) | `command` | `@abgin/css/components/command.css`, `@abgin/css/glass/command.css`, and `@abgin/ui/command` to search |
 | [Timeline](timeline.md) | `timeline` | `@abgin/css/components/timeline.css` |
+| [Tree view](tree.md) | `tree` | `@abgin/css/components/tree.css`, and `@abgin/ui/tree` for the arrow keys |
 | [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |
 | [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/css/glass/tabbar.css`, and `@abgin/ui/tabbar` |
 | [Sidebar](sidebar.md) | `sidebar` | `@abgin/css/components/sidebar.css`, `@abgin/css/glass/sidebar.css`, and `@abgin/ui/sidebar` |

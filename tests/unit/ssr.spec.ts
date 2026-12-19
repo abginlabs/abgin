@@ -95,6 +95,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/clipboard",
       "@abgin/ui/code-entry",
       "@abgin/ui/combobox",
+      "@abgin/ui/command",
       "@abgin/ui/context-menu",
       "@abgin/ui/direction",
       "@abgin/ui/drawer",
@@ -122,6 +123,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/toggle",
       "@abgin/ui/toolbar",
       "@abgin/ui/tooltip",
+      "@abgin/ui/tree",
     ]);
     for (const e of list) {
       expect(existsSync(e.file), `${e.name} is built`).toBe(true);
