@@ -241,6 +241,11 @@
       "budget": 700,
       "accepted": 345
     },
+    "css-steps": {
+      "what": "Optional component CSS: steps (increment)",
+      "budget": 1300,
+      "accepted": 1138
+    },
     "css-rating": {
       "what": "Optional component CSS: rating (increment)",
       "budget": 1300,
@@ -689,17 +694,17 @@
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
       "budget": 1150,
-      "accepted": 885
+      "accepted": 886
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 17097
+      "accepted": 17179
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21881
+      "accepted": 21905
     }
   }
 }
