@@ -50,7 +50,7 @@ test("past events have full dots and a solid line, now has a ring, and what is t
   expect(written!.ring).toBe("none");
   expect(review!.ring).not.toBe("none");
   // The line from now to what is still to come is dashed.
-  expect(review!.lineImage).toContain("repeating-linear-gradient");
+  expect(review!.lineImage).toContain("linear-gradient");
   expect(publish!.dot).not.toBe(review!.dot);
   // The last event has no line after it.
   expect(

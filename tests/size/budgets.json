@@ -254,7 +254,7 @@
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
       "budget": 1200,
-      "accepted": 876
+      "accepted": 860
     },
     "css-fab": {
       "what": "Optional component CSS: fab (increment)",

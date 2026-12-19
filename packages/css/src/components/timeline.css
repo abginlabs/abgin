@@ -130,12 +130,11 @@
   .timeline > li:where([aria-current="time"] ~ li)::before {
     background-color: var(--ab-color-base-100);
   }
+  /* One dash and one gap, as a tile repeated down the line: Firefox draws a repeating gradient on so thin a line as
+     faint specks. */
   .timeline > li:where([aria-current="time"], [aria-current="time"] ~ li)::after {
-    background: repeating-linear-gradient(
-      to bottom,
-      var(--ab-timeline-track) 0 calc(var(--ab-timeline-line) * 2),
-      transparent 0 calc(var(--ab-timeline-line) * 4)
-    );
+    background: linear-gradient(var(--ab-timeline-track) 50%, transparent 0) 0 0 / 100%
+      calc(var(--ab-timeline-line) * 4) repeat-y;
   }
 
   /* @colors */
