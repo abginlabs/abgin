@@ -20,7 +20,8 @@ const RED_LINES =
 
 /** How many separate red lines a one-pixel strip of the screen crosses. */
 async function redLines(page: Page, clip: { x: number; y: number; width: number; height: number }): Promise<number> {
-  const png = await page.screenshot({ clip, animations: "disabled" });
+  // One screen pixel for each CSS pixel, also where the screen is denser, as Safari's is in the tests.
+  const png = await page.screenshot({ clip, animations: "disabled", scale: "css" });
   return page.evaluate(async (base64) => {
     const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${base64}`)).blob());
     // Playwright's WebKit on Windows has no OffscreenCanvas.
