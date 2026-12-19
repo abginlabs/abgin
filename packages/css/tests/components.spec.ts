@@ -81,6 +81,7 @@ const OPTIONAL = [
   "steps",
   "swipe",
   "tabbar",
+  "timeline",
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
 

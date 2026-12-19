@@ -1,0 +1,15 @@
+{
+  "name": "timeline",
+  "base": "timeline",
+  "category": "data",
+  "native": "<ol>, with a <time> in each item and aria-current=\"time\" on now",
+  "optional": true,
+  "parts": ["icon"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": { "color": "none" },
+  "color": ["ink"],
+  "surfaces": []
+}
