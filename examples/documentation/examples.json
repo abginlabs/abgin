@@ -439,6 +439,10 @@
       "page": "landing.html",
       "sources": ["src/catalog/landing.css", "src/catalog/landing.ts", "src/catalog/icons.ts"],
       "components": {
+        "footer": {
+          "anchor": "footer",
+          "interaction": "static"
+        },
         "hero": {
           "anchor": "hero",
           "interaction": "static"
