@@ -74,6 +74,9 @@ body {
   border-radius: calc(var(--ab-radius-container) * 2);
   background: var(--ab-color-base-100);
   overscroll-behavior: contain;
+
+  /* A phone shows no scroll bar at rest; the page scrolls with a wheel, touch, or keys as before. */
+  scrollbar-width: none;
 }
 
 #scene > .appbar {
@@ -116,7 +119,12 @@ body {
   display: grid;
   gap: 1rem;
   justify-items: start;
-  zoom: 1.6;
+  zoom: 1.35;
+}
+
+/* Keep the label beside its switch. */
+.closeups .field-inline {
+  flex-wrap: nowrap;
 }
 
 .closeups > div {
