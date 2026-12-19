@@ -69,9 +69,19 @@ const moved = (page: Page): Promise<number> =>
 const refreshes = (page: Page): Promise<number> =>
   page.evaluate(() => (window as unknown as { refreshes: number }).refreshes);
 
-/** Desktop Safari has no touch events at all, so the finger tests run where the browser can make them. */
+/** Desktop Safari can't make touch events, so the finger tests run where the browser can. */
 const fingers = async (page: Page): Promise<void> => {
-  const can = await page.evaluate(() => typeof Touch === "function" && typeof TouchEvent === "function");
+  // Playwright's WebKit has the names, but making a touch throws.
+  const can = await page.evaluate(() => {
+    try {
+      return (
+        new TouchEvent("touchstart", { touches: [new Touch({ identifier: 0, target: document.body })] }).touches
+          .length === 1
+      );
+    } catch {
+      return false;
+    }
+  });
   test.skip(!can, "This browser has no touch events");
 };
 

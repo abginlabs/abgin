@@ -55,6 +55,8 @@
     border-radius: var(--ab-radius-pill);
     background: none;
     background-clip: padding-box;
+    /* Firefox draws a color input as a button, whose text color changes on hover and press, even when disabled. */
+    color: inherit;
     vertical-align: middle;
     cursor: pointer;
     transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
@@ -88,6 +90,9 @@
   /* Firefox: the ring on the well itself, and the gap painted in the color of the surface. */
   @supports selector(::-moz-color-swatch) {
     .color-well:where([type="color"]) {
+      /* The padding holds the ring and the gap inside the well's own size. */
+      inline-size: calc(var(--ab-color-well-size) - 2 * (var(--ab-color-well-ring) + var(--ab-color-well-gap)));
+      block-size: calc(var(--ab-color-well-size) - 2 * (var(--ab-color-well-ring) + var(--ab-color-well-gap)));
       padding: calc(var(--ab-color-well-ring) + var(--ab-color-well-gap));
       background: var(--ab-color-well-spectrum) padding-box;
     }
