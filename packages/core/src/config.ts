@@ -15,9 +15,16 @@ export type ThemeName = "light" | "dark" | "auto" | (string & {});
 /** Built-in material presets plus any custom preset defined in CSS. */
 export type MaterialName = "regular" | "clear" | "frosted" | "vivid" | (string & {});
 
-export type Dimension = "design" | "theme" | "quality" | "material" | "transparency" | "motion";
+/** The shape dial (D-113): how round corners are, from square to twice the built-in radii. */
+export type Shape = "square" | "soft" | "regular" | "round";
+/** The density dial (D-113): control heights, padding, and spacing, a step down or up. */
+export type Density = "compact" | "regular" | "roomy";
+
+export type Dimension = "design" | "theme" | "shape" | "density" | "quality" | "material" | "transparency" | "motion";
 
 export const BUILT_IN_DESIGNS: readonly Design[] = ["standard", "glass"];
+export const SHAPES: readonly Shape[] = ["square", "soft", "regular", "round"];
+export const DENSITIES: readonly Density[] = ["compact", "regular", "roomy"];
 export const QUALITIES: readonly Quality[] = ["lite", "balanced", "ultra", "auto"];
 export const PREFERENCES: readonly Preference[] = ["auto", "reduced"];
 export const BUILT_IN_THEMES: readonly ThemeName[] = ["light", "dark", "auto"];
@@ -27,10 +34,20 @@ export const BUILT_IN_MATERIALS: readonly MaterialName[] = ["regular", "clear", 
 export const DEFAULTS: Readonly<{
   design: Design;
   theme: ThemeName;
+  shape: Shape;
+  density: Density;
   quality: Quality;
   material: MaterialName;
   direction: Direction;
-}> = Object.freeze({ design: "standard", theme: "auto", quality: "auto", material: "regular", direction: "ltr" });
+}> = Object.freeze({
+  design: "standard",
+  theme: "auto",
+  shape: "regular",
+  density: "regular",
+  quality: "auto",
+  material: "regular",
+  direction: "ltr",
+});
 
 /** Media queries that reduce transparency or motion regardless of attributes (D-27: pages can only reduce). */
 export const MEDIA: Readonly<{
@@ -73,6 +90,10 @@ export interface ResolvedConfig {
   theme: ThemeName;
   /** `light` or `dark` for built-in themes (`auto` follows the system); `null` for a custom theme. */
   colorScheme: "light" | "dark" | null;
+  /** The nearest `data-shape` (`regular` when none). A design pack may set its own roundness under it. */
+  shape: Shape;
+  /** The nearest `data-density` (`regular` when none). */
+  density: Density;
   direction: Direction;
   quality: Quality;
   material: MaterialName;
@@ -92,6 +113,12 @@ export function attributeName(dimension: Dimension, prefix = ""): string {
   return `data-${assertPrefix(prefix)}${dimension}`;
 }
 
+function isShape(value: string): value is Shape {
+  return (SHAPES as readonly string[]).includes(value);
+}
+function isDensity(value: string): value is Density {
+  return (DENSITIES as readonly string[]).includes(value);
+}
 function isQuality(value: string): value is Quality {
   return (QUALITIES as readonly string[]).includes(value);
 }
@@ -171,6 +198,8 @@ export function resolve(node: ConfigNode, options: ResolveOptions = {}): Resolve
     design: nearest(node, attributeName("design", prefix), isName) ?? DEFAULTS.design,
     theme,
     colorScheme,
+    shape: nearest(node, attributeName("shape", prefix), isShape) ?? DEFAULTS.shape,
+    density: nearest(node, attributeName("density", prefix), isDensity) ?? DEFAULTS.density,
     direction: resolveDirection(node, options),
     quality: nearest(node, attributeName("quality", prefix), isQuality) ?? DEFAULTS.quality,
     material: nearest(node, attributeName("material", prefix), isName) ?? DEFAULTS.material,
@@ -192,6 +221,8 @@ export interface ConfigTarget {
 export interface ConfigureOptions {
   design?: Design | null;
   theme?: ThemeName | null;
+  shape?: Shape | null;
+  density?: Density | null;
   quality?: Quality | null;
   material?: MaterialName | null;
   transparency?: Preference | null;
@@ -208,6 +239,8 @@ export interface ConfigureTarget {
 const CONFIGURABLE: readonly (keyof ConfigureOptions)[] = [
   "design",
   "theme",
+  "shape",
+  "density",
   "quality",
   "material",
   "transparency",
@@ -224,11 +257,15 @@ function validate(dimension: keyof ConfigureOptions, value: unknown): asserts va
     typeof value === "string" &&
     (dimension === "quality"
       ? isQuality(value)
-      : dimension === "transparency" || dimension === "motion"
-        ? isPreference(value)
-        : dimension === "direction"
-          ? value === "ltr" || value === "rtl" || value === "auto"
-          : isName(value));
+      : dimension === "shape"
+        ? isShape(value)
+        : dimension === "density"
+          ? isDensity(value)
+          : dimension === "transparency" || dimension === "motion"
+            ? isPreference(value)
+            : dimension === "direction"
+              ? value === "ltr" || value === "rtl" || value === "auto"
+              : isName(value));
   if (!ok) throw new TypeError(`Invalid value ${JSON.stringify(value)} for ${dimension}.`);
 }
 

@@ -88,6 +88,7 @@ export default defineConfig({
         "contract.e2e.ts",
         "controls-motion.e2e.ts",
         "dashboard.e2e.ts",
+        "dials.e2e.ts",
         "design-packs.e2e.ts",
         "disabled.e2e.ts",
         "display-text.e2e.ts",

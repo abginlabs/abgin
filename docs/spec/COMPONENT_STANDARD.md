@@ -106,7 +106,9 @@ indeterminate, pressed, selected, and busy states.
 | Attribute | Values | Scope |
 |---|---|---|
 | `data-theme` | `light`, `dark`, `auto`, or a custom name | Element and descendants |
-| `data-design` | `standard`, `glass` | Element and descendants |
+| `data-design` | `standard`, `glass`, or the name of a loaded pack | Element and descendants |
+| `data-shape` | `square`, `soft`, `regular`, `round` | Element and descendants: scales the radii |
+| `data-density` | `compact`, `regular`, `roomy` | Element and descendants: control heights, padding, and spacing |
 | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | Element and descendants (glass only) |
 | `data-material` | `regular`, `clear`, `frosted`, or a custom name | Element and descendants (glass only) |
 | `data-transparency` | `auto`, `reduced` | Element and descendants |

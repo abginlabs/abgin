@@ -163,9 +163,7 @@ describe("theme maker (@abgin/css/theme)", () => {
 
   it("scales corners, spacing, and control sizes, and copies the glass preset", () => {
     const theme = createTheme({ roundness: 1.5, density: "compact", glass: "frosted" }, data);
-    expect(theme.globals["--ab-radius-control"]).toBe("0.75rem");
-    expect(theme.globals["--ab-space"]).toBe("0.2rem");
-    expect(theme.globals["--ab-control-height-md"]).toBe("2.25rem");
+    expect(theme.globals).toEqual({ "--ab-roundness": "1.5", "--ab-density": "-1" });
     expect(theme.material["--ab-material-opacity"]).toBe(data.material["presets.frosted.opacity"]);
     expect(theme.material["--ab-optics-blur"]).toBe(data.material["presets.frosted.optics.blur"]);
     const plain = createTheme({}, data);

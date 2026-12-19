@@ -218,7 +218,14 @@ Set theme, direction, and design independently on the root element or a subtree.
 <section data-theme="dark">…</section>
 ```
 
-`configure({ theme, direction, design })` from `@abgin/core/config` writes them. `auto` follows the system color scheme.
+Two dials work the same way. `data-shape` (`square`, `soft`, `regular`, `round`) makes every corner sharper or
+rounder, and `data-density` (`compact`, `regular`, `roomy`) makes controls and gaps smaller or larger:
+
+```html
+<html data-design="glass" data-shape="round" data-density="compact">
+```
+
+`configure({ theme, direction, design, shape, density })` from `@abgin/core/config` writes them. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
