@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/context-menu.css" />
     <link rel="stylesheet" href="@abgin/css/glass/context-menu.css" />
+    <link rel="stylesheet" href="@abgin/css/components/command.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/command.css" />
+    <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/overlays.ts"></script>
   </head>
@@ -119,6 +122,64 @@
             <li role="none"><button type="button" class="menu-item" role="menuitem">Delete</button></li>
           </ul>
         </div>
+      </section>
+
+      <section id="command" aria-labelledby="command-title">
+        <h2 id="command-title">Find any page or action</h2>
+        <p>
+          Press <kbd class="kbd" id="command-key">Ctrl K</kbd> or the button, and type what you are looking for. Up and
+          Down pick a row, and Enter runs it.
+        </p>
+        <button type="button" class="btn" command="show-modal" commandfor="commands">Search this page</button>
+        <p id="command-status" role="status"></p>
+        <dialog class="command" id="commands" aria-label="Search this page" closedby="any">
+          <input
+            class="command-input"
+            type="search"
+            placeholder="Search pages and actions"
+            aria-label="Search pages and actions"
+          />
+          <div class="command-list">
+            <section class="command-group" aria-labelledby="commands-pages">
+              <h3 id="commands-pages">On this page</h3>
+              <ul>
+                <li>
+                  <a class="command-item" href="#tooltip">Add a control description <small>Tooltip</small></a>
+                </li>
+                <li>
+                  <a class="command-item" href="#drawer">Open review details <small>Drawer</small></a>
+                </li>
+                <li>
+                  <a class="command-item" href="#context-menu">Act on a file <small>Context menu</small></a>
+                </li>
+              </ul>
+            </section>
+            <section class="command-group" aria-labelledby="commands-actions">
+              <h3 id="commands-actions">Actions</h3>
+              <ul>
+                <li>
+                  <button type="button" class="command-item" command="show-modal" commandfor="review-notes">
+                    Show the review notes
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="command-item" id="command-theme" data-keywords="theme night light">
+                    Switch to dark mode
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="command-item" id="command-archive" data-keywords="done close">
+                    Archive the review <kbd>E</kbd>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="command-item" disabled>Export to PDF <small>Pro plan</small></button>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <p class="command-empty">No results</p>
+        </dialog>
       </section>
     </main>
   </body>

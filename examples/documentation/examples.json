@@ -193,6 +193,10 @@
       "page": "overlays.html",
       "sources": ["src/catalog.css", "src/catalog/overlays.ts"],
       "components": {
+        "command": {
+          "anchor": "command",
+          "interaction": "enhanced"
+        },
         "context-menu": {
           "anchor": "context-menu",
           "interaction": "enhanced"

@@ -95,6 +95,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/clipboard",
       "@abgin/ui/code-entry",
       "@abgin/ui/combobox",
+      "@abgin/ui/command",
       "@abgin/ui/context-menu",
       "@abgin/ui/direction",
       "@abgin/ui/drawer",

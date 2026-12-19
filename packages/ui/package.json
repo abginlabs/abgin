@@ -56,6 +56,10 @@
       "types": "./dist/combobox.d.ts",
       "default": "./dist/combobox.js"
     },
+    "./command": {
+      "types": "./dist/command.d.ts",
+      "default": "./dist/command.js"
+    },
     "./context-menu": {
       "types": "./dist/context-menu.d.ts",
       "default": "./dist/context-menu.js"

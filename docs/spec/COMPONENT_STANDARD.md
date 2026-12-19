@@ -154,6 +154,7 @@ fail when a component has neither the classes nor a reason.
 | carousel | The items are yours and keep their own colors; the buttons take the page's colors. | An item is as wide as --ab-carousel-size says, and as tall as what is in it. |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
 | combobox | The field takes the colors of an input, such as input-primary, and the list those of a menu. | The field takes the sizes of an input, such as input-sm. The list has one size, like a menu. |
+| command | An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu. | It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text. |
 | context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
@@ -457,6 +458,7 @@ reasoning for the components whose needs are not obvious.
 | Combobox | `<input list>` with a `<datalist>` | Optional | The browser shows the datalist in a popup of its own, with no way to style it. `@abgin/ui/combobox` shows the suggestions in a list of the page instead, filters them as you type, and moves through them with the arrow keys, while the focus stays in the field |
 | File input | `<input type="file">` | Optional | The field opens the picker and takes dropped files by itself, in a zone too. The browser shows only the name of one file, or how many, so `@abgin/ui/file-input` lists the chosen files with a preview, the size, and a button to remove each, and lets a drop land anywhere in the zone |
 | Calendar (date picker) | `<input type="date">` | Required | The browser's own date input opens a month in a popup it draws itself, and only for a moment. `@abgin/ui/calendar` keeps a month on the page instead, drawn from the input in the page's language and calendar, and keeps the two in step; without it the native input shows |
+| Command palette | `<dialog>` with a search field and lists of links and buttons | Required | A dialog opens without a script, but the browser can't search its rows or open it from a key on the keyboard. `@abgin/ui/command` keeps the rows that match what you type, marks the best one, moves the mark with the arrow keys while the keyboard stays in the field, runs the row on Enter, and opens the palette with ⌘K or Ctrl+K from anywhere on the page. Without the script the field stays hidden, and the dialog is a plain list of links and buttons |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
 | Toast | live region | Required | Timing and queueing |
@@ -804,7 +806,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
 | Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |
-| Command palette | | | Required | overlay | | Deferred |
+| Command palette | `command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty` | `<dialog>` with a search field and lists of links and buttons | Required (searches the rows, the arrow keys, ⌘K or Ctrl+K from anywhere) | overlay | none | Implemented optional |
 
 ### Layout
 
@@ -816,8 +818,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 69 implemented components, with 31 required and 38 implemented optional. The remaining entries
-include one unimplemented optional and two deferred components.
+The registry has 70 implemented components, with 31 required and 39 implemented optional. The remaining entries
+include one unimplemented optional and one deferred component.
 
 ### Optional styles and behaviors
 

@@ -294,6 +294,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   toolbar: ["toolbar", "behavior", ...FOCUS],
   dropdown: ["dropdown", "behavior", "menu", "overlay", "position", ...FOCUS],
   combobox: ["combobox", "behavior", "position", "direction"],
+  command: ["command", "behavior", "dialog", "overlay", "focus", "live-region"],
   "context-menu": ["context-menu", "behavior", "menu", "overlay", "position", ...FOCUS],
   popover: ["popover", "behavior", "overlay", "position", "focus", "direction"],
   tooltip: ["tooltip", "behavior", "overlay", "position", "focus", "direction"],
