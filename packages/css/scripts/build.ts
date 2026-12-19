@@ -24,7 +24,14 @@ import {
   type ThemeColors,
   type ThemeRules,
 } from "../src/theme.ts";
-import { manifest, materialSurfaces, nestedSurfaceCss, type ComponentMeta, type SurfaceEntry } from "./surfaces.ts";
+import {
+  hostsMaterial,
+  manifest,
+  materialSurfaces,
+  nestedSurfaceCss,
+  type ComponentMeta,
+  type SurfaceEntry,
+} from "./surfaces.ts";
 import {
   cssName,
   cssValue,
@@ -533,7 +540,7 @@ function surfaceShapeRules(surfaces: string): string {
  * stylesheet carries the token, shape, and nesting rules for its own surfaces.
  */
 export function optionalSurfaceCss(entries: readonly SurfaceEntry[]): string {
-  const material = entries.filter((e) => e.role !== "container" && e.layer !== false);
+  const material = entries.filter(hostsMaterial);
   if (!material.length) return "";
   const surfaces = material.map((e) => e.selector).join(", ");
   const large = material

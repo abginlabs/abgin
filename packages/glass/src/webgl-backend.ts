@@ -12,6 +12,7 @@
 //   returns, D-61, does not upload again; D-75), and in `dispose()`. Still images much larger than they are shown are
 //   uploaded at a lower resolution (D-83);
 // - a 2D context per layer canvas (owned by the layer; the backend keeps only a reference until `removeSurface()`);
+// - one field texture per text surface (D-112), uploaded when its letters change and deleted in `removeSurface()`;
 // - the copy of the last batch, the canvas that downscales sources, and a drawing buffer larger than 1 MP: released 2 s
 //   after the last render;
 // - a 1 x 1 canvas that resolves colors, released in `dispose()`.
@@ -31,7 +32,7 @@ import {
 import { ATLAS_SIDE, packAtlas, textureLevel, type AtlasPlace } from "./atlas.ts";
 import { CONTRAST_MARGIN, contrast, luminance } from "./optics.ts";
 import { MAX_SHAPES } from "./shape.ts";
-import type { BackendHost, BackendShape, BackendSource, BackendSurface, RenderBackend } from "./types.ts";
+import type { BackendHost, BackendShape, BackendSource, BackendSurface, RenderBackend, TextField } from "./types.ts";
 import { VERTEX_SHADER, fragmentShader } from "./webgl-shaders.ts";
 
 /** `material` is the production output; the others exist for validation and diagnostics. */
@@ -71,6 +72,9 @@ export interface WebGLBackendStats {
   readonly renderer: string;
   readonly lost: boolean;
   readonly errors: readonly string[];
+  /** Field textures of text surfaces (D-112), and how many times one was uploaded. */
+  readonly fields: number;
+  readonly fieldUploads: number;
   /** Backdrop readbacks for adaptation (D-75): count (of which asynchronous), total and last CPU time. */
   readonly backdropReads: number;
   readonly asyncBackdropReads: number;
@@ -180,6 +184,8 @@ const UNIFORMS = [
   "uMergeK",
   "uMergeP",
   "uPointer",
+  "uField",
+  "uFieldStep",
 ] as const;
 type ArrayUniform = "uShapeBox" | "uShapeRadii" | "uShapeFill" | "uShapeA" | "uShapeB";
 type UniformName = (typeof UNIFORMS)[number];
@@ -226,6 +232,8 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
   let disposed = false;
   const textures = new Map<number, TextureEntry>();
   const layers = new Map<number, LayerEntry>();
+  /** The field texture of each text surface, with the key of the letters it holds (D-112). */
+  const fields = new Map<number, { texture: WebGLTexture; key: string }>();
   const adaptations = new Map<number, Adaptation>();
   /** Shape uniforms, filled per draw without allocation (MAX_SHAPES vec4 each). */
   const arrays: Record<ArrayUniform, Float32Array> = {
@@ -257,6 +265,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     surfaces: 0,
     lastRenderMs: 0,
     maxRenderMs: 0,
+    fieldUploads: 0,
     backdropReads: 0,
     asyncReads: 0,
     backdropReadMs: 0,
@@ -513,7 +522,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
   function set(name: UniformName, ...values: number[]): void {
     const g = gl as WebGL2RenderingContext;
     const location = locations[name] ?? null;
-    if (name === "uTaps" || name === "uMode" || name === "uSource" || name === "uShapeCount")
+    if (name === "uTaps" || name === "uMode" || name === "uSource" || name === "uField" || name === "uShapeCount")
       g.uniform1i(location, values[0] ?? 0);
     else if (values.length === 1) g.uniform1f(location, values[0] ?? 0);
     else if (values.length === 2) g.uniform2f(location, values[0] ?? 0, values[1] ?? 0);
@@ -718,6 +727,38 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     };
   }
 
+  /** Binds the field of a text surface to texture unit 1, uploading it when its letters changed (D-112). */
+  function bindField(id: number, text: TextField): void {
+    const g = gl as WebGL2RenderingContext;
+    let entry = fields.get(id);
+    g.activeTexture(g.TEXTURE1);
+    if (entry?.key === text.key) {
+      g.bindTexture(g.TEXTURE_2D, entry.texture);
+    } else {
+      entry ??= { texture: g.createTexture(), key: "" };
+      g.bindTexture(g.TEXTURE_2D, entry.texture);
+      g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false);
+      g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      // 16-bit floats filter linearly everywhere WebGL 2 runs; the distances need no more precision.
+      g.texImage2D(g.TEXTURE_2D, 0, g.R16F, text.width, text.height, 0, g.RED, g.FLOAT, text.distance);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      entry.key = text.key;
+      fields.set(id, entry);
+      counts.fieldUploads++;
+    }
+    g.activeTexture(g.TEXTURE0);
+  }
+
+  function deleteField(id: number): void {
+    const entry = fields.get(id);
+    if (!entry) return;
+    gl?.deleteTexture(entry.texture);
+    fields.delete(id);
+  }
+
   function setArray(name: ArrayUniform, count: number): void {
     (gl as WebGL2RenderingContext).uniform4fv(locations[name] ?? null, arrays[name], 0, count * 4);
   }
@@ -733,17 +774,22 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     const ultra = s.quality === "ultra";
     const angle = (o.lightAngle * Math.PI) / 180;
     const shapes = s.shapes?.length ? s.shapes : [ownShape(s)];
-    const count = Math.min(shapes.length, capacity);
+    // Letters (D-112) are one shape, the field; they carry no label, so they have no legibility floor, and their tint is
+    // the design fill as it is.
+    const { text } = s;
+    const count = text ? 1 : Math.min(shapes.length, capacity);
     for (let i = 0; i < count; i++) {
       const shape = shapes[i] as BackendShape;
       const label = color(shape.labelColor) ?? [0, 0, 0, 1];
       const labelLuminance = luminance(label[0], label[1], label[2]);
       const css = color(shape.fill);
-      const fill = floorFill(color(shape.designFill) ?? css ?? TRANSPARENT, css, labelLuminance);
+      const fill = text
+        ? (color(shape.designFill) ?? TRANSPARENT)
+        : floorFill(color(shape.designFill) ?? css ?? TRANSPARENT, css, labelLuminance);
       // A material may raise the contrast target but never lower it below 4.5:1 (clamped in readOptics).
       // Match the CSS derivation's 2% headroom for higher targets that also protect secondary text (D-89).
       const { minContrast } = shape.optics;
-      const target = Math.max(minContrast + CONTRAST_MARGIN, minContrast * 1.02);
+      const target = text ? 0 : Math.max(minContrast + CONTRAST_MARGIN, minContrast * 1.02);
       const material = adapt(s, shape, tex, fill, labelLuminance, target);
       arrays.uShapeBox.set(shape.box, i * 4);
       arrays.uShapeRadii.set(shape.radii, i * 4);
@@ -756,7 +802,14 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     g.viewport(x, c.height - y - h, w, h);
     g.activeTexture(g.TEXTURE0);
     g.bindTexture(g.TEXTURE_2D, tex.texture);
+    if (text) bindField(s.id, text);
+    // The bevel of letters is never deeper than a typical stroke, so each stroke is one rounded piece of glass; the
+    // thickness and the largest shift shrink with it, so the glass keeps its proportions (D-112).
+    const bevel = text ? Math.min(o.bevel * dpr, text.stroke) : o.bevel * dpr;
+    const ratio = text && o.bevel > 0 ? bevel / (o.bevel * dpr) : 1;
     set("uSource", 0);
+    set("uField", 1);
+    set("uFieldStep", text ? Math.min(12, Math.max(1, text.stroke * 0.5)) : 0);
     set("uSize", w, h);
     set("uRegion", region.x, region.y, region.width, region.height);
     set("uVisible", visible.x, visible.y, visible.x + visible.width, visible.y + visible.height);
@@ -769,11 +822,12 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     );
     set("uNatural", s.source.width, s.source.height);
     set("uTexelScale", tex.texWidth / Math.max(1, s.source.width));
-    set("uBevel", o.bevel * dpr);
-    set("uThickness", o.thickness * dpr);
+    set("uBevel", bevel);
+    set("uThickness", o.thickness * dpr * ratio);
     set("uIor", o.ior);
-    set("uMaxShift", o.maxShift * dpr);
-    set("uLens", o.lens);
+    set("uMaxShift", o.maxShift * dpr * ratio);
+    // A lens would magnify every letter about the middle of the whole text.
+    set("uLens", text ? 0 : o.lens);
     set("uBlur", o.blur * dpr);
     set("uDispersion", ultra ? o.dispersion : 0);
     set("uTaps", ultra ? 13 : 5);
@@ -783,7 +837,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     set("uRim", o.rimLight);
     set("uEdge", o.edgeWidth * dpr);
     set("uLight", Math.sin(angle), -Math.cos(angle));
-    set("uMinContrast", output === "material" ? 1 : 0);
+    set("uMinContrast", output === "material" && !text ? 1 : 0);
     set("uMode", MODES[output]);
     set("uShapeCount", count);
     setArray("uShapeBox", count);
@@ -848,6 +902,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
     const g = gl;
     if (g && !g.isContextLost()) {
       for (const entry of textures.values()) releaseEntry(g, entry);
+      for (const entry of fields.values()) g.deleteTexture(entry.texture);
       for (const sync of fences) g.deleteSync(sync);
       if (program) g.deleteProgram(program);
       if (vao) g.deleteVertexArray(vao);
@@ -857,6 +912,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
       g.getExtension("WEBGL_lose_context")?.loseContext();
     }
     textures.clear();
+    fields.clear();
     fences.length = 0;
     program = null;
     capacity = 0;
@@ -873,7 +929,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
       return capacity > 1;
     },
     get resources() {
-      return (gl ? 1 : 0) + textures.size + layers.size + (framebuffer ? 1 : 0);
+      return (gl ? 1 : 0) + textures.size + fields.size + layers.size + (framebuffer ? 1 : 0);
     },
     get renders() {
       return counts.renders;
@@ -997,6 +1053,7 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
       deleteTexture(sourceId);
     },
     removeSurface(surfaceId) {
+      deleteField(surfaceId);
       const entry = layers.get(surfaceId);
       if (!entry) return;
       entry.context.clearRect(0, 0, entry.canvas.width, entry.canvas.height);
@@ -1052,6 +1109,8 @@ export function createWebGLBackend(options: WebGLBackendOptions = {}): WebGLBack
         renderer,
         lost,
         errors: [...errors],
+        fields: fields.size,
+        fieldUploads: counts.fieldUploads,
         backdropReads: counts.backdropReads,
         asyncBackdropReads: counts.asyncReads,
         backdropReadMs: counts.backdropReadMs,

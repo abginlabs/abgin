@@ -491,6 +491,7 @@ const measured: Record<string, number> = {
   "glass-optics": chunkWith("glass-webgl", "optics.js"),
   "glass-backend-webgl": chunkWith("glass-webgl", "webgl-backend.js"),
   "glass-motion": chunkWith("glass-webgl", "motion-scene.js"),
+  "glass-text": chunkWith("glass-webgl", "text-field.js"),
   "glass-total": jsBrotli("glass-webgl"),
   "dist-abgin-js": distributed(/^abgin\.js$/)?.brotli ?? 0,
   "dist-abgin-glass-chunk": distributed(/^chunks\/glass-[\w-]+\.js$/)?.brotli ?? 0,

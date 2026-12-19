@@ -134,6 +134,11 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- Glass letters that bend the picture: over a picture marked `data-backdrop-source`, the Optical engine now draws display
+  text as thick glass in the shape of its own letters. The edges of every stroke bend the picture inward, the middle
+  shows it as it is, and a highlight catches the top edges, in every script, Persian and Arabic included. The letters
+  stay real text and the markup doesn't change. The engine has a new surface role, `text`, and backends get the letters
+  as `BackendSurface.text` (D-112, [display text](docs/components/display-text.md#letters-that-bend-the-picture-optical)).
 - New footer (`footer`, `footer-brand`, `footer-nav`, `footer-title`, `footer-bottom`, `footer-center`): the band at
   the end of a page, with the site's name, columns of links, and the small print on the last line. The columns sit at
   the far end beside the name and wrap under it on a phone; a list straight inside the nav is one row of links. Links
