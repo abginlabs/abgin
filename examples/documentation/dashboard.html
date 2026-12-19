@@ -6,6 +6,7 @@
     <title>Harbor Roasters, a dashboard built with Abgin</title>
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fab.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/meter.css" />
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
@@ -199,6 +200,18 @@
               </nav>
             </div>
           </article>
+
+          <!-- On a phone the sidebar's New order button is out of sight, so a floating one takes its place. -->
+          <button
+            type="button"
+            class="btn btn-primary btn-circle btn-xl fab dash-fab"
+            id="fab"
+            command="show-modal"
+            commandfor="new-order"
+            aria-label="New order"
+          >
+            <span class="icon" data-icon="plus" aria-hidden="true"></span>
+          </button>
         </main>
       </div>
     </div>

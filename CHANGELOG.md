@@ -134,6 +134,11 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New floating action button (`fab`, `fab-start`): the one main action of a screen, such as New note, in a button that
+  floats over the page in the bottom corner. Add `fab` to a button; the button classes give it its color, size, and
+  round shape. It keeps clear of the screen's safe areas, rises above a fixed tab bar, lifts off the page with a shadow,
+  and pops in when it appears. The dashboard starter shows a New order button at phone width
+  ([floating action button](docs/components/fab.md)).
 - New stack (`stack`, `stack-horizontal`, `stack-layered`, `stack-spacer`): things in a column, a row, or on top of
   each other, with even space between them, like the stacks of SwiftUI. A row centers things on the line and wraps when
   there isn't room; layers put every child in the same place, such as a caption over a photo. A `stack-spacer` takes the

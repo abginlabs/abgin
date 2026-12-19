@@ -60,6 +60,7 @@ const OPTIONAL = [
   "context-menu",
   "display-text",
   "empty-state",
+  "fab",
   "file-input",
   "icon",
   "indicator",
