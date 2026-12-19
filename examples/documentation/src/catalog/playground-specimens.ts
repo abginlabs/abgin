@@ -989,4 +989,41 @@ ${SCROLL}`,
     html: `<button type="button" class="btn" aria-describedby="save-tip">Save</button>
 <span class="tooltip" role="tooltip" popover="manual" id="save-tip">Saves the document (Ctrl+S)</span>`,
   },
+  tree: {
+    layout: "fill",
+    options: ["lines"],
+    hint: "Open and close the folders. Tab into the tree, then use the arrow keys, or type the first letters of a name.",
+    css: `.tree {
+  max-inline-size: 18rem;
+}`,
+    html: `<ul class="tree" aria-label="Project">
+  <li>
+    <details open>
+      <summary class="tree-item">src</summary>
+      <ul>
+        <li>
+          <details open>
+            <summary class="tree-item">components</summary>
+            <ul>
+              <li><button type="button" class="tree-item">button.ts</button></li>
+              <li><button type="button" class="tree-item" aria-current="true">card.ts</button></li>
+              <li><button type="button" class="tree-item">dialog.ts</button></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary class="tree-item">styles</summary>
+            <ul>
+              <li><button type="button" class="tree-item">base.css</button></li>
+            </ul>
+          </details>
+        </li>
+        <li><button type="button" class="tree-item">main.ts</button></li>
+      </ul>
+    </details>
+  </li>
+  <li><button type="button" class="tree-item">README.md</button></li>
+</ul>`,
+  },
 };

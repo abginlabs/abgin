@@ -191,6 +191,11 @@
       "budget": 2300,
       "accepted": 1962
     },
+    "js-tree": {
+      "what": "One behavior with its runtime: tree view",
+      "budget": 3200,
+      "accepted": 2909
+    },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
       "budget": 2600,
@@ -290,6 +295,11 @@
       "what": "Optional component CSS: pull to refresh (increment)",
       "budget": 950,
       "accepted": 601
+    },
+    "css-tree": {
+      "what": "Optional component CSS: tree view (increment)",
+      "budget": 1400,
+      "accepted": 1043
     },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
@@ -683,13 +693,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 26300,
-      "accepted": 25940
+      "budget": 26800,
+      "accepted": 26434
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2700,
-      "accepted": 2504
+      "accepted": 2531
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",

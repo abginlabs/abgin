@@ -44,6 +44,11 @@ main > form {
   gap: 0.75rem;
 }
 
+/* A file tree as wide as a sidebar, so the chosen row doesn't stretch across the page. */
+.example-tree {
+  max-inline-size: 20rem;
+}
+
 .example-wide-table {
   min-inline-size: 39rem;
 }

@@ -611,6 +611,10 @@
         "./tooltip": {
           "types": "./dist/tooltip.d.ts",
           "default": "./dist/tooltip.js"
+        },
+        "./tree": {
+          "types": "./dist/tree.d.ts",
+          "default": "./dist/tree.js"
         }
       },
       "declarations": {
@@ -815,6 +819,11 @@
           "TooltipOptions",
           "tooltip",
           "tooltips"
+        ],
+        "./tree": [
+          "TREE_ATTRIBUTE",
+          "tree",
+          "typeAhead"
         ]
       }
     }
@@ -1762,6 +1771,24 @@
       "tooltip-warning",
       "tooltip-xl",
       "tooltip-xs"
+    ],
+    "tree": [
+      "tree",
+      "tree-accent",
+      "tree-error",
+      "tree-info",
+      "tree-item",
+      "tree-lg",
+      "tree-lines",
+      "tree-md",
+      "tree-neutral",
+      "tree-primary",
+      "tree-secondary",
+      "tree-sm",
+      "tree-success",
+      "tree-warning",
+      "tree-xl",
+      "tree-xs"
     ]
   },
   "optionalStylesheets": {
@@ -2590,6 +2617,14 @@
     "--ab-tooltip-padding-inline",
     "--ab-tooltip-radius",
     "--ab-tooltip-shadow",
+    "--ab-tree-chevron",
+    "--ab-tree-color",
+    "--ab-tree-font-size",
+    "--ab-tree-gap",
+    "--ab-tree-guide",
+    "--ab-tree-height",
+    "--ab-tree-indent",
+    "--ab-tree-padding",
     "--ab-type-body-leading",
     "--ab-type-body-size",
     "--ab-type-body-tracking",

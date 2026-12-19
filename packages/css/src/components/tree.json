@@ -1,0 +1,19 @@
+{
+  "name": "tree",
+  "base": "tree",
+  "category": "data",
+  "native": "<ul> of <li>s: a folder is a <details> with a <summary>, a file a link or a button",
+  "optional": true,
+  "parts": ["item"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["lines"]
+  },
+  "defaults": { "color": "primary" },
+  "color": [],
+  "scale": ["height", "padding", "font-size"],
+  "javascript": "optional",
+  "module": "tree",
+  "surfaces": []
+}
