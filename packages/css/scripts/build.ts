@@ -349,12 +349,12 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
     const syntax = token.type === "dimension" ? "<length>" : "<number>";
     return `@property --ab-material-${param} { syntax: "${syntax}"; inherits: true; initial-value: ${cssValue(token)}; }`;
   }).join("\n");
-  // Optical tokens (D-74): registered only, so the initial values apply until a preset or an author sets them.
-  // They inherit like the other configuration; `light-angle` is stored in degrees and registered as <angle>.
+  // Optical tokens (D-74) and the light of the page (D-113): registered only, so the initial values apply until a preset
+  // or an author sets them. They inherit like the other configuration; angles are stored in degrees, registered as <angle>.
   const optics = [...model.material.values()]
-    .filter((t) => t.path.startsWith("optics."))
+    .filter((t) => t.path.startsWith("optics.") || t.path.startsWith("light."))
     .map((t) => {
-      const angle = t.path.endsWith("-angle");
+      const angle = /[.-]angle$/.test(t.path);
       const syntax = angle ? "<angle>" : t.type === "dimension" ? "<length>" : "<number>";
       return `@property ${cssName(t.path)} { syntax: "${syntax}"; inherits: true; initial-value: ${cssValue(t)}${angle ? "deg" : ""}; }`;
     })
