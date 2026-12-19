@@ -1,0 +1,14 @@
+{
+  "name": "rating",
+  "base": "rating",
+  "category": "forms",
+  "native": "radio inputs in a <fieldset>, or a <meter> to show a score",
+  "optional": true,
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": { "color": "warning" },
+  "color": ["ink"],
+  "surfaces": []
+}

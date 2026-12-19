@@ -106,6 +106,9 @@ function markup(c: Published, cls: string): string {
     case "indicator":
       // Without a host it has no box of its own, so its size shows in the item.
       return `<span class="${cls}"><span class="indicator-item probe">3</span></span>`;
+    case "rating":
+      // Two stars of five chosen, so the color shows; the second star is probed for the size.
+      return `<fieldset class="${cls}"><legend>x</legend><input type="radio" name="r" aria-label="1"><input class="probe" type="radio" name="r" aria-label="2" checked><input type="radio" name="r" aria-label="3"></fieldset>`;
     case "file-input":
       return `<input type="file" class="${cls}" aria-label="x">`;
     case "skeleton":
