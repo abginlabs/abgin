@@ -354,7 +354,7 @@
     "css-table": {
       "what": "One component's CSS: table (increment)",
       "budget": 700,
-      "accepted": 442
+      "accepted": 434
     },
     "css-tabs": {
       "what": "One component's CSS: tabs (increment)",
@@ -499,7 +499,7 @@
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
       "budget": 6250,
-      "accepted": 6042
+      "accepted": 6059
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
@@ -509,17 +509,17 @@
     "css-standard": {
       "what": "Complete standard CSS",
       "budget": 16400,
-      "accepted": 16056
+      "accepted": 16073
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3250,
-      "accepted": 3164
+      "accepted": 3098
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
       "budget": 19600,
-      "accepted": 19220
+      "accepted": 19171
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -549,7 +549,7 @@
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
       "budget": 17500,
-      "accepted": 17158
+      "accepted": 17175
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -664,12 +664,12 @@
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
       "budget": 16500,
-      "accepted": 16145
+      "accepted": 16113
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
       "budget": 19700,
-      "accepted": 19237
+      "accepted": 19226
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -689,12 +689,12 @@
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 17300,
-      "accepted": 17140
+      "accepted": 17167
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
       "budget": 22150,
-      "accepted": 21902
+      "accepted": 21905
     }
   }
 }
