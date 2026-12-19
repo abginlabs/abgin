@@ -91,6 +91,7 @@ pnpm --version
 | `pnpm run bench` | Benchmarks, one browser at a time; compare two versions with `tools/bench-compare.ts` |
 | `pnpm run bench:release` | Builds and measures representative Standard, CSS Glass, and optical pages |
 | `pnpm run dev` | Reference page development server (`apps/playground`) |
+| `pnpm run showcase` | The design languages side by side (`apps/showcase`) |
 | `pnpm run verify` | Build, type check, lint, formatting check, unit tests, boundaries, exports, API inventory, and size |
 
 ### Documentation examples
@@ -115,6 +116,7 @@ packages/create/     @abgin/create: `npm create @abgin`, a new app from a starte
 examples/            example projects: HTML, Vite and TypeScript, Tailwind, React, Vue, Laravel and Livewire, Django
 docs/components/     one page per component
 apps/playground/     components, application demo, reference, glass debug, optical, material, geometry, motion, accessibility, and performance pages (private, not published)
+apps/showcase/       one page for each design language around the same small app (private, not published)
 tests/unit/          cross-package unit tests (SSR imports, boundary checker, budgets, statistics)
 tests/browser/       Playwright tests, fixtures, and reference pictures
 tests/consumers/     smoke tests of the examples as installed from the packed packages

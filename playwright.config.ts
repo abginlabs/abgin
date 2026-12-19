@@ -106,6 +106,7 @@ export default defineConfig({
         "refresh.e2e.ts",
         "sample-app.e2e.ts",
         "screen.e2e.ts",
+        "showcase.e2e.ts",
         "skeleton.e2e.ts",
         "stat.e2e.ts",
         "stepper.e2e.ts",
