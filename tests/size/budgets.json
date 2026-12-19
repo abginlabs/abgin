@@ -404,7 +404,7 @@
     "css-glass-display-text": {
       "what": "Optional glass rules: display-text (increment)",
       "budget": 400,
-      "accepted": 229
+      "accepted": 245
     },
     "css-kbd": {
       "what": "Optional component CSS: kbd (increment)",
@@ -734,17 +734,17 @@
     "glass-loader": {
       "what": "Glass loader (entry chunk)",
       "budget": 3000,
-      "accepted": 2732
+      "accepted": 2731
     },
     "glass-loader-webgl": {
       "what": "Glass loader and WebGL 2 descriptor (entry chunk)",
       "budget": 3100,
-      "accepted": 2833
+      "accepted": 2832
     },
     "glass-engine": {
       "what": "Glass engine (lazy chunk)",
-      "budget": 24000,
-      "accepted": 23771
+      "budget": 24300,
+      "accepted": 24031
     },
     "glass-optics": {
       "what": "Optics and shapes, shared by engine and backend (lazy chunk)",
@@ -754,17 +754,22 @@
     "glass-backend-webgl": {
       "what": "WebGL 2 backend (lazy chunk)",
       "budget": 12200,
-      "accepted": 11037
+      "accepted": 11470
     },
     "glass-motion": {
       "what": "Motion (lazy chunk)",
       "budget": 6900,
-      "accepted": 5963
+      "accepted": 5956
+    },
+    "glass-text": {
+      "what": "Glass letters: reading and drawing the letters of display text (lazy chunk)",
+      "budget": 2600,
+      "accepted": 2322
     },
     "glass-total": {
-      "what": "Everything a page with glass, WebGL 2, and motion loads",
-      "budget": 46300,
-      "accepted": 46125
+      "what": "Everything a page with glass, WebGL 2, motion, and glass letters loads",
+      "budget": 49400,
+      "accepted": 49132
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",

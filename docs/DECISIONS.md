@@ -1631,6 +1631,47 @@ Deviations from D-33 and their reasons:
   exist yet, so the maintainer publishes `@abgin/create` by hand once (see [releasing](RELEASING.md)).
 - **Part of the Phase 2 plan** (step 3, starters and a create command) the maintainer agreed to.
 
+### D-112 Glass letters that bend the picture (Accepted, 2026-12-19; adds the `text` surface role)
+
+- **Problem:** display text in Glass cut a blurred copy of the page to the shape of its letters (CSS), but the letters
+  had no thickness: nothing bent at their edges the way the Optical engine bends the picture at the edge of a button.
+  The engine could only draw boxes with rounded corners.
+- **Decision:** a fifth surface role, `text`, for letters. `display-text.json` declares `.display-text` with it. The
+  engine draws such a surface in the shape of its own letters: it reads where the browser put each letter, draws the
+  same letters into a canvas the size of the layer, and turns that into a signed distance field (the exact Euclidean
+  transform of Felzenszwalb and Huttenlocher, with sub-pixel start values). The shader reads the field instead of its
+  boxes. Backends get it as `BackendSurface.text`.
+- **One letter at a time:** a single letter is centered in the room the browser gave it, so tracking, kerning, line
+  breaks, and equal-width figures land where the page shows them. Scripts whose letters join (Arabic, Persian, Hebrew,
+  Indic scripts) are drawn a word at a time so they keep their shapes.
+- **Shape of the glass:** the bevel never goes deeper than the lower quartile of the letters' center-line depths, so
+  most strokes have a flat middle that shows the picture as it is. Thickness and the largest shift shrink with the
+  bevel. The gradient comes from central differences half a typical stroke apart, which fade refraction out on the
+  center line of a thinner stroke instead of folding the picture there. No lens: it would magnify about the middle of
+  the whole text.
+- **No label:** letters are the content, so there is no legibility floor and no contrast target; the tint is the
+  design fill as it is. Brightness and saturation match the CSS letters.
+- **Clear, not frosted:** the CSS letters are frosted (a 0.05em blur and a 25% tint), because without bending the frost
+  is what makes them read as glass. The Optical letters use a 0.015em blur and a 12% tint, so the picture reads
+  through them and its bending shows. With the CSS values, the first check on a real GPU found the letters milky and the
+  bending hard to see.
+- **Not a box:** the `text` role gets none of the glass box rules (tokens, shape, nesting), never joins a glass group,
+  and never moves like a control. A surface's own mask no longer stops the Background source check, because a mask
+  cuts the layer (a child) the same way as the CSS material.
+- **Cost:** the field is at most 393,216 texels and is made again only when the letters, their fonts (`loadingdone`),
+  or the layer size change. A ticking clock makes one field a second. The code that reads and draws letters is a
+  separate chunk (about 2.3 KB), loaded only when a page has a `text` surface.
+- **Limits:** vertical writing keeps the CSS material (`text-unsupported`); so do browsers without a text-shaped
+  backdrop (Firefox). A canvas lacks some font features (such as the equal-width `1` of a few fonts); where its letter
+  differs, that edge shows the CSS glass.
+- **Evidence:** unit tests compare the transform with a brute-force search and a circle's exact distance, and check the
+  stroke depth on bars; browser tests check the layer covers only the letters, bends inward at both edges of a stroke,
+  redraws new letters without uploading the picture again, and leaves vertical text and Firefox to CSS.
+- **The optical example:** the documentation catalog builds against the published packages, so its optical page
+  shows glass letters only after it moves to the release that has them. Its surface filter (`.navbar` today) and
+  `documentation-optical.spec.ts` change with that move, as part of the website update.
+- **Part of the Phase 3 plan** (Optical glass text with refraction) the maintainer agreed to.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |
