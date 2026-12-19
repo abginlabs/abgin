@@ -1749,7 +1749,11 @@ Deviations from D-33 and their reasons:
   are compositions: markup an application copies or the create command writes (D-111), so they cost nothing until
   used. Whatever needs its own CSS or JavaScript is a component, whatever its size.
 - **Showcase:** `apps/showcase` is a private app with one shared scene and one stage for each language, Standard and
-  Glass first. No package imports it, and the size check fails if a package fixture holds its code.
+  Glass first. No package imports it, and the size check fails if a package fixture holds its code. (Built in step 7:
+  the scene is Pocket, a small budget app; the dials sit at the top of each page and live in the address. The Standard
+  page loads no Glass, and `tests/browser/showcase.e2e.ts` checks that and the accessibility of each page in light
+  and dark. Building it showed that lists and sheets had fixed corners; they follow the shape dial now. Pills and
+  circles keep their shape on purpose.)
 - **Tested before it is fixed:** once Glass is a pack, a test pack ("Legible": solid surfaces, strong edges) and a
   rough Clay and Neumorphism are built against the contract. Clay and Neumorphism are thrown away. If any of them
   needs a change to a component file, the contract changes first, while that is still cheap. (Built in step 5. The

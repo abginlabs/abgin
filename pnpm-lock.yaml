@@ -300,6 +300,25 @@ importers:
         specifier: 'catalog:'
         version: 8.3.8(@types/node@26.6.6)
 
+  apps/showcase:
+    dependencies:
+      '@abgin/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@abgin/css':
+        specifier: workspace:*
+        version: link:../../packages/css
+      '@abgin/glass':
+        specifier: workspace:*
+        version: link:../../packages/glass
+      '@abgin/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+    devDependencies:
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@26.6.6)
+
   packages/abgin:
     devDependencies:
       '@abgin/core':
