@@ -134,6 +134,13 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New pull to refresh (`refresh`, `refresh-indicator`): pull the top of a list down to check for new things, as in
+  Mail on iPhone. While the area has `aria-busy="true"`, the content moves down to make room and a spinner of eight
+  spokes turns above it, so the CSS works with any script. The optional `@abgin/ui/refresh` adds the pull itself: the
+  content follows the finger, harder the further it goes, the spokes appear one by one, and past the spinner's height
+  it sends an `abgin:refresh` event. Hand your work to `event.detail.waitUntil()` and the spinner stops when it is
+  done. Pulling only works on touch screens, so keep a Refresh button for a mouse; `startRefresh()` runs the same
+  update from it. The Trips example checks for new trips this way ([pull to refresh](docs/components/refresh.md)).
 - New carousel (`carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`,
   `carousel-center`): a row of things you swipe through sideways, such as featured apps, photos, or a shelf of cards,
   that stops at each item as on iPhone. It scrolls with a finger, a trackpad, or the arrow keys without a script.

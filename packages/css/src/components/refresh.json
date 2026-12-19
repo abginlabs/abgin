@@ -1,0 +1,15 @@
+{
+  "name": "refresh",
+  "base": "refresh",
+  "category": "feedback",
+  "native": "<div> around the content at the top of something that scrolls, with aria-busy while it updates",
+  "optional": true,
+  "parts": ["indicator"],
+  "exceptions": {
+    "color": "The spinner is gray, as on iOS, so it never competes with the content; --ab-refresh-color changes it.",
+    "size": "The spinner has one size, as on iOS; --ab-refresh-size and --ab-refresh-height change it."
+  },
+  "javascript": "optional",
+  "module": "refresh",
+  "surfaces": []
+}
