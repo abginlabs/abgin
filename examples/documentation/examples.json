@@ -122,6 +122,10 @@
           "anchor": "chip",
           "interaction": "native"
         },
+        "code-entry": {
+          "anchor": "code-entry",
+          "interaction": "enhanced"
+        },
         "combobox": {
           "anchor": "combobox",
           "interaction": "enhanced"

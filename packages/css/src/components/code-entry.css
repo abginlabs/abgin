@@ -1,0 +1,293 @@
+/* Code entry: one box for each character of a short code, such as the six digits a text message sends to sign in.
+   <div class="code-entry">
+     <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"
+       aria-label="Sign-in code">
+   </div>
+   It is one ordinary field, drawn as boxes: typing, deleting, pasting, and the code the phone offers from a text message
+   all work as in any field, and a screen reader hears one field. maxlength sets how many boxes, from 4 to 8; 6 without
+   it. The characters line up with the boxes because the field uses the monospace font. @abgin/ui/code-entry rings the
+   box where the next character goes; without it, every box takes the focus color while the field has focus. */
+
+@layer abgin.components {
+  .code-entry {
+    --ab-code-entry-color: initial; /* set by semantic color modifiers: the boxes' edges and the ring */
+    --ab-code-entry-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-code-entry-ink, 0%),
+      var(--ab-code-entry-color)
+    );
+    --ab-code-entry-box: 2.75rem;
+    --ab-code-entry-height: 3.25rem;
+    --ab-code-entry-gap: 0.5rem;
+    --ab-code-entry-radius: var(--ab-radius-control);
+    --ab-code-entry-font-size: 1.5rem;
+    --ab-code-entry-bg: var(--ab-color-base-100);
+    --ab-code-entry-border: var(--ab-code-entry-text, var(--ab-color-border-strong));
+    --ab-code-entry-ring: var(--ab-code-entry-text, var(--ab-focus-color));
+    /* The box the next character goes in, counted from 0. @abgin/ui/code-entry sets it. */
+    --ab-code-entry-at: 0;
+
+    --ab-private-code-entry-length: 6;
+    --ab-private-code-entry-pitch: calc(var(--ab-code-entry-box) + var(--ab-code-entry-gap));
+    --ab-private-code-entry-edge: var(--ab-border-width);
+    --ab-private-code-entry-line: var(--ab-code-entry-border);
+    /* The other boxes are copies of the first, drawn in its shadow: each a fill over a slightly larger edge. */
+    --ab-private-code-entry-1:
+      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-2:
+      var(--ab-private-code-entry-1),
+      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-3:
+      var(--ab-private-code-entry-2),
+      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-4:
+      var(--ab-private-code-entry-3),
+      calc(var(--ab-private-code-entry-pitch) * 4) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 4) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-5:
+      var(--ab-private-code-entry-4),
+      calc(var(--ab-private-code-entry-pitch) * 5) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 5) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-6:
+      var(--ab-private-code-entry-5),
+      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-7:
+      var(--ab-private-code-entry-6),
+      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 0 var(--ab-private-code-entry-line);
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-5);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: calc(
+      var(--ab-private-code-entry-pitch) * var(--ab-private-code-entry-length) - var(--ab-code-entry-gap)
+    );
+    max-inline-size: 100%;
+    block-size: var(--ab-code-entry-height);
+    /* A code reads left to right in every language, as digits do. */
+    direction: ltr;
+    vertical-align: middle;
+  }
+  .code-entry:where(:has(> input[maxlength="4"])) {
+    --ab-private-code-entry-length: 4;
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-3);
+  }
+  .code-entry:where(:has(> input[maxlength="5"])) {
+    --ab-private-code-entry-length: 5;
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-4);
+  }
+  .code-entry:where(:has(> input[maxlength="7"])) {
+    --ab-private-code-entry-length: 7;
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-6);
+  }
+  .code-entry:where(:has(> input[maxlength="8"])) {
+    --ab-private-code-entry-length: 8;
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-7);
+  }
+
+  /* The first box; the others are its shadow. */
+  .code-entry::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: var(--ab-code-entry-box);
+    border: var(--ab-private-code-entry-edge) solid var(--ab-private-code-entry-line);
+    border-radius: var(--ab-code-entry-radius);
+    background-color: var(--ab-code-entry-bg);
+    box-shadow: var(--ab-private-code-entry-boxes);
+    pointer-events: none;
+    transition: border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+
+  /* The field: clear, over the boxes, each character in the middle of its box. It reaches past the last box, so the
+     text never scrolls once the code is complete. */
+  .code-entry > input {
+    appearance: none;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    inline-size: calc(
+      var(--ab-private-code-entry-pitch) * var(--ab-private-code-entry-length) + var(--ab-code-entry-box) / 2
+    );
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: calc((var(--ab-code-entry-box) - 1ch) / 2);
+    border: 0;
+    background: none;
+    color: var(--ab-color-base-content);
+    caret-color: var(--ab-code-entry-ring);
+    font: var(--ab-weight-medium) var(--ab-code-entry-font-size) / var(--ab-code-entry-height) var(--ab-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: calc(var(--ab-private-code-entry-pitch) - 1ch);
+    text-align: start;
+  }
+  .code-entry > input::placeholder {
+    color: var(--ab-color-muted);
+    opacity: 1;
+  }
+  /* The boxes show the focus instead of a ring around the field. */
+  .code-entry > input:where(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .code-entry:where(:has(> input:hover:not(:disabled, :focus))) {
+      --ab-private-code-entry-line: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-code-entry-border));
+    }
+  }
+  /* Without the script, every box takes the focus color while the field has focus. */
+  .code-entry:where(:not([data-abgin-code-entry]):has(> input:focus-visible)) {
+    --ab-private-code-entry-edge: var(--ab-focus-width);
+    --ab-private-code-entry-line: var(--ab-code-entry-ring);
+  }
+
+  /* The ring around the box where the next character goes, with the script. It glides from box to box. */
+  .code-entry::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--ab-code-entry-box);
+    border-radius: var(--ab-code-entry-radius);
+    box-shadow: 0 0 0 var(--ab-focus-width) var(--ab-code-entry-ring);
+    opacity: 0;
+    translate: calc(
+        var(--ab-private-code-entry-pitch) * min(var(--ab-code-entry-at), var(--ab-private-code-entry-length) - 1)
+      )
+      0;
+    pointer-events: none;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .code-entry:where([data-abgin-code-entry]:has(> input:focus)):not(:has(> input:disabled))::after {
+    opacity: 1;
+  }
+  /* With the script, the caret blinks in the middle of an empty box, as on iOS, instead of at its edge. */
+  .code-entry:where([data-abgin-code-entry]) > input {
+    caret-color: transparent;
+  }
+  .code-entry:where([data-abgin-code-entry="caret"]:has(> input:focus))::after {
+    background: linear-gradient(var(--ab-code-entry-ring), var(--ab-code-entry-ring)) center / var(--ab-focus-width) 45%
+      no-repeat;
+    animation: ab-code-entry-blink calc(var(--ab-duration-loop) * 1.25 * var(--ab-motion-scale)) var(--ab-ease-standard)
+      infinite;
+  }
+  /* On for a little under half the time, off for the rest, with a quick fade between. */
+  @keyframes ab-code-entry-blink {
+    0%,
+    40% {
+      background-size: var(--ab-focus-width) 45%;
+    }
+    50%,
+    90% {
+      background-size: 0 45%;
+    }
+  }
+
+  /* A wrong code: the boxes turn red. Set aria-invalid="true" when the code is refused, and they shake once, as on
+     iOS. */
+  .code-entry:where(:has(> input:user-invalid, > input[aria-invalid="true"])) {
+    --ab-code-entry-ring: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-error),
+      var(--ab-color-error)
+    );
+    --ab-private-code-entry-line: var(--ab-code-entry-ring);
+  }
+  .code-entry:where(:has(> input[aria-invalid="true"])) {
+    animation: ab-code-entry-shake calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @keyframes ab-code-entry-shake {
+    20% {
+      translate: calc(var(--ab-space) * -2 * var(--ab-motion-scale)) 0;
+    }
+    40% {
+      translate: calc(var(--ab-space) * 2 * var(--ab-motion-scale)) 0;
+    }
+    60% {
+      translate: calc(var(--ab-space) * -1 * var(--ab-motion-scale)) 0;
+    }
+    80% {
+      translate: calc(var(--ab-space) * var(--ab-motion-scale)) 0;
+    }
+  }
+
+  .code-entry:where(:has(> input:disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .code-entry > input:where(:disabled) {
+    cursor: not-allowed;
+  }
+
+  /* @colors */
+
+  .code-entry-xs {
+    --ab-code-entry-box: 1.75rem;
+    --ab-code-entry-height: 2.25rem;
+    --ab-code-entry-gap: 0.25rem;
+    --ab-code-entry-font-size: 1rem;
+  }
+  .code-entry-sm {
+    --ab-code-entry-box: 2.25rem;
+    --ab-code-entry-height: 2.75rem;
+    --ab-code-entry-gap: 0.375rem;
+    --ab-code-entry-font-size: 1.25rem;
+  }
+  .code-entry-md {
+    --ab-code-entry-box: 2.75rem;
+    --ab-code-entry-height: 3.25rem;
+    --ab-code-entry-gap: 0.5rem;
+    --ab-code-entry-font-size: 1.5rem;
+  }
+  .code-entry-lg {
+    --ab-code-entry-box: 3.25rem;
+    --ab-code-entry-height: 3.75rem;
+    --ab-code-entry-gap: 0.625rem;
+    --ab-code-entry-font-size: 1.75rem;
+  }
+  .code-entry-xl {
+    --ab-code-entry-box: 3.75rem;
+    --ab-code-entry-height: 4.5rem;
+    --ab-code-entry-gap: 0.75rem;
+    --ab-code-entry-font-size: 2.25rem;
+  }
+
+  @media (prefers-contrast: more) {
+    .code-entry {
+      --ab-code-entry-border: var(--ab-color-base-content);
+    }
+  }
+  /* The system colors: boxes with a text-colored edge, and the focus in the highlight color. */
+  @media (forced-colors: active) {
+    .code-entry {
+      --ab-code-entry-bg: Canvas;
+      --ab-code-entry-border: CanvasText;
+      --ab-code-entry-ring: Highlight;
+    }
+    /* The boxes after the first are a shadow, which forced colors would take away. */
+    .code-entry::before,
+    .code-entry::after {
+      forced-color-adjust: none;
+    }
+  }
+}
