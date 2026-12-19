@@ -58,6 +58,9 @@ function markup(c: Published, cls: string): string {
       return `<input class="${cls}" type="radio" checked aria-label="x">`;
     case "fab":
       return `<button type="button" class="btn ${cls}" aria-label="x">+</button>`;
+    case "hero":
+      // The title is probed: the size shows in its font, and in the room above and below.
+      return `<section class="${cls}"><h2 class="hero-title probe">x</h2></section>`;
     case "stack":
       // Two things one under the other: the space between them shows in the height.
       return `<div class="${cls}"><span>x</span><span>y</span></div>`;

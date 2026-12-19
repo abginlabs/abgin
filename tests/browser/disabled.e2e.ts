@@ -289,6 +289,7 @@ const CONTENT: Record<string, string> = {
   drawer: "a container; its controls are buttons and menu items",
   dropdown: "a container; its trigger is a button and its items are menu items",
   "empty-state": "content; its button has its own disabled look",
+  hero: "layout; it only places a title, words, and buttons, and each button keeps its own disabled look",
   icon: "content",
   join: "groups buttons and fields, which have their own",
   indicator: "content; it marks something else, which has its own disabled look",
