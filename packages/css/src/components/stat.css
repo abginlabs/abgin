@@ -68,6 +68,8 @@
     color: var(--ab-color-muted);
     font-size: var(--ab-stat-note-size);
     line-height: var(--ab-leading-normal);
+    /* A note that wraps keeps more than one word on its last line, where the browser can. */
+    text-wrap: pretty;
   }
 
   /* The number. Its digits keep one width, so a changing figure doesn't shake. */
