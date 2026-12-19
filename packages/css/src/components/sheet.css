@@ -13,9 +13,9 @@
     --ab-sheet-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
     --ab-sheet-padding: 1rem;
     --ab-sheet-scrim: color-mix(in oklab, var(--ab-color-scrim) 70%, transparent);
-    --ab-private-sheet-fill: var(--ab-color-base-100);
+    --ab-private-sheet-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-sheet-bg: var(--ab-private-sheet-fill);
-    --ab-sheet-shadow: var(--ab-elevation-4);
+    --ab-sheet-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-4));
     --ab-private-sheet-away: 0 calc(100dvb * var(--ab-motion-scale));
 
     position: fixed;
@@ -143,9 +143,12 @@
 
   /* Header buttons: round for an icon, a capsule for a word, as on iOS. */
   .sheet-button {
-    --ab-private-sheet-button-fill: color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100));
+    --ab-private-sheet-button-fill: var(
+      --ab-surface-control-fill,
+      color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
+    );
     --ab-sheet-button-bg: var(--ab-private-sheet-button-fill);
-    --ab-sheet-button-shadow: none;
+    --ab-sheet-button-shadow: var(--ab-surface-control-shadow, none);
     --ab-icon-size: 1.25rem;
 
     display: inline-flex;

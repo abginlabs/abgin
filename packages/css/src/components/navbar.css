@@ -5,10 +5,10 @@
   .navbar {
     --ab-navbar-height: calc(var(--ab-private-height, var(--ab-control-height-md)) + var(--ab-space) * 4);
     --ab-navbar-gap: calc(var(--ab-space) * 4);
-    --ab-private-navbar-fill: var(--ab-color-base-100);
+    --ab-private-navbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-navbar-bg: var(--ab-private-navbar-fill);
-    --ab-navbar-border: var(--ab-color-border);
-    --ab-navbar-shadow: var(--ab-elevation-2);
+    --ab-navbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
+    --ab-navbar-shadow: var(--ab-surface-bar-shadow, var(--ab-elevation-2));
     --ab-navbar-radius: 0;
 
     container: ab-navbar / inline-size;

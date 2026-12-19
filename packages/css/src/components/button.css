@@ -12,6 +12,7 @@
     --ab-btn-bg: var(--ab-btn-color, var(--ab-color-neutral));
     --ab-btn-fg: var(--ab-btn-content, var(--ab-color-neutral-content));
     --ab-btn-border: transparent;
+    --ab-btn-shadow: var(--ab-surface-control-shadow, 0 0 #0000);
     --ab-btn-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-btn-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-btn-font-size: var(--ab-private-text, var(--ab-control-text-md));
@@ -31,6 +32,7 @@
     border: var(--ab-border-width) solid var(--ab-btn-border);
     border-radius: var(--ab-btn-radius, var(--ab-radius-control));
     background-color: color-mix(in oklch, var(--ab-btn-fg) var(--ab-private-state-mix), var(--ab-btn-bg));
+    box-shadow: var(--ab-private-btn-shadow, var(--ab-btn-shadow));
     color: var(--ab-btn-fg);
     font: var(--ab-weight-semibold) var(--ab-btn-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     text-align: center;
@@ -52,6 +54,7 @@
   .btn:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
     transform: scale(calc(1 - 0.03 * var(--ab-motion-scale)));
+    --ab-private-btn-shadow: var(--ab-surface-control-shadow-pressed, var(--ab-btn-shadow));
   }
 
   /* A pressed toggle: a ring besides the color. A pseudo-element, so it is visible over a glass layer, too. */
@@ -89,8 +92,11 @@
     display: none;
   }
 
+  /* The halo goes around the button's own shadow; it doesn't replace it. */
   .btn:where(:focus-visible) {
-    box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    box-shadow:
+      0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+      var(--ab-private-btn-shadow, var(--ab-btn-shadow));
   }
 
   /* Shapes (COMPONENT_STANDARD.md section 2.4): a capsule, and equal sides for icon-only controls. */
@@ -136,10 +142,12 @@
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-base-content));
     --ab-btn-border: var(--ab-btn-text, var(--ab-color-border-strong));
   }
+  /* No surface of their own, so no shadow either, whatever the design language gives buttons. */
   .btn-ghost,
   .btn-link {
     --ab-btn-bg: transparent;
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-base-content));
+    --ab-btn-shadow: 0 0 transparent;
   }
   .btn-link {
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));

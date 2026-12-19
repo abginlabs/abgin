@@ -16,7 +16,7 @@
     --ab-private-tooltip-fill: var(--ab-tooltip-color, var(--ab-color-base-content));
     --ab-tooltip-fg: var(--ab-tooltip-content, var(--ab-color-base-100));
     --ab-tooltip-border: transparent;
-    --ab-tooltip-shadow: var(--ab-elevation-2);
+    --ab-tooltip-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-2));
     --ab-tooltip-radius: var(--ab-radius-control);
     /* A hint does not travel: it only swells a little. */
     --ab-private-tooltip-grow: 0.9;

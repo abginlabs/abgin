@@ -6,10 +6,10 @@
     --ab-drawer-size: 20rem;
     --ab-drawer-padding: calc(var(--ab-space) * 5);
     --ab-drawer-scrim: var(--ab-color-scrim);
-    --ab-private-drawer-fill: var(--ab-color-base-100);
+    --ab-private-drawer-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-drawer-bg: var(--ab-private-drawer-fill);
-    --ab-drawer-border: var(--ab-color-border);
-    --ab-drawer-shadow: var(--ab-elevation-4);
+    --ab-drawer-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
+    --ab-drawer-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-4));
     --ab-drawer-radius: var(--ab-radius-container);
     --ab-private-away: calc(-100% * var(--ab-direction-sign) * var(--ab-motion-scale)) 0;
 

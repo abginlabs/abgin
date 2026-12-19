@@ -26,10 +26,10 @@
     --ab-command-font-size: var(--ab-type-body-size);
     --ab-command-input-size: var(--ab-text-lg);
     --ab-command-scrim: color-mix(in oklab, var(--ab-color-scrim) 60%, transparent);
-    --ab-private-command-fill: var(--ab-color-base-100);
+    --ab-private-command-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-command-bg: var(--ab-private-command-fill);
-    --ab-command-border: var(--ab-color-border);
-    --ab-command-shadow: var(--ab-elevation-4);
+    --ab-command-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
+    --ab-command-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-4));
     --ab-command-radius: calc(var(--ab-radius-container) * 1.5);
     --ab-command-active: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
     --ab-icon-size: 1.25em;

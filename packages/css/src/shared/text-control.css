@@ -48,9 +48,12 @@
   }
 }
 
-/* A field shows the ring whenever it takes text, also after a click (the browser decides with :focus-visible). */
+/* A field shows the ring whenever it takes text, also after a click (the browser decides with :focus-visible). The halo
+   goes around the field's own ring, so an invalid field still shows it while you type. */
 .NAME:where(:focus-visible) {
-  box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  box-shadow:
+    0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+    var(--ab-private-NAME-ring);
 }
 
 /* Read-only: no field to type into, but still text to select. */

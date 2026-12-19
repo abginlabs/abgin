@@ -84,6 +84,7 @@ motion the button doesn't move; the color and the light still change.
 | `--ab-btn-bg` | the color | The fill |
 | `--ab-btn-fg` | the content color | The text and icons |
 | `--ab-btn-border` | `transparent` | The line around it |
+| `--ab-btn-shadow` | none | The shadow under it. A design language can give buttons one, and the focus halo goes around it |
 | `--ab-btn-height` | `--ab-control-height-md` | How tall it is. The size classes set it |
 | `--ab-btn-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
 | `--ab-btn-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
