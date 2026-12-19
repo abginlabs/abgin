@@ -106,7 +106,9 @@ Acquisition rules:
 11. **Surface registration (D-90).** Manifest entries with a material role, unless `layer` is `false`, and elements with
    `data-surface`; never elements that cannot host a layer (form controls, replaced elements). A surface whose computed
    `backdrop-filter` is `none` is registered and not drawn. The loader uses the same rule, so content and native controls do not
-   load the engine. A surface's own contrast target (`--ab-private-text-contrast`) raises the inherited one (D-89).
+   load the engine. A surface's own contrast target (`--ab-private-text-contrast`) raises the inherited one (D-89). The `text`
+   role (display text) is drawn in the shape of its letters (section 8); it never joins a group and never moves like a control
+   (D-112).
 12. **Surfaces that can scroll (D-96).** A layer is a child of its surface and would scroll away. A surface with something to scroll
    keeps the CSS material (`surface-scrolls`) and is checked again when its content changes; a drawn one whose content fits has
    `overflow: clip` while it is drawn (`data-abgin-fits`).
@@ -235,6 +237,14 @@ Each rendering pass limits layout checks, source updates, and draw work.
 - **Shape.** The border box, per-corner radii, and corner exponent define the field used for bevel and surface
   normals. Circular corners use exponent two and squircles use exponent four. Radii follow CSS normalization.
   Elliptical radii and unsupported corner shapes retain the CSS material (D-76, D-77).
+- **Letters.** A `text` surface is drawn in the shape of its own letters (D-112). The engine reads where the browser put
+  each letter (`Range.getClientRects()`), draws them again in a canvas the size of the layer (one letter at a time, or a
+  word at a time for scripts whose letters join), and turns the coverage into a signed distance field with an exact
+  Euclidean transform. The shader reads that field instead of its boxes; its gradient comes from central differences, so
+  refraction fades out on a stroke's center line. The bevel never goes deeper than a depth most strokes reach, and the
+  glass thickness and largest shift shrink with it. Letters carry no label: no legibility floor, no lens. The field is made
+  again only when the letters, their fonts, or the layer size change. Vertical writing keeps the CSS material
+  (`text-unsupported`).
 - **Groups.** Eligible surfaces over one declared source share a layer when the fields come within the merge
   distance. A polynomial smooth union gives them one rim and continuous tint. Legibility applies per member.
   The larger group shader is compiled on first use (D-76).

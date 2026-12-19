@@ -105,6 +105,7 @@ import {
   type ShapeKind,
 } from "./shape.ts";
 import { createSourceRegistry, sourceInfo, type SourceRecord } from "./sources.ts";
+import type { Glyphs, TextField } from "./text-field.ts";
 import type {
   BackendDescriptor,
   BackendShape,
@@ -221,6 +222,11 @@ interface SurfaceRecord extends MotionSurface {
   mergeOff: boolean;
   /** `data-abgin-shared` is set: the engine draws this surface's material and its CSS material is hidden. */
   shared: boolean;
+  // Text (D-112).
+  /** A `text` surface's letters at the last measurement; `null` when they cannot be drawn (or for other roles). */
+  glyphs: Glyphs | null;
+  /** The distance field last made from them, for the layer's size. */
+  field: TextField | null;
 }
 
 /** Boxes of a surface and of its source's media at the last measurement, in viewport CSS px, and the page's scroll. */
@@ -284,7 +290,7 @@ const MAX_COVER_CHECKS = 32;
 const WATCH_FRAMES = 30;
 /** How long a backend waits for the motion chunk, in milliseconds. */
 const MOTION_WAIT = 1000;
-const ROLES: ReadonlySet<string> = new Set(["bar", "control", "overlay", "container"]);
+const ROLES: ReadonlySet<string> = new Set(["bar", "control", "overlay", "container", "text"]);
 const EMPTY_SHAPE: Shape = boxShape("rect", 0, 0, 0, 0);
 const MEDIA_ATTRIBUTES = [
   "src",
@@ -333,6 +339,23 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   const roots = new Map<Document | ShadowRoot, MutationObserver>();
   let nextSurfaceId = 1;
   let stopped = false;
+  /** The module that reads and draws letters (D-112), loaded with the first text surface; `null` until then. */
+  let letters: typeof import("./text-field.ts") | null = null;
+  let lettersLoading = false;
+  function loadLetters(): void {
+    if (letters || lettersLoading) return;
+    lettersLoading = true;
+    import("./text-field.ts").then(
+      (module) => {
+        letters = module;
+        if (stopped) return;
+        for (const s of surfaces.values()) if (s.role === "text") s.needsMeasure = true;
+        schedule();
+      },
+      // Without it, letters keep the CSS material (`text-loading`).
+      () => {},
+    );
+  }
   let paused = false;
   let lastDemand: boolean | null = null;
 
@@ -1007,6 +1030,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       group: null,
       mergeOff: false,
       shared: false,
+      glyphs: null,
+      field: null,
     };
     surfaces.set(el, s);
     intersection.observe(el);
@@ -1233,6 +1258,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     group: (element) => groups.get(element as HTMLElement) ?? null,
     eligible: (s) =>
       !stopped &&
+      // Letters do not move or stretch like a control (D-112).
+      s.role !== "text" &&
       s.motion.enabled &&
       s.materialActive &&
       aboveLite(s.quality) &&
@@ -1345,7 +1372,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     const groupElement = el.parentElement?.closest<HTMLElement>(`[${N.group}]`) ?? null;
     // A surface with a material has its own layer; one that is declared a container has none.
     const host = groupElement ? surfaces.get(groupElement) : undefined;
-    s.group = groupElement && (!host || host.role === "container") ? groupFor(groupElement) : null;
+    // Letters are never merged with boxes (D-112).
+    s.group = s.role !== "text" && groupElement && (!host || host.role === "container") ? groupFor(groupElement) : null;
     if (s.group) s.group.name = groupElement?.getAttribute(N.group) ?? "";
     s.mergeOff = el.closest(`[${N.merge}]`)?.getAttribute(N.merge) === "off";
     const morphKind = el.getAttribute(N.morph);
@@ -1416,6 +1444,10 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       else scene.stopMorph(s);
     }
     updateShape(s);
+    // The letters of a text surface (D-112): where the browser put them, read with the other measurements.
+    const beforeGlyphs = s.glyphs?.key;
+    if (s.role === "text" && !letters) loadLetters();
+    s.glyphs = s.role === "text" && letters ? letters.readGlyphs(el, s.rect, lengthScale(s.scale)) : null;
     const material = materialKey(s);
     const r = before.region;
     if (
@@ -1428,7 +1460,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       before.height === s.rect.height &&
       before.dpr === s.dpr &&
       beforeFill === s.fill &&
-      beforeMaterial === material
+      beforeMaterial === material &&
+      beforeGlyphs === s.glyphs?.key
     )
       s.needsRender = false;
     s.material = material;
@@ -1646,6 +1679,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     if (!s.source || s.source.state !== "ready") return css(`source-${s.source?.state ?? "missing"}`);
     // A GPU silhouette that differs from the CSS shape is never shown (D-77).
     if (!s.cornersOk) return css("corner-geometry-unsupported");
+    // Letters the field cannot draw faithfully, such as vertical writing (D-112).
+    if (s.role === "text" && !s.glyphs) return css(letters ? "text-unsupported" : "text-loading");
     // Measured geometry would be outdated within a frame (D-73).
     if (s.geometryAnimating) return css("geometry-animating");
     if (s.scroll !== "together") return css("scroll-independent");
@@ -1692,6 +1727,14 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     const h = Math.max(s.rect.height, 1e-6);
     const sx = pw / (w + 2 * pad);
     const sy = ph / (h + 2 * pad);
+    // A text surface is drawn in the shape of its letters (D-112); the field is made again only when they change.
+    let text: TextField | null = null;
+    if (s.role === "text") {
+      if (!s.glyphs || !letters) return null;
+      if (s.field?.key !== `${s.glyphs.key}|${pw}x${ph}`) s.field = letters.textField(s.glyphs, pw, ph);
+      text = s.field;
+      if (!text) return null;
+    }
     const shape: BackendShape = {
       ...shapeInputs(s),
       box:
@@ -1727,6 +1770,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       labelColor: s.labelColor,
       shapes: [shape],
       ...pointerIn(s, { x: s.rect.x - pad, y: s.rect.y - pad }, s.dpr),
+      ...(text ? { text } : {}),
     };
   }
 
@@ -2394,7 +2438,19 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     scope.listen(doc, type, onLayoutState, { capture: true, passive: true });
   for (const type of ["pointerout", "pointerdown", "pointerup"])
     scope.listen(doc, type, onBackgroundState, { capture: true, passive: true });
-  if ("fonts" in doc) scope.listen(doc.fonts, "loadingdone", checkLayout);
+  if ("fonts" in doc) {
+    scope.listen(doc.fonts, "loadingdone", checkLayout);
+    // A font that loads changes the shapes of letters, even where nothing moves (D-112).
+    scope.listen(doc.fonts, "loadingdone", () => {
+      let text = false;
+      for (const s of surfaces.values()) {
+        if (s.role !== "text") continue;
+        s.needsMeasure = true;
+        text = true;
+      }
+      if (text) schedule();
+    });
+  }
   for (const query of [
     MEDIA.reducedTransparency,
     MEDIA.moreContrast,

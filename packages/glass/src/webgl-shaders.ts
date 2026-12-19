@@ -7,6 +7,8 @@
 // Scattering is approximate: a mipmap level for the blur radius plus a ring of taps (5 in `balanced`, 13 in
 // `ultra`), not an exact Gaussian. Colors are composited in sRGB-encoded space, as browsers composite the CSS
 // tint. Output modes: 0 = material, 1 = backdrop (refraction and scattering only), 2 = encoded displacement.
+// A text surface (D-112) replaces the shapes with the distance field of its letters (uField); its gradient comes from
+// central differences, which shrink to zero on a stroke's center line, so refraction fades there instead of jumping.
 
 export const VERTEX_SHADER = `#version 300 es
 in vec2 aCorner;
@@ -55,6 +57,8 @@ uniform vec4 uShapeB[MAX_SHAPES];      // edge light scale, scattering scale (D-
 uniform float uMergeK;                 // smooth-union radius, device px; 0: plain union
 uniform float uMergeP;                 // smooth-union exponent (2 to 6)
 uniform vec3 uPointer;                 // pointer x, y and light radius in layer device px; radius 0: none (D-79)
+uniform sampler2D uField;              // text (D-112): signed distance to the letters in layer device px, negative inside
+uniform float uFieldStep;              // step of the field's gradient in layer device px; 0: no text, the shapes above
 
 float weights[MAX_SHAPES];
 
@@ -118,7 +122,20 @@ vec3 shapeField(int i, vec2 p) {
 // The field of all shapes: a left fold of the polynomial smooth minimum f(h) = h^p / (2p) (shape.ts, sceneField).
 // Fills weights[] with each shape's share. The gradient is the weighted sum of the normals (shorter than 1 where a
 // junction blends two of them), which fades refraction and highlights smoothly across a junction.
+vec3 textField(vec2 p) {
+  vec2 texel = 1.0 / uSize;
+  vec2 e = vec2(uFieldStep, 0.0);
+  float d = texture(uField, p * texel).r;
+  float gx = texture(uField, (p + e) * texel).r - texture(uField, (p - e) * texel).r;
+  float gy = texture(uField, (p + e.yx) * texel).r - texture(uField, (p - e.yx) * texel).r;
+  return vec3(d, vec2(gx, gy) / (2.0 * uFieldStep));
+}
+
 vec3 scene(vec2 p) {
+  if (uFieldStep > 0.0) {
+    weights[0] = 1.0;
+    return textField(p);
+  }
   vec3 acc = shapeField(0, p);
   weights[0] = 1.0;
   for (int i = 1; i < MAX_SHAPES; i++) {

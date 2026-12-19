@@ -2,7 +2,8 @@
 // generated from the manifest so its selectors always match the shipped components. Its structure is the one
 // Phase 01 (E11) verified in Chrome, Edge, and Firefox.
 
-export type SurfaceRole = "bar" | "control" | "overlay" | "container";
+/** `text`: letters the Optical engine draws in their own shape (D-112); they get none of the box rules below. */
+export type SurfaceRole = "bar" | "control" | "overlay" | "container" | "text";
 
 export interface SurfaceEntry {
   readonly selector: string;
@@ -16,7 +17,7 @@ export interface ComponentMeta {
   readonly surfaces: readonly SurfaceEntry[];
 }
 
-const ROLES = new Set<string>(["bar", "control", "overlay", "container"]);
+const ROLES = new Set<string>(["bar", "control", "overlay", "container", "text"]);
 const CLASS_SELECTOR = /^\.[a-z][a-z0-9-]*$/;
 
 export function validateComponent(meta: ComponentMeta, file: string): void {
@@ -28,9 +29,17 @@ export function validateComponent(meta: ComponentMeta, file: string): void {
   }
 }
 
-/** Surfaces the engine can draw on: every role except `container` (the content layer is opaque), and hosts of layers. */
+/**
+ * Whether a surface has the glass material of a box: every role except `container` (the content layer is opaque) and
+ * `text` (letters have their own material), and only hosts of layers.
+ */
+export function hostsMaterial(s: SurfaceEntry): boolean {
+  return s.role !== "container" && s.role !== "text" && s.layer !== false;
+}
+
+/** Surfaces the engine draws on as boxes, which get the glass token, shape, and nesting rules. */
 export function materialSurfaces(components: readonly ComponentMeta[]): SurfaceEntry[] {
-  return manifest(components).surfaces.filter((s) => s.role !== "container" && s.layer !== false);
+  return manifest(components).surfaces.filter(hostsMaterial);
 }
 
 export function manifest(components: readonly ComponentMeta[]): { version: 1; surfaces: SurfaceEntry[] } {

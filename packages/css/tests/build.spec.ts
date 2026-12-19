@@ -94,6 +94,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".combobox-list", role: "overlay" },
         { selector: ".command", role: "overlay" },
         { selector: ".context-menu", role: "overlay" },
+        { selector: ".display-text", role: "text" },
         { selector: ".drawer", role: "overlay" },
         { selector: ".dropdown-menu", role: "overlay" },
         { selector: ".input", role: "container" },
