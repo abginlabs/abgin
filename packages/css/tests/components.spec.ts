@@ -73,6 +73,7 @@ const OPTIONAL = [
   "page-control",
   "picker",
   "rating",
+  "refresh",
   "screen",
   "search",
   "segmented",

@@ -307,6 +307,10 @@
       "page": "screens.html",
       "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/screens.ts", "src/catalog/screens.css"],
       "components": {
+        "refresh": {
+          "anchor": "trips",
+          "interaction": "enhanced"
+        },
         "screen": {
           "anchor": "trips",
           "interaction": "enhanced"

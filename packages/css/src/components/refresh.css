@@ -1,0 +1,89 @@
+/* Pull to refresh: pull the top of a list down to check for something new, as in Mail on iPhone.
+   <div class="refresh">
+     <div class="refresh-indicator" aria-hidden="true"></div>
+     <ul class="list">…</ul>
+   </div>
+   The refresh area is the content at the top of something that scrolls, or of the page. While it updates, set
+   aria-busy="true" on it: the content moves down to make room, and the spinner turns above it. @abgin/ui/refresh adds
+   the pull: the content follows the finger, the spokes of the spinner appear one by one, and past the point where it
+   updates it sets aria-busy="true" and sends an abgin:refresh event. Set aria-busy="false" when you are done, and
+   the content moves back up. */
+
+@layer abgin.components {
+  .refresh {
+    --ab-refresh-height: 3.5rem;
+    --ab-refresh-size: 1.75rem;
+    --ab-refresh-color: var(--ab-color-muted);
+    /* How far a finger has pulled the content down. @abgin/ui/refresh sets it. */
+    --ab-refresh-pull: 0rem;
+    /* How far the pull is to the point where it updates, from 0 to 1. @abgin/ui/refresh sets it. */
+    --ab-refresh-progress: 0;
+
+    --ab-private-refresh-offset: 0rem;
+    --ab-private-refresh-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 -4.6L0 -8.6M3.25 -3.25L6.08 -6.08M4.6 0L8.6 0M3.25 3.25L6.08 6.08M0 4.6L0 8.6M-3.25 3.25L-6.08 6.08M-4.6 0L-8.6 0M-3.25 -3.25L-6.08 -6.08' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    position: relative;
+    transition: translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  /* While it updates, the content makes room for the spinner. */
+  .refresh:where([aria-busy="true"]) {
+    --ab-private-refresh-offset: var(--ab-refresh-height);
+    --ab-refresh-progress: 1;
+  }
+  /* Under the finger, the content follows it at once. */
+  .refresh:where([data-abgin-refresh="pulling"]) {
+    --ab-private-refresh-offset: var(--ab-refresh-pull);
+
+    transition: none;
+  }
+  .refresh:where([aria-busy="true"], [data-abgin-refresh="pulling"]) {
+    translate: 0 var(--ab-private-refresh-offset);
+  }
+
+  /* The spinner waits above the content, in the middle of the space that opens as the content moves down. */
+  .refresh-indicator {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(-1 * var(--ab-refresh-height));
+    display: grid;
+    place-items: center;
+    block-size: var(--ab-refresh-height);
+    color: var(--ab-refresh-color);
+    opacity: min(1, var(--ab-refresh-progress) * 2);
+    translate: 0 calc((var(--ab-refresh-height) - var(--ab-private-refresh-offset)) / 2);
+    pointer-events: none;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  .refresh:where([data-abgin-refresh="pulling"]) > .refresh-indicator {
+    transition: none;
+  }
+  /* Its spokes appear one by one as the pull goes on. */
+  .refresh-indicator::before {
+    content: "";
+    inline-size: var(--ab-refresh-size);
+    block-size: var(--ab-refresh-size);
+    background-color: currentcolor;
+    mask: var(--ab-private-refresh-spokes) center / contain no-repeat;
+    mask:
+      var(--ab-private-refresh-spokes) center / contain no-repeat,
+      conic-gradient(from -22.5deg, #000 calc(round(down, var(--ab-refresh-progress) * 8, 1) * 45deg), transparent 0);
+    mask-composite: intersect;
+  }
+  /* Updating, they turn, each a little fainter than the one before it, as on iOS. */
+  .refresh:where([aria-busy="true"]) > .refresh-indicator::before {
+    mask:
+      var(--ab-private-refresh-spokes) center / contain no-repeat,
+      conic-gradient(from 22.5deg, rgb(0 0 0 / 0.25), #000);
+    mask-composite: intersect;
+    animation: ab-spin var(--ab-duration-loop) linear infinite;
+  }
+
+  @media (forced-colors: active) {
+    .refresh-indicator::before {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
