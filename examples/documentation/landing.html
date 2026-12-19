@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/rating.css" />
     <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stack.css" />
     <link rel="stylesheet" href="@abgin/css/glass/segmented.css" />
     <link rel="stylesheet" href="./src/catalog/landing.css" />
     <script type="module" src="./src/catalog/landing.ts"></script>
@@ -56,7 +57,7 @@
             Cove keeps meeting notes, plans and decisions in one calm place. Write together, find anything in a second,
             and stop asking where that thing was.
           </p>
-          <div class="land-actions">
+          <div class="stack stack-horizontal" id="stack">
             <a class="btn btn-primary btn-lg" href="#start">Start free</a>
             <a class="btn btn-lg" href="#how">See how it works</a>
           </div>
@@ -266,8 +267,9 @@
           </li>
           <li class="card land-plan-best">
             <div class="card-body">
-              <div class="land-plan-name">
+              <div class="stack stack-horizontal stack-sm">
                 <h3 class="card-title">Team</h3>
+                <span class="stack-spacer"></span>
                 <span class="badge badge-primary badge-sm">Most popular</span>
               </div>
               <p class="land-plan-for">For teams that live in their notes.</p>

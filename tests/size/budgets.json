@@ -256,6 +256,11 @@
       "budget": 1200,
       "accepted": 876
     },
+    "css-stack": {
+      "what": "Optional component CSS: stack (increment)",
+      "budget": 600,
+      "accepted": 222
+    },
     "css-stat": {
       "what": "Optional component CSS: stat (increment)",
       "budget": 900,

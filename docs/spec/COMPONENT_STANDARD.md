@@ -172,6 +172,7 @@ fail when a component has neither the classes nor a reason.
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
+| stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
@@ -800,13 +801,13 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Divider | `divider` | `<hr>` or `role="separator"` | None | none | color | Required |
-| Stack | `stack` | `<div>` | None | none | none | Optional |
+| Stack | `stack`, `stack-horizontal`, `stack-layered`, `stack-spacer` | `<div>` | None | none | size | Implemented optional |
 | Footer | `footer` | `<footer>` | None | bar | size | Optional |
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 62 implemented components, with 31 required and 31 implemented optional. The remaining entries
-include two unimplemented optional and four deferred components.
+The registry has 63 implemented components, with 31 required and 32 implemented optional. The remaining entries
+include one unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors
 

@@ -1477,6 +1477,20 @@
       "spinner-xl",
       "spinner-xs"
     ],
+    "stack": [
+      "stack",
+      "stack-center",
+      "stack-end",
+      "stack-horizontal",
+      "stack-layered",
+      "stack-lg",
+      "stack-md",
+      "stack-sm",
+      "stack-spacer",
+      "stack-start",
+      "stack-xl",
+      "stack-xs"
+    ],
     "stat": [
       "stat",
       "stat-lg",
@@ -2330,6 +2344,7 @@
     "--ab-spring-snappy-damping",
     "--ab-spring-snappy-duration",
     "--ab-spring-snappy-response",
+    "--ab-stack-gap",
     "--ab-stat-bg",
     "--ab-stat-border",
     "--ab-stat-gap",
