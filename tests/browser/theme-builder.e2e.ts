@@ -104,8 +104,9 @@ test("corners, density, glass, and motion change the tokens of the whole page", 
   await press(page, "glass", "frosted");
   await press(page, "motion", "quick");
   const root = (name: string) => token(page, "html", name);
-  await expect.poll(() => root("--ab-radius-control")).toBe("1rem");
-  expect(await root("--ab-control-height-md")).toBe("2.25rem");
+  // The two dials (D-113) scale the radii and move control sizes everywhere at once.
+  await expect.poll(() => root("--ab-roundness")).toBe("2");
+  expect(await root("--ab-density")).toBe("-1");
   expect(await root("--ab-material-opacity")).toBe(short(data.material["presets.frosted.opacity"]));
   expect(await root("--ab-motion-scale")).toBe(".8");
   await expect(page).toHaveURL(/\?roundness=2&density=compact&glass=frosted&motion=quick$/);
@@ -114,7 +115,8 @@ test("corners, density, glass, and motion change the tokens of the whole page", 
   expect(await root("--ab-motion-scale")).toBe("0");
   // Start over goes back to the built-in theme and a clean address.
   await page.locator("#start-over").click();
-  await expect.poll(() => root("--ab-radius-control")).toBe(short(data.system["--ab-radius-control"]));
+  await expect.poll(() => root("--ab-roundness")).toBe("");
+  expect(await root("--ab-density")).toBe("");
   await expect(page).toHaveURL(/theme-builder\.html$/);
 });
 

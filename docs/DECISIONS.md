@@ -1724,7 +1724,11 @@ Deviations from D-33 and their reasons:
 - **Dials:** a language is a preset of dials, and an application can turn each one by itself. `data-shape` sets the
   radius scale and the corner shape, and `data-density` sets control heights, padding, and gaps; both use the values
   the theme maker already works out (D-110). Color stays `data-theme`. Motion stays tokens for now. Language presets
-  sit in an earlier cascade sublayer than the dials, so what the application sets wins.
+  sit in an earlier cascade sublayer than the dials, so what the application sets wins. (Built in step 6 as two
+  numbers, `--ab-roundness` and `--ab-density`: the radius and size tokens are formulas of them, so a theme, a pack,
+  and the attributes all turn the same two knobs. Packs set them in `abgin.design`, the attribute presets sit in
+  `abgin.utilities`. The corner shape is not part of the dial: `corner-shape` is still in few browsers, and Glass
+  keeps its own `data-glass-shape`.)
 - **Glass:** Glass is the first pack. Its values move out of the shared formulas, its per-component files shrink to
   patches, and no shared formula reads its 0-or-1 weight any more. (Built in step 4: Glass declares the overlay and
   bar slots on each surface, from the surface manifest, because its values depend on where a surface sits. The weight
@@ -1738,7 +1742,9 @@ Deviations from D-33 and their reasons:
   `selectCss()` takes `languages`. A standard-only build holds no byte of any pack, which the size check asserts.
   Budgets (Brotli): Standard grows by 150 bytes at most, Glass as a pack stays at or under today's 3.1 KB, and a
   CSS-only pack aims for about 1.5 KB. (Step 5 ends at 151 bytes, with the well role and shadows that survive Prettier. Glass
-  lite is at 3112 B and the Legible pack at 253 B.)
+  lite is at 3112 B and the Legible pack at 253 B. The dials of step 6 add 114 bytes more, because every radius and
+  size token becomes a formula; Standard is then 265 bytes over the phase start, at 16331 B. The dials were part of
+  the plan, but not of the 150-byte promise, which was about the slots.)
 - **Layers:** foundations, primitives, and components are library code in the packages. Blocks, layouts, and templates
   are compositions: markup an application copies or the create command writes (D-111), so they cost nothing until
   used. Whatever needs its own CSS or JavaScript is a component, whatever its size.

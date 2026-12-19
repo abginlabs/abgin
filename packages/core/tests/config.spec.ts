@@ -5,12 +5,14 @@ import { chain, FakeElement, media, noMedia } from "./fake-dom.ts";
 const opts = { media: noMedia };
 
 describe("defaults", () => {
-  it("is standard, auto theme, auto quality, regular material, ltr without any attribute", () => {
+  it("is standard, auto theme, regular shape and density, auto quality, regular material, ltr without any attribute", () => {
     const [el] = chain({});
     expect(resolve(el!, opts)).toEqual({
       design: "standard",
       theme: "auto",
       colorScheme: "light",
+      shape: "regular",
+      density: "regular",
       direction: "ltr",
       quality: "auto",
       material: "regular",
@@ -62,6 +64,20 @@ describe("inheritance and overrides", () => {
     expect(r.theme).toBe("brand");
     expect(r.colorScheme).toBeNull();
     expect(r.material).toBe("studio");
+  });
+
+  it("reads the shape and density dials, nearest first, and skips values that are not presets (D-113)", () => {
+    const [, , leaf] = chain({ "data-shape": "round", "data-density": "compact" }, { "data-shape": "huge" }, {});
+    const r = resolve(leaf!, opts);
+    expect(r.shape).toBe("round");
+    expect(r.density).toBe("compact");
+    const root = new FakeElement();
+    configure({ shape: "square", density: "roomy" }, { root });
+    expect(root.getAttribute("data-shape")).toBe("square");
+    expect(root.getAttribute("data-density")).toBe("roomy");
+    expect(() => {
+      configure({ shape: "huge" as never }, { root });
+    }).toThrow(TypeError);
   });
 
   it("takes any pack name as a design (D-113)", () => {

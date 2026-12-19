@@ -30,14 +30,16 @@ the configured class prefix to JavaScript
 
 ## Dimensions
 
-Four independent dimensions, a glass material preset, and two accessibility preferences. Attribute
+Four independent dimensions, two dials, a glass material preset, and two accessibility preferences. Attribute
 names gain the class prefix when one is configured
 ([COMPONENT_STANDARD.md](COMPONENT_STANDARD.md#26-configuration-attributes)).
 
 | Dimension | Attribute | Values | Default | Changes | Never changes |
 |---|---|---|---|---|---|
 | Theme | `data-theme` | `light`, `dark`, `auto`, custom | `auto` | Color, elevation colors, material tint colors | Layout, size, shape, behavior |
-| Design | `data-design` | `standard`, `glass` | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
+| Design | `data-design` | `standard`, `glass`, or a pack name | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
+| Shape dial | `data-shape` | `square`, `soft`, `regular`, `round` | `regular`, or the design's own | Control, container, and indicator radii | Pills, color, size |
+| Density dial | `data-density` | `compact`, `regular`, `roomy` | `regular`, or the design's own | Control heights and padding, the spacing unit | Text size, radii, color |
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
 | Quality | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` | Glass effect fidelity only | Anything in the standard appearance; layout |
 | Material preset | `data-material` | `regular`, `clear`, `frosted`, `vivid`, or a custom name | `regular` | Glass material parameters ([Material presets](#material-presets)) | Anything in the standard appearance; color roles; layout |
@@ -258,6 +260,8 @@ padding). A nested surface that opts into concentricity uses:
 ```css
 border-radius: max(var(--ab-radius-min, 0.25rem), calc(var(--ab-radius-outer) - var(--ab-inset)));
 ```
+
+The `data-shape` dial scales the first three ([Dials](#dials)).
 
 `corner-shape` (Limited) may refine corner curvature as progressive enhancement. The glass `squircle` shape uses it
 where supported (Geometry tokens, below).
@@ -755,6 +759,29 @@ Controls use one shared scale (D-91).
 
 Buttons, inputs, and selects take all three; marks, knobs, and tracks are fractions of the height. A field or a button group sets the
 size of everything inside through inherited private tokens, and a control's own size wins.
+
+## Dials
+
+Two numbers change the feel of a whole page or any part of it without touching color or material.
+
+| Dial | Number | Attribute | What one step does |
+|---|---|---|---|
+| Roundness | `--ab-roundness`, `0` to `2`, built-in `1` | `data-shape`: `square` 0, `soft` 0.5, `regular` 1, `round` 2 | Multiplies `--ab-radius-control`, `--ab-radius-container`, and `--ab-radius-indicator` |
+| Density | `--ab-density`, `-1`, `0`, or `1` | `data-density`: `compact` -1, `regular` 0, `roomy` 1 | Moves every `--ab-control-height-<size>` by 0.25rem, every `--ab-control-padding-<size>` by 0.125rem, and `--ab-space` by 0.05rem |
+
+```html
+<html data-design="glass" data-shape="round" data-density="compact">
+<aside data-density="roomy">…</aside>
+```
+
+The radius and size tokens are formulas of the two numbers, worked out again on every element that carries
+`data-design`, `data-shape`, or `data-density`, so a nested region follows its own dials. The pill radius stays a
+capsule. `configure({ shape, density })` from `@abgin/core/config` writes the attributes, and a theme from
+`@abgin/css/theme` sets the numbers themselves (`roundness`, `density`).
+
+A pack can give the dials a starting point by setting `--ab-roundness` or `--ab-density` on its `[data-design]` rule.
+The attribute presets live in the `abgin.utilities` layer, after `abgin.design`, so an application's `data-shape` or
+`data-density` always wins over the pack. A component token, such as `--ab-btn-radius`, still wins over both.
 
 ## Accessibility tokens
 
