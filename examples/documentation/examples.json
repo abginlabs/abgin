@@ -37,6 +37,10 @@
         "menu": {
           "anchor": "menu",
           "interaction": "native"
+        },
+        "timeline": {
+          "anchor": "timeline",
+          "interaction": "static"
         }
       },
       "features": {

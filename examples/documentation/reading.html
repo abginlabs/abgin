@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
     <link rel="stylesheet" href="@abgin/css/components/code.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="@abgin/css/components/timeline.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
   </head>
   <body>
@@ -23,6 +24,7 @@
               <summary class="menu-item">Release resources</summary>
               <ul class="menu">
                 <li><a class="menu-item" href="#release-card">Release summary</a></li>
+                <li><a class="menu-item" href="#timeline">Release history</a></li>
                 <li><a class="menu-item" href="#accordion">Common questions</a></li>
               </ul>
             </details>
@@ -82,6 +84,42 @@
               </div>
             </div>
           </article>
+        </div>
+        <h2 id="timeline-title">Release history</h2>
+        <div class="prose-exclude">
+          <ol class="timeline timeline-sm" id="timeline" aria-labelledby="timeline-title">
+            <li>
+              <time datetime="2026-06-28">June 28</time>
+              <strong>Notes written</strong>
+              <p>Mina Rahimi wrote the first draft of the notes.</p>
+            </li>
+            <li class="timeline-success">
+              <span class="timeline-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              </span>
+              <time datetime="2026-07-02">July 2</time>
+              <strong>Preview checks passed</strong>
+              <p>All 214 files match the current release.</p>
+            </li>
+            <li aria-current="time">
+              <time datetime="2026-07-03">July 3</time>
+              <strong>In review</strong>
+              <p>Two of four reviewers have signed off.</p>
+            </li>
+            <li>
+              <time datetime="2026-07-08">July 8</time>
+              <strong>Publish</strong>
+            </li>
+          </ol>
         </div>
         <hr class="divider" id="divider" />
         <h2>Common questions</h2>

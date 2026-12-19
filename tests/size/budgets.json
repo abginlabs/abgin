@@ -251,6 +251,11 @@
       "budget": 1400,
       "accepted": 1047
     },
+    "css-timeline": {
+      "what": "Optional component CSS: timeline (increment)",
+      "budget": 1200,
+      "accepted": 876
+    },
     "css-stat": {
       "what": "Optional component CSS: stat (increment)",
       "budget": 900,

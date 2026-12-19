@@ -52,6 +52,9 @@ function markup(c: Published, cls: string): string {
       return `<meter class="${cls}" value="0.5" aria-label="x"></meter>`;
     case "stat":
       return `<dl class="${cls}"><div><dt>x</dt><dd>1</dd></div></dl>`;
+    case "timeline":
+      // The first event is probed: the color shows in its dot.
+      return `<ol class="${cls}"><li class="probe"><time>x</time>y</li><li>z</li></ol>`;
     case "progress":
       return `<progress class="${cls}" value="1" max="2" aria-label="x"></progress>`;
     case "btn":
