@@ -99,7 +99,7 @@ test("corners, density, glass, and motion change the tokens of the whole page", 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page);
   await page.locator("#roundness").fill("2");
-  await expect(page.locator("#roundness-value")).toHaveText("200% of built-in");
+  await expect(page.locator("#roundness-value")).toHaveText("200%");
   await press(page, "density", "compact");
   await press(page, "glass", "frosted");
   await press(page, "motion", "quick");
