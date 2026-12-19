@@ -80,6 +80,9 @@ test("a row's menu marks an order as shipped, and Undo puts it back", async ({ p
   await first.getByRole("button", { name: "Actions for order 1048" }).click();
   const menu = page.locator("#order-menu-1048");
   await expect(menu).toBeVisible();
+  // The menu grows out of its button on a spring, whose last pixels take a while. Click once it has settled, or the
+  // click can land where the item was a frame ago.
+  await menu.evaluate((element) => Promise.all(element.getAnimations({ subtree: true }).map((a) => a.finished)));
   await menu.getByRole("menuitem", { name: "Mark as shipped" }).click();
   await expect(menu).toBeHidden();
   await expect(first.locator(".badge")).toHaveText("Shipped");
