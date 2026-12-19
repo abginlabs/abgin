@@ -24,7 +24,7 @@
     border-block-end-width: var(--ab-border-width);
     border-radius: var(--ab-navbar-radius);
     background-color: var(--ab-navbar-bg);
-    box-shadow: var(--ab-surface-bar-shadow, 0 0), var(--ab-navbar-shadow);
+    box-shadow: var(--ab-surface-bar-shadow, 0 0 transparent), var(--ab-navbar-shadow);
     backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-color-base-content);
     font-size: var(--ab-private-text, var(--ab-control-text-md));

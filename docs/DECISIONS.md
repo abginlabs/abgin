@@ -1711,7 +1711,8 @@ Deviations from D-33 and their reasons:
   (Step 3 first built it as a replacement. Glass then showed why that fails: it adds an edge light and keeps each
   surface's own height, which a replacement would have had to repeat per component.) (Step 4 had packs end the value
   with a comma, so the component's shadow could follow. Prettier removes that comma, so since step 5 the components
-  put a layer with no size, `0 0`, where the slot is unset, and a pack writes a plain list.) (The first draft
+  put a clear layer with no size, `0 0 transparent`, where the slot is unset (without the color it
+  takes the text color, and Firefox lets that show at rounded corners), and a pack writes a plain list.) (The first draft
   moved the halo to `outline` as well. An element has only one outline, so the ring and the halo couldn't both live
   there.) Pseudo-elements stay the component's own (the button's spinner and pressed
   ring); a pack paints gloss and texture with `sheen`, which needs no element. Variants (`soft`, `outline`, `ghost`,
@@ -1736,8 +1737,8 @@ Deviations from D-33 and their reasons:
 - **Size:** a build holds the components it uses, the packs it lists, and the patches where the two meet.
   `selectCss()` takes `languages`. A standard-only build holds no byte of any pack, which the size check asserts.
   Budgets (Brotli): Standard grows by 150 bytes at most, Glass as a pack stays at or under today's 3.1 KB, and a
-  CSS-only pack aims for about 1.5 KB. (Step 5 ends at 159 bytes: 9 for the well role and 13 for shadows that survive
-  Prettier. Glass lite is at 3122 B and the Legible pack at 253 B.)
+  CSS-only pack aims for about 1.5 KB. (Step 5 ends at 151 bytes, with the well role and shadows that survive Prettier. Glass
+  lite is at 3112 B and the Legible pack at 253 B.)
 - **Layers:** foundations, primitives, and components are library code in the packages. Blocks, layouts, and templates
   are compositions: markup an application copies or the create command writes (D-111), so they cost nothing until
   used. Whatever needs its own CSS or JavaScript is a component, whatever its size.

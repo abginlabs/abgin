@@ -54,7 +54,7 @@
       --ab-private-in-glass,
       var(
         --ab-private-control-edge,
-        var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0)),
+        var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
         var(--ab-btn-shadow)
       )
     );
@@ -181,7 +181,7 @@
   .btn:where(:focus-visible) {
     box-shadow:
       0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0)),
+      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
       var(--ab-btn-shadow);
   }
 

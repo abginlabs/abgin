@@ -32,7 +32,7 @@
     border: var(--ab-border-width) solid var(--ab-btn-border);
     border-radius: var(--ab-btn-radius, var(--ab-radius-control));
     background-color: color-mix(in oklch, var(--ab-btn-fg) var(--ab-private-state-mix), var(--ab-btn-bg));
-    box-shadow: var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0)), var(--ab-btn-shadow);
+    box-shadow: var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)), var(--ab-btn-shadow);
     color: var(--ab-btn-fg);
     font: var(--ab-weight-semibold) var(--ab-btn-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     text-align: center;
@@ -54,7 +54,7 @@
   .btn:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
     transform: scale(calc(1 - 0.03 * var(--ab-motion-scale)));
-    --ab-private-btn-add: var(--ab-surface-control-shadow-pressed, var(--ab-surface-control-shadow, 0 0));
+    --ab-private-btn-add: var(--ab-surface-control-shadow-pressed, var(--ab-surface-control-shadow, 0 0 transparent));
   }
 
   /* A pressed toggle: a ring besides the color. A pseudo-element, so it is visible over a glass layer, too. */
@@ -96,7 +96,7 @@
   .btn:where(:focus-visible) {
     box-shadow:
       0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0)),
+      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
       var(--ab-btn-shadow);
   }
 
@@ -148,7 +148,7 @@
   .btn-link {
     --ab-btn-bg: transparent;
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-base-content));
-    --ab-private-btn-add: 0 0;
+    --ab-private-btn-add: 0 0 transparent;
   }
   .btn-link {
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));

@@ -36,7 +36,7 @@
     border: var(--ab-border-width) solid var(--ab-card-border);
     border-radius: var(--ab-card-radius);
     background-color: var(--ab-card-bg);
-    box-shadow: var(--ab-surface-container-shadow, 0 0), var(--ab-card-shadow);
+    box-shadow: var(--ab-surface-container-shadow, 0 0 transparent), var(--ab-card-shadow);
     color: var(--ab-color-base-content);
   }
 

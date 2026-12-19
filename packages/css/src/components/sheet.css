@@ -31,7 +31,7 @@
     border: 0;
     border-radius: var(--ab-sheet-radius);
     background-color: var(--ab-sheet-bg);
-    box-shadow: var(--ab-surface-overlay-shadow, 0 0), var(--ab-sheet-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-sheet-shadow);
     backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-color-base-content);
     overscroll-behavior: contain;
