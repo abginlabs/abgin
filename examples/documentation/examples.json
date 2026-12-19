@@ -414,6 +414,10 @@
         "rating": {
           "anchor": "rating",
           "interaction": "static"
+        },
+        "stack": {
+          "anchor": "stack",
+          "interaction": "static"
         }
       }
     }
