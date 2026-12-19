@@ -1608,6 +1608,29 @@ Deviations from D-33 and their reasons:
   kit live and reports every check.
 - **Part of the Phase 2 plan** (step 2, the theme builder) the maintainer agreed to.
 
+### D-111 Starters and a create command (Accepted, 2026-12-19; adds a package to ARCHITECTURE.md section 3)
+
+- **Problem:** a new user had to copy files from the quick start and pick stylesheets by hand before seeing anything
+  that looked like an app. The examples held good starting points (Fern, and now a dashboard and a landing page), but
+  nothing turned them into a project.
+- **Decision:** a new package, `@abgin/create`, so `npm create @abgin@latest my-app` writes a small Vite project from
+  one of three starters (`app`, `dashboard`, `landing`) and prints the next commands. `--color` writes
+  `src/theme.css` with `@abgin/css/theme` (D-110). `createApp()` does the same from code.
+- **One source:** each starter is an example page in `examples/documentation`, with its own browser tests (axe in four
+  looks). The package build copies the page, its script, its stylesheet, and the local modules the script imports
+  into `templates/`. The Abgin stylesheets the page links become imports at the top of `src/main.ts`, because the
+  Vite dev server does not resolve package names in `<link>`. The build fails if a page names a file a starter can't
+  carry.
+- **Node.js only:** it is the one package that runs in Node.js and never in a browser, so the boundary check lets its
+  source use Node.js built-ins, and its only Abgin dependency is `@abgin/css`. It ships `templates/` beside `dist/`.
+- **Versions:** a new app pins `@abgin/css`, `@abgin/core`, and `@abgin/ui` at the version of the command (they are
+  released together), and Vite and TypeScript at the versions in the workspace catalog.
+- **Evidence:** unit tests make every starter and compare it with its page; `tools/consumers.ts` installs the packed
+  command, makes an app from each starter, installs it from the packed packages, and runs its `npm run build`.
+- **Release:** the release list has eight packages. npm can't set up trusted publishing for a package that doesn't
+  exist yet, so the maintainer publishes `@abgin/create` by hand once (see [releasing](RELEASING.md)).
+- **Part of the Phase 2 plan** (step 3, starters and a create command) the maintainer agreed to.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |
