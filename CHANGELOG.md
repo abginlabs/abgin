@@ -117,6 +117,8 @@
   colored text mixes in) the same way the build does for the built-in themes, which now use it too (D-110).
 - Glass and the vivid material now read every share of the text color from the theme, so a theme of your own changes
   them as well. Before, shares that were the same in both built-in themes were written into the rules.
+- The theme builder names every row of options (Grays, Density, Glass, Motion), its reset button says "Use built-in",
+  and the corners show a percentage. Its browser tests now run in WebKit too.
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

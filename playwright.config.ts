@@ -93,6 +93,7 @@ export default defineConfig({
         "skeleton.e2e.ts",
         "stepper.e2e.ts",
         "swipe.e2e.ts",
+        "theme-builder.e2e.ts",
         "toggle.e2e.ts",
       ],
       use: { ...devices["Desktop Safari"] },
