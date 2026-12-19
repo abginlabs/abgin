@@ -389,7 +389,7 @@ test("optical parameters change the rendered output, and restoring them restores
       ["--ab-optics-blur", "20px"],
       ["--ab-optics-specular", "0"],
       ["--ab-optics-rim-light", "1"],
-      ["--ab-optics-light-angle", "135deg"],
+      ["--ab-light-angle", "135deg"],
       ["--ab-optics-tint", "0"],
       ["--ab-optics-max-shift", "4px"],
     ];

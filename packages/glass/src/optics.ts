@@ -69,7 +69,7 @@ export const OPTICAL_PARAMETERS: { readonly [K in keyof OpticalParameters]: Opti
   dispersion: { token: "--ab-optics-dispersion", default: 0.15, min: 0, max: 1, unit: "" },
   specular: { token: "--ab-optics-specular", default: 0.6, min: 0, max: 1, unit: "" },
   rimLight: { token: "--ab-optics-rim-light", default: 0.4, min: 0, max: 1, unit: "" },
-  lightAngle: { token: "--ab-optics-light-angle", default: -45, min: -360, max: 360, unit: "deg" },
+  lightAngle: { token: "--ab-light-angle", default: -45, min: -360, max: 360, unit: "deg" },
   tint: { token: "--ab-optics-tint", default: 1, min: 0, max: 1, unit: "" },
   saturation: { token: "--ab-material-saturation", default: 1.8, min: 0, max: 4, unit: "" },
   brightness: { token: "--ab-material-brightness", default: 1, min: 0, max: 4, unit: "" },
