@@ -395,7 +395,12 @@
       "id": "dashboard",
       "page": "dashboard.html",
       "sources": ["src/catalog/dashboard.css", "src/catalog/dashboard.ts", "src/catalog/icons.ts"],
-      "components": {}
+      "components": {
+        "stat": {
+          "anchor": "stat",
+          "interaction": "static"
+        }
+      }
     },
     {
       "id": "landing",

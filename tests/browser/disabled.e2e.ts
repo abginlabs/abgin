@@ -265,6 +265,7 @@ const CONTENT: Record<string, string> = {
   indicator: "content; it marks something else, which has its own disabled look",
   kbd: "content",
   meter: "content; it shows a value and has nothing to press",
+  stat: "content; it shows figures and has nothing to press",
   modal: "a container; its controls are buttons",
   navbar: "site navigation: hide a page you can't open instead of showing it disabled",
   "page-control": "dots for the pages of a row: leave out a page you can't open",

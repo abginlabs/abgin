@@ -1,0 +1,133 @@
+/* Statistic: a few key figures, such as revenue, orders, and new customers, each with its name and maybe a note.
+   <dl class="stat">
+     <div><dt>Revenue</dt><dd>$10,980</dd><dd>Up 11% from last week</dd></div>
+     <div><dt>Orders</dt><dd>412</dd></div>
+   </dl>
+   Each <div> is one figure: the <dt> names it, the first <dd> is the number, and a <dd> after that is a note. No classes
+   inside. The figures share one surface, side by side with a hairline between them, and wrap onto more rows when there
+   isn't room. stat-plain leaves the surface out, for figures on a page or inside a card. */
+
+@layer abgin.components {
+  .stat {
+    --ab-stat-min: 9.5rem;
+    --ab-stat-padding: calc(var(--ab-space) * 5);
+    --ab-stat-gap: calc(var(--ab-space) * 1);
+    --ab-stat-radius: var(--ab-radius-container);
+    --ab-stat-bg: var(--ab-color-base-100);
+    --ab-stat-border: var(--ab-color-border);
+    --ab-stat-line: var(--ab-color-border);
+    --ab-stat-shadow: var(--ab-elevation-1);
+    --ab-stat-label-size: var(--ab-text-sm);
+    --ab-stat-value-size: var(--ab-text-2xl);
+    --ab-stat-note-size: var(--ab-text-sm);
+    --ab-private-stat-tracking: -0.01em;
+    --ab-private-stat-unit: 0.6em;
+    --ab-radius-outer: var(--ab-stat-radius);
+    --ab-inset: var(--ab-stat-padding);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ab-stat-min)), 1fr));
+    margin: 0;
+    border: var(--ab-border-width) solid var(--ab-stat-border);
+    border-radius: var(--ab-stat-radius);
+    background-color: var(--ab-stat-bg);
+    box-shadow: var(--ab-stat-shadow);
+    color: var(--ab-color-base-content);
+    /* Every figure draws a hairline before it and under it. The ones at the start of a row, or under the last row, fall
+       just outside and are cut off here, so lines show only between figures, however they wrap. A line under a row
+       runs on under a gap at its end, so a short last row leaves no open box. */
+    overflow: clip;
+  }
+
+  .stat > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-stat-gap);
+    min-inline-size: 0;
+    margin-block-end: calc(var(--ab-border-width) * -1);
+    margin-inline-start: calc(var(--ab-border-width) * -1);
+    border-block-end: var(--ab-border-width) solid var(--ab-stat-line);
+    border-inline-start: var(--ab-border-width) solid var(--ab-stat-line);
+    padding: var(--ab-stat-padding);
+  }
+
+  /* The name, with room for an icon before it. */
+  .stat > div > dt {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ab-space) * 1.5);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-stat-label-size);
+    font-weight: var(--ab-weight-medium);
+    line-height: var(--ab-leading-tight);
+  }
+
+  /* A note: a change since last week, a goal, or a date. */
+  .stat > div > dd {
+    margin: 0;
+    color: var(--ab-color-muted);
+    font-size: var(--ab-stat-note-size);
+    line-height: var(--ab-leading-normal);
+  }
+
+  /* The number. Its digits keep one width, so a changing figure doesn't shake. */
+  .stat > div > dd:first-of-type {
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-stat-value-size);
+    font-weight: var(--ab-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--ab-leading-tight);
+    letter-spacing: var(--ab-private-stat-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  /* A unit after the number, such as "/ 5" or "kg". */
+  .stat > div > dd:first-of-type small {
+    color: var(--ab-color-muted);
+    font-size: var(--ab-private-stat-unit);
+    font-weight: var(--ab-weight-medium);
+    letter-spacing: normal;
+  }
+
+  .stat-plain {
+    --ab-stat-bg: transparent;
+    --ab-stat-border: transparent;
+    --ab-stat-shadow: none;
+  }
+
+  .stat-xs {
+    --ab-stat-min: 7.5rem;
+    --ab-stat-padding: calc(var(--ab-space) * 3);
+    --ab-stat-label-size: var(--ab-text-xs);
+    --ab-stat-value-size: var(--ab-text-lg);
+    --ab-stat-note-size: var(--ab-text-xs);
+  }
+  .stat-sm {
+    --ab-stat-min: 8.5rem;
+    --ab-stat-padding: calc(var(--ab-space) * 4);
+    --ab-stat-label-size: var(--ab-text-xs);
+    --ab-stat-value-size: var(--ab-text-xl);
+    --ab-stat-note-size: var(--ab-text-xs);
+  }
+  .stat-md {
+    --ab-stat-min: 9.5rem;
+    --ab-stat-padding: calc(var(--ab-space) * 5);
+    --ab-stat-label-size: var(--ab-text-sm);
+    --ab-stat-value-size: var(--ab-text-2xl);
+    --ab-stat-note-size: var(--ab-text-sm);
+  }
+  .stat-lg {
+    --ab-stat-min: 11rem;
+    --ab-stat-padding: calc(var(--ab-space) * 6);
+    --ab-stat-label-size: var(--ab-text-md);
+    --ab-stat-value-size: calc(var(--ab-text-2xl) * 1.25);
+    --ab-stat-note-size: var(--ab-text-sm);
+  }
+  .stat-xl {
+    --ab-stat-min: 12.5rem;
+    --ab-stat-padding: calc(var(--ab-space) * 7);
+    --ab-stat-label-size: var(--ab-text-md);
+    --ab-stat-value-size: calc(var(--ab-text-2xl) * 1.5);
+    --ab-stat-note-size: var(--ab-text-md);
+  }
+}

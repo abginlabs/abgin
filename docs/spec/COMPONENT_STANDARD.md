@@ -172,6 +172,7 @@ fail when a component has neither the classes nor a reason.
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
+| stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
@@ -746,7 +747,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
 | Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
 | Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
-| Statistic | `stat` | `<dl>` | None | container | size | Optional |
+| Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
 | Carousel | | | Required | | | Deferred |
 | Tree view | | | Required | | | Deferred |
 
@@ -803,8 +804,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 60 implemented components, with 31 required and 29 implemented optional. The remaining entries
-include three unimplemented optional and four deferred components.
+The registry has 61 implemented components, with 31 required and 30 implemented optional. The remaining entries
+include two unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors
 

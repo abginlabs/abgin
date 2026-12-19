@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
     <link rel="stylesheet" href="@abgin/css/components/shell.css" />
     <link rel="stylesheet" href="@abgin/css/components/sidebar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stat.css" />
     <link rel="stylesheet" href="@abgin/css/glass/search.css" />
     <link rel="stylesheet" href="@abgin/css/glass/segmented.css" />
     <link rel="stylesheet" href="@abgin/css/glass/sidebar.css" />
@@ -126,35 +127,29 @@
             </fieldset>
           </div>
 
-          <section class="dash-stats" aria-label="Key figures">
-            <article class="card">
-              <div class="card-body">
-                <h2 class="dash-stat-label">Revenue</h2>
-                <p class="dash-stat-value" data-stat="revenue"></p>
-                <p class="dash-change" data-change="revenue"></p>
+          <section aria-label="Key figures">
+            <dl class="stat" id="stat">
+              <div>
+                <dt>Revenue</dt>
+                <dd data-stat="revenue"></dd>
+                <dd data-change="revenue"></dd>
               </div>
-            </article>
-            <article class="card">
-              <div class="card-body">
-                <h2 class="dash-stat-label">Orders</h2>
-                <p class="dash-stat-value" data-stat="orders"></p>
-                <p class="dash-change" data-change="orders"></p>
+              <div>
+                <dt>Orders</dt>
+                <dd data-stat="orders"></dd>
+                <dd data-change="orders"></dd>
               </div>
-            </article>
-            <article class="card">
-              <div class="card-body">
-                <h2 class="dash-stat-label">Average order</h2>
-                <p class="dash-stat-value" data-stat="average"></p>
-                <p class="dash-change" data-change="average"></p>
+              <div>
+                <dt>Average order</dt>
+                <dd data-stat="average"></dd>
+                <dd data-change="average"></dd>
               </div>
-            </article>
-            <article class="card">
-              <div class="card-body">
-                <h2 class="dash-stat-label">New customers</h2>
-                <p class="dash-stat-value" data-stat="customers"></p>
-                <p class="dash-change" data-change="customers"></p>
+              <div>
+                <dt>New customers</dt>
+                <dd data-stat="customers"></dd>
+                <dd data-change="customers"></dd>
               </div>
-            </article>
+            </dl>
           </section>
 
           <div class="dash-panels">

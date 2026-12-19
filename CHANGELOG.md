@@ -134,6 +134,11 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New statistic (`stat`, `stat-plain`): a few key figures at a glance, such as revenue, orders, and new customers. A
+  `<dl>` with a `<div>` for each figure: the `<dt>` names it, the first `<dd>` is the number, and any other `<dd>` is a
+  note. No classes inside. The figures share one surface with thin lines between them, and wrap onto more rows on a
+  phone without leaving a stray line at an edge. `stat-plain` leaves the surface out. The dashboard starter's four
+  figures use it now ([statistic](docs/components/stat.md)).
 - New meter (`meter`, `meter-circle`): how much of something there is, such as storage or a battery. On a `<meter>`
   it is a bar that keeps its color in the good region and turns amber and red in the fair and poor ones, from the
   meter's `low`, `high`, and `optimum`. `meter-circle` makes a ring with round ends, like the rings of Apple Watch, on a
