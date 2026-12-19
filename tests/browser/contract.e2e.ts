@@ -66,6 +66,10 @@ function markup(c: Published, cls: string): string {
     case "timeline":
       // The first event is probed: the color shows in its dot.
       return `<ol class="${cls}"><li class="probe"><time>x</time>y</li><li>z</li></ol>`;
+    case "tree":
+      // An open folder with the current file in it: the size shows in the rows, the color in the current one, and the
+      // guide line beside the folder's rows.
+      return `<ul class="${cls}"><li><details open><summary class="tree-item probe">x</summary><ul class="probe"><li><a class="tree-item probe" href="#x" aria-current="page">y</a></li></ul></details></li></ul>`;
     case "progress":
       return `<progress class="${cls}" value="1" max="2" aria-label="x"></progress>`;
     case "btn":

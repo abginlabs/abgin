@@ -121,6 +121,11 @@ const CASES: Case[] = [
     off: 'aria-disabled="true"',
   },
   {
+    component: "tree",
+    html: '<ul class="tree" aria-label="x"><li><a class="tree-item" href="#x" id="p" {off}>notes.md</a></li></ul>',
+    off: 'aria-disabled="true"',
+  },
+  {
     component: "pagination",
     html: '<nav class="pagination" aria-label="x"><ul><li><a href="#x" id="p" {off}>Previous</a></li><li><a href="#x" aria-current="page">1</a></li></ul></nav>',
     off: 'aria-disabled="true"',

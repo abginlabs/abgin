@@ -30,6 +30,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
+  tree: ["tree", async () => (await import("./tree.ts")).tree],
 };
 const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>> = {
   "context-menu": ["context-menu", async () => (await import("./context-menu.ts")).contextMenu],

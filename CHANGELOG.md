@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New tree view (`tree`, `tree-item`, `tree-lines`): folders that open and close, with the current file marked, as in
+  the Files sidebar on iPad. Folders are `<details>` and files are links or buttons, so it works without a script; the
+  chevrons turn and the rows of an opening folder fade in. The optional `@abgin/ui/tree` makes a long tree one Tab stop,
+  with the keys of a file list: Up and Down, Right to open a folder and go in, Left to close it and go up, and typing
+  the first letters of a name. `tree-lines` draws a line beside each open folder's rows. The navigation example lists
+  the files of a release this way ([tree view](docs/components/tree.md)).
 - New Glass check for real phones (`apps/playground/device-check.html`). Press Start and it scrolls a small app in
   Standard, in Glass, in Glass without blur, and with the optical engine at full and at automatic quality, then says in
   plain words how smooth each was and whether automatic quality stepped down in time. A cloud machine can't stand in for
