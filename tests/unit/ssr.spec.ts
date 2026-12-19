@@ -101,6 +101,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/focus",
       "@abgin/ui/keyboard",
       "@abgin/ui/menu",
+      "@abgin/ui/meter",
       "@abgin/ui/modal",
       "@abgin/ui/overlay",
       "@abgin/ui/page-control",

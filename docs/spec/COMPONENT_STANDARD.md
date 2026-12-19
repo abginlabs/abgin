@@ -41,7 +41,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
@@ -778,7 +778,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
-| Meter | `meter` | `<meter>` | None | none | color, size | Optional |
+| Meter | `meter`, `meter-circle` | `<meter>`, or `<progress>` for the ring of a task under way | Optional (the value of the ring, where the browser can't read it in CSS) | none | color, size, shape | Implemented optional |
 
 ### Overlays
 
@@ -803,8 +803,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Application shell | `shell`, `shell-sidebar`, `shell-main`, `shell-aside` | `<div>` with landmark children | None | none | none | Implemented optional |
 | Hero | | | None | | | Deferred |
 
-The registry has 59 implemented components, with 31 required and 28 implemented optional. The remaining entries
-include four unimplemented optional and four deferred components.
+The registry has 60 implemented components, with 31 required and 29 implemented optional. The remaining entries
+include three unimplemented optional and four deferred components.
 
 ### Optional styles and behaviors
 

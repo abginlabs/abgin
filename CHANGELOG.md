@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New meter (`meter`, `meter-circle`): how much of something there is, such as storage or a battery. On a `<meter>`
+  it is a bar that keeps its color in the good region and turns amber and red in the fair and poor ones, from the
+  meter's `low`, `high`, and `optimum`. `meter-circle` makes a ring with round ends, like the rings of Apple Watch, on a
+  `<meter>` or on a `<progress>` for a download; without a value, a progress ring turns. Chrome and Edge read the
+  value of the ring in CSS; the new `@abgin/ui/meter` passes it on in Firefox and Safari, as `--ab-meter-value`. The
+  dashboard starter's best sellers are meters now ([meter](docs/components/meter.md)).
 - New steps (`steps`, `steps-vertical`): where someone is in a task of a few parts, such as a checkout. An `<ol>` with
   `aria-current="step"` on the current step is all it takes: the steps before it show a check and the line between them
   fills, the current one takes the color with a soft ring, and the rest wait in gray. A link in a step makes the whole

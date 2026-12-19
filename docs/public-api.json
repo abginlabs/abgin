@@ -527,6 +527,10 @@
           "types": "./dist/menu.d.ts",
           "default": "./dist/menu.js"
         },
+        "./meter": {
+          "types": "./dist/meter.d.ts",
+          "default": "./dist/meter.js"
+        },
         "./modal": {
           "types": "./dist/modal.d.ts",
           "default": "./dist/modal.js"
@@ -678,6 +682,11 @@
           "MenuOptions",
           "menuNavigation",
           "typeaheadIndex"
+        ],
+        "./meter": [
+          "METER_PROPERTY",
+          "fractionOf",
+          "meter"
         ],
         "./modal": [
           "modal"
@@ -1195,6 +1204,23 @@
       "menu-warning",
       "menu-xl",
       "menu-xs"
+    ],
+    "meter": [
+      "meter",
+      "meter-accent",
+      "meter-circle",
+      "meter-error",
+      "meter-info",
+      "meter-lg",
+      "meter-md",
+      "meter-neutral",
+      "meter-primary",
+      "meter-secondary",
+      "meter-sm",
+      "meter-success",
+      "meter-warning",
+      "meter-xl",
+      "meter-xs"
     ],
     "modal": [
       "modal",
@@ -2030,6 +2056,15 @@
     "--ab-menu-height",
     "--ab-menu-inset",
     "--ab-menu-padding",
+    "--ab-meter-color",
+    "--ab-meter-fair",
+    "--ab-meter-poor",
+    "--ab-meter-radius",
+    "--ab-meter-ring",
+    "--ab-meter-size",
+    "--ab-meter-thickness",
+    "--ab-meter-track",
+    "--ab-meter-value",
     "--ab-modal-bg",
     "--ab-modal-border",
     "--ab-modal-padding",
