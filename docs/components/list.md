@@ -147,13 +147,13 @@ A switch or a check in a row moves the way the [toggle](toggle.md) and the [chec
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-list-bg` | a soft gray from the text color | The fill of the card |
-| `--ab-list-radius` | `1.625rem` | The corners of the card |
+| `--ab-list-radius` | `1.625rem`, times the shape dial | The corners of the card |
 | `--ab-list-row-height` | `3.25rem` | The least height of a row |
 | `--ab-list-padding` | `1rem` | The space at the start and end of a row |
 | `--ab-list-separator` | a faint line from the text color | The separators |
 | `--ab-list-pressed` | a faint shade from the text color | The fill of a pressed row |
 | `--ab-list-leading-bg`, `--ab-list-leading-color` | primary | The tile and its icon |
-| `--ab-list-leading-size`, `--ab-list-leading-radius` | `1.875rem`, `0.5rem` | The size and corners of the tile |
+| `--ab-list-leading-size`, `--ab-list-leading-radius` | `1.875rem`, `0.5rem` times the shape dial | The size and corners of the tile |
 | `--ab-list-row-padding` | `0.625rem` | The space above and below the text of a row |
 | `--ab-list-gap` | `0.75rem` | The space between the tile and the text |
 | `--ab-list-font-size` | the size of the text around it | The size of the text. `list-xs` and `list-sm` make it smaller |

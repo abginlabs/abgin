@@ -131,3 +131,17 @@ test("prefixed CSS reads prefixed dial attributes only", async ({ page }) => {
     [8, 40],
   ]);
 });
+
+test("lists and sheets follow the shape dial; pills and circles keep their shape", async ({ page }) => {
+  await open(
+    page,
+    [CSS.standard, "/packages/css/dist/components/list.css", "/packages/css/dist/components/sheet.css"],
+    `<div data-shape="square"><ul class="list" id="list"><li><span class="list-item">A</span></li></ul>
+     <span class="badge" id="badge">1</span><input type="radio" class="radio" id="radio" aria-label="R" /></div>`,
+  );
+  const radius = (id: string) =>
+    page.locator(`#${id}`).evaluate((el) => Number.parseFloat(getComputedStyle(el).borderStartStartRadius));
+  expect(await radius("list")).toBe(0);
+  expect(await radius("badge")).toBeGreaterThan(100);
+  expect(await radius("radio")).toBeGreaterThan(5);
+});

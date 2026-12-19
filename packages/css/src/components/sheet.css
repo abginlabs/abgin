@@ -6,7 +6,7 @@
 
 @layer abgin.components {
   .sheet {
-    --ab-sheet-radius: 2.375rem;
+    --ab-sheet-radius: calc(2.375rem * var(--ab-roundness, 1));
     --ab-sheet-inset: 0.5rem;
     --ab-sheet-size: 36rem;
     --ab-sheet-medium: 50dvb;

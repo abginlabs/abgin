@@ -154,7 +154,7 @@ With reduced motion it appears, changes height, and closes at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-sheet-bg` | the page color | The fill |
-| `--ab-sheet-radius` | `2.375rem` | The corners |
+| `--ab-sheet-radius` | `2.375rem`, times the shape dial | The corners |
 | `--ab-sheet-inset` | `0.5rem` | The space between a floating sheet and the edges of the screen |
 | `--ab-sheet-medium` | `50dvb` | The half height |
 | `--ab-sheet-size` | `36rem` | The widest a sheet gets |
