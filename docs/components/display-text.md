@@ -53,7 +53,7 @@ Without a color class the glass is clear, with a white light from above. Add a s
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-display-text-size` | 72 px | The text size. The size classes set it. |
+| `--ab-display-text-size` | `72px` | The text size. The size classes set it. |
 | `--ab-display-text-weight` | bold | The weight. Heavy weights give the glass more room to show. |
 | `--ab-display-text-tracking` | -0.03em | Space between letters. |
 | `--ab-display-text-color` | text color | The tint in Glass and the text color in Standard. The color classes set it. |

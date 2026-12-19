@@ -114,12 +114,12 @@ page load it is already in place. With reduced motion the lens and the bar chang
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-tabbar-height`, `--ab-tabbar-mini-height` | 62 px, 48 px | Height of the bar, expanded and minimized |
-| `--ab-tabbar-icon-size`, `--ab-tabbar-label-size` | 26 px, 10 px | Icons and labels |
+| `--ab-tabbar-height`, `--ab-tabbar-mini-height` | `62px`, `48px` | Height of the bar, expanded and minimized |
+| `--ab-tabbar-icon-size`, `--ab-tabbar-label-size` | `26px`, `10px` | Icons and labels |
 | `--ab-tabbar-current` | primary | Color of the current tab |
 | `--ab-tabbar-lens` | soft text color | The lens behind the current tab |
 | `--ab-tabbar-lens-scale` | 1.2 | How much taller the lens gets in Glass while it moves or you hold it. Its width grows half as much. |
-| `--ab-tabbar-margin`, `--ab-tabbar-bottom` | 20 px or the safe area | Distance from the screen edges with `tabbar-fixed` |
+| `--ab-tabbar-margin`, `--ab-tabbar-bottom` | `20px` or the safe area | Distance from the screen edges with `tabbar-fixed` |
 | `--ab-tabbar-max-width` | `30rem` | Width of the dock on large screens |
 | `--ab-tabbar-color` | none, so primary | The color. The color classes set it, and the current tab takes it |
 | `--ab-tabbar-fg` | the text color | The icons and labels of the other tabs |

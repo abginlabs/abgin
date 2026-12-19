@@ -57,9 +57,9 @@ Focus stays on the control.
 | `--ab-tooltip-shadow` | `--ab-elevation-2` | The shadow |
 | `--ab-tooltip-radius` | `--ab-radius-control` | The corners |
 | `--ab-tooltip-font-size` | `--ab-text-xs` | The size of the text. The size classes set it |
-| `--ab-tooltip-padding-block`, `--ab-tooltip-padding-inline` | 4 px, 8 px | The space inside |
+| `--ab-tooltip-padding-block`, `--ab-tooltip-padding-inline` | `4px`, `8px` | The space inside |
 | `--ab-tooltip-max-size` | `18rem` | The widest it gets |
-| `--ab-tooltip-offset` | 6 px | The space between the element and the tooltip |
+| `--ab-tooltip-offset` | `6px` | The space between the element and the tooltip |
 
 ## Do and don't
 

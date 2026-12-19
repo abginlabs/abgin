@@ -105,6 +105,9 @@
 - Removed `--ab-sidebar-padding`. Nothing in the sidebar read it, so no page changes.
 - Every component page now has a "Do and don't" section: short pairs of advice on when to use the component, how to
   word it, and what to use instead. A unit test checks that each page has one.
+- The sidebar preview in the playground no longer scrolls by 12px. The sidebar's top margin went through the page and
+  made it taller than the frame; the browser tests now check that no preview scrolls inside its frame. Token defaults in
+  the "Customize it" tables are all written as code now (`12px`, not 12 px).
 - New file input (`file-input`, `file-input-zone`): a field with a soft button inside that opens the file picker, in
   the colors, sizes, and looks of an input. For a bigger target, put it in a dashed zone that a click anywhere opens and
   that takes dropped files, without a script. `@abgin/ui/file-input` lets a drop land anywhere in the zone, lights it

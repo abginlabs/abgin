@@ -56,9 +56,19 @@ for (const component of registry.components) {
     page,
     browserName,
   }) => {
+    // Up to eight looks and every state, each with an accessibility check: too close to the usual limit on a busy run.
+    test.slow();
     const errors = await open(page, `component=${component.name}`);
     await expect(stage(page).locator(`[class~="${component.base}"]`).first()).toBeAttached();
     await expect(page.locator("#title")).not.toHaveText("Playground");
+    // The frame is as tall as the preview needs: nothing scrolls inside it.
+    await expect
+      .poll(() =>
+        stage(page)
+          .locator("html")
+          .evaluate((html) => html.scrollHeight - html.clientHeight),
+      )
+      .toBeLessThanOrEqual(0);
     // Chromium checks all eight looks; the other engines check one look of each kind.
     const looks = browserName === "chromium" ? LOOKS : LOOKS.slice(0, 4);
     for (const look of looks) {

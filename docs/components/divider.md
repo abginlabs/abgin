@@ -35,7 +35,7 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-divider-color` | the border color | The line. The color classes set it |
-| `--ab-divider-space` | 16 px | The space on each side of the line |
+| `--ab-divider-space` | `16px` | The space on each side of the line |
 
 ## Do and don't
 

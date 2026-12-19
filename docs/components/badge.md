@@ -43,7 +43,7 @@ Element: `<span>`. JavaScript: none.
 | `--ab-badge-fg` | the content color | The text |
 | `--ab-badge-border` | `transparent` | The line around it |
 | `--ab-badge-height` | `1.5rem` | How tall it is, and the narrowest it gets, so one digit makes a circle |
-| `--ab-badge-padding` | 8 px | The space at each end |
+| `--ab-badge-padding` | `8px` | The space at each end |
 | `--ab-badge-font-size` | `--ab-text-xs` | The size of the text |
 | `--ab-badge-radius` | `--ab-radius-pill` | The corners |
 

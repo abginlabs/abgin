@@ -51,7 +51,7 @@ A message that arrives later, after something happened, belongs in a [toast](toa
 | `--ab-alert-fg` | the content color, or the text color | The text |
 | `--ab-alert-border` | the color, or the border color | The line around it |
 | `--ab-alert-font-size` | the size of the text around it | The size of the text. The size classes set it |
-| `--ab-alert-padding-block`, `--ab-alert-padding-inline` | 12 px, 16 px | The space inside |
+| `--ab-alert-padding-block`, `--ab-alert-padding-inline` | `12px`, `16px` | The space inside |
 | `--ab-alert-radius` | `--ab-radius-control` | The corners |
 
 ## Do and don't
