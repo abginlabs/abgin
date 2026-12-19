@@ -143,8 +143,8 @@ or on any ancestor.
 |---|---|---|
 | `--ab-sidebar-width` | `17rem` | Width when expanded |
 | `--ab-sidebar-rail-width` | item height plus padding | Width when collapsed |
-| `--ab-sidebar-inset` | 12 px | Padding inside the panel |
-| `--ab-sidebar-gap` | 4 px | Space between items |
+| `--ab-sidebar-inset` | `12px` | Padding inside the panel |
+| `--ab-sidebar-gap` | `4px` | Space between items |
 | `--ab-sidebar-icon-size` | `1.25em` | Size of icons in items |
 | `--ab-sidebar-radius`, `--ab-sidebar-item-radius` | `0`, concentric | Corners of the panel and of the items |
 | `--ab-sidebar-bg`, `--ab-sidebar-fg`, `--ab-sidebar-border`, `--ab-sidebar-shadow` | theme colors | Panel colors |

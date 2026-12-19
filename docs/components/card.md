@@ -56,8 +56,8 @@ and a small shadow.
 | `--ab-card-border` | the border color, or the tint | The line around it |
 | `--ab-card-shadow` | `--ab-elevation-1` | The shadow |
 | `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
-| `--ab-card-padding` | 20 px | The space inside |
-| `--ab-card-gap` | 12 px | The space between the parts |
+| `--ab-card-padding` | `20px` | The space inside |
+| `--ab-card-gap` | `12px` | The space between the parts |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 
 ## Do and don't

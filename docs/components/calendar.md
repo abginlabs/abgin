@@ -129,7 +129,7 @@ With reduced motion the month changes at once and nothing shrinks.
 |---|---|---|
 | `--ab-calendar-day` | `2.75rem` | The size of a day, and so of the whole calendar |
 | `--ab-calendar-max` | `28rem` | The widest it gets when its box stretches, as in a form; the days spread out up to there |
-| `--ab-calendar-gap` | 8 px | The space between the header and the grid |
+| `--ab-calendar-gap` | `8px` | The space between the header and the grid |
 | `--ab-calendar-chevron` | `1.25rem` | The size of the arrows |
 | `--ab-calendar-color` | primary | The color of today, the chosen day, and the arrows |
 | `--ab-calendar-content` | primary content | The text on the solid circle |

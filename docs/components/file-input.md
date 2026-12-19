@@ -86,7 +86,7 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-file-input-inset` | 3 px | The space between the button and the edges of the field. |
+| `--ab-file-input-inset` | `3px` | The space between the button and the edges of the field. |
 | `--ab-file-input-zone-border` | `--ab-color-border-strong` | The color of the dashed line. |
 | `--ab-file-input-zone-icon` | `2.5rem` | The size of the picture in the zone. |
 | `--ab-file-input-thumb` | `2.5rem` | The size of a preview in the list. |
