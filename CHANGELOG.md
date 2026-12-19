@@ -134,6 +134,11 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New color well (`color-well`, `color-well-group`): pick a color, as on iOS. On `<input type="color">` it is a round
+  well with a rainbow ring around the color picked so far, and a tap opens the system's picker. On radio buttons it
+  makes swatches, a few ready colors, where a color class or `--ab-color-well-color` gives each its color and the
+  chosen one gets a ring. The settings example has profile colors in the account sheet, and the theme builder uses a
+  well beside each color ([color well](docs/components/color-well.md)).
 - New floating action button (`fab`, `fab-start`): the one main action of a screen, such as New note, in a button that
   floats over the page in the bottom corner. Add `fab` to a button; the button classes give it its color, size, and
   round shape. It keeps clear of the screen's safe areas, rises above a fixed tab bar, lifts off the page with a shadow,

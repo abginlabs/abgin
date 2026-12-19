@@ -180,6 +180,28 @@ ${SCROLL}`,
 <span class="code-line">pnpm dev</span></code></pre>
 </figure>`,
   },
+  "color-well": {
+    hint: "The well opens your system's color picker. A color class colors the first swatch; the others bring their own.",
+    html: `<input class="color-well" type="color" value="#0a84ff" aria-label="Highlight color" />
+
+<fieldset class="color-well-group">
+  <legend>Tag color</legend>
+  <input class="color-well" type="radio" name="tag" value="theme" aria-label="Theme color" checked />
+  <input class="color-well" type="radio" name="tag" value="green" aria-label="Green" />
+  <input class="color-well" type="radio" name="tag" value="orange" aria-label="Orange" />
+  <input class="color-well" type="radio" name="tag" value="pink" aria-label="Pink" />
+</fieldset>`,
+    css: `[value="green"] {
+  --ab-color-well-color: oklch(0.65 0.17 150);
+}
+[value="orange"] {
+  --ab-color-well-color: oklch(0.74 0.17 60);
+}
+[value="pink"] {
+  --ab-color-well-color: oklch(0.65 0.22 10);
+}`,
+    states: { disabled: disabled("input") },
+  },
   combobox: {
     height: 320,
     hint: "Type a letter to filter the cities.",
