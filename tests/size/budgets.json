@@ -231,6 +231,11 @@
       "budget": 700,
       "accepted": 543
     },
+    "css-hero": {
+      "what": "Optional component CSS: hero (increment)",
+      "budget": 1250,
+      "accepted": 873
+    },
     "css-icon": {
       "what": "Optional component CSS: icon (increment)",
       "budget": 500,

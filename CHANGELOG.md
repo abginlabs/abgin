@@ -134,6 +134,12 @@
   the app with your brand color, made into a theme by `@abgin/css/theme`. Each starter is built from its example page,
   so a new app starts from a page the browser tests check (D-111). It is a new npm package: the maintainer publishes a
   placeholder by hand once before the release that includes it ([releasing](docs/RELEASING.md)).
+- New hero (`hero`, `hero-content`, `hero-title`, `hero-lead`, `hero-actions`, `hero-media`): the big opening section
+  of a page, with a title, a line or two about it, its main buttons, and a picture. The text and the picture sit side
+  by side when there is room and one above the other on a phone, with no breakpoint to set. `hero-center` makes one
+  centered column; `hero-cover` lays the text over a picture that fills the section, on a shade, and the picture moves
+  a little slower than the page as you scroll past. The sizes set the title and the room around it. The landing
+  starter opens with a hero ([hero](docs/components/hero.md)).
 - New command palette (`command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty`):
   type a few letters to reach any page or action, like Spotlight on a Mac. It is a `<dialog>` of links and buttons; the
   new `@abgin/ui/command` makes its field search them, ignoring case and accents, marks the best match so Enter runs it,

@@ -66,6 +66,7 @@ const OPTIONAL = [
   "empty-state",
   "fab",
   "file-input",
+  "hero",
   "icon",
   "indicator",
   "kbd",
