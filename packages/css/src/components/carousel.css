@@ -94,7 +94,7 @@
     border: 0;
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-carousel-bg);
-    box-shadow: var(--ab-surface-control-shadow, 0 0), var(--ab-carousel-shadow);
+    box-shadow: var(--ab-surface-control-shadow, 0 0 transparent), var(--ab-carousel-shadow);
     color: var(--ab-color-base-content);
     cursor: pointer;
     opacity: var(--ab-private-carousel-button-opacity, 1);

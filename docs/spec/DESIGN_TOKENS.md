@@ -310,7 +310,7 @@ Wells are different: they have no height, so `--ab-surface-well-shadow` is their
 To add nothing, leave a shadow slot unset or set it to `initial`. Never leave it empty (`--ab-surface-bar-shadow: ;`)
 or set it to `none`: the component would get a shadow list with a gap in it, which the browser drops, and the surface
 would lose its own shadow and the focus halo. (A first version asked packs to end the value with a comma. Prettier
-removes that comma, so the components now put a layer with no size there instead.)
+removes that comma, so the components now put a clear layer with no size there instead.)
 
 A slot sets the whole role: a pack that sets `--ab-surface-overlay-fill` gives menus and modals the same fill.
 

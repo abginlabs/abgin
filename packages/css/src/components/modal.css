@@ -77,7 +77,7 @@
     border: var(--ab-border-width) solid var(--ab-modal-border);
     border-radius: var(--ab-modal-radius);
     background-color: var(--ab-modal-bg);
-    box-shadow: var(--ab-surface-overlay-shadow, 0 0), var(--ab-modal-shadow);
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-modal-shadow);
     backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: inherit;
     overflow: auto;
