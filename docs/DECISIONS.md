@@ -1650,7 +1650,11 @@ Deviations from D-33 and their reasons:
   center line of a thinner stroke instead of folding the picture there. No lens: it would magnify about the middle of
   the whole text.
 - **No label:** letters are the content, so there is no legibility floor and no contrast target; the tint is the
-  design fill as it is (25% of the display text color). Brightness, saturation, and blur match the CSS letters.
+  design fill as it is. Brightness and saturation match the CSS letters.
+- **Clear, not frosted:** the CSS letters are frosted (a 0.05em blur and a 25% tint), because without bending the frost
+  is what makes them read as glass. The Optical letters use a 0.015em blur and a 12% tint, so the picture reads
+  through them and its bending shows. With the CSS values, the first check on a real GPU found the letters milky and the
+  bending hard to see.
 - **Not a box:** the `text` role gets none of the glass box rules (tokens, shape, nesting), never joins a glass group,
   and never moves like a control. A surface's own mask no longer stops the Background source check, because a mask
   cuts the layer (a child) the same way as the CSS material.
