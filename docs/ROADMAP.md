@@ -24,6 +24,7 @@ maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.
 | 12 | Framework Integration and Distribution | Accepted |
 | 13 | Quality Assurance and Release Readiness | Accepted |
 | 14 | Official Website, Documentation Portal, Playground, and Donations | Not started |
+| 15 | Design Languages | In progress |
 
 <a id="agreed-and-unvalidated"></a>
 
@@ -105,6 +106,25 @@ The [release-readiness summary](RELEASE_READINESS.md) records the outstanding G5
 
 The planned public site includes a component gallery, live playground, documentation, changelog, and contribution
 and sponsorship information. It remains a separate future project after Phase 13.
+
+### 15 Design Languages
+
+Makes the design language a setting: one attribute, `data-design`, over a shared surface contract, with Standard and
+Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked before the next one starts.
+
+1. Record the decision and the target architecture ([section 11](spec/ARCHITECTURE.md#11-design-languages)).
+2. Rename `data-appearance` to `data-design` everywhere, and add the surface slots with values that keep Standard
+   exactly as it looks now. Gate: no screenshot differs, and Standard grows by 150 bytes (Brotli) at most.
+3. Move the components onto the slots, and the focus ring onto `outline`. Gate: no screenshot differs in four
+   browsers, and the accessibility tests pass.
+4. Rebuild Glass as the first pack, with patches only where a component really differs. Gate: Glass screenshots are
+   unchanged, Glass lite stays at or under 3.1 KB, and the engine tests pass.
+5. Open the switch: pack manifests, `languages` in `selectCss()`, size fixtures and a conformance test for packs.
+   A Legible test pack and a rough Clay and Neumorphism, thrown away afterwards, must pass with no component file
+   changed.
+6. Add the `data-shape` and `data-density` dials. Gate: dial tests in both languages, and budgets hold.
+7. Build `apps/showcase` with the Standard and Glass pages. Gate: no package fixture holds showcase code.
+8. Write the guides: design languages, and how to write a pack.
 
 ## Phase gate
 
