@@ -79,8 +79,8 @@
     --cl-height: calc(1 - 0.7 * var(--ab-press-depth));
     --ab-private-btn-add: var(--cl-object);
     transform: scale(
-      calc(1 + 0.083 * var(--ab-press-squish) * var(--ab-motion-scale)),
-      calc(1 - 0.133 * var(--ab-press-squish) * var(--ab-motion-scale))
+      calc(1 + 0.083 * var(--ab-press-squish) * var(--cl-give, 1) * var(--ab-motion-scale)),
+      calc(1 - 0.133 * var(--ab-press-squish) * var(--cl-give, 1) * var(--ab-motion-scale))
     );
     transition:
       --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
@@ -125,5 +125,21 @@
     > .btn-bead,
   [data-design="clay"] .btn:is(.btn-soft, .btn-outline, .btn-ghost, .btn-link) > .btn-bead {
     --ab-btn-bead-bg: color-mix(in oklab, var(--ab-btn-color, var(--ab-color-primary)) 18%, var(--cl-white));
+  }
+}
+
+/* Small things give more than big ones: a press squashes a tiny button further than a wide one. */
+@layer abgin.design {
+  [data-design="clay"] .btn-xs {
+    --cl-give: 1.4;
+  }
+  [data-design="clay"] .btn-sm {
+    --cl-give: 1.2;
+  }
+  [data-design="clay"] .btn-lg {
+    --cl-give: 0.8;
+  }
+  [data-design="clay"] :is(.btn-xl, .btn-block) {
+    --cl-give: 0.6;
   }
 }

@@ -55,3 +55,18 @@
     }
   }
 }
+
+/* The indicator slides with a bounce: its leading edges on the bouncy spring, the trailing ones on the snappy. */
+@layer abgin.design {
+  [data-design="clay"] .tabs-indicator[data-moving] {
+    transition:
+      --ab-private-tabs-lead-start calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
+        var(--ab-spring-bouncy),
+      --ab-private-tabs-lead-end calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      --ab-private-tabs-tail-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+        var(--ab-spring-snappy),
+      --ab-private-tabs-tail-end calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inset-block-start calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      block-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+}

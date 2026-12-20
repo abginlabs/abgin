@@ -42,3 +42,10 @@
     }
   }
 }
+
+/* The mark pops in: on the bouncy spring it grows a little past its size and settles. */
+@layer abgin.design {
+  [data-design="clay"] :is(.checkbox, .radio):is(:checked, :indeterminate)::before {
+    transition: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+}
