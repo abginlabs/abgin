@@ -20,6 +20,13 @@
     "select": "patches/select.css",
     "textarea": "patches/textarea.css",
     "search": "patches/search.css",
-    "stepper": "patches/stepper.css"
+    "stepper": "patches/stepper.css",
+    "range": "patches/range.css",
+    "progress": "patches/progress.css",
+    "meter": "patches/meter.css",
+    "rating": "patches/rating.css",
+    "steps": "patches/steps.css",
+    "stat": "patches/stat.css",
+    "kbd": "patches/kbd.css"
   }
 }

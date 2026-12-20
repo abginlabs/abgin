@@ -1,0 +1,24 @@
+/* Steps, Clay: each station is a little dent in the clay, joined by a groove. The steps you have done and the one you
+   are on are puffy beads of their color, with a glow of the color under them. */
+
+@layer abgin.design {
+  [data-design="clay"] .steps {
+    --ab-steps-track: var(--cl-groove);
+  }
+  [data-design="clay"] .steps > li::before {
+    border-color: transparent;
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      0 calc(3px + 2px * var(--cl-sy)) 10px -3px color-mix(in oklch, var(--ab-steps-color) 70%, transparent),
+      inset calc(1px * var(--cl-sx)) calc(1.5px * var(--cl-sy)) 1.5px oklch(100% 0 0 / 0.5),
+      inset calc(-2px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px oklch(0% 0 0 / 0.15);
+  }
+  @media (forced-colors: active) {
+    [data-design="clay"] .steps > li::before {
+      border-color: CanvasText;
+    }
+  }
+}

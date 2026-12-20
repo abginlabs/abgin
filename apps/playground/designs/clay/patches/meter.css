@@ -1,0 +1,14 @@
+/* Meter, Clay: the bar is a groove pressed into the clay; a round meter is a white puffy disc with its ring on it. */
+
+@layer abgin.design {
+  [data-design="clay"] .meter {
+    --ab-meter-track: var(--cl-groove);
+  }
+  [data-design="clay"] .meter:not(.meter-circle) {
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .meter-circle {
+    --ab-meter-track: var(--cl-groove);
+    box-shadow: var(--cl-puff-sm);
+  }
+}
