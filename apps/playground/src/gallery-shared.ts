@@ -6,7 +6,7 @@ import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape 
 import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
-import type { LightFollow, LightState } from "../designs/shared/light.ts";
+import type { Light, LightFollow, LightState } from "../designs/shared/light.ts";
 
 export interface Component {
   readonly name: string;
@@ -37,7 +37,7 @@ export interface PackEngine {
   start(
     region: HTMLElement,
     options?: { readonly follow?: LightFollow; readonly onLight?: (light: LightState) => void },
-  ): () => void;
+  ): { readonly profile: LightFollow; readonly light: Light };
 }
 
 /** The engine the manifest of a language in progress names (apps/playground/designs/<name>/<name>.json), if any. */
@@ -80,6 +80,8 @@ export interface Look {
   dir: Direction;
   /** A picture behind the components. On by default for Glass only. */
   picture: boolean;
+  /** The light that follows the mouse, in a language whose motion profile asks for one. On unless `light=off`. */
+  light: boolean;
 }
 
 const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
@@ -99,6 +101,7 @@ export function lookFrom(search: string): Look {
     density: pick(DENSITIES, q.get("density"), "regular"),
     dir: pick(["ltr", "rtl"] as const, q.get("dir"), "ltr"),
     picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
+    light: q.get("light") !== "off",
   };
 }
 
@@ -111,6 +114,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   if (look.density !== "regular") q.set("density", look.density);
   if (look.dir !== "ltr") q.set("dir", look.dir);
   if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
+  if (!look.light) q.set("light", "off");
   for (const [name, value] of Object.entries(extra)) q.set(name, value);
   return q.size ? `?${q.toString()}` : "";
 }

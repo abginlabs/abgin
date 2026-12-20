@@ -69,25 +69,40 @@ export async function enableTilt(): Promise<boolean> {
   return true;
 }
 
-/**
- * Makes the light of `root` follow the mouse or the tilt of the phone. Returns a function that stops it and puts the
- * light back at rest. Does nothing with reduced motion, or when `follow` is `none`.
- */
-export function startLight(root: HTMLElement = document.documentElement, options: LightOptions = {}): () => void {
-  const follow = options.follow ?? "pointer";
-  if (follow === "none" || motionScale(root) === 0 || reducedMotion()) return () => {};
+/** A light that follows something, and can be told to follow something else, or nothing, at any time. */
+export interface Light {
+  /** What the light follows now. */
+  readonly following: LightFollow;
+  /**
+   * Follow the mouse, the tilt, or nothing. `none` lets the light glide back to the top left and stay there: the switch
+   * a page can offer to people who would rather the light kept still. Reduced motion keeps it `none`.
+   */
+  follow(mode: LightFollow): void;
+  /** Stops it for good and puts the light back at rest at once. */
+  stop(): void;
+}
 
+/**
+ * The light of `root`, following the mouse or the tilt of the phone (`pointer` by default). With reduced motion it
+ * follows nothing, whatever it is told.
+ */
+export function createLight(root: HTMLElement = document.documentElement, options: LightOptions = {}): Light {
+  const still = motionScale(root) === 0 || reducedMotion();
   const x = createSpring({ value: DEFAULT_LIGHT.x, parameters: SOFT });
   const y = createSpring({ value: DEFAULT_LIGHT.y, parameters: SOFT });
-  let angle = DEFAULT_LIGHT.angle;
+  // The angle has a spring of its own, so the light turns around the page the short way instead of jumping across it
+  // when it passes the middle (on its way back to the top left, say).
+  const turn = createSpring({ value: DEFAULT_LIGHT.angle, parameters: SOFT });
+  let following: LightFollow = "none";
   // The size of the viewport, read on resize only, so a move reads no layout.
   let width = innerWidth;
   let height = innerHeight;
-  const controller = new AbortController();
-  const passive = { passive: true, signal: controller.signal } as const;
+  // One controller for the whole light, and one for what it follows now.
+  const life = new AbortController();
+  let mode = new AbortController();
 
   const write = (): void => {
-    if (Math.hypot(x.value, y.value) > DEAD_ZONE) angle = (Math.atan2(x.value, -y.value) * 180) / Math.PI;
+    const angle = ((((turn.value + 180) % 360) + 360) % 360) - 180;
     root.style.setProperty("--ab-light-angle", `${angle.toFixed(2)}deg`);
     root.style.setProperty("--ab-light-x", x.value.toFixed(3));
     root.style.setProperty("--ab-light-y", y.value.toFixed(3));
@@ -96,14 +111,21 @@ export function startLight(root: HTMLElement = document.documentElement, options
   const step = (dt: number): boolean => {
     x.step(dt);
     y.step(dt);
+    turn.step(dt);
     write();
-    return !(x.settled && y.settled);
+    return !(x.settled && y.settled && turn.settled);
   };
   let stopFrames = (): void => {};
   const aim = (nx: number, ny: number): void => {
+    if (life.signal.aborted) return;
     x.to(clamp(nx));
     y.to(clamp(ny));
-    stopFrames = animate(step);
+    // Close to the middle the direction is unclear: the light keeps the one it had.
+    if (Math.hypot(nx, ny) > DEAD_ZONE) {
+      const target = (Math.atan2(nx, -ny) * 180) / Math.PI;
+      turn.to(target + 360 * Math.round((turn.value - target) / 360));
+    }
+    if (!x.settled || !y.settled || !turn.settled) stopFrames = animate(step);
   };
   const rest = (): void => {
     aim(DEFAULT_LIGHT.x, DEFAULT_LIGHT.y);
@@ -115,44 +137,78 @@ export function startLight(root: HTMLElement = document.documentElement, options
       width = innerWidth;
       height = innerHeight;
     },
-    passive,
+    { passive: true, signal: life.signal },
   );
 
-  if (follow === "pointer") {
-    addEventListener(
-      "pointermove",
-      (event) => {
-        aim((event.clientX - width / 2) / (width / 2), (event.clientY - height / 2) / (height / 2));
-      },
-      passive,
-    );
-    // When the mouse leaves the window, the light goes back to where it rests.
-    document.documentElement.addEventListener("pointerleave", rest, passive);
-    addEventListener("blur", rest, passive);
-  } else {
-    const listen = (): void => {
-      if (controller.signal.aborted) return;
+  const follow = (next: LightFollow): void => {
+    if (life.signal.aborted) return;
+    const wanted = still ? "none" : next;
+    if (wanted === following) return;
+    mode.abort();
+    mode = new AbortController();
+    following = wanted;
+    const passive = { passive: true, signal: mode.signal } as const;
+    if (wanted === "none") {
+      rest();
+    } else if (wanted === "pointer") {
       addEventListener(
-        "deviceorientation",
+        "pointermove",
         (event) => {
-          if (event.beta === null || event.gamma === null) return;
-          // Tipping the phone moves the light the other way across the screen, as a lamp overhead would.
-          aim(DEFAULT_LIGHT.x - event.gamma / TILT_RANGE, DEFAULT_LIGHT.y - (event.beta - TILT_REST) / TILT_RANGE);
+          aim((event.clientX - width / 2) / (width / 2), (event.clientY - height / 2) / (height / 2));
         },
         passive,
       );
-    };
-    if (tiltAllowed) listen();
-    else waiting.add(listen);
-    controller.signal.addEventListener("abort", () => waiting.delete(listen));
-  }
+      // When the mouse leaves the window, the light goes back to where it rests.
+      document.documentElement.addEventListener("pointerleave", rest, passive);
+      addEventListener("blur", rest, passive);
+    } else {
+      const signal = mode.signal;
+      const listen = (): void => {
+        if (signal.aborted) return;
+        addEventListener(
+          "deviceorientation",
+          (event) => {
+            if (event.beta === null || event.gamma === null) return;
+            // Tipping the phone moves the light the other way across the screen, as a lamp overhead would.
+            aim(DEFAULT_LIGHT.x - event.gamma / TILT_RANGE, DEFAULT_LIGHT.y - (event.beta - TILT_REST) / TILT_RANGE);
+          },
+          passive,
+        );
+      };
+      if (tiltAllowed) listen();
+      else waiting.add(listen);
+      signal.addEventListener("abort", () => waiting.delete(listen));
+    }
+  };
 
+  follow(options.follow ?? "pointer");
+
+  return {
+    get following() {
+      return following;
+    },
+    follow,
+    stop() {
+      if (life.signal.aborted) return;
+      mode.abort();
+      life.abort();
+      stopFrames();
+      following = "none";
+      root.style.removeProperty("--ab-light-angle");
+      root.style.removeProperty("--ab-light-x");
+      root.style.removeProperty("--ab-light-y");
+      options.onChange?.(DEFAULT_LIGHT);
+    },
+  };
+}
+
+/**
+ * Makes the light of `root` follow the mouse or the tilt of the phone. Returns a function that stops it and puts the
+ * light back at rest. Does nothing with reduced motion, or when `follow` is `none`.
+ */
+export function startLight(root: HTMLElement = document.documentElement, options: LightOptions = {}): () => void {
+  const light = createLight(root, options);
   return () => {
-    controller.abort();
-    stopFrames();
-    root.style.removeProperty("--ab-light-angle");
-    root.style.removeProperty("--ab-light-x");
-    root.style.removeProperty("--ab-light-y");
-    options.onChange?.(DEFAULT_LIGHT);
+    light.stop();
   };
 }

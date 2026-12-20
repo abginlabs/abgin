@@ -19,6 +19,17 @@ body {
   font-size: 1.25rem;
 }
 
+/* The switch for the moving light, and the tilt button on a phone, under the title. */
+.g-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.375rem;
+  margin-inline-end: 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
 .g-header p {
   max-inline-size: 80ch;
   margin: 0.25rem 0 0.5rem;
