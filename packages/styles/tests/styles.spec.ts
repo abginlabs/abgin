@@ -58,6 +58,24 @@ function selectors(css: string): { selector: string; within: string[] }[] {
   return found;
 }
 
+/** The selectors of a list, split at its own commas only, not those inside :is() or :where(). */
+function parts(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    if (c === "(") depth++;
+    else if (c === ")") depth--;
+    else if (c === "," && depth === 0) {
+      out.push(list.slice(start, i));
+      start = i + 1;
+    }
+  }
+  out.push(list.slice(start));
+  return out.map((p) => p.trim());
+}
+
 describe("@abgin/styles", () => {
   it("lists every style it has", () => {
     const folders = readdirSync(SRC).filter((dir) => existsSync(join(SRC, dir, `${dir}.json`)));
@@ -83,10 +101,10 @@ for (const [name, pack] of Object.entries(designs)) {
       expect(rules.length).toBeGreaterThan(0);
       for (const { selector, within } of rules) {
         expect(within[0], `"${selector}" is in @layer abgin.design`).toBe("@layer abgin.design");
-        for (const part of selector.split(","))
+        for (const part of parts(selector))
           // The one shared rule a region of another style starts clean with.
-          if (part.trim() !== ":where([data-design])")
-            expect(part, `"${part.trim()}" stays inside [data-design="${name}"]`).toContain(`[data-design="${name}"]`);
+          if (part !== ":where([data-design])")
+            expect(part, `"${part}" stays inside [data-design="${name}"]`).toContain(`[data-design="${name}"]`);
       }
     });
 

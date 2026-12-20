@@ -44,9 +44,16 @@ export interface PackEngine {
   watch?(doc: Document): void;
 }
 
-/** The engine the manifest of a language in progress names (apps/playground/designs/<name>/<name>.json), if any. */
+/** The engines of the styles that moved into @abgin/styles. */
+const PACKAGED: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
+  neumorphism: () => import("@abgin/styles/neumorphism/engine"),
+};
+
+/** The engine of a style: from @abgin/styles, or the one its manifest names in apps/playground/designs. */
 export async function loadEngine(design: DesignName): Promise<PackEngine | undefined> {
   if (design === "standard" || design === "glass") return undefined;
+  const packaged = PACKAGED[design];
+  if (packaged) return packaged();
   const manifest = ((await import(`../designs/${design}/${design}.json`)) as { default: { engine?: string } }).default;
   const engine = manifest.engine?.replace(/\.ts$/, "");
   if (!engine) return undefined;
