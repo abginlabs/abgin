@@ -1,0 +1,9 @@
+/* Footer, Clay: parted from the page by a soft lavender line. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="clay"] .footer {
+      --ab-footer-border: var(--ab-border-width) solid color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
+    }
+  }
+}

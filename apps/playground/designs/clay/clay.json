@@ -27,6 +27,20 @@
     "rating": "patches/rating.css",
     "steps": "patches/steps.css",
     "stat": "patches/stat.css",
-    "kbd": "patches/kbd.css"
+    "kbd": "patches/kbd.css",
+    "menu": "patches/menu.css",
+    "command": "patches/command.css",
+    "combobox": "patches/combobox.css",
+    "sheet": "patches/sheet.css",
+    "drawer": "patches/drawer.css",
+    "toast": "patches/toast.css",
+    "navbar": "patches/navbar.css",
+    "toolbar": "patches/toolbar.css",
+    "tabbar": "patches/tabbar.css",
+    "tabs": "patches/tabs.css",
+    "sidebar": "patches/sidebar.css",
+    "appbar": "patches/appbar.css",
+    "pagination": "patches/pagination.css",
+    "footer": "patches/footer.css"
   }
 }

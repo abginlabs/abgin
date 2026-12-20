@@ -1,0 +1,19 @@
+/* Sheet, Clay: a big puffy slab rising from the bottom. The grabber is a little groove; the buttons are white puffy
+   clay, the confirming one a violet pill. */
+
+@layer abgin.design {
+  [data-design="clay"] .sheet-grabber {
+    background-color: var(--cl-groove);
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .sheet-button {
+    --ab-sheet-button-shadow: var(--cl-puff-sm);
+    background-image: var(--cl-face);
+  }
+  [data-design="clay"] .sheet-button:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-sheet-button-shadow: var(--cl-puff-xs);
+  }
+  [data-design="clay"] .sheet-button[type="submit"] {
+    background-image: var(--cl-face-strong);
+  }
+}
