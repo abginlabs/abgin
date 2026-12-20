@@ -127,6 +127,11 @@
 @import "../designs/clay/patches/alert.css";
 @import "../designs/clay/patches/card.css";
 @import "../designs/clay/patches/tooltip.css";
+@import "../designs/clay/patches/input.css";
+@import "../designs/clay/patches/select.css";
+@import "../designs/clay/patches/textarea.css";
+@import "../designs/clay/patches/search.css";
+@import "../designs/clay/patches/stepper.css";
 @import "../designs/jelly/jelly.css";
 
 /* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's

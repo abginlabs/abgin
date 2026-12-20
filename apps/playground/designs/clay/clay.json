@@ -15,6 +15,11 @@
     "list": "patches/list.css",
     "alert": "patches/alert.css",
     "card": "patches/card.css",
-    "tooltip": "patches/tooltip.css"
+    "tooltip": "patches/tooltip.css",
+    "input": "patches/input.css",
+    "select": "patches/select.css",
+    "textarea": "patches/textarea.css",
+    "search": "patches/search.css",
+    "stepper": "patches/stepper.css"
   }
 }
