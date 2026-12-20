@@ -1,0 +1,16 @@
+{
+  "name": "tile",
+  "base": "tile",
+  "category": "actions",
+  "native": "<a> or <button> holding a picture and a label, or a <label> around a radio button or checkbox for a choice",
+  "optional": true,
+  "parts": ["media", "label", "group"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "variant": ["soft", "outline"]
+  },
+  "defaults": { "color": "none" },
+  "color": ["content", "ink"],
+  "surfaces": []
+}

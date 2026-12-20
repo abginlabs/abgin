@@ -113,7 +113,7 @@
      shrink to nothing. A patch sets how high (--nm-lift) and how deep (--nm-dip) its thing goes and the depth of each
      state, and can give the shadows other colors (--nm-press-lo, --nm-press-hi, --nm-dip-lo, --nm-dip-hi). Built on
      the element itself, because the depth is its own. */
-  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .pagination :is(a, button)),
+  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)),
   [data-design="neumorphism"] :is(.toggle, .segmented)::before {
     --nm-lift: 4px;
     --nm-dip: 3px;
@@ -153,7 +153,7 @@
     --nm-depth-move: --nm-depth calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
       var(--nm-depth-delay);
   }
-  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .pagination :is(a, button)):active {
+  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)):active {
     --nm-depth-delay: 0s;
   }
 

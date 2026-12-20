@@ -1,5 +1,5 @@
 // Clay's pictures in the gallery's samples. Where a sample has room for a picture (an avatar, a card, a carousel
-// slide, an empty state, a hero, a list row's tile), Clay shows one of its own, drawn for it (the SVGs beside this
+// slide, an empty state, a hero, a list row's tile, a tile), Clay shows one of its own, drawn for it (the SVGs beside this
 // file). Each picture is marked data-clay-art and shows only in Clay (pictures.css), so a sample keeps its place when
 // the gallery switches style without building it again. Development only: the gallery's dressing, not the pack's.
 
@@ -12,6 +12,9 @@ const CARDS = ["rocket", "book", "trophy", "palette", "flask", "music", "puzzle"
 const SLIDES = ["plant", "flask", "palette", "star"];
 const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];
 const ROWS = ["planet", "music", "heart", "star", "book", "plant"];
+/** A tile's picture follows its label; others take turns. */
+const TILES: Readonly<Record<string, string>> = { music: "music", garden: "plant", space: "planet" };
+const TILE_TURNS = ["book", "flask", "numbers", "palette", "puzzle", "trophy"];
 
 const picture = (name: string, className = ""): HTMLImageElement => {
   const image = document.createElement("img");
@@ -50,5 +53,10 @@ export function dress(root: DocumentFragment | Element): void {
   n = 0;
   for (const tile of root.querySelectorAll(".list-leading")) {
     tile.append(picture(ROWS[n++ % ROWS.length] ?? "planet"));
+  }
+  n = 0;
+  for (const media of root.querySelectorAll(".tile-media")) {
+    const label = media.closest(".tile")?.querySelector(".tile-label")?.textContent.trim().toLowerCase() ?? "";
+    media.append(picture(TILES[label] ?? TILE_TURNS[n++ % TILE_TURNS.length] ?? "book"));
   }
 }
