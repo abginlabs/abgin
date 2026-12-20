@@ -6,7 +6,11 @@
     --ab-list-bg: var(--nm-bg);
     --ab-list-separator: color-mix(in oklch, var(--nm-lo) 70%, transparent);
     --ab-list-leading-bg: var(--nm-bg);
-    --ab-list-leading-color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+    --ab-list-leading-color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
     box-shadow: var(--nm-raise);
   }
   [data-design="neumorphism"] .list-plain {

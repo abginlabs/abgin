@@ -22,12 +22,15 @@
     background-image: none;
   }
   /* Held down, it gives a little (an outline chip, already a dish, all the way); on, it rests sunk all the way. */
-  [data-design="neumorphism"] .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  [data-design="neumorphism"]
+    .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --nm-depth: calc(-0.6 * var(--ab-press-depth));
     transform: scale(calc(1 - 0.04 * var(--ab-press-squish) * var(--ab-motion-scale)));
   }
-  [data-design="neumorphism"] .chip-outline:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)),
-  [data-design="neumorphism"] .chip:is(button, a, label):active:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+  [data-design="neumorphism"]
+    .chip-outline:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)),
+  [data-design="neumorphism"]
+    .chip:is(button, a, label):active:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
     --nm-depth: -1;
   }
   [data-design="neumorphism"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
@@ -38,7 +41,9 @@
     background-image: var(--nm-face);
   }
   [data-design="neumorphism"] .chip:has(> input:focus-visible) {
-    box-shadow: 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo), var(--nm-chip-shadow);
+    box-shadow:
+      0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo),
+      var(--nm-chip-shadow);
   }
   [data-design="neumorphism"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --nm-depth: 0.5;

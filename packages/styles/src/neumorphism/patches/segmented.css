@@ -13,11 +13,27 @@
     background-image: var(--nm-face);
   }
   [data-design="neumorphism"]
-    .segmented:is(.segmented-primary, .segmented-secondary, .segmented-accent, .segmented-info, .segmented-success, .segmented-warning, .segmented-error)::before {
+    .segmented:is(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error
+    )::before {
     background-image: var(--nm-jewel-face);
   }
   [data-design="neumorphism"]
-    .segmented:not(.segmented-primary, .segmented-secondary, .segmented-accent, .segmented-info, .segmented-success, .segmented-warning, .segmented-error)
+    .segmented:not(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error
+    )
     > .segmented-item:has(> input:checked) {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
   }

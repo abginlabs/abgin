@@ -3,7 +3,9 @@
 @layer abgin.design {
   [data-design="neumorphism"] .kbd {
     background-image: var(--nm-convex);
-    box-shadow: var(--nm-raise-xs), inset 0 -2px 0 var(--nm-lo);
+    box-shadow:
+      var(--nm-raise-xs),
+      inset 0 -2px 0 var(--nm-lo);
   }
   @media not (forced-colors: active) {
     [data-design="neumorphism"] .kbd {
