@@ -4,7 +4,8 @@
 // (ignoring case and accents), with the best match marked; Up and Down move the mark, Enter runs the marked row, and
 // Escape clears the field before it closes the palette. The list takes the roles of a list box while the keyboard stays in
 // the field. A row runs as a click would, after the palette closes, so a row may open another dialog. ⌘K on Apple devices
-// and Ctrl+K elsewhere open and close it from anywhere on the page; `aria-keyshortcuts` on the dialog names others.
+// and Ctrl+K elsewhere open and close it from anywhere on the page; `aria-keyshortcuts` on the dialog names others, and
+// `data-shortcut="none"` turns the shortcut off.
 // Change the rows at any time, for example with results you fetch as someone types: the list follows.
 
 import { readPrefix } from "@abgin/core/config";
@@ -12,6 +13,7 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { dialogs } from "./dialog.ts";
 import { queueLiveText } from "./live-region.ts";
+import { revealIn } from "./reveal.ts";
 
 /** Set on each mounted palette: `"empty"` while nothing matches. */
 export const COMMAND_ATTRIBUTE = "data-abgin-command";
@@ -190,7 +192,7 @@ export const command: Behavior = /* @__PURE__ */ defineBehavior({
       }
       set(item, "aria-selected", "true");
       set(input, "aria-activedescendant", item.id);
-      item.scrollIntoView({ block: "nearest" });
+      revealIn(list, item);
     };
 
     let wasEmpty = false;
@@ -304,8 +306,12 @@ export const command: Behavior = /* @__PURE__ */ defineBehavior({
     );
 
     // The shortcut, from anywhere on the page. A shortcut without Control, Meta, or Alt is left to text fields.
+    // data-shortcut="none" leaves the keys alone: a page with several palettes gives the shortcut to one.
     const apple = /Mac|iPhone|iPad|iPod/.test(view.navigator.userAgent);
-    const shortcuts = parseShortcuts(dialog.getAttribute("aria-keyshortcuts") ?? (apple ? "Meta+K" : "Control+K"));
+    const shortcuts =
+      dialog.getAttribute("data-shortcut") === "none"
+        ? []
+        : parseShortcuts(dialog.getAttribute("aria-keyshortcuts") ?? (apple ? "Meta+K" : "Control+K"));
     scope.listen(doc, "keydown", (event) => {
       const e = event as KeyboardEvent;
       if (e.defaultPrevented || e.isComposing || e.repeat || !shortcuts.some((key) => matchesShortcut(e, key))) return;

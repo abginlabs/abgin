@@ -78,7 +78,8 @@ in the name, such as `data-keywords="theme night"` on "Switch to dark mode".
 - ⌘K on Apple devices and Ctrl+K elsewhere open and close it from anywhere on the page. Set `aria-keyshortcuts` on the
   dialog for other keys, such as `aria-keyshortcuts="Control+K Meta+K /"`. A key without Control, ⌘, or Alt, such as `/`,
   is left alone while people type in a field. A letter is found by its place on the keyboard, so Ctrl+K also works with a
-  Persian or a Russian layout.
+  Persian or a Russian layout. On a page with more than one palette, give the shortcut to one: set `data-shortcut="none"`
+  on the others and they open from their buttons only.
 - Each time it opens, the field is empty and the list starts from the top. Text that your page puts in the field as it
   opens stays.
 - Change the rows at any time, for example with results you fetch as people type: the list follows.
