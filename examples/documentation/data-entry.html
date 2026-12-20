@@ -10,10 +10,13 @@
     <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
     <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
+    <link rel="stylesheet" href="@abgin/css/components/knob.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/rating.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tile.css" />
     <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/knob.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/data-entry.ts"></script>
@@ -106,6 +109,54 @@
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
           <output for="range" id="review-length" class="field-hint">30 minutes</output>
+        </div>
+        <fieldset class="field" id="tile">
+          <legend class="field-label">Review format</legend>
+          <div class="tile-group">
+            <label class="tile tile-sm">
+              <input type="radio" name="format" value="call" checked />
+              <span class="tile-media" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 7h10v10H4zM14 10l6-3v10l-6-3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+              <span class="tile-label">Call</span>
+            </label>
+            <label class="tile tile-sm">
+              <input type="radio" name="format" value="written" />
+              <span class="tile-media" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+              <span class="tile-label">Written notes</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field-label" id="strictness-title">Strictness</span>
+          <div class="knob knob-sm" id="knob">
+            <input
+              class="knob-input"
+              type="range"
+              name="strictness"
+              min="0"
+              max="10"
+              value="6"
+              aria-labelledby="strictness-title"
+            />
+            <span class="knob-value" aria-hidden="true">6</span>
+          </div>
         </div>
         <div class="field">
           <label for="review-day" class="field-label">Review date</label>

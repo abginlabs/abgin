@@ -144,7 +144,21 @@
     .segmented > :where(.segmented-item:nth-of-type(8)) {
       anchor-name: --ab-private-segment-7;
     }
+    /* The edges move on the fieldset, and the thumb takes them from it: Safari starts no transition on an element placed
+       by anchors. */
+    .segmented {
+      --ab-private-segmented-lead: var(--ab-private-segmented-index);
+      --ab-private-segmented-tail: var(--ab-private-segmented-index);
+
+      transition:
+        --ab-private-segmented-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+          var(--ab-spring-snappy),
+        --ab-private-segmented-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
+          var(--ab-spring-smooth);
+    }
     .segmented::before {
+      --ab-private-segmented-lead: inherit;
+      --ab-private-segmented-tail: inherit;
       --ab-private-segmented-low: min(var(--ab-private-segmented-lead), var(--ab-private-segmented-tail));
       --ab-private-segmented-high: max(var(--ab-private-segmented-lead), var(--ab-private-segmented-tail));
 
@@ -170,6 +184,11 @@
           max(0, 1 - abs(var(--ab-private-segmented-high) - 6)) * anchor(--ab-private-segment-6 end, 0%) +
           max(0, 1 - abs(var(--ab-private-segmented-high) - 7)) * anchor(--ab-private-segment-7 end, 0%)
       );
+      /* Its own transitions leave the edges out, or they would follow the fieldset's a second time. */
+      transition:
+        opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        --ab-private-segmented-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+          var(--ab-spring-snappy);
     }
   }
 
