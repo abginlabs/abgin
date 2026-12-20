@@ -150,6 +150,10 @@
           "anchor": "input",
           "interaction": "native"
         },
+        "knob": {
+          "anchor": "knob",
+          "interaction": "enhanced"
+        },
         "picker": {
           "anchor": "picker",
           "interaction": "enhanced"
@@ -180,6 +184,10 @@
         },
         "textarea": {
           "anchor": "textarea",
+          "interaction": "native"
+        },
+        "tile": {
+          "anchor": "tile",
           "interaction": "native"
         },
         "toggle": {
