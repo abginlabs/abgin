@@ -18,6 +18,9 @@ Abgin comes with two languages:
 To see both side by side, run `pnpm run showcase` in the repository. Every page there shows the same small app with
 the same markup.
 
+Four more looks come in a separate package, as a preview: Neumorphism, Clay, Jelly and Skeuo. They redraw the
+components, not only the surfaces, and switch the same way (`data-design="clay"`). See [Styles](STYLES.md).
+
 ## Switch the language
 
 Set `data-design` on the root element, or call `configure()`:
@@ -82,7 +85,8 @@ that really look different in it.
 - With Tailwind, add `languages: glass` to the plugin's options.
 
 A language from another package ships its own stylesheet. Load it after Abgin's. Then `data-design` takes its name
-like any built-in one.
+like any built-in one. The styles of `@abgin/styles` work this way, and `selectCss` can pick them through its
+`designs` option ([Styles](STYLES.md#use-a-style)).
 
 Glass can also draw with the GPU where the device can afford it. That is its engine, a separate package you start
 yourself; the CSS material works without it. See [Glass](INSTALLATION.md#5-glass).
