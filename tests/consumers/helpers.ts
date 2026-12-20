@@ -68,12 +68,21 @@ export async function modalWorks(page: Page, opener: string, dialog: string): Pr
   await expect(page.locator(opener)).toBeFocused();
 }
 
+/**
+ * Glass rules in built CSS, as tools/size.ts finds them. Standard components read the backdrop slot of the design
+ * contract (`backdrop-filter: var(--ab-surface-bar-backdrop, )`), which is empty without a design pack.
+ */
+export const GLASS_RULES =
+  /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material/;
+
 /** In right-to-left pages the menu aligns with the inline end of its button, which is on the left. */
 export async function mirrored(page: Page, button: string): Promise<void> {
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await page.locator(button).click();
   const menu = page.locator(".dropdown-menu:popover-open");
   await expect(menu).toHaveCount(1);
+  // The menu grows out of its button on a spring; measure where it comes to rest.
+  await menu.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
   const [b, m] = await Promise.all([page.locator(button).boundingBox(), menu.boundingBox()]);
   expect(Math.abs((m?.x ?? 0) - (b?.x ?? 1)), "menu and button share their left edge").toBeLessThan(2);
   await page.keyboard.press("Escape");
