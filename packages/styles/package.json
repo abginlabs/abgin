@@ -1,0 +1,56 @@
+{
+  "name": "@abgin/styles",
+  "version": "0.2.0",
+  "description": "Preview: design styles for Abgin that restyle the components, Neumorphism, Clay, Jelly and Skeuo, each a stylesheet with an optional motion script.",
+  "keywords": [
+    "abgin",
+    "css",
+    "design",
+    "neumorphism",
+    "claymorphism",
+    "skeuomorphism"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/styles#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/styles"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./styles.json": "./dist/styles.json",
+    "./*.css": "./dist/*.css",
+    "./light": {
+      "types": "./dist/shared/light.d.ts",
+      "default": "./dist/shared/light.js"
+    },
+    "./*/engine": {
+      "types": "./dist/*/engine.d.ts",
+      "default": "./dist/*/engine.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "dependencies": {
+    "@abgin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "lightningcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

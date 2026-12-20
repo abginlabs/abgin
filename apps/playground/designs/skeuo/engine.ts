@@ -4,9 +4,9 @@
 // click back on a firm spring, switches snap over past their middle, LEDs come on fast. Development only, until the pack
 // ships. Click sounds would live here; not yet.
 
-import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts";
+import { startLight, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
 
-export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
+export { profileOf, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
 
 /** Starts the pack's motion for `region` (an element with `data-design="skeuo"`). */
 export function start(region: HTMLElement, options: EngineOptions = {}): Engine {

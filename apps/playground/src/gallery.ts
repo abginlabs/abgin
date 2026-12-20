@@ -10,7 +10,7 @@ import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
-import { enableTilt, type LightFollow, type LightState } from "../designs/shared/light.ts";
+import { enableTilt, type LightFollow, type LightState } from "@abgin/styles/light";
 import {
   applyLook,
   COLORS,

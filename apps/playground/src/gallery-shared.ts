@@ -7,7 +7,7 @@ import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
 import { dress } from "../designs/clay/art/pictures.ts";
-import type { Light, LightFollow, LightState } from "../designs/shared/light.ts";
+import type { Light, LightFollow, LightState } from "@abgin/styles/light";
 
 export interface Component {
   readonly name: string;

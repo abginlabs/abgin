@@ -3,6 +3,7 @@ export const releasePackages = [
   { directory: "css", name: "@abgin/css" },
   { directory: "ui", name: "@abgin/ui" },
   { directory: "glass", name: "@abgin/glass" },
+  { directory: "styles", name: "@abgin/styles" },
   { directory: "tailwind", name: "@abgin/tailwind" },
   { directory: "icons", name: "@abgin/icons" },
   { directory: "abgin", name: "@abgin/abgin" },

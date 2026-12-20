@@ -1,0 +1,56 @@
+# @abgin/styles
+
+**Preview.** Design styles for [Abgin](https://github.com/abginlabs/abgin): Neumorphism, Clay, Jelly and Skeuo.
+Unlike a pack, which only fills in the surface tokens, a style restyles the components themselves. Your markup stays
+the same: you switch a style with one attribute, for the whole page or one part of it.
+
+```html
+<html data-design="clay">
+```
+
+A preview works, but its details may still change before it is marked stable.
+
+## Use a style
+
+Load Abgin's CSS first, then the style:
+
+```css
+@import "@abgin/css";
+@import "@abgin/styles/clay.css";
+```
+
+`@abgin/styles/<style>.css` holds the whole style. To load only what your components need, use
+`@abgin/styles/<style>/base.css` and `@abgin/styles/<style>/<component>.css`, or pass the package's `styles.json`
+to `selectCss` from `@abgin/css/select`:
+
+```js
+import { importCss, selectCss } from "@abgin/css/select";
+import styles from "@abgin/styles/styles.json" with { type: "json" };
+
+const selection = selectCss({ manifest, sources, designs: styles.designs, languages: ["clay"] });
+```
+
+## Motion
+
+Each style has an optional script that moves the light with the pointer or the tilt of a phone, and adds the
+style's own motion, such as Clay's stretch when you drag a knob. The CSS works without it.
+
+```js
+import { start } from "@abgin/styles/clay/engine";
+
+start(document.documentElement);
+```
+
+## Fonts
+
+Clay and Jelly look best with Nunito. It is not loaded unless you add it:
+
+```css
+@import "@abgin/styles/fonts/nunito.css";
+```
+
+Without it, they use the system's rounded font.
+
+## License
+
+MIT. Nunito is under the SIL Open Font License (`fonts/OFL.txt`).

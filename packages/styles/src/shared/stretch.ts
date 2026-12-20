@@ -1,8 +1,8 @@
-// What the soft languages share for a knob you drag: the toggle's bead, the range's thumb, the segmented control's
+// What the soft styles share for a knob you drag: the toggle's bead, the range's thumb, the segmented control's
 // thumb and the sheet's grabber stretch along the drag with its speed, and spring back round when it slows or you let
 // go. The engine writes the stretch to --pack-stretch-x and --pack-stretch-y on the knob; the pack's stylesheet scales
 // the knob by them. How much is the profile's --ab-drag-stretch; reduced motion keeps every knob round. Nothing runs
-// while nothing is dragged. Development only, until the packs ship.
+// while nothing is dragged.
 
 import { animate, createSpring, motionScale, readSpring, velocityOf, type PointerSample } from "@abgin/core/motion";
 import { inStyle } from "./dom.ts";

@@ -1,6 +1,6 @@
-// What the soft languages share for a count that changes: a badge whose number changes moves, the way the language
+// What the soft styles share for a count that changes: a badge whose number changes moves, the way the language
 // says (Clay bounces, Jelly jiggles). Only a change inside a badge counts: a badge that arrives with a page stays
-// still. Reduced motion keeps it still. Development only, until the packs ship.
+// still. Reduced motion keeps it still.
 
 import { inStyle } from "./dom.ts";
 

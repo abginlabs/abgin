@@ -292,6 +292,9 @@ importers:
       '@abgin/glass':
         specifier: workspace:*
         version: link:../../packages/glass
+      '@abgin/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       '@abgin/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -389,6 +392,19 @@ importers:
 
   packages/icons:
     devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/styles:
+    dependencies:
+      '@abgin/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      lightningcss:
+        specifier: 'catalog:'
+        version: 1.33.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
