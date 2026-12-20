@@ -1,0 +1,19 @@
+/* Select, Jelly: a soft well set into the panel (the well slot), as round as a pill. A colored field keeps a soft
+   line of its color; an invalid one keeps its full line. The focus ring is the usual clear one. */
+
+@layer abgin.design {
+  [data-design="jelly"] .select {
+    --ab-select-radius: var(--jl-pill);
+  }
+  @media not (prefers-contrast: more) {
+    [data-design="jelly"] .select:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-select-border) 45%, transparent);
+    }
+  }
+  [data-design="jelly"] .select:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-select-ring: var(--jl-sink), inset 0 0 0 1px var(--ab-select-border);
+  }
+  [data-design="jelly"] .select-ghost {
+    --ab-private-select-ring: var(--jl-sink-sm);
+  }
+}

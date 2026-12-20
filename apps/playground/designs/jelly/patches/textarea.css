@@ -1,0 +1,19 @@
+/* Textarea, Jelly: a soft well set into the panel, with the big round corners of a card. A colored one keeps a soft
+   line of its color; an invalid one keeps its full line. */
+
+@layer abgin.design {
+  [data-design="jelly"] .textarea {
+    --ab-textarea-radius: calc(var(--ab-radius-control) * 1.6);
+  }
+  @media not (prefers-contrast: more) {
+    [data-design="jelly"] .textarea:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-textarea-border) 45%, transparent);
+    }
+  }
+  [data-design="jelly"] .textarea:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-textarea-ring: var(--jl-sink), inset 0 0 0 1px var(--ab-textarea-border);
+  }
+  [data-design="jelly"] .textarea-ghost {
+    --ab-private-textarea-ring: var(--jl-sink-sm);
+  }
+}

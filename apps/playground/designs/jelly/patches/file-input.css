@@ -1,0 +1,34 @@
+/* File input, Jelly: a pill-shaped well with a clear jelly button in it; the drop zone is a big well with a soft dashed
+   line. */
+
+@layer abgin.design {
+  [data-design="jelly"] .file-input {
+    --ab-file-input-radius: var(--jl-pill);
+  }
+  @media not (prefers-contrast: more) {
+    [data-design="jelly"] .file-input:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-file-input-border) 45%, transparent);
+    }
+  }
+  [data-design="jelly"] .file-input:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-file-input-ring: var(--jl-sink), inset 0 0 0 1px var(--ab-file-input-border);
+  }
+  [data-design="jelly"] .file-input-ghost {
+    --ab-private-file-input-ring: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .file-input::file-selector-button {
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--jl-clear);
+    background-image: var(--jl-face);
+    box-shadow: var(--jl-still-xs);
+  }
+  [data-design="jelly"] .file-input-zone {
+    --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-primary) 30%, transparent);
+    background-color: var(--jl-well);
+    box-shadow: var(--jl-sink);
+  }
+  [data-design="jelly"] .file-input-item {
+    background-color: var(--jl-clear);
+    box-shadow: var(--jl-still-xs);
+  }
+}

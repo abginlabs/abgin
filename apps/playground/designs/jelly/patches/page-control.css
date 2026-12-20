@@ -1,0 +1,16 @@
+/* Page control, Jelly: the dots sit in a little groove; the current one is a longer bead of jelly. */
+
+@layer abgin.design {
+  [data-design="jelly"] .page-control {
+    padding-inline: 0.25rem;
+    padding-block: 0;
+    margin-block: calc(var(--ab-space) * 1.5);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--jl-groove);
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .page-control-dot[aria-current="true"]::before {
+    inline-size: calc(var(--ab-page-control-dot) * 1.75);
+    background-image: linear-gradient(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0) 50%, oklch(100% 0 0 / 0.3));
+  }
+}

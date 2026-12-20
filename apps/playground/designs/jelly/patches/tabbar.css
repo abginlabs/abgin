@@ -1,0 +1,42 @@
+/* Tab bar, Jelly: a floating still jelly strip. The current tab sits on it in a pill of clear jelly that moves like a
+   drop, its icon and label in the primary color; the badge is a drop of red jelly. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .tabbar::before {
+      --jl-height: 0.5;
+      --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(46% 0.06 278 / 0.85));
+      background-color: transparent;
+      background-image: var(--jl-face);
+      box-shadow: var(--jl-object);
+    }
+  }
+  [data-design="jelly"] .tabbar-search {
+    background-image: var(--jl-face);
+  }
+  [data-design="jelly"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-tabbar-shadow: var(--jl-still-xs);
+  }
+  [data-design="jelly"] .tabbar-badge {
+    --jl-tone: var(--ab-color-error);
+    background-color: transparent;
+    background-image: var(--jl-face);
+    box-shadow:
+      0 0 0 2px var(--jl-slab),
+      var(--jl-object);
+  }
+}
+
+/* The drop: the leading edge on the snappy spring, the trailing edge on the smooth one, a moment later. */
+@layer abgin.design {
+  [data-design="jelly"] .tabbar::before {
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      --ab-private-tabbar-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      --ab-private-tabbar-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
+        calc(40ms * var(--ab-motion-scale)),
+      --ab-private-tabbar-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+}

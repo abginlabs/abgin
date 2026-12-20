@@ -1,0 +1,13 @@
+/* Picker, Jelly: a still jelly panel; the chosen row sits in a well pressed across it. */
+
+@layer abgin.design {
+  [data-design="jelly"] .picker {
+    --ab-picker-band: var(--jl-well);
+    border-radius: calc(var(--ab-radius-container) * 1.1);
+    background-color: var(--jl-slab);
+    box-shadow: var(--jl-still);
+  }
+  [data-design="jelly"] .picker::before {
+    box-shadow: var(--jl-sink-sm);
+  }
+}

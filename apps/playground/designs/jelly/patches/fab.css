@@ -1,0 +1,9 @@
+/* Floating action button, Jelly: the biggest piece of jelly on the page, with a wide glow of its color under it. The
+   button patch gives it its body and its squash. */
+
+@layer abgin.design {
+  [data-design="jelly"] .fab {
+    --jl-height: 1.6;
+    --ab-fab-shadow: 0 0 transparent;
+  }
+}

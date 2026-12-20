@@ -1,0 +1,13 @@
+/* Carousel, Jelly: the slides are still jelly panels; the arrows clear jelly. */
+
+@layer abgin.design {
+  [data-design="jelly"] .carousel-item {
+    box-shadow: var(--jl-still);
+  }
+  [data-design="jelly"] :is(.carousel-previous, .carousel-next) {
+    background-image: var(--jl-face);
+  }
+  [data-design="jelly"] :is(.carousel-previous, .carousel-next):active:not([aria-disabled="true"]) {
+    --ab-surface-control-shadow: var(--jl-still-xs);
+  }
+}

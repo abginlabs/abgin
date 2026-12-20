@@ -1,0 +1,24 @@
+/* Calendar, Jelly: a still jelly panel. Today is a little dent; the chosen day is a jelly bead of its color with a glow of
+   the color under it. */
+
+@layer abgin.design {
+  [data-design="jelly"] .calendar {
+    padding: calc(var(--ab-space) * 4);
+    border-radius: calc(var(--ab-radius-container) * 1.1);
+    background-color: var(--jl-slab);
+    box-shadow: var(--jl-still-lg);
+  }
+  [data-design="jelly"] .calendar-day:where([aria-current="date"]) {
+    background-color: var(--jl-groove);
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] :where([aria-selected="true"]) > .calendar-day {
+    background-color: var(--ab-calendar-color);
+    background-image: var(--jl-face-strong);
+    box-shadow:
+      0 calc(4px + 2px * var(--jl-sy)) 12px -4px color-mix(in oklch, var(--ab-calendar-color) 70%, transparent),
+      inset calc(1px * var(--jl-sx)) calc(1.5px * var(--jl-sy)) 1.5px oklch(100% 0 0 / 0.5),
+      inset calc(-2px * var(--jl-sx)) calc(-3px * var(--jl-sy)) 5px oklch(0% 0 0 / 0.15);
+    color: var(--ab-calendar-content);
+  }
+}

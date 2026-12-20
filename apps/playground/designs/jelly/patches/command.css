@@ -1,0 +1,21 @@
+/* Command palette, Jelly: a still jelly panel floating high; the search is a pill-shaped well pressed into it, and the
+   chosen item is tinted with the primary color, with a soft glow of it. */
+
+@layer abgin.design {
+  [data-design="jelly"] .command-input {
+    inline-size: calc(100% - var(--ab-command-padding) * 2);
+    margin: var(--ab-command-padding) var(--ab-command-padding) 0;
+    border-block-end-color: transparent;
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--jl-well);
+    box-shadow: var(--jl-sink);
+  }
+  [data-design="jelly"] .command-input:focus {
+    box-shadow: var(--jl-sink);
+  }
+  [data-design="jelly"] .command-item[aria-selected="true"] {
+    --ab-private-command-item: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
+    box-shadow: var(--jl-chosen);
+    color: var(--ab-color-primary);
+  }
+}
