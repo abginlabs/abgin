@@ -29,7 +29,7 @@
     background-image:
       radial-gradient(
         75% 75% at 50% 55%,
-        color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 55%), transparent),
+        color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 40%), transparent),
         color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 18%), transparent) 75%,
         transparent
       ),
@@ -59,7 +59,7 @@
       .tile-error,
       .tile-neutral
     ):not(.tile-soft, .tile-outline) {
-    --sk-pad: color-mix(in oklab, var(--ab-tile-color) 30%, var(--sk-key));
+    --sk-pad: color-mix(in oklab, var(--ab-tile-color) 18%, var(--sk-key));
     --ab-tile-media-color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--ab-tile-color));
   }
   [data-design="skeuo"] .tile-soft {

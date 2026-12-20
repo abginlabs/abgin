@@ -74,7 +74,15 @@
   [data-design="skeuo"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --sk-tone: var(--ab-btn-color, var(--ab-color-primary));
     --sk-lit: 1;
-    --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));
+    --ab-btn-fg: var(--ab-btn-text, color-mix(in oklab, var(--sk-ink) 40%, var(--ab-color-primary)));
+  }
+
+  /* A ghost toggle that is on sits in a slot cut into the plate, its label lit. */
+  [data-design="skeuo"] .btn.btn-ghost[aria-pressed="true"] {
+    --ab-private-state-mix: 0%;
+    --ab-btn-fg: var(--ab-btn-text, color-mix(in oklab, var(--sk-ink) 40%, var(--ab-color-primary)));
+    background-color: var(--sk-well);
+    box-shadow: var(--sk-sink-sm);
   }
 
   /* Disabled: a dead key, flat and dim, unlit. */
