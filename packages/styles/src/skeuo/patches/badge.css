@@ -21,7 +21,11 @@
     margin-inline-end: 0.45em;
     border-radius: 50%;
     background-color: var(--sk-lamp);
-    background-image: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--sk-lamp) 40%, white), transparent 70%);
+    background-image: radial-gradient(
+      circle at 50% 35%,
+      color-mix(in oklab, var(--sk-lamp) 40%, white),
+      transparent 70%
+    );
     box-shadow: 0 0 5px 1px color-mix(in oklab, var(--sk-lamp) 65%, transparent);
     vertical-align: 0.08em;
   }

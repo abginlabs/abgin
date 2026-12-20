@@ -12,7 +12,8 @@
   }
   [data-design="skeuo"] .command-input:focus {
     box-shadow:
-      var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 70%, transparent),
+      var(--sk-sink),
+      inset 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 70%, transparent),
       0 0 12px -2px color-mix(in oklab, var(--ab-color-primary) 75%, transparent);
   }
   [data-design="skeuo"] .command-item[aria-selected="true"] {
