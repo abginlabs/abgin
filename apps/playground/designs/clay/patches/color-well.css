@@ -1,0 +1,16 @@
+/* Color well, Clay: puffy beads of their color, lit at the top. */
+
+@layer abgin.design {
+  [data-design="clay"] .color-well {
+    --ab-private-color-well-edge:
+      inset calc(1.5px * var(--cl-sx)) calc(2px * var(--cl-sy)) 2px oklch(100% 0 0 / 0.5),
+      inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.18);
+  }
+  [data-design="clay"] .color-well:where([type="radio"])::after {
+    box-shadow: var(--ab-private-color-well-edge), var(--cl-puff-xs);
+  }
+  [data-design="clay"] .color-well:where([type="color"]):not(:focus-visible) {
+    box-shadow: var(--cl-puff-sm);
+    background-clip: padding-box;
+  }
+}

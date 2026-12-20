@@ -1,0 +1,7 @@
+/* Hero, Clay: the picture is a big puffy slab. */
+
+@layer abgin.design {
+  [data-design="clay"] .hero-media {
+    box-shadow: var(--cl-puff-lg);
+  }
+}

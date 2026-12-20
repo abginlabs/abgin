@@ -1,0 +1,34 @@
+/* File input, Clay: a pill-shaped well with a white puffy button in it; the drop zone is a big well with a soft dashed
+   line. */
+
+@layer abgin.design {
+  [data-design="clay"] .file-input {
+    --ab-file-input-radius: var(--cl-pill);
+  }
+  @media not (prefers-contrast: more) {
+    [data-design="clay"] .file-input:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-file-input-border) 45%, transparent);
+    }
+  }
+  [data-design="clay"] .file-input:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-file-input-ring: var(--cl-sink), inset 0 0 0 1px var(--ab-file-input-border);
+  }
+  [data-design="clay"] .file-input-ghost {
+    --ab-private-file-input-ring: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .file-input::file-selector-button {
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--cl-white);
+    background-image: var(--cl-face);
+    box-shadow: var(--cl-puff-xs);
+  }
+  [data-design="clay"] .file-input-zone {
+    --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-primary) 30%, transparent);
+    background-color: var(--cl-well);
+    box-shadow: var(--cl-sink);
+  }
+  [data-design="clay"] .file-input-item {
+    background-color: var(--cl-white);
+    box-shadow: var(--cl-puff-xs);
+  }
+}

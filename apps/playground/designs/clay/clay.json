@@ -41,6 +41,26 @@
     "sidebar": "patches/sidebar.css",
     "appbar": "patches/appbar.css",
     "pagination": "patches/pagination.css",
-    "footer": "patches/footer.css"
+    "footer": "patches/footer.css",
+    "accordion": "patches/accordion.css",
+    "calendar": "patches/calendar.css",
+    "carousel": "patches/carousel.css",
+    "code": "patches/code.css",
+    "color-well": "patches/color-well.css",
+    "display-text": "patches/display-text.css",
+    "divider": "patches/divider.css",
+    "empty-state": "patches/empty-state.css",
+    "file-input": "patches/file-input.css",
+    "hero": "patches/hero.css",
+    "indicator": "patches/indicator.css",
+    "join": "patches/join.css",
+    "link": "patches/link.css",
+    "page-control": "patches/page-control.css",
+    "picker": "patches/picker.css",
+    "skeleton": "patches/skeleton.css",
+    "swipe": "patches/swipe.css",
+    "table": "patches/table.css",
+    "timeline": "patches/timeline.css",
+    "tree": "patches/tree.css"
   }
 }
