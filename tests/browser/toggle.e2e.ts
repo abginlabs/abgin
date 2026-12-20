@@ -220,16 +220,36 @@ test.describe("with @abgin/ui/toggle", () => {
   test("a flick decides before the middle", async ({ page }) => {
     await open(page, [CSS.all], markup());
     await mount(page);
-    const b = await box(page);
-    const y = b.y + b.height / 2;
-    const start = b.x + b.height / 2;
-    await page.mouse.move(start, y);
-    await page.mouse.down();
-    for (const share of [0.1, 0.2, 0.3, 0.4]) {
-      await page.mouse.move(start + b.travel * share, y);
-      await page.waitForTimeout(8);
-    }
-    await page.mouse.up();
+    // Firefox can deliver queued mouse moves hundreds of ms late, and a pause before release rightly reads as a stop.
+    await page.evaluate(async () => {
+      const r = document.getElementById("t")!.getBoundingClientRect();
+      const y = r.y + r.height / 2;
+      const start = r.x + r.height / 2;
+      const travel = r.width - r.height;
+      const send = (type: string, x: number, buttons: number): void => {
+        const target = document.elementFromPoint(x, y)!;
+        target.dispatchEvent(
+          new PointerEvent(type, {
+            pointerId: 1,
+            pointerType: "mouse",
+            isPrimary: true,
+            button: 0,
+            buttons,
+            clientX: x,
+            clientY: y,
+            bubbles: true,
+            composed: true,
+            cancelable: true,
+          }),
+        );
+      };
+      send("pointerdown", start, 1);
+      for (const share of [0.1, 0.2, 0.3, 0.4]) {
+        await new Promise((done) => setTimeout(done, 8));
+        send("pointermove", start + travel * share, 1);
+      }
+      send("pointerup", start + travel * 0.4, 0);
+    });
     await rested(page);
     expect(await page.locator("#t").isChecked()).toBe(true);
   });
