@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { problems, requests, shot, STATIC, styled } from "./helpers.ts";
+import { GLASS_RULES, problems, requests, shot, STATIC, styled } from "./helpers.ts";
 
 const ROUTE = `${STATIC}/documentation`;
 const STANDALONE = `${ROUTE}/standalone/index.html`;
@@ -93,7 +93,8 @@ for (const variant of ["selective", "standalone", "tailwind"] as const) {
         );
         expect([...new Set(order)].slice(0, 4)).toEqual(["reset", "tokens", "base", "components"]);
       }
-      expect(css).not.toMatch(/backdrop-filter|--ab-private-glass|\.modal-box|\.toast-success/);
+      expect(css).not.toMatch(GLASS_RULES);
+      expect(css).not.toMatch(/\.modal-box|\.toast-success/);
     }
     await expect(page.locator("canvas[data-abgin-layer]")).toHaveCount(0);
     expect(loaded.filter((path) => OPTICAL.test(path))).toEqual([]);
