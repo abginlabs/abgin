@@ -826,6 +826,16 @@
       "budget": 3250,
       "accepted": 2825
     },
+    "style-jelly": {
+      "what": "Preview style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
+      "budget": 9000,
+      "accepted": 8170
+    },
+    "style-jelly-engine": {
+      "what": "Preview style: Jelly, its optional engine (@abgin/styles/jelly/engine)",
+      "budget": 3700,
+      "accepted": 3279
+    },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3500,
