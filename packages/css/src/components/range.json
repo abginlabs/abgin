@@ -5,7 +5,8 @@
   "native": "<input type=\"range\">",
   "modifiers": {
     "color": true,
-    "size": ["xs", "sm", "md", "lg", "xl"]
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["vertical"]
   },
   "defaults": { "color": "primary" },
   "color": ["ink"],
