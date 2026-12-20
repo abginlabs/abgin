@@ -1,0 +1,22 @@
+/* Tab bar, Clay: a floating clay strip. The current tab stands on it as a raised white puffy pill, its icon and label
+   in violet; the badge is a red puffy pebble. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="clay"] .tabbar::before {
+      background-color: var(--cl-white);
+      background-image: var(--cl-face);
+      box-shadow: var(--cl-puff-sm);
+    }
+  }
+  [data-design="clay"] .tabbar-search {
+    background-image: var(--cl-face);
+  }
+  [data-design="clay"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-tabbar-shadow: var(--cl-puff-xs);
+  }
+  [data-design="clay"] .tabbar-badge {
+    background-image: var(--cl-face-strong);
+    box-shadow: 0 0 0 2px var(--cl-slab);
+  }
+}

@@ -192,6 +192,10 @@
   }
 
   [data-design="clay"] {
+    /* A chosen row (menus, lists, sidebars): a soft violet glow around its edge. */
+    --cl-chosen:
+      0 0 0 1.5px color-mix(in oklch, var(--ab-color-primary) 18%, transparent),
+      0 2px 12px -3px color-mix(in oklch, var(--ab-color-primary) 40%, transparent);
     /* The dials' starting point: clay is round. data-shape and data-density win. */
     --ab-roundness: 1.8;
     /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
