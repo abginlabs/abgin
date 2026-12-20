@@ -3,7 +3,15 @@
 
 @layer abgin.design {
   [data-design="neumorphism"]
-    .divider:not(.divider-primary, .divider-secondary, .divider-accent, .divider-info, .divider-success, .divider-warning, .divider-error) {
+    .divider:not(
+      .divider-primary,
+      .divider-secondary,
+      .divider-accent,
+      .divider-info,
+      .divider-success,
+      .divider-warning,
+      .divider-error
+    ) {
     --ab-divider-color: color-mix(in oklch, var(--nm-lo) 80%, transparent);
   }
   [data-design="neumorphism"] .divider::before,
