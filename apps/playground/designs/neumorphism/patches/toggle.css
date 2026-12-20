@@ -42,7 +42,7 @@
     --ab-toggle-knob: oklch(98.5% 0.004 255);
     background-image: var(--nm-jewel-pressed);
     box-shadow:
-      inset 3px 3px 6px oklch(0% 0 0 / 0.3),
+      inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 6px oklch(0% 0 0 / 0.3),
       0 0 14px -2px color-mix(in oklch, var(--ab-toggle-color) 60%, transparent);
   }
   /* On the color, the bead is a pearl: a white gloss and a dark shadow under it. */
@@ -50,7 +50,7 @@
     --nm-lift: 1.2px;
     --nm-press-lo: oklch(0% 0 0 / 0.38);
     --nm-press-hi: transparent;
-    background-image: linear-gradient(145deg, oklch(100% 0 0 / 0.6), oklch(0% 0 0 / 0.06));
+    background-image: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.6), oklch(0% 0 0 / 0.06));
   }
   /* The shadows draw the edge. Forced colors keep the line. */
   @media not (forced-colors: active) {

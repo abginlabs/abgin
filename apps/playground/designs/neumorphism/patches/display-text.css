@@ -3,7 +3,7 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .display-text {
-    text-shadow: -1px -1px 0 var(--nm-hi), 2px 2px 3px var(--nm-lo);
+    text-shadow: calc(-1px * var(--nm-sx)) calc(-1px * var(--nm-sy)) 0 var(--nm-hi), calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 3px var(--nm-lo);
   }
   [data-design="neumorphism"] .display-text-neutral {
     --ab-display-text-color: var(--ab-color-base-content);
