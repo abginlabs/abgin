@@ -1,6 +1,6 @@
 /* Tabs, Neumorphism: the list is a tray pressed into the page, and the chosen tab is a raised capsule standing in it,
-   its label in the tabs' color. The raised tab is the mark, so the line under it goes (forced colors keep it, as the
-   shadows are gone there). */
+   its label in the tabs' color. Choosing a tab raises it out of the tray on the calm spring; a press sinks it a little.
+   The raised tab is the mark, so the line under it goes (forced colors keep it, as the shadows are gone there). */
 
 @layer abgin.design {
   [data-design="neumorphism"] .tabs-list {
@@ -14,20 +14,32 @@
   [data-design="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) {
     --ab-tabs-radius: var(--ab-radius-pill);
   }
+  /* A tab lies flat in the tray until it is chosen. */
   [data-design="neumorphism"] .tab {
+    --nm-depth: 0;
+    --nm-lift: 2px;
+    --nm-dip: 2px;
     border-radius: calc(var(--ab-tabs-radius) - 0.35rem);
+    box-shadow: var(--nm-press);
+    transition:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      var(--nm-depth-move);
   }
   [data-design="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
     border-radius: var(--ab-radius-pill);
   }
   [data-design="neumorphism"] .tab[aria-selected="true"] {
+    --nm-depth: 1;
     background-color: var(--nm-bg);
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
+    background-image: var(--nm-face);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--nm-ink), var(--ab-tabs-color));
   }
-  [data-design="neumorphism"] .tab[aria-selected="true"]:focus-visible {
-    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--nm-raise-xs);
+  [data-design="neumorphism"] .tab:active:not(:disabled, [aria-disabled="true"]) {
+    --nm-depth: -0.6;
+  }
+  [data-design="neumorphism"] .tab:focus-visible {
+    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--nm-press);
   }
   @media not (forced-colors: active) {
     [data-design="neumorphism"] .tabs-indicator,

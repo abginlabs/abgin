@@ -1,16 +1,29 @@
 /* Radio, Neumorphism: a small raised bead you can press. Chosen, it is pressed in, and a dot of its color sits at
-   the bottom of the dish. */
+   the bottom of the dish. It sinks on the same calm spring as a button. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .radio {
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
+    --nm-lift: 2px;
+    background-image: var(--nm-face);
+    box-shadow: var(--nm-press);
+    transition:
+      border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      var(--nm-depth-move);
+  }
+  /* Held down, it gives a little; chosen, it rests sunk all the way. */
+  [data-design="neumorphism"] .radio:active:not(:disabled, [aria-disabled="true"]) {
+    --nm-depth: -0.6;
   }
   [data-design="neumorphism"] .radio:checked {
+    --nm-depth: -1;
     --ab-radio-bg: var(--nm-bg);
     --ab-radio-content: var(--ab-radio-text);
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-sm);
+  }
+  /* Disabled: barely raised (flat, it would vanish into the page). */
+  [data-design="neumorphism"] .radio:is(:disabled, [aria-disabled="true"]):not(:checked) {
+    --nm-depth: 0.5;
   }
   /* The shadows draw the edge. Forced colors keep the line, as the shadows are gone there. */
   @media not (forced-colors: active) {

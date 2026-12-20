@@ -1,20 +1,26 @@
 /* Pagination, Neumorphism: every page you can go to is a small raised key; the page you are on is pressed in, its
-   number in the primary color. */
+   number in the primary color. A key sinks on the same calm spring as a button. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
+  [data-design="neumorphism"] .pagination :is(a, button) {
+    --nm-depth: 0;
+    --nm-lift: 2px;
+    --nm-dip: 2.5px;
+    box-shadow: var(--nm-press);
+    transition: var(--nm-depth-move);
   }
-  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-xs);
+  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
+    --nm-depth: 1;
+    background-image: var(--nm-face);
+  }
+  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active,
+  [data-design="neumorphism"] .pagination [aria-current="page"] {
+    --nm-depth: -1;
+    background-image: var(--nm-face);
   }
   [data-design="neumorphism"] .pagination [aria-current="page"] {
     border-color: transparent;
     background-color: var(--nm-bg);
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-sm);
     color: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--nm-ink),
