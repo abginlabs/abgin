@@ -5,7 +5,11 @@
   [data-design="neumorphism"] .avatar {
     --ab-private-avatar-top: var(--nm-top);
     --ab-private-avatar-bottom: var(--nm-bottom);
-    --ab-private-avatar-ink: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+    --ab-private-avatar-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
     --ab-private-avatar-tint-top: color-mix(in oklch, var(--ab-avatar-color), white 16%);
     --ab-private-avatar-tint-bottom: color-mix(in oklch, var(--ab-avatar-color), black 10%);
     background-image: linear-gradient(
@@ -16,7 +20,15 @@
     box-shadow: var(--nm-raise-xs);
   }
   [data-design="neumorphism"]
-    .avatar:is(.avatar-primary, .avatar-secondary, .avatar-accent, .avatar-info, .avatar-success, .avatar-warning, .avatar-error) {
+    .avatar:is(
+      .avatar-primary,
+      .avatar-secondary,
+      .avatar-accent,
+      .avatar-info,
+      .avatar-success,
+      .avatar-warning,
+      .avatar-error
+    ) {
     box-shadow:
       var(--nm-raise-xs),
       0 6px 14px -5px color-mix(in oklch, var(--ab-avatar-color) 70%, transparent);

@@ -13,6 +13,10 @@
     --ab-private-tree-item: transparent;
     background-image: var(--nm-dish);
     box-shadow: var(--nm-sink-xs);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--nm-ink), var(--ab-tree-color, var(--ab-color-primary)));
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--nm-ink),
+      var(--ab-tree-color, var(--ab-color-primary))
+    );
   }
 }

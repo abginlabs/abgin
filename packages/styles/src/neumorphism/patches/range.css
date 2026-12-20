@@ -13,16 +13,16 @@
     box-shadow: var(--nm-sink-xs);
   }
   [data-design="neumorphism"] .range::-webkit-slider-thumb {
-    background-image:
-      radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%),
-      var(--nm-sheen);
-    box-shadow: calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo), calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
+    background-image: radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%), var(--nm-sheen);
+    box-shadow:
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
+      calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
   }
   [data-design="neumorphism"] .range::-moz-range-thumb {
-    background-image:
-      radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%),
-      var(--nm-sheen);
-    box-shadow: calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo), calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
+    background-image: radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%), var(--nm-sheen);
+    box-shadow:
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
+      calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
   }
   /* Forced colors: the bead needs its line again, as shadows are gone. */
   @media (forced-colors: active) {

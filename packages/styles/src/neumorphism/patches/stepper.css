@@ -16,7 +16,10 @@
     );
     background-image: var(--nm-sheen);
     box-shadow: var(--nm-raise-xs);
-    color: var(--ab-private-stepper-symbol, color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary)));
+    color: var(
+      --ab-private-stepper-symbol,
+      color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary))
+    );
   }
   [data-design="neumorphism"]
     .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
