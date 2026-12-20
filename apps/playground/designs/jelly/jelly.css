@@ -235,6 +235,7 @@
       .tabbar-badge,
       .indicator-item,
       .range,
+      .knob-input,
       .progress,
       .pagination :is(a, button)
     ),

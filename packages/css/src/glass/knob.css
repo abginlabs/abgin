@@ -1,0 +1,21 @@
+/* Knob, glass: the cap is a clear lens over the dial, with a bright rim, a lit top edge, and a darker bottom one, so the
+   page shows through it, magnified a little. The arc stays opaque, so the value is legible. Held, the lens grows a
+   little, as the thumb of a range does. With the glass weight 0 everything is as in Standard. */
+
+@layer abgin.design {
+  /* @include lens */
+
+  .knob[data-abgin-knob] .knob-input {
+    background-color: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
+      var(--ab-knob-cap)
+    );
+    box-shadow: var(--ab-private-lens-edge, var(--ab-knob-cap-shadow));
+    backdrop-filter: var(--ab-private-lens-filter);
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .knob[data-abgin-knob]:where([data-abgin-knob~="dragging"], :active) .knob-input {
+    scale: var(--ab-private-lens-scale);
+  }
+}
