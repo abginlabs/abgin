@@ -8,18 +8,16 @@
     <script type="module" src="./src/gallery.ts"></script>
   </head>
   <body>
-    <header class="g-header">
-      <h1>Gallery: <span id="design-name">Standard</span></h1>
-      <p>
-        Every component in every color, variant, size, shape, option and state, in light and dark side by side. For
-        looking at while a design language is made: it is heavy on purpose, and it is not a test. Bars and phone screens
-        are in frames of their own. Open the menus, dialogs and popovers with their buttons.
-      </p>
-      <nav id="switches" class="g-switches" aria-label="Look"></nav>
+    <a class="skip-link" href="#gallery">Skip to the components</a>
+    <!-- The whole page is made of Abgin and takes the style being looked at: the bar, its controls, the cards. -->
+    <header class="navbar navbar-sticky g-top">
+      <a class="navbar-brand" href="./gallery.html">
+        Gallery <span class="badge badge-soft badge-primary" id="design-name">Standard</span>
+      </a>
+      <div class="g-styles" id="styles"></div>
+      <div class="navbar-end" id="bar-end"></div>
+      <div class="g-dials" id="dials"></div>
     </header>
-    <div class="g-layout">
-      <nav class="g-index" aria-label="Components"><ul id="index"></ul></nav>
-      <main id="gallery" class="g-main"></main>
-    </div>
+    <main id="gallery" class="g-main" tabindex="-1"></main>
   </body>
 </html>

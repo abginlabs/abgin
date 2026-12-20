@@ -1,7 +1,10 @@
+/// <reference types="vite/client" />
 // The gallery: every component, in every color, variant, size, shape, option and state, in light and dark side by
 // side, in one design language. It is for looking at while a language is being made, not a test: heavy on purpose.
-// The look lives in the address (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&picture=on), and
-// every switch reloads the page with the new address. Development only.
+// The page itself is made of Abgin (a navbar, segmented controls, toggles, cards) and takes the style being looked at,
+// so in Neumorphism the whole page is soft plastic and in Glass it is glass. Every choice lives in the address
+// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&picture=on&light=off), and changes in place:
+// switching never reloads the page or loses your place. Development only.
 
 import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
@@ -25,7 +28,9 @@ import {
   uniquify,
   type Choice,
   type Component,
+  type DesignName,
   type Look,
+  type PackEngine,
   type ThemeName,
 } from "./gallery-shared.ts";
 
@@ -40,44 +45,109 @@ const CATEGORIES: readonly (readonly [string, string])[] = [
 ];
 
 const look = lookFrom(location.search);
+const root = document.documentElement;
 const find = (id: string): HTMLElement => {
   const element = document.getElementById(id);
   if (!element) throw new Error(`missing #${id}`);
   return element;
 };
+const top = document.querySelector<HTMLElement>(".g-top");
+const gallery = find("gallery");
+if (!top) throw new Error("missing .g-top");
 
-// ---- The switches: links, so each look has an address of its own ----
+// ---- What each component is: the first sentence of its page in docs/components ----
 
-function switches(): string {
-  const link = (label: string, next: Partial<Look>, current: boolean): string =>
-    `<a class="btn btn-sm${current ? " btn-primary" : " btn-ghost"}" href="./gallery.html${searchOf({ ...look, ...next })}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
-  const row = (name: string, links: string[]): string =>
-    `<div class="g-switch"><span class="g-switch-name">${name}</span><div class="g-switch-links">${links.join("")}</div></div>`;
-  return [
-    row(
-      "Design",
-      DESIGNS.map(([name, label]) => link(label, { design: name, picture: name === "glass" }, look.design === name)),
-    ),
-    row(
+const DOCS = import.meta.glob<string>("../../../docs/components/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+function summaryOf(c: Component): string {
+  const text = DOCS[`../../../docs/components/${c.name}.md`] ?? "";
+  const paragraph = text.split(/\r?\n\s*\r?\n/).find((part) => part.trim() && !part.trimStart().startsWith("#")) ?? "";
+  const plain = paragraph
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return /^.+?[.!?](?=\s|$)/.exec(plain)?.[0] ?? plain;
+}
+
+// ---- The address ----
+
+/** The page's own theme: the one shown, or the system's when light and dark are side by side. */
+const pageTheme = (): ThemeName | "auto" => (look.theme === "both" ? "auto" : look.theme);
+const address = (): string => `./gallery.html${searchOf(look)}${location.hash}`;
+const remember = (): void => {
+  history.replaceState(null, "", address());
+};
+
+// ---- The controls: Abgin's own, in the bar ----
+
+type Options = readonly (readonly [value: string, label: string])[];
+const capital = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
+
+function segmented(name: string, options: Options, current: string, label?: string): string {
+  const id = `dial-${name}`;
+  const items = options
+    .map(
+      ([value, text]) =>
+        `<label class="segmented-item"><input type="radio" name="${name}" value="${value}"${value === current ? " checked" : ""} />${text}</label>`,
+    )
+    .join("");
+  const set = `<fieldset class="segmented segmented-sm" ${label ? `aria-labelledby="${id}"` : `aria-label="Style"`}>${items}</fieldset>`;
+  return label ? `<div class="g-dial"><span class="field-label" id="${id}">${label}</span>${set}</div>` : set;
+}
+
+const toggle = (name: string, label: string, on: boolean, extra = ""): string =>
+  `<label class="field-inline g-dial"${extra}><input class="toggle toggle-sm" type="checkbox" role="switch" switch name="${name}"${on ? " checked" : ""} /><span class="field-label">${label}</span></label>`;
+
+function controls(): void {
+  find("styles").innerHTML = segmented("design", DESIGNS, look.design);
+  find("dials").innerHTML = [
+    segmented(
+      "theme",
+      [...THEMES.map((t) => [t, capital(t)] as const), ["both", "Both"] as const],
+      look.theme,
       "Theme",
-      (["both", ...THEMES] as const).map((t) =>
-        link(t === "both" ? "Light and dark" : t === "light" ? "Light" : "Dark", { theme: t }, look.theme === t),
-      ),
     ),
-    row(
+    segmented(
+      "shape",
+      SHAPES.map((s) => [s, capital(s)] as const),
+      look.shape,
       "Shape",
-      SHAPES.map((s) => link(s.charAt(0).toUpperCase() + s.slice(1), { shape: s }, look.shape === s)),
     ),
-    row(
+    segmented(
+      "density",
+      DENSITIES.map((d) => [d, capital(d)] as const),
+      look.density,
       "Density",
-      DENSITIES.map((d) => link(d.charAt(0).toUpperCase() + d.slice(1), { density: d }, look.density === d)),
     ),
-    row("Direction", [
-      link("Left to right", { dir: "ltr" }, look.dir === "ltr"),
-      link("Right to left", { dir: "rtl" }, look.dir === "rtl"),
-    ]),
-    row("Picture", [link("On", { picture: true }, look.picture), link("Off", { picture: false }, !look.picture)]),
+    segmented(
+      "dir",
+      [
+        ["ltr", "Left to right"],
+        ["rtl", "Right to left"],
+      ],
+      look.dir,
+      "Direction",
+    ),
+    toggle("picture", "Picture", look.picture),
+    toggle("light", "Moving light", look.light, " hidden"),
+    `<button type="button" class="btn btn-sm g-dial" id="tilt" hidden>Tilt light</button>`,
   ].join("");
+}
+
+function named(name: string): string {
+  return DESIGNS.find(([value]) => value === name)?.[1] ?? name;
+}
+
+function showDesign(): void {
+  const label = named(look.design);
+  document.title = `${label} · Gallery · Abgin playground`;
+  find("design-name").textContent = label;
 }
 
 // ---- The rows of one component ----
@@ -116,6 +186,13 @@ function rowsOf(c: Component): Row[] {
 
 let count = 0;
 
+/** The address of a frame: its component and choice, in the gallery's look and the frame's theme. */
+function frameAddress(frame: HTMLIFrameElement): string {
+  const theme = frame.dataset["theme"] === "dark" ? "dark" : "light";
+  const extra = JSON.parse(frame.dataset["extra"] ?? "{}") as Record<string, string>;
+  return `./gallery-frame.html${searchOf({ ...look, theme }, extra)}`;
+}
+
 function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
   const s = specimenOf(c);
   const figure = document.createElement("figure");
@@ -128,14 +205,13 @@ function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
     frame.width = String(s.phone ? 390 : 720);
     if (!s.phone) frame.style.inlineSize = "100%";
     frame.height = String(s.height ?? (s.phone ? 720 : 420));
-    frame.src = `./gallery-frame.html${searchOf(
-      { ...look, theme },
-      {
-        component: c.name,
-        ...(item.choice.state ? { state: item.choice.state } : {}),
-        ...(item.choice.open ? { open: "" } : {}),
-      },
-    )}`;
+    frame.dataset["theme"] = theme;
+    frame.dataset["extra"] = JSON.stringify({
+      component: c.name,
+      ...(item.choice.state ? { state: item.choice.state } : {}),
+      ...(item.choice.open ? { open: "" } : {}),
+    });
+    frame.src = frameAddress(frame);
     figure.append(frame);
   } else {
     const box = document.createElement("div");
@@ -151,26 +227,37 @@ function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
   return figure;
 }
 
-function section(c: Component): HTMLElement {
-  const part = document.createElement("section");
-  part.className = "g-component";
-  part.id = c.name;
-  part.setAttribute("aria-labelledby", `${c.name}-title`);
-  const heading = document.createElement("h2");
+/** A component: a card with its name, what it is, and its specimens in each theme shown. */
+function card(c: Component): HTMLElement {
+  const article = document.createElement("article");
+  article.className = "card g-component";
+  article.id = c.name;
+  article.dataset["category"] = c.category;
+  article.setAttribute("aria-labelledby", `${c.name}-title`);
+  const body = document.createElement("div");
+  body.className = "card-body";
+  const heading = document.createElement("h3");
+  heading.className = "card-title";
   heading.id = `${c.name}-title`;
-  heading.innerHTML = `${title(c.name)} <code>.${c.base}</code>`;
-  part.append(heading);
-  const themes = look.theme === "both" ? THEMES : [look.theme];
+  const base = document.createElement("span");
+  base.className = "badge badge-outline badge-sm";
+  base.textContent = `.${c.base}`;
+  heading.append(`${title(c.name)} `, base);
+  const about = document.createElement("p");
+  about.textContent = summaryOf(c);
   const columns = document.createElement("div");
   columns.className = "g-themes";
-  for (const theme of themes) {
+  for (const theme of look.theme === "both" ? THEMES : [look.theme]) {
     const column = document.createElement("div");
     column.className = "g-theme";
+    column.dataset["theme"] = theme;
+    column.setAttribute("aria-label", `${capital(theme)} theme`);
+    column.setAttribute("role", "group");
     applyLook(column, look, theme);
     for (const [name, cells] of rowsOf(c)) {
       const row = document.createElement("div");
       row.className = "g-row";
-      const label = document.createElement("h3");
+      const label = document.createElement("h4");
       label.textContent = name;
       const list = document.createElement("div");
       list.className = "g-cells";
@@ -180,87 +267,186 @@ function section(c: Component): HTMLElement {
     }
     columns.append(column);
   }
-  part.append(columns);
-  return part;
+  body.append(heading, about, columns);
+  article.append(body);
+  return article;
 }
+
+function build(): void {
+  const parts: HTMLElement[] = [];
+  const heading = document.createElement("h1");
+  heading.className = "visually-hidden";
+  heading.textContent = `${named(look.design)}: every component`;
+  parts.push(heading);
+  for (const [category, name] of CATEGORIES) {
+    const members = components.filter((c) => c.category === category);
+    if (!members.length) continue;
+    const section = document.createElement("section");
+    section.className = "g-category";
+    section.id = `category-${category}`;
+    section.dataset["category"] = category;
+    section.setAttribute("aria-labelledby", `category-${category}-title`);
+    const h2 = document.createElement("h2");
+    h2.id = `category-${category}-title`;
+    const amount = document.createElement("span");
+    amount.className = "badge badge-soft";
+    amount.textContent = String(members.length);
+    h2.append(`${name} `, amount);
+    section.append(h2, ...members.map(card));
+    parts.push(section);
+  }
+  gallery.replaceChildren(...parts);
+}
+
+// ---- Changing the look in place ----
+
+/** Runs a change and scrolls so the component at the top of the window stays where it was. */
+function keepPlace(change: () => void): void {
+  const below = top?.getBoundingClientRect().bottom ?? 0;
+  const anchor = [...gallery.querySelectorAll<HTMLElement>(".g-component:not([hidden])")].find(
+    (element) => element.getBoundingClientRect().bottom > below,
+  );
+  const before = anchor?.getBoundingClientRect().top;
+  change();
+  const after = anchor ? document.getElementById(anchor.id) : null;
+  if (after && before !== undefined) scrollBy({ top: after.getBoundingClientRect().top - before, behavior: "instant" });
+}
+
+/** The page, each theme column and each frame, in the look now chosen. */
+function restyle(): void {
+  applyLook(root, look, pageTheme());
+  for (const column of gallery.querySelectorAll<HTMLElement>(".g-theme"))
+    applyLook(column, look, column.dataset["theme"] === "dark" ? "dark" : "light");
+  for (const frame of gallery.querySelectorAll<HTMLIFrameElement>("iframe")) {
+    const url = frameAddress(frame);
+    const inside = frame.contentWindow;
+    if (!inside?.location.pathname.endsWith("gallery-frame.html")) {
+      frame.src = url;
+      continue;
+    }
+    // A frame that is showing restyles in place, and keeps the look if it reloads.
+    applyLook(inside.document.documentElement, look, frame.dataset["theme"] === "dark" ? "dark" : "light");
+    inside.history.replaceState(null, "", url);
+  }
+}
+
+// ---- The language's engine: Neumorphism's light follows the mouse ----
+
+/** The frames are pages of their own: they get the same light. */
+const handOn = (light: LightState): void => {
+  for (const frame of gallery.querySelectorAll("iframe")) {
+    const frameRoot = frame.contentDocument?.documentElement;
+    if (!frameRoot) continue;
+    frameRoot.style.setProperty("--ab-light-angle", `${light.angle.toFixed(2)}deg`);
+    frameRoot.style.setProperty("--ab-light-x", light.x.toFixed(3));
+    frameRoot.style.setProperty("--ab-light-y", light.y.toFixed(3));
+  }
+};
+
+let engine: ReturnType<PackEngine["start"]> | undefined;
+let loading = 0;
+let tilted = false;
+const coarse = matchMedia("(pointer: coarse)").matches;
+
+/** What the light follows while it is on: the profile's choice, or the tilt once a phone allowed it. */
+const wanted = (): LightFollow => (engine && engine.profile !== "none" ? (tilted ? "tilt" : engine.profile) : "none");
+
+async function startEngine(design: DesignName): Promise<void> {
+  engine?.light.stop();
+  engine = undefined;
+  const ticket = ++loading;
+  const lightDial = find("dials").querySelector<HTMLElement>('[name="light"]')?.closest("label");
+  const tilt = document.getElementById("tilt");
+  if (lightDial) lightDial.hidden = true;
+  if (tilt) tilt.hidden = true;
+  const loaded = await loadEngine(design);
+  if (ticket !== loading || !loaded) return;
+  engine = loaded.start(root, { follow: "none", onLight: handOn });
+  // The switch is there only when the style moves its light.
+  if (engine.profile === "none") return;
+  engine.light.follow(look.light ? wanted() : "none");
+  if (lightDial) lightDial.hidden = false;
+  if (tilt) tilt.hidden = !coarse;
+}
+
+// ---- What the controls do ----
+
+top.addEventListener("change", (event) => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+  const value = input.value;
+  switch (input.name) {
+    case "design": {
+      look.design = value as DesignName;
+      // A picture behind is Glass's default, as in the address.
+      look.picture = look.design === "glass";
+      const picture = find("dials").querySelector<HTMLInputElement>('[name="picture"]');
+      if (picture) picture.checked = look.picture;
+      keepPlace(restyle);
+      showDesign();
+      void startEngine(look.design);
+      break;
+    }
+    case "theme":
+      look.theme = value as Look["theme"];
+      keepPlace(() => {
+        applyLook(root, look, pageTheme());
+        build();
+      });
+      break;
+    case "shape":
+      look.shape = value as Look["shape"];
+      keepPlace(restyle);
+      break;
+    case "density":
+      look.density = value as Look["density"];
+      keepPlace(restyle);
+      break;
+    case "dir":
+      look.dir = value as Look["dir"];
+      keepPlace(restyle);
+      break;
+    case "picture":
+      look.picture = input.checked;
+      restyle();
+      break;
+    case "light":
+      look.light = input.checked;
+      engine?.light.follow(look.light ? wanted() : "none");
+      break;
+    default:
+      return;
+  }
+  remember();
+});
+
+// On a phone the light can follow the tilt instead; iPhone and iPad ask first, from a tap.
+top.addEventListener("click", (event) => {
+  const button = (event.target as Element).closest("#tilt");
+  if (!button) return;
+  void enableTilt().then((allowed) => {
+    if (!allowed) return;
+    tilted = true;
+    button.setAttribute("aria-pressed", "true");
+    if (look.light) engine?.light.follow("tilt");
+  });
+});
+
+// The sticky bar covers the top of the page: a jump to a component stops below it.
+new ResizeObserver(() => {
+  root.style.setProperty("scroll-padding-block-start", `${String(Math.ceil(top.getBoundingClientRect().height))}px`);
+}).observe(top);
 
 // ---- The page ----
 
-const label = DESIGNS.find(([name]) => name === look.design)?.[1] ?? look.design;
-document.title = `${label} · Gallery · Abgin playground`;
-find("design-name").textContent = label;
-find("switches").innerHTML = switches();
+applyLook(root, look, pageTheme());
+showDesign();
+controls();
 const own = new CSSStyleSheet();
 own.replaceSync(specimenCss());
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
-
-const index = find("index");
-const gallery = find("gallery");
-for (const [category, name] of CATEGORIES) {
-  const members = components.filter((c) => c.category === category);
-  if (!members.length) continue;
-  const heading = document.createElement("h2");
-  heading.className = "g-category";
-  heading.textContent = name;
-  gallery.append(heading, ...members.map(section));
-  index.insertAdjacentHTML(
-    "beforeend",
-    `<li><span class="g-index-category">${name}</span>${members.map((c) => `<a href="#${c.name}">${title(c.name)}</a>`).join("")}</li>`,
-  );
-}
-
-// The language's engine, if it brings one, starts what its motion profile asks for: Neumorphism's light follows the
-// mouse. The frames are pages of their own: they get the same light.
-const handOn = (light: LightState): void => {
-  for (const frame of document.querySelectorAll("iframe")) {
-    const root = frame.contentDocument?.documentElement;
-    if (!root) continue;
-    root.style.setProperty("--ab-light-angle", `${light.angle.toFixed(2)}deg`);
-    root.style.setProperty("--ab-light-x", light.x.toFixed(3));
-    root.style.setProperty("--ab-light-y", light.y.toFixed(3));
-  }
-};
-void loadEngine(look.design).then((loaded) => {
-  const region = document.querySelector<HTMLElement>(".g-theme");
-  if (!loaded || !region) return;
-  const engine = loaded.start(region, { ...(look.light ? {} : { follow: "none" }), onLight: handOn });
-  // Nothing to switch when the profile keeps the light still.
-  if (engine.profile === "none") return;
-  // What the light follows while it is on: the profile's choice, or the tilt once a phone allowed it.
-  let wanted: LightFollow = engine.profile;
-
-  // The switch: on, the light follows; off, it glides back to the top left and stays. The address keeps the choice
-  // (light=off), for a reload, a shared link, the other switches, and the frames.
-  const label = document.createElement("label");
-  label.className = "g-light";
-  label.innerHTML = `<input type="checkbox" class="toggle" ${look.light ? "checked" : ""} /> Moving light`;
-  const toggle = label.querySelector("input");
-  toggle?.addEventListener("change", () => {
-    look.light = toggle.checked;
-    engine.light.follow(look.light ? wanted : "none");
-    history.replaceState(null, "", `./gallery.html${searchOf(look)}${location.hash}`);
-    find("switches").innerHTML = switches();
-  });
-  const heading = find("design-name").closest("h1");
-  heading?.after(label);
-
-  // On a phone the light can follow the tilt instead; iPhone and iPad ask first, from a tap.
-  if (matchMedia("(pointer: coarse)").matches) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "btn btn-sm g-tilt";
-    button.textContent = "Tilt light";
-    button.addEventListener("click", () => {
-      void enableTilt().then((allowed) => {
-        if (!allowed) return;
-        wanted = "tilt";
-        if (look.light) engine.light.follow("tilt");
-        button.setAttribute("aria-pressed", "true");
-      });
-    });
-    label.after(button);
-  }
-});
+build();
+void startEngine(look.design);
 
 // The forms are for show.
 const scope = createScope();
@@ -268,7 +454,7 @@ scope.listen(gallery, "submit", (event) => {
   event.preventDefault();
 });
 void autoInit(scope).ready.then(() => {
-  document.documentElement.dataset["ready"] = "true";
+  root.dataset["ready"] = "true";
   // The address may name a component: go there once the page is drawn.
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 });
