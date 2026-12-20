@@ -13,7 +13,7 @@ if (!component || !stage) throw new Error("the frame needs ?component= and #stag
 
 applyLook(document.documentElement, look, look.theme === "dark" ? "dark" : "light");
 const own = new CSSStyleSheet();
-own.replaceSync(specimenCss());
+own.replaceSync(specimenCss(component));
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
 stage.append(markup(component, { state: query.get("state") ?? "", open: query.has("open") }));
 

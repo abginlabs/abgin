@@ -39,10 +39,17 @@ export const components = (registry.components as readonly Component[]).filter((
 export const specimenOf = (c: Component): Specimen => SPECIMENS[c.name] as Specimen;
 /** Bars, shells and phone screens lay out a whole page: each gets a frame of its own. */
 export const needsFrame = (s: Specimen): boolean => s.layout === "page" || s.phone === true;
-/** All the CSS the specimens need, once. */
-export const specimenCss = (): string =>
-  Object.values(SPECIMENS)
-    .map((s) => s.css ?? "")
+/**
+ * The CSS the specimens need. Each component's own CSS is scoped to its section (`#<name>`), so a rule written for
+ * one specimen doesn't reach another; a frame passes its component alone and needs no scope.
+ */
+export const specimenCss = (only?: Component): string =>
+  (only ? [only] : components)
+    .map((c) => {
+      const css = specimenOf(c).css;
+      if (!css) return "";
+      return only ? css : `@scope (#${c.name}) {\n${css}\n}`;
+    })
     .filter(Boolean)
     .join("\n");
 
