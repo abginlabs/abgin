@@ -253,6 +253,8 @@ ${indent(declarations(model.system, (t) => !t.path.startsWith("spring.") && !isD
 ${indent(declarations(model.system, (t) => t.path.startsWith("spring.")))}
 ${indent(springs(model.system))}
     --ab-motion-scale: 1;
+    /* What the one light of the page follows (none, pointer, tilt): a pack says, and its engine reads it. */
+    --ab-light-follow: none;
     --ab-direction-sign: 1;
   }
   /* Dials (D-113): --ab-roundness scales the radii and --ab-density moves spacing, control heights, and padding a step

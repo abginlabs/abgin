@@ -31,8 +31,11 @@
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       var(--nm-depth-move);
   }
+  [data-design="neumorphism"] .toggle:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-private-toggle-grow: calc(var(--ab-motion-scale) * var(--ab-drag-stretch));
+  }
   [data-design="neumorphism"] .toggle:active:not(:disabled, [aria-disabled="true"])::before {
-    --nm-depth: 0.25;
+    --nm-depth: calc(1 - 0.75 * var(--ab-press-depth));
   }
   [data-design="neumorphism"] .toggle:is(:disabled, [aria-disabled="true"])::before {
     --nm-depth: 0.4;

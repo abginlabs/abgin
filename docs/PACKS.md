@@ -87,9 +87,44 @@ rounder; a dense tool might start compact:
 `data-density` always win over your values.
 
 A pack may also change other shared tokens, such as the elevations. Those reach everything inside your region,
-nested regions too, because only the slots are reset. Leave colors to the theme and motion alone.
+nested regions too, because only the slots are reset. Leave colors to the theme. Motion has tokens of its own, in
+the next section.
 
-## 5. Handle people's settings
+## 5. Give it its own motion
+
+A pack can move in its own way too. Set its motion profile on your region, beside the dials:
+
+```css
+@layer abgin.design {
+  [data-design="puffy"] {
+    --ab-spring-snappy-response: 300ms;
+    --ab-spring-snappy-damping: 1;
+    --ab-spring-snappy: linear(0, 0.023, 0.0792, …, 1);
+    --ab-spring-snappy-duration: 0.442s;
+    --ab-press-depth: 1;
+    --ab-press-squish: 0;
+    --ab-drag-stretch: 0;
+    --ab-light-follow: pointer;
+  }
+}
+```
+
+- The springs. Each preset (`snappy`, `smooth`, `bouncy`) has four tokens: its response and damping, which scripts
+  read, and its curve and duration, which CSS transitions use. Never write a curve by hand: `node
+  tools/spring-curve.ts 300ms 1 snappy` prints all four from the same spring the scripts use, so both move alike. A
+  damping of 1 settles without overshoot; less bounces.
+- `--ab-press-depth`, 0 to 1: how far a pressed control sinks into the page.
+- `--ab-press-squish`, 0 to 1: how much a pressed control gives under the finger.
+- `--ab-drag-stretch`, 0 to 1: how much a dragged knob or thumb stretches as it moves.
+- `--ab-light-follow`: what the one light of the page, `--ab-light-angle`, follows: `none`, `pointer` or `tilt`. Your
+  pack's engine (see the manifest) reads it and moves the light; draw your shadows from the angle with `sin()` and
+  `cos()`, so they fall away from the light wherever it is.
+
+Standard keeps today's springs, and 0, 0, 0 and `none`. Your patches read the press and drag tokens; components don't
+yet. People's settings come first: with reduced motion (`--ab-motion-scale` is 0) every transition is instant and the
+light stays where it is.
+
+## 6. Handle people's settings
 
 If your pack uses transparency or blur, give solid fills when people ask for less transparency, and drop the
 backdrop in forced colors:
@@ -119,7 +154,7 @@ backdrop in forced colors:
 The setting can sit on your region, inside it, or around it, so the first rule names all three. `tests/packs/frosty/`
 is a whole pack built this way. A solid pack like Legible has nothing to add here.
 
-## 6. Write the manifest
+## 7. Write the manifest
 
 Put a JSON file beside the stylesheet. Tools read it to show your pack by name and to find its files:
 
@@ -132,9 +167,10 @@ Two fields are optional:
 - `patches`: component name to a small stylesheet, for a component that really looks different in your pack. Glass
   has one for the press glow of its buttons. A patch is loaded only when both the component and the pack are. If you
   need more than one or two, the contract is missing a slot.
-- `engine`: a package with rendering code your pack can load, as Glass names `@abgin/glass`.
+- `engine`: a package or script with code your pack can load, as Glass names `@abgin/glass`. A page loads it with the
+  pack, and it starts what the motion profile asks for, such as the light that follows the mouse.
 
-## 7. Test it
+## 8. Test it
 
 In the repository, put your pack in `tests/packs/<name>/` and run the conformance test:
 
@@ -154,8 +190,7 @@ and run `pnpm run showcase`. The scene there uses most of the components, so wha
 
 - Surfaces with no shadow of their own, such as app bar buttons, stay flat in every pack.
 - The corner shape (`corner-shape`) is not a dial yet; few browsers have it.
-- Gloss and texture (`sheen`) and depth come with the first shipped pack that needs them, drawn from the one light of
-  the page, `--ab-light-angle`.
+- A Standard or Glass region nested inside your region keeps your motion profile: only the slots are reset.
 
 If your pack needs something the slots can't say, that is worth knowing. The contract changes first; components don't
 grow pack-specific rules.

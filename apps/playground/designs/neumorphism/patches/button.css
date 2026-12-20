@@ -48,8 +48,12 @@
     background-image: none;
   }
 
-  /* Held down, and pressed toggles: sunk all the way. */
-  [data-design="neumorphism"] .btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]),
+  /* Held down, it sinks as deep as the motion profile says (--ab-press-depth) and squeezes as much (--ab-press-squish,
+     none in this language). A pressed toggle rests sunk all the way. */
+  [data-design="neumorphism"] .btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]) {
+    --nm-depth: calc(-1 * var(--ab-press-depth));
+    transform: scale(calc(1 - 0.03 * var(--ab-press-squish) * var(--ab-motion-scale)));
+  }
   [data-design="neumorphism"] .btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --nm-depth: -1;
   }
