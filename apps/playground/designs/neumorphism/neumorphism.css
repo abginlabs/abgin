@@ -70,6 +70,9 @@
     /* Every surface is made of the page. */
     --ab-color-base-100: var(--nm-bg);
     --ab-color-base-200: var(--nm-bg);
+    /* The theme's neutral is a step off its base colors, which is the color of this page: things drawn in it (a dot, a
+       star, a line) would vanish. It moves a little toward the ink, keeping its own text readable on it. */
+    --ab-color-neutral: color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg));
 
     /* How high raised surfaces look: every component's own shadow comes from these. */
     --ab-elevation-1: var(--nm-raise-xs);
@@ -126,10 +129,10 @@
     --ab-surface-control-shadow: var(--nm-raise-sm);
     --ab-surface-control-shadow-pressed: var(--nm-sink-sm);
 
-    /* container: cards (not the soft and outline looks) */
-    --ab-surface-container-fill: initial;
-    --ab-surface-container-edge: initial;
-    --ab-surface-container-shadow: initial;
+    /* container: cards (not the soft and outline looks). Raised high, with no line: the shadows draw the edge. */
+    --ab-surface-container-fill: var(--nm-bg);
+    --ab-surface-container-edge: transparent;
+    --ab-surface-container-shadow: var(--nm-raise-lg);
 
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Pressed in, with
        no line around it: the shadows draw the edge. */
