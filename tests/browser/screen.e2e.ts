@@ -71,11 +71,14 @@ const trail = (page: Page): Promise<string[] | null> =>
 const clickAndLook = (
   page: Page,
   id: string,
-): Promise<
-  Record<string, { words: string; shift: number; width: number; scroll: number; clip: string; inert: boolean }> & {
-    clicked?: { top: number };
-  }
-> =>
+): Promise<{
+  screens: Record<
+    string,
+    { words: string; shift: number; width: number; scroll: number; clip: string; inert: boolean }
+  >;
+  /** Where the link clicked is on the screen, after the click. */
+  clickedTop: number;
+}> =>
   page.evaluate((id) => {
     const clicked = document.getElementById(id)!;
     clicked.click();
@@ -97,8 +100,26 @@ const clickAndLook = (
         ];
       }),
     );
-    return { ...screens, clicked: { top: clicked.getBoundingClientRect().top } };
+    return { screens, clickedTop: clicked.getBoundingClientRect().top };
   }, id);
+/**
+ * Records the first words each screen takes from now on, read as they are written: a move started by the browser (back,
+ * forward) is short, and a busy machine can finish it before a look from the test.
+ */
+const watchWords = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    const first: Record<string, string> = {};
+    (window as unknown as { firstWords: Record<string, string> }).firstWords = first;
+    new MutationObserver((records) => {
+      for (const { target } of records) {
+        const screen = target as HTMLElement;
+        const value = screen.getAttribute("data-abgin-screen") ?? "";
+        if (value && !(screen.id in first)) first[screen.id] = value;
+      }
+    }).observe(document.body, { subtree: true, attributeFilter: ["data-abgin-screen"] });
+  });
+const firstWords = (page: Page): Promise<Record<string, string>> =>
+  page.evaluate(() => (window as unknown as { firstWords: Record<string, string> }).firstWords);
 const events = (page: Page): Promise<string[]> =>
   page.evaluate(() => (window as unknown as { events: string[] }).events.splice(0));
 
@@ -124,14 +145,14 @@ test("a link slides the new screen in from the end side over the one before it",
   const before = await page.locator("#to-mail").evaluate((link) => link.getBoundingClientRect().top);
   const look = await clickAndLook(page, "to-mail");
   // Both are on the page while they move: the new one in front, at the end side, the old one held where it was.
-  expect(look["mail"]?.words).toBe("moving front slide");
-  expect(look["inbox"]?.words).toBe("frozen moving behind slide");
-  expect(look["mail"]?.shift).toBeCloseTo(look["mail"]?.width ?? 0, 0);
-  expect(look["inbox"]?.shift).toBeCloseTo(0, 0);
+  expect(look.screens["mail"]?.words).toBe("moving front slide");
+  expect(look.screens["inbox"]?.words).toBe("frozen moving behind slide");
+  expect(look.screens["mail"]?.shift).toBeCloseTo(look.screens["mail"]?.width ?? 0, 0);
+  expect(look.screens["inbox"]?.shift).toBeCloseTo(0, 0);
   expect(await page.evaluate(() => scrollY)).toBe(0);
-  expect(look["inbox"]?.inert).toBe(true);
+  expect(look.screens["inbox"]?.inert).toBe(true);
   // The screen it left did not move on the page when it was held.
-  expect(look.clicked?.top).toBeCloseTo(before, 0);
+  expect(look.clickedTop).toBeCloseTo(before, 0);
   await settled(page);
   expect(await visible(page)).toEqual(["mail"]);
   expect(page.url()).toMatch(/#mail$/);
@@ -152,10 +173,12 @@ test("back slides the screen away and comes back to the same place, with the foc
   await page.locator("#far-link").click();
   await settled(page);
   await events(page);
+  await watchWords(page);
   await page.goBack();
-  expect(await words(page, "mail")).toBe("frozen moving front slide");
-  expect(await words(page, "inbox")).toBe("moving behind slide");
   await settled(page);
+  const moved = await firstWords(page);
+  expect(moved["mail"]).toBe("frozen moving front slide");
+  expect(moved["inbox"]).toBe("moving behind slide");
   expect(await visible(page)).toEqual(["inbox"]);
   expect(await page.evaluate(() => scrollY)).toBe(far);
   expect(await page.evaluate(() => document.activeElement?.id)).toBe("far-link");
@@ -188,7 +211,7 @@ test("a shared link to a screen: its back link replaces it, sliding back", async
   expect(await visible(page)).toEqual(["mail"]);
   expect(await trail(page)).toEqual(["mail"]);
   const length = await page.evaluate(() => history.length);
-  expect((await clickAndLook(page, "back"))["mail"]?.words).toBe("frozen moving front slide");
+  expect((await clickAndLook(page, "back")).screens["mail"]?.words).toBe("frozen moving front slide");
   await settled(page);
   expect(await visible(page)).toEqual(["inbox"]);
   expect(page.url()).toMatch(/#inbox$/);
@@ -198,14 +221,14 @@ test("a shared link to a screen: its back link replaces it, sliding back", async
 test("the slide comes from the left on a right-to-left page", async ({ page }) => {
   await app(page, { dir: "rtl" });
   const look = await clickAndLook(page, "to-mail");
-  expect(look["mail"]?.shift).toBeCloseTo(-(look["mail"]?.width ?? 0), 0);
+  expect(look.screens["mail"]?.shift).toBeCloseTo(-(look.screens["mail"]?.width ?? 0), 0);
   await settled(page);
 });
 
 test("with reduced motion the new screen fades in instead of sliding", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await app(page);
-  expect((await clickAndLook(page, "to-mail"))["mail"]?.words).toBe("moving front fade");
+  expect((await clickAndLook(page, "to-mail")).screens["mail"]?.words).toBe("moving front fade");
   const look = await page.evaluate(() => {
     const style = getComputedStyle(document.getElementById("mail")!);
     return { opacity: Number(style.opacity), transform: style.transform };
@@ -215,9 +238,10 @@ test("with reduced motion the new screen fades in instead of sliding", async ({ 
   await settled(page);
   expect(await visible(page)).toEqual(["mail"]);
   // Back fades too.
+  await watchWords(page);
   await page.goBack();
-  expect(await words(page, "inbox")).toBe("moving front fade");
   await settled(page);
+  expect((await firstWords(page))["inbox"]).toBe("moving front fade");
   expect(await visible(page)).toEqual(["inbox"]);
 });
 
@@ -240,9 +264,10 @@ test("a .screen-zoom card grows into its screen, and back shrinks it into the ca
   expect(start.clip).toContain("round");
   await settled(page);
   expect(await page.locator("#mail").getAttribute("style")).toBeNull();
+  await watchWords(page);
   await page.goBack();
-  expect(await words(page, "mail")).toBe("frozen moving front zoom");
   await settled(page);
+  expect((await firstWords(page))["mail"]).toBe("frozen moving front zoom");
   expect(await visible(page)).toEqual(["inbox"]);
 });
 
@@ -250,13 +275,14 @@ test("a link in a tab bar switches screens with a fade and starts a new way back
   await app(page);
   await page.locator("#to-mail").click();
   await settled(page);
-  expect((await clickAndLook(page, "tab-settings"))["settings"]?.words).toBe("moving front fade");
+  expect((await clickAndLook(page, "tab-settings")).screens["settings"]?.words).toBe("moving front fade");
   await settled(page);
   expect(await trail(page)).toEqual(["settings"]);
   expect(await events(page)).toEqual(["mail forward to-mail", "settings switch tab-settings"]);
+  await watchWords(page);
   await page.goBack();
-  expect(await words(page, "mail")).toBe("moving front fade");
   await settled(page);
+  expect((await firstWords(page))["mail"]).toBe("moving front fade");
   expect(await visible(page)).toEqual(["mail"]);
 });
 
