@@ -1,0 +1,41 @@
+/* Segmented control, Clay: a groove pressed into the clay (the well slot) with a white puffy thumb that slides on the
+   bouncy spring and stretches with a drag. The chosen label takes the primary color. */
+
+@layer abgin.design {
+  [data-design="clay"] .segmented {
+    --ab-segmented-inset: 0.3rem;
+  }
+  [data-design="clay"] .segmented::before {
+    --cl-height: calc(0.8 - 0.6 * var(--ab-private-segmented-held, 0) * var(--ab-press-depth));
+    --cl-tone: var(--ab-segmented-color, var(--cl-white));
+    --ab-private-segmented-thumb-edge: var(--cl-object);
+    background-image: var(--cl-face);
+  }
+  [data-design="clay"]
+    .segmented:is(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error,
+      .segmented-neutral
+    )::before {
+    background-image: var(--cl-face-strong);
+  }
+  [data-design="clay"]
+    .segmented:not(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error,
+      .segmented-neutral
+    )
+    > .segmented-item:has(> input:checked) {
+    color: var(--ab-color-primary);
+  }
+}
