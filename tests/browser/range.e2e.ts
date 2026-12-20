@@ -1,0 +1,76 @@
+// Range (docs/components/range.md): `range-vertical` stands the slider up as a fader. Its start is at the bottom in
+// both directions of writing, the up arrow raises it, it is 10rem long unless given a height, and its fill runs from the
+// bottom to the thumb.
+
+import { expect, test, type Page } from "@playwright/test";
+import { CSS, open, pageErrors } from "./helpers.ts";
+
+const SHEETS = [CSS.all];
+const FADER = (dir = "ltr", attributes = ""): string =>
+  `<div dir="${dir}" style="padding:24px; font-size:16px">
+     <input class="range range-vertical" type="range" min="0" max="100" value="50" aria-label="Volume" id="r" ${attributes}>
+   </div>`;
+const value = (page: Page): Promise<string> => page.locator("#r").inputValue();
+
+/** The color of the middle column of `selector` at `share` of its height from the top, as [r, g, b]. */
+async function colorAt(page: Page, share: number, selector = "#r"): Promise<number[]> {
+  const shot = await page.locator(selector).screenshot();
+  return page.evaluate(
+    async ([url, at]) => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d") as CanvasRenderingContext2D;
+      context.drawImage(image, 0, 0);
+      const pixel = context.getImageData(Math.floor(image.width / 2), Math.floor(image.height * at), 1, 1).data;
+      return [pixel[0] ?? 0, pixel[1] ?? 0, pixel[2] ?? 0];
+    },
+    [`data:image/png;base64,${shot.toString("base64")}`, share] as const,
+  );
+}
+const distance = (a: number[], b: number[]): number => Math.hypot(...a.map((v, i) => v - (b[i] ?? 0)));
+
+for (const dir of ["ltr", "rtl"])
+  test(`stands up with its start at the bottom, and the up arrow raises it, ${dir}`, async ({ page }) => {
+    const errors = pageErrors(page);
+    await open(page, SHEETS, FADER(dir));
+    const box = await page.locator("#r").boundingBox();
+    if (!box) throw new Error("no range");
+    expect(box.height).toBeCloseTo(160, 0);
+    expect(box.width).toBeLessThan(box.height / 3);
+    await page.locator("#r").focus();
+    await page.keyboard.press("ArrowUp");
+    expect(await value(page)).toBe("51");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    expect(await value(page)).toBe("49");
+    // A click near the top is near the top of the range.
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.1);
+    expect(Number(await value(page))).toBeGreaterThan(80);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.9);
+    expect(Number(await value(page))).toBeLessThan(20);
+    expect(errors).toEqual([]);
+  });
+
+test("a height of its own sets its length", async ({ page }) => {
+  // Standing up, its height is its length (its inline size).
+  await open(page, SHEETS, FADER("ltr", 'style="height: 240px"'));
+  expect((await page.locator("#r").boundingBox())?.height).toBeCloseTo(240, 0);
+});
+
+test("the fill runs from the bottom up to the thumb, in the color of the range", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(
+    page,
+    SHEETS,
+    `${FADER()}<div id="fill" style="inline-size: 20px; block-size: 20px; background: var(--ab-color-primary)"></div>`,
+  );
+  const fill = await colorAt(page, 0.5, "#fill");
+  const below = await colorAt(page, 0.8);
+  const above = await colorAt(page, 0.2);
+  expect(distance(below, fill), `below the thumb: ${below.join(",")}`).toBeLessThan(40);
+  expect(distance(above, fill), `above the thumb: ${above.join(",")}`).toBeGreaterThan(100);
+});

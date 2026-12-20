@@ -41,11 +41,11 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well, code-entry | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), code entry has the edges of a text field and the focus color, a tooltip is dark on light pages and light on dark ones, and a card is a plain surface until a color makes it a callout |
+| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well, code-entry, tile | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), code entry has the edges of a text field and the focus color, a tooltip is dark on light pages and light on dark ones, a card is a plain surface until a color makes it a callout, and so is a tile until a color fills it (chosen, its ring takes the color of its picture) |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -723,6 +723,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 |---|---|---|---|---|---|---|
 | Button | `btn` | `<button>`, `<a>` | None | control | color, size, variant, shape, layout | Required |
 | Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
+| Tile | `tile`, `tile-media`, `tile-label`, `tile-group` | `<a>` or `<button>` holding a picture and a label, or a `<label>` around a radio button or checkbox | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
 | Floating action button | `fab`, `fab-start` | `<button>` or `<a>`, with `btn` | None | none; the button is the control | none | Implemented optional |
 | Link | `link` | `<a>` | None | none | color | Required |
@@ -741,6 +742,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
 | Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
+| Knob | `knob`, `knob-input`, `knob-value`, `knob-label` | `<input type="range">` in a wrapper, with an optional value and label | Optional (turns the slider into a dial you drag) | none | color, size | Implemented optional |
 | Stepper | `stepper`, `stepper-button`, `stepper-input` | `<input type="number">` between two `<button>` | Required (the buttons step the input) | bar | color, size | Implemented optional |
 | File input | `file-input`, `file-input-zone`, `file-input-list`, `file-input-item`, `file-input-thumb`, `file-input-name`, `file-input-remove` | `<input type="file">`, in a `<label>` for a drop zone | Optional (the whole zone takes drops and lights up, the chosen files are listed and can be removed) | container | color, size, variant | Implemented optional |
 | Rating | `rating` | radio inputs in a `<fieldset>`, or a `<meter>` to show a score | None | none | color, size | Implemented optional |
