@@ -1,0 +1,20 @@
+/* Button group, Neumorphism: one tray pressed into the page, with the buttons standing in it apart from each other,
+   each with its own corners. The chosen one is pressed into the tray (the button patch). */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .join {
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border-radius: calc(var(--ab-radius-control) + 0.3rem);
+    box-shadow: var(--nm-sink-sm);
+  }
+  [data-design="neumorphism"] .join > .join-item {
+    border-radius: var(--ab-btn-radius, var(--ab-radius-control));
+  }
+  /* The buttons stand apart, so they need no line between them. Forced colors keep their borders. */
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .join > .join-item.btn {
+      border-color: transparent;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+/* Button, Neumorphism. A plain (or neutral, or soft) button is a raised piece of the page with a convex face; a solid
+   colored one is a jewel set in it, with a gloss and a glow of its color; an outline button is a dish pressed in. When
+   it is pressed, it sinks in. The control slot gives every button its raised shadow and its pressed one. */
+
+@layer abgin.design {
+  /* Page-colored buttons: the plain one, neutral, and soft (whose label keeps its color). */
+  [data-design="neumorphism"]
+    .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-outline, .btn-ghost, .btn-link),
+  [data-design="neumorphism"] .btn-soft {
+    --ab-btn-bg: var(--nm-bg);
+    background-image: var(--nm-sheen);
+  }
+  [data-design="neumorphism"] .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-soft, .btn-outline, .btn-ghost, .btn-link) {
+    --ab-btn-fg: var(--ab-color-base-content);
+  }
+
+  /* Solid colored buttons: jewels. A gloss over the color, and a glow of it under the button. */
+  [data-design="neumorphism"]
+    .btn:is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link) {
+    --ab-btn-shadow:
+      0 8px 18px -6px color-mix(in oklch, var(--ab-btn-bg) 70%, transparent),
+      inset 1px 1px 1px oklch(100% 0 0 / 0.45);
+    background-image: var(--nm-jewel);
+  }
+
+  /* Outline: a dish pressed into the page; the label (and nothing else) carries the color. */
+  [data-design="neumorphism"] .btn-outline {
+    --ab-btn-border: transparent;
+    --ab-private-btn-add: var(--nm-sink-sm);
+  }
+
+  /* Ghost and link stay flat: they have no surface. */
+  [data-design="neumorphism"] :is(.btn-ghost, .btn-link) {
+    background-image: none;
+  }
+
+  /* Held down, and pressed toggles: the face turns to a dish. */
+  [data-design="neumorphism"] .btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]),
+  [data-design="neumorphism"] .btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
+    --ab-private-btn-add: var(--nm-sink-sm);
+    background-image: var(--nm-dish);
+  }
+  [data-design="neumorphism"] .btn[aria-pressed="true"]:is(:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error), .btn-soft, .btn-outline) {
+    --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));
+    --ab-private-state-mix: 0%;
+  }
+  [data-design="neumorphism"]
+    .btn:is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link):is(:active:not(:disabled, [aria-disabled="true"]), [aria-pressed="true"]) {
+    --ab-private-btn-add: inset 4px 4px 9px oklch(0% 0 0 / 0.35), inset -2px -2px 6px oklch(100% 0 0 / 0.22);
+    --ab-btn-shadow: 0 0 transparent;
+    background-image: var(--nm-jewel-pressed);
+  }
+  /* The sunken face says pressed; the ring would only draw over it. Forced colors keep the ring. */
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .btn[aria-pressed="true"]::after {
+      display: none;
+    }
+  }
+
+  /* Disabled: barely raised, so it doesn't look pressable. */
+  [data-design="neumorphism"] .btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
+    --ab-private-btn-add: var(--nm-raise-xs);
+  }
+}

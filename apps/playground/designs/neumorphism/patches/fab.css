@@ -1,0 +1,8 @@
+/* Floating action button, Neumorphism: the biggest jewel on the page. It stands high off the page and its color
+   glows under it. The button patch gives it its face. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .fab {
+    --ab-fab-shadow: var(--nm-raise), 0 10px 24px -6px color-mix(in oklch, var(--ab-btn-bg) 70%, transparent);
+  }
+}
