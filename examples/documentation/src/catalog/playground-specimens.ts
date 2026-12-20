@@ -1037,6 +1037,18 @@ ${SCROLL}`,
       required: set("textarea", "required"),
     },
   },
+  tile: {
+    hint: "Press a tile. With a radio button inside, a tile is a choice and the chosen one gets a ring.",
+    html: `<nav class="tile-group" aria-label="Subjects">
+  <a class="tile" href="#"><span class="tile-media" aria-hidden="true"><span data-icon="radio"></span></span><span class="tile-label">Music</span></a>
+  <a class="tile" href="#"><span class="tile-media" aria-hidden="true"><span data-icon="leaf"></span></span><span class="tile-label">Garden</span></a>
+  <a class="tile" href="#"><span class="tile-media" aria-hidden="true"><span data-icon="sparkle"></span></span><span class="tile-label">Space</span></a>
+</nav>`,
+    states: {
+      chosen: set(".tile:first-child", "aria-current", "page"),
+      disabled: set(".tile", "aria-disabled", "true"),
+    },
+  },
   timeline: {
     layout: "fill",
     hint: "Move aria-current to another event: the ones after it turn hollow, with a dashed line.",

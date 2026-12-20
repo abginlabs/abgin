@@ -140,56 +140,65 @@
     --ab-elevation-4: var(--cl-puff-xl);
   }
 
-  /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. */
+  /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is
+     mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
+  [data-design="clay"],
+  [data-design="clay"] [data-theme] {
+    --cl-tint-base: light-dark(var(--cl-white), oklch(34% 0.025 290));
+  }
   [data-design="clay"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-primary) 18%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-primary) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-primary) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-secondary"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-secondary) 18%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-secondary) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-secondary) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-accent"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-accent) 18%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-accent) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-accent) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-info"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-info) 18%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-info) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-info) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-success"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-success) 18%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-success) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-success) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-warning"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-warning) 32%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-warning) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-warning) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-error"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-error) 18%, var(--cl-white)),
-      color-mix(in oklab, var(--ab-color-error) 22%, var(--cl-white))
+      color-mix(in oklab, var(--ab-color-error) 30%, var(--cl-tint-base))
     );
   }
   [data-design="clay"] [class*="-neutral"] {
-    --cl-tint: color-mix(in oklab, var(--ab-color-neutral) 10%, var(--cl-white));
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-neutral) 10%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-neutral) 12%, var(--cl-tint-base))
+    );
   }
 
   /* Things you press: a puff built on the element, from its own color (--cl-tone), so the shadow under a violet pill is
      violet. --cl-height says how high it floats; a press brings it down, a hover lifts it a little. */
-  [data-design="clay"] :is(.btn:not(.btn-ghost, .btn-link), .chip, .checkbox, .radio, .tab, .pagination :is(a, button)),
+  [data-design="clay"]
+    :is(.btn:not(.btn-ghost, .btn-link), .chip, .tile, .checkbox, .radio, .tab, .pagination :is(a, button)),
   [data-design="clay"] :is(.toggle, .segmented)::before {
     --cl-tone: var(--cl-white);
     --cl-height: 1;
@@ -405,6 +414,7 @@
       :is(
         .btn-square,
         .card,
+        .tile,
         .alert,
         .textarea,
         .menu,
