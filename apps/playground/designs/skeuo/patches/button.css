@@ -8,12 +8,13 @@
     --ab-btn-radius: var(--sk-pill);
   }
 
-  /* Bold capitals, set a little smaller and spaced out, as printed on hardware. */
+  /* Bold capitals, set a little smaller and spaced out, as printed on hardware, on one line. */
   [data-design="skeuo"] .btn {
     font-size: calc(var(--ab-btn-font-size) * 0.86);
     font-weight: var(--ab-weight-bold);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   [data-design="skeuo"] .btn:not(.btn-ghost, .btn-link) {
