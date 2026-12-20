@@ -57,7 +57,11 @@
   /* Outline: a line of the color round the key, no glow. */
   [data-design="skeuo"] .btn.btn-outline {
     --ab-btn-fg: var(--ab-btn-text, var(--sk-ink));
-    --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-border-strong)) 70%, transparent);
+    /* On the dark plate the pale text color made a faint line: there the line is the color itself, at full strength. */
+    --ab-btn-border: light-dark(
+      color-mix(in oklab, var(--ab-btn-text, var(--ab-color-border-strong)) 70%, transparent),
+      var(--ab-btn-color, var(--ab-color-border-strong))
+    );
   }
 
   /* Ghost and link are printed on the plate: no key. */
