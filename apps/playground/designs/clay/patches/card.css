@@ -1,0 +1,34 @@
+/* Card, Clay: a big puffy slab (the container slot), with no edge. A colored card and the soft look are the pastel of
+   the color; the outline look is a white slab with a faint ring of the color. */
+
+@layer abgin.design {
+  [data-design="clay"] .card:not(.card-outline) {
+    --ab-card-border: transparent;
+  }
+  [data-design="clay"]
+    .card:is(
+      .card-primary,
+      .card-secondary,
+      .card-accent,
+      .card-info,
+      .card-success,
+      .card-warning,
+      .card-error,
+      .card-neutral
+    ):not(.card-outline) {
+    --ab-card-bg: var(--cl-tint);
+  }
+  [data-design="clay"] .card-soft {
+    --ab-card-bg: var(--cl-tint, var(--cl-well));
+    --ab-card-border: transparent;
+    box-shadow: var(--cl-puff);
+  }
+  [data-design="clay"] .card-outline {
+    --ab-card-bg: var(--cl-slab);
+    --ab-card-border: color-mix(in oklab, var(--ab-card-color, var(--ab-color-primary)) 20%, transparent);
+    box-shadow: var(--cl-puff-sm);
+  }
+  [data-design="clay"] .card-media {
+    border-radius: calc(var(--ab-radius-container) * 0.75);
+  }
+}

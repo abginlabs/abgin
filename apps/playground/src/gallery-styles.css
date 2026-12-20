@@ -115,6 +115,18 @@
 @import "../designs/neumorphism/patches/toolbar.css";
 @import "../designs/neumorphism/patches/page-control.css";
 @import "../designs/clay/clay.css";
+@import "../designs/clay/patches/button.css";
+@import "../designs/clay/patches/fab.css";
+@import "../designs/clay/patches/checkbox.css";
+@import "../designs/clay/patches/toggle.css";
+@import "../designs/clay/patches/chip.css";
+@import "../designs/clay/patches/segmented.css";
+@import "../designs/clay/patches/badge.css";
+@import "../designs/clay/patches/avatar.css";
+@import "../designs/clay/patches/list.css";
+@import "../designs/clay/patches/alert.css";
+@import "../designs/clay/patches/card.css";
+@import "../designs/clay/patches/tooltip.css";
 @import "../designs/jelly/jelly.css";
 
 /* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's

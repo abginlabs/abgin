@@ -1,0 +1,43 @@
+/* Chip, Clay: a small white puffy pill. Chosen, it turns the pastel of its color with a soft glow of the color around
+   it, and its label takes the color. Held down, it comes down and squashes. */
+
+@layer abgin.design {
+  [data-design="clay"] .chip {
+    --ab-chip-fill: var(--cl-white);
+    --ab-chip-border: transparent;
+    background-image: var(--cl-face);
+    box-shadow: var(--cl-object);
+    transform-origin: 50% 100%;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  [data-design="clay"]
+    .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --cl-height: calc(1 - 0.7 * var(--ab-press-depth));
+    transform: scale(
+      calc(1 + 0.06 * var(--ab-press-squish) * var(--ab-motion-scale)),
+      calc(1 - 0.12 * var(--ab-press-squish) * var(--ab-motion-scale))
+    );
+  }
+  [data-design="clay"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --cl-tone: var(--cl-tint);
+    --ab-private-chip-bg: var(--cl-tint);
+    --ab-private-chip-fg: var(--ab-private-chip-text);
+    --ab-chip-border: transparent;
+    box-shadow:
+      var(--cl-object),
+      0 0 0 1.5px color-mix(in oklch, var(--ab-chip-color, var(--ab-color-primary)) 22%, transparent),
+      0 0 14px -2px color-mix(in oklch, var(--ab-chip-color, var(--ab-color-primary)) 35%, transparent);
+  }
+  [data-design="clay"] .chip:has(> input:focus-visible) {
+    box-shadow:
+      0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo),
+      var(--cl-object);
+  }
+  [data-design="clay"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --cl-height: 0.2;
+  }
+}

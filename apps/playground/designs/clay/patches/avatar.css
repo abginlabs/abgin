@@ -1,0 +1,108 @@
+/* Avatar, Clay: a puffy pastel tile, its letters or its icon in a deeper tone of the color; a picture fills it. */
+
+@layer abgin.design {
+  [data-design="clay"] .avatar {
+    --cl-tile: var(--ab-avatar-color, var(--ab-color-primary));
+    background-color: color-mix(in oklab, var(--cl-tile) 20%, var(--cl-white));
+    background-image: var(--cl-face-strong);
+    color: color-mix(in oklab, var(--cl-tile) 85%, var(--cl-ink));
+    box-shadow:
+      calc(2px * var(--cl-sx)) calc(3px + 3px * var(--cl-sy)) 10px -3px
+        color-mix(in oklch, var(--cl-tile) 35%, transparent),
+      inset calc(1.5px * var(--cl-sx)) calc(2px * var(--cl-sy)) 2px oklch(100% 0 0 / 0.8),
+      inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 6px color-mix(in oklch, var(--cl-tile) 25%, transparent);
+  }
+  /* A group with no color: each one its own color, like a box of clay. */
+  [data-design="clay"]
+    .avatar-group:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    )
+    > .avatar:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    ):nth-child(5n + 2) {
+    --cl-tile: var(--ab-color-success);
+  }
+  [data-design="clay"]
+    .avatar-group:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    )
+    > .avatar:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    ):nth-child(5n + 3) {
+    --cl-tile: var(--ab-color-secondary);
+  }
+  [data-design="clay"]
+    .avatar-group:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    )
+    > .avatar:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    ):nth-child(5n + 4) {
+    --cl-tile: var(--ab-color-info);
+  }
+  [data-design="clay"]
+    .avatar-group:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    )
+    > .avatar:not(
+      [class*="-neutral"],
+      [class*="-primary"],
+      [class*="-secondary"],
+      [class*="-accent"],
+      [class*="-info"],
+      [class*="-success"],
+      [class*="-warning"],
+      [class*="-error"]
+    ):nth-child(5n) {
+    --cl-tile: var(--ab-color-warning);
+  }
+}

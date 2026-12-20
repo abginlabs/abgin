@@ -2,5 +2,19 @@
   "version": 1,
   "name": "clay",
   "label": "Clay",
-  "css": "clay.css"
+  "css": "clay.css",
+  "patches": {
+    "button": "patches/button.css",
+    "fab": "patches/fab.css",
+    "checkbox": "patches/checkbox.css",
+    "toggle": "patches/toggle.css",
+    "chip": "patches/chip.css",
+    "segmented": "patches/segmented.css",
+    "badge": "patches/badge.css",
+    "avatar": "patches/avatar.css",
+    "list": "patches/list.css",
+    "alert": "patches/alert.css",
+    "card": "patches/card.css",
+    "tooltip": "patches/tooltip.css"
+  }
 }

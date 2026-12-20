@@ -1,0 +1,14 @@
+/* Tooltip, Clay: a small dark clay pill, puffy, with light letters. */
+
+@layer abgin.design {
+  [data-design="clay"] .tooltip {
+    --ab-tooltip-color: light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290));
+    --ab-tooltip-content: light-dark(oklch(98% 0.01 290), oklch(22% 0.05 290));
+    --ab-tooltip-border: transparent;
+    --ab-tooltip-shadow:
+      calc(2px * var(--cl-sx)) calc(4px + 3px * var(--cl-sy)) 14px -4px var(--cl-drop),
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.25),
+      inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.25);
+    background-image: var(--cl-face);
+  }
+}
