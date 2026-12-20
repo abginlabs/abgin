@@ -9,6 +9,7 @@
 import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { enableTilt, type LightFollow, type LightState } from "../designs/shared/light.ts";
 import {
   applyLook,
@@ -53,7 +54,11 @@ const find = (id: string): HTMLElement => {
 };
 const top = document.querySelector<HTMLElement>(".g-top");
 const gallery = find("gallery");
+const sections = find("sections");
 if (!top) throw new Error("missing .g-top");
+const byName = new Map(components.map((c) => [c.name, c]));
+const categoryName = (category: string): string => CATEGORIES.find(([key]) => key === category)?.[1] ?? category;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---- What each component is: the first sentence of its page in docs/components ----
 
@@ -79,7 +84,21 @@ function summaryOf(c: Component): string {
 
 /** The page's own theme: the one shown, or the system's when light and dark are side by side. */
 const pageTheme = (): ThemeName | "auto" => (look.theme === "both" ? "auto" : look.theme);
-const address = (): string => `./gallery.html${searchOf(look)}${location.hash}`;
+
+/** What is shown: the words searched for, one category, or one component alone. */
+const asked = new URLSearchParams(location.search);
+const shown = {
+  q: asked.get("q") ?? "",
+  category: CATEGORIES.some(([key]) => key === asked.get("category")) ? (asked.get("category") ?? "") : "",
+  only: byName.has(asked.get("only") ?? "") ? (asked.get("only") ?? "") : "",
+};
+
+function address(): string {
+  const params = new URLSearchParams(searchOf(look));
+  for (const [key, value] of Object.entries(shown)) if (value) params.set(key, value);
+  const search = params.toString();
+  return `./gallery.html${search ? `?${search}` : ""}${location.hash}`;
+}
 const remember = (): void => {
   history.replaceState(null, "", address());
 };
@@ -138,6 +157,13 @@ function controls(): void {
     toggle("light", "Moving light", look.light, " hidden"),
     `<button type="button" class="btn btn-sm g-dial" id="tilt" hidden>Tilt light</button>`,
   ].join("");
+  const chip = (value: string, label: string): string =>
+    `<label class="chip chip-sm"><input type="radio" name="category" value="${value}"${value === shown.category ? " checked" : ""} />${label} <span class="badge badge-sm" data-count="${value}"></span></label>`;
+  find("filters").innerHTML =
+    `<fieldset class="chip-group g-categories"><legend class="visually-hidden">Category</legend>${chip("", "All")}${CATEGORIES.map(([key, label]) => chip(key, label)).join("")}</fieldset>` +
+    `<span class="chip chip-sm chip-soft chip-primary" id="only" hidden><span id="only-name"></span><button type="button" class="chip-remove" aria-label="Show every component"></button></span>`;
+  const words = find("find").querySelector("input");
+  if (words) words.value = shown.q;
 }
 
 function named(name: string): string {
@@ -218,6 +244,8 @@ function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
     box.className = `g-specimen g-${s.layout ?? "center"}`;
     const fragment = markup(c, item.choice);
     uniquify(fragment, `g${String(count++)}`);
+    // Ctrl+K is the gallery's own: the palettes on show open from their buttons only.
+    for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("aria-keyshortcuts", "");
     box.append(fragment);
     figure.append(box);
   }
@@ -234,6 +262,7 @@ function card(c: Component): HTMLElement {
   article.id = c.name;
   article.dataset["category"] = c.category;
   article.setAttribute("aria-labelledby", `${c.name}-title`);
+  article.tabIndex = -1;
   const body = document.createElement("div");
   body.className = "card-body";
   const heading = document.createElement("h3");
@@ -243,6 +272,15 @@ function card(c: Component): HTMLElement {
   base.className = "badge badge-outline badge-sm";
   base.textContent = `.${c.base}`;
   heading.append(`${title(c.name)} `, base);
+  const head = document.createElement("div");
+  head.className = "g-card-head";
+  const alone = document.createElement("button");
+  alone.type = "button";
+  alone.className = "btn btn-ghost btn-xs";
+  alone.dataset["only"] = c.name;
+  alone.setAttribute("aria-label", `Show only ${title(c.name)}`);
+  alone.textContent = "Only this";
+  head.append(heading, alone);
   const about = document.createElement("p");
   about.textContent = summaryOf(c);
   const columns = document.createElement("div");
@@ -267,7 +305,7 @@ function card(c: Component): HTMLElement {
     }
     columns.append(column);
   }
-  body.append(heading, about, columns);
+  body.append(head, about, columns);
   article.append(body);
   return article;
 }
@@ -295,7 +333,93 @@ function build(): void {
     section.append(h2, ...members.map(card));
     parts.push(section);
   }
-  gallery.replaceChildren(...parts);
+  sections.replaceChildren(...parts);
+  filter(false);
+}
+
+// ---- Finding things: the search, the categories, one component alone ----
+
+/** Text to compare: lowercase, without accents, one space between words. */
+const fold = (text: string): string =>
+  text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase().replace(/\s+/g, " ").trim();
+const wordsOf = (c: Component): string => fold(`${title(c.name)} ${c.name} ${c.base} ${categoryName(c.category)}`);
+
+let saying: ReturnType<typeof setTimeout> | undefined;
+
+/** Hides what is not asked for, counts what is left, and says the count once typing pauses. */
+function filter(announce = true): void {
+  const words = fold(shown.q).split(" ").filter(Boolean);
+  const matching = new Map<string, number>();
+  let total = 0;
+  let visible = 0;
+  for (const article of sections.querySelectorAll<HTMLElement>(".g-component")) {
+    const c = byName.get(article.id);
+    if (!c) continue;
+    const text = wordsOf(c);
+    const matches = words.every((word) => text.includes(word));
+    if (matches) {
+      total += 1;
+      matching.set(c.category, (matching.get(c.category) ?? 0) + 1);
+    }
+    const show =
+      matches && (!shown.category || c.category === shown.category) && (!shown.only || c.name === shown.only);
+    article.hidden = !show;
+    if (show) visible += 1;
+    const alone = article.querySelector<HTMLElement>("[data-only]");
+    if (alone) {
+      alone.textContent = shown.only ? "Show all" : "Only this";
+      alone.setAttribute("aria-label", shown.only ? "Show every component" : `Show only ${title(c.name)}`);
+    }
+  }
+  for (const section of sections.querySelectorAll<HTMLElement>(".g-category"))
+    section.hidden = !section.querySelector(".g-component:not([hidden])");
+  for (const badge of find("filters").querySelectorAll<HTMLElement>("[data-count]")) {
+    const key = badge.dataset["count"] ?? "";
+    badge.textContent = String(key ? (matching.get(key) ?? 0) : total);
+  }
+  const only = find("only");
+  only.hidden = !shown.only;
+  find("only-name").textContent = shown.only ? `Only ${title(shown.only)}` : "";
+  const nothing = find("nothing");
+  nothing.hidden = visible > 0;
+  find("nothing-title").textContent = shown.q ? `Nothing matches “${shown.q}”` : "Nothing in this category";
+  const all = components.length;
+  const line =
+    visible === all
+      ? `${String(all)} components`
+      : `${String(visible)} of ${String(all)} components${shown.q ? ` match “${shown.q}”` : ""}`;
+  // The count is a status: screen readers say it when it changes, so it changes once typing pauses.
+  clearTimeout(saying);
+  if (announce) saying = setTimeout(() => (find("count").textContent = line), 400);
+  else find("count").textContent = line;
+}
+
+/** After the list changes under you, the results start at the top of the window. */
+function toResults(): void {
+  if (scrollY > gallery.offsetTop) scrollTo({ top: 0, behavior: "instant" });
+}
+
+/** Shows everything again: no search, every category, every component. */
+function showAll(): void {
+  shown.q = "";
+  shown.category = "";
+  shown.only = "";
+  const words = find("find").querySelector("input");
+  if (words) words.value = "";
+  const every = find("filters").querySelector<HTMLInputElement>('input[name="category"][value=""]');
+  if (every) every.checked = true;
+  filter();
+  remember();
+}
+
+/** Goes to a component, showing it first if a search or a category hid it. */
+function go(name: string): void {
+  const article = document.getElementById(name);
+  if (!article) return;
+  if (article.hidden) showAll();
+  article.scrollIntoView({ block: "start", behavior: "instant" });
+  article.focus({ preventScroll: true });
+  history.replaceState(null, "", address().replace(/#.*$/, "") + `#${name}`);
 }
 
 // ---- Changing the look in place ----
@@ -303,7 +427,7 @@ function build(): void {
 /** Runs a change and scrolls so the component at the top of the window stays where it was. */
 function keepPlace(change: () => void): void {
   const below = top?.getBoundingClientRect().bottom ?? 0;
-  const anchor = [...gallery.querySelectorAll<HTMLElement>(".g-component:not([hidden])")].find(
+  const anchor = [...sections.querySelectorAll<HTMLElement>(".g-component:not([hidden])")].find(
     (element) => element.getBoundingClientRect().bottom > below,
   );
   const before = anchor?.getBoundingClientRect().top;
@@ -371,22 +495,33 @@ async function startEngine(design: DesignName): Promise<void> {
 
 // ---- What the controls do ----
 
+function setDesign(design: DesignName): void {
+  look.design = design;
+  // A picture behind is Glass's default, as in the address.
+  look.picture = look.design === "glass";
+  const picture = find("dials").querySelector<HTMLInputElement>('[name="picture"]');
+  if (picture) picture.checked = look.picture;
+  const radio = find("styles").querySelector<HTMLInputElement>(`input[value="${design}"]`);
+  if (radio) radio.checked = true;
+  keepPlace(restyle);
+  showDesign();
+  void startEngine(look.design);
+}
+
 top.addEventListener("change", (event) => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement)) return;
   const value = input.value;
   switch (input.name) {
-    case "design": {
-      look.design = value as DesignName;
-      // A picture behind is Glass's default, as in the address.
-      look.picture = look.design === "glass";
-      const picture = find("dials").querySelector<HTMLInputElement>('[name="picture"]');
-      if (picture) picture.checked = look.picture;
-      keepPlace(restyle);
-      showDesign();
-      void startEngine(look.design);
+    case "design":
+      setDesign(value as DesignName);
       break;
-    }
+    case "category":
+      shown.category = value;
+      shown.only = "";
+      filter();
+      toResults();
+      break;
     case "theme":
       look.theme = value as Look["theme"];
       keepPlace(() => {
@@ -432,6 +567,99 @@ top.addEventListener("click", (event) => {
   });
 });
 
+// The search filters as you type; the clear button resets the form, and "/" goes to the field.
+const search = find("find");
+const field = search.querySelector("input");
+search.addEventListener("input", () => {
+  shown.q = field?.value ?? "";
+  filter();
+  toResults();
+  remember();
+});
+search.addEventListener("reset", () => {
+  setTimeout(() => {
+    shown.q = "";
+    filter();
+    remember();
+  });
+});
+search.addEventListener("submit", (event) => {
+  event.preventDefault();
+  // Enter goes to the first component left.
+  const first = sections.querySelector<HTMLElement>(".g-component:not([hidden])");
+  if (first) go(first.id);
+});
+document.addEventListener("keydown", (event) => {
+  const target = event.target;
+  const typing =
+    target instanceof HTMLElement && (target.isContentEditable || target.matches("input, textarea, select"));
+  if (event.key !== "/" || typing || event.ctrlKey || event.metaKey || event.altKey) return;
+  event.preventDefault();
+  field?.focus();
+});
+
+// "Only this" on a card, and the chip that takes it back.
+document.addEventListener("click", (event) => {
+  const target = event.target as Element;
+  const alone = target.closest<HTMLElement>("[data-only]");
+  if (alone) {
+    const name = alone.dataset["only"] ?? "";
+    shown.only = shown.only ? "" : name;
+    filter();
+    remember();
+    document.getElementById(name)?.scrollIntoView({ block: "start" });
+    alone.focus();
+    return;
+  }
+  if (target.closest("#only .chip-remove") || target.closest("#show-all")) showAll();
+});
+
+// Ctrl+K (⌘K on a Mac): every component and every style.
+const apple = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
+find("jump-keys").textContent = apple ? "⌘ K" : "Ctrl K";
+find("jump-button").setAttribute("aria-keyshortcuts", apple ? "Meta+K" : "Control+K");
+const item = (attribute: string, value: string, label: string, small: string, keywords: string): string =>
+  `<li><button type="button" class="command-item" ${attribute}="${value}" data-keywords="${keywords}">${label} <small>${small}</small></button></li>`;
+const group = (key: string, heading: string, rows: string): string =>
+  `<section class="command-group" aria-labelledby="jump-${key}"><h2 id="jump-${key}">${heading}</h2><ul>${rows}</ul></section>`;
+find("jump-list").innerHTML =
+  CATEGORIES.map(([key, heading]) =>
+    group(
+      key,
+      heading,
+      components
+        .filter((c) => c.category === key)
+        .map((c) => item("data-go", c.name, title(c.name), `.${c.base}`, `${c.name} ${c.base} ${heading}`))
+        .join(""),
+    ),
+  ).join("") +
+  group(
+    "styles",
+    "Styles",
+    DESIGNS.map(([value, label]) => item("data-design", value, label, "Style", `style design look ${value}`)).join(""),
+  );
+find("jump-list").addEventListener("click", (event) => {
+  const row = (event.target as Element).closest<HTMLElement>(".command-item");
+  const name = row?.dataset["go"];
+  const design = row?.dataset["design"];
+  if (name) go(name);
+  if (design) {
+    setDesign(design as DesignName);
+    remember();
+  }
+});
+
+// Back to top, once the top is out of sight.
+const toTop = find("to-top");
+new IntersectionObserver(([entry]) => {
+  toTop.hidden = entry?.isIntersecting ?? true;
+}).observe(find("count"));
+toTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  scrollTo({ top: 0, behavior: reduced.matches ? "instant" : "smooth" });
+  gallery.focus({ preventScroll: true });
+});
+
 // The sticky bar covers the top of the page: a jump to a component stops below it.
 new ResizeObserver(() => {
   root.style.setProperty("scroll-padding-block-start", `${String(Math.ceil(top.getBoundingClientRect().height))}px`);
@@ -442,6 +670,7 @@ new ResizeObserver(() => {
 applyLook(root, look, pageTheme());
 showDesign();
 controls();
+drawIcons(document);
 const own = new CSSStyleSheet();
 own.replaceSync(specimenCss());
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
@@ -450,11 +679,12 @@ void startEngine(look.design);
 
 // The forms are for show.
 const scope = createScope();
-scope.listen(gallery, "submit", (event) => {
+scope.listen(sections, "submit", (event) => {
   event.preventDefault();
 });
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
   // The address may name a component: go there once the page is drawn.
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  else if (shown.only) document.getElementById(shown.only)?.scrollIntoView();
 });

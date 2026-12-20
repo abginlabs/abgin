@@ -15,9 +15,64 @@
         Gallery <span class="badge badge-soft badge-primary" id="design-name">Standard</span>
       </a>
       <div class="g-styles" id="styles"></div>
-      <div class="navbar-end" id="bar-end"></div>
+      <div class="navbar-end">
+        <form class="search search-sm g-search" role="search" id="find">
+          <span class="search-icon" data-icon="search"></span>
+          <input
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Find a component"
+            aria-label="Find a component"
+            autocomplete="off"
+          />
+          <button class="search-clear" type="reset" aria-label="Clear the search">
+            <span data-icon="clear"></span>
+          </button>
+        </form>
+        <button type="button" class="btn btn-sm btn-ghost" command="show-modal" commandfor="jump" id="jump-button">
+          Jump to <kbd class="kbd kbd-sm" id="jump-keys">Ctrl K</kbd>
+        </button>
+      </div>
       <div class="g-dials" id="dials"></div>
+      <div class="g-filters" id="filters"></div>
     </header>
-    <main id="gallery" class="g-main" tabindex="-1"></main>
+
+    <main id="gallery" class="g-main" tabindex="-1">
+      <p class="g-count" id="count" role="status"></p>
+      <div class="empty-state" id="nothing" hidden>
+        <span class="empty-state-icon" data-icon="search-thin"></span>
+        <h2 class="empty-state-title" id="nothing-title">Nothing found</h2>
+        <p>Check the spelling, or look in every category.</p>
+        <div class="empty-state-actions">
+          <button type="button" class="btn btn-soft btn-primary" id="show-all">Show every component</button>
+        </div>
+      </div>
+      <div class="g-sections" id="sections"></div>
+    </main>
+
+    <!-- Ctrl+K (⌘K on a Mac): jump to any component, or change the style. -->
+    <dialog class="command" id="jump" aria-label="Jump to a component or a style" closedby="any">
+      <input
+        class="command-input"
+        type="search"
+        placeholder="Jump to a component or a style"
+        aria-label="Jump to a component or a style"
+      />
+      <div class="command-list" id="jump-list"></div>
+      <p class="command-empty">No component or style by that name.</p>
+    </dialog>
+
+    <a class="btn btn-primary btn-circle btn-lg fab" id="to-top" href="#gallery" aria-label="Back to top" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M12 19V5M6 11l6-6 6 6"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
   </body>
 </html>
