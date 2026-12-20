@@ -66,14 +66,21 @@ const words = (page: Page, id: string): Promise<string> =>
 const trail = (page: Page): Promise<string[] | null> =>
   page.evaluate(() => (history.state as { abginScreen?: { trail: string[] } } | null)?.abginScreen?.trail ?? null);
 /** Clicks a link and looks at the screens in the same task, before the first frame of the move. */
+// Everything is read in the same task as the click: the slide is short, and a busy machine can finish it before a
+// second look from the test.
 const clickAndLook = (
   page: Page,
   id: string,
-): Promise<Record<string, { words: string; shift: number; width: number; scroll: number; clip: string }>> =>
+): Promise<
+  Record<string, { words: string; shift: number; width: number; scroll: number; clip: string; inert: boolean }> & {
+    clicked?: { top: number };
+  }
+> =>
   page.evaluate((id) => {
-    document.getElementById(id)!.click();
+    const clicked = document.getElementById(id)!;
+    clicked.click();
     const base = document.body.getBoundingClientRect();
-    return Object.fromEntries(
+    const screens = Object.fromEntries(
       [...document.querySelectorAll<HTMLElement>(".screen")].map((s) => {
         const box = s.getBoundingClientRect();
         const rtl = getComputedStyle(s).direction === "rtl";
@@ -85,10 +92,12 @@ const clickAndLook = (
             width: box.width,
             scroll: s.scrollTop,
             clip: s.style.clipPath,
+            inert: s.inert,
           },
         ];
       }),
     );
+    return { ...screens, clicked: { top: clicked.getBoundingClientRect().top } };
   }, id);
 const events = (page: Page): Promise<string[]> =>
   page.evaluate(() => (window as unknown as { events: string[] }).events.splice(0));
@@ -120,9 +129,9 @@ test("a link slides the new screen in from the end side over the one before it",
   expect(look["mail"]?.shift).toBeCloseTo(look["mail"]?.width ?? 0, 0);
   expect(look["inbox"]?.shift).toBeCloseTo(0, 0);
   expect(await page.evaluate(() => scrollY)).toBe(0);
-  expect(await page.locator("#inbox").evaluate((s) => (s as HTMLElement).inert)).toBe(true);
+  expect(look["inbox"]?.inert).toBe(true);
   // The screen it left did not move on the page when it was held.
-  expect(await page.locator("#to-mail").evaluate((link) => link.getBoundingClientRect().top)).toBeCloseTo(before, 0);
+  expect(look.clicked?.top).toBeCloseTo(before, 0);
   await settled(page);
   expect(await visible(page)).toEqual(["mail"]);
   expect(page.url()).toMatch(/#mail$/);
