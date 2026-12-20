@@ -7,6 +7,15 @@
     "button": "patches/button.css",
     "fab": "patches/fab.css",
     "join": "patches/join.css",
-    "link": "patches/link.css"
+    "link": "patches/link.css",
+    "input": "patches/input.css",
+    "select": "patches/select.css",
+    "textarea": "patches/textarea.css",
+    "search": "patches/search.css",
+    "combobox": "patches/combobox.css",
+    "color-well": "patches/color-well.css",
+    "file-input": "patches/file-input.css",
+    "calendar": "patches/calendar.css",
+    "picker": "patches/picker.css"
   }
 }
