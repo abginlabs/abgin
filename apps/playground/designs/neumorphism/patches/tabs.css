@@ -1,0 +1,38 @@
+/* Tabs, Neumorphism: the list is a tray pressed into the page, and the chosen tab is a raised capsule standing in it,
+   its label in the tabs' color. The raised tab is the mark, so the line under it goes (forced colors keep it, as the
+   shadows are gone there). */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .tabs-list {
+    --ab-tabs-bg: var(--nm-bg);
+    --ab-tabs-radius: calc(var(--ab-radius-control) + 0.35rem);
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border: 0;
+    box-shadow: var(--nm-sink);
+  }
+  [data-design="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) {
+    --ab-tabs-radius: var(--ab-radius-pill);
+  }
+  [data-design="neumorphism"] .tab {
+    border-radius: calc(var(--ab-tabs-radius) - 0.35rem);
+  }
+  [data-design="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
+    border-radius: var(--ab-radius-pill);
+  }
+  [data-design="neumorphism"] .tab[aria-selected="true"] {
+    background-color: var(--nm-bg);
+    background-image: var(--nm-sheen);
+    box-shadow: var(--nm-raise-xs);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--nm-ink), var(--ab-tabs-color));
+  }
+  [data-design="neumorphism"] .tab[aria-selected="true"]:focus-visible {
+    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--nm-raise-xs);
+  }
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .tabs-indicator,
+    [data-design="neumorphism"] .tab::before {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+/* Toggle, Neumorphism: the track is a groove pressed into the page and the knob a raised bead in it. On, the groove
+   fills with its color and glows a little; the knob stays a bead. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .toggle {
+    --ab-toggle-bg: var(--nm-bg);
+    --ab-toggle-knob: var(--nm-bg);
+    box-shadow: var(--nm-sink-sm);
+  }
+  [data-design="neumorphism"] .toggle::before {
+    background-image: var(--nm-sheen);
+    box-shadow: 2px 2px 5px var(--nm-lo), -1px -1px 3px var(--nm-hi);
+  }
+  [data-design="neumorphism"] .toggle:checked {
+    --ab-toggle-bg: var(--ab-toggle-color);
+    --ab-toggle-knob: oklch(98.5% 0.004 255);
+    background-image: var(--nm-jewel-pressed);
+    box-shadow:
+      inset 3px 3px 6px oklch(0% 0 0 / 0.3),
+      0 0 14px -2px color-mix(in oklch, var(--ab-toggle-color) 60%, transparent);
+  }
+  [data-design="neumorphism"] .toggle:checked::before {
+    background-image: linear-gradient(145deg, oklch(100% 0 0 / 0.6), oklch(0% 0 0 / 0.06));
+    box-shadow: 1px 1px 3px oklch(0% 0 0 / 0.3);
+  }
+  /* The shadows draw the edge. Forced colors keep the line. */
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .toggle:not(:user-invalid, [aria-invalid="true"]) {
+      --ab-toggle-border: transparent;
+    }
+  }
+}

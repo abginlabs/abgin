@@ -16,6 +16,14 @@
     "color-well": "patches/color-well.css",
     "file-input": "patches/file-input.css",
     "calendar": "patches/calendar.css",
-    "picker": "patches/picker.css"
+    "picker": "patches/picker.css",
+    "checkbox": "patches/checkbox.css",
+    "radio": "patches/radio.css",
+    "toggle": "patches/toggle.css",
+    "chip": "patches/chip.css",
+    "segmented": "patches/segmented.css",
+    "tabs": "patches/tabs.css",
+    "pagination": "patches/pagination.css",
+    "steps": "patches/steps.css"
   }
 }
