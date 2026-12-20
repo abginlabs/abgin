@@ -65,7 +65,6 @@
     font: var(--ab-weight-regular) var(--ab-picker-text) / var(--ab-picker-row) var(--ab-font-sans);
     font-variant-numeric: tabular-nums;
     user-select: none;
-    -webkit-tap-highlight-color: transparent;
   }
 
   /* The band: the row on it is the value. */

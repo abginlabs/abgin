@@ -43,7 +43,6 @@
     cursor: pointer;
     /* A sideways drag belongs to the knob; scrolling the page still works. */
     touch-action: pan-y pinch-zoom;
-    -webkit-tap-highlight-color: transparent;
     transition:
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);

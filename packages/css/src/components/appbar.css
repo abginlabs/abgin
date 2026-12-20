@@ -111,7 +111,6 @@
     font: var(--ab-weight-medium) 1.0625rem / 1 var(--ab-font-sans);
     text-decoration: none;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
     transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   /* A button with a word, such as Done or Edit, is a capsule. */
