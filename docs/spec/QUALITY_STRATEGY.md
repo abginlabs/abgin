@@ -96,6 +96,17 @@ Tailwind plugin. See [build and distribution](BUILD_AND_DISTRIBUTION.md#10-measu
 200 bytes, whichever is larger. It writes measured sizes, differences, and budget results to
 `artifacts/verification/`. Changes to accepted sizes require review.
 
+Raised budgets and why (each set about 2.5% above the size it grew to):
+
+- 2026-12-20, `css-segmented` 1300 → 1500 B: a long label takes the room it needs, placed by anchors.
+- 2026-12-20, `js-behaviors-all` 28200 → 29300 B: the knob script (about 1.2 KB), and the palette and combobox scrolling
+  only their list.
+- 2026-12-20, `css-standard` 16400 → 17050 B, `app-standard` 17650 → 18250 B, `dist-standard-css` 16500 → 17050 B,
+  `dist-abgin-css` 19700 → 20250 B, `tailwind-all` 17700 → 18200 B, `tailwind-all-glass` 22700 → 23350 B: the button bead,
+  hover that keeps the color's hue, the vertical range, and the segmented control's long labels.
+- 2026-12-20, `css-app-form` 7750 → 8100 B, `css-app-dashboard` 6250 → 6650 B, `css-app-workspace` 8450 → 8750 B: the
+  button bead and hover in every application; the form also takes the vertical range.
+
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.
 
