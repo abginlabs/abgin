@@ -103,6 +103,9 @@ export function applyLook(root: HTMLElement, look: Look, theme: ThemeName): void
     { design: look.design, theme, shape: look.shape, density: look.density, direction: look.dir, quality: "lite" },
     { root },
   );
+  // Regular is where every language starts, so it leaves the dial to the language: one may start rounder or denser.
+  if (look.shape === "regular") root.removeAttribute("data-shape");
+  if (look.density === "regular") root.removeAttribute("data-density");
   root.classList.toggle("picture", look.picture);
 }
 
