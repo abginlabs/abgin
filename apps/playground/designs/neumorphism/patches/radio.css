@@ -14,7 +14,10 @@
   }
   /* Held down, it gives a little; chosen, it rests sunk all the way. */
   [data-design="neumorphism"] .radio:active:not(:disabled, [aria-disabled="true"]) {
-    --nm-depth: -0.6;
+    scale: calc(1 - 0.1 * var(--ab-press-squish) * var(--ab-motion-scale));
+  }
+  [data-design="neumorphism"] .radio:active:not(:disabled, [aria-disabled="true"], :checked) {
+    --nm-depth: calc(-0.6 * var(--ab-press-depth));
   }
   [data-design="neumorphism"] .radio:checked {
     --nm-depth: -1;

@@ -36,7 +36,8 @@
     color: color-mix(in oklab, var(--ab-color-base-content) var(--nm-ink), var(--ab-tabs-color));
   }
   [data-design="neumorphism"] .tab:active:not(:disabled, [aria-disabled="true"]) {
-    --nm-depth: -0.6;
+    --nm-depth: calc(-0.6 * var(--ab-press-depth));
+    scale: calc(1 - 0.04 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
   [data-design="neumorphism"] .tab:focus-visible {
     box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--nm-press);
