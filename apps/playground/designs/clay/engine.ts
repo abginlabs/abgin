@@ -5,12 +5,12 @@
 // Development only, until the pack ships.
 
 import { motionScale } from "@abgin/core/motion";
-import { watchCounts } from "../shared/counts.ts";
-import { once, playOnce } from "../shared/dom.ts";
-import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts";
-import { watchDrags } from "../shared/stretch.ts";
+import { watchCounts } from "../../../../packages/styles/src/shared/counts.ts";
+import { once, playOnce } from "../../../../packages/styles/src/shared/dom.ts";
+import { startLight, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
+import { watchDrags } from "../../../../packages/styles/src/shared/stretch.ts";
 
-export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
+export { profileOf, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
 
 /** A count that changed bounces: it grows past its size and settles, on about the bouncy spring's time. */
 function bounce(badge: HTMLElement): void {

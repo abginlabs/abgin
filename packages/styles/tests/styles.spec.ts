@@ -1,0 +1,99 @@
+// The rules every style of @abgin/styles keeps, checked on the built package (STYLES.md). A style may restyle
+// components, unlike a pack, so these take the place of the pack's "selects no component": everything it adds stays in
+// the design layer and inside its own region, its manifest matches its files, and the whole style stays small. What
+// the browser has to show (contrast, reduced transparency, focus, a clean region inside) is in
+// tests/browser/styles.e2e.ts.
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { brotliCompressSync, constants } from "node:zlib";
+import { transform } from "lightningcss";
+import { describe, expect, it } from "vitest";
+
+const ROOT = join(import.meta.dirname, "..");
+const DIST = join(ROOT, "dist");
+const SRC = join(ROOT, "src");
+/** About 17 KB compressed for a whole style, its base and every patch: as much as Standard itself. */
+const LIMIT = 17_000;
+
+interface Pack {
+  readonly name: string;
+  readonly label: string;
+  readonly css: string;
+  readonly patches: Readonly<Record<string, string>>;
+  readonly engine?: string;
+}
+const designs = (JSON.parse(readFileSync(join(DIST, "styles.json"), "utf8")) as { designs: Record<string, Pack> })
+  .designs;
+/** The file of the package an import path of it names. */
+const file = (path: string): string => join(DIST, path.replace(/^@abgin\/styles\//, ""));
+
+/** The selectors of every style rule, with the at-rules they sit in; the blocks of @property and @font-face are skipped. */
+function selectors(css: string): { selector: string; within: string[] }[] {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const found: { selector: string; within: string[] }[] = [];
+  const stack: string[] = [];
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === ";") start = i + 1;
+    else if (c === "}") {
+      stack.pop();
+      start = i + 1;
+    } else if (c === "{") {
+      const prelude = text.slice(start, i).trim();
+      start = i + 1;
+      if (/^@(property|font-face|keyframes)/.test(prelude)) {
+        // Skip the whole block.
+        let depth = 1;
+        while (depth > 0 && ++i < text.length) depth += text[i] === "{" ? 1 : text[i] === "}" ? -1 : 0;
+        start = i + 1;
+      } else if (prelude.startsWith("@")) stack.push(prelude);
+      else {
+        found.push({ selector: prelude, within: [...stack] });
+        stack.push(prelude);
+      }
+    }
+  }
+  return found;
+}
+
+describe("@abgin/styles", () => {
+  it("lists every style it has", () => {
+    const folders = readdirSync(SRC).filter((dir) => existsSync(join(SRC, dir, `${dir}.json`)));
+    expect(Object.keys(designs).sort()).toEqual(folders.sort());
+  });
+});
+
+for (const [name, pack] of Object.entries(designs)) {
+  describe(`style ${name}`, () => {
+    const whole = readFileSync(join(DIST, `${name}.css`), "utf8");
+
+    it("has every file its manifest names, and an engine only where it says so", () => {
+      expect(existsSync(file(pack.css)), pack.css).toBe(true);
+      for (const [component, path] of Object.entries(pack.patches)) {
+        expect(path, component).toBe(`@abgin/styles/${name}/${component}.css`);
+        expect(existsSync(file(path)), path).toBe(true);
+      }
+      expect(existsSync(join(DIST, name, "engine.js"))).toBe(pack.engine !== undefined);
+    });
+
+    it("keeps everything in the design layer and inside its own region", () => {
+      const rules = selectors(whole);
+      expect(rules.length).toBeGreaterThan(0);
+      for (const { selector, within } of rules) {
+        expect(within[0], `"${selector}" is in @layer abgin.design`).toBe("@layer abgin.design");
+        for (const part of selector.split(","))
+          // The one shared rule a region of another style starts clean with.
+          if (part.trim() !== ":where([data-design])")
+            expect(part, `"${part.trim()}" stays inside [data-design="${name}"]`).toContain(`[data-design="${name}"]`);
+      }
+    });
+
+    it(`is no more than ${LIMIT} bytes compressed, the whole style`, () => {
+      const { code } = transform({ filename: `${name}.css`, code: Buffer.from(whole), minify: true });
+      const size = brotliCompressSync(code, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+      expect(size).toBeLessThanOrEqual(LIMIT);
+    });
+  });
+}

@@ -3,9 +3,9 @@
 // (`--ab-light-follow`). The rest of the profile (springs, press depth, squish, stretch) is CSS and needs no script.
 // Development only, until the pack ships.
 
-import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts";
+import { startLight, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
 
-export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
+export { profileOf, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
 
 /** Starts the pack's motion for `region` (an element with `data-design="neumorphism"`). */
 export function start(region: HTMLElement, options: EngineOptions = {}): Engine {

@@ -57,7 +57,7 @@
 @import "@abgin/css/glass/stepper.css";
 @import "@abgin/css/glass/tabbar.css";
 @import "@abgin/css/glass/knob.css";
-@import "../designs/shared/clean.css";
+@import "../../../packages/styles/src/shared/clean.css";
 @import "../designs/neumorphism/neumorphism.css";
 @import "../designs/neumorphism/patches/button.css";
 @import "../designs/neumorphism/patches/fab.css";

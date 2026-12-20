@@ -1,8 +1,8 @@
 /*
-  What the languages in progress share in CSS: a region of any other style inside one of them starts clean. Each
-  language fills the surface slots on its own region; a region of another style (Standard, Glass, another language)
-  inside it must not inherit them. A language's own region sets the slots again over this, since its rules weigh more
-  than :where(). Development only, until the packs ship: a shipped pack carries this itself.
+  What the styles share in CSS: a region of any other style inside one of them starts clean. Each style fills the
+  surface slots on its own region; a region of another style (Standard, Glass, another style) inside it must not
+  inherit them. A style's own region sets the slots again over this, since its rules weigh more than :where(). The
+  build puts this at the top of every style's base.css; loaded twice, it does the same thing twice.
 */
 @layer abgin.design {
   :where([data-design]) {
