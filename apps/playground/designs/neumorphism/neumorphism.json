@@ -56,6 +56,12 @@
     "drawer": "patches/drawer.css",
     "sheet": "patches/sheet.css",
     "command": "patches/command.css",
-    "toast": "patches/toast.css"
+    "toast": "patches/toast.css",
+    "navbar": "patches/navbar.css",
+    "appbar": "patches/appbar.css",
+    "tabbar": "patches/tabbar.css",
+    "sidebar": "patches/sidebar.css",
+    "toolbar": "patches/toolbar.css",
+    "page-control": "patches/page-control.css"
   }
 }
