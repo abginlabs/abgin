@@ -1,0 +1,23 @@
+/* Tab bar, Neumorphism: a raised capsule of the page (the bar slot), with no line around it. The lens behind the
+   current tab is a dish pressed into the capsule, and it still slides from tab to tab. The search button is a round
+   raised key that sinks while pressed. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .tabbar::before {
+      background-color: transparent;
+      background-image: var(--nm-dish);
+      box-shadow: var(--nm-sink-sm);
+    }
+  }
+  [data-design="neumorphism"] .tabbar-search {
+    background-image: var(--nm-sheen);
+  }
+  [data-design="neumorphism"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-tabbar-shadow: var(--nm-sink-sm);
+    background-image: var(--nm-dish);
+  }
+  [data-design="neumorphism"] .tabbar-badge {
+    box-shadow: 0 0 0 2px var(--nm-bg);
+  }
+}
