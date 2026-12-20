@@ -497,6 +497,9 @@ async function startEngine(design: DesignName): Promise<void> {
   const loaded = await loadEngine(design);
   if (ticket !== loading || !loaded) return;
   engine = loaded.start(root, { follow: "none", onLight: handOn });
+  // The frames are pages of their own: they get the pack's own motion too.
+  for (const frame of gallery.querySelectorAll("iframe"))
+    if (frame.contentDocument) loaded.watch?.(frame.contentDocument);
   // The switch is there only when the style moves its light.
   if (engine.profile === "none") return;
   engine.light.follow(look.light ? wanted() : "none");
