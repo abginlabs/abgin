@@ -30,7 +30,26 @@ body {
   justify-items: start;
 }
 
-.g-dial[hidden] {
+/* The search grows to fill what the bar has left. */
+.g-search {
+  inline-size: clamp(12rem, 24vw, 22rem);
+}
+
+/* The categories: a row of chips, with the one component shown alone after them. */
+.g-filters {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ab-space) * 2);
+}
+
+.g-categories {
+  min-inline-size: 0;
+}
+
+/* Abgin's components set their own display; the page hides some of them. */
+:is(.g-dial, .g-component, .g-category, .empty-state, .chip, .fab)[hidden] {
   display: none;
 }
 
@@ -45,8 +64,19 @@ body {
   box-sizing: border-box;
 }
 
-.g-main:focus {
+/* Focus comes to the page and to a component jumped to so the keyboard carries on from there; only controls show the ring. */
+.g-main:focus:not(:focus-visible) {
   outline: none;
+}
+
+.g-count {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+.g-sections {
+  display: grid;
+  gap: calc(var(--ab-space) * 12);
 }
 
 .g-category {
@@ -61,6 +91,14 @@ body {
   margin: 0;
   font: var(--ab-type-title-2-weight) var(--ab-type-title-2-size) / var(--ab-type-title-2-leading) var(--ab-font-sans);
   letter-spacing: var(--ab-type-title-2-tracking);
+}
+
+.g-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--ab-space) * 2);
 }
 
 .g-component .card-title {
