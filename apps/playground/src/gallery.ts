@@ -220,15 +220,30 @@ const handOn = (light: LightState): void => {
     root.style.setProperty("--ab-light-y", light.y.toFixed(3));
   }
 };
-void loadEngine(look.design).then((engine) => {
+void loadEngine(look.design).then((loaded) => {
   const region = document.querySelector<HTMLElement>(".g-theme");
-  if (!engine || !region) return;
-  let stop = (): void => {};
-  const run = (follow?: LightFollow): void => {
-    stop();
-    stop = engine.start(region, { ...(follow ? { follow } : {}), onLight: handOn });
-  };
-  run();
+  if (!loaded || !region) return;
+  const engine = loaded.start(region, { ...(look.light ? {} : { follow: "none" }), onLight: handOn });
+  // Nothing to switch when the profile keeps the light still.
+  if (engine.profile === "none") return;
+  // What the light follows while it is on: the profile's choice, or the tilt once a phone allowed it.
+  let wanted: LightFollow = engine.profile;
+
+  // The switch: on, the light follows; off, it glides back to the top left and stays. The address keeps the choice
+  // (light=off), for a reload, a shared link, the other switches, and the frames.
+  const label = document.createElement("label");
+  label.className = "g-light";
+  label.innerHTML = `<input type="checkbox" class="toggle" ${look.light ? "checked" : ""} /> Moving light`;
+  const toggle = label.querySelector("input");
+  toggle?.addEventListener("change", () => {
+    look.light = toggle.checked;
+    engine.light.follow(look.light ? wanted : "none");
+    history.replaceState(null, "", `./gallery.html${searchOf(look)}${location.hash}`);
+    find("switches").innerHTML = switches();
+  });
+  const heading = find("design-name").closest("h1");
+  heading?.after(label);
+
   // On a phone the light can follow the tilt instead; iPhone and iPad ask first, from a tap.
   if (matchMedia("(pointer: coarse)").matches) {
     const button = document.createElement("button");
@@ -238,11 +253,12 @@ void loadEngine(look.design).then((engine) => {
     button.addEventListener("click", () => {
       void enableTilt().then((allowed) => {
         if (!allowed) return;
-        run("tilt");
+        wanted = "tilt";
+        if (look.light) engine.light.follow("tilt");
         button.setAttribute("aria-pressed", "true");
       });
     });
-    find("design-name").closest("h1")?.after(button);
+    label.after(button);
   }
 });
 
