@@ -337,6 +337,7 @@ function build(): void {
     parts.push(section);
   }
   sections.replaceChildren(...parts);
+  labelPicture();
   filter(false);
 }
 
@@ -439,9 +440,16 @@ function keepPlace(change: () => void): void {
   if (after && before !== undefined) scrollBy({ top: after.getBoundingClientRect().top - before, behavior: "instant" });
 }
 
+/** Over the picture, plain text is lost: the labels sit on badges there, as an app puts text over a photo. */
+function labelPicture(): void {
+  for (const label of document.querySelectorAll(".g-row > h4, .g-cell > figcaption, #count"))
+    label.classList.toggle("badge", look.picture);
+}
+
 /** The page, each theme column and each frame, in the look now chosen. */
 function restyle(): void {
   applyLook(root, look, pageTheme());
+  labelPicture();
   for (const column of gallery.querySelectorAll<HTMLElement>(".g-theme"))
     applyLook(column, look, column.dataset["theme"] === "dark" ? "dark" : "light");
   for (const frame of gallery.querySelectorAll<HTMLIFrameElement>("iframe")) {
