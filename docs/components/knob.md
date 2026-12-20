@@ -4,6 +4,8 @@ Use a knob for a value you turn, like the gain or the mix on studio gear: a roun
 it is turned. It takes less room than a [range](range.md) and suits a row of settings that work together. For a value
 people set once and read at a glance, a range is plainer.
 
+**Any screen.** A knob is turned by dragging up and down, so it works with a finger as with a mouse.
+
 **Works without JavaScript.** The knob is a range input in a wrapper. Without `@abgin/ui/knob` it is a plain slider
 that works with the mouse, touch and the keyboard. With it, it becomes a dial.
 
@@ -35,7 +37,16 @@ Element: a `<div>` (or a `<label>`) around an `<input type="range">`. JavaScript
 | `knob-value` | Optional: the value, written by the script as it changes (the input's `aria-valuetext` if it has one) |
 | `knob-label` | Optional: a short name under the knob |
 | `knob-primary`, `knob-secondary`, `knob-accent`, `knob-neutral`, `knob-info`, `knob-success`, `knob-warning`, `knob-error` | The color of the arc and the needle; primary by default |
-| `knob-sm`, `knob-md`, `knob-lg` | Size: 3.25rem, 4.5rem (the default) and 6.5rem across |
+| `knob-xs`, `knob-sm`, `knob-md`, `knob-lg`, `knob-xl` | Size: 2.75rem, 3.25rem, 4.5rem (the default), 6.5rem and 9rem across. The smallest is still a 44 px target |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Drag | The needle and the arc follow the finger at once |
+| Keyboard, wheel, script | The needle springs to the new value (`snappy` spring) |
+
+With reduced motion it jumps.
 
 ## How it turns
 
@@ -49,23 +60,32 @@ in right-to-left pages, as on any physical knob.
 | Mouse wheel | One step, while the knob has the focus, so scrolling past a knob never turns it |
 | Arrow keys, Page Up/Down, Home, End | The range input's own |
 
-A drag fires `input` as it goes and one `change` when you let go, as a slider does. The needle follows a drag at once
-and springs to a value that comes from the keyboard, the wheel or a script (`snappy` spring). With reduced motion it
-jumps.
+A drag fires `input` as it goes and one `change` when you let go, as a slider does.
 
 ## Customize it
 
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-knob-color` | primary | The arc and the needle |
+| `--ab-knob-fill` | the color | The arc of the value. A design language may make it brighter than the color |
+| `--ab-knob-text` | the color, mixed with the text until it reads | The needle, and the value under the knob |
 | `--ab-knob-size` | 4.5rem | The whole dial, arc included |
 | `--ab-knob-arc`, `--ab-knob-gap` | 7.5% and 7% of the size | The width of the arc, and the gap between it and the cap |
 | `--ab-knob-track` | a light line | The part of the arc above the value |
 | `--ab-knob-cap`, `--ab-knob-cap-shadow` | the surface and the first elevation | The cap you turn |
-| `--ab-knob-needle`, `--ab-knob-needle-width` | the color's ink | The needle on the cap |
+| `--ab-knob-needle`, `--ab-knob-needle-width` | the text color of the knob | The needle on the cap, and its width |
+| `--ab-knob-needle-from`, `--ab-knob-needle-length` | 12% and 26% of the cap | Where the needle starts from the centre, and how long it is |
+| `--ab-knob-value` | set by the script | How far it is turned, 0 to 1. Set it yourself only to show a knob nobody turns |
 
-The script sets `--ab-knob-value` (0 to 1) and `data-abgin-knob` on the wrapper. Design languages draw their own dial
+The script sets `--ab-knob-value` and `data-abgin-knob` on the wrapper. Design languages draw their own dial
 from those: a machined knob in Skeuo, a puffy ball in Clay, a lens in Glass.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use knobs for a row of settings that work together, like a mixer. | Use a knob for one value on a form. A [range](range.md) is plainer. |
+| Show the value under it when the number matters. | Use a knob for an exact number such as an age. A number field fits that. |
 
 ## Accessibility
 
@@ -74,4 +94,12 @@ from those: a machined knob in Skeuo, a puffy ball in Clay, a lens in Glass.
 - For a value with a unit, set `aria-valuetext` on the input ("40 percent"); the script shows it in `knob-value` too.
 - The focus ring goes around the cap. In forced colors the arc takes the system's highlight color.
 
-Tests and a size budget for the knob are still to come.
+## Direction
+
+Clockwise is always more, in right-to-left pages too, as on any physical knob, and so is a drag up or to the right.
+Before the script runs, the slider follows the page's direction, as a range does.
+
+## Standard and glass
+
+In glass appearance the cap is a clear lens over the dial, with a bright rim and a lit top edge, so the page shows
+through it. The arc stays opaque, so the value is legible. Held, the lens grows a little, as the thumb of a range does.

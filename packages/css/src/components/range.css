@@ -109,7 +109,8 @@
   .range-vertical {
     writing-mode: vertical-lr;
     direction: rtl;
-    inline-size: 10rem;
+    --ab-private-range-length: 10rem;
+    inline-size: var(--ab-private-range-length);
     vertical-align: middle;
   }
   .range-vertical::-webkit-slider-thumb {

@@ -204,7 +204,7 @@
     color: var(--ab-btn-bead-fg, inherit);
     box-shadow: var(--ab-btn-bead-shadow, 0 0 transparent);
   }
-  .btn-bead > :where(svg, img, .icon) {
+  .btn-bead > * {
     inline-size: 60%;
     block-size: 60%;
   }
