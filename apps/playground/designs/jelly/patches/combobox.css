@@ -4,6 +4,6 @@
   [data-design="jelly"] .combobox-option[aria-selected="true"] {
     --ab-private-option: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
     box-shadow: var(--jl-chosen);
-    color: var(--ab-color-primary);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
   }
 }

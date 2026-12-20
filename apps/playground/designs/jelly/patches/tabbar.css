@@ -5,7 +5,7 @@
   @media not (forced-colors: active) {
     [data-design="jelly"] .tabbar::before {
       --jl-height: 0.5;
-      --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(46% 0.06 278 / 0.85));
+      --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(36% 0.06 278 / 0.9));
       background-color: transparent;
       background-image: var(--jl-face);
       box-shadow: var(--jl-object);
