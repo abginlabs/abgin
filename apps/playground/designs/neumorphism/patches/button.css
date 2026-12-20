@@ -33,7 +33,7 @@
     --ab-btn-shadow:
       0 calc(8px * var(--nm-up)) calc(18px * var(--nm-up)) -6px
         color-mix(in oklch, var(--ab-btn-bg) calc(min(var(--nm-up) * 2, 1) * 70%), transparent),
-      inset 1px 1px 1px oklch(100% 0 0 / calc(0.45 * var(--nm-up)));
+      inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / calc(0.45 * var(--nm-up)));
     background-image: var(--nm-jewel-face);
   }
 

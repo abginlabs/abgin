@@ -6,6 +6,7 @@
 import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { startLight, type LightState } from "../designs/shared/light.ts";
 import {
   applyLook,
   COLORS,
@@ -206,6 +207,19 @@ for (const [category, name] of CATEGORIES) {
     `<li><span class="g-index-category">${name}</span>${members.map((c) => `<a href="#${c.name}">${title(c.name)}</a>`).join("")}</li>`,
   );
 }
+
+// Neumorphism draws its shadows from the one light of the page, which follows the mouse. The frames are pages of their
+// own: they get the same light.
+const handOn = (light: LightState): void => {
+  for (const frame of document.querySelectorAll("iframe")) {
+    const root = frame.contentDocument?.documentElement;
+    if (!root) continue;
+    root.style.setProperty("--ab-light-angle", `${light.angle.toFixed(2)}deg`);
+    root.style.setProperty("--ab-light-x", light.x.toFixed(3));
+    root.style.setProperty("--ab-light-y", light.y.toFixed(3));
+  }
+};
+if (look.design === "neumorphism") startLight(document.documentElement, { follow: "pointer", onChange: handOn });
 
 // The forms are for show.
 const scope = createScope();

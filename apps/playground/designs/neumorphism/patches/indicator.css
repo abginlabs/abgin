@@ -6,6 +6,6 @@
     background-image: var(--nm-jewel);
     box-shadow:
       0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
-      2px 2px 5px var(--nm-lo);
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo);
   }
 }

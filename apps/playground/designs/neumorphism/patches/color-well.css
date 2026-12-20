@@ -2,7 +2,7 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .color-well {
-    --ab-private-color-well-edge: inset 1px 1px 1px oklch(100% 0 0 / 0.35), inset -1px -1px 2px oklch(0% 0 0 / 0.2);
+    --ab-private-color-well-edge: inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / 0.35), inset calc(-1px * var(--nm-sx)) calc(-1px * var(--nm-sy)) 2px oklch(0% 0 0 / 0.2);
   }
   [data-design="neumorphism"] .color-well:where([type="radio"])::after {
     box-shadow: var(--ab-private-color-well-edge), var(--nm-raise-xs);

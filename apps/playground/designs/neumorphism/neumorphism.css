@@ -50,26 +50,48 @@
     );
     --nm-soft-ink: color-mix(in oklab, var(--ab-color-base-content) 70%, var(--nm-bg));
 
-    --nm-raise-lg: 12px 12px 28px var(--nm-lo), -12px -12px 28px var(--nm-hi);
-    --nm-raise: 7px 7px 16px var(--nm-lo), -7px -7px 16px var(--nm-hi);
-    --nm-raise-sm: 4px 4px 10px var(--nm-lo), -4px -4px 10px var(--nm-hi);
-    --nm-raise-xs: 2px 2px 5px var(--nm-lo), -2px -2px 5px var(--nm-hi);
-    --nm-sink: inset 5px 5px 11px var(--nm-lo), inset -5px -5px 11px var(--nm-hi);
-    --nm-sink-sm: inset 3px 3px 7px var(--nm-lo), inset -3px -3px 7px var(--nm-hi);
-    --nm-sink-xs: inset 2px 2px 4px var(--nm-lo), inset -2px -2px 4px var(--nm-hi);
+    /* Where the light is. --ab-light-angle points toward it, clockwise from the top (-45deg: the top left), and moves
+       when a script makes the light follow the mouse or the tilt of the phone. A shadow falls the other way: these are
+       its direction, scaled so the top left light gives exactly 1 and 1, the offsets this language was drawn with. A
+       face is lit on the side that faces the light. */
+    --nm-sx: calc(sin(var(--ab-light-angle)) * -1.41421356);
+    --nm-sy: calc(cos(var(--ab-light-angle)) * 1.41421356);
+    --nm-face-angle: calc(var(--ab-light-angle) + 190deg);
+
+    --nm-raise-lg:
+      calc(12px * var(--nm-sx)) calc(12px * var(--nm-sy)) 28px var(--nm-lo),
+      calc(-12px * var(--nm-sx)) calc(-12px * var(--nm-sy)) 28px var(--nm-hi);
+    --nm-raise:
+      calc(7px * var(--nm-sx)) calc(7px * var(--nm-sy)) 16px var(--nm-lo),
+      calc(-7px * var(--nm-sx)) calc(-7px * var(--nm-sy)) 16px var(--nm-hi);
+    --nm-raise-sm:
+      calc(4px * var(--nm-sx)) calc(4px * var(--nm-sy)) 10px var(--nm-lo),
+      calc(-4px * var(--nm-sx)) calc(-4px * var(--nm-sy)) 10px var(--nm-hi);
+    --nm-raise-xs:
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
+      calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
+    --nm-sink:
+      inset calc(5px * var(--nm-sx)) calc(5px * var(--nm-sy)) 11px var(--nm-lo),
+      inset calc(-5px * var(--nm-sx)) calc(-5px * var(--nm-sy)) 11px var(--nm-hi);
+    --nm-sink-sm:
+      inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 7px var(--nm-lo),
+      inset calc(-3px * var(--nm-sx)) calc(-3px * var(--nm-sy)) 7px var(--nm-hi);
+    --nm-sink-xs:
+      inset calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 4px var(--nm-lo),
+      inset calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 4px var(--nm-hi);
     /* A fine groove cut into the page: a line of shade with a line of light under it. */
     --nm-groove: inset 0 1px 0 var(--nm-lo), inset 0 2px 0 var(--nm-hi);
     /* The two sides of a face, as see-through layers: the lit one and the shaded one. */
     --nm-gloss: light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04));
     --nm-shade: light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09));
-    --nm-convex: linear-gradient(145deg, var(--nm-top), var(--nm-bottom));
-    --nm-concave: linear-gradient(145deg, var(--nm-bottom), var(--nm-top));
+    --nm-convex: linear-gradient(var(--nm-face-angle), var(--nm-top), var(--nm-bottom));
+    --nm-concave: linear-gradient(var(--nm-face-angle), var(--nm-bottom), var(--nm-top));
     /* The same faces as see-through layers, over a background color that can still change (on hover, say). */
-    --nm-sheen: linear-gradient(145deg, var(--nm-gloss), var(--nm-shade));
-    --nm-dish: linear-gradient(145deg, var(--nm-shade), var(--nm-gloss));
+    --nm-sheen: linear-gradient(var(--nm-face-angle), var(--nm-gloss), var(--nm-shade));
+    --nm-dish: linear-gradient(var(--nm-face-angle), var(--nm-shade), var(--nm-gloss));
     /* The gloss of a colored jewel: lighter at the top left, deeper at the bottom right, over any color. */
-    --nm-jewel: linear-gradient(145deg, oklch(100% 0 0 / 0.16), oklch(0% 0 0 / 0.1));
-    --nm-jewel-pressed: linear-gradient(145deg, oklch(0% 0 0 / 0.18), oklch(100% 0 0 / 0.04));
+    --nm-jewel: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.16), oklch(0% 0 0 / 0.1));
+    --nm-jewel-pressed: linear-gradient(var(--nm-face-angle), oklch(0% 0 0 / 0.18), oklch(100% 0 0 / 0.04));
 
     /* Every surface is made of the page. */
     --ab-color-base-100: var(--nm-bg);
@@ -86,8 +108,8 @@
   }
 
   /* Things you press. Their shadow and their face are built from --nm-depth, so a press sinks in smoothly instead of
-     jumping from raised to pressed. Always four shadows in the same order: two outside (shade to the bottom right,
-     light to the top left), which grow with the height, and two inside, which grow with the depth; the ones not in use
+     jumping from raised to pressed. Always four shadows in the same order: two outside (shade away from the light,
+     light toward it), which grow with the height, and two inside, which grow with the depth; the ones not in use
      shrink to nothing. A patch sets how high (--nm-lift) and how deep (--nm-dip) its thing goes and the depth of each
      state, and can give the shadows other colors (--nm-press-lo, --nm-press-hi, --nm-dip-lo, --nm-dip-hi). Built on
      the element itself, because the depth is its own. */
@@ -101,26 +123,27 @@
     --nm-up-ink: calc(min(var(--nm-up) * 4, 1) * 100%);
     --nm-down-ink: calc(min(var(--nm-down) * 4, 1) * 100%);
     --nm-press:
-      calc(var(--nm-lift) * var(--nm-up)) calc(var(--nm-lift) * var(--nm-up)) calc(var(--nm-lift) * 2.5 * var(--nm-up))
+      calc(var(--nm-lift) * var(--nm-up) * var(--nm-sx)) calc(var(--nm-lift) * var(--nm-up) * var(--nm-sy))
+        calc(var(--nm-lift) * 2.5 * var(--nm-up))
         color-mix(in oklab, var(--nm-press-lo, var(--nm-lo)) var(--nm-up-ink), transparent),
-      calc(var(--nm-lift) * var(--nm-up) * -1) calc(var(--nm-lift) * var(--nm-up) * -1)
+      calc(var(--nm-lift) * var(--nm-up) * var(--nm-sx) * -1) calc(var(--nm-lift) * var(--nm-up) * var(--nm-sy) * -1)
         calc(var(--nm-lift) * 2.5 * var(--nm-up))
         color-mix(in oklab, var(--nm-press-hi, var(--nm-hi)) var(--nm-up-ink), transparent),
-      inset calc(var(--nm-dip) * var(--nm-down)) calc(var(--nm-dip) * var(--nm-down))
+      inset calc(var(--nm-dip) * var(--nm-down) * var(--nm-sx)) calc(var(--nm-dip) * var(--nm-down) * var(--nm-sy))
         calc(var(--nm-dip) * 2.3 * var(--nm-down))
         color-mix(in oklab, var(--nm-dip-lo, var(--nm-lo)) var(--nm-down-ink), transparent),
-      inset calc(var(--nm-dip) * var(--nm-down) * -1) calc(var(--nm-dip) * var(--nm-down) * -1)
-        calc(var(--nm-dip) * 2.3 * var(--nm-down))
+      inset calc(var(--nm-dip) * var(--nm-down) * var(--nm-sx) * -1)
+        calc(var(--nm-dip) * var(--nm-down) * var(--nm-sy) * -1) calc(var(--nm-dip) * 2.3 * var(--nm-down))
         color-mix(in oklab, var(--nm-dip-hi, var(--nm-hi)) var(--nm-down-ink), transparent);
     /* The face turns with the depth: lit at the top left when raised, shaded there when sunk, even when flat. */
     --nm-tilt: calc((clamp(-1, var(--nm-depth), 1) + 1) * 50%);
     --nm-face: linear-gradient(
-      145deg,
+      var(--nm-face-angle),
       color-mix(in oklab, var(--nm-gloss) var(--nm-tilt), var(--nm-shade)),
       color-mix(in oklab, var(--nm-shade) var(--nm-tilt), var(--nm-gloss))
     );
     --nm-jewel-face: linear-gradient(
-      145deg,
+      var(--nm-face-angle),
       color-mix(in oklab, oklch(100% 0 0 / 0.16) var(--nm-tilt), oklch(0% 0 0 / 0.18)),
       color-mix(in oklab, oklch(0% 0 0 / 0.1) var(--nm-tilt), oklch(100% 0 0 / 0.04))
     );
@@ -170,7 +193,7 @@
        nothing shows through them. */
     --ab-surface-overlay-fill: var(--nm-bg);
     --ab-surface-overlay-edge: transparent;
-    --ab-surface-overlay-shadow: inset 1px 1px 0 var(--nm-hi);
+    --ab-surface-overlay-shadow: inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 0 var(--nm-hi);
     --ab-surface-overlay-backdrop: none;
 
     /* bar: navbar, toolbar, tab bar, sidebar. Made of the page and raised a little off it by their own elevation, with

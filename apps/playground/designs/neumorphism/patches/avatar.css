@@ -9,7 +9,7 @@
     --ab-private-avatar-tint-top: color-mix(in oklch, var(--ab-avatar-color), white 16%);
     --ab-private-avatar-tint-bottom: color-mix(in oklch, var(--ab-avatar-color), black 10%);
     background-image: linear-gradient(
-      145deg,
+      var(--nm-face-angle),
       var(--ab-private-avatar-tint-top, var(--ab-private-avatar-top)),
       var(--ab-private-avatar-tint-bottom, var(--ab-private-avatar-bottom))
     );

@@ -4,9 +4,10 @@
 @layer abgin.design {
   [data-design="neumorphism"] .fab {
     --ab-fab-shadow:
-      calc(7px * var(--nm-up)) calc(7px * var(--nm-up)) calc(16px * var(--nm-up))
+      calc(7px * var(--nm-up) * var(--nm-sx)) calc(7px * var(--nm-up) * var(--nm-sy)) calc(16px * var(--nm-up))
         color-mix(in oklab, var(--nm-lo) var(--nm-up-ink), transparent),
-      calc(-7px * var(--nm-up)) calc(-7px * var(--nm-up)) calc(16px * var(--nm-up))
+      calc(-7px * var(--nm-up) * var(--nm-sx)) calc(-7px * var(--nm-up) * var(--nm-sy))
+        calc(16px * var(--nm-up))
         color-mix(in oklab, var(--nm-hi) var(--nm-up-ink), transparent),
       0 calc(10px * var(--nm-up)) calc(24px * var(--nm-up)) -6px
         color-mix(in oklch, var(--ab-btn-bg) calc(min(var(--nm-up) * 2, 1) * 70%), transparent);
