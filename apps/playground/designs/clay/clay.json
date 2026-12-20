@@ -62,6 +62,7 @@
     "swipe": "patches/swipe.css",
     "table": "patches/table.css",
     "timeline": "patches/timeline.css",
-    "tree": "patches/tree.css"
+    "tree": "patches/tree.css",
+    "icon": "patches/icon.css"
   }
 }
