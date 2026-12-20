@@ -121,9 +121,8 @@ ${SCROLL}`,
 </nav>`,
   },
   button: {
-    html: `<button type="button" class="btn btn-primary">Save changes</button>
-
-<a class="btn btn-primary" href="#">Continue lesson<span class="btn-bead" aria-hidden="true"><span data-icon="chevron-forward" class="icon-flip"></span></span></a>`,
+    // One button, so every state and option shows on it; its end bead holds the arrow.
+    html: `<button type="button" class="btn btn-primary">Continue<span class="btn-bead" aria-hidden="true"><span data-icon="chevron-forward" class="icon-flip"></span></span></button>`,
     states: {
       disabled: disabled(".btn"),
       unavailable: set(".btn", "aria-disabled", "true"),
