@@ -1,0 +1,21 @@
+/* App bar, Clay: its buttons are white puffy clay; a group of them sits in a well. Pressed, a button comes down. */
+
+@layer abgin.design {
+  [data-design="clay"] .appbar-button {
+    --ab-appbar-shadow: var(--cl-puff-sm);
+    background-image: var(--cl-face);
+    box-shadow: var(--ab-appbar-shadow);
+  }
+  [data-design="clay"] .appbar-button:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-appbar-shadow: var(--cl-puff-xs);
+  }
+  [data-design="clay"] .appbar-group {
+    --ab-appbar-shadow: var(--cl-sink-sm);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-image: none;
+  }
+  [data-design="clay"] .appbar-group > .appbar-button {
+    --ab-appbar-bg: var(--cl-white);
+  }
+}

@@ -1,0 +1,13 @@
+/* Carousel, Skeuo: each slide sits in a recess cut into the plate; the arrows are round keys. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .carousel-item {
+    box-shadow: var(--sk-sink-sm);
+  }
+  [data-design="skeuo"] :is(.carousel-previous, .carousel-next) {
+    background-image: var(--sk-face);
+  }
+  [data-design="skeuo"] :is(.carousel-previous, .carousel-next):active:not([aria-disabled="true"]) {
+    --ab-surface-control-shadow: var(--sk-sink-sm);
+  }
+}

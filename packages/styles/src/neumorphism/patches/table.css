@@ -1,0 +1,35 @@
+/* Table, Neumorphism: the table sits on a raised slab, its header is pressed into it, and its rows are parted by fine
+   grooves. A selected row is pressed in, in the primary color. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .table-scroll {
+    border-color: transparent;
+    border-radius: calc(var(--ab-radius-container) * 0.8);
+    box-shadow: var(--nm-raise);
+  }
+  [data-design="neumorphism"] .table {
+    --ab-table-border: transparent;
+    background-color: transparent;
+  }
+  [data-design="neumorphism"] .table > thead {
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] .table > tbody > tr + tr {
+    box-shadow: var(--nm-groove);
+  }
+  [data-design="neumorphism"] .table > tbody > tr[aria-selected="true"] {
+    box-shadow: var(--nm-sink-sm);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+  }
+  [data-design="neumorphism"] .table > tbody > tr[aria-selected="true"] > * {
+    background-color: transparent;
+  }
+  [data-design="neumorphism"] .table-zebra > tbody > tr:nth-child(even) > * {
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 3%, transparent);
+  }
+  @media (forced-colors: active) {
+    [data-design="neumorphism"] .table {
+      --ab-table-border: CanvasText;
+    }
+  }
+}

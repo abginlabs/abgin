@@ -1,0 +1,32 @@
+/* Table, Jelly: a still jelly panel; the head is a soft well, rows are parted by soft lines, a chosen row is a
+   tint of the primary color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .table-scroll {
+    border-color: transparent;
+    border-radius: calc(var(--ab-radius-container) * 0.8);
+    background-color: var(--jl-slab);
+    box-shadow: var(--jl-still);
+  }
+  [data-design="jelly"] .table {
+    --ab-table-border: color-mix(in oklch, var(--ab-color-primary) 10%, transparent);
+    background-color: transparent;
+  }
+  [data-design="jelly"] .table > thead > tr > * {
+    background-color: var(--jl-well);
+  }
+  [data-design="jelly"] .table > tbody > tr[aria-selected="true"] > * {
+    background-color: color-mix(in oklab, var(--ab-color-primary) 12%, var(--jl-slab));
+  }
+  [data-design="jelly"] .table > tbody > tr[aria-selected="true"] {
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
+  }
+  [data-design="jelly"] .table-zebra > tbody > tr:nth-child(even) > * {
+    background-color: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
+  }
+  @media (forced-colors: active) {
+    [data-design="jelly"] .table {
+      --ab-table-border: CanvasText;
+    }
+  }
+}

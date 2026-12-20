@@ -1,0 +1,14 @@
+/* Keyboard key, Jelly: a little clear jelly keycap. */
+
+@layer abgin.design {
+  [data-design="jelly"] .kbd {
+    background-color: var(--jl-clear);
+    background-image: var(--jl-face);
+    box-shadow: var(--jl-still-xs);
+  }
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .kbd {
+      border-color: transparent;
+    }
+  }
+}

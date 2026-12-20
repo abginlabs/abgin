@@ -1,0 +1,27 @@
+/* Input, Skeuo: a text field is a slot cut into the plate (the well slot), its text printed in the dark of it.
+   While it takes text a ring of light runs round the slot, in the primary color (or the field's own color). An invalid
+   one keeps a line of the error color; a colored one a faint line of its color. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .input {
+    --ab-input-radius: var(--sk-pill);
+    --sk-lamp: var(--ab-input-color, var(--ab-color-primary));
+  }
+  @media not (prefers-contrast: more) {
+    [data-design="skeuo"] .input:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-input-border) 35%, transparent);
+    }
+  }
+  [data-design="skeuo"] .input:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-input-ring: var(--sk-sink), inset 0 0 0 1px var(--ab-input-border);
+  }
+  [data-design="skeuo"] .input:is(:focus-visible, :focus-within):not(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-input-ring:
+      var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--sk-lamp) 70%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--sk-lamp) 45%, transparent),
+      0 0 12px -2px color-mix(in oklab, var(--sk-lamp) 75%, transparent);
+  }
+  [data-design="skeuo"] .input-ghost {
+    --ab-private-input-ring: var(--sk-sink-sm);
+  }
+}

@@ -1,0 +1,41 @@
+/* Pagination, Neumorphism: every page you can go to is a small raised key; the page you are on is pressed in, its
+   number in the primary color. A key sinks on the same calm spring as a button. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .pagination :is(a, button) {
+    --nm-depth: 0;
+    --nm-lift: 2px;
+    --nm-dip: 2.5px;
+    box-shadow: var(--nm-press);
+    transition: var(--nm-depth-move);
+  }
+  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
+    --nm-depth: 1;
+    background-image: var(--nm-face);
+  }
+  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
+    --nm-depth: calc(-1 * var(--ab-press-depth));
+    background-image: var(--nm-face);
+  }
+  [data-design="neumorphism"] .pagination [aria-current="page"] {
+    --nm-depth: -1;
+    background-image: var(--nm-face);
+  }
+  [data-design="neumorphism"] .pagination [aria-current="page"] {
+    border-color: transparent;
+    background-color: var(--nm-bg);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--nm-ink),
+      var(--ab-pagination-color, var(--ab-color-primary))
+    );
+    font-weight: var(--ab-weight-semibold);
+  }
+  @media (forced-colors: active) {
+    [data-design="neumorphism"] .pagination [aria-current="page"] {
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

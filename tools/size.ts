@@ -225,6 +225,27 @@ const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.cs
 const pack = (
   await generated("pack-legible", readFileSync(join(ROOT, "tests", "packs", "legible", "legible.css"), "utf8"))
 ).sizes;
+/** The styles of @abgin/styles (preview): each whole style in one file, and its optional engine. */
+const STYLES = join(ROOT, "packages", "styles", "dist");
+const styleNames = Object.keys(
+  (JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as { designs: Record<string, unknown> }).designs,
+);
+const styleSizes: { name: string; css: Sizes; engine: number }[] = [];
+for (const name of styleNames) {
+  const css = (await generated(`style-${name}`, readFileSync(join(STYLES, `${name}.css`), "utf8"))).sizes;
+  const engineFile = join(STYLES, name, "engine.js");
+  let engine = 0;
+  if (existsSync(engineFile)) {
+    const dir = join(BUILD, "generated");
+    const entry = join(dir, `style-${name}-engine.js`);
+    writeFileSync(
+      entry,
+      `import { start } from ${JSON.stringify(engineFile.replaceAll("\\", "/"))};\nglobalThis.app = start;\n`,
+    );
+    engine = (await buildJs(`generated-style-${name}-engine`, entry)).reduce((a, c) => a + c.brotli, 0);
+  }
+  styleSizes.push({ name, css, engine });
+}
 const minus = (a: Sizes, b: Sizes): Sizes => ({
   min: a.min - b.min,
   gzip: a.gzip - b.gzip,
@@ -305,8 +326,8 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   tabs: ["tabs", "behavior", ...FOCUS],
   toolbar: ["toolbar", "behavior", ...FOCUS],
   dropdown: ["dropdown", "behavior", "menu", "overlay", "position", ...FOCUS],
-  combobox: ["combobox", "behavior", "position", "direction"],
-  command: ["command", "behavior", "dialog", "overlay", "focus", "live-region"],
+  combobox: ["combobox", "behavior", "position", "direction", "reveal"],
+  command: ["command", "behavior", "dialog", "overlay", "focus", "live-region", "reveal"],
   "context-menu": ["context-menu", "behavior", "menu", "overlay", "position", ...FOCUS],
   popover: ["popover", "behavior", "overlay", "position", "focus", "direction"],
   tooltip: ["tooltip", "behavior", "overlay", "position", "focus", "direction"],
@@ -322,6 +343,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   picker: ["picker", "behavior"],
   calendar: ["calendar", "behavior", "direction"],
   meter: ["meter", "behavior"],
+  knob: ["knob", "behavior"],
   "code-entry": ["code-entry", "behavior"],
   carousel: ["carousel", "behavior", "direction"],
   "page-control": ["page-control", "behavior", "direction"],
@@ -515,6 +537,12 @@ const measured: Record<string, number> = {
   "dist-standard-css": distributed(/^css\/standard\.css$/)?.brotli ?? 0,
   "dist-abgin-css": distributed(/^css\/abgin\.css$/)?.brotli ?? 0,
   "dist-background-css": distributed(/^css\/background\.css$/)?.brotli ?? 0,
+  ...Object.fromEntries(
+    styleSizes.flatMap((st) => [
+      [`style-${st.name}`, st.css.brotli],
+      [`style-${st.name}-engine`, st.engine],
+    ]),
+  ),
   "tailwind-base": tailwindSizes.base.brotli,
   "tailwind-button": tailwindSizes.button.brotli - tailwindSizes.base.brotli,
   "tailwind-all": tailwindSizes.all.brotli,

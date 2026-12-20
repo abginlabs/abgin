@@ -1,0 +1,14 @@
+/* Keyboard key, Clay: a little white puffy keycap. */
+
+@layer abgin.design {
+  [data-design="clay"] .kbd {
+    background-color: var(--cl-white);
+    background-image: var(--cl-face);
+    box-shadow: var(--cl-puff-xs);
+  }
+  @media not (forced-colors: active) {
+    [data-design="clay"] .kbd {
+      border-color: transparent;
+    }
+  }
+}

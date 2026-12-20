@@ -1,0 +1,22 @@
+/* Toast, Skeuo: a raised plate with a bevel, standing high off the page; a colored one carries an LED of its color for
+   its icon, lit and glowing. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .toast {
+    --ab-toast-radius: var(--ab-radius-container);
+  }
+  [data-design="skeuo"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+    border-color: transparent;
+    background-image: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.4), transparent 70%);
+    box-shadow:
+      inset 0 0 0 1px oklch(0% 0 0 / 0.15),
+      0 0 8px color-mix(in oklab, currentcolor 60%, transparent);
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+      border-color: CanvasText;
+      background-image: none;
+      box-shadow: none;
+    }
+  }
+}

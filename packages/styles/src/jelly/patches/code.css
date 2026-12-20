@@ -1,0 +1,30 @@
+/* Code, Jelly: a block is a still jelly panel with the code in a well pressed into it; inline code is a little dent. */
+
+@layer abgin.design {
+  [data-design="jelly"] .code-block {
+    padding: calc(var(--ab-space) * 2);
+    background-color: var(--jl-slab);
+    box-shadow: var(--jl-still);
+  }
+  [data-design="jelly"] .code-caption {
+    border-block-end-color: transparent;
+    background-color: transparent;
+  }
+  [data-design="jelly"] .code-scroll {
+    border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    background-color: var(--jl-well);
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .code-inline {
+    background-color: var(--jl-well);
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .code-line-highlight {
+    background-color: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
+  }
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .code-block {
+      border-color: transparent;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+/* Progress, Clay: a thin groove pressed into the clay; the done part is a puffy rod of its color, lit along its top. */
+
+@layer abgin.design {
+  [data-design="clay"] .progress {
+    --ab-progress-track: var(--cl-groove);
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .progress::-webkit-progress-value {
+    background-image: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
+    box-shadow: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
+  }
+  [data-design="clay"] .progress::-moz-progress-bar {
+    background-image: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
+    box-shadow: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
+  }
+}
+
+/* When it grows, the rod springs to its new length and a little past it (Chrome and Safari; Firefox jumps). */
+@layer abgin.design {
+  [data-design="clay"] .progress::-webkit-progress-value {
+    transition: inline-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  }
+}

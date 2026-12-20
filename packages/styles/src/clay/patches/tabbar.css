@@ -1,0 +1,36 @@
+/* Tab bar, Clay: a floating clay strip. The current tab stands on it as a raised white puffy pill, its icon and label
+   in violet; the badge is a red puffy pebble. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="clay"] .tabbar::before {
+      background-color: var(--cl-white);
+      background-image: var(--cl-face);
+      box-shadow: var(--cl-puff-sm);
+    }
+  }
+  [data-design="clay"] .tabbar-search {
+    background-image: var(--cl-face);
+  }
+  [data-design="clay"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-tabbar-shadow: var(--cl-puff-xs);
+  }
+  [data-design="clay"] .tabbar-badge {
+    background-image: var(--cl-face-strong);
+    box-shadow: 0 0 0 2px var(--cl-slab);
+  }
+}
+
+/* The selection slides with a bounce: its leading edge runs on the bouncy spring, a little past the item it goes to,
+   and the trailing edge catches up on the snappy one. */
+@layer abgin.design {
+  [data-design="clay"] .tabbar::before {
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      --ab-private-tabbar-lead calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      --ab-private-tabbar-tail calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      --ab-private-tabbar-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+}

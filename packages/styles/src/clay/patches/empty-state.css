@@ -1,0 +1,18 @@
+/* Empty state, Clay: the icon (or a picture) sits on a big puffy pastel tile. */
+
+@layer abgin.design {
+  [data-design="clay"] .empty-state-icon {
+    box-sizing: content-box;
+    padding: calc(var(--ab-empty-state-icon) * 0.3);
+    border-radius: calc(var(--ab-empty-state-icon) * 0.45);
+    background-color: color-mix(in oklab, var(--ab-color-primary) 18%, var(--cl-white));
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      calc(3px * var(--cl-sx)) calc(6px + 4px * var(--cl-sy)) 20px -6px
+        color-mix(in oklch, var(--ab-color-primary) 35%, transparent),
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px oklch(100% 0 0 / 0.8),
+      inset calc(-4px * var(--cl-sx)) calc(-5px * var(--cl-sy)) 10px
+        color-mix(in oklch, var(--ab-color-primary) 22%, transparent);
+    color: var(--ab-color-primary);
+  }
+}

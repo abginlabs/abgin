@@ -1,0 +1,225 @@
+/* Tile: a square you press, with a picture or a big icon above a short label, like the subjects of a learning app or
+   the shortcuts of a home screen.
+   - Link or action: <a class="tile" href="/math"><span class="tile-media" aria-hidden="true"><img src="math.svg"
+     alt="" /></span><span class="tile-label">Math</span></a>. A <button> works the same way.
+   - Choice: <label class="tile"><input type="radio" name="level" value="easy" /> <span class="tile-media">…</span>
+     <span class="tile-label">Easy</span></label>. The radio button (or checkbox) covers the tile, takes the clicks and
+     the focus, and a form sends it.
+   Without a color it is a plain surface, as a card is. A color fills it; .tile-soft makes it a light wash of the color,
+   and .tile-outline a line. A chosen tile (a checked input, aria-pressed="true", or aria-current) gets a ring.
+   .tile-group lines tiles up and wraps them. */
+
+@layer abgin.components {
+  .tile {
+    --ab-tile-color: initial;
+    --ab-tile-content: initial;
+    /* The private values are invalid without a color, so their fallbacks apply. The wash is see-through, as a soft
+       chip's, so it keeps its hue on any surface, glass included. */
+    --ab-private-tile-soft: color-mix(
+      in oklab,
+      var(--ab-tile-color) calc(var(--ab-state-soft-mix) * 100% + 6%),
+      transparent
+    );
+    /* The color as text, deep enough to read on the page, for the soft and outline looks. */
+    --ab-private-tile-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-tile-ink, 0%),
+      var(--ab-tile-color)
+    );
+    /* The ring of a chosen tile: its color, or without one the color of its picture (primary unless you set it). */
+    --ab-private-tile-on: var(--ab-tile-color, var(--ab-tile-media-color));
+    --ab-private-tile-fill: var(--ab-tile-color, var(--ab-surface-container-fill, var(--ab-color-base-100)));
+    --ab-tile-bg: var(--ab-private-tile-fill);
+    --ab-tile-fg: var(--ab-tile-content, var(--ab-color-base-content));
+    --ab-tile-media-color: var(--ab-tile-content, var(--ab-color-primary));
+    --ab-tile-border: var(--ab-tile-color, var(--ab-surface-container-edge, var(--ab-color-border)));
+    --ab-tile-shadow: var(--ab-elevation-1);
+    --ab-tile-radius: var(--ab-radius-container);
+    --ab-private-state-mix: 0%;
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ab-tile-gap, calc(var(--ab-space) * 2));
+    --ab-private-tile-side: var(--ab-tile-size, 7.5rem);
+    box-sizing: border-box;
+    inline-size: var(--ab-private-tile-side);
+    max-inline-size: 100%;
+    min-block-size: var(--ab-private-tile-side);
+    margin: 0;
+    padding: var(--ab-tile-padding, calc(var(--ab-space) * 3));
+    border: var(--ab-border-width) solid var(--ab-tile-border);
+    border-radius: var(--ab-tile-radius);
+    /* Mixed in oklab: in oklch, Chrome gives a pale color the hue of the text even at 0%. */
+    background-color: color-mix(in oklab, var(--ab-tile-fg) var(--ab-private-state-mix), var(--ab-tile-bg));
+    box-shadow:
+      var(--ab-private-tile-chosen, 0 0 transparent), var(--ab-surface-container-shadow, 0 0 transparent),
+      var(--ab-tile-shadow);
+    color: var(--ab-tile-fg);
+    font: var(--ab-weight-semibold) var(--ab-tile-font-size, var(--ab-text-sm)) / var(--ab-leading-tight)
+      var(--ab-font-sans);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+    user-select: none;
+    appearance: none;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .tile:where(a, button, label) {
+    cursor: pointer;
+  }
+
+  /* The radio button or checkbox covers the tile: it takes the clicks and the focus, and stays invisible. */
+  .tile > :where(input[type="checkbox"], input[type="radio"]) {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    border-radius: inherit;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* The picture: an image, an SVG or an icon, as big as the tile's media size. */
+  .tile-media {
+    --ab-private-tile-media: var(--ab-tile-media-size, 2.75rem);
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ab-private-tile-media);
+    block-size: var(--ab-private-tile-media);
+    color: var(--ab-tile-media-color);
+    font-size: var(--ab-private-tile-media);
+  }
+  .tile-media > * {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+  .tile-label {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  /* @colors */
+
+  .tile-soft {
+    --ab-tile-bg: var(--ab-private-tile-soft, var(--ab-color-base-200));
+    --ab-tile-fg: var(--ab-color-base-content);
+    --ab-tile-media-color: var(--ab-private-tile-text, var(--ab-color-primary));
+    --ab-tile-border: transparent;
+    --ab-tile-shadow: 0 0 #0000;
+  }
+  .tile-outline {
+    --ab-tile-bg: transparent;
+    --ab-tile-fg: var(--ab-color-base-content);
+    --ab-tile-media-color: var(--ab-private-tile-text, var(--ab-color-primary));
+    --ab-tile-border: var(--ab-private-tile-text, var(--ab-color-border-strong));
+    --ab-tile-shadow: 0 0 #0000;
+  }
+
+  .tile-xs {
+    --ab-tile-size: 4.5rem;
+    --ab-tile-media-size: 1.5rem;
+    --ab-tile-padding: calc(var(--ab-space) * 1.5);
+    --ab-tile-gap: var(--ab-space);
+    --ab-tile-font-size: var(--ab-text-xs);
+  }
+  .tile-sm {
+    --ab-tile-size: 6rem;
+    --ab-tile-media-size: 2rem;
+    --ab-tile-padding: calc(var(--ab-space) * 2);
+    --ab-tile-gap: calc(var(--ab-space) * 1.5);
+    --ab-tile-font-size: var(--ab-text-xs);
+  }
+  .tile-md {
+    --ab-tile-size: 7.5rem;
+    --ab-tile-media-size: 2.75rem;
+    --ab-tile-padding: calc(var(--ab-space) * 3);
+    --ab-tile-gap: calc(var(--ab-space) * 2);
+    --ab-tile-font-size: var(--ab-text-sm);
+  }
+  .tile-lg {
+    --ab-tile-size: 9rem;
+    --ab-tile-media-size: 3.5rem;
+    --ab-tile-padding: calc(var(--ab-space) * 4);
+    --ab-tile-gap: calc(var(--ab-space) * 2.5);
+    --ab-tile-font-size: var(--ab-text-md);
+  }
+  .tile-xl {
+    --ab-tile-size: 11rem;
+    --ab-tile-media-size: 4.5rem;
+    --ab-tile-padding: calc(var(--ab-space) * 5);
+    --ab-tile-gap: calc(var(--ab-space) * 3);
+    --ab-tile-font-size: var(--ab-text-lg);
+  }
+
+  /* Chosen: a ring in its color (primary without one), a little away from the tile. */
+  .tile:where([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
+    --ab-private-tile-chosen:
+      0 0 0 calc(var(--ab-focus-offset) + var(--ab-border-width) * 2) var(--ab-private-tile-on),
+      0 0 0 var(--ab-focus-offset) var(--ab-color-base-100);
+  }
+
+  @media (hover: hover) {
+    .tile:where(a, button, label):where(:hover:not(:disabled, [aria-disabled="true"], :has(> input:disabled))) {
+      --ab-private-state-mix: calc(var(--ab-state-hover-mix) * 100%);
+    }
+  }
+  /* A press squeezes it a little and springs back. Reduced motion keeps the color only (--ab-motion-scale is 0). */
+  .tile:where(a, button, label):where(:active:not(:disabled, [aria-disabled="true"], :has(> input:disabled))) {
+    --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
+    transform: scale(calc(1 - 0.03 * var(--ab-motion-scale)));
+  }
+
+  .tile:where(:focus-visible, :has(> input:focus-visible)) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  .tile:where(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Tiles in a row that wraps. Use it on a <fieldset> for a choice, or on a <div> or <nav>. */
+  .tile-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--ab-space) * 3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  @media (prefers-contrast: more) {
+    .tile {
+      border-color: currentcolor;
+      border-width: var(--ab-contrast-border-width);
+    }
+  }
+  @media (forced-colors: active) {
+    .tile {
+      border-color: ButtonText;
+      color: ButtonText;
+    }
+    .tile-media {
+      color: inherit;
+    }
+    .tile:where([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
+      outline: calc(var(--ab-border-width) * 3) solid Highlight;
+      outline-offset: var(--ab-focus-offset);
+    }
+  }
+}

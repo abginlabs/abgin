@@ -1,0 +1,13 @@
+/* Navbar, Neumorphism: a strip of the page raised a little (the bar slot). The current page's link is pressed into it,
+   in the primary color, and keeps its line underneath, so it isn't told by the shadow alone. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .navbar-link[aria-current]:not([aria-current="false"]) {
+    background-image: var(--nm-dish);
+    box-shadow: var(--nm-sink-xs);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+  }
+  [data-design="neumorphism"] .navbar-link[aria-current]:not([aria-current="false"])::after {
+    inset-block-end: 0.3em;
+  }
+}

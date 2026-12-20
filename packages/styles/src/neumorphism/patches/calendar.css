@@ -1,0 +1,21 @@
+/* Calendar, Neumorphism: a raised panel. The days are printed on it; today is pressed into it; the chosen day is a
+   jewel of the calendar's color that stands up and glows. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .calendar {
+    padding: calc(var(--ab-space) * 4);
+    border-radius: calc(var(--ab-radius-container) * 1.1);
+    box-shadow: var(--nm-raise-lg);
+  }
+  [data-design="neumorphism"] .calendar-day:where([aria-current="date"]) {
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] :where([aria-selected="true"]) > .calendar-day {
+    background-color: var(--ab-calendar-color);
+    background-image: var(--nm-jewel);
+    box-shadow:
+      var(--nm-raise-xs),
+      0 6px 14px -4px color-mix(in oklch, var(--ab-calendar-color) 70%, transparent);
+    color: var(--ab-calendar-content);
+  }
+}

@@ -1,0 +1,23 @@
+/* Grouped list, Neumorphism: the group is a slab raised off the page, its rows parted by fine lines of shade. The
+   leading tile of a row is a small raised key with its symbol in the primary color. A plain list lies flat. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .list {
+    --ab-list-bg: var(--nm-bg);
+    --ab-list-separator: color-mix(in oklch, var(--nm-lo) 70%, transparent);
+    --ab-list-leading-bg: var(--nm-bg);
+    --ab-list-leading-color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
+    box-shadow: var(--nm-raise);
+  }
+  [data-design="neumorphism"] .list-plain {
+    box-shadow: none;
+  }
+  [data-design="neumorphism"] .list-leading {
+    background-image: var(--nm-sheen);
+    box-shadow: var(--nm-raise-xs);
+  }
+}

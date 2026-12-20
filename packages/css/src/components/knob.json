@@ -1,0 +1,19 @@
+{
+  "name": "knob",
+  "base": "knob",
+  "category": "forms",
+  "native": "<input type=\"range\"> inside a wrapper, with an optional value and label",
+  "optional": true,
+  "parts": ["input", "value", "label"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": ["ink"],
+  "javascript": "optional",
+  "module": "knob",
+  "surfaces": []
+}

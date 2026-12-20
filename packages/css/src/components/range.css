@@ -1,5 +1,5 @@
 /* Range: <input class="range" type="range">. Keyboard, values, and direction are the browser's. The filled part is drawn by
-   the browser's own part in Firefox and by the thumb in others. */
+   the browser's own part in Firefox and by the thumb in others. `range-vertical` stands it up, its start at the bottom. */
 
 @layer abgin.components {
   .range {
@@ -101,6 +101,21 @@
   .range:where(:disabled, [aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
+  }
+
+  /* Vertical: it stands up, as a fader on a mixing desk, with its start at the bottom whatever the page's direction. The
+     browser turns it with the writing mode, and the arrow keys and the values turn with it; its length is 10rem, or the
+     height you give it. The part the thumb draws runs down from the thumb instead. */
+  .range-vertical {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    --ab-private-range-length: 10rem;
+    inline-size: var(--ab-private-range-length);
+    vertical-align: middle;
+  }
+  .range-vertical::-webkit-slider-thumb {
+    border-image: linear-gradient(0deg, var(--ab-range-fill) 50%, transparent 0) 1 0 / 100vw
+      calc(50% - var(--ab-range-track-size) / 2) / 100vw 0;
   }
 
   /* @colors */

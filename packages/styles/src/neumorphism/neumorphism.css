@@ -1,0 +1,374 @@
+/*
+  Neumorphism, a style of @abgin/styles (preview): @abgin/styles/neumorphism.css, or base.css and the patches one by
+  one.
+
+  The idea: soft plastic. There is one material, the page. Things rise out of it or sink into it, lit from the top left,
+  so each raised thing has a light shadow on one side and a dark one on the other, and each sunken thing the same two
+  shadows inside. Raised means you can press it. Sunk means it holds a value, or it is chosen. Color is kept for
+  meaning: solid colored buttons are jewels set in the plastic.
+
+  The page color comes from the theme (a step off its deepest base color), so every theme works, light and dark. The
+  light and dark versions of the shadows are picked with light-dark(), by the color scheme the theme sets.
+
+  The slots carry what they can. What they can't say is in patches/<component>.css, listed in neumorphism.json.
+
+  Known limit: the pack sets the base colors of its region to the page color, and a Standard or Glass region nested
+  inside keeps that page color (the slots are reset, the base colors can't be). Its surfaces are flat again.
+*/
+@layer abgin.design {
+  /* How far a pressable thing stands out of the page: 1 raised, 0 flat, -1 sunk. A registered number, so it can move
+     between the three on a spring. An outer shadow can't turn into an inset one, but the shadows built from this number
+     shrink to nothing on one side while they grow on the other. */
+  @property --nm-depth {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
+  /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
+  [data-design="neumorphism"],
+  [data-design="neumorphism"] [data-theme] {
+    /* The page: a step lighter than the theme's deepest base color in light themes, a step darker in dark ones. */
+    --nm-bg: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.017) calc(c * 1.4) h),
+      oklch(from var(--ab-color-base-300) calc(l - 0.015) c h)
+    );
+    /* The lit side and the shaded side of everything. */
+    --nm-hi: light-dark(
+      oklch(100% 0 0 / 0.92),
+      oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / 0.7)
+    );
+    --nm-lo: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / 0.62),
+      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / 0.9)
+    );
+    /* A raised face is lighter at the top left; a dish is darker there. */
+    --nm-top: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.05) c h),
+      oklch(from var(--ab-color-base-300) calc(l + 0.015) c h)
+    );
+    --nm-bottom: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l - 0.02) calc(c * 1.7) h),
+      oklch(from var(--ab-color-base-300) calc(l - 0.04) c h)
+    );
+    --nm-soft-ink: color-mix(in oklab, var(--ab-color-base-content) 70%, var(--nm-bg));
+
+    /* Where the light is. --ab-light-angle points toward it, clockwise from the top (-45deg: the top left), and moves
+       when a script makes the light follow the mouse or the tilt of the phone. A shadow falls the other way: these are
+       its direction, scaled so the top left light gives exactly 1 and 1, the offsets this language was drawn with. A
+       face is lit on the side that faces the light. */
+    --nm-sx: calc(sin(var(--ab-light-angle)) * -1.41421356);
+    --nm-sy: calc(cos(var(--ab-light-angle)) * 1.41421356);
+    --nm-face-angle: calc(var(--ab-light-angle) + 190deg);
+
+    --nm-raise-lg:
+      calc(12px * var(--nm-sx)) calc(12px * var(--nm-sy)) 28px var(--nm-lo),
+      calc(-12px * var(--nm-sx)) calc(-12px * var(--nm-sy)) 28px var(--nm-hi);
+    --nm-raise:
+      calc(7px * var(--nm-sx)) calc(7px * var(--nm-sy)) 16px var(--nm-lo),
+      calc(-7px * var(--nm-sx)) calc(-7px * var(--nm-sy)) 16px var(--nm-hi);
+    --nm-raise-sm:
+      calc(4px * var(--nm-sx)) calc(4px * var(--nm-sy)) 10px var(--nm-lo),
+      calc(-4px * var(--nm-sx)) calc(-4px * var(--nm-sy)) 10px var(--nm-hi);
+    --nm-raise-xs:
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
+      calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
+    --nm-sink:
+      inset calc(5px * var(--nm-sx)) calc(5px * var(--nm-sy)) 11px var(--nm-lo),
+      inset calc(-5px * var(--nm-sx)) calc(-5px * var(--nm-sy)) 11px var(--nm-hi);
+    --nm-sink-sm:
+      inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 7px var(--nm-lo),
+      inset calc(-3px * var(--nm-sx)) calc(-3px * var(--nm-sy)) 7px var(--nm-hi);
+    --nm-sink-xs:
+      inset calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 4px var(--nm-lo),
+      inset calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 4px var(--nm-hi);
+    /* A fine groove cut into the page: a line of shade with a line of light under it. */
+    --nm-groove: inset 0 1px 0 var(--nm-lo), inset 0 2px 0 var(--nm-hi);
+    /* The two sides of a face, as see-through layers: the lit one and the shaded one. */
+    --nm-gloss: light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04));
+    --nm-shade: light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09));
+    --nm-convex: linear-gradient(var(--nm-face-angle), var(--nm-top), var(--nm-bottom));
+    --nm-concave: linear-gradient(var(--nm-face-angle), var(--nm-bottom), var(--nm-top));
+    /* The same faces as see-through layers, over a background color that can still change (on hover, say). */
+    --nm-sheen: linear-gradient(var(--nm-face-angle), var(--nm-gloss), var(--nm-shade));
+    --nm-dish: linear-gradient(var(--nm-face-angle), var(--nm-shade), var(--nm-gloss));
+    /* The gloss of a colored jewel: lighter at the top left, deeper at the bottom right, over any color. */
+    --nm-jewel: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.16), oklch(0% 0 0 / 0.1));
+    --nm-jewel-pressed: linear-gradient(var(--nm-face-angle), oklch(0% 0 0 / 0.18), oklch(100% 0 0 / 0.04));
+
+    /* Every surface is made of the page. */
+    --ab-color-base-100: var(--nm-bg);
+    --ab-color-base-200: var(--nm-bg);
+    /* The theme's neutral is a step off its base colors, which is the color of this page: things drawn in it (a dot, a
+       star, a line) would vanish. It moves a little toward the ink, keeping its own text readable on it. */
+    --ab-color-neutral: color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg));
+
+    /* How high raised surfaces look: every component's own shadow comes from these. */
+    --ab-elevation-1: var(--nm-raise-xs);
+    --ab-elevation-2: var(--nm-raise-sm);
+    --ab-elevation-3: var(--nm-raise);
+    --ab-elevation-4: var(--nm-raise-lg);
+  }
+
+  /* Things you press. Their shadow and their face are built from --nm-depth, so a press sinks in smoothly instead of
+     jumping from raised to pressed. Always four shadows in the same order: two outside (shade away from the light,
+     light toward it), which grow with the height, and two inside, which grow with the depth; the ones not in use
+     shrink to nothing. A patch sets how high (--nm-lift) and how deep (--nm-dip) its thing goes and the depth of each
+     state, and can give the shadows other colors (--nm-press-lo, --nm-press-hi, --nm-dip-lo, --nm-dip-hi). Built on
+     the element itself, because the depth is its own. */
+  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)),
+  [data-design="neumorphism"] :is(.toggle, .segmented)::before {
+    --nm-lift: 4px;
+    --nm-dip: 3px;
+    --nm-up: max(var(--nm-depth), 0);
+    --nm-down: max(-1 * var(--nm-depth), 0);
+    /* A shadow keeps its color until it is almost gone, then fades with its size. */
+    --nm-up-ink: calc(min(var(--nm-up) * 4, 1) * 100%);
+    --nm-down-ink: calc(min(var(--nm-down) * 4, 1) * 100%);
+    --nm-press:
+      calc(var(--nm-lift) * var(--nm-up) * var(--nm-sx)) calc(var(--nm-lift) * var(--nm-up) * var(--nm-sy))
+        calc(var(--nm-lift) * 2.5 * var(--nm-up))
+        color-mix(in oklab, var(--nm-press-lo, var(--nm-lo)) var(--nm-up-ink), transparent),
+      calc(var(--nm-lift) * var(--nm-up) * var(--nm-sx) * -1) calc(var(--nm-lift) * var(--nm-up) * var(--nm-sy) * -1)
+        calc(var(--nm-lift) * 2.5 * var(--nm-up))
+        color-mix(in oklab, var(--nm-press-hi, var(--nm-hi)) var(--nm-up-ink), transparent),
+      inset calc(var(--nm-dip) * var(--nm-down) * var(--nm-sx)) calc(var(--nm-dip) * var(--nm-down) * var(--nm-sy))
+        calc(var(--nm-dip) * 2.3 * var(--nm-down))
+        color-mix(in oklab, var(--nm-dip-lo, var(--nm-lo)) var(--nm-down-ink), transparent),
+      inset calc(var(--nm-dip) * var(--nm-down) * var(--nm-sx) * -1)
+        calc(var(--nm-dip) * var(--nm-down) * var(--nm-sy) * -1) calc(var(--nm-dip) * 2.3 * var(--nm-down))
+        color-mix(in oklab, var(--nm-dip-hi, var(--nm-hi)) var(--nm-down-ink), transparent);
+    /* The face turns with the depth: lit at the top left when raised, shaded there when sunk, even when flat. */
+    --nm-tilt: calc((clamp(-1, var(--nm-depth), 1) + 1) * 50%);
+    --nm-face: linear-gradient(
+      var(--nm-face-angle),
+      color-mix(in oklab, var(--nm-gloss) var(--nm-tilt), var(--nm-shade)),
+      color-mix(in oklab, var(--nm-shade) var(--nm-tilt), var(--nm-gloss))
+    );
+    --nm-jewel-face: linear-gradient(
+      var(--nm-face-angle),
+      color-mix(in oklab, oklch(100% 0 0 / 0.16) var(--nm-tilt), oklch(0% 0 0 / 0.18)),
+      color-mix(in oklab, oklch(0% 0 0 / 0.1) var(--nm-tilt), oklch(100% 0 0 / 0.04))
+    );
+    /* Down on the calm spring at once; back up a moment later, so even a quick tap shows the dip. Reduced motion
+       (--ab-motion-scale is 0) changes the depth at once. Patches add this to the element's own transitions. */
+    --nm-depth-delay: calc(60ms * var(--ab-motion-scale));
+    --nm-depth-move: --nm-depth calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
+      var(--nm-depth-delay);
+  }
+  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)):active {
+    --nm-depth-delay: 0s;
+  }
+
+  /* How much of the page ink a semantic color needs to be legible as text, as the theme says for each color. Patches
+     that print a color as text (a chosen tab, the current page) mix with it. Primary unless a color class says. */
+  [data-design="neumorphism"] {
+    --nm-ink: var(--ab-private-ink-primary);
+  }
+  [data-design="neumorphism"] [class*="-neutral"] {
+    --nm-ink: var(--ab-private-ink-neutral);
+  }
+  [data-design="neumorphism"] [class*="-secondary"] {
+    --nm-ink: var(--ab-private-ink-secondary);
+  }
+  [data-design="neumorphism"] [class*="-accent"] {
+    --nm-ink: var(--ab-private-ink-accent);
+  }
+  [data-design="neumorphism"] [class*="-info"] {
+    --nm-ink: var(--ab-private-ink-info);
+  }
+  [data-design="neumorphism"] [class*="-success"] {
+    --nm-ink: var(--ab-private-ink-success);
+  }
+  [data-design="neumorphism"] [class*="-warning"] {
+    --nm-ink: var(--ab-private-ink-warning);
+  }
+  [data-design="neumorphism"] [class*="-error"] {
+    --nm-ink: var(--ab-private-ink-error);
+  }
+
+  [data-design="neumorphism"] {
+    /* The dials' starting point: soft plastic is round. data-shape and data-density win. */
+    --ab-roundness: 1.6;
+
+    /* The motion profile (PACKS.md, Motion). Soft plastic moves calmly: every spring settles without overshoot
+       (printed by `node tools/spring-curve.ts 300ms 1 snappy`, `500ms 1 smooth`, `600ms 1 bouncy`). A press sinks all
+       the way in, and nothing squeezes or stretches: the plastic is firm. The light follows the mouse. */
+    --ab-spring-snappy-response: 300ms;
+    --ab-spring-snappy-damping: 1;
+    --ab-spring-snappy: linear(
+      0,
+      0.023,
+      0.0792,
+      0.1538,
+      0.2369,
+      0.3218,
+      0.4042,
+      0.4815,
+      0.5523,
+      0.616,
+      0.6724,
+      0.722,
+      0.765,
+      0.8021,
+      0.8339,
+      0.8611,
+      0.8841,
+      0.9035,
+      0.9198,
+      0.9335,
+      0.945,
+      0.9546,
+      0.9625,
+      0.9692,
+      0.9746,
+      0.9792,
+      0.9829,
+      0.986,
+      0.9885,
+      0.9906,
+      0.9923,
+      0.9937,
+      0.9949,
+      0.9958,
+      0.9966,
+      0.9972,
+      0.9978,
+      0.9982,
+      0.9985,
+      0.9988,
+      1
+    );
+    --ab-spring-snappy-duration: 0.442s;
+    --ab-spring-smooth-response: 500ms;
+    --ab-spring-smooth-damping: 1;
+    --ab-spring-smooth: linear(
+      0,
+      0.0229,
+      0.0789,
+      0.1533,
+      0.2362,
+      0.3209,
+      0.4031,
+      0.4803,
+      0.5511,
+      0.6147,
+      0.6712,
+      0.7208,
+      0.7639,
+      0.8011,
+      0.833,
+      0.8602,
+      0.8833,
+      0.9028,
+      0.9192,
+      0.933,
+      0.9445,
+      0.9542,
+      0.9622,
+      0.9688,
+      0.9744,
+      0.9789,
+      0.9827,
+      0.9858,
+      0.9884,
+      0.9905,
+      0.9922,
+      0.9936,
+      0.9948,
+      0.9958,
+      0.9966,
+      0.9972,
+      0.9977,
+      0.9981,
+      0.9985,
+      0.9988,
+      1
+    );
+    --ab-spring-smooth-duration: 0.735s;
+    --ab-spring-bouncy-response: 600ms;
+    --ab-spring-bouncy-damping: 1;
+    --ab-spring-bouncy: linear(
+      0,
+      0.0229,
+      0.0789,
+      0.1533,
+      0.2362,
+      0.3209,
+      0.4031,
+      0.4803,
+      0.5511,
+      0.6147,
+      0.6712,
+      0.7208,
+      0.7639,
+      0.8011,
+      0.833,
+      0.8602,
+      0.8833,
+      0.9028,
+      0.9192,
+      0.933,
+      0.9445,
+      0.9542,
+      0.9622,
+      0.9688,
+      0.9744,
+      0.9789,
+      0.9827,
+      0.9858,
+      0.9884,
+      0.9905,
+      0.9922,
+      0.9936,
+      0.9948,
+      0.9958,
+      0.9966,
+      0.9972,
+      0.9977,
+      0.9981,
+      0.9985,
+      0.9988,
+      1
+    );
+    --ab-spring-bouncy-duration: 0.882s;
+    --ab-press-depth: 1;
+    --ab-press-squish: 0;
+    --ab-drag-stretch: 0;
+    --ab-light-follow: pointer;
+
+    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
+       (shadow and backdrop only). Made of the page, lifted high by their own elevation, with a lit rim at the top left;
+       nothing shows through them. */
+    --ab-surface-overlay-fill: var(--nm-bg);
+    --ab-surface-overlay-edge: transparent;
+    --ab-surface-overlay-shadow: inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 0 var(--nm-hi);
+    --ab-surface-overlay-backdrop: none;
+
+    /* bar: navbar, toolbar, tab bar, sidebar. Made of the page and raised a little off it by their own elevation, with
+       no line around them; nothing shows through them. */
+    --ab-surface-bar-fill: var(--nm-bg);
+    --ab-surface-bar-edge: transparent;
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: none;
+
+    /* control: buttons (shadow only), carousel, sheet and app bar buttons. Raised; pressed sinks in. */
+    --ab-surface-control-fill: var(--nm-bg);
+    --ab-surface-control-shadow: var(--nm-raise-sm);
+    --ab-surface-control-shadow-pressed: var(--nm-sink-sm);
+
+    /* container: cards (not the soft and outline looks). Raised high, with no line: the shadows draw the edge. */
+    --ab-surface-container-fill: var(--nm-bg);
+    --ab-surface-container-edge: transparent;
+    --ab-surface-container-shadow: var(--nm-raise-lg);
+
+    /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Pressed in, with
+       no line around it: the shadows draw the edge. */
+    --ab-surface-well-fill: var(--nm-bg);
+    --ab-surface-well-edge: transparent;
+    --ab-surface-well-shadow: var(--nm-sink);
+  }
+
+  /* Forced colors: the system draws the edges, and shadows are dropped by the browser. Gradients would hide the
+     system's colors, so the patches drop them there too. */
+}

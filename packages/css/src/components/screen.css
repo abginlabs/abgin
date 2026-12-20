@@ -37,7 +37,6 @@
   }
   /* A card that grows into its screen gives a little under the finger first, as on iOS. */
   .screen-zoom {
-    -webkit-tap-highlight-color: transparent;
     transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   .screen-zoom:where(:active:not([aria-disabled="true"])) {

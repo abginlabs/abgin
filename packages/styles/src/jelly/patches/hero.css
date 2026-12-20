@@ -1,0 +1,7 @@
+/* Hero, Jelly: the picture is a still jelly panel. */
+
+@layer abgin.design {
+  [data-design="jelly"] .hero-media {
+    box-shadow: var(--jl-still-lg);
+  }
+}

@@ -81,7 +81,7 @@
       );
 
     background-color: color-mix(
-      in oklch,
+      in oklab,
       var(--ab-btn-fg) calc(var(--ab-private-state-mix) - var(--ab-private-btn-press) * var(--ab-private-btn-lift)),
       var(--ab-btn-bg)
     );

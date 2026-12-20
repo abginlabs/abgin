@@ -1,0 +1,263 @@
+// What the gallery page and its frames share: the look in the address, and the markup of a component with a color,
+// size, variant, shape, option or state applied. The markup is the documentation playground's, so the gallery shows
+// every component the way the docs show it. Development only.
+
+import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape } from "@abgin/core/config";
+import registry from "@abgin/css/components.json" with { type: "json" };
+import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
+import { dress } from "./clay-art/pictures.ts";
+import type { Light, LightFollow, LightState } from "@abgin/styles/light";
+
+export interface Component {
+  readonly name: string;
+  readonly base: string;
+  readonly category: string;
+  readonly modifiers: {
+    readonly color: boolean;
+    readonly size: readonly string[];
+    readonly variant: readonly string[];
+    readonly shape: readonly string[];
+    readonly layout: readonly string[];
+    readonly own: readonly string[];
+  };
+}
+
+/** The languages the gallery offers: the two of @abgin/css, then the four of @abgin/styles (preview). */
+export const DESIGNS = [
+  ["standard", "Standard"],
+  ["glass", "Glass"],
+  ["neumorphism", "Neumorphism"],
+  ["clay", "Clay"],
+  ["jelly", "Jelly"],
+  ["skeuo", "Skeuo"],
+] as const;
+export type DesignName = (typeof DESIGNS)[number][0];
+
+/** The script a language in progress can bring (its manifest names it as `engine`): it starts the pack's motion. */
+export interface PackEngine {
+  start(
+    region: HTMLElement,
+    options?: { readonly follow?: LightFollow; readonly onLight?: (light: LightState) => void },
+  ): { readonly profile: LightFollow; readonly light: Light };
+  /** Motion of the style's own that needs no light (Clay's stretch): started in a document, such as a frame's. */
+  watch?(doc: Document): void;
+}
+
+/** The engines of the styles of @abgin/styles, loaded when the gallery first shows the style. */
+const ENGINES: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
+  neumorphism: () => import("@abgin/styles/neumorphism/engine"),
+  clay: () => import("@abgin/styles/clay/engine"),
+  jelly: () => import("@abgin/styles/jelly/engine"),
+  skeuo: () => import("@abgin/styles/skeuo/engine"),
+};
+
+/** The engine of a style, if it has one: Standard and Glass have none. */
+export async function loadEngine(design: DesignName): Promise<PackEngine | undefined> {
+  return ENGINES[design]?.();
+}
+
+export const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];
+export const THEMES = ["light", "dark"] as const;
+export type ThemeName = (typeof THEMES)[number];
+
+export const components = (registry.components as readonly Component[]).filter((c) => SPECIMENS[c.name]);
+export const specimenOf = (c: Component): Specimen => SPECIMENS[c.name] as Specimen;
+/** Bars, shells and phone screens lay out a whole page: each gets a frame of its own. */
+export const needsFrame = (s: Specimen): boolean => s.layout === "page" || s.phone === true;
+/**
+ * The CSS the specimens need. Each component's own CSS is scoped to its section (`#<name>`), so a rule written for
+ * one specimen doesn't reach another; a frame passes its component alone and needs no scope.
+ */
+export const specimenCss = (only?: Component): string =>
+  (only ? [only] : components)
+    .map((c) => {
+      const css = specimenOf(c).css;
+      if (!css) return "";
+      return only ? css : `@scope (#${c.name}) {\n${css}\n}`;
+    })
+    .filter(Boolean)
+    .join("\n");
+
+export interface Look {
+  design: DesignName;
+  /** `both` shows light and dark side by side. */
+  theme: ThemeName | "both";
+  shape: Shape;
+  density: Density;
+  dir: Direction;
+  /** A picture behind the components. On by default for Glass only. */
+  picture: boolean;
+  /** The light that follows the mouse, in a language whose motion profile asks for one. On unless `light=off`. */
+  light: boolean;
+  /** Jelly's mode: see-through (the default) or solid gummy color. */
+  jelly: JellyMode;
+}
+
+export const JELLY_MODES = ["transparent", "opaque"] as const;
+export type JellyMode = (typeof JELLY_MODES)[number];
+
+const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
+  values.find((v) => v === value) ?? fallback;
+
+export function lookFrom(search: string): Look {
+  const q = new URLSearchParams(search);
+  const design = pick(
+    DESIGNS.map(([name]) => name),
+    q.get("design"),
+    "standard",
+  );
+  return {
+    design,
+    theme: pick(["both", ...THEMES], q.get("theme"), "both"),
+    shape: pick(SHAPES, q.get("shape"), "regular"),
+    density: pick(DENSITIES, q.get("density"), "regular"),
+    dir: pick(["ltr", "rtl"] as const, q.get("dir"), "ltr"),
+    picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
+    light: q.get("light") !== "off",
+    jelly: pick(JELLY_MODES, q.get("jelly"), "transparent"),
+  };
+}
+
+/** The address of a look; the defaults stay out of it. */
+export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {}): string {
+  const q = new URLSearchParams();
+  if (look.design !== "standard") q.set("design", look.design);
+  if (look.theme !== "both") q.set("theme", look.theme);
+  if (look.shape !== "regular") q.set("shape", look.shape);
+  if (look.density !== "regular") q.set("density", look.density);
+  if (look.dir !== "ltr") q.set("dir", look.dir);
+  if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
+  if (!look.light) q.set("light", "off");
+  if (look.jelly !== "transparent") q.set("jelly", look.jelly);
+  for (const [name, value] of Object.entries(extra)) q.set(name, value);
+  return q.size ? `?${q.toString()}` : "";
+}
+
+/** Puts a region in a language and a theme (`auto` follows the system), with the dials, the way an application would. */
+export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "auto"): void {
+  configure(
+    {
+      design: look.design,
+      theme,
+      shape: look.shape,
+      density: look.density,
+      direction: look.dir,
+      quality: "lite",
+      // Jelly's opaque mode is the framework's reduced transparency.
+      transparency: look.design === "jelly" && look.jelly === "opaque" ? "reduced" : null,
+    },
+    { root },
+  );
+  // Regular is where every language starts, so it leaves the dial to the language: one may start rounder or denser.
+  if (look.shape === "regular") root.removeAttribute("data-shape");
+  if (look.density === "regular") root.removeAttribute("data-density");
+  root.classList.toggle("picture", look.picture);
+}
+
+export interface Choice {
+  readonly color?: string;
+  readonly size?: string;
+  readonly variant?: string;
+  readonly shape?: string;
+  readonly option?: string;
+  readonly state?: string;
+  /** Show the menus, popovers and dialogs open, in place, so they can be looked at without clicking. */
+  readonly open?: boolean;
+}
+
+/** Whether the component has a panel that opens: a popover or a dialog. */
+export const opens = (c: Component): boolean => /\spopover[\s=>]|<dialog[\s>]/.test(specimenOf(c).html);
+
+/** The component's markup with what is chosen: on every element that carries its base class, as the docs do. */
+export function markup(c: Component, choice: Choice): DocumentFragment {
+  const template = document.createElement("template");
+  const s = specimenOf(c);
+  template.innerHTML = s.html;
+  drawIcons(template.content);
+  const root = template.content;
+  const m = c.modifiers;
+  const swap = (element: Element, family: readonly string[], word: string): void => {
+    for (const each of family) element.classList.remove(`${c.base}-${each}`);
+    if (word && word !== "md") element.classList.add(`${c.base}-${word}`);
+  };
+  for (const element of root.querySelectorAll(`[class~="${c.base}"]`)) {
+    if (choice.color !== undefined) swap(element, COLORS, choice.color);
+    if (choice.size !== undefined) swap(element, m.size, choice.size);
+    if (choice.variant !== undefined) swap(element, m.variant, choice.variant);
+    if (choice.shape !== undefined) swap(element, m.shape, choice.shape);
+    if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
+  }
+  if (choice.state) s.states?.[choice.state]?.(root);
+  // Clay's own pictures, where a picture belongs; they show only in Clay.
+  dress(root);
+  if (choice.open) {
+    // In the page's flow rather than the top layer: as many can be open as the gallery shows.
+    for (const panel of root.querySelectorAll("[popover]")) {
+      panel.removeAttribute("popover");
+      panel.classList.add("g-open");
+    }
+    for (const dialog of root.querySelectorAll("dialog")) {
+      dialog.setAttribute("open", "");
+      dialog.classList.add("g-open");
+    }
+  }
+  return root;
+}
+
+const REFERENCES = [
+  "for",
+  "aria-controls",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-owns",
+  "aria-activedescendant",
+  "aria-details",
+  "aria-errormessage",
+  "popovertarget",
+  "commandfor",
+  "list",
+  "form",
+  "headers",
+];
+
+/** Gives every id (and every radio group and accordion) a suffix, so the same markup can be on the page many times. */
+export function uniquify(root: DocumentFragment | Element, suffix: string): void {
+  const ids = new Set<string>();
+  for (const element of root.querySelectorAll("[id]")) {
+    ids.add(element.id);
+    element.id = `${element.id}-${suffix}`;
+  }
+  for (const name of REFERENCES)
+    for (const element of root.querySelectorAll(`[${name}]`)) {
+      const value = element.getAttribute(name) ?? "";
+      element.setAttribute(
+        name,
+        value
+          .split(/\s+/)
+          .map((token) => (ids.has(token) ? `${token}-${suffix}` : token))
+          .join(" "),
+      );
+    }
+  for (const element of root.querySelectorAll("a[href^='#']")) {
+    const target = element.getAttribute("href")?.slice(1) ?? "";
+    if (ids.has(target)) element.setAttribute("href", `#${target}-${suffix}`);
+  }
+  for (const element of root.querySelectorAll("input[type=radio][name], details[name]"))
+    element.setAttribute("name", `${element.getAttribute("name") ?? ""}-${suffix}`);
+}
+
+export const title = (name: string): string =>
+  (
+    ({
+      appbar: "App bar",
+      join: "Button group",
+      kbd: "Keyboard key",
+      list: "Grouped list",
+      search: "Search field",
+      segmented: "Segmented control",
+      shell: "Application shell",
+      swipe: "Swipe actions",
+      tabbar: "Tab bar",
+    }) as Record<string, string>
+  )[name] ?? (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");

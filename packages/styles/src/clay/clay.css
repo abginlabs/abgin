@@ -1,0 +1,466 @@
+/*
+  Clay, a style of @abgin/styles (preview): @abgin/styles/clay.css, or base.css and the patches one by one. Its
+  rounded typeface is Nunito when the page loads @abgin/styles/fonts/nunito.css, and the system's rounded font when not.
+
+  The idea: soft modelling clay. Thick, puffy, rounded things float a little above a calm pale page. Each one has a
+  wide, soft shadow that falls mostly down and away from the light, tinted by its own color, and two shades inside: a
+  bright rim on the edge that faces the light and a soft shade on the far edge, so it looks inflated. Clay is cheerful:
+  strong colored pills with a lighter top and a glow of their color, pastel tints for everything soft, white puffy
+  tiles for icons, big corners (squircles where the browser draws them) and a rounded typeface.
+
+  The light comes from --ab-light-angle, as in Neumorphism, so it can follow the mouse. Clay's colors are its own:
+  the pack sets the page, the surfaces and the semantic colors, in light and dark.
+
+  The slots carry what they can. What they can't say is in patches/<component>.css, listed in clay.json.
+*/
+@layer abgin.design {
+  /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
+  [data-design="clay"],
+  [data-design="clay"] [data-theme] {
+    /* The page, the slabs on it (cards, bars, overlays), the wells pressed into it (grooves are the small, deeper ones:
+       tracks, empty checkboxes), and the white clay of plain things. */
+    --cl-page: light-dark(oklch(96.4% 0.016 290), oklch(25% 0.06 290));
+    --cl-slab: light-dark(oklch(99.2% 0.007 290), oklch(31% 0.065 290));
+    --cl-well: light-dark(oklch(93.2% 0.022 290), oklch(20.5% 0.05 290));
+    --cl-groove: light-dark(oklch(89.5% 0.035 290), oklch(19% 0.05 290));
+    --cl-white: light-dark(oklch(99.6% 0.005 290), oklch(37% 0.07 290));
+    --cl-ink: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
+    --cl-soft-ink: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
+
+    /* The shadow under things, the rim of light inside the lit edge, the shade inside the far edge. */
+    --cl-drop: light-dark(oklch(50% 0.14 290 / 0.26), oklch(5% 0.03 290 / 0.6));
+    --cl-hi: light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.12));
+    --cl-lo: light-dark(oklch(55% 0.09 290 / 0.14), oklch(0% 0 0 / 0.3));
+    --cl-lo-deep: light-dark(oklch(50% 0.1 290 / 0.22), oklch(0% 0 0 / 0.5));
+
+    /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
+       is one step away from it, the way shadows fall; the face is lit on the side that faces it. */
+    --cl-sx: calc(sin(var(--ab-light-angle)) * -1);
+    --cl-sy: cos(var(--ab-light-angle));
+    --cl-face-angle: calc(var(--ab-light-angle) + 180deg);
+
+    /* A puff: the drop shadow (mostly down, a little away from the light), the lit rim and the far shade inside. */
+    --cl-puff-xs:
+      calc(1.2px * var(--cl-sx)) calc(1px + 1.5px * var(--cl-sy)) 6px -1px var(--cl-drop),
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px var(--cl-hi),
+      inset calc(-2px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px var(--cl-lo);
+    --cl-puff-sm:
+      calc(2.5px * var(--cl-sx)) calc(3px + 3px * var(--cl-sy)) 14px -3px var(--cl-drop),
+      inset calc(1.5px * var(--cl-sx)) calc(2px * var(--cl-sy)) 2px var(--cl-hi),
+      inset calc(-3px * var(--cl-sx)) calc(-4px * var(--cl-sy)) 8px var(--cl-lo);
+    --cl-puff:
+      calc(5px * var(--cl-sx)) calc(7px + 6px * var(--cl-sy)) 28px -6px var(--cl-drop),
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px var(--cl-hi),
+      inset calc(-5px * var(--cl-sx)) calc(-7px * var(--cl-sy)) 14px var(--cl-lo);
+    --cl-puff-lg:
+      calc(8px * var(--cl-sx)) calc(12px + 10px * var(--cl-sy)) 44px -10px var(--cl-drop),
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px var(--cl-hi),
+      inset calc(-8px * var(--cl-sx)) calc(-10px * var(--cl-sy)) 20px var(--cl-lo);
+    --cl-puff-xl:
+      calc(12px * var(--cl-sx)) calc(20px + 14px * var(--cl-sy)) 64px -12px var(--cl-drop),
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px var(--cl-hi),
+      inset calc(-10px * var(--cl-sx)) calc(-12px * var(--cl-sy)) 26px var(--cl-lo);
+    /* A well pressed into the clay: the shade inside the lit edge, a little light on the far one. */
+    --cl-sink:
+      inset calc(3px * var(--cl-sx)) calc(4px * var(--cl-sy)) 8px var(--cl-lo-deep),
+      inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px var(--cl-hi);
+    --cl-sink-sm:
+      inset calc(2px * var(--cl-sx)) calc(2px * var(--cl-sy)) 5px var(--cl-lo-deep),
+      inset calc(-1px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px var(--cl-hi);
+    /* The sheen: a soft, blurred spot of light on the side of a puffy thing that faces the light, as on a polished
+       ball of clay. It moves with the light. Small things carry it in their face; big slabs a wider, fainter one. */
+    --cl-shine: light-dark(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0.12));
+    --cl-sheen: radial-gradient(
+      62% 52% at calc(50% - 26% * var(--cl-sx)) calc(50% - 34% * var(--cl-sy)),
+      var(--cl-shine),
+      oklch(100% 0 0 / 0) 72%
+    );
+    --cl-sheen-wide: radial-gradient(
+      75% 60% at calc(50% - 32% * var(--cl-sx)) calc(50% - 42% * var(--cl-sy)),
+      light-dark(oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.06)),
+      oklch(100% 0 0 / 0) 75%
+    );
+    /* The face of a puffy thing: the sheen, then lighter toward the light, a touch deeper away from it, over any
+       color. */
+    --cl-face:
+      var(--cl-sheen),
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.22), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.05));
+    --cl-face-strong:
+      var(--cl-sheen),
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0.04) 50%, oklch(0% 0 0 / 0.08));
+
+    /* Clay's own colors: strong ones to fill pills and badges, legible as text on the page too. */
+    --ab-color-primary: light-dark(oklch(50% 0.2 290), oklch(77% 0.14 290));
+    --ab-color-primary-content: light-dark(oklch(99% 0.01 290), oklch(20% 0.06 290));
+    --ab-color-secondary: light-dark(oklch(57% 0.19 350), oklch(74% 0.14 350));
+    --ab-color-secondary-content: light-dark(oklch(99% 0.01 350), oklch(20% 0.06 350));
+    --ab-color-accent: light-dark(oklch(54% 0.11 185), oklch(76% 0.12 185));
+    --ab-color-accent-content: light-dark(oklch(99% 0.01 185), oklch(20% 0.05 185));
+    --ab-color-info: light-dark(oklch(54% 0.14 245), oklch(75% 0.12 245));
+    --ab-color-info-content: light-dark(oklch(99% 0.01 245), oklch(20% 0.05 245));
+    --ab-color-success: light-dark(oklch(54% 0.15 152), oklch(76% 0.15 152));
+    --ab-color-success-content: light-dark(oklch(99% 0.01 152), oklch(20% 0.05 152));
+    --ab-color-warning: light-dark(oklch(82% 0.15 85), oklch(83% 0.14 85));
+    --ab-color-warning-content: light-dark(oklch(26% 0.06 70), oklch(22% 0.05 70));
+    --ab-color-error: light-dark(oklch(56% 0.19 22), oklch(73% 0.15 22));
+    --ab-color-error-content: light-dark(oklch(99% 0.01 22), oklch(20% 0.05 22));
+    --ab-color-neutral: light-dark(oklch(36% 0.06 280), oklch(86% 0.03 290));
+    --ab-color-neutral-content: light-dark(oklch(99% 0.01 290), oklch(22% 0.05 290));
+    /* As text, each color takes a third of the ink, so it reads at AA on the page and on its own pastel; warning is too
+       light for text: more than half ink. --cl-ink-share is the same share for Clay's own colored text. */
+    --ab-private-ink-primary: 35%;
+    --ab-private-ink-secondary: 35%;
+    --ab-private-ink-accent: 35%;
+    --ab-private-ink-info: 35%;
+    --ab-private-ink-success: 35%;
+    --ab-private-ink-warning: 60%;
+    --ab-private-ink-error: 35%;
+    --ab-private-ink-neutral: 35%;
+    --cl-ink-share: 35%;
+
+    /* The page and its surfaces. */
+    --ab-color-base-100: var(--cl-page);
+    --ab-color-base-200: var(--cl-well);
+    --ab-color-base-300: light-dark(oklch(89% 0.03 290), oklch(16% 0.04 290));
+    --ab-color-base-content: var(--cl-ink);
+    --ab-color-muted: var(--cl-soft-ink);
+    --ab-color-border: light-dark(oklch(89% 0.03 290), oklch(35% 0.06 290));
+    --ab-color-border-strong: light-dark(oklch(80% 0.05 290), oklch(45% 0.07 290));
+    --ab-color-scrim: light-dark(oklch(40% 0.08 290 / 0.28), oklch(5% 0.03 290 / 0.6));
+
+    /* How high raised surfaces look: every component's own shadow comes from these. */
+    --ab-elevation-1: var(--cl-puff-xs);
+    --ab-elevation-2: var(--cl-puff-sm);
+    --ab-elevation-3: var(--cl-puff);
+    --ab-elevation-4: var(--cl-puff-xl);
+  }
+
+  /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is
+     mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
+  [data-design="clay"],
+  [data-design="clay"] [data-theme] {
+    --cl-tint-base: light-dark(var(--cl-white), oklch(29% 0.03 290));
+  }
+  [data-design="clay"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) 18%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-primary) 30%, var(--cl-tint-base))
+    );
+  }
+  [data-design="clay"] [class*="-secondary"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-secondary) 18%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-secondary) 30%, var(--cl-tint-base))
+    );
+  }
+  [data-design="clay"] [class*="-accent"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-accent) 18%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-accent) 30%, var(--cl-tint-base))
+    );
+  }
+  [data-design="clay"] [class*="-info"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-info) 18%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-info) 30%, var(--cl-tint-base))
+    );
+  }
+  [data-design="clay"] [class*="-success"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-success) 18%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-success) 30%, var(--cl-tint-base))
+    );
+  }
+  [data-design="clay"] [class*="-warning"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-warning) 32%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-warning) 30%, var(--cl-tint-base))
+    );
+  }
+  [data-design="clay"] [class*="-error"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-error) 18%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-error) 30%, var(--cl-tint-base))
+    );
+  }
+  /* Warning text needs more ink than the other colors. */
+  [data-design="clay"] [class*="-warning"] {
+    --cl-ink-share: 60%;
+  }
+  [data-design="clay"] [class*="-neutral"] {
+    --cl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-neutral) 10%, var(--cl-white)),
+      color-mix(in oklab, var(--ab-color-neutral) 12%, var(--cl-tint-base))
+    );
+  }
+
+  /* Big slabs carry the wide sheen. Weaker than any patch, so a slab that paints its own face keeps it. */
+  [data-design="clay"]
+    :where(
+      .card,
+      .stat,
+      .modal,
+      .sheet,
+      .drawer,
+      .toast,
+      .list,
+      .menu,
+      .navbar,
+      .toolbar,
+      .appbar,
+      .command,
+      .accordion,
+      .table
+    ) {
+    background-image: var(--cl-sheen-wide);
+  }
+
+  /* Things you press: a puff built on the element, from its own color (--cl-tone), so the shadow under a violet pill is
+     violet. --cl-height says how high it floats; a press brings it down, a hover lifts it a little. */
+  [data-design="clay"]
+    :is(.btn:not(.btn-ghost, .btn-link), .chip, .tile, .checkbox, .radio, .tab, .pagination :is(a, button)),
+  [data-design="clay"] :is(.toggle, .segmented)::before {
+    --cl-tone: var(--cl-white);
+    --cl-height: 1;
+    --cl-tone-drop: light-dark(
+      oklch(from var(--cl-tone) calc(l - 0.3) calc(c * 1.1 + 0.06) h / 0.36),
+      oklch(from var(--cl-tone) 0.06 calc(c * 0.6) h / 0.65)
+    );
+    --cl-tone-lo: oklch(from var(--cl-tone) calc(l - 0.22) calc(c * 1.1 + 0.02) h / 0.4);
+    --cl-tone-hi: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.3));
+    --cl-object:
+      calc(4px * var(--cl-height) * var(--cl-sx)) calc((5px + 4px * var(--cl-sy)) * var(--cl-height))
+        calc(8px + 10px * var(--cl-height)) -4px var(--cl-tone-drop),
+      inset calc(1.5px * var(--cl-sx)) calc(2px * var(--cl-sy)) 2px var(--cl-tone-hi),
+      inset calc(-3px * var(--cl-sx)) calc(-4px * var(--cl-sy)) 8px var(--cl-tone-lo);
+  }
+
+  [data-design="clay"] {
+    /* A chosen row (menus, lists, sidebars): a soft violet glow around its edge. */
+    --cl-chosen:
+      0 0 0 1.5px color-mix(in oklch, var(--ab-color-primary) 18%, transparent),
+      0 2px 12px -3px color-mix(in oklch, var(--ab-color-primary) 40%, transparent);
+    /* The dials' starting point: clay is round. data-shape and data-density win. */
+    --ab-roundness: 1.8;
+    /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
+    --cl-pill: calc(var(--ab-radius-control) * 3);
+    /* The motion profile (PACKS.md, Motion). Clay is soft and springy: a press squashes it (wider and flatter) and it
+       bounces back past its shape before it settles; a dragged knob stretches with the speed of the drag (engine.ts);
+       the light follows the mouse. The curves come from tools/spring-curve.ts. */
+    --ab-spring-snappy-response: 350ms;
+    --ab-spring-snappy-damping: 0.7;
+    --ab-spring-snappy: linear(
+      0,
+      0.0294,
+      0.1036,
+      0.2051,
+      0.3198,
+      0.4375,
+      0.5508,
+      0.6546,
+      0.7461,
+      0.824,
+      0.8881,
+      0.9389,
+      0.9778,
+      1.0061,
+      1.0255,
+      1.0376,
+      1.044,
+      1.046,
+      1.0448,
+      1.0415,
+      1.0369,
+      1.0317,
+      1.0263,
+      1.021,
+      1.0162,
+      1.012,
+      1.0083,
+      1.0054,
+      1.003,
+      1.0011,
+      0.9998,
+      0.9989,
+      0.9983,
+      0.998,
+      0.9979,
+      0.9979,
+      0.9981,
+      0.9983,
+      0.9985,
+      0.9988,
+      1
+    );
+    --ab-spring-snappy-duration: 0.574s;
+    --ab-spring-smooth-response: 450ms;
+    --ab-spring-smooth-damping: 0.75;
+    --ab-spring-smooth: linear(
+      0,
+      0.0181,
+      0.0653,
+      0.1325,
+      0.2121,
+      0.2983,
+      0.3863,
+      0.4726,
+      0.5547,
+      0.6309,
+      0.7,
+      0.7616,
+      0.8154,
+      0.8616,
+      0.9006,
+      0.9329,
+      0.9592,
+      0.9801,
+      0.9962,
+      1.0083,
+      1.0169,
+      1.0228,
+      1.0263,
+      1.028,
+      1.0283,
+      1.0276,
+      1.0261,
+      1.0241,
+      1.0217,
+      1.0193,
+      1.0168,
+      1.0144,
+      1.0121,
+      1.01,
+      1.008,
+      1.0064,
+      1.0049,
+      1.0036,
+      1.0026,
+      1.0017,
+      1
+    );
+    --ab-spring-smooth-duration: 0.573s;
+    --ab-spring-bouncy-response: 500ms;
+    --ab-spring-bouncy-damping: 0.55;
+    --ab-spring-bouncy: linear(
+      0,
+      0.0442,
+      0.1552,
+      0.3043,
+      0.4677,
+      0.6276,
+      0.7717,
+      0.8926,
+      0.987,
+      1.0548,
+      1.0981,
+      1.1205,
+      1.1263,
+      1.1198,
+      1.1052,
+      1.0862,
+      1.0655,
+      1.0454,
+      1.0274,
+      1.0124,
+      1.0008,
+      0.9925,
+      0.9873,
+      0.9846,
+      0.9841,
+      0.985,
+      0.9869,
+      0.9893,
+      0.992,
+      0.9945,
+      0.9967,
+      0.9986,
+      1,
+      1.001,
+      1.0016,
+      1.002,
+      1.002,
+      1.0019,
+      1.0016,
+      1.0013,
+      1
+    );
+    --ab-spring-bouncy-duration: 1.005s;
+    --ab-press-depth: 0.6;
+    --ab-press-squish: 0.6;
+    --ab-drag-stretch: 0.5;
+    --ab-light-follow: pointer;
+
+    /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */
+    --ab-font-sans:
+      "Abgin Nunito", Nunito, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
+       (shadow and backdrop only). Big puffy slabs, floating high by their own elevation; nothing shows through. */
+    --ab-surface-overlay-fill: var(--cl-slab);
+    --ab-surface-overlay-edge: transparent;
+    --ab-surface-overlay-shadow:
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px var(--cl-hi),
+      inset calc(-8px * var(--cl-sx)) calc(-10px * var(--cl-sy)) 20px var(--cl-lo);
+    --ab-surface-overlay-backdrop: none;
+
+    /* bar: navbar, toolbar, tab bar, sidebar. Clay strips, puffy and floating a little. */
+    --ab-surface-bar-fill: var(--cl-slab);
+    --ab-surface-bar-edge: transparent;
+    --ab-surface-bar-shadow:
+      inset calc(1.5px * var(--cl-sx)) calc(2px * var(--cl-sy)) 2px var(--cl-hi),
+      inset calc(-4px * var(--cl-sx)) calc(-6px * var(--cl-sy)) 12px var(--cl-lo);
+    --ab-surface-bar-backdrop: none;
+
+    /* control: buttons (shadow only), carousel, sheet and app bar buttons. White puffy clay. */
+    --ab-surface-control-fill: var(--cl-white);
+    --ab-surface-control-shadow: var(--cl-puff-sm);
+    --ab-surface-control-shadow-pressed: var(--cl-puff-xs);
+
+    /* container: cards (not the soft and outline looks). Big puffy slabs. */
+    --ab-surface-container-fill: var(--cl-slab);
+    --ab-surface-container-edge: transparent;
+    --ab-surface-container-shadow: var(--cl-puff-lg);
+
+    /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Pressed into the
+       clay. */
+    --ab-surface-well-fill: var(--cl-well);
+    --ab-surface-well-edge: transparent;
+    --ab-surface-well-shadow: var(--cl-sink);
+  }
+
+  /* Squircle corners where the browser draws them: smoother than round, as clay is. Pills and round things stay round. */
+  @supports (corner-shape: squircle) {
+    [data-design="clay"]
+      :is(
+        .btn-square,
+        .card,
+        .tile,
+        .alert,
+        .textarea,
+        .menu,
+        .modal,
+        .sheet,
+        .drawer,
+        .toast,
+        .navbar,
+        .tabbar,
+        .toolbar,
+        .list,
+        .table,
+        .stat,
+        .kbd,
+        .avatar:not(.avatar-circle),
+        .list-leading,
+        .command
+      ) {
+      corner-shape: squircle;
+    }
+  }
+
+  /* Cards and slabs: squircles look less round than circles of the same radius, so they get a bigger one. */
+  @supports (corner-shape: squircle) {
+    [data-design="clay"] {
+      --ab-radius-container: calc(1.35rem * var(--ab-roundness, 1));
+    }
+  }
+}

@@ -1,0 +1,136 @@
+/* Knob, Skeuo: a machined control knob. On slate it is gunmetal; on white ceramic a white ceramic cap. Its edge is
+   knurled for the grip, its face has fine turned rings, and a lit line of its color marks where it points. Round it, a
+   ring of tick marks at every tenth, and the arc of the value lit in the color in a dark groove, brightest where it
+   points. It turns firmly,
+   with no give. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .knob {
+    --sk-tick: light-dark(oklch(50% 0.015 265 / 0.6), oklch(88% 0.01 275 / 0.45));
+    --ab-knob-track: var(--sk-groove);
+    --ab-knob-gap: calc(var(--ab-knob-size) * 0.09);
+    --ab-knob-needle: color-mix(in oklab, var(--sk-ink) 15%, var(--ab-knob-fill));
+    --ab-knob-needle-from: 18%;
+    --ab-knob-needle-length: 24%;
+    --sk-cap-top: light-dark(oklch(100% 0 0), var(--sk-metal-top));
+    --sk-cap-bottom: light-dark(oklch(92% 0.005 265), var(--sk-metal-bottom));
+  }
+  [data-design="skeuo"] .knob-label {
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: var(--sk-engrave);
+  }
+  /* The arc sits in a groove, lit along its length: the colored part grows brighter toward where the knob points. */
+  [data-design="skeuo"] .knob[data-abgin-knob]::before {
+    background: conic-gradient(
+      from 225deg,
+      color-mix(in oklab, var(--ab-knob-fill) 55%, var(--ab-knob-track)) 0,
+      var(--ab-knob-fill) calc(270deg * var(--ab-knob-value, 0.5)),
+      var(--ab-knob-track) 0 270deg,
+      transparent 0
+    );
+  }
+  /* The ticks: a ring of marks in the gap between the cap and the arc, at every tenth. */
+  [data-design="skeuo"] .knob[data-abgin-knob]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    inline-size: var(--ab-knob-size);
+    block-size: var(--ab-knob-size);
+    margin-inline: auto;
+    border-radius: var(--ab-radius-pill);
+    background: conic-gradient(
+      from 224.1deg,
+      var(--sk-tick) 0 1.8deg,
+      transparent 0 27deg,
+      var(--sk-tick) 0 28.8deg,
+      transparent 0 54deg,
+      var(--sk-tick) 0 55.8deg,
+      transparent 0 81deg,
+      var(--sk-tick) 0 82.8deg,
+      transparent 0 108deg,
+      var(--sk-tick) 0 109.8deg,
+      transparent 0 135deg,
+      var(--sk-tick) 0 136.8deg,
+      transparent 0 162deg,
+      var(--sk-tick) 0 163.8deg,
+      transparent 0 189deg,
+      var(--sk-tick) 0 190.8deg,
+      transparent 0 216deg,
+      var(--sk-tick) 0 217.8deg,
+      transparent 0 243deg,
+      var(--sk-tick) 0 244.8deg,
+      transparent 0 270deg,
+      var(--sk-tick) 0 271.8deg,
+      transparent 0
+    );
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--ab-knob-arc) - var(--ab-knob-gap) * 0.75),
+      #000 0 calc(100% - var(--ab-knob-arc) - var(--ab-knob-gap) * 0.15),
+      transparent 0
+    );
+    pointer-events: none;
+  }
+  /* The cap: knurled edge, turned face, a lit rim at the top and its shadow on the plate. */
+  [data-design="skeuo"] .knob[data-abgin-knob] .knob-input {
+    background-color: var(--sk-cap-bottom);
+    background-image:
+      radial-gradient(circle closest-side, transparent 0 78%, oklch(0% 0 0 / 0.22) 78.5%, transparent 80.5%),
+      repeating-radial-gradient(circle, oklch(100% 0 0 / 0.07) 0 1px, oklch(0% 0 0 / 0.035) 1px 2px), var(--sk-sheen),
+      radial-gradient(
+        circle closest-side at 50% 50%,
+        var(--sk-cap-top) 0,
+        var(--sk-cap-bottom) 72%,
+        var(--sk-cap-bottom) 79%,
+        transparent 79.5%
+      ),
+      repeating-conic-gradient(oklch(0% 0 0 / 0.22) 0 3deg, oklch(100% 0 0 / 0.3) 3deg 6deg);
+    box-shadow:
+      inset 0 1px 0 light-dark(oklch(100% 0 0), oklch(100% 0 0 / 0.5)),
+      inset 0 -1px 1px oklch(0% 0 0 / 0.2),
+      0 0 0 1px var(--sk-edge),
+      0 2px 0 var(--sk-side),
+      calc(2px * var(--sk-sx)) calc(5px + 2px * var(--sk-sy)) 10px -3px var(--sk-drop);
+  }
+  /* The pointer: a lit line of the color. */
+  [data-design="skeuo"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
+    filter: drop-shadow(0 0 2px color-mix(in oklab, var(--ab-knob-fill) 80%, transparent));
+  }
+  [data-design="skeuo"] .knob[data-abgin-knob] .knob-input:focus-visible {
+    box-shadow:
+      inset 0 1px 0 light-dark(oklch(100% 0 0), oklch(100% 0 0 / 0.5)),
+      0 0 0 1px var(--sk-edge),
+      0 2px 0 var(--sk-side),
+      calc(2px * var(--sk-sx)) calc(5px + 2px * var(--sk-sy)) 10px -3px var(--sk-drop);
+  }
+  /* The value reads off a small dark screen under the knob. */
+  [data-design="skeuo"] .knob-value {
+    padding: 0.1em 0.45em;
+    border-radius: 0.3rem;
+    background: var(--sk-screen);
+    box-shadow:
+      inset 0 0 0 1px var(--sk-screen-edge),
+      inset 0 1px 3px oklch(0% 0 0 / 0.6);
+    color: oklch(86% 0.13 200);
+    font-family: var(--ab-font-mono);
+    text-shadow: 0 0 6px oklch(86% 0.13 200 / 0.6);
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .knob[data-abgin-knob]::after {
+      display: none;
+    }
+    [data-design="skeuo"] .knob[data-abgin-knob] .knob-input {
+      background-image: none;
+      box-shadow: none;
+    }
+    [data-design="skeuo"] .knob-value {
+      background: none;
+      box-shadow: none;
+      color: CanvasText;
+      text-shadow: none;
+    }
+  }
+}

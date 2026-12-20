@@ -1,0 +1,10 @@
+/* Combobox, Skeuo: the list is a raised plate with a bevel; the chosen option has a thin line of light down its start
+   and a faint glow, its label lit in the primary color. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .combobox-option[aria-selected="true"] {
+    --ab-private-option: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-well));
+    box-shadow: var(--sk-chosen);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
+  }
+}

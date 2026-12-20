@@ -456,6 +456,72 @@
       }
     },
     {
+      "name": "@abgin/styles",
+      "exports": {
+        "./*.css": "./dist/*.css",
+        "./clay/engine": {
+          "types": "./dist/clay/engine.d.ts",
+          "default": "./dist/clay/engine.js"
+        },
+        "./jelly/engine": {
+          "types": "./dist/jelly/engine.d.ts",
+          "default": "./dist/jelly/engine.js"
+        },
+        "./light": {
+          "types": "./dist/shared/light.d.ts",
+          "default": "./dist/shared/light.js"
+        },
+        "./neumorphism/engine": {
+          "types": "./dist/neumorphism/engine.d.ts",
+          "default": "./dist/neumorphism/engine.js"
+        },
+        "./package.json": "./package.json",
+        "./skeuo/engine": {
+          "types": "./dist/skeuo/engine.d.ts",
+          "default": "./dist/skeuo/engine.js"
+        },
+        "./styles.json": "./dist/styles.json"
+      },
+      "declarations": {
+        "./clay/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start",
+          "watch"
+        ],
+        "./jelly/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start",
+          "watch"
+        ],
+        "./light": [
+          "DEFAULT_LIGHT",
+          "Light",
+          "LightFollow",
+          "LightOptions",
+          "LightState",
+          "createLight",
+          "enableTilt",
+          "startLight"
+        ],
+        "./neumorphism/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start"
+        ],
+        "./skeuo/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start"
+        ]
+      }
+    },
+    {
       "name": "@abgin/tailwind",
       "exports": {
         ".": {
@@ -545,6 +611,10 @@
         "./keyboard": {
           "types": "./dist/keyboard.d.ts",
           "default": "./dist/keyboard.js"
+        },
+        "./knob": {
+          "types": "./dist/knob.d.ts",
+          "default": "./dist/knob.js"
         },
         "./menu": {
           "types": "./dist/menu.d.ts",
@@ -725,6 +795,13 @@
           "navigationIndex",
           "navigationIntent",
           "usesArrowKeys"
+        ],
+        "./knob": [
+          "KNOB_ATTRIBUTE",
+          "KNOB_PROPERTY",
+          "fractionOf",
+          "knob",
+          "turnTo"
         ],
         "./menu": [
           "MENU_ITEMS",
@@ -936,6 +1013,7 @@
     "button": [
       "btn",
       "btn-accent",
+      "btn-bead",
       "btn-block",
       "btn-circle",
       "btn-error",
@@ -1301,6 +1379,25 @@
       "kbd-xl",
       "kbd-xs"
     ],
+    "knob": [
+      "knob",
+      "knob-accent",
+      "knob-error",
+      "knob-info",
+      "knob-input",
+      "knob-label",
+      "knob-lg",
+      "knob-md",
+      "knob-neutral",
+      "knob-primary",
+      "knob-secondary",
+      "knob-sm",
+      "knob-success",
+      "knob-value",
+      "knob-warning",
+      "knob-xl",
+      "knob-xs"
+    ],
     "link": [
       "link",
       "link-accent",
@@ -1479,6 +1576,7 @@
       "range-secondary",
       "range-sm",
       "range-success",
+      "range-vertical",
       "range-warning",
       "range-xl",
       "range-xs"
@@ -1756,6 +1854,27 @@
       "textarea-xl",
       "textarea-xs"
     ],
+    "tile": [
+      "tile",
+      "tile-accent",
+      "tile-error",
+      "tile-group",
+      "tile-info",
+      "tile-label",
+      "tile-lg",
+      "tile-md",
+      "tile-media",
+      "tile-neutral",
+      "tile-outline",
+      "tile-primary",
+      "tile-secondary",
+      "tile-sm",
+      "tile-soft",
+      "tile-success",
+      "tile-warning",
+      "tile-xl",
+      "tile-xs"
+    ],
     "timeline": [
       "timeline",
       "timeline-accent",
@@ -2015,6 +2134,10 @@
     "--ab-breakpoint-md",
     "--ab-breakpoint-sm",
     "--ab-breakpoint-xl",
+    "--ab-btn-bead-bg",
+    "--ab-btn-bead-fg",
+    "--ab-btn-bead-shadow",
+    "--ab-btn-bead-size",
     "--ab-btn-bg",
     "--ab-btn-border",
     "--ab-btn-color",
@@ -2167,6 +2290,7 @@
     "--ab-display-text-weight",
     "--ab-divider-color",
     "--ab-divider-space",
+    "--ab-drag-stretch",
     "--ab-drawer-bg",
     "--ab-drawer-border",
     "--ab-drawer-padding",
@@ -2281,6 +2405,20 @@
     "--ab-input-text",
     "--ab-inset",
     "--ab-kbd-font-size",
+    "--ab-knob-arc",
+    "--ab-knob-cap",
+    "--ab-knob-cap-shadow",
+    "--ab-knob-color",
+    "--ab-knob-fill",
+    "--ab-knob-gap",
+    "--ab-knob-needle",
+    "--ab-knob-needle-from",
+    "--ab-knob-needle-length",
+    "--ab-knob-needle-width",
+    "--ab-knob-size",
+    "--ab-knob-text",
+    "--ab-knob-track",
+    "--ab-knob-value",
     "--ab-leading-normal",
     "--ab-leading-relaxed",
     "--ab-leading-tight",
@@ -2288,6 +2426,7 @@
     "--ab-lens-opacity",
     "--ab-lens-scale",
     "--ab-light-angle",
+    "--ab-light-follow",
     "--ab-link-color",
     "--ab-link-text",
     "--ab-list-bg",
@@ -2466,6 +2605,8 @@
     "--ab-popover-radius",
     "--ab-popover-shadow",
     "--ab-prefix",
+    "--ab-press-depth",
+    "--ab-press-squish",
     "--ab-progress-color",
     "--ab-progress-fill",
     "--ab-progress-radius",
@@ -2694,6 +2835,19 @@
     "--ab-textarea-radius",
     "--ab-textarea-target",
     "--ab-textarea-text",
+    "--ab-tile-bg",
+    "--ab-tile-border",
+    "--ab-tile-color",
+    "--ab-tile-content",
+    "--ab-tile-fg",
+    "--ab-tile-font-size",
+    "--ab-tile-gap",
+    "--ab-tile-media-color",
+    "--ab-tile-media-size",
+    "--ab-tile-padding",
+    "--ab-tile-radius",
+    "--ab-tile-shadow",
+    "--ab-tile-size",
     "--ab-timeline-color",
     "--ab-timeline-dot",
     "--ab-timeline-font-size",

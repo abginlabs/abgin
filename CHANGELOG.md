@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+### Styles (preview)
+
+- New package `@abgin/styles`, a preview: four looks that redraw the components, Neumorphism, Clay, Jelly and
+  Skeuo. Each is one stylesheet (`@abgin/styles/clay.css`) or one file per component, with an optional engine for
+  the moving light and the drag and press motion (`@abgin/styles/clay/engine`). Clay and Jelly can use Nunito,
+  an opt-in font file (`@abgin/styles/fonts/nunito.css`). Jelly's opaque mode is `data-transparency="reduced"`.
+  See [Styles](docs/STYLES.md).
+- `selectCss` from `@abgin/css/select` takes a `designs` option: the packs of another package, such as
+  `@abgin/styles/styles.json`, whose files it writes by their full import path.
+
+### Components
+
+- New opt-in [Knob](docs/components/knob.md): a range input that `@abgin/ui/knob` turns into a dial you drag, in
+  five sizes. Without the script it is a plain slider.
+- New opt-in [Tile](docs/components/tile.md): a square with a picture and a short label, to press or to choose. A
+  chosen tile without a color takes the ring in the color of its picture.
+- A button can hold a round bead at its end for an arrow or an icon (`btn-bead`), and a range can stand up
+  (`range-vertical`).
+- Hover now darkens a color in its own hue, so a pale fill no longer turns gray or green when you point at it.
+- The command palette and the combobox scroll only their list as you move through it, never the page, and
+  `data-shortcut="none"` leaves the palette's shortcut to the page. Escape closes the modal on top, also when a dialog
+  shown in place opened after it. A segmented control gives a long label the room it needs.
+
 ## [0.2.0] - 2026-12-20
 
 ### Breaking changes

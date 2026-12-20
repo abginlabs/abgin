@@ -1,0 +1,16 @@
+/* Stat, Jelly: the figures sit on a still jelly panel, parted by soft lines. */
+
+@layer abgin.design {
+  [data-design="jelly"] .stat {
+    --ab-stat-shadow: var(--jl-still);
+    --ab-stat-line: color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
+  }
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .stat {
+      --ab-stat-border: transparent;
+    }
+  }
+  [data-design="jelly"] .stat-plain {
+    --ab-stat-shadow: none;
+  }
+}

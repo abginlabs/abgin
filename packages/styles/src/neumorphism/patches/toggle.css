@@ -1,0 +1,64 @@
+/* Toggle, Neumorphism: the track is a groove pressed into the page and the knob a raised bead in it. On, the groove
+   fills with its color and glows a little; the knob stays a bead. Held down, the bead is pressed toward the groove on
+   the calm spring, and rises again when it is let go. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .toggle {
+    --ab-toggle-bg: var(--nm-bg);
+    --ab-toggle-knob: var(--nm-bg);
+    box-shadow: var(--nm-sink-sm);
+  }
+  [data-design="neumorphism"] .toggle::before {
+    --nm-lift: 2px;
+    background-image: var(--nm-face);
+    box-shadow: var(--nm-press);
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      var(--nm-depth-move);
+  }
+  /* The script moves the knob on its springs; the stylesheet keeps the rest. Pressing goes down at once. */
+  [data-design="neumorphism"] .toggle:active::before {
+    --nm-depth-delay: 0s;
+  }
+  [data-design="neumorphism"] .toggle[data-abgin-toggle~="moving"]::before {
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      var(--nm-depth-move);
+  }
+  [data-design="neumorphism"] .toggle:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-private-toggle-grow: calc(var(--ab-motion-scale) * var(--ab-drag-stretch));
+  }
+  [data-design="neumorphism"] .toggle:active:not(:disabled, [aria-disabled="true"])::before {
+    --nm-depth: calc(1 - 0.75 * var(--ab-press-depth));
+  }
+  [data-design="neumorphism"] .toggle:is(:disabled, [aria-disabled="true"])::before {
+    --nm-depth: 0.4;
+  }
+  [data-design="neumorphism"] .toggle:checked {
+    --ab-toggle-bg: var(--ab-toggle-color);
+    --ab-toggle-knob: oklch(98.5% 0.004 255);
+    background-image: var(--nm-jewel-pressed);
+    box-shadow:
+      inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 6px oklch(0% 0 0 / 0.3),
+      0 0 14px -2px color-mix(in oklch, var(--ab-toggle-color) 60%, transparent);
+  }
+  /* On the color, the bead is a pearl: a white gloss and a dark shadow under it. */
+  [data-design="neumorphism"] .toggle:checked::before {
+    --nm-lift: 1.2px;
+    --nm-press-lo: oklch(0% 0 0 / 0.38);
+    --nm-press-hi: transparent;
+    background-image: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.6), oklch(0% 0 0 / 0.06));
+  }
+  /* The shadows draw the edge. Forced colors keep the line. */
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .toggle:not(:user-invalid, [aria-invalid="true"]) {
+      --ab-toggle-border: transparent;
+    }
+  }
+}

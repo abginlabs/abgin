@@ -1,0 +1,13 @@
+/* Display text, Neumorphism: big letters stand out of the page, lit at the top left like everything else. Neutral
+   letters take the page's ink: the neutral color is too close to the page to read. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .display-text {
+    text-shadow:
+      calc(-1px * var(--nm-sx)) calc(-1px * var(--nm-sy)) 0 var(--nm-hi),
+      calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 3px var(--nm-lo);
+  }
+  [data-design="neumorphism"] .display-text-neutral {
+    --ab-display-text-color: var(--ab-color-base-content);
+  }
+}

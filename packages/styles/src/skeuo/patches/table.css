@@ -1,0 +1,41 @@
+/* Table, Skeuo: a plate; the head is printed in small capitals on a band cut into it, rows are parted by fine cut lines,
+   and a chosen row has a line of light down its start. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .table-scroll {
+    border-color: transparent;
+    border-radius: var(--ab-radius-container);
+    background-color: var(--sk-plate-face);
+    background-image: var(--sk-plate-image);
+    box-shadow: var(--sk-plate);
+  }
+  [data-design="skeuo"] .table {
+    --ab-table-border: var(--sk-edge);
+    background-color: transparent;
+    background-image: none;
+  }
+  [data-design="skeuo"] .table > thead > tr > * {
+    background-color: var(--sk-well);
+    font-size: 0.86em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: var(--sk-engrave);
+  }
+  [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] > * {
+    background-color: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
+  }
+  [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] > :first-child {
+    box-shadow: inset 3px 0 0 var(--ab-color-primary);
+  }
+  [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] {
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
+  }
+  [data-design="skeuo"] .table-zebra > tbody > tr:nth-child(even) > * {
+    background-color: color-mix(in oklab, var(--sk-well) 45%, transparent);
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .table {
+      --ab-table-border: CanvasText;
+    }
+  }
+}

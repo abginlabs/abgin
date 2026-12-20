@@ -9,6 +9,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { anchorTo } from "./position.ts";
+import { revealIn } from "./reveal.ts";
 
 let lists = 0;
 
@@ -73,7 +74,7 @@ export const combobox: Behavior = /* @__PURE__ */ defineBehavior({
       }
       option.setAttribute("aria-selected", "true");
       input.setAttribute("aria-activedescendant", option.id);
-      option.scrollIntoView({ block: "nearest" });
+      revealIn(list, option);
     };
     const close = (): void => {
       mark(-1);
