@@ -24,7 +24,7 @@ maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.
 | 12 | Framework Integration and Distribution | Accepted |
 | 13 | Quality Assurance and Release Readiness | Accepted |
 | 14 | Official Website, Documentation Portal, Playground, and Donations | Not started |
-| 15 | Design Languages | In progress |
+| 15 | Design Languages | Accepted |
 
 <a id="agreed-and-unvalidated"></a>
 

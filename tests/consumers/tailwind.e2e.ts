@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { problems, shot, STATIC, styled, tabsWork } from "./helpers.ts";
+import { GLASS_RULES, problems, shot, STATIC, styled, tabsWork } from "./helpers.ts";
 
 const PAGE = `${STATIC}/tailwind/dist/index.html`;
 const assets = join(process.env["ABGIN_CONSUMERS"] ?? "", "tailwind", "dist", "assets");
@@ -26,7 +26,7 @@ test("the build contains the classes the sources use and those named with @sourc
   ])
     expect(out, used).toContain(used);
   for (const unused of [".card{", ".badge{", ".modal-box", ".btn-warning"]) expect(out, unused).not.toContain(unused);
-  expect(out).not.toMatch(/backdrop-filter|--ab-private-glass/);
+  expect(out).not.toMatch(GLASS_RULES);
 });
 
 test("components, utilities, variants, themes, and behaviors work together", async ({ page }, info) => {
