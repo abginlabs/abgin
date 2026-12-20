@@ -1,0 +1,205 @@
+// What the gallery page and its frames share: the look in the address, and the markup of a component with a color,
+// size, variant, shape, option or state applied. The markup is the documentation playground's, so the gallery shows
+// every component the way the docs show it. Development only.
+
+import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape } from "@abgin/core/config";
+import registry from "@abgin/css/components.json" with { type: "json" };
+import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
+
+export interface Component {
+  readonly name: string;
+  readonly base: string;
+  readonly category: string;
+  readonly modifiers: {
+    readonly color: boolean;
+    readonly size: readonly string[];
+    readonly variant: readonly string[];
+    readonly shape: readonly string[];
+    readonly layout: readonly string[];
+    readonly own: readonly string[];
+  };
+}
+
+/** The languages the gallery offers: the two that ship, then the ones in progress (apps/playground/designs). */
+export const DESIGNS = [
+  ["standard", "Standard"],
+  ["glass", "Glass"],
+  ["neumorphism", "Neumorphism"],
+  ["clay", "Clay"],
+  ["jelly", "Jelly"],
+] as const;
+export type DesignName = (typeof DESIGNS)[number][0];
+
+export const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];
+export const THEMES = ["light", "dark"] as const;
+export type ThemeName = (typeof THEMES)[number];
+
+export const components = (registry.components as readonly Component[]).filter((c) => SPECIMENS[c.name]);
+export const specimenOf = (c: Component): Specimen => SPECIMENS[c.name] as Specimen;
+/** Bars, shells and phone screens lay out a whole page: each gets a frame of its own. */
+export const needsFrame = (s: Specimen): boolean => s.layout === "page" || s.phone === true;
+/** All the CSS the specimens need, once. */
+export const specimenCss = (): string =>
+  Object.values(SPECIMENS)
+    .map((s) => s.css ?? "")
+    .filter(Boolean)
+    .join("\n");
+
+export interface Look {
+  design: DesignName;
+  /** `both` shows light and dark side by side. */
+  theme: ThemeName | "both";
+  shape: Shape;
+  density: Density;
+  dir: Direction;
+  /** A picture behind the components. On by default for Glass only. */
+  picture: boolean;
+}
+
+const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
+  values.find((v) => v === value) ?? fallback;
+
+export function lookFrom(search: string): Look {
+  const q = new URLSearchParams(search);
+  const design = pick(
+    DESIGNS.map(([name]) => name),
+    q.get("design"),
+    "standard",
+  );
+  return {
+    design,
+    theme: pick(["both", ...THEMES], q.get("theme"), "both"),
+    shape: pick(SHAPES, q.get("shape"), "regular"),
+    density: pick(DENSITIES, q.get("density"), "regular"),
+    dir: pick(["ltr", "rtl"] as const, q.get("dir"), "ltr"),
+    picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
+  };
+}
+
+/** The address of a look; the defaults stay out of it. */
+export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {}): string {
+  const q = new URLSearchParams();
+  if (look.design !== "standard") q.set("design", look.design);
+  if (look.theme !== "both") q.set("theme", look.theme);
+  if (look.shape !== "regular") q.set("shape", look.shape);
+  if (look.density !== "regular") q.set("density", look.density);
+  if (look.dir !== "ltr") q.set("dir", look.dir);
+  if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
+  for (const [name, value] of Object.entries(extra)) q.set(name, value);
+  return q.size ? `?${q.toString()}` : "";
+}
+
+/** Puts a region in a language and a theme, with the dials, the way an application would. */
+export function applyLook(root: HTMLElement, look: Look, theme: ThemeName): void {
+  configure(
+    { design: look.design, theme, shape: look.shape, density: look.density, direction: look.dir, quality: "lite" },
+    { root },
+  );
+  root.classList.toggle("picture", look.picture);
+}
+
+export interface Choice {
+  readonly color?: string;
+  readonly size?: string;
+  readonly variant?: string;
+  readonly shape?: string;
+  readonly option?: string;
+  readonly state?: string;
+  /** Show the menus, popovers and dialogs open, in place, so they can be looked at without clicking. */
+  readonly open?: boolean;
+}
+
+/** Whether the component has a panel that opens: a popover or a dialog. */
+export const opens = (c: Component): boolean => /\spopover[\s=>]|<dialog[\s>]/.test(specimenOf(c).html);
+
+/** The component's markup with what is chosen: on every element that carries its base class, as the docs do. */
+export function markup(c: Component, choice: Choice): DocumentFragment {
+  const template = document.createElement("template");
+  const s = specimenOf(c);
+  template.innerHTML = s.html;
+  drawIcons(template.content);
+  const root = template.content;
+  const m = c.modifiers;
+  const swap = (element: Element, family: readonly string[], word: string): void => {
+    for (const each of family) element.classList.remove(`${c.base}-${each}`);
+    if (word && word !== "md") element.classList.add(`${c.base}-${word}`);
+  };
+  for (const element of root.querySelectorAll(`[class~="${c.base}"]`)) {
+    if (choice.color !== undefined) swap(element, COLORS, choice.color);
+    if (choice.size !== undefined) swap(element, m.size, choice.size);
+    if (choice.variant !== undefined) swap(element, m.variant, choice.variant);
+    if (choice.shape !== undefined) swap(element, m.shape, choice.shape);
+    if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
+  }
+  if (choice.state) s.states?.[choice.state]?.(root);
+  if (choice.open) {
+    // In the page's flow rather than the top layer: as many can be open as the gallery shows.
+    for (const panel of root.querySelectorAll("[popover]")) {
+      panel.removeAttribute("popover");
+      panel.classList.add("g-open");
+    }
+    for (const dialog of root.querySelectorAll("dialog")) {
+      dialog.setAttribute("open", "");
+      dialog.classList.add("g-open");
+    }
+  }
+  return root;
+}
+
+const REFERENCES = [
+  "for",
+  "aria-controls",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-owns",
+  "aria-activedescendant",
+  "aria-details",
+  "aria-errormessage",
+  "popovertarget",
+  "commandfor",
+  "list",
+  "form",
+  "headers",
+];
+
+/** Gives every id (and every radio group and accordion) a suffix, so the same markup can be on the page many times. */
+export function uniquify(root: DocumentFragment | Element, suffix: string): void {
+  const ids = new Set<string>();
+  for (const element of root.querySelectorAll("[id]")) {
+    ids.add(element.id);
+    element.id = `${element.id}-${suffix}`;
+  }
+  for (const name of REFERENCES)
+    for (const element of root.querySelectorAll(`[${name}]`)) {
+      const value = element.getAttribute(name) ?? "";
+      element.setAttribute(
+        name,
+        value
+          .split(/\s+/)
+          .map((token) => (ids.has(token) ? `${token}-${suffix}` : token))
+          .join(" "),
+      );
+    }
+  for (const element of root.querySelectorAll("a[href^='#']")) {
+    const target = element.getAttribute("href")?.slice(1) ?? "";
+    if (ids.has(target)) element.setAttribute("href", `#${target}-${suffix}`);
+  }
+  for (const element of root.querySelectorAll("input[type=radio][name], details[name]"))
+    element.setAttribute("name", `${element.getAttribute("name") ?? ""}-${suffix}`);
+}
+
+export const title = (name: string): string =>
+  (
+    ({
+      appbar: "App bar",
+      join: "Button group",
+      kbd: "Keyboard key",
+      list: "Grouped list",
+      search: "Search field",
+      segmented: "Segmented control",
+      shell: "Application shell",
+      swipe: "Swipe actions",
+      tabbar: "Tab bar",
+    }) as Record<string, string>
+  )[name] ?? (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");

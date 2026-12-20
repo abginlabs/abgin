@@ -31,6 +31,8 @@ export default defineConfig({
         "performance-scene": resolve(import.meta.dirname, "performance-scene.html"),
         "device-check": resolve(import.meta.dirname, "device-check.html"),
         "device-scene": resolve(import.meta.dirname, "device-scene.html"),
+        gallery: resolve(import.meta.dirname, "gallery.html"),
+        "gallery-frame": resolve(import.meta.dirname, "gallery-frame.html"),
       },
     },
   },

@@ -1,0 +1,14 @@
+/* A frame of the gallery: one bar, shell or phone screen, laid out on a page of its own. */
+@import "./gallery-styles.css";
+
+html,
+body {
+  margin: 0;
+  background-color: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+
+#stage {
+  display: flow-root;
+  min-block-size: 100dvh;
+}
