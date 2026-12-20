@@ -2,7 +2,7 @@
 
 Abgin is an independent, open-source UI framework for HTML, CSS, and JavaScript. Its Standard bundle includes 31 components.
 Selective imports add Code and Kbd components, Prose typography, Background, and Clipboard behavior. The optional
-Liquid Glass appearance uses the same markup and classes and draws on Apple's published design guidance.
+Glass design language uses the same markup and classes and draws on Apple's published design guidance.
 
 Install the standalone distribution from npm with `npm install @abgin/abgin`. For modular installs or a CDN URL,
 see the [installation guide](docs/INSTALLATION.md).

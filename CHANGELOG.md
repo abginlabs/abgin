@@ -2,6 +2,44 @@
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-20
+
+### Breaking changes
+
+Abgin is still at 0.x, so this release changes a few names. Each one is a search and replace:
+
+- `data-appearance` is now `data-design`, in your markup and in prefixed builds (`data-ab-appearance` is now
+  `data-ab-design`). There is no alias.
+- In `@abgin/core/config`, the `appearance` option of `configure()` and the `appearance` field of `resolve()` are now
+  `design`, and so is the `"appearance"` member of `Dimension`. The `Appearance` type is now `Design`, and
+  `APPEARANCES` is now `BUILT_IN_DESIGNS`.
+- `--ab-optics-light-angle` is now `--ab-light-angle`, the one light of the whole page.
+- `selectCss({ glass })` from `@abgin/css/select` is now `selectCss({ languages })`: leave it out for every built-in
+  language, or pass `[]` for Standard only. `@abgin/css/classes.json` is now version 2: the `glass` flag of each component is gone, and a `designs` map lists the languages and their patches.
+- The Tailwind plugin option `glass: true` is now `languages: glass`.
+- `--ab-sidebar-padding` is gone. Nothing read it, so no page changes.
+
+### Design languages
+
+- One attribute, `data-design`, now switches the whole design language, for the page or for any part of it. Standard
+  and Glass are the first two. Components no longer know about Glass: they read a short list of surface tokens that
+  each language fills in ([design languages](docs/DESIGN_LANGUAGES.md), D-113).
+- Glass is now a pack: one stylesheet over those tokens, with small patches for the few components that really look
+  different in it. Nothing changes in how it looks.
+- Anyone can write a pack: one stylesheet and a small JSON manifest. A conformance test checks every slot, contrast in
+  light and dark, reduced transparency, and forced colors ([write a design language](docs/PACKS.md)). The format is
+  experimental in this release and becomes stable in the next.
+- New dials: `data-shape` (`square`, `soft`, `regular`, `round`) makes corners sharper or rounder, and `data-density`
+  (`compact`, `regular`, `roomy`) makes controls and gaps smaller or larger. They work in every language and in any part
+  of a page, and `configure({ shape, density })` sets them. Pills and circles keep their shape.
+- Themes from `@abgin/css/theme` and the theme builder set the same two dials, `--ab-roundness` and `--ab-density`.
+- Text fields, the search field, the segmented control, and the stepper now share one surface role, the well, so a
+  language can press them into the page.
+- New showcase in the repository: Standard and Glass side by side around the same small app. Run `pnpm run showcase`.
+- Standard grows by 265 bytes (Brotli) for all of this.
+
+### Components, motion, and tools
+
 - Every component that takes colors now names its default color, and every component that skips the colors or the sizes
   says why ([standard, sections 2.1 and 2.8](docs/spec/COMPONENT_STANDARD.md#28-colors-and-sizes-for-every-component), D-107).
   `@abgin/css/components.json` publishes both as `defaults` and `exceptions`, and the tests fail when a component has
@@ -102,7 +140,6 @@
   changes. 240 tokens were missing before; a unit test now fails when a page leaves one out.
 - `--ab-file-input-fg` now changes the color of the file name. It did nothing before, because the field set its text
   color directly.
-- Removed `--ab-sidebar-padding`. Nothing in the sidebar read it, so no page changes.
 - Every component page now has a "Do and don't" section: short pairs of advice on when to use the component, how to
   word it, and what to use instead. A unit test checks that each page has one.
 - The sidebar preview in the playground no longer scrolls by 12px. The sidebar's top margin went through the page and
