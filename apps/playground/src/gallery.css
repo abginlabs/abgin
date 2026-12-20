@@ -178,10 +178,17 @@ body {
   contain: layout;
 }
 
+/* As wide as a column of text, as in the docs: the cell takes the row, up to that width. */
+.g-cell:has(> .g-fill, > .g-page) {
+  flex: 1 1 min(32rem, 100%);
+  align-items: stretch;
+  max-inline-size: 40rem;
+}
+
 .g-fill,
 .g-page {
   align-items: stretch;
-  inline-size: min(32rem, 100%);
+  inline-size: 100%;
 }
 
 .g-cell-frame {
