@@ -68,6 +68,14 @@
 @import "../designs/neumorphism/patches/file-input.css";
 @import "../designs/neumorphism/patches/calendar.css";
 @import "../designs/neumorphism/patches/picker.css";
+@import "../designs/neumorphism/patches/checkbox.css";
+@import "../designs/neumorphism/patches/radio.css";
+@import "../designs/neumorphism/patches/toggle.css";
+@import "../designs/neumorphism/patches/chip.css";
+@import "../designs/neumorphism/patches/segmented.css";
+@import "../designs/neumorphism/patches/tabs.css";
+@import "../designs/neumorphism/patches/pagination.css";
+@import "../designs/neumorphism/patches/steps.css";
 @import "../designs/clay/clay.css";
 @import "../designs/jelly/jelly.css";
 

@@ -1,0 +1,21 @@
+/* Checkbox, Neumorphism: a small raised square you can press. Checked, it is pressed in, and the check is printed in
+   its color at the bottom of the dish. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .checkbox {
+    background-image: var(--nm-sheen);
+    box-shadow: var(--nm-raise-xs);
+  }
+  [data-design="neumorphism"] .checkbox:is(:checked, :indeterminate) {
+    --ab-checkbox-bg: var(--nm-bg);
+    --ab-checkbox-content: var(--ab-checkbox-text);
+    background-image: var(--nm-dish);
+    box-shadow: var(--nm-sink-sm);
+  }
+  /* The shadows draw the edge. Forced colors keep the line, as the shadows are gone there. */
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .checkbox:not(:user-invalid, [aria-invalid="true"]) {
+      --ab-checkbox-border: transparent;
+    }
+  }
+}

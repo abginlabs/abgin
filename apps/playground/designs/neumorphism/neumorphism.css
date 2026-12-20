@@ -78,6 +78,33 @@
     --ab-elevation-4: var(--nm-raise-lg);
   }
 
+  /* How much of the page ink a semantic color needs to be legible as text, as the theme says for each color. Patches
+     that print a color as text (a chosen tab, the current page) mix with it. Primary unless a color class says. */
+  [data-design="neumorphism"] {
+    --nm-ink: var(--ab-private-ink-primary);
+  }
+  [data-design="neumorphism"] [class*="-neutral"] {
+    --nm-ink: var(--ab-private-ink-neutral);
+  }
+  [data-design="neumorphism"] [class*="-secondary"] {
+    --nm-ink: var(--ab-private-ink-secondary);
+  }
+  [data-design="neumorphism"] [class*="-accent"] {
+    --nm-ink: var(--ab-private-ink-accent);
+  }
+  [data-design="neumorphism"] [class*="-info"] {
+    --nm-ink: var(--ab-private-ink-info);
+  }
+  [data-design="neumorphism"] [class*="-success"] {
+    --nm-ink: var(--ab-private-ink-success);
+  }
+  [data-design="neumorphism"] [class*="-warning"] {
+    --nm-ink: var(--ab-private-ink-warning);
+  }
+  [data-design="neumorphism"] [class*="-error"] {
+    --nm-ink: var(--ab-private-ink-error);
+  }
+
   [data-design="neumorphism"] {
     /* The dials' starting point: soft plastic is round. data-shape and data-density win. */
     --ab-roundness: 1.6;

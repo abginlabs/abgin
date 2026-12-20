@@ -1,0 +1,29 @@
+/* Chip, Neumorphism: a small raised capsule. On, it is pressed in and its label takes its color. The soft look is the
+   same; the outline look is a shallow dish when off. The focus ring keeps its halo around the shadows. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .chip {
+    --ab-chip-fill: var(--nm-bg);
+    --nm-chip-shadow: var(--nm-raise-xs);
+    background-image: var(--nm-sheen);
+    box-shadow: var(--nm-chip-shadow);
+  }
+  [data-design="neumorphism"] .chip-outline {
+    --ab-chip-border: transparent;
+    --nm-chip-shadow: var(--nm-sink-xs);
+    background-image: none;
+  }
+  [data-design="neumorphism"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --ab-chip-border: transparent;
+    --ab-private-chip-bg: var(--nm-bg);
+    --ab-private-chip-fg: var(--ab-private-chip-text);
+    --nm-chip-shadow: var(--nm-sink-sm);
+    background-image: var(--nm-dish);
+  }
+  [data-design="neumorphism"] .chip:has(> input:focus-visible) {
+    box-shadow: 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo), var(--nm-chip-shadow);
+  }
+  [data-design="neumorphism"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --nm-chip-shadow: var(--nm-raise-xs);
+  }
+}
