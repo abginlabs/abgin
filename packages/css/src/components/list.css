@@ -116,7 +116,6 @@
   /* Rows that act: a press darkens the row at once and lets go softly. */
   :is(a, button, label).list-item {
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
   :is(a, button, label).list-item:where(:active) {
     background-color: var(--ab-list-pressed);

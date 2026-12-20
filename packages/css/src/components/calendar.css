@@ -72,7 +72,6 @@
     background-color: color-mix(in oklab, var(--ab-calendar-text) var(--ab-private-calendar-press), transparent);
     color: var(--ab-calendar-text);
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
     transition:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
@@ -165,7 +164,6 @@
     font-size: var(--ab-type-title-3-size);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
     transition:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),

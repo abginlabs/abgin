@@ -424,9 +424,10 @@ Most people will meet Abgin on a phone, so every component follows these rules:
    the navbar do this today.
 2. **Clear of the notch and the home indicator.** Bars, sheets, drawers, and toasts add `env(safe-area-inset-*)` to their
    padding or offsets. The page needs `viewport-fit=cover` in its viewport meta tag for the insets to apply.
-3. **Press feedback comes from the component,** not from the browser's gray tap highlight. A control that turns the
-   highlight off (`-webkit-tap-highlight-color: transparent`) shows its own press state, and that state works on iPhone,
-   where `:active` alone is not reliable. The app bar, tab bar, and list do this today.
+3. **Press feedback comes from the component,** not from the browser's gray tap highlight, a rectangle that ignores the
+   control's shape. The base styles turn the highlight off for the whole page (`-webkit-tap-highlight-color:
+   transparent` on the root), so every control shows its own press state, and that state works on iPhone, where
+   `:active` alone is not reliable.
 4. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
 5. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
 6. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
