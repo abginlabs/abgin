@@ -87,7 +87,7 @@
   }
   /* The spinner takes the place of the icons, and of everything in an icon-only button. A class and an attribute, so
      the display of an icon (icon.css) can't bring it back. */
-  .btn[aria-busy="true"] > :where(svg, img),
+  .btn[aria-busy="true"] > :where(svg, img, .btn-bead),
   .btn:where(.btn-square, .btn-circle)[aria-busy="true"] > * {
     display: none;
   }
@@ -185,6 +185,33 @@
     inline-size: var(--ab-private-btn-icon);
     block-size: var(--ab-private-btn-icon);
   }
+  /* An end bead: a round badge at the end that holds the trailing icon, like the arrow of "Continue ->".
+     <span class="btn-bead" aria-hidden="true"><svg …></svg></span>, last in the button. It hugs the round end of a
+     pill: the button keeps a little padding after it. A faint circle of the text color, so it suits every color and
+     look; design languages give it their own material. */
+  .btn-bead {
+    --ab-private-btn-bead: calc(var(--ab-btn-height) - var(--ab-space) * 2);
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ab-btn-bead-size, var(--ab-private-btn-bead));
+    block-size: var(--ab-btn-bead-size, var(--ab-private-btn-bead));
+    margin-inline: var(--ab-space) calc(var(--ab-space) * 1.5 - var(--ab-btn-padding));
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-btn-bead-bg, color-mix(in oklab, currentcolor 16%, transparent));
+    color: var(--ab-btn-bead-fg, inherit);
+    box-shadow: var(--ab-btn-bead-shadow, 0 0 transparent);
+  }
+  .btn-bead > :where(svg, img, .icon) {
+    inline-size: 60%;
+    block-size: 60%;
+  }
+  /* Square and circle buttons hold one icon: a bead would only crowd it. */
+  .btn:where(.btn-square, .btn-circle) > .btn-bead {
+    margin-inline: 0;
+  }
+
   @media (max-width: 30rem) {
     .btn {
       overflow-wrap: anywhere;
