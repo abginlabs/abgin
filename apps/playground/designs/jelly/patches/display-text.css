@@ -8,6 +8,26 @@
   }
 }
 
+/* Colored letters take some ink, as all of Jelly's colored text does, so they read in dark too. */
+@layer abgin.design {
+  [data-design="jelly"]
+    .display-text:is(
+      .display-text-primary,
+      .display-text-secondary,
+      .display-text-accent,
+      .display-text-info,
+      .display-text-success,
+      .display-text-error,
+      .display-text-neutral
+    ) {
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--jl-ink-share),
+      var(--ab-display-text-color, currentcolor)
+    );
+  }
+}
+
 /* Warning is too light to read on the page, even big: it takes more than half ink. */
 @layer abgin.design {
   [data-design="jelly"] .display-text-warning {

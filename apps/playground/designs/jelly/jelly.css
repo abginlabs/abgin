@@ -79,7 +79,7 @@
     --jl-slab: light-dark(oklch(99.6% 0.006 265 / var(--jl-panel-a)), oklch(27% 0.05 278 / var(--jl-panel-a)));
     --jl-well: light-dark(oklch(93.4% 0.022 265 / var(--jl-panel-a)), oklch(16.5% 0.04 278 / var(--jl-panel-a)));
     --jl-groove: light-dark(oklch(90.5% 0.03 265), oklch(15% 0.04 278));
-    --jl-clear: light-dark(oklch(99% 0.008 265 / var(--jl-clear-a)), oklch(44% 0.06 278 / var(--jl-clear-a)));
+    --jl-clear: light-dark(oklch(99% 0.008 265 / var(--jl-clear-a)), oklch(37% 0.06 278 / var(--jl-clear-a)));
     --jl-ink: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
     --jl-soft-ink: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
 
@@ -132,9 +132,9 @@
     --ab-color-secondary-content: oklch(99% 0.01 352);
     --ab-color-accent: oklch(51% 0.23 300);
     --ab-color-accent-content: oklch(99% 0.01 300);
-    --ab-color-info: oklch(53% 0.12 225);
+    --ab-color-info: oklch(51% 0.12 225);
     --ab-color-info-content: oklch(99% 0.01 225);
-    --ab-color-success: oklch(53% 0.15 150);
+    --ab-color-success: oklch(51% 0.15 150);
     --ab-color-success-content: oklch(99% 0.01 150);
     --ab-color-warning: oklch(80% 0.16 72);
     --ab-color-warning-content: oklch(26% 0.07 60);

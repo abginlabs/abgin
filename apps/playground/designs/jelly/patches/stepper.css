@@ -18,7 +18,11 @@
     );
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
-    color: var(--ab-private-stepper-symbol, var(--ab-color-primary));
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--jl-ink-share),
+      var(--ab-private-stepper-symbol, var(--ab-color-primary))
+    );
     transform-origin: 50% 100%;
     transition:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),

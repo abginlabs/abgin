@@ -13,6 +13,6 @@
       inset calc(2px * var(--jl-sx)) calc(3px * var(--jl-sy)) 3px oklch(100% 0 0 / 0.8),
       inset calc(-4px * var(--jl-sx)) calc(-5px * var(--jl-sy)) 10px
         color-mix(in oklch, var(--ab-color-primary) 22%, transparent);
-    color: var(--ab-color-primary);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
   }
 }
