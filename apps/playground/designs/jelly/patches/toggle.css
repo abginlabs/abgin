@@ -17,7 +17,7 @@
     --jl-glint-down: 0.32em;
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
-    scale: var(--jl-stretch-x, 1) var(--jl-stretch-y, 1);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   [data-design="jelly"] .toggle:active:not(:disabled, [aria-disabled="true"]) {
     --ab-private-toggle-grow: calc(var(--ab-motion-scale) * var(--ab-drag-stretch));

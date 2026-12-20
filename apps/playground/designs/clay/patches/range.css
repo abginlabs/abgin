@@ -21,7 +21,7 @@
       calc(1px * var(--cl-sx)) calc(1.5px + 1px * var(--cl-sy)) 3px var(--cl-drop),
       inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px var(--cl-hi),
       inset calc(-2px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px var(--cl-lo);
-    scale: var(--cl-stretch-x, 1) var(--cl-stretch-y, 1);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   [data-design="clay"] .range::-moz-range-thumb {
     background-image:
@@ -31,7 +31,7 @@
       calc(1px * var(--cl-sx)) calc(1.5px + 1px * var(--cl-sy)) 3px var(--cl-drop),
       inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px var(--cl-hi),
       inset calc(-2px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px var(--cl-lo);
-    scale: var(--cl-stretch-x, 1) var(--cl-stretch-y, 1);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   @media (forced-colors: active) {
     [data-design="clay"] .range::-webkit-slider-thumb {

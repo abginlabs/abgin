@@ -24,12 +24,12 @@
   [data-design="jelly"] .range::-webkit-slider-thumb {
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
-    scale: var(--jl-stretch-x, 1) var(--jl-stretch-y, 1);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   [data-design="jelly"] .range::-moz-range-thumb {
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
-    scale: var(--jl-stretch-x, 1) var(--jl-stretch-y, 1);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   @media (forced-colors: active) {
     [data-design="jelly"] .range::-webkit-slider-thumb {

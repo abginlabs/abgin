@@ -11,7 +11,7 @@
     --cl-height: 0.7;
     background-image: var(--cl-face);
     box-shadow: var(--cl-object);
-    scale: var(--cl-stretch-x, 1) var(--cl-stretch-y, 1);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   [data-design="clay"] .toggle:active:not(:disabled, [aria-disabled="true"]) {
     --ab-private-toggle-grow: calc(var(--ab-motion-scale) * var(--ab-drag-stretch));

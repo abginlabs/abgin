@@ -15,7 +15,7 @@
     background-color: transparent;
     background-image: var(--jl-face);
     /* Held, it gives a little; dragged, it stretches with the speed of the drag (engine.ts). */
-    scale: calc(var(--jl-held) * var(--jl-stretch-x, 1)) calc(var(--jl-held) * var(--jl-stretch-y, 1));
+    scale: calc(var(--jl-held) * var(--pack-stretch-x, 1)) calc(var(--jl-held) * var(--pack-stretch-y, 1));
   }
   [data-design="jelly"]
     .segmented:not(
