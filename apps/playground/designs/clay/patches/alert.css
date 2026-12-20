@@ -1,0 +1,26 @@
+/* Alert, Clay: a pastel slab of its color, puffy, with its icon on a tile of the color. The outline look is a white
+   slab with a faint ring of the color. */
+
+@layer abgin.design {
+  [data-design="clay"] .alert {
+    --ab-alert-bg: var(--cl-tint, var(--cl-slab));
+    --ab-alert-fg: var(--cl-ink);
+    --ab-alert-border: transparent;
+    box-shadow: var(--cl-puff-sm);
+  }
+  [data-design="clay"] .alert-outline {
+    --ab-alert-bg: var(--cl-slab);
+    --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 30%, transparent);
+  }
+  [data-design="clay"] .alert > .icon:first-child {
+    box-sizing: content-box;
+    padding: 0.35em;
+    border-radius: calc(0.6rem * var(--ab-roundness, 1));
+    background-color: var(--ab-alert-color, var(--ab-color-primary));
+    background-image: var(--cl-face-strong);
+    color: var(--ab-alert-content, var(--ab-color-primary-content));
+    box-shadow:
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.5),
+      inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.15);
+  }
+}
