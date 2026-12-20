@@ -36,7 +36,7 @@
     --cl-height: 0.6;
     background-color: var(--cl-white);
     background-image: var(--cl-face);
-    color: var(--ab-tabs-color);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--cl-ink-share), var(--ab-tabs-color));
   }
   [data-design="clay"] .tab:active:not(:disabled, [aria-disabled="true"]) {
     --cl-height: 0.15;
