@@ -1,0 +1,21 @@
+/* Badge, Clay: a round puffy pebble of its color, lit at the top, with white letters; soft is the pastel with letters
+   in the color; outline a white pebble. */
+
+@layer abgin.design {
+  [data-design="clay"] .badge {
+    border-color: transparent;
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      calc(1px * var(--cl-sx)) calc(1.5px + 1.5px * var(--cl-sy)) 6px -2px
+        color-mix(in oklch, var(--ab-badge-bg) 75%, transparent),
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.55),
+      inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.12);
+  }
+  [data-design="clay"] .badge-soft {
+    --ab-badge-bg: var(--cl-tint);
+  }
+  [data-design="clay"] .badge-outline {
+    --ab-badge-bg: var(--cl-white);
+    --ab-badge-border: transparent;
+  }
+}

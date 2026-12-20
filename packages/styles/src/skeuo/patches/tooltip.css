@@ -1,0 +1,14 @@
+/* Tooltip, Skeuo: a small dark plate with light letters, in both looks, as a label on a dark strip of a console. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .tooltip {
+    --ab-tooltip-color: oklch(24% 0.02 270);
+    --ab-tooltip-content: oklch(96% 0.006 270);
+    --ab-tooltip-border: transparent;
+    --ab-tooltip-shadow:
+      inset 0 1px 0 oklch(100% 0 0 / 0.14), 0 0 0 1px oklch(5% 0.01 278 / 0.6),
+      calc(2px * var(--sk-sx)) calc(4px + 2px * var(--sk-sy)) 12px -4px var(--sk-drop);
+    background-image: var(--sk-grain), linear-gradient(oklch(100% 0 0 / 0.07), oklch(100% 0 0 / 0));
+    letter-spacing: 0.02em;
+  }
+}

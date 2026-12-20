@@ -1,0 +1,16 @@
+/* Stat, Clay: the figures sit on a big puffy slab, parted by soft lavender lines. */
+
+@layer abgin.design {
+  [data-design="clay"] .stat {
+    --ab-stat-shadow: var(--cl-puff);
+    --ab-stat-line: color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
+  }
+  @media not (forced-colors: active) {
+    [data-design="clay"] .stat {
+      --ab-stat-border: transparent;
+    }
+  }
+  [data-design="clay"] .stat-plain {
+    --ab-stat-shadow: none;
+  }
+}

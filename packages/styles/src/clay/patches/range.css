@@ -1,0 +1,44 @@
+/* Range, Clay: a groove pressed into the clay, filled with its color up to the thumb; the thumb is a white puffy ball
+   with a dot of the color. Dragged, the ball stretches with the speed of the drag (engine.ts). */
+
+@layer abgin.design {
+  [data-design="clay"] .range {
+    --ab-range-track: var(--cl-groove);
+    --ab-range-thumb: var(--cl-white);
+    --ab-range-track-size: calc(var(--ab-range-size) * 0.45);
+  }
+  [data-design="clay"] .range::-webkit-slider-runnable-track {
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .range::-moz-range-track {
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .range::-webkit-slider-thumb {
+    background-image:
+      radial-gradient(circle, var(--ab-range-text) 0 24%, transparent 28%),
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.5), oklch(0% 0 0 / 0.06));
+    box-shadow:
+      calc(1px * var(--cl-sx)) calc(1.5px + 1px * var(--cl-sy)) 3px var(--cl-drop),
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px var(--cl-hi),
+      inset calc(-2px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px var(--cl-lo);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
+  }
+  [data-design="clay"] .range::-moz-range-thumb {
+    background-image:
+      radial-gradient(circle, var(--ab-range-text) 0 24%, transparent 28%),
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.5), oklch(0% 0 0 / 0.06));
+    box-shadow:
+      calc(1px * var(--cl-sx)) calc(1.5px + 1px * var(--cl-sy)) 3px var(--cl-drop),
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px var(--cl-hi),
+      inset calc(-2px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px var(--cl-lo);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
+  }
+  @media (forced-colors: active) {
+    [data-design="clay"] .range::-webkit-slider-thumb {
+      box-shadow: inset 0 0 0 2px CanvasText;
+    }
+    [data-design="clay"] .range::-moz-range-thumb {
+      box-shadow: inset 0 0 0 2px CanvasText;
+    }
+  }
+}

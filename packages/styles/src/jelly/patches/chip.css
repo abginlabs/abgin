@@ -1,0 +1,72 @@
+/* Chip, Jelly: a small pill of clear jelly. Chosen, it turns to jelly tinted with its color, with a soft glow of the
+   color round it, and its label takes the color. Held down, it squashes; let go, it wobbles back. */
+
+@layer abgin.design {
+  [data-design="jelly"] .chip {
+    --jl-height: 0.7;
+    --jl-glint-in: 0.8em;
+    --jl-glint-down: 0.38em;
+    --ab-chip-fill: transparent;
+    --ab-chip-border: transparent;
+    background-image: var(--jl-face);
+    box-shadow: var(--jl-object);
+    transform-origin: 50% 100%;
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  [data-design="jelly"]
+    .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --jl-height: calc(0.7 - 0.6 * var(--ab-press-depth));
+    transform: scale(
+      calc(1 + 0.08 * var(--ab-press-squish) * var(--jl-give, 1) * var(--ab-motion-scale)),
+      calc(1 - 0.14 * var(--ab-press-squish) * var(--jl-give, 1) * var(--ab-motion-scale))
+    );
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * 0.5 * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      box-shadow calc(var(--ab-spring-snappy-duration) * 0.5 * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  [data-design="jelly"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --jl-tone: var(--jl-tint);
+    --ab-private-chip-bg: transparent;
+    --ab-private-chip-fg: var(--ab-private-chip-text);
+    --ab-chip-border: transparent;
+    box-shadow:
+      var(--jl-object),
+      0 0 0 1.5px color-mix(in oklab, var(--ab-chip-color, var(--ab-color-primary)) 30%, transparent),
+      0 0 14px -2px color-mix(in oklab, var(--ab-chip-color, var(--ab-color-primary)) 45%, transparent);
+  }
+  [data-design="jelly"] .chip:has(> input:focus-visible) {
+    box-shadow:
+      0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo),
+      var(--jl-object);
+  }
+  [data-design="jelly"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --jl-height: 0;
+    --jl-tone-drop: transparent;
+  }
+  @media (forced-colors: active) {
+    [data-design="jelly"] .chip {
+      background-image: none;
+    }
+  }
+}
+
+/* Small things give more than big ones. */
+@layer abgin.design {
+  [data-design="jelly"] .chip-xs {
+    --jl-give: 1.4;
+  }
+  [data-design="jelly"] .chip-sm {
+    --jl-give: 1.2;
+  }
+  [data-design="jelly"] .chip-lg {
+    --jl-give: 0.85;
+  }
+  [data-design="jelly"] .chip-xl {
+    --jl-give: 0.7;
+  }
+}

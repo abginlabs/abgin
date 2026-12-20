@@ -1,0 +1,274 @@
+/* The gallery page. Everything you see is an Abgin component or reads Abgin's tokens, so the page takes the style
+   being looked at: its bar, controls, headings and cards are Standard, Glass or Neumorphism with the rest. This file
+   lays the page out (grids, gaps, sticky parts, sizes) and picks no color, shadow, radius or font of its own. */
+@import "./gallery-styles.css";
+
+body {
+  margin: 0;
+}
+
+/* ---- The bar: the title, the style, and the dials under them ---- */
+
+.g-styles {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.g-dials {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--ab-space) * 2) calc(var(--ab-space) * 5);
+}
+
+/* A dial: its name over its control. A switch keeps its name beside it. */
+.g-dial:not(.field-inline, .btn) {
+  display: grid;
+  gap: var(--ab-space);
+  justify-items: start;
+}
+
+/* The search grows to fill what the bar has left. */
+.g-search {
+  inline-size: clamp(12rem, 24vw, 22rem);
+}
+
+/* The categories: a row of chips, with the one component shown alone after them. */
+.g-filters {
+  display: flex;
+  flex-basis: 100%;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ab-space) * 2);
+}
+
+.g-categories {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/* Abgin's components set their own display; the page hides some of them. */
+:is(.g-dial, .g-component, .g-category, .empty-state, .chip, .fab)[hidden] {
+  display: none;
+}
+
+/* ---- The page: a section per category, a card per component ---- */
+
+.g-main {
+  display: grid;
+  gap: calc(var(--ab-space) * 12);
+  inline-size: min(100%, 120rem);
+  margin-inline: auto;
+  padding: calc(var(--ab-space) * 6) calc(var(--ab-space) * 4) calc(var(--ab-space) * 24);
+  box-sizing: border-box;
+}
+
+/* Focus comes to the page and to a component jumped to so the keyboard carries on from there; only controls show the ring. */
+.g-main:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.g-count {
+  justify-self: start;
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+.g-sections {
+  display: grid;
+  gap: calc(var(--ab-space) * 12);
+}
+
+.g-category {
+  display: grid;
+  gap: calc(var(--ab-space) * 5);
+}
+
+.g-category > h2 {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ab-space) * 2);
+  margin: 0;
+  font: var(--ab-type-title-2-weight) var(--ab-type-title-2-size) / var(--ab-type-title-2-leading) var(--ab-font-sans);
+  letter-spacing: var(--ab-type-title-2-tracking);
+}
+
+.g-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--ab-space) * 2);
+}
+
+.g-component .card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ab-space) * 2);
+}
+
+.g-component .card-body > p {
+  margin: 0;
+  max-inline-size: 72ch;
+  color: var(--ab-color-muted);
+}
+
+/* The themes side by side, as wide as the card allows. */
+.g-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+  gap: calc(var(--ab-space) * 3);
+  margin-block-start: calc(var(--ab-space) * 2);
+}
+
+/* A theme column: the style's page, in that theme, pressed in as a well where the style has wells. */
+/* What is wider than the column (a big table, a long carousel) scrolls inside it, the page never does. */
+.g-theme {
+  min-inline-size: 0;
+  overflow-x: auto;
+  padding: calc(var(--ab-space) * 4);
+  border: var(--ab-border-width) solid var(--ab-surface-well-edge, var(--ab-color-border));
+  border-radius: var(--ab-radius-container);
+  background-color: var(--ab-color-base-100);
+  box-shadow: var(--ab-surface-well-shadow, none);
+  color: var(--ab-color-base-content);
+}
+
+.g-row + .g-row {
+  margin-block-start: calc(var(--ab-space) * 4);
+}
+
+.g-row > h4 {
+  margin: 0 0 calc(var(--ab-space) * 2);
+  color: var(--ab-color-muted);
+  font: var(--ab-type-footnote-weight) var(--ab-type-footnote-size) / var(--ab-type-footnote-leading)
+    var(--ab-font-sans);
+  letter-spacing: var(--ab-type-footnote-tracking);
+}
+
+.g-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--ab-space) * 4);
+}
+
+.g-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ab-space);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.g-cell > figcaption {
+  color: var(--ab-color-muted);
+  font: var(--ab-type-caption-2-weight) var(--ab-type-caption-2-size) / var(--ab-type-caption-2-leading)
+    var(--ab-font-sans);
+}
+
+/* Fixed and sticky parts of a component stay inside its cell. */
+.g-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ab-space) * 3);
+  max-inline-size: 100%;
+  contain: layout;
+}
+
+/* As wide as a column of text, as in the docs: the cell takes the row, up to that width. */
+.g-cell:has(> .g-fill, > .g-page) {
+  flex: 1 1 min(24rem, 100%);
+  align-items: stretch;
+  max-inline-size: 40rem;
+}
+
+.g-fill,
+.g-page {
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+.g-cell-frame {
+  flex-basis: 100%;
+  align-items: flex-start;
+}
+
+.g-cell-frame iframe {
+  max-inline-size: 100%;
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+  background: transparent;
+}
+
+/* ---- Small windows: the dials in the settings sheet; phones: the style too, and the categories scroll ---- */
+
+.g-settings,
+.g-settings > .g-dials {
+  display: grid;
+  gap: calc(var(--ab-space) * 4);
+}
+
+.g-settings .g-dial:not(.field-inline, .btn) {
+  justify-items: stretch;
+}
+
+@media (width < 40rem) {
+  .g-top > .navbar-brand {
+    order: -2;
+  }
+
+  .g-settings-open {
+    order: -1;
+    margin-inline-start: auto;
+  }
+
+  .g-top > .navbar-end {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    margin-inline-start: 0;
+  }
+
+  .g-search {
+    flex: 1;
+    inline-size: auto;
+  }
+
+  /* No keyboard to press Ctrl+K with: the search does the finding. */
+  .g-top #jump-button {
+    display: none;
+  }
+
+  .g-filters,
+  .g-categories {
+    flex-wrap: nowrap;
+  }
+
+  /* The chips in one row that scrolls sideways, with room for their shadows. */
+  .g-categories {
+    overflow-x: auto;
+    margin-inline: calc(var(--ab-space) * -4);
+    padding: calc(var(--ab-space) * 2) calc(var(--ab-space) * 4);
+    scrollbar-width: none;
+  }
+
+  .g-categories > .chip {
+    flex: none;
+  }
+
+  .g-main {
+    padding-inline: calc(var(--ab-space) * 2);
+  }
+
+  .g-theme {
+    padding: calc(var(--ab-space) * 3);
+  }
+}

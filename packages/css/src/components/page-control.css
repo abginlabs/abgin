@@ -59,7 +59,6 @@
     border-radius: var(--ab-radius-pill);
     color: var(--ab-private-page-control-tint, currentcolor);
     text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
   }
   .page-control-dot::before {
     content: "";

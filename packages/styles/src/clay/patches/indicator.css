@@ -1,0 +1,12 @@
+/* Indicator, Clay: a puffy pebble of its color (red by default), lit at the top, ringed with the color of what it sits
+   on. */
+
+@layer abgin.design {
+  [data-design="clay"] .indicator-item {
+    --ab-indicator-ring: var(--cl-white);
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
+      calc(1px * var(--cl-sx)) calc(2px + 1px * var(--cl-sy)) 5px -1px var(--cl-drop);
+  }
+}

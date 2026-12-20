@@ -1,0 +1,58 @@
+/* Badge, Skeuo: a small pill recessed into the plate, its words printed in the ink, with an LED in front of them that
+   lights in its color. Soft is the same slot with a little of the color's light in it; outline has a fine line of the
+   color round the slot. An empty badge is the LED alone. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .badge {
+    --sk-lamp: var(--ab-badge-color, var(--ab-color-neutral));
+    --ab-badge-bg: var(--sk-well);
+    --ab-badge-fg: var(--sk-ink);
+    --ab-badge-border: transparent;
+    border-color: transparent;
+    box-shadow: var(--sk-sink-sm);
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: 0.04em;
+  }
+  [data-design="skeuo"] .badge::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-inline-end: 0.45em;
+    border-radius: 50%;
+    background-color: var(--sk-lamp);
+    background-image: radial-gradient(
+      circle at 50% 35%,
+      color-mix(in oklab, var(--sk-lamp) 40%, white),
+      transparent 70%
+    );
+    box-shadow: 0 0 5px 1px color-mix(in oklab, var(--sk-lamp) 65%, transparent);
+    vertical-align: 0.08em;
+  }
+  [data-design="skeuo"] .badge:empty::before {
+    margin-inline-end: 0;
+    vertical-align: middle;
+  }
+  [data-design="skeuo"] .badge-soft {
+    --ab-badge-bg: color-mix(in oklab, var(--sk-lamp) 14%, var(--sk-well));
+  }
+  [data-design="skeuo"] .badge-outline {
+    box-shadow:
+      var(--sk-sink-sm),
+      inset 0 0 0 1.5px color-mix(in oklab, var(--ab-badge-text, var(--ab-color-border-strong)) 55%, transparent);
+  }
+  [data-design="skeuo"] .badge-ghost {
+    --ab-badge-bg: transparent;
+    box-shadow: none;
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .badge {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    [data-design="skeuo"] .badge::before {
+      background: CanvasText;
+      box-shadow: none;
+    }
+  }
+}

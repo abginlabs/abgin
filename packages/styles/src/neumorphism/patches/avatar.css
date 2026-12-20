@@ -1,0 +1,36 @@
+/* Avatar, Neumorphism: without a color, a raised disc of the page with the initials in the primary color; with one, a
+   glossy jewel of its color that glows. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .avatar {
+    --ab-private-avatar-top: var(--nm-top);
+    --ab-private-avatar-bottom: var(--nm-bottom);
+    --ab-private-avatar-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
+    --ab-private-avatar-tint-top: color-mix(in oklch, var(--ab-avatar-color), white 16%);
+    --ab-private-avatar-tint-bottom: color-mix(in oklch, var(--ab-avatar-color), black 10%);
+    background-image: linear-gradient(
+      var(--nm-face-angle),
+      var(--ab-private-avatar-tint-top, var(--ab-private-avatar-top)),
+      var(--ab-private-avatar-tint-bottom, var(--ab-private-avatar-bottom))
+    );
+    box-shadow: var(--nm-raise-xs);
+  }
+  [data-design="neumorphism"]
+    .avatar:is(
+      .avatar-primary,
+      .avatar-secondary,
+      .avatar-accent,
+      .avatar-info,
+      .avatar-success,
+      .avatar-warning,
+      .avatar-error
+    ) {
+    box-shadow:
+      var(--nm-raise-xs),
+      0 6px 14px -5px color-mix(in oklch, var(--ab-avatar-color) 70%, transparent);
+  }
+}

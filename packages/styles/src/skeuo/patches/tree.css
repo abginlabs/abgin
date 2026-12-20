@@ -1,0 +1,24 @@
+/* Tree, Skeuo: a plate; the chosen item has a thin line of light down its start and a faint glow, its label lit in the
+   color. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .tree {
+    padding: calc(var(--ab-space) * 2);
+    border-radius: var(--ab-radius-container);
+    background-color: var(--sk-plate-face);
+    background-image: var(--sk-plate-image);
+    box-shadow: var(--sk-plate);
+  }
+  [data-design="skeuo"] .tree-item {
+    border-radius: var(--ab-radius-control);
+  }
+  [data-design="skeuo"] .tree-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    --ab-private-tree-item: color-mix(in oklab, var(--ab-tree-color, var(--ab-color-primary)) 10%, var(--sk-well));
+    box-shadow: var(--sk-chosen);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--ab-tree-color, var(--ab-color-primary))
+    );
+  }
+}

@@ -1,0 +1,30 @@
+/* Menu, Jelly: a still jelly panel (the overlay slot). The chosen item is tinted with the primary color, with a soft glow of it around
+   its edge; separators are soft lines. */
+
+@layer abgin.design {
+  [data-design="jelly"]
+    .menu-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-checked="true"]) {
+    --ab-private-item: color-mix(in oklab, var(--ab-menu-color, var(--ab-color-primary)) 14%, var(--jl-slab));
+    box-shadow: var(--jl-chosen);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--jl-ink-share),
+      var(--ab-menu-color, var(--ab-color-primary))
+    );
+  }
+  [data-design="jelly"]
+    .menu-item:is(
+      [aria-current]:not([aria-current="false"]),
+      [aria-selected="true"],
+      [aria-checked="true"]
+    ):focus-visible {
+    box-shadow:
+      inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+      var(--jl-chosen);
+  }
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .menu > :is([role="separator"], hr) {
+      border-block-start-color: color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
+    }
+  }
+}

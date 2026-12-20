@@ -1,0 +1,14 @@
+/* Page control, Neumorphism: the dots sit in a shallow groove pressed into the page; the lit one is a longer bead. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .page-control {
+    padding-inline: 0.25rem;
+    padding-block: 0;
+    margin-block: calc(var(--ab-space) * 1.5);
+    border-radius: var(--ab-radius-pill);
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] .page-control-dot[aria-current="true"]::before {
+    inline-size: calc(var(--ab-page-control-dot) * 1.75);
+  }
+}

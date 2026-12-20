@@ -224,6 +224,31 @@ describe("output", () => {
     ]);
   });
 
+  it("adds the packs of another package, whose files are full import paths", () => {
+    const designs = {
+      clay: {
+        version: 1 as const,
+        name: "clay",
+        label: "Clay",
+        css: "@abgin/styles/clay/base.css",
+        patches: { card: "@abgin/styles/clay/card.css", toggle: "@abgin/styles/clay/toggle.css" },
+      },
+    };
+    const s = selectCss({ manifest, sources: [text("card")], designs, languages: ["clay"] });
+    expect(s.files.filter((f) => !f.startsWith("components/"))).toEqual([
+      "tokens.css",
+      "base.css",
+      "@abgin/styles/clay/base.css",
+      "@abgin/styles/clay/card.css",
+    ]);
+    expect(importCss(s)).toContain(`@import "@abgin/styles/clay/card.css";\n`);
+    expect(importCss(s)).toContain(`@import "@abgin/css/base.css";\n`);
+    // Without `languages`, they come with the built-in ones.
+    expect(selectCss({ manifest, sources: [text("card")], designs }).files).toEqual(
+      expect.arrayContaining(["glass/base.css", "@abgin/styles/clay/base.css"]),
+    );
+  });
+
   it("refuses a pack it does not know, and Standard, which needs none", () => {
     for (const name of ["neon", "standard"])
       expect(() => selectCss({ manifest, sources: [text("btn")], languages: [name] })).toThrow(RangeError);
@@ -263,7 +288,7 @@ describe("checkMarkup", () => {
 describe("the real stylesheets", () => {
   it("the manifest lists every class of every entry point, and nothing else", () => {
     const m = built();
-    expect(Object.keys(m.components)).toHaveLength(72);
+    expect(Object.keys(m.components)).toHaveLength(74);
     const base: Readonly<Record<string, string>> = { button: "btn" };
     for (const [name, { classes }] of Object.entries(m.components)) {
       const defined = classesIn(out.files.get(`components/${name}.css`) ?? "");

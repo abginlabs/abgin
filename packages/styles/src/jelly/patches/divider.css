@@ -1,0 +1,16 @@
+/* Divider, Jelly: a soft line. */
+
+@layer abgin.design {
+  [data-design="jelly"]
+    .divider:not(
+      .divider-primary,
+      .divider-secondary,
+      .divider-accent,
+      .divider-info,
+      .divider-success,
+      .divider-warning,
+      .divider-error
+    ) {
+    --ab-divider-color: color-mix(in oklch, var(--ab-color-primary) 16%, transparent);
+  }
+}

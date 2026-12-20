@@ -1,0 +1,9 @@
+/* Footer, Skeuo: parted from the page by a fine cut line. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="skeuo"] .footer {
+      --ab-footer-border: var(--ab-border-width) solid var(--sk-edge);
+    }
+  }
+}

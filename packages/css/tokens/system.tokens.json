@@ -222,5 +222,16 @@
       "response": { "$type": "duration", "$value": { "value": 500, "unit": "ms" } },
       "damping": { "$type": "number", "$value": 0.7 }
     }
+  },
+  "press": {
+    "$type": "number",
+    "$description": "How a design language answers a press (PACKS.md, Motion). Standard has none: 0 leaves the components as they are.",
+    "depth": { "$value": 0, "$description": "How far a pressed control sinks into the page, from 0 (not at all) to 1 (all the way)." },
+    "squish": { "$value": 0, "$description": "How much a pressed control gives under the finger, from 0 (stiff) to 1 (soft)." }
+  },
+  "drag": {
+    "$type": "number",
+    "$description": "How a design language answers a drag (PACKS.md, Motion). Standard has none.",
+    "stretch": { "$value": 0, "$description": "How much a dragged knob or thumb stretches as it moves, from 0 (not at all) to 1." }
   }
 }

@@ -1,0 +1,14 @@
+/* Sidebar, Jelly: a still jelly strip. The current item is tinted with the primary color, with a soft glow of it, its label in the color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .sidebar:not(.sidebar-floating) {
+    --ab-sidebar-shadow: var(--jl-still-sm);
+  }
+  [data-design="jelly"] .sidebar {
+    --ab-sidebar-current-bg: color-mix(in oklab, var(--ab-sidebar-color, var(--ab-color-primary)) 14%, var(--jl-slab));
+    --ab-sidebar-current-fg: var(--ab-sidebar-color, var(--ab-color-primary));
+  }
+  [data-design="jelly"] .sidebar-item[aria-current]:not([aria-current="false"]) {
+    box-shadow: var(--jl-chosen);
+  }
+}

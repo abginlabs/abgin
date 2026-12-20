@@ -57,11 +57,16 @@ export interface SelectOptions {
   /** Components (`button`) and classes (`btn`, `btn-primary`) to include whether or not they are found. */
   readonly include?: readonly string[];
   /**
-   * The design packs of `@abgin/css` to add, by name, with their patches for the selected components. Standard needs no
-   * pack, so `[]` builds Standard only. Default: every built-in pack (`["glass"]`). A pack from another package is
-   * imported by the application itself.
+   * The design packs to add, by name, with their patches for the selected components. Standard needs no pack, so `[]`
+   * builds Standard only. Default: every pack, the built-in ones (`["glass"]`) and those of `designs`.
    */
   readonly languages?: readonly string[];
+  /**
+   * Packs from other packages, by name, such as the styles of `@abgin/styles` (the `designs` of its `styles.json`).
+   * Their files are full import paths. They join the built-in packs, so `languages` can name them; without
+   * `languages`, every pack is added, these too.
+   */
+  readonly designs?: Readonly<Record<string, DesignPack>>;
   /** The class prefix of the application, if it uses one (`ab-`). */
   readonly prefix?: string;
 }
@@ -75,7 +80,7 @@ export interface Selection {
   /** Selected components, in the order of the manifest. */
   readonly components: readonly string[];
   readonly utilities: boolean;
-  /** Entry points of `@abgin/css` to import, in cascade order. */
+  /** Entry points to import, in cascade order: of `@abgin/css` relative to it, of another package in full. */
   readonly files: readonly string[];
   /** Classes found, without the prefix. */
   readonly classes: readonly string[];
@@ -159,12 +164,11 @@ export function selectCss(options: SelectOptions): Selection {
   // A set grows while it is iterated, so requirements of requirements are followed.
   for (const name of selected) for (const other of manifest.components[name]?.requires ?? []) selected.add(other);
   const components = Object.keys(manifest.components).filter((name) => selected.has(name));
-  const packs = (options.languages ?? Object.keys(manifest.designs)).map((name) => {
-    const pack = manifest.designs[name];
+  const designs = { ...manifest.designs, ...options.designs };
+  const packs = (options.languages ?? Object.keys(designs)).map((name) => {
+    const pack = Object.hasOwn(designs, name) ? designs[name] : undefined;
     if (!pack || name === "standard")
-      throw new RangeError(
-        `"${name}" is not a design pack of @abgin/css (known: ${Object.keys(manifest.designs).join(", ")}).`,
-      );
+      throw new RangeError(`"${name}" is not a design pack (known: ${Object.keys(designs).join(", ")}).`);
     return pack;
   });
   return {
@@ -185,9 +189,12 @@ export function selectCss(options: SelectOptions): Selection {
   };
 }
 
-/** A stylesheet that imports the selection, for any bundler that follows `@import`. */
+/**
+ * A stylesheet that imports the selection, for any bundler that follows `@import`. A file of @abgin/css is relative to
+ * it; a file of a pack from another package is already a full import path.
+ */
 export function importCss(selection: Selection): string {
-  return selection.files.map((file) => `@import "@abgin/css/${file}";\n`).join("");
+  return selection.files.map((file) => `@import "${file.startsWith("@") ? file : `@abgin/css/${file}`}";\n`).join("");
 }
 
 export interface CheckOptions {

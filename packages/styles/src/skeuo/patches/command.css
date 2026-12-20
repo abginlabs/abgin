@@ -1,0 +1,24 @@
+/* Command palette, Skeuo: a raised plate with a bevel, standing high off the page. The search is a long slot cut into
+   it, ringed with light while you type; the chosen item has a thin line of light down its start and a faint glow. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .command-input {
+    inline-size: calc(100% - var(--ab-command-padding) * 2);
+    margin: var(--ab-command-padding) var(--ab-command-padding) 0;
+    border-block-end-color: transparent;
+    border-radius: var(--sk-pill);
+    background-color: var(--sk-well);
+    box-shadow: var(--sk-sink);
+  }
+  [data-design="skeuo"] .command-input:focus {
+    box-shadow:
+      var(--sk-sink),
+      inset 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 70%, transparent),
+      0 0 12px -2px color-mix(in oklab, var(--ab-color-primary) 75%, transparent);
+  }
+  [data-design="skeuo"] .command-item[aria-selected="true"] {
+    --ab-private-command-item: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-well));
+    box-shadow: var(--sk-chosen);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
+  }
+}

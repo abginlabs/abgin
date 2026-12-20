@@ -121,7 +121,9 @@ ${SCROLL}`,
 </nav>`,
   },
   button: {
-    html: `<button type="button" class="btn btn-primary">Save changes</button>`,
+    html: `<button type="button" class="btn btn-primary">Save changes</button>
+
+<a class="btn btn-primary" href="#">Continue lesson<span class="btn-bead" aria-hidden="true"><span data-icon="chevron-forward" class="icon-flip"></span></span></a>`,
     states: {
       disabled: disabled(".btn"),
       unavailable: set(".btn", "aria-disabled", "true"),
@@ -513,6 +515,23 @@ ${SCROLL}`,
     html: `<p>
   Press <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span> to open search.
 </p>`,
+  },
+  knob: {
+    hint: "Drag a knob up or down (Shift for finer), or focus it and use the arrow keys or the mouse wheel.",
+    html: `<div class="knobs">
+  <div class="knob">
+    <input class="knob-input" type="range" id="gain" min="0" max="100" value="40" aria-label="Gain" />
+    <span class="knob-value" aria-hidden="true">40</span>
+    <span class="knob-label" aria-hidden="true">Gain</span>
+  </div>
+  <div class="knob">
+    <input class="knob-input" type="range" id="mix" min="0" max="10" step="0.5" value="7.5" aria-label="Mix" />
+    <span class="knob-value" aria-hidden="true">7.5</span>
+    <span class="knob-label" aria-hidden="true">Mix</span>
+  </div>
+</div>`,
+    css: `.knobs { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }`,
+    states: { disabled: disabled("input") },
   },
   link: {
     html: `<p>Read the <a class="link" href="#">terms</a> before you sign.</p>`,
@@ -1035,6 +1054,18 @@ ${SCROLL}`,
       readonly: set("textarea", "readonly"),
       invalid: invalid("textarea"),
       required: set("textarea", "required"),
+    },
+  },
+  tile: {
+    hint: "Press a tile. With a radio button inside, a tile is a choice and the chosen one gets a ring.",
+    html: `<nav class="tile-group" aria-label="Subjects">
+  <a class="tile" href="#"><span class="tile-media" aria-hidden="true"><span data-icon="radio"></span></span><span class="tile-label">Music</span></a>
+  <a class="tile" href="#"><span class="tile-media" aria-hidden="true"><span data-icon="leaf"></span></span><span class="tile-label">Garden</span></a>
+  <a class="tile" href="#"><span class="tile-media" aria-hidden="true"><span data-icon="sparkle"></span></span><span class="tile-label">Space</span></a>
+</nav>`,
+    states: {
+      chosen: set(".tile:first-child", "aria-current", "page"),
+      disabled: set(".tile", "aria-disabled", "true"),
     },
   },
   timeline: {

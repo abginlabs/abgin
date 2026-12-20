@@ -1,0 +1,17 @@
+/* Toast, Neumorphism: a slab of the page lifted off it (the overlay slot). Its mark sits in a small round dish, in its
+   color, as the icon of an alert does. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .toast {
+    --ab-toast-radius: calc(var(--ab-radius-container) * 0.8);
+  }
+  [data-design="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+    border-color: transparent;
+    box-shadow: var(--nm-sink-sm);
+  }
+  @media (forced-colors: active) {
+    [data-design="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+      border-color: CanvasText;
+    }
+  }
+}

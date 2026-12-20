@@ -1,0 +1,96 @@
+/* What the gallery and its frames load: every component, every Glass patch, and the four styles of @abgin/styles.
+   Each language is scoped to its own data-design value, so all of them can be loaded at once. */
+@import "@abgin/css/abgin.css";
+@import "@abgin/css/components/appbar.css";
+@import "@abgin/css/components/avatar.css";
+@import "@abgin/css/components/calendar.css";
+@import "@abgin/css/components/carousel.css";
+@import "@abgin/css/components/chip.css";
+@import "@abgin/css/components/code.css";
+@import "@abgin/css/components/code-entry.css";
+@import "@abgin/css/components/color-well.css";
+@import "@abgin/css/components/combobox.css";
+@import "@abgin/css/components/command.css";
+@import "@abgin/css/components/context-menu.css";
+@import "@abgin/css/components/display-text.css";
+@import "@abgin/css/components/empty-state.css";
+@import "@abgin/css/components/fab.css";
+@import "@abgin/css/components/file-input.css";
+@import "@abgin/css/components/footer.css";
+@import "@abgin/css/components/hero.css";
+@import "@abgin/css/components/icon.css";
+@import "@abgin/css/components/indicator.css";
+@import "@abgin/css/components/kbd.css";
+@import "@abgin/css/components/list.css";
+@import "@abgin/css/components/meter.css";
+@import "@abgin/css/components/page-control.css";
+@import "@abgin/css/components/picker.css";
+@import "@abgin/css/components/rating.css";
+@import "@abgin/css/components/refresh.css";
+@import "@abgin/css/components/screen.css";
+@import "@abgin/css/components/steps.css";
+@import "@abgin/css/components/search.css";
+@import "@abgin/css/components/segmented.css";
+@import "@abgin/css/components/sheet.css";
+@import "@abgin/css/components/shell.css";
+@import "@abgin/css/components/sidebar.css";
+@import "@abgin/css/components/skeleton.css";
+@import "@abgin/css/components/stack.css";
+@import "@abgin/css/components/knob.css";
+@import "@abgin/css/components/stat.css";
+@import "@abgin/css/components/stepper.css";
+@import "@abgin/css/components/swipe.css";
+@import "@abgin/css/components/tile.css";
+@import "@abgin/css/components/timeline.css";
+@import "@abgin/css/components/tree.css";
+@import "@abgin/css/components/tabbar.css";
+@import "@abgin/css/glass/appbar.css";
+@import "@abgin/css/glass/carousel.css";
+@import "@abgin/css/glass/combobox.css";
+@import "@abgin/css/glass/command.css";
+@import "@abgin/css/glass/context-menu.css";
+@import "@abgin/css/glass/display-text.css";
+@import "@abgin/css/glass/search.css";
+@import "@abgin/css/glass/segmented.css";
+@import "@abgin/css/glass/sheet.css";
+@import "@abgin/css/glass/sidebar.css";
+@import "@abgin/css/glass/stepper.css";
+@import "@abgin/css/glass/tabbar.css";
+@import "@abgin/css/glass/knob.css";
+@import "@abgin/styles/neumorphism.css";
+@import "@abgin/styles/fonts/nunito.css";
+@import "@abgin/styles/clay.css";
+@import "./clay-art/pictures.css";
+@import "@abgin/styles/jelly.css";
+@import "@abgin/styles/skeuo.css";
+
+/* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's
+   entry and exit styles hide it outside the top layer, so they are set aside here. It is never wider than the sample
+   it sits in: a modal or a drawer is wider than a phone's sample would be. Gallery only. */
+.g-open {
+  position: relative !important;
+  inset: auto !important;
+  translate: none !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+  max-block-size: none !important;
+  margin: 0.5rem 0 0 !important;
+}
+
+/* The panel goes under its button, not beside it. */
+:has(> .g-open) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+/* A picture behind the components, for the languages that let the page show through. */
+.picture {
+  background:
+    radial-gradient(circle at 78% 22%, rgb(255 255 255 / 0.45) 0 7rem, transparent 7.1rem),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 4px, transparent 4px 48px),
+    linear-gradient(120deg, oklch(82% 0.11 70), oklch(62% 0.14 250) 50%, oklch(45% 0.13 330));
+  background-attachment: fixed;
+}

@@ -1,0 +1,9 @@
+/* Combobox, Jelly: the list is a still jelly panel; the chosen option is tinted with the primary color, with a soft glow of it. */
+
+@layer abgin.design {
+  [data-design="jelly"] .combobox-option[aria-selected="true"] {
+    --ab-private-option: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
+    box-shadow: var(--jl-chosen);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
+  }
+}

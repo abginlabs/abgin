@@ -1,0 +1,32 @@
+/* Menu, Skeuo: a raised plate with a bevel, standing off the page (the overlay slot). The chosen item has a thin line of
+   light down its start and a faint glow, its label lit in the color; separators are cut lines with a line of light under
+   them. */
+
+@layer abgin.design {
+  [data-design="skeuo"]
+    .menu-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-checked="true"]) {
+    --ab-private-item: color-mix(in oklab, var(--ab-menu-color, var(--ab-color-primary)) 10%, var(--sk-well));
+    box-shadow: var(--sk-chosen);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--ab-menu-color, var(--ab-color-primary))
+    );
+  }
+  [data-design="skeuo"]
+    .menu-item:is(
+      [aria-current]:not([aria-current="false"]),
+      [aria-selected="true"],
+      [aria-checked="true"]
+    ):focus-visible {
+    box-shadow:
+      inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+      var(--sk-chosen);
+  }
+  @media not (forced-colors: active) {
+    [data-design="skeuo"] .menu > :is([role="separator"], hr) {
+      border-block-start-color: var(--sk-edge);
+      box-shadow: 0 1px 0 var(--sk-hi);
+    }
+  }
+}
