@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { brotliCompressSync, constants } from "node:zlib";
-import { transform } from "lightningcss";
+import { Features, transform } from "lightningcss";
 import { describe, expect, it } from "vitest";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -105,6 +105,15 @@ for (const [name, pack] of Object.entries(designs)) {
           // The one shared rule a region of another style starts clean with.
           if (part !== ":where([data-design])")
             expect(part, `"${part}" stays inside [data-design="${name}"]`).toContain(`[data-design="${name}"]`);
+      }
+    });
+
+    it("puts every rule inside its gate, so a nested region of another design is left alone", () => {
+      // Each rule holds & and sits in the gate (scripts/nesting.ts); one outside it would stand for the page root and
+      // never draw. Lightning CSS writes such a top-level & as :scope.
+      for (const path of [pack.css, ...Object.values(pack.patches)]) {
+        const { code } = transform({ filename: path, code: readFileSync(file(path)), include: Features.Nesting });
+        expect(code.toString(), path).not.toContain(":scope");
       }
     });
 
