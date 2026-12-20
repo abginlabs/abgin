@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-design="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gallery · Abgin playground</title>
+    <link rel="stylesheet" href="./src/gallery.css" />
+    <script type="module" src="./src/gallery.ts"></script>
+  </head>
+  <body>
+    <header class="g-header">
+      <h1>Gallery: <span id="design-name">Standard</span></h1>
+      <p>
+        Every component in every color, variant, size, shape, option and state, in light and dark side by side. For
+        looking at while a design language is made: it is heavy on purpose, and it is not a test. Bars and phone screens
+        are in frames of their own. Open the menus, dialogs and popovers with their buttons.
+      </p>
+      <nav id="switches" class="g-switches" aria-label="Look"></nav>
+    </header>
+    <div class="g-layout">
+      <nav class="g-index" aria-label="Components"><ul id="index"></ul></nav>
+      <main id="gallery" class="g-main"></main>
+    </div>
+  </body>
+</html>

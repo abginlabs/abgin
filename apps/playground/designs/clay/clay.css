@@ -1,0 +1,71 @@
+/*
+  Clay, a design language in progress. Development only: the gallery page of the playground loads it, nothing
+  ships it yet. When it is done it moves into @abgin/css as a built-in pack, as Glass is.
+
+  The idea: Soft modelling clay: thick, round, puffy surfaces in light colors, with a bright highlight inside the top
+  edge, a soft shade inside the bottom edge, and a wide soft shadow under them. Friendly, not flat.
+
+  Empty for now: every slot is `initial`, so every component falls back to its Standard look. Fill the slots one role
+  at a time and watch the gallery (apps/playground/gallery.html?design=clay).
+*/
+@layer abgin.design {
+  [data-design="clay"] {
+    /* The dials' starting point: roundness 0 (square) to 2, density -1, 0 or 1. data-shape and data-density win. */
+    /* --ab-roundness: 1; */
+    /* --ab-density: 0; */
+
+    /* How high raised surfaces look: every component's own shadow comes from these. */
+    /* --ab-elevation-1: ; */
+    /* --ab-elevation-2: ; */
+    /* --ab-elevation-3: ; */
+    /* --ab-elevation-4: ; */
+
+    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips (shadow and backdrop only) */
+    --ab-surface-overlay-fill: initial;
+    --ab-surface-overlay-edge: initial;
+    --ab-surface-overlay-shadow: initial;
+    --ab-surface-overlay-backdrop: initial;
+
+    /* bar: navbar, toolbar, tab bar, sidebar */
+    --ab-surface-bar-fill: initial;
+    --ab-surface-bar-edge: initial;
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: initial;
+
+    /* control: buttons (shadow only), carousel, sheet and app bar buttons */
+    --ab-surface-control-fill: initial;
+    --ab-surface-control-shadow: initial;
+    --ab-surface-control-shadow-pressed: initial;
+
+    /* container: cards (not the soft and outline looks) */
+    --ab-surface-container-fill: initial;
+    --ab-surface-container-edge: initial;
+    --ab-surface-container-shadow: initial;
+
+    /* well: text fields, search field, segmented control, stepper (only text fields have an edge) */
+    --ab-surface-well-fill: initial;
+    --ab-surface-well-edge: initial;
+    --ab-surface-well-shadow: initial;
+  }
+
+  /* A Standard, Glass or other region inside this one starts clean. */
+  :where([data-design]:not([data-design="clay"])) {
+    --ab-surface-overlay-fill: initial;
+    --ab-surface-overlay-edge: initial;
+    --ab-surface-overlay-shadow: initial;
+    --ab-surface-overlay-backdrop: initial;
+    --ab-surface-bar-fill: initial;
+    --ab-surface-bar-edge: initial;
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: initial;
+    --ab-surface-control-fill: initial;
+    --ab-surface-control-shadow: initial;
+    --ab-surface-control-shadow-pressed: initial;
+    --ab-surface-container-fill: initial;
+    --ab-surface-container-edge: initial;
+    --ab-surface-container-shadow: initial;
+    --ab-surface-well-fill: initial;
+    --ab-surface-well-edge: initial;
+    --ab-surface-well-shadow: initial;
+  }
+}
