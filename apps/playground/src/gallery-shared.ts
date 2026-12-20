@@ -85,7 +85,12 @@ export interface Look {
   picture: boolean;
   /** The light that follows the mouse, in a language whose motion profile asks for one. On unless `light=off`. */
   light: boolean;
+  /** Jelly's mode: see-through (the default) or solid gummy color. */
+  jelly: JellyMode;
 }
+
+export const JELLY_MODES = ["transparent", "opaque"] as const;
+export type JellyMode = (typeof JELLY_MODES)[number];
 
 const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
   values.find((v) => v === value) ?? fallback;
@@ -105,6 +110,7 @@ export function lookFrom(search: string): Look {
     dir: pick(["ltr", "rtl"] as const, q.get("dir"), "ltr"),
     picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
     light: q.get("light") !== "off",
+    jelly: pick(JELLY_MODES, q.get("jelly"), "transparent"),
   };
 }
 
@@ -118,6 +124,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   if (look.dir !== "ltr") q.set("dir", look.dir);
   if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
   if (!look.light) q.set("light", "off");
+  if (look.jelly !== "transparent") q.set("jelly", look.jelly);
   for (const [name, value] of Object.entries(extra)) q.set(name, value);
   return q.size ? `?${q.toString()}` : "";
 }
@@ -132,6 +139,9 @@ export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "aut
   if (look.shape === "regular") root.removeAttribute("data-shape");
   if (look.density === "regular") root.removeAttribute("data-density");
   root.classList.toggle("picture", look.picture);
+  // Jelly's mode, said outright, so it holds even where the system asks for less transparency.
+  if (look.design === "jelly") root.setAttribute("data-jelly", look.jelly);
+  else root.removeAttribute("data-jelly");
 }
 
 export interface Choice {

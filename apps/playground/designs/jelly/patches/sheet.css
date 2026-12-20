@@ -1,0 +1,19 @@
+/* Sheet, Jelly: a still jelly panel rising from the bottom. The grabber is a little groove; the buttons are clear
+   jelly, the confirming one a pill of jelly of its color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .sheet-grabber {
+    background-color: var(--jl-groove);
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .sheet-button {
+    --ab-sheet-button-shadow: var(--jl-still-sm);
+    background-image: var(--jl-face);
+  }
+  [data-design="jelly"] .sheet-button:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-sheet-button-shadow: var(--jl-still-xs);
+  }
+  [data-design="jelly"] .sheet-button[type="submit"] {
+    background-image: var(--jl-face-strong);
+  }
+}

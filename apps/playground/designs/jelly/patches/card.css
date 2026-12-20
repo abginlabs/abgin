@@ -1,0 +1,56 @@
+/* Card, Jelly: a still jelly panel (the container slot), with no edge. A colored card and the soft look are tinted with
+   the color; the outline look is a white slab with a faint ring of the color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .card:not(.card-outline) {
+    --ab-card-border: transparent;
+  }
+  /* In the transparent mode the page shows through a card, blurred. */
+  [data-design="jelly"] .card {
+    backdrop-filter: var(--jl-panel-blur);
+  }
+  [data-design="jelly"]
+    .card:is(
+      .card-primary,
+      .card-secondary,
+      .card-accent,
+      .card-info,
+      .card-success,
+      .card-warning,
+      .card-error,
+      .card-neutral
+    ):not(.card-outline) {
+    --ab-card-bg: var(--jl-tint);
+  }
+  [data-design="jelly"] .card-soft {
+    --ab-card-bg: var(--jl-tint, var(--jl-well));
+    --ab-card-border: transparent;
+    box-shadow: var(--jl-still);
+  }
+  [data-design="jelly"] .card-outline {
+    --ab-card-bg: var(--jl-slab);
+    --ab-card-border: color-mix(in oklab, var(--ab-card-color, var(--ab-color-primary)) 20%, transparent);
+    box-shadow: var(--jl-still-sm);
+  }
+  [data-design="jelly"] .card-media {
+    border-radius: calc(var(--ab-radius-container) * 0.75);
+  }
+}
+
+/* On a tinted card the quiet text is a little stronger, so it stays legible in dark. */
+@layer abgin.design {
+  [data-design="jelly"]
+    .card:is(
+      .card-primary,
+      .card-secondary,
+      .card-accent,
+      .card-info,
+      .card-success,
+      .card-warning,
+      .card-error,
+      .card-neutral,
+      .card-soft
+    ) {
+    --ab-color-muted: light-dark(var(--jl-soft-ink), oklch(90% 0.03 290));
+  }
+}

@@ -1,0 +1,11 @@
+/* Rating, Jelly: jelly stars, lit on the side of the light with a soft shadow under them; the chosen ones are amber
+   yellow. */
+
+@layer abgin.design {
+  [data-design="jelly"] .rating {
+    --ab-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
+  }
+  [data-design="jelly"] .rating > input {
+    filter: drop-shadow(calc(1px * var(--jl-sx)) calc(1.5px + 1px * var(--jl-sy)) 1.5px var(--jl-drop));
+  }
+}
