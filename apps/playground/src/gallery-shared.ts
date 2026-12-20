@@ -48,6 +48,7 @@ export interface PackEngine {
 const PACKAGED: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
   neumorphism: () => import("@abgin/styles/neumorphism/engine"),
   clay: () => import("@abgin/styles/clay/engine"),
+  jelly: () => import("@abgin/styles/jelly/engine"),
 };
 
 /** The engine of a style: from @abgin/styles, or the one its manifest names in apps/playground/designs. */
@@ -141,16 +142,22 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
 /** Puts a region in a language and a theme (`auto` follows the system), with the dials, the way an application would. */
 export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "auto"): void {
   configure(
-    { design: look.design, theme, shape: look.shape, density: look.density, direction: look.dir, quality: "lite" },
+    {
+      design: look.design,
+      theme,
+      shape: look.shape,
+      density: look.density,
+      direction: look.dir,
+      quality: "lite",
+      // Jelly's opaque mode is the framework's reduced transparency.
+      transparency: look.design === "jelly" && look.jelly === "opaque" ? "reduced" : null,
+    },
     { root },
   );
   // Regular is where every language starts, so it leaves the dial to the language: one may start rounder or denser.
   if (look.shape === "regular") root.removeAttribute("data-shape");
   if (look.density === "regular") root.removeAttribute("data-density");
   root.classList.toggle("picture", look.picture);
-  // Jelly's mode, said outright, so it holds even where the system asks for less transparency.
-  if (look.design === "jelly") root.setAttribute("data-jelly", look.jelly);
-  else root.removeAttribute("data-jelly");
 }
 
 export interface Choice {

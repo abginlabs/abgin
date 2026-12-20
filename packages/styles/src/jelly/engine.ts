@@ -1,20 +1,20 @@
-// The engine of Jelly: the script a page loads with the pack (the manifest's `engine`). It starts the light the motion
-// profile asks for (shared/engine.ts), so the shine and the glint follow it, and adds what CSS can't do alone:
+// The engine of Jelly (@abgin/styles/jelly/engine), optional. It starts the light the motion profile asks for
+// (shared/engine.ts), so the shine and the glint follow it, and adds what CSS can't do alone:
 // - a knob you drag (the toggle's bead, the range's thumb, the segmented control's thumb, the sheet's grabber) stretches
 //   along the drag with its speed and springs back round when it slows or you let go (shared/stretch.ts);
 // - a piece tapped quickly, or pressed from the keyboard, still wobbles: a quick tap ends before the CSS squash shows;
 // - a toggle's bead squishes when it lands at the other end;
 // - a count in a badge jiggles when its number changes (shared/counts.ts).
 // How much is the profile's: --ab-drag-stretch and --ab-press-squish. Reduced motion stops all of it. Nothing runs
-// while nothing moves. Development only, until the pack ships.
+// while nothing moves.
 
 import { motionScale } from "@abgin/core/motion";
-import { watchCounts } from "../../../../packages/styles/src/shared/counts.ts";
-import { inStyle, once, playOnce } from "../../../../packages/styles/src/shared/dom.ts";
-import { startLight, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
-import { watchDrags } from "../../../../packages/styles/src/shared/stretch.ts";
+import { watchCounts } from "../shared/counts.ts";
+import { inStyle, once, playOnce } from "../shared/dom.ts";
+import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts";
+import { watchDrags } from "../shared/stretch.ts";
 
-export { profileOf, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
+export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
 
 /** Whether Jelly is the style in force where `element` is. */
 const inJelly = (element: Element): boolean => inStyle(element, "jelly");
@@ -129,7 +129,7 @@ export function watch(doc: Document): void {
   });
 }
 
-/** Starts the pack's motion for `region` (an element with `data-design="jelly"`). */
+/** Starts the style's motion for `region` (an element with `data-design="jelly"`). */
 export function start(region: HTMLElement, options: EngineOptions = {}): Engine {
   watch(region.ownerDocument);
   return startLight(region, options);
