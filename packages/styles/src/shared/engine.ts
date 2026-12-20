@@ -1,6 +1,5 @@
-// What the engines of the languages in progress share: reading the motion profile where a pack is in force, and the
-// one light of the page that follows what the profile asks. A pack's engine.ts starts this, and adds what is its own.
-// Development only, until the packs ship.
+// What the engines of the styles share: reading the motion profile where a style is in force, and the
+// one light of the page that follows what the profile asks. A style's engine starts this, and adds what is its own.
 
 import { createLight, type Light, type LightFollow, type LightState } from "./light.ts";
 

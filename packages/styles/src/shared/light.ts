@@ -3,7 +3,7 @@
 // makes it move: toward the mouse, or with the tilt of a phone. It writes three tokens on the root: the angle, and where
 // the light is as two numbers from -1 to 1 (`--ab-light-x`, `--ab-light-y`), for a pack that wants a highlight to
 // follow it. The light glides there on a soft spring, on the one frame loop of @abgin/core, which stops when the light
-// comes to rest. With reduced motion the light stays where it is. Development only, until a pack ships it.
+// comes to rest. With reduced motion the light stays where it is. Public as `@abgin/styles/light`.
 
 import { animate, createSpring, motionScale, springFromResponse } from "@abgin/core/motion";
 
