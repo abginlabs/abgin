@@ -120,11 +120,12 @@
     --ab-surface-overlay-shadow: inset 1px 1px 0 var(--nm-hi);
     --ab-surface-overlay-backdrop: none;
 
-    /* bar: navbar, toolbar, tab bar, sidebar */
-    --ab-surface-bar-fill: initial;
-    --ab-surface-bar-edge: initial;
+    /* bar: navbar, toolbar, tab bar, sidebar. Made of the page and raised a little off it by their own elevation, with
+       no line around them; nothing shows through them. */
+    --ab-surface-bar-fill: var(--nm-bg);
+    --ab-surface-bar-edge: transparent;
     --ab-surface-bar-shadow: initial;
-    --ab-surface-bar-backdrop: initial;
+    --ab-surface-bar-backdrop: none;
 
     /* control: buttons (shadow only), carousel, sheet and app bar buttons. Raised; pressed sinks in. */
     --ab-surface-control-fill: var(--nm-bg);
