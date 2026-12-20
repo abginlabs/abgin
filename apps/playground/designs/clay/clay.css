@@ -40,7 +40,7 @@
     --cl-groove: light-dark(oklch(89.5% 0.035 290), oklch(19% 0.05 290));
     --cl-white: light-dark(oklch(99.6% 0.005 290), oklch(37% 0.07 290));
     --cl-ink: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
-    --cl-soft-ink: light-dark(oklch(48% 0.05 280), oklch(78% 0.04 290));
+    --cl-soft-ink: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
 
     /* The shadow under things, the rim of light inside the lit edge, the shade inside the far edge. */
     --cl-drop: light-dark(oklch(50% 0.14 290 / 0.26), oklch(5% 0.03 290 / 0.6));
@@ -105,7 +105,7 @@
       linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0.04) 50%, oklch(0% 0 0 / 0.08));
 
     /* Clay's own colors: strong ones to fill pills and badges, legible as text on the page too. */
-    --ab-color-primary: light-dark(oklch(55% 0.2 290), oklch(72% 0.15 290));
+    --ab-color-primary: light-dark(oklch(50% 0.2 290), oklch(77% 0.14 290));
     --ab-color-primary-content: light-dark(oklch(99% 0.01 290), oklch(20% 0.06 290));
     --ab-color-secondary: light-dark(oklch(57% 0.19 350), oklch(74% 0.14 350));
     --ab-color-secondary-content: light-dark(oklch(99% 0.01 350), oklch(20% 0.06 350));
@@ -121,15 +121,17 @@
     --ab-color-error-content: light-dark(oklch(99% 0.01 22), oklch(20% 0.05 22));
     --ab-color-neutral: light-dark(oklch(36% 0.06 280), oklch(86% 0.03 290));
     --ab-color-neutral-content: light-dark(oklch(99% 0.01 290), oklch(22% 0.05 290));
-    /* The colors are drawn to be read as text as they are: no ink mixed in. Warning is too light for text: half ink. */
-    --ab-private-ink-primary: 0%;
-    --ab-private-ink-secondary: 0%;
-    --ab-private-ink-accent: 0%;
-    --ab-private-ink-info: 0%;
-    --ab-private-ink-success: 0%;
-    --ab-private-ink-warning: 55%;
-    --ab-private-ink-error: 0%;
-    --ab-private-ink-neutral: 0%;
+    /* As text, each color takes a third of the ink, so it reads at AA on the page and on its own pastel; warning is too
+       light for text: more than half ink. --cl-ink-share is the same share for Clay's own colored text. */
+    --ab-private-ink-primary: 35%;
+    --ab-private-ink-secondary: 35%;
+    --ab-private-ink-accent: 35%;
+    --ab-private-ink-info: 35%;
+    --ab-private-ink-success: 35%;
+    --ab-private-ink-warning: 60%;
+    --ab-private-ink-error: 35%;
+    --ab-private-ink-neutral: 35%;
+    --cl-ink-share: 35%;
 
     /* The page and its surfaces. */
     --ab-color-base-100: var(--cl-page);
@@ -152,7 +154,7 @@
      mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
   [data-design="clay"],
   [data-design="clay"] [data-theme] {
-    --cl-tint-base: light-dark(var(--cl-white), oklch(34% 0.025 290));
+    --cl-tint-base: light-dark(var(--cl-white), oklch(29% 0.03 290));
   }
   [data-design="clay"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
     --cl-tint: light-dark(
@@ -195,6 +197,10 @@
       color-mix(in oklab, var(--ab-color-error) 18%, var(--cl-white)),
       color-mix(in oklab, var(--ab-color-error) 30%, var(--cl-tint-base))
     );
+  }
+  /* Warning text needs more ink than the other colors. */
+  [data-design="clay"] [class*="-warning"] {
+    --cl-ink-share: 60%;
   }
   [data-design="clay"] [class*="-neutral"] {
     --cl-tint: light-dark(

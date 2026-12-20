@@ -7,3 +7,10 @@
       calc(2px * var(--cl-sx)) calc(3px + 2px * var(--cl-sy)) 6px var(--cl-drop);
   }
 }
+
+/* Warning is too light to read on the page, even big: it takes more than half ink. */
+@layer abgin.design {
+  [data-design="clay"] .display-text-warning {
+    --ab-display-text-color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-warning));
+  }
+}

@@ -6,7 +6,11 @@
     .menu-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-checked="true"]) {
     --ab-private-item: color-mix(in oklab, var(--ab-menu-color, var(--ab-color-primary)) 14%, var(--cl-slab));
     box-shadow: var(--cl-chosen);
-    color: var(--ab-menu-color, var(--ab-color-primary));
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--cl-ink-share),
+      var(--ab-menu-color, var(--ab-color-primary))
+    );
   }
   [data-design="clay"]
     .menu-item:is(

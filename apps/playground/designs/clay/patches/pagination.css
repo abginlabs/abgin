@@ -23,7 +23,7 @@
     --cl-tone: var(--ab-pagination-color, var(--ab-color-primary));
     background-color: var(--ab-pagination-color, var(--ab-color-primary));
     background-image: var(--cl-face-strong);
-    color: var(--ab-color-primary-content);
+    color: var(--ab-pagination-content, var(--ab-color-primary-content));
     font-weight: var(--ab-weight-semibold);
   }
   [data-design="clay"] .pagination :is(:disabled, [aria-disabled="true"]) {

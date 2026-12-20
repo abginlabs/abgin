@@ -47,8 +47,9 @@ export function dress(root: DocumentFragment | Element): void {
   for (const icon of root.querySelectorAll(".empty-state > .empty-state-icon")) {
     icon.before(picture("planet", "empty-state-icon"));
   }
+  // The hero is hills at sunrise, as its label says, in clay.
   for (const media of root.querySelectorAll("div.hero-media")) {
-    media.append(picture("plant"));
+    media.append(picture("hills"));
   }
   n = 0;
   for (const tile of root.querySelectorAll(".list-leading")) {
