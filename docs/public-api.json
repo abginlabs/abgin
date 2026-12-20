@@ -456,6 +456,72 @@
       }
     },
     {
+      "name": "@abgin/styles",
+      "exports": {
+        "./*.css": "./dist/*.css",
+        "./clay/engine": {
+          "types": "./dist/clay/engine.d.ts",
+          "default": "./dist/clay/engine.js"
+        },
+        "./jelly/engine": {
+          "types": "./dist/jelly/engine.d.ts",
+          "default": "./dist/jelly/engine.js"
+        },
+        "./light": {
+          "types": "./dist/shared/light.d.ts",
+          "default": "./dist/shared/light.js"
+        },
+        "./neumorphism/engine": {
+          "types": "./dist/neumorphism/engine.d.ts",
+          "default": "./dist/neumorphism/engine.js"
+        },
+        "./package.json": "./package.json",
+        "./skeuo/engine": {
+          "types": "./dist/skeuo/engine.d.ts",
+          "default": "./dist/skeuo/engine.js"
+        },
+        "./styles.json": "./dist/styles.json"
+      },
+      "declarations": {
+        "./clay/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start",
+          "watch"
+        ],
+        "./jelly/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start",
+          "watch"
+        ],
+        "./light": [
+          "DEFAULT_LIGHT",
+          "Light",
+          "LightFollow",
+          "LightOptions",
+          "LightState",
+          "createLight",
+          "enableTilt",
+          "startLight"
+        ],
+        "./neumorphism/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start"
+        ],
+        "./skeuo/engine": [
+          "Engine",
+          "EngineOptions",
+          "profileOf",
+          "start"
+        ]
+      }
+    },
+    {
       "name": "@abgin/tailwind",
       "exports": {
         ".": {
@@ -1328,7 +1394,9 @@
       "knob-sm",
       "knob-success",
       "knob-value",
-      "knob-warning"
+      "knob-warning",
+      "knob-xl",
+      "knob-xs"
     ],
     "link": [
       "link",
