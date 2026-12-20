@@ -1,7 +1,8 @@
 // Clay's pictures in the gallery's samples. Where a sample has room for a picture (an avatar, a card, a carousel
 // slide, an empty state, a hero, a list row's tile, a tile), Clay shows one of its own, drawn for it (the SVGs beside this
 // file). Each picture is marked data-clay-art and shows only in Clay (pictures.css), so a sample keeps its place when
-// the gallery switches style without building it again. Development only: the gallery's dressing, not the pack's.
+// the gallery switches style without building it again. The gallery's own dressing: the pictures don't ship with the
+// style.
 
 const FILES = import.meta.glob<string>("./*.svg", { query: "?url", import: "default", eager: true });
 const url = (name: string): string => FILES[`./${name}.svg`] ?? "";

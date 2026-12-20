@@ -1,16 +1,15 @@
-// The engine of Clay: the script a page loads with the pack (the manifest's `engine`). It starts the light the motion
-// profile asks for, and adds Clay's own motion, from the pieces the soft languages share (designs/shared):
+// The engine of Clay (@abgin/styles/clay/engine), optional. It starts the light the motion profile asks for, and adds
+// Clay's own motion, from the pieces the soft styles share (../shared):
 // - a knob you drag stretches along the drag with its speed and springs back round (shared/stretch.ts);
 // - a count in a badge bounces when its number changes (shared/counts.ts).
-// Development only, until the pack ships.
 
 import { motionScale } from "@abgin/core/motion";
-import { watchCounts } from "../../../../packages/styles/src/shared/counts.ts";
-import { once, playOnce } from "../../../../packages/styles/src/shared/dom.ts";
-import { startLight, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
-import { watchDrags } from "../../../../packages/styles/src/shared/stretch.ts";
+import { watchCounts } from "../shared/counts.ts";
+import { once, playOnce } from "../shared/dom.ts";
+import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts";
+import { watchDrags } from "../shared/stretch.ts";
 
-export { profileOf, type Engine, type EngineOptions } from "../../../../packages/styles/src/shared/engine.ts";
+export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
 
 /** A count that changed bounces: it grows past its size and settles, on about the bouncy spring's time. */
 function bounce(badge: HTMLElement): void {
@@ -34,7 +33,7 @@ export function watch(doc: Document): void {
   });
 }
 
-/** Starts the pack's motion for `region` (an element with `data-design="clay"`). */
+/** Starts the style's motion for `region` (an element with `data-design="clay"`). */
 export function start(region: HTMLElement, options: EngineOptions = {}): Engine {
   watch(region.ownerDocument);
   return startLight(region, options);

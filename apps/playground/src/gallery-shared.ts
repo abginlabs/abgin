@@ -6,7 +6,7 @@ import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape 
 import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
-import { dress } from "../designs/clay/art/pictures.ts";
+import { dress } from "./clay-art/pictures.ts";
 import type { Light, LightFollow, LightState } from "@abgin/styles/light";
 
 export interface Component {
@@ -47,6 +47,7 @@ export interface PackEngine {
 /** The engines of the styles that moved into @abgin/styles. */
 const PACKAGED: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
   neumorphism: () => import("@abgin/styles/neumorphism/engine"),
+  clay: () => import("@abgin/styles/clay/engine"),
 };
 
 /** The engine of a style: from @abgin/styles, or the one its manifest names in apps/playground/designs. */
