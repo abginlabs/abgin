@@ -82,6 +82,26 @@
 @import "../designs/neumorphism/patches/rating.css";
 @import "../designs/neumorphism/patches/stepper.css";
 @import "../designs/neumorphism/patches/skeleton.css";
+@import "../designs/neumorphism/patches/card.css";
+@import "../designs/neumorphism/patches/list.css";
+@import "../designs/neumorphism/patches/table.css";
+@import "../designs/neumorphism/patches/accordion.css";
+@import "../designs/neumorphism/patches/alert.css";
+@import "../designs/neumorphism/patches/badge.css";
+@import "../designs/neumorphism/patches/avatar.css";
+@import "../designs/neumorphism/patches/stat.css";
+@import "../designs/neumorphism/patches/timeline.css";
+@import "../designs/neumorphism/patches/tree.css";
+@import "../designs/neumorphism/patches/code.css";
+@import "../designs/neumorphism/patches/kbd.css";
+@import "../designs/neumorphism/patches/divider.css";
+@import "../designs/neumorphism/patches/display-text.css";
+@import "../designs/neumorphism/patches/empty-state.css";
+@import "../designs/neumorphism/patches/indicator.css";
+@import "../designs/neumorphism/patches/carousel.css";
+@import "../designs/neumorphism/patches/swipe.css";
+@import "../designs/neumorphism/patches/hero.css";
+@import "../designs/neumorphism/patches/footer.css";
 @import "../designs/clay/clay.css";
 @import "../designs/jelly/jelly.css";
 

@@ -30,6 +30,26 @@
     "meter": "patches/meter.css",
     "rating": "patches/rating.css",
     "stepper": "patches/stepper.css",
-    "skeleton": "patches/skeleton.css"
+    "skeleton": "patches/skeleton.css",
+    "card": "patches/card.css",
+    "list": "patches/list.css",
+    "table": "patches/table.css",
+    "accordion": "patches/accordion.css",
+    "alert": "patches/alert.css",
+    "badge": "patches/badge.css",
+    "avatar": "patches/avatar.css",
+    "stat": "patches/stat.css",
+    "timeline": "patches/timeline.css",
+    "tree": "patches/tree.css",
+    "code": "patches/code.css",
+    "kbd": "patches/kbd.css",
+    "divider": "patches/divider.css",
+    "display-text": "patches/display-text.css",
+    "empty-state": "patches/empty-state.css",
+    "indicator": "patches/indicator.css",
+    "carousel": "patches/carousel.css",
+    "swipe": "patches/swipe.css",
+    "hero": "patches/hero.css",
+    "footer": "patches/footer.css"
   }
 }

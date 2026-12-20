@@ -1,0 +1,31 @@
+/* Alert, Neumorphism: a raised slab of the page, in the page's ink; its color is in its icon, which sits in a small
+   round dish. A soft alert is lightly tinted with its color, and an outline alert has a fine rim of it. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .alert {
+    --ab-alert-bg: var(--nm-bg);
+    --ab-alert-fg: var(--ab-color-base-content);
+    --ab-alert-radius: calc(var(--ab-radius-container) * 0.8);
+    box-shadow: var(--nm-raise);
+  }
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .alert {
+      --ab-alert-border: transparent;
+    }
+  }
+  [data-design="neumorphism"] .alert > svg:first-child {
+    box-sizing: content-box;
+    padding: 0.45rem;
+    border-radius: var(--ab-radius-pill);
+    box-shadow: var(--nm-sink-sm);
+    color: var(--ab-alert-text, var(--ab-color-base-content));
+  }
+  [data-design="neumorphism"] .alert-soft {
+    --ab-alert-bg: color-mix(in oklch, var(--ab-alert-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
+  }
+  [data-design="neumorphism"] .alert-outline {
+    box-shadow:
+      var(--nm-raise),
+      inset 0 0 0 1.5px color-mix(in oklch, var(--ab-alert-text, var(--nm-soft-ink)) 50%, transparent);
+  }
+}

@@ -1,0 +1,17 @@
+/* Divider, Neumorphism: a fine groove cut into the page, a line of shade with a line of light beside it. A colored
+   divider keeps its color for the shade. */
+
+@layer abgin.design {
+  [data-design="neumorphism"]
+    .divider:not(.divider-primary, .divider-secondary, .divider-accent, .divider-info, .divider-success, .divider-warning, .divider-error) {
+    --ab-divider-color: color-mix(in oklch, var(--nm-lo) 80%, transparent);
+  }
+  [data-design="neumorphism"] .divider::before,
+  [data-design="neumorphism"] .divider::after {
+    box-shadow: 0 1px 0 var(--nm-hi);
+  }
+  [data-design="neumorphism"] .divider[aria-orientation="vertical"]::before,
+  [data-design="neumorphism"] .divider[aria-orientation="vertical"]::after {
+    box-shadow: 1px 0 0 var(--nm-hi);
+  }
+}
