@@ -1,0 +1,16 @@
+/* Divider, Skeuo: a fine line cut into the plate, with a line of light beside it. */
+
+@layer abgin.design {
+  [data-design="skeuo"]
+    .divider:not(
+      .divider-primary,
+      .divider-secondary,
+      .divider-accent,
+      .divider-info,
+      .divider-success,
+      .divider-warning,
+      .divider-error
+    ) {
+    --ab-divider-color: var(--sk-edge);
+  }
+}

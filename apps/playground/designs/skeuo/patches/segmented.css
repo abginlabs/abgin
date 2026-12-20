@@ -1,0 +1,43 @@
+/* Segmented control, Skeuo: a slot cut into the plate (the well slot); the chosen segment is a raised key in it, its
+   label lit in the primary color (or the control's own). It slides over on the firm spring. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .segmented {
+    --ab-segmented-inset: 0.25rem;
+    --sk-seg-light: var(--ab-color-primary);
+  }
+  [data-design="skeuo"]
+    .segmented:is(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error,
+      .segmented-neutral
+    ) {
+    --sk-seg-light: var(--ab-segmented-color);
+  }
+  [data-design="skeuo"] .segmented::before {
+    --sk-height: calc(1 - var(--ab-private-segmented-held, 0) * 0.6);
+    --ab-private-segmented-thumb-edge: var(--sk-object);
+    background-color: transparent;
+    background-image: var(--sk-face);
+  }
+  [data-design="skeuo"] .segmented > .segmented-item {
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.86em;
+    text-shadow: var(--sk-engrave);
+  }
+  [data-design="skeuo"] .segmented > .segmented-item:has(> input:checked) {
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--sk-seg-light)
+    );
+    text-shadow: 0 0 8px color-mix(in oklab, var(--sk-seg-light) 50%, transparent);
+  }
+}

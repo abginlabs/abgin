@@ -1,0 +1,362 @@
+/*
+  Skeuo, a design language in progress. Development only: the gallery page of the playground loads it, nothing ships it
+  yet. When it is done it moves into @abgin/css as a built-in pack, as Glass is.
+
+  The idea: studio hardware. The page is a machined chassis and panels are plates fixed onto it, with a fine matte grain.
+  Things you press are keys: a cap with a lit top edge and a real side under it, that travels down 2px when pressed and
+  clicks back. A key that is on lights up: its label glows in its color, an LED in it lights, or a ring of light runs
+  round it. Values sit in slots cut into the plate; numbers read off dark glass screens. Knobs turn, faders slide in
+  grooves, switches snap over.
+
+  Light and dark are its two looks: the dark theme is anodised slate studio gear, the light one white ceramic. The
+  colors of both come from light-dark(), by the color scheme the theme sets. The shine on caps and bevels follows
+  --ab-light-angle, so the Moving light switch moves it.
+
+  The slots carry what they can. What they can't say is in patches/<component>.css, listed in skeuo.json.
+*/
+@layer abgin.design {
+  /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
+  [data-design="skeuo"],
+  [data-design="skeuo"] [data-theme] {
+    /* The chassis (the page), from its top to its bottom; the plates fixed on it; the face of a key. */
+    --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(41.5% 0.026 278));
+    --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(30.5% 0.02 278));
+    --sk-plate-top: light-dark(oklch(100% 0 0), oklch(44% 0.026 278));
+    --sk-plate-bottom: light-dark(oklch(96% 0.004 265), oklch(37.5% 0.022 278));
+    --sk-plate-face: light-dark(oklch(98.4% 0.002 265), oklch(40.5% 0.024 278));
+    --sk-key-top: light-dark(oklch(100% 0 0), oklch(48% 0.026 278));
+    --sk-key-bottom: light-dark(oklch(94.2% 0.005 265), oklch(36% 0.022 278));
+    --sk-key: light-dark(oklch(97.5% 0.003 265), oklch(42% 0.024 278));
+    /* Slots cut into a plate: wells hold text, grooves (narrower and deeper) hold a fader, a switch, a value. */
+    --sk-well: light-dark(oklch(93.2% 0.006 265), oklch(23% 0.016 278));
+    --sk-groove: light-dark(oklch(86.4% 0.01 265), oklch(20.5% 0.014 278));
+    /* Machined metal: switch caps, fader caps, knobs, round buttons. Brushed aluminium on white ceramic, a lighter
+       gunmetal on slate. Cut lines are engraved into it, each with a line of light beside it. */
+    --sk-metal-top: light-dark(oklch(99% 0.002 265), oklch(80% 0.01 275));
+    --sk-metal-mid: light-dark(oklch(91% 0.005 265), oklch(66% 0.012 275));
+    --sk-metal-bottom: light-dark(oklch(82% 0.008 265), oklch(52% 0.014 278));
+    --sk-metal-cut: light-dark(oklch(55% 0.015 265 / 0.55), oklch(20% 0.01 278 / 0.7));
+    --sk-metal-lit: light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.35));
+    --sk-metal: linear-gradient(var(--sk-metal-top), var(--sk-metal-mid) 55%, var(--sk-metal-bottom));
+    /* A dark glass screen (stats, meters): near black in both looks, as screens are. */
+    --sk-screen: oklch(17% 0.02 255);
+    --sk-screen-edge: oklch(30% 0.02 255);
+    --sk-ink: light-dark(oklch(25% 0.015 270), oklch(91.5% 0.01 275));
+    --sk-soft-ink: light-dark(oklch(44% 0.02 270), oklch(78% 0.02 275));
+
+    /* A lit top edge, a fine dark edge all round, the side of a key, the shadow it drops. */
+    --sk-hi: light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.13));
+    --sk-lo: light-dark(oklch(40% 0.03 265 / 0.22), oklch(0% 0 0 / 0.45));
+    --sk-lo-deep: light-dark(oklch(40% 0.03 265 / 0.32), oklch(0% 0 0 / 0.65));
+    --sk-edge: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
+    --sk-side: light-dark(oklch(83% 0.01 265), oklch(22% 0.016 278));
+    --sk-drop: light-dark(oklch(35% 0.03 265 / 0.24), oklch(3% 0.01 278 / 0.6));
+    /* Engraved lettering: a line of light under it on white ceramic, a line of shade on slate. */
+    --sk-engrave: 0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(0% 0 0 / 0.55));
+    /* A fine matte grain, laid over the chassis and the plates. */
+    --sk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy) is
+       one step away from it, the way shadows fall; a sheen sits on the side that faces it. */
+    --sk-sx: calc(sin(var(--ab-light-angle)) * -1);
+    --sk-sy: cos(var(--ab-light-angle));
+    --sk-face-angle: calc(var(--ab-light-angle) + 180deg);
+    /* The sheen on a cap or a plate: brighter toward the light. */
+    --sk-sheen: linear-gradient(
+      var(--sk-face-angle),
+      light-dark(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.08)),
+      oklch(100% 0 0 / 0) 55%,
+      light-dark(oklch(40% 0.03 265 / 0.05), oklch(0% 0 0 / 0.1))
+    );
+
+    /* Plates: a lit top edge, a fine edge, a soft shadow on the chassis that falls away from the light. */
+    --sk-plate-xs:
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
+      calc(1px * var(--sk-sx)) calc(1px + 1px * var(--sk-sy)) 3px -1px var(--sk-drop);
+    --sk-plate-sm:
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
+      calc(2px * var(--sk-sx)) calc(3px + 2px * var(--sk-sy)) 10px -4px var(--sk-drop);
+    --sk-plate:
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
+      calc(4px * var(--sk-sx)) calc(8px + 4px * var(--sk-sy)) 24px -10px var(--sk-drop);
+    --sk-plate-lg:
+      inset 0 1.5px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
+      calc(6px * var(--sk-sx)) calc(14px + 6px * var(--sk-sy)) 40px -12px var(--sk-drop),
+      0 2px 4px -1px var(--sk-drop);
+    --sk-plate-xl:
+      inset 0 1.5px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
+      calc(10px * var(--sk-sx)) calc(22px + 10px * var(--sk-sy)) 60px -14px var(--sk-drop),
+      0 3px 6px -1px var(--sk-drop);
+    /* The bevel of a plate that stands off the chassis (menus, dialogs, sheets): a lit chamfer along the top and the
+       side toward the light, a shaded one along the bottom. */
+    --sk-bevel:
+      inset 0 2px 0 -1px light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.1)),
+      inset 0 -2px 0 -1px light-dark(oklch(40% 0.03 265 / 0.14), oklch(0% 0 0 / 0.35)),
+      inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0.04));
+    /* A slot cut into a plate: shade under its top edge, light along its bottom lip. */
+    --sk-sink:
+      inset 0 2px 5px var(--sk-lo-deep), inset 0 0 0 1px var(--sk-edge),
+      0 1px 0 light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.08));
+    --sk-sink-sm:
+      inset 0 1.5px 3px var(--sk-lo-deep), inset 0 0 0 1px var(--sk-edge),
+      0 1px 0 light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.08));
+    /* The face of a plate: the sheen over a top-lit gradient, with the grain. */
+    --sk-plate-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-plate-top), var(--sk-plate-bottom));
+
+    /* The colors: lit things glow in them. In the dark look they are bright, as light is on slate; in the light look
+       deep enough to read on white. Labels and text mix in the ink by the share below. */
+    --ab-color-primary: light-dark(oklch(54% 0.2 258), oklch(74% 0.14 252));
+    --ab-color-primary-content: light-dark(oklch(99% 0.01 258), oklch(20% 0.04 258));
+    --ab-color-secondary: light-dark(oklch(60% 0.19 45), oklch(77% 0.16 55));
+    --ab-color-secondary-content: light-dark(oklch(99% 0.01 45), oklch(22% 0.05 50));
+    --ab-color-accent: light-dark(oklch(53% 0.23 296), oklch(72% 0.16 296));
+    --ab-color-accent-content: light-dark(oklch(99% 0.01 296), oklch(20% 0.05 296));
+    --ab-color-info: light-dark(oklch(60% 0.12 220), oklch(83% 0.12 210));
+    --ab-color-info-content: light-dark(oklch(99% 0.01 220), oklch(22% 0.04 220));
+    --ab-color-success: light-dark(oklch(58% 0.16 152), oklch(82% 0.17 152));
+    --ab-color-success-content: light-dark(oklch(99% 0.01 152), oklch(22% 0.05 152));
+    --ab-color-warning: light-dark(oklch(76% 0.16 75), oklch(84% 0.15 82));
+    --ab-color-warning-content: light-dark(oklch(26% 0.06 60), oklch(24% 0.05 70));
+    --ab-color-error: light-dark(oklch(56% 0.21 25), oklch(70% 0.18 22));
+    --ab-color-error-content: light-dark(oklch(99% 0.01 25), oklch(20% 0.05 25));
+    --ab-color-neutral: light-dark(oklch(36% 0.02 270), oklch(86% 0.012 275));
+    --ab-color-neutral-content: light-dark(oklch(99% 0.005 270), oklch(24% 0.02 275));
+    --ab-private-ink-primary: 20%;
+    --ab-private-ink-secondary: 45%;
+    --ab-private-ink-accent: 20%;
+    --ab-private-ink-info: 45%;
+    --ab-private-ink-success: 45%;
+    --ab-private-ink-warning: 70%;
+    --ab-private-ink-error: 25%;
+    --ab-private-ink-neutral: 20%;
+    --sk-ink-share: 30%;
+
+    /* The chassis and its plates. */
+    --ab-color-base-100: var(--sk-plate-face);
+    --ab-color-base-200: light-dark(oklch(95.5% 0.004 265), oklch(35% 0.022 278));
+    --ab-color-base-300: light-dark(oklch(91% 0.006 265), oklch(28% 0.018 278));
+    --ab-color-base-content: var(--sk-ink);
+    --ab-color-muted: var(--sk-soft-ink);
+    --ab-color-border: light-dark(oklch(88% 0.008 265), oklch(30% 0.018 278));
+    --ab-color-border-strong: light-dark(oklch(74% 0.012 265), oklch(52% 0.022 278));
+    --ab-color-scrim: light-dark(oklch(40% 0.02 265 / 0.3), oklch(6% 0.01 278 / 0.6));
+
+    /* How high raised surfaces look: every component's own shadow comes from these. */
+    --ab-elevation-1: var(--sk-plate-xs);
+    --ab-elevation-2: var(--sk-plate-sm);
+    --ab-elevation-3: var(--sk-plate);
+    --ab-elevation-4: var(--sk-plate-xl);
+
+    /* The page: the chassis, lit from the top, with the grain. */
+    background-color: var(--sk-chassis-bottom);
+    background-image: var(--sk-grain), linear-gradient(var(--sk-chassis-top), var(--sk-chassis-bottom));
+    background-attachment: fixed;
+  }
+
+  /* On slate the colors are bright already: colored text takes only a little of the light ink. */
+  [data-design="skeuo"][data-theme="dark"],
+  [data-design="skeuo"] [data-theme="dark"] {
+    --ab-private-ink-primary: 25%;
+    --ab-private-ink-secondary: 25%;
+    --ab-private-ink-accent: 25%;
+    --ab-private-ink-info: 20%;
+    --ab-private-ink-success: 20%;
+    --ab-private-ink-warning: 20%;
+    --ab-private-ink-error: 30%;
+    --ab-private-ink-neutral: 20%;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-design="skeuo"][data-theme="auto"],
+    [data-design="skeuo"] [data-theme="auto"] {
+      --ab-private-ink-primary: 25%;
+      --ab-private-ink-secondary: 25%;
+      --ab-private-ink-accent: 25%;
+      --ab-private-ink-info: 20%;
+      --ab-private-ink-success: 20%;
+      --ab-private-ink-warning: 20%;
+      --ab-private-ink-error: 30%;
+      --ab-private-ink-neutral: 20%;
+    }
+  }
+
+  /* A key, built on the element from its own color (--sk-tone, the light it shows when it is on). --sk-height is how
+     far it stands up: 1 up, 0 all the way down (2px lower, its side down to 1px, a shade inside). --sk-lit lights it:
+     the label glows in the tone and a ring of light runs round the cap. */
+  [data-design="skeuo"]
+    :where(
+      .btn:not(.btn-ghost, .btn-link),
+      .fab,
+      .chip,
+      .tile,
+      .checkbox,
+      .radio,
+      .tab,
+      .avatar,
+      .stepper-button,
+      .btn-bead,
+      .pagination :is(a, button)
+    ),
+  [data-design="skeuo"] :where(.toggle, .segmented, .tabbar)::before,
+  [data-design="skeuo"] :where(.tabs-indicator) {
+    --sk-tone: var(--ab-color-primary);
+    --sk-height: 1;
+    --sk-lit: 0;
+    --sk-down: calc(1 - var(--sk-height));
+    /* The light the tone gives off: a soft glow, and the brighter core of an LED. */
+    --sk-glow: color-mix(in oklab, var(--sk-tone) 70%, transparent);
+    --sk-led-core: color-mix(in oklab, var(--sk-tone) 45%, oklch(100% 0 0));
+    --sk-face: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
+    /* The lit top edge, a shade inside when it is down, the fine edge, the ring of light, the side, and its shadow. */
+    --sk-object:
+      inset 0 1px 0 color-mix(in oklab, var(--sk-hi) calc(var(--sk-height) * 100%), transparent),
+      inset 0 calc(1px + 1px * var(--sk-down)) calc(3px * var(--sk-down))
+        color-mix(in oklab, var(--sk-lo-deep) calc(var(--sk-down) * 100%), transparent),
+      0 0 0 1px var(--sk-edge),
+      0 0 0 calc(1px + 2px * var(--sk-lit)) color-mix(in oklab, var(--sk-tone) calc(var(--sk-lit) * 85%), transparent),
+      0 0 calc(12px * var(--sk-lit)) calc(1px * var(--sk-lit))
+        color-mix(in oklab, var(--sk-glow) calc(var(--sk-lit) * 100%), transparent),
+      0 calc(1px + 2px * var(--sk-height)) 0 var(--sk-side),
+      0 calc(1px + 2px * var(--sk-height)) 0 1px var(--sk-edge),
+      calc(1px * var(--sk-sx)) calc(3px + 4px * var(--sk-height)) calc(4px + 6px * var(--sk-height)) -2px var(--sk-drop);
+    --sk-travel: calc(2px * var(--sk-down) * min(var(--ab-press-depth), 1));
+    /* A short firm click down and back. */
+    --sk-click:
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      box-shadow calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      color calc(80ms * var(--ab-motion-scale)) linear,
+      text-shadow calc(80ms * var(--ab-motion-scale)) linear;
+  }
+
+  [data-design="skeuo"] {
+    /* A chosen row (menus, lists, sidebars): a thin line of light down its start and a faint glow. */
+    --sk-chosen:
+      inset 3px 0 0 var(--ab-color-primary),
+      0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
+      0 0 12px -4px color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
+    /* The dials' starting point: machined, a little rounded. data-shape and data-density win. */
+    --ab-roundness: 1.25;
+    /* Pills: keys, chips and fields. */
+    --sk-pill: calc(var(--ab-radius-control) * 3);
+    /* The motion profile (PACKS.md, Motion). Hardware is short and firm: a press travels a fixed 2px and clicks back
+       with no wobble, nothing squeezes or stretches, a switch snaps over, an LED comes on in 80ms. The light follows
+       the mouse. The curves come from `node tools/spring-curve.ts 220ms 0.9 snappy`, `300ms 0.95 smooth`, and
+       `260ms 0.8 bouncy`. Click sounds: not yet. */
+    --ab-spring-snappy-response: 220ms;
+    --ab-spring-snappy-damping: 0.9;
+    --ab-spring-snappy: linear(0, 0.0194, 0.0686, 0.1364, 0.2144, 0.2965, 0.3786, 0.4575, 0.5315, 0.5993, 0.6604, 0.7147, 0.7624, 0.8037, 0.8392, 0.8694, 0.8949, 0.9162, 0.9339, 0.9484, 0.9602, 0.9698, 0.9775, 0.9835, 0.9883, 0.992, 0.9948, 0.9969, 0.9985, 0.9996, 1.0004, 1.001, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0014, 1.0012, 1.0011, 1);
+    --ab-spring-snappy-duration: 0.294s;
+    --ab-spring-smooth-response: 300ms;
+    --ab-spring-smooth-damping: 0.95;
+    --ab-spring-smooth: linear(0, 0.0162, 0.0575, 0.115, 0.182, 0.2536, 0.3262, 0.3972, 0.4651, 0.5286, 0.5871, 0.6405, 0.6886, 0.7315, 0.7696, 0.8031, 0.8324, 0.8579, 0.88, 0.899, 0.9153, 0.9293, 0.9411, 0.9512, 0.9596, 0.9668, 0.9727, 0.9777, 0.9819, 0.9853, 0.9881, 0.9905, 0.9924, 0.994, 0.9952, 0.9963, 0.9971, 0.9978, 0.9983, 0.9987, 1);
+    --ab-spring-smooth-duration: 0.365s;
+    --ab-spring-bouncy-response: 260ms;
+    --ab-spring-bouncy-damping: 0.8;
+    --ab-spring-bouncy: linear(0, 0.0202, 0.072, 0.1442, 0.2284, 0.3177, 0.4073, 0.4937, 0.5745, 0.6483, 0.7142, 0.772, 0.8219, 0.8642, 0.8994, 0.9284, 0.9517, 0.9701, 0.9844, 0.9952, 1.003, 1.0084, 1.012, 1.0141, 1.015, 1.0151, 1.0146, 1.0137, 1.0125, 1.0112, 1.0098, 1.0085, 1.0072, 1.006, 1.0049, 1.004, 1.0032, 1.0024, 1.0018, 1.0013, 1);
+    --ab-spring-bouncy-duration: 0.352s;
+    --ab-press-depth: 1;
+    --ab-press-squish: 0;
+    --ab-drag-stretch: 0;
+    --ab-light-follow: pointer;
+
+    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
+       (shadow and backdrop only). Plates that stand off the chassis, with a stronger shadow. */
+    --ab-surface-overlay-fill: var(--sk-plate-face);
+    --ab-surface-overlay-edge: transparent;
+    --ab-surface-overlay-shadow: var(--sk-bevel), var(--sk-plate-lg);
+    --ab-surface-overlay-backdrop: none;
+
+    /* bar: navbar, toolbar, tab bar, sidebar. Plates. */
+    --ab-surface-bar-fill: var(--sk-plate-face);
+    --ab-surface-bar-edge: transparent;
+    --ab-surface-bar-shadow: var(--sk-plate-sm);
+    --ab-surface-bar-backdrop: none;
+
+    /* control: buttons (shadow only), carousel, sheet and app bar buttons. Keys. */
+    --ab-surface-control-fill: var(--sk-key);
+    --ab-surface-control-shadow: var(--sk-plate-xs);
+    --ab-surface-control-shadow-pressed: var(--sk-sink-sm);
+
+    /* container: cards (not the soft and outline looks). Plates. */
+    --ab-surface-container-fill: var(--sk-plate-face);
+    --ab-surface-container-edge: transparent;
+    --ab-surface-container-shadow: var(--sk-plate);
+
+    /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Slots. */
+    --ab-surface-well-fill: var(--sk-well);
+    --ab-surface-well-edge: transparent;
+    --ab-surface-well-shadow: var(--sk-sink);
+  }
+
+  /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows. A key face with a little of the
+     color's light in it. */
+  [data-design="skeuo"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
+    --sk-tint: color-mix(in oklab, var(--ab-color-primary) 16%, var(--sk-key));
+  }
+  [data-design="skeuo"] [class*="-secondary"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-secondary) 16%, var(--sk-key));
+  }
+  [data-design="skeuo"] [class*="-accent"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-accent) 16%, var(--sk-key));
+  }
+  [data-design="skeuo"] [class*="-info"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-info) 16%, var(--sk-key));
+  }
+  [data-design="skeuo"] [class*="-success"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-success) 16%, var(--sk-key));
+  }
+  [data-design="skeuo"] [class*="-warning"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-warning) 20%, var(--sk-key));
+    --sk-ink-share: 60%;
+  }
+  [data-design="skeuo"] [class*="-error"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-error) 16%, var(--sk-key));
+  }
+  [data-design="skeuo"] [class*="-neutral"] {
+    --sk-tint: color-mix(in oklab, var(--ab-color-neutral) 8%, var(--sk-key));
+  }
+
+  /* Plates carry the grain and the sheen. Weaker than any patch, so a plate that paints its own face keeps it. */
+  [data-design="skeuo"]
+    :where(
+      .card:not(.card-soft, .card-outline),
+      .stat,
+      .modal,
+      .sheet,
+      .drawer,
+      .toast,
+      .list,
+      .menu,
+      .navbar,
+      .toolbar,
+      .appbar,
+      .command,
+      .accordion,
+      .table,
+      .popover,
+      .dropdown-menu,
+      .context-menu
+    ) {
+    background-image: var(--sk-plate-image);
+  }
+
+  /* A Standard, Glass or other region inside this one starts clean. */
+  :where([data-design]:not([data-design="skeuo"])) {
+    --ab-surface-overlay-fill: initial;
+    --ab-surface-overlay-edge: initial;
+    --ab-surface-overlay-shadow: initial;
+    --ab-surface-overlay-backdrop: initial;
+    --ab-surface-bar-fill: initial;
+    --ab-surface-bar-edge: initial;
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: initial;
+    --ab-surface-control-fill: initial;
+    --ab-surface-control-shadow: initial;
+    --ab-surface-control-shadow-pressed: initial;
+    --ab-surface-container-fill: initial;
+    --ab-surface-container-edge: initial;
+    --ab-surface-container-shadow: initial;
+    --ab-surface-well-fill: initial;
+    --ab-surface-well-edge: initial;
+    --ab-surface-well-shadow: initial;
+  }
+}
