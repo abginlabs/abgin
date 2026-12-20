@@ -258,7 +258,7 @@ function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
     if (item.choice.open)
       for (const control of fragment.querySelectorAll("[autofocus]")) control.removeAttribute("autofocus");
     // Ctrl+K is the gallery's own: the palettes on show open from their buttons only.
-    for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("aria-keyshortcuts", "");
+    for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("data-shortcut", "none");
     box.append(fragment);
     figure.append(box);
   }
@@ -739,16 +739,6 @@ new ResizeObserver(() => {
 }).observe(top);
 
 // ---- The page ----
-
-// The panels shown open in place (menus, palettes, drawers) are open in the page's flow rather than the top layer, so
-// a palette scrolling its best row into view would scroll the whole page to it. The gallery keeps your place: inside a
-// panel shown open, nothing scrolls into view.
-// eslint-disable-next-line @typescript-eslint/unbound-method -- called with its element below
-const scrollIntoView = Element.prototype.scrollIntoView;
-Element.prototype.scrollIntoView = function (this: Element, options?: boolean | ScrollIntoViewOptions): void {
-  if (this.closest(".g-open")) return;
-  scrollIntoView.call(this, options);
-};
 
 applyLook(root, look, pageTheme());
 showDesign();
