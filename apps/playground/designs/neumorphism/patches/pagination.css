@@ -13,7 +13,10 @@
     --nm-depth: 1;
     background-image: var(--nm-face);
   }
-  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active,
+  [data-design="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
+    --nm-depth: calc(-1 * var(--ab-press-depth));
+    background-image: var(--nm-face);
+  }
   [data-design="neumorphism"] .pagination [aria-current="page"] {
     --nm-depth: -1;
     background-image: var(--nm-face);

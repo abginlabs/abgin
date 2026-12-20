@@ -6,6 +6,7 @@ import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape 
 import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
+import type { LightFollow, LightState } from "../designs/shared/light.ts";
 
 export interface Component {
   readonly name: string;
@@ -30,6 +31,23 @@ export const DESIGNS = [
   ["jelly", "Jelly"],
 ] as const;
 export type DesignName = (typeof DESIGNS)[number][0];
+
+/** The script a language in progress can bring (its manifest names it as `engine`): it starts the pack's motion. */
+export interface PackEngine {
+  start(
+    region: HTMLElement,
+    options?: { readonly follow?: LightFollow; readonly onLight?: (light: LightState) => void },
+  ): () => void;
+}
+
+/** The engine the manifest of a language in progress names (apps/playground/designs/<name>/<name>.json), if any. */
+export async function loadEngine(design: DesignName): Promise<PackEngine | undefined> {
+  if (design === "standard" || design === "glass") return undefined;
+  const manifest = ((await import(`../designs/${design}/${design}.json`)) as { default: { engine?: string } }).default;
+  const engine = manifest.engine?.replace(/\.ts$/, "");
+  if (!engine) return undefined;
+  return (await import(`../designs/${design}/${engine}.ts`)) as PackEngine;
+}
 
 export const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];
 export const THEMES = ["light", "dark"] as const;

@@ -6,12 +6,13 @@
 import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
-import { startLight, type LightState } from "../designs/shared/light.ts";
+import { enableTilt, type LightFollow, type LightState } from "../designs/shared/light.ts";
 import {
   applyLook,
   COLORS,
   components,
   DESIGNS,
+  loadEngine,
   lookFrom,
   markup,
   needsFrame,
@@ -208,8 +209,8 @@ for (const [category, name] of CATEGORIES) {
   );
 }
 
-// Neumorphism draws its shadows from the one light of the page, which follows the mouse. The frames are pages of their
-// own: they get the same light.
+// The language's engine, if it brings one, starts what its motion profile asks for: Neumorphism's light follows the
+// mouse. The frames are pages of their own: they get the same light.
 const handOn = (light: LightState): void => {
   for (const frame of document.querySelectorAll("iframe")) {
     const root = frame.contentDocument?.documentElement;
@@ -219,7 +220,31 @@ const handOn = (light: LightState): void => {
     root.style.setProperty("--ab-light-y", light.y.toFixed(3));
   }
 };
-if (look.design === "neumorphism") startLight(document.documentElement, { follow: "pointer", onChange: handOn });
+void loadEngine(look.design).then((engine) => {
+  const region = document.querySelector<HTMLElement>(".g-theme");
+  if (!engine || !region) return;
+  let stop = (): void => {};
+  const run = (follow?: LightFollow): void => {
+    stop();
+    stop = engine.start(region, { ...(follow ? { follow } : {}), onLight: handOn });
+  };
+  run();
+  // On a phone the light can follow the tilt instead; iPhone and iPad ask first, from a tap.
+  if (matchMedia("(pointer: coarse)").matches) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-sm g-tilt";
+    button.textContent = "Tilt light";
+    button.addEventListener("click", () => {
+      void enableTilt().then((allowed) => {
+        if (!allowed) return;
+        run("tilt");
+        button.setAttribute("aria-pressed", "true");
+      });
+    });
+    find("design-name").closest("h1")?.after(button);
+  }
+});
 
 // The forms are for show.
 const scope = createScope();
