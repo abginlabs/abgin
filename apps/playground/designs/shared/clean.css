@@ -1,0 +1,27 @@
+/*
+  What the languages in progress share in CSS: a region of any other style inside one of them starts clean. Each
+  language fills the surface slots on its own region; a region of another style (Standard, Glass, another language)
+  inside it must not inherit them. A language's own region sets the slots again over this, since its rules weigh more
+  than :where(). Development only, until the packs ship: a shipped pack carries this itself.
+*/
+@layer abgin.design {
+  :where([data-design]) {
+    --ab-surface-overlay-fill: initial;
+    --ab-surface-overlay-edge: initial;
+    --ab-surface-overlay-shadow: initial;
+    --ab-surface-overlay-backdrop: initial;
+    --ab-surface-bar-fill: initial;
+    --ab-surface-bar-edge: initial;
+    --ab-surface-bar-shadow: initial;
+    --ab-surface-bar-backdrop: initial;
+    --ab-surface-control-fill: initial;
+    --ab-surface-control-shadow: initial;
+    --ab-surface-control-shadow-pressed: initial;
+    --ab-surface-container-fill: initial;
+    --ab-surface-container-edge: initial;
+    --ab-surface-container-shadow: initial;
+    --ab-surface-well-fill: initial;
+    --ab-surface-well-edge: initial;
+    --ab-surface-well-shadow: initial;
+  }
+}

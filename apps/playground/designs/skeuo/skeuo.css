@@ -342,24 +342,4 @@
     background-image: var(--sk-plate-image);
   }
 
-  /* A Standard, Glass or other region inside this one starts clean. */
-  :where([data-design]:not([data-design="skeuo"])) {
-    --ab-surface-overlay-fill: initial;
-    --ab-surface-overlay-edge: initial;
-    --ab-surface-overlay-shadow: initial;
-    --ab-surface-overlay-backdrop: initial;
-    --ab-surface-bar-fill: initial;
-    --ab-surface-bar-edge: initial;
-    --ab-surface-bar-shadow: initial;
-    --ab-surface-bar-backdrop: initial;
-    --ab-surface-control-fill: initial;
-    --ab-surface-control-shadow: initial;
-    --ab-surface-control-shadow-pressed: initial;
-    --ab-surface-container-fill: initial;
-    --ab-surface-container-edge: initial;
-    --ab-surface-container-shadow: initial;
-    --ab-surface-well-fill: initial;
-    --ab-surface-well-edge: initial;
-    --ab-surface-well-shadow: initial;
-  }
 }
