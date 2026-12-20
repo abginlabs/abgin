@@ -71,6 +71,7 @@ const OPTIONAL = [
   "icon",
   "indicator",
   "kbd",
+  "knob",
   "list",
   "meter",
   "page-control",
@@ -90,6 +91,7 @@ const OPTIONAL = [
   "steps",
   "swipe",
   "tabbar",
+  "tile",
   "timeline",
   "tree",
 ];
@@ -144,8 +146,8 @@ describe("the component registry (D-88)", () => {
       for (const [bundle, combined] of defaults)
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
-      // Display text is no surface, but its letters turn into glass.
-      if (c.name === "display-text") expect(c.glass, c.name).toBe("glass/display-text.css");
+      // Display text is no surface, but its letters turn into glass; nor is a knob, but its cap turns into a lens.
+      if (c.name === "display-text" || c.name === "knob") expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
       else {
         const glass = file(c.glass ?? "");
@@ -167,7 +169,7 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, and to display text", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text and the knob", () => {
     const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
@@ -182,6 +184,7 @@ describe("the component registry (D-88)", () => {
       "drawer",
       "dropdown",
       "join",
+      "knob",
       "modal",
       "navbar",
       "popover",

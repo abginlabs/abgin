@@ -1,0 +1,40 @@
+/* Knob, Jelly: a dial of clear jelly. The cap is a round drop of jelly with its shine and glint; round it the arc is a
+   band of colored jelly in a groove, wet and lit at the top. A drop of the color marks where it points. */
+
+@layer abgin.design {
+  [data-design="jelly"] .knob {
+    --ab-knob-track: var(--jl-groove);
+    --ab-knob-arc: calc(var(--ab-knob-size) * 0.1);
+    --ab-knob-needle: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-knob-color));
+    --ab-knob-needle-width: max(3px, calc(var(--ab-knob-size) * 0.06));
+    --ab-knob-needle-from: 20%;
+    --ab-knob-needle-length: 16%;
+  }
+  /* The band: its color, with a wet light along it. */
+  [data-design="jelly"] .knob[data-abgin-knob]::before {
+    background:
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--ab-knob-arc) * 0.8),
+        oklch(100% 0 0 / 0.45) calc(100% - var(--ab-knob-arc) * 0.6),
+        transparent calc(100% - var(--ab-knob-arc) * 0.25)
+      ),
+      conic-gradient(
+        from 225deg,
+        var(--ab-knob-fill) 0 calc(270deg * var(--ab-knob-value, 0.5)),
+        var(--ab-knob-track) 0 270deg,
+        transparent 0
+      );
+  }
+  /* The drop. */
+  [data-design="jelly"] .knob[data-abgin-knob] .knob-input {
+    --jl-tone: var(--jl-clear);
+    --jl-height: 0.8;
+    background-color: transparent;
+    background-image: var(--jl-face);
+    box-shadow: var(--jl-object);
+  }
+  [data-design="jelly"] .knob[data-abgin-knob] .knob-input:focus-visible {
+    box-shadow: var(--jl-object);
+  }
+}

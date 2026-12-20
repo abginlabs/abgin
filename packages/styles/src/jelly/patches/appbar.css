@@ -1,0 +1,21 @@
+/* App bar, Jelly: its buttons are clear jelly; a group of them sits in a well. Pressed, a button comes down. */
+
+@layer abgin.design {
+  [data-design="jelly"] .appbar-button {
+    --ab-appbar-shadow: var(--jl-still-sm);
+    background-image: var(--jl-face);
+    box-shadow: var(--ab-appbar-shadow);
+  }
+  [data-design="jelly"] .appbar-button:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-appbar-shadow: var(--jl-still-xs);
+  }
+  [data-design="jelly"] .appbar-group {
+    --ab-appbar-shadow: var(--jl-sink-sm);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-image: none;
+  }
+  [data-design="jelly"] .appbar-group > .appbar-button {
+    --ab-appbar-bg: var(--jl-clear);
+  }
+}

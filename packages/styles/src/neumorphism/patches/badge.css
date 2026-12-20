@@ -1,0 +1,26 @@
+/* Badge, Neumorphism: a small dish pressed into the page, its label in its color, with a glowing dot of it in front.
+   Every look is the same dish; the color says what it means. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .badge {
+    --ab-badge-bg: var(--nm-bg);
+    --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
+    box-shadow: var(--nm-sink-sm);
+    font-weight: var(--ab-weight-bold);
+  }
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .badge {
+      --ab-badge-border: transparent;
+    }
+  }
+  [data-design="neumorphism"] .badge::before {
+    content: "";
+    flex: none;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    margin-inline-end: 0.35em;
+    border-radius: var(--ab-radius-pill);
+    background: currentcolor;
+    box-shadow: 0 0 6px currentcolor;
+  }
+}

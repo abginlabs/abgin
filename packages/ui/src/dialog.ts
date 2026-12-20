@@ -1,7 +1,7 @@
 // Modal and modal drawer: `<dialog>` with `showModal()`. Modality, Escape, the initial focus, and focus return are the
 // browser's, and the page stops scrolling by a rule of the stylesheet that ends with the dialog. This adds invoker commands
-// and light dismiss where the browser lacks them, closes what is open inside a dialog that closes, and tells the stylesheet
-// whether the page had a scrollbar. Used by `modal` and `drawer`.
+// and light dismiss where the browser lacks them, keeps Escape for the modal on top, closes what is open inside a dialog
+// that closes, and tells the stylesheet whether the page had a scrollbar. Used by `modal`, `drawer` and `sheet`.
 
 import type { Scope } from "@abgin/core/lifecycle";
 import { documentOf, isOpen, watchOverlays, type Root } from "./overlay.ts";
@@ -77,6 +77,26 @@ export function dialogs(root: Root, scope: Scope, selector: string): void {
       true,
     );
   }
+
+  // Escape belongs to the modal dialog on top. Chrome hands it to the dialog that opened last, even a non-modal one
+  // (its `open` attribute set) that opened after the modal and sits inert behind it; that one keeps it, and the modal
+  // stays open. Such a request goes to the modal instead.
+  scope.listen(
+    root,
+    "cancel",
+    (event) => {
+      const behind = event.target as HTMLElement;
+      if (behind.localName !== "dialog" || behind.matches(":modal")) return;
+      const modal =
+        doc.activeElement?.closest<HTMLDialogElement>("dialog:modal") ??
+        [...doc.querySelectorAll<HTMLDialogElement>("dialog:modal")].at(-1);
+      if (!modal?.matches(selector) || modal.contains(behind)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      requestClose(modal);
+    },
+    true,
+  );
 
   const open = new Set<HTMLElement>();
   const release = (): void => {

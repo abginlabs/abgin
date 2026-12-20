@@ -54,8 +54,9 @@
     padding-inline: var(--ab-chip-padding);
     border: var(--ab-border-width) solid var(--ab-chip-border);
     border-radius: var(--ab-chip-radius, var(--ab-radius-pill));
+    /* Mixed in oklab: in oklch, Chrome gives a pale color the hue of the text even at 0%. */
     background-color: color-mix(
-      in oklch,
+      in oklab,
       var(--ab-private-chip-fg) var(--ab-private-state-mix),
       var(--ab-private-chip-bg)
     );

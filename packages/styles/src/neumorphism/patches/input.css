@@ -1,0 +1,17 @@
+/* Input, Neumorphism: the well slot presses it into the page and takes its line away. A colored field keeps a fine rim
+   of its color inside the well. An invalid field keeps its well and gets a ring of the error color, and a ghost field
+   is a shallow dish. */
+
+@layer abgin.design {
+  @media not (prefers-contrast: more) {
+    [data-design="neumorphism"] .input:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-input-border) 45%, transparent);
+    }
+  }
+  [data-design="neumorphism"] .input:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-input-ring: var(--nm-sink), inset 0 0 0 1px var(--ab-input-border);
+  }
+  [data-design="neumorphism"] .input-ghost {
+    --ab-private-input-ring: var(--nm-sink-xs);
+  }
+}

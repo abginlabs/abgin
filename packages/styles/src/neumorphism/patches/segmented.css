@@ -1,0 +1,40 @@
+/* Segmented control, Neumorphism: the track is a well (the slot), and the thumb a raised capsule standing in it, with
+   the chosen label in the primary color. A colored thumb is a jewel of its color and keeps its own label color.
+   Holding the chosen segment presses the thumb down toward the well, on the same spring that squeezes it. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .segmented {
+    --ab-segmented-inset: 0.3rem;
+  }
+  [data-design="neumorphism"] .segmented::before {
+    --nm-lift: 2px;
+    --nm-depth: calc(1 - 0.8 * var(--ab-private-segmented-held, 0) * var(--ab-press-depth));
+    --ab-private-segmented-thumb-edge: var(--nm-press);
+    background-image: var(--nm-face);
+  }
+  [data-design="neumorphism"]
+    .segmented:is(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error
+    )::before {
+    background-image: var(--nm-jewel-face);
+  }
+  [data-design="neumorphism"]
+    .segmented:not(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error
+    )
+    > .segmented-item:has(> input:checked) {
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+  }
+}

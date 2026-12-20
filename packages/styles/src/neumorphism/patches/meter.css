@@ -1,0 +1,14 @@
+/* Meter, Neumorphism: the bar is a groove pressed into the page; the ring of a round meter sits in a shallow dish. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .meter {
+    --ab-meter-track: var(--nm-bg);
+  }
+  [data-design="neumorphism"] .meter:not(.meter-circle) {
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] .meter-circle {
+    --ab-meter-track: color-mix(in oklab, var(--ab-color-base-content) 10%, var(--nm-bg));
+    box-shadow: var(--nm-raise-xs);
+  }
+}

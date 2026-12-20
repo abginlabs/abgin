@@ -1,0 +1,26 @@
+/* Alert, Jelly: a tinted panel of its color, jelly, with its icon on a tile of the color. The outline look is a white
+   slab with a faint ring of the color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .alert {
+    --ab-alert-bg: var(--jl-tint, var(--jl-slab));
+    --ab-alert-fg: var(--jl-ink);
+    --ab-alert-border: transparent;
+    box-shadow: var(--jl-still-sm);
+  }
+  [data-design="jelly"] .alert-outline {
+    --ab-alert-bg: var(--jl-slab);
+    --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 30%, transparent);
+  }
+  [data-design="jelly"] .alert > .icon:first-child {
+    box-sizing: content-box;
+    padding: 0.35em;
+    border-radius: calc(0.6rem * var(--ab-roundness, 1));
+    background-color: var(--ab-alert-color, var(--ab-color-primary));
+    background-image: var(--jl-face-strong);
+    color: var(--ab-alert-content, var(--ab-color-primary-content));
+    box-shadow:
+      inset calc(1px * var(--jl-sx)) calc(1px * var(--jl-sy)) 1px oklch(100% 0 0 / 0.5),
+      inset calc(-1.5px * var(--jl-sx)) calc(-2px * var(--jl-sy)) 3px oklch(0% 0 0 / 0.15);
+  }
+}

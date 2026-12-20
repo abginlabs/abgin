@@ -1,0 +1,12 @@
+/* Toolbar, Jelly: a still jelly strip; separators are soft lines. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .toolbar > [role="separator"] {
+      border-inline-start-color: color-mix(in oklch, var(--ab-color-primary) 14%, transparent);
+    }
+    [data-design="jelly"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
+      border-block-start-color: color-mix(in oklch, var(--ab-color-primary) 14%, transparent);
+    }
+  }
+}

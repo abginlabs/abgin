@@ -23,6 +23,7 @@ Element: `<input type="range">`. JavaScript: none.
 | `range` | Base class |
 | `range-primary`, `range-secondary`, `range-accent`, `range-neutral`, `range-info`, `range-success`, `range-warning`, `range-error` | Semantic color |
 | `range-xs`, `range-sm`, `range-md`, `range-lg`, `range-xl` | Size; `md` is the default |
+| `range-vertical` | Stands up, its start at the bottom, as a fader; 10rem long unless you give it a height |
 
 The default color is primary.
 
@@ -69,7 +70,9 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 
 ## Direction
 
-The value increases from the inline start. Native keyboard handling follows the control’s direction.
+The value increases from the inline start. Native keyboard handling follows the control’s direction. `range-vertical`
+turns the control with the writing mode: the value increases upward whatever the page’s direction, and the up arrow
+raises it.
 
 ## Standard and glass
 
@@ -79,9 +82,12 @@ listens for touches; `@abgin/ui/auto` does that for you.
 
 ## Unsupported
 
-Variants, shapes, vertical orientation, and tick marks.
+Variants, shapes, and tick marks.
 
 ## Limits
 
 The fill uses Firefox’s native range progress pseudo-element. In browsers with the WebKit range styling hooks, the thumb
-draws the fill. Genuine Safari verification remains open.
+draws the fill. Genuine Safari verification remains open. The fill’s start is square in those browsers: CSS cannot know
+the value, and any fixed rounding of the start would also cut into the thumb when it sits there. Firefox rounds it. A
+vertical range needs a browser with vertical form controls (Chrome 124, Safari 17.4, Firefox 120); an older one shows it
+lying down.

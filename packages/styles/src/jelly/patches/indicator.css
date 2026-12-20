@@ -1,0 +1,14 @@
+/* Indicator, Jelly: a drop of jelly of its color (red by default), ringed with the color of what it sits on. A count
+   that changes jiggles (engine.ts). */
+
+@layer abgin.design {
+  [data-design="jelly"] .indicator-item {
+    --jl-height: 0.4;
+    --ab-indicator-ring: var(--jl-page);
+    background-image: var(--jl-shine), var(--jl-pool);
+    box-shadow:
+      0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
+      0 calc(2px + 1px * var(--jl-sy)) 6px -1px var(--jl-drop),
+      inset 0 -2px 3px -1px oklch(100% 0 0 / 0.35);
+  }
+}

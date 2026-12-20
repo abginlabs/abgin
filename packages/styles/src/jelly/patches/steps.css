@@ -1,0 +1,28 @@
+/* Steps, Jelly: each station is a little dent in the panel, joined by a groove. The steps you have done and the one you
+   are on are drops of jelly of their color, with a glow of the color under them. */
+
+@layer abgin.design {
+  [data-design="jelly"] .steps {
+    --ab-steps-track: var(--jl-groove);
+  }
+  [data-design="jelly"] .steps > li::before {
+    border-color: transparent;
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+    background-image:
+      radial-gradient(46% 40% at 50% 8%, oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.15) 80%, oklch(100% 0 0 / 0) 86%),
+      radial-gradient(70% 50% at 50% 105%, oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 100%),
+      linear-gradient(oklch(0% 0 0 / 0.18), oklch(0% 0 0 / 0) 45%);
+    box-shadow:
+      0 calc(3px + 2px * var(--jl-sy)) 10px -3px color-mix(in oklab, var(--ab-steps-color) 70%, transparent),
+      inset 0 0 0 1px oklch(100% 0 0 / 0.3),
+      inset 0 -2px 3px -1px oklch(100% 0 0 / 0.4);
+  }
+  @media (forced-colors: active) {
+    [data-design="jelly"] .steps > li::before {
+      border-color: CanvasText;
+      background-image: none;
+    }
+  }
+}

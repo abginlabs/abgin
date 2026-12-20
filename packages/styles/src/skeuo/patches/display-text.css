@@ -1,0 +1,32 @@
+/* Display text, Skeuo: big letters engraved into the plate: a line of light under each stroke on white ceramic, a line
+   of shade on slate. Colored letters glow faintly in their color, as lit lettering does. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .display-text {
+    text-shadow: var(--sk-engrave);
+  }
+  [data-design="skeuo"]
+    .display-text:is(
+      .display-text-primary,
+      .display-text-secondary,
+      .display-text-accent,
+      .display-text-info,
+      .display-text-success,
+      .display-text-warning,
+      .display-text-error,
+      .display-text-neutral
+    ) {
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--ab-display-text-color, currentcolor)
+    );
+    text-shadow:
+      var(--sk-engrave),
+      0 0 18px color-mix(in oklab, var(--ab-display-text-color, currentcolor) 35%, transparent);
+  }
+  /* Warning is too light to read on white ceramic, even big: it takes more than half ink there. */
+  [data-design="skeuo"] .display-text-warning {
+    --ab-display-text-color: color-mix(in oklab, var(--ab-color-base-content) 50%, var(--ab-color-warning));
+  }
+}

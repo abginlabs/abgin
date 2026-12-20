@@ -1,0 +1,40 @@
+/* List, Clay: a puffy slab of rows. A leading icon sits on a pastel clay tile, each row in the next color of the box,
+   its icon in a deeper tone. A pressed row turns the pastel of the primary color. */
+
+@layer abgin.design {
+  [data-design="clay"] .list {
+    --ab-list-bg: var(--cl-slab);
+    --ab-list-pressed: color-mix(in oklab, var(--ab-color-primary) 14%, transparent);
+    --ab-list-separator: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
+    --ab-list-leading-size: 2.125rem;
+    --ab-list-leading-radius: min(calc(0.5rem * var(--ab-roundness, 1)), 32%);
+    box-shadow: var(--cl-puff);
+  }
+  [data-design="clay"] .list-leading {
+    --cl-tile: var(--ab-color-primary);
+    --ab-list-leading-bg: color-mix(in oklab, var(--cl-tile) 20%, var(--cl-white));
+    --ab-list-leading-color: color-mix(in oklab, var(--cl-tile) 85%, var(--cl-ink));
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      calc(1.5px * var(--cl-sx)) calc(2px + 2px * var(--cl-sy)) 8px -3px
+        color-mix(in oklch, var(--cl-tile) 40%, transparent),
+      inset calc(1px * var(--cl-sx)) calc(1.5px * var(--cl-sy)) 1.5px oklch(100% 0 0 / 0.8),
+      inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px
+        color-mix(in oklch, var(--cl-tile) 25%, transparent);
+  }
+  [data-design="clay"] .list > li:nth-child(6n + 2) .list-leading {
+    --cl-tile: var(--ab-color-info);
+  }
+  [data-design="clay"] .list > li:nth-child(6n + 3) .list-leading {
+    --cl-tile: var(--ab-color-success);
+  }
+  [data-design="clay"] .list > li:nth-child(6n + 4) .list-leading {
+    --cl-tile: var(--ab-color-warning);
+  }
+  [data-design="clay"] .list > li:nth-child(6n + 5) .list-leading {
+    --cl-tile: var(--ab-color-secondary);
+  }
+  [data-design="clay"] .list > li:nth-child(6n) .list-leading {
+    --cl-tile: var(--ab-color-accent);
+  }
+}

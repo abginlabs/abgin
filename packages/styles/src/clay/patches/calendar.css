@@ -1,0 +1,24 @@
+/* Calendar, Clay: a big puffy slab. Today is a little dent; the chosen day is a puffy bead of its color with a glow of
+   the color under it. */
+
+@layer abgin.design {
+  [data-design="clay"] .calendar {
+    padding: calc(var(--ab-space) * 4);
+    border-radius: calc(var(--ab-radius-container) * 1.1);
+    background-color: var(--cl-slab);
+    box-shadow: var(--cl-puff-lg);
+  }
+  [data-design="clay"] .calendar-day:where([aria-current="date"]) {
+    background-color: var(--cl-groove);
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] :where([aria-selected="true"]) > .calendar-day {
+    background-color: var(--ab-calendar-color);
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      0 calc(4px + 2px * var(--cl-sy)) 12px -4px color-mix(in oklch, var(--ab-calendar-color) 70%, transparent),
+      inset calc(1px * var(--cl-sx)) calc(1.5px * var(--cl-sy)) 1.5px oklch(100% 0 0 / 0.5),
+      inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.15);
+    color: var(--ab-calendar-content);
+  }
+}

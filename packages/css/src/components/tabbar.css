@@ -142,7 +142,6 @@
     border-radius: var(--ab-radius-pill);
     color: inherit;
     text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
     transition:
       flex-grow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
@@ -220,7 +219,6 @@
     color: var(--ab-tabbar-fg);
     cursor: pointer;
     text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
     transition:
       inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),

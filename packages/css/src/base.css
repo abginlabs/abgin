@@ -35,6 +35,9 @@
     line-height: var(--ab-leading-normal);
     overflow-wrap: break-word; /* a word longer than its line breaks instead of overflowing (reflow) */
     text-size-adjust: 100%;
+    /* No grey box on tap on phones: it is a plain rectangle that ignores the shape of what was tapped. Every control
+       shows its own press instead (:active), in the shape and the style it has; keyboard focus keeps its ring. */
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* A theme region resolves its own content color (theme tokens are redeclared on the element). */

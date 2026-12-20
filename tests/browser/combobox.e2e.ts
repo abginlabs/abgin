@@ -264,3 +264,29 @@ test.describe("on a touch screen", () => {
     await expect(page.locator(".combobox-list")).toBeHidden();
   });
 });
+
+test("moving through a long list scrolls only the list, never the page", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, SHEETS, `<div style="block-size: 80vh"></div>${markup()}<div style="block-size: 150vh"></div>`);
+  await page.locator("#cities").evaluate((list) => {
+    for (let i = 0; i < 40; i++) list.insertAdjacentHTML("beforeend", `<option value="Town ${String(i)}"></option>`);
+  });
+  await mount(page);
+  await page.locator("#city").scrollIntoViewIfNeeded();
+  await page.locator("#city").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator(".combobox-list")).toBeVisible();
+  const before = await page.evaluate(() => window.scrollY);
+  for (let i = 0; i < 25; i++) await page.keyboard.press("ArrowDown");
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  const where = (): Promise<string> =>
+    page.evaluate(() => {
+      const list = document.querySelector(".combobox-list") as HTMLElement;
+      const id = document.getElementById("city")?.getAttribute("aria-activedescendant") ?? "";
+      const l = list.getBoundingClientRect();
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      const inside = !!r && r.top >= l.top - 1 && r.bottom <= l.bottom + 1;
+      return `${inside ? "inside" : "outside"}, scrolled ${list.scrollTop > 0 ? "yes" : "no"}`;
+    });
+  await expect.poll(where).toBe("inside, scrolled yes");
+});

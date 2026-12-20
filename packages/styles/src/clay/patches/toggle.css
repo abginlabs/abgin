@@ -1,0 +1,37 @@
+/* Toggle, Clay: a groove pressed into the clay with a white puffy bead in it. On, the groove fills with its color, lit
+   from inside, and the bead stays a white bead. Dragged, the bead stretches with the speed of the finger (engine.ts). */
+
+@layer abgin.design {
+  [data-design="clay"] .toggle {
+    --ab-toggle-bg: var(--cl-groove);
+    --ab-toggle-knob: var(--cl-white);
+    box-shadow: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .toggle::before {
+    --cl-height: 0.7;
+    background-image: var(--cl-face);
+    box-shadow: var(--cl-object);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
+  }
+  [data-design="clay"] .toggle:active:not(:disabled, [aria-disabled="true"]) {
+    --ab-private-toggle-grow: calc(var(--ab-motion-scale) * var(--ab-drag-stretch));
+  }
+  [data-design="clay"] .toggle:active:not(:disabled, [aria-disabled="true"])::before {
+    --cl-height: calc(0.7 - 0.5 * var(--ab-press-depth));
+  }
+  [data-design="clay"] .toggle:checked {
+    --ab-toggle-bg: var(--ab-toggle-color);
+    background-image: var(--cl-face-strong);
+    box-shadow:
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.22),
+      0 calc(3px + 2px * var(--cl-sy)) 12px -3px color-mix(in oklch, var(--ab-toggle-color) 60%, transparent);
+  }
+  [data-design="clay"] .toggle:is(:disabled, [aria-disabled="true"])::before {
+    --cl-height: 0.2;
+  }
+  @media not (forced-colors: active) {
+    [data-design="clay"] .toggle:not(:user-invalid, [aria-invalid="true"]) {
+      --ab-toggle-border: transparent;
+    }
+  }
+}

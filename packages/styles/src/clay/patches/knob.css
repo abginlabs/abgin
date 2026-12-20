@@ -1,0 +1,36 @@
+/* Knob, Clay: a puffy white ball of clay with a soft pastel arc round it, as thick as a rope of clay. The ball floats
+   over the page with a shadow of the color under it; a deeper dot of the color marks where it points. */
+
+@layer abgin.design {
+  [data-design="clay"] .knob {
+    --cl-knob-tone: var(--ab-knob-color);
+    --ab-knob-arc: calc(var(--ab-knob-size) * 0.11);
+    --ab-knob-gap: calc(var(--ab-knob-size) * 0.06);
+    --ab-knob-fill: color-mix(in oklab, var(--ab-knob-color) 55%, var(--cl-white));
+    --ab-knob-track: var(--cl-well);
+    --ab-knob-needle: color-mix(in oklab, var(--ab-knob-color) 80%, var(--cl-ink));
+    --ab-knob-needle-width: max(3px, calc(var(--ab-knob-size) * 0.07));
+    --ab-knob-needle-from: 20%;
+    --ab-knob-needle-length: 14%;
+  }
+  /* The rope: round ends would need a script; a soft inner shade makes it puffy. */
+  [data-design="clay"] .knob[data-abgin-knob]::before {
+    box-shadow:
+      inset 0 2px 3px oklch(100% 0 0 / 0.5),
+      inset 0 -2px 4px oklch(0% 0 0 / 0.08);
+  }
+  /* The ball. */
+  [data-design="clay"] .knob[data-abgin-knob] .knob-input {
+    background-color: var(--cl-white);
+    background-image: var(--cl-face);
+    box-shadow:
+      calc(4px * var(--cl-sx)) calc(6px + 4px * var(--cl-sy)) 16px -4px
+        color-mix(in oklch, var(--cl-knob-tone) 40%, transparent),
+      inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px oklch(100% 0 0 / 0.85),
+      inset calc(-4px * var(--cl-sx)) calc(-6px * var(--cl-sy)) 10px
+        color-mix(in oklch, var(--cl-knob-tone) 22%, transparent);
+  }
+  [data-design="clay"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
+    border-radius: var(--ab-radius-pill);
+  }
+}

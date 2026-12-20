@@ -734,3 +734,34 @@ test.describe("action sheet", () => {
     expect(await filter()).toBe("none");
   });
 });
+
+test("Escape closes the modal on top, also when a dialog shown in place opened after it", async ({ page }) => {
+  // Chrome sends Escape to the dialog that opened last, even a non-modal one that sits inert behind the modal; it kept
+  // the key and the modal stayed open. With the script, the modal gets it.
+  const errors = pageErrors(page);
+  await overlayPage(
+    page,
+    [CSS.all],
+    MODAL() +
+      `<dialog class="modal" id="sample" closedby="any" style="position: static; inset: auto">
+         <form class="modal-box" method="dialog"><p>A sample, shown in place</p></form>
+       </dialog>`,
+  );
+  await mountRoot(page, "modal");
+  await page.locator("#open").focus();
+  await press(page, "Enter");
+  await expect.poll(() => isOpen(page, "m")).toBe(true);
+  // A sample behind the modal is built again, after the modal opened, with its `open` attribute: shown in place.
+  await page.evaluate(() => {
+    const sample = document.getElementById("sample") as HTMLDialogElement;
+    const copy = sample.cloneNode(true) as HTMLDialogElement;
+    copy.setAttribute("open", "");
+    sample.replaceWith(copy);
+  });
+  expect(await isOpen(page, "sample")).toBe(true);
+  await press(page, "Escape");
+  await expect.poll(() => isOpen(page, "m")).toBe(false);
+  expect(await isOpen(page, "sample")).toBe(true);
+  expect(await active(page)).toBe("open");
+  expect(errors).toEqual([]);
+});

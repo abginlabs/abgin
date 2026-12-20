@@ -1,0 +1,19 @@
+/* Join, Jelly: the joined buttons sit in a pill-shaped well, each its own jelly pill. */
+
+@layer abgin.design {
+  [data-design="jelly"] .join {
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border-radius: calc(var(--ab-radius-control) + 0.3rem);
+    background-color: var(--jl-well);
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .join > .join-item {
+    border-radius: var(--ab-btn-radius, var(--ab-radius-control));
+  }
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .join > .join-item.btn {
+      border-color: transparent;
+    }
+  }
+}

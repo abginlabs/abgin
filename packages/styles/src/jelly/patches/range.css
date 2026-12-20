@@ -1,0 +1,44 @@
+/* Range, Jelly: a groove set into the panel, filled with its color up to the thumb; the thumb is a bead of clear jelly
+   with its shine and glint. Dragged, the bead stretches with the speed of the drag (engine.ts). */
+
+@layer abgin.design {
+  [data-design="jelly"] .range {
+    --jl-height: 0.6;
+    --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(93% 0.02 270 / 0.82));
+    --jl-glint-in: 0.42em;
+    --jl-glint-down: 0.32em;
+    --ab-range-track: var(--jl-groove);
+    --ab-range-thumb: transparent;
+    --ab-range-track-size: calc(var(--ab-range-size) * 0.45);
+    backdrop-filter: none;
+  }
+  [data-design="jelly"] .range::-webkit-slider-runnable-track {
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .range::-moz-range-track {
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .range::-moz-range-progress {
+    background-image: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 50%, oklch(100% 0 0 / 0.25));
+  }
+  [data-design="jelly"] .range::-webkit-slider-thumb {
+    background-image: var(--jl-face);
+    box-shadow: var(--jl-object);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
+  }
+  [data-design="jelly"] .range::-moz-range-thumb {
+    background-image: var(--jl-face);
+    box-shadow: var(--jl-object);
+    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
+  }
+  @media (forced-colors: active) {
+    [data-design="jelly"] .range::-webkit-slider-thumb {
+      background-image: none;
+      box-shadow: inset 0 0 0 2px CanvasText;
+    }
+    [data-design="jelly"] .range::-moz-range-thumb {
+      background-image: none;
+      box-shadow: inset 0 0 0 2px CanvasText;
+    }
+  }
+}

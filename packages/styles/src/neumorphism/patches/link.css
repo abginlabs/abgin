@@ -1,0 +1,7 @@
+/* Link, Neumorphism: the underline is softer, a print in the plastic; it thickens on hover as always. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .link {
+    text-decoration-color: color-mix(in oklch, currentcolor 45%, transparent);
+  }
+}
