@@ -307,12 +307,16 @@
 @import "../designs/skeuo/patches/knob.css";
 
 /* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's
-   entry and exit styles hide it outside the top layer, so they are set aside here. Gallery only. */
+   entry and exit styles hide it outside the top layer, so they are set aside here. It is never wider than the sample
+   it sits in: a modal or a drawer is wider than a phone's sample would be. Gallery only. */
 .g-open {
   position: relative !important;
   inset: auto !important;
   translate: none !important;
   opacity: 1 !important;
+  box-sizing: border-box !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
   max-block-size: none !important;
   margin: 0.5rem 0 0 !important;
 }
