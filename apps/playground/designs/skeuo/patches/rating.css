@@ -1,0 +1,13 @@
+/* Rating, Skeuo: stars engraved into the plate; the chosen ones are lit amber and glow a little. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .rating {
+    --ab-rating-empty: var(--sk-groove);
+  }
+  [data-design="skeuo"] .rating > input {
+    filter: drop-shadow(0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.08)));
+  }
+  [data-design="skeuo"] .rating > input:is(:checked, :has(~ input:checked)) {
+    filter: drop-shadow(0 0 4px color-mix(in oklab, var(--ab-color-warning) 60%, transparent));
+  }
+}
