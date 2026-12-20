@@ -441,3 +441,43 @@ test('data-shortcut="none" leaves the shortcut to the page', async ({ page }) =>
   await page.locator("#opener").click();
   expect(await isOpen(page)).toBe(true);
 });
+
+test("a row marked while the palette grows in lands whole in the list", async ({ page }) => {
+  // With motion: the palette opens from a little smaller, and rows measured on screen then are smaller too.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await open(page, SHEETS, PALETTE());
+  await page.evaluate(() => {
+    const list = document.querySelector("#actions ul") as HTMLElement;
+    for (let i = 0; i < 30; i++)
+      list.insertAdjacentHTML(
+        "beforeend",
+        `<li><button type="button" class="command-item" id="r${String(i)}">Row ${String(i)}</button></li>`,
+      );
+  });
+  await mount(page);
+  // Hold the opening at its start, so every key below is pressed while the palette is still small.
+  const scale = await page.evaluate(() => {
+    const dialog = document.getElementById("p") as HTMLDialogElement;
+    dialog.showModal();
+    for (const animation of document.getAnimations()) animation.pause();
+    return dialog.getBoundingClientRect().width / dialog.offsetWidth;
+  });
+  expect(scale).toBeLessThan(0.99);
+  for (let i = 0; i < 25; i++) await page.keyboard.press("ArrowDown");
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) animation.play();
+  });
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  const where = await page.evaluate(() => {
+    const list = document.getElementById("list") as HTMLElement;
+    const id = document.getElementById("field")?.getAttribute("aria-activedescendant") ?? "";
+    const l = list.getBoundingClientRect();
+    const r = document.getElementById(id)!.getBoundingClientRect();
+    // How far the row ends above the bottom of the list: no less than nothing, and no more than its scroll padding.
+    const gap = l.bottom - list.clientTop - r.bottom;
+    const pad = Number.parseFloat(getComputedStyle(list).scrollPaddingBlockEnd) || 0;
+    return `${id} ${gap >= -0.5 && gap <= pad + 0.5 ? "at the bottom, whole" : `${String(Math.round(gap))} px from the bottom`}`;
+  });
+  // The 25th row that can be marked shows whole, at the bottom of the list, as it would with no motion.
+  expect(where).toBe("r20 at the bottom, whole");
+});
