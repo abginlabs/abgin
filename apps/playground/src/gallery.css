@@ -39,12 +39,14 @@ body {
 .g-filters {
   display: flex;
   flex-basis: 100%;
+  min-inline-size: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--ab-space) * 2);
 }
 
 .g-categories {
+  flex: 0 1 auto;
   min-inline-size: 0;
 }
 
@@ -123,8 +125,10 @@ body {
 }
 
 /* A theme column: the style's page, in that theme, pressed in as a well where the style has wells. */
+/* What is wider than the column (a big table, a long carousel) scrolls inside it, the page never does. */
 .g-theme {
   min-inline-size: 0;
+  overflow-x: auto;
   padding: calc(var(--ab-space) * 4);
   border: var(--ab-border-width) solid var(--ab-surface-well-edge, var(--ab-color-border));
   border-radius: var(--ab-radius-container);
@@ -202,4 +206,68 @@ body {
   border: var(--ab-border-width) solid var(--ab-color-border);
   border-radius: var(--ab-radius-container);
   background: transparent;
+}
+
+/* ---- Small windows: the dials in the settings sheet; phones: the style too, and the categories scroll ---- */
+
+.g-settings,
+.g-settings > .g-dials {
+  display: grid;
+  gap: calc(var(--ab-space) * 4);
+}
+
+.g-settings .g-dial:not(.field-inline, .btn) {
+  justify-items: stretch;
+}
+
+@media (width < 40rem) {
+  .g-top > .navbar-brand {
+    order: -2;
+  }
+
+  .g-settings-open {
+    order: -1;
+    margin-inline-start: auto;
+  }
+
+  .g-top > .navbar-end {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    margin-inline-start: 0;
+  }
+
+  .g-search {
+    flex: 1;
+    inline-size: auto;
+  }
+
+  /* No keyboard to press Ctrl+K with: the search does the finding. */
+  .g-top #jump-button {
+    display: none;
+  }
+
+  .g-filters,
+  .g-categories {
+    flex-wrap: nowrap;
+  }
+
+  /* The chips in one row that scrolls sideways, with room for their shadows. */
+  .g-categories {
+    overflow-x: auto;
+    margin-inline: calc(var(--ab-space) * -4);
+    padding: calc(var(--ab-space) * 2) calc(var(--ab-space) * 4);
+    scrollbar-width: none;
+  }
+
+  .g-categories > .chip {
+    flex: none;
+  }
+
+  .g-main {
+    padding-inline: calc(var(--ab-space) * 2);
+  }
+
+  .g-theme {
+    padding: calc(var(--ab-space) * 3);
+  }
 }
