@@ -102,6 +102,12 @@
 @import "../designs/neumorphism/patches/swipe.css";
 @import "../designs/neumorphism/patches/hero.css";
 @import "../designs/neumorphism/patches/footer.css";
+@import "../designs/neumorphism/patches/menu.css";
+@import "../designs/neumorphism/patches/tooltip.css";
+@import "../designs/neumorphism/patches/drawer.css";
+@import "../designs/neumorphism/patches/sheet.css";
+@import "../designs/neumorphism/patches/command.css";
+@import "../designs/neumorphism/patches/toast.css";
 @import "../designs/clay/clay.css";
 @import "../designs/jelly/jelly.css";
 
