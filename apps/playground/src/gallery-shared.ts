@@ -6,6 +6,7 @@ import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape 
 import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
+import { dress } from "../designs/clay/art/pictures.ts";
 import type { Light, LightFollow, LightState } from "../designs/shared/light.ts";
 
 export interface Component {
@@ -165,6 +166,8 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
     if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
   }
   if (choice.state) s.states?.[choice.state]?.(root);
+  // Clay's own pictures, where a picture belongs; they show only in Clay.
+  dress(root);
   if (choice.open) {
     // In the page's flow rather than the top layer: as many can be open as the gallery shows.
     for (const panel of root.querySelectorAll("[popover]")) {
