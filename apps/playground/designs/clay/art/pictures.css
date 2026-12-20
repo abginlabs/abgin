@@ -75,3 +75,19 @@
   block-size: 86%;
   object-fit: contain;
 }
+
+/* Tile: the picture in place of the icon, a little bigger than the icon, so the tile reads as a picture with a label. */
+[data-design="clay"] .tile-media:has(> [data-clay-art]) {
+  inline-size: calc(var(--ab-tile-media-size, 2.75rem) * 1.45);
+  block-size: calc(var(--ab-tile-media-size, 2.75rem) * 1.45);
+}
+[data-design="clay"] .tile-media > img[data-clay-art] {
+  display: block;
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+[data-design="clay"] .tile-media:has(> [data-clay-art]) > :not([data-clay-art]) {
+  display: none;
+}
