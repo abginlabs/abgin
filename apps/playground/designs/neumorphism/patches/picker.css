@@ -1,0 +1,12 @@
+/* Picker, Neumorphism: a raised panel, and the wheels turn behind one window pressed into it. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .picker {
+    --ab-picker-band: transparent;
+    border-radius: calc(var(--ab-radius-container) * 1.1);
+    box-shadow: var(--nm-raise);
+  }
+  [data-design="neumorphism"] .picker::before {
+    box-shadow: var(--nm-sink-sm);
+  }
+}

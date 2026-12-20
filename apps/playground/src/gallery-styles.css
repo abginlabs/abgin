@@ -59,6 +59,15 @@
 @import "../designs/neumorphism/patches/fab.css";
 @import "../designs/neumorphism/patches/join.css";
 @import "../designs/neumorphism/patches/link.css";
+@import "../designs/neumorphism/patches/input.css";
+@import "../designs/neumorphism/patches/select.css";
+@import "../designs/neumorphism/patches/textarea.css";
+@import "../designs/neumorphism/patches/search.css";
+@import "../designs/neumorphism/patches/combobox.css";
+@import "../designs/neumorphism/patches/color-well.css";
+@import "../designs/neumorphism/patches/file-input.css";
+@import "../designs/neumorphism/patches/calendar.css";
+@import "../designs/neumorphism/patches/picker.css";
 @import "../designs/clay/clay.css";
 @import "../designs/jelly/jelly.css";
 
