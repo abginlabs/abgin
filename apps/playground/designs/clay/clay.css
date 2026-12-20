@@ -13,6 +13,21 @@
 
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in clay.json.
 */
+/* Clay's typeface: Nunito, a rounded sans by The Nunito Project Authors under the SIL Open Font License 1.1
+   (fonts/OFL.txt), from @fontsource-variable/nunito 5.3.1. One variable file, weights 200 to 1000, Latin only: it is
+   loaded only when a Clay page uses it, and it is served with the pack, so nothing is fetched from another site.
+   Nunito has no Arabic or Persian letters: in a right-to-left page those fall through to the system's own font. */
+@font-face {
+  font-family: "Clay Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-wght.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer abgin.design {
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
   [data-design="clay"],
@@ -346,9 +361,9 @@
     --ab-drag-stretch: 0.5;
     --ab-light-follow: pointer;
 
-    /* A rounded typeface where the system has one; nothing is downloaded. */
+    /* A rounded typeface: Clay's own Nunito, then the system's rounded one, then the system's. */
     --ab-font-sans:
-      ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", sans-serif;
+      "Clay Nunito", Nunito, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
        (shadow and backdrop only). Big puffy slabs, floating high by their own elevation; nothing shows through. */
