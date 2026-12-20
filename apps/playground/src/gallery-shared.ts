@@ -119,8 +119,8 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   return q.size ? `?${q.toString()}` : "";
 }
 
-/** Puts a region in a language and a theme, with the dials, the way an application would. */
-export function applyLook(root: HTMLElement, look: Look, theme: ThemeName): void {
+/** Puts a region in a language and a theme (`auto` follows the system), with the dials, the way an application would. */
+export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "auto"): void {
   configure(
     { design: look.design, theme, shape: look.shape, density: look.density, direction: look.dir, quality: "lite" },
     { root },
