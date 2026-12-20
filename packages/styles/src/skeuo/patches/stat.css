@@ -34,9 +34,7 @@
     box-sizing: border-box;
     padding: 0.18em 0.45em 0.12em;
     border-radius: calc(var(--ab-radius-control) * 0.6);
-    background:
-      linear-gradient(170deg, oklch(100% 0 0 / 0.1), oklch(100% 0 0 / 0) 45%),
-      var(--sk-screen);
+    background: linear-gradient(170deg, oklch(100% 0 0 / 0.1), oklch(100% 0 0 / 0) 45%), var(--sk-screen);
     box-shadow:
       inset 0 0 0 1px var(--sk-screen-edge),
       inset 0 2px 6px oklch(0% 0 0 / 0.7),

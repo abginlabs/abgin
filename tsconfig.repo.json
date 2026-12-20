@@ -29,7 +29,6 @@
     "packages/*/tests/**/*.ts",
     "packages/*/scripts/**/*.ts",
     "apps/*/src/**/*.ts",
-    "apps/*/designs/**/*.ts",
     "apps/*/*.config.ts",
     "*.config.ts"
   ],

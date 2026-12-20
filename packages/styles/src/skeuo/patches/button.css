@@ -51,7 +51,8 @@
   /* Soft: the color's light in the face, the label in the color. */
   [data-design="skeuo"] .btn.btn-soft {
     --ab-btn-fg: var(--ab-btn-text, var(--sk-ink));
-    background-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-tint, var(--sk-key)), var(--sk-tint, var(--sk-key)));
+    background-image:
+      var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-tint, var(--sk-key)), var(--sk-tint, var(--sk-key)));
   }
 
   /* Outline: a line of the color round the key, no glow. */

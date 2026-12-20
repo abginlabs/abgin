@@ -40,7 +40,11 @@
   [data-design="skeuo"] .tabbar-item[aria-current]:not([aria-current="false"])::after {
     --sk-lamp: var(--ab-tabbar-color, var(--ab-tabbar-current, var(--ab-color-primary)));
     background-color: var(--sk-lamp);
-    background-image: radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--sk-lamp) 45%, white), transparent 70%);
+    background-image: radial-gradient(
+      circle at 50% 40%,
+      color-mix(in oklab, var(--sk-lamp) 45%, white),
+      transparent 70%
+    );
     box-shadow: 0 0 6px 1px color-mix(in oklab, var(--sk-lamp) 70%, transparent);
   }
   [data-design="skeuo"] .tabbar-item[aria-current]:not([aria-current="false"]) {

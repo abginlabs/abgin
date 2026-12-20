@@ -836,6 +836,16 @@
       "budget": 3700,
       "accepted": 3279
     },
+    "style-skeuo": {
+      "what": "Preview style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
+      "budget": 10700,
+      "accepted": 9716
+    },
+    "style-skeuo-engine": {
+      "what": "Preview style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
+      "budget": 2150,
+      "accepted": 1727
+    },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3500,

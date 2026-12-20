@@ -33,11 +33,7 @@
     text-shadow: var(--sk-engrave);
   }
   [data-design="skeuo"] .segmented > .segmented-item:has(> input:checked) {
-    color: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--sk-ink-share),
-      var(--sk-seg-light)
-    );
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--sk-seg-light));
     text-shadow: 0 0 8px color-mix(in oklab, var(--sk-seg-light) 50%, transparent);
   }
 }

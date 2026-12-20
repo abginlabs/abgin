@@ -30,9 +30,7 @@
         var(--sk-metal-lit) 1px 2px,
         transparent 2px var(--sk-grip)
       ),
-      var(--sk-grain),
-      var(--sk-sheen),
-      var(--sk-metal);
+      var(--sk-grain), var(--sk-sheen), var(--sk-metal);
     background-size:
       calc(var(--sk-grip) * 2 + 2px) 46%,
       auto,

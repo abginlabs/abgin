@@ -3,14 +3,14 @@
    fine line of the color round it. Chosen, it glows from inside in its color, as a pad does when it is hit. Pressed, it
    goes down 2px and clicks back. */
 
-/* The light inside a pad, registered so it fades up and down. */
-@property --sk-inner {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 @layer abgin.design {
+  /* The light inside a pad, registered so it fades up and down. */
+  @property --sk-inner {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
   [data-design="skeuo"] .tile {
     --sk-tone: var(--ab-private-tile-on);
     --sk-pad: var(--sk-key);
@@ -33,10 +33,10 @@
         color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 18%), transparent) 75%,
         transparent
       ),
-      var(--sk-grain),
-      var(--sk-sheen);
+      var(--sk-grain), var(--sk-sheen);
     box-shadow:
-      inset 0 0 calc(14px * var(--sk-inner)) color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
+      inset 0 0 calc(14px * var(--sk-inner))
+        color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
       0 0 calc(18px * var(--sk-inner)) calc(-2px * var(--sk-inner))
         color-mix(in oklab, var(--sk-glow) calc(var(--sk-inner) * 100%), transparent),
       var(--sk-object);
@@ -67,7 +67,8 @@
   }
   [data-design="skeuo"] .tile-outline {
     box-shadow:
-      inset 0 0 calc(14px * var(--sk-inner)) color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
+      inset 0 0 calc(14px * var(--sk-inner))
+        color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-tile-color, var(--ab-color-primary)) 50%, transparent),
       var(--sk-object);
   }
@@ -95,4 +96,3 @@
     }
   }
 }
-
