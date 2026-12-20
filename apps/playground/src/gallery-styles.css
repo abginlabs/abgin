@@ -153,6 +153,26 @@
 @import "../designs/clay/patches/appbar.css";
 @import "../designs/clay/patches/pagination.css";
 @import "../designs/clay/patches/footer.css";
+@import "../designs/clay/patches/accordion.css";
+@import "../designs/clay/patches/calendar.css";
+@import "../designs/clay/patches/carousel.css";
+@import "../designs/clay/patches/code.css";
+@import "../designs/clay/patches/color-well.css";
+@import "../designs/clay/patches/display-text.css";
+@import "../designs/clay/patches/divider.css";
+@import "../designs/clay/patches/empty-state.css";
+@import "../designs/clay/patches/file-input.css";
+@import "../designs/clay/patches/hero.css";
+@import "../designs/clay/patches/indicator.css";
+@import "../designs/clay/patches/join.css";
+@import "../designs/clay/patches/link.css";
+@import "../designs/clay/patches/page-control.css";
+@import "../designs/clay/patches/picker.css";
+@import "../designs/clay/patches/skeleton.css";
+@import "../designs/clay/patches/swipe.css";
+@import "../designs/clay/patches/table.css";
+@import "../designs/clay/patches/timeline.css";
+@import "../designs/clay/patches/tree.css";
 @import "../designs/jelly/jelly.css";
 
 /* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's
