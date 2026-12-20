@@ -106,6 +106,9 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   hover that keeps the color's hue, the vertical range, and the segmented control's long labels.
 - 2026-12-20, `css-app-form` 7750 → 8100 B, `css-app-dashboard` 6250 → 6650 B, `css-app-workspace` 8450 → 8750 B: the
   button bead and hover in every application; the form also takes the vertical range.
+- 2026-12-21, `css-segmented` 1500 → 1550 B: the thumb slides in Safari again, from the edges the control moves.
+- 2026-12-21, `style-neumorphism` 6750 → 7050 B, `style-clay` 8100 → 8600 B, `style-jelly` 9000 → 9475 B, `style-skeuo`
+  10700 → 10975 B: a Standard region inside a style looks and moves as Standard, with the values it goes back to.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.
