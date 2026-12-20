@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Styles (preview)
+
+- New package `@abgin/styles`, a preview: four looks that redraw the components, Neumorphism, Clay, Jelly and
+  Skeuo. Each is one stylesheet (`@abgin/styles/clay.css`) or one file per component, with an optional engine for
+  the moving light and the drag and press motion (`@abgin/styles/clay/engine`). Clay and Jelly can use Nunito,
+  an opt-in font file (`@abgin/styles/fonts/nunito.css`). Jelly's opaque mode is `data-transparency="reduced"`.
+  See [Styles](docs/STYLES.md).
+- `selectCss` from `@abgin/css/select` takes a `designs` option: the packs of another package, such as
+  `@abgin/styles/styles.json`, whose files it writes by their full import path.
+
 ## [0.2.0] - 2026-12-20
 
 ### Breaking changes

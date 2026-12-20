@@ -10,6 +10,16 @@ easy to tell apart. The finished files are in `tests/packs/legible/`.
 > The pack format is new. The slot names and the manifest may still change in the release that introduces them, and
 > become stable in the release after.
 
+## A pack or a style?
+
+A **pack** only fills in the slots. It never writes a rule for a single component, so it stays small, works with
+components that come out after it, and anyone can write one by following this guide. Glass is a pack.
+
+A **style** goes further: it may redraw components, with a rule for the buttons, another for the switches. That is
+how the four looks of `@abgin/styles` are made ([Styles](STYLES.md)). In return a style is held to more: its own
+conformance test (`tests/browser/styles.e2e.ts`), a size limit of about 17 KB compressed, and the work of keeping up
+with every component. Start with a pack. If the slots can't say what you need, tell us before you write a style.
+
 ## 1. Start the stylesheet
 
 Everything goes in the `abgin.design` layer, on one selector: the value of `data-design` that turns your pack on.

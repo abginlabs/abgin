@@ -49,6 +49,11 @@ What people import:
   to a new `designs` option. Nothing changes for apps that don't use styles.
 - Tailwind and the one-file `abgin` build get a style only if the wiring is small and clean. Otherwise the docs show
   the one `@import` line and the one engine import, and the wiring waits for a later release.
+  - Done that way. Tailwind would have to turn each style into its own rule objects, with the class prefix the styles
+    don't support yet; STYLES.md instead shows the `@import` after the plugin, with Abgin's layer put between
+    Tailwind's components and utilities. That recipe was compiled with Tailwind and checked in Chrome: Clay draws the
+    button, and `bg-red-500` and `rounded-none` still win over it. `start()` of `@abgin/abgin` would need the
+    package to depend on `@abgin/styles`; a page imports the style's engine itself.
 
 ## Order of the work
 
@@ -71,7 +76,8 @@ One commit for each step, all on `new-styles`. Nothing is pushed until the owner
 ## What each style's test checks
 
 - Every rule sits in `@layer abgin.design` and is scoped to the style's own `[data-design]` region.
-- A Standard or Glass region inside the style starts clean.
+- A Standard or Glass region inside the style gets none of its slots. (The style's colors and component rules still
+  reach it: a known limit, written in STYLES.md.)
 - Text stays readable (4.5:1) on every surface in light and dark.
 - Surfaces are opaque with reduced transparency, and there is no backdrop in forced colors.
 - Focus stays visible on a text field and a button.
