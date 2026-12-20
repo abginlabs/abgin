@@ -22,6 +22,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
+  knob: ["knob", async () => (await import("./knob.ts")).knob],
   meter: ["meter-circle", async () => (await import("./meter.ts")).meter],
   "page-control": ["page-control", async () => (await import("./page-control.ts")).pageControl],
   picker: ["picker", async () => (await import("./picker.ts")).picker],

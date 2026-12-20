@@ -176,6 +176,11 @@
       "budget": 1900,
       "accepted": 1533
     },
+    "js-knob": {
+      "what": "One behavior with its runtime: knob",
+      "budget": 3500,
+      "accepted": 3176
+    },
     "js-code-entry": {
       "what": "One behavior with its runtime: code entry",
       "budget": 1800,

@@ -516,6 +516,23 @@ ${SCROLL}`,
   Press <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span> to open search.
 </p>`,
   },
+  knob: {
+    hint: "Drag a knob up or down (Shift for finer), or focus it and use the arrow keys or the mouse wheel.",
+    html: `<div class="knobs">
+  <div class="knob">
+    <input class="knob-input" type="range" id="gain" min="0" max="100" value="40" aria-label="Gain" />
+    <span class="knob-value" aria-hidden="true">40</span>
+    <span class="knob-label" aria-hidden="true">Gain</span>
+  </div>
+  <div class="knob">
+    <input class="knob-input" type="range" id="mix" min="0" max="10" step="0.5" value="7.5" aria-label="Mix" />
+    <span class="knob-value" aria-hidden="true">7.5</span>
+    <span class="knob-label" aria-hidden="true">Mix</span>
+  </div>
+</div>`,
+    css: `.knobs { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }`,
+    states: { disabled: disabled("input") },
+  },
   link: {
     html: `<p>Read the <a class="link" href="#">terms</a> before you sign.</p>`,
     states: {

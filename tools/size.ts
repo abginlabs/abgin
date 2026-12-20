@@ -322,6 +322,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   picker: ["picker", "behavior"],
   calendar: ["calendar", "behavior", "direction"],
   meter: ["meter", "behavior"],
+  knob: ["knob", "behavior"],
   "code-entry": ["code-entry", "behavior"],
   carousel: ["carousel", "behavior", "direction"],
   "page-control": ["page-control", "behavior", "direction"],
