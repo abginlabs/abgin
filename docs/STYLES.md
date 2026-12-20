@@ -106,17 +106,20 @@ The styles don't work with a class prefix yet: their rules use the plain class n
 ## What every style keeps
 
 Like a pack, a style keeps the markup, the colors of your theme, keyboard behavior, focus rings and what screen
-readers hear. Each style is tested in Chrome for:
+readers hear. Each style is tested in Chrome, Edge, Firefox and WebKit for:
 
 - text that stays readable (4.5:1) on every surface, in light and dark, whatever shows through;
 - solid surfaces when people ask for less transparency, and no backdrop in forced colors;
 - a focus ring you can see on a text field and a button;
 - rules that stay inside the style's own region and in Abgin's design layer, so your own CSS always wins;
-- a size limit of about 17 KB compressed for the whole style.
+- a size limit of about 17 KB compressed for the whole style;
+- a Standard region inside it that looks and moves as it does on its own: the style's rules stop at its edge, and its
+  colors, motion and typeface go back to Standard's. The same goes for Glass, or another style, inside it.
 
 ## What a style can't do yet
 
-- A Standard or Glass region inside a style starts with clean surfaces, but the style's own colors and component
-  rules still reach the components in it. Nest regions of different styles only where that is fine.
-- The styles are tested in Chrome only. Firefox and Safari come later.
+- Under a theme of your own, a Standard region inside a style takes the colors of the built-in themes, unless it
+  names your theme too (`data-theme="brand"`).
+- Nesting is exact to the depth Glass handles: a style, Standard inside it, and the same style again inside that.
+  Standard once more inside all of those may still pick up the style.
 - No class prefix, and no `languages` option in the Tailwind plugin, as above.
