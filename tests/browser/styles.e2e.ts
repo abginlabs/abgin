@@ -57,6 +57,48 @@ const url = (name: string): string => `/packages/styles/dist/${name}.css`;
 const markup = (design: string, inner = SURFACES.map((s) => s.html).join("")): string =>
   `<div data-design="${design}" id="region">${inner}<button type="button" class="btn btn-primary" id="button">Save</button></div>`;
 
+/** One of the common components, and the optional ones the styles change most. */
+const KIT =
+  `<button type="button" class="btn btn-primary">Save</button><button type="button" class="btn">Cancel</button>` +
+  `<button type="button" class="btn btn-soft btn-warning">Later</button>` +
+  `<input class="input" value="Sara" aria-label="Name"><input type="checkbox" class="toggle" checked aria-label="On">` +
+  `<input type="range" class="range range-primary" aria-label="Volume"><span class="badge badge-success">New</span>` +
+  `<div class="card"><div class="card-body"><p class="text-muted">Card</p></div></div>` +
+  `<fieldset class="segmented"><legend class="visually-hidden">View</legend>` +
+  `<label class="segmented-item"><input type="radio" name="v" checked>Grid</label>` +
+  `<label class="segmented-item"><input type="radio" name="v">List</label></fieldset>` +
+  `<button type="button" class="tile tile-primary">Music</button><span class="chip">Tag</span>`;
+const EXTRA = ["segmented", "tile", "chip"].map((c) => `/packages/css/dist/components/${c}.css`);
+/** What can be seen of each element in #look, and how it moves: everything a style may change. */
+const PROPERTIES = [
+  "color",
+  "background-color",
+  "background-image",
+  "border-top-color",
+  "border-top-width",
+  "border-top-left-radius",
+  "box-shadow",
+  "text-shadow",
+  "font-family",
+  "font-weight",
+  "transform",
+  "transition-duration",
+  "transition-timing-function",
+  "filter",
+];
+async function looks(page: Page, css: readonly string[], html: string): Promise<string[]> {
+  await open(page, css, html);
+  return page.locator("#look").evaluate((look, names) => {
+    const all = [look, ...look.querySelectorAll("*")];
+    return all.flatMap((el) =>
+      [null, "::before", "::after"].map((pseudo) => {
+        const s = getComputedStyle(el, pseudo);
+        return `${el.tagName.toLowerCase()}.${el.getAttribute("class") ?? ""}${pseudo ?? ""} ${names.map((n) => s.getPropertyValue(n)).join(" | ")}`;
+      }),
+    );
+  }, PROPERTIES);
+}
+
 /** Computed fill and shadow of the bar (a navbar) inside `selector`. */
 const bar = (page: Page, selector: string): Promise<string> =>
   page
@@ -135,5 +177,20 @@ for (const name of styles) {
       expect(await bar(page, "#standard"), "Standard elsewhere").toBe(without.standard);
       expect(await bar(page, "#glass"), "Glass elsewhere").toBe(without.glass);
     });
+
+    for (const theme of ["light", "dark"])
+      test(`a Standard region inside it looks and moves as it does on its own, ${theme}`, async ({ page }) => {
+        const alone = await looks(
+          page,
+          [CSS.all, ...EXTRA],
+          `<div data-theme="${theme}"><div data-design="standard" id="look">${KIT}</div></div>`,
+        );
+        const inside = await looks(
+          page,
+          [CSS.all, ...EXTRA, url(name)],
+          `<div data-theme="${theme}"><div data-design="${name}"><div data-design="standard" id="look">${KIT}</div></div></div>`,
+        );
+        expect(inside).toEqual(alone);
+      });
   });
 }
