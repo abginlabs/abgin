@@ -39,6 +39,8 @@ export interface PackEngine {
     region: HTMLElement,
     options?: { readonly follow?: LightFollow; readonly onLight?: (light: LightState) => void },
   ): { readonly profile: LightFollow; readonly light: Light };
+  /** Motion of the pack's own that needs no light (Clay's stretch): started in a document, such as a frame's. */
+  watch?(doc: Document): void;
 }
 
 /** The engine the manifest of a language in progress names (apps/playground/designs/<name>/<name>.json), if any. */
