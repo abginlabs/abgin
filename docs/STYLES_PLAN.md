@@ -12,8 +12,9 @@ the move is done.
   single component, and anyone can write one (PACKS.md). A **style** may restyle components. In return it has a
   conformance test and a size limit: about 17 KB of compressed CSS for each style.
 - Tile, the button bead, knob and `range-vertical` are core components in `@abgin/css`, not part of any style.
-- Jelly's opaque mode uses the same switch as Glass: `data-transparency="reduced"`. `data-jelly="opaque"` stays only
-  as an alias if that costs next to nothing.
+- Jelly's opaque mode uses the same switch as Glass: `data-transparency="reduced"`. `data-jelly` is gone, not kept
+  as an alias: only the gallery used it, and its `"transparent"` let a page undo the person's ask for less
+  transparency, which the framework never allows (pages can only reduce).
 - The Nunito font that Clay and Jelly use becomes a file you add yourself. Without it the styles fall back to the
   system's rounded font.
 - Clay's pictures stay in the docs and the examples. They don't go in the package.

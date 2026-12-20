@@ -390,7 +390,7 @@
     --ab-drag-stretch: 0.5;
     --ab-light-follow: pointer;
 
-    /* A rounded typeface: Clay's own Nunito, then the system's rounded one, then the system's. */
+    /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */
     --ab-font-sans:
       "Abgin Nunito", Nunito, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 
