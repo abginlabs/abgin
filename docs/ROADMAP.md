@@ -32,7 +32,7 @@ maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.
 
 The [project brief](PROJECT_BRIEF.md) sets the public design commitments. The
 [decision log](DECISIONS.md) preserves the reasons for architectural and implementation choices.
-The outstanding checks for genuine Safari, physical devices, assistive technology, hosted CI, npm ownership,
+The outstanding checks for genuine Safari, assistive technology, hosted CI, npm ownership,
 and release authorization are tracked in the [release-readiness summary](RELEASE_READINESS.md).
 
 ## Phases
