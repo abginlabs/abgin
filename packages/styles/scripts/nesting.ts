@@ -69,13 +69,34 @@ export function gateOf(style: string): string {
   return `:where(:not(${other}, ${other} *), ${other} ${region}, ${other} ${region} *)`;
 }
 
-/** Puts the rules of the one design layer of a file inside the gate; @property stays at the top, where it must be. */
+/** Puts the rules of every design layer of a file inside the gate; @property stays at the top, where it must be. */
 function wrap(css: string, gateText: string): string {
-  const open = css.indexOf("@layer abgin.design {");
-  if (open < 0) return css;
-  const start = css.indexOf("{", open) + 1;
-  const end = css.lastIndexOf("}");
-  const body = css.slice(start, end);
+  const head = "@layer abgin.design {";
+  let out = "";
+  let copied = 0;
+  for (let open = css.indexOf(head); open >= 0; open = css.indexOf(head, copied)) {
+    const start = open + head.length;
+    const end = closing(css, start);
+    out += css.slice(copied, start) + wrapBody(css.slice(start, end), gateText);
+    copied = end;
+  }
+  return out + css.slice(copied);
+}
+
+/** The index of the brace that closes the block whose body starts at `start`. */
+function closing(css: string, start: number): number {
+  let depth = 1;
+  for (let i = start; i < css.length; i++) {
+    const c = css[i]!;
+    if (c === "/" && css[i + 1] === "*") i = css.indexOf("*/", i + 2) + 1;
+    else if (c === '"' || c === "'") i = css.indexOf(c, i + 1);
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return i;
+  }
+  throw new Error("A design layer is not closed");
+}
+
+function wrapBody(body: string, gateText: string): string {
   const kept: string[] = [];
   let rest = "";
   let depth = 0;
@@ -100,7 +121,7 @@ function wrap(css: string, gateText: string): string {
   }
   rest += body.slice(from);
   const properties = kept.length ? `\n  ${kept.join("\n  ")}\n` : "";
-  return `${css.slice(0, start)}${properties}\n  ${gateText} {${rest.trimEnd()}\n  }\n${css.slice(end)}`;
+  return `${properties}\n  ${gateText} {${rest.trimEnd()}\n  }\n`;
 }
 
 export interface GatedCss {
