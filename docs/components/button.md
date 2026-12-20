@@ -28,6 +28,15 @@ An SVG without a `width` of its own is drawn at icon size, 1.25 times the text, 
 from the [icon](icon.md) stylesheet sizes it too, and so does a `width` you give it. While the button is busy, the
 spinner takes the place of the icons.
 
+An icon at the end can sit in a round bead, like the arrow of a Continue button. Wrap it in `btn-bead`, last in the
+button. The bead hugs the round end of a pill and is a faint circle of the text color, so it suits every color and
+look; design languages give it their own material (a raised bead in Neumorphism, a white puffy one in Clay). While the
+button is busy, the bead makes way for the spinner.
+
+```html
+<a class="btn btn-primary" href="/lesson/3">Continue lesson<span class="btn-bead" aria-hidden="true"><svg class="mirror-rtl" viewBox="0 0 24 24">...</svg></span></a>
+```
+
 The [release card example](../../examples/documentation/reading.html#button) has a working navigation link styled as a primary button and a disabled Publish button.
 
 ## Classes
@@ -48,6 +57,7 @@ Element: `<button>`, `<a>`. JavaScript: none.
 | `btn-circle` | Circle, for icons |
 | `btn-block` | Fills the available inline size |
 | `btn-wide` | Larger minimum inline size |
+| `btn-bead` | A round bead at the end of the button that holds its trailing icon |
 
 ## States
 
@@ -83,6 +93,8 @@ motion the button doesn't move; the color and the light still change.
 | `--ab-btn-text` | the color, deep enough to read | The text of the soft, outline, ghost, and link looks, and the outline's line |
 | `--ab-btn-bg` | the color | The fill |
 | `--ab-btn-fg` | the content color | The text and icons |
+| `--ab-btn-bead-size` | the button height less two spaces | The side of the end bead |
+| `--ab-btn-bead-bg`, `--ab-btn-bead-fg`, `--ab-btn-bead-shadow` | the text color at 16%, the text color, none | The end bead's fill, icon and shadow |
 | `--ab-btn-border` | `transparent` | The line around it |
 | `--ab-btn-shadow` | none | The shadow under it. A design language can give buttons one, and the focus halo goes around it |
 | `--ab-btn-height` | `--ab-control-height-md` | How tall it is. The size classes set it |

@@ -121,7 +121,9 @@ ${SCROLL}`,
 </nav>`,
   },
   button: {
-    html: `<button type="button" class="btn btn-primary">Save changes</button>`,
+    html: `<button type="button" class="btn btn-primary">Save changes</button>
+
+<a class="btn btn-primary" href="#">Continue lesson<span class="btn-bead" aria-hidden="true"><span data-icon="chevron-forward" class="icon-flip"></span></span></a>`,
     states: {
       disabled: disabled(".btn"),
       unavailable: set(".btn", "aria-disabled", "true"),
