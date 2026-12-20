@@ -23,7 +23,7 @@ export interface Component {
   };
 }
 
-/** The languages the gallery offers: the two that ship, then the ones in progress (apps/playground/designs). */
+/** The languages the gallery offers: the two of @abgin/css, then the four of @abgin/styles (preview). */
 export const DESIGNS = [
   ["standard", "Standard"],
   ["glass", "Glass"],
@@ -40,26 +40,21 @@ export interface PackEngine {
     region: HTMLElement,
     options?: { readonly follow?: LightFollow; readonly onLight?: (light: LightState) => void },
   ): { readonly profile: LightFollow; readonly light: Light };
-  /** Motion of the pack's own that needs no light (Clay's stretch): started in a document, such as a frame's. */
+  /** Motion of the style's own that needs no light (Clay's stretch): started in a document, such as a frame's. */
   watch?(doc: Document): void;
 }
 
-/** The engines of the styles that moved into @abgin/styles. */
-const PACKAGED: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
+/** The engines of the styles of @abgin/styles, loaded when the gallery first shows the style. */
+const ENGINES: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
   neumorphism: () => import("@abgin/styles/neumorphism/engine"),
   clay: () => import("@abgin/styles/clay/engine"),
   jelly: () => import("@abgin/styles/jelly/engine"),
+  skeuo: () => import("@abgin/styles/skeuo/engine"),
 };
 
-/** The engine of a style: from @abgin/styles, or the one its manifest names in apps/playground/designs. */
+/** The engine of a style, if it has one: Standard and Glass have none. */
 export async function loadEngine(design: DesignName): Promise<PackEngine | undefined> {
-  if (design === "standard" || design === "glass") return undefined;
-  const packaged = PACKAGED[design];
-  if (packaged) return packaged();
-  const manifest = ((await import(`../designs/${design}/${design}.json`)) as { default: { engine?: string } }).default;
-  const engine = manifest.engine?.replace(/\.ts$/, "");
-  if (!engine) return undefined;
-  return (await import(`../designs/${design}/${engine}.ts`)) as PackEngine;
+  return ENGINES[design]?.();
 }
 
 export const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];

@@ -1,4 +1,4 @@
-/* What the gallery and its frames load: every component, every Glass patch, and the design languages in progress.
+/* What the gallery and its frames load: every component, every Glass patch, and the four styles of @abgin/styles.
    Each language is scoped to its own data-design value, so all of them can be loaded at once. */
 @import "@abgin/css/abgin.css";
 @import "@abgin/css/components/appbar.css";
@@ -57,73 +57,12 @@
 @import "@abgin/css/glass/stepper.css";
 @import "@abgin/css/glass/tabbar.css";
 @import "@abgin/css/glass/knob.css";
-@import "../../../packages/styles/src/shared/clean.css";
 @import "@abgin/styles/neumorphism.css";
 @import "@abgin/styles/fonts/nunito.css";
 @import "@abgin/styles/clay.css";
 @import "./clay-art/pictures.css";
 @import "@abgin/styles/jelly.css";
-@import "../designs/skeuo/skeuo.css";
-@import "../designs/skeuo/patches/button.css";
-@import "../designs/skeuo/patches/fab.css";
-@import "../designs/skeuo/patches/checkbox.css";
-@import "../designs/skeuo/patches/toggle.css";
-@import "../designs/skeuo/patches/chip.css";
-@import "../designs/skeuo/patches/segmented.css";
-@import "../designs/skeuo/patches/badge.css";
-@import "../designs/skeuo/patches/avatar.css";
-@import "../designs/skeuo/patches/list.css";
-@import "../designs/skeuo/patches/alert.css";
-@import "../designs/skeuo/patches/card.css";
-@import "../designs/skeuo/patches/tooltip.css";
-@import "../designs/skeuo/patches/input.css";
-@import "../designs/skeuo/patches/select.css";
-@import "../designs/skeuo/patches/textarea.css";
-@import "../designs/skeuo/patches/search.css";
-@import "../designs/skeuo/patches/stepper.css";
-@import "../designs/skeuo/patches/range.css";
-@import "../designs/skeuo/patches/progress.css";
-@import "../designs/skeuo/patches/meter.css";
-@import "../designs/skeuo/patches/rating.css";
-@import "../designs/skeuo/patches/steps.css";
-@import "../designs/skeuo/patches/stat.css";
-@import "../designs/skeuo/patches/kbd.css";
-@import "../designs/skeuo/patches/menu.css";
-@import "../designs/skeuo/patches/command.css";
-@import "../designs/skeuo/patches/combobox.css";
-@import "../designs/skeuo/patches/sheet.css";
-@import "../designs/skeuo/patches/drawer.css";
-@import "../designs/skeuo/patches/toast.css";
-@import "../designs/skeuo/patches/navbar.css";
-@import "../designs/skeuo/patches/toolbar.css";
-@import "../designs/skeuo/patches/tabbar.css";
-@import "../designs/skeuo/patches/tabs.css";
-@import "../designs/skeuo/patches/sidebar.css";
-@import "../designs/skeuo/patches/appbar.css";
-@import "../designs/skeuo/patches/pagination.css";
-@import "../designs/skeuo/patches/footer.css";
-@import "../designs/skeuo/patches/accordion.css";
-@import "../designs/skeuo/patches/calendar.css";
-@import "../designs/skeuo/patches/carousel.css";
-@import "../designs/skeuo/patches/code.css";
-@import "../designs/skeuo/patches/color-well.css";
-@import "../designs/skeuo/patches/display-text.css";
-@import "../designs/skeuo/patches/divider.css";
-@import "../designs/skeuo/patches/empty-state.css";
-@import "../designs/skeuo/patches/file-input.css";
-@import "../designs/skeuo/patches/hero.css";
-@import "../designs/skeuo/patches/indicator.css";
-@import "../designs/skeuo/patches/join.css";
-@import "../designs/skeuo/patches/link.css";
-@import "../designs/skeuo/patches/page-control.css";
-@import "../designs/skeuo/patches/picker.css";
-@import "../designs/skeuo/patches/skeleton.css";
-@import "../designs/skeuo/patches/swipe.css";
-@import "../designs/skeuo/patches/table.css";
-@import "../designs/skeuo/patches/timeline.css";
-@import "../designs/skeuo/patches/tree.css";
-@import "../designs/skeuo/patches/tile.css";
-@import "../designs/skeuo/patches/knob.css";
+@import "@abgin/styles/skeuo.css";
 
 /* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's
    entry and exit styles hide it outside the top layer, so they are set aside here. It is never wider than the sample

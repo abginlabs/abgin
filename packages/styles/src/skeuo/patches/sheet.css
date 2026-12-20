@@ -8,19 +8,13 @@
   }
   [data-design="skeuo"] .sheet-button {
     --ab-sheet-button-shadow:
-      inset 0 1px 0 var(--sk-hi),
-      0 0 0 1px var(--sk-edge),
-      0 3px 0 var(--sk-side),
-      0 5px 8px -3px var(--sk-drop);
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge), 0 3px 0 var(--sk-side), 0 5px 8px -3px var(--sk-drop);
     background-image: var(--sk-face);
     text-shadow: var(--sk-engrave);
     transition: translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   [data-design="skeuo"] .sheet-button:active:not(:disabled, [aria-disabled="true"]) {
-    --ab-sheet-button-shadow:
-      inset 0 2px 3px var(--sk-lo-deep),
-      0 0 0 1px var(--sk-edge),
-      0 1px 0 var(--sk-side);
+    --ab-sheet-button-shadow: inset 0 2px 3px var(--sk-lo-deep), 0 0 0 1px var(--sk-edge), 0 1px 0 var(--sk-side);
     translate: 0 2px;
   }
   [data-design="skeuo"] .sheet-button[type="submit"] {

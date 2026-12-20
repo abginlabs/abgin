@@ -1,6 +1,5 @@
 /*
-  Skeuo, a design language in progress. Development only: the gallery page of the playground loads it, nothing ships it
-  yet. When it is done it moves into @abgin/css as a built-in pack, as Glass is.
+  Skeuo, a style of @abgin/styles (preview): @abgin/styles/skeuo.css, or base.css and the patches one by one.
 
   The idea: studio hardware. The page is a machined chassis and panels are plates fixed onto it, with a fine matte grain.
   Things you press are keys: a cap with a lit top edge and a real side under it, that travels down 2px when pressed and
@@ -81,8 +80,7 @@
       calc(4px * var(--sk-sx)) calc(8px + 4px * var(--sk-sy)) 24px -10px var(--sk-drop);
     --sk-plate-lg:
       inset 0 1.5px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
-      calc(6px * var(--sk-sx)) calc(14px + 6px * var(--sk-sy)) 40px -12px var(--sk-drop),
-      0 2px 4px -1px var(--sk-drop);
+      calc(6px * var(--sk-sx)) calc(14px + 6px * var(--sk-sy)) 40px -12px var(--sk-drop), 0 2px 4px -1px var(--sk-drop);
     --sk-plate-xl:
       inset 0 1.5px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
       calc(10px * var(--sk-sx)) calc(22px + 10px * var(--sk-sy)) 60px -14px var(--sk-drop),
@@ -218,23 +216,20 @@
       0 0 0 calc(1px + 2px * var(--sk-lit)) color-mix(in oklab, var(--sk-tone) calc(var(--sk-lit) * 85%), transparent),
       0 0 calc(12px * var(--sk-lit)) calc(1px * var(--sk-lit))
         color-mix(in oklab, var(--sk-glow) calc(var(--sk-lit) * 100%), transparent),
-      0 calc(1px + 2px * var(--sk-height)) 0 var(--sk-side),
-      0 calc(1px + 2px * var(--sk-height)) 0 1px var(--sk-edge),
+      0 calc(1px + 2px * var(--sk-height)) 0 var(--sk-side), 0 calc(1px + 2px * var(--sk-height)) 0 1px var(--sk-edge),
       calc(1px * var(--sk-sx)) calc(3px + 4px * var(--sk-height)) calc(4px + 6px * var(--sk-height)) -2px var(--sk-drop);
     --sk-travel: calc(2px * var(--sk-down) * min(var(--ab-press-depth), 1));
     /* A short firm click down and back. */
     --sk-click:
       translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       box-shadow calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      color calc(80ms * var(--ab-motion-scale)) linear,
-      text-shadow calc(80ms * var(--ab-motion-scale)) linear;
+      color calc(80ms * var(--ab-motion-scale)) linear, text-shadow calc(80ms * var(--ab-motion-scale)) linear;
   }
 
   [data-design="skeuo"] {
     /* A chosen row (menus, lists, sidebars): a thin line of light down its start and a faint glow. */
     --sk-chosen:
-      inset 3px 0 0 var(--ab-color-primary),
-      0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
+      inset 3px 0 0 var(--ab-color-primary), 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
       0 0 12px -4px color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
     /* The dials' starting point: machined, a little rounded. data-shape and data-density win. */
     --ab-roundness: 1.25;
@@ -246,15 +241,141 @@
        `260ms 0.8 bouncy`. Click sounds: not yet. */
     --ab-spring-snappy-response: 220ms;
     --ab-spring-snappy-damping: 0.9;
-    --ab-spring-snappy: linear(0, 0.0194, 0.0686, 0.1364, 0.2144, 0.2965, 0.3786, 0.4575, 0.5315, 0.5993, 0.6604, 0.7147, 0.7624, 0.8037, 0.8392, 0.8694, 0.8949, 0.9162, 0.9339, 0.9484, 0.9602, 0.9698, 0.9775, 0.9835, 0.9883, 0.992, 0.9948, 0.9969, 0.9985, 0.9996, 1.0004, 1.001, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0014, 1.0012, 1.0011, 1);
+    --ab-spring-snappy: linear(
+      0,
+      0.0194,
+      0.0686,
+      0.1364,
+      0.2144,
+      0.2965,
+      0.3786,
+      0.4575,
+      0.5315,
+      0.5993,
+      0.6604,
+      0.7147,
+      0.7624,
+      0.8037,
+      0.8392,
+      0.8694,
+      0.8949,
+      0.9162,
+      0.9339,
+      0.9484,
+      0.9602,
+      0.9698,
+      0.9775,
+      0.9835,
+      0.9883,
+      0.992,
+      0.9948,
+      0.9969,
+      0.9985,
+      0.9996,
+      1.0004,
+      1.001,
+      1.0013,
+      1.0015,
+      1.0015,
+      1.0015,
+      1.0014,
+      1.0014,
+      1.0012,
+      1.0011,
+      1
+    );
     --ab-spring-snappy-duration: 0.294s;
     --ab-spring-smooth-response: 300ms;
     --ab-spring-smooth-damping: 0.95;
-    --ab-spring-smooth: linear(0, 0.0162, 0.0575, 0.115, 0.182, 0.2536, 0.3262, 0.3972, 0.4651, 0.5286, 0.5871, 0.6405, 0.6886, 0.7315, 0.7696, 0.8031, 0.8324, 0.8579, 0.88, 0.899, 0.9153, 0.9293, 0.9411, 0.9512, 0.9596, 0.9668, 0.9727, 0.9777, 0.9819, 0.9853, 0.9881, 0.9905, 0.9924, 0.994, 0.9952, 0.9963, 0.9971, 0.9978, 0.9983, 0.9987, 1);
+    --ab-spring-smooth: linear(
+      0,
+      0.0162,
+      0.0575,
+      0.115,
+      0.182,
+      0.2536,
+      0.3262,
+      0.3972,
+      0.4651,
+      0.5286,
+      0.5871,
+      0.6405,
+      0.6886,
+      0.7315,
+      0.7696,
+      0.8031,
+      0.8324,
+      0.8579,
+      0.88,
+      0.899,
+      0.9153,
+      0.9293,
+      0.9411,
+      0.9512,
+      0.9596,
+      0.9668,
+      0.9727,
+      0.9777,
+      0.9819,
+      0.9853,
+      0.9881,
+      0.9905,
+      0.9924,
+      0.994,
+      0.9952,
+      0.9963,
+      0.9971,
+      0.9978,
+      0.9983,
+      0.9987,
+      1
+    );
     --ab-spring-smooth-duration: 0.365s;
     --ab-spring-bouncy-response: 260ms;
     --ab-spring-bouncy-damping: 0.8;
-    --ab-spring-bouncy: linear(0, 0.0202, 0.072, 0.1442, 0.2284, 0.3177, 0.4073, 0.4937, 0.5745, 0.6483, 0.7142, 0.772, 0.8219, 0.8642, 0.8994, 0.9284, 0.9517, 0.9701, 0.9844, 0.9952, 1.003, 1.0084, 1.012, 1.0141, 1.015, 1.0151, 1.0146, 1.0137, 1.0125, 1.0112, 1.0098, 1.0085, 1.0072, 1.006, 1.0049, 1.004, 1.0032, 1.0024, 1.0018, 1.0013, 1);
+    --ab-spring-bouncy: linear(
+      0,
+      0.0202,
+      0.072,
+      0.1442,
+      0.2284,
+      0.3177,
+      0.4073,
+      0.4937,
+      0.5745,
+      0.6483,
+      0.7142,
+      0.772,
+      0.8219,
+      0.8642,
+      0.8994,
+      0.9284,
+      0.9517,
+      0.9701,
+      0.9844,
+      0.9952,
+      1.003,
+      1.0084,
+      1.012,
+      1.0141,
+      1.015,
+      1.0151,
+      1.0146,
+      1.0137,
+      1.0125,
+      1.0112,
+      1.0098,
+      1.0085,
+      1.0072,
+      1.006,
+      1.0049,
+      1.004,
+      1.0032,
+      1.0024,
+      1.0018,
+      1.0013,
+      1
+    );
     --ab-spring-bouncy-duration: 0.352s;
     --ab-press-depth: 1;
     --ab-press-squish: 0;
@@ -341,5 +462,4 @@
     ) {
     background-image: var(--sk-plate-image);
   }
-
 }
