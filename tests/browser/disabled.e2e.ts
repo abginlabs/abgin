@@ -62,6 +62,26 @@ const CASES: Case[] = [
   },
   { component: "range", html: '<input class="range" type="range" aria-label="x" id="p" {off}>', off: "disabled" },
   {
+    component: "knob",
+    html: '<div class="knob" data-abgin-knob style="--ab-knob-value: 0.5" id="p"><input class="knob-input" type="range" aria-label="x" {off}></div>',
+    off: "disabled",
+  },
+  {
+    component: "tile",
+    html: '<button type="button" class="tile tile-primary" id="p" {off}><span class="tile-label">Music</span></button>',
+    off: "disabled",
+  },
+  {
+    component: "tile",
+    html: '<label class="tile" id="p"><input type="radio" name="t" checked {off}><span class="tile-label">Easy</span></label>',
+    off: "disabled",
+  },
+  {
+    component: "tile",
+    html: '<a class="tile" href="#x" id="p" {off}><span class="tile-label">Garden</span></a>',
+    off: 'aria-disabled="true"',
+  },
+  {
     component: "input",
     html: '<input class="input" aria-label="x" value="x" id="p" {off}>',
     off: "disabled",

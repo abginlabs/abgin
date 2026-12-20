@@ -38,6 +38,8 @@
     min-inline-size: var(--ab-knob-size);
     color: var(--ab-color-base-content);
     vertical-align: top;
+    /* In a grid, such as a field, it keeps its own width instead of stretching across. */
+    justify-self: start;
   }
 
   .knob-input {

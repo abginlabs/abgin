@@ -56,6 +56,9 @@ function markup(c: Published, cls: string): string {
     case "color-well":
       // A chosen swatch: the color shows in its ring and its fill.
       return `<input class="${cls}" type="radio" checked aria-label="x">`;
+    case "knob":
+      // A dial, as @abgin/ui/knob makes it, half turned: the color shows in its arc and its needle.
+      return `<div class="${cls}" data-abgin-knob style="--ab-knob-value: 0.5"><input class="knob-input probe" type="range" aria-label="x"></div>`;
     case "fab":
       return `<button type="button" class="btn ${cls}" aria-label="x">+</button>`;
     case "footer":
