@@ -1,0 +1,23 @@
+/* Steps, Neumorphism: each station is a little cup pressed into the page, joined by a groove. The steps you have done
+   and the one you are on are jewels of their color standing in their cups. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .steps {
+    --ab-steps-track: color-mix(in oklab, var(--ab-color-base-content) 18%, var(--nm-bg));
+  }
+  [data-design="neumorphism"] .steps > li::before {
+    border-color: transparent;
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+    background-image: var(--nm-jewel);
+    box-shadow:
+      var(--nm-raise-xs),
+      0 4px 10px -3px color-mix(in oklch, var(--ab-steps-color) 70%, transparent);
+  }
+  @media (forced-colors: active) {
+    [data-design="neumorphism"] .steps > li::before {
+      border-color: CanvasText;
+    }
+  }
+}
