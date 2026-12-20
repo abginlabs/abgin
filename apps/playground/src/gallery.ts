@@ -16,6 +16,7 @@ import {
   COLORS,
   components,
   DESIGNS,
+  JELLY_MODES,
   loadEngine,
   lookFrom,
   markup,
@@ -107,7 +108,7 @@ const remember = (): void => {
 type Options = readonly (readonly [value: string, label: string])[];
 const capital = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
 
-function segmented(name: string, options: Options, current: string, label?: string): string {
+function segmented(name: string, options: Options, current: string, label?: string, hidden = false): string {
   const id = `dial-${name}`;
   const items = options
     .map(
@@ -116,7 +117,9 @@ function segmented(name: string, options: Options, current: string, label?: stri
     )
     .join("");
   const set = `<fieldset class="segmented segmented-sm" ${label ? `aria-labelledby="${id}"` : `aria-label="Style"`}>${items}</fieldset>`;
-  return label ? `<div class="g-dial"><span class="field-label" id="${id}">${label}</span>${set}</div>` : set;
+  return label
+    ? `<div class="g-dial"${hidden ? " hidden" : ""}><span class="field-label" id="${id}">${label}</span>${set}</div>`
+    : set;
 }
 
 const toggle = (name: string, label: string, on: boolean, extra = ""): string =>
@@ -152,6 +155,13 @@ function controls(): void {
       ],
       look.dir,
       "Direction",
+    ),
+    segmented(
+      "jelly",
+      JELLY_MODES.map((m) => [m, capital(m)] as const),
+      look.jelly,
+      "Jelly",
+      look.design !== "jelly",
     ),
     toggle("picture", "Picture", look.picture),
     toggle("light", "Moving light", look.light, " hidden"),
@@ -527,6 +537,8 @@ function setDesign(design: DesignName): void {
   if (picture) picture.checked = look.picture;
   const radio = find("styles").querySelector<HTMLInputElement>(`input[value="${design}"]`);
   if (radio) radio.checked = true;
+  const jellyDial = find("dials").querySelector('[name="jelly"]')?.closest<HTMLElement>(".g-dial");
+  if (jellyDial) jellyDial.hidden = design !== "jelly";
   keepPlace(restyle);
   showDesign();
   void startEngine(look.design);
@@ -565,6 +577,10 @@ const onChange = (event: Event): void => {
     case "dir":
       look.dir = value as Look["dir"];
       keepPlace(restyle);
+      break;
+    case "jelly":
+      look.jelly = value as Look["jelly"];
+      restyle();
       break;
     case "picture":
       look.picture = input.checked;

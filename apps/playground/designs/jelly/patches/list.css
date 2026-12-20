@@ -1,0 +1,40 @@
+/* List, Jelly: a still jelly panel of rows. A leading icon sits on a tinted jelly tile, each row in the next color of the box,
+   its icon in a deeper tone. A pressed row turns tinted with the primary color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .list {
+    --ab-list-bg: var(--jl-slab);
+    --ab-list-pressed: color-mix(in oklab, var(--ab-color-primary) 14%, transparent);
+    --ab-list-separator: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
+    --ab-list-leading-size: 2.125rem;
+    --ab-list-leading-radius: min(calc(0.5rem * var(--ab-roundness, 1)), 32%);
+    box-shadow: var(--jl-still);
+  }
+  [data-design="jelly"] .list-leading {
+    --jl-tile: var(--ab-color-primary);
+    --ab-list-leading-bg: color-mix(in oklab, var(--jl-tile) 20%, var(--jl-clear));
+    --ab-list-leading-color: color-mix(in oklab, var(--jl-tile) 85%, var(--jl-ink));
+    background-image: var(--jl-face-strong);
+    box-shadow:
+      calc(1.5px * var(--jl-sx)) calc(2px + 2px * var(--jl-sy)) 8px -3px
+        color-mix(in oklch, var(--jl-tile) 40%, transparent),
+      inset calc(1px * var(--jl-sx)) calc(1.5px * var(--jl-sy)) 1.5px oklch(100% 0 0 / 0.8),
+      inset calc(-1.5px * var(--jl-sx)) calc(-2px * var(--jl-sy)) 4px
+        color-mix(in oklch, var(--jl-tile) 25%, transparent);
+  }
+  [data-design="jelly"] .list > li:nth-child(6n + 2) .list-leading {
+    --jl-tile: var(--ab-color-info);
+  }
+  [data-design="jelly"] .list > li:nth-child(6n + 3) .list-leading {
+    --jl-tile: var(--ab-color-success);
+  }
+  [data-design="jelly"] .list > li:nth-child(6n + 4) .list-leading {
+    --jl-tile: var(--ab-color-warning);
+  }
+  [data-design="jelly"] .list > li:nth-child(6n + 5) .list-leading {
+    --jl-tile: var(--ab-color-secondary);
+  }
+  [data-design="jelly"] .list > li:nth-child(6n) .list-leading {
+    --jl-tile: var(--ab-color-accent);
+  }
+}

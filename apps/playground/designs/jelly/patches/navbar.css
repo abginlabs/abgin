@@ -1,0 +1,12 @@
+/* Navbar, Jelly: a still jelly strip (the bar slot). The current link is a pill tinted with the primary color, with a soft glow of it. */
+
+@layer abgin.design {
+  [data-design="jelly"] .navbar-link[aria-current]:not([aria-current="false"]) {
+    background-color: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
+    box-shadow: var(--jl-chosen);
+    color: var(--ab-color-primary);
+  }
+  [data-design="jelly"] .navbar-link[aria-current]:not([aria-current="false"])::after {
+    inset-block-end: 0.3em;
+  }
+}

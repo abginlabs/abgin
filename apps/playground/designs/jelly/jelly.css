@@ -2,50 +2,570 @@
   Jelly, a design language in progress. Development only: the gallery page of the playground loads it, nothing
   ships it yet. When it is done it moves into @abgin/css as a built-in pack, as Glass is.
 
-  The idea: Jelly candy: see-through, glossy, saturated surfaces with a bright shine on top, that wobble a little
-  when you press them and settle with a bounce.
+  The idea: jelly sweets. The things you press (buttons, chips, switches, checks, tiles, badges, the fill of a slider)
+  are pieces of jelly: a thick, deep body that is darker at the top and lighter at the bottom, where light gathers
+  inside it; a wet shine across the top and a small sharp glint, both toward the light; a thin wet rim; and a glow of
+  its own color on the page under it, where light passed through. Pressed, a piece squashes, and let go it springs up
+  and wobbles before it settles. The things you read (cards, lists, fields, menus, bars) are still jelly: calm, clear
+  panels with a wet rim and a faint gloss on top, so text stays easy to read and the pieces on them stand out.
 
-  Empty for now: every slot is `initial`, so every component falls back to its Standard look. Fill the slots one role
-  at a time and watch the gallery (apps/playground/gallery.html?design=jelly).
+  Two modes. Transparent (the default): the page shows through, blurred and tinted; the middle of a piece, where its
+  label sits, is denser than its bottom, so the label stays legible. Opaque: solid gummy color, nothing shows through.
+  An app picks one with data-jelly="opaque" (or "transparent") on any region; with none, it is transparent, unless the
+  person asked their system for less transparency.
+
+  The light comes from --ab-light-angle, as in Neumorphism and Clay, so the shine and the glint follow the mouse.
+  The slots carry what they can. What they can't say is in patches/<component>.css, listed in jelly.json.
 */
+/* Jelly's typeface: Nunito, a rounded sans by The Nunito Project Authors under the SIL Open Font License 1.1
+   (fonts/OFL.txt), from @fontsource-variable/nunito 5.3.1, the same file as Clay's. Latin only: in a right-to-left page
+   other letters fall through to the system's own font. */
+@font-face {
+  font-family: "Jelly Nunito";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-wght.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @layer abgin.design {
-  [data-design="jelly"] {
-    /* The dials' starting point: roundness 0 (square) to 2, density -1, 0 or 1. data-shape and data-density win. */
-    /* --ab-roundness: 1; */
-    /* --ab-density: 0; */
+  /* The two modes. Each says how much of a piece is opaque at its top, its middle and its bottom, how much of the page
+     shows through a clear piece and a panel, and how much the page behind is blurred. */
+  [data-design="jelly"],
+  [data-design="jelly"] [data-jelly="transparent"] {
+    --jl-a-top: 0.86;
+    --jl-a-mid: 0.93;
+    --jl-a-low: 0.5;
+    --jl-clear-a: 0.55;
+    --jl-panel-a: 0.66;
+    --jl-edge: 55%;
+    --jl-blur: blur(6px) saturate(1.8);
+    --jl-panel-blur: blur(18px) saturate(1.5);
+  }
+  [data-design="jelly"][data-jelly="opaque"],
+  [data-design="jelly"] [data-jelly="opaque"] {
+    --jl-a-top: 1;
+    --jl-a-mid: 1;
+    --jl-a-low: 1;
+    --jl-clear-a: 1;
+    --jl-panel-a: 1;
+    --jl-edge: 16%;
+    --jl-blur: none;
+    --jl-panel-blur: none;
+  }
+  /* Asked for less transparency, a region that didn't choose is opaque. */
+  @media (prefers-reduced-transparency: reduce) {
+    [data-design="jelly"]:not([data-jelly="transparent"]) {
+      --jl-a-top: 1;
+      --jl-a-mid: 1;
+      --jl-a-low: 1;
+      --jl-clear-a: 1;
+      --jl-panel-a: 1;
+      --jl-edge: 16%;
+      --jl-blur: none;
+      --jl-panel-blur: none;
+    }
+  }
+
+  /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
+  [data-design="jelly"],
+  [data-design="jelly"] [data-theme] {
+    /* The page, the panels on it, the wells set into them (grooves are the small, deeper ones: tracks, empty checks),
+       and clear jelly, the color of plain pieces. */
+    --jl-page: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
+    --jl-slab: light-dark(oklch(99.6% 0.006 265 / var(--jl-panel-a)), oklch(27% 0.05 278 / var(--jl-panel-a)));
+    --jl-well: light-dark(oklch(93.4% 0.022 265 / var(--jl-panel-a)), oklch(16.5% 0.04 278 / var(--jl-panel-a)));
+    --jl-groove: light-dark(oklch(90.5% 0.03 265), oklch(15% 0.04 278));
+    --jl-clear: light-dark(oklch(99% 0.008 265 / var(--jl-clear-a)), oklch(44% 0.06 278 / var(--jl-clear-a)));
+    --jl-ink: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
+    --jl-soft-ink: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
+
+    /* The shadow under panels, the wet light on their rims, a soft shade, a deeper one for wells. */
+    --jl-drop: light-dark(oklch(45% 0.12 270 / 0.2), oklch(3% 0.02 278 / 0.6));
+    --jl-hi: light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.14));
+    --jl-lo: light-dark(oklch(50% 0.1 270 / 0.12), oklch(0% 0 0 / 0.3));
+    --jl-lo-deep: light-dark(oklch(45% 0.1 270 / 0.24), oklch(0% 0 0 / 0.55));
+    --jl-rim: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.1));
+
+    /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
+       is one step away from it, the way shadows fall; shines and glints sit on the side that faces it. */
+    --jl-sx: calc(sin(var(--ab-light-angle)) * -1);
+    --jl-sy: cos(var(--ab-light-angle));
+    --jl-face-angle: calc(var(--ab-light-angle) + 180deg);
+
+    /* Still jelly: a panel's shadow, a wet line of light along its top edge and a faint rim all round. */
+    --jl-still-xs:
+      0 calc(1px + 1px * var(--jl-sy)) 4px -1px var(--jl-drop), inset 0 1px 0 var(--jl-rim),
+      inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.4), oklch(100% 0 0 / 0.06));
+    --jl-still-sm:
+      calc(1.5px * var(--jl-sx)) calc(3px + 2px * var(--jl-sy)) 12px -4px var(--jl-drop), inset 0 1px 0 var(--jl-rim),
+      inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0.07));
+    --jl-still:
+      calc(3px * var(--jl-sx)) calc(6px + 4px * var(--jl-sy)) 26px -8px var(--jl-drop), inset 0 1.5px 0 var(--jl-rim),
+      inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0.08));
+    --jl-still-lg:
+      calc(5px * var(--jl-sx)) calc(10px + 6px * var(--jl-sy)) 40px -12px var(--jl-drop), inset 0 1.5px 0 var(--jl-rim),
+      inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0.08));
+    --jl-still-xl:
+      calc(8px * var(--jl-sx)) calc(18px + 10px * var(--jl-sy)) 60px -14px var(--jl-drop),
+      inset 0 1.5px 0 var(--jl-rim), inset 0 0 0 1px light-dark(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.09));
+    /* A well set into a panel: shade under its top edge, a wet line of light along its bottom one. */
+    --jl-sink:
+      inset 0 2px 6px var(--jl-lo-deep), inset 0 -1px 0 light-dark(oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.07)),
+      inset 0 0 0 1px light-dark(oklch(45% 0.08 270 / 0.07), oklch(0% 0 0 / 0.25));
+    --jl-sink-sm:
+      inset 0 1.5px 4px var(--jl-lo-deep), inset 0 -1px 0 light-dark(oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.07)),
+      inset 0 0 0 1px light-dark(oklch(45% 0.08 270 / 0.07), oklch(0% 0 0 / 0.25));
+    /* The faint gloss along the top of a panel. */
+    --jl-sheen-wide: linear-gradient(
+      light-dark(oklch(100% 0 0 / 0.5), oklch(100% 0 0 / 0.06)),
+      oklch(100% 0 0 / 0) 2.75rem
+    );
+
+    /* Jelly's colors: deep and saturated, so a white label reads on them in both themes and both modes. */
+    --ab-color-primary: oklch(53% 0.2 260);
+    --ab-color-primary-content: oklch(99% 0.01 260);
+    --ab-color-secondary: oklch(55% 0.22 352);
+    --ab-color-secondary-content: oklch(99% 0.01 352);
+    --ab-color-accent: oklch(51% 0.23 300);
+    --ab-color-accent-content: oklch(99% 0.01 300);
+    --ab-color-info: oklch(53% 0.12 225);
+    --ab-color-info-content: oklch(99% 0.01 225);
+    --ab-color-success: oklch(53% 0.15 150);
+    --ab-color-success-content: oklch(99% 0.01 150);
+    --ab-color-warning: oklch(80% 0.16 72);
+    --ab-color-warning-content: oklch(26% 0.07 60);
+    --ab-color-error: oklch(54% 0.21 25);
+    --ab-color-error-content: oklch(99% 0.01 25);
+    --ab-color-neutral: light-dark(oklch(38% 0.05 272), oklch(86% 0.03 275));
+    --ab-color-neutral-content: light-dark(oklch(99% 0.01 272), oklch(22% 0.05 275));
+    /* As text, each color takes some ink, so it reads at AA on the page and on its own tint; warning is too light for
+       text: more than half ink. --jl-ink-share is the same share for Jelly's own colored text. */
+    --ab-private-ink-primary: 30%;
+    --ab-private-ink-secondary: 30%;
+    --ab-private-ink-accent: 30%;
+    --ab-private-ink-info: 30%;
+    --ab-private-ink-success: 30%;
+    --ab-private-ink-warning: 60%;
+    --ab-private-ink-error: 30%;
+    --ab-private-ink-neutral: 30%;
+    --jl-ink-share: 30%;
+
+    /* The page and its surfaces. */
+    --ab-color-base-100: var(--jl-page);
+    --ab-color-base-200: light-dark(oklch(93.4% 0.022 265), oklch(16.5% 0.04 278));
+    --ab-color-base-300: light-dark(oklch(89% 0.03 265), oklch(13% 0.035 278));
+    --ab-color-base-content: var(--jl-ink);
+    --ab-color-muted: var(--jl-soft-ink);
+    --ab-color-border: light-dark(oklch(89% 0.03 265), oklch(34% 0.05 278));
+    --ab-color-border-strong: light-dark(oklch(78% 0.05 265), oklch(46% 0.06 278));
+    --ab-color-scrim: light-dark(oklch(35% 0.08 270 / 0.3), oklch(5% 0.03 278 / 0.6));
 
     /* How high raised surfaces look: every component's own shadow comes from these. */
-    /* --ab-elevation-1: ; */
-    /* --ab-elevation-2: ; */
-    /* --ab-elevation-3: ; */
-    /* --ab-elevation-4: ; */
+    --ab-elevation-1: var(--jl-still-xs);
+    --ab-elevation-2: var(--jl-still-sm);
+    --ab-elevation-3: var(--jl-still);
+    --ab-elevation-4: var(--jl-still-xl);
 
-    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips (shadow and backdrop only) */
-    --ab-surface-overlay-fill: initial;
-    --ab-surface-overlay-edge: initial;
-    --ab-surface-overlay-shadow: initial;
-    --ab-surface-overlay-backdrop: initial;
+    /* The page: pale, with soft colored light in it, so see-through jelly has something to show. */
+    background-image:
+      radial-gradient(
+        60rem 40rem at 0% 0%,
+        light-dark(oklch(84% 0.09 255 / 0.5), oklch(42% 0.12 260 / 0.35)),
+        oklch(84% 0.09 255 / 0) 70%
+      ),
+      radial-gradient(
+        50rem 40rem at 100% 40%,
+        light-dark(oklch(86% 0.09 350 / 0.4), oklch(40% 0.12 345 / 0.3)),
+        oklch(86% 0.09 350 / 0) 70%
+      ),
+      radial-gradient(
+        60rem 40rem at 35% 100%,
+        light-dark(oklch(90% 0.09 165 / 0.45), oklch(42% 0.09 170 / 0.28)),
+        oklch(90% 0.09 165 / 0) 70%
+      );
+    background-attachment: fixed;
+  }
 
-    /* bar: navbar, toolbar, tab bar, sidebar */
-    --ab-surface-bar-fill: initial;
-    --ab-surface-bar-edge: initial;
-    --ab-surface-bar-shadow: initial;
-    --ab-surface-bar-backdrop: initial;
+  /* In dark, colored text on a piece takes more of the light ink, so it reads on the deep jelly too. */
+  [data-design="jelly"][data-theme="dark"],
+  [data-design="jelly"] [data-theme="dark"] {
+    --ab-private-ink-primary: 55%;
+    --ab-private-ink-secondary: 55%;
+    --ab-private-ink-accent: 55%;
+    --ab-private-ink-info: 55%;
+    --ab-private-ink-success: 55%;
+    --ab-private-ink-error: 55%;
+    --ab-private-ink-neutral: 55%;
+    --jl-ink-share: 55%;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-design="jelly"][data-theme="auto"],
+    [data-design="jelly"] [data-theme="auto"] {
+      --ab-private-ink-primary: 55%;
+      --ab-private-ink-secondary: 55%;
+      --ab-private-ink-accent: 55%;
+      --ab-private-ink-info: 55%;
+      --ab-private-ink-success: 55%;
+      --ab-private-ink-error: 55%;
+      --ab-private-ink-neutral: 55%;
+      --jl-ink-share: 55%;
+    }
+  }
 
-    /* control: buttons (shadow only), carousel, sheet and app bar buttons */
-    --ab-surface-control-fill: initial;
-    --ab-surface-control-shadow: initial;
-    --ab-surface-control-shadow-pressed: initial;
+  /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none). --jl-height
+     says how strongly it glows on the page: a hover raises it, a press brings it down. */
+  [data-design="jelly"]
+    :where(
+      .btn:not(.btn-ghost, .btn-link),
+      .fab,
+      .chip,
+      .tile,
+      .checkbox,
+      .radio,
+      .tab,
+      .badge,
+      .avatar,
+      .stepper-button,
+      .btn-bead,
+      .toggle,
+      .tabbar-badge,
+      .indicator-item,
+      .range,
+      .progress,
+      .pagination :is(a, button)
+    ),
+  [data-design="jelly"] :where(.toggle, .segmented, .tabbar)::before,
+  [data-design="jelly"] :where(.tabs-indicator) {
+    --jl-tone: var(--jl-clear);
+    --jl-height: 1;
+    --jl-deep: color-mix(in oklab, var(--jl-tone) 70%, oklch(16% 0.07 275));
+    --jl-lite: color-mix(in oklab, var(--jl-tone) 55%, oklch(99% 0.03 230));
+    /* The glow: the tone, a little toward a cool shade, so clear jelly casts a soft shadow too. */
+    --jl-tone-drop: color-mix(in oklab, color-mix(in oklab, var(--jl-tone) 68%, oklch(55% 0.09 265)) 65%, transparent);
+    --jl-tone-lo: color-mix(in oklab, var(--jl-deep) 40%, transparent);
+    --jl-tone-hi: oklch(100% 0 0 / 0.32);
+    --jl-tone-touch: color-mix(in oklab, var(--jl-deep) 45%, transparent);
+    --jl-tone-pool: color-mix(in oklab, var(--jl-lite) 90%, transparent);
+    /* The body: deeper at the top, its color in the middle where the label is, lighter and thinner at the bottom. */
+    --jl-body: linear-gradient(
+      color-mix(in oklab, var(--jl-deep) calc(var(--jl-a-top) * 100%), transparent),
+      color-mix(in oklab, var(--jl-tone) calc(var(--jl-a-mid) * 100%), transparent) 38% 60%,
+      color-mix(in oklab, var(--jl-lite) calc(var(--jl-a-low) * 100%), transparent)
+    );
+    /* The wet shine across the top and the sharp glint in it, toward the light; the light pooled at the bottom. */
+    --jl-shine: radial-gradient(
+      46% 52% at calc(50% - 10% * var(--jl-sx)) 2%,
+      oklch(100% 0 0 / 0.82),
+      oklch(100% 0 0 / 0.22) 78%,
+      oklch(100% 0 0 / 0) 84%
+    );
+    /* The glint sits near the corner that faces the light, a little in from the edge, clear of the label. */
+    --jl-glint-x: calc(50% - (50% - var(--jl-glint-in, 1em)) * clamp(-1, var(--jl-sx) * 1.414, 1));
+    --jl-glint-y: calc(50% - (50% - var(--jl-glint-down, 0.45em)) * clamp(-1, var(--jl-sy) * 1.414, 1));
+    --jl-glint: radial-gradient(
+      0.3em 0.16em at var(--jl-glint-x) var(--jl-glint-y),
+      oklch(100% 0 0 / 0.95) 45%,
+      oklch(100% 0 0 / 0) 100%
+    );
+    --jl-pool: radial-gradient(70% 55% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
+    --jl-face: var(--jl-glint), var(--jl-shine), var(--jl-pool), var(--jl-body);
+    --jl-face-strong: var(--jl-face);
+    /* Its glow on the page and where it touches it; inside, the light along the bottom edge, a shade under the top
+       one, a thin wet rim, and edges thicker with color than the middle. */
+    --jl-object:
+      0 calc((3px + 5px * var(--jl-height)) * max(0.4, var(--jl-sy))) calc(8px + 12px * var(--jl-height)) -6px
+        var(--jl-tone-drop),
+      0 calc(1px + 1px * var(--jl-height)) 2px -1px var(--jl-tone-touch),
+      inset 0 -0.3em 0.5em -0.2em var(--jl-tone-pool), inset 0 0.28em 0.4em -0.18em var(--jl-tone-lo),
+      inset 0 0 0 1px var(--jl-tone-hi),
+      inset 0 0 0.6em -0.1em color-mix(in oklab, var(--jl-deep) var(--jl-edge), transparent);
+    backdrop-filter: var(--jl-blur);
+  }
+  /* Small things keep a smaller glint. */
+  [data-design="jelly"] :where(.checkbox, .radio, .badge, .range, .progress) {
+    --jl-glint-in: 0.42em;
+    --jl-glint-down: 0.3em;
+    --jl-glint: radial-gradient(
+      0.18em 0.1em at var(--jl-glint-x) var(--jl-glint-y),
+      oklch(100% 0 0 / 0.9) 45%,
+      oklch(100% 0 0 / 0) 100%
+    );
+  }
 
-    /* container: cards (not the soft and outline looks) */
-    --ab-surface-container-fill: initial;
-    --ab-surface-container-edge: initial;
-    --ab-surface-container-shadow: initial;
+  [data-design="jelly"] {
+    /* A chosen row (menus, lists, sidebars): a soft glow of the primary color around its edge. */
+    --jl-chosen:
+      0 0 0 1.5px color-mix(in oklab, var(--ab-color-primary) 22%, transparent),
+      0 2px 12px -3px color-mix(in oklab, var(--ab-color-primary) 40%, transparent);
+    /* The dials' starting point: jelly is round. data-shape and data-density win. */
+    --ab-roundness: 1.9;
+    /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
+    --jl-pill: calc(var(--ab-radius-control) * 3);
+    /* The motion profile (PACKS.md, Motion). Jelly is loose: a press squashes it a lot, and let go it springs up past
+       its shape and wobbles twice before it settles; a dragged knob stretches with the speed of the drag (engine.ts);
+       the light follows the mouse. The curves come from tools/spring-curve.ts. */
+    --ab-spring-snappy-response: 380ms;
+    --ab-spring-snappy-damping: 0.6;
+    --ab-spring-snappy: linear(
+      0,
+      0.0291,
+      0.1044,
+      0.2094,
+      0.3307,
+      0.4571,
+      0.5804,
+      0.6945,
+      0.7956,
+      0.8814,
+      0.9512,
+      1.0053,
+      1.045,
+      1.0717,
+      1.0874,
+      1.0941,
+      1.0939,
+      1.0885,
+      1.0796,
+      1.0687,
+      1.0568,
+      1.0449,
+      1.0337,
+      1.0235,
+      1.0147,
+      1.0074,
+      1.0016,
+      0.9973,
+      0.9942,
+      0.9923,
+      0.9913,
+      0.991,
+      0.9913,
+      0.992,
+      0.993,
+      0.9941,
+      0.9952,
+      0.9963,
+      0.9974,
+      0.9983,
+      1
+    );
+    --ab-spring-snappy-duration: 0.615s;
+    --ab-spring-smooth-response: 480ms;
+    --ab-spring-smooth-damping: 0.7;
+    --ab-spring-smooth: linear(
+      0,
+      0.0293,
+      0.1033,
+      0.2046,
+      0.3191,
+      0.4367,
+      0.5498,
+      0.6536,
+      0.7451,
+      0.8231,
+      0.8872,
+      0.9382,
+      0.9772,
+      1.0056,
+      1.0252,
+      1.0374,
+      1.0439,
+      1.046,
+      1.0449,
+      1.0417,
+      1.0371,
+      1.0319,
+      1.0265,
+      1.0212,
+      1.0164,
+      1.0121,
+      1.0085,
+      1.0055,
+      1.0031,
+      1.0012,
+      0.9999,
+      0.9989,
+      0.9983,
+      0.998,
+      0.9979,
+      0.9979,
+      0.9981,
+      0.9983,
+      0.9985,
+      0.9988,
+      1
+    );
+    --ab-spring-smooth-duration: 0.786s;
+    --ab-spring-bouncy-response: 420ms;
+    --ab-spring-bouncy-damping: 0.45;
+    --ab-spring-bouncy: linear(
+      0,
+      0.0641,
+      0.2231,
+      0.4302,
+      0.6463,
+      0.8425,
+      1.001,
+      1.1133,
+      1.1794,
+      1.2045,
+      1.1975,
+      1.1686,
+      1.1277,
+      1.0831,
+      1.0414,
+      1.0068,
+      0.9814,
+      0.9656,
+      0.9586,
+      0.9586,
+      0.9637,
+      0.9716,
+      0.9808,
+      0.9896,
+      0.9971,
+      1.0028,
+      1.0065,
+      1.0083,
+      1.0086,
+      1.0078,
+      1.0063,
+      1.0044,
+      1.0026,
+      1.0009,
+      0.9997,
+      0.9988,
+      0.9984,
+      0.9982,
+      0.9983,
+      0.9986,
+      1
+    );
+    --ab-spring-bouncy-duration: 1.018s;
+    --ab-press-depth: 0.7;
+    --ab-press-squish: 0.85;
+    --ab-drag-stretch: 0.8;
+    --ab-light-follow: pointer;
 
-    /* well: text fields, search field, segmented control, stepper (only text fields have an edge) */
-    --ab-surface-well-fill: initial;
-    --ab-surface-well-edge: initial;
-    --ab-surface-well-shadow: initial;
+    /* A rounded typeface: Jelly's own Nunito, then the system's rounded one, then the system's. */
+    --ab-font-sans:
+      "Jelly Nunito", Nunito, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
+       (shadow and backdrop only). Clear jelly slabs floating high; in the transparent mode the page shows through,
+       blurred. */
+    --ab-surface-overlay-fill: light-dark(
+      oklch(99.6% 0.006 265 / calc(var(--jl-panel-a) * 0.5 + 0.5)),
+      oklch(27% 0.05 278 / calc(var(--jl-panel-a) * 0.4 + 0.6))
+    );
+    --ab-surface-overlay-edge: transparent;
+    --ab-surface-overlay-shadow: var(--jl-still-lg);
+    --ab-surface-overlay-backdrop: var(--jl-panel-blur);
+
+    /* bar: navbar, toolbar, tab bar, sidebar. Still jelly strips. */
+    --ab-surface-bar-fill: var(--jl-slab);
+    --ab-surface-bar-edge: transparent;
+    --ab-surface-bar-shadow: var(--jl-still-sm);
+    --ab-surface-bar-backdrop: var(--jl-panel-blur);
+
+    /* control: buttons (shadow only), carousel, sheet and app bar buttons. Clear jelly. */
+    --ab-surface-control-fill: var(--jl-clear);
+    --ab-surface-control-shadow: var(--jl-still-xs);
+    --ab-surface-control-shadow-pressed: var(--jl-still-xs);
+
+    /* container: cards (not the soft and outline looks). Still jelly panels. */
+    --ab-surface-container-fill: var(--jl-slab);
+    --ab-surface-container-edge: transparent;
+    --ab-surface-container-shadow: var(--jl-still);
+
+    /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Set into the panel. */
+    --ab-surface-well-fill: var(--jl-well);
+    --ab-surface-well-edge: transparent;
+    --ab-surface-well-shadow: var(--jl-sink);
+  }
+
+  /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. Clear jelly with a little
+     of the color in it; in dark, mixed into a quieter base so each color keeps its own hue. */
+  [data-design="jelly"],
+  [data-design="jelly"] [data-theme] {
+    --jl-tint-base: light-dark(var(--jl-clear), oklch(30% 0.04 278 / var(--jl-clear-a)));
+  }
+  [data-design="jelly"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) 22%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-primary) 30%, var(--jl-tint-base))
+    );
+  }
+  [data-design="jelly"] [class*="-secondary"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-secondary) 22%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-secondary) 30%, var(--jl-tint-base))
+    );
+  }
+  [data-design="jelly"] [class*="-accent"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-accent) 22%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-accent) 30%, var(--jl-tint-base))
+    );
+  }
+  [data-design="jelly"] [class*="-info"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-info) 22%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-info) 30%, var(--jl-tint-base))
+    );
+  }
+  [data-design="jelly"] [class*="-success"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-success) 22%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-success) 30%, var(--jl-tint-base))
+    );
+  }
+  [data-design="jelly"] [class*="-warning"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-warning) 32%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-warning) 30%, var(--jl-tint-base))
+    );
+  }
+  [data-design="jelly"] [class*="-error"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-error) 22%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-error) 30%, var(--jl-tint-base))
+    );
+  }
+  /* Warning text needs more ink than the other colors. */
+  [data-design="jelly"] [class*="-warning"] {
+    --jl-ink-share: 60%;
+  }
+  [data-design="jelly"] [class*="-neutral"] {
+    --jl-tint: light-dark(
+      color-mix(in oklab, var(--ab-color-neutral) 10%, var(--jl-clear)),
+      color-mix(in oklab, var(--ab-color-neutral) 12%, var(--jl-tint-base))
+    );
+  }
+
+  /* Big panels carry the faint gloss on top. Weaker than any patch, so a panel that paints its own face keeps it. */
+  [data-design="jelly"]
+    :where(
+      .card,
+      .stat,
+      .modal,
+      .sheet,
+      .drawer,
+      .toast,
+      .list,
+      .menu,
+      .navbar,
+      .toolbar,
+      .appbar,
+      .command,
+      .accordion,
+      .table
+    ) {
+    background-image: var(--jl-sheen-wide);
   }
 
   /* A Standard, Glass or other region inside this one starts clean. */

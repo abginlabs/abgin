@@ -1,0 +1,17 @@
+/* Accordion, Jelly: a still jelly panel; its sections are parted by soft lines. */
+
+@layer abgin.design {
+  [data-design="jelly"] .accordion {
+    --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
+    background-color: var(--jl-slab);
+    box-shadow: var(--jl-still);
+  }
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .accordion {
+      border-color: transparent;
+    }
+    [data-design="jelly"] .accordion-item:not(:first-child) {
+      border-block-start-color: color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
+    }
+  }
+}

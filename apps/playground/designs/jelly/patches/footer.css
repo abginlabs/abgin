@@ -1,0 +1,9 @@
+/* Footer, Jelly: parted from the page by a soft line. */
+
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-design="jelly"] .footer {
+      --ab-footer-border: var(--ab-border-width) solid color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
+    }
+  }
+}

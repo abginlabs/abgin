@@ -1,0 +1,14 @@
+/* Meter, Jelly: the bar is a groove set into the panel; a round meter is a clear jelly disc with its ring on it. */
+
+@layer abgin.design {
+  [data-design="jelly"] .meter {
+    --ab-meter-track: var(--jl-groove);
+  }
+  [data-design="jelly"] .meter:not(.meter-circle) {
+    box-shadow: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .meter-circle {
+    --ab-meter-track: var(--jl-groove);
+    box-shadow: var(--jl-still-sm);
+  }
+}

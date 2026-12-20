@@ -1,0 +1,50 @@
+/* Segmented control, Jelly: a groove set into the panel (the well slot) with a thumb of clear jelly, or of its color,
+   that moves like a drop: its front edge runs ahead on the snappy spring and its back edge follows on the lazier smooth
+   one, so it stretches as it goes and pulls together when it gets there. Dragged, it stretches with the speed of the
+   drag (engine.ts). The chosen label takes the primary color. */
+
+@layer abgin.design {
+  [data-design="jelly"] .segmented {
+    --ab-segmented-inset: 0.3rem;
+  }
+  [data-design="jelly"] .segmented::before {
+    --jl-height: calc(0.6 - 0.5 * var(--ab-private-segmented-held, 0) * var(--ab-press-depth));
+    --jl-tone: var(--ab-segmented-color, light-dark(oklch(99.5% 0.006 265 / 0.8), oklch(48% 0.06 278 / 0.85)));
+    --ab-private-segmented-thumb-edge: var(--jl-object);
+    --jl-held: calc(1 - 0.06 * var(--ab-private-segmented-held, 0) * var(--ab-motion-scale));
+    background-color: transparent;
+    background-image: var(--jl-face);
+    /* Held, it gives a little; dragged, it stretches with the speed of the drag (engine.ts). */
+    scale: calc(var(--jl-held) * var(--jl-stretch-x, 1)) calc(var(--jl-held) * var(--jl-stretch-y, 1));
+  }
+  [data-design="jelly"]
+    .segmented:not(
+      .segmented-primary,
+      .segmented-secondary,
+      .segmented-accent,
+      .segmented-info,
+      .segmented-success,
+      .segmented-warning,
+      .segmented-error,
+      .segmented-neutral
+    )
+    > .segmented-item:has(> input:checked) {
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
+  }
+}
+
+/* The drop: the leading edge on the snappy spring, the trailing edge on the smooth one, a moment later. */
+@layer abgin.design {
+  [data-design="jelly"] .segmented::before {
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      --ab-private-segmented-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+        var(--ab-spring-snappy),
+      --ab-private-segmented-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
+        var(--ab-spring-smooth) calc(40ms * var(--ab-motion-scale)),
+      --ab-private-segmented-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+        var(--ab-spring-snappy),
+      scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+}
