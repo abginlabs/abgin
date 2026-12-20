@@ -1,0 +1,64 @@
+/* Stat, Skeuo: a machined plate of read-outs. Each name is printed on the plate in small capitals; each number shows on
+   a small dark glass screen set into it, in a glowing monospace face, as on an LCD. Figures are parted by fine cut
+   lines. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .stat {
+    --ab-stat-shadow: var(--sk-plate);
+    --ab-stat-line: var(--sk-edge);
+    /* The glow of the screen: one bright cyan in both looks, since the glass is dark in both. */
+    --sk-lcd: oklch(86% 0.13 200);
+  }
+  @media not (forced-colors: active) {
+    [data-design="skeuo"] .stat {
+      --ab-stat-border: transparent;
+    }
+  }
+  [data-design="skeuo"] .stat-plain {
+    --ab-stat-shadow: none;
+    background-image: none;
+  }
+  [data-design="skeuo"] .stat > div > dt {
+    font-size: calc(var(--ab-stat-label-size) * 0.88);
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: var(--sk-engrave);
+  }
+  /* The screen. */
+  [data-design="skeuo"] .stat > div > dd:first-of-type {
+    justify-self: start;
+    align-self: start;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.18em 0.45em 0.12em;
+    border-radius: calc(var(--ab-radius-control) * 0.6);
+    background:
+      linear-gradient(170deg, oklch(100% 0 0 / 0.1), oklch(100% 0 0 / 0) 45%),
+      var(--sk-screen);
+    box-shadow:
+      inset 0 0 0 1px var(--sk-screen-edge),
+      inset 0 2px 6px oklch(0% 0 0 / 0.7),
+      0 1px 0 light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.08));
+    color: var(--sk-lcd);
+    font-family: var(--ab-font-mono);
+    font-size: calc(var(--ab-stat-value-size) * 0.9);
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-weight: var(--ab-weight-medium);
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 8px color-mix(in oklab, var(--sk-lcd) 60%, transparent);
+  }
+  [data-design="skeuo"] .stat > div > dd:first-of-type small {
+    color: color-mix(in oklab, var(--sk-lcd) 70%, var(--sk-screen));
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .stat > div > dd:first-of-type {
+      background: Canvas;
+      box-shadow: none;
+      color: CanvasText;
+      text-shadow: none;
+    }
+  }
+}

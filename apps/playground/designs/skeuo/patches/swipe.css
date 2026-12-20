@@ -1,0 +1,11 @@
+/* Swipe actions, Skeuo: the buttons behind a row are flat, so the row slides over them cleanly. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .swipe-actions .btn {
+    --ab-private-btn-add: 0 0 transparent;
+    --ab-btn-shadow: 0 0 transparent;
+    background-image: none;
+    text-shadow: none;
+    translate: none;
+  }
+}

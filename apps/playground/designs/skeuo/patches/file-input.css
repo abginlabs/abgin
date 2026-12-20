@@ -1,0 +1,54 @@
+/* File input, Skeuo: a file field is a slot cut into the plate (the well slot), its text printed in the dark of it.
+   While it takes text a ring of light runs round the slot, in the primary color (or the field's own color). An invalid
+   one keeps a line of the error color; a colored one a faint line of its color. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .file-input {
+    --ab-file-input-radius: var(--sk-pill);
+    --sk-lamp: var(--ab-file-input-color, var(--ab-color-primary));
+  }
+  @media not (prefers-contrast: more) {
+    [data-design="skeuo"] .file-input:not(:user-invalid, [aria-invalid="true"]) {
+      border-color: color-mix(in oklch, var(--ab-file-input-border) 35%, transparent);
+    }
+  }
+  [data-design="skeuo"] .file-input:is(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-file-input-ring: var(--sk-sink), inset 0 0 0 1px var(--ab-file-input-border);
+  }
+  [data-design="skeuo"] .file-input:is(:focus-visible, :focus-within):not(:user-invalid, [aria-invalid="true"]) {
+    --ab-private-file-input-ring:
+      var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--sk-lamp) 70%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--sk-lamp) 45%, transparent),
+      0 0 12px -2px color-mix(in oklab, var(--sk-lamp) 75%, transparent);
+  }
+  [data-design="skeuo"] .file-input-ghost {
+    --ab-private-file-input-ring: var(--sk-sink-sm);
+  }
+
+  /* The button in it is a small key. */
+  [data-design="skeuo"] .file-input::file-selector-button {
+    border-radius: var(--sk-pill);
+    background-color: var(--sk-key);
+    background-image: var(--sk-face);
+    box-shadow:
+      inset 0 1px 0 var(--sk-hi),
+      0 0 0 1px var(--sk-edge),
+      0 2px 0 var(--sk-side),
+      0 3px 4px -2px var(--sk-drop);
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: var(--sk-engrave);
+  }
+  /* The drop zone: a wide slot with a fine dashed line cut round it. */
+  [data-design="skeuo"] .file-input-zone {
+    --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-border-strong) 70%, transparent);
+    background-color: var(--sk-well);
+    box-shadow: var(--sk-sink);
+  }
+  [data-design="skeuo"] .file-input-item {
+    background-color: var(--sk-plate-face);
+    background-image: var(--sk-plate-image);
+    box-shadow: var(--sk-plate-xs);
+  }
+}

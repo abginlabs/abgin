@@ -1,0 +1,9 @@
+/* Hero, Skeuo: the picture sits in a recess cut into the page, under a fine edge. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .hero-media {
+    box-shadow:
+      inset 0 0 0 1px var(--sk-edge),
+      var(--sk-plate-lg);
+  }
+}

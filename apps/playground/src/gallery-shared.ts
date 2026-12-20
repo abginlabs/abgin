@@ -30,6 +30,7 @@ export const DESIGNS = [
   ["neumorphism", "Neumorphism"],
   ["clay", "Clay"],
   ["jelly", "Jelly"],
+  ["skeuo", "Skeuo"],
 ] as const;
 export type DesignName = (typeof DESIGNS)[number][0];
 

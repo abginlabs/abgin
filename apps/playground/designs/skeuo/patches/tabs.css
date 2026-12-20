@@ -1,0 +1,69 @@
+/* Tabs, Skeuo: a slot cut into the plate with the tabs printed in it; the chosen tab is a raised key standing in the
+   slot, its label lit in the color. Pressed, a tab goes down 2px and clicks back. A vertical list is the same slot
+   standing up. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .tabs-list {
+    --ab-tabs-bg: var(--sk-well);
+    --ab-tabs-radius: calc(var(--ab-radius-control) + 0.3rem);
+    gap: 0.2rem;
+    padding: 0.3rem;
+    border: 0;
+    box-shadow: var(--sk-sink);
+  }
+  [data-design="skeuo"] .tabs-list:not([aria-orientation="vertical"]) {
+    --ab-tabs-radius: var(--sk-pill);
+  }
+  [data-design="skeuo"] .tab {
+    --sk-height: 0;
+    border-radius: calc(var(--ab-tabs-radius) - 0.3rem);
+    font-size: calc(var(--ab-tabs-font-size) * 0.86);
+    font-weight: var(--ab-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: var(--sk-engrave);
+    translate: 0 var(--sk-travel);
+    transition:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      var(--sk-click);
+  }
+  [data-design="skeuo"] .tab:not([aria-selected="true"]) {
+    translate: none;
+  }
+  [data-design="skeuo"] .tab[aria-selected="true"] {
+    --sk-height: 1;
+    background-image: var(--sk-face);
+    box-shadow: var(--sk-object);
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-tabs-color));
+    text-shadow: 0 0 8px color-mix(in oklab, var(--ab-tabs-color) 45%, transparent);
+  }
+  /* A key does not shrink: it goes down. */
+  [data-design="skeuo"] .tab:active:not(:disabled, [aria-disabled="true"]) {
+    scale: none;
+  }
+  [data-design="skeuo"] .tab[aria-selected="true"]:active:not(:disabled, [aria-disabled="true"]) {
+    --sk-height: 0;
+  }
+  [data-design="skeuo"] .tab:focus-visible {
+    box-shadow:
+      inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+      var(--sk-object);
+  }
+  [data-design="skeuo"] .tab:not([aria-selected="true"]):focus-visible {
+    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  }
+  /* The key is the mark: the line under the chosen tab and the moving indicator stay hidden. */
+  @media not (forced-colors: active) {
+    [data-design="skeuo"] .tabs-indicator,
+    [data-design="skeuo"] .tab::before {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .tab {
+      background-image: none;
+      text-shadow: none;
+      translate: none;
+    }
+  }
+}

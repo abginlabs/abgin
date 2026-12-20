@@ -1,0 +1,98 @@
+/* Tile, Skeuo: a drum pad. A square rubber pad standing on the plate, with a soft matte face; its picture and label
+   printed on it. A color makes it a backlit pad of that color; soft has only a little of the color's light; outline a
+   fine line of the color round it. Chosen, it glows from inside in its color, as a pad does when it is hit. Pressed, it
+   goes down 2px and clicks back. */
+
+/* The light inside a pad, registered so it fades up and down. */
+@property --sk-inner {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer abgin.design {
+  [data-design="skeuo"] .tile {
+    --sk-tone: var(--ab-private-tile-on);
+    --sk-pad: var(--sk-key);
+    --sk-inner: 0;
+    --ab-tile-bg: var(--sk-pad);
+    --ab-tile-fg: var(--sk-ink);
+    --ab-tile-media-color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--ab-tile-color, var(--ab-color-primary))
+    );
+    --ab-tile-border: transparent;
+    --ab-tile-shadow: 0 0 transparent;
+    --ab-tile-radius: calc(var(--ab-radius-container) * 0.7);
+    /* The light inside the pad, from its middle out, and the matte rubber face over it. */
+    background-image:
+      radial-gradient(
+        75% 75% at 50% 55%,
+        color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 55%), transparent),
+        color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 18%), transparent) 75%,
+        transparent
+      ),
+      var(--sk-grain),
+      var(--sk-sheen);
+    box-shadow:
+      inset 0 0 calc(14px * var(--sk-inner)) color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
+      0 0 calc(18px * var(--sk-inner)) calc(-2px * var(--sk-inner))
+        color-mix(in oklab, var(--sk-glow) calc(var(--sk-inner) * 100%), transparent),
+      var(--sk-object);
+    text-shadow: var(--sk-engrave);
+    translate: 0 var(--sk-travel);
+    transition:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      --sk-inner calc(120ms * var(--ab-motion-scale)) linear,
+      var(--sk-click);
+  }
+  /* A colored pad is backlit: its face takes the color's light. */
+  [data-design="skeuo"]
+    .tile:is(
+      .tile-primary,
+      .tile-secondary,
+      .tile-accent,
+      .tile-info,
+      .tile-success,
+      .tile-warning,
+      .tile-error,
+      .tile-neutral
+    ):not(.tile-soft, .tile-outline) {
+    --sk-pad: color-mix(in oklab, var(--ab-tile-color) 30%, var(--sk-key));
+    --ab-tile-media-color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--ab-tile-color));
+  }
+  [data-design="skeuo"] .tile-soft {
+    --sk-pad: var(--sk-tint, var(--sk-key));
+  }
+  [data-design="skeuo"] .tile-outline {
+    box-shadow:
+      inset 0 0 calc(14px * var(--sk-inner)) color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
+      inset 0 0 0 1.5px color-mix(in oklab, var(--ab-tile-color, var(--ab-color-primary)) 50%, transparent),
+      var(--sk-object);
+  }
+
+  [data-design="skeuo"]
+    .tile:is(a, button, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --sk-height: 0;
+    transform: none;
+  }
+  /* Chosen: lit from inside. It stays down a little, as a latched pad. */
+  [data-design="skeuo"]
+    .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
+    --sk-inner: 1;
+    --sk-height: 0.5;
+  }
+  [data-design="skeuo"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+    --sk-height: 0.4;
+    --sk-inner: 0;
+  }
+  @media (forced-colors: active) {
+    [data-design="skeuo"] .tile {
+      background-image: none;
+      text-shadow: none;
+      translate: none;
+    }
+  }
+}
+
