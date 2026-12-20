@@ -14,7 +14,7 @@ export interface StretchOptions {
 
 /** The knobs that stretch, and the way each one moves. */
 const KNOBS = ".toggle, .range, .segmented, .sheet-grabber";
-const along = (knob: Element): "x" | "y" => (knob.matches(".sheet-grabber") ? "y" : "x");
+const along = (knob: Element): "x" | "y" => (knob.matches(".sheet-grabber, .range-vertical") ? "y" : "x");
 /** A drag this fast (px per second) stretches a knob by its full amount at --ab-drag-stretch 1. */
 const FULL_SPEED = 1200;
 
