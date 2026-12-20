@@ -112,11 +112,13 @@
     /* The dials' starting point: soft plastic is round. data-shape and data-density win. */
     --ab-roundness: 1.6;
 
-    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips (shadow and backdrop only) */
-    --ab-surface-overlay-fill: initial;
-    --ab-surface-overlay-edge: initial;
-    --ab-surface-overlay-shadow: initial;
-    --ab-surface-overlay-backdrop: initial;
+    /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
+       (shadow and backdrop only). Made of the page, lifted high by their own elevation, with a lit rim at the top left;
+       nothing shows through them. */
+    --ab-surface-overlay-fill: var(--nm-bg);
+    --ab-surface-overlay-edge: transparent;
+    --ab-surface-overlay-shadow: inset 1px 1px 0 var(--nm-hi);
+    --ab-surface-overlay-backdrop: none;
 
     /* bar: navbar, toolbar, tab bar, sidebar */
     --ab-surface-bar-fill: initial;

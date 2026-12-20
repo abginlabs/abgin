@@ -50,6 +50,12 @@
     "carousel": "patches/carousel.css",
     "swipe": "patches/swipe.css",
     "hero": "patches/hero.css",
-    "footer": "patches/footer.css"
+    "footer": "patches/footer.css",
+    "menu": "patches/menu.css",
+    "tooltip": "patches/tooltip.css",
+    "drawer": "patches/drawer.css",
+    "sheet": "patches/sheet.css",
+    "command": "patches/command.css",
+    "toast": "patches/toast.css"
   }
 }
