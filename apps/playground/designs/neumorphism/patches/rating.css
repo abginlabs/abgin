@@ -1,0 +1,8 @@
+/* Rating, Neumorphism: the stars are engraved in the page, a line of shade above and of light below; the chosen ones
+   are filled with their warm color. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .rating > input {
+    filter: drop-shadow(1px 1px 0.5px var(--nm-hi)) drop-shadow(-0.5px -0.5px 0.5px var(--nm-lo));
+  }
+}

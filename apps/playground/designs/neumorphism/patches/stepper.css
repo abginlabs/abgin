@@ -1,0 +1,35 @@
+/* Stepper, Neumorphism: the capsule is a well (the slot), and − and + are round raised keys standing in it, the
+   symbols in the primary color (or the stepper's own). A key sinks while it is held. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .stepper {
+    --ab-stepper-button-width: calc(var(--ab-stepper-height) - 0.6rem);
+    gap: 0.25rem;
+    padding: 0.3rem;
+    box-sizing: border-box;
+  }
+  [data-design="neumorphism"] .stepper-button {
+    background-color: color-mix(
+      in oklab,
+      var(--ab-private-stepper-symbol, var(--ab-color-primary)) var(--ab-private-stepper-press),
+      var(--nm-bg)
+    );
+    background-image: var(--nm-sheen);
+    box-shadow: var(--nm-raise-xs);
+    color: var(--ab-private-stepper-symbol, color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary)));
+  }
+  [data-design="neumorphism"]
+    .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
+    background-image: var(--nm-dish);
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
+    box-shadow: none;
+  }
+  /* The keys stand apart, so they need no line between them. */
+  @media not (forced-colors: active) {
+    [data-design="neumorphism"] .stepper-button + .stepper-button::before {
+      display: none;
+    }
+  }
+}
