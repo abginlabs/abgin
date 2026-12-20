@@ -82,19 +82,27 @@
     --cl-sink-sm:
       inset calc(2px * var(--cl-sx)) calc(2px * var(--cl-sy)) 5px var(--cl-lo-deep),
       inset calc(-1px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px var(--cl-hi);
-    /* The face of a puffy thing: lighter toward the light, a touch deeper away from it, over any color. */
-    --cl-face: linear-gradient(
-      var(--cl-face-angle),
-      oklch(100% 0 0 / 0.22),
-      oklch(100% 0 0 / 0) 55%,
-      oklch(0% 0 0 / 0.05)
+    /* The sheen: a soft, blurred spot of light on the side of a puffy thing that faces the light, as on a polished
+       ball of clay. It moves with the light. Small things carry it in their face; big slabs a wider, fainter one. */
+    --cl-shine: light-dark(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0.12));
+    --cl-sheen: radial-gradient(
+      62% 52% at calc(50% - 26% * var(--cl-sx)) calc(50% - 34% * var(--cl-sy)),
+      var(--cl-shine),
+      oklch(100% 0 0 / 0) 72%
     );
-    --cl-face-strong: linear-gradient(
-      var(--cl-face-angle),
-      oklch(100% 0 0 / 0.3),
-      oklch(100% 0 0 / 0.04) 50%,
-      oklch(0% 0 0 / 0.08)
+    --cl-sheen-wide: radial-gradient(
+      75% 60% at calc(50% - 32% * var(--cl-sx)) calc(50% - 42% * var(--cl-sy)),
+      light-dark(oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.06)),
+      oklch(100% 0 0 / 0) 75%
     );
+    /* The face of a puffy thing: the sheen, then lighter toward the light, a touch deeper away from it, over any
+       color. */
+    --cl-face:
+      var(--cl-sheen),
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.22), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.05));
+    --cl-face-strong:
+      var(--cl-sheen),
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0.04) 50%, oklch(0% 0 0 / 0.08));
 
     /* Clay's own colors: strong ones to fill pills and badges, legible as text on the page too. */
     --ab-color-primary: light-dark(oklch(55% 0.2 290), oklch(72% 0.15 290));
@@ -193,6 +201,27 @@
       color-mix(in oklab, var(--ab-color-neutral) 10%, var(--cl-white)),
       color-mix(in oklab, var(--ab-color-neutral) 12%, var(--cl-tint-base))
     );
+  }
+
+  /* Big slabs carry the wide sheen. Weaker than any patch, so a slab that paints its own face keeps it. */
+  [data-design="clay"]
+    :where(
+      .card,
+      .stat,
+      .modal,
+      .sheet,
+      .drawer,
+      .toast,
+      .list,
+      .menu,
+      .navbar,
+      .toolbar,
+      .appbar,
+      .command,
+      .accordion,
+      .table
+    ) {
+    background-image: var(--cl-sheen-wide);
   }
 
   /* Things you press: a puff built on the element, from its own color (--cl-tone), so the shadow under a violet pill is
