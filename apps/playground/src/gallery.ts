@@ -52,10 +52,9 @@ const find = (id: string): HTMLElement => {
   if (!element) throw new Error(`missing #${id}`);
   return element;
 };
-const top = document.querySelector<HTMLElement>(".g-top");
+const top = find("bar");
 const gallery = find("gallery");
 const sections = find("sections");
-if (!top) throw new Error("missing .g-top");
 const byName = new Map(components.map((c) => [c.name, c]));
 const categoryName = (category: string): string => CATEGORIES.find(([key]) => key === category)?.[1] ?? category;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -124,7 +123,8 @@ const toggle = (name: string, label: string, on: boolean, extra = ""): string =>
   `<label class="field-inline g-dial"${extra}><input class="toggle toggle-sm" type="checkbox" role="switch" switch name="${name}"${on ? " checked" : ""} /><span class="field-label">${label}</span></label>`;
 
 function controls(): void {
-  find("styles").innerHTML = segmented("design", DESIGNS, look.design);
+  find("styles").innerHTML =
+    `<span class="field-label" id="style-label" hidden>Style</span>` + segmented("design", DESIGNS, look.design);
   find("dials").innerHTML = [
     segmented(
       "theme",
@@ -244,6 +244,9 @@ function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
     box.className = `g-specimen g-${s.layout ?? "center"}`;
     const fragment = markup(c, item.choice);
     uniquify(fragment, `g${String(count++)}`);
+    // A panel shown open in place doesn't take the focus as the page loads: the browser would scroll to it.
+    if (item.choice.open)
+      for (const control of fragment.querySelectorAll("[autofocus]")) control.removeAttribute("autofocus");
     // Ctrl+K is the gallery's own: the palettes on show open from their buttons only.
     for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("aria-keyshortcuts", "");
     box.append(fragment);
@@ -426,7 +429,7 @@ function go(name: string): void {
 
 /** Runs a change and scrolls so the component at the top of the window stays where it was. */
 function keepPlace(change: () => void): void {
-  const below = top?.getBoundingClientRect().bottom ?? 0;
+  const below = top.getBoundingClientRect().bottom;
   const anchor = [...sections.querySelectorAll<HTMLElement>(".g-component:not([hidden])")].find(
     (element) => element.getBoundingClientRect().bottom > below,
   );
@@ -495,6 +498,16 @@ async function startEngine(design: DesignName): Promise<void> {
 
 // ---- What the controls do ----
 
+/** After the sections are built again under the open settings sheet, Chrome no longer closes the sheet on Escape.
+    Opening it again gives Escape back; the focus goes back to the control that was used. */
+function reopenSettings(control: HTMLElement): void {
+  const settings = find("settings");
+  if (!(settings instanceof HTMLDialogElement) || !settings.open) return;
+  settings.close();
+  settings.showModal();
+  control.focus();
+}
+
 function setDesign(design: DesignName): void {
   look.design = design;
   // A picture behind is Glass's default, as in the address.
@@ -508,7 +521,7 @@ function setDesign(design: DesignName): void {
   void startEngine(look.design);
 }
 
-top.addEventListener("change", (event) => {
+const onChange = (event: Event): void => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement)) return;
   const value = input.value;
@@ -528,6 +541,7 @@ top.addEventListener("change", (event) => {
         applyLook(root, look, pageTheme());
         build();
       });
+      reopenSettings(input);
       break;
     case "shape":
       look.shape = value as Look["shape"];
@@ -553,10 +567,12 @@ top.addEventListener("change", (event) => {
       return;
   }
   remember();
-});
+};
+top.addEventListener("change", onChange);
+find("settings").addEventListener("change", onChange);
 
 // On a phone the light can follow the tilt instead; iPhone and iPad ask first, from a tap.
-top.addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("#tilt");
   if (!button) return;
   void enableTilt().then((allowed) => {
@@ -660,6 +676,36 @@ toTop.addEventListener("click", (event) => {
   gallery.focus({ preventScroll: true });
 });
 
+// A small window: the dials, and on a phone the style too, go into the settings sheet, and the bar keeps the title,
+// the search and the categories. Moving them keeps their state; the segmented controls fill the sheet's width.
+const narrow = matchMedia("(width < 64rem)");
+const phone = matchMedia("(width < 40rem)");
+function place(): void {
+  const body = find("settings-body");
+  const dials = find("dials");
+  const styles = find("styles");
+  const opener = top.querySelector<HTMLElement>(".g-settings-open");
+  const inSheet = (element: HTMLElement, wanted: boolean, home: () => void): void => {
+    if (wanted === (element.parentElement === body)) return;
+    if (wanted) body.append(element);
+    else home();
+    for (const set of element.querySelectorAll(".segmented")) set.classList.toggle("segmented-block", wanted);
+  };
+  inSheet(styles, phone.matches, () => top.querySelector(".navbar-brand")?.after(styles));
+  // On a phone the style comes first in the sheet, with its name over it as the other dials have.
+  styles.classList.toggle("g-dial", phone.matches);
+  find("style-label").hidden = !phone.matches;
+  if (phone.matches) body.prepend(styles);
+  inSheet(dials, narrow.matches, () => {
+    find("filters").before(dials);
+  });
+  if (opener) opener.hidden = !narrow.matches;
+  const settings = find("settings") as HTMLDialogElement;
+  if (!narrow.matches && settings.open) settings.close();
+}
+narrow.addEventListener("change", place);
+phone.addEventListener("change", place);
+
 // The sticky bar covers the top of the page: a jump to a component stops below it.
 new ResizeObserver(() => {
   root.style.setProperty("scroll-padding-block-start", `${String(Math.ceil(top.getBoundingClientRect().height))}px`);
@@ -667,9 +713,20 @@ new ResizeObserver(() => {
 
 // ---- The page ----
 
+// The panels shown open in place (menus, palettes, drawers) are open in the page's flow rather than the top layer, so
+// a palette scrolling its best row into view would scroll the whole page to it. The gallery keeps your place: inside a
+// panel shown open, nothing scrolls into view.
+// eslint-disable-next-line @typescript-eslint/unbound-method -- called with its element below
+const scrollIntoView = Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView = function (this: Element, options?: boolean | ScrollIntoViewOptions): void {
+  if (this.closest(".g-open")) return;
+  scrollIntoView.call(this, options);
+};
+
 applyLook(root, look, pageTheme());
 showDesign();
 controls();
+place();
 drawIcons(document);
 const own = new CSSStyleSheet();
 own.replaceSync(specimenCss());
