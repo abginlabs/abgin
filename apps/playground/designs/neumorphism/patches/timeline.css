@@ -1,0 +1,32 @@
+/* Timeline, Neumorphism: the events are jewels of the timeline's color, standing on the page and joined by a line;
+   events still to come are little cups pressed into the page. Icons sit on small raised discs. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .timeline {
+    --ab-timeline-track: color-mix(in oklab, var(--ab-color-base-content) 16%, var(--nm-bg));
+  }
+  [data-design="neumorphism"] .timeline > li::before {
+    background-image: var(--nm-jewel);
+    box-shadow: var(--nm-raise-xs);
+  }
+  [data-design="neumorphism"] .timeline > li[aria-current="time"]::before {
+    box-shadow:
+      var(--nm-raise-xs),
+      0 0 10px color-mix(in oklch, var(--ab-private-timeline-dot) 60%, transparent);
+  }
+  [data-design="neumorphism"] .timeline > li:is([aria-current="time"] ~ li)::before {
+    border-color: transparent;
+    background-image: none;
+    box-shadow: var(--nm-sink-xs);
+  }
+  [data-design="neumorphism"] .timeline-icon {
+    background-color: var(--nm-bg);
+    background-image: var(--nm-sheen);
+    box-shadow: var(--nm-raise-xs);
+  }
+  @media (forced-colors: active) {
+    [data-design="neumorphism"] .timeline > li:is([aria-current="time"] ~ li)::before {
+      border-color: CanvasText;
+    }
+  }
+}

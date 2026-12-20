@@ -1,0 +1,11 @@
+/* Indicator, Neumorphism: the badge on a corner is a glossy jewel of its color, set in a ring of the page. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .indicator-item {
+    --ab-indicator-ring: var(--nm-bg);
+    background-image: var(--nm-jewel);
+    box-shadow:
+      0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
+      2px 2px 5px var(--nm-lo);
+  }
+}
