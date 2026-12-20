@@ -517,7 +517,7 @@ ${SCROLL}`,
   },
   knob: {
     hint: "Drag a knob up or down (Shift for finer), or focus it and use the arrow keys or the mouse wheel.",
-    html: `<div class="knobs">
+    html: `<div role="group" aria-label="Mixer">
   <div class="knob">
     <input class="knob-input" type="range" id="gain" min="0" max="100" value="40" aria-label="Gain" />
     <span class="knob-value" aria-hidden="true">40</span>
@@ -529,7 +529,7 @@ ${SCROLL}`,
     <span class="knob-label" aria-hidden="true">Mix</span>
   </div>
 </div>`,
-    css: `.knobs { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }`,
+    css: `[aria-label="Mixer"] { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }`,
     states: { disabled: disabled("input") },
   },
   link: {
