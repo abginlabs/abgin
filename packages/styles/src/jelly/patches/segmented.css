@@ -48,3 +48,25 @@
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
 }
+
+/* Where the thumb is placed by anchors, its edges move on the fieldset (the segmented control's own CSS), so the springs
+   go there, and the thumb keeps the rest. */
+@layer abgin.design {
+  @supports (anchor-scope: all) and (inline-size: abs(1px)) {
+    [data-design="jelly"] .segmented {
+      transition:
+        --ab-private-segmented-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+          var(--ab-spring-snappy),
+        --ab-private-segmented-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
+          var(--ab-spring-smooth) calc(40ms * var(--ab-motion-scale));
+    }
+    [data-design="jelly"] .segmented::before {
+      transition:
+        opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        --ab-private-segmented-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
+          var(--ab-spring-snappy),
+        scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+        box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+    }
+  }
+}

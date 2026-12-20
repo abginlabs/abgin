@@ -135,9 +135,12 @@ for (const design of ["standard", "glass"] as const)
     } else {
       expect(middle.scale).toBe("1");
     }
+    // Let them run to the end. (Safari ignores finish() on a paused transition of a custom property, and starts the edge
+    // again when it plays on.)
     await p.evaluate(() => {
-      for (const a of document.getAnimations()) a.finish();
+      for (const a of document.getAnimations()) a.play();
     });
+    await p.waitForFunction(() => document.getAnimations().length === 0);
     const end = await mark(p, "s");
     expect(end.width).toBeCloseTo(rest.width, 1);
     expect(end.scale).toBe("1");
