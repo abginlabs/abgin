@@ -2,24 +2,85 @@
   Neumorphism, a design language in progress. Development only: the gallery page of the playground loads it, nothing
   ships it yet. When it is done it moves into @abgin/css as a built-in pack, as Glass is.
 
-  The idea: Soft plastic: every surface is the color of the page and is pushed out of it or pressed into it. Light
-  comes from the top left, so each raised surface has a light shadow on one side and a dark one on the other.
-  Pressed and well surfaces use the same two shadows inset.
+  The idea: soft plastic. There is one material, the page. Things rise out of it or sink into it, lit from the top left,
+  so each raised thing has a light shadow on one side and a dark one on the other, and each sunken thing the same two
+  shadows inside. Raised means you can press it. Sunk means it holds a value, or it is chosen. Color is kept for
+  meaning: solid colored buttons are jewels set in the plastic.
 
-  Empty for now: every slot is `initial`, so every component falls back to its Standard look. Fill the slots one role
-  at a time and watch the gallery (apps/playground/gallery.html?design=neumorphism).
+  The page color comes from the theme (a step off its deepest base color), so every theme works, light and dark. The
+  light and dark versions of the shadows are picked with light-dark(), by the color scheme the theme sets.
+
+  The slots carry what they can. What they can't say is in patches/<component>.css, listed in neumorphism.json.
+
+  Known limit: the pack sets the base colors of its region to the page color, and a Standard or Glass region nested
+  inside keeps that page color (the slots are reset, the base colors can't be). Its surfaces are flat again.
 */
 @layer abgin.design {
-  [data-design="neumorphism"] {
-    /* The dials' starting point: roundness 0 (square) to 2, density -1, 0 or 1. data-shape and data-density win. */
-    /* --ab-roundness: 1; */
-    /* --ab-density: 0; */
+  /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
+  [data-design="neumorphism"],
+  [data-design="neumorphism"] [data-theme] {
+    /* The page: a step lighter than the theme's deepest base color in light themes, a step darker in dark ones. */
+    --nm-bg: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.017) calc(c * 1.4) h),
+      oklch(from var(--ab-color-base-300) calc(l - 0.015) c h)
+    );
+    /* The lit side and the shaded side of everything. */
+    --nm-hi: light-dark(oklch(100% 0 0 / 0.92), oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / 0.7));
+    --nm-lo: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / 0.62),
+      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / 0.9)
+    );
+    /* A raised face is lighter at the top left; a dish is darker there. */
+    --nm-top: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.05) c h),
+      oklch(from var(--ab-color-base-300) calc(l + 0.015) c h)
+    );
+    --nm-bottom: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l - 0.02) calc(c * 1.7) h),
+      oklch(from var(--ab-color-base-300) calc(l - 0.04) c h)
+    );
+    --nm-soft-ink: color-mix(in oklab, var(--ab-color-base-content) 70%, var(--nm-bg));
+
+    --nm-raise-lg: 12px 12px 28px var(--nm-lo), -12px -12px 28px var(--nm-hi);
+    --nm-raise: 7px 7px 16px var(--nm-lo), -7px -7px 16px var(--nm-hi);
+    --nm-raise-sm: 4px 4px 10px var(--nm-lo), -4px -4px 10px var(--nm-hi);
+    --nm-raise-xs: 2px 2px 5px var(--nm-lo), -2px -2px 5px var(--nm-hi);
+    --nm-sink: inset 5px 5px 11px var(--nm-lo), inset -5px -5px 11px var(--nm-hi);
+    --nm-sink-sm: inset 3px 3px 7px var(--nm-lo), inset -3px -3px 7px var(--nm-hi);
+    --nm-sink-xs: inset 2px 2px 4px var(--nm-lo), inset -2px -2px 4px var(--nm-hi);
+    /* A fine groove cut into the page: a line of shade with a line of light under it. */
+    --nm-groove: inset 0 1px 0 var(--nm-lo), inset 0 2px 0 var(--nm-hi);
+    --nm-convex: linear-gradient(145deg, var(--nm-top), var(--nm-bottom));
+    --nm-concave: linear-gradient(145deg, var(--nm-bottom), var(--nm-top));
+    /* The same faces as see-through layers, over a background color that can still change (on hover, say). */
+    --nm-sheen: linear-gradient(
+      145deg,
+      light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04)),
+      light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09))
+    );
+    --nm-dish: linear-gradient(
+      145deg,
+      light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09)),
+      light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04))
+    );
+    /* The gloss of a colored jewel: lighter at the top left, deeper at the bottom right, over any color. */
+    --nm-jewel: linear-gradient(145deg, oklch(100% 0 0 / 0.16), oklch(0% 0 0 / 0.1));
+    --nm-jewel-pressed: linear-gradient(145deg, oklch(0% 0 0 / 0.18), oklch(100% 0 0 / 0.04));
+
+    /* Every surface is made of the page. */
+    --ab-color-base-100: var(--nm-bg);
+    --ab-color-base-200: var(--nm-bg);
 
     /* How high raised surfaces look: every component's own shadow comes from these. */
-    /* --ab-elevation-1: ; */
-    /* --ab-elevation-2: ; */
-    /* --ab-elevation-3: ; */
-    /* --ab-elevation-4: ; */
+    --ab-elevation-1: var(--nm-raise-xs);
+    --ab-elevation-2: var(--nm-raise-sm);
+    --ab-elevation-3: var(--nm-raise);
+    --ab-elevation-4: var(--nm-raise-lg);
+  }
+
+  [data-design="neumorphism"] {
+    /* The dials' starting point: soft plastic is round. data-shape and data-density win. */
+    --ab-roundness: 1.6;
 
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips (shadow and backdrop only) */
     --ab-surface-overlay-fill: initial;
@@ -33,10 +94,10 @@
     --ab-surface-bar-shadow: initial;
     --ab-surface-bar-backdrop: initial;
 
-    /* control: buttons (shadow only), carousel, sheet and app bar buttons */
-    --ab-surface-control-fill: initial;
-    --ab-surface-control-shadow: initial;
-    --ab-surface-control-shadow-pressed: initial;
+    /* control: buttons (shadow only), carousel, sheet and app bar buttons. Raised; pressed sinks in. */
+    --ab-surface-control-fill: var(--nm-bg);
+    --ab-surface-control-shadow: var(--nm-raise-sm);
+    --ab-surface-control-shadow-pressed: var(--nm-sink-sm);
 
     /* container: cards (not the soft and outline looks) */
     --ab-surface-container-fill: initial;
@@ -69,4 +130,7 @@
     --ab-surface-well-edge: initial;
     --ab-surface-well-shadow: initial;
   }
+
+  /* Forced colors: the system draws the edges, and shadows are dropped by the browser. Gradients would hide the
+     system's colors, so the patches drop them there too. */
 }

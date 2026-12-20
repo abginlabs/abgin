@@ -55,6 +55,10 @@
 @import "@abgin/css/glass/stepper.css";
 @import "@abgin/css/glass/tabbar.css";
 @import "../designs/neumorphism/neumorphism.css";
+@import "../designs/neumorphism/patches/button.css";
+@import "../designs/neumorphism/patches/fab.css";
+@import "../designs/neumorphism/patches/join.css";
+@import "../designs/neumorphism/patches/link.css";
 @import "../designs/clay/clay.css";
 @import "../designs/jelly/jelly.css";
 

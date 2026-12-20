@@ -2,5 +2,11 @@
   "version": 1,
   "name": "neumorphism",
   "label": "Neumorphism",
-  "css": "neumorphism.css"
+  "css": "neumorphism.css",
+  "patches": {
+    "button": "patches/button.css",
+    "fab": "patches/fab.css",
+    "join": "patches/join.css",
+    "link": "patches/link.css"
+  }
 }
