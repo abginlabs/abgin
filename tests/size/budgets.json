@@ -86,6 +86,11 @@
       "budget": 500,
       "accepted": 375
     },
+    "css-glass-knob": {
+      "what": "Optional glass rules: knob (increment)",
+      "budget": 300,
+      "accepted": 190
+    },
     "css-appbar": {
       "what": "Optional component CSS: appbar (increment)",
       "budget": 1100,
@@ -336,6 +341,11 @@
       "budget": 1200,
       "accepted": 887
     },
+    "css-tile": {
+      "what": "Optional component CSS: tile (increment)",
+      "budget": 1250,
+      "accepted": 1119
+    },
     "css-fab": {
       "what": "Optional component CSS: fab (increment)",
       "budget": 550,
@@ -415,6 +425,11 @@
       "what": "Optional component CSS: kbd (increment)",
       "budget": 350,
       "accepted": 179
+    },
+    "css-knob": {
+      "what": "Optional component CSS: knob (increment)",
+      "budget": 1050,
+      "accepted": 948
     },
     "css-link": {
       "what": "One component's CSS: link (increment)",
