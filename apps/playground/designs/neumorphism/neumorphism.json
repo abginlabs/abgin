@@ -64,6 +64,7 @@
     "sidebar": "patches/sidebar.css",
     "toolbar": "patches/toolbar.css",
     "page-control": "patches/page-control.css",
-    "tile": "patches/tile.css"
+    "tile": "patches/tile.css",
+    "knob": "patches/knob.css"
   }
 }

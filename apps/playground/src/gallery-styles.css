@@ -56,6 +56,7 @@
 @import "@abgin/css/glass/sidebar.css";
 @import "@abgin/css/glass/stepper.css";
 @import "@abgin/css/glass/tabbar.css";
+@import "@abgin/css/glass/knob.css";
 @import "../designs/neumorphism/neumorphism.css";
 @import "../designs/neumorphism/patches/button.css";
 @import "../designs/neumorphism/patches/fab.css";
@@ -117,6 +118,7 @@
 @import "../designs/neumorphism/patches/toolbar.css";
 @import "../designs/neumorphism/patches/page-control.css";
 @import "../designs/neumorphism/patches/tile.css";
+@import "../designs/neumorphism/patches/knob.css";
 @import "../designs/clay/clay.css";
 @import "../designs/clay/patches/button.css";
 @import "../designs/clay/patches/fab.css";
@@ -178,6 +180,7 @@
 @import "../designs/clay/patches/tree.css";
 @import "../designs/clay/patches/icon.css";
 @import "../designs/clay/patches/tile.css";
+@import "../designs/clay/patches/knob.css";
 @import "../designs/clay/art/pictures.css";
 @import "../designs/jelly/jelly.css";
 @import "../designs/jelly/patches/button.css";
@@ -239,6 +242,7 @@
 @import "../designs/jelly/patches/timeline.css";
 @import "../designs/jelly/patches/tree.css";
 @import "../designs/jelly/patches/tile.css";
+@import "../designs/jelly/patches/knob.css";
 @import "../designs/skeuo/skeuo.css";
 @import "../designs/skeuo/patches/button.css";
 @import "../designs/skeuo/patches/fab.css";
@@ -299,6 +303,7 @@
 @import "../designs/skeuo/patches/timeline.css";
 @import "../designs/skeuo/patches/tree.css";
 @import "../designs/skeuo/patches/tile.css";
+@import "../designs/skeuo/patches/knob.css";
 
 /* A panel the gallery shows open, in place: it sits in the flow below its button, at its open look. A dialog's
    entry and exit styles hide it outside the top layer, so they are set aside here. Gallery only. */

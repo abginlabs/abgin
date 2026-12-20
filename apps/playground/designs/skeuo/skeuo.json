@@ -63,6 +63,7 @@
     "table": "patches/table.css",
     "timeline": "patches/timeline.css",
     "tree": "patches/tree.css",
-    "tile": "patches/tile.css"
+    "tile": "patches/tile.css",
+    "knob": "patches/knob.css"
   }
 }
