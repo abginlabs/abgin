@@ -16,6 +16,15 @@
   inside keeps that page color (the slots are reset, the base colors can't be). Its surfaces are flat again.
 */
 @layer abgin.design {
+  /* How far a pressable thing stands out of the page: 1 raised, 0 flat, -1 sunk. A registered number, so it can move
+     between the three on a spring. An outer shadow can't turn into an inset one, but the shadows built from this number
+     shrink to nothing on one side while they grow on the other. */
+  @property --nm-depth {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
   [data-design="neumorphism"],
   [data-design="neumorphism"] [data-theme] {
@@ -50,19 +59,14 @@
     --nm-sink-xs: inset 2px 2px 4px var(--nm-lo), inset -2px -2px 4px var(--nm-hi);
     /* A fine groove cut into the page: a line of shade with a line of light under it. */
     --nm-groove: inset 0 1px 0 var(--nm-lo), inset 0 2px 0 var(--nm-hi);
+    /* The two sides of a face, as see-through layers: the lit one and the shaded one. */
+    --nm-gloss: light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04));
+    --nm-shade: light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09));
     --nm-convex: linear-gradient(145deg, var(--nm-top), var(--nm-bottom));
     --nm-concave: linear-gradient(145deg, var(--nm-bottom), var(--nm-top));
     /* The same faces as see-through layers, over a background color that can still change (on hover, say). */
-    --nm-sheen: linear-gradient(
-      145deg,
-      light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04)),
-      light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09))
-    );
-    --nm-dish: linear-gradient(
-      145deg,
-      light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09)),
-      light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04))
-    );
+    --nm-sheen: linear-gradient(145deg, var(--nm-gloss), var(--nm-shade));
+    --nm-dish: linear-gradient(145deg, var(--nm-shade), var(--nm-gloss));
     /* The gloss of a colored jewel: lighter at the top left, deeper at the bottom right, over any color. */
     --nm-jewel: linear-gradient(145deg, oklch(100% 0 0 / 0.16), oklch(0% 0 0 / 0.1));
     --nm-jewel-pressed: linear-gradient(145deg, oklch(0% 0 0 / 0.18), oklch(100% 0 0 / 0.04));
@@ -79,6 +83,55 @@
     --ab-elevation-2: var(--nm-raise-sm);
     --ab-elevation-3: var(--nm-raise);
     --ab-elevation-4: var(--nm-raise-lg);
+  }
+
+  /* Things you press. Their shadow and their face are built from --nm-depth, so a press sinks in smoothly instead of
+     jumping from raised to pressed. Always four shadows in the same order: two outside (shade to the bottom right,
+     light to the top left), which grow with the height, and two inside, which grow with the depth; the ones not in use
+     shrink to nothing. A patch sets how high (--nm-lift) and how deep (--nm-dip) its thing goes and the depth of each
+     state, and can give the shadows other colors (--nm-press-lo, --nm-press-hi, --nm-dip-lo, --nm-dip-hi). Built on
+     the element itself, because the depth is its own. */
+  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .pagination :is(a, button)),
+  [data-design="neumorphism"] :is(.toggle, .segmented)::before {
+    --nm-lift: 4px;
+    --nm-dip: 3px;
+    --nm-up: max(var(--nm-depth), 0);
+    --nm-down: max(-1 * var(--nm-depth), 0);
+    /* A shadow keeps its color until it is almost gone, then fades with its size. */
+    --nm-up-ink: calc(min(var(--nm-up) * 4, 1) * 100%);
+    --nm-down-ink: calc(min(var(--nm-down) * 4, 1) * 100%);
+    --nm-press:
+      calc(var(--nm-lift) * var(--nm-up)) calc(var(--nm-lift) * var(--nm-up)) calc(var(--nm-lift) * 2.5 * var(--nm-up))
+        color-mix(in oklab, var(--nm-press-lo, var(--nm-lo)) var(--nm-up-ink), transparent),
+      calc(var(--nm-lift) * var(--nm-up) * -1) calc(var(--nm-lift) * var(--nm-up) * -1)
+        calc(var(--nm-lift) * 2.5 * var(--nm-up))
+        color-mix(in oklab, var(--nm-press-hi, var(--nm-hi)) var(--nm-up-ink), transparent),
+      inset calc(var(--nm-dip) * var(--nm-down)) calc(var(--nm-dip) * var(--nm-down))
+        calc(var(--nm-dip) * 2.3 * var(--nm-down))
+        color-mix(in oklab, var(--nm-dip-lo, var(--nm-lo)) var(--nm-down-ink), transparent),
+      inset calc(var(--nm-dip) * var(--nm-down) * -1) calc(var(--nm-dip) * var(--nm-down) * -1)
+        calc(var(--nm-dip) * 2.3 * var(--nm-down))
+        color-mix(in oklab, var(--nm-dip-hi, var(--nm-hi)) var(--nm-down-ink), transparent);
+    /* The face turns with the depth: lit at the top left when raised, shaded there when sunk, even when flat. */
+    --nm-tilt: calc((clamp(-1, var(--nm-depth), 1) + 1) * 50%);
+    --nm-face: linear-gradient(
+      145deg,
+      color-mix(in oklab, var(--nm-gloss) var(--nm-tilt), var(--nm-shade)),
+      color-mix(in oklab, var(--nm-shade) var(--nm-tilt), var(--nm-gloss))
+    );
+    --nm-jewel-face: linear-gradient(
+      145deg,
+      color-mix(in oklab, oklch(100% 0 0 / 0.16) var(--nm-tilt), oklch(0% 0 0 / 0.18)),
+      color-mix(in oklab, oklch(0% 0 0 / 0.1) var(--nm-tilt), oklch(100% 0 0 / 0.04))
+    );
+    /* Down on the calm spring at once; back up a moment later, so even a quick tap shows the dip. Reduced motion
+       (--ab-motion-scale is 0) changes the depth at once. Patches add this to the element's own transitions. */
+    --nm-depth-delay: calc(60ms * var(--ab-motion-scale));
+    --nm-depth-move: --nm-depth calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
+      var(--nm-depth-delay);
+  }
+  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .pagination :is(a, button)):active {
+    --nm-depth-delay: 0s;
   }
 
   /* How much of the page ink a semantic color needs to be legible as text, as the theme says for each color. Patches
