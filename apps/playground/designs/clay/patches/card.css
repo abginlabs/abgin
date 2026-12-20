@@ -32,3 +32,21 @@
     border-radius: calc(var(--ab-radius-container) * 0.75);
   }
 }
+
+/* On a pastel card the quiet text is a little stronger, so it stays legible in dark. */
+@layer abgin.design {
+  [data-design="clay"]
+    .card:is(
+      .card-primary,
+      .card-secondary,
+      .card-accent,
+      .card-info,
+      .card-success,
+      .card-warning,
+      .card-error,
+      .card-neutral,
+      .card-soft
+    ) {
+    --ab-color-muted: light-dark(var(--cl-soft-ink), oklch(90% 0.03 290));
+  }
+}
