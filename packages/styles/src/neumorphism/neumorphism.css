@@ -1,6 +1,6 @@
 /*
-  Neumorphism, a design language in progress. Development only: the gallery page of the playground loads it, nothing
-  ships it yet. When it is done it moves into @abgin/css as a built-in pack, as Glass is.
+  Neumorphism, a style of @abgin/styles (preview): @abgin/styles/neumorphism.css, or base.css and the patches one by
+  one.
 
   The idea: soft plastic. There is one material, the page. Things rise out of it or sink into it, lit from the top left,
   so each raised thing has a light shadow on one side and a dark one on the other, and each sunken thing the same two

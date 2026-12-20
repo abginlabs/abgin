@@ -806,6 +806,16 @@
       "budget": 680,
       "accepted": 504
     },
+    "style-neumorphism": {
+      "what": "Preview style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
+      "budget": 6750,
+      "accepted": 6100
+    },
+    "style-neumorphism-engine": {
+      "what": "Preview style: Neumorphism, its optional engine (@abgin/styles/neumorphism/engine)",
+      "budget": 2150,
+      "accepted": 1727
+    },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3500,
