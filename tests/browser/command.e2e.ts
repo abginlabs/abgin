@@ -384,3 +384,60 @@ for (const design of ["standard", "glass"] as const)
       const results = await new AxeBuilder({ page }).disableRules(["page-has-heading-one"]).analyze();
       expect(results.violations).toEqual([]);
     });
+
+test("moving the mark scrolls only the list, never the page, also for a palette shown in the page", async ({
+  page,
+}) => {
+  // Without motion, so the palette doesn't grow in while the rows are measured.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, SHEETS, PALETTE());
+  await page.evaluate(() => {
+    const list = document.querySelector("#actions ul") as HTMLElement;
+    for (let i = 0; i < 30; i++)
+      list.insertAdjacentHTML(
+        "beforeend",
+        `<li><button type="button" class="command-item" id="r${String(i)}">Row ${String(i)}</button></li>`,
+      );
+    // Shown in place, in the flow of a long page, as a sample in the docs is.
+    const dialog = document.getElementById("p") as HTMLDialogElement;
+    dialog.style.cssText = "position: static; margin-block: 60vh";
+    dialog.show();
+    // Its list runs past the bottom of the window, where bringing a row into view used to scroll the page.
+    window.scrollTo(0, dialog.getBoundingClientRect().top + window.scrollY - (window.innerHeight - 260));
+  });
+  await mount(page);
+  await page.locator("#field").focus();
+  const before = await page.evaluate(() => window.scrollY);
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowDown");
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  // The marked row shows whole inside the list, which scrolled to it.
+  const where = (): Promise<string> =>
+    page.evaluate(() => {
+      const list = document.getElementById("list") as HTMLElement;
+      const id = document.getElementById("field")?.getAttribute("aria-activedescendant") ?? "";
+      const l = list.getBoundingClientRect();
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      const inside = !!r && r.top >= l.top - 1 && r.bottom <= l.bottom + 1;
+      return `${id} ${inside ? "inside" : "outside"}, scrolled ${list.scrollTop > 0 ? "yes" : "no"}`;
+    });
+  await expect.poll(where).toBe("r15 inside, scrolled yes");
+});
+
+test('data-shortcut="none" leaves the shortcut to the page', async ({ page }) => {
+  await open(page, SHEETS, PALETTE('data-shortcut="none"'));
+  await mount(page);
+  await page.evaluate(() => {
+    const w = window as unknown as { heard: number };
+    w.heard = 0;
+    document.addEventListener("keydown", (event) => {
+      if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey) && !event.defaultPrevented) w.heard++;
+    });
+  });
+  await page.locator("#opener").focus();
+  await page.keyboard.press(await shortcut(page));
+  expect(await isOpen(page)).toBe(false);
+  expect(await page.evaluate(() => (window as unknown as { heard: number }).heard)).toBe(1);
+  // It still opens from its button.
+  await page.locator("#opener").click();
+  expect(await isOpen(page)).toBe(true);
+});

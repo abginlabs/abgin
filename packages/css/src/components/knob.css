@@ -28,6 +28,8 @@
     --ab-knob-needle-from: 12%;
     --ab-knob-needle-length: 26%;
     --ab-private-knob-cap: calc(var(--ab-knob-size) - 2 * (var(--ab-knob-arc) + var(--ab-knob-gap)));
+    /* Before the script runs it is a slider, at least this long. */
+    --ab-private-knob-slider: 8rem;
     --ab-private-knob-turn: calc(-135deg + 270deg * var(--ab-knob-value, 0.5));
 
     display: inline-grid;
@@ -39,7 +41,7 @@
   }
 
   .knob-input {
-    inline-size: max(var(--ab-knob-size), 8rem);
+    inline-size: max(var(--ab-knob-size), var(--ab-private-knob-slider));
     margin: 0;
     accent-color: var(--ab-knob-fill);
   }
@@ -83,7 +85,7 @@
     );
     mask: radial-gradient(
       farthest-side,
-      transparent calc(100% - var(--ab-knob-arc) - 0.5px),
+      transparent calc(100% - var(--ab-knob-arc) - var(--ab-border-width) / 2),
       #000 calc(100% - var(--ab-knob-arc))
     );
     pointer-events: none;
@@ -102,7 +104,7 @@
     background: var(--ab-knob-cap);
     box-shadow:
       var(--ab-knob-cap-shadow),
-      inset 0 0 0 1px color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+      inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
     pointer-events: none;
   }
   .knob[data-abgin-knob] .knob-input::-webkit-slider-runnable-track {
@@ -154,6 +156,10 @@
 
   /* @colors */
 
+  /* The smallest is still a 44 px target, the least a finger can hit. */
+  .knob-xs {
+    --ab-knob-size: 2.75rem;
+  }
   .knob-sm {
     --ab-knob-size: 3.25rem;
   }
@@ -162,6 +168,9 @@
   }
   .knob-lg {
     --ab-knob-size: 6.5rem;
+  }
+  .knob-xl {
+    --ab-knob-size: 9rem;
   }
 
   @media (forced-colors: active) {
@@ -175,7 +184,7 @@
       forced-color-adjust: none;
     }
     .knob[data-abgin-knob] .knob-input {
-      border: 1px solid CanvasText;
+      border: var(--ab-border-width) solid CanvasText;
     }
   }
 }

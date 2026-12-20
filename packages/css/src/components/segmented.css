@@ -151,24 +151,24 @@
       inline-size: auto;
       translate: none;
       inset-inline-start: calc(
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 0)) * anchor(--ab-private-segment-0 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 1)) * anchor(--ab-private-segment-1 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 2)) * anchor(--ab-private-segment-2 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 3)) * anchor(--ab-private-segment-3 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 4)) * anchor(--ab-private-segment-4 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 5)) * anchor(--ab-private-segment-5 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 6)) * anchor(--ab-private-segment-6 start, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-low) - 7)) * anchor(--ab-private-segment-7 start, 0px)
+        max(0, 1 - abs(var(--ab-private-segmented-low) - 0)) * anchor(--ab-private-segment-0 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 1)) * anchor(--ab-private-segment-1 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 2)) * anchor(--ab-private-segment-2 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 3)) * anchor(--ab-private-segment-3 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 4)) * anchor(--ab-private-segment-4 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 5)) * anchor(--ab-private-segment-5 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 6)) * anchor(--ab-private-segment-6 start, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-low) - 7)) * anchor(--ab-private-segment-7 start, 0%)
       );
       inset-inline-end: calc(
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 0)) * anchor(--ab-private-segment-0 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 1)) * anchor(--ab-private-segment-1 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 2)) * anchor(--ab-private-segment-2 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 3)) * anchor(--ab-private-segment-3 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 4)) * anchor(--ab-private-segment-4 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 5)) * anchor(--ab-private-segment-5 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 6)) * anchor(--ab-private-segment-6 end, 0px) +
-        max(0, 1 - abs(var(--ab-private-segmented-high) - 7)) * anchor(--ab-private-segment-7 end, 0px)
+        max(0, 1 - abs(var(--ab-private-segmented-high) - 0)) * anchor(--ab-private-segment-0 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 1)) * anchor(--ab-private-segment-1 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 2)) * anchor(--ab-private-segment-2 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 3)) * anchor(--ab-private-segment-3 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 4)) * anchor(--ab-private-segment-4 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 5)) * anchor(--ab-private-segment-5 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 6)) * anchor(--ab-private-segment-6 end, 0%) +
+          max(0, 1 - abs(var(--ab-private-segmented-high) - 7)) * anchor(--ab-private-segment-7 end, 0%)
       );
     }
   }

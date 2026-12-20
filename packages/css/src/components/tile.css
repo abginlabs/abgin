@@ -26,7 +26,8 @@
       var(--ab-color-base-content) var(--ab-private-tile-ink, 0%),
       var(--ab-tile-color)
     );
-    --ab-private-tile-on: var(--ab-tile-color, var(--ab-color-primary));
+    /* The ring of a chosen tile: its color, or without one the color of its picture (primary unless you set it). */
+    --ab-private-tile-on: var(--ab-tile-color, var(--ab-tile-media-color));
     --ab-private-tile-fill: var(--ab-tile-color, var(--ab-surface-container-fill, var(--ab-color-base-100)));
     --ab-tile-bg: var(--ab-private-tile-fill);
     --ab-tile-fg: var(--ab-tile-content, var(--ab-color-base-content));
@@ -43,10 +44,11 @@
     align-items: center;
     justify-content: center;
     gap: var(--ab-tile-gap, calc(var(--ab-space) * 2));
+    --ab-private-tile-side: var(--ab-tile-size, 7.5rem);
     box-sizing: border-box;
-    inline-size: var(--ab-tile-size, 7.5rem);
+    inline-size: var(--ab-private-tile-side);
     max-inline-size: 100%;
-    min-block-size: var(--ab-tile-size, 7.5rem);
+    min-block-size: var(--ab-private-tile-side);
     margin: 0;
     padding: var(--ab-tile-padding, calc(var(--ab-space) * 3));
     border: var(--ab-border-width) solid var(--ab-tile-border);
@@ -89,15 +91,16 @@
 
   /* The picture: an image, an SVG or an icon, as big as the tile's media size. */
   .tile-media {
+    --ab-private-tile-media: var(--ab-tile-media-size, 2.75rem);
     display: grid;
     flex: none;
     place-items: center;
-    inline-size: var(--ab-tile-media-size, 2.75rem);
-    block-size: var(--ab-tile-media-size, 2.75rem);
+    inline-size: var(--ab-private-tile-media);
+    block-size: var(--ab-private-tile-media);
     color: var(--ab-tile-media-color);
-    font-size: var(--ab-tile-media-size, 2.75rem);
+    font-size: var(--ab-private-tile-media);
   }
-  .tile-media > :where(img, svg, .icon) {
+  .tile-media > * {
     inline-size: 100%;
     block-size: 100%;
     object-fit: contain;

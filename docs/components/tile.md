@@ -40,8 +40,8 @@ choice. JavaScript: none.
 ## A choice
 
 Put a radio button (one choice) or a checkbox (several) inside a `<label class="tile">`. It covers the tile, takes the
-clicks and the focus, stays invisible, and a form sends it. The chosen tile gets a ring in its color, primary without
-one. A link to the page you are on takes `aria-current="page"`, and a `<button>` that stays on takes
+clicks and the focus, stays invisible, and a form sends it. The chosen tile gets a ring in its color, or without one
+in the color of its picture, primary unless you set it. A link to the page you are on takes `aria-current="page"`, and a `<button>` that stays on takes
 `aria-pressed="true"`; both show the ring too.
 
 ```html
@@ -74,7 +74,17 @@ Neumorphism sinks a pressed or chosen tile into the page, and Clay makes it a pu
 | `--ab-tile-media-size` | 2.75rem | The side of the picture |
 | `--ab-tile-radius` | the container radius | The corners |
 | `--ab-tile-bg`, `--ab-tile-fg`, `--ab-tile-border`, `--ab-tile-shadow` | the surface's | The fill, text, line and shadow |
-| `--ab-tile-media-color` | primary | The color of an icon in the picture |
+| `--ab-tile-media-color` | primary | The color of an icon in the picture, and the ring of a chosen tile without a color |
+| `--ab-tile-content` | the color's text color | The text and the picture on a colored tile |
+| `--ab-tile-padding`, `--ab-tile-gap` | 0.75rem and 0.5rem at md | The space inside the tile, and between the picture and the label |
+| `--ab-tile-font-size` | the small text size | The label |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the label short, one or two words. | Put a paragraph in a tile. A [card](card.md) holds content to read. |
+| Use the same kind of picture on every tile of a group. | Mix photos, icons and emoji in one group. |
 
 ## Accessibility
 
@@ -83,4 +93,12 @@ Neumorphism sinks a pressed or chosen tile into the page, and Clay makes it a pu
 - The focus ring goes around the whole tile, also when the input inside has the focus.
 - In forced colors the tile keeps a line, and the chosen tile a ring in the system's highlight color.
 
-Tests and a size budget for the tile are still to come.
+## Direction
+
+Tiles in a group start at the inline start and wrap, so they run from the right in right-to-left pages. The picture and
+the label are centred, so a tile itself looks the same both ways.
+
+## Standard and glass
+
+A tile has no glass material of its own: in glass appearance it keeps the container colors of the appearance, as in
+Standard, so its picture and label stay easy to read. Design languages give it their own look.
