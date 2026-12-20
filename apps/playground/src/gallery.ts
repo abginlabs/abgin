@@ -519,16 +519,6 @@ async function startEngine(design: DesignName): Promise<void> {
 
 // ---- What the controls do ----
 
-/** After the sections are built again under the open settings sheet, Chrome no longer closes the sheet on Escape.
-    Opening it again gives Escape back; the focus goes back to the control that was used. */
-function reopenSettings(control: HTMLElement): void {
-  const settings = find("settings");
-  if (!(settings instanceof HTMLDialogElement) || !settings.open) return;
-  settings.close();
-  settings.showModal();
-  control.focus();
-}
-
 function setDesign(design: DesignName): void {
   look.design = design;
   // A picture behind is Glass's default, as in the address.
@@ -564,7 +554,6 @@ const onChange = (event: Event): void => {
         applyLook(root, look, pageTheme());
         build();
       });
-      reopenSettings(input);
       break;
     case "shape":
       look.shape = value as Look["shape"];
