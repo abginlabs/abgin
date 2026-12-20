@@ -14,19 +14,48 @@
 
   /* Page-colored buttons: the plain one, neutral, and soft (whose label keeps its color). */
   [data-design="neumorphism"]
-    .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-outline, .btn-ghost, .btn-link),
+    .btn:not(
+      .btn-primary,
+      .btn-secondary,
+      .btn-accent,
+      .btn-info,
+      .btn-success,
+      .btn-warning,
+      .btn-error,
+      .btn-outline,
+      .btn-ghost,
+      .btn-link
+    ),
   [data-design="neumorphism"] .btn-soft {
     --ab-btn-bg: var(--nm-bg);
     background-image: var(--nm-face);
   }
-  [data-design="neumorphism"] .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-soft, .btn-outline, .btn-ghost, .btn-link) {
+  [data-design="neumorphism"]
+    .btn:not(
+      .btn-primary,
+      .btn-secondary,
+      .btn-accent,
+      .btn-info,
+      .btn-success,
+      .btn-warning,
+      .btn-error,
+      .btn-soft,
+      .btn-outline,
+      .btn-ghost,
+      .btn-link
+    ) {
     --ab-btn-fg: var(--ab-color-base-content);
   }
 
   /* Solid colored buttons: jewels. A gloss over the color, and a glow of it under the button, which fades as the button
      sinks. Sunk, the dish inside is dark and white instead of the page's shade and light. */
   [data-design="neumorphism"]
-    .btn:is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link) {
+    .btn:is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(
+      .btn-soft,
+      .btn-outline,
+      .btn-ghost,
+      .btn-link
+    ) {
     --nm-dip: 4px;
     --nm-dip-lo: oklch(0% 0 0 / 0.35);
     --nm-dip-hi: oklch(100% 0 0 / 0.22);
@@ -57,7 +86,12 @@
   [data-design="neumorphism"] .btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --nm-depth: -1;
   }
-  [data-design="neumorphism"] .btn[aria-pressed="true"]:is(:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error), .btn-soft, .btn-outline) {
+  [data-design="neumorphism"]
+    .btn[aria-pressed="true"]:is(
+      :not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error),
+      .btn-soft,
+      .btn-outline
+    ) {
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));
     --ab-private-state-mix: 0%;
   }
@@ -71,5 +105,24 @@
   /* Disabled: flat, so it doesn't look pressable. */
   [data-design="neumorphism"] .btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
     --nm-depth: 0;
+  }
+}
+
+/* End bead: a small raised bead of the page, its icon in the button's color; on a jewel it is the page set in the
+   color. It sinks with the button. */
+@layer abgin.design {
+  [data-design="neumorphism"] .btn-bead {
+    --ab-btn-bead-bg: var(--nm-bg);
+    --ab-btn-bead-fg: var(--ab-btn-text, var(--ab-color-primary));
+    --ab-btn-bead-shadow:
+      calc(2px * max(var(--nm-depth), 0.2) * var(--nm-sx)) calc(2px * max(var(--nm-depth), 0.2) * var(--nm-sy)) 4px
+        color-mix(in oklab, var(--nm-lo) 80%, transparent),
+      calc(-1.5px * var(--nm-sx)) calc(-1.5px * var(--nm-sy)) 3px color-mix(in oklab, var(--nm-hi) 70%, transparent);
+    background-image: var(--nm-face);
+  }
+  [data-design="neumorphism"]
+    .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error)
+    > .btn-bead {
+    --ab-btn-bead-fg: var(--ab-color-primary);
   }
 }

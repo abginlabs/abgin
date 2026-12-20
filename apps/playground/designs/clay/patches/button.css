@@ -105,3 +105,25 @@
     }
   }
 }
+
+/* End bead: a white puffy bead with the icon in the button's color, standing on the pill; on a white button it is the
+   pastel of the color. It comes down with the button. */
+@layer abgin.design {
+  [data-design="clay"] .btn-bead {
+    --ab-btn-bead-bg: var(--cl-white);
+    --ab-btn-bead-fg: var(--ab-btn-text, var(--ab-color-primary));
+    --ab-btn-bead-shadow:
+      calc(1px * var(--cl-sx)) calc(1px + 2px * var(--cl-sy) * var(--cl-height)) calc(3px + 3px * var(--cl-height)) -1px
+        color-mix(in oklab, var(--cl-tone-drop, var(--cl-drop)) 90%, transparent),
+      inset calc(1px * var(--cl-sx)) calc(1.5px * var(--cl-sy)) 1.5px oklch(100% 0 0 / 0.9),
+      inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 4px
+        color-mix(in oklab, var(--ab-btn-color, var(--ab-color-primary)) 18%, transparent);
+    background-image: var(--cl-face);
+  }
+  [data-design="clay"]
+    .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error)
+    > .btn-bead,
+  [data-design="clay"] .btn:is(.btn-soft, .btn-outline, .btn-ghost, .btn-link) > .btn-bead {
+    --ab-btn-bead-bg: color-mix(in oklab, var(--ab-btn-color, var(--ab-color-primary)) 18%, var(--cl-white));
+  }
+}

@@ -3,6 +3,7 @@
   "base": "btn",
   "category": "actions",
   "native": "<button>, <a>",
+  "parts": ["bead"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
@@ -10,7 +11,9 @@
     "shape": ["pill", "square", "circle"],
     "layout": ["block", "wide"]
   },
-  "defaults": { "color": "neutral" },
+  "defaults": {
+    "color": "neutral"
+  },
   "color": ["content", "ink"],
   "scale": ["height", "padding", "font-size"],
   "surfaces": [
