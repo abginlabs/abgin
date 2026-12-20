@@ -816,6 +816,16 @@
       "budget": 2150,
       "accepted": 1727
     },
+    "style-clay": {
+      "what": "Preview style: Clay, the whole style in one file (@abgin/styles/clay.css)",
+      "budget": 8100,
+      "accepted": 7327
+    },
+    "style-clay-engine": {
+      "what": "Preview style: Clay, its optional engine (@abgin/styles/clay/engine)",
+      "budget": 3250,
+      "accepted": 2825
+    },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
       "budget": 3500,
