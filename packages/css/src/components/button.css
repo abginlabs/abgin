@@ -31,7 +31,8 @@
     padding-inline: var(--ab-btn-padding);
     border: var(--ab-border-width) solid var(--ab-btn-border);
     border-radius: var(--ab-btn-radius, var(--ab-radius-control));
-    background-color: color-mix(in oklch, var(--ab-btn-fg) var(--ab-private-state-mix), var(--ab-btn-bg));
+    /* Mixed in oklab: in oklch, Chrome gives a pale color the hue of the text even at 0%. */
+    background-color: color-mix(in oklab, var(--ab-btn-fg) var(--ab-private-state-mix), var(--ab-btn-bg));
     box-shadow: var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)), var(--ab-btn-shadow);
     color: var(--ab-btn-fg);
     font: var(--ab-weight-semibold) var(--ab-btn-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
