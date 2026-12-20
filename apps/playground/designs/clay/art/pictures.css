@@ -1,0 +1,77 @@
+/* Clay's pictures in the gallery's samples (pictures.ts): hidden in every other style; in Clay they take the place of
+   initials, icons and painted backdrops. Unlayered, like the samples' own CSS, so a picture wins over the backdrop a
+   sample paints. Development only. */
+
+[data-clay-art] {
+  display: none;
+}
+
+/* Avatar: the picture sits on the avatar's pastel tile, in place of the initials. */
+[data-design="clay"] .avatar:has(> [data-clay-art]) {
+  position: relative;
+  color: transparent;
+}
+[data-design="clay"] .avatar > img[data-clay-art] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 10%;
+  object-fit: contain;
+}
+
+/* Card and carousel slide: the picture is the card's media, on a soft pastel backdrop. */
+[data-design="clay"] .card > img.card-media[data-clay-art] {
+  display: block;
+  box-sizing: border-box;
+  aspect-ratio: 2 / 1;
+  max-block-size: 9rem;
+  padding-block: 0.75rem 0.25rem;
+  object-fit: contain;
+  background: radial-gradient(
+    120% 100% at 30% 20%,
+    color-mix(in oklab, var(--ab-color-primary) 12%, var(--ab-color-base-100)),
+    color-mix(in oklab, var(--ab-color-secondary) 10%, var(--ab-color-base-100))
+  );
+}
+
+/* Empty state: the picture on the big pastel tile, in place of the icon. */
+[data-design="clay"] .empty-state > img.empty-state-icon[data-clay-art] {
+  display: block;
+  inline-size: var(--ab-empty-state-icon);
+  block-size: var(--ab-empty-state-icon);
+  object-fit: contain;
+}
+[data-design="clay"] .empty-state:has(> [data-clay-art]) > .empty-state-icon:not([data-clay-art]) {
+  display: none;
+}
+
+/* Hero: the picture in the middle of a pastel sky, in place of the painted hills. */
+[data-design="clay"] .hero-media:has(> [data-clay-art]) {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 50% at 28% 22%, oklch(100% 0 0 / 0.7), transparent),
+    linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--ab-color-info) 22%, var(--ab-color-base-100)),
+      color-mix(in oklab, var(--ab-color-secondary) 20%, var(--ab-color-base-100))
+    );
+}
+[data-design="clay"] .hero-media > img[data-clay-art] {
+  display: block;
+  inline-size: 55%;
+  block-size: 80%;
+  object-fit: contain;
+}
+
+/* A list row's tile: the picture in place of the icon. */
+[data-design="clay"] .list-leading:has(> [data-clay-art]) > :not([data-clay-art]) {
+  display: none;
+}
+[data-design="clay"] .list-leading > img[data-clay-art] {
+  display: block;
+  inline-size: 86%;
+  block-size: 86%;
+  object-fit: contain;
+}
