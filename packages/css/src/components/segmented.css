@@ -1,6 +1,7 @@
 /* Segmented control: <fieldset class="segmented"> of <label class="segmented-item"> with a radio input each. One choice
    among a few, shown at once. The thumb is the fieldset's ::before; it slides to the checked item with CSS alone, so the
-   segments share the width equally, as on iOS. Up to eight segments. */
+   segments share the width equally, as on iOS, and where the browser places by anchors a long label takes the room it
+   needs. Up to eight segments. */
 
 @layer abgin.components {
   .segmented {
@@ -105,6 +106,87 @@
   }
   .segmented:where(:has(> .segmented-item:nth-of-type(8) > input:checked)) {
     --ab-private-segmented-index: 7;
+  }
+
+  /* Long labels. Where the browser places by anchors, the segments share the width equally while every label fits, and
+     a segment whose label needs more takes what it needs, the rest sharing what is left. The thumb then sits on the
+     segments where they are: each of its edges is placed between the segments its springs are passing (a weight for
+     each segment, 1 at its own place and 0 one place away), so it still stretches on its way. Elsewhere the segments
+     stay equal and a long label is cut. */
+  @supports (anchor-scope: all) {
+    .segmented {
+      grid-auto-columns: minmax(min-content, 1fr);
+      anchor-scope:
+        --ab-private-segment-0, --ab-private-segment-1, --ab-private-segment-2, --ab-private-segment-3,
+        --ab-private-segment-4, --ab-private-segment-5, --ab-private-segment-6, --ab-private-segment-7;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(1)) {
+      anchor-name: --ab-private-segment-0;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(2)) {
+      anchor-name: --ab-private-segment-1;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(3)) {
+      anchor-name: --ab-private-segment-2;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(4)) {
+      anchor-name: --ab-private-segment-3;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(5)) {
+      anchor-name: --ab-private-segment-4;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(6)) {
+      anchor-name: --ab-private-segment-5;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(7)) {
+      anchor-name: --ab-private-segment-6;
+    }
+    .segmented > :where(.segmented-item:nth-of-type(8)) {
+      anchor-name: --ab-private-segment-7;
+    }
+    .segmented::before {
+      --ab-private-segmented-low: min(var(--ab-private-segmented-lead), var(--ab-private-segmented-tail));
+      --ab-private-segmented-high: max(var(--ab-private-segmented-lead), var(--ab-private-segmented-tail));
+
+      inline-size: auto;
+      translate: none;
+      inset-inline-start: calc(
+        max(0, 1 - max(var(--ab-private-segmented-low) - 0, 0 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-0 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 1, 1 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-1 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 2, 2 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-2 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 3, 3 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-3 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 4, 4 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-4 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 5, 5 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-5 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 6, 6 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-6 start, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-low) - 7, 7 - var(--ab-private-segmented-low))) *
+          anchor(--ab-private-segment-7 start, 0px)
+      );
+      inset-inline-end: calc(
+        max(0, 1 - max(var(--ab-private-segmented-high) - 0, 0 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-0 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 1, 1 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-1 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 2, 2 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-2 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 3, 3 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-3 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 4, 4 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-4 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 5, 5 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-5 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 6, 6 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-6 end, 0px) +
+        max(0, 1 - max(var(--ab-private-segmented-high) - 7, 7 - var(--ab-private-segmented-high))) *
+          anchor(--ab-private-segment-7 end, 0px)
+      );
+    }
   }
 
   .segmented-item {
