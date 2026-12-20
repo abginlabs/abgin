@@ -1,0 +1,8 @@
+/* Search field, Neumorphism: the well slot presses the capsule into the page. The magnifier is printed in a softer
+   ink. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .search-icon {
+    color: var(--nm-soft-ink);
+  }
+}
