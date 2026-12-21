@@ -12,7 +12,7 @@ safe to import during server rendering. Functions check or use browser capabilit
 | `@abgin/core/lifecycle` | `createScope`, `createMountRegistry`, `LifecycleDisposedError`, `isDisposedError` |
 | `@abgin/core/features` | `supportsCSS`, `matchesMedia`, `supportsMediaFeature`, `supportsBackdropFilter` |
 | `@abgin/core/scheduler` | `createFrameScheduler` |
-| `@abgin/core/motion` | `createSpring`, `readSpring`, `motionScale`, `animate`, `velocityOf`, `rubberBand` |
+| `@abgin/core/motion` | `createSpring`, `readSpring`, `motionScale`, `animate`, `velocityOf`, `rubberBand`, `enterTogether`, `leaveTogether`, `moveTogether`, `staggerOf` |
 
 ## Configuration
 

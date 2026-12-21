@@ -58,6 +58,16 @@
   and quiet text is darker there. The new `text-halo` utility does the same for your own text. The check of a finished
   step keeps its color over a picture, too.
 
+### One main action, and groups that move together
+
+- The rule: one button filled with a color in each dialog, card, form, or screen. The landing starter's bar has a soft
+  button now, because the hero has the main one.
+- The items of a menu come in one after another, all within 320 ms. The new `--ab-motion-stagger` token sets the step.
+- When a toast appears or goes, the others move as one instead of jumping.
+- New in `@abgin/core/motion`: `enterTogether`, `leaveTogether`, and `moveTogether` for lists of your own. With reduced
+  motion only a short fade stays.
+- Pages with many components start faster: the class prefix is read once, not once per component.
+
 ### Styles
 
 - A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the

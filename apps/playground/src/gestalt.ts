@@ -5,7 +5,9 @@
 
 import { DENSITIES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
+import { enterTogether, leaveTogether, moveTogether } from "@abgin/core/motion";
 import { autoInit } from "@abgin/ui/auto";
+import { createToaster } from "@abgin/ui/toast";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import {
   applyLook,
@@ -173,6 +175,35 @@ scope.listen(bar, "change", (event) => {
   scrollBy({ top: topOf() - before, behavior: "instant" });
 });
 if (focal) watchFocal(main, ".s-body");
+// ---- Moving together ----
+
+const toaster = createToaster(scope);
+let told = 0;
+/** Each list of rows and those that left it, in their places. */
+const kept = new WeakMap<Element, HTMLElement[]>();
+scope.listen(main, "click", (event) => {
+  const button = event.target instanceof Element ? event.target.closest("button") : null;
+  if (button?.hasAttribute("data-toast")) toaster.show(`Message ${String(++told)}: your photos are saved.`);
+  if (!button?.hasAttribute("data-rows-go") || button.ariaDisabled === "true") return;
+  const list = button.parentElement?.querySelector<HTMLElement>("[data-rows]");
+  if (!list) return;
+  const all = kept.get(list) ?? ([...list.children] as HTMLElement[]);
+  kept.set(list, all);
+  const gone = all.filter((row) => !row.isConnected);
+  button.textContent = gone.length ? "Archive what I read" : "Bring them back";
+  if (gone.length) {
+    moveTogether([...list.children] as HTMLElement[], () => {
+      list.replaceChildren(...all);
+    });
+    void enterTogether(gone, { side: "inline-end" });
+    return;
+  }
+  button.ariaDisabled = "true";
+  void leaveTogether(all.filter((row) => row.querySelector("[data-read]"))).then(() => {
+    button.ariaDisabled = null;
+  });
+});
+
 // The links and forms on show go nowhere.
 scope.listen(main, "submit", (event) => {
   event.preventDefault();

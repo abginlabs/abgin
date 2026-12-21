@@ -187,6 +187,13 @@
       "$description": "One turn of a busy indicator. The indeterminate progress bar takes two."
     }
   },
+  "motion": {
+    "stagger": {
+      "$type": "duration",
+      "$value": { "value": 30, "unit": "ms" },
+      "$description": "How long after the one before it each item of a group starts to move."
+    }
+  },
   "ease": {
     "$type": "cubicBezier",
     "standard": { "$value": [0.2, 0, 0, 1] },

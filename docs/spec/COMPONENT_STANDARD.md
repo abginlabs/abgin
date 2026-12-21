@@ -465,6 +465,23 @@ Every component follows these rules:
 7. **Follow the direction.** Inline movement is multiplied by `--ab-direction-sign`, so it reverses in right-to-left pages.
 8. **Reduced motion always wins.** With `data-motion="reduced"` or the system setting, `--ab-motion-scale` is 0: movement
    stops, and only short fades remain.
+9. **A group moves as a group.** Items that come or go together take one direction and one curve, and each starts
+   `--ab-motion-stagger` (30 ms) after the one before it. The whole group is done within `--ab-duration-slow`, so a long
+   one follows more closely. What stays closes the gap on one spring. The content of a panel moves with the panel and has
+   no motion of its own.
+
+The items of a menu do this in the stylesheet, and toasts in `@abgin/ui/toast`. For lists of your own, `@abgin/core/motion`
+has three functions:
+
+```js
+import { enterTogether, leaveTogether, moveTogether } from "@abgin/core/motion";
+
+enterTogether(newRows); // rows you just added come in
+await leaveTogether(archived); // rows leave to the end side and are removed, and the rest close the gap
+moveTogether(list.children, () => list.append(row)); // rows glide to their new places after a change
+```
+
+When a framework owns the rows, pass `remove` to `leaveTogether` and change your data there.
 
 The unit tests check rules 1 and 2 for every stylesheet. The [design tokens](DESIGN_TOKENS.md#motion) list the durations,
 curves, and springs.

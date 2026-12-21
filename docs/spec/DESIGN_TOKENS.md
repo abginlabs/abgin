@@ -640,6 +640,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 | `--ab-spring-<name>-duration` | `<time>` | Time until the response stays within 0.1% of the target | generated |
 | `--ab-direction-sign` | `<number>` | `1` in LTR, `-1` in RTL, for inline-axis motion and glyphs | set by `[dir]` and inherited; `:dir()` for `dir="auto"` and `<bdi>` only (D-80) |
 | `--ab-motion-scale` | `<number>` | `1` normally, `0` with reduced motion | preference-driven |
+| `--ab-motion-stagger` | `<time>` | How long after the one before it each item of a group starts to move | `30ms` |
 | `--ab-press-depth` | `<number>`, 0 to 1 | How far a pressed control sinks into the page; a design language's motion profile | `0` |
 | `--ab-press-squish` | `<number>`, 0 to 1 | How much a pressed control gives under the finger; a design language's motion profile | `0` |
 | `--ab-drag-stretch` | `<number>`, 0 to 1 | How much a dragged knob or thumb stretches; a design language's motion profile | `0` |

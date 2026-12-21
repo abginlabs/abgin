@@ -25,6 +25,40 @@
     min-inline-size: 0;
   }
 
+  /* The items of a menu that opens come in from the top, one after another, as one group. From the fifth on they come
+     together, so a long menu is there as soon as a short one. */
+  :where([popover]) > .menu > :where(li),
+  .menu:where([popover]) > :where(li) {
+    --ab-private-turn: 4;
+
+    transition:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    transition-delay: calc(
+      min(var(--ab-motion-stagger) * var(--ab-private-turn), var(--ab-duration-slow) - var(--ab-duration-normal)) *
+        var(--ab-motion-scale)
+    );
+  }
+  .menu > :where(li:first-child) {
+    --ab-private-turn: 0;
+  }
+  .menu > :where(li:nth-child(2)) {
+    --ab-private-turn: 1;
+  }
+  .menu > :where(li:nth-child(3)) {
+    --ab-private-turn: 2;
+  }
+  .menu > :where(li:nth-child(4)) {
+    --ab-private-turn: 3;
+  }
+  @starting-style {
+    :where([popover]) > .menu > :where(li),
+    .menu:where([popover]) > :where(li) {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * -2 * var(--ab-motion-scale));
+    }
+  }
+
   .menu-item {
     --ab-private-item: transparent;
     --ab-private-menu-mark: 0.75em;
