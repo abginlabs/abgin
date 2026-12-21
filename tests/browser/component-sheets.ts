@@ -39,8 +39,8 @@ export const ACTIONS = `
   <p>Read the <a class="link" href="#top">terms</a>, ${ROLES.map((r) => `<a class="link link-${r}" href="#top">${r}</a>`).join(", ")}.</p>
   <button type="button" class="btn btn-block">Block</button>`;
 
-const field = (id: string, label: string, control: string, extra = ""): string =>
-  `<div class="field"><label class="field-label" for="${id}">${label}</label>${control}${extra}</div>`;
+const field = (id: string, label: string, control: string, extra = "", look = ""): string =>
+  `<div class="field${look ? ` field-${look}` : ""}"><label class="field-label" for="${id}">${label}</label>${control}${extra}</div>`;
 
 export const FORMS = `
   <div class="grid">
@@ -49,8 +49,8 @@ export const FORMS = `
     ${field("f-code", "Code", `<input class="input" id="f-code" aria-invalid="true" aria-describedby="f-code-error" value="12">`, `<p class="field-error" id="f-code-error">Enter the 6 digits of the code.</p>`)}
     ${field("f-ro", "Read-only", `<input class="input" id="f-ro" readonly value="AB-1042">`)}
     ${field("f-dis", "Disabled", `<input class="input" id="f-dis" disabled value="Not available">`)}
-    ${field("f-out", "Outline", `<input class="input input-outline input-success" id="f-out" value="Available">`)}
-    ${field("f-ghost", "Ghost", `<input class="input input-ghost" id="f-ghost" value="Untitled">`)}
+    ${field("f-out", "Outline", `<input class="input input-success" id="f-out" value="Available">`, "", "outline")}
+    ${field("f-ghost", "Ghost", `<input class="input" id="f-ghost" value="Untitled">`, "", "ghost")}
     ${field("f-country", "Country", `<select class="select" id="f-country"><option>Iran</option><option>Germany</option></select>`)}
     ${field("f-sel-dis", "Disabled select", `<select class="select" id="f-sel-dis" disabled><option>Iran</option></select>`)}
     ${field(

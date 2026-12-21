@@ -79,7 +79,7 @@ test("each character sits in the middle of its box, and a full code does not scr
 test("without the script, every box takes the focus color while the field has focus", async ({ page }) => {
   await open(page, SHEETS, FIELD());
   const edge = (): Promise<string> =>
-    page.locator("#boxes").evaluate((el) => getComputedStyle(el, "::before").borderTopColor);
+    page.locator("#boxes").evaluate((el) => getComputedStyle(el, "::before").boxShadow);
   const rest = await edge();
   await page.locator("#code").focus();
   await expect.poll(edge).not.toBe(rest);
@@ -139,7 +139,7 @@ test("a wrong code turns the boxes red and shakes them once; with reduced motion
 }) => {
   await open(page, SHEETS, FIELD());
   const edge = (): Promise<string> =>
-    page.locator("#boxes").evaluate((el) => getComputedStyle(el, "::before").borderTopColor);
+    page.locator("#boxes").evaluate((el) => getComputedStyle(el, "::before").boxShadow);
   const rest = await edge();
   const shakes = (): Promise<number> => page.locator("#boxes").evaluate((el) => el.getAnimations().length);
   await page.locator("#code").evaluate((input) => {

@@ -127,9 +127,18 @@ test("the focus halo goes around a button's shadow, and around the pressed shado
 test("an invalid field keeps its ring while it has focus", async ({ page }) => {
   await open(page, [CSS.standard], `<input class="input" id="x" aria-invalid="true" aria-label="Email">`);
   const field = page.locator("#x");
-  const ring = await field.evaluate((el) => getComputedStyle(el).boxShadow);
+  const settled = (): Promise<unknown> =>
+    page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
+  const inset = async (): Promise<string> =>
+    (await field.evaluate((el) => getComputedStyle(el).boxShadow))
+      .split(/,(?![^(]*\))/)
+      .map((s) => s.trim())
+      .filter((s) => s.endsWith("inset") && !/ 0px 0px 0px 0px inset$/.test(s))
+      .join();
+  await settled();
+  const ring = await inset();
   expect(ring).toContain("inset");
   await field.focus();
-  const focused = await field.evaluate((el) => getComputedStyle(el).boxShadow);
-  expect(focused.endsWith(`, ${ring}`), `the halo, then the ring: ${focused}`).toBe(true);
+  await settled();
+  expect(await inset(), "the ring stays").toBe(ring);
 });

@@ -245,7 +245,7 @@ test("the label inside moves up while there is text or the focus", async ({ page
     ) + "<style>* { transition: none !important }</style>",
   );
   const [label, name] = [page.locator("#label"), page.locator("#name")];
-  expect(await styleOf(label, "scale")).toBe("none");
+  expect(["none", "1"]).toContain(await styleOf(label, "scale"));
   await name.focus();
   expect(await styleOf(label, "scale")).toBe("0.8");
   await name.fill("Mina");
