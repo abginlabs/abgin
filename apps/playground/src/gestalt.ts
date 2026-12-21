@@ -1,17 +1,20 @@
 // The grouping check: one block for each Gestalt principle, made of real components, in every style, light and dark, at
 // full width and at a phone's. It is for looking at while the gaps, surfaces and lines are tuned, not a test. Every
-// choice lives in the address (?design=clay&theme=dark&density=compact&dir=rtl&width=phone#proximity) and changes in
-// place. Development only.
+// choice lives in the address (?design=clay&theme=dark&density=compact&dir=rtl&field=outline&width=phone#proximity) and
+// changes in place. The fields show once, in the look chosen with Field look. Development only.
 
 import { DENSITIES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { enterTogether, leaveTogether, moveTogether } from "@abgin/core/motion";
 import { autoInit } from "@abgin/ui/auto";
+import { VALUE_EVENT, type ValueDetail } from "@abgin/ui/input-format";
 import { createToaster } from "@abgin/ui/toast";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import {
+  answerOptions,
   applyLook,
   DESIGNS,
+  fieldLookDial,
   loadEngine,
   lookFrom,
   searchOf,
@@ -66,6 +69,7 @@ find("dials").innerHTML = [
   dial("width", "Width", WIDTHS, phone ? "phone" : "full"),
   dial("density", "Density", words(DENSITIES), look.density),
   dial("dir", "Direction", DIRECTIONS, look.dir),
+  fieldLookDial(look.field, "hidden"),
 ].join("");
 find("jumps").innerHTML = BLOCKS.map((b) => `<a class="chip chip-sm" href="#${b.id}">${b.name}</a>`).join("");
 
@@ -144,7 +148,7 @@ async function startEngine(design: DesignName): Promise<void> {
 const scope = createScope();
 scope.listen(bar, "change", (event) => {
   const input = event.target;
-  if (!(input instanceof HTMLInputElement)) return;
+  if (!(input instanceof HTMLInputElement || input instanceof HTMLSelectElement)) return;
   // The block at the top of the window stays there while the ones above it change their height.
   const below = bar.getBoundingClientRect().bottom + 8;
   const anchor = [...main.children].find((block) => block.getBoundingClientRect().bottom > below)?.id ?? "";
@@ -168,6 +172,9 @@ scope.listen(bar, "change", (event) => {
       break;
     case "width":
       phone = input.value === "phone";
+      break;
+    case "field":
+      look.field = input.value as typeof look.field;
       break;
   }
   show();
@@ -211,6 +218,26 @@ scope.listen(main, "click", (event) => {
   if (event.target instanceof Element && event.target.closest('a[href="#blocks"]')) event.preventDefault();
 });
 
+// Under a field with formatted typing: what a form would get.
+scope.listen(main, VALUE_EVENT, (event) => {
+  const input = event.target as HTMLInputElement;
+  const output = main.querySelector(`output[for="${input.id}"]`);
+  if (output) output.textContent = (event as CustomEvent<ValueDetail>).detail.value || "nothing yet";
+});
+
+// Under a field to choose from: what a form would get.
+const tellSent = (control: HTMLInputElement | HTMLSelectElement): void => {
+  const output = control.closest(".combobox") && main.querySelector(`output[for="${control.id}"]`);
+  if (!output) return;
+  const values =
+    control instanceof HTMLSelectElement ? [...control.selectedOptions].map((option) => option.value) : [control.value];
+  output.textContent = values.filter(Boolean).join(", ") || "nothing yet";
+};
+scope.listen(main, "change", (event) => {
+  tellSent(event.target as HTMLInputElement);
+});
+answerOptions(document);
+
 // What stays at the top of a data table stops under this page's bar.
 scope
   .track(
@@ -224,6 +251,7 @@ build();
 show();
 void startEngine(look.design);
 void autoInit(scope).ready.then(() => {
+  for (const control of main.querySelectorAll<HTMLInputElement>(".combobox > :is(select, input)")) tellSent(control);
   root.dataset["ready"] = "true";
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 });

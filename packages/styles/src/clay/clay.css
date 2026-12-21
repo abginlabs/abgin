@@ -436,6 +436,23 @@
     --ab-surface-well-fill: var(--cl-well);
     --ab-surface-well-edge: transparent;
     --ab-surface-well-shadow: var(--cl-sink);
+    /* What you type in: as round as a pill, a colored one with a soft line of its color. The focus is a thick soft band
+       of color, like a rolled string of clay around it. A field that stands on the page is a puffy slab. */
+    --ab-surface-well-shadow-on:
+      inset calc(4px * var(--cl-sx)) calc(5px * var(--cl-sy)) 11px var(--cl-lo-deep),
+      inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px var(--cl-hi);
+    --ab-surface-well-share: 0.45;
+    --ab-surface-well-radius: var(--cl-pill);
+    --ab-surface-well-radius-tall: calc(var(--ab-radius-control) * 1.6);
+    --ab-surface-well-halo-blur: 0px;
+    --ab-surface-well-halo-mix: 30%;
+    --ab-surface-well-glow: 14%;
+    --ab-surface-well-cell-edge: var(--cl-lo-deep);
+    --ab-surface-well-cell-sink: 4px;
+    --ab-surface-field-raised: var(--cl-puff-sm);
+    --ab-surface-field-lifted: var(--cl-puff);
+    --ab-surface-field-cell-edge: transparent;
+    --ab-surface-field-cell-cast: var(--cl-drop);
   }
 
   /* Squircle corners where the browser draws them: smoother than round, as clay is. Pills and round things stay round. */

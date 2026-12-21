@@ -211,6 +211,7 @@ for (const name of styles) {
         await page.locator("html").evaluate((html, t) => {
           html.setAttribute("data-theme", t);
         }, theme);
+        await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
         for (const { role } of SURFACES) {
           const contrast = await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el));
           // Over black and over white, so whatever is behind a see-through surface, its text stays readable.
@@ -240,6 +241,7 @@ for (const name of styles) {
       await page.locator("#region").evaluate((el) => {
         el.setAttribute("data-transparency", "reduced");
       });
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
       for (const { role } of SURFACES) {
         const alpha = await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el).alpha);
         expect(alpha, `${role} fill`).toBe(1);

@@ -103,6 +103,8 @@ export default defineConfig({
         "footer.e2e.ts",
         "hero.e2e.ts",
         "indicator.e2e.ts",
+        "input-format.e2e.ts",
+        "input-group.e2e.ts",
         "landing.e2e.ts",
         "meter.e2e.ts",
         "page-control.e2e.ts",

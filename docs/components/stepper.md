@@ -87,6 +87,7 @@ With reduced motion the light stays and nothing sinks.
 | `--ab-stepper-color` | text color | The color of the − and +. The color classes set it. |
 | `--ab-stepper-bg` | `base-200` | The fill of the capsule. |
 | `--ab-stepper-radius` | pill | The corners. |
+| `--ab-stepper-border` | none, or the edge of the look | The line around the capsule. |
 | `--ab-stepper-shadow` | none | A shadow or a ring around the capsule. |
 | `--ab-stepper-button-width` | 1.25 × the height | The width of each button. |
 | `--ab-stepper-input-width` | `3ch` | Room for the number. Set `5ch` for five digits. |

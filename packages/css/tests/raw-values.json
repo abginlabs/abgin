@@ -8,12 +8,13 @@
   "components/dropdown.css": 3,
   "components/field.css": 6,
   "components/icon.css": 4,
+  "components/input-group.css": 9,
   "components/link.css": 5,
   "components/list.css": 10,
   "components/menu.css": 6,
   "components/navbar.css": 5,
   "components/progress.css": 3,
-  "components/search.css": 7,
+  "components/search.css": 5,
   "components/segmented.css": 3,
   "components/sheet.css": 17,
   "components/sidebar.css": 14,
@@ -27,5 +28,5 @@
   "glass/button.css": 1,
   "shared/check-control.css": 3,
   "shared/check-glass.css": 1,
-  "shared/text-control.css": 3
+  "shared/text-control.css": 2
 }

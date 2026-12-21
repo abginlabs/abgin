@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-design="clay"] .search-icon {
-    color: var(--cl-soft-ink);
+    color: var(--ab-private-field-muted, var(--cl-soft-ink));
   }
 }

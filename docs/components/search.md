@@ -76,6 +76,7 @@ form.addEventListener("reset", () => filter(""));
 | `--ab-search-radius` | pill | The corners |
 | `--ab-search-height`, `--ab-search-font-size` | from the size | Height and text size |
 | `--ab-search-shadow` | none | A shadow under the capsule |
+| `--ab-search-border` | none, or the edge of the look | The line around the capsule |
 
 ## Disabled
 

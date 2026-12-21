@@ -5,12 +5,18 @@
    their aria-controls names, and a thin line parts them, as on iOS. */
 
 @layer abgin.components {
+  /* @include field-look */
+
   .stepper {
     --ab-stepper-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-stepper-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-stepper-color: initial;
-    --ab-stepper-radius: var(--ab-radius-pill);
-    --ab-stepper-shadow: var(--ab-surface-well-shadow, none);
+    --ab-stepper-radius: var(--ab-field-radius, var(--ab-radius-pill));
+    --ab-stepper-border: color-mix(
+      in oklab,
+      var(--ab-field-edge, transparent) calc(var(--ab-private-field-share) * 100%),
+      transparent
+    );
     /* The buttons are a little wider than tall, so a thumb hits the right one. */
     --ab-stepper-button-width: calc(var(--ab-stepper-height) * 1.25);
     /* Room for this many digits; the input does not grow with its value. */
@@ -18,7 +24,7 @@
     --ab-private-stepper-fill: var(--ab-surface-well-fill, var(--ab-color-base-200));
     /* How far the target of a button reaches past the capsule, above and below. */
     --ab-private-stepper-reach: 0px;
-    --ab-stepper-bg: var(--ab-private-stepper-fill);
+    --ab-stepper-bg: var(--ab-field-fill, var(--ab-private-stepper-fill));
     /* The − and + in a color, deep enough to read as text. Without a color the value is invalid, and they have the text
        color. */
     --ab-private-stepper-symbol: color-mix(
@@ -35,10 +41,11 @@
     inline-size: fit-content;
     max-inline-size: 100%;
     block-size: var(--ab-stepper-height);
-    border-radius: var(--ab-stepper-radius);
-    background-color: var(--ab-stepper-bg);
-    box-shadow: var(--ab-stepper-shadow);
-    color: var(--ab-color-base-content);
+    color: color-mix(
+      in oklab,
+      var(--ab-field-ink-on, var(--ab-color-base-content)) calc(var(--ab-private-field-on) * 100%),
+      var(--ab-color-base-content)
+    );
     font: var(--ab-weight-medium) var(--ab-stepper-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     vertical-align: middle;
   }
@@ -58,10 +65,10 @@
     border-radius: var(--ab-stepper-radius);
     background-color: color-mix(
       in oklab,
-      var(--ab-private-stepper-symbol, var(--ab-color-base-content)) var(--ab-private-stepper-press),
+      var(--ab-private-stepper-symbol, currentcolor) var(--ab-private-stepper-press),
       transparent
     );
-    color: var(--ab-private-stepper-symbol, var(--ab-color-base-content));
+    color: var(--ab-private-stepper-symbol, currentcolor);
     font: inherit;
     font-size: calc(var(--ab-stepper-font-size) * 1.3);
     font-weight: var(--ab-weight-semibold);
@@ -131,6 +138,7 @@
     font: inherit;
     font-variant-numeric: tabular-nums;
     text-align: center;
+    text-shadow: inherit;
   }
   /* The buttons step the value, so the browser's own arrows go. */
   .stepper-input::-webkit-inner-spin-button,
@@ -141,14 +149,31 @@
   /* The whole capsule is the field: the ring goes around it, also after a click, as on other fields. */
   .stepper-input:where(:focus-visible) {
     outline: none;
+    box-shadow: none;
   }
   .stepper:where(:has(> .stepper-input:focus-visible)) {
-    outline: var(--ab-focus-width) solid var(--ab-focus-color);
-    outline-offset: var(--ab-focus-offset);
+    --ab-private-field-on: 1;
+    --ab-private-field-depth: var(--ab-field-depth-on, var(--ab-surface-well-shadow-on, var(--ab-private-field-rest)));
+
+    outline: var(--ab-focus-width) solid transparent;
+  }
+  @media (hover: hover) {
+    .stepper:where(:has(> .stepper-input:not(:disabled)):hover) {
+      --ab-private-field-hover: 1;
+    }
   }
   .stepper:where(:has(> .stepper-input:user-invalid, > .stepper-input[aria-invalid="true"])) {
-    --ab-stepper-shadow: inset 0 0 0 var(--ab-border-width-strong)
-      color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
+    --ab-private-field-wrong: 1;
+    --ab-private-field-accent: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-error),
+      var(--ab-color-error)
+    );
+    --ab-stepper-border: color-mix(
+      in oklab,
+      var(--ab-private-field-accent) calc((1 - var(--ab-field-line, 0)) * 100%),
+      transparent
+    );
   }
 
   /* A disabled input fades the whole stepper once; its buttons are disabled with it and do not fade again. */

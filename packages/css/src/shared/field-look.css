@@ -1,0 +1,115 @@
+/* How every field looks and moves (NAME is the class with the box: an input, a group, a search field, a stepper). The
+   field-* classes of field.css pick a look for one field or a whole form by filling the --ab-field-* slots, which are
+   inherited; without them each component keeps the values it gives here. Every state is a number, 0 or 1:
+   --ab-private-field-on has the focus, -hover is under the pointer, -wrong is invalid. On focus a light spreads in the field, and along its
+   bottom line, from the point where it was touched (--ab-field-x, set by @abgin/ui/field; the middle without it). */
+@property --ab-private-field-light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.NAME {
+  --ab-private-field-on: 0;
+  --ab-private-field-hover: 0;
+  --ab-private-field-wrong: 0;
+  --ab-private-field-accent: var(--ab-private-NAME-tone, var(--ab-focus-color));
+  --ab-private-field-rest: var(--ab-field-depth, var(--ab-NAME-shadow, var(--ab-surface-well-shadow, 0 0 #0000)));
+  --ab-private-field-depth: var(--ab-private-field-rest);
+  --ab-private-field-share: var(--ab-field-share, var(--ab-surface-well-share, 1));
+  /* 1: a ring grows out from the edge; 0.5: only the edge takes the color; 0: neither, the line shows it. */
+  --ab-private-field-ring: calc(var(--ab-field-ring, var(--ab-surface-well-ring, 1)) * var(--ab-private-field-on));
+  --ab-private-field-rim: color-mix(
+    in oklab,
+    var(--ab-private-field-accent) calc(min(1, var(--ab-private-field-ring) * 2) * 100%),
+    color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc(var(--ab-private-field-hover) * var(--ab-private-field-share) * 30%),
+      var(--ab-NAME-border)
+    )
+  );
+  --ab-private-field-paint:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--ab-field-x, 50%) - var(--ab-private-field-lit) * 100%),
+      var(--ab-private-field-accent) 0 calc(var(--ab-field-x, 50%) + var(--ab-private-field-lit) * 100%),
+      transparent 0
+    ),
+    var(--ab-field-groove, linear-gradient(var(--ab-private-field-line), var(--ab-private-field-line))),
+    radial-gradient(
+      85% 170% at var(--ab-field-x, 50%) 100%,
+      color-mix(
+        in oklab,
+        var(--ab-private-field-accent)
+          calc(var(--ab-private-field-light) * var(--ab-field-glow, var(--ab-surface-well-glow, 9%))),
+        transparent
+      ),
+      transparent calc(1% + var(--ab-private-field-light) * 99%)
+    );
+  /* How far the light runs along the line; a wrong field has all of it. */
+  --ab-private-field-lit: max(var(--ab-private-field-light), var(--ab-private-field-wrong));
+  --ab-private-field-line: color-mix(
+    in oklab,
+    var(--ab-color-base-content) calc(var(--ab-private-field-hover) * 35%),
+    var(--ab-private-NAME-tone, var(--ab-field-rule, var(--ab-color-border-strong)))
+  );
+  --ab-private-field-paint-at: 0 100%, 0 100%, 0 0;
+  --ab-private-field-paint-size:
+    100% calc(var(--ab-field-line, 0) * var(--ab-field-line-lit, var(--ab-focus-width))),
+    100% calc(var(--ab-field-line, 0) * var(--ab-field-line-size, var(--ab-border-width))), 100% 100%;
+  --ab-private-field-round: var(
+    --ab-NAME-radius,
+    var(--ab-field-radius, var(--ab-surface-well-radius, var(--ab-radius-control)))
+  );
+  --ab-private-field-light: var(--ab-private-field-on);
+
+  /* The ring, the halo around it, the thicker edge of a wrong field, and the depth of the style. */
+  --ab-private-field-cast:
+    0 0 0 calc(max(0, var(--ab-private-field-ring) * 2 - 1) * (var(--ab-focus-width) - var(--ab-border-width)))
+      var(--ab-private-field-accent),
+    0 0 calc(var(--ab-private-field-on) * var(--ab-field-halo-blur, var(--ab-surface-well-halo-blur, 3px)))
+      calc(
+        var(--ab-private-field-on) * var(--ab-field-halo, var(--ab-surface-well-halo, 1)) *
+          (var(--ab-focus-width) * 2 + 1px)
+      )
+      color-mix(
+        in oklab,
+        var(--ab-private-field-accent)
+          calc(
+            var(--ab-private-field-on) * var(--ab-field-halo, var(--ab-surface-well-halo, 1)) *
+              var(--ab-surface-well-halo-mix, 22%)
+          ),
+        transparent
+      ),
+    inset 0 0 0 calc(var(--ab-private-field-wrong) * (1 - var(--ab-field-line, 0)) * 1px) var(--ab-private-field-accent),
+    var(--ab-private-field-depth);
+
+  border: var(--ab-border-width) solid var(--ab-private-field-rim);
+  border-radius: var(--ab-private-field-round) var(--ab-private-field-round)
+    calc(var(--ab-private-field-round) * var(--ab-field-foot, 1))
+    calc(var(--ab-private-field-round) * var(--ab-field-foot, 1));
+  background-color: color-mix(
+    in oklab,
+    var(--ab-field-fill-on, var(--ab-NAME-bg)) calc(var(--ab-private-field-on) * 100%),
+    color-mix(
+      in oklab,
+      var(--ab-field-fill-hover, var(--ab-NAME-bg)) calc(var(--ab-private-field-hover) * 100%),
+      var(--ab-NAME-bg)
+    )
+  );
+  background-image: var(--ab-private-field-paint);
+  background-position: var(--ab-private-field-paint-at);
+  background-size: var(--ab-private-field-paint-size);
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  box-shadow: var(--ab-private-field-cast);
+  backdrop-filter: var(--ab-surface-field-backdrop,);
+  /* Where the text stands on the page itself (a look with no fill), it reads as every bare text of the style does. */
+  text-shadow: var(--ab-field-text-halo, none);
+  transition:
+    border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    box-shadow calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    --ab-private-field-light calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+}

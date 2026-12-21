@@ -16,7 +16,12 @@
         var(--ab-border-width) * 2
     );
     /* A soft wash of the field's color, gray without one. */
-    --ab-private-file-input-wash: var(--ab-file-input-color, var(--ab-color-base-content));
+    --ab-private-file-input-pen: color-mix(
+      in oklab,
+      var(--ab-field-ink-on, var(--ab-color-base-content)) calc(var(--ab-private-field-on) * 100%),
+      var(--ab-color-base-content)
+    );
+    --ab-private-file-input-wash: var(--ab-file-input-color, var(--ab-private-file-input-pen));
     --ab-private-file-input-mix: var(--ab-state-soft-mix);
     /* The name of the chosen file is quiet, beside the button. */
     --ab-file-input-fg: var(--ab-color-muted);
@@ -32,16 +37,13 @@
     padding-block: 0;
     padding-inline: calc(var(--ab-file-input-padding) * 0.75);
     border: 0;
-    border-radius: max(
-      var(--ab-radius-indicator),
-      calc(var(--ab-file-input-radius, var(--ab-radius-control)) - var(--ab-file-input-inset))
-    );
+    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-private-field-round) - var(--ab-file-input-inset)));
     background-color: color-mix(
       in oklab,
       var(--ab-private-file-input-wash) calc(var(--ab-private-file-input-mix) * 100%),
       transparent
     );
-    color: var(--ab-file-input-text, var(--ab-color-base-content));
+    color: var(--ab-file-input-text, var(--ab-private-file-input-pen));
     font: inherit;
     font-weight: var(--ab-weight-medium);
     cursor: inherit;

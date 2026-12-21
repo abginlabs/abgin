@@ -5,7 +5,11 @@
 import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape } from "@abgin/core/config";
 import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
-import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
+import {
+  SPECIMENS,
+  type Kind,
+  type Specimen,
+} from "../../../examples/documentation/src/catalog/playground-specimens.ts";
 import { dress } from "./clay-art/pictures.ts";
 import type { Light, LightFollow, LightState } from "@abgin/styles/light";
 
@@ -21,6 +25,8 @@ export interface Component {
     readonly layout: readonly string[];
     readonly own: readonly string[];
   };
+  /** Another kind of a component, on a card of its own: the component it is a kind of. */
+  readonly of?: string;
 }
 
 /** The languages the gallery offers: the two of @abgin/css, then the four of @abgin/styles (preview). */
@@ -61,8 +67,21 @@ export const COLORS = ["neutral", "primary", "secondary", "accent", "info", "suc
 export const THEMES = ["light", "dark"] as const;
 export type ThemeName = (typeof THEMES)[number];
 
-export const components = (registry.components as readonly Component[]).filter((c) => SPECIMENS[c.name]);
-export const specimenOf = (c: Component): Specimen => SPECIMENS[c.name] as Specimen;
+/** The kinds of the components, such as `combobox-tags`: each is a card of its own, after the component. */
+const KINDS = new Map<string, Kind>(
+  Object.entries(SPECIMENS).flatMap(([name, specimen]) =>
+    Object.entries(specimen.kinds ?? {}).map(([kind, about]) => [`${name}-${kind}`, about] as const),
+  ),
+);
+export const components = (registry.components as readonly Component[])
+  .filter((c) => SPECIMENS[c.name])
+  .flatMap((c) => [
+    c,
+    ...Object.keys(SPECIMENS[c.name]?.kinds ?? {}).map((kind) => ({ ...c, name: `${c.name}-${kind}`, of: c.name })),
+  ]);
+export const specimenOf = (c: Component): Specimen => (KINDS.get(c.name) ?? SPECIMENS[c.name]) as Specimen;
+/** What a kind of a component is, in a sentence. */
+export const kindAbout = (name: string): string | undefined => KINDS.get(name)?.about;
 /** Bars, shells and phone screens lay out a whole page: each gets a frame of its own. */
 export const needsFrame = (s: Specimen): boolean => s.layout === "page" || s.phone === true;
 /**
@@ -92,10 +111,41 @@ export interface Look {
   light: boolean;
   /** Jelly's mode: see-through (the default) or solid gummy color. */
   jelly: JellyMode;
+  /** The look of every field, one of FIELD_LOOKS: a field-* class on the root, as an app puts it on a form. */
+  field: FieldLook;
 }
 
 export const JELLY_MODES = ["transparent", "opaque"] as const;
 export type JellyMode = (typeof JELLY_MODES)[number];
+
+/** The looks of a field, field-* classes: on a field, or on a form for all in it. */
+export const FIELD_LOOKS = [
+  "box",
+  "filled",
+  "outline",
+  "underline",
+  "ghost",
+  "solo",
+  "solo-filled",
+  "solo-inverted",
+] as const;
+export type FieldLook = (typeof FIELD_LOOKS)[number];
+
+/**
+ * The "Field look" dial of the gallery and the grouping check: one select, since eight looks are too many to stand side by
+ * side. Shown with a label of its own, or named for screen readers only, as the dials beside it are.
+ */
+export function fieldLookDial(current: FieldLook, label: "shown" | "hidden"): string {
+  const options = FIELD_LOOKS.map(
+    (each) =>
+      `<option value="${each}"${each === current ? " selected" : ""}>${each.charAt(0).toUpperCase()}${each.slice(1).replace("-", " ")}</option>`,
+  ).join("");
+  const select = (named: string): string =>
+    `<select class="select select-sm" id="dial-field" name="field"${named}>${options}</select>`;
+  return label === "shown"
+    ? `<label class="field-label" for="dial-field">Field look</label>${select("")}`
+    : select(' aria-label="Field look"');
+}
 
 const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
   values.find((v) => v === value) ?? fallback;
@@ -116,6 +166,7 @@ export function lookFrom(search: string): Look {
     picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
     light: q.get("light") === "on",
     jelly: pick(JELLY_MODES, q.get("jelly"), "transparent"),
+    field: pick(FIELD_LOOKS, q.get("field"), "box"),
   };
 }
 
@@ -130,6 +181,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
   if (look.light) q.set("light", "on");
   if (look.jelly !== "transparent") q.set("jelly", look.jelly);
+  if (look.field !== "box") q.set("field", look.field);
   for (const [name, value] of Object.entries(extra)) q.set(name, value);
   return q.size ? `?${q.toString()}` : "";
 }
@@ -153,6 +205,7 @@ export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "aut
   if (look.shape === "regular") root.removeAttribute("data-shape");
   if (look.density === "regular") root.removeAttribute("data-density");
   root.classList.toggle("picture", look.picture);
+  for (const each of FIELD_LOOKS) root.classList.toggle(`field-${each}`, each === look.field && each !== "box");
 }
 
 export interface Choice {
@@ -249,8 +302,9 @@ export function uniquify(root: DocumentFragment | Element, suffix: string): void
 }
 
 export const title = (name: string): string =>
+  KINDS.get(name)?.title ??
   (
-    ({
+    {
       appbar: "App bar",
       join: "Button group",
       kbd: "Keyboard key",
@@ -260,5 +314,53 @@ export const title = (name: string): string =>
       shell: "Application shell",
       swipe: "Swipe actions",
       tabbar: "Tab bar",
-    }) as Record<string, string>
-  )[name] ?? (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");
+    } as Record<string, string>
+  )[name] ??
+  (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");
+
+/** People the demo "server" knows. */
+const PEOPLE = [
+  "Mina Rahimi",
+  "Arash Karimi",
+  "Sara Ahmadi",
+  "Reza Moradi",
+  "Neda Jafari",
+  "Omid Tavakoli",
+  "Leila Hosseini",
+  "Kian Safavi",
+  "Parisa Nouri",
+  "Dariush Kamali",
+  "Shirin Azadi",
+  "Babak Farahani",
+];
+
+/**
+ * Answers `abgin:options` the way an application would: a moment later, four people at a time, with `data-more` while
+ * there are more. The framework itself never fetches.
+ */
+export function answerOptions(doc: Document): void {
+  const pages = new WeakMap<HTMLElement, number>();
+  doc.addEventListener("abgin:options", (event) => {
+    const box = event.target as HTMLElement;
+    const { query, more } = (event as CustomEvent<{ query: string; more: boolean }>).detail;
+    const page = more ? (pages.get(box) ?? 1) + 1 : 1;
+    pages.set(box, page);
+    setTimeout(() => {
+      const found = PEOPLE.filter((name) => name.toLowerCase().includes(query.toLowerCase()));
+      const shown = found.slice(0, page * 4);
+      box.toggleAttribute("data-more", shown.length < found.length);
+      const select = box.querySelector("select");
+      if (select) {
+        const kept = [...select.selectedOptions].filter((option) => option.value && !shown.includes(option.value));
+        const first = [...select.options].find((option) => !option.value);
+        select.replaceChildren(
+          ...(first ? [first] : []),
+          ...kept,
+          ...shown.map((name) => new Option(name, name, false, select.value === name)),
+        );
+      }
+      const list = box.querySelector<HTMLInputElement>("input[aria-controls]")?.list ?? box.querySelector("datalist");
+      list?.replaceChildren(...shown.map((name) => new Option("", name)));
+    }, 600);
+  });
+}

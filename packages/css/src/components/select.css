@@ -20,14 +20,18 @@
     padding-inline-end: calc(var(--ab-select-padding) * 1.25 + var(--ab-private-select-arrow) * 2);
     background-image:
       linear-gradient(45deg, transparent 50%, currentcolor 50%),
-      linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+      linear-gradient(-45deg, transparent 50%, currentcolor 50%), var(--ab-private-field-paint);
     background-position:
       calc(50% + var(--ab-direction-sign) * (50% - var(--ab-private-select-end)) - var(--ab-private-select-arrow) / 2)
         50%,
       calc(50% + var(--ab-direction-sign) * (50% - var(--ab-private-select-end)) + var(--ab-private-select-arrow) / 2)
-        50%;
-    background-size: var(--ab-private-select-arrow) var(--ab-private-select-arrow);
-    background-repeat: no-repeat;
+        50%,
+      var(--ab-private-field-paint-at);
+    background-size:
+      var(--ab-private-select-arrow) var(--ab-private-select-arrow),
+      var(--ab-private-select-arrow) var(--ab-private-select-arrow),
+      var(--ab-private-field-paint-size);
+    background-origin: padding-box, padding-box, border-box, border-box, border-box;
   }
   .select:where([multiple], [size]:not([size="1"])) {
     padding-block: calc(var(--ab-space) * 1.5);

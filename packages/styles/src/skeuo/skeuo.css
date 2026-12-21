@@ -393,6 +393,21 @@
     --ab-surface-well-fill: var(--sk-well);
     --ab-surface-well-edge: transparent;
     --ab-surface-well-shadow: var(--sk-sink);
+    /* What you type in: a colored one keeps a faint line of its color. With the focus a lamp behind the edge lights up. A
+       field that stands on the chassis is a plate. */
+    --ab-surface-well-share: 0.35;
+    --ab-surface-well-radius: var(--sk-pill);
+    --ab-surface-well-radius-tall: calc(var(--ab-radius-control) * 1.4);
+    --ab-surface-well-halo: 0.4;
+    --ab-surface-well-halo-blur: 14px;
+    --ab-surface-well-halo-mix: 170%;
+    --ab-surface-well-glow: 12%;
+    --ab-surface-well-cell-edge: var(--sk-edge);
+    --ab-surface-well-cell-sink: 2px;
+    --ab-surface-field-raised: var(--sk-plate-sm);
+    --ab-surface-field-lifted: var(--sk-plate);
+    --ab-surface-field-cell-edge: var(--sk-edge);
+    --ab-surface-field-cell-cast: var(--sk-drop);
   }
 
   /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows. A key face with a little of the

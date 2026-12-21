@@ -1,0 +1,91 @@
+// What a select of many and tags share: the field the script makes in place of the control, and its chips, which pop in
+// when they come and shrink away when they go.
+
+import { motionScale, moveTogether } from "@abgin/core/motion";
+
+/** The sizes of a chip for each size of the field: a chip stands inside it with room around. */
+const SIZES: Readonly<Record<string, string>> = { xs: "xs", sm: "xs", md: "sm", lg: "md", xl: "lg" };
+
+/** A field in the look of `control`: the same classes, those of the control's own kind turned into those of an input. */
+export function fieldFor(control: HTMLElement, prefix: string): HTMLDivElement {
+  const field = control.ownerDocument.createElement("div");
+  const kind = new RegExp(`^${prefix}(select|input)(?=-|$)`);
+  const classes = [...control.classList].map((name) => name.replace(kind, `${prefix}input`));
+  field.className = [...new Set([`${prefix}input`, ...classes, `${prefix}combobox-field`])].join(" ");
+  return field;
+}
+
+/** A picture for an option: `data-image` (a flag, a logo) or `data-avatar` (a person, round), or initials. */
+export function pictureOf(option: HTMLElement, label: string, prefix: string): HTMLElement | null {
+  const { image, avatar } = option.dataset;
+  if (image === undefined && avatar === undefined) return null;
+  const doc = option.ownerDocument;
+  const box = doc.createElement("span");
+  box.className = `${prefix}combobox-picture`;
+  if (avatar !== undefined) box.classList.add(`${prefix}combobox-avatar`);
+  const src = image ?? avatar;
+  if (src) {
+    const img = doc.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.loading = "lazy";
+    box.append(img);
+  } else
+    box.textContent = label
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => Array.from(word)[0] ?? "")
+      .join("")
+      .toLocaleUpperCase();
+  return box;
+}
+
+/** A chip with a remove button, in the size that fits `field`. */
+export function chipFor(
+  field: HTMLElement,
+  prefix: string,
+  label: string,
+  picture: HTMLElement | null,
+  remove: string,
+): HTMLElement {
+  const doc = field.ownerDocument;
+  const size = /(?:^|\s)\S*input-(xs|sm|lg|xl)(?:\s|$)/.exec(field.className)?.[1] ?? "md";
+  const chip = doc.createElement("span");
+  chip.className = `${prefix}chip ${prefix}chip-${SIZES[size] ?? "sm"} ${prefix}combobox-chip`;
+  if (picture) chip.append(picture);
+  const text = doc.createElement("span");
+  text.className = `${prefix}combobox-chip-text`;
+  text.textContent = label;
+  const button = doc.createElement("button");
+  button.type = "button";
+  button.className = `${prefix}chip-remove ${prefix}combobox-remove`;
+  button.tabIndex = -1;
+  button.setAttribute("aria-label", remove);
+  chip.append(text, button);
+  return chip;
+}
+
+/** The chip shrinks away; then it goes, and the chips after it close the gap as one. */
+export function dropChip(chip: HTMLElement, done: () => void): void {
+  const rest = [...(chip.parentElement?.children ?? [])].filter(
+    (other): other is HTMLElement => other !== chip && other instanceof HTMLElement,
+  );
+  const scale = motionScale(chip);
+  const go = (): void => {
+    moveTogether(rest, done);
+  };
+  if (!scale || !chip.isConnected) {
+    go();
+    return;
+  }
+  chip.inert = true;
+  const [, amount = "120", unit = "ms"] =
+    /([\d.]+)(m?s)/.exec(getComputedStyle(chip).getPropertyValue("--ab-duration-fast")) ?? [];
+  chip
+    .animate([{}, { opacity: 0, scale: "0.6" }], {
+      duration: Number(amount) * (unit === "s" ? 1000 : 1) * scale,
+      easing: "ease-in",
+      fill: "forwards",
+    })
+    .finished.then(go, go);
+}
