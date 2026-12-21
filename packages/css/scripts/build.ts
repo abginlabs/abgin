@@ -183,8 +183,11 @@ function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true)
     .join("\n");
 }
 
+/** `--ab-private-dark` is 1 in dark and 0 in light: styles count with it where `light-dark()` cannot help (a share). */
 function themeBody(theme: ThemeTokens, other: ThemeTokens, scheme: string): string {
-  return `  color-scheme: ${scheme};\n${declarations(theme.tokens)}\n${derivedDeclarations(theme)
+  return `  color-scheme: ${scheme};\n  --ab-private-dark: ${scheme === "dark" ? "1" : "0"};\n${declarations(theme.tokens)}\n${derivedDeclarations(
+    theme,
+  )
     .concat(keptOf(theme, other))
     .map((line) => `  ${line}`)
     .join("\n")}`;

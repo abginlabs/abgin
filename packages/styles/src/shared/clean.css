@@ -5,6 +5,14 @@
   build puts this at the top of every style's base.css; loaded twice, it does the same thing twice.
 */
 @layer abgin.design {
+  /* The one light of the page, which every style draws its shine and its shadows from. Glass defines it too, but a page
+     can use a style with @abgin/css/standard.css, which has no Glass. */
+  @property --ab-light-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: -45deg;
+  }
+
   :where([data-design]) {
     --ab-surface-overlay-fill: initial;
     --ab-surface-overlay-edge: initial;

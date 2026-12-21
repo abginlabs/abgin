@@ -12,6 +12,10 @@
       translate: 0 var(--sk-travel);
     }
   }
+  /* The current tab keeps its color: it takes less of the ink than small colored text does. */
+  [data-design="skeuo"] .tabbar {
+    --ab-private-tabbar-ink: 35%;
+  }
   [data-design="skeuo"] .tabbar-item {
     text-shadow: var(--sk-engrave);
   }
@@ -59,7 +63,7 @@
     scale: none;
   }
   [data-design="skeuo"] .tabbar-badge {
-    background-image: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.35), transparent 70%);
+    background-image: radial-gradient(circle at 50% 0%, oklch(100% 0 0 / 0.3), transparent 35%);
     box-shadow:
       0 0 0 2px var(--sk-plate-face),
       0 0 8px color-mix(in oklab, var(--ab-color-error) 70%, transparent);

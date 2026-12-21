@@ -592,6 +592,7 @@ function declarationsOf(s: ThemeScheme): [string, string][] {
   };
   return [
     ["color-scheme", s.scheme],
+    ["--ab-private-dark", s.scheme === "dark" ? "1" : "0"],
     ...Object.entries(s.tokens),
     ...[
       ...derivedDeclarations(s.derived),

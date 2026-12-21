@@ -71,7 +71,7 @@
        ball of clay. It moves with the light. Small things carry it in their face; big slabs a wider, fainter one. */
     --cl-shine: light-dark(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0.12));
     --cl-sheen: radial-gradient(
-      62% 52% at calc(50% - 26% * var(--cl-sx)) calc(50% - 34% * var(--cl-sy)),
+      58% 44% at calc(50% - 26% * var(--cl-sx)) calc(50% - 62% * var(--cl-sy)),
       var(--cl-shine),
       oklch(100% 0 0 / 0) 72%
     );
@@ -87,36 +87,27 @@
       linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.22), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.05));
     --cl-face-strong:
       var(--cl-sheen),
-      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0.04) 50%, oklch(0% 0 0 / 0.08));
+      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.26), oklch(100% 0 0 / 0.02) 36%, oklch(0% 0 0 / 0.08));
 
     /* Clay's own colors: strong ones to fill pills and badges, legible as text on the page too. */
     --ab-color-primary: light-dark(oklch(50% 0.2 290), oklch(77% 0.14 290));
     --ab-color-primary-content: light-dark(oklch(99% 0.01 290), oklch(20% 0.06 290));
-    --ab-color-secondary: light-dark(oklch(57% 0.19 350), oklch(74% 0.14 350));
+    --ab-color-secondary: light-dark(oklch(53% 0.19 350), oklch(74% 0.14 350));
     --ab-color-secondary-content: light-dark(oklch(99% 0.01 350), oklch(20% 0.06 350));
-    --ab-color-accent: light-dark(oklch(54% 0.11 185), oklch(76% 0.12 185));
+    --ab-color-accent: light-dark(oklch(48% 0.1 185), oklch(76% 0.12 185));
     --ab-color-accent-content: light-dark(oklch(99% 0.01 185), oklch(20% 0.05 185));
-    --ab-color-info: light-dark(oklch(54% 0.14 245), oklch(75% 0.12 245));
+    --ab-color-info: light-dark(oklch(49.5% 0.14 245), oklch(75% 0.12 245));
     --ab-color-info-content: light-dark(oklch(99% 0.01 245), oklch(20% 0.05 245));
-    --ab-color-success: light-dark(oklch(54% 0.15 152), oklch(76% 0.15 152));
+    --ab-color-success: light-dark(oklch(48.5% 0.14 152), oklch(76% 0.15 152));
     --ab-color-success-content: light-dark(oklch(99% 0.01 152), oklch(20% 0.05 152));
     --ab-color-warning: light-dark(oklch(82% 0.15 85), oklch(83% 0.14 85));
     --ab-color-warning-content: light-dark(oklch(26% 0.06 70), oklch(22% 0.05 70));
-    --ab-color-error: light-dark(oklch(56% 0.19 22), oklch(73% 0.15 22));
+    --ab-color-error: light-dark(oklch(52.5% 0.19 22), oklch(73% 0.15 22));
     --ab-color-error-content: light-dark(oklch(99% 0.01 22), oklch(20% 0.05 22));
     --ab-color-neutral: light-dark(oklch(36% 0.06 280), oklch(86% 0.03 290));
     --ab-color-neutral-content: light-dark(oklch(99% 0.01 290), oklch(22% 0.05 290));
     /* As text, each color takes a third of the ink, so it reads at AA on the page and on its own pastel; warning is too
-       light for text: more than half ink. --cl-ink-share is the same share for Clay's own colored text. */
-    --ab-private-ink-primary: 35%;
-    --ab-private-ink-secondary: 35%;
-    --ab-private-ink-accent: 35%;
-    --ab-private-ink-info: 35%;
-    --ab-private-ink-success: 35%;
-    --ab-private-ink-warning: 60%;
-    --ab-private-ink-error: 35%;
-    --ab-private-ink-neutral: 35%;
-    --cl-ink-share: 35%;
+       light for text: more than half ink. The shares are below, with the tints. */
 
     /* The page and its surfaces. */
     --ab-color-base-100: var(--cl-page);
@@ -140,7 +131,20 @@
   /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is
      mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
   [data-design="clay"],
-  [data-design="clay"] [data-theme] {
+  [data-design="clay"] :is([data-theme], [data-material]) {
+    /* The share of ink in each color as text: a third, and in dark three quarters, so it reads on the lit clay too.
+       Said again where a material starts (data-material on a bar, say): there Glass sets its
+       own, and in this style they stay the style's. */
+    --cl-ink-all: calc(35% + 39% * var(--ab-private-dark));
+    --cl-ink-share: var(--cl-ink-all);
+    --ab-private-ink-primary: var(--cl-ink-all);
+    --ab-private-ink-secondary: var(--cl-ink-all);
+    --ab-private-ink-accent: var(--cl-ink-all);
+    --ab-private-ink-info: var(--cl-ink-all);
+    --ab-private-ink-success: var(--cl-ink-all);
+    --ab-private-ink-warning: max(60%, var(--cl-ink-all));
+    --ab-private-ink-error: var(--cl-ink-all);
+    --ab-private-ink-neutral: var(--cl-ink-all);
     --cl-tint-base: light-dark(var(--cl-white), oklch(29% 0.03 290));
   }
   [data-design="clay"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
@@ -209,7 +213,6 @@
       .menu,
       .navbar,
       .toolbar,
-      .appbar,
       .command,
       .accordion,
       .table

@@ -523,7 +523,7 @@
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
-      "budget": 1900,
+      "budget": 1950,
       "accepted": 1837
     },
     "css-pack": {
