@@ -15,7 +15,7 @@
     --ab-stat-radius: var(--ab-radius-container);
     --ab-stat-bg: var(--ab-color-base-100);
     --ab-stat-border: var(--ab-color-border);
-    --ab-stat-line: var(--ab-color-border);
+    --ab-stat-line: var(--ab-color-separator);
     --ab-stat-shadow: var(--ab-elevation-1);
     --ab-stat-label-size: var(--ab-text-sm);
     --ab-stat-value-size: var(--ab-text-2xl);

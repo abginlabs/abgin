@@ -10,7 +10,6 @@
       border-color: transparent;
     }
     [data-design="skeuo"] .accordion-item:not(:first-child) {
-      border-block-start-color: var(--sk-edge);
       box-shadow: inset 0 1px 0 var(--sk-hi);
     }
   }

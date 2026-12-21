@@ -114,7 +114,7 @@
     padding-inline: calc(var(--ab-private-command-start) + var(--ab-private-command-icon) + var(--ab-command-padding))
       var(--ab-private-command-start);
     border: 0;
-    border-block-end: var(--ab-border-width) solid var(--ab-command-border);
+    border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
     border-radius: 0;
     background: transparent;
     color: inherit;

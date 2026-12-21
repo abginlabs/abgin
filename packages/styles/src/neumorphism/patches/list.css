@@ -4,7 +4,6 @@
 @layer abgin.design {
   [data-design="neumorphism"] .list {
     --ab-list-bg: var(--nm-bg);
-    --ab-list-separator: color-mix(in oklch, var(--nm-lo) 70%, transparent);
     --ab-list-leading-bg: var(--nm-bg);
     --ab-list-leading-color: color-mix(
       in oklab,

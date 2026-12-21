@@ -5,7 +5,6 @@
   [data-design="clay"] .list {
     --ab-list-bg: var(--cl-slab);
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-primary) 14%, transparent);
-    --ab-list-separator: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
     --ab-list-leading-size: 2.125rem;
     --ab-list-leading-radius: min(calc(0.5rem * var(--ab-roundness, 1)), 32%);
     box-shadow: var(--cl-puff);

@@ -52,7 +52,7 @@ Size modifiers set the row density. Use `table-scroll` to keep a wide table’s 
 | `--ab-table-padding-block` | `10px` | The space above and below the text of a cell |
 | `--ab-table-padding-inline` | `16px` | The space at the start and end of a cell |
 | `--ab-table-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
-| `--ab-table-border` | the border color | The lines between rows |
+| `--ab-table-border` | `--ab-color-separator` | The lines between rows |
 
 ## Do and don't
 

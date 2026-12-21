@@ -92,7 +92,7 @@
 
     &:where(table:not(.table) :is(th, td)):not(:where(.table *)) {
       padding: calc(var(--ab-space) * 2);
-      border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+      border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
       text-align: start;
       vertical-align: top;
       overflow-wrap: anywhere;

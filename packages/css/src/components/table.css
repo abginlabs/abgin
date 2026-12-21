@@ -16,7 +16,7 @@
     --ab-table-padding-block: calc(var(--ab-space) * 2.5);
     --ab-table-padding-inline: calc(var(--ab-space) * 4);
     --ab-table-font-size: var(--ab-text-sm);
-    --ab-table-border: var(--ab-color-border);
+    --ab-table-border: var(--ab-color-separator);
 
     inline-size: 100%;
     border-collapse: collapse;

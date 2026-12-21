@@ -1,9 +1,6 @@
 /* Timeline, Clay: the events are puffy beads of their color on a groove; the ones still to come are dents. */
 
 @layer abgin.design {
-  [data-design="clay"] .timeline {
-    --ab-timeline-track: var(--cl-groove);
-  }
   [data-design="clay"] .timeline > li::before {
     background-image: var(--cl-face-strong);
     box-shadow:

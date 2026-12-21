@@ -23,7 +23,7 @@
     --ab-tree-gap: var(--ab-gap-tight);
     /* How far a folder's rows sit in: so far that their chevrons line up under the folder's name. */
     --ab-tree-indent: calc(var(--ab-tree-chevron) + var(--ab-tree-gap));
-    --ab-tree-guide: var(--ab-color-border);
+    --ab-tree-guide: var(--ab-connector-color);
 
     --ab-private-tree-start: calc(var(--ab-tree-padding) * 0.5);
     --ab-private-tree-halo: calc(var(--ab-focus-width) + 2px);
@@ -147,13 +147,13 @@
     cursor: not-allowed;
   }
 
-  /* Guide lines: a hairline down from each open folder's chevron, beside its rows. */
+  /* Guide lines: a line down from each open folder's chevron, beside its rows. */
   .tree-lines :where(ul) {
-    margin-inline-start: calc(var(--ab-private-tree-start) + (var(--ab-tree-chevron) - var(--ab-border-width)) / 2);
+    margin-inline-start: calc(var(--ab-private-tree-start) + (var(--ab-tree-chevron) - var(--ab-connector-width)) / 2);
     padding-inline-start: calc(
-      var(--ab-tree-indent) - var(--ab-private-tree-start) - (var(--ab-tree-chevron) + var(--ab-border-width)) / 2
+      var(--ab-tree-indent) - var(--ab-private-tree-start) - (var(--ab-tree-chevron) + var(--ab-connector-width)) / 2
     );
-    border-inline-start: var(--ab-border-width) solid var(--ab-tree-guide);
+    border-inline-start: var(--ab-connector-width) solid var(--ab-tree-guide);
   }
 
   /* The color of the current row. */

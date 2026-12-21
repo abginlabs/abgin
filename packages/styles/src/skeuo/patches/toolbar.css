@@ -3,11 +3,9 @@
 @layer abgin.design {
   @media not (forced-colors: active) {
     [data-design="skeuo"] .toolbar > [role="separator"] {
-      border-inline-start-color: var(--sk-edge);
       box-shadow: 1px 0 0 var(--sk-hi);
     }
     [data-design="skeuo"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
-      border-block-start-color: var(--sk-edge);
       box-shadow: 0 1px 0 var(--sk-hi);
     }
   }

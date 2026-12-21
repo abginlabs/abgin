@@ -13,10 +13,10 @@
 @layer abgin.components {
   .timeline {
     --ab-timeline-color: initial;
-    --ab-timeline-track: var(--ab-color-border);
+    --ab-timeline-track: var(--ab-connector-color);
     --ab-timeline-dot: 0.75rem;
     --ab-timeline-icon: 1.75rem;
-    --ab-timeline-line: 2px;
+    --ab-timeline-line: var(--ab-connector-width);
     --ab-timeline-gap: var(--ab-gap-group);
     --ab-timeline-font-size: var(--ab-text-md);
 
