@@ -108,8 +108,11 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
   // A style: its global rules as base styles, and its patches for the components included, each with the global rules
   // that can conflict with them registered under the component, as for Glass.
   for (const name of new Set(packs)) {
-    const style = data.styles[name];
-    if (!style) continue;
+    const stored = data.styles[name];
+    if (!stored) continue;
+    // The rules name the style's gate; it is written once in the data.
+    const gate = JSON.stringify(stored.gate).slice(1, -1);
+    const style = JSON.parse(JSON.stringify(stored).replaceAll(data.gate, gate)) as typeof stored;
     base.push(...style.base);
     for (const component of selectComponents(options.components)) {
       const patch = style.components[component];
