@@ -59,9 +59,9 @@ With reduced motion the colors change at once, and nothing squeezes.
 |---|---|---|
 | `--ab-steps-color` | primary | The circles of the current and done steps, and the lines between done steps |
 | `--ab-steps-content` | primary content | The number in the current circle |
-| `--ab-steps-track` | `--ab-color-border-strong` | The circles and lines of the steps to come |
+| `--ab-steps-track` | `--ab-connector-color` | The lines of the steps to come |
 | `--ab-steps-marker` | `1.75rem` | The size of a circle |
-| `--ab-steps-line` | `2px` | The thickness of the circles' edge and of the lines |
+| `--ab-steps-line` | `--ab-connector-width` (2px) | The thickness of the circles' edge and of the lines |
 | `--ab-steps-gap` | `--ab-gap-tight` (6px) | The space between a circle and its line |
 | `--ab-steps-font-size` | `--ab-control-text-md` | The size of the names |
 | `--ab-steps-check` | a check mark | The mark of a done step, as an image used as a mask |

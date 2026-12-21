@@ -154,6 +154,8 @@
     --ab-color-muted: var(--jl-soft-ink);
     --ab-color-border: light-dark(oklch(89% 0.03 265), oklch(34% 0.05 278));
     --ab-color-border-strong: light-dark(oklch(78% 0.05 265), oklch(46% 0.06 278));
+    --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
+    --ab-connector-color: var(--ab-color-border-strong);
     --ab-color-scrim: light-dark(oklch(35% 0.08 270 / 0.3), oklch(5% 0.03 278 / 0.6));
 
     /* How high raised surfaces look: every component's own shadow comes from these. */

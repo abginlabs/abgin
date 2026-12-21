@@ -152,7 +152,7 @@ A switch or a check in a row moves the way the [toggle](toggle.md) and the [chec
 | `--ab-list-radius` | `1.625rem`, times the shape dial | The corners of the card |
 | `--ab-list-row-height` | `3.25rem` | The least height of a row |
 | `--ab-list-padding` | `1rem` | The space at the start and end of a row |
-| `--ab-list-separator` | a faint line from the text color | The separators |
+| `--ab-list-separator` | `--ab-color-separator` | The separators |
 | `--ab-list-pressed` | a faint shade from the text color | The fill of a pressed row |
 | `--ab-list-leading-bg`, `--ab-list-leading-color` | primary | The tile and its icon |
 | `--ab-list-leading-size`, `--ab-list-leading-radius` | `1.875rem`, `0.5rem` times the shape dial | The size and corners of the tile |

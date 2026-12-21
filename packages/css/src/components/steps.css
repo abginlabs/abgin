@@ -9,9 +9,9 @@
   .steps {
     --ab-steps-color: var(--ab-color-primary);
     --ab-steps-content: var(--ab-color-primary-content);
-    --ab-steps-track: var(--ab-color-border-strong);
+    --ab-steps-track: var(--ab-connector-color);
     --ab-steps-marker: 1.75rem;
-    --ab-steps-line: 2px;
+    --ab-steps-line: var(--ab-connector-width);
     --ab-steps-gap: var(--ab-gap-tight);
     --ab-steps-font-size: var(--ab-control-text-md);
     --ab-steps-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.5 3.25 3.25L14 5.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -50,7 +50,7 @@
     box-sizing: border-box;
     inline-size: var(--ab-steps-marker);
     block-size: var(--ab-steps-marker);
-    border: var(--ab-steps-line) solid var(--ab-steps-track);
+    border: var(--ab-steps-line) solid var(--ab-color-border-strong);
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-color-base-100);
     color: var(--ab-color-muted);

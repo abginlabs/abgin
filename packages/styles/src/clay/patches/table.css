@@ -9,7 +9,6 @@
     box-shadow: var(--cl-puff);
   }
   [data-design="clay"] .table {
-    --ab-table-border: color-mix(in oklch, var(--ab-color-primary) 10%, transparent);
     background-color: transparent;
   }
   [data-design="clay"] .table > thead > tr > * {

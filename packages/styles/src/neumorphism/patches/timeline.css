@@ -2,9 +2,6 @@
    events still to come are little cups pressed into the page. Icons sit on small raised discs. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .timeline {
-    --ab-timeline-track: color-mix(in oklab, var(--ab-color-base-content) 16%, var(--nm-bg));
-  }
   [data-design="neumorphism"] .timeline > li::before {
     background-image: var(--nm-jewel);
     box-shadow: var(--nm-raise-xs);

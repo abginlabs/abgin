@@ -28,6 +28,7 @@
     "$root": { "$value": { "value": 1, "unit": "px" } },
     "strong": { "$value": { "value": 2, "unit": "px" } }
   },
+  "connector-width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
   "font": {
     "$type": "fontFamily",
     "sans": {

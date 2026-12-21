@@ -38,6 +38,13 @@
 - Clay and Jelly: a chosen chip fills with its color. Skeuo: a chosen chip and tile have the ring of light every lit key
   has.
 
+### Surfaces and lines
+
+- Lines have three jobs, each with one look: `--ab-color-separator` between the things of one group,
+  `--ab-color-border` at the edge of a group, and `--ab-connector-color` with `--ab-connector-width` for a line that
+  joins things. The lines of steps, timelines and tree guides are now one color and 2px; before they had two weights
+  and two grays. Clay, Jelly, Neumorphism and Skeuo set each line once, so theirs match too, and show in dark.
+
 ### Styles
 
 - A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
