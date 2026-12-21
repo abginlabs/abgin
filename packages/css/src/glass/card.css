@@ -2,6 +2,10 @@
    <article class="card" data-surface="overlay">. Its fill is the one for text of any kind (D-89). */
 
 @layer abgin.design {
+  /* What is in a card lies on a panel (shared/bare-region.css). */
+  .card {
+    --ab-private-on-panel:;
+  }
   .card:where([data-surface="bar"], [data-surface="control"], [data-surface="overlay"]) {
     --ab-card-bg: var(
       --ab-private-in-glass,
