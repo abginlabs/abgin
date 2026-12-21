@@ -155,7 +155,8 @@ maintainer looked at each step on a check page (`gestalt.html` in the playground
 6. The starters and examples on the named gaps, and the guide [How Abgin groups things](GROUPING.md). (Done.)
 7. The styles of `@abgin/styles` out of preview, and a style to pick in the create command. (Done: every starter opens in
    every style, on a phone and on a desktop, with each piece of text measured against what is behind it.)
-8. A lint rule against distances without a name, and a last run of everything in four browsers.
+8. A lint rule against distances without a name, tests for the space around groups, for lines with one job and for one
+   main action, and a last run of everything in four browsers.
 
 ## Phase gate
 

@@ -2,10 +2,10 @@
 // outline every area that holds two or more, and a small note counts them. Development only: the packages never warn.
 
 /** The areas people take in at one look. */
-const AREAS =
+export const AREAS =
   "dialog, .modal-box, .drawer, .sheet, .popover, .dropdown-menu, .card:not(.g-component), .toolbar, .navbar, .appbar, .hero, .empty-state, .alert, .toast, form, .screen";
 /** A button filled with a color. Behind a swiped row the color says which action is which, so those don't count. */
-const MAIN =
+export const MAIN =
   ":is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .swipe-actions *)";
 
 export const focalAsked = (): boolean => new URLSearchParams(location.search).get("focal") === "1";
