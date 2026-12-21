@@ -9,7 +9,7 @@
 .tabbar-example-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 1rem;
+  gap: var(--ab-gap-group);
 }
 
 .tabbar-example-card:nth-child(3n + 1) {
@@ -40,5 +40,5 @@
 }
 
 .tabbar-example-search {
-  margin-block-end: 1rem;
+  margin-block-end: var(--ab-gap-group);
 }

@@ -53,7 +53,7 @@ html[data-design="glass"] .dash::before {
 .dash-page {
   container: dash / inline-size;
   display: grid;
-  gap: calc(var(--ab-space) * 4);
+  gap: var(--ab-gap-group);
   inline-size: min(100%, 80rem);
   margin-inline: auto;
   padding-block: calc(var(--ab-space) * 4) calc(var(--ab-space) * 8);
@@ -76,12 +76,12 @@ html[data-design="glass"] .dash::before {
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: calc(var(--ab-space) * 3);
+  gap: var(--ab-gap-group);
 }
 
 .dash-panels {
   display: grid;
-  gap: calc(var(--ab-space) * 3);
+  gap: var(--ab-gap-group);
 }
 
 @container dash (inline-size >= 52rem) {
@@ -100,7 +100,7 @@ html[data-design="glass"] .dash::before {
   gap: 2px;
   align-items: end;
   block-size: calc(var(--dash-chart-height) + 1.5rem + var(--dash-label-room));
-  margin: calc(var(--ab-space) * 2) 0 0;
+  margin: var(--ab-gap-related) 0 0;
   padding: 0 0 var(--dash-label-room);
   list-style: none;
   /* A baseline, and faint lines at a quarter, a half and three quarters of the highest bar. */
@@ -181,8 +181,8 @@ html[data-design="glass"] .dash::before {
 /* Best sellers. */
 .dash-products {
   display: grid;
-  gap: calc(var(--ab-space) * 3);
-  margin: calc(var(--ab-space) * 2) 0 0;
+  gap: var(--ab-gap-group);
+  margin: var(--ab-gap-related) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -190,7 +190,7 @@ html[data-design="glass"] .dash::before {
 .dash-products li {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: calc(var(--ab-space) * 1.5);
+  gap: var(--ab-gap-tight);
   font-size: var(--ab-text-sm);
 }
 
@@ -215,7 +215,7 @@ html[data-design="glass"] .dash::before {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: calc(var(--ab-space) * 2);
+  gap: var(--ab-gap-related);
 }
 
 .dash-card-head .card-title {
@@ -225,7 +225,7 @@ html[data-design="glass"] .dash::before {
 .dash-person {
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--ab-space) * 2);
+  gap: var(--ab-gap-related);
   white-space: nowrap;
 }
 
