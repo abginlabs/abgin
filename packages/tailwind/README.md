@@ -39,12 +39,16 @@ Tailwind emits Code and Kbd styles when it finds their classes. Include `code` a
 ```css
 @plugin "@abgin/tailwind" {
   components: button, modal, tabs; /* default: all; what a component requires is added (toast adds button) */
-  languages: glass;                /* design packs to add: the Glass pack, CSS only; default: none */
+  languages: glass;                /* design packs to add, by name: glass; default: none */
   prefix: "ab-";                   /* .ab-btn and [data-ab-theme]; default: none */
 }
 ```
 
-The `prefix` option uses Abgin's class and configuration attribute names. CSS-only markup can combine it with
+`languages` also takes the styles of [`@abgin/styles`](../../docs/STYLES.md) (preview), which the plugin carries:
+`clay`, `jelly`, `neumorphism` and `skeuo`, alone or with Glass (`languages: glass, clay;`). A style comes with its
+rules for the components your sources use, and draws as `@abgin/css` does with the style's file.
+
+The `prefix` option uses Abgin's class and configuration attribute names, for the styles too. CSS-only markup can combine it with
 Tailwind's `@import "tailwindcss" prefix(tw);` and use candidates such as `tw:ab-btn` and `tw:ab-btn-primary`.
 Use Abgin's prefix alone when using Abgin behaviors or the optical engine. They discover components by their
 Abgin class names and use the same names when adding elements and presentation state.
@@ -93,4 +97,7 @@ The mark of tabs (`.tabs-indicator`), which the tabs behavior creates, comes wit
 - Tailwind's preflight styles the root element (its font family, for example), and takes precedence over Abgin's base styles there.
 - With `languages: glass`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
   minified and 70 B Brotli each).
-- The output nests component rules in cascade layers (up to 17 deep); Tailwind's production build flattens and merges them.
+- With a style, its rules that can meet a component's are repeated for each component the style restyles and a page uses,
+  as Glass's are.
+- The output nests component rules in cascade layers (up to 22 deep, 26 with Glass, 33 with every style); Tailwind's
+  production build flattens and merges them.

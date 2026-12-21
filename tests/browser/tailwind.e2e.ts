@@ -132,6 +132,38 @@ for (const [design, theme, dir] of CONFIGURATIONS)
     });
   }
 
+// The styles of @abgin/styles, which the plugin adds by name like Glass: each in one theme and direction, two of them also
+// with the prefix, against @abgin/css with the style's own file; the production output against both as a production
+// build writes them for Tailwind's browsers (global-setup.ts).
+const STYLE_CONFIGURATIONS = [
+  ["clay", "light", "ltr", ""],
+  ["jelly", "dark", "rtl", ""],
+  ["neumorphism", "light", "rtl", ""],
+  ["skeuo", "dark", "ltr", ""],
+  ["clay", "dark", "ltr", "ab-"],
+  ["skeuo", "light", "rtl", "ab-"],
+] as const;
+
+for (const [style, theme, dir, prefix] of STYLE_CONFIGURATIONS)
+  test(`Tailwind output equals @abgin/css with @abgin/styles: ${style}, ${theme}, ${dir}${prefix ? ", prefix" : ""}`, async ({
+    page,
+  }) => {
+    const html = markup(`data-theme="${theme}" data-design="${style}" dir="${dir}"`, prefix);
+    const ab = prefix ? ".ab" : "";
+    for (const min of ["", ".min"]) {
+      const sheets = min
+        ? [`${GENERATED}/${style}${ab}.min.css`]
+        : [prefix ? CSS.prefixed : CSS.all, `${GENERATED}/${style}${ab}.css`];
+      await open(page, sheets, html);
+      const custom = await customProperties(page);
+      const expected = await computed(page, prefix, custom);
+      expect(expected.length).toBeGreaterThan(1000);
+      const file = `tailwind-styles${prefix ? "-ab" : ""}${min}`;
+      await open(page, [`${GENERATED}/${file}.css`], html);
+      expect(differences(expected, await computed(page, prefix, custom)), file).toEqual([]);
+    }
+  });
+
 // The conditions of the style sheets: preferences, forced colors, and a narrow viewport (container and media queries).
 const CONDITIONS = [
   { name: "forced colors", attributes: 'data-theme="light" data-design="standard" dir="ltr"', forcedColors: true },

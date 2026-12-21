@@ -133,9 +133,9 @@ Not reliable automatically, and requires a safelist:
 **The plugin (D-101).** `@abgin/tailwind` adds the tokens, themes, reset, and base styles to Tailwind's `base`
 layer (in Abgin's own layers inside it), the color tokens as Tailwind colors, and every component, glass, and utility rule as a
 Tailwind component, so Tailwind emits a rule only for a class it finds and every variant applies (`md:btn-lg`). Options:
-`components` (a selection, with what each requires), `languages` (design packs to add, such as `glass`; default
-none), and `prefix` (section 5). Its data is generated
-from the built @abgin/css when the package is built, so it has no run-time dependency but `tailwindcss`, a peer.
+`components` (a selection, with what each requires), `languages` (design packs to add, such as `glass`, or a style of
+@abgin/styles, such as `clay`; default none), and `prefix` (section 5). Its data is generated from the built @abgin/css
+and @abgin/styles when the package is built, so it has no run-time dependency but `tailwindcss`, a peer.
 
 - **Cascade.** Component rules are inside `@layer abgin` within Tailwind's `utilities` layer, so Tailwind's utilities
   override them. Tailwind sorts the rules it emits; to keep the outcome of @abgin/css, every rule is registered under one

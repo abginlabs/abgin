@@ -485,6 +485,7 @@ const tailwindSizes = {
   button: await tailwind(["btn", "btn-primary"]),
   all: await tailwind(allClasses),
   glass: await tailwind(allClasses, "languages: glass;"),
+  clay: await tailwind(allClasses, "languages: clay;"),
 };
 
 const byName = new Map(results.map((r) => [r.name, r]));
@@ -547,6 +548,7 @@ const measured: Record<string, number> = {
   "tailwind-button": tailwindSizes.button.brotli - tailwindSizes.base.brotli,
   "tailwind-all": tailwindSizes.all.brotli,
   "tailwind-all-glass": tailwindSizes.glass.brotli,
+  "tailwind-all-clay": tailwindSizes.clay.brotli,
 };
 const budgetFile = JSON.parse(readFileSync(BUDGETS, "utf8")) as BudgetFile;
 if (process.argv.includes("--accept"))

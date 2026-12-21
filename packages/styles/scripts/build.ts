@@ -14,6 +14,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "lightningcss";
+import { gate, resetOf } from "./nesting.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -21,6 +22,8 @@ const DIST = join(ROOT, "dist");
 const PACKAGE = "@abgin/styles";
 /** The components of @abgin/css, by the name of their manifest. */
 const COMPONENTS = join(ROOT, "..", "css", "src", "components");
+/** The built tokens of @abgin/css: what a region of another design inside a style goes back to. */
+const TOKENS = join(ROOT, "..", "css", "dist", "tokens.css");
 
 interface StyleManifest {
   readonly version: 1;
@@ -65,6 +68,8 @@ const components = new Set(
     .map((f) => f.slice(0, -".json".length)),
 );
 const clean = read(join(SRC, "shared", "clean.css"));
+if (!existsSync(TOKENS)) throw new Error("@abgin/styles: build @abgin/css first (its dist/tokens.css is missing)");
+const tokens = read(TOKENS);
 const styles = readdirSync(SRC).filter((dir) => existsSync(join(SRC, dir, `${dir}.json`)));
 
 // What this script wrote last time goes; what tsc wrote stays, so `tsc -b` can tell it is up to date.
@@ -84,16 +89,16 @@ for (const style of styles) {
   const dir = join(SRC, style);
   const manifest = JSON.parse(read(join(dir, `${style}.json`))) as StyleManifest;
   if (manifest.name !== style) problems.push(`${style}: its manifest is named "${manifest.name}"`);
-  const base = read(join(dir, manifest.css));
-  inLayer(`${style}/${manifest.css}`, base);
+  const source = read(join(dir, manifest.css));
+  inLayer(`${style}/${manifest.css}`, source);
+  // Every rule that reaches into the region stays out of a region of another design inside it (nesting.ts).
+  const gated = gate(source, style);
+  const passed = new Set(gated.inherited);
+  problems.push(...gated.problems.map((p) => `${style}/${manifest.css}: ${p}`));
 
   mkdirSync(join(DIST, style), { recursive: true });
-  const baseCss = `${clean.trim()}\n\n${base.trim()}\n`;
-  check(`${style}/base.css`, baseCss);
-  writeFileSync(join(DIST, style, "base.css"), baseCss);
-
   const patches: Record<string, string> = {};
-  const whole = [baseCss];
+  const patchCss: string[] = [];
   for (const [component, file] of Object.entries(manifest.patches ?? {})) {
     if (!components.has(component)) problems.push(`${style}: "${component}" is not a component of @abgin/css`);
     const path = join(dir, file);
@@ -101,13 +106,23 @@ for (const style of styles) {
       problems.push(`${style}: ${file} is missing`);
       continue;
     }
-    const css = read(path);
-    inLayer(`${style}/${file}`, css);
+    const patch = read(path);
+    inLayer(`${style}/${file}`, patch);
+    const { css, inherited, problems: found } = gate(patch, style);
+    problems.push(...found.map((p) => `${style}/${file}: ${p}`));
+    for (const name of inherited) passed.add(name);
     check(`${style}/${file}`, css);
     writeFileSync(join(DIST, style, `${component}.css`), css);
     patches[component] = `${PACKAGE}/${style}/${component}.css`;
-    whole.push(css);
+    patchCss.push(css);
   }
+  // A region of another design inside the style takes the values of Standard again, for what the style passes down.
+  const reset = resetOf(style, passed, tokens);
+  problems.push(...reset.problems);
+  const baseCss = `${clean.trim()}\n\n${gated.css.trim()}\n${reset.css ? `\n${reset.css}` : ""}`;
+  check(`${style}/base.css`, baseCss);
+  writeFileSync(join(DIST, style, "base.css"), baseCss);
+  const whole = [baseCss, ...patchCss];
   // A patch file nobody lists would never ship.
   const listed = new Set(Object.values(manifest.patches ?? {}).map((f) => f.replace(/^\.\//, "")));
   if (existsSync(join(dir, "patches")))

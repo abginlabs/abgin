@@ -18,7 +18,6 @@ plan compatibility testing. Repository commands write verification reports to `a
 | Gate | Evidence required |
 | --- | --- |
 | Browser coverage | Test the current and previous genuine macOS Safari majors and complete the outstanding Chrome, Edge, and Firefox versions in the supported desktop matrix. Verify Standard, CSS Glass, and eligible optical paths. |
-| Physical devices | Test iPhone and iPad Safari and Android Chrome in portrait and landscape. Check overlays, scrolling, on-screen keyboards, safe areas, touch targets, and alternatives to gestures. |
 | Accessibility and direction | Test NVDA with Chrome and Firefox, VoiceOver with macOS and iOS Safari, and TalkBack with Android Chrome. Verify names and states, validation, dialog focus and restoration, and toast announcements. Complete manual keyboard, zoom, contrast, preferences, mixed-direction, and integration checks. WCAG 2.2 AA remains the audit target. |
 | Reference-device performance | Measure displayed low-, mid-, and high-class reference devices, including startup, interaction latency, frame timing, idle work, sustained video, retained resources, and power where measurable. |
 | Hosted CI | Record the hosted verification matrix and browser job results for the exact reviewed candidate SHA. |

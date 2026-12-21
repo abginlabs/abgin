@@ -146,7 +146,21 @@ test.describe("with @abgin/ui/toggle", () => {
       async ({ x, y }) => {
         const t = document.getElementById("t") as HTMLInputElement;
         const at = (): number => Number.parseFloat(getComputedStyle(t, "::before").translate) || 0;
-        const frame = (): Promise<number> => new Promise((done) => requestAnimationFrame(done));
+        // The frames come one 60th of a second apart, as on an idle machine: a busy one runs them late and far apart, and
+        // the knob can go out and back between two of them, so the test would miss the way it kept going.
+        let now = performance.now();
+        const queue = new Map<number, FrameRequestCallback>();
+        let next = 0;
+        performance.now = (): number => now;
+        window.requestAnimationFrame = (callback: FrameRequestCallback): number => (queue.set(++next, callback), next);
+        window.cancelAnimationFrame = (handle: number): void => void queue.delete(handle);
+        const frame = async (): Promise<void> => {
+          now += 1000 / 60;
+          const due = [...queue.values()];
+          queue.clear();
+          for (const callback of due) callback(now);
+          await Promise.resolve();
+        };
         const click = (): void => {
           const init = { bubbles: true, clientX: x, clientY: y, pointerId: 1, isPrimary: true, button: 0 };
           t.dispatchEvent(new PointerEvent("pointerdown", init));
