@@ -3,7 +3,8 @@
 // side, in one design language. It is for looking at while a language is being made, not a test: heavy on purpose.
 // The page itself is made of Abgin (a navbar, segmented controls, toggles, cards) and takes the style being looked at,
 // so in Neumorphism the whole page is soft plastic and in Glass it is glass. Every choice lives in the address
-// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&picture=on&light=on), and changes in place:
+// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&field=outline&picture=on&light=on), and changes in
+// place:
 // switching never reloads the page or loses your place. Development only.
 
 import { DENSITIES, SHAPES } from "@abgin/core/config";
@@ -35,7 +36,6 @@ import {
   type PackEngine,
   type ThemeName,
   FIELD_LOOKS,
-  LOOK_TAKERS,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 
@@ -130,6 +130,15 @@ function segmented(name: string, options: Options, current: string, label?: stri
 const toggle = (name: string, label: string, on: boolean, extra = ""): string =>
   `<label class="field-inline g-dial"${extra}><input class="toggle toggle-sm" type="checkbox" role="switch" switch name="${name}"${on ? " checked" : ""} /><span class="field-label">${label}</span></label>`;
 
+/** The look of every field on the page: one select, since eight looks are too many to stand side by side. */
+function lookOfFields(): string {
+  const options = FIELD_LOOKS.map(
+    (each) =>
+      `<option value="${each}"${each === look.field ? " selected" : ""}>${capital(each.replace("-", " "))}</option>`,
+  ).join("");
+  return `<div class="g-dial"><label class="field-label" for="dial-field">Field look</label><select class="select select-sm" id="dial-field" name="field">${options}</select></div>`;
+}
+
 function controls(): void {
   find("styles").innerHTML =
     `<span class="field-label" id="style-label" hidden>Style</span>` + segmented("design", DESIGNS, look.design);
@@ -168,6 +177,7 @@ function controls(): void {
       "Jelly",
       look.design !== "jelly",
     ),
+    lookOfFields(),
     toggle("picture", "Picture", look.picture),
     toggle("light", "Moving light", look.light, " hidden"),
     `<button type="button" class="btn btn-sm g-dial" id="tilt" hidden>Tilt light</button>`,
@@ -210,15 +220,15 @@ function rowsOf(c: Component): Row[] {
     if (states.length) rows.push(["States", states.map((state) => ({ label: state, choice: { state } }))]);
     return rows;
   }
-  // One row for the looks of a field, on every component that takes them.
-  const looks = LOOK_TAKERS.includes(c.name) ? FIELD_LOOKS : [];
-  if (looks.length) rows.push(["Looks", looks.map((look) => ({ label: `field-${look}`, choice: { look } }))]);
+  // The looks of the fields are the gallery's own dial ("Field look"), so each field shows once.
+  const looks: readonly string[] = FIELD_LOOKS;
+  const variants = m.variant.filter((variant) => !looks.includes(variant));
   if (m.color) {
     rows.push(["Colors", COLORS.map((color) => ({ label: color, choice: { color } }))]);
-    for (const variant of m.variant)
+    for (const variant of variants)
       rows.push([`Variant: ${variant}`, COLORS.map((color) => ({ label: color, choice: { color, variant } }))]);
-  } else if (m.variant.length && !looks.length) {
-    rows.push(["Variants", m.variant.map((variant) => ({ label: variant, choice: { variant } }))]);
+  } else if (variants.length) {
+    rows.push(["Variants", variants.map((variant) => ({ label: variant, choice: { variant } }))]);
   }
   if (m.size.length) rows.push(["Sizes", m.size.map((size) => ({ label: size, choice: { size } }))]);
   if (m.shape.length) rows.push(["Shapes", m.shape.map((shape) => ({ label: shape, choice: { shape } }))]);
@@ -538,8 +548,20 @@ function setDesign(design: DesignName): void {
   void startEngine(look.design);
 }
 
+function setField(field: Look["field"]): void {
+  look.field = field;
+  const select = document.querySelector<HTMLSelectElement>("#dial-field");
+  if (select) select.value = field;
+  keepPlace(restyle);
+  remember();
+}
+
 const onChange = (event: Event): void => {
   const input = event.target;
+  if (input instanceof HTMLSelectElement && input.name === "field") {
+    setField(input.value as Look["field"]);
+    return;
+  }
   if (!(input instanceof HTMLInputElement)) return;
   const value = input.value;
   switch (input.name) {
@@ -673,12 +695,21 @@ find("jump-list").innerHTML =
     "styles",
     "Styles",
     DESIGNS.map(([value, label]) => item("data-design", value, label, "Style", `style design look ${value}`)).join(""),
+  ) +
+  group(
+    "fields",
+    "Field looks",
+    FIELD_LOOKS.map((each) =>
+      item("data-field", each, capital(each.replace("-", " ")), `.field-${each}`, `field look input form ${each}`),
+    ).join(""),
   );
 find("jump-list").addEventListener("click", (event) => {
   const row = (event.target as Element).closest<HTMLElement>(".command-item");
   const name = row?.dataset["go"];
   const design = row?.dataset["design"];
+  const fieldLook = row?.dataset["field"];
   if (name) go(name);
+  if (fieldLook) setField(fieldLook as Look["field"]);
   if (design) {
     setDesign(design as DesignName);
     remember();
