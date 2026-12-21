@@ -219,6 +219,28 @@ const along = (p: Page, id: string, vertical: boolean) =>
     [id, vertical] as const,
   );
 
+test("a tab you press and let go gives way, and the mark still rests on all of it", async ({ page: p }) => {
+  await open(p, [CSS.all], tabsPage("horizontal"));
+  await p.evaluate(async () => {
+    const { tabs } = await import("@abgin/ui/tabs");
+    tabs.mount(document.getElementById("tabs")!);
+  });
+  const scale = () => p.locator("#t3").evaluate((t) => getComputedStyle(t).scale);
+  await p.locator("#t3").hover();
+  await p.mouse.down();
+  // Pressed all the way: the click that selects the tab comes while it is still small.
+  await expect.poll(scale).toBe("0.96");
+  await p.mouse.up();
+  await expect(p.locator("#t3")).toHaveAttribute("aria-selected", "true");
+  await expect.poll(scale).toMatch(/^(none|1)$/);
+  await expect
+    .poll(async () => {
+      const { mark, tab } = await along(p, "t3", false);
+      return Math.max(Math.abs(mark.start - tab.start), Math.abs(mark.end - tab.end));
+    })
+    .toBeLessThan(0.6);
+});
+
 for (const orientation of ["horizontal", "vertical"] as const)
   test(`the tabs mark stretches toward the tab you pick, both ways, and settles on it (${orientation})`, async ({
     page: p,
@@ -229,34 +251,43 @@ for (const orientation of ["horizontal", "vertical"] as const)
       const { tabs } = await import("@abgin/ui/tabs");
       tabs.mount(document.getElementById("tabs")!);
     });
-    const hold = (ms: number) =>
-      p.evaluate((ms) => {
-        const edges = document
-          .getAnimations()
-          .filter((a) => a instanceof CSSTransition && a.transitionProperty.startsWith("--ab-private-tabs-"));
-        for (const a of edges) {
-          a.pause();
-          a.currentTime = ms;
-        }
-        return edges.length;
+    /** Clicks a tab and stops the mark on its way there. In the task of the click: a busy machine would let it arrive. */
+    const pick = async (id: string, ms: number): Promise<number> => {
+      await p.evaluate((ms) => {
+        const stop = (): void => {
+          const edges = document
+            .getAnimations()
+            .filter((a) => a instanceof CSSTransition && a.transitionProperty.startsWith("--ab-private-tabs-"));
+          for (const a of edges) {
+            a.pause();
+            a.currentTime = ms;
+          }
+          document.body.dataset["edges"] = String(edges.length);
+        };
+        document.addEventListener("click", stop, { once: true });
       }, ms);
+      await p.locator(`#${id}`).click();
+      return p.evaluate(() => Number(document.body.dataset["edges"]));
+    };
     const finish = () =>
       p.evaluate(() => {
         for (const a of document.getAnimations()) a.finish();
       });
 
-    // Forward: the far edge leads and the near edge stays behind for a moment, so the mark is longer than any tab.
-    const longest = Math.max(
-      ...(await p.evaluate((vertical) => {
-        return [...document.querySelectorAll(".tab")].map((t) =>
-          vertical ? t.getBoundingClientRect().height : t.getBoundingClientRect().width,
-        );
-      }, vertical)),
+    // Forward: the far edge leads and the near edge stays behind for a moment, so the mark is longer than either tab it
+    // goes between, by more than a fifth of the way it travels. Measured on the tabs, so the machine's font doesn't decide.
+    const [first, last] = await p.evaluate(
+      (vertical) =>
+        ["t1", "t3"].map((id) => {
+          const r = document.getElementById(id)!.getBoundingClientRect();
+          return vertical ? { start: r.top, size: r.height } : { start: r.left, size: r.width };
+        }),
+      vertical,
     );
-    await p.locator("#t3").click();
-    expect(await hold(100)).toBe(4);
+    const stretched = Math.max(first!.size, last!.size) + 0.22 * (last!.start - first!.start);
+    expect(await pick("t3", 100)).toBe(4);
     let now = await along(p, "t3", vertical);
-    expect(now.mark.end - now.mark.start).toBeGreaterThan(longest * 1.3);
+    expect(now.mark.end - now.mark.start).toBeGreaterThan(stretched);
     expect(now.mark.end).toBeLessThanOrEqual(now.tab.end + 8);
     await finish();
     now = await along(p, "t3", vertical);
@@ -264,10 +295,9 @@ for (const orientation of ["horizontal", "vertical"] as const)
     expect(Math.abs(now.mark.end - now.tab.end)).toBeLessThan(0.6);
 
     // Back: now the near edge leads, and the mark stretches the other way.
-    await p.locator("#t1").click();
-    await hold(100);
+    expect(await pick("t1", 100)).toBe(4);
     now = await along(p, "t1", vertical);
-    expect(now.mark.end - now.mark.start).toBeGreaterThan(longest * 1.3);
+    expect(now.mark.end - now.mark.start).toBeGreaterThan(stretched);
     expect(now.mark.start).toBeGreaterThanOrEqual(now.tab.start - 8);
     await finish();
     now = await along(p, "t1", vertical);
