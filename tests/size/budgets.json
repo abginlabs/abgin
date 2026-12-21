@@ -214,7 +214,17 @@
     "js-data-table": {
       "what": "One behavior with its runtime: data table, with the parts for search and pages and for columns it loads later",
       "budget": 9100,
-      "accepted": 8875
+      "accepted": 9095
+    },
+    "js-field": {
+      "what": "One behavior with its runtime: field, the errors that show by themselves",
+      "budget": 1900,
+      "accepted": 1786
+    },
+    "js-input-group": {
+      "what": "One behavior with its runtime: input group",
+      "budget": 2600,
+      "accepted": 2467
     },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
@@ -345,6 +355,11 @@
       "what": "Optional component CSS: data table (increment)",
       "budget": 3225,
       "accepted": 3134
+    },
+    "css-input-group": {
+      "what": "Optional component CSS: input group (increment)",
+      "budget": 2700,
+      "accepted": 2572
     },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
@@ -673,13 +688,18 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 3300,
-      "accepted": 3274
+      "budget": 3400,
+      "accepted": 3346
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
       "budget": 350,
       "accepted": 62
+    },
+    "css-glass-input-group": {
+      "what": "Glass rules of one component: input group (increment)",
+      "budget": 100,
+      "accepted": 24
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
@@ -768,13 +788,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 36800,
-      "accepted": 35934
+      "budget": 37800,
+      "accepted": 37110
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 2700,
-      "accepted": 2586
+      "budget": 2800,
+      "accepted": 2741
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -823,8 +843,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 3600,
-      "accepted": 3466
+      "budget": 3700,
+      "accepted": 3603
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -879,7 +899,7 @@
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
       "budget": 10975,
-      "accepted": 10693
+      "accepted": 10926
     },
     "style-skeuo-engine": {
       "what": "Style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
@@ -909,7 +929,7 @@
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
       "budget": 28250,
-      "accepted": 27544
+      "accepted": 28121
     }
   }
 }
