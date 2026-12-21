@@ -225,7 +225,7 @@ const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.cs
 const pack = (
   await generated("pack-legible", readFileSync(join(ROOT, "tests", "packs", "legible", "legible.css"), "utf8"))
 ).sizes;
-/** The styles of @abgin/styles (preview): each whole style in one file, and its optional engine. */
+/** The styles of @abgin/styles : each whole style in one file, and its optional engine. */
 const STYLES = join(ROOT, "packages", "styles", "dist");
 const styleNames = Object.keys(
   (JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as { designs: Record<string, unknown> }).designs,

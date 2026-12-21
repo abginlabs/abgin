@@ -837,42 +837,42 @@
       "accepted": 504
     },
     "style-neumorphism": {
-      "what": "Preview style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
+      "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
       "budget": 7050,
       "accepted": 6871
     },
     "style-neumorphism-engine": {
-      "what": "Preview style: Neumorphism, its optional engine (@abgin/styles/neumorphism/engine)",
+      "what": "Style: Neumorphism, its optional engine (@abgin/styles/neumorphism/engine)",
       "budget": 2150,
       "accepted": 1727
     },
     "style-clay": {
-      "what": "Preview style: Clay, the whole style in one file (@abgin/styles/clay.css)",
+      "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
       "budget": 8600,
       "accepted": 8573
     },
     "style-clay-engine": {
-      "what": "Preview style: Clay, its optional engine (@abgin/styles/clay/engine)",
+      "what": "Style: Clay, its optional engine (@abgin/styles/clay/engine)",
       "budget": 3250,
       "accepted": 2825
     },
     "style-jelly": {
-      "what": "Preview style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
+      "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
       "budget": 9475,
       "accepted": 9222
     },
     "style-jelly-engine": {
-      "what": "Preview style: Jelly, its optional engine (@abgin/styles/jelly/engine)",
+      "what": "Style: Jelly, its optional engine (@abgin/styles/jelly/engine)",
       "budget": 3700,
       "accepted": 3279
     },
     "style-skeuo": {
-      "what": "Preview style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
+      "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
       "budget": 10975,
       "accepted": 10693
     },
     "style-skeuo-engine": {
-      "what": "Preview style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
+      "what": "Style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
       "budget": 2150,
       "accepted": 1727
     },
@@ -897,7 +897,7 @@
       "accepted": 23566
     },
     "tailwind-all-clay": {
-      "what": "Tailwind plugin: every class, the Clay style on (preview)",
+      "what": "Tailwind plugin: every class, the Clay style on",
       "budget": 28250,
       "accepted": 27544
     }
