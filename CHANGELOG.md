@@ -15,6 +15,8 @@
 - The title of a group of fields is a step larger and bolder than the labels in it.
 - Bars: groups in a toolbar stand 16 px apart where no line parts them, and the title of a sidebar section stands near
   its own items.
+- Dialogs: the title and the text under it stand together, apart from the buttons. In an action sheet, Cancel
+  (`value="cancel"`) stands apart from the choices.
 
 ### Styles
 

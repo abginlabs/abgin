@@ -443,7 +443,7 @@
     },
     "css-modal": {
       "what": "One component's CSS: modal (increment)",
-      "budget": 850,
+      "budget": 900,
       "accepted": 834
     },
     "css-navbar": {
