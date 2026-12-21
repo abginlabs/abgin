@@ -44,7 +44,7 @@ Breadcrumbs don't move. The trail is the same on every visit.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-breadcrumbs-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
-| `--ab-breadcrumbs-gap` | `12px` | The space around each separator |
+| `--ab-breadcrumbs-gap` | `--ab-gap-related` (8px) | The space around each separator |
 
 ## Do and don't
 

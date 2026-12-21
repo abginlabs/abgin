@@ -7,8 +7,8 @@ Glass design language uses the same markup and classes and draws on Apple's publ
 Install the standalone distribution from npm with `npm install @abgin/abgin`. For modular installs or a CDN URL,
 see the [installation guide](docs/INSTALLATION.md).
 
-To start a new app instead, run `npm create @abgin@latest my-app` and pick a starter: a phone app, a dashboard, or a
-landing page ([@abgin/create](packages/create/README.md)).
+To start a new app instead, run `npm create @abgin@latest my-app` and pick a starter (a phone app, a dashboard, or a
+landing page) and one of six looks ([@abgin/create](packages/create/README.md)).
 
 ## Try a component
 
@@ -40,6 +40,7 @@ The [installation guide](docs/INSTALLATION.md) covers selective CSS imports, opt
 and the [public npm Quick Start](docs/INSTALLATION.md#quick-start).
 The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
 To use your brand colors, [make your own theme](docs/THEMES.md) with the theme builder or `@abgin/css/theme`.
+[How Abgin groups things](docs/GROUPING.md) helps you lay out a page: space, surfaces, and one main action.
 [Design languages](docs/DESIGN_LANGUAGES.md) explains how one attribute switches the look between Standard and Glass,
 and [Write a design language](docs/PACKS.md) shows how to make your own.
 The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.

@@ -9,10 +9,10 @@
   .steps {
     --ab-steps-color: var(--ab-color-primary);
     --ab-steps-content: var(--ab-color-primary-content);
-    --ab-steps-track: var(--ab-color-border-strong);
+    --ab-steps-track: var(--ab-connector-color);
     --ab-steps-marker: 1.75rem;
-    --ab-steps-line: 2px;
-    --ab-steps-gap: 0.375rem;
+    --ab-steps-line: var(--ab-connector-width);
+    --ab-steps-gap: var(--ab-gap-tight);
     --ab-steps-font-size: var(--ab-control-text-md);
     --ab-steps-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.5 3.25 3.25L14 5.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
@@ -22,7 +22,8 @@
     grid-auto-flow: column;
     margin: 0;
     padding: 0;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    text-shadow: var(--ab-text-halo, none);
     font-size: var(--ab-steps-font-size);
     line-height: var(--ab-leading-tight);
     list-style: none;
@@ -34,7 +35,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     min-inline-size: 0;
     padding-inline: calc(var(--ab-space) * 1);
     text-align: center;
@@ -50,10 +51,11 @@
     box-sizing: border-box;
     inline-size: var(--ab-steps-marker);
     block-size: var(--ab-steps-marker);
-    border: var(--ab-steps-line) solid var(--ab-steps-track);
+    border: var(--ab-steps-line) solid var(--ab-color-border-strong);
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-color-base-100);
     color: var(--ab-color-muted);
+    text-shadow: none;
     font-size: calc(var(--ab-steps-marker) * 0.45);
     font-weight: var(--ab-weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -80,6 +82,9 @@
 
   /* Done: every step before the current one. The check is cut out of the circle, so it takes the color of the page. */
   .steps > li:where(:has(~ li[aria-current="step"])) {
+    /* A disc behind the circle: over a picture the check keeps the color of the page. */
+    background: radial-gradient(closest-side, var(--ab-color-base-100) 90%, transparent 0)
+      var(--ab-private-steps-at, 50%) 0 / var(--ab-steps-marker) var(--ab-steps-marker) no-repeat;
     color: var(--ab-color-base-content);
   }
   .steps > li:where(:has(~ li[aria-current="step"]))::before {
@@ -110,7 +115,7 @@
   /* A note under the name. */
   .steps > li small {
     display: block;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: smaller;
     font-weight: var(--ab-weight-regular);
   }
@@ -145,14 +150,19 @@
     grid-auto-rows: auto;
   }
   .steps-vertical > li {
+    --ab-private-steps-at: calc(50% - 50% * var(--ab-direction-sign));
     /* Room above the name so that its first line sits level with the middle of the circle. */
     --ab-private-steps-lift: max(0px, (var(--ab-steps-marker) - 1lh) / 2);
 
     display: block;
     min-block-size: var(--ab-steps-marker);
-    padding-block: var(--ab-private-steps-lift) calc(var(--ab-space) * 5);
-    padding-inline: calc(var(--ab-steps-marker) + var(--ab-space) * 3) 0;
+    padding-block: var(--ab-private-steps-lift) var(--ab-gap-group);
+    padding-inline: calc(var(--ab-steps-marker) + var(--ab-gap-related)) 0;
     text-align: start;
+  }
+  /* Room for a line to the next circle, also under a name of one line. */
+  .steps-vertical > li:where(:not(:last-child)) {
+    min-block-size: calc(var(--ab-steps-marker) + var(--ab-steps-gap) * 2 + var(--ab-gap-group));
   }
   .steps-vertical > li:last-child {
     padding-block-end: 0;

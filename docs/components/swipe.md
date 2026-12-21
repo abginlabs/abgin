@@ -103,7 +103,7 @@ With reduced motion the script moves the row at once. A finger still moves it, b
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-swipe-action-size` | `4.5rem` | The narrowest an action gets |
-| `--ab-swipe-gap` | `8px` | The space between the actions |
+| `--ab-swipe-gap` | `--ab-gap-related` (8px) | The space between the actions |
 | `--ab-swipe-padding` | `8px` | The space around the actions, inside the row |
 | `--ab-swipe-radius` | pill | The corners of the actions |
 | `--ab-swipe-text` | footnote size | The size of the action labels |

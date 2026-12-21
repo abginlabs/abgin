@@ -31,7 +31,10 @@
         ),
       transparent
     );
-    --ab-btn-bg: var(--ab-private-btn-tint, var(--ab-private-in-glass, var(--ab-material-control-fill)));
+    --ab-btn-bg: var(
+      --ab-private-btn-tint,
+      var(--ab-private-btn-on-bg, var(--ab-private-in-glass, var(--ab-material-control-fill)))
+    );
     --ab-private-btn-floor: initial; /* each semantic color uses its own floor (below) */
     /* Design fill for GPU tiers: the same tint without the legibility floor; the engine adds tint per pixel
        where the measured backdrop needs it (D-58). Not used by the CSS material itself. */

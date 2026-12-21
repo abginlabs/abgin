@@ -423,7 +423,8 @@ for (const name of selected) {
 }
 
 /**
- * Installs the packed @abgin/create, makes an app from each of its starters with its own command, installs each app
+ * Installs the packed @abgin/create, makes an app from each of its starters with its own command, and one in a style
+ * of @abgin/styles, installs each app
  * from the tarballs, and builds it the way a new user would (`npm run build`: type check, then Vite).
  */
 function create(): void {
@@ -441,15 +442,22 @@ function create(): void {
   const starters = JSON.parse(
     readFileSync(join(cli, "node_modules", "@abgin", "create", "templates", "templates.json"), "utf8"),
   ) as { starters: { name: string }[] };
-  for (const { name } of starters.starters) {
+  const apps: { name: string; args: string[] }[] = [
+    ...starters.starters.map(({ name }) => ({ name, args: ["--template", name] })),
+    { name: "landing-clay", args: ["--template", "landing", "--style", "clay"] },
+  ];
+  for (const { name, args } of apps) {
     const result: ExampleResult = { name: `create-${name}`, steps: [], assets: [], abginPackages: {} };
     results.push(result);
     const dir = join(WORK, `create-${name}`);
     if (
       !step(
         result,
-        `npm create @abgin -- --template ${name}`,
-        () => run(process.execPath, [command, dir, "--template", name], WORK).trim().split("\n")[1],
+        `npm create @abgin -- ${args.join(" ")}`,
+        () =>
+          run(process.execPath, [command, dir, ...args], WORK)
+            .trim()
+            .split("\n")[1],
       )
     )
       continue;

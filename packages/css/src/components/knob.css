@@ -34,7 +34,7 @@
 
     display: inline-grid;
     justify-items: center;
-    gap: calc(var(--ab-space) * 1);
+    gap: var(--ab-gap-tight);
     min-inline-size: var(--ab-knob-size);
     color: var(--ab-color-base-content);
     vertical-align: top;

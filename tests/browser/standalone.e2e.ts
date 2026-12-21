@@ -58,7 +58,11 @@ test("importing does nothing; start() mounts once; stop() releases everything", 
     (await window.app.toaster()).show("Saved.");
   });
   await expect(page.locator(".toast")).toContainText("Saved.");
-  expect(requested.filter((p) => /glass|engine|webgl|motion/.test(p))).toEqual([]);
+  // Nothing of glass. The toast brings the small motion helpers it moves with; the motion of glass is motion-scene.
+  expect(requested.filter((p) => /glass|engine|webgl|optics|motion-scene/.test(p))).toEqual([]);
+  expect(requested.filter((p) => p.includes("motion")).map((p) => p.replace(/-[\w-]{8}\.js$/, ""))).toEqual([
+    "chunks/motion",
+  ]);
 
   await page.evaluate(() => {
     window.app.stop();

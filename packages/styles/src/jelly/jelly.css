@@ -1,5 +1,5 @@
 /*
-  Jelly, a style of @abgin/styles (preview): @abgin/styles/jelly.css, or base.css and the patches one by one. Its
+  Jelly, a style of @abgin/styles: @abgin/styles/jelly.css, or base.css and the patches one by one. Its
   rounded typeface is Nunito when the page loads @abgin/styles/fonts/nunito.css, and the system's rounded font when not.
 
   The idea: jelly sweets. The things you press (buttons, chips, switches, checks, tiles, badges, the fill of a slider)
@@ -118,33 +118,24 @@
     );
 
     /* Jelly's colors: deep and saturated, so a white label reads on them in both themes and both modes. */
-    --ab-color-primary: oklch(53% 0.2 260);
+    --ab-color-primary: oklch(49.5% 0.2 260);
     --ab-color-primary-content: oklch(99% 0.01 260);
-    --ab-color-secondary: oklch(55% 0.22 352);
+    --ab-color-secondary: oklch(53% 0.22 352);
     --ab-color-secondary-content: oklch(99% 0.01 352);
     --ab-color-accent: oklch(51% 0.23 300);
     --ab-color-accent-content: oklch(99% 0.01 300);
-    --ab-color-info: oklch(51% 0.12 225);
+    --ab-color-info: oklch(47% 0.11 225);
     --ab-color-info-content: oklch(99% 0.01 225);
-    --ab-color-success: oklch(51% 0.15 150);
+    --ab-color-success: oklch(46.5% 0.15 150);
     --ab-color-success-content: oklch(99% 0.01 150);
     --ab-color-warning: oklch(80% 0.16 72);
     --ab-color-warning-content: oklch(26% 0.07 60);
-    --ab-color-error: oklch(54% 0.21 25);
+    --ab-color-error: oklch(52.5% 0.21 25);
     --ab-color-error-content: oklch(99% 0.01 25);
     --ab-color-neutral: light-dark(oklch(38% 0.05 272), oklch(86% 0.03 275));
     --ab-color-neutral-content: light-dark(oklch(99% 0.01 272), oklch(22% 0.05 275));
     /* As text, each color takes some ink, so it reads at AA on the page and on its own tint; warning is too light for
-       text: more than half ink. --jl-ink-share is the same share for Jelly's own colored text. */
-    --ab-private-ink-primary: 30%;
-    --ab-private-ink-secondary: 30%;
-    --ab-private-ink-accent: 30%;
-    --ab-private-ink-info: 30%;
-    --ab-private-ink-success: 30%;
-    --ab-private-ink-warning: 60%;
-    --ab-private-ink-error: 30%;
-    --ab-private-ink-neutral: 30%;
-    --jl-ink-share: 30%;
+       text: more than half ink. The shares are below, with the tints. */
 
     /* The page and its surfaces. */
     --ab-color-base-100: var(--jl-page);
@@ -154,6 +145,8 @@
     --ab-color-muted: var(--jl-soft-ink);
     --ab-color-border: light-dark(oklch(89% 0.03 265), oklch(34% 0.05 278));
     --ab-color-border-strong: light-dark(oklch(78% 0.05 265), oklch(46% 0.06 278));
+    --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
+    --ab-connector-color: var(--ab-color-border-strong);
     --ab-color-scrim: light-dark(oklch(35% 0.08 270 / 0.3), oklch(5% 0.03 278 / 0.6));
 
     /* How high raised surfaces look: every component's own shadow comes from these. */
@@ -180,32 +173,6 @@
         oklch(90% 0.09 165 / 0) 70%
       );
     background-attachment: fixed;
-  }
-
-  /* In dark, colored text on a piece takes more of the light ink, so it reads on the deep jelly too. */
-  [data-design="jelly"][data-theme="dark"],
-  [data-design="jelly"] [data-theme="dark"] {
-    --ab-private-ink-primary: 55%;
-    --ab-private-ink-secondary: 55%;
-    --ab-private-ink-accent: 55%;
-    --ab-private-ink-info: 55%;
-    --ab-private-ink-success: 55%;
-    --ab-private-ink-error: 55%;
-    --ab-private-ink-neutral: 55%;
-    --jl-ink-share: 55%;
-  }
-  @media (prefers-color-scheme: dark) {
-    [data-design="jelly"][data-theme="auto"],
-    [data-design="jelly"] [data-theme="auto"] {
-      --ab-private-ink-primary: 55%;
-      --ab-private-ink-secondary: 55%;
-      --ab-private-ink-accent: 55%;
-      --ab-private-ink-info: 55%;
-      --ab-private-ink-success: 55%;
-      --ab-private-ink-error: 55%;
-      --ab-private-ink-neutral: 55%;
-      --jl-ink-share: 55%;
-    }
   }
 
   /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none). --jl-height
@@ -251,9 +218,9 @@
     );
     /* The wet shine across the top and the sharp glint in it, toward the light; the light pooled at the bottom. */
     --jl-shine: radial-gradient(
-      46% 52% at calc(50% - 10% * var(--jl-sx)) 2%,
+      46% 40% at calc(50% - 10% * var(--jl-sx)) 0%,
       oklch(100% 0 0 / 0.82),
-      oklch(100% 0 0 / 0.22) 78%,
+      oklch(100% 0 0 / 0.12) 78%,
       oklch(100% 0 0 / 0) 84%
     );
     /* The glint sits near the corner that faces the light, a little in from the edge, clear of the label. */
@@ -286,6 +253,22 @@
       0.18em 0.1em at var(--jl-glint-x) var(--jl-glint-y),
       oklch(100% 0 0 / 0.9) 45%,
       oklch(100% 0 0 / 0) 100%
+    );
+  }
+  /* Where the letters fill most of the piece, the shine stays in the top quarter, clear of them, and the lighter end of
+     the body starts under them. */
+  [data-design="jelly"] :where(.badge, .tabbar-badge, .chip) {
+    --jl-body: linear-gradient(
+      color-mix(in oklab, var(--jl-deep) calc(var(--jl-a-top) * 100%), transparent),
+      color-mix(in oklab, var(--jl-tone) calc(var(--jl-a-mid) * 100%), transparent) 30% 78%,
+      color-mix(in oklab, var(--jl-lite) calc(var(--jl-a-low) * 100%), transparent)
+    );
+    --jl-pool: radial-gradient(70% 30% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
+    --jl-shine: radial-gradient(
+      46% 26% at calc(50% - 10% * var(--jl-sx)) 0%,
+      oklch(100% 0 0 / 0.7),
+      oklch(100% 0 0 / 0.1) 78%,
+      oklch(100% 0 0 / 0) 84%
     );
   }
 
@@ -475,6 +458,11 @@
     --ab-surface-container-edge: transparent;
     --ab-surface-container-shadow: var(--jl-still);
 
+    /* region: lists, accordions, tables. Still jelly panels, lower than a card. */
+    --ab-surface-region-fill: var(--jl-slab);
+    --ab-surface-region-edge: transparent;
+    --ab-surface-region-shadow: var(--jl-still-sm);
+
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Set into the panel. */
     --ab-surface-well-fill: var(--jl-well);
     --ab-surface-well-edge: transparent;
@@ -484,7 +472,20 @@
   /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. Clear jelly with a little
      of the color in it; in dark, mixed into a quieter base so each color keeps its own hue. */
   [data-design="jelly"],
-  [data-design="jelly"] [data-theme] {
+  [data-design="jelly"] :is([data-theme], [data-material]) {
+    /* The share of ink in each color as text: some, and in dark most of it, so it reads on the deep jelly too. Said
+       again where a material starts (data-material on a bar, say): there Glass sets its
+       own, and in this style they stay the style's. */
+    --jl-ink-all: calc(30% + 40% * var(--ab-private-dark));
+    --jl-ink-share: var(--jl-ink-all);
+    --ab-private-ink-primary: var(--jl-ink-all);
+    --ab-private-ink-secondary: var(--jl-ink-all);
+    --ab-private-ink-accent: var(--jl-ink-all);
+    --ab-private-ink-info: var(--jl-ink-all);
+    --ab-private-ink-success: var(--jl-ink-all);
+    --ab-private-ink-warning: max(60%, var(--jl-ink-all));
+    --ab-private-ink-error: var(--jl-ink-all);
+    --ab-private-ink-neutral: var(--jl-ink-all);
     --jl-tint-base: light-dark(var(--jl-clear), oklch(30% 0.04 278 / var(--jl-clear-a)));
   }
   [data-design="jelly"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
@@ -545,7 +546,7 @@
     :where(
       .card,
       .stat,
-      .modal,
+      .modal-box,
       .sheet,
       .drawer,
       .toast,
@@ -553,7 +554,6 @@
       .menu,
       .navbar,
       .toolbar,
-      .appbar,
       .command,
       .accordion,
       .table

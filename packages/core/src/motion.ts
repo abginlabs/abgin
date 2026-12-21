@@ -291,3 +291,131 @@ export function animate(step: MotionStep): () => void {
     }
   };
 }
+
+// Groups: several things that move as one, so people see they belong together (COMPONENT_STANDARD.md, Motion).
+
+/** Where a group comes from or goes to. The inline sides follow the direction of the text. */
+export type GroupSide = "inline-start" | "inline-end" | "block-start" | "block-end";
+
+export interface GroupOptions {
+  /** Default: `block-start` for a group that comes in, `inline-end` for one that leaves. */
+  readonly side?: GroupSide;
+}
+
+export interface LeaveOptions extends GroupOptions {
+  /** Takes the items out of the page. Give it when a framework owns them; by default each is removed. */
+  readonly remove?: () => void;
+}
+
+/**
+ * When item `index` of `count` starts, in milliseconds: `step` after the one before it, or sooner in a long group, so the
+ * last one starts within `room`.
+ */
+export function staggerOf(index: number, count: number, step: number, room: number): number {
+  if (count < 2 || !(step > 0) || !(room > 0)) return 0;
+  return index * Math.min(step, room / (count - 1));
+}
+
+/** How far a group travels, in pixels. */
+const COMES = 8;
+const LEAVES = 32;
+/** The glides that run, so a new one takes over from where the item is. */
+const glides = /* @__PURE__ */ new WeakMap<Element, Animation>();
+
+/** Animates with the easing of a token, or with a plain one where the browser doesn't know it. */
+function play(element: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOptions, easing: string): Animation {
+  try {
+    return element.animate(frames, { ...options, easing: easing.trim() || "ease-out" });
+  } catch {
+    return element.animate(frames, { ...options, easing: "ease-out" });
+  }
+}
+
+/** One fade and a short way, each item a moment after the one before it, all within `--ab-duration-slow`. */
+function travel(
+  items: readonly HTMLElement[],
+  side: GroupSide,
+  distance: number,
+  out: boolean,
+): Promise<readonly Animation[]> {
+  const [first] = items;
+  if (!first) return Promise.resolve([]);
+  const style = getComputedStyle(first);
+  const ms = (name: string, fallback: number): number => seconds(style.getPropertyValue(name), fallback / 1000) * 1000;
+  const scale = motionScale(first);
+  const slow = ms("--ab-duration-slow", 320);
+  const duration = out ? ms("--ab-duration-fast", 120) : ms("--ab-duration-normal", 200);
+  const step = ms("--ab-motion-stagger", 30);
+  const sign = side.endsWith("start") ? -1 : 1;
+  const rtl = style.direction === "rtl" ? -1 : 1;
+  const way = scale === 0 ? 0 : sign * distance;
+  const away = side.startsWith("inline") ? `${String(way * rtl)}px 0px` : `0px ${String(way)}px`;
+  const gone = { opacity: 0, translate: away };
+  const running = items.map((item, i) =>
+    play(
+      item,
+      out ? [{}, gone] : [gone, {}],
+      {
+        // With reduced motion only a short fade stays, and all of them fade at once.
+        duration: scale === 0 ? ms("--ab-duration-reduced", 80) : duration * scale,
+        delay: staggerOf(i, items.length, step, slow - duration) * scale,
+        fill: out ? "forwards" : "backwards",
+      },
+      style.getPropertyValue(out ? "--ab-ease-standard" : "--ab-ease-emphasized"),
+    ),
+  );
+  return Promise.allSettled(running.map((one) => one.finished)).then(() => running);
+}
+
+/** Items that were just added come in one after another, as one group. Resolves when the last one is in place. */
+export async function enterTogether(items: Iterable<HTMLElement>, options: GroupOptions = {}): Promise<void> {
+  await travel([...items], options.side ?? "block-start", COMES, false);
+}
+
+/**
+ * Items leave to the same side, one after another, and are then taken out of the page; what stays closes the gap as one.
+ * They can't be used on their way out. Move the focus first when it is in one of them.
+ */
+export async function leaveTogether(items: Iterable<HTMLElement>, options: LeaveOptions = {}): Promise<void> {
+  const leaving = [...items];
+  for (const item of leaving) item.inert = true;
+  const running = await travel(leaving, options.side ?? "inline-end", LEAVES, true);
+  const stay = new Set<HTMLElement>();
+  for (const parent of new Set(leaving.map((item) => item.parentElement)))
+    for (const child of parent?.children ?? [])
+      if (child instanceof HTMLElement && !leaving.includes(child)) stay.add(child);
+  moveTogether(stay, () => {
+    if (options.remove) options.remove();
+    else for (const item of leaving) item.remove();
+  });
+  // An item the application kept is itself again.
+  for (const one of running) one.cancel();
+  for (const item of leaving) item.inert = false;
+}
+
+/** Makes a change to the page, and lets `items` glide on one spring from where they were to where they are now. */
+export function moveTogether(items: Iterable<HTMLElement>, change: () => void): void {
+  const from = [...items].map((item) => [item, item.getBoundingClientRect()] as const);
+  for (const [item] of from) glides.get(item)?.cancel();
+  change();
+  const first = from.find(([item]) => item.isConnected)?.[0];
+  const scale = first ? motionScale(first) : 0;
+  if (!first || scale === 0) return;
+  const style = getComputedStyle(first);
+  const duration = seconds(style.getPropertyValue("--ab-spring-snappy-duration"), 0.4) * 1000 * scale;
+  const easing = style.getPropertyValue("--ab-spring-snappy");
+  const moved = from.map(([item, was]) => {
+    const now = item.getBoundingClientRect();
+    return [item, was.left - now.left, was.top - now.top] as const;
+  });
+  for (const [item, x, y] of moved) {
+    if (!item.isConnected || Math.abs(x) + Math.abs(y) < 0.5) continue;
+    const glide = play(
+      item,
+      [{ translate: `${String(x)}px ${String(y)}px` }, { translate: "0px 0px" }],
+      { duration, composite: "add" },
+      easing,
+    );
+    glides.set(item, glide);
+  }
+}

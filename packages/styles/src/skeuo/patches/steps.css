@@ -2,9 +2,6 @@
    are lit in their color; the ones to come are dark. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .steps {
-    --ab-steps-track: var(--sk-groove);
-  }
   [data-design="skeuo"] .steps > li::before {
     border-color: transparent;
     box-shadow: var(--sk-sink-sm);

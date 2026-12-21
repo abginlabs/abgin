@@ -10,7 +10,7 @@
 }
 
 .screens-example-body > * + * {
-  margin-block-start: 1rem;
+  margin-block-start: var(--ab-gap-group);
 }
 
 /* The spinner of pull to refresh sits above the content, out of the flow. */
@@ -23,7 +23,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
   color: var(--ab-color-muted);
   font-size: 0.875rem;
 }
@@ -31,7 +31,7 @@
 .screens-example-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 1rem;
+  gap: var(--ab-gap-group);
 }
 
 .screens-example-trip {
@@ -61,5 +61,6 @@
 
 .screens-example-hero {
   block-size: 14rem;
+  /* stylelint-disable-next-line abgin/named-gap -- the picture runs under the app bar */
   margin-block-start: -4rem;
 }

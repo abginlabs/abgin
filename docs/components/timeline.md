@@ -70,11 +70,11 @@ event is in the past.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-timeline-color` | gray | The color of the dots and icons |
-| `--ab-timeline-track` | `--ab-color-border` | The line between events |
+| `--ab-timeline-track` | `--ab-connector-color` | The line between events |
 | `--ab-timeline-dot` | `0.75rem` | The size of a dot |
 | `--ab-timeline-icon` | `1.75rem` | The size of an icon's circle, and the width of the column the dots sit in |
-| `--ab-timeline-line` | `2px` | The thickness of the line, and of the edge of a hollow dot |
-| `--ab-timeline-gap` | `--ab-space` × 6 | The space between events |
+| `--ab-timeline-line` | `--ab-connector-width` (2px) | The thickness of the line, and of the edge of a hollow dot |
+| `--ab-timeline-gap` | `--ab-gap-group` (16px) | The space between events |
 | `--ab-timeline-font-size` | `--ab-text-md` | The size of the text |
 
 ## Do and don't

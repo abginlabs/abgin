@@ -6,7 +6,11 @@
   }
   [data-design="jelly"] .sidebar {
     --ab-sidebar-current-bg: color-mix(in oklab, var(--ab-sidebar-color, var(--ab-color-primary)) 14%, var(--jl-slab));
-    --ab-sidebar-current-fg: var(--ab-sidebar-color, var(--ab-color-primary));
+    --ab-sidebar-current-fg: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--jl-ink-share),
+      var(--ab-sidebar-color, var(--ab-color-primary))
+    );
   }
   [data-design="jelly"] .sidebar-item[aria-current]:not([aria-current="false"]) {
     box-shadow: var(--jl-chosen);

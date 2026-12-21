@@ -2,9 +2,6 @@
    come are dark. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .timeline {
-    --ab-timeline-track: var(--sk-groove);
-  }
   [data-design="skeuo"] .timeline > li::before {
     background-image: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.35), transparent 70%);
     box-shadow:

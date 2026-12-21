@@ -33,7 +33,7 @@
   :where(.screen-back) {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 0.5);
+    gap: var(--ab-gap-tight);
   }
   /* A card that grows into its screen gives a little under the finger first, as on iOS. */
   .screen-zoom {

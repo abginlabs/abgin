@@ -4,7 +4,7 @@
 @layer abgin.components {
   .field {
     --ab-field-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-field-gap: calc(var(--ab-space) * 1.5);
+    --ab-field-gap: var(--ab-gap-tight);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -15,8 +15,18 @@
     border: 0;
   }
 
+  /* A group. Choices such as radio buttons are the items of one group; fields with labels of their own stand further
+     apart, so each label belongs to its own field at a glance. */
+  .field:where(:has(> .field-inline)) {
+    --ab-field-gap: var(--ab-gap-related);
+  }
+  .field:where(:has(> .field:not(.field-inline))) {
+    --ab-field-gap: var(--ab-gap-group);
+  }
+
   .field-label {
     color: var(--ab-color-base-content);
+    text-shadow: var(--ab-text-halo, none);
     font-size: var(--ab-field-font-size);
     font-weight: var(--ab-weight-medium);
     line-height: var(--ab-leading-normal);
@@ -25,7 +35,13 @@
   /* A <legend> is no grid item: it makes its own distance. */
   .field-label:where(legend) {
     padding: 0;
-    margin-block-end: var(--ab-field-gap);
+    margin-block-end: min(var(--ab-field-gap), var(--ab-gap-related));
+  }
+
+  /* The title of a group of fields stands above their labels, so it looks it: a step larger and bolder. */
+  .field:where(:has(> .field:not(.field-inline))) > .field-label:where(legend) {
+    font-size: calc(var(--ab-field-font-size) * 1.1429);
+    font-weight: var(--ab-weight-semibold);
   }
 
   .field-hint,
@@ -34,15 +50,23 @@
     font-size: calc(var(--ab-field-font-size) * 0.9286);
     line-height: var(--ab-leading-normal);
     overflow-wrap: anywhere;
+    text-shadow: var(--ab-text-halo, none);
   }
   .field-hint {
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+  }
+  /* Under a control you type in, they start where its text starts: the edge of the text goes on down. */
+  .field:where(
+      :has(> :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])))
+    )
+    > :where(.field-hint, .field-error) {
+    padding-inline-start: calc(var(--ab-private-padding, var(--ab-control-padding-md)) * 0.75 + var(--ab-border-width));
   }
 
   /* The message and its mark carry the error; the color only adds to them. */
   .field-error {
     display: flex;
-    gap: calc(var(--ab-space) * 1.5);
+    gap: var(--ab-gap-tight);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
     font-weight: var(--ab-weight-medium);
   }
@@ -54,6 +78,7 @@
     place-content: center;
     inline-size: 1.25em;
     block-size: 1.25em;
+    /* stylelint-disable-next-line abgin/named-gap -- centers the mark on the first line of text */
     margin-block-start: 0.125em;
     border: 1.5px solid currentcolor;
     border-radius: var(--ab-radius-pill);
@@ -75,8 +100,9 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    column-gap: calc(var(--ab-space) * 2.5);
+    column-gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
+    text-shadow: var(--ab-text-halo, none);
   }
   .field-inline > .field-label {
     flex: 1 1 8rem;

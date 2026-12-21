@@ -1,5 +1,5 @@
-/* Pagination, Neumorphism: every page you can go to is a small raised key; the page you are on is pressed in, its
-   number in the primary color. A key sinks on the same calm spring as a button. */
+/* Pagination, Neumorphism: every page you can go to is a small raised key; the page you are on is pressed in and
+   fills with the color. A key sinks on the same calm spring as a button. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .pagination :is(a, button) {
@@ -19,17 +19,12 @@
   }
   [data-design="neumorphism"] .pagination [aria-current="page"] {
     --nm-depth: -1;
-    background-image: var(--nm-face);
-  }
-  [data-design="neumorphism"] .pagination [aria-current="page"] {
+    --nm-dip-lo: oklch(0% 0 0 / 0.35);
+    --nm-dip-hi: oklch(100% 0 0 / 0.22);
     border-color: transparent;
-    background-color: var(--nm-bg);
-    color: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--nm-ink),
-      var(--ab-pagination-color, var(--ab-color-primary))
-    );
-    font-weight: var(--ab-weight-semibold);
+    background-color: var(--ab-pagination-color, var(--ab-color-primary));
+    background-image: var(--nm-jewel-face);
+    color: var(--ab-pagination-content, var(--ab-color-primary-content));
   }
   @media (forced-colors: active) {
     [data-design="neumorphism"] .pagination [aria-current="page"] {

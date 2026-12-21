@@ -45,7 +45,7 @@ Fields never move or grow, so text stays where you are typing.
 | State | Markup | Look |
 |---|---|---|
 | Disabled | `disabled` | Muted text on a filled field, legible |
-| Read-only | `readonly` | A dashed border; the text can be focused, selected, and copied |
+| Read-only | `readonly` | A flat box with a dashed line, in every style; the text can be focused, selected, and copied |
 | Required | `required` | The mark is the [field's](field.md) |
 | Invalid | `aria-invalid="true"`, `:user-invalid` | A thicker border in the error color; the message is the field's |
 

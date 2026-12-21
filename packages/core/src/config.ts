@@ -295,9 +295,15 @@ export function configure(options: ConfigureOptions, target: ConfigureTarget = {
   }
 }
 
+/** The prefixes read in this task. */
+let prefixes: Map<unknown, string> | null = null;
+
 /**
  * Reads the class prefix that the loaded CSS declares (`--ab-prefix`), so JavaScript and CSS cannot disagree
  * (BUILD_AND_DISTRIBUTION.md section 5). Returns `""` outside a browser or when the CSS sets none.
+ *
+ * An answer holds until the current task ends. Behaviors start one after another and each writes to the page, so asking
+ * the browser every time would cost a style pass of the whole page for each component.
  */
 export function readPrefix(root?: unknown): string {
   const g = globalThis as {
@@ -306,7 +312,17 @@ export function readPrefix(root?: unknown): string {
   };
   const element = root ?? g.document?.documentElement;
   if (!element || typeof g.getComputedStyle !== "function") return "";
+  const known = prefixes?.get(element);
+  if (known !== undefined) return known;
   const raw = g.getComputedStyle.call(globalThis, element).getPropertyValue("--ab-prefix").trim();
   const value = raw.replace(/^(["'])(.*)\1$/, "$2");
-  return PREFIX.test(value) ? value : "";
+  const prefix = PREFIX.test(value) ? value : "";
+  if (!prefixes) {
+    prefixes = new Map();
+    queueMicrotask(() => {
+      prefixes = null;
+    });
+  }
+  prefixes.set(element, prefix);
+  return prefix;
 }

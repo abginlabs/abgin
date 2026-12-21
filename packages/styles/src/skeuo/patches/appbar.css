@@ -15,8 +15,8 @@
   }
   [data-design="skeuo"] .appbar-group {
     --ab-appbar-shadow: var(--sk-sink-sm);
-    gap: 0.25rem;
-    padding: 0.25rem;
+    gap: var(--ab-gap-tight);
+    padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
     background-image: none;
   }
   [data-design="skeuo"] .appbar-group > .appbar-button {

@@ -3,9 +3,6 @@
    an outline card has a fine rim of its color. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .card {
-    --ab-card-shadow: 0 0 transparent;
-  }
   @media not (forced-colors: active) {
     [data-design="neumorphism"] .card {
       --ab-card-border: transparent;

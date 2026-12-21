@@ -31,7 +31,7 @@ Element: a `<div>`, or any element that holds other things. JavaScript: none.
 | `stack-layered` | Things go on top of each other in the same place, the last one on top, such as text over a picture |
 | `stack-spacer` | A part: an empty `<span>` that takes all the room that is left, so what comes after it goes to the far end |
 | `stack-start`, `stack-center`, `stack-end` | Line things up across the stack: at the start, in the middle, or at the end. In a layered stack, both ways |
-| `stack-xs`, `stack-sm`, `stack-md`, `stack-lg`, `stack-xl` | The space between things; `md` is the default, 12 px |
+| `stack-xs`, `stack-sm`, `stack-md`, `stack-lg`, `stack-xl` | The space between things, by the names of the [gaps](../spec/DESIGN_TOKENS.md#gaps): tight (6 px), related (8 px), group (16 px), section (32 px), and page (64 px). `md` is the default |
 
 ## Three kinds of stack
 
@@ -52,7 +52,7 @@ Element: a `<div>`, or any element that holds other things. JavaScript: none.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-stack-gap` | `--ab-space` × 3 | The space between things |
+| `--ab-stack-gap` | `--ab-gap-group` (16px) | The space between things |
 
 ## Do and don't
 

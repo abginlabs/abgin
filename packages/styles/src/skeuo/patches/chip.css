@@ -23,15 +23,12 @@
     transform: none;
   }
   [data-design="skeuo"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --sk-tone: var(--ab-private-chip-on);
     --sk-height: 0.25;
+    --sk-lit: 1;
     --ab-private-chip-bg: transparent;
     --ab-private-chip-fg: var(--ab-private-chip-text);
     --ab-chip-border: transparent;
-    box-shadow:
-      var(--sk-object),
-      inset 0 0 0 1px color-mix(in oklab, var(--sk-tone) 55%, transparent),
-      inset 0 0 8px color-mix(in oklab, var(--sk-tone) 30%, transparent),
-      0 0 10px -2px color-mix(in oklab, var(--sk-tone) 60%, transparent);
     text-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
   }
   [data-design="skeuo"] .chip:has(> input:focus-visible) {

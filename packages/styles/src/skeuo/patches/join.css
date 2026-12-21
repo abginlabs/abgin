@@ -2,9 +2,9 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .join {
-    gap: 0.3rem;
-    padding: 0.3rem;
-    border-radius: calc(var(--ab-radius-control) + 0.3rem);
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-tight);
+    border-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     background-color: var(--sk-well);
     box-shadow: var(--sk-sink-sm);
   }

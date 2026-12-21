@@ -1,5 +1,5 @@
 /*
-  Skeuo, a style of @abgin/styles (preview): @abgin/styles/skeuo.css, or base.css and the patches one by one.
+  Skeuo, a style of @abgin/styles: @abgin/styles/skeuo.css, or base.css and the patches one by one.
 
   The idea: studio hardware. The page is a machined chassis and panels are plates fixed onto it, with a fine matte grain.
   Things you press are keys: a cap with a lit top edge and a real side under it, that travels down 2px when pressed and
@@ -119,16 +119,6 @@
     --ab-color-error-content: light-dark(oklch(99% 0.01 25), oklch(20% 0.05 25));
     --ab-color-neutral: light-dark(oklch(36% 0.02 270), oklch(86% 0.012 275));
     --ab-color-neutral-content: light-dark(oklch(99% 0.005 270), oklch(24% 0.02 275));
-    --ab-private-ink-primary: 30%;
-    --ab-private-ink-secondary: 45%;
-    --ab-private-ink-accent: 20%;
-    --ab-private-ink-info: 55%;
-    --ab-private-ink-success: 45%;
-    --ab-private-ink-warning: 70%;
-    --ab-private-ink-error: 25%;
-    --ab-private-ink-neutral: 20%;
-    --sk-ink-share: 40%;
-
     /* The chassis and its plates. */
     --ab-color-base-100: var(--sk-plate-face);
     --ab-color-base-200: light-dark(oklch(95.5% 0.004 265), oklch(35% 0.022 278));
@@ -137,6 +127,8 @@
     --ab-color-muted: var(--sk-soft-ink);
     --ab-color-border: light-dark(oklch(88% 0.008 265), oklch(30% 0.018 278));
     --ab-color-border-strong: light-dark(oklch(74% 0.012 265), oklch(52% 0.022 278));
+    --ab-color-separator: var(--sk-edge);
+    --ab-connector-color: var(--ab-color-border-strong);
     --ab-color-scrim: light-dark(oklch(40% 0.02 265 / 0.3), oklch(6% 0.01 278 / 0.6));
 
     /* How high raised surfaces look: every component's own shadow comes from these. */
@@ -151,33 +143,20 @@
     background-attachment: fixed;
   }
 
-  /* On slate the colors are bright, but a key face is not dark: colored text takes a good share of the light ink, so
-     it reads. */
-  [data-design="skeuo"][data-theme="dark"],
-  [data-design="skeuo"] [data-theme="dark"] {
-    --ab-private-ink-primary: 60%;
-    --ab-private-ink-secondary: 60%;
-    --ab-private-ink-accent: 60%;
-    --ab-private-ink-info: 60%;
-    --ab-private-ink-success: 60%;
-    --ab-private-ink-warning: 60%;
-    --ab-private-ink-error: 60%;
+  /* The share of ink in each color as text, so it reads. On slate the colors are bright, but a key face is not dark:
+     there they take a good share of the light ink. Said again where a material starts (data-material on a bar, say):
+     there Glass sets its own, and in this style they stay the style's. */
+  [data-design="skeuo"],
+  [data-design="skeuo"] :is([data-theme], [data-material]) {
+    --ab-private-ink-primary: calc(30% + 30% * var(--ab-private-dark));
+    --ab-private-ink-secondary: calc(45% + 15% * var(--ab-private-dark));
+    --ab-private-ink-accent: calc(20% + 43% * var(--ab-private-dark));
+    --ab-private-ink-info: calc(55% + 5% * var(--ab-private-dark));
+    --ab-private-ink-success: calc(45% + 15% * var(--ab-private-dark));
+    --ab-private-ink-warning: calc(70% - 10% * var(--ab-private-dark));
+    --ab-private-ink-error: calc(25% + 38% * var(--ab-private-dark));
     --ab-private-ink-neutral: 20%;
-    --sk-ink-share: 45%;
-  }
-  @media (prefers-color-scheme: dark) {
-    [data-design="skeuo"][data-theme="auto"],
-    [data-design="skeuo"] [data-theme="auto"] {
-      --ab-private-ink-primary: 60%;
-      --ab-private-ink-secondary: 60%;
-      --ab-private-ink-accent: 60%;
-      --ab-private-ink-info: 60%;
-      --ab-private-ink-success: 60%;
-      --ab-private-ink-warning: 60%;
-      --ab-private-ink-error: 60%;
-      --ab-private-ink-neutral: 20%;
-      --sk-ink-share: 45%;
-    }
+    --sk-ink-share: calc(40% + 5% * var(--ab-private-dark));
   }
 
   /* A key, built on the element from its own color (--sk-tone, the light it shows when it is on). --sk-height is how
@@ -227,9 +206,9 @@
   }
 
   [data-design="skeuo"] {
-    /* A chosen row (menus, lists, sidebars): a thin line of light down its start and a faint glow. */
+    /* A chosen row (menus, lists, sidebars): a faint edge and glow of light; the line down its start is the component's. */
     --sk-chosen:
-      inset 3px 0 0 var(--ab-color-primary), 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
       0 0 12px -4px color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
     /* The dials' starting point: machined, a little rounded. data-shape and data-density win. */
     --ab-roundness: 1.25;
@@ -405,6 +384,11 @@
     --ab-surface-container-edge: transparent;
     --ab-surface-container-shadow: var(--sk-plate);
 
+    /* region: lists, accordions, tables. Plates, lower than a card. */
+    --ab-surface-region-fill: var(--sk-plate-face);
+    --ab-surface-region-edge: transparent;
+    --ab-surface-region-shadow: var(--sk-plate-sm);
+
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Slots. */
     --ab-surface-well-fill: var(--sk-well);
     --ab-surface-well-edge: transparent;
@@ -444,7 +428,7 @@
     :where(
       .card:not(.card-soft, .card-outline),
       .stat,
-      .modal,
+      .modal-box,
       .sheet,
       .drawer,
       .toast,
@@ -452,7 +436,6 @@
       .menu,
       .navbar,
       .toolbar,
-      .appbar,
       .command,
       .accordion,
       .table,
