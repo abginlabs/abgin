@@ -115,6 +115,8 @@ function markup(c: Published, cls: string): string {
       return `<table class="${cls}"><tbody><tr><td>x</td></tr><tr><td class="probe">x</td></tr></tbody></table>`;
     case "accordion":
       return `<div class="${cls}"><details class="accordion-item"><summary class="probe">x</summary></details></div>`;
+    case "input-group":
+      return `<div class="input ${cls}"><span class="input-addon probe">https://</span><input class="probe" aria-label="x" value="x"></div>`;
     case "join":
       return `<div class="${cls}"><button type="button" class="btn join-item probe">x</button><button type="button" class="btn join-item">y</button></div>`;
     case "field":
