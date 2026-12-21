@@ -98,8 +98,7 @@ function styleOf(name: string): (typeof STYLES)[number] {
 export function themeFor(color: string, style = "standard"): string {
   const look = styleOf(style);
   try {
-    const theme = createTheme({ primary: color }, tokens);
-    return themeCss(theme) + brandInStyle(look, theme.light.tokens, theme.dark.tokens);
+    return themeCss(createTheme({ primary: color }, tokens)) + brandInStyle(look, color, tokens);
   } catch {
     throw new Error(`"${color}" is not a color Abgin can read. Use a hex color like #0a84ff, rgb(), or oklch().`);
   }
