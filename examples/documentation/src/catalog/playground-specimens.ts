@@ -1051,7 +1051,7 @@ ${SCROLL}`,
   "data-table": {
     layout: "fill",
     height: 520,
-    html: `<section class="data-table" aria-labelledby="orders">
+    html: `<section class="data-table data-table-resize" aria-labelledby="orders">
   <header class="data-table-bar">
     <h3 class="data-table-title" id="orders">Orders</h3>
     <div class="data-table-actions"><button type="button" class="btn btn-soft btn-sm">New order</button></div>
@@ -1060,7 +1060,7 @@ ${SCROLL}`,
     <p class="data-table-count"><span>0</span> selected</p>
     <button type="button" class="btn btn-ghost btn-sm data-table-clear">Clear</button>
     <div class="data-table-actions">
-      <button type="button" class="btn btn-ghost btn-sm">Export</button>
+      <button type="button" class="btn btn-ghost btn-sm">Archive</button>
       <button type="button" class="btn btn-primary btn-sm">Mark paid</button>
     </div>
   </div>
@@ -1076,6 +1076,12 @@ ${SCROLL}`,
       <option>Waiting</option>
       <option>Late</option>
     </select>
+    <div class="data-table-actions">
+      <div class="dropdown">
+        <button type="button" class="btn btn-ghost btn-sm" popovertarget="orders-columns" aria-haspopup="menu">Columns</button>
+        <div class="dropdown-menu data-table-columns" popover id="orders-columns" role="menu" aria-label="Columns"></div>
+      </div>
+    </div>
   </div>
   <div class="table-scroll" role="group" aria-labelledby="orders" tabindex="0">
     <table class="table">
@@ -1125,6 +1131,26 @@ ${SCROLL}`,
       "a row open": (root) => {
         root.querySelector(".data-table-toggle")!.setAttribute("aria-expanded", "true");
         root.querySelector<HTMLElement>(".data-table-details")!.hidden = false;
+      },
+      "in groups": (root) => {
+        const body = root.querySelector("tbody")!;
+        root.querySelector(".data-table-size option")!.textContent = "10";
+        for (const [status, sum] of [
+          ["Paid", "$2,395.25"],
+          ["Waiting", "$99.25"],
+          ["Late", "$469.00"],
+        ] as const) {
+          const group = document.createElement("tbody");
+          group.innerHTML = `<tr class="data-table-group"><th scope="rowgroup" colspan="8"><span>${status}</span></th></tr>`;
+          for (const row of [...body.children].filter((each) => each.querySelector(`[data-value="${status}"]`)))
+            group.append(...[row, row.nextElementSibling].filter((each) => each !== null));
+          group.insertAdjacentHTML(
+            "beforeend",
+            `<tr class="data-table-subtotal"><td class="data-table-select"></td><td class="data-table-open"></td><th scope="row">Together</th><td></td><td></td><td></td><td class="data-table-end">${sum}</td><td class="data-table-fit"></td></tr>`,
+          );
+          body.before(group);
+        }
+        body.remove();
       },
       loading: (root) => {
         root.querySelector(".data-table")!.setAttribute("aria-busy", "true");

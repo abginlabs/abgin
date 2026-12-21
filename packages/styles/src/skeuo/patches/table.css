@@ -23,7 +23,11 @@
   [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
   }
-  [data-design="skeuo"] .table-zebra > tbody > tr:nth-child(even of :not([hidden], .data-table-details)) > * {
+  [data-design="skeuo"]
+    .table-zebra
+    > tbody
+    > tr:nth-child(even of :not([hidden], [class*="-details"], [class*="-group"], [class*="-subtotal"]))
+    > * {
     background-color: color-mix(in oklab, var(--sk-well) 45%, transparent);
   }
   @media (forced-colors: active) {

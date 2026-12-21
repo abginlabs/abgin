@@ -383,9 +383,9 @@ test('data-rows="server" asks for rows and leaves the ones there alone', async (
   await page.getByLabel("Status", { exact: true }).selectOption("Paid");
   await page.getByLabel("Search orders").pressSequentially("mina", { delay: 20 });
   await expect.poll(async () => (await log(page, "abgin:rows")).length).toBe(4);
-  const sort = { column: "6", direction: "ascending" };
+  const sort = [{ column: "6", direction: "ascending" }];
   expect(await log(page, "abgin:rows")).toEqual([
-    { reason: "page", sort: null, search: "", filters: {}, page: 2, size: 5 },
+    { reason: "page", sort: [], search: "", filters: {}, page: 2, size: 5 },
     { reason: "sort", sort, search: "", filters: {}, page: 1, size: 5 },
     { reason: "filter", sort, search: "", filters: { status: ["Paid"] }, page: 1, size: 5 },
     // One question when the typing pauses, not one for each letter.

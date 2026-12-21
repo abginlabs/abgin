@@ -12,7 +12,8 @@ export type SortDirection = "ascending" | "descending";
 export interface RowsDetail {
   /** What was asked for just now. */
   readonly reason: "sort" | "search" | "filter" | "page";
-  readonly sort: { readonly column: string; readonly direction: SortDirection } | null;
+  /** The columns it is sorted by, the most important first. Empty when it isn't. */
+  readonly sort: readonly { readonly column: string; readonly direction: SortDirection }[];
   readonly search: string;
   /** The chosen values by column. A column that isn't filtered isn't in it. */
   readonly filters: Readonly<Record<string, readonly string[]>>;
@@ -22,14 +23,24 @@ export interface RowsDetail {
   readonly size: number;
 }
 
+/** Sent on the data table when someone showed, hid or resized a column. Keep it to print the same columns next time. */
+export const COLUMNS_EVENT = "abgin:columns";
+
+export interface ColumnsDetail {
+  readonly hidden: readonly string[];
+  /** The columns with a width of their own, in CSS pixels. */
+  readonly widths: Readonly<Record<string, number>>;
+}
+
 export type Filter = HTMLInputElement | HTMLSelectElement;
 
 export const classOf = (node: Element, name: string): string =>
   `.${readPrefix(node.ownerDocument.documentElement)}data-table${name}`;
 
-/** The rows that hold data: not the details of a row, and not the gray ones that stand in while rows load. */
+/** The rows that hold data: not the details of a row, not the title and the sums of a group, and not the gray ones that
+ * stand in while rows load. */
 export function itemsOf(table: HTMLTableElement): HTMLTableRowElement[] {
-  const other = `${classOf(table, "-details")}, ${classOf(table, "-waiting")}`;
+  const other = ["-details", "-group", "-subtotal", "-waiting"].map((name) => classOf(table, name)).join();
   return [...table.tBodies].flatMap((body) => [...body.rows]).filter((row) => !row.matches(other));
 }
 
@@ -49,6 +60,36 @@ export function showDetails(row: HTMLTableRowElement): void {
 
 /** The name of a column: `data-column` on its title, or its place from 0. */
 export const nameOf = (header: HTMLTableCellElement): string => header.dataset["column"] ?? String(header.cellIndex);
+
+/** The button of a title carries its place among several, where it shows. */
+const orderOf = (header: Element): number =>
+  Number(header.querySelector<HTMLElement>("[data-order]")?.dataset["order"] ?? 0);
+
+/** The titles it is sorted by, the most important first. */
+export const sortedBy = (table: HTMLTableElement): HTMLTableCellElement[] =>
+  [...(table.tHead?.querySelectorAll<HTMLTableCellElement>("[aria-sort]") ?? [])].sort(
+    (a, b) => orderOf(a) - orderOf(b),
+  );
+
+/** `data-from` and `data-hidden` on a title are about its whole column: here its cells learn them too. */
+export function spreadColumns(element: HTMLElement, table: HTMLTableElement): void {
+  const [first, ...rows] = table.rows;
+  if (!first) return;
+  for (const key of ["from", "hidden"]) {
+    const says = [...first.cells].map((head) => head.dataset[key]);
+    for (const row of rows) {
+      if (row.matches(classOf(element, "-details"))) continue;
+      let column = 0;
+      for (const cell of row.cells) {
+        const value = cell.colSpan === 1 ? says[column] : undefined;
+        column += cell.colSpan;
+        if (cell.dataset[key] === value) continue;
+        if (value === undefined) Reflect.deleteProperty(cell.dataset, key);
+        else cell.dataset[key] = value;
+      }
+    }
+  }
+}
 
 /** The field that searches every column. */
 export const searchOf = (element: HTMLElement): HTMLInputElement | null =>
@@ -78,10 +119,13 @@ export const isServer = (element: HTMLElement): boolean => element.dataset["rows
 
 /** Tells the application what was asked for. True when the table does it itself, with the rows it has. */
 export function ask(element: HTMLElement, reason: RowsDetail["reason"]): boolean {
-  const sorted = element.querySelector<HTMLTableCellElement>("thead [aria-sort]");
+  const table = element.querySelector("table");
   const detail: RowsDetail = {
     reason,
-    sort: sorted && { column: nameOf(sorted), direction: sorted.getAttribute("aria-sort") as SortDirection },
+    sort: (table ? sortedBy(table) : []).map((head) => ({
+      column: nameOf(head),
+      direction: head.getAttribute("aria-sort") as SortDirection,
+    })),
     search: searchOf(element)?.value.trim() ?? "",
     filters: filtersOf(element),
     page: pageOf(element),

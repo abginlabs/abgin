@@ -350,7 +350,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "page-control": ["page-control", "behavior", "direction"],
   refresh: ["refresh", "behavior"],
   tree: ["tree", "behavior", "together", ...FOCUS],
-  "data-table": ["data-table", "behavior", "announce", "together"],
+  "data-table": ["data-table", "behavior", "announce", "together", "direction"],
   "file-input": ["file-input", "behavior"],
   screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],

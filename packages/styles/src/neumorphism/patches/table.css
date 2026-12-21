@@ -22,7 +22,11 @@
   [data-design="neumorphism"] .table > tbody > tr[aria-selected="true"] > * {
     background-color: transparent;
   }
-  [data-design="neumorphism"] .table-zebra > tbody > tr:nth-child(even of :not([hidden], .data-table-details)) > * {
+  [data-design="neumorphism"]
+    .table-zebra
+    > tbody
+    > tr:nth-child(even of :not([hidden], [class*="-details"], [class*="-group"], [class*="-subtotal"]))
+    > * {
     background-color: color-mix(in oklab, var(--ab-color-base-content) 3%, transparent);
   }
   @media (forced-colors: active) {

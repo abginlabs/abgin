@@ -20,6 +20,10 @@
     "open",
     "toggle",
     "details",
+    "group",
+    "subtotal",
+    "columns",
+    "grip",
     "row-link",
     "waiting",
     "empty",
@@ -30,7 +34,7 @@
   ],
   "modifiers": {
     "color": true,
-    "own": ["hover", "pin-start", "pin-end", "pin-foot"]
+    "own": ["hover", "pin-start", "pin-end", "pin-foot", "resize"]
   },
   "color": [],
   "defaults": {

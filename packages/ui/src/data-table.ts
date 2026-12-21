@@ -1,18 +1,31 @@
 // Data table: a `.data-table` around a `.table` in its `.table-scroll`. The markup is a plain table that reads and scrolls
 // without a script. This adds what a table can't do alone:
-// - a `.data-table-sort` button in a column title sorts the rows, and `aria-sort` on the title says how;
+// - a `.data-table-sort` button in a column title sorts the rows, and `aria-sort` on the title says how. With Shift it sorts
+//   by several columns;
 // - the checkbox in the head checks every row, a checked row gets `aria-selected`, Shift checks all rows in between, and the
 //   `.data-table-selection` bar takes the place of the title's bar while something is checked;
 // - it looks whether the columns fit. Where they do, the head stays at the top of the page as you scroll. Where they don't,
 //   the table scrolls in its own box, and on a phone each row becomes a small block with the column titles as labels;
 // - a `.data-table-toggle` opens the details under its row, and a click on a row follows its `.data-table-row-link`;
-// - search, filters, pages, and what shows without rows are in data-table-rows.ts, loaded where a table has them.
+// - search, filters, pages, and what shows without rows are in data-table-rows.ts, and the menu and the widths of the columns
+//   in data-table-columns.ts, each loaded where a table has them.
 // It works on the rows in the page. An application that owns its rows sets `data-rows="server"` and answers `abgin:rows`.
 
 import type { Scope } from "@abgin/core/lifecycle";
 import { createAnnouncer } from "./announce.ts";
 import { defineBehavior, type Behavior } from "./behavior.ts";
-import { ask, classOf, detailsOf, itemsOf, showDetails, toggleOf, type SortDirection } from "./data-table-parts.ts";
+import {
+  ask,
+  classOf,
+  COLUMNS_EVENT,
+  detailsOf,
+  itemsOf,
+  showDetails,
+  sortedBy,
+  spreadColumns,
+  toggleOf,
+  type SortDirection,
+} from "./data-table-parts.ts";
 import { together } from "./together.ts";
 
 /** Set on each mounted data table: "fits", "scrolls" or "stacked". */
@@ -21,7 +34,13 @@ export const DATA_TABLE_ATTRIBUTE = "data-abgin-data-table";
 export const SELECT_EVENT = "abgin:select";
 /** Sent on the data table when a row opened or closed its details. Fill them in then, if they come from a server. */
 export const EXPAND_EVENT = "abgin:expand";
-export { ROWS_EVENT, type RowsDetail, type SortDirection } from "./data-table-parts.ts";
+export {
+  COLUMNS_EVENT,
+  ROWS_EVENT,
+  type ColumnsDetail,
+  type RowsDetail,
+  type SortDirection,
+} from "./data-table-parts.ts";
 
 export interface SelectDetail {
   readonly rows: readonly HTMLTableRowElement[];
@@ -66,31 +85,63 @@ function keyOf(cell: HTMLElement | undefined, kind: string | undefined): Key | u
 /**
  * Sorts the rows by the column of `header` and marks it. `data-sort` on the title says what the column holds: `text` (the
  * default, in the order of the page's language, with 9 before 10), `number` or `date`. Rows that are equal keep their order,
- * and rows with nothing in the column come last in both directions. The details of a row go with it.
+ * and rows with nothing in the column come last in both directions. The details of a row go with it, and rows stay in their
+ * `<tbody>`, between its title and its sums. With `also`, the columns it is sorted by already come first, and "none" takes
+ * this one out.
  */
-export function sortTable(header: HTMLTableCellElement, direction: SortDirection = "ascending"): void {
+export function sortTable(
+  header: HTMLTableCellElement,
+  direction: SortDirection | "none" = "ascending",
+  also = false,
+): void {
   const table = header.closest("table");
   if (!table) return;
-  const column = header.cellIndex;
-  const kind = header.dataset["sort"];
   const element = header.closest<HTMLElement>(classOf(header, "")) ?? table;
-  for (const other of table.tHead?.querySelectorAll("[aria-sort]") ?? []) other.removeAttribute("aria-sort");
-  header.setAttribute("aria-sort", direction);
+  const before = sortedBy(table);
+  const by = also ? before.filter((each) => each !== header || direction !== "none") : [];
+  if (direction !== "none") {
+    header.setAttribute("aria-sort", direction);
+    if (!by.includes(header)) by.push(header);
+  }
+  for (const each of before) if (!by.includes(each)) each.removeAttribute("aria-sort");
+  // Which comes first shows only where there are several.
+  for (const each of table.tHead?.querySelectorAll<HTMLElement>("[data-order]") ?? []) delete each.dataset["order"];
+  if (by.length > 1)
+    for (const [i, each] of by.entries())
+      each.querySelector(classOf(header, "-sort"))?.setAttribute("data-order", String(i + 1));
   // Another order starts at its first page.
   if (element.dataset["page"]) element.dataset["page"] = "1";
   if (!ask(element, "sort")) return;
   const language = header.closest<HTMLElement>("[lang]")?.lang;
   const words = new Intl.Collator(language ? [language] : undefined, { numeric: true, sensitivity: "base" });
-  const sign = direction === "ascending" ? 1 : -1;
+  const columns = by.map((each) => ({
+    column: each.cellIndex,
+    kind: each.dataset["sort"],
+    sign: each.getAttribute("aria-sort") === "descending" ? -1 : 1,
+  }));
   for (const body of table.tBodies) {
     const keyed = itemsOf(table)
       .filter((row) => row.parentElement === body)
-      .map((row) => ({ row, more: detailsOf(row), key: keyOf(row.cells[column], kind) }));
-    keyed.sort(({ key: a }, { key: b }) => {
-      if (a === undefined || b === undefined) return Number(a === undefined) - Number(b === undefined);
-      return sign * (typeof a === "number" && typeof b === "number" ? a - b : words.compare(String(a), String(b)));
+      .map((row) => ({
+        row,
+        more: detailsOf(row),
+        keys: columns.map(({ column, kind }) => keyOf(row.cells[column], kind)),
+      }));
+    keyed.sort((one, other) => {
+      for (const [i, { sign }] of columns.entries()) {
+        const [a, b] = [one.keys[i], other.keys[i]];
+        const order =
+          a === undefined || b === undefined
+            ? Number(a === undefined) - Number(b === undefined)
+            : sign * (typeof a === "number" && typeof b === "number" ? a - b : words.compare(String(a), String(b)));
+        if (order) return order;
+      }
+      return 0;
     });
-    body.append(...keyed.flatMap(({ row, more }) => (more ? [row, more] : [row])));
+    const sorted = keyed.flatMap(({ row, more }) => (more ? [row, more] : [row]));
+    const sums = body.querySelector(`:scope > ${classOf(element, "-subtotal")}`);
+    if (sums) sums.before(...sorted);
+    else body.append(...sorted);
   }
 }
 
@@ -119,7 +170,10 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       const target = event.target as Element;
       const header = target.closest(classOf(element, "-sort"))?.closest("th");
       if (header) {
-        sortTable(header, header.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending");
+        const now = header.getAttribute("aria-sort");
+        // With Shift this column joins the others: up, down, and out again.
+        const also = (event as MouseEvent).shiftKey;
+        sortTable(header, now === "ascending" ? "descending" : now && also ? "none" : "ascending", also);
         return;
       }
       if (target.closest(classOf(element, "-clear"))) {
@@ -245,18 +299,8 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     let width = 0;
     const mode = (): string | null => element.getAttribute(DATA_TABLE_ATTRIBUTE);
     const heads = (): HTMLTableCellElement[] => [...(table.tHead?.rows[0]?.cells ?? [])];
-    /** `data-from` on a title hides its column on a narrow table: here its cells learn it too. */
     const spread = (): void => {
-      const from = heads().map((head) => head.dataset["from"]);
-      if (!from.some(Boolean)) return;
-      for (const row of [...itemsOf(table), ...(table.tFoot?.rows ?? [])]) {
-        let column = 0;
-        for (const cell of row.cells) {
-          const at = cell.colSpan === 1 ? from[column] : undefined;
-          column += cell.colSpan;
-          if (at && cell.dataset["from"] !== at) cell.dataset["from"] = at;
-        }
-      }
+      spreadColumns(element, table);
     };
     /** Labels for the cells of a row that stands as a block, and the roles the browser drops with the table's layout. */
     const label = (): void => {
@@ -268,10 +312,10 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       for (const group of [table.tHead, ...table.tBodies, table.tFoot]) if (group) role(group, "rowgroup");
       for (const row of table.rows) {
         role(row, "row");
-        const more = row.matches(classOf(element, "-details"));
+        const more = row.matches(`${classOf(element, "-details")}, ${classOf(element, "-group")}`);
         let column = 0;
         for (const cell of row.cells) {
-          role(cell, cell.tagName === "TD" ? "cell" : cell.scope === "row" ? "rowheader" : "columnheader");
+          role(cell, cell.tagName === "TD" ? "cell" : cell.scope.startsWith("row") ? "rowheader" : "columnheader");
           const name = more ? "" : names[column];
           column += cell.colSpan;
           if (cell.tagName === "TD" && name && cell.dataset["label"] === undefined) cell.dataset["label"] = name;
@@ -306,7 +350,8 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       // Rows that stand as blocks say nothing about the room their columns need.
       const next = mode() === "stacked" ? "stacked" : fitting();
       const [one, two] = next === "stacked" ? [0, 0] : leads();
-      const sizes = { bar: barHeight(), room: scroller.clientWidth, lead: one, "lead-2": two };
+      const head = table.tHead?.offsetHeight ?? 0;
+      const sizes = { bar: barHeight(), head, room: scroller.clientWidth, lead: one, "lead-2": two };
       return () => {
         shape(next);
         for (const [name, value] of Object.entries(sizes))
@@ -320,7 +365,7 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     };
     scope.onDispose(() => {
       element.removeAttribute(DATA_TABLE_ATTRIBUTE);
-      for (const name of ["bar", "room", "lead", "lead-2"])
+      for (const name of ["bar", "head", "room", "lead", "lead-2"])
         element.style.removeProperty(`--ab-private-data-table-${name}`);
     });
     // The titles hide their columns by this attribute, so it is there before the first measure.
@@ -353,8 +398,10 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
         update(selectedRows(element).length !== count);
       }),
     );
-    for (const body of table.tBodies)
-      rows.observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    // Whole groups of rows can come and go too.
+    rows.observe(table, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    // Fewer or narrower columns can fit again.
+    scope.listen(element, COLUMNS_EVENT, again);
 
     // ---- Search, filters, pages, nothing to show, loading ----
 
@@ -364,6 +411,13 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
         if (!scope.disposed) dataTableRows(element, table, scope, announcer);
       }, reportError);
     };
+    if (
+      element.matches(classOf(element, "-resize")) ||
+      element.querySelector(`${classOf(element, "-columns")}, thead [data-width]`)
+    )
+      void import("./data-table-columns.ts").then(({ dataTableColumns }) => {
+        if (!scope.disposed) dataTableColumns(element, table, scope);
+      }, reportError);
     if (element.querySelector(many) || element.hasAttribute("aria-busy")) load();
     else {
       // A plain table needs that part only once it loads its rows anew.
