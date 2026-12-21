@@ -35,6 +35,7 @@
     "card": "patches/card.css",
     "list": "patches/list.css",
     "table": "patches/table.css",
+    "data-table": "patches/data-table.css",
     "accordion": "patches/accordion.css",
     "alert": "patches/alert.css",
     "badge": "patches/badge.css",

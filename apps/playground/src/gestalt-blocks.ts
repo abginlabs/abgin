@@ -386,6 +386,51 @@ const TABLE = `<table class="table">
   <tbody><tr><td>1042</td><td>$24</td></tr><tr><td>1043</td><td>$8</td></tr></tbody>
 </table>`;
 
+const PEOPLE = [
+  "Mina Rahimi",
+  "Contoso",
+  "Fabrikam",
+  "Omid Karimi",
+  "Northwind",
+  "Sara Lind",
+  "Tailspin",
+  "Reza Naderi",
+];
+const PAID = [
+  ["success", "Paid"],
+  ["warning", "Waiting"],
+  ["error", "Late"],
+] as const;
+/** A data table of `count` orders; `chosen` rows start checked. */
+const orders = (id: string, count: number, chosen: readonly number[] = []): string => {
+  const rows = Array.from({ length: count }, (_, i) => {
+    const day = new Date(Date.UTC(2026, 11, 20 - ((i * 7) % 40)));
+    const total = ((i * 7919) % 4000) / 10 + 8;
+    const [color, status] = PAID[(i * 5) % 3] ?? PAID[0];
+    const number = String(1042 + i);
+    return `<tr${chosen.includes(i) ? ' aria-selected="true"' : ""}>
+      <td class="data-table-select"><input class="checkbox" type="checkbox"${chosen.includes(i) ? " checked" : ""} aria-label="Order ${number}"></td>
+      <th scope="row">${number}</th><td>${PEOPLE[(i * 3) % PEOPLE.length] ?? ""}</td>
+      <td><time datetime="${day.toISOString().slice(0, 10)}">${day.toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" })}</time></td>
+      <td><span class="badge badge-soft badge-${color}">${status}</span></td>
+      <td class="data-table-end">$${total.toFixed(2)}</td></tr>`;
+  }).join("");
+  const sort = (name: string, kind = "", cls = ""): string =>
+    `<th scope="col"${kind && ` data-sort="${kind}"`}${cls && ` class="${cls}"`}><button type="button" class="data-table-sort">${name}</button></th>`;
+  return `<section class="data-table" aria-labelledby="${id}">
+  <header class="data-table-bar"><h4 class="data-table-title" id="${id}">Orders</h4>
+    <div class="data-table-actions"><button type="button" class="btn btn-soft btn-sm">New order</button></div></header>
+  <div class="data-table-bar data-table-selection" role="group" aria-label="Selected orders" hidden>
+    <p class="data-table-count"><span>0</span> selected</p>
+    <button type="button" class="btn btn-ghost btn-sm data-table-clear">Clear</button>
+    <div class="data-table-actions"><button type="button" class="btn btn-ghost btn-sm">Export</button>
+    <button type="button" class="btn btn-primary btn-sm">Mark paid</button></div></div>
+  <div class="table-scroll" role="region" aria-labelledby="${id}" tabindex="0"><table class="table">
+    <thead><tr><th scope="col" class="data-table-select"><input class="checkbox" type="checkbox" aria-label="All orders"></th>${sort("Order", "number")}${sort("Customer")}${sort("Date", "date")}${sort("Status")}${sort("Total", "number", "data-table-end")}</tr></thead>
+    <tbody>${rows}</tbody></table></div>
+</section>`;
+};
+
 const HERO = `<section class="hero hero-center"><div class="hero-content">
   <h4 class="hero-title">Wake up somewhere new.</h4>
   <p class="hero-lead">Quiet cabins, two hours from the city.</p>
@@ -630,6 +675,17 @@ export const BLOCKS: readonly Block[] = [
         ]),
       ],
       ["Figures", FIGURES],
+    ],
+  },
+  {
+    id: "data-table",
+    name: "Data table",
+    idea: "A title, its actions, the column titles and the rows are one group.",
+    look: "The rows line up under their titles, and numbers at the end. Check a row: the bar says how many and what you can do, and the rows don't move. Click a title to sort. Scroll: the bar and the titles stay. On a phone each row is a block that reads by itself.",
+    parts: [
+      ["Click, check and scroll", orders("orders-long", 24)],
+      ["With rows chosen", orders("orders-chosen", 5, [1, 3])],
+      ["On a phone", `<div style="inline-size: min(22.5rem, 100%)">${orders("orders-phone", 4, [1])}</div>`],
     ],
   },
   {

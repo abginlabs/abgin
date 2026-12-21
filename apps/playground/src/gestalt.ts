@@ -211,6 +211,15 @@ scope.listen(main, "click", (event) => {
   if (event.target instanceof Element && event.target.closest('a[href="#blocks"]')) event.preventDefault();
 });
 
+// What stays at the top of a data table stops under this page's bar.
+scope
+  .track(
+    new ResizeObserver(() => {
+      root.style.setProperty("--s-bar", `${String(bar.offsetHeight)}px`);
+    }),
+  )
+  .observe(bar);
+
 build();
 show();
 void startEngine(look.design);

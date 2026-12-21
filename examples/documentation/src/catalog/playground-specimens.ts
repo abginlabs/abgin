@@ -1008,6 +1008,90 @@ ${SCROLL}`,
   <a class="tabbar-search" href="#" aria-label="Search"><span data-icon="search"></span></a>
 </div>`,
   },
+  "data-table": {
+    layout: "fill",
+    html: `<section class="data-table" aria-labelledby="orders">
+  <header class="data-table-bar">
+    <h3 class="data-table-title" id="orders">Orders</h3>
+    <div class="data-table-actions"><button type="button" class="btn btn-soft btn-sm">New order</button></div>
+  </header>
+  <div class="data-table-bar data-table-selection" role="group" aria-label="Selected orders" hidden>
+    <p class="data-table-count"><span>0</span> selected</p>
+    <button type="button" class="btn btn-ghost btn-sm data-table-clear">Clear</button>
+    <div class="data-table-actions">
+      <button type="button" class="btn btn-ghost btn-sm">Export</button>
+      <button type="button" class="btn btn-primary btn-sm">Mark paid</button>
+    </div>
+  </div>
+  <div class="table-scroll" role="region" aria-labelledby="orders" tabindex="0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="data-table-select"><input class="checkbox" type="checkbox" aria-label="All orders" /></th>
+          <th scope="col" data-sort="number"><button type="button" class="data-table-sort">Order</button></th>
+          <th scope="col"><button type="button" class="data-table-sort">Customer</button></th>
+          <th scope="col" data-sort="date"><button type="button" class="data-table-sort">Date</button></th>
+          <th scope="col"><button type="button" class="data-table-sort">Status</button></th>
+          <th scope="col" data-sort="number" class="data-table-end"><button type="button" class="data-table-sort">Total</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="1042" aria-label="Order 1042" /></td>
+          <th scope="row">1042</th>
+          <td>Mina Rahimi</td>
+          <td><time datetime="2026-12-18">Dec 18, 2026</time></td>
+          <td><span class="badge badge-soft badge-success">Paid</span></td>
+          <td class="data-table-end">$24.00</td>
+        </tr>
+        <tr>
+          <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="1043" aria-label="Order 1043" /></td>
+          <th scope="row">1043</th>
+          <td>Contoso</td>
+          <td><time datetime="2026-12-17">Dec 17, 2026</time></td>
+          <td><span class="badge badge-soft badge-warning">Waiting</span></td>
+          <td class="data-table-end">$80.50</td>
+        </tr>
+        <tr>
+          <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="1044" aria-label="Order 1044" /></td>
+          <th scope="row">1044</th>
+          <td>Fabrikam</td>
+          <td><time datetime="2026-12-19">Dec 19, 2026</time></td>
+          <td><span class="badge badge-soft badge-success">Paid</span></td>
+          <td class="data-table-end">$2,310.00</td>
+        </tr>
+        <tr>
+          <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="1045" aria-label="Order 1045" /></td>
+          <th scope="row">1045</th>
+          <td>Omid Karimi</td>
+          <td><time datetime="2026-12-12">Dec 12, 2026</time></td>
+          <td><span class="badge badge-soft badge-error">Late</span></td>
+          <td class="data-table-end">$149.00</td>
+        </tr>
+        <tr>
+          <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="1046" aria-label="Order 1046" /></td>
+          <th scope="row">1046</th>
+          <td>Northwind</td>
+          <td><time datetime="2026-11-30">Nov 30, 2026</time></td>
+          <td><span class="badge badge-soft badge-success">Paid</span></td>
+          <td class="data-table-end">$9.90</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>`,
+    states: {
+      "two rows chosen": (root) => {
+        for (const box of [...root.querySelectorAll<HTMLInputElement>("tbody input")].slice(1, 3))
+          box.setAttribute("checked", "");
+      },
+      "sorted by total": (root) => {
+        root.querySelector("th:last-child")!.setAttribute("aria-sort", "descending");
+        const [a, b, c, d, e] = root.querySelectorAll("tbody tr");
+        root.querySelector("tbody")!.append(c!, d!, b!, a!, e!);
+      },
+    },
+  },
   table: {
     layout: "fill",
     html: `<div class="table-scroll" role="region" aria-label="Invoices" tabindex="0">
