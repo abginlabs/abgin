@@ -58,6 +58,7 @@
     "skeleton": "patches/skeleton.css",
     "swipe": "patches/swipe.css",
     "table": "patches/table.css",
+    "data-table": "patches/data-table.css",
     "timeline": "patches/timeline.css",
     "tree": "patches/tree.css",
     "icon": "patches/icon.css",

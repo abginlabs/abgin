@@ -1,0 +1,15 @@
+{
+  "name": "data-table",
+  "base": "data-table",
+  "category": "data",
+  "native": "<section> around a <table> in its .table-scroll",
+  "optional": true,
+  "parts": ["bar", "title", "selection", "count", "clear", "actions", "select", "sort", "end"],
+  "exceptions": {
+    "color": "It takes the colors of the surface. Color what is in a cell instead.",
+    "size": "The table inside has the sizes, from table-xs to table-xl."
+  },
+  "javascript": "optional",
+  "module": "data-table",
+  "surfaces": []
+}
