@@ -505,6 +505,11 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
     .surfaces.filter((e) => e.role === "container")
     .map((e) => e.selector)
     .join(", ");
+  // A field may have no fill (field-underline, field-ghost): its text then needs the halo of the page it stands on.
+  const FIELDS = [".input", ".select", ".textarea", ".file-input", ".search", ".stepper"];
+  const haloEnds = [...new Set([...opaqueBoundaries.split(", "), ...surfaceBoundaries.split(", ")])].filter(
+    (selector) => !FIELDS.includes(selector),
+  );
   const largeBoundaries = [
     ...materialSurfaces(components)
       .filter((e) => e.role !== "control")
@@ -568,7 +573,7 @@ ${surfaceTokenRules(":root, [data-theme], [data-design], [data-material], [data-
     --ab-private-bare-muted: var(--ab-private-if-glass) color-mix(in oklab, var(--ab-color-base-content) 80%, var(--ab-color-muted));
     --ab-text-bare-muted: var(--ab-private-bare-muted);
   }
-  :where(${opaqueBoundaries}, ${surfaceBoundaries}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
+  :where(${haloEnds.join(", ")}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }

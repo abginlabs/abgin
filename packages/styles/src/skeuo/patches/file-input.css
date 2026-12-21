@@ -3,30 +3,9 @@
    one keeps a line of the error color; a colored one a faint line of its color. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .file-input {
-    --ab-file-input-radius: var(--sk-pill);
-    --sk-lamp: var(--ab-file-input-color, var(--ab-color-primary));
-  }
-  @media not (prefers-contrast: more) {
-    [data-design="skeuo"] .file-input:not(:user-invalid, [aria-invalid="true"], :disabled, [aria-disabled="true"]) {
-      border-color: color-mix(in oklch, var(--ab-file-input-border) 35%, transparent);
-    }
-  }
-  [data-design="skeuo"] .file-input:is(:user-invalid, [aria-invalid="true"]) {
-    --ab-private-file-input-ring: var(--sk-sink), inset 0 0 0 1px var(--ab-file-input-border);
-  }
-  [data-design="skeuo"] .file-input:is(:focus-visible, :focus-within):not(:user-invalid, [aria-invalid="true"]) {
-    --ab-private-file-input-ring:
-      var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--sk-lamp) 70%, transparent),
-      0 0 0 1px color-mix(in oklab, var(--sk-lamp) 45%, transparent),
-      0 0 12px -2px color-mix(in oklab, var(--sk-lamp) 75%, transparent);
-  }
-  [data-design="skeuo"] .file-input-ghost {
-    --ab-private-file-input-ring: var(--sk-sink-sm);
-  }
-
   /* The button in it is a small key. */
   [data-design="skeuo"] .file-input::file-selector-button {
+    color: var(--ab-file-input-text, var(--ab-color-base-content));
     border-radius: var(--sk-pill);
     background-color: var(--sk-key);
     background-image: var(--sk-face);

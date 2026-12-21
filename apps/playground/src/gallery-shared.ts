@@ -155,12 +155,30 @@ export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "aut
   root.classList.toggle("picture", look.picture);
 }
 
+/** The looks of a field, field-* classes: they sit on the field, or on a form for all in it. */
+export const FIELD_LOOKS = ["box", "filled", "outline", "underline", "ghost", "solo", "solo-filled", "solo-inverted"];
+/** The components that take one. */
+export const LOOK_TAKERS = [
+  "field",
+  "input",
+  "input-group",
+  "textarea",
+  "select",
+  "combobox",
+  "search",
+  "stepper",
+  "code-entry",
+  "file-input",
+];
+
 export interface Choice {
   readonly color?: string;
   readonly size?: string;
   readonly variant?: string;
   readonly shape?: string;
   readonly option?: string;
+  /** The look of the fields: one of FIELD_LOOKS. */
+  readonly look?: string;
   readonly state?: string;
   /** Show the menus, popovers and dialogs open, in place, so they can be looked at without clicking. */
   readonly open?: boolean;
@@ -189,6 +207,7 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
     if (choice.shape !== undefined) swap(element, m.shape, choice.shape);
     if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
   }
+  if (choice.look) for (const child of root.children) child.classList.add(`field-${choice.look}`);
   if (choice.state) s.states?.[choice.state]?.(root);
   // Clay's own pictures, where a picture belongs; they show only in Clay.
   dress(root);

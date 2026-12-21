@@ -34,6 +34,8 @@ import {
   type Look,
   type PackEngine,
   type ThemeName,
+  FIELD_LOOKS,
+  LOOK_TAKERS,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 
@@ -208,16 +210,19 @@ function rowsOf(c: Component): Row[] {
     if (states.length) rows.push(["States", states.map((state) => ({ label: state, choice: { state } }))]);
     return rows;
   }
+  // One row for the looks of a field, on every component that takes them.
+  const looks = LOOK_TAKERS.includes(c.name) ? FIELD_LOOKS : [];
+  if (looks.length) rows.push(["Looks", looks.map((look) => ({ label: `field-${look}`, choice: { look } }))]);
   if (m.color) {
     rows.push(["Colors", COLORS.map((color) => ({ label: color, choice: { color } }))]);
     for (const variant of m.variant)
       rows.push([`Variant: ${variant}`, COLORS.map((color) => ({ label: color, choice: { color, variant } }))]);
-  } else if (m.variant.length) {
+  } else if (m.variant.length && !looks.length) {
     rows.push(["Variants", m.variant.map((variant) => ({ label: variant, choice: { variant } }))]);
   }
   if (m.size.length) rows.push(["Sizes", m.size.map((size) => ({ label: size, choice: { size } }))]);
   if (m.shape.length) rows.push(["Shapes", m.shape.map((shape) => ({ label: shape, choice: { shape } }))]);
-  const options = s.options ?? [...m.layout, ...m.own];
+  const options = (s.options ?? [...m.layout, ...m.own]).filter((option) => !looks.includes(option));
   if (options.length) rows.push(["Options", options.map((option) => ({ label: option, choice: { option } }))]);
   if (states.length) rows.push(["States", states.map((state) => ({ label: state, choice: { state } }))]);
   return rows;

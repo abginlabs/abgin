@@ -20,7 +20,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   combobox: ["combobox", async () => (await import("./combobox.ts")).combobox],
   command: ["command", async () => (await import("./command.ts")).command],
   "data-table": ["data-table", async () => (await import("./data-table.ts")).dataTable],
-  field: ["field-validate", async () => (await import("./field.ts")).field],
+  field: ["field", async () => (await import("./field.ts")).field],
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],

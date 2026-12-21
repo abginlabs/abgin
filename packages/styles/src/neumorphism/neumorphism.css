@@ -375,6 +375,21 @@
     --ab-surface-well-fill: var(--nm-bg);
     --ab-surface-well-edge: transparent;
     --ab-surface-well-shadow: var(--nm-sink);
+    /* What you type in: a colored one keeps a fine rim of its color. While it has the focus it sinks deeper and glows
+       from inside, with a line of its color along the rim and no ring. A field that stands on the page is a pebble. */
+    --ab-surface-well-shadow-on:
+      inset calc(6px * var(--nm-sx)) calc(6px * var(--nm-sy)) 13px var(--nm-lo),
+      inset calc(-6px * var(--nm-sx)) calc(-6px * var(--nm-sy)) 13px var(--nm-hi);
+    --ab-surface-well-share: 0.45;
+    --ab-surface-well-ring: 0.5;
+    --ab-surface-well-halo: 0;
+    --ab-surface-well-glow: 18%;
+    --ab-surface-well-cell-edge: var(--nm-lo);
+    --ab-surface-well-cell-sink: 3px;
+    --ab-surface-field-raised: var(--nm-raise-sm);
+    --ab-surface-field-lifted: var(--nm-raise);
+    --ab-surface-field-cell-edge: var(--nm-hi);
+    --ab-surface-field-cell-cast: var(--nm-lo);
   }
 
   /* Forced colors: the system draws the edges, and shadows are dropped by the browser. Gradients would hide the

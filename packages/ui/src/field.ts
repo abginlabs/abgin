@@ -31,6 +31,24 @@ const focused = new WeakSet<HTMLFormElement>();
 export const field: Behavior = /* @__PURE__ */ defineBehavior({
   name: "field",
   setup(element: HTMLElement, scope: Scope) {
+    // The light of the focus spreads from where the field was touched; with the keyboard, from its middle.
+    const light = (x: string): void => {
+      for (const child of element.children)
+        if (child instanceof HTMLElement && child.matches(":hover, :focus-within")) {
+          if (x)
+            child.style.setProperty(
+              "--ab-field-x",
+              `${String(Math.round(Number(x) - child.getBoundingClientRect().left))}px`,
+            );
+          else child.style.removeProperty("--ab-field-x");
+        }
+    };
+    scope.listen(element, "pointerdown", (event) => {
+      light(String((event as PointerEvent).clientX));
+    });
+    scope.listen(element, "keydown", (event) => {
+      if ((event as KeyboardEvent).key === "Tab") light("");
+    });
     const prefix = readPrefix(element.ownerDocument.documentElement);
     const found = element.querySelector<Control>(`:is(input, textarea, select):not(.${prefix}input-addon)`);
     const error = element.querySelector<HTMLElement>(`.${prefix}field-error`);

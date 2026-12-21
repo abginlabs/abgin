@@ -128,6 +128,29 @@ export const inputGroup: Behavior = /* @__PURE__ */ defineBehavior({
         });
       });
     }
+    // The width of a label inside, for the gap field-outline leaves in the edge. Read when the browser has laid out.
+    const label = element.querySelector<HTMLElement>(`:scope > ${part("float")} > span`);
+    if (label) {
+      let first = true;
+      const observer = new ResizeObserver(() => {
+        const size = label.offsetWidth * 0.8;
+        const start =
+          getComputedStyle(element).direction === "rtl"
+            ? label.offsetLeft + label.offsetWidth - size
+            : label.offsetLeft;
+        element.style.setProperty("--ab-input-label-size", `${String(size)}px`);
+        element.style.setProperty("--ab-input-label-start", `${String(start)}px`);
+        // The gap first opens because this script runs, not because of a person: it is there at once.
+        if (first)
+          for (const move of element.getAnimations({ subtree: true })) if (move instanceof CSSTransition) move.finish();
+        first = false;
+      });
+      observer.observe(label);
+      observer.observe(element);
+      scope.onDispose(() => {
+        observer.disconnect();
+      });
+    }
     show(false);
     update();
     scope.onDispose(() => {

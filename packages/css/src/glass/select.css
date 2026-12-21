@@ -1,0 +1,7 @@
+/* Select, glass: solid by itself, so what is typed stays readable. A look from field.css can make it a pane of glass. */
+
+@layer abgin.design {
+  .select {
+    backdrop-filter: var(--ab-field-backdrop, none);
+  }
+}
