@@ -834,7 +834,7 @@
     "style-clay": {
       "what": "Preview style: Clay, the whole style in one file (@abgin/styles/clay.css)",
       "budget": 8600,
-      "accepted": 8364
+      "accepted": 8573
     },
     "style-clay-engine": {
       "what": "Preview style: Clay, its optional engine (@abgin/styles/clay/engine)",
@@ -874,7 +874,7 @@
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
       "budget": 18200,
-      "accepted": 17741
+      "accepted": 18145
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
@@ -884,7 +884,7 @@
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on (preview)",
       "budget": 26850,
-      "accepted": 26190
+      "accepted": 26730
     }
   }
 }
