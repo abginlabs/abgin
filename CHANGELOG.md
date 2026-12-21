@@ -51,6 +51,8 @@
 - In Glass, a menu, a tree or a calendar on the page itself lies on a region, so its rows can be read over a picture.
   Inside a card, a sidebar or any other surface it stays bare. New sheets: `glass/menu.css`, `glass/tree.css` and
   `glass/calendar.css`.
+- Text starts on one edge: titles in a list where only some rows have an icon, the names in a menu with marks, and the
+  hint or error under the text of its field. Separators in a list end where the content of the row ends.
 
 ### Styles
 

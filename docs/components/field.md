@@ -60,7 +60,7 @@ Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaSc
 |---|---|
 | `field` | Base class |
 | `field-label` | The label or legend |
-| `field-hint` | Help text |
+| `field-hint` | Help text. Under a control people type in, it starts where the typed text starts |
 | `field-error` | The message of an invalid control |
 | `field-xs`, `field-sm`, `field-md`, `field-lg`, `field-xl` | Size; `md` is the default |
 | `field-inline` | A control beside its label |

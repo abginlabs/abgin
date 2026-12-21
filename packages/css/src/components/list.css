@@ -1,8 +1,8 @@
 /* Grouped list: the rows of a settings screen. <ul class="list"> holds rows (.list-item: an <a>, <button> or <label>
    when the row does something, any element when it only shows a value). A row has an optional .list-leading tile, a
    .list-content with .list-title and .list-subtitle, a .list-trailing value, and a .list-chevron when it opens
-   another screen. A .list-section groups a .list-header, the list, and a .list-footer. Separators start where the
-   text starts, as on iOS, and the last row has none. */
+   another screen. A .list-section groups a .list-header, the list, and a .list-footer. Separators run from where the
+   text starts to where the row's content ends, as on iOS, and the last row has none. */
 
 @layer abgin.components {
   .list {
@@ -103,10 +103,16 @@
   .list-item:where(:has(> .list-leading)) {
     --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
   }
+  /* One row with an icon moves the text of all: every title starts on one edge. */
+  .list:where(:has(.list-leading)) .list-item:where(:not(:has(> .list-leading))) {
+    --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
+
+    padding-inline-start: var(--ab-private-list-rule);
+  }
   .list-item::after {
     position: absolute;
     inset-block-end: 0;
-    inset-inline: var(--ab-private-list-rule) 0;
+    inset-inline: var(--ab-private-list-rule) var(--ab-list-padding);
     border-block-end: var(--ab-border-width) solid var(--ab-list-separator);
     content: "";
     pointer-events: none;
