@@ -34,6 +34,11 @@
     gap: var(--ab-toolbar-gap);
     min-inline-size: 0;
   }
+  /* Groups with no line between them stand apart by the space alone. The space is at the end, so a group that wraps onto
+     a new line starts at its edge. */
+  .toolbar > :where([role="group"]:has(+ :not([role="separator"])), :not([role="separator"]):has(+ [role="group"])) {
+    margin-inline-end: calc(var(--ab-gap-group) - var(--ab-toolbar-gap));
+  }
   .toolbar > :where([role="separator"]) {
     align-self: stretch;
     margin: 0;
@@ -45,6 +50,11 @@
   .toolbar:where([aria-orientation="vertical"]) :where([role="group"]:not(.join)) {
     flex-flow: column nowrap;
     align-items: stretch;
+  }
+  .toolbar:where([aria-orientation="vertical"])
+    > :where([role="group"]:has(+ :not([role="separator"])), :not([role="separator"]):has(+ [role="group"])) {
+    margin-inline-end: 0;
+    margin-block-end: calc(var(--ab-gap-group) - var(--ab-toolbar-gap));
   }
   .toolbar:where([aria-orientation="vertical"]) > :where([role="separator"]) {
     min-block-size: 0;

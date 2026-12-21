@@ -188,7 +188,8 @@
   }
 
   .sidebar-title {
-    margin-block: var(--ab-gap-group) var(--ab-gap-tight);
+    /* Near its own items, far from the ones above. The gap of the sidebar adds to both sides. */
+    margin-block: var(--ab-gap-group) 0;
     padding-inline: calc((var(--ab-sidebar-height) - var(--ab-sidebar-icon-size)) / 2);
     color: var(--ab-sidebar-muted);
     font-size: var(--ab-text-xs);
