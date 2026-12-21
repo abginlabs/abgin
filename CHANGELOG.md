@@ -8,7 +8,11 @@
   and keeps columns and totals in view, on the plain table in your HTML. On a phone each row becomes a small block. With
   `data-rows="server"` it asks your application for rows with one event, `abgin:rows`. Each part is used only where you put
   it in: see [the page](docs/components/data-table.md).
-- The stripes of `table-zebra` count only the rows that show.
+- In a data table, people choose which columns show from a menu, drag the end of a title to make a column wider, and sort
+  by several columns with Shift. Rows can stand in groups with a title that stays in view and their sums. The table tells
+  your application what people chose with `abgin:columns`.
+- The stripes of `table-zebra` count only the rows that show, and a chosen row keeps its color on every line in Clay,
+  Jelly, Neumorphism and Skeuo too.
 
 ### Spacing
 
