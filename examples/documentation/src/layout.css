@@ -9,8 +9,8 @@ header {
   flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
-  gap: 1rem;
-  margin-block-end: 1rem;
+  gap: var(--ab-gap-group);
+  margin-block-end: var(--ab-gap-group);
 }
 
 .background-content {

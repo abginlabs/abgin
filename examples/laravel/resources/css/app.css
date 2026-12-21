@@ -21,7 +21,7 @@ body {
 }
 .page {
   display: grid;
-  gap: 1.5rem;
+  gap: var(--ab-gap-group);
   max-inline-size: 48rem;
   margin-inline: auto;
   padding: 1.5rem;
@@ -31,6 +31,6 @@ body {
 }
 .row {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
   align-items: center;
 }
