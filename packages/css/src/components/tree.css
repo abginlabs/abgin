@@ -122,7 +122,7 @@
     box-shadow: inset 0 0 0 var(--ab-private-tree-halo) var(--ab-focus-halo);
   }
 
-  /* The current file or the chosen row: a soft wash of the color, and the weight besides it. */
+  /* The current file or the chosen row: a line and the weight besides the soft wash, as in a menu. */
   .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
     --ab-private-tree-item: color-mix(
       in oklab,
@@ -130,7 +130,16 @@
       transparent
     );
 
+    position: relative;
     font-weight: var(--ab-weight-semibold);
+  }
+  .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::after {
+    content: "";
+    position: absolute;
+    inset-block: 20%;
+    inset-inline-start: 0;
+    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-tree-color, var(--ab-color-primary));
+    border-radius: var(--ab-radius-pill);
   }
 
   .tree-item:where([aria-disabled="true"]) {

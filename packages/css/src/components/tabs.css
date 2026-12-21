@@ -118,7 +118,11 @@
     }
   }
   .tab:where([aria-selected="true"]) {
-    --ab-private-state-mix: 100%;
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-tabs-ink, var(--ab-private-ink-primary)),
+      var(--ab-tabs-color)
+    );
   }
   /* The list clips: the ring stays inside. */
   .tab:where(:focus-visible) {

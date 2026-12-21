@@ -157,12 +157,20 @@
   .sidebar-item:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));
   }
-  /* The current page: a filled pill and the weight besides the color. */
+  /* The current page: a line and the weight besides the soft wash, as in a menu. */
   .sidebar-item:where([aria-current]:not([aria-current="false"])) {
     --ab-sidebar-item-bg: var(--ab-sidebar-current-bg);
 
     color: var(--ab-sidebar-current-fg);
     font-weight: var(--ab-weight-semibold);
+  }
+  .sidebar-item:where([aria-current]:not([aria-current="false"]))::before {
+    content: "";
+    position: absolute;
+    inset-block: 20%;
+    inset-inline-start: 0;
+    border-inline-start: calc(var(--ab-border-width) * 3) solid var(--ab-sidebar-color, var(--ab-color-primary));
+    border-radius: var(--ab-radius-pill);
   }
 
   /* The color of the current page's pill. */
