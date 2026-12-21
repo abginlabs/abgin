@@ -112,6 +112,22 @@ export const FIELD_LOOKS = [
 ] as const;
 export type FieldLook = (typeof FIELD_LOOKS)[number];
 
+/**
+ * The "Field look" dial of the gallery and the grouping check: one select, since eight looks are too many to stand side by
+ * side. Shown with a label of its own, or named for screen readers only, as the dials beside it are.
+ */
+export function fieldLookDial(current: FieldLook, label: "shown" | "hidden"): string {
+  const options = FIELD_LOOKS.map(
+    (each) =>
+      `<option value="${each}"${each === current ? " selected" : ""}>${each.charAt(0).toUpperCase()}${each.slice(1).replace("-", " ")}</option>`,
+  ).join("");
+  const select = (named: string): string =>
+    `<select class="select select-sm" id="dial-field" name="field"${named}>${options}</select>`;
+  return label === "shown"
+    ? `<label class="field-label" for="dial-field">Field look</label>${select("")}`
+    : select(' aria-label="Field look"');
+}
+
 const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
   values.find((v) => v === value) ?? fallback;
 
