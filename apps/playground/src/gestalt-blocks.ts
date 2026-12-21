@@ -61,6 +61,7 @@ const accordion = (name: string, items: readonly (readonly [string, string])[], 
 
 const CHECKOUT = `<form class="card"><div class="card-body">
   <h4 class="card-title">Checkout</h4>
+  <div class="stack stack-lg">
   <fieldset class="field"><legend class="field-label">Contact</legend>
     ${field("name", "Name", "Mina Rahimi")}
     ${field("email", "Email", "mina@example.com", "The receipt goes here.")}
@@ -68,11 +69,12 @@ const CHECKOUT = `<form class="card"><div class="card-body">
   <fieldset class="field"><legend class="field-label">Card</legend>
     ${field("number", "Card number", "0000 0000 0000 0000")}
     ${field("expiry", "Expiry", "09 / 28")}
+    ${inline("checkbox", `type="checkbox" checked`, "Save this card")}
   </fieldset>
-  ${inline("checkbox", `type="checkbox" checked`, "Save this card")}
   <div class="card-actions">
     <button type="submit" class="btn btn-primary">Pay $24</button>
     <button type="button" class="btn btn-ghost">Back</button>
+  </div>
   </div>
 </div></form>`;
 
