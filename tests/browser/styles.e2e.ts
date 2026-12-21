@@ -152,7 +152,10 @@ async function wordContrast(page: Page): Promise<Record<string, number>> {
       paint.fillRect(0, 0, 1, 1);
       const color = [...paint.getImageData(0, 0, 1, 1).data];
       // The height of the small letters: above and below them a line of text is empty.
-      const at = [box.x, box.y + box.height * 0.3, box.width, box.height * 0.45].map(Math.round);
+      // In pixels of the picture, which has more of them on a sharp screen.
+      const at = [box.x, box.y + box.height * 0.3, box.width, box.height * 0.45].map((v) =>
+        Math.round(v * devicePixelRatio),
+      );
       return { name: (piece as HTMLElement).dataset["piece"]!, color, at };
     }),
   );
