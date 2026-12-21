@@ -241,7 +241,8 @@ An area has one main action, and it is the only button there filled with a color
 4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
 5. Actions behind a swiped row are the exception. Each has its color, since the color says which is which.
 
-The packages don't check this, and print no warning. In the playground, `?focal=1` on the gallery and on the grouping check
+The packages don't check this, and print no warning. A browser test checks every example and starter
+(`tests/browser/grouping.e2e.ts`). In the playground, `?focal=1` on the gallery and on the grouping check
 outlines every area with more than one main action.
 
 ### 2.11 Grouping and emphasis
@@ -262,7 +263,8 @@ weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the sa
    space can't do it, for example in a long list.
 2. **Every distance between two things has a name.** A component, a starter, and an example use `--ab-gap-tight` to
    `--ab-gap-page`, or a [stack](../components/stack.md), and no length of their own. Padding inside a box is a multiple
-   of `--ab-space`. The space inside a drawing, such as the bars of a chart, is free.
+   of `--ab-space`. The lint rule `abgin/named-gap` holds the stylesheets to it. The space inside a drawing, such as the
+   bars of a chart, is free, and says so: `/* stylelint-disable-next-line abgin/named-gap -- between the bars */`.
 3. **One edge.** Text in one column starts on one line, with or without an icon in front of it.
 4. **One look for one job.** Two components that show the same state show it the same way. A new component takes the look
    that exists.
