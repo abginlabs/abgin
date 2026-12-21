@@ -7,8 +7,12 @@
 //      nothing, so no rule weighs more than it did, and it is written once a file, not once a rule. Like Glass, it is
 //      exact for two levels of nesting.
 //   2. The tokens the style sets on its region, which are inherited: its colors, its motion, its typeface. A region of
-//      another design inside the style takes the values of the built-in themes and of Standard again. Colors come
-//      from light-dark(), so they follow the theme in effect; a region that names its own theme keeps that theme.
+//      another design inside the style takes the values of the theme and of Standard again. A theme made with
+//      @abgin/css/theme keeps a second copy of its values under names no style sets (--ab-private-theme-*), and the
+//      region reads those; without one it takes the built-in themes' values. Colors come from light-dark(), so they
+//      follow the theme in effect; a region that names its own theme keeps that theme.
+
+import { keptName } from "../../css/src/kept.ts";
 
 const PSEUDO_ELEMENT = "::";
 
@@ -207,9 +211,21 @@ function block(tokens: string, head: string): Map<string, string> {
   return values;
 }
 
+/** The theme's own value of a token, from the copy it keeps under another name, or the built-in one. */
+const themed = (name: string, builtIn?: string): string =>
+  `var(${keptName(name) ?? name}${builtIn === undefined ? "" : `, ${builtIn}`})`;
+
+/** One value for a light and a dark one that differ in their color only (a color, a shadow), or null. */
+function bothOf(light: string, dark: string): string | null {
+  if (light === dark) return light;
+  const [, before, l] = /^(.*?)(oklch\([^)]*\))$/.exec(light) ?? [];
+  const [, same, d] = /^(.*?)(oklch\([^)]*\))$/.exec(dark) ?? [];
+  return l && d && before === same ? `${before}light-dark(${l}, ${d})` : null;
+}
+
 /**
  * The rules that give a region of another design inside the style the values of Standard again, for every token the
- * style passes down. Colors follow the theme by light-dark(); shares that differ by theme are set by theme.
+ * style passes down. Colors and shadows follow the theme by light-dark(), shares by the copies each theme keeps.
  */
 export function resetOf(
   style: string,
@@ -225,34 +241,25 @@ export function resetOf(
   const { other } = regionOf(style);
   const everywhere: string[] = [];
   const unthemed: string[] = [];
-  const darkOnly: string[] = [];
   const problems: string[] = [];
   for (const name of [...inherited].sort()) {
     if (name.startsWith("--ab-surface-") || !name.startsWith("--ab-") || dials.has(name)) continue;
-    if (name === "--ab-roundness" || name === "--ab-density") everywhere.push(`${name}: initial;`);
+    // Without a theme that sets the dial, the copy is not there either, and the dial is unset, as in Standard.
+    if (name === "--ab-roundness") everywhere.push(`${name}: ${themed(name)};`);
+    else if (name === "--ab-density") everywhere.push(`${name}: initial;`);
     else if (system.has(name)) everywhere.push(`${name}: ${system.get(name)!};`);
     else if (neutrals.has(name)) unthemed.push(`${name}: ${neutrals.get(name)!};`);
     else if (light.has(name) && dark.has(name)) {
       const [l, d] = [light.get(name)!, dark.get(name)!];
-      if (name.startsWith("--ab-color-")) unthemed.push(`${name}: ${l === d ? l : `light-dark(${l}, ${d})`};`);
-      else {
-        unthemed.push(`${name}: ${l};`);
-        if (l !== d) darkOnly.push(`${name}: ${d};`);
-      }
+      // A share has no light-dark(): the built-in themes keep a copy of one that differs, so a dark region finds its own.
+      unthemed.push(`${name}: ${themed(name, bothOf(l, d) ?? l)};`);
     } else problems.push(`${style} sets ${name} on its region, and a region inside it can't take it back`);
   }
-  const rule = (selector: string, lines: string[], indent = "  "): string =>
-    lines.length ? `${indent}${selector} {\n${lines.map((l) => `${indent}  ${l}`).join("\n")}\n${indent}}\n` : "";
+  const rule = (selector: string, lines: string[]): string =>
+    lines.length ? `  ${selector} {\n${lines.map((l) => `    ${l}`).join("\n")}\n  }\n` : "";
   // A region that names its own theme keeps that theme's colors; the motion and the typeface go back either way.
   const fresh = `${other}:not([data-theme])`;
-  const css = [
-    rule(`:where(${other})`, everywhere),
-    rule(`:where(${fresh})`, unthemed),
-    rule(`:where([data-theme="dark"] ${fresh})`, darkOnly),
-    darkOnly.length
-      ? `  @media (prefers-color-scheme: dark) {\n${rule(`:where(:root:not([data-theme]) ${fresh}, [data-theme="auto"] ${fresh})`, darkOnly, "    ")}  }\n`
-      : "",
-  ].join("");
+  const css = [rule(`:where(${other})`, everywhere), rule(`:where(${fresh})`, unthemed)].join("");
   return {
     css: css
       ? `/* A region of another design inside ${style} takes the values of Standard again (made by the build). */\n@layer abgin.design {\n${css}}\n`

@@ -8,6 +8,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { createTheme, themeCss, type TokenData } from "../../packages/css/src/theme.ts";
 import { CSS, open } from "./helpers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -86,8 +87,13 @@ const PROPERTIES = [
   "transition-timing-function",
   "filter",
 ];
-async function looks(page: Page, css: readonly string[], html: string): Promise<string[]> {
-  await open(page, css, html);
+async function looks(page: Page, css: readonly string[], html: string, theme = ""): Promise<string[]> {
+  await open(page, css);
+  // The theme first, then the components, so none of them is still fading to its colors.
+  if (theme) await page.addStyleTag({ content: theme });
+  await page.evaluate((text) => {
+    document.body.innerHTML = text;
+  }, html);
   return page.locator("#look").evaluate((look, names) => {
     const all = [look, ...look.querySelectorAll("*")];
     return all.flatMap((el) =>
@@ -98,6 +104,26 @@ async function looks(page: Page, css: readonly string[], html: string): Promise<
     );
   }, PROPERTIES);
 }
+
+/** A theme of someone's own, made with @abgin/css/theme: it changes every color, the shadows and the corners. */
+const OWN = createTheme(
+  { primary: "#c2410c", secondary: "#0f766e", accent: "#be185d", grays: "warm", roundness: 1.5 },
+  JSON.parse(readFileSync(join(ROOT, "packages", "css", "dist", "tokens.json"), "utf8")) as TokenData,
+);
+/** Where that theme applies: in place of the built-in themes, by name, or by the system; and a built-in one inside. */
+const THEMED = [
+  { title: "in place of the light theme", css: themeCss(OWN), attribute: `data-theme="light"` },
+  { title: "in place of the dark theme", css: themeCss(OWN), attribute: `data-theme="dark"` },
+  { title: "in the system's dark mode", css: themeCss(OWN), attribute: `data-theme="auto"`, system: "dark" as const },
+  { title: "by name", css: themeCss(OWN, { name: "ocean" }), attribute: `data-theme="ocean"` },
+  { title: "by name, dark", css: themeCss(OWN, { name: "ocean" }), attribute: `data-theme="ocean-dark"` },
+  {
+    title: "by name, with the built-in dark theme inside",
+    css: themeCss(OWN, { name: "ocean" }),
+    around: `data-theme="ocean"`,
+    attribute: `data-theme="dark"`,
+  },
+];
 
 /** Computed fill and shadow of the bar (a navbar) inside `selector`. */
 const bar = (page: Page, selector: string): Promise<string> =>
@@ -191,6 +217,20 @@ for (const name of styles) {
           `<div data-theme="${theme}"><div data-design="${name}"><div data-design="standard" id="look">${KIT}</div></div></div>`,
         );
         expect(inside).toEqual(alone);
+      });
+
+    // The theme and the style sit on one element here, as on <html>: the style's colors take the place of the theme's
+    // there, and the region inside must still find the theme's.
+    for (const { title, css, around = "", attribute, system } of THEMED)
+      test(`a Standard region inside it keeps a theme of your own, ${title}`, async ({ page }) => {
+        if (system) await page.emulateMedia({ colorScheme: system });
+        const inner = `<div data-design="standard" id="look">${KIT}</div>`;
+        const wrap = (design: string): string => `<div ${around}><div ${attribute}${design}>${inner}</div></div>`;
+        const alone = await looks(page, [CSS.all, ...EXTRA], wrap(""), css);
+        const inside = await looks(page, [CSS.all, ...EXTRA, url(name)], wrap(` data-design="${name}"`), css);
+        expect(inside).toEqual(alone);
+        // The theme does change what is compared.
+        if (!around) expect(alone).not.toEqual(await looks(page, [CSS.all, ...EXTRA], wrap("")));
       });
   });
 }

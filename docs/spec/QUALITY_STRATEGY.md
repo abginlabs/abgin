@@ -109,6 +109,8 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
 - 2026-12-21, `css-segmented` 1500 → 1550 B: the thumb slides in Safari again, from the edges the control moves.
 - 2026-12-21, `style-neumorphism` 6750 → 7050 B, `style-clay` 8100 → 8600 B, `style-jelly` 9000 → 9475 B, `style-skeuo`
   10700 → 10975 B: a Standard region inside a style looks and moves as Standard, with the values it goes back to.
+- 2026-12-21, `css-all` 19600 → 20200 B: a Standard region inside a style keeps a theme of your own (its text color, and a
+  second copy of the one share that differs between light and dark).
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.

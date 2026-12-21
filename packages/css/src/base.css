@@ -40,8 +40,9 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* A theme region resolves its own content color (theme tokens are redeclared on the element). */
-  :where([data-theme]) {
+  /* A theme region resolves its own content color (theme tokens are redeclared on the element), and so does a region of
+     a design inside another one, which may have its own colors (@abgin/styles). */
+  :where([data-theme], [data-design] [data-design]) {
     color: var(--ab-color-base-content);
   }
 

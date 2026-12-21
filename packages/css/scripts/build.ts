@@ -25,6 +25,7 @@ import {
   type ThemeColors,
   type ThemeRules,
 } from "../src/theme.ts";
+import { keptName } from "../src/kept.ts";
 import {
   hostsMaterial,
   manifest,
@@ -182,10 +183,24 @@ function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true)
     .join("\n");
 }
 
-function themeBody(theme: ThemeTokens, scheme: string): string {
+function themeBody(theme: ThemeTokens, other: ThemeTokens, scheme: string): string {
   return `  color-scheme: ${scheme};\n${declarations(theme.tokens)}\n${derivedDeclarations(theme)
+    .concat(keptOf(theme, other))
     .map((line) => `  ${line}`)
     .join("\n")}`;
+}
+
+/**
+ * The second copy of the shares a style can change (src/kept.ts), where light and dark differ. Colors and shadows need
+ * none: the styles' build writes both of their values in one light-dark(), and a share can't have that.
+ */
+function keptOf(theme: ThemeTokens, other: ThemeTokens): string[] {
+  const others = new Set(derivedDeclarations(other));
+  return derivedDeclarations(theme).flatMap((line) => {
+    const name = line.slice(0, line.indexOf(":"));
+    const copy = keptName(name);
+    return copy && !others.has(line) ? [line.replace(name, copy)] : [];
+  });
 }
 
 function springs(system: TokenSet): string {
@@ -242,10 +257,10 @@ export const DIAL_PRESETS = `@layer abgin.utilities {
 /** tokens.css body: system tokens, both themes (R01 theme-resolution pattern), direction, motion preference. */
 export function tokensBody(model: TokenModel): { all: string; light: string; dark: string } {
   const [light, dark] = model.themes as [ThemeTokens, ThemeTokens];
-  const lightBlock = `  :root, [data-theme="light"], [data-theme="auto"] {\n${indent(themeBody(light, "light"))}\n  }`;
-  const darkBlock = `  [data-theme="dark"] {\n${indent(themeBody(dark, "dark"))}\n  }
+  const lightBlock = `  :root, [data-theme="light"], [data-theme="auto"] {\n${indent(themeBody(light, dark, "light"))}\n  }`;
+  const darkBlock = `  [data-theme="dark"] {\n${indent(themeBody(dark, light, "dark"))}\n  }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]), [data-theme="auto"] {\n${indent(indent(themeBody(dark, "dark")))}\n    }
+    :root:not([data-theme]), [data-theme="auto"] {\n${indent(indent(themeBody(dark, light, "dark")))}\n    }
   }`;
   const system = `  :root {
     --ab-prefix: "";

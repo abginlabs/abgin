@@ -123,11 +123,12 @@ readers hear. Each style is tested in Chrome, Edge, Firefox and WebKit for:
 - rules that stay inside the style's own region and in Abgin's design layer, so your own CSS always wins;
 - a size limit of about 17 KB compressed for the whole style;
 - a Standard region inside it that looks and moves as it does on its own: the style's rules stop at its edge, and its
-  colors, motion and typeface go back to Standard's. The same goes for Glass, or another style, inside it.
+  colors go back to your theme's, and its motion and typeface to Standard's. The same goes for Glass, or another style, inside it.
 
 ## What a style can't do yet
 
-- Under a theme of your own, a Standard region inside a style takes the colors of the built-in themes, unless it
-  names your theme too (`data-theme="brand"`).
+- A Standard region inside a style keeps a theme of your own when `@abgin/css/theme` or the theme builder made it.
+  Under a theme written by hand it takes the colors of the built-in themes, unless it names your theme too
+  (`data-theme="brand"`).
 - Nesting is exact to the depth Glass handles: a style, Standard inside it, and the same style again inside that.
   Standard once more inside all of those may still pick up the style.

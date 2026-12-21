@@ -26,10 +26,15 @@ function block(css: string, selector: string): Map<string, string> {
   );
 }
 
-/** Every declaration the built-in light or dark theme makes, across the token, glass, and vivid stylesheets. */
+/**
+ * Every declaration the built-in light or dark theme makes, across the token, glass, and vivid stylesheets. Not the
+ * second copy of what a style changes (src/kept.ts), which a made theme writes in a block of its own.
+ */
 function builtIn(selector: string): Map<string, string> {
   return new Map(
-    ["tokens.css", "glass/base.css", "glass/vivid.css"].flatMap((name) => [...block(file(name), selector)]),
+    ["tokens.css", "glass/base.css", "glass/vivid.css"]
+      .flatMap((name) => [...block(file(name), selector)])
+      .filter(([name]) => !name.startsWith("--ab-private-theme-")),
   );
 }
 
@@ -112,6 +117,29 @@ describe("theme maker (@abgin/css/theme)", () => {
     expect(block(css, ':root:not([data-theme]), [data-theme="auto"]')).toEqual(block(css, DARK));
     const named = block(themeCss(theme, { name: "brand" }), '[data-theme="brand"]');
     expect([...named.keys()].sort()).toEqual([...builtIn(LIGHT).keys()].sort());
+  });
+
+  it("writes what a style changes a second time, in both schemes, and drops it where another theme starts", () => {
+    const COPY = "--ab-private-theme-";
+    const after = (css: string): string => css.slice(css.indexOf("The same values again"));
+    const theme = createTheme({ primary: "#0a84ff", roundness: 1.5 }, data);
+    const css = themeCss(theme);
+    // Only what the theme changes. The share of the text color differs in light only, and dark says its own as well.
+    const light = block(after(css), LIGHT);
+    const dark = block(after(css), DARK);
+    expect([...light.keys()]).toEqual([`${COPY}color-primary`, `${COPY}color-primary-content`, `${COPY}ink-primary`]);
+    expect([...dark.keys()]).toEqual([...light.keys()]);
+    expect(light.get(`${COPY}color-primary`)).toBe(theme.light.tokens["--ab-color-primary"]);
+    expect(light.get(`${COPY}ink-primary`)).toBe("32%");
+    expect(dark.get(`${COPY}ink-primary`)).toBe("0%");
+    expect(block(after(css), ":where([data-theme])")).toEqual(
+      new Map([...light.keys()].map((key) => [key, "initial"])),
+    );
+    expect(css).toContain(`${COPY}roundness: 1.5;`);
+    // A named theme can sit inside any other, so it writes them all.
+    const named = block(after(themeCss(createTheme({}, data), { name: "brand" })), '[data-theme="brand"]');
+    expect(named.get(`${COPY}color-base-100`)).toBe(theme.light.tokens["--ab-color-base-100"]);
+    expect(named.has(`${COPY}elevation-4`)).toBe(true);
   });
 
   it("makes a theme that passes every contrast check from any brand color, in light and dark", () => {
