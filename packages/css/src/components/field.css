@@ -37,6 +37,12 @@
     margin-block-end: min(var(--ab-field-gap), var(--ab-gap-related));
   }
 
+  /* The title of a group of fields stands above their labels, so it looks it: a step larger and bolder. */
+  .field:where(:has(> .field:not(.field-inline))) > .field-label:where(legend) {
+    font-size: calc(var(--ab-field-font-size) * 1.1429);
+    font-weight: var(--ab-weight-semibold);
+  }
+
   .field-hint,
   .field-error {
     margin: 0;
