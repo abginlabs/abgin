@@ -93,7 +93,12 @@
     border: 0;
     border-radius: var(--ab-radius-control);
     background-color: transparent;
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-state-mix), var(--ab-color-muted));
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-state-mix),
+      var(--ab-text-bare-muted, var(--ab-color-muted))
+    );
+    text-shadow: var(--ab-text-halo, none);
     font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     white-space: nowrap;
     cursor: pointer;

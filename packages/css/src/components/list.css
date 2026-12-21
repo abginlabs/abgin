@@ -44,6 +44,7 @@
     --ab-list-radius: 0;
 
     box-shadow: none;
+    text-shadow: var(--ab-text-halo, none);
   }
 
   /* Densities, as on iOS: md is the plain list. Smaller sizes fit more rows on a screen, larger ones give room to big
@@ -95,6 +96,7 @@
     border: 0;
     background-color: transparent;
     color: inherit;
+    text-shadow: inherit;
     font: inherit;
     text-align: start;
     text-decoration: none;
@@ -263,10 +265,11 @@
   .list-footer {
     margin: 0;
     padding-inline: var(--ab-list-padding, 1rem);
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-text-sm);
     font-weight: 400;
     line-height: 1.35;
+    text-shadow: var(--ab-text-halo, none);
   }
   .list-header {
     font-weight: 600;

@@ -1988,6 +1988,7 @@
     "mirror-rtl",
     "responsive",
     "skip-link",
+    "text-halo",
     "visually-hidden"
   ],
   "attributes": [
@@ -2833,6 +2834,8 @@
     "--ab-target-coarse",
     "--ab-target-min",
     "--ab-text-2xl",
+    "--ab-text-bare-muted",
+    "--ab-text-halo",
     "--ab-text-lg",
     "--ab-text-md",
     "--ab-text-sm",

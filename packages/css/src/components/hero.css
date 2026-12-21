@@ -60,15 +60,17 @@
     line-height: 1.05;
     letter-spacing: var(--ab-hero-title-tracking);
     text-wrap: balance;
+    text-shadow: var(--ab-text-halo, none);
   }
 
   .hero-lead {
     max-inline-size: var(--ab-hero-measure);
     margin: 0;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-hero-lead-size);
     line-height: var(--ab-leading-relaxed);
     text-wrap: pretty;
+    text-shadow: var(--ab-text-halo, none);
   }
 
   .hero-actions {
@@ -120,6 +122,9 @@
 
   /* The picture fills the section and the text sits on it, at the bottom, or in the middle with hero-center. */
   .hero-cover {
+    --ab-text-halo: none;
+    --ab-text-bare-muted: initial;
+
     position: relative;
     isolation: isolate;
     flex-direction: column;

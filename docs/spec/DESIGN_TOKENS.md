@@ -505,6 +505,10 @@ The following defaults apply to the bundled themes (D-58, D-75).
   34 and 23 percentage points for colors, 7 and 3 for muted text, 10 and 4 for borders). The build derives the numbers and
   fails where no share suffices. The GPU tiers read the target from `--ab-private-text-contrast` (registered, not inherited), which only
   raises `--ab-material-min-contrast`. `--ab-material-text-fill` is the fill at that floor.
+- **Text on the page itself.** Text with no surface under it (a timeline, breadcrumbs, the names of steps, a label or a hint, the
+  title above a list) can lie over any picture in Glass. It gets a halo in the page's color, `--ab-text-halo`, and its quiet parts
+  come closer to the text color, `--ab-text-bare-muted`. On a plain page the halo can't be seen. Every surface switches both off for
+  what is inside it. Other styles don't set them. For text of your own, use the `text-halo` utility.
 
 ### Material presets
 
