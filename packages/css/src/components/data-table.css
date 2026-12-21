@@ -402,46 +402,9 @@
     );
   }
 
-  /* Loading: each value turns into a gray bar, the look of the skeleton, and the rows keep their places. */
-  .data-table[aria-busy="true"]
-    .table
-    > tbody
-    > tr:not(.data-table-details)
-    > :not(.data-table-select, .data-table-open) {
-    position: relative;
-    color: transparent;
-    pointer-events: none;
-  }
-  .data-table[aria-busy="true"] .table > tbody > tr > * > * {
-    visibility: hidden;
-  }
-  .data-table[aria-busy="true"]
-    .table
-    > tbody
-    > tr:not(.data-table-details)
-    > :not(.data-table-select, .data-table-open, .data-table-fit)::after {
-    position: absolute;
-    inset-block: calc(50% - 0.4em);
-    inset-inline: var(--ab-table-padding-inline) 35%;
-    border-radius: var(--ab-radius-indicator);
-    background-color: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
-    animation: ab-data-table-wait calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) ease-in-out infinite;
-    content: "";
-  }
-  .data-table[aria-busy="true"]
-    .table
-    > tbody
-    > tr:not(.data-table-details)
-    > .data-table-end:not(.data-table-select, .data-table-open, .data-table-fit)::after {
-    inset-inline: 35% var(--ab-table-padding-inline);
-  }
+  /* Loading: rows of skeletons (.skeleton) that stand in for the real ones. */
   .data-table-waiting {
     pointer-events: none;
-  }
-  @keyframes ab-data-table-wait {
-    50% {
-      opacity: 0.5;
-    }
   }
   .data-table-select > .checkbox {
     vertical-align: middle;
@@ -631,22 +594,13 @@
     .table
     > :is(tbody, tfoot)
     > tr
-    > [data-label]:not(.data-table-fit, .data-table-open, .data-table-select)::before {
+    > [data-label]:not([data-label=""], .data-table-fit, .data-table-open, .data-table-select)::before {
     flex: none;
     color: var(--ab-color-muted);
     content: attr(data-label);
     content: attr(data-label) / "";
     text-align: start;
   }
-  /* While it loads the labels stay, and the bars stand where the values will be. */
-  .data-table[aria-busy="true"][data-abgin-data-table="stacked"]
-    .table
-    > tbody
-    > tr:not(.data-table-details)
-    > [data-label]:not([data-label=""], .data-table-select, .data-table-open, .data-table-fit)::after {
-    inset-inline: 60% var(--ab-table-padding-inline);
-  }
-
   @media (forced-colors: active) {
     .data-table-sort::after,
     .data-table-toggle::before {
