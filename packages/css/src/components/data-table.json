@@ -4,9 +4,39 @@
   "category": "data",
   "native": "<section> around a <table> in its .table-scroll",
   "optional": true,
-  "parts": ["bar", "title", "selection", "count", "clear", "actions", "select", "sort", "end"],
+  "parts": [
+    "bar",
+    "title",
+    "selection",
+    "count",
+    "clear",
+    "actions",
+    "tools",
+    "reset",
+    "select",
+    "sort",
+    "end",
+    "fit",
+    "open",
+    "toggle",
+    "details",
+    "row-link",
+    "waiting",
+    "empty",
+    "none",
+    "foot",
+    "range",
+    "size"
+  ],
+  "modifiers": {
+    "color": true,
+    "own": ["hover", "pin-start", "pin-end", "pin-foot"]
+  },
+  "color": [],
+  "defaults": {
+    "color": "none"
+  },
   "exceptions": {
-    "color": "It takes the colors of the surface. Color what is in a cell instead.",
     "size": "The table inside has the sizes, from table-xs to table-xl."
   },
   "javascript": "optional",

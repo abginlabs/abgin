@@ -4,7 +4,25 @@
   [data-design="neumorphism"] .data-table {
     border-radius: calc(var(--ab-radius-container) * 0.8);
   }
+  /* The columns that stay are solid, and wear what their row wears. */
+  [data-design="neumorphism"] .data-table {
+    --ab-private-data-table-chosen: transparent;
+  }
   [data-design="neumorphism"] .data-table > .table-scroll {
     border-radius: 0;
+  }
+  /* The details belong to their row: no groove between them. */
+  [data-design="neumorphism"] .data-table .table > tbody > tr + .data-table-details {
+    box-shadow: none;
+  }
+  /* A column that stays covers the grooves of its rows, so it has its own. */
+  [data-design="neumorphism"]
+    .data-table[data-abgin-data-table="scrolls"]
+    .table
+    > tbody
+    > tr:not(.data-table-details)
+    + tr:not(.data-table-details)
+    > * {
+    box-shadow: var(--nm-groove);
   }
 }
