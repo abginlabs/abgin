@@ -290,7 +290,7 @@ ${indent(declarations(model.system, (t) => !t.path.startsWith("spring.") && !isD
 ${indent(declarations(model.system, (t) => t.path.startsWith("spring.")))}
 ${indent(springs(model.system))}
     --ab-motion-scale: 1;
-    /* What the one light of the page follows (none, pointer, tilt): a pack says, and its engine reads it. */
+    /* What the one light of the page follows (none, pointer, tilt): an app says, and a style's engine reads it. */
     --ab-light-follow: none;
     --ab-direction-sign: 1;
   }

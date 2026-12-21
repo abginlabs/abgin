@@ -359,7 +359,7 @@
     --ab-press-depth: 1;
     --ab-press-squish: 0;
     --ab-drag-stretch: 0;
-    --ab-light-follow: pointer;
+    --ab-light-follow: none;
 
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
        (shadow and backdrop only). Plates that stand off the chassis, with a stronger shadow. */
