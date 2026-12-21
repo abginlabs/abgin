@@ -73,12 +73,12 @@ export default defineConfig({
       // of the stepper, the sideways scroll of swipe actions, the long press of the context menu, the wheels of the
       // picker, the days of the calendar, the dots of the page control, the circles of avatars, the bars of skeletons,
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
-      // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a data table, the layouts
-      // of a hero, the columns of a footer, the rings of color wells, the boxes of code entry, the pages of a carousel,
-      // the pull of pull to refresh, the suggestions of a combobox, the search of a command palette, the files of a
-      // file input, the moves between screens, Fern, the sample app that puts them all together, and every component in
-      // the playground, which catch a style or a gesture that only works in Chromium and Firefox; real Safari stays a
-      // release check.
+      // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a
+      // data table, the layouts of a hero, the columns of a footer, the rings of color wells, the boxes of code entry,
+      // the pages of a carousel, the pull of pull to refresh, the suggestions of a combobox, the search of a command
+      // palette, the files of a file input, the moves between screens, Fern, the sample app that puts them all together,
+      // and every component in the playground, which catch a style or a gesture that only works in Chromium and Firefox;
+      // real Safari stays a release check.
       name: "webkit",
       testMatch: [
         "avatar.e2e.ts",

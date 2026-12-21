@@ -126,7 +126,7 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
 - 2026-12-21, `dist-standard-css` 17050 → 17500 B, `dist-abgin-css` 20250 → 20750 B: the same stylesheets in the standalone
   package, at the limits `css-standard` and `css-all` already have. `dist-abgin-js` 3500 → 3600 B: a page with many
   components starts faster, since the class prefix is read once.
-- 2026-12-21, the data table: `css-data-table` 2700 B and `js-data-table` 6800 B are new, and `js-behaviors-all`
+- 2026-12-21, the data table: `css-data-table` 2800 B and `js-data-table` 6800 B are new, and `js-behaviors-all`
   29300 → 34600 B holds its script. A page that uses `@abgin/ui/auto` loads that script only where there is a data table,
   and its part for search and pages only where there is one of those. `style-clay` 8600 → 8700 B: the look of a data table.
   The accepted sizes of `js-tabs`, `dist-standard-css` and `dist-abgin-css` follow what they grew to within their limits

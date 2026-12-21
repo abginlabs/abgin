@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Data table
+
+- A new component, `data-table`, for rows people work with. It sorts, chooses rows, searches, filters, pages, opens rows,
+  and keeps columns and totals in view, on the plain table in your HTML. On a phone each row becomes a small block. With
+  `data-rows="server"` it asks your application for rows with one event, `abgin:rows`. Each part is used only where you put
+  it in: see [the page](docs/components/data-table.md).
+- The stripes of `table-zebra` count only the rows that show.
+
 ### Spacing
 
 - The space between things has five names: `--ab-gap-tight`, `-related`, `-group`, `-section` and `-page`. Every

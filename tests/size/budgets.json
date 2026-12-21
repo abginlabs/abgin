@@ -343,8 +343,8 @@
     },
     "css-data-table": {
       "what": "Optional component CSS: data table (increment)",
-      "budget": 2700,
-      "accepted": 2596
+      "budget": 2800,
+      "accepted": 2718
     },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
