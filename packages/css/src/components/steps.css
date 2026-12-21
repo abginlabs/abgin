@@ -154,6 +154,10 @@
     padding-inline: calc(var(--ab-steps-marker) + var(--ab-gap-related)) 0;
     text-align: start;
   }
+  /* Room for a line to the next circle, also under a name of one line. */
+  .steps-vertical > li:where(:not(:last-child)) {
+    min-block-size: calc(var(--ab-steps-marker) + var(--ab-steps-gap) * 2 + var(--ab-gap-group));
+  }
   .steps-vertical > li:last-child {
     padding-block-end: 0;
   }
