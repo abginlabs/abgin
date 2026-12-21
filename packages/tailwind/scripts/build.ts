@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { transform } from "lightningcss";
 import { SEMANTIC_ROLES } from "../../css/scripts/components.ts";
 import { CONFIG_ATTRIBUTES } from "../../css/scripts/prefix.ts";
-import { unnest } from "../../styles/scripts/nesting.ts";
+import { gateOf, unnest } from "../../styles/scripts/nesting.ts";
 import {
   cascadeLevels,
   conflicts,
@@ -36,6 +36,8 @@ const STYLES = join(dirname(createRequire(import.meta.url).resolve("@abgin/style
 export const PREFIX = "abginprefix0-";
 /** Stands for the base classes of the glass components the plugin includes. */
 export const ANCHORS = "%abgin-anchors%";
+/** Stands for a style's gate in its rules; the plugin puts the gate back. */
+export const GATE = "%abgin-gate%";
 const LAYERS = ["components", "design", "utilities"] as const;
 /**
  * Classes that a behavior adds to the page, which no source file contains: their rules are registered under the base
@@ -264,6 +266,7 @@ const glassDesign = glassGlobal.filter((e) => !glassAnchored.includes(e));
 
 // The same split for each style: its global rules that a component rule, or one of its own patches, can conflict with
 // are registered under the components it patches; the rest are base styles.
+
 const styles = styleSheets.map((sheet) => {
   const own = sheet.patches.flatMap(([, rules]) => rules);
   const anchored = sheet.global.filter((e) => conflicts(e, [...componentRules, ...own], exclusive));
@@ -294,6 +297,24 @@ type Compact = [selector: string, level: number, conditions: string[], declarati
 const compact = (list: readonly Entry[]): Compact[] =>
   list.map((e) => [e.selector, levelOf.get(e) ?? 0, [...e.conditions], declarations(e.declarations)]);
 
+interface StyleOut {
+  label: string;
+  base: CssObject[];
+  global: Compact[];
+  components: Record<string, Compact[]>;
+}
+/**
+ * The style's data with its gate (packages/styles/scripts/nesting.ts), which every rule holds, written once as `gate`
+ * and named by GATE in the rules: the plugin puts it back.
+ */
+function gated(name: string, style: StyleOut): StyleOut & { gate: string } {
+  const gate = prefixList(gateOf(name));
+  const json = JSON.stringify(style);
+  const text = JSON.stringify(gate).slice(1, -1);
+  if (!json.includes(text)) throw new Error(`${name}: no rule holds the gate`);
+  return { ...(JSON.parse(json.replaceAll(text, GATE)) as StyleOut), gate };
+}
+
 /** The color tokens, for Tailwind's color utilities (`bg-primary`, `text-base-content/70`). */
 const colors = [
   ...new Set([...read("tokens.css").matchAll(/--ab-color-([a-z0-9-]+):/g)].map((m) => m[1] ?? "")),
@@ -303,6 +324,7 @@ const data = {
   version: (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version: string }).version,
   prefix: PREFIX,
   anchors: ANCHORS,
+  gate: GATE,
   depth,
   colors,
   // The order of Abgin's layers inside Tailwind's base layer, as @abgin/css declares it.
@@ -338,7 +360,7 @@ const data = {
   styles: Object.fromEntries(
     styles.map((style) => [
       style.name,
-      {
+      gated(style.name, {
         label: style.label,
         base: [
           ...style.defs,
@@ -352,7 +374,7 @@ const data = {
         ],
         global: compact(style.anchored),
         components: Object.fromEntries(style.patches.map(([component, rules]) => [component, compact(rules)])),
-      },
+      }),
     ]),
   ),
 };
@@ -380,6 +402,8 @@ export interface Data {
   version: string;
   prefix: string;
   anchors: string;
+  /** Stands for a style's gate in its rules. */
+  gate: string;
   depth: number;
   /** Names of the color tokens: primary for --ab-color-primary. */
   colors: string[];
@@ -393,6 +417,8 @@ export interface Data {
 }
 export interface StyleData {
   label: string;
+  /** The gate each rule of the style holds; the rules name it by Data.gate. */
+  gate: string;
   /** Registered properties and the rules no component rule conflicts with, as base styles. */
   base: CssObject[];
   /** Global rules registered under every component the style patches that the plugin includes. */
