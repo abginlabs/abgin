@@ -8,7 +8,7 @@
     --sk-lamp: var(--ab-file-input-color, var(--ab-color-primary));
   }
   @media not (prefers-contrast: more) {
-    [data-design="skeuo"] .file-input:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="skeuo"] .file-input:not(:user-invalid, [aria-invalid="true"], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-file-input-border) 35%, transparent);
     }
   }

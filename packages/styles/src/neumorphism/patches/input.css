@@ -4,7 +4,8 @@
 
 @layer abgin.design {
   @media not (prefers-contrast: more) {
-    [data-design="neumorphism"] .input:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="neumorphism"]
+      .input:not(:user-invalid, [aria-invalid="true"], [readonly], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-input-border) 45%, transparent);
     }
   }
