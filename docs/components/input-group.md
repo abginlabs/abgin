@@ -19,8 +19,8 @@ copy appear once `@abgin/ui/input-group` runs, since they would do nothing witho
 </div>
 ```
 
-The box is an [input](input.md): it takes the colors, sizes and looks of one, such as `input-primary`, `input-sm` and
-`input-ghost`. Leave the control inside without a class.
+The box is an [input](input.md): it takes the colors, sizes and looks of one, such as `input-primary` and `input-sm`, and
+every [field look](field.md#looks). Leave the control inside without a class.
 
 [Try it in the playground](../../examples/documentation/playground.html?component=input-group), with every state, and
 its code for HTML, React, and Vue. The [form example](../../examples/documentation/data-entry.html#input-group) has one
@@ -174,6 +174,9 @@ Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: 
 | `input-copy` | A button that copies the text |
 | `input-count` | How much is written |
 | `input-rules` | A list of what a password needs |
+| `input-format` | A control that `@abgin/ui/input-format` writes while you type: numbers, money, dates, phones and cards |
+| `input-currency` | The currency symbol the script finds out |
+| `input-brand` | The brand of a card number, which the script finds out |
 | `input-group-check` | Shows the check by itself |
 | `input-group-grow` | A textarea that grows with its text |
 

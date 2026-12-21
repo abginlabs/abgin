@@ -133,10 +133,10 @@
   }
   @keyframes ab-field-nudge {
     35% {
-      translate: calc(-3px * var(--ab-motion-scale)) 0;
+      translate: calc(var(--ab-space) * -0.75 * var(--ab-motion-scale)) 0;
     }
     75% {
-      translate: calc(2px * var(--ab-motion-scale)) 0;
+      translate: calc(var(--ab-space) * 0.5 * var(--ab-motion-scale)) 0;
     }
   }
 
@@ -190,10 +190,10 @@
     --ab-field-line-lit: var(--ab-focus-width);
     --ab-field-groove: initial;
     --ab-field-glow: var(--ab-surface-well-glow, 9%);
-    --ab-field-backdrop: none;
+    --ab-surface-field-backdrop: initial;
     --ab-field-notch: 0;
-    --ab-field-bare: initial;
-    --ab-field-float: 1;
+    --ab-field-text-halo: initial;
+    --ab-field-text-quiet: initial;
     --ab-field-tint: 1;
   }
   .field-filled {
@@ -236,7 +236,8 @@
     --ab-field-halo: 0;
     --ab-field-line: 1;
     --ab-field-glow: 12%;
-    --ab-field-bare: ;
+    --ab-field-text-halo: var(--ab-text-halo, none);
+    --ab-field-text-quiet: var(--ab-text-bare-muted, var(--ab-color-muted));
   }
   .field-ghost {
     --ab-field-fill: transparent;
@@ -247,7 +248,8 @@
     --ab-field-fill-on: var(--ab-surface-well-fill, var(--ab-color-base-100));
     --ab-field-share: 0;
     --ab-field-depth: 0 0 #0000;
-    --ab-field-bare: ;
+    --ab-field-text-halo: var(--ab-text-halo, none);
+    --ab-field-text-quiet: var(--ab-text-bare-muted, var(--ab-color-muted));
   }
   .field-solo,
   .field-solo-filled,
@@ -262,7 +264,6 @@
     --ab-field-cell-edge: var(--ab-surface-field-cell-edge, var(--ab-color-border));
     --ab-field-cell-sink: 0px;
     --ab-field-cell-cast: var(--ab-surface-field-cell-cast, transparent);
-    --ab-field-float: 0;
   }
   .field-solo-filled {
     --ab-field-fill: color-mix(in oklab, var(--ab-color-base-content) 7%, var(--ab-color-base-100));

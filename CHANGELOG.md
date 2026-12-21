@@ -11,6 +11,14 @@
   grows with its text. `@abgin/ui/input-rules` ticks off what a password needs while people type.
 - `field-validate` shows an error only once a field is wrong, and `@abgin/ui/field` writes it in your words.
   `field-optional` is a quiet "Optional" for a label.
+- Fields have eight looks: `field-box` (the default), `field-filled`, `field-outline`, `field-underline`, `field-ghost`,
+  `field-solo`, `field-solo-filled` and `field-solo-inverted`. One class on a control, a group, a `.field` or a whole
+  form gives every field in it the look: inputs, textareas, selects, comboboxes, searches, steppers, file inputs, code
+  entry and input groups. Each style draws them in its own material. See [the looks](docs/components/field.md#looks).
+- A field lights up from the point where it was touched, its label glides up (into a gap in the edge in
+  `field-outline`), and a field left with a wrong value gives one short nudge. With reduced motion only colors fade.
+- Breaking: `input-outline`, `input-ghost`, `select-outline`, `select-ghost`, `textarea-outline`, `textarea-ghost`,
+  `file-input-outline` and `file-input-ghost` are gone. Use `field-outline` or `field-ghost` on the control instead.
 
 ### Data table
 
