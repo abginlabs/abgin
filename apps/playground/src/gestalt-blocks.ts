@@ -110,23 +110,60 @@ const TILES = `<fieldset class="tile-group"><legend class="visually-hidden">Leve
 const CHOSEN = `<div class="stack">
   ${inline("checkbox", `type="checkbox" checked`, "Checkbox")}
   ${inline("radio", `type="radio" name="one" checked`, "Radio")}
-  ${inline("toggle", `type="checkbox" role="switch" switch checked`, "Toggle")}
   <div class="chip-group">${options("chip", "checkbox", "chips", ["Chosen", "Not chosen"])}</div>
-  <fieldset class="segmented" aria-label="View">
-    ${options("segmented-item", "radio", "view", ["Chosen", "Not", "Not either"])}</fieldset>
   ${TILES}
+  <div class="stack stack-horizontal">
+    <button type="button" class="btn btn-square" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+    <button type="button" class="btn btn-square" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+    <div class="join" role="group" aria-label="View">
+      <button type="button" class="btn join-item" aria-pressed="true">Day</button>
+      <button type="button" class="btn join-item" aria-pressed="false">Week</button>
+    </div>
+  </div>
+</div>`;
+
+/** On and off beside each other: which is which has to be clear without the other one. */
+const ON_OFF = `<div class="stack">
+  ${inline("toggle", `type="checkbox" role="switch" switch checked`, "On")}
+  ${inline("toggle", `type="checkbox" role="switch" switch`, "Off")}
+  <fieldset class="segmented" aria-label="View">${options("segmented-item", "radio", "view", ["List", "Grid"])}</fieldset>
+  <fieldset class="segmented" aria-label="Range">
+    ${options("segmented-item", "radio", "range", ["Day", "Week", "Month"], 1)}</fieldset>
+</div>`;
+
+const CHOSEN_ROWS = `<div class="stack">
+  <ul class="menu" role="listbox" aria-label="Sort by">
+    <li class="menu-item" role="option" aria-selected="true">Newest</li>
+    <li class="menu-item" role="option" aria-selected="false">Oldest</li>
+  </ul>
+  <table class="table"><tbody>
+    <tr aria-selected="true"><td>1042</td><td>$24</td></tr>
+    <tr aria-selected="false"><td>1043</td><td>$8</td></tr></tbody></table>
+  <div class="calendar"><input type="date" name="day" value="2026-12-18" aria-label="Day" /></div>
 </div>`;
 
 const HERE = `<div class="stack">
-  <nav aria-label="Section"><ul class="menu">
-    <li><a class="menu-item" href="#blocks" aria-current="page">Overview</a></li>
-    <li><a class="menu-item" href="#blocks">Members</a></li>
-    <li><a class="menu-item" href="#blocks">Billing</a></li>
-  </ul></nav>
+  <nav class="navbar" aria-label="Site"><ul class="navbar-items">
+    <li><a class="navbar-link" href="#blocks" aria-current="page">Docs</a></li>
+    <li><a class="navbar-link" href="#blocks">Blog</a></li></ul></nav>
   <div class="tabs"><div class="tabs-list" role="tablist" aria-label="Account">
     <button type="button" class="tab" role="tab" aria-selected="true">Profile</button>
     <button type="button" class="tab" role="tab" aria-selected="false">Security</button>
   </div></div>
+  <nav aria-label="Section"><ul class="menu">
+    <li><a class="menu-item" href="#blocks" aria-current="page">Overview</a></li>
+    <li><a class="menu-item" href="#blocks">Members</a></li>
+  </ul></nav>
+  <nav class="sidebar sidebar-floating" aria-label="Library"><ul class="sidebar-menu">
+    <li><a class="sidebar-item" href="#blocks" aria-current="page"><span class="sidebar-label">Albums</span></a></li>
+    <li><a class="sidebar-item" href="#blocks"><span class="sidebar-label">Artists</span></a></li>
+  </ul></nav>
+  <ul class="tree" aria-label="Files">
+    <li><button type="button" class="tree-item" aria-current="true">card.ts</button></li>
+    <li><button type="button" class="tree-item">main.ts</button></li></ul>
+  <nav class="pagination" aria-label="Pages"><ul>
+    <li><a href="#blocks" aria-current="page">1</a></li><li><a href="#blocks">2</a></li><li><a href="#blocks">3</a></li>
+  </ul></nav>
 </div>`;
 
 const PICK = `<section class="list-section"><h4 id="theme-pick" class="list-header">Theme</h4>
@@ -167,16 +204,55 @@ const DANGER = `<div class="stack">
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-error">Delete</button>
     <button type="button" class="btn btn-soft btn-error">Delete</button>
+    <button type="button" class="btn btn-ghost btn-error">Delete</button>
   </div>
   <div class="alert alert-error">${icon("close")}<span>The payment failed.</span></div>
   <div class="field"><label class="field-label" for="code">Code</label>
     <input class="input" id="code" value="12" aria-invalid="true" aria-describedby="code-error" />
     <p class="field-error" id="code-error">Enter the 6 digits.</p></div>
+</div>`;
+
+/** The same field three times: one to type in, one to read, and one that is off. */
+const CLOSED = `<div class="stack">
+  ${field("open", "You can type here", "AB-1042")}
+  <div class="field"><label class="field-label" for="read">Read-only</label>
+    <input class="input" id="read" value="AB-1042" readonly /></div>
+  <div class="field"><label class="field-label" for="read-note">Read-only</label>
+    <textarea class="textarea" id="read-note" rows="2" readonly>Ring twice.</textarea></div>
+  <div class="field"><label class="field-label" for="shut">Disabled</label>
+    <input class="input" id="shut" value="AB-1042" disabled /></div>
+</div>`;
+
+const DISABLED = `<div class="stack">
   <div class="stack stack-horizontal">
-    <button type="button" class="btn" disabled>Disabled</button>
-    <label class="chip"><input type="checkbox" disabled /> Disabled</label>
-    <input class="toggle" type="checkbox" role="switch" switch disabled aria-label="Disabled" />
+    <button type="button" class="btn btn-primary" disabled>Save</button>
+    <button type="button" class="btn" disabled>Cancel</button>
   </div>
+  <div class="chip-group">
+    <label class="chip"><input type="checkbox" checked disabled /> Chosen</label>
+    <label class="chip"><input type="checkbox" disabled /> Not chosen</label></div>
+  ${inline("checkbox", `type="checkbox" checked disabled`, "Checkbox")}
+  ${inline("toggle", `type="checkbox" role="switch" switch checked disabled`, "On")}
+  ${inline("toggle", `type="checkbox" role="switch" switch disabled`, "Off")}
+  <ul class="menu" role="none">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Open</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem" disabled>Paste</button></li></ul>
+</div>`;
+
+const UNREAD = `<div class="stack">
+  <div class="stack stack-horizontal"><span class="indicator">
+    <button type="button" class="btn btn-circle" aria-label="Messages, 3 new">${icon("bell")}</button>
+    <span class="indicator-item" aria-hidden="true">3</span>
+  </span>
+  <span class="indicator">
+    <button type="button" class="btn">Updates</button>
+    <span class="indicator-item" aria-hidden="true"></span>
+  </span></div>
+  <ul class="list">
+    <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Inbox</span></span>
+      <span class="list-trailing"><span class="badge badge-error badge-sm">3</span></span></a></li>
+    <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Sent</span></span></a></li>
+  </ul>
 </div>`;
 
 const HINTS = `<div class="stack">
@@ -314,7 +390,7 @@ const PLAN = `<div class="card"><div class="card-body">
 const NEWS = `<div class="stack stack-horizontal">
   <span class="indicator">
     <button type="button" class="btn btn-circle" aria-label="Messages, 3 new">${icon("bell")}</button>
-    <span class="indicator-item badge badge-error badge-sm" aria-hidden="true">3</span>
+    <span class="indicator-item" aria-hidden="true">3</span>
   </span>
   <span class="badge badge-success">Paid</span><span class="badge">Draft</span>
 </div>`;
@@ -353,13 +429,18 @@ export const BLOCKS: readonly Block[] = [
   },
   {
     id: "similarity",
-    name: "Similarity",
+    name: "Similarity: same job, same look",
     idea: "Things that look alike read as the same kind.",
-    look: "Everything chosen says so in one way, and “on” can't be read as “off”. Danger looks like danger in every component.",
+    look: "Everything chosen says so in one way, and “on” can't be read as “off”. Danger looks like danger in every component. You can tell a field to read from one that is off.",
     parts: [
       ["Chosen", CHOSEN],
+      ["On and off", ON_OFF],
+      ["A chosen row or day", CHOSEN_ROWS],
       ["Where you are", HERE],
-      ["Danger, and disabled", DANGER],
+      ["Danger", DANGER],
+      ["To type in, to read, and off", CLOSED],
+      ["Disabled", DISABLED],
+      ["New", UNREAD],
     ],
   },
   {
