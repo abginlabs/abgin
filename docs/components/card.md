@@ -38,8 +38,8 @@ Element: `<article>`, `<section>`, `<div>`. JavaScript: none.
 | `card-soft` | Quiet fill |
 | `card-outline` | Border without a fill |
 
-`card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border
-and a small shadow.
+`card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border.
+The line of an outline card is stronger, since it has only the line.
 
 ## How it moves
 
