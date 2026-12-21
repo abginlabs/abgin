@@ -60,7 +60,7 @@ test("the datalist becomes a list box of the page, and goes back when unmounted"
   await expect(field).toHaveAttribute("role", "combobox");
   await expect(field).toHaveAttribute("aria-autocomplete", "list");
   await expect(field).toHaveAttribute("aria-expanded", "false");
-  await expect(field).toHaveAttribute("autocomplete", "off");
+  await expect(field).toHaveAttribute("autocomplete", "abgin-off");
   await expect(field).not.toHaveAttribute("list");
   const list = page.locator(".combobox-list");
   await expect(list).toHaveAttribute("role", "listbox");
@@ -232,6 +232,46 @@ test("a disabled or read-only field shows no list", async ({ page }) => {
       .catch(() => undefined);
     await expect(page.locator(".combobox-list")).toBeHidden();
   }
+});
+
+test("only the list of the page shows: no field keeps a datalist, and the browser fills nothing in", async ({
+  page,
+}) => {
+  // Chrome and Firefox show saved addresses over a field they take for a city even with autocomplete="off"; a token they
+  // don't know stops them. Every kind is checked: suggestions, a select you can search, and tags.
+  await open(
+    page,
+    SHEETS,
+    `${markup()}
+    <div class="combobox" id="s"><select class="select" id="country"><option>Iran</option><option>France</option></select></div>
+    <div class="combobox" id="t"><input class="input" id="topics" name="topics" list="cities" data-tags></div>
+    <div class="combobox" id="o"><input class="input" id="own" list="cities" autocomplete="address-level2"></div>`,
+  );
+  const ids = ["c", "s", "t", "o"];
+  await page.evaluate(async (ids) => {
+    const { combobox } = await import("@abgin/ui/combobox");
+    for (const id of ids) combobox.mount(document.getElementById(id)!);
+  }, ids);
+  await expect(page.locator("#s .combobox-field")).toHaveCount(1);
+  await expect(page.locator("#t .combobox-type")).toHaveCount(1);
+  await page.locator("#s .combobox-field").click();
+  await expect(page.locator("#s .combobox-search")).toBeFocused();
+  expect(await page.locator(".combobox input[list]").count()).toBe(0);
+  const quiet = await page
+    .locator("#c input, #s .combobox-search, #t .combobox-type")
+    .evaluateAll((inputs) => inputs.map((input) => input.getAttribute("autocomplete")));
+  expect(quiet).toEqual(["abgin-off", "abgin-off", "abgin-off"]);
+  // A value of the author's own stays.
+  await expect(page.locator("#own")).toHaveAttribute("autocomplete", "address-level2");
+
+  await page.evaluate(async (ids) => {
+    const { combobox } = await import("@abgin/ui/combobox");
+    for (const id of ids) combobox.unmount(document.getElementById(id)!);
+  }, ids);
+  await expect(page.locator("#city")).toHaveAttribute("list", "cities");
+  await expect(page.locator("#topics")).toHaveAttribute("list", "cities");
+  await expect(page.locator("#city")).not.toHaveAttribute("autocomplete");
+  await expect(page.locator(".combobox-field")).toHaveCount(0);
 });
 
 test("without a script the browser's own suggestions stay", async ({ page }) => {

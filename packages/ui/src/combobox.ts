@@ -83,6 +83,22 @@ export function asker(
   };
 }
 
+/**
+ * What the browser offers in a field of its own: Chrome and Firefox show saved addresses and names over a field they
+ * take for a city or a name even with `autocomplete="off"`, which they keep only for what was typed before. A token
+ * they don't know stops both, so only the list of the page shows. A value of the author's own, other than "off", stays.
+ */
+export const AUTOFILL_OFF = "abgin-off";
+export function quiet(input: HTMLInputElement, scope: Scope): void {
+  const own = input.getAttribute("autocomplete");
+  if (own !== null && own !== "off") return;
+  input.setAttribute("autocomplete", AUTOFILL_OFF);
+  scope.onDispose(() => {
+    if (own === null) input.removeAttribute("autocomplete");
+    else input.setAttribute("autocomplete", own);
+  });
+}
+
 export interface Suggest {
   /** Instead of putting the value in the field. */
   readonly pick?: (value: string) => void;
@@ -106,7 +122,7 @@ export function suggest(
   const server = element.dataset["options"] === "server";
   const list = doc.createElement("ul");
   const source = input.getAttribute("list") ?? "";
-  const before = ["role", "autocomplete", "aria-autocomplete", "aria-expanded", "aria-controls"].map(
+  const before = ["role", "aria-autocomplete", "aria-expanded", "aria-controls"].map(
     (name) => [name, input.getAttribute(name)] as const,
   );
   list.id = newId();
@@ -118,7 +134,7 @@ export function suggest(
   element.append(list);
   input.removeAttribute("list");
   input.setAttribute("role", "combobox");
-  input.setAttribute("autocomplete", "off");
+  quiet(input, scope);
   input.setAttribute("aria-autocomplete", "list");
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-controls", list.id);
