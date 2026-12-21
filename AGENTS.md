@@ -15,6 +15,24 @@ Read these before you change how anything looks:
 - [Gaps](docs/spec/DESIGN_TOKENS.md#gaps), [the surface ladder](docs/spec/DESIGN_TOKENS.md#the-surface-ladder), and
   [lines](docs/spec/DESIGN_TOKENS.md#lines), the tokens
 
+### The principles
+
+Each Gestalt principle, and the rule that keeps it. The check page `gestalt.html` has one block for each, in this order.
+
+| Principle | What people do | Rules |
+|---|---|---|
+| Proximity | They read things that sit close as one group | 1, 2 |
+| Similarity | They expect the same look to do the same job | 3 |
+| Continuity | They follow an edge or a line | 5, 6 |
+| Closure | They finish a shape that is only hinted at | 9 |
+| Figure and ground | They split a view into front and back | 4 |
+| Simplicity (Prägnanz) | They read the simplest shape they can | 4, 9 |
+| Symmetry | They look for balance | 10 |
+| Connection | They read things joined by a line as linked | 5 |
+| Common region | They read things on one surface as one group | 2, 4 |
+| Focal point | They look first at what is different | 7 |
+| Moving together | They read things that move as one as one group | 8 |
+
 ### The rules
 
 1. **Use the five named gaps.** The space between two things is `--ab-gap-tight`, `--ab-gap-related`, `--ab-gap-group`,
@@ -35,9 +53,13 @@ Read these before you change how anything looks:
 8. **Move groups as one.** Items that come or go together take one direction and one curve, `--ab-motion-stagger` apart,
    and the whole group is done within 320 ms. With reduced motion nothing travels; only a short fade stays. Use
    `enterTogether`, `leaveTogether`, and `moveTogether` from `@abgin/core/motion`.
-9. **Add new things to the grouping check page.** A new component gets a place in
-   `apps/playground/src/gestalt-blocks.ts`, next to the ones that do the same job. A new style goes into `DESIGNS` in
-   `apps/playground/src/gallery-shared.ts`, so the page shows it.
+9. **Draw no more than the eye needs.** A toolbar reads as buttons without a border around each one, and circles that
+   overlap read whole. Don't add a box, a line, or a fill where space or alignment already shows the shape.
+10. **Keep it balanced.** What is centered is truly centered, from right to left too. Two actions side by side have
+    the same height and the same space around them.
+11. **Add new things to the grouping check page.** A new component gets a place in
+    `apps/playground/src/gestalt-blocks.ts`, next to the ones that do the same job. A new style goes into `DESIGNS` in
+    `apps/playground/src/gallery-shared.ts`, so the page shows it.
 
 ### Before you finish
 

@@ -30,6 +30,10 @@ existing patterns, make resource ownership and failure handling explicit, and co
 Preserve working public APIs and algorithms unless the change addresses a concrete problem. Apply the same standards to
 Abgin's documentation website and its maintenance tools.
 
+Anything that changes how a component looks or how things are grouped follows the
+[grouping and emphasis rules](AGENTS.md#grouping-and-emphasis-rules-gestalt). They are written for AI agents and hold for
+everyone.
+
 ## Changes and review
 
 When a public component, class, token, API, or behavior changes, update the corresponding documentation, metadata,
