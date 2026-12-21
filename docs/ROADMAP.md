@@ -25,7 +25,7 @@ maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.
 | 13 | Quality Assurance and Release Readiness | Accepted |
 | 14 | Official Website, Documentation Portal, Playground, and Donations | Not started |
 | 15 | Design Languages | Accepted |
-| 16 | Grouping and Emphasis | In progress |
+| 16 | Grouping and Emphasis | Accepted |
 
 <a id="agreed-and-unvalidated"></a>
 
