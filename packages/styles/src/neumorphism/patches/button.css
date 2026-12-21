@@ -92,19 +92,13 @@
       .btn-soft,
       .btn-outline
     ) {
-    --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));
+    --ab-btn-fg: var(--ab-btn-text);
     --ab-private-state-mix: 0%;
   }
-  /* The sunken face says pressed; the ring would only draw over it. Forced colors keep the ring. */
-  @media not (forced-colors: active) {
-    [data-design="neumorphism"] .btn[aria-pressed="true"]::after {
-      display: none;
-    }
-  }
 
-  /* Disabled: flat, so it doesn't look pressable. */
+  /* Disabled: barely raised, so it doesn't look pressable (flat, it would read as a ghost button). */
   [data-design="neumorphism"] .btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
-    --nm-depth: 0;
+    --nm-depth: 0.35;
   }
 }
 

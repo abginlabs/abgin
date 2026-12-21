@@ -1,5 +1,5 @@
-/* Checkbox, Neumorphism: a small raised square you can press. Checked, it is pressed in, and the check is printed in
-   its color at the bottom of the dish. It sinks on the same calm spring as a button. */
+/* Checkbox, Neumorphism: a small raised square you can press. Checked, it is pressed in and fills with
+   its color, the check white on it. It sinks on the same calm spring as a button. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .checkbox {
@@ -21,8 +21,9 @@
   }
   [data-design="neumorphism"] .checkbox:is(:checked, :indeterminate) {
     --nm-depth: -1;
-    --ab-checkbox-bg: var(--nm-bg);
-    --ab-checkbox-content: var(--ab-checkbox-text);
+    --nm-dip-lo: oklch(0% 0 0 / 0.35);
+    --nm-dip-hi: oklch(100% 0 0 / 0.22);
+    background-image: var(--nm-jewel-face);
   }
   /* Disabled: barely raised (flat, it would vanish into the page). */
   [data-design="neumorphism"] .checkbox:is(:disabled, [aria-disabled="true"]):not(:checked, :indeterminate) {
