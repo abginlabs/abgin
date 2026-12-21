@@ -12,7 +12,8 @@ export interface AbginTailwindOptions {
   readonly components?: readonly string[] | string;
   /**
    * Design packs to add (D-113), as a list or a comma-separated string: `glass` adds `data-design="glass"`, its tokens
-   * and its patches for the components. Default: none, so the plugin builds Standard only.
+   * and its patches for the components. The styles of @abgin/styles (preview) come the same way, by name: `clay`,
+   * `jelly`, `neumorphism`, `skeuo`. Default: none, so the plugin builds Standard only.
    */
   readonly languages?: readonly string[] | string;
   /** A class prefix, as `@abgin/css` applies it (`ab-` -> `.ab-btn`, `[data-ab-theme]`). Default: none. */
@@ -57,14 +58,19 @@ function prefixed<T>(value: T, prefix: string): T {
 }
 
 /**
- * A rule of cascade level `level`, inside the layer `abgin` of Tailwind's utilities layer and one `lower` layer deeper for
- * every level below the highest: a deeper layer loses to its parent whatever the order (scripts/convert.ts).
+ * The rules, each inside the layer `abgin` of Tailwind's utilities layer and one `lower` layer deeper for every level
+ * below the highest: a deeper layer loses to its parent whatever the order (scripts/convert.ts). Only the levels of the
+ * rules written count, so a build without the styles nests no deeper for them.
  */
-function rule([selector, level, conditions, declarations]: Entry): CssObject {
-  let body: CssObject = declarations;
-  for (const condition of [...conditions].reverse()) body = { [condition]: body };
-  for (let i = level; i < data.depth - 1; i++) body = { "@layer lower": body };
-  return { [selector]: { "@layer abgin": body } };
+function rules(entries: readonly Entry[]): CssObject[] {
+  const used = [...new Set(entries.map(([, level]) => level))].sort((a, b) => a - b);
+  const rank = new Map(used.map((level, index) => [level, index]));
+  return entries.map(([selector, level, conditions, declarations]) => {
+    let body: CssObject = declarations;
+    for (const condition of [...conditions].reverse()) body = { [condition]: body };
+    for (let i = rank.get(level) ?? 0; i < used.length - 1; i++) body = { "@layer lower": body };
+    return { [selector]: { "@layer abgin": body } };
+  });
 }
 
 /** The base styles and components that `options` select, with the prefix applied. */
@@ -84,7 +90,10 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
   const { languages = [] } = options;
   const packs = (typeof languages === "string" ? languages.split(/[\s,]+/) : [...languages]).filter(Boolean);
   for (const name of packs)
-    if (name !== "glass") throw new Error(`@abgin/tailwind: unknown design pack "${name}" (known: glass)`);
+    if (name !== "glass" && !data.styles[name])
+      throw new Error(
+        `@abgin/tailwind: unknown design pack "${name}" (known: ${["glass", ...Object.keys(data.styles)].join(", ")})`,
+      );
   if (packs.includes("glass")) {
     base.push(...data.glassBase);
     // Global glass rules that can conflict with component rules come with every glass component, registered under its
@@ -96,13 +105,31 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     }
     entries.push(...selected.flatMap((c) => c.glass));
   }
+  // A style: its global rules as base styles, and its patches for the components included, each with the global rules
+  // that can conflict with them registered under the component, as for Glass.
+  for (const name of new Set(packs)) {
+    const style = data.styles[name];
+    if (!style) continue;
+    base.push(...style.base);
+    for (const component of selectComponents(options.components)) {
+      const patch = style.components[component];
+      const meta = data.components[component];
+      if (!patch || !meta) continue;
+      const anchor = `.${data.prefix}${meta.base}:not(*)`;
+      for (const [selector, ...rest] of style.global)
+        entries.push([selector.replaceAll(data.anchors, anchor), ...rest]);
+      entries.push(...patch);
+    }
+  }
   entries.push(...data.utilities);
-  return prefixed({ base, components: entries.map(rule) }, prefix);
+  return prefixed({ base, components: rules(entries) }, prefix);
 }
 
 const colors = Object.fromEntries(data.colors.map((name) => [name, `var(--ab-color-${name})`]));
 
-/** `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass; prefix: "ab-"; }`. */
+/**
+ * `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass, clay; prefix: "ab-"; }`.
+ */
 const abgin: ReturnType<typeof plugin.withOptions<AbginTailwindOptions>> = plugin.withOptions<AbginTailwindOptions>(
   (options) => (api) => {
     const { base, components } = styles(options);

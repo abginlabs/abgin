@@ -30,6 +30,9 @@ import styles from "@abgin/styles/styles.json" with { type: "json" };
 const selection = selectCss({ manifest, sources, designs: styles.designs, languages: ["clay"] });
 ```
 
+With Tailwind, name the style in the plugin's `languages` option instead (`@plugin "@abgin/tailwind" { languages: clay; }`):
+see [Styles](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#with-tailwind). A class prefix works too.
+
 ## Motion
 
 Each style has an optional script that moves the light with the pointer or the tilt of a phone, and adds the

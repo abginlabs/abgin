@@ -67,15 +67,45 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
     utilities: string[];
   };
   const names = [...Object.values(classes.components).flatMap((c) => c.classes), ...classes.utilities];
-  for (const [file, prefix] of [
-    ["tailwind", ""],
-    ["tailwind-ab", "ab-"],
+  // The styles of @abgin/styles as Lightning CSS prints them, as the plugin reads them (values written alike: `.5`, not
+  // `0.5`), and prefixed as @abgin/css is, for the Tailwind tests; and each with @abgin/css in one file as a production
+  // build of a project writes it for Tailwind's browsers (light-dark() in custom properties lowered, with color-scheme).
+  const styles = Object.keys(
+    (
+      JSON.parse(readFileSync(join(root, "packages", "styles", "dist", "styles.json"), "utf8")) as {
+        designs: Record<string, unknown>;
+      }
+    ).designs,
+  );
+  for (const style of styles) {
+    const css = readFileSync(join(root, "packages", "styles", "dist", `${style}.css`), "utf8");
+    const prefixedCss = prefixCss(css, "ab-", `${style}.css`);
+    writeFileSync(join(out, `${style}.css`), transform({ filename: `${style}.css`, code: Buffer.from(css) }).code);
+    writeFileSync(join(out, `${style}.ab.css`), prefixedCss);
+    for (const [name, text] of [
+      [style, `${source}\n${css}`],
+      [`${style}.ab`, `${prefixCss(source, "ab-")}\n${prefixedCss}`],
+    ] as const) {
+      const { code } = transform({
+        filename: `${name}.css`,
+        code: Buffer.from(text),
+        minify: true,
+        targets: TAILWIND_TARGETS,
+      });
+      writeFileSync(join(out, `${name}.min.css`), code);
+    }
+  }
+  for (const [file, prefix, languages] of [
+    ["tailwind", "", "glass"],
+    ["tailwind-ab", "ab-", "glass"],
+    ["tailwind-styles", "", ["glass", ...styles].join(", ")],
+    ["tailwind-styles-ab", "ab-", ["glass", ...styles].join(", ")],
   ] as const) {
     const css = await build(
       `@layer theme, base, components, utilities;
        @import "tailwindcss/theme.css" layer(theme);
        @import "tailwindcss/utilities.css" layer(utilities);
-       @plugin "@abgin/tailwind" { languages: glass; prefix: "${prefix}"; }`,
+       @plugin "@abgin/tailwind" { languages: ${languages}; prefix: "${prefix}"; }`,
       names.map((n) => `${prefix}${n}`),
     );
     writeFileSync(join(out, `${file}.css`), css);
