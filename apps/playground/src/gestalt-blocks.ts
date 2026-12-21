@@ -129,6 +129,40 @@ const HERE = `<div class="stack">
   </div></div>
 </div>`;
 
+const PICK = `<section class="list-section"><h4 id="theme-pick" class="list-header">Theme</h4>
+  <ul class="list" role="radiogroup" aria-labelledby="theme-pick">${["Light", "Dark", "Like the system"]
+    .map(
+      (word, i) =>
+        `<li><label class="list-item"><span class="list-content"><span class="list-title">${word}</span></span><input class="list-check" type="radio" name="theme-pick" value="${word}"${i === 1 ? " checked" : ""} /></label></li>`,
+    )
+    .join("")}</ul></section>`;
+
+const GROUPED_TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Text">
+  <div role="group" aria-label="Style">
+    <button type="button" class="btn btn-soft btn-square" aria-label="Bold"><b>B</b></button>
+    <button type="button" class="btn btn-soft btn-square" aria-label="Italic"><i>I</i></button>
+  </div>
+  <div role="group" aria-label="History">
+    <button type="button" class="btn btn-soft">Undo</button>
+    <button type="button" class="btn btn-soft">Redo</button>
+  </div>
+</div>`;
+
+const SIDEBAR = `<nav class="sidebar sidebar-floating" aria-label="Library">
+  <h4 class="sidebar-title">Library</h4>
+  <ul class="sidebar-menu">${["Albums", "Artists"].map((word, i) => `<li><a class="sidebar-item" href="#blocks"${i ? "" : ` aria-current="page"`}><span class="sidebar-label">${word}</span></a></li>`).join("")}</ul>
+  <h4 class="sidebar-title">Playlists</h4>
+  <ul class="sidebar-menu">${["Morning", "Focus"].map((word) => `<li><a class="sidebar-item" href="#blocks"><span class="sidebar-label">${word}</span></a></li>`).join("")}</ul>
+</nav>`;
+
+const ACTIONS = `<dialog class="sheet sheet-actions g-open" open id="draft" aria-labelledby="draft-title">
+  <form class="sheet-body" method="dialog">
+    <h4 id="draft-title" class="sheet-title">Save this draft?</h4><p>You can finish it later from Drafts.</p>
+    <button class="btn btn-soft btn-error" value="delete">Delete draft</button>
+    <button class="btn btn-soft btn-primary" value="save">Save draft</button>
+    <button class="btn btn-soft" value="cancel">Cancel</button>
+  </form></dialog>`;
+
 const DANGER = `<div class="stack">
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-error">Delete</button>
@@ -311,6 +345,10 @@ export const BLOCKS: readonly Block[] = [
       ["A form with two groups", CHECKOUT],
       ["Two groups of filters", FILTERS],
       ["Settings in sections", SETTINGS],
+      ["Pick one", PICK],
+      ["Groups in a toolbar", GROUPED_TOOLBAR],
+      ["Groups in a sidebar", SIDEBAR],
+      ["Choices, and the way out", ACTIONS],
     ],
   },
   {
