@@ -65,7 +65,7 @@ Element: `<button>`, `<a>`. JavaScript: none.
 |---|---|---|
 | Disabled | `disabled` | Faded, no pointer response |
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
-| Pressed | `aria-pressed="true"` | Darker, with a ring |
+| Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
 | Busy | `aria-busy="true"` | A spinner in the place of the icons, or before the label when there is no icon |
 
 To prevent duplicate form submissions, have the form's `submit` handler ignore new submissions while a request is pending.

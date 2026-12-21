@@ -70,7 +70,7 @@ With reduced motion the thumb jumps to the new segment, and it never presses in 
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-segmented-bg` | theme base 200 | The track |
-| `--ab-segmented-color`, `--ab-segmented-content` | base 100, text color | The thumb and the selected label |
+| `--ab-segmented-color`, `--ab-segmented-content` | base 100 (lighter than the track in dark), primary | The thumb and the selected label |
 | `--ab-segmented-inset` | `2px` | Space between the track and the thumb |
 | `--ab-segmented-radius` | pill | Corners of the track. The thumb follows, concentric. |
 | `--ab-segmented-lens-scale` | 1.3 | How much taller the thumb gets in Glass while it moves or you hold it. Its width grows half as much. `1` keeps it inside the track. |

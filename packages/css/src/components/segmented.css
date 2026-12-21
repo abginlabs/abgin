@@ -8,8 +8,19 @@
     --ab-segmented-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-segmented-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-segmented-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-segmented-color: var(--ab-private-segmented-thumb, var(--ab-color-base-100));
-    --ab-segmented-content: var(--ab-color-base-content);
+    --ab-segmented-color: var(
+      --ab-private-segmented-thumb,
+      light-dark(
+        var(--ab-color-base-100),
+        color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-200))
+      )
+    );
+    /* The chosen label takes the color, so on is told by the place of the thumb and by a color. */
+    --ab-segmented-content: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
     --ab-segmented-inset: 2px;
     --ab-segmented-radius: var(--ab-radius-pill);
     --ab-segmented-shadow: var(--ab-surface-well-shadow, none);

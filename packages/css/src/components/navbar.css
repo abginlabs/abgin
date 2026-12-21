@@ -10,6 +10,11 @@
     --ab-navbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
     --ab-navbar-shadow: var(--ab-elevation-2);
     --ab-navbar-radius: 0;
+    --ab-navbar-current: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
 
     container: ab-navbar / inline-size;
     display: flex;
@@ -88,8 +93,9 @@
   .navbar-link:where(:active) {
     background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
   }
-  /* The current page: a line besides the weight. */
+  /* The current page: a line and the weight besides the color, as a chosen tab. */
   .navbar-link:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-navbar-current);
     font-weight: var(--ab-weight-bold);
   }
   .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
