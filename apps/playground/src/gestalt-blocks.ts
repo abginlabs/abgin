@@ -223,6 +223,82 @@ const CLOSED = `<div class="stack">
     <input class="input" id="shut" value="AB-1042" disabled /></div>
 </div>`;
 
+/** One field of the inputs block: a label, a box around one control, and what goes under it. */
+const box = (
+  id: string,
+  label: string,
+  inside: string,
+  has: { box?: string; data?: string; field?: string; mark?: string; below?: string; words?: string } = {},
+): string => `<div class="field ${has.field ?? ""}" ${has.words ?? ""}>
+  <label class="field-label" for="${id}">${label}${has.mark ? ` <span class="field-optional">${has.mark}</span>` : ""}</label>
+  <div class="input input-group ${has.box ?? ""}" ${has.data ?? ""}>${inside}</div>${has.below ?? ""}</div>`;
+const small = (kind: string, label: string): string =>
+  `<button type="button" class="input-${kind}" aria-label="${label}"></button>`;
+
+const INSIDE = `<div class="stack">
+  ${box("in-search", "Find an order", `${icon("search")}<input id="in-search" type="search" placeholder="Name or number" /><kbd class="kbd">/</kbd>`)}
+  ${box("in-site", "Website", `<span class="input-addon">https://</span><input id="in-site" value="abgin.dev" />`)}
+  ${box("in-price", "Price", `<span>$</span><input id="in-price" inputmode="decimal" value="48.00" /><span>USD</span>`)}
+  ${box("in-weight", "Weight", `<input id="in-weight" inputmode="decimal" value="2.4" /><span class="input-addon">kg</span>`)}
+  ${box(
+    "in-phone",
+    "Phone",
+    `<select class="input-addon" aria-label="Country code"><option>+49</option><option>+98</option><option>+81</option></select><input id="in-phone" type="tel" value="151 2345 6789" />`,
+    { data: 'dir="ltr"' },
+  )}
+  ${box("in-coupon", "Coupon", `<input id="in-coupon" value="WELCOME10" /><button type="button" class="btn">Apply</button>`, { mark: "Optional" })}
+  ${box("in-country", "Country", `${icon("home")}<select id="in-country"><option>Iran</option><option>Germany</option><option>Japan</option></select>`)}
+</div>`;
+
+const HELPERS = `<form class="stack" data-demo-form>
+  ${box(
+    "in-pass",
+    "New password",
+    `${icon("lock")}<input id="in-pass" type="password" value="shiraz7" autocomplete="new-password" />${small("reveal", "Show password")}`,
+    {
+      below: `<ul class="input-rules"><li data-pattern=".{8}">8 letters or more</li><li data-pattern="\\d">A number</li>
+    <li data-pattern="\\p{Lu}">A capital letter</li><li data-pattern="[^\\p{L}\\d]">A sign, such as ! or ?</li></ul>`,
+    },
+  )}
+  ${box("in-clear", "City", `<input id="in-clear" value="Shiraz" />${small("clear", "Clear")}`)}
+  ${box("in-key", "Your key", `<input id="in-key" value="ab_7f3k-92md-x0qz" readonly />${small("copy", "Copy")}`)}
+  ${box("in-name", "Shop name", `<input id="in-name" maxlength="24" value="Mina's flowers" /><span class="input-count"></span>`)}
+  ${box(
+    "in-note",
+    "Note for the driver",
+    `<textarea id="in-note" maxlength="120">Ring twice, please.</textarea>
+    <div class="input-bar"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Add a picture">${icon("plus")}</button><span class="input-count"></span></div>`,
+    { box: "input-group-grow" },
+  )}
+</form>`;
+
+const FLOATING = `<div class="stack">
+  <div class="input input-group"><label class="input-float"><span>Full name</span><input autocomplete="off" placeholder=" " /></label></div>
+  <div class="input input-group">${icon("people")}<label class="input-float"><span>Email</span><input type="email" value="mina@example.com" placeholder=" " /></label></div>
+  <div class="input input-group"><label class="input-float"><span>Password</span><input type="password" value="secret" placeholder=" " /></label>${small("reveal", "Show password")}</div>
+  <div class="input input-group"><label class="input-float"><span>Message</span><textarea placeholder=" "></textarea></label></div>
+</div>`;
+
+const ANSWERS = `<div class="stack">
+  ${box("in-free", "Shop address", `<input id="in-free" value="mina-flowers" /><span>.abgin.dev</span>`, { data: 'data-state="valid"', below: `<p class="field-hint">This name is free.</p>` })}
+  ${box("in-busy", "Shop address", `<input id="in-busy" value="mina" /><span>.abgin.dev</span>`, { data: 'aria-busy="true"', below: `<p class="field-hint">Looking if the name is free.</p>` })}
+  ${box("in-taken", "Shop address", `<input id="in-taken" value="flowers" aria-invalid="true" /><span>.abgin.dev</span>`, { field: "field-validate", below: `<p class="field-error">Someone has this name. Try another.</p>` })}
+  ${box("in-try", "Your email: type a wrong one and leave", `<input id="in-try" type="email" required />`, { box: "input-group-check", field: "field-validate", words: 'data-required="Enter your email." data-type="That is no email address yet."', below: `<p class="field-error"></p>` })}
+  ${box("in-read", "Read-only", `<span class="input-addon">https://</span><input id="in-read" value="abgin.dev" readonly />`)}
+  ${box("in-off", "Disabled", `<span class="input-addon">https://</span><input id="in-off" value="abgin.dev" disabled />`)}
+</div>`;
+
+const SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
+  .map(
+    (size) =>
+      `<div class="input input-group input-${size}">${icon("search")}<input aria-label="Search, ${size}" value="Size ${size}" />${small("clear", "Clear")}<button type="button" class="btn">Go</button></div>`,
+  )
+  .join("")}
+  <div class="input input-group input-primary"><span>$</span><input aria-label="Primary" value="Primary" /><span>USD</span></div>
+  <div class="input input-group input-outline"><span>$</span><input aria-label="Outline" value="Outline" /><span>USD</span></div>
+  <div class="input input-group input-ghost"><span>$</span><input aria-label="Ghost" value="Ghost" /><span>USD</span></div>
+</div>`;
+
 const DISABLED = `<div class="stack">
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-primary" disabled>Save</button>
@@ -811,6 +887,19 @@ export const BLOCKS: readonly Block[] = [
         "On a phone",
         `<div style="inline-size: min(22.5rem, 100%)">${orders("orders-phone", 9, { chosen: [2], pages: 3, details: true, menu: true, totals: true })}</div>`,
       ],
+    ],
+  },
+  {
+    id: "inputs",
+    name: "Inputs",
+    idea: "What belongs to a field stands inside it: one line and one ring go around everything.",
+    look: "Click into a field: the ring goes around the whole box, not around a part of it. An icon or a unit is quiet, and what you typed is not. Show and hide the password and type in it: each rule gets its check. Clear, copy, and write a long note: the box grows. In a label that floats, the words stay on one edge. A right, a busy and a wrong field each look the same as everywhere else.",
+    parts: [
+      ["Icons, units and buttons inside", INSIDE],
+      ["Password, clear, copy, count, grow", HELPERS],
+      ["The label inside the field", FLOATING],
+      ["Right, busy, wrong, read-only, off", ANSWERS],
+      ["Sizes and looks", SIZES],
     ],
   },
   {
