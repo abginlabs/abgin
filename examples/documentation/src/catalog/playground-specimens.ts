@@ -1077,7 +1077,7 @@ ${SCROLL}`,
       <option>Late</option>
     </select>
   </div>
-  <div class="table-scroll" role="region" aria-labelledby="orders" tabindex="0">
+  <div class="table-scroll" role="group" aria-labelledby="orders" tabindex="0">
     <table class="table">
       <thead>
         <tr>
