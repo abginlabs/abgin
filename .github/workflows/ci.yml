@@ -69,16 +69,30 @@ jobs:
             artifacts/verification/exports.json
             artifacts/verification/package-graph.json
           if-no-files-found: error
-
-  browser:
-    name: Browser tests (Chromium, Firefox, WebKit)
+  # The browser suite is split over machines that run at the same time: Playwright's --shard hands each one a part of a
+  # browser's tests. Firefox gets the most parts: on the Linux runner it runs headed, one test at a time (playwright.config.ts).
+  browser-part:
+    name: Browser tests (${{ matrix.label }})
     # Match the Linux build used by the pinned Playwright Firefox binary.
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, shard: 1/2, label: Chromium 1 of 2 }
+          - { project: chromium, shard: 2/2, label: Chromium 2 of 2 }
+          - { project: webkit, shard: 1/1, label: WebKit }
+          - { project: firefox, shard: 1/4, label: Firefox 1 of 4 }
+          - { project: firefox, shard: 2/4, label: Firefox 2 of 4 }
+          - { project: firefox, shard: 3/4, label: Firefox 3 of 4 }
+          - { project: firefox, shard: 4/4, label: Firefox 4 of 4 }
     env:
       # Browsers are installed inside node_modules, as in local development.
       PLAYWRIGHT_BROWSERS_PATH: "0"
       ABGIN_VERIFY_HOSTED_WEBGL: "1"
       GALLIUM_DRIVER: llvmpipe
+      PROJECT: ${{ matrix.project }}
+      SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -89,17 +103,17 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps --no-shell chromium firefox webkit
+      - run: pnpm exec playwright install --with-deps --no-shell "$PROJECT"
       - name: Install software WebGL dependencies
         run: sudo apt-get install -y --no-install-recommends libgl1-mesa-dri libglx-mesa0
       - run: pnpm run build
       # Firefox needs a display for the software WebGL 2 renderer on the Linux runner.
-      - run: xvfb-run -a -s "-screen 0 1280x1024x24" pnpm run test:browser
+      - run: xvfb-run -a -s "-screen 0 1280x1024x24" pnpm run test:browser --project="$PROJECT" --shard="$SHARD"
       - name: Upload browser results and optical measurements
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-measurements
+          name: browser-measurements-${{ matrix.project }}-${{ strategy.job-index }}
           path: |
             test-results/browser-results.json
             test-results/browser/**/*-measurements-*.json
@@ -110,6 +124,31 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-test-results
+          name: browser-test-results-${{ matrix.project }}-${{ strategy.job-index }}
           path: test-results/
           if-no-files-found: ignore
+
+  # One check for the whole browser suite, under the name it has always had: it passes only when every part passed, and
+  # gathers the parts' results and measurements into one browser-measurements artifact, each part in a folder of its own.
+  browser:
+    name: Browser tests (Chromium, Firefox, WebKit)
+    if: ${{ !cancelled() }}
+    needs: browser-part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: browser-measurements-*
+          path: browser-measurements
+      - name: Upload the parts' results and measurements together
+        if: hashFiles('browser-measurements/**') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-measurements
+          path: browser-measurements/
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.browser-part.result }}
+        run: |
+          echo "Browser test parts: $RESULT"
+          test "$RESULT" = success

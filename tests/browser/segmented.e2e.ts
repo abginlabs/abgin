@@ -70,8 +70,16 @@ for (const dir of ["ltr", "rtl"])
       () => window.CSS.supports("anchor-scope: all") && window.CSS.supports("inline-size: abs(1px)"),
     );
     test.skip(!supported, "this browser doesn't place by anchors: the segments stay equal");
+    // Wide enough for the long label and three of the widest short one, with a little to share: the fonts of machines
+    // differ, so the width comes from the labels as this one draws them.
+    const labels = ["Standard", "Glass", "Neumorphism", "Clay"];
+    await open(page, SHEETS, control(labels, 0, "min-content", dir));
+    const tight = await layout(page);
+    const short = Math.max(tight.widths[0]!, tight.widths[1]!, tight.widths[3]!);
+    const room = await page.locator("#s").evaluate((s) => s.getBoundingClientRect().width);
+    const width = room - tight.widths.reduce((a, b) => a + b, 0) + tight.widths[2]! + 3 * short + 12;
     for (const checked of [2, 3, 0]) {
-      await open(page, SHEETS, control(["Standard", "Glass", "Neumorphism", "Clay"], checked, "360px", dir));
+      await open(page, SHEETS, control(labels, checked, `${String(width)}px`, dir));
       const { widths, cut, thumb, segment } = await layout(page);
       expect(cut, `checked ${String(checked)}`).toBe(false);
       // The long label's segment is the widest; the short ones share what is left equally.

@@ -40,6 +40,8 @@ Nothing to rename since 0.2.0. Coming from 0.1.2, make the renames of 0.2.0 belo
 - A button can hold a round bead at its end for an arrow or an icon (`btn-bead`), and a range can stand up
   (`range-vertical`).
 - Hover now darkens a color in its own hue, so a pale fill no longer turns gray or green when you point at it.
+- Tabs: after a press, the mark rests on all of the tab. It was measured while the tab was still pressed small, and
+  stayed a little over a pixel short on each side.
 - The command palette and the combobox scroll only their list as you move through it, never the page, and
   `data-shortcut="none"` leaves the palette's shortcut to the page. Escape closes the modal on top, also when a dialog
   shown in place opened after it. A segmented control gives a long label the room it needs.
