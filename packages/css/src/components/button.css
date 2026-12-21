@@ -8,7 +8,11 @@
     --ab-btn-color: initial; /* set by semantic color modifiers; the glass tint reads it */
     --ab-private-btn-vivid: initial;
     --ab-btn-content: initial;
-    --ab-btn-text: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-btn-ink, 0%), var(--ab-btn-color));
+    --ab-btn-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-btn-ink, 0%),
+      var(--ab-btn-color, var(--ab-private-btn-on))
+    );
     --ab-btn-bg: var(--ab-btn-color, var(--ab-color-neutral));
     --ab-btn-fg: var(--ab-btn-content, var(--ab-color-neutral-content));
     --ab-btn-border: transparent;
@@ -58,9 +62,25 @@
     --ab-private-btn-add: var(--ab-surface-control-shadow-pressed, var(--ab-surface-control-shadow, 0 0 transparent));
   }
 
-  /* A pressed toggle: a ring besides the color. A pseudo-element, so it is visible over a glass layer, too. */
+  /* A pressed toggle is chosen, as a chosen tile is: a wash and a ring of the button's color, primary when it has none
+     (COMPONENT_STANDARD.md section 2.5). The ring is a pseudo-element, so it is visible over a glass layer, too. */
   .btn:where([aria-pressed="true"]) {
     position: relative;
+    --ab-private-btn-on: var(--ab-color-primary);
+    --ab-private-btn-ink: var(--ab-private-ink-primary);
+    /* Half a wash: the pressed state adds the rest, and the label keeps its contrast. */
+    --ab-private-btn-on-bg: color-mix(
+      in oklab,
+      var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 50%),
+      var(--ab-color-base-100)
+    );
+    --ab-private-btn-on-fg: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
+    --ab-btn-bg: var(--ab-btn-color, var(--ab-private-btn-on-bg));
+    --ab-btn-fg: var(--ab-btn-content, var(--ab-private-btn-on-fg));
     --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
   }
   .btn:where([aria-pressed="true"])::after {
@@ -132,7 +152,7 @@
   .btn-soft {
     --ab-private-btn-soft: color-mix(
       in oklab,
-      var(--ab-private-btn-vivid, var(--ab-btn-color, var(--ab-color-base-content)))
+      var(--ab-private-btn-vivid, var(--ab-btn-color, var(--ab-private-btn-on, var(--ab-color-base-content))))
         calc(var(--ab-state-soft-mix) * 100%),
       var(--ab-color-base-100)
     );

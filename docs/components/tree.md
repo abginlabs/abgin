@@ -50,7 +50,7 @@ link, or a button when it changes something on the page instead of going somewhe
 | `tree-xs`, `tree-sm`, `tree-md`, `tree-lg`, `tree-xl` | The size of the rows and their text; `md` is the default |
 
 The current row is the one with `aria-current` (`"page"` for a link to the page on show, `"true"` for a button) or
-`aria-selected="true"`. It gets a soft wash of the color and heavier text.
+`aria-selected="true"`. It gets a line at its start, a soft wash of the color and heavier text.
 
 ## Folders
 

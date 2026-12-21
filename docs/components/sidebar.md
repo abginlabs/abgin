@@ -179,8 +179,8 @@ list, so people know it exists.
 ## Accessibility
 
 - Give the `<nav>` an `aria-label` that says what it navigates, such as "Main" or "Documentation".
-- Mark the current page with `aria-current="page"` on its item. The item gets a filled background and a heavier
-  weight, so the state does not depend on color.
+- Mark the current page with `aria-current="page"` on its item. The item gets a line at its start and a
+  heavier weight besides the soft fill, so the state does not depend on color.
 - Give the toggle an `aria-label`, such as "Collapse sidebar". The behavior adds `aria-expanded`.
 - Decorative icons take `aria-hidden="true"`. The `.sidebar-label` is the name of each item, also in the rail.
 - Items are at least 24 px tall, and 44 px on touch screens. With increased contrast the panel and the current item
