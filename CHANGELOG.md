@@ -68,6 +68,11 @@
   motion only a short fade stays.
 - Pages with many components start faster: the class prefix is read once, not once per component.
 
+### Starters and docs
+
+- The starters and the examples use the named gaps. The phone app's lists stand out from the page again.
+- New guide: [How Abgin groups things](docs/GROUPING.md).
+
 ### Styles
 
 - A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
