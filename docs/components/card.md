@@ -57,7 +57,7 @@ and a small shadow.
 | `--ab-card-shadow` | `--ab-elevation-1` | The shadow |
 | `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
 | `--ab-card-padding` | `20px` | The space inside |
-| `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts |
+| `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 
 ## Do and don't

@@ -77,6 +77,10 @@
     align-items: center;
     gap: var(--ab-gap-related);
   }
+  /* The words are one group, and the buttons are the next. */
+  .hero-actions:where(:not(:first-child)) {
+    margin-block-start: var(--ab-hero-content-gap);
+  }
 
   .hero-media {
     flex: 1 1 var(--ab-hero-media-basis);

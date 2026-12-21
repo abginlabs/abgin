@@ -17,6 +17,8 @@
   its own items.
 - Dialogs: the title and the text under it stand together, apart from the buttons. In an action sheet, Cancel
   (`value="cancel"`) stands apart from the choices.
+- Cards: a paragraph right under the title stands half as far from it as the other parts do. Heroes: the buttons stand
+  twice as far from the words as the title does from the lead.
 
 ### Styles
 
