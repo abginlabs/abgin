@@ -150,7 +150,7 @@
   [data-design="skeuo"] :is([data-theme], [data-material]) {
     --ab-private-ink-primary: calc(30% + 30% * var(--ab-private-dark));
     --ab-private-ink-secondary: calc(45% + 15% * var(--ab-private-dark));
-    --ab-private-ink-accent: calc(20% + 40% * var(--ab-private-dark));
+    --ab-private-ink-accent: calc(20% + 43% * var(--ab-private-dark));
     --ab-private-ink-info: calc(55% + 5% * var(--ab-private-dark));
     --ab-private-ink-success: calc(45% + 15% * var(--ab-private-dark));
     --ab-private-ink-warning: calc(70% - 10% * var(--ab-private-dark));
