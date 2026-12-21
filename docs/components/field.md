@@ -25,6 +25,31 @@ A group of controls is a `<fieldset>` with a `<legend>`:
 </fieldset>
 ```
 
+Fields go in a group the same way, and a [stack](stack.md) keeps the groups apart. Each label then belongs to its own
+field, and each field to its own group:
+
+```html
+<form class="stack stack-lg">
+  <fieldset class="field">
+    <legend class="field-label">Contact</legend>
+    <div class="field"><label class="field-label" for="name">Name</label><input class="input" id="name" /></div>
+    <div class="field"><label class="field-label" for="mail">Email</label><input class="input" id="mail" type="email" /></div>
+  </fieldset>
+  <fieldset class="field">
+    <legend class="field-label">Card</legend>
+    <div class="field"><label class="field-label" for="number">Card number</label><input class="input" id="number" /></div>
+    <div class="field"><label class="field-label" for="expiry">Expiry</label><input class="input" id="expiry" /></div>
+  </fieldset>
+</form>
+```
+
+| Between | Gap |
+|---|---|
+| A label, its control, and its hint | tight (6px) |
+| Radio buttons or checkboxes in one group | related (8px) |
+| Fields in one group | group (16px) |
+| Groups, in a `stack-lg` | section (32px) |
+
 The [form validation example](../../examples/documentation/data-entry.html#field) keeps the hint available while it shows or clears an application error.
 
 ## Classes
@@ -73,7 +98,7 @@ fields stay readable instead of fading, so people can still read what was entere
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-field-font-size` | `--ab-control-text-md` | The size of the label. The error is a little smaller. The size classes set it |
-| `--ab-field-gap` | `--ab-gap-tight` (6px) | The space between the label, the control, and the hint |
+| `--ab-field-gap` | `--ab-gap-tight` (6px) | The space between the label, the control, and the hint. In a group it is the space between the choices (8px) or the fields (16px) |
 
 ## Do and don't
 
@@ -102,5 +127,5 @@ No material in either appearance.
 
 ## Limits
 
-The decorative required mark needs `:has()`. Native `required` validation and semantics still apply when the mark is
+The decorative required mark and the wider gaps of a group need `:has()`. Native `required` validation and semantics still apply when the mark is
 unavailable.

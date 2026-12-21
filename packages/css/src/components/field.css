@@ -15,6 +15,15 @@
     border: 0;
   }
 
+  /* A group. Choices such as radio buttons are the items of one group; fields with labels of their own stand further
+     apart, so each label belongs to its own field at a glance. */
+  .field:where(:has(> .field-inline)) {
+    --ab-field-gap: var(--ab-gap-related);
+  }
+  .field:where(:has(> .field:not(.field-inline))) {
+    --ab-field-gap: var(--ab-gap-group);
+  }
+
   .field-label {
     color: var(--ab-color-base-content);
     font-size: var(--ab-field-font-size);
@@ -25,7 +34,7 @@
   /* A <legend> is no grid item: it makes its own distance. */
   .field-label:where(legend) {
     padding: 0;
-    margin-block-end: var(--ab-field-gap);
+    margin-block-end: min(var(--ab-field-gap), var(--ab-gap-related));
   }
 
   .field-hint,
