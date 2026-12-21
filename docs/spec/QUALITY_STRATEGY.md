@@ -129,6 +129,10 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
 - 2026-12-21, the data table: `css-data-table` 2800 B and `js-data-table` 6800 B are new, and `js-behaviors-all`
   29300 → 34600 B holds its script. A page that uses `@abgin/ui/auto` loads that script only where there is a data table,
   and its part for search and pages only where there is one of those. `style-clay` 8600 → 8700 B: the look of a data table.
+- 2026-12-21, the columns and groups of a data table: `js-data-table` 6800 → 9100 B, `css-data-table` 2800 → 3225 B, and
+  `js-behaviors-all` 34600 → 36800 B, for the menu of columns, titles to drag, sorting by several, and rows in groups. About
+  1700 B of it is the part for columns, which a page loads only where a table has one of those. `app-standard`
+  18400 → 18500 B: a striped table leaves out the titles and sums of groups, and `@abgin/ui/auto` knows the new part.
   The accepted sizes of `js-tabs`, `dist-standard-css` and `dist-abgin-css` follow what they grew to within their limits
   since 0.3.0: components take their first measures together, and stripes count only the rows that show.
 
