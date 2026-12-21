@@ -24,6 +24,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
+  "input-format": ["input-format", async () => (await import("./input-format.ts")).inputFormat],
   "input-group": ["input-group", async () => (await import("./input-group.ts")).inputGroup],
   "input-rules": ["input-rules", async () => (await import("./input-rules.ts")).inputRules],
   knob: ["knob", async () => (await import("./knob.ts")).knob],

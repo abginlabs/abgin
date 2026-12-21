@@ -13,7 +13,10 @@
     "input-clear",
     "input-copy",
     "input-count",
-    "input-rules"
+    "input-rules",
+    "input-format",
+    "input-currency",
+    "input-brand"
   ],
   "modifiers": { "own": ["check", "grow"] },
   "exceptions": {

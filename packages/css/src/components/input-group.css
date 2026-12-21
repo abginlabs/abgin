@@ -5,7 +5,9 @@
    - A <button class="btn"> fits into the end. .input-reveal, .input-clear and .input-copy draw their own pictures and
      show once @abgin/ui/input-group runs, which does their work. .input-action is for a picture of yours.
    - <label class="input-float"><span>Email</span><input placeholder=" "></label> puts the label inside; it moves up.
-   - .input-bar is a row over or under a <textarea>. */
+   - .input-bar is a row over or under a <textarea>.
+   - .input-format on the control, in a group or alone, is for numbers, dates and patterns, which @abgin/ui/input-format
+     writes while you type. .input-currency and .input-brand hold what it finds out: the symbol, and the brand of a card. */
 
 @layer abgin.components {
   .input-group {
@@ -402,6 +404,39 @@
   }
   .input-bar:where(:first-child) {
     order: 0;
+  }
+
+  /* Numbers, dates and patterns: digits of one width, which read from left to right on every page. */
+  .input-format {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Its surroundings decide: the browser itself says that a phone field always reads from the left. */
+  :dir(rtl) > .input-format:is(input) {
+    direction: ltr;
+    text-align: end; /* the right, now that it reads from the left */
+  }
+  .input-currency:where([data-side="end"]) {
+    order: 1;
+  }
+  .input-group > .input-brand {
+    display: grid;
+    place-items: center;
+    order: 1;
+    box-sizing: border-box;
+    min-inline-size: 2.4em;
+    block-size: 1.5em;
+    padding-inline: var(--ab-space);
+    border: var(--ab-border-width) solid var(--ab-color-border);
+    border-radius: var(--ab-space);
+    /* The stripe of a card nobody knows yet. */
+    background: linear-gradient(currentcolor, currentcolor) 0 35% / 100% 0.2em no-repeat;
+    font-size: 0.75em;
+    font-weight: var(--ab-weight-bold);
+    line-height: 1;
+  }
+  .input-group > .input-brand:where([data-brand]:not([data-brand=""])) {
+    background: none;
+    color: var(--ab-color-base-content);
   }
 
   /* How much is written. */
