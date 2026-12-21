@@ -7,7 +7,7 @@
     var(--ab-private-on-panel, calc(var(--ab-space) * 2 * var(--ab-private-gw)))
   );
 
-  border-radius: var(--ab-radius-container);
+  border-radius: calc(var(--ab-radius-container) * var(--ab-private-gw));
   background-color: var(
     --ab-private-in-glass,
     var(
