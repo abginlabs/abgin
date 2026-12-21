@@ -9,10 +9,13 @@
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
     <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
     <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/components/data-table.css" />
+    <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
     <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
     <link rel="stylesheet" href="@abgin/css/components/knob.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/rating.css" />
+    <link rel="stylesheet" href="@abgin/css/components/search.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/components/tile.css" />
     <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
@@ -326,6 +329,101 @@
           </table>
         </div>
         <p id="selection-status" role="status" aria-atomic="true">0 reports selected</p>
+      </section>
+
+      <section aria-labelledby="find-title">
+        <h2 id="find-title">Find a report</h2>
+        <p>Sort by a title, search, or pick a state. The table works on the rows in the page.</p>
+        <section class="data-table" id="data-table" aria-labelledby="reports">
+          <header class="data-table-bar"><h3 class="data-table-title" id="reports">Reports</h3></header>
+          <div class="data-table-tools" hidden>
+            <form class="search search-sm" role="search">
+              <input class="search-input" type="search" placeholder="Search reports" aria-label="Search reports" />
+            </form>
+            <select class="select select-sm" data-column="state" aria-label="State">
+              <option value="">Any state</option>
+              <option>Ready</option>
+              <option>Draft</option>
+              <option>Late</option>
+            </select>
+          </div>
+          <div class="table-scroll" role="group" aria-labelledby="reports" tabindex="0">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" class="data-table-sort">Report</button></th>
+                  <th scope="col"><button type="button" class="data-table-sort">Owner</button></th>
+                  <th scope="col" data-sort="date"><button type="button" class="data-table-sort">Updated</button></th>
+                  <th scope="col" data-column="state"><button type="button" class="data-table-sort">State</button></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Release summary</th>
+                  <td>Lee Park</td>
+                  <td><time datetime="2026-07-21">July 21</time></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accessibility notes</th>
+                  <td>Robin Shah</td>
+                  <td><time datetime="2026-07-18">July 18</time></td>
+                  <td>Draft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Color contrast</th>
+                  <td>Mina Rahimi</td>
+                  <td><time datetime="2026-07-20">July 20</time></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <th scope="row">Install guide</th>
+                  <td>Sara Nouri</td>
+                  <td><time datetime="2026-07-09">July 9</time></td>
+                  <td>Late</td>
+                </tr>
+                <tr>
+                  <th scope="row">Migration steps</th>
+                  <td>Lee Park</td>
+                  <td><time datetime="2026-07-15">July 15</time></td>
+                  <td>Draft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Size budgets</th>
+                  <td>Arash Karimi</td>
+                  <td><time datetime="2026-07-22">July 22</time></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <th scope="row">Browser support</th>
+                  <td>Robin Shah</td>
+                  <td><time datetime="2026-07-11">July 11</time></td>
+                  <td>Late</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state data-table-none" hidden>
+            <h4 class="empty-state-title">No reports found</h4>
+            <button type="button" class="btn btn-sm data-table-reset">Show all reports</button>
+          </div>
+          <div class="data-table-foot" hidden>
+            <p class="data-table-range"><span></span> of <span></span></p>
+            <label
+              >Rows
+              <select class="select select-sm data-table-size">
+                <option>5</option>
+                <option>10</option>
+              </select></label
+            >
+            <nav class="pagination pagination-sm" aria-label="Pages of reports">
+              <ul>
+                <li><button type="button" data-page="previous" aria-label="Previous page">‹</button></li>
+                <li><button type="button" data-page="next" aria-label="Next page">›</button></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
       </section>
     </main>
   </body>

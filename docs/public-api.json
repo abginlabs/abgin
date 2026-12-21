@@ -604,6 +604,10 @@
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
         },
+        "./data-table": {
+          "types": "./dist/data-table.d.ts",
+          "default": "./dist/data-table.js"
+        },
         "./direction": {
           "types": "./dist/direction.d.ts",
           "default": "./dist/direction.js"
@@ -771,6 +775,19 @@
           "CONTEXT_MENU_ATTRIBUTE",
           "contextMenu",
           "openContextMenu"
+        ],
+        "./data-table": [
+          "DATA_TABLE_ATTRIBUTE",
+          "EXPAND_EVENT",
+          "ExpandDetail",
+          "ROWS_EVENT",
+          "RowsDetail",
+          "SELECT_EVENT",
+          "SelectDetail",
+          "SortDirection",
+          "dataTable",
+          "selectedRows",
+          "sortTable"
         ],
         "./direction": [
           "Direction",
@@ -1198,6 +1215,43 @@
     ],
     "context-menu": [
       "context-menu"
+    ],
+    "data-table": [
+      "data-table",
+      "data-table-accent",
+      "data-table-actions",
+      "data-table-bar",
+      "data-table-clear",
+      "data-table-count",
+      "data-table-details",
+      "data-table-empty",
+      "data-table-end",
+      "data-table-error",
+      "data-table-fit",
+      "data-table-foot",
+      "data-table-hover",
+      "data-table-info",
+      "data-table-neutral",
+      "data-table-none",
+      "data-table-open",
+      "data-table-pin-end",
+      "data-table-pin-foot",
+      "data-table-pin-start",
+      "data-table-primary",
+      "data-table-range",
+      "data-table-reset",
+      "data-table-row-link",
+      "data-table-secondary",
+      "data-table-select",
+      "data-table-selection",
+      "data-table-size",
+      "data-table-sort",
+      "data-table-success",
+      "data-table-title",
+      "data-table-toggle",
+      "data-table-tools",
+      "data-table-waiting",
+      "data-table-warning"
     ],
     "display-text": [
       "display-text",
@@ -2299,6 +2353,9 @@
     "--ab-control-text-sm",
     "--ab-control-text-xl",
     "--ab-control-text-xs",
+    "--ab-data-table-color",
+    "--ab-data-table-height",
+    "--ab-data-table-top",
     "--ab-density",
     "--ab-direction-sign",
     "--ab-display-text-blur",

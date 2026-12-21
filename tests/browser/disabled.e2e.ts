@@ -305,6 +305,7 @@ const CONTENT: Record<string, string> = {
   combobox: "a wrapper; its field is an input, which has its own disabled look and then shows no list",
   "context-menu": "a container; its items are menu items",
   divider: "content",
+  "data-table": "content; its buttons, fields, and checkboxes have their own",
   "display-text": "content; large text, not a control",
   drawer: "a container; its controls are buttons and menu items",
   dropdown: "a container; its trigger is a button and its items are menu items",
