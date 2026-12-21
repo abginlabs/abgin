@@ -15,6 +15,7 @@ import {
   motionScale,
   readSpring,
   rubberBand,
+  staggerOf,
   SPRING_LIMITS,
   springFromResponse,
   velocityOf,
@@ -316,5 +317,20 @@ describe("tokens and the frame loop", () => {
     now += 16;
     frames.shift()?.(now);
     expect(frames).toHaveLength(0);
+  });
+});
+
+describe("staggerOf", () => {
+  it("starts each item a step after the one before it", () => {
+    expect([0, 1, 2].map((i) => staggerOf(i, 3, 30, 120))).toEqual([0, 30, 60]);
+  });
+
+  it("squeezes a long group so the last item starts within the room", () => {
+    expect(staggerOf(39, 40, 30, 120)).toBeCloseTo(120);
+    expect(staggerOf(1, 40, 30, 120)).toBeCloseTo(120 / 39);
+  });
+
+  it("is 0 for one item, and without a step or room", () => {
+    expect([staggerOf(0, 1, 30, 120), staggerOf(2, 3, 0, 120), staggerOf(2, 3, 30, 0)]).toEqual([0, 0, 0]);
   });
 });
