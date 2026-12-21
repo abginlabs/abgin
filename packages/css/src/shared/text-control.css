@@ -43,7 +43,7 @@
 }
 
 .NAME::placeholder {
-  color: var(--ab-private-field-muted, var(--ab-private-field-quiet, var(--ab-color-muted)));
+  color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
   opacity: 1;
 }
 
@@ -77,18 +77,21 @@
   --ab-field-line: 0;
   --ab-field-ring: 1;
   --ab-field-glow: 0%;
-  --ab-field-backdrop: initial;
+  --ab-surface-field-backdrop: initial;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-border: var(--ab-NAME-text, color-mix(in oklab, var(--ab-color-muted), var(--ab-color-border-strong)));
   --ab-private-field-depth: 0 0 #0000;
 
   border-style: dashed;
 }
+.NAME:where([readonly]:not(:focus)) {
+  box-shadow: none;
+}
 
 /* Disabled stays legible: it loses its field (and the depth a style gives it), not its contrast. */
 .NAME:where(:disabled, [aria-disabled="true"]) {
   --ab-field-line: 0;
-  --ab-field-backdrop: initial;
+  --ab-surface-field-backdrop: initial;
   --ab-private-field-depth: 0 0 #0000;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-fg: var(--ab-color-muted);

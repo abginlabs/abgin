@@ -109,6 +109,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/field",
       "@abgin/ui/file-input",
       "@abgin/ui/focus",
+      "@abgin/ui/input-format",
       "@abgin/ui/input-group",
       "@abgin/ui/input-rules",
       "@abgin/ui/keyboard",

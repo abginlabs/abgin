@@ -63,9 +63,13 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 |---|---|---|
 | (none) | Solid fill in the semantic color | buttons, badges, alerts |
 | `soft` | Low-saturation fill, colored label | buttons, badges, alerts, cards |
-| `outline` | Transparent fill, colored border and label (fields: border only) | buttons, badges, alerts, cards, inputs, selects, textareas |
-| `ghost` | No fill or border until hover or focus | buttons, inputs, selects, textareas, menu items |
+| `outline` | Transparent fill, colored border and label | buttons, badges, alerts, cards |
+| `ghost` | No fill or border until hover or focus | buttons, menu items |
 | `link` | Looks like a link, keeps button semantics | buttons |
+
+Fields have looks of their own: `field-box`, `field-filled`, `field-outline`, `field-underline`, `field-ghost`,
+`field-solo`, `field-solo-filled` and `field-solo-inverted`, on a control, a group, a `.field` or a whole form. See
+[Field](../components/field.md#looks).
 
 ### 2.4 Shapes and layout
 
@@ -836,10 +840,10 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Search field | `search`, `search-icon`, `search-input`, `search-clear` | `<form role="search">` with `<input type="search">` | None | bar | size | Implemented optional |
-| Field | `field`, `field-label`, `field-hint`, `field-error`, `field-optional`, `field-inline`, `field-validate` | `<label for>` with a wrapper, or `<fieldset>` and `<legend>` | Optional (error messages that show by themselves, in your words) | none | size | Required |
-| Input | `input` | `<input>` | None | container | color, size, variant | Required |
-| Textarea | `textarea` | `<textarea>` | None | container | color, size, variant | Required |
-| Select | `select` | `<select>` | None | container | color, size, variant | Required |
+| Field | `field`, `field-label`, `field-hint`, `field-error`, `field-optional`, `field-inline`, `field-validate`, `field-box`, `field-filled`, `field-outline`, `field-underline`, `field-ghost`, `field-solo`, `field-solo-filled`, `field-solo-inverted` | `<label for>` with a wrapper, or `<fieldset>` and `<legend>` | Optional (error messages that show by themselves, in your words) | none | size, variant | Required |
+| Input | `input` | `<input>` | None | container | color, size | Required |
+| Textarea | `textarea` | `<textarea>` | None | container | color, size | Required |
+| Select | `select` | `<select>` | None | container | color, size | Required |
 | Checkbox | `checkbox` | `<input type="checkbox">` | None | control | color, size | Required |
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
 | Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
@@ -847,7 +851,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Input group | `input-group`, `input-addon`, `input-float`, `input-bar`, `input-action`, `input-reveal`, `input-clear`, `input-copy`, `input-count`, `input-rules` | `<div>` around an `<input>`, `<textarea>` or `<select>` | Optional (show, clear, copy, count, password rules) | none | none | Implemented optional |
 | Knob | `knob`, `knob-input`, `knob-value`, `knob-label` | `<input type="range">` in a wrapper, with an optional value and label | Optional (turns the slider into a dial you drag) | none | color, size | Implemented optional |
 | Stepper | `stepper`, `stepper-button`, `stepper-input` | `<input type="number">` between two `<button>` | Required (the buttons step the input) | bar | color, size | Implemented optional |
-| File input | `file-input`, `file-input-zone`, `file-input-list`, `file-input-item`, `file-input-thumb`, `file-input-name`, `file-input-remove` | `<input type="file">`, in a `<label>` for a drop zone | Optional (the whole zone takes drops and lights up, the chosen files are listed and can be removed) | container | color, size, variant | Implemented optional |
+| File input | `file-input`, `file-input-zone`, `file-input-list`, `file-input-item`, `file-input-thumb`, `file-input-name`, `file-input-remove` | `<input type="file">`, in a `<label>` for a drop zone | Optional (the whole zone takes drops and lights up, the chosen files are listed and can be removed) | container | color, size | Implemented optional |
 | Rating | `rating` | radio inputs in a `<fieldset>`, or a `<meter>` to show a score | None | none | color, size | Implemented optional |
 | Combobox | `combobox`, `combobox-list`, `combobox-option` | `<input list>` with a `<datalist>` | Optional (a list of the page instead of the browser's popup, filtering, arrow keys) | overlay | none | Implemented optional |
 | Picker (wheels) | `picker`, `picker-wheel`, `picker-item`, `picker-label` | radio inputs in a `<fieldset>`, one group per wheel | Optional (checks the row that stops on the band, mouse drag, moves past rows you cannot choose) | none | none | Implemented optional |
