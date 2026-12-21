@@ -108,7 +108,8 @@ without being cut off.
 <span class="list-leading"><span class="avatar avatar-primary" aria-hidden="true">MR</span></span>
 ```
 
-When a row has a tile, its separator starts after the tile, so the tiles read as one column.
+When a row has a tile, its separator starts after the tile, so the tiles read as one column. A row without one in the
+same list keeps the room, so every title starts on one edge.
 
 ## Plain lists
 
