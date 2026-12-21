@@ -23,8 +23,9 @@
     /* The room of a checkbox in a block on a phone. */
     --ab-private-data-table-box: 1.25rem;
     --ab-private-data-table-underline: 0.2em;
-    /* The script measures these: the height of the bar, and the width of the columns before the first value. */
+    /* The script measures these: the height of the bar and of the titles, and the width of the columns before the first value. */
     --ab-private-data-table-bar: 0px;
+    --ab-private-data-table-head: 0px;
     --ab-private-data-table-lead: 0px;
     --ab-private-data-table-lead-2: 0px;
 
@@ -204,6 +205,35 @@
     inset-block-start: calc(var(--ab-data-table-top) + var(--ab-private-data-table-bar));
   }
 
+  /* A group of rows is a <tbody> with a title, and its sums under them. The title stays under the column titles until the
+     next group comes. More room above it than below says where it belongs. */
+  .data-table table > tbody > .data-table-group {
+    position: sticky;
+    inset-block-start: var(--ab-private-data-table-head);
+    z-index: 2;
+  }
+  .data-table:is([data-abgin-data-table="fits"], [data-abgin-data-table="stacked"]) table > tbody > .data-table-group {
+    inset-block-start: calc(
+      var(--ab-data-table-top) + var(--ab-private-data-table-bar) + var(--ab-private-data-table-head)
+    );
+  }
+  .data-table table > tbody > .data-table-group > * {
+    padding-block: var(--ab-gap-group) var(--ab-gap-tight);
+    background: linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground))
+      var(--ab-color-base-100);
+    font-weight: var(--ab-weight-semibold);
+    text-align: start;
+  }
+  /* The words stay in view while the columns scroll sideways under them. */
+  .data-table table > tbody > .data-table-group > * > * {
+    position: sticky;
+    inset-inline-start: var(--ab-private-data-table-cell-inline);
+  }
+  .data-table table > tbody > .data-table-subtotal > * {
+    border-block-end-color: transparent;
+    font-weight: var(--ab-weight-semibold);
+  }
+
   /* Totals: apart from the rows by a line. With .data-table-pin-foot they stay in view under the rows. */
   .data-table table > tfoot > tr:first-child > * {
     border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
@@ -231,7 +261,10 @@
     );
   }
   @media (hover: hover) {
-    .data-table-hover table > tbody > tr:not(.data-table-details, .data-table-waiting):hover,
+    .data-table-hover
+      table
+      > tbody
+      > tr:not(.data-table-details, .data-table-group, .data-table-subtotal, .data-table-waiting):hover,
     .data-table table > tbody > tr:has(.data-table-row-link):hover {
       --ab-private-data-table-hover: color-mix(
         in oklab,
@@ -260,9 +293,13 @@
   .data-table-pin-start[data-abgin-data-table="scrolls"]
     table
     > *
-    > tr:not(.data-table-details)
+    > tr:not(.data-table-details, .data-table-group)
     > :is(:first-child, .data-table-select + *, .data-table-open + *),
-  .data-table-pin-end[data-abgin-data-table="scrolls"] table > * > tr:not(.data-table-details) > :last-child {
+  .data-table-pin-end[data-abgin-data-table="scrolls"]
+    table
+    > *
+    > tr:not(.data-table-details, .data-table-group)
+    > :last-child {
     position: sticky;
     z-index: 1;
     background:
@@ -286,14 +323,18 @@
   .data-table-pin-start[data-abgin-data-table="scrolls"] table > * > tr > .data-table-select + .data-table-open + * {
     inset-inline-start: var(--ab-private-data-table-lead-2);
   }
-  .data-table-pin-end[data-abgin-data-table="scrolls"] table > * > tr:not(.data-table-details) > :last-child {
+  .data-table-pin-end[data-abgin-data-table="scrolls"]
+    table
+    > *
+    > tr:not(.data-table-details, .data-table-group)
+    > :last-child {
     inset-inline-end: 0;
     border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
   .data-table-pin-start[data-abgin-data-table="scrolls"]
     table
     > *
-    > tr:not(.data-table-details)
+    > tr:not(.data-table-details, .data-table-group)
     > :is(:first-child, .data-table-select + *, .data-table-open + *):not(.data-table-select, .data-table-open) {
     border-inline-end: var(--ab-border-width) solid var(--ab-color-separator);
   }
@@ -306,8 +347,89 @@
   .data-table
     [class*="table-zebra"]
     > tbody
-    > tr:not([aria-selected="true"]):nth-child(even of :not([hidden], .data-table-details)) {
+    > tr:not([aria-selected="true"]):nth-child(
+      even of :not([hidden], .data-table-details, .data-table-group, .data-table-subtotal)
+    ) {
     --ab-private-data-table-under: color-mix(in oklab, currentcolor 4%, transparent);
+  }
+
+  /* Columns that someone hid, in the menu of .data-table-columns. */
+  .data-table[data-abgin-data-table] table > * > tr > [data-hidden] {
+    display: none;
+  }
+  /* At the end of a long list of columns the page stays where it is. */
+  .data-table-columns {
+    overscroll-behavior: contain;
+  }
+  /* Columns with widths of their own. What doesn't fit ends in "…". */
+  .data-table[data-abgin-data-table]:not([data-abgin-data-table="stacked"]) table[data-sized] {
+    table-layout: fixed;
+    inline-size: var(--ab-private-data-table-total, 100%);
+  }
+  .data-table[data-abgin-data-table]:not([data-abgin-data-table="stacked"]) table[data-sized] > thead > tr > * {
+    box-sizing: border-box;
+    inline-size: var(--ab-private-data-table-width, auto);
+  }
+  .data-table[data-abgin-data-table]:not([data-abgin-data-table="stacked"])
+    table[data-sized]
+    > *
+    > tr:not(.data-table-details, .data-table-group)
+    > :not(.data-table-select, .data-table-open, .data-table-fit) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* The end of a title that can be dragged. The line shows once the pointer or the keyboard is at the titles. */
+  .data-table-resize table > thead > tr > th {
+    position: relative;
+  }
+  .data-table-grip {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    inline-size: calc(var(--ab-space) * 3);
+    border-radius: var(--ab-radius-indicator);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .data-table-grip::before {
+    align-self: center;
+    inline-size: var(--ab-border-width-strong);
+    block-size: 1lh;
+    background-color: var(--ab-color-border);
+    opacity: 0;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    content: "";
+  }
+  thead:hover .data-table-grip::before,
+  .data-table-grip:focus-visible::before,
+  [data-resizing] .data-table-grip::before {
+    opacity: 1;
+  }
+  .data-table-grip:is(:hover, :focus-visible, :active)::before {
+    block-size: 100%;
+    background-color: var(--ab-color-primary);
+  }
+  .data-table-grip:focus-visible {
+    outline-offset: calc(var(--ab-focus-width) * -1);
+    box-shadow: none;
+  }
+  @media (pointer: coarse) {
+    .data-table-grip {
+      inline-size: var(--ab-target-min);
+    }
+    .data-table-grip::before {
+      opacity: 1;
+    }
+  }
+  .data-table[data-resizing] {
+    cursor: col-resize;
+    user-select: none;
+  }
+  .data-table[data-abgin-data-table="stacked"] .data-table-grip {
+    display: none;
   }
 
   /* Columns that a narrow table can do without: data-from="sm", "md" or "lg" on the title. */
@@ -471,6 +593,13 @@
       center / contain no-repeat;
     content: "";
   }
+  /* Sorted by several columns: a number says which comes first. */
+  .data-table-sort[data-order]::before {
+    order: 1;
+    font-size: var(--ab-text-xs);
+    font-variant-numeric: tabular-nums;
+    content: attr(data-order);
+  }
   .data-table table th[aria-sort],
   .data-table-sort:hover {
     color: var(--ab-color-base-content);
@@ -617,7 +746,21 @@
     content: attr(data-label) / "";
     text-align: start;
   }
+  .data-table[data-abgin-data-table="stacked"] table > tbody > .data-table-group {
+    display: block;
+  }
+  .data-table[data-abgin-data-table="stacked"] table > tbody > .data-table-group > * {
+    display: block;
+    padding-block: var(--ab-gap-group) var(--ab-gap-tight);
+    text-align: start;
+  }
+  .data-table[data-abgin-data-table="stacked"] table > tbody > .data-table-subtotal {
+    padding-block-start: var(--ab-private-data-table-cell-block);
+  }
   @media (forced-colors: active) {
+    .data-table-grip::before {
+      background-color: ButtonText;
+    }
     .data-table-sort::after,
     .data-table-toggle::before {
       background-color: ButtonText;
@@ -627,7 +770,7 @@
     .data-table[data-abgin-data-table="scrolls"]:is(.data-table-pin-start, .data-table-pin-end)
       table
       > *
-      > tr:not(.data-table-details)
+      > tr:not(.data-table-details, .data-table-group)
       > :is(td, th, .data-table-select) {
       background: Canvas;
     }

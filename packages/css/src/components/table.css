@@ -65,7 +65,10 @@
     border-block-end-width: 0;
   }
 
-  .table-zebra > :where(tbody) > :where(tr:nth-child(even of :not([hidden], [class*="-details"]))) > :where(th, td) {
+  .table-zebra
+    > :where(tbody)
+    > :where(tr:nth-child(even of :not([hidden], [class*="-details"], [class*="-group"], [class*="-subtotal"])))
+    > :where(th, td) {
     background-color: color-mix(in oklab, currentcolor 4%, transparent);
   }
 
