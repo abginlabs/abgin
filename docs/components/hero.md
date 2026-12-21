@@ -68,7 +68,7 @@ Element: a `<section>` or a `<header>` that holds a heading. JavaScript: none.
 | `--ab-hero-measure` | `34rem` | The widest the lead gets, so its lines stay easy to read |
 | `--ab-hero-padding` | `--ab-gap-page` (64px) | The room above the hero. The room below is a quarter more, and in a cover the same |
 | `--ab-hero-gap` | `--ab-gap-section` (32px) | The space between the text and the picture |
-| `--ab-hero-content-gap` | `--ab-gap-group` (16px) | The space between the title, the lead, and the buttons |
+| `--ab-hero-content-gap` | `--ab-gap-group` (16px) | The space between the title and the lead. The buttons stand twice as far below them |
 | `--ab-hero-content-basis` | `24rem` | How wide the text wants to be. With the picture's width, it decides when they wrap |
 | `--ab-hero-media-basis` | `20rem` | How wide the picture wants to be |
 | `--ab-hero-center-measure` | `46rem` | The widest the text gets in a centered hero |
