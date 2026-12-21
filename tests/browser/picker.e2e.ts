@@ -88,6 +88,35 @@ const wheelBox = async (page: Page, index: number, picker = "#time") => {
   return { x: box.x + box.width / 2, y: band.y + band.height / 2, row: 32 };
 };
 
+/**
+ * Moves the mouse that is down by `distance` in 40 ms and lets go, `pause` milliseconds after it stopped. It runs in the
+ * page in one go: sent one by one, the moves of a quick flick can come late on a busy machine, and a mouse that stands
+ * still before it lets go does not throw the wheel.
+ */
+const flick = async (page: Page, x: number, y: number, distance: number, pause = 0): Promise<void> => {
+  const pointerId = await page.evaluate(() => (window as unknown as { mouse: number }).mouse);
+  await page.evaluate(
+    ({ x, y, distance, pause, pointerId }) => {
+      const wait = (time: number): void => {
+        const until = performance.now() + time;
+        while (performance.now() < until);
+      };
+      const wheel = document.elementFromPoint(x, y)!;
+      const send = (type: string, clientY: number): boolean =>
+        wheel.dispatchEvent(
+          new PointerEvent(type, { pointerId, pointerType: "mouse", bubbles: true, clientX: x, clientY }),
+        );
+      for (let i = 1; i <= 4; i++) {
+        send("pointermove", y + (distance * i) / 4);
+        wait(10);
+      }
+      wait(pause);
+      send("pointerup", y + distance);
+    },
+    { x, y, distance, pause, pointerId },
+  );
+};
+
 test.describe("without a script", () => {
   test("a click checks a row, the band marks it, and the arrow keys move it", async ({ page }) => {
     await open(page, SHEETS, time());
@@ -177,6 +206,10 @@ test.describe("with @abgin/ui/picker", () => {
     await mount(page);
     await settled(page, ["7", "30", "AM"]);
     const { x, y, row } = await wheelBox(page, 1);
+    // Which pointer the mouse is differs by browser.
+    await page.evaluate(() => {
+      document.addEventListener("pointerdown", (event) => Object.assign(window, { mouse: event.pointerId }));
+    });
     // Slowly up by three rows: the wheel follows and settles three rows on.
     await page.mouse.move(x, y);
     await page.mouse.down();
@@ -190,15 +223,20 @@ test.describe("with @abgin/ui/picker", () => {
     await expect.poll(() => checked(page)).toEqual(["7", "33", "AM"]);
     await expect(page.locator("#time .picker-wheel").nth(1)).not.toHaveAttribute("data-abgin-picker");
 
-    // A quick flick goes on past where you let go.
+    // Held still before you let go, it is no throw: the wheel stays where you put it.
     await page.mouse.move(x, y);
     await page.mouse.down();
-    for (let i = 1; i <= 4; i++) {
-      await page.mouse.move(x, y - (row * 2 * i) / 4);
-      await page.waitForTimeout(10);
-    }
+    await flick(page, x, y, row * -2, 120);
     await page.mouse.up();
-    await expect.poll(async () => Number((await checked(page))[1])).toBeGreaterThan(35);
+    await settled(page, ["7", "35", "AM"]);
+    await expect.poll(() => checked(page)).toEqual(["7", "35", "AM"]);
+    await expect(page.locator("#time .picker-wheel").nth(1)).not.toHaveAttribute("data-abgin-picker");
+
+    // A quick flick goes on past where you let go.
+    await page.mouse.down();
+    await flick(page, x, y, row * -2);
+    await page.mouse.up();
+    await expect.poll(async () => Number((await checked(page))[1])).toBeGreaterThan(37);
     const [, minute] = await checked(page);
     await settled(page, ["7", minute!, "AM"]);
   });
