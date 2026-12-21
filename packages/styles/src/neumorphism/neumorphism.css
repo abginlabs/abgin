@@ -98,7 +98,10 @@
     --ab-color-base-200: var(--nm-bg);
     /* The theme's neutral is a step off its base colors, which is the color of this page: things drawn in it (a dot, a
        star, a line) would vanish. It moves a little toward the ink, keeping its own text readable on it. */
-    --ab-color-neutral: color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg));
+    --ab-color-neutral: light-dark(
+      color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg)),
+      color-mix(in oklab, var(--ab-color-base-content) 33%, var(--nm-bg))
+    );
     /* A line inside a group is a fine groove; one that joins things is a wider one, a little toward the ink. */
     --ab-color-separator: color-mix(in oklch, var(--nm-lo) 80%, transparent);
     --ab-connector-color: color-mix(in oklab, var(--ab-color-base-content) 20%, var(--nm-bg));

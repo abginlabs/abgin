@@ -121,6 +121,8 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
 - 2026-12-21, `css-menu` 1100 → 1200 B, `app-standard` 18250 → 18400 B: the items of a menu come in as a group.
   `js-toast` 3100 → 3400 B: toasts make room and close a gap together. `css-tabs` 1350 → 1400 B, `css-glass-lite`
   3250 → 3300 B: text on the page itself stays readable over a picture in Glass.
+- 2026-12-21, `css-glass-base` 1900 → 1950 B: Glass itself did not change. The number is a difference between two
+  compressed files, and one new line in the theme (`--ab-private-dark`) moved it by about 20 bytes.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.

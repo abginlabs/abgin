@@ -67,7 +67,7 @@ html[data-design="glass"] .dash::before {
 
 .dash-muted {
   margin: 0;
-  color: var(--ab-color-muted);
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
   font-size: var(--ab-text-sm);
 }
 
