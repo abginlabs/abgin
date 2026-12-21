@@ -20,6 +20,24 @@
 - Cards: a paragraph right under the title stands half as far from it as the other parts do. Heroes: the buttons stand
   twice as far from the words as the title does from the lead.
 
+### Same job, same look
+
+- One rule for "chosen" in every component and style: a small thing fills with the color, a bigger one gets a ring of
+  it, a row a line at its start, and one of a few side by side takes the color in its label. The table is in
+  [the component standard](docs/spec/COMPONENT_STANDARD.md#25-states).
+- A pressed button has a wash and a ring of its color, primary when it has none, in place of gray and black.
+- The selected label of a segmented control and of tabs takes the color, and so do the current link of a navbar and its
+  line (`--ab-navbar-current`). In dark themes the thumb of a segmented control is lighter than its track, not darker.
+- The current row of a tree and a sidebar has a line at its start, as in a menu.
+- The chosen day of a calendar is a solid circle. `--ab-calendar-soft` is gone.
+- Read-only text fields lie flat inside a dashed line in every style. In Neumorphism, Clay, Jelly and Skeuo they looked
+  like any other field. Disabled fields are flat there too.
+- Neumorphism: a checkbox, radio, chip and page number that is on fills with its color, where only its depth and its
+  label told it before. A chosen tile and a pressed button have the ring. The knob of a toggle that is off is gray, so
+  you can see where it stands, and a disabled button keeps its shape.
+- Clay and Jelly: a chosen chip fills with its color. Skeuo: a chosen chip and tile have the ring of light every lit key
+  has.
+
 ### Styles
 
 - A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
