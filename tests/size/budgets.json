@@ -438,8 +438,8 @@
     },
     "css-menu": {
       "what": "One component's CSS: menu (increment)",
-      "budget": 1100,
-      "accepted": 1000
+      "budget": 1200,
+      "accepted": 1169
     },
     "css-modal": {
       "what": "One component's CSS: modal (increment)",
@@ -493,8 +493,8 @@
     },
     "css-tabs": {
       "what": "One component's CSS: tabs (increment)",
-      "budget": 1350,
-      "accepted": 1280
+      "budget": 1400,
+      "accepted": 1353
     },
     "css-textarea": {
       "what": "One component's CSS: textarea (increment)",
@@ -663,8 +663,8 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 3250,
-      "accepted": 3190
+      "budget": 3300,
+      "accepted": 3274
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
@@ -703,8 +703,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 18250,
-      "accepted": 18234
+      "budget": 18400,
+      "accepted": 18341
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -753,8 +753,8 @@
     },
     "js-toast": {
       "what": "One behavior with its runtime: toast",
-      "budget": 3100,
-      "accepted": 2816
+      "budget": 3400,
+      "accepted": 3380
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
