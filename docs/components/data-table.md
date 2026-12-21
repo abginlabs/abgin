@@ -130,8 +130,9 @@ Put a `data-table-sort` button in each title people can sort by. A click sorts u
 Where the text isn't what counts, say what is: `<td data-value="3">High</td>`. Rows that are equal keep their order, and
 rows with nothing in the column come last both ways.
 
-Shift and a click, or Shift and Enter, sorts by one more column: first by status, say, and the same status by total. Numbers in the titles say
-which comes first. A third click with Shift takes the column out again, and a click without Shift sorts by that one only.
+Shift and a click, or Shift and Enter, sorts by one more column: first by status, say, and the same status by total.
+Numbers in the titles say which comes first. A third click with Shift takes the column out again, and a click without
+Shift sorts by that one only.
 
 ## Choose rows
 
