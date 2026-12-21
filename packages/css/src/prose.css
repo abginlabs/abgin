@@ -118,6 +118,7 @@
     }
 
     &:where(dd) {
+      /* stylelint-disable-next-line abgin/named-gap -- the indent of a definition, as deep as a list's */
       margin-inline-start: calc(var(--ab-space) * 6);
     }
 

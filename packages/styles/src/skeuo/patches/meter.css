@@ -6,6 +6,7 @@
   [data-design="skeuo"] .meter {
     /* One segment and the gap after it. */
     --sk-seg: max(6px, calc(var(--ab-meter-size) * 1.25));
+    /* stylelint-disable-next-line abgin/named-gap -- inside a drawing: between the segments of a meter */
     --sk-seg-gap: 2px;
     --sk-segments: repeating-linear-gradient(
       calc(90deg * var(--ab-direction-sign)),

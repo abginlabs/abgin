@@ -78,6 +78,7 @@
     place-content: center;
     inline-size: 1.25em;
     block-size: 1.25em;
+    /* stylelint-disable-next-line abgin/named-gap -- centers the mark on the first line of text */
     margin-block-start: 0.125em;
     border: 1.5px solid currentcolor;
     border-radius: var(--ab-radius-pill);

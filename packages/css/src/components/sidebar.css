@@ -227,7 +227,8 @@
     flex: none;
     inline-size: 0.4em;
     block-size: 0.4em;
-    margin-inline: auto calc(var(--ab-space) * 1); /* its corners turn past its box, so it stands in a little */
+    /* stylelint-disable-next-line abgin/named-gap -- its corners turn past its box, so it stands in a little */
+    margin-inline: auto var(--ab-space);
     border: solid currentcolor;
     border-block-width: 2px 0;
     border-inline-width: 0 2px;
@@ -287,6 +288,7 @@
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
+    /* stylelint-disable-next-line abgin/named-gap -- hides the box, nothing stands beside it */
     margin: -1px;
     padding: 0;
     overflow: hidden;

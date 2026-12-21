@@ -193,7 +193,7 @@
   .tile-group {
     display: flex;
     flex-wrap: wrap;
-    /* A little more than related: the ring of a chosen tile stands outside it. */
+    /* stylelint-disable-next-line abgin/named-gap -- related, and room for the ring around a chosen tile */
     gap: calc(var(--ab-gap-related) + var(--ab-space));
     min-inline-size: 0;
     margin: 0;

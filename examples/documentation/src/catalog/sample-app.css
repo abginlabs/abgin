@@ -87,6 +87,7 @@
 
 .fern-hero-plant {
   min-block-size: 17rem;
+  /* stylelint-disable-next-line abgin/named-gap -- the picture runs under the app bar */
   margin-block-start: -4rem;
   border-radius: 0;
 }
@@ -100,6 +101,7 @@
 .fern-card {
   --ab-card-radius: var(--fern-card-radius);
   --ab-card-padding: 1rem;
+  /* stylelint-disable-next-line abgin/named-gap -- two lines of one text */
   --ab-card-gap: 0.125rem;
   --ab-card-title-size: 1.0625rem;
 
@@ -135,6 +137,7 @@
 
 .fern-rooms {
   flex-wrap: nowrap;
+  /* stylelint-disable-next-line abgin/named-gap -- the row scrolls to the edges of the screen */
   margin-inline: -1rem;
   padding-inline: 1rem;
   overflow-x: auto;
