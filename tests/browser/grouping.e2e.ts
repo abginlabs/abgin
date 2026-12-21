@@ -109,6 +109,13 @@ const GROUPS: readonly Group[] = [
   },
 ];
 
+/** Ends the movement a dialog opens with. Firefox starts it between two measurements, so they would not match. */
+const atRest = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    await new Promise((done) => requestAnimationFrame(done));
+    for (const animation of document.getAnimations()) animation.finish();
+  });
+
 /** The empty space from the end of one thing to the start of the next. */
 const space = (page: Page, [from, to]: readonly [string, string], axis: Group["axis"]): Promise<number> =>
   page.evaluate(
@@ -135,6 +142,7 @@ for (const look of LOOKS) {
           },
           [group.html, density] as const,
         );
+        await atRest(page);
         const inside = await space(page, group.inside, group.axis);
         const between = await space(page, group.between, group.axis);
         expect.soft(inside, `${group.name}, ${density}: they don't touch`).toBeGreaterThan(0);
