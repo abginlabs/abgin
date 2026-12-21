@@ -50,7 +50,8 @@ test("plain JavaScript: behaviors load when the page needs them; the GPU engine 
   await page.locator("#add").click();
   await page.locator("#add").click();
   await expect(page.locator("#more .tabs-indicator")).toHaveCount(2);
-  expect(loaded.filter((p) => /glass|engine|webgl|motion/.test(p))).toEqual([]);
+  // The toast brings the small motion helpers it moves with; the motion of glass is motion-scene.
+  expect(loaded.filter((p) => /glass|engine|webgl|optics|motion-scene/.test(p))).toEqual([]);
   expect(loaded[0]).toBe("/html/node_modules/@abgin/abgin/dist/css/abgin.css");
   expect(loaded.filter((p) => p.endsWith("/abgin.js"))).toHaveLength(1);
   // Direction and theme are attributes.
