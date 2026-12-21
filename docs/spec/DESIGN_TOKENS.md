@@ -170,6 +170,7 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | `--ab-color-primary`, `-secondary`, `-accent`, `-neutral` | Brand and emphasis fills |
 | `--ab-color-info`, `-success`, `-warning`, `-error` | Status fills |
 | `--ab-color-<role>-content` | Foreground on each fill |
+| `--ab-color-region` | The quiet fill of a region: a list, an accordion, or a table |
 | `--ab-color-border` | The edge of a group, and a divider between groups |
 | `--ab-color-separator` | The line between the things of one group: softer than its edge |
 | `--ab-connector-color` | The line that joins things |
@@ -321,13 +322,28 @@ Elevation levels describe distance from the content plane; each level maps to a 
 | Level | Token | Used by |
 |---|---|---|
 | 0 | none | Flat content |
-| 1 | `--ab-elevation-1` | Cards, raised content |
+| 1 | `--ab-elevation-1` | Small raised parts: a knob, the thumb of a segmented control |
 | 2 | `--ab-elevation-2` | Bars (navbar, toolbar) |
 | 3 | `--ab-elevation-3` | Menus, popovers, tooltips |
 | 4 | `--ab-elevation-4` | Modal dialogs, drawers |
 
 Values are `box-shadow` lists in OKLCH with alpha. Both appearances use the authored elevation values.
 Optical adaptation changes tint, dimming, edge light, and scattering (D-75).
+
+## The surface ladder
+
+A page has four levels, and each one differs from the level below by one or two cues: a tint, a line, or a shadow.
+Never all three, since more cues say nothing more.
+
+| Level | What it is | In Standard | Slots |
+|---|---|---|---|
+| Page | The ground everything lies on | `--ab-color-base-100` | |
+| Region | A quiet group on the page or in a card: list, accordion, table | A tint, `--ab-color-region` | `--ab-surface-region-*` |
+| Raised | A thing of its own: card, tile, stat | A line and the page's fill | `--ab-surface-container-*` |
+| Overlay | What opens over the rest: menu, popover, sheet, dialog | A line and a shadow | `--ab-surface-overlay-*` |
+
+Only what floats over the page casts a shadow in Standard. The other styles choose their own cue for each level:
+Neumorphism, Clay, Jelly and Skeuo raise a region a little and a card more, and draw no line.
 
 ## Surface slots
 
@@ -340,7 +356,8 @@ them with its own value as the fallback, so Standard looks exactly as before and
 | `--ab-surface-bar-fill`, `-edge`, `-shadow`, `-backdrop` | navbar, toolbar, tab bar, sidebar |
 | `--ab-surface-control-fill`, `-shadow` | carousel buttons, sheet buttons, app bar buttons (fill only); buttons read the shadow only (their fill is their color) |
 | `--ab-surface-control-shadow-pressed` | buttons while pressed |
-| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) |
+| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks), stats |
+| `--ab-surface-region-fill`, `-edge`, `-shadow` | lists, accordions, tables in a `table-scroll` |
 | `--ab-surface-well-fill`, `-edge`, `-shadow` | surfaces pressed into the page: text fields (input, textarea, select, file input), search field, segmented control, stepper; only text fields have an edge |
 
 `fill` and `edge` replace the component's own fill and border color. `backdrop` is a `backdrop-filter`. `shadow` adds

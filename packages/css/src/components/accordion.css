@@ -8,9 +8,10 @@
     --ab-accordion-font-size: var(--ab-text-md);
     --ab-accordion-radius: var(--ab-radius-control);
 
-    border: var(--ab-border-width) solid var(--ab-color-border);
+    border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
     border-radius: var(--ab-accordion-radius);
-    background-color: var(--ab-color-base-100);
+    background-color: var(--ab-surface-region-fill, var(--ab-color-region));
+    box-shadow: var(--ab-surface-region-shadow, none);
     color: var(--ab-color-base-content);
     font-size: var(--ab-accordion-font-size);
   }

@@ -3,11 +3,9 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .list {
-    --ab-list-bg: var(--sk-plate-face);
     --ab-list-pressed: color-mix(in oklab, var(--sk-groove) 55%, transparent);
     --ab-list-leading-size: 2.125rem;
     --ab-list-leading-radius: min(calc(0.45rem * var(--ab-roundness, 1)), 32%);
-    box-shadow: var(--sk-plate);
   }
   [data-design="skeuo"] .list-leading {
     --sk-lamp: var(--ab-color-primary);

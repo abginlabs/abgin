@@ -3,12 +3,5 @@
 @layer abgin.design {
   [data-design="jelly"] .accordion {
     --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
-    background-color: var(--jl-slab);
-    box-shadow: var(--jl-still);
-  }
-  @media not (forced-colors: active) {
-    [data-design="jelly"] .accordion {
-      border-color: transparent;
-    }
   }
 }

@@ -3,11 +3,8 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .table-scroll {
-    border-color: transparent;
     border-radius: var(--ab-radius-container);
-    background-color: var(--sk-plate-face);
     background-image: var(--sk-plate-image);
-    box-shadow: var(--sk-plate);
   }
   [data-design="skeuo"] .table {
     background-color: transparent;
