@@ -8,6 +8,7 @@
   "components/dropdown.css": 3,
   "components/field.css": 6,
   "components/icon.css": 4,
+  "components/input-group.css": 12,
   "components/link.css": 5,
   "components/list.css": 10,
   "components/menu.css": 6,

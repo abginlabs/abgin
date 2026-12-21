@@ -313,6 +313,7 @@ const CONTENT: Record<string, string> = {
   footer: "content; leave out a link to a page people can't open",
   hero: "layout; it only places a title, words, and buttons, and each button keeps its own disabled look",
   icon: "content",
+  "input-group": "a wrapper; it takes the look of the disabled control inside, which input-group.e2e.ts checks",
   join: "groups buttons and fields, which have their own",
   indicator: "content; it marks something else, which has its own disabled look",
   kbd: "content",
