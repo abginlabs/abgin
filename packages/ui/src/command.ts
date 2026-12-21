@@ -192,7 +192,8 @@ export const command: Behavior = /* @__PURE__ */ defineBehavior({
       }
       set(item, "aria-selected", "true");
       set(input, "aria-activedescendant", item.id);
-      revealIn(list, item);
+      // A closed palette has nothing to scroll, and it marks its row again when it opens.
+      if (dialog.open) revealIn(list, item);
     };
 
     let wasEmpty = false;
