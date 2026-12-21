@@ -17,12 +17,8 @@
   [data-design="jelly"] .table > tbody > tr[aria-selected="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
   }
-  [data-design="jelly"]
-    .table-zebra
-    > tbody
-    > tr:nth-child(even of :not([hidden], [class*="-details"], [class*="-group"], [class*="-subtotal"]))
-    > * {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
+  [data-design="jelly"] .table-zebra {
+    --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
   }
   @media (forced-colors: active) {
     [data-design="jelly"] .table {
