@@ -1,5 +1,5 @@
-// The engine of Jelly (@abgin/styles/jelly/engine), optional. It starts the light the motion profile asks for
-// (shared/engine.ts), so the shine and the glint follow it, and adds what CSS can't do alone:
+// The engine of Jelly (@abgin/styles/jelly/engine), optional. It moves the light when a page asks for it (`follow`,
+// shared/engine.ts), so the shine and the glint move too, and adds what CSS can't do alone:
 // - a knob you drag (the toggle's bead, the range's thumb, the segmented control's thumb, the sheet's grabber) stretches
 //   along the drag with its speed and springs back round when it slows or you let go (shared/stretch.ts);
 // - a piece tapped quickly, or pressed from the keyboard, still wobbles: a quick tap ends before the CSS squash shows;

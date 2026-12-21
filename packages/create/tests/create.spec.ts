@@ -132,8 +132,11 @@ describe("the styles", () => {
         const engine = `import { start as startStyle } from "@abgin/styles/${style}/engine";`;
         const wired = extra.includes(style);
         expect(main.includes(sheet)).toBe(wired);
-        expect(main.includes(engine)).toBe(wired);
-        expect(main.includes("startStyle(document.documentElement);")).toBe(wired);
+        // Only Clay and Jelly have motion that needs a script, and no starter turns the moving light on.
+        const moves = ["clay", "jelly"].includes(style);
+        expect(main.includes(engine)).toBe(moves);
+        expect(main.includes("startStyle(document.documentElement);")).toBe(moves);
+        expect(main).not.toMatch(/follow: "|light\.follow/);
         expect(main.includes("fonts/nunito.css")).toBe(["clay", "jelly"].includes(style));
         expect("@abgin/styles" in dependencies).toBe(wired);
         // The style comes after Abgin's own stylesheets and before the theme and the page.

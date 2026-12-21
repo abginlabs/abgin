@@ -88,7 +88,7 @@ export interface Look {
   dir: Direction;
   /** A picture behind the components. On by default for Glass only. */
   picture: boolean;
-  /** The light that follows the mouse, in a language whose motion profile asks for one. On unless `light=off`. */
+  /** The light follows the mouse, in a style with an engine. Off unless `light=on`, as it is in an app. */
   light: boolean;
   /** Jelly's mode: see-through (the default) or solid gummy color. */
   jelly: JellyMode;
@@ -114,7 +114,7 @@ export function lookFrom(search: string): Look {
     density: pick(DENSITIES, q.get("density"), "regular"),
     dir: pick(["ltr", "rtl"] as const, q.get("dir"), "ltr"),
     picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
-    light: q.get("light") !== "off",
+    light: q.get("light") === "on",
     jelly: pick(JELLY_MODES, q.get("jelly"), "transparent"),
   };
 }
@@ -128,7 +128,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   if (look.density !== "regular") q.set("density", look.density);
   if (look.dir !== "ltr") q.set("dir", look.dir);
   if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
-  if (!look.light) q.set("light", "off");
+  if (look.light) q.set("light", "on");
   if (look.jelly !== "transparent") q.set("jelly", look.jelly);
   for (const [name, value] of Object.entries(extra)) q.set(name, value);
   return q.size ? `?${q.toString()}` : "";

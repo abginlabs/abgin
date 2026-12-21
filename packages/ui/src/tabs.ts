@@ -6,6 +6,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { rovingFocus, tabbable } from "./focus.ts";
+import { together } from "./together.ts";
 
 export interface TabSelectDetail {
   readonly tab: HTMLElement;
@@ -59,9 +60,9 @@ function setup(element: HTMLElement, scope: Scope): void {
   indicator.className = `${prefix}tabs-indicator`;
   indicator.setAttribute("aria-hidden", "true");
   let measured = "";
-  const measure = (move: boolean): void => {
-    if (!current?.isConnected) return;
-    if (indicator.parentElement !== list) list.append(indicator);
+  /** Measures where the mark belongs, and returns the change that puts it there, if it has to move. */
+  const placed = (move: boolean): (() => void) | undefined => {
+    if (!current?.isConnected) return undefined;
     // Distances from the inline start are the same in both directions, so nothing is measured when the direction changes.
     const style = getComputedStyle(list);
     const rtl = style.direction === "rtl";
@@ -87,24 +88,44 @@ function setup(element: HTMLElement, scope: Scope): void {
           };
     const key = Object.values(values).join(" ");
     // Nothing moved: a mark that is on its way goes on.
-    if (key === measured) return;
-    measured = key;
-    indicator.toggleAttribute("data-moving", move);
-    for (const [name, value] of Object.entries(values))
-      indicator.style.setProperty(`--ab-private-tab-${name}`, `${String(value)}px`);
+    if (key === measured) return undefined;
+    return () => {
+      measured = key;
+      indicator.toggleAttribute("data-moving", move);
+      for (const [name, value] of Object.entries(values))
+        indicator.style.setProperty(`--ab-private-tab-${name}`, `${String(value)}px`);
+    };
+  };
+  const attach = (): void => {
+    if (indicator.parentElement !== list) list.append(indicator);
+  };
+  const measure = (move: boolean): void => {
+    if (current?.isConnected) attach();
+    placed(move)?.();
   };
 
-  /** Scrolls the list, and nothing around it, so that the selected tab is in view. */
-  const reveal = (tab: HTMLElement): void => {
+  /** Measures how far the list has to scroll for the tab to be in view, and returns the change: it, and nothing around it. */
+  const revealed = (tab: HTMLElement): (() => void) => {
     const l = list.getBoundingClientRect();
     const t = boxOf(tab);
-    if (t.left < l.left) list.scrollLeft -= l.left - t.left;
-    else if (t.right > l.right) list.scrollLeft += t.right - l.right;
-    if (t.top < l.top) list.scrollTop -= l.top - t.top;
-    else if (t.bottom > l.bottom) list.scrollTop += t.bottom - l.bottom;
+    const x = t.left < l.left ? t.left - l.left : Math.max(0, t.right - l.right);
+    const y = t.top < l.top ? t.top - l.top : Math.max(0, t.bottom - l.bottom);
+    return () => {
+      if (x) list.scrollLeft += x;
+      if (y) list.scrollTop += y;
+    };
   };
 
-  function show(tab: HTMLElement | null, event: boolean): void {
+  /** A panel without anything to focus is a Tab stop itself, so its content can be reached and scrolled. */
+  const reachable = (panel: HTMLElement | null): (() => void) | undefined => {
+    if (!panel || panel.hasAttribute("tabindex") || tabbable(panel).length) return undefined;
+    return () => {
+      panel.tabIndex = 0;
+      made.add(panel);
+    };
+  };
+
+  function show(tab: HTMLElement | null, event: boolean, first = false): void {
     const previous = current;
     current = tab;
     const all = tabsOf();
@@ -121,16 +142,27 @@ function setup(element: HTMLElement, scope: Scope): void {
       }
     }
     const panel = tab ? panelOf(tab) : null;
-    // A panel without anything to focus is a Tab stop itself, so its content can be reached and scrolled.
-    if (panel && !panel.hasAttribute("tabindex") && !tabbable(panel).length) {
-      panel.tabIndex = 0;
-      made.add(panel);
+    if (!tab) indicator.remove();
+    if (first) {
+      // A page may start with many tabs: they measure together, and before the first paint.
+      if (tab) attach();
+      together(() => {
+        if (scope.disposed) return undefined;
+        const changes = [reachable(panel), placed(false), tab && tab === current ? revealed(tab) : undefined];
+        return () => {
+          for (const change of changes) change?.();
+          // The selected tab is the Tab stop, also when another one has the focus.
+          if (tab && tab === current && roving.current !== tab) roving.set(tab);
+        };
+      });
+    } else {
+      reachable(panel)?.();
+      if (tab) {
+        roving.set(tab);
+        measure(previous !== null && previous !== tab && previous.isConnected);
+        revealed(tab)();
+      }
     }
-    if (tab) {
-      roving.set(tab);
-      measure(previous !== null && previous !== tab && previous.isConnected);
-      reveal(tab);
-    } else indicator.remove();
     if (event && tab && tab !== previous)
       element.dispatchEvent(
         new CustomEvent<TabSelectDetail>("abgin:select", { bubbles: true, detail: { tab, panel, previous } }),
@@ -139,6 +171,7 @@ function setup(element: HTMLElement, scope: Scope): void {
 
   const roving = rovingFocus(list, scope, {
     items: TAB,
+    later: true,
     orientation: () => (horizontal() ? "horizontal" : "vertical"),
     owns: (item) => item.closest('[role="tablist"]') === list,
     onMove(tab) {
@@ -184,7 +217,7 @@ function setup(element: HTMLElement, scope: Scope): void {
   );
 
   const initial = tabsOf();
-  show(initial.find(selected) ?? initial.find(usable) ?? null, false);
+  show(initial.find(selected) ?? initial.find(usable) ?? null, false, true);
   observer.observe(list, {
     childList: true,
     subtree: true,

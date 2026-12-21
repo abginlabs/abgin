@@ -138,8 +138,7 @@ async function startEngine(design: DesignName): Promise<void> {
   const ticket = ++loading;
   const loaded = await loadEngine(design);
   if (ticket !== loading || !loaded) return;
-  engine = loaded.start(root, { follow: "none" });
-  if (look.light && engine.profile !== "none") engine.light.follow(engine.profile);
+  engine = loaded.start(root, { follow: look.light ? "pointer" : "none" });
 }
 
 const scope = createScope();
