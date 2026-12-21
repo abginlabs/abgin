@@ -54,7 +54,7 @@ and a small shadow.
 | `--ab-card-color` | none | A tint for the line, and for the fill of `card-soft`. The color classes set it |
 | `--ab-card-bg` | base 100 | The fill |
 | `--ab-card-border` | the border color, or the tint | The line around it |
-| `--ab-card-shadow` | `--ab-elevation-1` | The shadow |
+| `--ab-card-shadow` | none | A shadow under the card |
 | `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
 | `--ab-card-padding` | `20px` | The space inside |
 | `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |

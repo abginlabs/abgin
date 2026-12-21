@@ -3,9 +3,7 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .table-scroll {
-    border-color: transparent;
     border-radius: calc(var(--ab-radius-container) * 0.8);
-    box-shadow: var(--nm-raise);
   }
   [data-design="neumorphism"] .table {
     --ab-table-border: transparent;

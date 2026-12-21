@@ -6,7 +6,7 @@
 
 @layer abgin.components {
   .list {
-    --ab-list-bg: color-mix(in oklab, var(--ab-color-base-content) 5%, var(--ab-color-base-100));
+    --ab-list-bg: var(--ab-surface-region-fill, var(--ab-color-region));
     --ab-list-radius: calc(1.625rem * var(--ab-roundness, 1));
     --ab-list-separator: var(--ab-color-separator);
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
@@ -27,6 +27,7 @@
     overflow: clip;
     border-radius: var(--ab-list-radius);
     background-color: var(--ab-list-bg);
+    box-shadow: var(--ab-surface-region-shadow, none);
     color: var(--ab-color-base-content);
     font-size: var(--ab-list-font-size);
     list-style: none;
@@ -41,6 +42,8 @@
   .list-plain {
     --ab-list-bg: transparent;
     --ab-list-radius: 0;
+
+    box-shadow: none;
   }
 
   /* Densities, as on iOS: md is the plain list. Smaller sizes fit more rows on a screen, larger ones give room to big

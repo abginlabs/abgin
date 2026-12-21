@@ -224,6 +224,9 @@ function isDial(path: string): boolean {
   );
 }
 
+/** Share of the text color in the fill of a region: a list, an accordion, or a table. */
+const REGION = 0.05;
+
 /** Shares of the text color in the line between the things of one group, and in the line that joins things. */
 const SEPARATOR = 0.12;
 const CONNECTOR = 0.28;
@@ -312,6 +315,8 @@ ${indent(dialDeclarations(model.system))}
   const neutrals = `  :is(:root, [data-theme]) {
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${MUTED * 100}%, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${BORDER_STRONG * 100}%, var(--ab-color-base-100));
+    /* A quiet box: the fill of a region, one step from the page (DESIGN_TOKENS.md, "The surface ladder"). */
+    --ab-color-region: color-mix(in oklab, var(--ab-color-base-content) ${REGION * 100}%, var(--ab-color-base-100));
     /* Lines, from quiet to clear (DESIGN_TOKENS.md, "Lines"): between the things of one group, and joining things. The
        edge of a group is the theme's own --ab-color-border. */
     --ab-color-separator: color-mix(in oklab, var(--ab-color-base-content) ${SEPARATOR * 100}%, transparent);

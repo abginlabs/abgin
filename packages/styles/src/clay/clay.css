@@ -423,6 +423,11 @@
     --ab-surface-container-edge: transparent;
     --ab-surface-container-shadow: var(--cl-puff-lg);
 
+    /* region: lists, accordions, tables. Puffy slabs, lower than a card. */
+    --ab-surface-region-fill: var(--cl-slab);
+    --ab-surface-region-edge: transparent;
+    --ab-surface-region-shadow: var(--cl-puff);
+
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Pressed into the
        clay. */
     --ab-surface-well-fill: var(--cl-well);

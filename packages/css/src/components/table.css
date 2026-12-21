@@ -7,9 +7,10 @@
     position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
-    border: var(--ab-border-width) solid var(--ab-color-border);
+    border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
     border-radius: var(--ab-radius-control);
-    background-color: var(--ab-color-base-100);
+    background-color: var(--ab-surface-region-fill, var(--ab-color-region));
+    box-shadow: var(--ab-surface-region-shadow, none);
   }
 
   .table {
@@ -26,6 +27,10 @@
     font-size: var(--ab-table-font-size);
     line-height: var(--ab-leading-normal);
     text-align: start;
+  }
+  /* In its scroller the table lies on the region. */
+  .table-scroll > .table {
+    background-color: transparent;
   }
   .table > :where(caption) {
     padding-block: var(--ab-table-padding-block);
@@ -56,7 +61,7 @@
   }
 
   .table-zebra > :where(tbody) > :where(tr:nth-child(even)) > :where(th, td) {
-    background-color: var(--ab-color-base-200);
+    background-color: color-mix(in oklab, currentcolor 4%, transparent);
   }
 
   /* A selected row: a line at its start besides the fill. */

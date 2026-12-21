@@ -362,6 +362,11 @@
     --ab-surface-container-edge: transparent;
     --ab-surface-container-shadow: var(--nm-raise-lg);
 
+    /* region: lists, accordions, tables. Raised, lower than a card. */
+    --ab-surface-region-fill: var(--nm-bg);
+    --ab-surface-region-edge: transparent;
+    --ab-surface-region-shadow: var(--nm-raise);
+
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Pressed in, with
        no line around it: the shadows draw the edge. */
     --ab-surface-well-fill: var(--nm-bg);

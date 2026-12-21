@@ -3,11 +3,9 @@
 
 @layer abgin.design {
   [data-design="jelly"] .list {
-    --ab-list-bg: var(--jl-slab);
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-primary) 14%, transparent);
     --ab-list-leading-size: 2.125rem;
     --ab-list-leading-radius: min(calc(0.5rem * var(--ab-roundness, 1)), 32%);
-    box-shadow: var(--jl-still);
   }
   [data-design="jelly"] .list-leading {
     --jl-tile: var(--ab-color-primary);

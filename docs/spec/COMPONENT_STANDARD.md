@@ -220,6 +220,15 @@ fail when a component has neither the classes nor a reason.
 
 Every other component takes both. A component that takes colors names its default in section 2.1.
 
+### 2.9 Surfaces and nesting
+
+1. A surface is a page, a region, a raised thing, or an overlay ([the surface ladder](DESIGN_TOKENS.md#the-surface-ladder)).
+   A component takes its level from the slots and has no fill, line, or shadow of its own.
+2. One edge has at most two cues: of a tint, a line, and a shadow, pick two.
+3. Groups nest at most two deep: a list in a card is fine, a card in a list in a card is not. Inside the second level,
+   part things with space or a separator.
+4. A line is a separator, a border, or a connector ([Lines](DESIGN_TOKENS.md#lines)), and never a gray of its own.
+
 ## 3. Theme and appearance inheritance
 
 - Theme and appearance values inherit through the DOM. The nearest ancestor-or-self attribute wins.

@@ -13,10 +13,10 @@
     --ab-stat-padding: calc(var(--ab-space) * 5);
     --ab-stat-gap: var(--ab-gap-tight);
     --ab-stat-radius: var(--ab-radius-container);
-    --ab-stat-bg: var(--ab-color-base-100);
-    --ab-stat-border: var(--ab-color-border);
+    --ab-stat-bg: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    --ab-stat-border: var(--ab-surface-container-edge, var(--ab-color-border));
     --ab-stat-line: var(--ab-color-separator);
-    --ab-stat-shadow: var(--ab-elevation-1);
+    --ab-stat-shadow: var(--ab-surface-container-shadow, none);
     --ab-stat-label-size: var(--ab-text-sm);
     --ab-stat-value-size: var(--ab-text-2xl);
     --ab-stat-note-size: var(--ab-text-sm);

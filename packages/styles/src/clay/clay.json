@@ -27,7 +27,6 @@
     "meter": "patches/meter.css",
     "rating": "patches/rating.css",
     "steps": "patches/steps.css",
-    "stat": "patches/stat.css",
     "kbd": "patches/kbd.css",
     "menu": "patches/menu.css",
     "command": "patches/command.css",

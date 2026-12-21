@@ -33,7 +33,7 @@
     --ab-tile-fg: var(--ab-tile-content, var(--ab-color-base-content));
     --ab-tile-media-color: var(--ab-tile-content, var(--ab-color-primary));
     --ab-tile-border: var(--ab-tile-color, var(--ab-surface-container-edge, var(--ab-color-border)));
-    --ab-tile-shadow: var(--ab-elevation-1);
+    --ab-tile-shadow: 0 0 #0000;
     --ab-tile-radius: var(--ab-radius-container);
     --ab-private-state-mix: 0%;
 

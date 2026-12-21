@@ -3,17 +3,12 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .list {
-    --ab-list-bg: var(--nm-bg);
     --ab-list-leading-bg: var(--nm-bg);
     --ab-list-leading-color: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--ab-private-ink-primary),
       var(--ab-color-primary)
     );
-    box-shadow: var(--nm-raise);
-  }
-  [data-design="neumorphism"] .list-plain {
-    box-shadow: none;
   }
   [data-design="neumorphism"] .list-leading {
     background-image: var(--nm-sheen);

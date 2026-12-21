@@ -477,6 +477,11 @@
     --ab-surface-container-edge: transparent;
     --ab-surface-container-shadow: var(--jl-still);
 
+    /* region: lists, accordions, tables. Still jelly panels, lower than a card. */
+    --ab-surface-region-fill: var(--jl-slab);
+    --ab-surface-region-edge: transparent;
+    --ab-surface-region-shadow: var(--jl-still-sm);
+
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Set into the panel. */
     --ab-surface-well-fill: var(--jl-well);
     --ab-surface-well-edge: transparent;

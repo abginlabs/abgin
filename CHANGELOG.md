@@ -44,6 +44,10 @@
   `--ab-color-border` at the edge of a group, and `--ab-connector-color` with `--ab-connector-width` for a line that
   joins things. The lines of steps, timelines and tree guides are now one color and 2px; before they had two weights
   and two grays. Clay, Jelly, Neumorphism and Skeuo set each line once, so theirs match too, and show in dark.
+- Surfaces are a ladder of four levels: page, region, raised, overlay. In Standard a region is a tint, a raised thing has
+  a line, and only what floats has a shadow. Cards, tiles and stats lose their small shadow; accordions and tables
+  lose their outline and take the tint of a list. New: `--ab-color-region` and the `--ab-surface-region-fill`,
+  `-edge` and `-shadow` slots, which a style sets once for all three.
 
 ### Styles
 
