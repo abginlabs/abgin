@@ -36,6 +36,7 @@ import {
   type PackEngine,
   type ThemeName,
   FIELD_LOOKS,
+  fieldLookDial,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 
@@ -130,15 +131,6 @@ function segmented(name: string, options: Options, current: string, label?: stri
 const toggle = (name: string, label: string, on: boolean, extra = ""): string =>
   `<label class="field-inline g-dial"${extra}><input class="toggle toggle-sm" type="checkbox" role="switch" switch name="${name}"${on ? " checked" : ""} /><span class="field-label">${label}</span></label>`;
 
-/** The look of every field on the page: one select, since eight looks are too many to stand side by side. */
-function lookOfFields(): string {
-  const options = FIELD_LOOKS.map(
-    (each) =>
-      `<option value="${each}"${each === look.field ? " selected" : ""}>${capital(each.replace("-", " "))}</option>`,
-  ).join("");
-  return `<div class="g-dial"><label class="field-label" for="dial-field">Field look</label><select class="select select-sm" id="dial-field" name="field">${options}</select></div>`;
-}
-
 function controls(): void {
   find("styles").innerHTML =
     `<span class="field-label" id="style-label" hidden>Style</span>` + segmented("design", DESIGNS, look.design);
@@ -177,7 +169,7 @@ function controls(): void {
       "Jelly",
       look.design !== "jelly",
     ),
-    lookOfFields(),
+    `<div class="g-dial">${fieldLookDial(look.field, "shown")}</div>`,
     toggle("picture", "Picture", look.picture),
     toggle("light", "Moving light", look.light, " hidden"),
     `<button type="button" class="btn btn-sm g-dial" id="tilt" hidden>Tilt light</button>`,
