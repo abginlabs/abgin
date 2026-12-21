@@ -11,9 +11,6 @@
   light and dark versions of the shadows are picked with light-dark(), by the color scheme the theme sets.
 
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in neumorphism.json.
-
-  Known limit: the pack sets the base colors of its region to the page color, and a Standard or Glass region nested
-  inside keeps that page color (the slots are reset, the base colors can't be). Its surfaces are flat again.
 */
 @layer abgin.design {
   /* How far a pressable thing stands out of the page: 1 raised, 0 flat, -1 sunk. A registered number, so it can move
