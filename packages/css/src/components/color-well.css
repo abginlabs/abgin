@@ -142,12 +142,12 @@
     }
   }
 
-  /* A row of swatches, with room between them for a finger. */
+  /* A row of swatches, a little further apart than related things: room for a finger. */
   .color-well-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 3);
+    gap: calc(var(--ab-gap-related) + var(--ab-space));
     min-inline-size: 0;
     margin: 0;
     padding: 0;

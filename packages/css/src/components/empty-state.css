@@ -11,7 +11,7 @@
 @layer abgin.components {
   .empty-state {
     --ab-empty-state-icon: 3.5rem;
-    --ab-empty-state-gap: calc(var(--ab-space) * 2);
+    --ab-empty-state-gap: var(--ab-gap-related);
     /* The widest the text gets, so a line stays short enough to read at a glance. */
     --ab-empty-state-max: 24rem;
     /* Set a height, such as 100%, to center it in the space of an empty list. */
@@ -46,7 +46,7 @@
   .empty-state-icon {
     inline-size: var(--ab-empty-state-icon);
     block-size: var(--ab-empty-state-icon);
-    margin-block-end: var(--ab-space);
+    margin-block-end: var(--ab-gap-related);
     color: color-mix(in oklab, var(--ab-color-base-content) 45%, transparent);
     font-size: var(--ab-empty-state-icon);
     line-height: 1;

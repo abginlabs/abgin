@@ -18,7 +18,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.375em;
+    gap: var(--ab-gap-tight);
     min-inline-size: 0;
     min-block-size: max(var(--ab-search-height), var(--ab-target-min));
     margin: 0;

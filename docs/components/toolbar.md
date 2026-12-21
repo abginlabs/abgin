@@ -66,8 +66,8 @@ Text fields keep their own arrow keys. Navigation skips `disabled` controls and 
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-toolbar-gap` | `4px` | The space between items |
-| `--ab-toolbar-padding` | `4px` | The space inside |
+| `--ab-toolbar-gap` | `--ab-gap-tight` (6px) | The space between items |
+| `--ab-toolbar-padding` | `--ab-gap-tight` (6px) | The space inside |
 | `--ab-toolbar-bg` | the page color | The fill. Glass makes it see-through |
 | `--ab-toolbar-border` | the border color | The line around it |
 | `--ab-toolbar-shadow` | `--ab-elevation-2` | The shadow |

@@ -197,7 +197,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--ab-space) * 1.5);
+    gap: var(--ab-gap-tight);
     min-inline-size: 0;
     min-block-size: max(calc(var(--ab-segmented-height) - var(--ab-segmented-inset) * 2), var(--ab-target-min));
     padding-inline: var(--ab-segmented-padding);

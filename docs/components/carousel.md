@@ -98,7 +98,7 @@ Reduced motion makes the glide jump at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-carousel-size` | `100%` | The width of an item, as a share of the track or a length |
-| `--ab-carousel-gap` | `1rem` | The space between items |
+| `--ab-carousel-gap` | `--ab-gap-group` (16px) | The space between items |
 | `--ab-carousel-inset` | `0rem` | The space before the first item and after the last; items stop this far from the edge |
 | `--ab-carousel-radius` | `--ab-radius-container` | The corners of an item, and of a photo in it |
 | `--ab-carousel-button-size` | `2.25rem` | The size of the previous and next buttons |

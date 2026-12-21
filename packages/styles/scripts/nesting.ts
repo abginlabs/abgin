@@ -236,7 +236,8 @@ export function resetOf(
   const light = block(tokens, ':root, [data-theme="light"], [data-theme="auto"]');
   const dark = block(tokens, '[data-theme="dark"]');
   const neutrals = block(tokens, ":is(:root, [data-theme])");
-  // The dials are worked out again on every region by @abgin/css itself, from --ab-roundness and --ab-density.
+  // The dials are worked out again on every region by @abgin/css itself, from --ab-roundness, --ab-density,
+  // and --ab-gap-scale.
   const dials = block(tokens, ":root, [data-design], [data-shape], [data-density]");
   const { other } = regionOf(style);
   const everywhere: string[] = [];
@@ -246,7 +247,7 @@ export function resetOf(
     if (name.startsWith("--ab-surface-") || !name.startsWith("--ab-") || dials.has(name)) continue;
     // Without a theme that sets the dial, the copy is not there either, and the dial is unset, as in Standard.
     if (name === "--ab-roundness") everywhere.push(`${name}: ${themed(name)};`);
-    else if (name === "--ab-density") everywhere.push(`${name}: initial;`);
+    else if (name === "--ab-density" || name === "--ab-gap-scale") everywhere.push(`${name}: initial;`);
     else if (system.has(name)) everywhere.push(`${name}: ${system.get(name)!};`);
     else if (neutrals.has(name)) unthemed.push(`${name}: ${neutrals.get(name)!};`);
     else if (light.has(name) && dark.has(name)) {

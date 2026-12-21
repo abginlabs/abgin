@@ -20,7 +20,7 @@
     --ab-tree-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-tree-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-tree-chevron: 0.75em;
-    --ab-tree-gap: calc(var(--ab-space) * 1.5);
+    --ab-tree-gap: var(--ab-gap-tight);
     /* How far a folder's rows sit in: so far that their chevrons line up under the folder's name. */
     --ab-tree-indent: calc(var(--ab-tree-chevron) + var(--ab-tree-gap));
     --ab-tree-guide: var(--ab-color-border);

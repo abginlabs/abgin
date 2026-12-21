@@ -24,7 +24,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     padding: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
     border-block-end: var(--ab-border-width) solid var(--ab-color-border);
     border-start-start-radius: inherit;

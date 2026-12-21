@@ -22,7 +22,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-tight);
     min-block-size: max(var(--ab-btn-height), var(--ab-btn-target));
     min-inline-size: var(--ab-btn-target);
     max-inline-size: 100%;
@@ -188,8 +188,8 @@
   }
   /* An end bead: a round badge at the end that holds the trailing icon, like the arrow of "Continue ->".
      <span class="btn-bead" aria-hidden="true"><svg …></svg></span>, last in the button. It hugs the round end of a
-     pill: the button keeps a little padding after it. A faint circle of the text color, so it suits every color and
-     look; design languages give it their own material. */
+     pill, so its margins make up for the padding of the button: they are not gaps between things. A faint circle of
+     the text color, so it suits every color and look; design languages give it their own material. */
   .btn-bead {
     --ab-private-btn-bead: calc(var(--ab-btn-height) - var(--ab-space) * 2);
 

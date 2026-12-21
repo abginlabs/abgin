@@ -15,7 +15,7 @@
     --ab-list-row-padding: 0.625rem;
     /* Rows take the size of the text around them; xs and sm make it smaller. */
     --ab-list-font-size: initial;
-    --ab-list-gap: 0.75rem;
+    --ab-list-gap: var(--ab-gap-related);
     --ab-list-leading-size: 1.875rem;
     --ab-list-leading-radius: calc(0.5rem * var(--ab-roundness, 1));
     --ab-list-leading-bg: var(--ab-color-primary);
@@ -177,7 +177,8 @@
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 0.125rem;
+    /* Two lines of one text: closer than any gap. */
+    gap: calc(var(--ab-space) * 0.5);
     min-inline-size: 0;
   }
   .list-title {
@@ -193,7 +194,7 @@
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--ab-gap-related);
     max-inline-size: 60%;
     margin-inline-start: auto;
     color: var(--ab-color-muted);
@@ -204,15 +205,10 @@
     flex: none;
     inline-size: 0.5rem;
     block-size: 0.875rem;
-    margin-inline-start: -0.25rem;
     background-color: currentcolor;
     color: color-mix(in oklab, var(--ab-color-muted) 70%, transparent);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
       center / contain no-repeat;
-  }
-  .list-content ~ .list-chevron,
-  .list-trailing ~ .list-chevron {
-    margin-inline-start: 0;
   }
   .list-chevron:dir(rtl) {
     scale: -1 1;
@@ -248,11 +244,11 @@
   .list-section {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--ab-gap-related);
     margin: 0;
   }
   .list-section + .list-section {
-    margin-block-start: 2.25rem;
+    margin-block-start: var(--ab-gap-section);
   }
   .list-header,
   .list-footer {

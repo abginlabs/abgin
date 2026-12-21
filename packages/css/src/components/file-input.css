@@ -70,7 +70,7 @@
     position: relative;
     display: grid;
     justify-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     padding: calc(var(--ab-space) * 6) calc(var(--ab-space) * 4);
     border: calc(var(--ab-border-width) * 1.5) dashed var(--ab-file-input-zone-border);
     border-radius: var(--ab-radius-container);
@@ -124,15 +124,15 @@
   /* The chosen files, one row each: a preview, the name and size, and a button that removes it. */
   .file-input-list {
     display: grid;
-    gap: calc(var(--ab-space) * 2);
-    margin: calc(var(--ab-space) * 3) 0 0;
+    gap: var(--ab-gap-related);
+    margin: var(--ab-gap-group) 0 0;
     padding: 0;
     list-style: none;
   }
   .file-input-item {
     display: flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     padding: calc(var(--ab-space) * 2);
     border-radius: var(--ab-radius-container);
     background-color: color-mix(in oklab, var(--ab-color-base-content) 5%, transparent);

@@ -123,7 +123,7 @@ fire. A form, a validator, or a framework sees no difference.
 | `--ab-combobox-max-block` | `18rem` | The tallest the list gets before it scrolls. |
 | `--ab-combobox-max-size` | `24rem` | The widest the list gets. It is never narrower than the field. |
 | `--ab-combobox-inset` | `6px` | The space around the suggestions inside the list. |
-| `--ab-combobox-offset` | `6px` | The gap between the field and the list. |
+| `--ab-combobox-offset` | `--ab-gap-tight` (6px) | The gap between the field and the list. |
 | `--ab-combobox-radius` | `--ab-radius-container` | The corners of the list. |
 | `--ab-combobox-bg`, `--ab-combobox-fg`, `--ab-combobox-border`, `--ab-combobox-shadow` | the menu's | The colors and shadow of the list. |
 

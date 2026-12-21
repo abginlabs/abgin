@@ -16,8 +16,8 @@
   }
   [data-design="neumorphism"] .appbar-group {
     --ab-appbar-shadow: var(--nm-sink-xs);
-    gap: 0.25rem;
-    padding: 0.25rem;
+    gap: var(--ab-gap-tight);
+    padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
     background-image: none;
   }
 }

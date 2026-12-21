@@ -34,7 +34,7 @@
     /* How many rows fit in the height of the picker; the rows near the top and bottom are seen at a slant. */
     --ab-picker-rows: 7;
     --ab-picker-text: var(--ab-type-title-3-size);
-    --ab-picker-gap: calc(var(--ab-space) * 2);
+    --ab-picker-gap: var(--ab-gap-related);
     --ab-picker-inset: calc(var(--ab-space) * 2);
     --ab-picker-band: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
     --ab-picker-band-radius: var(--ab-radius-control);

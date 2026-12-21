@@ -22,7 +22,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     min-inline-size: 0;
     padding-block: var(--ab-alert-padding-block);
     padding-inline: var(--ab-alert-padding-inline);

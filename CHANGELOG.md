@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Spacing
+
+- The space between things has five names: `--ab-gap-tight`, `-related`, `-group`, `-section` and `-page`. Every
+  component and the four styles use them in place of their own numbers, so most components move by 2 to 8 pixels:
+  icons sit closer to their labels, and the groups in a card stand further apart. The gaps follow `data-density`, also
+  in lists, app bars, sheets and tab bars, where they did not before. `--ab-gap-scale` changes all of them at once.
+- The sizes of `stack` are the five names, in order: `stack-xs` is `tight` and `stack-xl` is `page`. The larger ones
+  are wider than before.
+
 ### Styles
 
 - A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the

@@ -149,7 +149,7 @@ flat and fades out at the top and bottom.
 | `--ab-picker-row` | `2rem` | The height of a row |
 | `--ab-picker-rows` | `7` | How many rows tall the picker is |
 | `--ab-picker-text` | title 3 size | The size of the text |
-| `--ab-picker-gap` | `8px` | The space between wheels |
+| `--ab-picker-gap` | `--ab-gap-related` (8px) | The space between wheels |
 | `--ab-picker-inset` | `8px` | The space between the band and the sides of the picker |
 | `--ab-picker-band` | the text color at 9% | The color of the band |
 | `--ab-picker-band-radius` | control radius | The corners of the band |

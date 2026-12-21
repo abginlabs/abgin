@@ -20,7 +20,7 @@
 
   .page-control {
     --ab-page-control-dot: 0.5rem;
-    --ab-page-control-gap: 0.5rem;
+    --ab-page-control-gap: var(--ab-gap-related);
     /* How tall the target of a dot is, so a finger or a mouse hits it easily. */
     --ab-page-control-target: 1.5rem;
     /* How many dots show at most; more scroll along with the lit one. */

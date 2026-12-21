@@ -7,7 +7,7 @@
 
 @layer abgin.components {
   .stack {
-    --ab-stack-gap: calc(var(--ab-space) * 3);
+    --ab-stack-gap: var(--ab-gap-group);
 
     display: flex;
     flex-direction: column;
@@ -60,18 +60,18 @@
   }
 
   .stack-xs {
-    --ab-stack-gap: calc(var(--ab-space) * 1);
+    --ab-stack-gap: var(--ab-gap-tight);
   }
   .stack-sm {
-    --ab-stack-gap: calc(var(--ab-space) * 2);
+    --ab-stack-gap: var(--ab-gap-related);
   }
   .stack-md {
-    --ab-stack-gap: calc(var(--ab-space) * 3);
+    --ab-stack-gap: var(--ab-gap-group);
   }
   .stack-lg {
-    --ab-stack-gap: calc(var(--ab-space) * 5);
+    --ab-stack-gap: var(--ab-gap-section);
   }
   .stack-xl {
-    --ab-stack-gap: calc(var(--ab-space) * 8);
+    --ab-stack-gap: var(--ab-gap-page);
   }
 }

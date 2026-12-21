@@ -20,6 +20,7 @@
     /* The empty part of a score: a light gray, since a meter has no rims. */
     --ab-private-rating-track: color-mix(in oklab, var(--ab-rating-empty) 55%, transparent);
     --ab-rating-star: 1.5rem;
+    /* Part of each star's target, so it grows with the star and not with the gaps of the page. */
     --ab-rating-gap: 0.25rem;
     --ab-rating-target: var(--ab-target-min);
     --ab-rating-count: 5;

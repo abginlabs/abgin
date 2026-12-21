@@ -244,6 +244,28 @@ larger text setting in the browser or the system makes every style larger, and l
 - Control sizes (`xs` to `xl`) are defined as heights and inline padding derived from the base unit,
   per component.
 
+### Gaps
+
+The space between things says how they belong together, so it has a name. The padding inside a box is not a gap: it
+stays a multiple of `--ab-space`.
+
+| Token | Between | Units | At the regular density |
+|---|---|---|---|
+| `--ab-gap-tight` | The parts of one control: an icon and its label, a field and its label | 1.5 | 6 px |
+| `--ab-gap-related` | The items of one group: chips, buttons in a row, the parts of a list row | 2 | 8 px |
+| `--ab-gap-group` | Groups in a card, a sheet, or a form | 4 | 16 px |
+| `--ab-gap-section` | Sections of a page | 8 | 32 px |
+| `--ab-gap-page` | The edges of a page, and heroes | 16 | 64 px |
+
+- A group stands at least twice as far from the next group as its own items stand from each other. Each name from
+  `related` up is twice the one before it, so a step up in meaning is a step up in the names.
+- A component uses a name for every gap. One that needs another value says why in a comment, such as the two lines of a
+  list row, or the room for the ring of a chosen tile.
+- The gaps are worked out from `--ab-space` wherever the density is, so `data-density` moves them too.
+- `--ab-gap-scale` (built-in `1`) is the one factor that makes every gap larger or smaller. A style sets it on its
+  `[data-design]` rule, and an application on an element with `data-design`, `data-shape`, or `data-density`. A style
+  never gives a gap another name or value.
+
 ## Radius and concentricity
 
 | Token | Meaning |

@@ -99,7 +99,7 @@ With reduced motion the sidebar appears and changes width at once.
 | Token                    | Default                         | What it changes                                                                              |
 | ------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------- |
 | `--ab-shell-height`      | `100dvb`                        | Height of the layout and of its sticky columns. Use a fixed height to put a shell in a pane. |
-| `--ab-shell-gap`         | `0px`, `12px` with `shell-inset` | Space around the panels                                                                      |
+| `--ab-shell-gap`         | `0px`, `--ab-gap-group` (16px) with `shell-inset` | Space around the panels                                                                      |
 | `--ab-shell-aside-width` | `15rem`                         | Width of the end column                                                                      |
 | `--ab-shell-scrim`       | theme scrim                     | The dimmed page behind the slide-in sidebar                                                  |
 

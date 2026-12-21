@@ -224,6 +224,13 @@ function isDial(path: string): boolean {
   );
 }
 
+/**
+ * The space between things, named by what it says, in units of --ab-space, so it follows the density (DESIGN_TOKENS.md,
+ * "Gaps"). A group stands at least twice as far from the next as its own things stand from each other. --ab-gap-scale
+ * is the one factor a style may set.
+ */
+const GAPS = { tight: 1.5, related: 2, group: 4, section: 8, page: 16 } as const;
+
 /** The dial tokens as formulas of --ab-roundness and --ab-density, with one step as the theme maker takes it (D-110). */
 function dialDeclarations(set: TokenSet): string {
   return [...set.values()]
@@ -239,6 +246,11 @@ function dialDeclarations(set: TokenSet): string {
             : DENSITY_STEP.padding;
       return `  ${cssName(t.path)}: calc(${value} + var(--ab-density, 0) * ${String(step)}rem);`;
     })
+    .concat(
+      Object.entries(GAPS).map(
+        ([name, units]) => `  --ab-gap-${name}: calc(var(--ab-space) * ${String(units)} * var(--ab-gap-scale, 1));`,
+      ),
+    )
     .join("\n");
 }
 
