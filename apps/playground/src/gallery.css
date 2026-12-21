@@ -51,7 +51,7 @@ body {
 }
 
 /* Abgin's components set their own display; the page hides some of them. */
-:is(.g-dial, .g-component, .g-category, .empty-state, .chip, .fab)[hidden] {
+:is(.g-dial, .g-component, .g-category, .empty-state, .chip, .fab, .btn, .g-card-bar > *)[hidden] {
   display: none;
 }
 
@@ -82,9 +82,17 @@ body {
   gap: calc(var(--ab-space) * 12);
 }
 
+/* The cards of a category side by side, as many as fit; a bar, a shell or a phone screen takes the whole row. */
 .g-category {
   display: grid;
-  gap: calc(var(--ab-space) * 5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 36rem), 1fr));
+  align-items: start;
+  gap: var(--ab-gap-section);
+}
+
+.g-category > h2,
+.g-wide {
+  grid-column: 1 / -1;
 }
 
 .g-category > h2 {
@@ -96,7 +104,8 @@ body {
   letter-spacing: var(--ab-type-title-2-tracking);
 }
 
-.g-card-head {
+.g-card-head,
+.g-card-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -117,12 +126,45 @@ body {
   color: var(--ab-color-muted);
 }
 
+/* ---- A card's own settings: one quiet row of controls over its specimen ---- */
+
+.g-card-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+}
+
+/* Reset is the last thing in the row, at its end: it undoes everything before it. */
+.g-bar-reset {
+  margin-inline-start: auto;
+}
+
+.g-more {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+
+.g-more-row {
+  display: grid;
+  gap: var(--ab-gap-tight);
+}
+
+/* The settings button is for phones, where the bar is in a sheet. */
+.g-card-tune {
+  display: none;
+}
+
+/* While the gallery asks whether the field looks change a component, nothing fades: it reads the new look at once. */
+.g-probing * {
+  transition: none !important;
+}
+
 /* The themes side by side, as wide as the card allows. */
 .g-themes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
-  gap: calc(var(--ab-space) * 3);
-  margin-block-start: calc(var(--ab-space) * 2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ab-gap-related);
 }
 
 /* A theme column: the style's page, in that theme, pressed in as a well where the style has wells. */
@@ -138,25 +180,6 @@ body {
   color: var(--ab-color-base-content);
 }
 
-.g-row + .g-row {
-  margin-block-start: calc(var(--ab-space) * 4);
-}
-
-.g-row > h4 {
-  margin: 0 0 calc(var(--ab-space) * 2);
-  color: var(--ab-color-muted);
-  font: var(--ab-type-footnote-weight) var(--ab-type-footnote-size) / var(--ab-type-footnote-leading)
-    var(--ab-font-sans);
-  letter-spacing: var(--ab-type-footnote-tracking);
-}
-
-.g-cells {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: calc(var(--ab-space) * 4);
-}
-
 .g-cell {
   display: flex;
   flex-direction: column;
@@ -165,12 +188,6 @@ body {
   min-inline-size: 0;
   max-inline-size: 100%;
   margin: 0;
-}
-
-.g-cell > figcaption {
-  color: var(--ab-color-muted);
-  font: var(--ab-type-caption-2-weight) var(--ab-type-caption-2-size) / var(--ab-type-caption-2-leading)
-    var(--ab-font-sans);
 }
 
 /* Fixed and sticky parts of a component stay inside its cell. */
@@ -271,10 +288,30 @@ body {
   .g-theme {
     padding: calc(var(--ab-space) * 3);
   }
+
+  /* A card's settings go into a sheet: its head keeps a button for them. */
+  .g-component .g-card-bar {
+    display: none;
+  }
+
+  .g-card-tune {
+    display: inline-flex;
+  }
+}
+
+/* In the sheet, the bar is a column, each control as wide as the sheet. */
+#card-sheet .g-card-bar {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+
+#card-sheet .g-bar-reset {
+  margin-inline-start: 0;
 }
 
 /* A card far off the screen is not styled or drawn until it comes near: the page opens in a second, not in thirty. */
 .g-component {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 48rem;
+  contain-intrinsic-block-size: auto 20rem;
 }
