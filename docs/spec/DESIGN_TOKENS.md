@@ -259,6 +259,8 @@ stays a multiple of `--ab-space`.
 
 - A group stands at least twice as far from the next group as its own items stand from each other. Each name from
   `related` up is twice the one before it, so a step up in meaning is a step up in the names.
+- A title and the paragraph right under it are one group: in a card and a dialog they stand half as far apart as the
+  other parts do. The buttons are the next group.
 - A component uses a name for every gap. One that needs another value says why in a comment, such as the two lines of a
   list row, or the room for the ring of a chosen tile.
 - The gaps are worked out from `--ab-space` wherever the density is, so `data-density` moves them too.
