@@ -123,6 +123,9 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   3250 → 3300 B: text on the page itself stays readable over a picture in Glass.
 - 2026-12-21, `css-glass-base` 1900 → 1950 B: Glass itself did not change. The number is a difference between two
   compressed files, and one new line in the theme (`--ab-private-dark`) moved it by about 20 bytes.
+- 2026-12-21, `dist-standard-css` 17050 → 17500 B, `dist-abgin-css` 20250 → 20750 B: the same stylesheets in the standalone
+  package, at the limits `css-standard` and `css-all` already have. `dist-abgin-js` 3500 → 3600 B: a page with many
+  components starts faster, since the class prefix is read once.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.

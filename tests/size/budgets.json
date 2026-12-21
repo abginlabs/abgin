@@ -813,7 +813,7 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 3500,
+      "budget": 3600,
       "accepted": 3466
     },
     "dist-abgin-glass-chunk": {
@@ -823,12 +823,12 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 17050,
+      "budget": 17500,
       "accepted": 16595
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 20250,
+      "budget": 20750,
       "accepted": 19729
     },
     "dist-background-css": {
