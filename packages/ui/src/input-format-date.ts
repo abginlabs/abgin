@@ -54,6 +54,13 @@ export function dateShape(context: Context): Shape {
   const sizes = names.map((name) => (date && name === "year" ? 4 : 2));
   const last = names.length - 1;
   const twin = context.twin(date ? "date" : kind === "time" ? "time" : "text");
+  /** Whether the browser has a field of this kind: one it doesn't know is a text field, which takes any day or time. */
+  const own = twin.type !== "text";
+  /** Whether a day or a time exists, where the browser can't say. */
+  const exists = (value: string): boolean => {
+    const [a = 0, b = 0, c = 0] = value.split(/[-:]/).map(Number);
+    return date ? new Date(Date.UTC(a, b - 1, c)).toISOString().slice(0, 10) === value : a < 24 && b < 60;
+  };
   const wrong = context.twin("text");
   wrong.pattern = "0{9}";
   wrong.value = "1";
@@ -96,7 +103,9 @@ export function dateShape(context: Context): Shape {
       return Number(of("month")) > 0 && Number(of("month")) < 13 ? `${of("month")}/${of("year")}` : "";
     const value = date ? `${of("year")}-${of("month")}-${of("day")}` : `${of("hour")}:${of("minute")}`;
     // The browser's own field takes only a day or a time that exists.
-    twin.value = persian ? fromPersian(value) : value;
+    const day = persian ? fromPersian(value) : value;
+    if (!own) return day && exists(day) ? day : "";
+    twin.value = day;
     return twin.value;
   };
   const show = (value: string): string => {
@@ -144,9 +153,16 @@ export function dateShape(context: Context): Shape {
     problem(text) {
       const value = plain(text);
       if (!value) return ["patternMismatch", wrong.validationMessage];
+      if (kind === "expiry") return undefined;
+      if (!own) {
+        // Days and times written this way compare as text. The words are the field's (data-min, data-max).
+        const [min, max] = [context.input.getAttribute("min"), context.input.getAttribute("max")];
+        const reason = min && value < min ? "rangeUnderflow" : max && value > max ? "rangeOverflow" : undefined;
+        return reason && [reason, wrong.validationMessage];
+      }
       const { validity, validationMessage } = twin;
       const reason = (["rangeUnderflow", "rangeOverflow"] as const).find((flag) => validity[flag]);
-      return reason && kind !== "expiry" ? [reason, validationMessage] : undefined;
+      return reason && [reason, validationMessage];
     },
   };
 }

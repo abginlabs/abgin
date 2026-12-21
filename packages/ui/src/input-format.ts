@@ -1,5 +1,5 @@
 // Formatted typing: `<input class="input input-format" type="number" data-format="money" data-currency="EUR">`. People see
-// "1,234.50" while they type, and the form sends "1234.5". Without the script the input is what its `type` says, so a
+// "1,234.50" while they type, and the form sends "1234.50". Without the script the input is what its `type` says, so a
 // number, a date or a time still works. Numbers, dates and patterns are a part each, loaded where one is used.
 // - `data-format`: `number`, `money`, `date`, `time`, `expiry`, `phone`, `card`, `postcode`. `data-mask="AA-####"` is a
 //   pattern of your own, which an `<option data-mask>` of a country in the same group can set too.
