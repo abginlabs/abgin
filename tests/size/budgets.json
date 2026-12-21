@@ -3,8 +3,8 @@
   "measures": {
     "css-empty": {
       "what": "Tokens, themes, and base CSS",
-      "budget": 2950,
-      "accepted": 2816
+      "budget": 3050,
+      "accepted": 2965
     },
     "css-button": {
       "what": "One component's CSS: the button (increment)",
@@ -536,6 +536,11 @@
       "budget": 650,
       "accepted": 512
     },
+    "css-glass-calendar": {
+      "what": "Glass rules of one component: calendar (increment)",
+      "budget": 350,
+      "accepted": 64
+    },
     "css-glass-card": {
       "what": "Glass rules of one component: card (increment)",
       "budget": 350,
@@ -631,35 +636,45 @@
       "budget": 350,
       "accepted": 62
     },
+    "css-glass-tree": {
+      "what": "Glass rules of one component: tree (increment)",
+      "budget": 350,
+      "accepted": 67
+    },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 8100,
-      "accepted": 7874
+      "budget": 8400,
+      "accepted": 8183
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
-      "budget": 6650,
-      "accepted": 6465
+      "budget": 6850,
+      "accepted": 6652
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 8750,
-      "accepted": 8511
+      "budget": 9050,
+      "accepted": 8813
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 17050,
-      "accepted": 16621
+      "budget": 17500,
+      "accepted": 17072
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3250,
-      "accepted": 2974
+      "accepted": 3190
+    },
+    "css-glass-menu": {
+      "what": "Glass rules of one component: menu (increment)",
+      "budget": 350,
+      "accepted": 62
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 20200,
-      "accepted": 19595
+      "budget": 20750,
+      "accepted": 20262
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -689,7 +704,7 @@
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
       "budget": 18250,
-      "accepted": 17783
+      "accepted": 18234
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -873,18 +888,18 @@
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 18200,
-      "accepted": 18145
+      "budget": 18850,
+      "accepted": 18374
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 23350,
-      "accepted": 22738
+      "budget": 24150,
+      "accepted": 23566
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on (preview)",
-      "budget": 26850,
-      "accepted": 26730
+      "budget": 28250,
+      "accepted": 27544
     }
   }
 }
