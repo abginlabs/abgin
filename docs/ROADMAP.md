@@ -153,7 +153,8 @@ maintainer looked at each step on a check page (`gestalt.html` in the playground
 4. A surface ladder, one look for each kind of line, and text on one edge. (Done.)
 5. Text on the page itself readable over a picture in Glass, one main action for each area, and motion for groups. (Done.)
 6. The starters and examples on the named gaps, and the guide [How Abgin groups things](GROUPING.md). (Done.)
-7. The styles of `@abgin/styles` out of preview, and a style to pick in the create command.
+7. The styles of `@abgin/styles` out of preview, and a style to pick in the create command. (Done: every starter opens in
+   every style, on a phone and on a desktop, with each piece of text measured against what is behind it.)
 8. A lint rule against distances without a name, and a last run of everything in four browsers.
 
 ## Phase gate

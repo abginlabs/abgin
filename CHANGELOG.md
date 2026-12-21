@@ -40,6 +40,9 @@
 
 ### Styles
 
+- The four styles of `@abgin/styles` are no longer a preview, and the format of a [pack](docs/PACKS.md) is stable.
+  [Styles](docs/STYLES.md#what-you-can-count-on) says which names you can count on, and how to put your brand color into
+  Clay, Jelly and Skeuo, which have colors of their own.
 - Words on small colored pieces read well in every style, in light and dark: badges, chips, avatars, icon tiles, the count
   on a tab bar and chosen labels. Some colors of Clay and Jelly are a little deeper for it, the highlight of Jelly
   stays above the letters on small pieces, and in dark, colored text takes more of the light text color.
@@ -48,6 +51,11 @@
 - The styles work with `standard.css` too. Before, their light had no direction there, and faces and shadows were missing.
 - In dark themes the chosen label of a segmented control is a little lighter.
 - Clay, Jelly and Skeuo now know a named dark theme (`mybrand-dark`) as dark, for the share of ink in colored text.
+- A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
+  built-in themes' before. The theme maker writes the values the styles change a second time, so make your theme again
+  with `@abgin/css/theme` or the theme builder to get this. Plain text in the region takes the theme's color too.
+- With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
+- Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
 
 ### Surfaces and lines
 
@@ -83,17 +91,9 @@
 
 - `npm create @abgin` asks for a look after the starter: Standard, Glass, Neumorphism, Clay, Jelly or Skeuo, or takes
   `--style clay`. The app opens in it, with the stylesheet, the script and the font it needs. A brand color from `--color`
-  goes into the styles that have colors of their own, too. From code: `style` in `createApp()`, and `styles()`.
+  goes into the styles that have colors of their own, too, a little deeper where white letters need it. From code: `style` in `createApp()`, and `styles()`.
 - The starters and the examples use the named gaps. The phone app's lists stand out from the page again.
 - New guide: [How Abgin groups things](docs/GROUPING.md).
-
-### Styles
-
-- A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
-  built-in themes' before. The theme maker writes the values the styles change a second time, so make your theme again
-  with `@abgin/css/theme` or the theme builder to get this. Plain text in the region takes the theme's color too.
-- With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
-- Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
 
 ## [0.3.0] - 2026-12-21
 

@@ -18,7 +18,7 @@ Abgin comes with two languages:
 To see both side by side, run `pnpm run showcase` in the repository. Every page there shows the same small app with
 the same markup.
 
-Four more looks come in a separate package, as a preview: Neumorphism, Clay, Jelly and Skeuo. They redraw the
+Four more looks come in a separate package: Neumorphism, Clay, Jelly and Skeuo. They redraw the
 components, not only the surfaces, and switch the same way (`data-design="clay"`). See [Styles](STYLES.md).
 
 ## Switch the language

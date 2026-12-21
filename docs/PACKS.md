@@ -7,8 +7,8 @@ repository is 253 bytes compressed) and works with components that come out afte
 This guide builds a pack called Legible: solid surfaces and strong edges, for people who want every surface to be
 easy to tell apart. The finished files are in `tests/packs/legible/`.
 
-> The pack format is new. The slot names and the manifest may still change in the release that introduces them, and
-> become stable in the release after.
+The pack format is stable: the names of the slots and the manifest stay as they are here. New slots may be added, and
+each has a value without your pack, so a pack you write now keeps working.
 
 ## A pack or a style?
 

@@ -44,7 +44,7 @@ Tailwind emits Code and Kbd styles when it finds their classes. Include `code` a
 }
 ```
 
-`languages` also takes the styles of [`@abgin/styles`](../../docs/STYLES.md) (preview), which the plugin carries:
+`languages` also takes the styles of [`@abgin/styles`](../../docs/STYLES.md), which the plugin carries:
 `clay`, `jelly`, `neumorphism` and `skeuo`, alone or with Glass (`languages: glass, clay;`). A style comes with its
 rules for the components your sources use, and draws as `@abgin/css` does with the style's file.
 
