@@ -97,6 +97,7 @@ html[data-design="glass"] .dash::before {
 
   display: grid;
   grid-template-columns: repeat(var(--dash-bars, 7), minmax(0, 1fr));
+  /* stylelint-disable-next-line abgin/named-gap -- inside a drawing: between the bars of the chart */
   gap: 2px;
   align-items: end;
   block-size: calc(var(--dash-chart-height) + 1.5rem + var(--dash-label-room));

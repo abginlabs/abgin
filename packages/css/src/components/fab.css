@@ -7,7 +7,7 @@
 
 @layer abgin.components {
   .fab {
-    /* From the edge of the screen, clear of its round corners: not a gap between things. */
+    /* stylelint-disable-next-line abgin/named-gap -- from the edge of the screen, clear of its round corners */
     --ab-fab-margin: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
     --ab-fab-bottom: max(1.25rem, env(safe-area-inset-bottom));
     --ab-fab-shadow: var(--ab-elevation-3);

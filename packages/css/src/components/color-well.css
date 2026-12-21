@@ -147,6 +147,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    /* stylelint-disable-next-line abgin/named-gap -- related, and room for a finger */
     gap: calc(var(--ab-gap-related) + var(--ab-space));
     min-inline-size: 0;
     margin: 0;

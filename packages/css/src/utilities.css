@@ -7,6 +7,7 @@
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
+    /* stylelint-disable-next-line abgin/named-gap -- hides the box, nothing stands beside it */
     margin: -1px;
     padding: 0;
     border: 0;

@@ -92,6 +92,7 @@ body {
 }
 
 #options legend {
+  /* stylelint-disable-next-line property-disallowed-list -- a logical value, and only a float puts a legend beside its options */
   float: inline-start;
   inline-size: 5.5rem;
   padding: 0;
