@@ -14,4 +14,9 @@
     background-image: var(--nm-sheen);
     box-shadow: var(--nm-raise-xs);
   }
+  /* A picture of a person or a thing has a shape of its own: no tile behind it. */
+  [data-design="neumorphism"] .list-leading:has(.avatar) {
+    background-image: none;
+    box-shadow: none;
+  }
 }

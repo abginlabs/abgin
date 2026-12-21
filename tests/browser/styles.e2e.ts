@@ -125,6 +125,75 @@ const THEMED = [
   },
 ];
 
+/** The small colored pieces that hold a word: a style paints light and shade on them, right behind the letters. */
+const PIECES: Readonly<Record<string, string>> = {
+  btn: `<button type="button" class="btn btn-COLOR">Now</button>`,
+  "btn-soft": `<button type="button" class="btn btn-soft btn-COLOR">Now</button>`,
+  badge: `<span class="badge badge-COLOR">Now</span>`,
+  "badge-soft": `<span class="badge badge-soft badge-COLOR">Now</span>`,
+  "badge-outline": `<span class="badge badge-outline badge-COLOR">Now</span>`,
+  avatar: `<span class="avatar avatar-COLOR">M</span>`,
+};
+const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];
+
+/**
+ * The lowest contrast of the word in each `[data-piece]`, against the pixels behind it: a picture of the page with the
+ * words hidden, read where the letters are. Contrast from the CSS alone can't see a highlight drawn over the color.
+ */
+async function wordContrast(page: Page): Promise<Record<string, number>> {
+  const words = await page.locator("[data-piece]").evaluateAll((pieces) =>
+    pieces.map((piece) => {
+      const el = piece.firstElementChild as HTMLElement;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const box = range.getBoundingClientRect();
+      const paint = document.createElement("canvas").getContext("2d")!;
+      paint.fillStyle = getComputedStyle(el).color;
+      paint.fillRect(0, 0, 1, 1);
+      const color = [...paint.getImageData(0, 0, 1, 1).data];
+      // The height of the small letters: above and below them a line of text is empty.
+      const at = [box.x, box.y + box.height * 0.3, box.width, box.height * 0.45].map(Math.round);
+      return { name: (piece as HTMLElement).dataset["piece"]!, color, at };
+    }),
+  );
+  await page.addStyleTag({
+    content:
+      "[data-piece] * { color: transparent !important; text-shadow: none !important; transition: none !important }",
+  });
+  const picture = (await page.screenshot({ animations: "disabled" })).toString("base64");
+  return page.evaluate(
+    async ([data, list]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const paint = canvas.getContext("2d")!;
+      paint.drawImage(image, 0, 0);
+      const light = (rgb: number[]): number => {
+        const [r, g, b] = rgb.map((v) => (v <= 10.31475 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      return Object.fromEntries(
+        list.map(({ name, color, at }) => {
+          const pixels = paint.getImageData(at[0]!, at[1]!, at[2]!, at[3]!).data;
+          let lowest = 21;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const behind = [pixels[i]!, pixels[i + 1]!, pixels[i + 2]!];
+            const alpha = color[3]! / 255;
+            const word = light(behind.map((v, c) => color[c]! * alpha + v * (1 - alpha)));
+            const back = light(behind);
+            lowest = Math.min(lowest, (Math.max(word, back) + 0.05) / (Math.min(word, back) + 0.05));
+          }
+          return [name, Math.round(lowest * 100) / 100];
+        }),
+      );
+    },
+    [picture, words] as const,
+  );
+}
+
 /** Computed fill and shadow of the bar (a navbar) inside `selector`. */
 const bar = (page: Page, selector: string): Promise<string> =>
   page
@@ -144,6 +213,23 @@ for (const name of styles) {
           // Over black and over white, so whatever is behind a see-through surface, its text stays readable.
           expect(Math.min(contrast.black, contrast.white), `${role} text`).toBeGreaterThanOrEqual(4.5);
         }
+      });
+
+    for (const theme of ["light", "dark"])
+      test(`keeps the words on small colored pieces readable, light and shade included, ${theme}`, async ({ page }) => {
+        const pieces = Object.entries(PIECES).flatMap(([piece, html]) =>
+          COLORS.map((color) => `<div data-piece="${piece} ${color}">${html.replaceAll("COLOR", color)}</div>`),
+        );
+        await open(page, [CSS.standard, "/packages/css/dist/components/avatar.css", url(name)]);
+        await page.evaluate(
+          ([html, design, scheme]) => {
+            document.documentElement.dataset["theme"] = scheme;
+            document.body.innerHTML = `<div data-design="${design}" style="display: grid; grid-template-columns: repeat(8, 5.5rem); gap: 1rem; padding: 1rem">${html}</div>`;
+          },
+          [pieces.join(""), name, theme] as const,
+        );
+        const low = Object.entries(await wordContrast(page)).filter(([, contrast]) => contrast < 4.5);
+        expect(low).toEqual([]);
       });
 
     test("is opaque with reduced transparency, and has no backdrop in forced colors", async ({ page }) => {

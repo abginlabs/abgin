@@ -74,7 +74,7 @@
 
   background:
     radial-gradient(circle at 85% 10%, oklch(0.88 0.12 calc(var(--fern-hue) - 30) / 0.7), transparent 45%),
-    linear-gradient(160deg, oklch(0.62 0.14 var(--fern-hue)), oklch(0.38 0.1 calc(var(--fern-hue) + 30)));
+    linear-gradient(160deg, oklch(0.6 0.14 var(--fern-hue)), oklch(0.36 0.1 calc(var(--fern-hue) + 30)) 85%);
   background-position: center;
   background-size: cover;
   color: white;
@@ -82,7 +82,7 @@
 
 .fern-card[data-photo],
 .fern-hero-plant[data-photo] {
-  background-image: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent 65%), var(--fern-photo);
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 70%), var(--fern-photo);
 }
 
 .fern-hero-plant {
@@ -115,7 +115,7 @@
 }
 
 .fern-card .badge {
-  --ab-badge-bg: rgb(255 255 255 / 0.24);
+  --ab-badge-bg: rgb(0 0 0 / 0.5);
   --ab-badge-fg: white;
 
   align-self: start;
@@ -181,7 +181,7 @@
 }
 
 .fern-destructive {
-  color: var(--ab-color-error);
+  color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-error));
 }
 
 .fern-form {

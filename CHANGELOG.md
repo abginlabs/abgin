@@ -38,6 +38,17 @@
 - Clay and Jelly: a chosen chip fills with its color. Skeuo: a chosen chip and tile have the ring of light every lit key
   has.
 
+### Styles
+
+- Words on small colored pieces read well in every style, in light and dark: badges, chips, avatars, icon tiles, the count
+  on a tab bar and chosen labels. Some colors of Clay and Jelly are a little deeper for it, the highlight of Jelly
+  stays above the letters on small pieces, and in dark, colored text takes more of the light text color.
+- A tab bar with a material (`data-material`) keeps readable labels in Clay, Jelly and Skeuo.
+- A picture in a list row has no square plate behind it, and an app bar is not painted as a band of its own.
+- The styles work with `standard.css` too. Before, their light had no direction there, and faces and shadows were missing.
+- In dark themes the chosen label of a segmented control is a little lighter.
+- Clay, Jelly and Skeuo now know a named dark theme (`mybrand-dark`) as dark, for the share of ink in colored text.
+
 ### Surfaces and lines
 
 - Lines have three jobs, each with one look: `--ab-color-separator` between the things of one group,

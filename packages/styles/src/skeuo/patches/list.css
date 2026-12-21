@@ -19,6 +19,12 @@
       calc(1px * var(--sk-sx)) 3px 4px -2px var(--sk-drop);
     filter: drop-shadow(0 0 4px color-mix(in oklab, var(--sk-lamp) 25%, transparent));
   }
+  /* A picture of a person or a thing has a shape of its own: no tile behind it. */
+  [data-design="skeuo"] .list-leading:has(.avatar) {
+    background-image: none;
+    box-shadow: none;
+    filter: none;
+  }
   [data-design="skeuo"] .list > li:nth-child(6n + 2) .list-leading {
     --sk-lamp: var(--ab-color-info);
   }
