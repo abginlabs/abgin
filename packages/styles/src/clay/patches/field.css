@@ -1,0 +1,57 @@
+/* Field looks, Clay: field-filled is a deep well with a flat floor, field-underline a string of clay pressed flat under
+   the text, field-outline a rolled string laid around it, and the solo looks are puffy slabs. All of them give a little
+   under the finger. */
+
+@layer abgin.design {
+  [data-design="clay"] .field-filled {
+    --ab-field-fill: var(--cl-groove);
+    --ab-field-cell: var(--cl-groove);
+    --ab-field-cell-sink: 4px;
+    --ab-field-cell-edge: var(--cl-lo-deep);
+    --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-primary) 8%, var(--cl-groove));
+    --ab-field-depth:
+      inset calc(3px * var(--cl-sx)) calc(4px * var(--cl-sy)) 8px var(--cl-lo-deep), 0 1.5px 0 var(--cl-hi);
+    --ab-field-depth-on:
+      inset calc(4px * var(--cl-sx)) calc(5px * var(--cl-sy)) 11px var(--cl-lo-deep), 0 1.5px 0 var(--cl-hi);
+    --ab-field-radius: calc(var(--ab-radius-control) * 1.4);
+    --ab-field-foot: 0.4;
+    --ab-field-rule: transparent;
+    --ab-field-line-lit: 4px;
+    --ab-field-glow: 16%;
+  }
+  [data-design="clay"] .field-underline {
+    --ab-field-radius: var(--ab-radius-control);
+    --ab-field-radius-tall: var(--ab-radius-control);
+    --ab-field-rule: color-mix(in oklab, var(--ab-color-primary) 45%, var(--cl-groove));
+    --ab-field-line-size: 4px;
+    --ab-field-line-lit: 4px;
+    --ab-field-groove: linear-gradient(var(--ab-field-rule) 0 1.5px, var(--cl-groove) 3px, var(--cl-hi));
+    --ab-field-glow: 14%;
+  }
+  [data-design="clay"] .field-outline {
+    --ab-field-cell: var(--cl-slab);
+    --ab-field-cell-edge: var(--cl-groove);
+    --ab-field-edge: transparent;
+    --ab-field-share: 0.45;
+    --ab-field-depth:
+      0 2px 5px -1px var(--cl-drop), inset 0 0 0 3px var(--cl-white), inset 0 0 1px 3.5px var(--cl-lo-deep),
+      inset 0 3px 5px 2px var(--cl-lo-deep);
+    --ab-field-depth-on: var(--ab-field-depth);
+  }
+  [data-design="clay"] .field-ghost {
+    --ab-field-cell: var(--cl-well);
+    --ab-field-depth-on: var(--cl-sink-sm);
+  }
+  [data-design="clay"] .field-solo-filled {
+    --ab-field-fill: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
+    --ab-field-cell: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
+    --ab-field-cell-cast: transparent;
+    --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-primary) 7%, var(--cl-slab));
+  }
+
+  [data-design="clay"]
+    :is(.input, .select, .textarea, .file-input, .search):active:not(:disabled, :has(:disabled, button:active)) {
+    animation: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
+  }
+}

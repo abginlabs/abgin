@@ -6,7 +6,8 @@
   "parts": ["label", "hint", "error", "optional"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "own": ["inline", "validate"]
+    "own": ["inline", "validate", "box", "filled", "underline", "solo", "solo-filled", "solo-inverted"],
+    "variant": ["outline", "ghost"]
   },
   "exceptions": {
     "color": "A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color."

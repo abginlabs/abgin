@@ -2,9 +2,11 @@
    your finger. With the glass weight 0 everything is as in Standard. */
 
 @layer abgin.design {
-  /* @include bar-glass stepper */
+  /* @include field-glass */
+
   .stepper {
-    border-radius: var(--ab-private-shape-radius, var(--ab-stepper-radius));
+    --ab-stepper-radius: var(--ab-private-shape-radius, var(--ab-field-radius, var(--ab-radius-pill)));
+
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
   }
 }
