@@ -644,7 +644,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 | `--ab-press-depth` | `<number>`, 0 to 1 | How far a pressed control sinks into the page; a design language's motion profile | `0` |
 | `--ab-press-squish` | `<number>`, 0 to 1 | How much a pressed control gives under the finger; a design language's motion profile | `0` |
 | `--ab-drag-stretch` | `<number>`, 0 to 1 | How much a dragged knob or thumb stretches; a design language's motion profile | `0` |
-| `--ab-light-follow` | `none`, `pointer`, `tilt` | What the light of the page (`--ab-light-angle`) follows; read by the engine of a pack | `none` |
+| `--ab-light-follow` | `none`, `pointer`, `tilt` | What the light of the page (`--ab-light-angle`) follows; read by the engine of a pack. `none` in every style: the app turns it on (STYLES.md, A moving light) | `none` |
 
 A design language can set any of the motion tokens on its `[data-design]` scope: its own springs (the curve, duration,
 response, and damping of a preset, printed by `node tools/spring-curve.ts`) and the four above, its motion profile

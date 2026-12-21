@@ -69,7 +69,13 @@ export const tree: Behavior = /* @__PURE__ */ defineBehavior({
     scope.onDispose(() => {
       element.removeAttribute(TREE_ATTRIBUTE);
     });
-    const roving = rovingFocus(element, scope, { items: ITEM, orientation: "vertical", wrap: false, owns });
+    const roving = rovingFocus(element, scope, {
+      items: ITEM,
+      orientation: "vertical",
+      wrap: false,
+      later: true,
+      owns,
+    });
     const go = (row: HTMLElement | null | undefined): void => {
       if (!row) return;
       roving.set(row);

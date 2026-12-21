@@ -39,14 +39,18 @@ see [Styles](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#with-ta
 
 ## Motion
 
-Each style has an optional script that moves the light with the pointer or the tilt of a phone, and adds the
-style's own motion, such as Clay's stretch when you drag a knob. The CSS works without it.
+Each style has an optional script. It adds the motion CSS can't do alone, such as Clay's stretch when you drag a knob,
+and it can move the light. The CSS works without it.
 
 ```js
 import { start } from "@abgin/styles/clay/engine";
 
 start(document.documentElement);
 ```
+
+The light is still. To let it follow the pointer, or the tilt of a phone, pass `{ follow: "pointer" }` as well. It
+restyles the whole page as it moves, so keep it for small pages: see
+[A moving light](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#a-moving-light).
 
 ## Colors
 

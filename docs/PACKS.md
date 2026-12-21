@@ -115,7 +115,7 @@ A pack can move in its own way too. Set its motion profile on your region, besid
     --ab-press-depth: 1;
     --ab-press-squish: 0;
     --ab-drag-stretch: 0;
-    --ab-light-follow: pointer;
+    --ab-light-follow: none;
   }
 }
 ```
@@ -127,9 +127,10 @@ A pack can move in its own way too. Set its motion profile on your region, besid
 - `--ab-press-depth`, 0 to 1: how far a pressed control sinks into the page.
 - `--ab-press-squish`, 0 to 1: how much a pressed control gives under the finger.
 - `--ab-drag-stretch`, 0 to 1: how much a dragged knob or thumb stretches as it moves.
-- `--ab-light-follow`: what the one light of the page, `--ab-light-angle`, follows: `none`, `pointer` or `tilt`. Your
-  pack's engine (see the manifest) reads it and moves the light; draw your shadows from the angle with `sin()` and
-  `cos()`, so they fall away from the light wherever it is.
+- `--ab-light-follow`: what the one light of the page, `--ab-light-angle`, follows: `none`, `pointer` or `tilt`.
+  Leave it `none`: moving the light restyles the whole page at every step, so the app decides, with
+  [the engine](STYLES.md#a-moving-light). Draw your shadows from the angle with `sin()` and `cos()`, so they fall away from
+  the light wherever an app puts it.
 
 Standard keeps today's springs, and 0, 0, 0 and `none`. Your patches read the press and drag tokens; components don't
 yet. People's settings come first: with reduced motion (`--ab-motion-scale` is 0) every transition is instant and the
@@ -179,7 +180,7 @@ Two fields are optional:
   has one for the press glow of its buttons. A patch is loaded only when both the component and the pack are. If you
   need more than one or two, the contract is missing a slot.
 - `engine`: a package or script with code your pack can load, as Glass names `@abgin/glass`. A page loads it with the
-  pack, and it starts what the motion profile asks for, such as the light that follows the mouse.
+  pack, and it starts what the motion profile asks for, such as a knob that stretches as you drag it.
 
 ## 8. Test it
 

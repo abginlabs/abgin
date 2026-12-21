@@ -272,3 +272,9 @@ body {
     padding: calc(var(--ab-space) * 3);
   }
 }
+
+/* A card far off the screen is not styled or drawn until it comes near: the page opens in a second, not in thirty. */
+.g-component {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 48rem;
+}

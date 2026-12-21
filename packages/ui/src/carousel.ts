@@ -7,6 +7,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { directionOf } from "./direction.ts";
+import { together } from "./together.ts";
 
 /** Set on each mounted carousel: "fits" while every item fits in the track, so there is nowhere to go. */
 export const CAROUSEL_ATTRIBUTE = "data-abgin-carousel";
@@ -121,13 +122,23 @@ export const carousel: Behavior = /* @__PURE__ */ defineBehavior({
       clearTimeout(timer);
     });
 
-    const update = (): void => {
+    /** Sets an attribute only when it changes, so nothing is styled again for no reason. */
+    const set = (target: HTMLElement, name: string, value: string): void => {
+      if (target.getAttribute(name) !== value) target.setAttribute(name, value);
+    };
+    /** Measures how far the track can go, and returns the change: which buttons work. */
+    const measured = (): (() => void) => {
       const last = max();
       const at = heading ?? offset();
       const fits = last <= 1;
-      element.setAttribute(CAROUSEL_ATTRIBUTE, fits ? "fits" : "");
-      for (const button of previous) button.setAttribute("aria-disabled", String(fits || at <= 1));
-      for (const button of next) button.setAttribute("aria-disabled", String(fits || at >= last - 1));
+      return () => {
+        set(element, CAROUSEL_ATTRIBUTE, fits ? "fits" : "");
+        for (const button of previous) set(button, "aria-disabled", String(fits || at <= 1));
+        for (const button of next) set(button, "aria-disabled", String(fits || at >= last - 1));
+      };
+    };
+    const update = (): void => {
+      measured()();
     };
     const arrive = (): void => {
       clearTimeout(timer);
@@ -211,6 +222,7 @@ export const carousel: Behavior = /* @__PURE__ */ defineBehavior({
         }),
       )
       .observe(row, { childList: true });
-    update();
+    // Measured with the others the page starts with. The buttons show and turn off at one moment, so none fades.
+    together(() => (scope.disposed ? undefined : measured()));
   },
 });

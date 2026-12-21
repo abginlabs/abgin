@@ -57,6 +57,19 @@
 - With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
 - Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
 
+### The light keeps still
+
+- **Breaking:** the light of the page no longer moves by itself. In Neumorphism, Clay, Jelly and Skeuo it followed the
+  mouse as soon as the style's engine started, and that made pages slow: each step of the light restyled every element on
+  the page. Now `--ab-light-follow` is `none` in every style and the light stays at the top left. Turn it on with
+  `start(region, { follow: "pointer" })` or `engine.light.follow("pointer")`
+  ([a moving light](docs/STYLES.md#a-moving-light)).
+- When it is on, it costs much less: it writes one property, only when the angle changed enough to see, and on a big page
+  it takes one step when the mouse comes to rest. `--ab-light-x` and `--ab-light-y` are gone, and so are `x` and `y` in
+  `LightState`: nothing used them.
+- `createLight()` from `@abgin/styles/light` follows nothing until you tell it to.
+- New apps from `npm create @abgin` in Neumorphism and Skeuo have no style script: all it did was move the light.
+
 ### Surfaces and lines
 
 - Lines have three jobs, each with one look: `--ab-color-separator` between the things of one group,
@@ -85,7 +98,9 @@
 - When a toast appears or goes, the others move as one instead of jumping.
 - New in `@abgin/core/motion`: `enterTogether`, `leaveTogether`, and `moveTogether` for lists of your own. With reduced
   motion only a short fade stays.
-- Pages with many components start faster: the class prefix is read once, not once per component.
+- Pages with many components start faster: the class prefix is read once, not once per component. Tabs, toolbars, trees
+  and carousels measure together and then change the page together, and a closed command palette measures nothing. A page
+  with every component in it opens in 4 seconds instead of 28.
 
 ### Starters and docs
 
