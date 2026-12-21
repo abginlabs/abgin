@@ -1,6 +1,7 @@
 # Table
 
-Use a table for data that readers compare across rows and columns.
+Use a table for data that readers compare across rows and columns. To sort, choose, search, or page through the rows, put
+it in a [data table](data-table.md).
 
 **Any screen.** On a narrow screen, a wide table scrolls sideways inside its wrapper.
 
@@ -82,4 +83,5 @@ own material. Use `btn-ghost` where a dense table benefits from lighter actions.
 
 ## Unsupported
 
-Colors, variants, shapes, sticky headers, and sorting. There is no grid script.
+Colors, variants, and shapes. Titles that stay, sorting, and the rest of what a script can do are in the
+[data table](data-table.md).

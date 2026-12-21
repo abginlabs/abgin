@@ -138,6 +138,10 @@
           "anchor": "combobox",
           "interaction": "enhanced"
         },
+        "data-table": {
+          "anchor": "data-table",
+          "interaction": "enhanced"
+        },
         "field": {
           "anchor": "field",
           "interaction": "enhanced"
