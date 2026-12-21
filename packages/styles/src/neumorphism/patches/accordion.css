@@ -3,12 +3,8 @@
 @layer abgin.design {
   [data-design="neumorphism"] .accordion {
     --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
-    box-shadow: var(--nm-raise);
   }
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .accordion {
-      border-color: transparent;
-    }
     [data-design="neumorphism"] .accordion-item:not(:first-child) {
       border-block-start-color: transparent;
       box-shadow: var(--nm-groove);

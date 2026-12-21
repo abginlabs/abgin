@@ -4,15 +4,8 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .stat {
-    --ab-stat-shadow: var(--sk-plate);
-    --ab-stat-line: var(--sk-edge);
     /* The glow of the screen: one bright cyan in both looks, since the glass is dark in both. */
     --sk-lcd: oklch(86% 0.13 200);
-  }
-  @media not (forced-colors: active) {
-    [data-design="skeuo"] .stat {
-      --ab-stat-border: transparent;
-    }
   }
   [data-design="skeuo"] .stat-plain {
     --ab-stat-shadow: none;

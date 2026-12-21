@@ -39,7 +39,6 @@
     "alert": "patches/alert.css",
     "badge": "patches/badge.css",
     "avatar": "patches/avatar.css",
-    "stat": "patches/stat.css",
     "timeline": "patches/timeline.css",
     "tree": "patches/tree.css",
     "code": "patches/code.css",

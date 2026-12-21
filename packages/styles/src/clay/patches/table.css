@@ -3,10 +3,7 @@
 
 @layer abgin.design {
   [data-design="clay"] .table-scroll {
-    border-color: transparent;
     border-radius: calc(var(--ab-radius-container) * 0.8);
-    background-color: var(--cl-slab);
-    box-shadow: var(--cl-puff);
   }
   [data-design="clay"] .table {
     background-color: transparent;

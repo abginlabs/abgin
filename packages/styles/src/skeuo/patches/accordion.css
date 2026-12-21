@@ -1,14 +1,7 @@
 /* Accordion, Skeuo: a plate whose sections are parted by fine cut lines, each with a line of light under it. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .accordion {
-    background-color: var(--sk-plate-face);
-    box-shadow: var(--sk-plate);
-  }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .accordion {
-      border-color: transparent;
-    }
     [data-design="skeuo"] .accordion-item:not(:first-child) {
       box-shadow: inset 0 1px 0 var(--sk-hi);
     }

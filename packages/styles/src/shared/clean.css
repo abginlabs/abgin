@@ -20,6 +20,9 @@
     --ab-surface-container-fill: initial;
     --ab-surface-container-edge: initial;
     --ab-surface-container-shadow: initial;
+    --ab-surface-region-fill: initial;
+    --ab-surface-region-edge: initial;
+    --ab-surface-region-shadow: initial;
     --ab-surface-well-fill: initial;
     --ab-surface-well-edge: initial;
     --ab-surface-well-shadow: initial;
