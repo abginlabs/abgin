@@ -244,6 +244,31 @@ An area has one main action, and it is the only button there filled with a color
 The packages don't check this, and print no warning. In the playground, `?focal=1` on the gallery and on the grouping check
 outlines every area with more than one main action.
 
+### 2.11 Grouping and emphasis
+
+What people see as one group, and what they see first, comes from a few cues. Each has one job, and a component uses the
+weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the same with examples.
+
+| Cue | Says | Where it is defined |
+|---|---|---|
+| Space | These belong together | The named [gaps](DESIGN_TOKENS.md#gaps) |
+| A tint, a line, a shadow | This is a region, a thing, or on top of the page | [Surfaces and nesting](#29-surfaces-and-nesting) |
+| A connector | These follow each other | [Lines](DESIGN_TOKENS.md#lines) |
+| The same color and shape | These do the same job | [Semantic colors](#21-semantic-colors), [States](#25-states) |
+| The one filled button | Start here | [One main action](#210-one-main-action) |
+| Moving together | This is one group | [Motion](#51-motion), rule 9 |
+
+1. **Space comes first.** The space around a group is at least twice the space inside it. Add a tint or a line only when
+   space can't do it, for example in a long list.
+2. **Every distance between two things has a name.** A component, a starter, and an example use `--ab-gap-tight` to
+   `--ab-gap-page`, or a [stack](../components/stack.md), and no length of their own. Padding inside a box is a multiple
+   of `--ab-space`. The space inside a drawing, such as the bars of a chart, is free.
+3. **One edge.** Text in one column starts on one line, with or without an icon in front of it.
+4. **One look for one job.** Two components that show the same state show it the same way. A new component takes the look
+   that exists.
+5. **Quiet first.** Muted text, plain buttons, and thin lines are the default. Color is for the main action, for what is
+   chosen, and for what needs attention.
+
 ## 3. Theme and appearance inheritance
 
 - Theme and appearance values inherit through the DOM. The nearest ancestor-or-self attribute wins.
