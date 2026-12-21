@@ -70,21 +70,23 @@ For a choice such as a theme, give each row a radio with `.list-check`. The chos
 Name the group with `role="radiogroup"` and `aria-labelledby`.
 
 ```html
-<h2 id="theme" class="list-header">Theme</h2>
-<ul class="list" role="radiogroup" aria-labelledby="theme">
-  <li>
-    <label class="list-item">
-      <span class="list-content"><span class="list-title">Light</span></span>
-      <input class="list-check" type="radio" name="theme" value="light" />
-    </label>
-  </li>
-  <li>
-    <label class="list-item">
-      <span class="list-content"><span class="list-title">Dark</span></span>
-      <input class="list-check" type="radio" name="theme" value="dark" checked />
-    </label>
-  </li>
-</ul>
+<section class="list-section">
+  <h2 id="theme" class="list-header">Theme</h2>
+  <ul class="list" role="radiogroup" aria-labelledby="theme">
+    <li>
+      <label class="list-item">
+        <span class="list-content"><span class="list-title">Light</span></span>
+        <input class="list-check" type="radio" name="theme" value="light" />
+      </label>
+    </li>
+    <li>
+      <label class="list-item">
+        <span class="list-content"><span class="list-title">Dark</span></span>
+        <input class="list-check" type="radio" name="theme" value="dark" checked />
+      </label>
+    </li>
+  </ul>
+</section>
 ```
 
 Use checkboxes instead of radios to let people pick more than one.
