@@ -8,7 +8,8 @@
     --sk-lamp: var(--ab-input-color, var(--ab-color-primary));
   }
   @media not (prefers-contrast: more) {
-    [data-design="skeuo"] .input:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="skeuo"]
+      .input:not(:user-invalid, [aria-invalid="true"], [readonly], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-input-border) 35%, transparent);
     }
   }

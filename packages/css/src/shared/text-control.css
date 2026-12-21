@@ -56,14 +56,17 @@
     var(--ab-private-NAME-ring);
 }
 
-/* Read-only: no field to type into, but still text to select. */
+/* Read-only: no field to type into, but still text to select. In every style it lies flat inside a dashed line. */
 .NAME:where([readonly]) {
   --ab-NAME-bg: var(--ab-color-base-200);
+  --ab-NAME-border: var(--ab-NAME-text, color-mix(in oklab, var(--ab-color-muted), var(--ab-color-border-strong)));
+  --ab-private-NAME-ring: 0 0 #0000;
   border-style: dashed;
 }
 
-/* Disabled stays legible: it loses its field, not its contrast. */
+/* Disabled stays legible: it loses its field (and the depth a style gives it), not its contrast. */
 .NAME:where(:disabled, [aria-disabled="true"]) {
+  --ab-private-NAME-ring: 0 0 #0000;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-fg: var(--ab-color-muted);
   border-color: var(--ab-color-border);
