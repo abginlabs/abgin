@@ -2,7 +2,9 @@
    .table-scroll. The section is the region here, so the bar, the head and the rows are one group on one surface.
    @abgin/ui/data-table sorts, chooses rows, and says in data-abgin-data-table which shape fits: "fits" (the head stays at
    the top of the page), "scrolls" (the table scrolls in its own box), or "stacked" (a phone: each row is a block).
-   Without the script it is a table that scrolls sideways. */
+   Without the script it is a table that scrolls sideways.
+   Around it, each where you need it: .data-table-tools for a search and filters, .data-table-foot for pages, and
+   .data-table-empty and .data-table-none for what shows without rows. aria-busy="true" shows that rows are loading. */
 
 @layer abgin.components {
   .data-table {
@@ -16,7 +18,10 @@
 
     position: relative;
     isolation: isolate;
-    max-inline-size: 100%;
+    /* Columns come and go with the width of the table, not of the page. */
+    container: ab-data-table / inline-size;
+    box-sizing: border-box;
+    inline-size: 100%;
     overflow: clip;
     border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
     border-radius: var(--ab-radius-control);
@@ -30,7 +35,7 @@
   .data-table-bar {
     position: sticky;
     inset-block-start: var(--ab-data-table-top);
-    z-index: 2;
+    z-index: 4;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -64,7 +69,8 @@
     margin-inline-start: auto;
   }
   /* Beside the count, since it undoes what the count says. */
-  .data-table-clear {
+  .data-table-clear,
+  .data-table-reset {
     flex: none;
   }
   .data-table-selection:not([hidden]) {
@@ -74,6 +80,63 @@
     from {
       opacity: 0;
     }
+  }
+
+  /* Search and filters: a row of quiet fields under the title. The search grows, the others are as wide as their words. */
+  .data-table-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    /* Above the fields is room for their focus ring, which would go under the bar. */
+    padding-block: var(--ab-gap-tight) var(--ab-gap-related);
+    padding-inline: var(--ab-private-data-table-pad);
+    background: linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground))
+      var(--ab-color-base-100);
+  }
+  .data-table-tools > .search {
+    flex: 1 1 12rem;
+    max-inline-size: 20rem;
+  }
+  /* As wide as its longest choice, which then needs room before the arrow. */
+  .data-table-tools > .select,
+  .data-table-size {
+    flex: 0 1 auto;
+    inline-size: auto;
+    padding-inline-end: calc(var(--ab-select-padding) * 1.25 + 0.75rem + var(--ab-gap-tight));
+  }
+
+  /* Pages: which rows these are at the start, and where to go at the end. */
+  .data-table-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ab-gap-related) var(--ab-gap-group);
+    padding-block: var(--ab-gap-related);
+    padding-inline: var(--ab-private-data-table-pad);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-sm);
+  }
+  .data-table-range {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  /* On a line of their own the pages stay at the end. */
+  .data-table-foot > .pagination {
+    margin-inline-start: auto;
+  }
+  .data-table-foot > label {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+  }
+
+  /* What shows without rows, in the place where they would be. */
+  .data-table-empty,
+  .data-table-none {
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   /* The section is the surface, so the table's own box draws nothing. */
@@ -112,7 +175,7 @@
   .data-table .table > thead {
     position: sticky;
     inset-block-start: 0;
-    z-index: 1;
+    z-index: 3;
     background: linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground))
       var(--ab-color-base-100);
     color: var(--ab-color-muted);
@@ -121,17 +184,264 @@
     inset-block-start: calc(var(--ab-data-table-top) + var(--ab-private-data-table-bar, 0px));
   }
 
+  /* Totals: apart from the rows by a line. With .data-table-pin-foot they stay in view under the rows. */
+  .data-table .table > tfoot > tr:first-child > * {
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+  }
+  .data-table-pin-foot[data-abgin-data-table]:not([data-abgin-data-table="stacked"]) .table > tfoot {
+    position: sticky;
+    inset-block-end: 0;
+    /* Under the head: where only the top of the table is in view, the titles win. */
+    z-index: 2;
+    background: linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground))
+      var(--ab-color-base-100);
+  }
+
+  /* A row or a cell that asks for attention: a wash of its color. Say why in words too, with a badge, say. */
+  /* @colors */
+  /* The washes lie over the row's own fill, so a chosen row, a striped one and one under the pointer all still show. */
+  .data-table .table > tbody > tr > * {
+    background-image:
+      linear-gradient(var(--ab-private-data-table-hover, transparent), var(--ab-private-data-table-hover, transparent)),
+      linear-gradient(var(--ab-private-data-table-tone), var(--ab-private-data-table-tone));
+    --ab-private-data-table-tone: color-mix(
+      in oklab,
+      var(--ab-data-table-color, transparent) calc(var(--ab-state-soft-mix) * 100%),
+      transparent
+    );
+  }
+  @media (hover: hover) {
+    .data-table-hover .table > tbody > tr:not(.data-table-details, .data-table-waiting):hover,
+    .data-table .table > tbody > tr:has(.data-table-row-link):hover {
+      --ab-private-data-table-hover: color-mix(
+        in oklab,
+        currentcolor calc(var(--ab-state-hover-mix) * 100%),
+        transparent
+      );
+    }
+  }
+
+  /* A row that leads somewhere. The link is a real one in a cell; the whole row takes the click for it. */
+  .data-table .table > tbody > tr:has(.data-table-row-link) {
+    cursor: pointer;
+  }
+  .data-table-row-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .data-table-row-link:is(:hover, :focus-visible),
+  tr:hover > * > .data-table-row-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Columns that stay while the others scroll sideways: the first one with its checkbox, and the last one. Their fill is
+     solid, since the others pass under them, and it repeats what the row wears. */
+  .data-table-pin-start[data-abgin-data-table="scrolls"]
+    .table
+    > *
+    > tr:not(.data-table-details)
+    > :is(:first-child, .data-table-select + *, .data-table-open + *),
+  .data-table-pin-end[data-abgin-data-table="scrolls"] .table > * > tr:not(.data-table-details) > :last-child {
+    position: sticky;
+    z-index: 1;
+    background:
+      linear-gradient(var(--ab-private-data-table-hover, transparent), var(--ab-private-data-table-hover, transparent)),
+      linear-gradient(var(--ab-private-data-table-tone, transparent), var(--ab-private-data-table-tone, transparent)),
+      linear-gradient(var(--ab-private-data-table-under, transparent), var(--ab-private-data-table-under, transparent)),
+      linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground)),
+      linear-gradient(var(--ab-color-base-100), var(--ab-color-base-100));
+  }
+  .data-table-pin-start[data-abgin-data-table="scrolls"] .table > * > tr > :first-child {
+    inset-inline-start: 0;
+  }
+  .data-table-pin-start[data-abgin-data-table="scrolls"]
+    .table
+    > *
+    > tr
+    > :is(.data-table-select, .data-table-open):first-child
+    + * {
+    inset-inline-start: var(--ab-private-data-table-lead, 0);
+  }
+  .data-table-pin-start[data-abgin-data-table="scrolls"] .table > * > tr > .data-table-select + .data-table-open + * {
+    inset-inline-start: var(--ab-private-data-table-lead-2, 0);
+  }
+  .data-table-pin-end[data-abgin-data-table="scrolls"] .table > * > tr:not(.data-table-details) > :last-child {
+    inset-inline-end: 0;
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
+  }
+  .data-table-pin-start[data-abgin-data-table="scrolls"]
+    .table
+    > *
+    > tr:not(.data-table-details)
+    > :is(:first-child, .data-table-select + *, .data-table-open + *):not(.data-table-select, .data-table-open) {
+    border-inline-end: var(--ab-border-width) solid var(--ab-color-separator);
+  }
+  .data-table .table > tbody > tr[aria-selected="true"] {
+    --ab-private-data-table-under: var(
+      --ab-private-data-table-chosen,
+      color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%), var(--ab-color-base-100))
+    );
+  }
+  .data-table
+    .table-zebra
+    > tbody
+    > tr:not([aria-selected="true"]):nth-child(even of :not([hidden], .data-table-details)) {
+    --ab-private-data-table-under: color-mix(in oklab, currentcolor 4%, transparent);
+  }
+
+  /* Columns that a narrow table can do without: data-from="sm", "md" or "lg" on the title. */
+  @container ab-data-table (inline-size < 40rem) {
+    .data-table[data-abgin-data-table] .table > * > tr > [data-from] {
+      display: none;
+    }
+  }
+  @container ab-data-table (inline-size < 48rem) {
+    .data-table[data-abgin-data-table] .table > * > tr > :is([data-from="md"], [data-from="lg"]) {
+      display: none;
+    }
+  }
+  @container ab-data-table (inline-size < 64rem) {
+    .data-table[data-abgin-data-table] .table > * > tr > [data-from="lg"] {
+      display: none;
+    }
+  }
+
   /* Numbers line up at the end, digit under digit. */
   .data-table .table .data-table-end {
     font-variant-numeric: tabular-nums;
     text-align: end;
   }
 
-  /* The checkbox of a row. It stands close to the text it belongs to. */
-  .data-table .table .data-table-select {
+  /* The checkbox of a row, and what opens it. They stand close to the text they belong to. */
+  .data-table .table :is(.data-table-select, .data-table-open) {
     inline-size: 0;
     padding-inline-end: 0;
     cursor: pointer;
+  }
+  /* The arrow is close to the title it opens. */
+  .data-table .table .data-table-select + .data-table-open,
+  .data-table .table .data-table-open + * {
+    padding-inline-start: var(--ab-gap-related);
+  }
+  .data-table .table .data-table-open + * > .data-table-sort {
+    padding-inline-start: 0;
+  }
+  .data-table .table .data-table-open + :has(> .data-table-sort) {
+    padding-inline-start: var(--ab-gap-related);
+  }
+  /* A cell as narrow as what is in it, for the buttons or the menu of a row. They don't make the row taller. */
+  .data-table .table .data-table-fit {
+    inline-size: 0;
+    padding-block: 0;
+    text-align: end;
+  }
+
+  /* Opens the details under a row: a small arrow that points along the row, and down when it is open. */
+  .data-table-toggle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--ab-target-min);
+    block-size: var(--ab-target-min);
+    /* Pulled back to the height of a line, so the row is as tall as one without it. */
+    /* stylelint-disable-next-line abgin/named-gap -- not a gap: it takes the target's extra height back */
+    margin: calc((1lh - var(--ab-target-min)) / 2) 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ab-radius-indicator);
+    background: none;
+    color: var(--ab-color-muted);
+    font: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+  .data-table-toggle::before {
+    inline-size: 1rem;
+    block-size: 1rem;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: rotate calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    content: "";
+  }
+  .data-table-toggle:dir(rtl)::before {
+    rotate: 180deg;
+  }
+  .data-table-toggle[aria-expanded="true"]::before {
+    rotate: 90deg;
+  }
+  .data-table-toggle:is(:hover, [aria-expanded="true"]) {
+    color: var(--ab-color-base-content);
+  }
+  /* The details belong to the row above them: no line parts the two. */
+  .data-table .table > tbody > tr:has(+ .data-table-details:not([hidden])) > * {
+    border-block-end-color: transparent;
+  }
+  /* Their text starts under the title of the row. */
+  .data-table .table > tbody > .data-table-details > * {
+    padding-block-start: 0;
+    padding-inline-start: calc(var(--ab-private-data-table-lead-2, 0px) + var(--ab-gap-related));
+    white-space: normal;
+  }
+  .data-table .table > tbody > .data-table-details > * > * {
+    transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .data-table .table > tbody > .data-table-details > * > * {
+      opacity: 0;
+    }
+  }
+  /* They stay in view while the columns scroll sideways. */
+  .data-table[data-abgin-data-table="scrolls"] .table > tbody > .data-table-details > * > * {
+    position: sticky;
+    inset-inline-start: calc(var(--ab-private-data-table-lead-2, 0px) + var(--ab-gap-related));
+    box-sizing: border-box;
+    max-inline-size: calc(
+      var(--ab-private-data-table-room, 100%) - var(--ab-private-data-table-lead-2, 0px) - var(--ab-gap-related) -
+        var(--ab-table-padding-inline)
+    );
+  }
+
+  /* Loading: each value turns into a gray bar, the look of the skeleton, and the rows keep their places. */
+  .data-table[aria-busy="true"]
+    .table
+    > tbody
+    > tr:not(.data-table-details)
+    > :not(.data-table-select, .data-table-open) {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+  }
+  .data-table[aria-busy="true"] .table > tbody > tr > * > * {
+    visibility: hidden;
+  }
+  .data-table[aria-busy="true"]
+    .table
+    > tbody
+    > tr:not(.data-table-details)
+    > :not(.data-table-select, .data-table-open, .data-table-fit)::after {
+    position: absolute;
+    inset-block: calc(50% - 0.4em);
+    inset-inline: var(--ab-table-padding-inline) 35%;
+    border-radius: var(--ab-radius-indicator);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+    animation: ab-data-table-wait calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) ease-in-out infinite;
+    content: "";
+  }
+  .data-table[aria-busy="true"]
+    .table
+    > tbody
+    > tr:not(.data-table-details)
+    > .data-table-end:not(.data-table-select, .data-table-open, .data-table-fit)::after {
+    inset-inline: 35% var(--ab-table-padding-inline);
+  }
+  .data-table-waiting {
+    pointer-events: none;
+  }
+  @keyframes ab-data-table-wait {
+    50% {
+      opacity: 0.5;
+    }
   }
   .data-table-select > .checkbox {
     vertical-align: middle;
@@ -218,6 +528,11 @@
     > :not(.data-table-select, :has(> .data-table-sort)) {
     display: none;
   }
+  /* The last title reaches the end, so the fill of the head does too. */
+  .data-table[data-abgin-data-table="stacked"] .table > thead > tr > :nth-last-child(1 of :has(> .data-table-sort)) {
+    flex: 1 0 auto;
+    text-align: start;
+  }
   .data-table[data-abgin-data-table="stacked"] .data-table-sort {
     flex-direction: row;
     padding-inline: var(--ab-gap-related);
@@ -231,20 +546,19 @@
     > .data-table-sort {
     padding-inline-start: var(--ab-table-padding-inline);
   }
-  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr {
+  /* The checkbox at the start, the title, and at the end of its line what opens the row and its menu. */
+  .data-table[data-abgin-data-table="stacked"] .table > :is(tbody, tfoot) > tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     border-block-end: var(--ab-border-width) solid var(--ab-table-border);
   }
-  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr:has(> .data-table-select) {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .data-table[data-abgin-data-table="stacked"] .table > tbody:last-child > tr:last-child {
+  .data-table[data-abgin-data-table="stacked"] .table > :last-child > tr:last-child,
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr:has(+ .data-table-details:not([hidden])) {
     border-block-end-width: 0;
   }
-  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > * {
+  .data-table[data-abgin-data-table="stacked"] .table > :is(tbody, tfoot) > tr > * {
     display: flex;
-    grid-column: -2 / -1;
+    grid-column: 2 / -1;
     justify-content: space-between;
     gap: var(--ab-gap-group);
     padding-block: calc(var(--ab-gap-tight) / 2);
@@ -252,30 +566,103 @@
     text-align: end;
     white-space: normal;
   }
+  .data-table[data-abgin-data-table="stacked"] .table > :is(tbody, tfoot) > tr > :empty {
+    display: none;
+  }
+  /* The room above and below a row is in its cells, so the tint of a chosen row fills it. */
+  .data-table[data-abgin-data-table="stacked"]
+    .table
+    > :is(tbody, tfoot)
+    > tr
+    > :is(:first-child, .data-table-select + *, .data-table-open + *) {
+    grid-row: 1;
+    grid-column: 2 / 3;
+    padding-block-start: var(--ab-table-padding-block);
+  }
+  .data-table[data-abgin-data-table="stacked"]
+    .table
+    > :is(tbody, tfoot)
+    > tr
+    > :is(:last-child, :nth-last-child(2):has(+ .data-table-fit)) {
+    padding-block-end: var(--ab-table-padding-block);
+  }
   .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > .data-table-select {
     grid-row: 1 / span 24;
     grid-column: 1;
     align-items: flex-start;
     inline-size: auto;
   }
-  /* The room above and below a row is in its cells, so the tint of a chosen row fills it. */
-  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > :is(:first-child, .data-table-select + *) {
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > :is(.data-table-open, .data-table-fit) {
+    grid-row: 1;
+    align-items: flex-start;
+    inline-size: auto;
+    padding-block: var(--ab-table-padding-block) 0;
+    padding-inline: 0 var(--ab-table-padding-inline);
+  }
+  /* As tall as the line it stands in, whatever the size of its button. */
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > .data-table-fit {
+    box-sizing: content-box;
+    align-items: center;
+    align-self: start;
+    block-size: 1lh;
+    min-block-size: 0;
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > :is(tbody, tfoot) > tr > .data-table-open + * {
+    padding-inline-start: var(--ab-table-padding-inline);
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tfoot > tr {
     padding-block-start: var(--ab-table-padding-block);
   }
-  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > :last-child {
-    padding-block-end: var(--ab-table-padding-block);
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > .data-table-open {
+    grid-column: 3;
   }
-  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > [data-label]::before {
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > .data-table-fit {
+    grid-column: 4;
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > .data-table-details > * {
+    display: block;
+    grid-row: auto;
+    grid-column: 1 / -1;
+    padding-block: 0 var(--ab-table-padding-block);
+    padding-inline-start: calc(var(--ab-table-padding-inline) * 2 + 1.25rem);
+    text-align: start;
+  }
+  .data-table[data-abgin-data-table="stacked"]
+    .table
+    > :is(tbody, tfoot)
+    > tr
+    > [data-label]:not(.data-table-fit, .data-table-open, .data-table-select)::before {
     flex: none;
     color: var(--ab-color-muted);
     content: attr(data-label);
     content: attr(data-label) / "";
     text-align: start;
   }
+  /* While it loads the labels stay, and the bars stand where the values will be. */
+  .data-table[aria-busy="true"][data-abgin-data-table="stacked"]
+    .table
+    > tbody
+    > tr:not(.data-table-details)
+    > [data-label]:not([data-label=""], .data-table-select, .data-table-open, .data-table-fit)::after {
+    inset-inline: 60% var(--ab-table-padding-inline);
+  }
 
   @media (forced-colors: active) {
-    .data-table-sort::after {
+    .data-table-sort::after,
+    .data-table-toggle::before {
       background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+    /* The system drops the tints, so a column that stays needs its own ground. */
+    .data-table[data-abgin-data-table="scrolls"]:is(.data-table-pin-start, .data-table-pin-end)
+      .table
+      > *
+      > tr:not(.data-table-details)
+      > :is(td, th, .data-table-select) {
+      background: Canvas;
+    }
+    .data-table .table > tbody > tr:has(+ .data-table-details:not([hidden])) > * {
+      border-block-end-style: none;
     }
   }
 }

@@ -5,6 +5,13 @@
     border-radius: var(--ab-radius-container);
     background-image: var(--sk-plate-image);
   }
+  /* The columns that stay are solid, and wear what their row wears. */
+  [data-design="skeuo"] .data-table {
+    --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
+  }
+  [data-design="skeuo"] .data-table .table > thead > tr {
+    --ab-private-data-table-under: var(--sk-well);
+  }
   [data-design="skeuo"] .data-table > .table-scroll {
     border-radius: 0;
     background-image: none;
