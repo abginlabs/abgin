@@ -48,6 +48,9 @@
   a line, and only what floats has a shadow. Cards, tiles and stats lose their small shadow; accordions and tables
   lose their outline and take the tint of a list. New: `--ab-color-region` and the `--ab-surface-region-fill`,
   `-edge` and `-shadow` slots, which a style sets once for all three.
+- In Glass, a menu, a tree or a calendar on the page itself lies on a region, so its rows can be read over a picture.
+  Inside a card, a sidebar or any other surface it stays bare. New sheets: `glass/menu.css`, `glass/tree.css` and
+  `glass/calendar.css`.
 
 ### Styles
 

@@ -29,7 +29,7 @@
     --ab-private-tree-halo: calc(var(--ab-focus-width) + 2px);
 
     margin: 0;
-    padding: 0;
+    padding: var(--ab-private-region-room, 0);
     min-inline-size: 0;
     font-size: var(--ab-tree-font-size);
     list-style: none;

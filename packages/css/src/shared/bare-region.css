@@ -1,0 +1,29 @@
+/* A group with no panel around it (CLASS of the component NAME), glass: over artwork its rows could not be read, so it gets
+   the fill of a region, opaque like a card. Inside a panel it stays bare: the panel is its surface. With the glass weight
+   0 the fill is clear. */
+.CLASS:where(
+  :not(
+    .card *,
+    .modal-box *,
+    .drawer *,
+    .sheet *,
+    .popover *,
+    .dropdown-menu,
+    .dropdown-menu *,
+    .context-menu,
+    .context-menu *,
+    .sidebar *,
+    .navbar *,
+    .toolbar *,
+    .appbar *,
+    .list *,
+    .accordion *,
+    .menu *,
+    [data-surface] *
+  )
+) {
+  --ab-private-region-room: calc(var(--ab-space) * 2 * var(--ab-private-gw));
+
+  border-radius: var(--ab-radius-container);
+  background-color: color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent);
+}

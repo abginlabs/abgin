@@ -33,6 +33,7 @@
     gap: var(--ab-calendar-gap);
     box-sizing: border-box;
     max-inline-size: min(100%, var(--ab-calendar-max));
+    padding: var(--ab-private-region-room, 0);
     color: var(--ab-color-base-content);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
   }

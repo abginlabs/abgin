@@ -1,0 +1,5 @@
+/* Menu, glass: a menu on the page itself lies on a region, so its rows can be read over artwork. */
+
+@layer abgin.design {
+  /* @include bare-region */
+}

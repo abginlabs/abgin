@@ -160,7 +160,8 @@ key moves to the next day. The new month slides in from the left.
 
 ## Standard and glass
 
-The calendar has no surface of its own. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
+The calendar has no surface of its own. In Glass, one that lies on the page itself gets the fill of a region, so its days
+can be read over artwork: also import `@abgin/css/glass/calendar.css`. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
 their look in each appearance. Its circles are tints of the color, so they read on solid and glass alike.
 
 ## Disabled
