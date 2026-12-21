@@ -89,7 +89,8 @@ jobs:
     env:
       # Browsers are installed inside node_modules, as in local development.
       PLAYWRIGHT_BROWSERS_PATH: "0"
-      ABGIN_VERIFY_HOSTED_WEBGL: "1"
+      # The browser whose WebGL 2 the tests' setup checks first: the only one installed here.
+      ABGIN_VERIFY_HOSTED_WEBGL: ${{ matrix.project }}
       GALLIUM_DRIVER: llvmpipe
       PROJECT: ${{ matrix.project }}
       SHARD: ${{ matrix.shard }}
