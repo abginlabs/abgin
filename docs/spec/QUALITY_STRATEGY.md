@@ -114,6 +114,10 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
 - 2026-12-21, `css-empty` 2850 → 2950 B, `tailwind-base` 3500 → 3650 B: the five named gaps. `css-button` 1400 → 1450 B:
   its gap has a name, which repeats less of the text around it than the old formula did.
 - 2026-12-21, `css-modal` 850 → 900 B: the title and the text of a dialog stand together, apart from the buttons.
+- 2026-12-21, the surface ladder, one look for each kind of line, and text on one edge (about 3% on the whole CSS):
+  `css-empty` 2950 → 3050 B, `css-app-form` 8100 → 8400 B, `css-app-dashboard` 6650 → 6850 B, `css-app-workspace`
+  8750 → 9050 B, `css-standard` 17050 → 17500 B, `css-all` 20200 → 20750 B, `tailwind-all` 18200 → 18850 B,
+  `tailwind-all-glass` 23350 → 24150 B, `tailwind-all-clay` 26850 → 28250 B.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.
