@@ -119,6 +119,21 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     if (held) pages.querySelector<HTMLElement>("[aria-current]")?.focus();
   };
 
+  /** The title and the sums of a group show with its rows, and the sums only while they are true of all of them. */
+  const groups = (visible: ReadonlySet<Element>, left: ReadonlySet<Element>, busy: boolean): void => {
+    for (const body of table.tBodies) {
+      const [title, sums] = ["-group", "-subtotal"].map((name) =>
+        body.querySelector<HTMLElement>(`:scope > ${classOf(element, name)}`),
+      );
+      if (!title && !sums) continue;
+      const rows = itemsOf(table).filter((row) => row.parentElement === body);
+      const last = rows.at(-1);
+      if (title) title.hidden = busy || !rows.some((row) => visible.has(row));
+      // On pages they stand where the group ends.
+      if (sums) sums.hidden = busy || !last || !visible.has(last) || !rows.every((row) => left.has(row));
+    }
+  };
+
   /** While it loads, rows of skeletons stand in for `shown`, or for a page of rows when there are none yet. */
   const wait = (busy: boolean, shown: readonly HTMLTableRowElement[], size: number): void => {
     const waiting = classOf(element, "-waiting");
@@ -178,7 +193,10 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     const page = Math.min(pageOf(element), count);
     const first = size * (page - 1);
     const shown = isServer(element) || !size ? left : left.slice(first, first + size);
-    wait(busy, shown, size);
+    // The titles and the sums of groups take room too.
+    const more = ["-group", "-subtotal"].map((name) => `tbody > ${classOf(element, name)}:not([hidden])`).join();
+    const inOrder = new Set<HTMLTableRowElement>([...shown, ...table.querySelectorAll<HTMLTableRowElement>(more)]);
+    wait(busy, inOrder.size > shown.length ? [...table.rows].filter((row) => inOrder.has(row)) : shown, size);
     const visible = new Set(busy ? [] : shown);
     for (const row of rows) {
       const hide = !visible.has(row);
@@ -187,6 +205,7 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
       if (row.hidden !== hide) row.hidden = hide;
       showDetails(row);
     }
+    groups(visible, new Set(left), busy);
     if (foot) {
       if (element.dataset["page"] !== String(page) && !(busy && !total)) element.dataset["page"] = String(page);
       foot.hidden = total === 0;
@@ -203,6 +222,8 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     const asked = Boolean(searchOf(element)?.value.trim()) || Object.keys(filtersOf(element)).length > 0;
     const say = total === 0 && !busy ? (asked ? (none ?? empty) : (empty ?? none)) : null;
     for (const each of [empty, none]) if (each) each.hidden = each !== say;
+    // Groups of rows can come with the answer of a server.
+    for (const body of table.tBodies) mutations.observe(body, { childList: true });
     mutations.takeRecords();
   };
   const tell = (): void => {
@@ -219,7 +240,7 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
 
   // Rows that come, go or change places, and what the application says about them.
   const mutations = scope.track(new MutationObserver(apply));
-  for (const body of table.tBodies) mutations.observe(body, { childList: true });
+  mutations.observe(table, { childList: true });
   mutations.observe(element, { attributes: true, attributeFilter: ["aria-busy", "data-page", "data-total"] });
 
   let typing: ReturnType<typeof setTimeout> | undefined;

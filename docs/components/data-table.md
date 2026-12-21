@@ -79,6 +79,9 @@ For the columns:
 | Class | Meaning |
 |---|---|
 | `data-table-sort` | The button in a column title that sorts by it |
+| `data-table-columns` | On a dropdown's menu: a list of the columns to show and hide. The script fills it |
+| `data-table-resize` | On the section: the end of each title can be dragged |
+| `data-table-grip` | The end of a title that can be dragged. The script makes it |
 | `data-table-end` | On a title and its cells: a column of numbers, lined up at the end |
 | `data-table-fit` | On a title and its cells: a column only as wide as what is in it, such as a menu |
 | `data-table-pin-start` | On the section: the first column stays while the rest scrolls sideways, with the checkbox and the arrow before it |
@@ -97,6 +100,8 @@ For the rows:
 | `data-table-toggle` | The button with that arrow |
 | `data-table-details` | The row under a row, with what it holds |
 | `data-table-row-link` | The link a click anywhere on the row follows |
+| `data-table-group` | The row with the title of a group |
+| `data-table-subtotal` | The row with the sums of a group |
 
 Around the rows:
 
@@ -124,6 +129,9 @@ Put a `data-table-sort` button in each title people can sort by. A click sorts u
 
 Where the text isn't what counts, say what is: `<td data-value="3">High</td>`. Rows that are equal keep their order, and
 rows with nothing in the column come last both ways.
+
+Shift and a click sorts by one more column: first by status, say, and the same status by total. Numbers in the titles say
+which comes first. A third click with Shift takes the column out again, and a click without Shift sorts by that one only.
 
 ## Choose rows
 
@@ -223,6 +231,20 @@ someone looks, listen for `abgin:expand`; its `detail` has the `row`, the `detai
 With a `data-table-row-link` in a row, a click anywhere on it follows the link. Buttons, checkboxes, and other links in the
 row keep their own click, Ctrl or ⌘ opens a new tab, and marking words to copy them follows nothing.
 
+## Rows in groups
+
+```html
+<tbody>
+  <tr class="data-table-group"><th scope="rowgroup" colspan="3"><span>Paid</span></th></tr>
+  <tr><th scope="row">1042</th><td>Mina Rahimi</td><td class="data-table-end">$8.00</td></tr>
+  <tr class="data-table-subtotal"><th scope="row">1 order</th><td></td><td class="data-table-end">$8.00</td></tr>
+</tbody>
+```
+
+Each group is a `<tbody>` with its title first and, if you like, its sums last. Your application prints the sums. The title
+stays in view while its rows pass. Rows sort inside their group. A group without a row left hides its title, and the sums
+hide while a search or a filter leaves out some of their rows, since they would no longer be true.
+
 ## Wide tables
 
 Give the title of a column people can do without `data-from="sm"`, `"md"`, or `"lg"`. It shows once the table, not the
@@ -230,6 +252,35 @@ screen, is that wide: 640, 768, or 1024 px. For the rest, `data-table-pin-start`
 the actions of a row in view.
 
 A [dropdown](dropdown.md) in a cell opens over the table and is never cut off by the box that scrolls.
+
+### Columns to show and hide
+
+```html
+<div class="dropdown">
+  <button type="button" class="btn btn-ghost btn-sm" popovertarget="columns" aria-haspopup="menu">Columns</button>
+  <div class="dropdown-menu data-table-columns" popover id="columns" role="menu" aria-label="Columns"></div>
+</div>
+```
+
+The script fills the menu from the titles. The first column names the row, so it isn't in the list. `data-hidden` on a title
+hides its column from the start.
+
+### Columns to drag wider
+
+With `data-table-resize` on the section, people drag the end of a title, or move to it with Tab and press the arrow keys. A
+double click or Enter fits the column to what is in it, and Home makes it as narrow as it goes. `data-width="240"` on a
+title starts it at 240 px. What doesn't fit ends in "…".
+
+Abgin keeps none of this. `abgin:columns` on the data table says what people chose; print the same attributes next time:
+
+```js
+table.addEventListener("abgin:columns", (event) => {
+  const { hidden, widths } = event.detail; // ["city"], { customer: 240 }
+  localStorage.setItem("orders", JSON.stringify({ hidden, widths }));
+});
+```
+
+The names are the `data-column` of the titles, or their place in the row, from 0, without one.
 
 ## Rows from a server
 
@@ -247,7 +298,8 @@ table.addEventListener("abgin:rows", async (event) => {
   const { signal } = asking;
 
   const query = new URLSearchParams({ page, size, search });
-  if (sort) query.set("sort", (sort.direction === "descending" ? "-" : "") + sort.column);
+  // "-date", or "status,-date" for two columns.
+  query.set("sort", sort.map((by) => (by.direction === "descending" ? "-" : "") + by.column).join(","));
   for (const [column, values] of Object.entries(filters)) for (const value of values) query.append(column, value);
 
   table.setAttribute("aria-busy", "true");
@@ -264,19 +316,19 @@ table.addEventListener("abgin:rows", async (event) => {
 });
 ```
 
-The names in `sort.column` and `filters` are the `data-column` of the titles, so give one to each title people sort by. The server answers with the same `<tr>`s your
+The names in `sort` and `filters` are the `data-column` of the titles, so give one to each title people sort by. The server answers with the same `<tr>`s your
 page prints, so one template does both. In Laravel:
 
 ```php
 Route::get('/orders/rows', function (Request $request) {
-    $sort = $request->string('sort', '-date');
-    $column = (string) $sort->ltrim('-');
-    abort_unless(in_array($column, ['number', 'customer', 'date', 'total']), 400);
+    $sort = collect(explode(',', $request->input('sort') ?: '-date'))
+        ->mapWithKeys(fn ($by) => [ltrim($by, '-') => str_starts_with($by, '-') ? 'desc' : 'asc']);
+    abort_if($sort->keys()->diff(['number', 'customer', 'date', 'total'])->isNotEmpty(), 400);
 
     $orders = Order::query()
         ->when($request->input('search'), fn ($all, $words) => $all->where('customer', 'like', "%{$words}%"))
         ->when($request->input('status'), fn ($all, $status) => $all->where('status', $status))
-        ->orderBy($column, $sort->startsWith('-') ? 'desc' : 'asc')
+        ->tap(fn ($all) => $sort->each(fn ($direction, $column) => $all->orderBy($column, $direction)))
         ->paginate(min($request->integer('size', 10), 100));
 
     return response()->view('orders.rows', ['orders' => $orders])->header('X-Total', $orders->total());
@@ -287,10 +339,10 @@ And in Django:
 
 ```python
 def order_rows(request):
-    sort = request.GET.get("sort", "-date")
-    if sort.removeprefix("-") not in {"number", "customer", "date", "total"}:
+    sort = (request.GET.get("sort") or "-date").split(",")
+    if {by.removeprefix("-") for by in sort} - {"number", "customer", "date", "total"}:
         return HttpResponseBadRequest()
-    orders = Order.objects.order_by(sort)
+    orders = Order.objects.order_by(*sort)
     if search := request.GET.get("search"):
         orders = orders.filter(customer__icontains=search)
     if status := request.GET.getlist("status"):
@@ -301,7 +353,7 @@ def order_rows(request):
     return response
 ```
 
-Both check the column against a list before they sort by it, and the templates escape what they print. Keep both.
+Both check the columns against a list before they sort by them, and the templates escape what they print. Keep both.
 
 A search is sent when the typing pauses. The event comes for rows in the page too: call `preventDefault()` on it to answer
 one question yourself, such as a sort of your own, and leave the rest to the table.
@@ -367,11 +419,12 @@ buttons in a row have their own disabled looks.
 
 ## Unsupported
 
-Editing in a cell, rows you can drag, and groups of rows. Lists of thousands of rows that draw only what is in view: use
+Editing in a cell and rows you can drag. Lists of thousands of rows that draw only what is in view: use
 pages, or a server.
 
 ## Limits
 
 - Everything in the page is in the page: 500 rows sort and filter at once, but for thousands use `data-rows="server"`.
-- The first `<tbody>` holds the rows. A cell that spans several rows doesn't sort or page.
+- Sorting by several columns needs a Shift key, so not on a phone. There, columns have no widths of their own either.
+- A cell that spans several rows doesn't sort or page.
 - Search finds the text of a row, not what a menu or a field in it would say.
