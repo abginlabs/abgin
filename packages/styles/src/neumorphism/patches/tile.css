@@ -1,6 +1,6 @@
 /* Tile, Neumorphism: a big raised square of the page with a convex face. A solid colored tile is a jewel, with a gloss
    and a glow of its color; a soft one is lightly tinted; an outline one is a dish pressed in. Pressed, it sinks on the
-   calm spring; chosen, it rests sunk all the way and its picture takes the color, which is the ring of this style. */
+   calm spring; chosen, it rests sunk all the way inside a ring of its color. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .tile {
@@ -45,8 +45,7 @@
   }
   [data-design="neumorphism"]
     .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
-    --ab-private-tile-chosen: 0 0 transparent;
-    --ab-tile-media-color: var(--ab-private-tile-text, var(--ab-color-primary));
+    --ab-private-tile-chosen: 0 0 0 2.5px var(--ab-private-tile-on);
     --nm-depth: -1;
   }
   [data-design="neumorphism"] .tile:is(:focus-visible, :has(> input:focus-visible)) {

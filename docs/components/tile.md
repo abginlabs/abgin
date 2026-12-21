@@ -63,7 +63,7 @@ in the color of its picture, primary unless you set it. A link to the page you a
 | Chosen | The ring appears around it, fast |
 
 With reduced motion the colors still change, but it doesn't squeeze. Design languages give it their own feel:
-Neumorphism sinks a pressed or chosen tile into the page, and Clay makes it a puffy pastel square that squashes.
+Neumorphism sinks a pressed or chosen tile into the page inside its ring, and Clay makes it a puffy pastel square that squashes.
 
 ## Customize it
 
