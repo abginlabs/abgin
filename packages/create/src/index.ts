@@ -7,6 +7,9 @@ import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createTheme, themeCss } from "@abgin/css/theme";
 import tokens from "@abgin/css/tokens.json" with { type: "json" };
+import { brandInStyle, restyle, STYLES, type StyleInfo } from "./styles.ts";
+
+export type { StyleInfo } from "./styles.ts";
 
 export interface StarterInfo {
   /** What you pass as `template`: `app`, `dashboard`, or `landing`. */
@@ -27,6 +30,8 @@ export interface CreateOptions {
   readonly directory: string;
   /** The starter. Default: `app`. */
   readonly template?: string;
+  /** The look the app opens in, a name from `styles()`. Default: `standard`. */
+  readonly style?: string;
   /** The package name in package.json. Default: made from the folder's name. */
   readonly name?: string;
   /** A brand color, such as `#0a84ff` or `oklch(0.6 0.2 250)`, for src/theme.css. Default: the built-in themes. */
@@ -40,6 +45,7 @@ export interface CreateResult {
   readonly directory: string;
   readonly name: string;
   readonly starter: StarterInfo;
+  readonly style: StyleInfo;
   /** The files written, relative to the app, in the order they were written. */
   readonly files: readonly string[];
 }
@@ -53,6 +59,11 @@ function templates(): TemplatesJson {
 /** The starters you can pick from. */
 export function starters(): readonly StarterInfo[] {
   return templates().starters;
+}
+
+/** The looks you can pick from. */
+export function styles(): readonly StyleInfo[] {
+  return STYLES.map(({ name, title, description }) => ({ name, title, description }));
 }
 
 /** A valid npm package name made from a folder name: lowercase, with dashes for anything else. */
@@ -73,10 +84,22 @@ function filesIn(dir: string, prefix = ""): string[] {
     );
 }
 
-/** The CSS of src/theme.css for a brand color. Throws a readable error when the color can't be read. */
-export function themeFor(color: string): string {
+function styleOf(name: string): (typeof STYLES)[number] {
+  const style = STYLES.find((one) => one.name === name);
+  if (!style)
+    throw new Error(`There is no style called "${name}". Pick one of: ${STYLES.map((one) => one.name).join(", ")}.`);
+  return style;
+}
+
+/**
+ * The CSS of src/theme.css for a brand color, for a page in `style`. Throws a readable error when the color can't be
+ * read.
+ */
+export function themeFor(color: string, style = "standard"): string {
+  const look = styleOf(style);
   try {
-    return themeCss(createTheme({ primary: color }, tokens));
+    const theme = createTheme({ primary: color }, tokens);
+    return themeCss(theme) + brandInStyle(look, theme.light.tokens, theme.dark.tokens);
   } catch {
     throw new Error(`"${color}" is not a color Abgin can read. Use a hex color like #0a84ff, rgb(), or oklch().`);
   }
@@ -88,10 +111,11 @@ export function createApp(options: CreateOptions): CreateResult {
   const starter = all.find((one) => one.name === template);
   if (!starter)
     throw new Error(`There is no starter called "${template}". Pick one of: ${all.map((one) => one.name).join(", ")}.`);
+  const style = styleOf(options.style ?? "standard");
   const directory = resolve(options.directory);
   const name = options.name ?? packageNameOf(directory);
   // Checked before anything is written, so a mistake leaves no half-made app behind.
-  const theme = options.color === undefined ? undefined : themeFor(options.color);
+  const theme = options.color === undefined ? undefined : themeFor(options.color, style.name);
   if (existsSync(directory) && readdirSync(directory).length > 0 && !options.overwrite)
     throw new Error(`The folder ${directory} is not empty. Pick another folder, or allow writing into it.`);
 
@@ -104,18 +128,33 @@ export function createApp(options: CreateOptions): CreateResult {
   // npm leaves .gitignore files out of packages, so the starters carry it as _gitignore.
   renameSync(join(directory, "_gitignore"), join(directory, ".gitignore"));
   files[files.indexOf("_gitignore")] = ".gitignore";
+  const text = Object.fromEntries(
+    files
+      .filter((file) => /\.(html|md|ts)$/.test(file))
+      .map((file) => [file, readFileSync(join(directory, file), "utf8")]),
+  );
+  for (const [file, content] of Object.entries(restyle(text, style)))
+    if (content !== text[file]) writeFileSync(join(directory, file), content);
   if (theme !== undefined) writeFileSync(join(directory, "src", "theme.css"), theme);
 
+  const packages = [...starter.packages, ...(style.extra ? ["@abgin/styles"] : [])].sort();
   const manifest = {
     name,
     private: true,
     version: "0.0.0",
     type: "module",
     scripts: { dev: "vite", build: "tsc && vite build", preview: "vite preview" },
-    dependencies: Object.fromEntries(starter.packages.map((pkg) => [pkg, versions.abgin])),
+    dependencies: Object.fromEntries(packages.map((pkg) => [pkg, versions.abgin])),
     devDependencies: { typescript: versions.typescript, vite: versions.vite },
   };
   writeFileSync(join(directory, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   files.push("package.json");
-  return { directory, name, starter, files: [...new Set(files)] };
+  const { title, description } = style;
+  return {
+    directory,
+    name,
+    starter,
+    style: { name: style.name, title, description },
+    files: [...new Set(files)],
+  };
 }

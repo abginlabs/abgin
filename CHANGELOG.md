@@ -81,6 +81,9 @@
 
 ### Starters and docs
 
+- `npm create @abgin` asks for a look after the starter: Standard, Glass, Neumorphism, Clay, Jelly or Skeuo, or takes
+  `--style clay`. The app opens in it, with the stylesheet, the script and the font it needs. A brand color from `--color`
+  goes into the styles that have colors of their own, too. From code: `style` in `createApp()`, and `styles()`.
 - The starters and the examples use the named gaps. The phone app's lists stand out from the page again.
 - New guide: [How Abgin groups things](docs/GROUPING.md).
 

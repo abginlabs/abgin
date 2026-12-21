@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
-import { createApp, packageNameOf, starters, themeFor } from "../src/index.ts";
+import { createApp, packageNameOf, starters, styles, themeFor } from "../src/index.ts";
 
 const PACKAGE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EXAMPLES = join(PACKAGE, "..", "..", "examples", "documentation");
@@ -96,6 +96,72 @@ describe("the starters", () => {
   }
 });
 
+describe("the styles", () => {
+  const STYLES_PACKAGE = join(PACKAGE, "..", "styles");
+  const extra = Object.keys(
+    (JSON.parse(read(STYLES_PACKAGE, "dist", "styles.json")) as { designs: Record<string, unknown> }).designs,
+  );
+
+  it("are Standard, Glass, and every style of @abgin/styles", () => {
+    const names = styles().map((one) => one.name);
+    expect(names.slice(0, 2)).toEqual(["standard", "glass"]);
+    expect(names.slice(2).sort()).toEqual([...extra].sort());
+    for (const one of styles()) expect(one.description).toMatch(/\.$/);
+  });
+
+  for (const starter of starters())
+    for (const { name: style, title } of styles().slice(1)) {
+      it(`starts the ${starter.name} in ${title}`, () => {
+        const dir = join(WORK, `${starter.name}-${style}`);
+        const app = createApp({ directory: dir, template: starter.name, style });
+        expect(app.style).toMatchObject({ name: style, title });
+        const html = read(dir, "index.html");
+        expect(html).toContain(`data-design="${style}"`);
+        // The look switch offers Standard and this style, with this style on.
+        expect(
+          [...html.matchAll(/type="radio" name="(?:design|look)" value="(\w+)"( checked)? \/>(\w+)</g)].map((m) =>
+            m.slice(1),
+          ),
+        ).toEqual([
+          ["standard", undefined, "Standard"],
+          [style, " checked", title],
+        ]);
+        const main = read(dir, "src", "main.ts");
+        const { dependencies } = JSON.parse(read(dir, "package.json")) as { dependencies: Record<string, string> };
+        const sheet = `import "@abgin/styles/${style}.css";`;
+        const engine = `import { start as startStyle } from "@abgin/styles/${style}/engine";`;
+        const wired = extra.includes(style);
+        expect(main.includes(sheet)).toBe(wired);
+        expect(main.includes(engine)).toBe(wired);
+        expect(main.includes("startStyle(document.documentElement);")).toBe(wired);
+        expect(main.includes("fonts/nunito.css")).toBe(["clay", "jelly"].includes(style));
+        expect("@abgin/styles" in dependencies).toBe(wired);
+        // The style comes after Abgin's own stylesheets and before the theme and the page.
+        if (wired) {
+          expect(main.lastIndexOf('import "@abgin/css')).toBeLessThan(main.indexOf(sheet));
+          expect(main.indexOf(sheet)).toBeLessThan(main.indexOf('import "./theme.css"'));
+          expect(existsSync(join(STYLES_PACKAGE, "dist", `${style}.css`))).toBe(true);
+          expect(existsSync(join(STYLES_PACKAGE, "dist", style, "engine.js"))).toBe(true);
+        }
+        // Nothing still speaks of Glass in another style.
+        if (style !== "glass")
+          for (const text of [html, main]) expect(text).not.toMatch(/turns the bars|value="glass"/);
+      });
+    }
+
+  it("puts the brand color into a style that has colors of its own", () => {
+    const theme = themeFor("#c2410c");
+    for (const style of ["standard", "glass", "neumorphism"]) expect(themeFor("#c2410c", style)).toBe(theme);
+    for (const style of ["clay", "jelly", "skeuo"]) {
+      const css = themeFor("#c2410c", style);
+      expect(css.startsWith(theme)).toBe(true);
+      expect(css.slice(theme.length)).toContain(`[data-design="${style}"]`);
+      expect(css.slice(theme.length)).toMatch(/--ab-color-primary: .*oklch\(/);
+      expect(css.slice(theme.length)).toMatch(/--ab-color-primary-content: .*oklch\(/);
+    }
+  });
+});
+
 describe("createApp", () => {
   it("writes a theme for a brand color, and the built-in look without one", () => {
     const plain = createApp({ directory: join(WORK, "plain"), template: "landing" });
@@ -121,6 +187,9 @@ describe("createApp", () => {
   it("explains an unknown starter or color before it writes anything", () => {
     expect(() => createApp({ directory: join(WORK, "a"), template: "blog" })).toThrow(
       'There is no starter called "blog". Pick one of: app, dashboard, landing.',
+    );
+    expect(() => createApp({ directory: join(WORK, "a"), style: "brutal" })).toThrow(
+      'There is no style called "brutal". Pick one of: standard, glass, neumorphism, clay, jelly, skeuo.',
     );
     expect(() => createApp({ directory: join(WORK, "b"), color: "banana" })).toThrow(/"banana" is not a color/);
     expect(existsSync(join(WORK, "a"))).toBe(false);
@@ -154,6 +223,16 @@ describe("the command", () => {
     expect(out.stdout).toContain("Made from-cli from the dashboard starter.");
     expect(out.stdout).toContain("  cd from-cli\n  pnpm install\n  pnpm dev\n");
     expect(existsSync(join(WORK, "from-cli", "index.html"))).toBe(true);
+  });
+
+  it("takes the look from --style, and says it", () => {
+    const out = run(["in-clay", "-t", "landing", "--style", "clay", "--color", "#c2410c"]);
+    expect(out.status).toBe(0);
+    expect(out.stdout).toContain("Made in-clay from the landing page starter, in Clay.");
+    expect(read(WORK, "in-clay", "src", "theme.css")).toBe(themeFor("#c2410c", "clay"));
+    const wrong = run(["in-nothing", "--style", "nope"]);
+    expect(wrong.status).toBe(1);
+    expect(wrong.stderr).toContain('There is no style called "nope".');
   });
 
   it("says what went wrong in one line, and exits with an error", () => {

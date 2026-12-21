@@ -244,9 +244,11 @@
           "CreateOptions",
           "CreateResult",
           "StarterInfo",
+          "StyleInfo",
           "createApp",
           "packageNameOf",
           "starters",
+          "styles",
           "themeFor"
         ]
       }
