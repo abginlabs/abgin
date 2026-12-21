@@ -1,0 +1,29 @@
+{
+  "name": "input-group",
+  "base": "input-group",
+  "category": "forms",
+  "native": "<div> around an <input>, <textarea> or <select>",
+  "optional": true,
+  "classes": [
+    "input-addon",
+    "input-float",
+    "input-bar",
+    "input-action",
+    "input-reveal",
+    "input-clear",
+    "input-copy",
+    "input-count",
+    "input-rules",
+    "input-format",
+    "input-currency",
+    "input-brand"
+  ],
+  "modifiers": { "own": ["check", "grow"] },
+  "exceptions": {
+    "color": "The box is an input, so it takes its colors, such as input-primary.",
+    "size": "The box is an input, so it takes its sizes, such as input-sm."
+  },
+  "javascript": "optional",
+  "module": "input-group",
+  "surfaces": []
+}

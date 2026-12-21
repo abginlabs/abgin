@@ -71,6 +71,7 @@ const OPTIONAL = [
   "hero",
   "icon",
   "indicator",
+  "input-group",
   "kbd",
   "knob",
   "list",
@@ -148,8 +149,9 @@ describe("the component registry (D-88)", () => {
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
       // Display text is no surface, but its letters turn into glass; nor is a knob, but its cap turns into a lens. A
-      // calendar and a tree on the page itself get the opaque fill of a region in glass.
-      if (["calendar", "display-text", "knob", "tree"].includes(c.name))
+      // calendar and a tree on the page itself get the opaque fill of a region in glass. Buttons in a field get a fill that shows
+      // on it. The looks of a field (field.css) turn the solo ones into slabs of glass.
+      if (["calendar", "display-text", "field", "input-group", "knob", "tree"].includes(c.name))
         expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
       else {
@@ -172,7 +174,7 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, and the groups that get a region", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the buttons in a field, and the groups that get a region", () => {
     const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
@@ -187,6 +189,8 @@ describe("the component registry (D-88)", () => {
       "display-text",
       "drawer",
       "dropdown",
+      "field",
+      "input-group",
       "join",
       "knob",
       "menu",
@@ -293,6 +297,7 @@ describe("the component registry (D-88)", () => {
 
   it("names the components a behavior creates markup for", () => {
     expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
+      ["combobox", ["button", "chip", "input"]],
       ["sidebar", ["tooltip"]],
       ["toast", ["button"]],
     ]);
@@ -560,7 +565,10 @@ describe("component stylesheets", () => {
   });
 
   it("are free of glass, of !important, and of physical directions", () => {
-    const withStateMix = new Set(["button", "file-input", "input", "select", "tabs", "textarea"]);
+    const withStateMix = new Set(["button", "tabs"]);
+    // Every field lights up from the point it was touched (shared/field-look.css): the light is a number that moves. The
+    // group opens the gap in its edge and draws its check mark the same way, and runs a light along the line while it works.
+    const withFieldLight = new Set(["file-input", "input", "search", "select", "stepper", "textarea"]);
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
     // A moving screen changes its progress in every frame; it does not inherit, so nothing inside the screen restyles.
@@ -573,6 +581,10 @@ describe("component stylesheets", () => {
       expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
         new Set([
           ...(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
+          ...(withFieldLight.has(name) ? ["--ab-private-field-light"] : []),
+          ...(name === "input-group"
+            ? ["--ab-private-field-run", "--ab-private-input-drawn", "--ab-private-field-gap"]
+            : []),
           ...(name === "tabs"
             ? ["lead-start", "lead-end", "tail-start", "tail-end"].map((e) => `--ab-private-tabs-${e}`)
             : []),

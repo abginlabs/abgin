@@ -34,8 +34,17 @@ export interface ColumnsDetail {
 
 export type Filter = HTMLInputElement | HTMLSelectElement;
 
-export const classOf = (node: Element, name: string): string =>
-  `.${readPrefix(node.ownerDocument.documentElement)}data-table${name}`;
+/** The prefix of each document. Tables ask for it at every change, and the browser would work out the page's style first. */
+const prefixes = new WeakMap<Element, string>();
+
+export function prefixOf(node: Element): string {
+  const root = node.ownerDocument.documentElement;
+  let prefix = prefixes.get(root);
+  if (prefix === undefined) prefixes.set(root, (prefix = readPrefix(root)));
+  return prefix;
+}
+
+export const classOf = (node: Element, name: string): string => `.${prefixOf(node)}data-table${name}`;
 
 /** The rows that hold data: not the details of a row, not the title and the sums of a group, and not the gray ones that
  * stand in while rows load. */

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="@abgin/css/components/data-table.css" />
     <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
     <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
+    <link rel="stylesheet" href="@abgin/css/components/input-group.css" />
     <link rel="stylesheet" href="@abgin/css/components/knob.css" />
     <link rel="stylesheet" href="@abgin/css/components/picker.css" />
     <link rel="stylesheet" href="@abgin/css/components/rating.css" />
@@ -19,6 +20,7 @@
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/components/tile.css" />
     <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/input-group.css" />
     <link rel="stylesheet" href="@abgin/css/glass/knob.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
@@ -53,6 +55,14 @@
             <option value="design">Design</option>
             <option value="accessibility">Accessibility</option>
           </select>
+        </div>
+        <div class="field">
+          <label for="site" class="field-label">Page to review <span class="field-optional">Optional</span></label>
+          <div class="input input-group" id="input-group">
+            <span class="input-addon">https://</span>
+            <input id="site" name="site" autocomplete="off" />
+            <button type="button" class="input-clear" aria-label="Clear the page to review"></button>
+          </div>
         </div>
         <fieldset class="field" id="radio">
           <legend class="field-label">Turnaround</legend>

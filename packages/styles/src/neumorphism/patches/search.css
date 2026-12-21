@@ -3,6 +3,6 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .search-icon {
-    color: var(--nm-soft-ink);
+    color: var(--ab-private-field-muted, var(--nm-soft-ink));
   }
 }

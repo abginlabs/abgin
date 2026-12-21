@@ -68,6 +68,10 @@
       "types": "./dist/dropdown.d.ts",
       "default": "./dist/dropdown.js"
     },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "default": "./dist/field.js"
+    },
     "./file-input": {
       "types": "./dist/file-input.d.ts",
       "default": "./dist/file-input.js"
@@ -123,6 +127,18 @@
     "./data-table": {
       "types": "./dist/data-table.d.ts",
       "default": "./dist/data-table.js"
+    },
+    "./input-format": {
+      "types": "./dist/input-format.d.ts",
+      "default": "./dist/input-format.js"
+    },
+    "./input-group": {
+      "types": "./dist/input-group.d.ts",
+      "default": "./dist/input-group.js"
+    },
+    "./input-rules": {
+      "types": "./dist/input-rules.d.ts",
+      "default": "./dist/input-rules.js"
     },
     "./knob": {
       "types": "./dist/knob.d.ts",

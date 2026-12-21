@@ -28,8 +28,10 @@ const SIZES = ["xs", "sm", "md", "lg", "xl"];
 const DIST = "/packages/css/dist";
 
 // A color class that looks exactly like the component without one, although the default is not that color: a neutral
-// toast keeps the strong border of the plain toast.
-const LOOKS_LIKE_DEFAULT = ["toast-neutral"];
+// toast keeps the strong border of the plain toast. The − and + of a neutral stepper take the text color, as the plain
+// stepper's do: the neutral color is too faint for a symbol to read on the capsule.
+// The box is the look of a field without a class.
+const LOOKS_LIKE_DEFAULT = ["toast-neutral", "stepper-neutral", "field-box"];
 
 /** Markup of one component with the given classes. Elements marked `probe` are read along with the root. */
 function markup(c: Published, cls: string): string {
@@ -115,10 +117,13 @@ function markup(c: Published, cls: string): string {
       return `<table class="${cls}"><tbody><tr><td>x</td></tr><tr><td class="probe">x</td></tr></tbody></table>`;
     case "accordion":
       return `<div class="${cls}"><details class="accordion-item"><summary class="probe">x</summary></details></div>`;
+    case "input-group":
+      return `<div class="input ${cls}"><span class="input-addon probe">https://</span><input class="probe" aria-label="x" value="x"></div>`;
     case "join":
       return `<div class="${cls}"><button type="button" class="btn join-item probe">x</button><button type="button" class="btn join-item">y</button></div>`;
     case "field":
-      return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input" id="x"></div>`;
+      // A look changes the control in the field: it is read too.
+      return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input probe" id="x"></div>`;
     case "card":
       return `<div class="${cls}"><div class="card-body probe"><h3 class="card-title probe">x</h3></div></div>`;
     case "menu":

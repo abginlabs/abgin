@@ -12,6 +12,8 @@ Use an input for a single line of text or a native text-like field such as email
 [Try it in the playground](../../examples/documentation/playground.html?component=input), with every color, size, and
 look, and its code for HTML, React, and Vue.
 
+For an icon, a unit, a button or a counter inside the field, use an [input group](input-group.md).
+
 The [form example](../../examples/documentation/data-entry.html#input) pairs native text entry with an explicit label and a description that can include an error.
 
 ## Classes
@@ -23,11 +25,9 @@ Element: `<input>`. JavaScript: none.
 | `input` | Base class |
 | `input-primary`, `input-secondary`, `input-accent`, `input-neutral`, `input-info`, `input-success`, `input-warning`, `input-error` | Semantic color |
 | `input-xs`, `input-sm`, `input-md`, `input-lg`, `input-xl` | Size; `md` is the default |
-| `input-outline` | Border without a fill |
-| `input-ghost` | Neither fill nor border at rest |
 
-Color modifiers set the border color. `input-outline` has a transparent fill. `input-ghost` is transparent with no
-visible border at rest, and shows its field styling on hover or focus.
+Color modifiers set the border color. The look (an edge, a line, a fill or a slab) comes from a [field look](field.md#looks) such as `field-outline`, on
+the control or on anything around it.
 
 ## How it moves
 
@@ -62,6 +62,8 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-input-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
 | `--ab-input-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
 | `--ab-input-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-input-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
+| `--ab-input-label-size`, `--ab-input-label-start` | none | The width and the place of a label inside, for the gap of `field-outline`. `@abgin/ui/input-group` measures them |
 | `--ab-input-radius` | `--ab-radius-control` | The corners |
 
 ## Do and don't
@@ -85,8 +87,8 @@ Text is aligned to the start of the field's own direction. `dir="ltr"` or `dir="
 
 ## Standard and glass
 
-The input has the `container` surface role and uses the same CSS in both appearances. The default fill is opaque, while
-`input-outline` and `input-ghost` still follow their variant styles.
+The input has the `container` surface role and uses the same CSS in both appearances. The default fill is opaque. A look
+without a fill, such as `field-underline`, gets a thin frosted layer in Glass, so its text stays readable.
 
 ## Unsupported
 

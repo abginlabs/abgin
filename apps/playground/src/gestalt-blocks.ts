@@ -223,6 +223,177 @@ const CLOSED = `<div class="stack">
     <input class="input" id="shut" value="AB-1042" disabled /></div>
 </div>`;
 
+/** One field of the inputs block: a label, a box around one control, and what goes under it. */
+const box = (
+  id: string,
+  label: string,
+  inside: string,
+  has: { box?: string; data?: string; field?: string; mark?: string; below?: string; words?: string } = {},
+): string => `<div class="field ${has.field ?? ""}" ${has.words ?? ""}>
+  <label class="field-label" for="${id}">${label}${has.mark ? ` <span class="field-optional">${has.mark}</span>` : ""}</label>
+  <div class="input input-group ${has.box ?? ""}" ${has.data ?? ""}>${inside}</div>${has.below ?? ""}</div>`;
+const small = (kind: string, label: string): string =>
+  `<button type="button" class="input-${kind}" aria-label="${label}"></button>`;
+
+const INSIDE = `<div class="stack">
+  ${box("in-search", "Find an order", `${icon("search")}<input id="in-search" type="search" placeholder="Name or number" /><kbd class="kbd">/</kbd>`)}
+  ${box("in-site", "Website", `<span class="input-addon">https://</span><input id="in-site" value="abgin.dev" />`)}
+  ${box("in-price", "Price", `<span>$</span><input id="in-price" inputmode="decimal" value="48.00" /><span>USD</span>`)}
+  ${box("in-weight", "Weight", `<input id="in-weight" inputmode="decimal" value="2.4" /><span class="input-addon">kg</span>`)}
+  ${box(
+    "in-phone",
+    "Phone",
+    `<select class="input-addon" aria-label="Country code"><option>+49</option><option>+98</option><option>+81</option></select><input id="in-phone" type="tel" value="151 2345 6789" />`,
+    { data: 'dir="ltr"' },
+  )}
+  ${box("in-coupon", "Coupon", `<input id="in-coupon" value="WELCOME10" /><button type="button" class="btn">Apply</button>`, { mark: "Optional" })}
+  ${box("in-country", "Country", `${icon("home")}<select id="in-country"><option>Iran</option><option>Germany</option><option>Japan</option></select>`)}
+</div>`;
+
+const HELPERS = `<form class="stack" data-demo-form>
+  ${box(
+    "in-pass",
+    "New password",
+    `${icon("lock")}<input id="in-pass" type="password" value="shiraz7" autocomplete="new-password" />${small("reveal", "Show password")}`,
+    {
+      below: `<ul class="input-rules"><li data-pattern=".{8}">8 letters or more</li><li data-pattern="\\d">A number</li>
+    <li data-pattern="\\p{Lu}">A capital letter</li><li data-pattern="[^\\p{L}\\d]">A sign, such as ! or ?</li></ul>`,
+    },
+  )}
+  ${box("in-clear", "City", `<input id="in-clear" value="Shiraz" />${small("clear", "Clear")}`)}
+  ${box("in-key", "Your key", `<input id="in-key" value="ab_7f3k-92md-x0qz" readonly />${small("copy", "Copy")}`)}
+  ${box("in-name", "Shop name", `<input id="in-name" maxlength="24" value="Mina's flowers" /><span class="input-count"></span>`)}
+  ${box(
+    "in-note",
+    "Note for the driver",
+    `<textarea id="in-note" maxlength="120">Ring twice, please.</textarea>
+    <div class="input-bar"><button type="button" class="btn btn-ghost btn-sm btn-square" aria-label="Add a picture">${icon("plus")}</button><span class="input-count"></span></div>`,
+    { box: "input-group-grow" },
+  )}
+</form>`;
+
+const FLOATING = `<div class="stack">
+  <div class="input input-group"><label class="input-float"><span>Full name</span><input autocomplete="off" placeholder=" " /></label></div>
+  <div class="input input-group">${icon("people")}<label class="input-float"><span>Email</span><input type="email" value="mina@example.com" placeholder=" " /></label></div>
+  <div class="input input-group"><label class="input-float"><span>Password</span><input type="password" value="secret" placeholder=" " /></label>${small("reveal", "Show password")}</div>
+  <div class="input input-group"><label class="input-float"><span>Message</span><textarea placeholder=" "></textarea></label></div>
+</div>`;
+
+const ANSWERS = `<div class="stack">
+  ${box("in-free", "Shop address", `<input id="in-free" value="mina-flowers" /><span>.abgin.dev</span>`, { data: 'data-state="valid"', below: `<p class="field-hint">This name is free.</p>` })}
+  ${box("in-busy", "Shop address", `<input id="in-busy" value="mina" /><span>.abgin.dev</span>`, { data: 'aria-busy="true"', below: `<p class="field-hint">Looking if the name is free.</p>` })}
+  ${box("in-taken", "Shop address", `<input id="in-taken" value="flowers" aria-invalid="true" /><span>.abgin.dev</span>`, { field: "field-validate", below: `<p class="field-error">Someone has this name. Try another.</p>` })}
+  ${box("in-try", "Your email: type a wrong one and leave", `<input id="in-try" type="email" required />`, { box: "input-group-check", field: "field-validate", words: 'data-required="Enter your email." data-type="That is no email address yet."', below: `<p class="field-error"></p>` })}
+  ${box("in-read", "Read-only", `<span class="input-addon">https://</span><input id="in-read" value="abgin.dev" readonly />`)}
+  ${box("in-off", "Disabled", `<span class="input-addon">https://</span><input id="in-off" value="abgin.dev" disabled />`)}
+</div>`;
+
+/** What a form would get, under the field. */
+const sent = (id: string): string => `<p class="field-hint">Sent: <output for="${id}" data-demo-sent></output></p>`;
+
+const NUMBERS = `<div class="stack">
+  ${box("in-amount", "Amount", `<span class="input-currency"></span><input id="in-amount" class="input-format" type="number" data-format="money" data-currency="USD" value="1234.5" />`, { below: sent("in-amount") })}
+  ${box("in-euro", "Amount, in German", `<span class="input-currency"></span><input id="in-euro" class="input-format" type="number" data-format="money" data-currency="EUR" value="98765.4" />`, { data: 'lang="de"', below: sent("in-euro") })}
+  ${box("in-toman", "Amount, in Persian digits", `<input id="in-toman" class="input-format" type="number" data-format="money" data-decimals="0" data-digits="native" value="2450000" /><span>تومان</span>`, { data: 'lang="fa" dir="rtl"', below: sent("in-toman") })}
+  ${box("in-seats", "Seats, from 1 to 500 in fives", `<input id="in-seats" class="input-format" type="number" data-format="number" min="0" max="500" step="5" value="120" /><span>seats</span>`, { field: "field-validate", words: 'data-max="We have 500 seats." data-step="Seats come in rows of five."', below: `<p class="field-error"></p>` })}
+</div>`;
+
+const PATTERNS = `<div class="stack">
+  ${box("in-card", "Card number", `<input id="in-card" class="input-format" data-format="card" placeholder="1234 5678 9012 3456" value="4242424242424242" /><span class="input-brand"></span>`, { below: sent("in-card") })}
+  <div class="stack stack-horizontal">
+    ${box("in-expiry", "Good until", `<input id="in-expiry" class="input-format" data-format="expiry" placeholder="MM/YY" size="6" />`)}
+    ${box("in-cvc", "Code on the back", `<input id="in-cvc" class="input-format" data-mask="###?#" autocomplete="cc-csc" placeholder="123" size="5" />`)}
+  </div>
+  ${box("in-tel", "Phone, any country", `<input id="in-tel" class="input-format" data-format="phone" placeholder="+49 151 234 5678" value="+989123456789" />`, { below: sent("in-tel") })}
+  ${box("in-mobile", "Phone, by country", `<select class="input-addon" aria-label="Country code"><option data-mask="### ### ####">+1</option><option data-mask="## ## ## ## ##">+33</option><option data-mask="### ### ####">+98</option></select><input id="in-mobile" class="input-format" type="tel" value="5551234567" />`, { data: 'dir="ltr"' })}
+  ${box("in-post", "Postcode, Canada", `<input id="in-post" class="input-format" data-format="postcode" data-country="CA" placeholder="K1A 0B1" />`)}
+  ${box("in-invoice", "Invoice", `<input id="in-invoice" class="input-format" data-mask="\\A\\B-####" placeholder="AB-1042" />`, { field: "field-validate", words: 'data-pattern="An invoice has four digits, such as AB-1042."', below: `<p class="field-error"></p>` })}
+</div>`;
+
+const DAYS = `<div class="stack">
+  ${box("in-day", "Day", `${icon("calendar")}<input id="in-day" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="en-US"', below: sent("in-day") })}
+  ${box("in-tag", "Day, in German", `${icon("calendar")}<input id="in-tag" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="de"', below: sent("in-tag") })}
+  ${box("in-rooz", "Day, in Persian", `${icon("calendar")}<input id="in-rooz" class="input-format" type="date" data-format="date" data-digits="native" value="2026-12-21" />`, { data: 'lang="fa" dir="rtl"', below: sent("in-rooz") })}
+  ${box("in-time", "Time, from 9 to 17", `<input id="in-time" class="input-format" type="time" data-format="time" min="09:00" max="17:00" value="09:30" />`, { field: "field-validate", words: 'data-min="We open at 9." data-max="We close at 17."', below: `<p class="field-error"></p>` })}
+</div>`;
+
+/** A field of the choosing part: a label, a combobox, and what a form would get. */
+const choose = (
+  id: string,
+  label: string,
+  inside: string,
+  has: { box?: string; field?: string; words?: string } = {},
+): string =>
+  `<div class="field ${has.field ?? ""}" ${has.words ?? ""}><label class="field-label" for="${id}">${label}</label><div class="combobox" ${has.box ?? ""}>${inside}</div>${has.field ? `<p class="field-error"></p>` : ""}${sent(id)}</div>`;
+const CHOOSERS = [
+  ["mina", "Mina Rahimi", "Design"],
+  ["arash", "Arash Karimi", "Engineering"],
+  ["sara", "Sara Ahmadi", "Research"],
+  ["reza", "Reza Moradi", "Engineering"],
+  ["neda", "Neda Jafari", "Product"],
+  ["omid", "Omid Tavakoli", "Support"],
+] as const;
+const people = (chosen: readonly string[]): string =>
+  CHOOSERS.map(
+    ([value, name, team]) =>
+      `<option value="${value}" data-avatar="" data-detail="${team}"${chosen.includes(value) ? " selected" : ""}>${name}</option>`,
+  ).join("");
+const COUNTRIES = `<option value="">Choose a country</option>
+  <optgroup label="Asia"><option value="ir" data-detail="Tehran">Iran</option><option value="jp" data-detail="Tokyo">Japan</option><option value="in" data-detail="New Delhi">India</option></optgroup>
+  <optgroup label="Europe"><option value="de" data-detail="Berlin">Germany</option><option value="fr" data-detail="Paris" disabled>France</option><option value="it" data-detail="Rome">Italy</option><option value="pt" data-detail="Lisbon">Portugal</option></optgroup>`;
+
+const CHOOSING = `<div class="stack">
+  ${choose("ch-country", "Country", `<select class="select" id="ch-country" name="country">${COUNTRIES}</select>`)}
+  ${choose("ch-people", "Reviewers, up to four", `<select class="select" id="ch-people" name="reviewers" multiple data-max="4">${people(["mina", "arash", "sara"])}</select>`)}
+  ${choose("ch-tags", "Topics", `<input class="input" id="ch-tags" name="topics" data-tags value="design, motion" list="ch-ideas" placeholder="Add a topic" /><datalist id="ch-ideas"><option value="research"></option><option value="accessibility"></option><option value="typography"></option><option value="color"></option></datalist>`)}
+  ${choose("ch-branch", "Branch, only from the list", `<input class="input" id="ch-branch" name="branch" list="ch-branches" data-strict /><datalist id="ch-branches"><option value="Tehran"></option><option value="Tabriz"></option><option value="Isfahan"></option><option value="Shiraz"></option></datalist>`, { field: "field-validate", words: 'data-strict="Pick a branch from the list."' })}
+  ${choose("ch-assignee", "Assignee, from your app", `<select class="select" id="ch-assignee" name="assignee"><option value="">Find a person</option></select>`, { box: 'data-options="server" data-more' })}
+  ${choose("ch-shi", "کشور، از راست به چپ", `<select class="select" id="ch-shi" name="keshvar" multiple>${people(["mina", "reza"])}</select>`, { words: 'dir="rtl" lang="fa"', box: 'data-search="جستجو" data-empty="چیزی پیدا نشد" data-all="همه" data-none="پاک کردن" data-chosen="{count} انتخاب" data-placeholder="انتخاب کنید"' })}
+  ${choose("ch-off", "Disabled", `<select class="select" id="ch-off" multiple disabled>${people(["neda"])}</select>`)}
+</div>`;
+const CHOOSING_SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
+  .map((size) =>
+    choose(
+      `ch-${size}`,
+      `Size ${size}`,
+      `<select class="select select-${size}" id="ch-${size}" multiple>${people(["mina", "arash"])}</select>`,
+    ),
+  )
+  .join("")}</div>`;
+
+const SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
+  .map(
+    (size) =>
+      `<div class="input input-group input-${size}">${icon("search")}<input aria-label="Search, ${size}" value="Size ${size}" />${small("clear", "Clear")}<button type="button" class="btn">Go</button></div>`,
+  )
+  .join("")}
+  <div class="input input-group input-primary"><span>$</span><input aria-label="Primary" value="Primary" /><span>USD</span></div>
+</div>`;
+
+/** Every look of a field: each control next to the others, then the states and what can stand in a field. */
+const said = (id: string, label: string, control: string): string =>
+  `<div class="field"><label class="field-label" for="${id}">${label}</label>${control}</div>`;
+
+const look = "one";
+const LOOKS_CONTROLS = `<div class="s-look-row">
+  ${said(`lk-in-${look}`, "Full name", `<input class="input" id="lk-in-${look}" placeholder="Mina Karimi" />`)}
+  ${said(`lk-se-${look}`, "Country", `<select class="select" id="lk-se-${look}"><option>Iran</option><option>Germany</option><option>Japan</option></select>`)}
+  ${said(`lk-co-${look}`, "City", `<div class="combobox"><input class="input" id="lk-co-${look}" list="lk-l-${look}" value="Shiraz" /><datalist id="lk-l-${look}"><option value="Shiraz"></option><option value="Isfahan"></option><option value="Tabriz"></option></datalist></div>`)}
+  ${said(`lk-fi-${look}`, "Photo", `<input class="file-input" id="lk-fi-${look}" type="file" />`)}
+  ${said(`lk-te-${look}`, "Message", `<textarea class="textarea" id="lk-te-${look}" rows="2" placeholder="What should we know?"></textarea>`)}
+  ${said(`lk-qu-${look}`, "Search", `<div class="search"><span class="search-icon" data-icon="search"></span><input class="search-input" id="lk-qu-${look}" type="search" placeholder="Orders" /></div>`)}
+  ${said(`lk-st-${look}`, "Tickets", `<div class="stepper"><button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer">−</button><input class="stepper-input" id="lk-st-${look}" type="number" value="2" min="1" max="10" /><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div>`)}
+  ${said(`lk-cd-${look}`, "Code", `<div class="code-entry"><input id="lk-cd-${look}" type="text" inputmode="numeric" maxlength="4" value="48" /></div>`)}</div>`;
+const LOOKS_STATES = `<div class="s-look-row">
+  <div class="field"><div class="input input-group"><label class="input-float"><span>Full name</span><input autocomplete="off" placeholder=" " /></label></div></div>
+  <div class="field"><div class="input input-group">${icon("people")}<label class="input-float"><span>Email</span><input type="email" value="mina@example.com" placeholder=" " /></label></div></div>
+  <div class="field field-validate" data-type="That is no email address yet."><div class="input input-group input-group-check"><label class="input-float"><span>Work email</span><input type="email" value="mina@" aria-invalid="true" placeholder=" " required /></label></div><p class="field-error">That is no email address yet.</p></div>
+  <div class="field"><div class="input input-group"><label class="input-float"><span>Message</span><textarea placeholder=" "></textarea></label></div></div>
+  ${box(`lk-pr-${look}`, "Price", `<span>$</span><input id="lk-pr-${look}" inputmode="decimal" value="48.00" /><span class="input-addon">USD</span>`)}
+  ${box(`lk-cl-${look}`, "City", `${icon("home")}<input id="lk-cl-${look}" value="Shiraz" />${small("clear", "Clear")}`)}
+  ${box(`lk-bu-${look}`, "Shop address", `<input id="lk-bu-${look}" value="mina" /><span>.abgin.dev</span>`, { data: 'aria-busy="true"' })}
+  ${box(`lk-of-${look}`, "Disabled", `${icon("lock")}<input id="lk-of-${look}" value="AB-1042" disabled />`)}</div>`;
+
 const DISABLED = `<div class="stack">
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-primary" disabled>Save</button>
@@ -811,6 +982,26 @@ export const BLOCKS: readonly Block[] = [
         "On a phone",
         `<div style="inline-size: min(22.5rem, 100%)">${orders("orders-phone", 9, { chosen: [2], pages: 3, details: true, menu: true, totals: true })}</div>`,
       ],
+    ],
+  },
+  {
+    id: "inputs",
+    name: "Inputs",
+    idea: "What belongs to a field stands inside it: one line and one ring go around everything.",
+    look: "Click into a field: the ring goes around the whole box, not around a part of it. An icon or a unit is quiet, and what you typed is not. Show and hide the password and type in it: each rule gets its check. Clear, copy, and write a long note: the box grows. Type a number, a card, a phone or a day: the spaces and marks come by themselves, the caret stays where you are, and the line under it says what a form would get. In a label that floats, the words stay on one edge. A right, a busy and a wrong field each look the same as everywhere else.",
+    parts: [
+      ["Every control, in the field look you pick at the top", LOOKS_CONTROLS],
+      ["A label inside, parts and states, in the same look", LOOKS_STATES],
+      ["Icons, units and buttons inside", INSIDE],
+      ["Password, clear, copy, count, grow", HELPERS],
+      ["Numbers and money", NUMBERS],
+      ["Card, phone and patterns", PATTERNS],
+      ["Dates and times", DAYS],
+      ["Choosing: search, many, tags, only the list, from your app", CHOOSING],
+      ["Choosing in every size", CHOOSING_SIZES],
+      ["The label inside the field", FLOATING],
+      ["Right, busy, wrong, read-only, off", ANSWERS],
+      ["Sizes and looks", SIZES],
     ],
   },
   {

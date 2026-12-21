@@ -4,6 +4,7 @@ import { codeEntry } from "@abgin/ui/code-entry";
 import { combobox } from "@abgin/ui/combobox";
 import { dataTable } from "@abgin/ui/data-table";
 import { fileInput } from "@abgin/ui/file-input";
+import { inputGroup } from "@abgin/ui/input-group";
 import { knob } from "@abgin/ui/knob";
 import { picker } from "@abgin/ui/picker";
 import { stepper } from "@abgin/ui/stepper";
@@ -32,6 +33,12 @@ const peopleList = document.querySelector<HTMLDataListElement>("#people")!;
 stepper.mount(reviewers);
 scope.onDispose(() => {
   stepper.unmount(reviewers);
+});
+
+const site = document.querySelector<HTMLElement>("#input-group")!;
+inputGroup.mount(site);
+scope.onDispose(() => {
+  inputGroup.unmount(site);
 });
 
 const strictness = document.querySelector<HTMLElement>("#knob")!;

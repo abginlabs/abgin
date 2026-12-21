@@ -351,15 +351,23 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     const bars = [...element.querySelectorAll<HTMLElement>(`:scope > ${classOf(element, "-bar")}`)];
     /** One bar shows at a time; the other has no height. */
     const barHeight = (): number => Math.max(0, ...bars.map((each) => each.offsetHeight));
+    /** What was measured last, so that a measure that finds nothing new leaves the page alone. */
+    let known = "";
     const place = (): (() => void) | undefined => {
-      if (scope.disposed || !element.isConnected || !element.clientWidth) return undefined;
+      if (scope.disposed || !element.isConnected) return undefined;
+      // Off screen in a page with `content-visibility`, every measure would draw it only for that. The size observer
+      // calls again once it comes near.
+      if (!element.checkVisibility({ contentVisibilityAuto: true }) || !element.clientWidth) return undefined;
       width = element.clientWidth;
       // Rows that stand as blocks say nothing about the room their columns need.
       const next = mode() === "stacked" ? "stacked" : fitting();
       const [one, two] = next === "stacked" ? [0, 0] : leads();
       const head = table.tHead?.offsetHeight ?? 0;
       const sizes = { bar: barHeight(), head, room: scroller.clientWidth, lead: one, "lead-2": two };
+      const found = [next, ...Object.values(sizes)].join();
+      if (found === known && mode() === next) return undefined;
       return () => {
+        known = found;
         shape(next);
         for (const [name, value] of Object.entries(sizes))
           element.style.setProperty(`--ab-private-data-table-${name}`, `${String(value)}px`);
@@ -368,7 +376,7 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     /** Measures again, from the columns side by side. */
     const again = (): void => {
       if (mode() === "stacked") element.setAttribute(DATA_TABLE_ATTRIBUTE, "scrolls");
-      place()?.();
+      together(place);
     };
     scope.onDispose(() => {
       element.removeAttribute(DATA_TABLE_ATTRIBUTE);

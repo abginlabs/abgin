@@ -467,6 +467,23 @@
     --ab-surface-well-fill: var(--jl-well);
     --ab-surface-well-edge: transparent;
     --ab-surface-well-shadow: var(--jl-sink);
+    /* What you type in: as round as a pill, a colored one with a soft line of its color. The focus lights the gel from
+       inside. A field that stands on the page is a bar of clear jelly. */
+    --ab-surface-well-shadow-on:
+      inset 0 2px 7px var(--jl-lo-deep), inset 0 -2px 3px light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.14)),
+      inset 0 0 0 1px var(--jl-rim);
+    --ab-surface-well-share: 0.45;
+    --ab-surface-well-radius: var(--jl-pill);
+    --ab-surface-well-radius-tall: calc(var(--ab-radius-control) * 1.6);
+    --ab-surface-well-halo-blur: 7px;
+    --ab-surface-well-halo-mix: 34%;
+    --ab-surface-well-glow: 20%;
+    --ab-surface-well-cell-edge: var(--jl-lo-deep);
+    --ab-surface-well-cell-sink: 2px;
+    --ab-surface-field-raised: var(--jl-still-sm);
+    --ab-surface-field-lifted: var(--jl-still);
+    --ab-surface-field-cell-edge: var(--jl-rim);
+    --ab-surface-field-cell-cast: var(--jl-drop);
   }
 
   /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. Clear jelly with a little

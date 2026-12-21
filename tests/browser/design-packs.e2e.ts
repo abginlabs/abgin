@@ -110,6 +110,8 @@ for (const pack of packs) {
         await page.locator("html").evaluate((html, t) => {
           html.setAttribute("data-theme", t);
         }, theme);
+        // Fields fade their colors to a new theme: read them once they are there.
+        await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
         for (const { role } of SURFACES) {
           const contrast = await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el));
           expect(Math.min(contrast.black, contrast.white), `${role} text`).toBeGreaterThanOrEqual(4.5);

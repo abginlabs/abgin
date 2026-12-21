@@ -3,19 +3,8 @@
    wide dish with a dashed line. A file in the list is a small raised tile. */
 
 @layer abgin.design {
-  @media not (prefers-contrast: more) {
-    [data-design="neumorphism"]
-      .file-input:not(:user-invalid, [aria-invalid="true"], :disabled, [aria-disabled="true"]) {
-      border-color: color-mix(in oklch, var(--ab-file-input-border) 45%, transparent);
-    }
-  }
-  [data-design="neumorphism"] .file-input:is(:user-invalid, [aria-invalid="true"]) {
-    --ab-private-file-input-ring: var(--nm-sink), inset 0 0 0 1px var(--ab-file-input-border);
-  }
-  [data-design="neumorphism"] .file-input-ghost {
-    --ab-private-file-input-ring: var(--nm-sink-xs);
-  }
   [data-design="neumorphism"] .file-input::file-selector-button {
+    color: var(--ab-file-input-text, var(--ab-color-base-content));
     background-color: var(--nm-bg);
     background-image: var(--nm-sheen);
     box-shadow: var(--nm-raise-xs);

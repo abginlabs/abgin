@@ -69,6 +69,20 @@
       <div class="sheet-body g-settings" id="settings-body"></div>
     </dialog>
 
+    <!-- On a phone the settings of one card open here. -->
+    <dialog class="sheet" id="card-sheet" aria-labelledby="card-sheet-title" closedby="any">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="sheet-header">
+        <div>
+          <button class="sheet-button" type="button" command="close" commandfor="card-sheet" aria-label="Close">
+            <span class="icon" data-icon="close"></span>
+          </button>
+        </div>
+        <h2 id="card-sheet-title" class="sheet-title">Settings</h2>
+      </div>
+      <div class="sheet-body g-settings" id="card-sheet-body"></div>
+    </dialog>
+
     <!-- Ctrl+K (⌘K on a Mac): jump to any component, or change the style. -->
     <dialog class="command" id="jump" aria-label="Jump to a component or a style" closedby="any">
       <input

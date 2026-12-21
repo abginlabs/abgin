@@ -4,6 +4,7 @@
   /* @include text-control */
 
   .textarea {
+    --ab-textarea-radius: var(--ab-field-radius-tall, var(--ab-surface-well-radius-tall, var(--ab-radius-control)));
     min-block-size: calc(var(--ab-textarea-height) * 2);
     padding-block: calc(var(--ab-space) * 2);
     resize: block;

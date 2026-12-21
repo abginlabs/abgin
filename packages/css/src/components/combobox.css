@@ -1,7 +1,13 @@
-/* Combobox: a text field that suggests what to type, from a list that gets shorter as you type, like the suggestions
-   under a search field on iPhone. <div class="combobox"> holds an <input class="input" list="..."> and its <datalist>.
-   Without a script the browser shows the datalist in a popup of its own. @abgin/ui/combobox shows it as a .combobox-list
-   under the field instead, with a .combobox-option for each suggestion, so it looks like the rest of the page. */
+/* Combobox: what people choose from, in a list of the page. <div class="combobox"> holds one of these, and each works
+   without a script as the browser's own control:
+   - An <input class="input" list="..."> and its <datalist>: suggestions, in a .combobox-list under the field, with a
+     .combobox-option for each, like the suggestions under a search field on iPhone.
+   - A <select class="select">, or <select multiple>: @abgin/ui/combobox hides it (.combobox-native) and puts a
+     .combobox-field in its place, which shows the choice, or a chip for each. It opens a .combobox-panel with a search
+     box (.combobox-search), the options in their groups (.combobox-group, .combobox-header), and for many a foot with
+     the count and the actions for all. On a narrow screen the panel is a sheet at the bottom ([data-sheet]).
+   - An <input data-tags>: a .combobox-field with .combobox-tags, a chip for each tag, and a .combobox-type to type in.
+   What matches the search is in a <mark class="combobox-match">. */
 
 @layer abgin.components {
   .combobox {
@@ -56,6 +62,400 @@
   /* The suggestion the arrow keys are on, which Enter puts in the field. */
   .combobox-option[aria-selected="true"] {
     --ab-private-option: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+
+  /* The select or input the script stands in for: still in the form, out of sight. A message of the browser about it
+     points at the bottom of the field. */
+  .combobox:has(> .combobox-native) {
+    position: relative;
+  }
+  .combobox > .combobox-native {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 100%;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(50%);
+  }
+
+  /* The field: an input that holds the choice, or chips. It is one line; the chips that don't fit are counted. */
+  .combobox-field {
+    --ab-private-combobox-arrow: 0.375rem;
+    --ab-private-combobox-end: var(--ab-input-padding, var(--ab-control-padding-md));
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    padding-inline-end: calc(var(--ab-private-combobox-end) * 1.25 + var(--ab-private-combobox-arrow) * 2);
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* The arrow of a select, which turns over while the list is open. */
+  .combobox-field:not(.combobox-tags)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - var(--ab-private-combobox-arrow) / 2);
+    inset-inline-end: calc(var(--ab-private-combobox-end) * 0.75);
+    inline-size: calc(var(--ab-private-combobox-arrow) * 2);
+    block-size: var(--ab-private-combobox-arrow);
+    background:
+      linear-gradient(45deg, transparent 50%, currentcolor 50%) 0 0 / 50% 100% no-repeat,
+      linear-gradient(-45deg, transparent 50%, currentcolor 50%) 100% 0 / 50% 100% no-repeat;
+    transition: rotate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .combobox-field[aria-expanded="true"]::after {
+    rotate: 180deg;
+  }
+  /* Off: quiet chips that can't be taken away. */
+  .combobox-field[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  .combobox-field[aria-disabled="true"] .combobox-chip {
+    color: inherit;
+  }
+  .combobox-field[aria-disabled="true"] .combobox-remove {
+    display: none;
+  }
+  .combobox-value {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .combobox-value > .combobox-picture {
+    margin-inline-end: var(--ab-gap-tight);
+    vertical-align: middle;
+  }
+  .combobox-placeholder {
+    color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
+  }
+  .combobox-chip {
+    max-inline-size: 100%;
+    animation: ab-combobox-pop calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .combobox-chip-text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .combobox-chip > .combobox-picture {
+    --ab-private-combobox-initials: 0.6em;
+  }
+  /* How many more are chosen than show. */
+  .combobox-more {
+    flex: none;
+    color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
+    font-size: var(--ab-text-xs);
+    font-weight: var(--ab-weight-semibold);
+    white-space: nowrap;
+  }
+  .combobox-tags {
+    overflow: visible;
+    cursor: text;
+  }
+  .combobox-type {
+    --ab-private-combobox-type: 6em;
+
+    flex: 1 0 var(--ab-private-combobox-type);
+    min-inline-size: var(--ab-private-combobox-type);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+  }
+  .combobox-type::placeholder {
+    color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
+    opacity: 1;
+  }
+  @keyframes ab-combobox-pop {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+
+  /* The panel: a search box over the options, and for many a foot. */
+  .combobox-panel {
+    --ab-combobox-max-block: 22rem;
+    --ab-private-combobox-glass: 0.9em;
+    --ab-private-combobox-line: 3px;
+    --ab-private-combobox-mark: 0.75em;
+
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+  .combobox-panel:popover-open {
+    display: flex;
+  }
+  .combobox-head {
+    position: relative;
+    flex: none;
+    padding: var(--ab-combobox-inset);
+    padding-block-end: 0;
+  }
+  /* A magnifier at the start of the search box. */
+  .combobox-head::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--ab-combobox-inset) 0;
+    inset-inline-start: calc(var(--ab-combobox-inset) + var(--ab-control-padding-sm) * 0.75);
+    inline-size: var(--ab-private-combobox-glass);
+    block-size: var(--ab-private-combobox-glass);
+    margin-block: auto;
+    background-color: var(--ab-color-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.5-4.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    pointer-events: none;
+  }
+  .combobox-search {
+    padding-inline-start: calc(var(--ab-control-padding-sm) * 0.75 + var(--ab-private-combobox-glass) * 1.55);
+  }
+  .combobox-scroll {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--ab-combobox-inset);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--ab-combobox-inset);
+  }
+  .combobox-group + :is(.combobox-group, .combobox-option),
+  .combobox-option + .combobox-group {
+    margin-block-start: var(--ab-gap-related);
+  }
+  .combobox-header {
+    padding-block: var(--ab-space);
+    padding-inline: calc(var(--ab-control-padding-md) * 0.75);
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-xs);
+    font-weight: var(--ab-weight-semibold);
+  }
+  .combobox-panel .combobox-option {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--ab-gap-tight);
+  }
+  .combobox-text {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  /* The option the arrow keys are on. */
+  .combobox-option[data-active] {
+    --ab-private-option: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+  }
+  /* What is chosen: a row in a list, as in a menu. A wash, a line at the start, heavier text, and a check. */
+  .combobox-panel .combobox-option[aria-selected="true"] {
+    --ab-private-option: color-mix(
+      in oklab,
+      var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%),
+      transparent
+    );
+
+    font-weight: var(--ab-weight-semibold);
+  }
+  .combobox-panel .combobox-option[aria-selected="true"][data-active] {
+    --ab-private-option: color-mix(
+      in oklab,
+      var(--ab-color-primary) calc((var(--ab-state-soft-mix) + var(--ab-state-hover-mix)) * 100%),
+      transparent
+    );
+  }
+  .combobox-panel .combobox-option[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 20%;
+    inset-inline-start: 0;
+    border-inline-start: var(--ab-private-combobox-line) solid var(--ab-color-primary);
+    border-radius: var(--ab-radius-pill);
+  }
+  .combobox-panel .combobox-option[aria-selected="true"]::after {
+    content: "";
+    flex: none;
+    inline-size: var(--ab-private-combobox-mark);
+    block-size: var(--ab-private-combobox-mark);
+    background-color: currentcolor;
+    clip-path: polygon(14% 44%, 0 59%, 41% 100%, 100% 22%, 84% 8%, 39% 69%);
+  }
+  .combobox-option[aria-disabled="true"] {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .combobox-option small {
+    font-weight: var(--ab-weight-regular);
+  }
+  .combobox-picture {
+    --ab-private-combobox-initials: 0.72em;
+    --ab-private-combobox-picture: 2.4em;
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ab-private-combobox-picture);
+    block-size: var(--ab-private-combobox-picture);
+    overflow: hidden;
+    border-radius: var(--ab-radius-indicator);
+    font-size: var(--ab-private-combobox-initials);
+    font-weight: var(--ab-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .combobox-picture > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .combobox-avatar {
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-color-primary) 16%, transparent);
+    color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-primary));
+  }
+  /* What matches the search. */
+  .combobox-match {
+    border-radius: var(--ab-radius-indicator);
+    background-color: color-mix(in oklab, var(--ab-color-primary) 22%, transparent);
+    color: inherit;
+    font-weight: var(--ab-weight-semibold);
+  }
+  .combobox-empty,
+  .combobox-loading {
+    margin: 0;
+    padding: var(--ab-gap-group) var(--ab-gap-related);
+    color: var(--ab-color-muted);
+    text-align: center;
+  }
+  .combobox-empty:empty {
+    display: none;
+  }
+  .combobox-loading::before,
+  .combobox-list[aria-busy="true"]:not(.combobox-panel)::after {
+    --ab-private-combobox-spin: 1em;
+
+    content: "";
+    display: inline-block;
+    inline-size: var(--ab-private-combobox-spin);
+    block-size: var(--ab-private-combobox-spin);
+    margin-inline-end: var(--ab-gap-tight);
+    border: calc(var(--ab-border-width) * 2) solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: var(--ab-radius-pill);
+    vertical-align: middle;
+    animation: ab-spin var(--ab-duration-loop) linear infinite;
+  }
+  .combobox-list[aria-busy="true"]:not(.combobox-panel)::after {
+    display: block;
+    margin: var(--ab-gap-tight) auto;
+    color: var(--ab-color-muted);
+  }
+  /* The row that asks for more. */
+  .combobox-load {
+    display: block;
+    inline-size: 100%;
+    min-block-size: max(calc(var(--ab-control-height-md) * 0.85), var(--ab-target-min));
+    margin: 0;
+    padding-inline: calc(var(--ab-control-padding-md) * 0.75);
+    border: 0;
+    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-combobox-radius) - var(--ab-combobox-inset)));
+    background: transparent;
+    color: var(--ab-color-primary);
+    font: inherit;
+    font-weight: var(--ab-weight-semibold);
+    text-align: center;
+    cursor: pointer;
+  }
+  li.combobox-load {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (hover: hover) {
+    button.combobox-load:hover {
+      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  .combobox-foot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-tight) var(--ab-combobox-inset);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+  }
+  .combobox-count {
+    margin-inline-end: auto;
+    color: var(--ab-color-muted);
+    font-size: var(--ab-text-xs);
+  }
+
+  /* On a narrow screen: a sheet at the bottom, the search at its top, over a dimmed page. */
+  .combobox-panel[data-sheet] {
+    --ab-combobox-radius: var(--ab-radius-container);
+    --ab-private-combobox-sheet: 36rem;
+    --ab-private-combobox-grab: 2.25rem;
+    --ab-private-combobox-grab-thick: 0.3125rem;
+
+    position: fixed;
+    inset: auto 0 0;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: none;
+    max-block-size: min(85dvb, var(--ab-private-combobox-sheet));
+    margin: 0;
+    padding-block-end: env(safe-area-inset-bottom, 0);
+    border-block-end: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    transition:
+      translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .combobox-panel[data-sheet]:not(:popover-open) {
+    translate: 0 100%;
+    scale: 1;
+  }
+  @starting-style {
+    .combobox-panel[data-sheet]:popover-open {
+      translate: 0 100%;
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @supports (position-area: block-end) {
+    .combobox-panel[data-sheet] {
+      position-area: none;
+      margin: 0;
+    }
+  }
+  .combobox-panel[data-sheet]::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    inline-size: var(--ab-private-combobox-grab);
+    block-size: var(--ab-private-combobox-grab-thick);
+    margin-block-start: var(--ab-gap-tight);
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, var(--ab-color-base-content) 28%, transparent);
+  }
+  .combobox-panel[data-sheet]::backdrop {
+    background-color: color-mix(in oklab, var(--ab-color-scrim) 70%, transparent);
   }
 
   @media (pointer: coarse) {

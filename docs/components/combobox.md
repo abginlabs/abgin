@@ -56,6 +56,9 @@ not on the list. To make them pick from a fixed set, use a [select](select.md) o
 - Escape, Tab, or a click anywhere else closes the list. Escape in a [modal](modal.md) closes only the list, and the
   next Escape closes the modal.
 - When nothing matches, or the only match is already in the field, the list stays closed.
+- Only this list shows. The script takes the `list` off the field, and sets `autocomplete="abgin-off"` on every
+  field it types in: Chrome and Firefox show saved addresses over a field they take for a city even with `"off"`, and a
+  value they don't know stops them. An `autocomplete` of your own, other than `"off"`, stays.
 
 ## Suggestions with a detail
 
@@ -96,6 +99,18 @@ Element: a `<div>` around an `<input list>` and its `<datalist>`. JavaScript: op
 | `combobox` | Base class, on the `<div>` around the field and its datalist. |
 | `combobox-list` | The list under the field. The script makes it; you never write it. |
 | `combobox-option` | One suggestion in the list. The script makes these too. |
+| `combobox-field` | The field the script puts in place of a select, or around tags. |
+| `combobox-value`, `combobox-placeholder` | What the field of a select shows: the choice, or the words for none. |
+| `combobox-chip`, `combobox-chip-text`, `combobox-remove` | A chip for each choice or tag, and its remove button. |
+| `combobox-more` | How many more are chosen than the field shows. |
+| `combobox-tags`, `combobox-type` | The field of tags, and the input you type them in. |
+| `combobox-native` | The select or input the script stands in for, still in the form. |
+| `combobox-panel`, `combobox-head`, `combobox-search`, `combobox-scroll` | The panel of a select, its search box, and the part that scrolls. |
+| `combobox-group`, `combobox-header`, `combobox-text` | A group of options with its header, and the words of an option. |
+| `combobox-picture`, `combobox-avatar` | The picture of an option, round for a person. |
+| `combobox-match` | What matches the search. |
+| `combobox-empty`, `combobox-loading`, `combobox-load` | No matches, waiting for your application, and the row that asks for more. |
+| `combobox-foot`, `combobox-count` | Under the options of a select of many: how many, and the actions for all. |
 
 The field is an [input](input.md), so its classes work as usual: `input-sm` for a smaller field, `input-error` for
 one with a problem.

@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-design="jelly"] .search-icon {
-    color: var(--jl-soft-ink);
+    color: var(--ab-private-field-muted, var(--jl-soft-ink));
   }
 }

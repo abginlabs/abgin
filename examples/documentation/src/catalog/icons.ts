@@ -8,6 +8,11 @@ interface IconShape {
 }
 
 const ICONS: Readonly<Record<string, IconShape>> = {
+  calendar: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4.5 9.5h15M8 3.5v3M16 3.5v3M6.5 5h11a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
   plus: {
     viewBox: "0 0 24 24",
     fill: "none",

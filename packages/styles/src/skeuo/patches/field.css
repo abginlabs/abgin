@@ -1,0 +1,50 @@
+/* Field looks, Skeuo: field-filled is a wide slot with a strip of lamps along its floor, field-underline a track milled
+   under the text, field-outline a bezel screwed on around it, and the solo looks are plates that stand on the chassis.
+   With the focus the lamp in the edge, or in the track, lights up. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .field-filled {
+    --ab-field-fill: var(--sk-groove);
+    --ab-field-cell: var(--sk-groove);
+    --ab-field-cell-sink: 2px;
+    --ab-field-cell-edge: var(--sk-edge);
+    --ab-field-fill-hover: initial;
+    /* Its edge lies outside, so the lamps along the floor are not covered. */
+    --ab-field-depth: inset 0 2px 5px var(--sk-lo-deep), 0 0 0 1px var(--sk-edge), 0 2px 0 var(--sk-hi);
+    --ab-field-depth-on: var(--ab-field-depth);
+    --ab-field-radius: calc(var(--ab-radius-control) * 0.7);
+    --ab-field-foot: 1;
+    --ab-field-rule: transparent;
+    --ab-field-line-lit: 3px;
+    --ab-field-glow: 20%;
+  }
+  [data-design="skeuo"] .field-underline {
+    --ab-field-radius: var(--ab-radius-control);
+    --ab-field-radius-tall: var(--ab-radius-control);
+    --ab-field-rule: var(--ab-color-border-strong);
+    --ab-field-line-size: 4px;
+    --ab-field-line-lit: 3px;
+    --ab-field-groove: linear-gradient(var(--sk-lo-deep) 0 1.5px, var(--sk-groove) 1.5px 3px, var(--sk-hi) 3px);
+    --ab-field-glow: 22%;
+  }
+  [data-design="skeuo"] .field-outline {
+    --ab-field-cell: var(--sk-plate-face);
+    --ab-field-cell-edge: var(--sk-edge);
+    --ab-field-edge: transparent;
+    --ab-field-share: 0.35;
+    --ab-field-depth:
+      0 0 0 1px var(--sk-edge), 0 2px 4px -1px var(--sk-drop), inset 0 1px 0 1px var(--sk-hi),
+      inset 0 0 0 3px var(--sk-plate-bottom), inset 0 0 0 4px var(--sk-edge), inset 0 4px 4px 1px var(--sk-lo-deep);
+    --ab-field-depth-on: var(--ab-field-depth);
+  }
+  [data-design="skeuo"] .field-ghost {
+    --ab-field-cell: var(--sk-well);
+    --ab-field-depth-on: var(--sk-sink-sm);
+  }
+  [data-design="skeuo"] .field-solo-filled {
+    --ab-field-fill: var(--sk-plate-bottom);
+    --ab-field-cell: var(--sk-plate-bottom);
+    --ab-field-depth: var(--sk-plate-xs);
+    --ab-field-cell-cast: transparent;
+  }
+}

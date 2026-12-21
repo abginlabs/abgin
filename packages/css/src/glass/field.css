@@ -1,0 +1,75 @@
+/* The looks of a field, glass: the solo ones are slabs of frosted glass that float over the page, with a rim that gets
+   brighter while you type. field-filled and field-outline are flat panes of it, so what you type never stands on a busy
+   picture. field-underline and field-ghost get a thin film of it for the same reason. In a glass surface they have no
+   glass of their own. With the glass weight 0 everything is as in Standard. */
+
+@layer abgin.design {
+  .field-solo,
+  .field-solo-filled,
+  .field-solo-inverted {
+    --ab-private-field-slab: var(
+      --ab-private-in-glass,
+      color-mix(
+        in oklab,
+        var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%),
+        var(--ab-surface-container-fill, var(--ab-color-base-100))
+      )
+    );
+    --ab-private-field-slab-rim:
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0
+        color-mix(in oklab, white calc(var(--ab-material-edge-strength) * 100%), transparent),
+      inset 0 0 0 var(--ab-material-edge-width)
+        color-mix(in oklab, white calc(var(--ab-material-edge-strength) * 100%), transparent),
+      0 6px 18px -8px oklch(0% 0 0 / 0.4);
+    --ab-private-field-slab-rim-on:
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0 white,
+      inset 0 0 0 1px color-mix(in oklab, white 70%, transparent), 0 12px 28px -10px oklch(0% 0 0 / 0.5);
+    --ab-field-depth: var(--ab-private-field-slab-rim, var(--ab-surface-field-raised, 0 0 #0000));
+    --ab-field-depth-on: var(
+      --ab-private-field-slab-rim-on,
+      var(--ab-surface-field-lifted, 0 6px 16px -6px light-dark(oklch(20% 0.02 255 / 0.3), oklch(0% 0 0 / 0.7)))
+    );
+    --ab-surface-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+  }
+  .field-filled,
+  .field-outline {
+    --ab-private-field-pane: var(
+      --ab-private-in-glass,
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill)
+    );
+    --ab-surface-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+  }
+  .field-filled {
+    --ab-field-fill: color-mix(in oklab, var(--ab-color-base-content) 7%, var(--ab-private-field-pane, transparent));
+    --ab-field-fill-hover: color-mix(
+      in oklab,
+      var(--ab-color-base-content) 10%,
+      var(--ab-private-field-pane, transparent)
+    );
+  }
+  .field-outline {
+    --ab-field-fill: var(--ab-private-field-pane, transparent);
+  }
+  .field-underline,
+  .field-ghost {
+    --ab-private-field-film: var(
+      --ab-private-in-glass,
+      var(--ab-private-if-glass) var(--ab-private-if-transparent)
+        color-mix(in oklab, var(--ab-material-text-fill) 62%, transparent)
+    );
+    --ab-field-fill: var(--ab-private-field-film, transparent);
+    --ab-surface-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+  }
+  .field-ghost {
+    --ab-field-fill-hover: var(--ab-private-field-film, initial);
+  }
+  .field-solo,
+  .field-solo-inverted {
+    --ab-field-cell: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    --ab-field-fill: var(--ab-private-field-slab);
+  }
+  .field-solo-filled {
+    --ab-field-depth: 0 0 #0000;
+    --ab-field-fill-on: var(--ab-private-field-slab);
+  }
+}

@@ -2,21 +2,8 @@
    line. */
 
 @layer abgin.design {
-  [data-design="clay"] .file-input {
-    --ab-file-input-radius: var(--cl-pill);
-  }
-  @media not (prefers-contrast: more) {
-    [data-design="clay"] .file-input:not(:user-invalid, [aria-invalid="true"], :disabled, [aria-disabled="true"]) {
-      border-color: color-mix(in oklch, var(--ab-file-input-border) 45%, transparent);
-    }
-  }
-  [data-design="clay"] .file-input:is(:user-invalid, [aria-invalid="true"]) {
-    --ab-private-file-input-ring: var(--cl-sink), inset 0 0 0 1px var(--ab-file-input-border);
-  }
-  [data-design="clay"] .file-input-ghost {
-    --ab-private-file-input-ring: var(--cl-sink-sm);
-  }
   [data-design="clay"] .file-input::file-selector-button {
+    color: var(--ab-file-input-text, var(--ab-color-base-content));
     border-radius: var(--ab-radius-pill);
     background-color: var(--cl-white);
     background-image: var(--cl-face);

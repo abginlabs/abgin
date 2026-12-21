@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Inputs
+
+- A new component, `input-group`, puts things inside a field: an icon, a unit, a currency, a country code, a button, a
+  spinner or a check. All of it has one border and one focus ring, in every style. The label can stand inside the field and
+  move up. See [the page](docs/components/input-group.md).
+- With `@abgin/ui/input-group` a button shows a password, clears a field or copies it, a counter counts, and a textarea
+  grows with its text. `@abgin/ui/input-rules` ticks off what a password needs while people type.
+- `field-validate` shows an error only once a field is wrong, and `@abgin/ui/field` writes it in your words.
+  `field-optional` is a quiet "Optional" for a label.
+- `@abgin/ui/input-format` writes numbers, money, dates, times, phones, cards and postcodes the way people read them
+  while they type, in the marks and calendar of the language, and the form still gets the plain value. `data-mask` is a
+  pattern of your own. Persian and Arabic digits are read everywhere. Without the script the field is the browser's own.
+  See [typing with a format](docs/components/input-group.md#typing-with-a-format).
+- Fields have eight looks: `field-box` (the default), `field-filled`, `field-outline`, `field-underline`, `field-ghost`,
+  `field-solo`, `field-solo-filled` and `field-solo-inverted`. One class on a control, a group, a `.field` or a whole
+  form gives every field in it the look: inputs, textareas, selects, comboboxes, searches, steppers, file inputs, code
+  entry and input groups. Each style draws them in its own material. See [the looks](docs/components/field.md#looks).
+- A field lights up from the point where it was touched, its label glides up (into a gap in the edge in
+  `field-outline`), and a field left with a wrong value gives one short nudge. With reduced motion only colors fade.
+- Breaking: `input-outline`, `input-ghost`, `select-outline`, `select-ghost`, `textarea-outline`, `textarea-ghost`,
+  `file-input-outline` and `file-input-ghost` are gone. Use `field-outline` or `field-ghost` on the control instead.
+
 ### Data table
 
 - A new component, `data-table`, for rows people work with. It sorts, chooses rows, searches, filters, pages, opens rows,
@@ -11,6 +33,8 @@
 - In a data table, people choose which columns show from a menu, drag the end of a title to make a column wider, and sort
   by several columns with Shift. Rows can stand in groups with a title that stays in view and their sums. The table tells
   your application what people chose with `abgin:columns`.
+- A page with dozens of data tables opens at once. The tables measured one after the other, which could hold up a page for a
+  minute. The page numbers now also follow when a table gets narrower.
 - The stripes of `table-zebra` count only the rows that show, and a chosen row keeps its color on every line in Clay,
   Jelly, Neumorphism and Skeuo too.
 

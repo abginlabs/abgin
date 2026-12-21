@@ -23,6 +23,10 @@ body {
 .s-dials {
   gap: 0.5rem 1rem;
 }
+/* The field look is a select: as wide as its words, as the dials beside it are. */
+.s-dials > .select {
+  inline-size: auto;
+}
 
 .s-main {
   display: grid;
@@ -137,4 +141,15 @@ body {
 
 .data-table {
   --ab-data-table-top: var(--s-bar, 0px);
+}
+
+/* Every kind of field side by side, in the look the dial picks. */
+.s-part:has(.s-look-row) {
+  grid-column: 1 / -1;
+}
+.s-look-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+  gap: var(--ab-gap-group);
+  align-items: start;
 }

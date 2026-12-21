@@ -1,0 +1,25 @@
+/* A field that is a bar of glass (NAME: a search field, a stepper), glass `lite` material: the fill for text of any kind
+   (D-89). Inside a glass surface it has no material of its own, and a look from field.css brings its own. With the glass
+   weight 0 every value is the standard one. */
+.NAME {
+  --ab-NAME-bg: var(
+    --ab-field-fill,
+    var(
+      --ab-private-in-glass,
+      color-mix(in oklab, var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%), var(--ab-private-NAME-fill))
+    )
+  );
+  --ab-private-NAME-edge: var(--ab-private-in-glass, var(--ab-private-control-edge));
+  --ab-private-field-rest: var(
+    --ab-field-depth,
+    var(--ab-NAME-shadow, var(--ab-private-NAME-edge, var(--ab-surface-well-shadow, 0 0 #0000)))
+  );
+  --ab-private-text-contrast: var(--ab-material-text-contrast);
+  --ab-private-glass-fill: color-mix(
+    in oklab,
+    var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%),
+    transparent
+  );
+
+  backdrop-filter: var(--ab-surface-field-backdrop, var(--ab-private-in-glass, var(--ab-private-bar-filter)));
+}
