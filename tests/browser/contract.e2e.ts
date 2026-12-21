@@ -28,9 +28,10 @@ const SIZES = ["xs", "sm", "md", "lg", "xl"];
 const DIST = "/packages/css/dist";
 
 // A color class that looks exactly like the component without one, although the default is not that color: a neutral
-// toast keeps the strong border of the plain toast.
+// toast keeps the strong border of the plain toast. The − and + of a neutral stepper take the text color, as the plain
+// stepper's do: the neutral color is too faint for a symbol to read on the capsule.
 // The box is the look of a field without a class.
-const LOOKS_LIKE_DEFAULT = ["toast-neutral", "field-box"];
+const LOOKS_LIKE_DEFAULT = ["toast-neutral", "stepper-neutral", "field-box"];
 
 /** Markup of one component with the given classes. Elements marked `probe` are read along with the root. */
 function markup(c: Published, cls: string): string {
