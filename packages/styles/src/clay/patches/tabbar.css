@@ -11,7 +11,7 @@
   }
   /* The current tab keeps its color: it takes less of the ink than small colored text does. */
   [data-design="clay"] .tabbar {
-    --ab-private-tabbar-ink: 35%;
+    --ab-private-tabbar-ink: calc(var(--cl-ink-all) - 39% * var(--ab-private-dark));
   }
   [data-design="clay"] .tabbar-search {
     background-image: var(--cl-face);

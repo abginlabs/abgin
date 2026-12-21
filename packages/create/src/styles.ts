@@ -1,6 +1,8 @@
 // The looks a new app can start in, and what each one changes in a starter. Standard and Glass are part of @abgin/css.
 // The others come from @abgin/styles: a stylesheet, a small script for the moving light, and for two of them a font.
 
+import { createTheme, formatOklch, parseColor, type TokenData } from "@abgin/css/theme";
+
 export interface StyleInfo {
   /** What you pass as `style`, and the value of `data-design`: `standard`, `glass`, `clay`, ... */
   readonly name: string;
@@ -17,10 +19,19 @@ interface Style extends StyleInfo {
    * The style has a main color of its own, so a brand color has to be put into it. `both`: one color for light and dark.
    */
   readonly ownColors?: "each" | "both";
+  /** The share of ink a bright brand color needs as text, in the words of the style. */
+  readonly brightInk?: readonly string[];
   /** The line under the look switch of the phone app, and the words in Persian. */
   readonly note: string;
   readonly persian: { readonly title: string; readonly note: string };
 }
+
+/** From this lightness on, a color is bright: dark letters read on it, white ones don't. */
+const BRIGHT = 0.72;
+/** The lightness of the styles' own main colors, in light and in dark. */
+const DEEPEST = 0.48;
+const LIGHTEST = 0.77;
+const TOKENS = ["--ab-color-primary", "--ab-color-primary-content"] as const;
 
 const GLASS: Style = {
   name: "glass",
@@ -56,6 +67,7 @@ export const STYLES: readonly Style[] = [
     extra: true,
     nunito: true,
     ownColors: "each",
+    brightInk: ["--cl-ink-all: calc(62% + 12% * var(--ab-private-dark));"],
     note: "Clay turns buttons and cards into puffy modelling clay.",
     persian: { title: "خمیری", note: "در حالت خمیری، دکمه‌ها و کارت‌ها مثل خمیر بازی پف‌دار می‌شوند." },
   },
@@ -66,6 +78,7 @@ export const STYLES: readonly Style[] = [
     extra: true,
     nunito: true,
     ownColors: "both",
+    brightInk: ["--jl-ink-all: calc(62% + 8% * var(--ab-private-dark));"],
     note: "Jelly turns buttons into see-through sweets that wobble when you press them.",
     persian: { title: "ژله‌ای", note: "در حالت ژله‌ای، دکمه‌ها مثل ژله شفاف‌اند و با فشار دادن می‌لرزند." },
   },
@@ -75,6 +88,7 @@ export const STYLES: readonly Style[] = [
     description: "Studio hardware: keys that travel, knobs, and metal plates.",
     extra: true,
     ownColors: "each",
+    brightInk: ["--ab-private-ink-primary: calc(70% - 10% * var(--ab-private-dark));", "--sk-ink-share: 60%;"],
     note: "Skeuo turns the app into studio hardware, with keys that travel when you press them.",
     persian: {
       title: "اسکئو",
@@ -139,21 +153,29 @@ export function restyle(files: Readonly<Record<string, string>>, style: Style): 
   return out;
 }
 
-/** The brand color inside a style that has a main color of its own: added to theme.css, or nothing. */
-export function brandInStyle(
-  style: Style,
-  light: Readonly<Record<string, string>>,
-  dark: Readonly<Record<string, string>>,
-): string {
-  if (!style.ownColors) return "";
-  const line = (token: string): string => {
-    const value = light[token] ?? "";
-    return `    ${token}: ${style.ownColors === "both" ? value : `light-dark(${value}, ${dark[token] ?? ""})`};\n`;
+/**
+ * The brand color inside a style that has a main color of its own: added to theme.css, or nothing. Light and shadow fall on
+ * the letters of a style, so the color goes as deep as the style's own (or, in dark, as light). A bright color such as
+ * yellow keeps its dark letters, and takes more of the text color where it is text itself.
+ */
+export function brandInStyle(style: Style, color: string, data: TokenData): string {
+  const brand = parseColor(color);
+  if (!style.ownColors || !brand) return "";
+  const pick = (l: number, scheme: "light" | "dark"): readonly string[] => {
+    const { tokens } = createTheme({ primary: formatOklch({ ...brand, l }) }, data)[scheme];
+    return TOKENS.map((token) => tokens[token] ?? "");
   };
+  const bright = brand.l >= BRIGHT;
+  const light = pick(bright ? brand.l : Math.min(brand.l, DEEPEST), "light");
+  const dark = pick(Math.max(brand.l, LIGHTEST), "dark");
+  const lines = TOKENS.map((token, i) => {
+    const day = light[i] ?? "";
+    return `${token}: ${style.ownColors === "both" ? day : `light-dark(${day}, ${dark[i] ?? ""})`};`;
+  });
   return (
     `\n/* ${style.title} has colors of its own. This puts your brand color in place of its main one. */\n` +
     "@layer abgin.design {\n" +
-    `  [data-design="${style.name}"], [data-design="${style.name}"] [data-theme] {\n` +
-    `${line("--ab-color-primary")}${line("--ab-color-primary-content")}  }\n}\n`
+    `  [data-design="${style.name}"], [data-design="${style.name}"] :is([data-theme], [data-material]) {\n` +
+    `${[...lines, ...(bright ? (style.brightInk ?? []) : [])].map((line) => `    ${line}\n`).join("")}  }\n}\n`
   );
 }
