@@ -11,8 +11,8 @@
   }
   [data-design="jelly"] .appbar-group {
     --ab-appbar-shadow: var(--jl-sink-sm);
-    gap: 0.25rem;
-    padding: 0.25rem;
+    gap: var(--ab-gap-tight);
+    padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
     background-image: none;
   }
   [data-design="jelly"] .appbar-group > .appbar-button {

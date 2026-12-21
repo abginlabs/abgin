@@ -4,7 +4,7 @@
 @layer abgin.components {
   .field {
     --ab-field-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-field-gap: calc(var(--ab-space) * 1.5);
+    --ab-field-gap: var(--ab-gap-tight);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -42,7 +42,7 @@
   /* The message and its mark carry the error; the color only adds to them. */
   .field-error {
     display: flex;
-    gap: calc(var(--ab-space) * 1.5);
+    gap: var(--ab-gap-tight);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
     font-weight: var(--ab-weight-medium);
   }
@@ -75,7 +75,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    column-gap: calc(var(--ab-space) * 2.5);
+    column-gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
   }
   .field-inline > .field-label {

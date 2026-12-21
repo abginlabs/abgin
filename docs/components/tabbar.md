@@ -126,7 +126,7 @@ page load it is already in place. With reduced motion the lens and the bar chang
 | `--ab-tabbar-bg` | the page color | The fill of the bar. Glass makes it see-through |
 | `--ab-tabbar-shadow` | `--ab-elevation-2` | The shadow |
 | `--ab-tabbar-inset` | `0.25rem` | The space between the edge of the bar and the tabs |
-| `--ab-tabbar-gap` | `0.75rem` | The space between the bar and the button or accessory beside it |
+| `--ab-tabbar-gap` | `--ab-gap-related` (8px) | The space between the bar and the button or accessory beside it |
 
 ## Disabled
 

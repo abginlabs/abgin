@@ -18,7 +18,7 @@
     --ab-calendar-day: 2.75rem;
     /* The widest the calendar gets when its box stretches, as in a form; the days spread out up to there. */
     --ab-calendar-max: 28rem;
-    --ab-calendar-gap: calc(var(--ab-space) * 2);
+    --ab-calendar-gap: var(--ab-gap-related);
     --ab-calendar-chevron: 1.25rem;
     --ab-calendar-color: var(--ab-color-primary);
     --ab-calendar-content: var(--ab-color-primary-content);

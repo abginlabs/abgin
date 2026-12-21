@@ -73,7 +73,7 @@ fields stay readable instead of fading, so people can still read what was entere
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-field-font-size` | `--ab-control-text-md` | The size of the label. The error is a little smaller. The size classes set it |
-| `--ab-field-gap` | `6px` | The space between the label, the control, and the hint |
+| `--ab-field-gap` | `--ab-gap-tight` (6px) | The space between the label, the control, and the hint |
 
 ## Do and don't
 

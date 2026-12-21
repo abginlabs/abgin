@@ -6,7 +6,7 @@
 
 @layer abgin.components {
   .swipe {
-    --ab-swipe-gap: calc(var(--ab-space) * 2);
+    --ab-swipe-gap: var(--ab-gap-related);
     --ab-swipe-padding: calc(var(--ab-space) * 2);
     --ab-swipe-action-size: 4.5rem;
     --ab-swipe-radius: var(--ab-radius-pill);

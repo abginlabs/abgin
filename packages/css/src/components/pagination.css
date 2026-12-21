@@ -14,7 +14,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 1);
+    gap: var(--ab-gap-tight);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -23,7 +23,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--ab-space) * 1);
+    gap: var(--ab-gap-tight);
     min-block-size: max(var(--ab-pagination-height), var(--ab-pagination-target));
     min-inline-size: max(var(--ab-pagination-height), var(--ab-pagination-target));
     margin: 0;
