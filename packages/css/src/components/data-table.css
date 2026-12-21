@@ -1,0 +1,281 @@
+/* Data table: <section class="data-table"> with a .data-table-bar for the title and its actions, and a .table in its
+   .table-scroll. The section is the region here, so the bar, the head and the rows are one group on one surface.
+   @abgin/ui/data-table sorts, chooses rows, and says in data-abgin-data-table which shape fits: "fits" (the head stays at
+   the top of the page), "scrolls" (the table scrolls in its own box), or "stacked" (a phone: each row is a block).
+   Without the script it is a table that scrolls sideways. */
+
+@layer abgin.components {
+  .data-table {
+    /* Where the bar and the head stop at the top: under an app bar of yours, say. */
+    --ab-data-table-top: 0px;
+    /* How tall the box may get when the table scrolls in it. */
+    --ab-data-table-height: 80dvh;
+    --ab-private-data-table-pad: calc(var(--ab-space) * 4);
+    /* The fill of a region can be see-through, and rows pass under the bar and the head: a solid color lies below it. */
+    --ab-private-data-table-ground: var(--ab-surface-region-fill, var(--ab-color-region));
+
+    position: relative;
+    isolation: isolate;
+    max-inline-size: 100%;
+    overflow: clip;
+    border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-surface-region-fill, var(--ab-color-region));
+    box-shadow: var(--ab-surface-region-shadow, none);
+    color: var(--ab-color-base-content);
+  }
+
+  /* The bar: the title with what you can do here, or, while rows are chosen, how many and what you can do with them. One
+     takes the place of the other at the same height, so the rows don't move. */
+  .data-table-bar {
+    position: sticky;
+    inset-block-start: var(--ab-data-table-top);
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    box-sizing: border-box;
+    min-block-size: calc(var(--ab-control-height-sm) + var(--ab-gap-related) * 2);
+    padding-block: var(--ab-gap-related);
+    padding-inline: var(--ab-private-data-table-pad);
+    background: linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground))
+      var(--ab-color-base-100);
+  }
+  .data-table:has(> .data-table-selection:not([hidden])) > .data-table-bar:not(.data-table-selection) {
+    display: none;
+  }
+  .data-table-title,
+  .data-table-count {
+    margin: 0;
+    font-size: var(--ab-text-md);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-normal);
+  }
+  .data-table-count {
+    font-variant-numeric: tabular-nums;
+  }
+  /* The actions stand at the end, as one group apart from the title or the count. They wrap together. */
+  .data-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    margin-inline-start: auto;
+  }
+  /* Beside the count, since it undoes what the count says. */
+  .data-table-clear {
+    flex: none;
+  }
+  .data-table-selection:not([hidden]) {
+    animation: ab-data-table-bar calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @keyframes ab-data-table-bar {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* The section is the surface, so the table's own box draws nothing. */
+  .data-table > .table-scroll {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .data-table > .table-scroll:focus-visible {
+    outline-offset: calc(var(--ab-focus-width) * -1);
+  }
+  .data-table[data-abgin-data-table="fits"] > .table-scroll,
+  .data-table[data-abgin-data-table="stacked"] > .table-scroll {
+    overflow: visible;
+  }
+  /* The head stays inside the box here, so the bar stays with the box: over the page it would cover the head. */
+  .data-table[data-abgin-data-table="scrolls"] > .data-table-bar {
+    position: relative;
+    inset-block-start: auto;
+  }
+  .data-table[data-abgin-data-table="scrolls"] > .table-scroll {
+    max-block-size: var(--ab-data-table-height);
+    overflow: auto;
+  }
+
+  /* Lines that belong to their cells: with shared lines the head would leave its own behind as it stays. */
+  .data-table .table {
+    border-collapse: separate;
+    background: none;
+  }
+  .data-table .table :is(th, td) {
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .data-table .table > thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: linear-gradient(var(--ab-private-data-table-ground), var(--ab-private-data-table-ground))
+      var(--ab-color-base-100);
+    color: var(--ab-color-muted);
+  }
+  .data-table:is([data-abgin-data-table="fits"], [data-abgin-data-table="stacked"]) .table > thead {
+    inset-block-start: calc(var(--ab-data-table-top) + var(--ab-private-data-table-bar, 0px));
+  }
+
+  /* Numbers line up at the end, digit under digit. */
+  .data-table .table .data-table-end {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* The checkbox of a row. It stands close to the text it belongs to. */
+  .data-table .table .data-table-select {
+    inline-size: 0;
+    padding-inline-end: 0;
+    cursor: pointer;
+  }
+  .data-table-select > .checkbox {
+    vertical-align: middle;
+  }
+
+  /* A title that sorts: the whole cell is the button, and its letters stay where the title's were. */
+  .data-table .table th:has(> .data-table-sort) {
+    padding: 0;
+  }
+  .data-table-sort {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--ab-target-min);
+    margin: 0;
+    padding-block: var(--ab-table-padding-block);
+    padding-inline: var(--ab-table-padding-inline);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    text-shadow: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .data-table-end > .data-table-sort {
+    flex-direction: row-reverse;
+  }
+  .data-table-sort:focus-visible {
+    outline-offset: calc(var(--ab-focus-width) * -1);
+    box-shadow: none;
+  }
+  /* Two small arrows where a column can sort, one where it does. The shape says it, besides the darker letters. */
+  .data-table-sort::after {
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9l5-5 5 5M7 15l5 5 5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    content: "";
+  }
+  .data-table .table th[aria-sort],
+  .data-table-sort:hover {
+    color: var(--ab-color-base-content);
+  }
+  th:is([aria-sort="ascending"], [aria-sort="descending"]) > .data-table-sort::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4M5 11l7-7 7 7'/%3E%3C/svg%3E");
+    transition: rotate calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  th[aria-sort="descending"] > .data-table-sort::after {
+    rotate: 180deg;
+  }
+
+  /* A phone: each row is a block with its title first, then a line for each value, the column's title in front of it. */
+  .data-table[data-abgin-data-table="stacked"] .table,
+  .data-table[data-abgin-data-table="stacked"] .table > :is(thead, tbody, tfoot) {
+    display: block;
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > caption {
+    display: block;
+  }
+  /* The head becomes one row of what you can sort by, which scrolls sideways when it has to. */
+  .data-table[data-abgin-data-table="stacked"] .table > thead > tr {
+    display: flex;
+    overflow-x: auto;
+    border-block-end: var(--ab-border-width-strong) solid var(--ab-table-border);
+    scrollbar-width: none;
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > thead > tr > * {
+    flex: none;
+    align-content: center;
+    inline-size: auto;
+    border: 0;
+  }
+  .data-table[data-abgin-data-table="stacked"]
+    .table
+    > thead
+    > tr
+    > :not(.data-table-select, :has(> .data-table-sort)) {
+    display: none;
+  }
+  .data-table[data-abgin-data-table="stacked"] .data-table-sort {
+    flex-direction: row;
+    padding-inline: var(--ab-gap-related);
+  }
+  /* The first title starts where the titles of the rows do. */
+  .data-table[data-abgin-data-table="stacked"]
+    .table
+    > thead
+    > tr
+    > :is(:first-child, .data-table-select + *)
+    > .data-table-sort {
+    padding-inline-start: var(--ab-table-padding-inline);
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block-end: var(--ab-border-width) solid var(--ab-table-border);
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr:has(> .data-table-select) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody:last-child > tr:last-child {
+    border-block-end-width: 0;
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > * {
+    display: flex;
+    grid-column: -2 / -1;
+    justify-content: space-between;
+    gap: var(--ab-gap-group);
+    padding-block: calc(var(--ab-gap-tight) / 2);
+    border: 0;
+    text-align: end;
+    white-space: normal;
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > .data-table-select {
+    grid-row: 1 / span 24;
+    grid-column: 1;
+    align-items: flex-start;
+    inline-size: auto;
+  }
+  /* The room above and below a row is in its cells, so the tint of a chosen row fills it. */
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > :is(:first-child, .data-table-select + *) {
+    padding-block-start: var(--ab-table-padding-block);
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > :last-child {
+    padding-block-end: var(--ab-table-padding-block);
+  }
+  .data-table[data-abgin-data-table="stacked"] .table > tbody > tr > [data-label]::before {
+    flex: none;
+    color: var(--ab-color-muted);
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    text-align: start;
+  }
+
+  @media (forced-colors: active) {
+    .data-table-sort::after {
+      background-color: ButtonText;
+    }
+  }
+}

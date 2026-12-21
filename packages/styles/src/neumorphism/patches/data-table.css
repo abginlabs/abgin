@@ -1,0 +1,10 @@
+/* Data table, Neumorphism: one raised slab holds the bar, the head and the rows, so the table's own box draws nothing. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .data-table {
+    border-radius: calc(var(--ab-radius-container) * 0.8);
+  }
+  [data-design="neumorphism"] .data-table > .table-scroll {
+    border-radius: 0;
+  }
+}

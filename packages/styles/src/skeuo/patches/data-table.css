@@ -1,0 +1,12 @@
+/* Data table, Skeuo: one plate holds the bar, the head and the rows, so the table's own box draws nothing. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .data-table {
+    border-radius: var(--ab-radius-container);
+    background-image: var(--sk-plate-image);
+  }
+  [data-design="skeuo"] .data-table > .table-scroll {
+    border-radius: 0;
+    background-image: none;
+  }
+}
