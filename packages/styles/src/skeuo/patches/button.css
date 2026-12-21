@@ -83,6 +83,13 @@
     --ab-btn-fg: var(--ab-btn-text, color-mix(in oklab, var(--sk-ink) 40%, var(--ab-color-primary)));
   }
 
+  /* The ring of light is its line. Forced colors keep the base ring, as the light is gone there. */
+  @media not (forced-colors: active) {
+    [data-design="skeuo"] .btn:not(.btn-ghost, .btn-link)[aria-pressed="true"]::after {
+      display: none;
+    }
+  }
+
   /* A ghost toggle that is on sits in a slot cut into the plate, its label lit. */
   [data-design="skeuo"] .btn.btn-ghost[aria-pressed="true"] {
     --ab-private-state-mix: 0%;

@@ -1,6 +1,7 @@
 /* Tile, Skeuo: a drum pad. A square rubber pad standing on the plate, with a soft matte face; its picture and label
    printed on it. A color makes it a backlit pad of that color; soft has only a little of the color's light; outline a
-   fine line of the color round it. Chosen, it glows from inside in its color, as a pad does when it is hit. Pressed, it
+   fine line of the color round it. Chosen, it glows from inside in its color, as a pad does when it is
+   hit, and the ring of light every lit key has runs round it. Pressed, it
    goes down 2px and clicks back. */
 
 @layer abgin.design {
@@ -82,11 +83,13 @@
   [data-design="skeuo"]
     .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
     --sk-inner: 1;
+    --sk-lit: 1;
     --sk-height: 0.5;
   }
   [data-design="skeuo"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0.4;
     --sk-inner: 0;
+    --sk-lit: 0;
   }
   @media (forced-colors: active) {
     [data-design="skeuo"] .tile {
