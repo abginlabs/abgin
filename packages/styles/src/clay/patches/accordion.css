@@ -10,8 +10,5 @@
     [data-design="clay"] .accordion {
       border-color: transparent;
     }
-    [data-design="clay"] .accordion-item:not(:first-child) {
-      border-block-start-color: color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
-    }
   }
 }

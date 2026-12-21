@@ -8,7 +8,7 @@
   .list {
     --ab-list-bg: color-mix(in oklab, var(--ab-color-base-content) 5%, var(--ab-color-base-100));
     --ab-list-radius: calc(1.625rem * var(--ab-roundness, 1));
-    --ab-list-separator: color-mix(in oklab, var(--ab-color-base-content) 14%, transparent);
+    --ab-list-separator: var(--ab-color-separator);
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
     --ab-list-padding: 1rem;
     --ab-list-row-height: 3.25rem;
@@ -104,7 +104,7 @@
     position: absolute;
     inset-block-end: 0;
     inset-inline: var(--ab-private-list-rule) 0;
-    border-block-end: 0.5px solid var(--ab-list-separator);
+    border-block-end: var(--ab-border-width) solid var(--ab-list-separator);
     content: "";
     pointer-events: none;
   }
@@ -265,8 +265,6 @@
 
   @media (prefers-contrast: more) {
     .list {
-      --ab-list-separator: var(--ab-color-border-strong);
-
       box-shadow: inset 0 0 0 1px var(--ab-color-border-strong);
     }
   }

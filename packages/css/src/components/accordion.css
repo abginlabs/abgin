@@ -20,7 +20,7 @@
     overflow-wrap: break-word;
   }
   .accordion-item:where(:not(:first-child)) {
-    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   .accordion-item > :where(summary) {

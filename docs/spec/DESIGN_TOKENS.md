@@ -170,7 +170,9 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | `--ab-color-primary`, `-secondary`, `-accent`, `-neutral` | Brand and emphasis fills |
 | `--ab-color-info`, `-success`, `-warning`, `-error` | Status fills |
 | `--ab-color-<role>-content` | Foreground on each fill |
-| `--ab-color-border` | Default border and divider color |
+| `--ab-color-border` | The edge of a group, and a divider between groups |
+| `--ab-color-separator` | The line between the things of one group: softer than its edge |
+| `--ab-connector-color` | The line that joins things |
 | `--ab-color-focus` | Focus indicator color |
 | `--ab-color-scrim` | Overlay behind modal dialogs |
 | `--ab-color-muted` | Secondary text. The bundled themes target 4.5:1 on each base color |
@@ -296,6 +298,21 @@ where supported (Geometry tokens, below).
 |---|---|---|
 | `--ab-border-width` | Default border | `1px` |
 | `--ab-border-width-strong` | Emphasis and increased-contrast borders | `2px` |
+| `--ab-connector-width` | A line that joins things | `2px` |
+
+### Lines
+
+A line does one of three jobs, and looks the same wherever it does it. Every component takes its lines from these, and a
+style sets each one once.
+
+| Job | Color | Weight | Where |
+|---|---|---|---|
+| Parts the things of one group | `--ab-color-separator` (12% of the text color) | `--ab-border-width` | Rows of a list, table, or accordion; menu, toolbar, sidebar, and stepper separators; the figures of a stat |
+| Shows where a group ends | `--ab-color-border` | `--ab-border-width` | Cards, panels, bars, and a divider between two groups |
+| Joins things | `--ab-connector-color` (28% of the text color) | `--ab-connector-width` | Steps, timeline, the guides of a tree |
+
+A control you type in or switch keeps the stronger `--ab-color-border-strong`. With increased contrast, separators and
+connectors take that color too.
 
 ## Shadows and elevation
 

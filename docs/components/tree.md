@@ -98,7 +98,7 @@ everything under the tree down a little at a time. Reduced motion stops the turn
 | `--ab-tree-chevron` | `0.75em` | The size of a folder's chevron |
 | `--ab-tree-gap` | `--ab-gap-tight` (6px) | The space between the chevron and the name |
 | `--ab-tree-indent` | the chevron and the gap | How far the rows of a folder sit in |
-| `--ab-tree-guide` | `--ab-color-border` | The color of the lines of `tree-lines` |
+| `--ab-tree-guide` | `--ab-connector-color` | The color of the lines of `tree-lines` |
 
 ## Do and don't
 

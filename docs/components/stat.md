@@ -67,7 +67,7 @@ There are no classes inside. The parts come from the elements:
 | `--ab-stat-radius` | `--ab-radius-container` | The corners of the surface |
 | `--ab-stat-bg` | `--ab-color-base-100` | The surface |
 | `--ab-stat-border` | `--ab-color-border` | The edge of the surface |
-| `--ab-stat-line` | `--ab-color-border` | The lines between figures |
+| `--ab-stat-line` | `--ab-color-separator` | The lines between figures |
 | `--ab-stat-shadow` | `--ab-elevation-1` | The shadow under the surface |
 | `--ab-stat-label-size` | `--ab-text-sm` | The size of the names |
 | `--ab-stat-value-size` | `--ab-text-2xl` | The size of the numbers |

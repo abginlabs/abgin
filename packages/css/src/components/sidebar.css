@@ -212,7 +212,7 @@
     margin-block: var(--ab-gap-related);
     margin-inline: 0;
     border: 0;
-    border-block-start: var(--ab-border-width) solid var(--ab-sidebar-border);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   /* A group is a native disclosure: its summary is an item with a chevron toward the inline end. */
