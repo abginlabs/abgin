@@ -129,3 +129,12 @@ body {
     scroll-margin-block-start: 1rem;
   }
 }
+
+/* A data table is as wide as the column. Its bar and titles stop under the bar of this page. */
+.s-part:has(.data-table) {
+  grid-column: 1 / -1;
+}
+
+.data-table {
+  --ab-data-table-top: var(--s-bar, 0px);
+}

@@ -1,0 +1,17 @@
+/* Data table, Jelly: one still jelly panel holds the bar, the head and the rows, so the table's own box draws nothing. */
+
+@layer abgin.design {
+  [data-design="jelly"] .data-table {
+    border-radius: calc(var(--ab-radius-container) * 0.8);
+  }
+  /* The columns that stay are solid, and wear what their row wears. */
+  [data-design="jelly"] .data-table {
+    --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 12%, var(--jl-slab));
+  }
+  [data-design="jelly"] .data-table table > thead > tr {
+    --ab-private-data-table-under: var(--jl-well);
+  }
+  [data-design="jelly"] .data-table > :has(> table) {
+    border-radius: 0;
+  }
+}

@@ -288,7 +288,7 @@ describe("checkMarkup", () => {
 describe("the real stylesheets", () => {
   it("the manifest lists every class of every entry point, and nothing else", () => {
     const m = built();
-    expect(Object.keys(m.components)).toHaveLength(74);
+    expect(Object.keys(m.components)).toHaveLength(75);
     const base: Readonly<Record<string, string>> = { button: "btn" };
     for (const [name, { classes }] of Object.entries(m.components)) {
       const defined = classesIn(out.files.get(`components/${name}.css`) ?? "");

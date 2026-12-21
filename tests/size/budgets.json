@@ -211,6 +211,11 @@
       "budget": 3200,
       "accepted": 2912
     },
+    "js-data-table": {
+      "what": "One behavior with its runtime: data table, with the parts for search and pages and for columns it loads later",
+      "budget": 9100,
+      "accepted": 8875
+    },
     "js-page-control": {
       "what": "One behavior with its runtime: page-control",
       "budget": 2600,
@@ -335,6 +340,11 @@
       "what": "Optional component CSS: tree view (increment)",
       "budget": 1400,
       "accepted": 1024
+    },
+    "css-data-table": {
+      "what": "Optional component CSS: data table (increment)",
+      "budget": 3225,
+      "accepted": 3134
     },
     "css-timeline": {
       "what": "Optional component CSS: timeline (increment)",
@@ -703,8 +713,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 18400,
-      "accepted": 18341
+      "budget": 18500,
+      "accepted": 18438
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -714,7 +724,7 @@
     "js-tabs": {
       "what": "One behavior with its runtime: tabs",
       "budget": 3850,
-      "accepted": 3538
+      "accepted": 3829
     },
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
@@ -758,8 +768,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 29300,
-      "accepted": 28584
+      "budget": 36800,
+      "accepted": 35934
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -824,12 +834,12 @@
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
       "budget": 17500,
-      "accepted": 16595
+      "accepted": 17339
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
       "budget": 20750,
-      "accepted": 19729
+      "accepted": 20534
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -848,8 +858,8 @@
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 8600,
-      "accepted": 8573
+      "budget": 8700,
+      "accepted": 8607
     },
     "style-clay-engine": {
       "what": "Style: Clay, its optional engine (@abgin/styles/clay/engine)",

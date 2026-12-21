@@ -317,18 +317,19 @@ for (const [name, markup] of Object.entries(APPLICATIONS)) {
 
 /**
  * Behaviors (D-93): what an application bundles for one of them, and nothing else. The modules of `@abgin/ui` each may contain,
- * besides the lifecycle and configuration of `@abgin/core`.
+ * besides the lifecycle and configuration of `@abgin/core`. `together` takes the first measures of a page in one go, for the
+ * ones that measure as they start.
  */
 const FOCUS = ["focus", "keyboard", "direction"];
 /** The export of a behavior module: `context-menu` exports `contextMenu`. */
 const exportOf = (module: string): string => module.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 const BEHAVIORS: Record<string, readonly string[]> = {
-  tabs: ["tabs", "behavior", ...FOCUS],
-  toolbar: ["toolbar", "behavior", ...FOCUS],
-  dropdown: ["dropdown", "behavior", "menu", "overlay", "position", ...FOCUS],
+  tabs: ["tabs", "behavior", "together", ...FOCUS],
+  toolbar: ["toolbar", "behavior", "together", ...FOCUS],
+  dropdown: ["dropdown", "behavior", "menu", "overlay", "position", "together", ...FOCUS],
   combobox: ["combobox", "behavior", "position", "direction", "reveal"],
   command: ["command", "behavior", "dialog", "overlay", "focus", "live-region", "reveal"],
-  "context-menu": ["context-menu", "behavior", "menu", "overlay", "position", ...FOCUS],
+  "context-menu": ["context-menu", "behavior", "menu", "overlay", "position", "together", ...FOCUS],
   popover: ["popover", "behavior", "overlay", "position", "focus", "direction"],
   tooltip: ["tooltip", "behavior", "overlay", "position", "focus", "direction"],
   modal: ["modal", "dialog", "behavior", "overlay", "focus"],
@@ -345,10 +346,11 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   meter: ["meter", "behavior"],
   knob: ["knob", "behavior"],
   "code-entry": ["code-entry", "behavior"],
-  carousel: ["carousel", "behavior", "direction"],
+  carousel: ["carousel", "behavior", "direction", "together"],
   "page-control": ["page-control", "behavior", "direction"],
   refresh: ["refresh", "behavior"],
-  tree: ["tree", "behavior", ...FOCUS],
+  tree: ["tree", "behavior", "together", ...FOCUS],
+  "data-table": ["data-table", "behavior", "announce", "together", "direction"],
   "file-input": ["file-input", "behavior"],
   screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],
@@ -476,7 +478,9 @@ async function tailwind(candidates: readonly string[], options = ""): Promise<Si
     minify: true,
     targets: TAILWIND_TARGETS,
   });
-  if (!options.includes("glass") && GLASS_RULES.test(code.toString()))
+  // A style says its colors again where a material starts, for a page that has Glass as well. That is no glass of its own.
+  const own = options ? code.toString().replaceAll("[data-material]", "") : code.toString();
+  if (!options.includes("glass") && GLASS_RULES.test(own))
     distributionViolations.push("@abgin/tailwind: standard output contains glass rules");
   return measure(code.toString());
 }

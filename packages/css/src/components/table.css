@@ -65,8 +65,12 @@
     border-block-end-width: 0;
   }
 
-  .table-zebra > :where(tbody) > :where(tr:nth-child(even)) > :where(th, td) {
-    background-color: color-mix(in oklab, currentcolor 4%, transparent);
+  .table-zebra
+    > :where(tbody)
+    > :where(tr:nth-child(even of :not([hidden], [class*="-details"], [class*="-group"], [class*="-subtotal"])))
+    > :where(th, td) {
+    /* A style says its own color, and only here is which rows count. */
+    background-color: var(--ab-private-table-zebra, color-mix(in oklab, currentcolor 4%, transparent));
   }
 
   /* A selected row: a line at its start besides the fill. */

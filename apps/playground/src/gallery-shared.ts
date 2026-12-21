@@ -166,8 +166,9 @@ export interface Choice {
   readonly open?: boolean;
 }
 
-/** Whether the component has a panel that opens: a popover or a dialog. */
-export const opens = (c: Component): boolean => /\spopover[\s=>]|<dialog[\s>]/.test(specimenOf(c).html);
+/** Whether the component has a panel that opens: a popover or a dialog. The menus in a table's rows are not its own. */
+export const opens = (c: Component): boolean =>
+  c.base !== "data-table" && /\spopover[\s=>]|<dialog[\s>]/.test(specimenOf(c).html);
 
 /** The component's markup with what is chosen: on every element that carries its base class, as the docs do. */
 export function markup(c: Component, choice: Choice): DocumentFragment {
