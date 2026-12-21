@@ -228,7 +228,9 @@
     text-wrap: pretty;
     white-space: normal;
   }
-  .sheet-actions > .sheet-body > :where(.sheet-title, p) + :where(:not(.sheet-title, p)) {
+  /* The choices stand apart from the message, and the way out stands apart from the choices. */
+  .sheet-actions > .sheet-body > :where(.sheet-title, p) + :where(:not(.sheet-title, p)),
+  .sheet-actions > .sheet-body > :where(button[value="cancel"]:last-child) {
     margin-block-start: var(--ab-gap-related);
   }
 

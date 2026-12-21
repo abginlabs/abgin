@@ -113,6 +113,7 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   second copy of the one share that differs between light and dark).
 - 2026-12-21, `css-empty` 2850 → 2950 B, `tailwind-base` 3500 → 3650 B: the five named gaps. `css-button` 1400 → 1450 B:
   its gap has a name, which repeats less of the text around it than the old formula did.
+- 2026-12-21, `css-modal` 850 → 900 B: the title and the text of a dialog stand together, apart from the buttons.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.

@@ -116,7 +116,8 @@ thumb. On a wide screen it becomes a small card in the middle.
 
 - Keep it to a few choices, so nothing needs to scroll. Three plus Cancel is plenty.
 - Put a choice that deletes or throws something away first, in red.
-- End with Cancel, and give it `autofocus`, so Enter never picks the choice that deletes.
+- End with Cancel, and give it `value="cancel"` and `autofocus`: it then stands apart from the choices, and Enter never
+  picks the one that deletes.
 - The title is optional. Leave it out when the button that opened the sheet already says enough, and name the sheet
   with `aria-label` instead.
 - Keep `closedby="any"`: a tap outside or Escape works like Cancel and sends no `submit` event. Don't read
