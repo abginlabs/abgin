@@ -71,9 +71,9 @@ one color. It makes the color a little deeper where white letters need it, as th
 
 ## The engine
 
-Each style has a small optional script, its engine. It makes the light follow the mouse or the tilt of the phone, and
-adds the motion CSS can't do alone: a toggle's knob that stretches as you drag it, a badge that bounces when its count
-changes, a piece of jelly that wobbles after a quick tap. The CSS works without it.
+Each style has a small optional script, its engine. In Clay and Jelly it adds the motion CSS can't do alone: a toggle's
+knob that stretches as you drag it, a badge that bounces when its count changes, a piece of jelly that wobbles after a
+quick tap. In every style it can move the light. The CSS works without it.
 
 ```js
 import { start } from "@abgin/styles/clay/engine";
@@ -81,9 +81,24 @@ import { start } from "@abgin/styles/clay/engine";
 const engine = start(document.documentElement);
 ```
 
-Pass the element that has `data-design`. `engine.light.follow("none")` keeps the light still, for a switch people
-can turn off, and `engine.light.stop()` stops it for good. Reduced motion stops all of it, and nothing runs while
-nothing moves.
+Pass the element that has `data-design`. Reduced motion stops all of it, and nothing runs while nothing moves.
+
+### A moving light
+
+The light of the page comes from the top left and stays there. It can follow the mouse, or the tilt of a phone, when you
+ask for it:
+
+```js
+const engine = start(document.documentElement, { follow: "pointer" });
+```
+
+`engine.light.follow("none")` keeps it still again and `follow("pointer")` moves it, for a switch people can turn on and
+off. `engine.light.stop()` stops it for good.
+
+It is off because it is heavy. Every shadow and shine on the page is drawn from the angle of the light, so each new
+angle makes the browser work out the style of the whole page again. A page with a few hundred elements doesn't notice
+and the light glides. On a page with thousands the light takes one step, when the mouse has come to rest, and even that
+step can hold the page up for a quarter of a second. Use it on a small page, such as a landing page or a sign-in screen.
 
 ## The font
 

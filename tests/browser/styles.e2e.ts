@@ -352,3 +352,61 @@ for (const prefix of ["", "ab-"])
     });
     expect(moved).toEqual({ badge: ["jl-count"], press: ["jl-wobble"] });
   });
+
+// The light of the page is still until an app asks: moving it restyles every element, which made big pages slow.
+const ANGLE = "--ab-light-angle";
+for (const name of ["neumorphism", "clay", "jelly", "skeuo"])
+  test(`the light of ${name} keeps still until the page asks it to move`, async ({ page }) => {
+    await open(page, [CSS.all, url(name)], markup(name));
+    const started = await page.evaluate(async (style) => {
+      const { start } = (await import(`@abgin/styles/${style}/engine`)) as typeof import("@abgin/styles/jelly/engine");
+      const engine = start(document.getElementById("region") as HTMLElement);
+      Object.assign(globalThis, { engine });
+      return { profile: engine.profile, following: engine.light.following };
+    }, name);
+    expect(started).toEqual({ profile: "none", following: "none" });
+    await page.mouse.move(900, 40);
+    await page.mouse.move(1100, 60);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => document.documentElement.getAttribute("style"))).toBeNull();
+    // Asked, it turns toward the mouse at the top right, and writes nothing but its angle.
+    await page.evaluate(() => {
+      (globalThis as unknown as { engine: import("@abgin/styles/jelly/engine").Engine }).engine.light.follow("pointer");
+    });
+    await page.mouse.move(1270, 10);
+    const angle = (): Promise<number> =>
+      page.evaluate((token) => Number.parseFloat(document.documentElement.style.getPropertyValue(token)), ANGLE);
+    await expect.poll(angle).toBeGreaterThan(20);
+    expect(await page.evaluate(() => [...document.documentElement.style])).toEqual([ANGLE]);
+    // And back to the top left when it is told to keep still again.
+    await page.evaluate(() => {
+      (globalThis as unknown as { engine: import("@abgin/styles/jelly/engine").Engine }).engine.light.follow("none");
+    });
+    await expect.poll(angle).toBe(-45);
+  });
+
+test("on a page where a new angle costs too much, the light takes one step when the mouse rests", async ({ page }) => {
+  await open(page, [CSS.all, url("clay")], markup("clay"));
+  await page.evaluate(async () => {
+    const { startLight } = await import("@abgin/styles/light");
+    const angles: number[] = [];
+    Object.assign(globalThis, { angles });
+    startLight(document.documentElement, { onChange: ({ angle }) => angles.push(angle) });
+    // On this page each new angle takes 20 ms of work before the frame is drawn, as the styles of a big page do.
+    new MutationObserver(() => {
+      const until = performance.now() + 20;
+      while (performance.now() < until);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
+  });
+  const angles = (): Promise<number[]> =>
+    page.evaluate(() => (globalThis as unknown as { angles: number[] }).angles.map(Math.round));
+  await page.mouse.move(1270, 10);
+  // The first step tells the light what a step costs; the next one waits until it can be the last.
+  const toMouse = Math.round((Math.atan2(1270 / 640 - 1, 1 - 10 / 360) * 180) / Math.PI);
+  await expect.poll(async () => (await angles()).at(-1)).toBe(toMouse);
+  expect((await angles()).length).toBeLessThanOrEqual(3);
+  const before = (await angles()).length;
+  await page.mouse.move(640, 700);
+  await expect.poll(async () => Math.abs((await angles()).at(-1) ?? 0)).toBeGreaterThan(178);
+  expect((await angles()).length).toBe(before + 1);
+});

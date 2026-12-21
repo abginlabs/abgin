@@ -1,5 +1,5 @@
 // The looks a new app can start in, and what each one changes in a starter. Standard and Glass are part of @abgin/css.
-// The others come from @abgin/styles: a stylesheet, a small script for the moving light, and for two of them a font.
+// The others come from @abgin/styles: a stylesheet, and for two of them a font and a small script for their own motion.
 
 import { createTheme, formatOklch, parseColor, type TokenData } from "@abgin/css/theme";
 
@@ -11,10 +11,12 @@ export interface StyleInfo {
 }
 
 interface Style extends StyleInfo {
-  /** From @abgin/styles, so the app needs its stylesheet and its script. */
+  /** From @abgin/styles, so the app needs its stylesheet. */
   readonly extra: boolean;
   /** Looks best with Nunito, which @abgin/styles brings along. */
   readonly nunito?: true;
+  /** What its script moves on its own, for the line above it in the app; a style without this needs no script. */
+  readonly moves?: string;
   /**
    * The style has a main color of its own, so a brand color has to be put into it. `both`: one color for light and dark.
    */
@@ -66,6 +68,7 @@ export const STYLES: readonly Style[] = [
     description: "Puffy modelling clay in cheerful colors.",
     extra: true,
     nunito: true,
+    moves: "its knobs stretch as you drag them, and a badge bounces when its count changes",
     ownColors: "each",
     brightInk: ["--cl-ink-all: calc(62% + 12% * var(--ab-private-dark));"],
     note: "Clay turns buttons and cards into puffy modelling clay.",
@@ -77,6 +80,7 @@ export const STYLES: readonly Style[] = [
     description: "See-through jelly sweets that squash and wobble.",
     extra: true,
     nunito: true,
+    moves: "its pieces wobble when you tap them, and its knobs stretch as you drag them",
     ownColors: "both",
     brightInk: ["--jl-ink-all: calc(62% + 8% * var(--ab-private-dark));"],
     note: "Jelly turns buttons into see-through sweets that wobble when you press them.",
@@ -141,13 +145,14 @@ export function restyle(files: Readonly<Record<string, string>>, style: Style): 
       'import "./theme.css";\n',
       `import "@abgin/styles/${style.name}.css";\n${font}import "./theme.css";\n`,
     );
+    if (!style.moves) return out;
     edit(
       "src/main.ts",
       'import "./style.css";\n\n',
       `import "./style.css";\n\nimport { start as startStyle } from "@abgin/styles/${style.name}/engine";\n`,
     );
     out["src/main.ts"] =
-      `${out["src/main.ts"] ?? ""}\n// ${style.title}'s light follows the mouse, and its pieces move in their own way. The look works without this line too.\n` +
+      `${out["src/main.ts"] ?? ""}\n// ${style.title} moves in its own way: ${style.moves}.\n// The look works without this line too.\n` +
       "startStyle(document.documentElement);\n";
   }
   return out;
