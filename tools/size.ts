@@ -345,6 +345,8 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   calendar: ["calendar", "behavior", "direction"],
   meter: ["meter", "behavior"],
   knob: ["knob", "behavior"],
+  field: ["field", "behavior"],
+  "input-group": ["input-group", "behavior", "announce", "live-region"],
   "code-entry": ["code-entry", "behavior"],
   carousel: ["carousel", "behavior", "direction", "together"],
   "page-control": ["page-control", "behavior", "direction"],

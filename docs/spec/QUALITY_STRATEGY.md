@@ -135,6 +135,13 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   18400 → 18500 B: a striped table leaves out the titles and sums of groups, and `@abgin/ui/auto` knows the new part.
   The accepted sizes of `js-tabs`, `dist-standard-css` and `dist-abgin-css` follow what they grew to within their limits
   since 0.3.0: components take their first measures together, and stripes count only the rows that show.
+- 2026-12-21, things inside a field: `css-input-group` 2700 B, `css-glass-input-group` 100 B, `js-input-group` 2600 B and
+  `js-field` 1900 B are new, and `js-behaviors-all` 36800 → 37800 B holds the two scripts. `js-auto` 2700 → 2800 B and
+  `dist-abgin-js` 3600 → 3700 B:
+  `@abgin/ui/auto` knows three more parts. `css-glass-lite` 3300 → 3400 B: Glass itself did not change. It is a difference
+  between two compressed files, and the errors that show by themselves are new in the smaller one. The accepted size of
+  `style-skeuo` follows within its limit (+2.2%: a field now looks at the control inside it), and so does `js-data-table`
+  (+2.5%: tables measure together and wait until they are on screen) and `tailwind-all-clay` (+2.1%, the new classes).
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material
