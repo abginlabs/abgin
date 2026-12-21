@@ -157,10 +157,19 @@ test.describe("with @abgin/ui/calendar", () => {
     await press("End", "2026-12-26");
     await press("ArrowLeft", "2026-12-25");
     await press("ArrowUp", "2026-12-18");
-    // On to January: the month turns, and the new one slides in from the side it comes from.
+    // On to January: the month turns, and the new one slides in from the side it comes from. The slide is short and
+    // a busy machine can finish it before the test looks, so the page writes down each way the weeks start to move.
+    await page.locator("#cal .calendar-weeks").evaluate((weeks) => {
+      const ways: string[] = [];
+      (window as unknown as { ways: string[] }).ways = ways;
+      new MutationObserver(() => {
+        const way = weeks.getAttribute("data-abgin-calendar");
+        if (way) ways.push(way);
+      }).observe(weeks, { attributeFilter: ["data-abgin-calendar"] });
+    });
     await press("PageDown", "2027-01-18");
     await expect(title(page)).toHaveText("January 2027");
-    await expect(page.locator("#cal .calendar-weeks")).toHaveAttribute("data-abgin-calendar", "next");
+    expect(await page.evaluate(() => (window as unknown as { ways: string[] }).ways)).toEqual(["next"]);
     await press("PageUp", "2026-12-18");
     await expect(title(page)).toHaveText("December 2026");
     await press("Shift+PageDown", "2027-12-18");

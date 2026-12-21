@@ -91,32 +91,43 @@ never clearer than the person asked for.
 
 ## With Tailwind
 
-The Tailwind plugin doesn't take the styles yet. Import the style's file after the plugin, and put Abgin's layer
-between Tailwind's components and its utilities, so the style draws over the components and your utilities still win:
+The Tailwind plugin takes a style by name, the way it takes Glass:
 
 ```css
-@layer theme, base, components, abgin, utilities;
 @import "tailwindcss";
-@plugin "@abgin/tailwind";
-@import "@abgin/styles/clay.css";
+@plugin "@abgin/tailwind" {
+  languages: clay; /* or several: glass, clay, jelly */
+}
 ```
 
-The styles don't work with a class prefix yet: their rules use the plain class names (`.btn`, not `.ab-btn`).
+The plugin carries the styles' CSS: install `@abgin/styles` as well only for an engine. It writes the style's
+rules for the components your sources use, in the same layers as the components, so the style draws over them and
+your Tailwind utilities still win. What it writes draws the same as `@abgin/css` with the style's file: the browser
+tests compare every computed property of every component, in development and production builds.
+
+## With a class prefix
+
+The styles take the class prefix like the rest of Abgin. With the Tailwind plugin's `prefix: "ab-"`, the style's rules
+are written for `.ab-btn` and `data-ab-design="clay"`. Without Tailwind, the prefix transform of `@abgin/css`
+(BUILD_AND_DISTRIBUTION.md section 5) works on a style's files as it does on Abgin's own. The engines read the prefix
+from the CSS (`--ab-prefix`), as the behaviors do, so they need no option.
 
 ## What every style keeps
 
 Like a pack, a style keeps the markup, the colors of your theme, keyboard behavior, focus rings and what screen
-readers hear. Each style is tested in Chrome for:
+readers hear. Each style is tested in Chrome, Edge, Firefox and WebKit for:
 
 - text that stays readable (4.5:1) on every surface, in light and dark, whatever shows through;
 - solid surfaces when people ask for less transparency, and no backdrop in forced colors;
 - a focus ring you can see on a text field and a button;
 - rules that stay inside the style's own region and in Abgin's design layer, so your own CSS always wins;
-- a size limit of about 17 KB compressed for the whole style.
+- a size limit of about 17 KB compressed for the whole style;
+- a Standard region inside it that looks and moves as it does on its own: the style's rules stop at its edge, and its
+  colors, motion and typeface go back to Standard's. The same goes for Glass, or another style, inside it.
 
 ## What a style can't do yet
 
-- A Standard or Glass region inside a style starts with clean surfaces, but the style's own colors and component
-  rules still reach the components in it. Nest regions of different styles only where that is fine.
-- The styles are tested in Chrome only. Firefox and Safari come later.
-- No class prefix, and no `languages` option in the Tailwind plugin, as above.
+- Under a theme of your own, a Standard region inside a style takes the colors of the built-in themes, unless it
+  names your theme too (`data-theme="brand"`).
+- Nesting is exact to the depth Glass handles: a style, Standard inside it, and the same style again inside that.
+  Standard once more inside all of those may still pick up the style.

@@ -402,6 +402,9 @@ importers:
         specifier: workspace:*
         version: link:../core
     devDependencies:
+      '@abgin/css':
+        specifier: workspace:*
+        version: link:../css
       lightningcss:
         specifier: 'catalog:'
         version: 1.33.0
@@ -414,6 +417,12 @@ importers:
       '@abgin/css':
         specifier: workspace:*
         version: link:../css
+      '@abgin/styles':
+        specifier: workspace:*
+        version: link:../styles
+      lightningcss:
+        specifier: 'catalog:'
+        version: 1.33.0
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5

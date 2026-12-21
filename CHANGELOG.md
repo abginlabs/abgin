@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [0.3.0] - 2026-12-21
+
+Nothing to rename since 0.2.0. Coming from 0.1.2, make the renames of 0.2.0 below first.
 
 ### Styles (preview)
 
@@ -11,6 +13,23 @@
   See [Styles](docs/STYLES.md).
 - `selectCss` from `@abgin/css/select` takes a `designs` option: the packs of another package, such as
   `@abgin/styles/styles.json`, whose files it writes by their full import path.
+- The Tailwind plugin takes the styles by name, like Glass: `languages: clay`, or several, such as
+  `languages: glass, clay`. It draws the same as `@abgin/css` with the style's file.
+- The styles take the class prefix: the Tailwind plugin's `prefix`, or the prefix transform, writes `.ab-btn` and
+  `data-ab-design` in them too, and the engines read the prefix from the CSS, as the behaviors do.
+- A Standard region inside a style looks and moves as it does on its own: the style stops at its edge, and the
+  colors, motion and typeface go back to Standard's. The same goes for Glass, or another style, inside it.
+
+### Motion
+
+- A design language can move in its own way: a motion profile on its region sets its springs
+  (`--ab-spring-snappy`, `smooth` and `bouncy`, each with its response, damping, curve and duration), how deep a press
+  sinks (`--ab-press-depth`), how much it squeezes (`--ab-press-squish`), how far a dragged knob stretches
+  (`--ab-drag-stretch`), and what the light of the page follows (`--ab-light-follow`). Standard keeps its springs and
+  none of the rest. See [write a design language](docs/PACKS.md#5-give-it-its-own-motion).
+- A moving light: the one light of the page, `--ab-light-angle`, can follow the pointer or the tilt of a phone. A
+  style's engine moves it when the profile asks; `engine.light.follow("none")` keeps it still, for a switch people can
+  turn off. Reduced motion keeps it still.
 
 ### Components
 
@@ -24,6 +43,19 @@
 - The command palette and the combobox scroll only their list as you move through it, never the page, and
   `data-shortcut="none"` leaves the palette's shortcut to the page. Escape closes the modal on top, also when a dialog
   shown in place opened after it. A segmented control gives a long label the room it needs.
+- A row marked with the arrow keys while the command palette is still opening lands whole in its list.
+- Phones no longer draw the browser's gray tap box over a button, chip, link or toggle; keyboard focus keeps its ring.
+
+### Browsers
+
+- The browser tests now run in Chrome, Edge, Firefox and WebKit, and the fixes they called for are in.
+- Safari: the segmented control's thumb slides again instead of jumping.
+
+### Size
+
+- Size budgets were raised for the new pieces (the knob, the bead, the vertical range, long segment labels) and for
+  the styles' nesting, each about 2.5% above its new size; the reasons are in
+  [quality strategy](docs/spec/QUALITY_STRATEGY.md). A new budget covers the Tailwind output with Clay on.
 
 ## [0.2.0] - 2026-12-20
 
