@@ -230,6 +230,20 @@ Every other component takes both. A component that takes colors names its defaul
    part things with space or a separator.
 4. A line is a separator, a border, or a connector ([Lines](DESIGN_TOKENS.md#lines)), and never a gray of its own.
 
+### 2.10 One main action
+
+An area has one main action, and it is the only button there filled with a color. People see it first.
+
+1. An area is what people take in at one look: a dialog, a sheet, a card, a toolbar, a form, a hero, or a whole screen. A
+   button counts for the nearest area around it.
+2. The main action takes a color class with no look class: `btn btn-primary`, or `btn btn-error` when it deletes.
+3. The other actions are quiet: `btn`, `btn-ghost`, or a color with `btn-soft` or `btn-outline`.
+4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
+5. Actions behind a swiped row are the exception. Each has its color, since the color says which is which.
+
+The packages don't check this, and print no warning. In the playground, `?focal=1` on the gallery and on the grouping check
+outlines every area with more than one main action.
+
 ## 3. Theme and appearance inheritance
 
 - Theme and appearance values inherit through the DOM. The nearest ancestor-or-self attribute wins.
