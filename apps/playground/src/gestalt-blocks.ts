@@ -317,6 +317,50 @@ const DAYS = `<div class="stack">
   ${box("in-time", "Time, from 9 to 17", `<input id="in-time" class="input-format" type="time" data-format="time" min="09:00" max="17:00" value="09:30" />`, { field: "field-validate", words: 'data-min="We open at 9." data-max="We close at 17."', below: `<p class="field-error"></p>` })}
 </div>`;
 
+/** A field of the choosing part: a label, a combobox, and what a form would get. */
+const choose = (
+  id: string,
+  label: string,
+  inside: string,
+  has: { box?: string; field?: string; words?: string } = {},
+): string =>
+  `<div class="field ${has.field ?? ""}" ${has.words ?? ""}><label class="field-label" for="${id}">${label}</label><div class="combobox" ${has.box ?? ""}>${inside}</div>${has.field ? `<p class="field-error"></p>` : ""}${sent(id)}</div>`;
+const CHOOSERS = [
+  ["mina", "Mina Rahimi", "Design"],
+  ["arash", "Arash Karimi", "Engineering"],
+  ["sara", "Sara Ahmadi", "Research"],
+  ["reza", "Reza Moradi", "Engineering"],
+  ["neda", "Neda Jafari", "Product"],
+  ["omid", "Omid Tavakoli", "Support"],
+] as const;
+const people = (chosen: readonly string[]): string =>
+  CHOOSERS.map(
+    ([value, name, team]) =>
+      `<option value="${value}" data-avatar="" data-detail="${team}"${chosen.includes(value) ? " selected" : ""}>${name}</option>`,
+  ).join("");
+const COUNTRIES = `<option value="">Choose a country</option>
+  <optgroup label="Asia"><option value="ir" data-detail="Tehran">Iran</option><option value="jp" data-detail="Tokyo">Japan</option><option value="in" data-detail="New Delhi">India</option></optgroup>
+  <optgroup label="Europe"><option value="de" data-detail="Berlin">Germany</option><option value="fr" data-detail="Paris" disabled>France</option><option value="it" data-detail="Rome">Italy</option><option value="pt" data-detail="Lisbon">Portugal</option></optgroup>`;
+
+const CHOOSING = `<div class="stack">
+  ${choose("ch-country", "Country", `<select class="select" id="ch-country" name="country">${COUNTRIES}</select>`)}
+  ${choose("ch-people", "Reviewers, up to four", `<select class="select" id="ch-people" name="reviewers" multiple data-max="4">${people(["mina", "arash", "sara"])}</select>`)}
+  ${choose("ch-tags", "Topics", `<input class="input" id="ch-tags" name="topics" data-tags value="design, motion" list="ch-ideas" placeholder="Add a topic" /><datalist id="ch-ideas"><option value="research"></option><option value="accessibility"></option><option value="typography"></option><option value="color"></option></datalist>`)}
+  ${choose("ch-branch", "Branch, only from the list", `<input class="input" id="ch-branch" name="branch" list="ch-branches" data-strict /><datalist id="ch-branches"><option value="Tehran"></option><option value="Tabriz"></option><option value="Isfahan"></option><option value="Shiraz"></option></datalist>`, { field: "field-validate", words: 'data-strict="Pick a branch from the list."' })}
+  ${choose("ch-assignee", "Assignee, from your app", `<select class="select" id="ch-assignee" name="assignee"><option value="">Find a person</option></select>`, { box: 'data-options="server" data-more' })}
+  ${choose("ch-shi", "کشور، از راست به چپ", `<select class="select" id="ch-shi" name="keshvar" multiple>${people(["mina", "reza"])}</select>`, { words: 'dir="rtl" lang="fa"', box: 'data-search="جستجو" data-empty="چیزی پیدا نشد" data-all="همه" data-none="پاک کردن" data-chosen="{count} انتخاب" data-placeholder="انتخاب کنید"' })}
+  ${choose("ch-off", "Disabled", `<select class="select" id="ch-off" multiple disabled>${people(["neda"])}</select>`)}
+</div>`;
+const CHOOSING_SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
+  .map((size) =>
+    choose(
+      `ch-${size}`,
+      `Size ${size}`,
+      `<select class="select select-${size}" id="ch-${size}" multiple>${people(["mina", "arash"])}</select>`,
+    ),
+  )
+  .join("")}</div>`;
+
 const SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
   .map(
     (size) =>
@@ -953,6 +997,8 @@ export const BLOCKS: readonly Block[] = [
       ["Numbers and money", NUMBERS],
       ["Card, phone and patterns", PATTERNS],
       ["Dates and times", DAYS],
+      ["Choosing: search, many, tags, only the list, from your app", CHOOSING],
+      ["Choosing in every size", CHOOSING_SIZES],
       ["The label inside the field", FLOATING],
       ["Right, busy, wrong, read-only, off", ANSWERS],
       ["Sizes and looks", SIZES],

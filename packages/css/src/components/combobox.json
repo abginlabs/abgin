@@ -2,14 +2,48 @@
   "name": "combobox",
   "base": "combobox",
   "category": "forms",
-  "native": "<input list> with a <datalist>",
+  "native": "<input list> with a <datalist>, a <select>, or an <input data-tags>",
   "optional": true,
-  "parts": ["list", "option"],
+  "parts": [
+    "list",
+    "option",
+    "field",
+    "value",
+    "placeholder",
+    "chip",
+    "chip-text",
+    "remove",
+    "more",
+    "tags",
+    "type",
+    "native",
+    "panel",
+    "head",
+    "search",
+    "scroll",
+    "group",
+    "header",
+    "text",
+    "picture",
+    "avatar",
+    "match",
+    "empty",
+    "loading",
+    "load",
+    "foot",
+    "count"
+  ],
   "exceptions": {
     "color": "The field takes the colors of an input, such as input-primary, and the list those of a menu.",
     "size": "The field takes the sizes of an input, such as input-sm. The list has one size, like a menu."
   },
   "javascript": "optional",
   "module": "combobox",
-  "surfaces": [{ "selector": ".combobox-list", "role": "overlay" }]
+  "requires": ["button", "chip", "input"],
+  "surfaces": [
+    {
+      "selector": ".combobox-list",
+      "role": "overlay"
+    }
+  ]
 }
