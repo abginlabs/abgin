@@ -77,7 +77,7 @@
     text-wrap: balance;
   }
   /* The title and the text under it are one group: half the space there is between the parts of the card. */
-  .card-title + :where(p) {
+  .card-body > .card-title + :where(p) {
     margin-block-start: calc(var(--ab-card-gap) * -0.5);
   }
   .card-actions {

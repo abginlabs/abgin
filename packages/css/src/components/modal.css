@@ -96,7 +96,7 @@
     text-wrap: balance;
   }
   /* The title and the text under it are one group; the actions are the next. */
-  .modal-title + :where(p) {
+  .modal-box > .modal-title + :where(p) {
     margin-block-start: calc(var(--ab-gap-group) * -0.5);
   }
   .modal-actions {
