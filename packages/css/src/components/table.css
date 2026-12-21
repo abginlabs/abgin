@@ -30,7 +30,12 @@
   }
   /* In its scroller the table lies on the region. */
   .table-scroll > .table {
-    background-color: transparent;
+    background-color: inherit;
+  }
+  .table-scroll:where(:focus-visible) {
+    box-shadow:
+      0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) * 2) var(--ab-focus-halo),
+      var(--ab-surface-region-shadow, 0 0 #0000);
   }
   .table > :where(caption) {
     padding-block: var(--ab-table-padding-block);
