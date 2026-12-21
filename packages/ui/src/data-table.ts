@@ -359,9 +359,21 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     // ---- Search, filters, pages, nothing to show, loading ----
 
     const many = ["-tools", "-foot", "-empty", "-none"].map((name) => classOf(element, name)).join();
-    if (element.querySelector(many) || element.hasAttribute("aria-busy"))
+    const load = (): void => {
       void import("./data-table-rows.ts").then(({ dataTableRows }) => {
         if (!scope.disposed) dataTableRows(element, table, scope, announcer);
       }, reportError);
+    };
+    if (element.querySelector(many) || element.hasAttribute("aria-busy")) load();
+    else {
+      // A plain table needs that part only once it loads its rows anew.
+      const busy = scope.track(
+        new MutationObserver(() => {
+          busy.disconnect();
+          load();
+        }),
+      );
+      busy.observe(element, { attributes: true, attributeFilter: ["aria-busy"] });
+    }
   },
 });
