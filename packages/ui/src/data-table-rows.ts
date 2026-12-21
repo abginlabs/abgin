@@ -3,7 +3,6 @@
 // It works on the rows that are in the page. With `data-rows="server"` it changes none of them: it sends `abgin:rows`, and
 // the application puts in the rows it got and says in `data-total` how many there are in all.
 
-import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import type { Announcer } from "./announce.ts";
 import {
@@ -13,6 +12,7 @@ import {
   isServer,
   itemsOf,
   nameOf,
+  prefixOf,
   pageOf,
   pageSize,
   searchOf,
@@ -22,6 +22,9 @@ import {
 
 /** An application that asks a server gets a search when the typing pauses, not one for each letter. */
 const PAUSE = 250;
+
+/** Narrower than this, in CSS pixels, fewer page numbers show. */
+const NARROW = 640;
 
 /** Skeletons for more rows than this are more than anybody sees. */
 const MOST = 30;
@@ -85,6 +88,8 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     });
   };
 
+  /** Fewer page numbers fit. The observer at the end says so: asking for the width here would draw a table off screen. */
+  let narrow = false;
   const drawPages = (page: number, count: number): void => {
     if (!pages) return;
     const buttons = [
@@ -101,7 +106,7 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     }
     for (const item of [...pages.children])
       if (!item.querySelector('[data-page="previous"], [data-page="next"]')) item.remove();
-    const items = pageList(page, count, element.clientWidth < 640 ? 5 : 7).map((number) => {
+    const items = pageList(page, count, narrow ? 5 : 7).map((number) => {
       const item = doc.createElement("li");
       const mark = doc.createElement(number ? "button" : "span");
       mark.textContent = number ? number.toLocaleString(locale()) : "…";
@@ -171,7 +176,7 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
         }
         // The skeleton takes the length of its text: of the real value, or of the title of the column.
         const bar = doc.createElement("span");
-        bar.className = `${readPrefix(doc.documentElement)}skeleton`;
+        bar.className = `${prefixOf(element)}skeleton`;
         bar.textContent = (real ?? head).textContent.trim();
         if (bar.textContent) cell.append(bar);
         // On a phone the first value is the title of its block, which has no label.
@@ -302,4 +307,15 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     searchOf(element)?.focus();
   });
   apply();
+  if (pages)
+    scope
+      .track(
+        new ResizeObserver(([entry]) => {
+          const now = (entry?.contentRect.width ?? NARROW) < NARROW;
+          if (now === narrow) return;
+          narrow = now;
+          apply();
+        }),
+      )
+      .observe(element);
 }
