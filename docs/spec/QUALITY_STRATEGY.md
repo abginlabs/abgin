@@ -111,6 +111,8 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   10700 → 10975 B: a Standard region inside a style looks and moves as Standard, with the values it goes back to.
 - 2026-12-21, `css-all` 19600 → 20200 B: a Standard region inside a style keeps a theme of your own (its text color, and a
   second copy of the one share that differs between light and dark).
+- 2026-12-21, `css-empty` 2850 → 2950 B, `tailwind-base` 3500 → 3650 B: the five named gaps. `css-button` 1400 → 1450 B:
+  its gap has a name, which repeats less of the text around it than the old formula did.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.

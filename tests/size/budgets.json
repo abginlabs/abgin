@@ -3,12 +3,12 @@
   "measures": {
     "css-empty": {
       "what": "Tokens, themes, and base CSS",
-      "budget": 2850,
+      "budget": 2950,
       "accepted": 2816
     },
     "css-button": {
       "what": "One component's CSS: the button (increment)",
-      "budget": 1400,
+      "budget": 1450,
       "accepted": 1377
     },
     "css-accordion": {
@@ -863,7 +863,7 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 3500,
+      "budget": 3650,
       "accepted": 3483
     },
     "tailwind-button": {

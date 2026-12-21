@@ -27,7 +27,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
     padding-block: var(--ab-accordion-padding-block);
     padding-inline: var(--ab-accordion-padding-inline);

@@ -3,8 +3,8 @@
 
 @layer abgin.components {
   .toolbar {
-    --ab-toolbar-gap: calc(var(--ab-space) * 1);
-    --ab-toolbar-padding: calc(var(--ab-space) * 1);
+    --ab-toolbar-gap: var(--ab-gap-tight);
+    --ab-toolbar-padding: var(--ab-gap-tight);
     --ab-private-toolbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-toolbar-bg: var(--ab-private-toolbar-fill);
     --ab-toolbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));

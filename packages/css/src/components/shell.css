@@ -19,7 +19,7 @@
   }
   /* Inset: the panels float with room around them, the layout of floating glass sidebars. */
   .shell-inset {
-    --ab-shell-gap: calc(var(--ab-space) * 3);
+    --ab-shell-gap: var(--ab-gap-group);
   }
 
   .shell > .shell-sidebar {
@@ -53,7 +53,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     min-inline-size: 0;
     margin-block-start: var(--ab-shell-gap);
   }

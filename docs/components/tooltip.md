@@ -59,7 +59,7 @@ Focus stays on the control.
 | `--ab-tooltip-font-size` | `--ab-text-xs` | The size of the text. The size classes set it |
 | `--ab-tooltip-padding-block`, `--ab-tooltip-padding-inline` | `4px`, `8px` | The space inside |
 | `--ab-tooltip-max-size` | `18rem` | The widest it gets |
-| `--ab-tooltip-offset` | `6px` | The space between the element and the tooltip |
+| `--ab-tooltip-offset` | `--ab-gap-tight` (6px) | The space between the element and the tooltip |
 
 ## Do and don't
 

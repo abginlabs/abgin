@@ -63,7 +63,7 @@ Enter and Space on the button; Tab goes from the button into the panel; Escape c
 | `--ab-popover-radius` | `--ab-radius-container` | The corners |
 | `--ab-popover-padding` | `16px` | The space inside |
 | `--ab-popover-max-size` | `20rem` | The widest it gets |
-| `--ab-popover-offset` | `6px` | The space between the button and the popover |
+| `--ab-popover-offset` | `--ab-gap-tight` (6px) | The space between the button and the popover |
 
 ## Do and don't
 

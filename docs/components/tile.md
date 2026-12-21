@@ -76,7 +76,7 @@ Neumorphism sinks a pressed or chosen tile into the page, and Clay makes it a pu
 | `--ab-tile-bg`, `--ab-tile-fg`, `--ab-tile-border`, `--ab-tile-shadow` | the surface's | The fill, text, line and shadow |
 | `--ab-tile-media-color` | primary | The color of an icon in the picture, and the ring of a chosen tile without a color |
 | `--ab-tile-content` | the color's text color | The text and the picture on a colored tile |
-| `--ab-tile-padding`, `--ab-tile-gap` | 0.75rem and 0.5rem at md | The space inside the tile, and between the picture and the label |
+| `--ab-tile-padding`, `--ab-tile-gap` | 0.75rem and `--ab-gap-related` (8px) at md | The space inside the tile, and between the picture and the label |
 | `--ab-tile-font-size` | the small text size | The label |
 
 ## Do and don't

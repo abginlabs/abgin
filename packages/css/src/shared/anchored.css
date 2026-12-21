@@ -2,7 +2,7 @@
    positions, flips, and follows (CSS anchor positioning, with the popover's invoker as the anchor). Where it cannot,
    `@abgin/ui/position` does the same with the same attribute. */
 .CLASS {
-  --ab-NAME-offset: calc(var(--ab-space) * 1.5);
+  --ab-NAME-offset: var(--ab-gap-tight);
   --ab-private-align-block: span-self-inline-end;
   --ab-private-align-inline: span-self-block-end;
   --ab-private-side: self-block-end;

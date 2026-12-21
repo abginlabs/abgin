@@ -194,7 +194,7 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     inline-size: 100%;
     min-block-size: max(var(--ab-control-height-lg), var(--ab-target-min));
     margin: 0;
