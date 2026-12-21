@@ -6,7 +6,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
-import { asker, fold, marked, newId, wordsOf } from "./combobox.ts";
+import { asker, fold, marked, newId, quiet, wordsOf } from "./combobox.ts";
 import { chipFor, dropChip, fieldFor, pictureOf } from "./combobox-chip.ts";
 import { anchorTo } from "./position.ts";
 import { revealIn } from "./reveal.ts";
@@ -66,7 +66,6 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   const search = doc.createElement("input");
   search.className = `${prefix}input ${prefix}input-sm ${prefix}combobox-search`;
   search.type = "text";
-  search.autocomplete = "off";
   search.spellcheck = false;
   search.enterKeyHint = "search";
   search.placeholder = say("search", "Search");
@@ -75,6 +74,7 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   search.setAttribute("aria-autocomplete", "list");
   search.setAttribute("aria-expanded", "true");
   search.setAttribute("aria-controls", listbox.id);
+  quiet(search, scope);
   const head = make("div", "head");
   head.append(search);
   const empty = make("p", "empty");

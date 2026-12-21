@@ -56,6 +56,9 @@ not on the list. To make them pick from a fixed set, use a [select](select.md) o
 - Escape, Tab, or a click anywhere else closes the list. Escape in a [modal](modal.md) closes only the list, and the
   next Escape closes the modal.
 - When nothing matches, or the only match is already in the field, the list stays closed.
+- Only this list shows. The script takes the `list` off the field, and sets `autocomplete="abgin-off"` on every
+  field it types in: Chrome and Firefox show saved addresses over a field they take for a city even with `"off"`, and a
+  value they don't know stops them. An `autocomplete` of your own, other than `"off"`, stays.
 
 ## Suggestions with a detail
 
