@@ -35,7 +35,7 @@ is `@abgin/css/components.json`.
 | Component | Base class | Modifier families | JavaScript | Surface role |
 |---|---|---|---|---|
 | [Checkbox](checkbox.md) | `checkbox` | color, size | none | control (CSS only) |
-| [Field](field.md) | `field` | size, inline layout | none | none |
+| [Field](field.md) | `field` | size, inline layout, errors that show by themselves | `@abgin/ui/field`, optional | none |
 | [Input](input.md) | `input` | color, size, variant (outline, ghost) | none | container |
 | [Radio](radio.md) | `radio` | color, size | none | control (CSS only) |
 | [Range](range.md) | `range` | color, size | none | control (CSS only) |
@@ -107,6 +107,7 @@ is `@abgin/css/components.json`.
 | [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
+| [Input group](input-group.md) | `input-group`, with `input` | `@abgin/css/components/input-group.css`, `@abgin/css/glass/input-group.css`, `@abgin/ui/input-group` for the buttons and the counter, and `@abgin/ui/input-rules` for password rules |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
 | [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |

@@ -620,6 +620,10 @@
           "types": "./dist/dropdown.d.ts",
           "default": "./dist/dropdown.js"
         },
+        "./field": {
+          "types": "./dist/field.d.ts",
+          "default": "./dist/field.js"
+        },
         "./file-input": {
           "types": "./dist/file-input.d.ts",
           "default": "./dist/file-input.js"
@@ -627,6 +631,14 @@
         "./focus": {
           "types": "./dist/focus.d.ts",
           "default": "./dist/focus.js"
+        },
+        "./input-group": {
+          "types": "./dist/input-group.d.ts",
+          "default": "./dist/input-group.js"
+        },
+        "./input-rules": {
+          "types": "./dist/input-rules.d.ts",
+          "default": "./dist/input-rules.js"
         },
         "./keyboard": {
           "types": "./dist/keyboard.d.ts",
@@ -807,6 +819,9 @@
         "./dropdown": [
           "dropdown"
         ],
+        "./field": [
+          "field"
+        ],
         "./file-input": [
           "FILE_INPUT_ATTRIBUTE",
           "fileInput",
@@ -821,6 +836,13 @@
           "rememberFocus",
           "rovingFocus",
           "tabbable"
+        ],
+        "./input-group": [
+          "INPUT_GROUP_ATTRIBUTE",
+          "inputGroup"
+        ],
+        "./input-rules": [
+          "inputRules"
         ],
         "./keyboard": [
           "NavigationIntent",
@@ -1324,7 +1346,9 @@
       "field-label",
       "field-lg",
       "field-md",
+      "field-optional",
       "field-sm",
+      "field-validate",
       "field-xl",
       "field-xs"
     ],
@@ -1436,6 +1460,20 @@
       "input-warning",
       "input-xl",
       "input-xs"
+    ],
+    "input-group": [
+      "input-action",
+      "input-addon",
+      "input-bar",
+      "input-clear",
+      "input-copy",
+      "input-count",
+      "input-float",
+      "input-group",
+      "input-group-check",
+      "input-group-grow",
+      "input-reveal",
+      "input-rules"
     ],
     "join": [
       "join",
@@ -2488,6 +2526,11 @@
     "--ab-input-color",
     "--ab-input-fg",
     "--ab-input-font-size",
+    "--ab-input-group-gap",
+    "--ab-input-group-icon",
+    "--ab-input-group-inset",
+    "--ab-input-group-max-rows",
+    "--ab-input-group-rows",
     "--ab-input-height",
     "--ab-input-padding",
     "--ab-input-radius",

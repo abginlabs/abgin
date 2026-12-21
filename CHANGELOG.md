@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Inputs
+
+- A new component, `input-group`, puts things inside a field: an icon, a unit, a currency, a country code, a button, a
+  spinner or a check. All of it has one border and one focus ring, in every style. The label can stand inside the field and
+  move up. See [the page](docs/components/input-group.md).
+- With `@abgin/ui/input-group` a button shows a password, clears a field or copies it, a counter counts, and a textarea
+  grows with its text. `@abgin/ui/input-rules` ticks off what a password needs while people type.
+- `field-validate` shows an error only once a field is wrong, and `@abgin/ui/field` writes it in your words.
+  `field-optional` is a quiet "Optional" for a label.
+
 ### Data table
 
 - A new component, `data-table`, for rows people work with. It sorts, chooses rows, searches, filters, pages, opens rows,
@@ -11,6 +21,8 @@
 - In a data table, people choose which columns show from a menu, drag the end of a title to make a column wider, and sort
   by several columns with Shift. Rows can stand in groups with a title that stays in view and their sums. The table tells
   your application what people chose with `abgin:columns`.
+- A page with dozens of data tables opens at once. The tables measured one after the other, which could hold up a page for a
+  minute. The page numbers now also follow when a table gets narrower.
 - The stripes of `table-zebra` count only the rows that show, and a chosen row keeps its color on every line in Clay,
   Jelly, Neumorphism and Skeuo too.
 

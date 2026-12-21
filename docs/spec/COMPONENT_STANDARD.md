@@ -198,6 +198,7 @@ fail when a component has neither the classes nor a reason.
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
 | footer | A footer takes the colors of the page, in quieter text. --ab-footer-bg gives it a band of its own color. | Yes |
 | hero | A hero takes the colors of the page. The buttons and badges in it keep their own. | Yes |
+| input-group | The box is an input, so it takes its colors, such as input-primary. | The box is an input, so it takes its sizes, such as input-sm. |
 | join | Join only groups other components, and each of them keeps its own color. | Yes |
 | kbd | A key should look like a key wherever it appears. | Yes |
 | link | Yes | A link takes the size of the text it sits in. |
@@ -544,7 +545,8 @@ reasoning for the components whose needs are not obvious.
 | Select | `<select>` | None | Native; customizable select (`appearance: base-select`) is progressive (Limited: not in Firefox) |
 | Toggle | `<input type="checkbox" role="switch" switch>` | Optional | A native checkbox with the switch role. `@abgin/ui/toggle` lets you drag the knob and keeps its speed when you flip it twice; without it the knob still slides. Safari's `switch` attribute adds the haptic tick on iPhone (Limited) |
 | Checkbox, radio | `<input>` | None | Native |
-| Field (label, hint, and error wrapper) | `<label>` | None | Static |
+| Field (label, hint, and error wrapper) | `<label>` | Optional | Static. `@abgin/ui/field` writes the error of a `field-validate` in your words, connects it to the control, and moves the focus to the first wrong field |
+| Input group | `<div>` around a control | Optional | Icons, units, states and the label inside are CSS. `@abgin/ui/input-group` shows, clears, copies and counts; `@abgin/ui/input-rules` ticks off what a password needs |
 | Card | `<article>` or `<div>` | None | Static |
 | Menu (links and expandable navigation) | `<ul>`, `<details>`, `<summary>` | None for navigation | Native links and disclosure |
 | Table | `<table>` | None | Static; scroll wrapper is focusable |
@@ -834,7 +836,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Search field | `search`, `search-icon`, `search-input`, `search-clear` | `<form role="search">` with `<input type="search">` | None | bar | size | Implemented optional |
-| Field | `field`, `field-label`, `field-hint`, `field-error`, `field-inline` | `<label for>` with a wrapper, or `<fieldset>` and `<legend>` | None | none | size | Required |
+| Field | `field`, `field-label`, `field-hint`, `field-error`, `field-optional`, `field-inline`, `field-validate` | `<label for>` with a wrapper, or `<fieldset>` and `<legend>` | Optional (error messages that show by themselves, in your words) | none | size | Required |
 | Input | `input` | `<input>` | None | container | color, size, variant | Required |
 | Textarea | `textarea` | `<textarea>` | None | container | color, size, variant | Required |
 | Select | `select` | `<select>` | None | container | color, size, variant | Required |
@@ -842,6 +844,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Radio | `radio` | `<input type="radio">` | None | control | color, size | Required |
 | Toggle | `toggle` | `<input type="checkbox" role="switch" switch>` | Optional (drag, springs) | control | color, size | Required |
 | Range | `range` | `<input type="range">` | None | control (knob) | color, size | Required |
+| Input group | `input-group`, `input-addon`, `input-float`, `input-bar`, `input-action`, `input-reveal`, `input-clear`, `input-copy`, `input-count`, `input-rules` | `<div>` around an `<input>`, `<textarea>` or `<select>` | Optional (show, clear, copy, count, password rules) | none | none | Implemented optional |
 | Knob | `knob`, `knob-input`, `knob-value`, `knob-label` | `<input type="range">` in a wrapper, with an optional value and label | Optional (turns the slider into a dial you drag) | none | color, size | Implemented optional |
 | Stepper | `stepper`, `stepper-button`, `stepper-input` | `<input type="number">` between two `<button>` | Required (the buttons step the input) | bar | color, size | Implemented optional |
 | File input | `file-input`, `file-input-zone`, `file-input-list`, `file-input-item`, `file-input-thumb`, `file-input-name`, `file-input-remove` | `<input type="file">`, in a `<label>` for a drop zone | Optional (the whole zone takes drops and lights up, the chosen files are listed and can be removed) | container | color, size, variant | Implemented optional |
