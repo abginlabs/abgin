@@ -14,9 +14,9 @@
         :root[data-design="glass"]:not([data-theme="light"]) { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
       }
       body { margin: 0; min-block-size: 100vh; background: var(--example-backdrop, var(--ab-color-base-100)) fixed; color: var(--ab-color-base-content) }
-      main { display: grid; gap: 1.5rem; max-inline-size: 48rem; margin-inline: auto; padding: 1.5rem }
+      main { display: grid; gap: var(--ab-gap-group); max-inline-size: 48rem; margin-inline: auto; padding: 1.5rem }
       main > .btn { justify-self: start }
-      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center }
+      .row { display: flex; flex-wrap: wrap; gap: var(--ab-gap-related); align-items: center }
     </style>
     {# The standalone module starts what the page contains, now and later; it needs no build step. #}
     <script type="module">
