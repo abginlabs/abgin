@@ -12,6 +12,8 @@ Use an input for a single line of text or a native text-like field such as email
 [Try it in the playground](../../examples/documentation/playground.html?component=input), with every color, size, and
 look, and its code for HTML, React, and Vue.
 
+For an icon, a unit, a button or a counter inside the field, use an [input group](input-group.md).
+
 The [form example](../../examples/documentation/data-entry.html#input) pairs native text entry with an explicit label and a description that can include an error.
 
 ## Classes

@@ -54,7 +54,7 @@ The [form validation example](../../examples/documentation/data-entry.html#field
 
 ## Classes
 
-Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaScript: none.
+Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaScript: optional, `@abgin/ui/field`.
 
 | Class | Meaning |
 |---|---|
@@ -62,8 +62,10 @@ Element: `<div> with <label for>`, `<fieldset> with <legend>`, `<label>`. JavaSc
 | `field-label` | The label or legend |
 | `field-hint` | Help text. Under a control people type in, it starts where the typed text starts |
 | `field-error` | The message of an invalid control |
+| `field-optional` | The word "Optional" in a label |
 | `field-xs`, `field-sm`, `field-md`, `field-lg`, `field-xl` | Size; `md` is the default |
 | `field-inline` | A control beside its label |
+| `field-validate` | The error shows by itself, only while the control is wrong |
 
 The field size sets the label and descendant control sizes. An explicit size on a control takes precedence.
 
@@ -87,6 +89,56 @@ the error, remove `aria-invalid`, and keep the hint IDs.
 ```
 
 Without `aria-invalid`, controls show the browser's own state after the user's input (`:user-invalid`).
+
+### Errors that show by themselves
+
+With `field-validate` the rules are the control's own, such as `required`, `type`, `minlength` and `pattern`. The error
+stays hidden until someone leaves the control or sends the form with a wrong value:
+
+```html
+<div class="field field-validate" data-required="Enter your email." data-type="That isn't an email address yet.">
+  <label class="field-label" for="mail">Email</label>
+  <input class="input" id="mail" name="mail" type="email" required />
+  <p class="field-error"></p>
+</div>
+```
+
+```js
+import { field } from "@abgin/ui/field";
+
+for (const element of document.querySelectorAll(".field-validate")) field.mount(element);
+// or let @abgin/ui/auto mount them, now and later
+```
+
+The script writes the message, connects it to the control, and takes it away as soon as the value is right. When a form is
+sent, the first wrong field gets the focus. Say what is wrong in your own words with an attribute for each reason:
+
+| Attribute | Shows when |
+|---|---|
+| `data-required` | Nothing is entered |
+| `data-type` | It isn't an email address, a web address or a number |
+| `data-pattern` | It doesn't match the `pattern` |
+| `data-short`, `data-long` | It has fewer or more letters than `minlength` or `maxlength` |
+| `data-min`, `data-max`, `data-step` | A number or a date is out of range, or between two steps |
+
+Without one, the text already in the `field-error` shows, or else the browser's own message in its language. Without the
+script, a `field-error` with a text still shows and hides by itself.
+
+For an answer from your server, use the browser's own way: `control.setCustomValidity("That name is taken")`, then
+`control.reportValidity()`. Set it to `""` when someone changes the value.
+
+## Required or optional
+
+A required control gets a star by itself. Where most fields are required, mark the few others instead:
+
+```html
+<div class="field">
+  <label class="field-label" for="company">Company <span class="field-optional">Optional</span></label>
+  <input class="input" id="company" name="company" />
+</div>
+```
+
+Use one of the two in a form, not both.
 
 ## Disabled
 

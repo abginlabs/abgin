@@ -58,12 +58,7 @@
   /* Under a control you type in, they start where its text starts: the edge of the text goes on down. */
   .field:where(
       :has(
-        > :is(
-          .input-group,
-          textarea,
-          select,
-          input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])
-        )
+        > :is(.input, textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]))
       )
     )
     > :where(.field-hint, .field-error) {
@@ -95,7 +90,7 @@
   }
 
   /* Required controls say so themselves; the mark is for sighted users. */
-  .field:where(:has(> :required, > :is(.join, .input-group) > :required)) > .field-label::after {
+  .field:where(:has(> :required, > :is(.join, .input) > :required)) > .field-label::after {
     content: " *";
     content: " *" / "";
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
@@ -136,7 +131,7 @@
   .field-inline:where(:has(> :disabled)) {
     cursor: not-allowed;
   }
-  .field:where(:disabled, :has(> :disabled, > .input-group > :disabled)) > .field-label,
+  .field:where(:disabled, :has(> :disabled, > .input > :disabled)) > .field-label,
   .field-inline:where(:has(> :disabled)) > .field-label {
     color: var(--ab-color-muted);
   }
