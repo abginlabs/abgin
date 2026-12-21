@@ -288,6 +288,35 @@ const ANSWERS = `<div class="stack">
   ${box("in-off", "Disabled", `<span class="input-addon">https://</span><input id="in-off" value="abgin.dev" disabled />`)}
 </div>`;
 
+/** What a form would get, under the field. */
+const sent = (id: string): string => `<p class="field-hint">Sent: <output for="${id}" data-demo-sent></output></p>`;
+
+const NUMBERS = `<div class="stack">
+  ${box("in-amount", "Amount", `<span class="input-currency"></span><input id="in-amount" class="input-format" type="number" data-format="money" data-currency="USD" value="1234.5" />`, { below: sent("in-amount") })}
+  ${box("in-euro", "Amount, in German", `<span class="input-currency"></span><input id="in-euro" class="input-format" type="number" data-format="money" data-currency="EUR" value="98765.4" />`, { data: 'lang="de"', below: sent("in-euro") })}
+  ${box("in-toman", "Amount, in Persian digits", `<input id="in-toman" class="input-format" type="number" data-format="money" data-decimals="0" data-digits="native" value="2450000" /><span>تومان</span>`, { data: 'lang="fa" dir="rtl"', below: sent("in-toman") })}
+  ${box("in-seats", "Seats, from 1 to 500 in fives", `<input id="in-seats" class="input-format" type="number" data-format="number" min="0" max="500" step="5" value="120" /><span>seats</span>`, { field: "field-validate", words: 'data-max="We have 500 seats." data-step="Seats come in rows of five."', below: `<p class="field-error"></p>` })}
+</div>`;
+
+const PATTERNS = `<div class="stack">
+  ${box("in-card", "Card number", `<input id="in-card" class="input-format" data-format="card" placeholder="1234 5678 9012 3456" value="4242424242424242" /><span class="input-brand"></span>`, { below: sent("in-card") })}
+  <div class="stack stack-horizontal">
+    ${box("in-expiry", "Good until", `<input id="in-expiry" class="input-format" data-format="expiry" placeholder="MM/YY" size="6" />`)}
+    ${box("in-cvc", "Code on the back", `<input id="in-cvc" class="input-format" data-mask="###?#" autocomplete="cc-csc" placeholder="123" size="5" />`)}
+  </div>
+  ${box("in-tel", "Phone, any country", `<input id="in-tel" class="input-format" data-format="phone" placeholder="+49 151 234 5678" value="+989123456789" />`, { below: sent("in-tel") })}
+  ${box("in-mobile", "Phone, by country", `<select class="input-addon" aria-label="Country code"><option data-mask="### ### ####">+1</option><option data-mask="## ## ## ## ##">+33</option><option data-mask="### ### ####">+98</option></select><input id="in-mobile" class="input-format" type="tel" value="5551234567" />`, { data: 'dir="ltr"' })}
+  ${box("in-post", "Postcode, Canada", `<input id="in-post" class="input-format" data-format="postcode" data-country="CA" placeholder="K1A 0B1" />`)}
+  ${box("in-invoice", "Invoice", `<input id="in-invoice" class="input-format" data-mask="\\A\\B-####" placeholder="AB-1042" />`, { field: "field-validate", words: 'data-pattern="An invoice has four digits, such as AB-1042."', below: `<p class="field-error"></p>` })}
+</div>`;
+
+const DAYS = `<div class="stack">
+  ${box("in-day", "Day", `${icon("calendar")}<input id="in-day" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="en-US"', below: sent("in-day") })}
+  ${box("in-tag", "Day, in German", `${icon("calendar")}<input id="in-tag" class="input-format" type="date" data-format="date" value="2026-12-21" />`, { data: 'lang="de"', below: sent("in-tag") })}
+  ${box("in-rooz", "Day, in Persian", `${icon("calendar")}<input id="in-rooz" class="input-format" type="date" data-format="date" data-digits="native" value="2026-12-21" />`, { data: 'lang="fa" dir="rtl"', below: sent("in-rooz") })}
+  ${box("in-time", "Time, from 9 to 17", `<input id="in-time" class="input-format" type="time" data-format="time" min="09:00" max="17:00" value="09:30" />`, { field: "field-validate", words: 'data-min="We open at 9." data-max="We close at 17."', below: `<p class="field-error"></p>` })}
+</div>`;
+
 const SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
   .map(
     (size) =>
@@ -893,10 +922,13 @@ export const BLOCKS: readonly Block[] = [
     id: "inputs",
     name: "Inputs",
     idea: "What belongs to a field stands inside it: one line and one ring go around everything.",
-    look: "Click into a field: the ring goes around the whole box, not around a part of it. An icon or a unit is quiet, and what you typed is not. Show and hide the password and type in it: each rule gets its check. Clear, copy, and write a long note: the box grows. In a label that floats, the words stay on one edge. A right, a busy and a wrong field each look the same as everywhere else.",
+    look: "Click into a field: the ring goes around the whole box, not around a part of it. An icon or a unit is quiet, and what you typed is not. Show and hide the password and type in it: each rule gets its check. Clear, copy, and write a long note: the box grows. Type a number, a card, a phone or a day: the spaces and marks come by themselves, the caret stays where you are, and the line under it says what a form would get. In a label that floats, the words stay on one edge. A right, a busy and a wrong field each look the same as everywhere else.",
     parts: [
       ["Icons, units and buttons inside", INSIDE],
       ["Password, clear, copy, count, grow", HELPERS],
+      ["Numbers and money", NUMBERS],
+      ["Card, phone and patterns", PATTERNS],
+      ["Dates and times", DAYS],
       ["The label inside the field", FLOATING],
       ["Right, busy, wrong, read-only, off", ANSWERS],
       ["Sizes and looks", SIZES],

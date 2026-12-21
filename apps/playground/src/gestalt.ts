@@ -7,6 +7,7 @@ import { DENSITIES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { enterTogether, leaveTogether, moveTogether } from "@abgin/core/motion";
 import { autoInit } from "@abgin/ui/auto";
+import { VALUE_EVENT, type ValueDetail } from "@abgin/ui/input-format";
 import { createToaster } from "@abgin/ui/toast";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import {
@@ -209,6 +210,13 @@ scope.listen(main, "submit", (event) => {
 });
 scope.listen(main, "click", (event) => {
   if (event.target instanceof Element && event.target.closest('a[href="#blocks"]')) event.preventDefault();
+});
+
+// Under a field with formatted typing: what a form would get.
+scope.listen(main, VALUE_EVENT, (event) => {
+  const input = event.target as HTMLInputElement;
+  const output = main.querySelector(`output[for="${input.id}"]`);
+  if (output) output.textContent = (event as CustomEvent<ValueDetail>).detail.value || "nothing yet";
 });
 
 // What stays at the top of a data table stops under this page's bar.
