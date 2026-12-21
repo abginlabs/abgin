@@ -1,5 +1,5 @@
-/* Chip, Clay: a small white puffy pill. Chosen, it turns the pastel of its color with a soft glow of the color around
-   it, and its label takes the color. Held down, it comes down and squashes. */
+/* Chip, Clay: a small white puffy pill. Chosen, it fills with its color, as every small thing that is on; the
+   soft look turns the pastel of the color, its label in the color. Held down, it comes down and squashes. */
 
 @layer abgin.design {
   [data-design="clay"] .chip {
@@ -23,10 +23,14 @@
     );
   }
   [data-design="clay"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --cl-tone: var(--ab-private-chip-on);
+    --ab-chip-border: transparent;
+    background-image: var(--cl-face-strong);
+  }
+  [data-design="clay"] .chip-soft:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
     --cl-tone: var(--cl-tint);
     --ab-private-chip-bg: var(--cl-tint);
-    --ab-private-chip-fg: var(--ab-private-chip-text);
-    --ab-chip-border: transparent;
+    background-image: var(--cl-face);
     box-shadow:
       var(--cl-object),
       0 0 0 1.5px color-mix(in oklch, var(--ab-chip-color, var(--ab-color-primary)) 22%, transparent),
