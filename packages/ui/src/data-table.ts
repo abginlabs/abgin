@@ -164,6 +164,23 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
     const all = (): HTMLInputElement | null => (table.tHead ? checkOf(table.tHead) : null);
     const bar = element.querySelector<HTMLElement>(classOf(element, "-selection"));
 
+    /** Shift was held for this click. Firefox doesn't say so for one that comes from Enter or Space, so the keys do. */
+    let shift = false;
+    let held = false;
+    for (const type of ["keydown", "keyup"])
+      scope.listen(element, type, (event) => {
+        held = (event as KeyboardEvent).shiftKey;
+      });
+    scope.listen(
+      element,
+      "click",
+      (event) => {
+        const { shiftKey, detail } = event as MouseEvent;
+        shift = shiftKey || (detail === 0 && held);
+      },
+      true,
+    );
+
     // ---- Sorting ----
 
     scope.listen(element, "click", (event) => {
@@ -172,8 +189,7 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       if (header) {
         const now = header.getAttribute("aria-sort");
         // With Shift this column joins the others: up, down, and out again.
-        const also = (event as MouseEvent).shiftKey;
-        sortTable(header, now === "ascending" ? "descending" : now && also ? "none" : "ascending", also);
+        sortTable(header, now === "ascending" ? "descending" : now && shift ? "none" : "ascending", shift);
         return;
       }
       if (target.closest(classOf(element, "-clear"))) {
@@ -261,15 +277,6 @@ export const dataTable: Behavior = /* @__PURE__ */ defineBehavior({
       update(true);
     };
     let last: HTMLInputElement | undefined;
-    let shift = false;
-    scope.listen(
-      element,
-      "click",
-      (event) => {
-        shift = (event as MouseEvent).shiftKey;
-      },
-      true,
-    );
     scope.listen(element, "change", (event) => {
       const check = event.target as HTMLInputElement;
       if (!check.closest(classOf(element, "-select"))) return;
