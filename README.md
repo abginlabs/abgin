@@ -7,8 +7,8 @@ Glass design language uses the same markup and classes and draws on Apple's publ
 Install the standalone distribution from npm with `npm install @abgin/abgin`. For modular installs or a CDN URL,
 see the [installation guide](docs/INSTALLATION.md).
 
-To start a new app instead, run `npm create @abgin@latest my-app` and pick a starter: a phone app, a dashboard, or a
-landing page ([@abgin/create](packages/create/README.md)).
+To start a new app instead, run `npm create @abgin@latest my-app` and pick a starter (a phone app, a dashboard, or a
+landing page) and one of six looks ([@abgin/create](packages/create/README.md)).
 
 ## Try a component
 
