@@ -11,6 +11,7 @@ import { VALUE_EVENT, type ValueDetail } from "@abgin/ui/input-format";
 import { createToaster } from "@abgin/ui/toast";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import {
+  answerOptions,
   applyLook,
   DESIGNS,
   fieldLookDial,
@@ -224,6 +225,19 @@ scope.listen(main, VALUE_EVENT, (event) => {
   if (output) output.textContent = (event as CustomEvent<ValueDetail>).detail.value || "nothing yet";
 });
 
+// Under a field to choose from: what a form would get.
+const tellSent = (control: HTMLInputElement | HTMLSelectElement): void => {
+  const output = control.closest(".combobox") && main.querySelector(`output[for="${control.id}"]`);
+  if (!output) return;
+  const values =
+    control instanceof HTMLSelectElement ? [...control.selectedOptions].map((option) => option.value) : [control.value];
+  output.textContent = values.filter(Boolean).join(", ") || "nothing yet";
+};
+scope.listen(main, "change", (event) => {
+  tellSent(event.target as HTMLInputElement);
+});
+answerOptions(document);
+
 // What stays at the top of a data table stops under this page's bar.
 scope
   .track(
@@ -237,6 +251,7 @@ build();
 show();
 void startEngine(look.design);
 void autoInit(scope).ready.then(() => {
+  for (const control of main.querySelectorAll<HTMLInputElement>(".combobox > :is(select, input)")) tellSent(control);
   root.dataset["ready"] = "true";
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 });
