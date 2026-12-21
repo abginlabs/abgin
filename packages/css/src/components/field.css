@@ -53,6 +53,13 @@
   .field-hint {
     color: var(--ab-color-muted);
   }
+  /* Under a control you type in, they start where its text starts: the edge of the text goes on down. */
+  .field:where(
+      :has(> :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])))
+    )
+    > :where(.field-hint, .field-error) {
+    padding-inline-start: calc(var(--ab-private-padding, var(--ab-control-padding-md)) * 0.75 + var(--ab-border-width));
+  }
 
   /* The message and its mark carry the error; the color only adds to them. */
   .field-error {
