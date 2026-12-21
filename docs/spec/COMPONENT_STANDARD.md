@@ -83,7 +83,8 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 | State | Expressed with | Notes |
 |---|---|---|
 | Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class. Every component you can use has one: it fades to `--ab-state-disabled-opacity` and stops answering hover, presses, glass, and drags. Text fields stay readable instead. A link or summary with `aria-disabled="true"` can't be followed or opened (with `@abgin/ui/auto`, not from the keyboard either). `disabled.e2e.ts` fails for an interactive component without it |
-| Pressed (toggle button) | `aria-pressed="true"` | A ring supplements the color cue in both appearances |
+| Pressed (toggle button) | `aria-pressed="true"` | A ring besides the color, in every style |
+| Read-only | `readonly` (text fields) | A dashed line; the text can still be selected and copied |
 | Selected | `aria-selected="true"` (tabs, options) | |
 | Current (navigation) | `aria-current="page"` or another token | |
 | Expanded | `aria-expanded="true"` on the controlling element | |
@@ -100,6 +101,35 @@ Use native attributes such as `disabled`, `readonly`, `required`, and `checked` 
 Navigation uses `aria-current`, disclosure behaviors maintain `aria-expanded`, and overlay styles
 follow `:popover-open` or `dialog[open]`. The component pages describe the visual cues for invalid,
 indeterminate, pressed, selected, and busy states.
+
+**Same job, same look.** A state looks the same in every component of a style, so people learn it once. Each one shows
+in at least two ways, and never by color or by depth alone. The colors below are primary, or the component's own color
+class; danger takes the error color.
+
+| What it says | Where | How it looks, in every style |
+|---|---|---|
+| On: a small thing | Checkbox, radio, toggle, chip, the current page number, the chosen day | It fills with the color, and its mark or label turns to the color's content. A toggle's knob also moves to the other end |
+| Chosen: a bigger thing | Tile, pressed button | It keeps its surface and gets a ring of the color |
+| Chosen, or where you are: a row | Menu, sidebar, tree, table | A soft wash, a 3px line of the color at the start, and heavier text (a table row keeps its weight) |
+| Chosen, or where you are: one of a few side by side | Segmented control, tabs, navbar | One mark stands at the chosen one (a thumb or a line), and its label takes the color |
+| Danger | Buttons, alerts, fields | The error color on the thing itself or on its icon. An invalid field also has a thicker line, an icon and a message |
+| Disabled | Everything you can use | It fades to `--ab-state-disabled-opacity` and loses most of its depth. A field stays readable: a flat box, a faint line and quiet text |
+| Read-only | Input, textarea | A flat box with a dashed line. The text keeps its full color |
+| New | Indicator, badge | A small dot or count in the error color, or in the color you give it |
+
+What each style adds:
+
+| Style | On: a small thing | Chosen: a bigger thing or a row | Side by side |
+|---|---|---|---|
+| Standard | A flat fill | The ring; the wash | A white thumb, or a line under the label |
+| Glass | A flat fill, tinted glass on a checkbox and a toggle | As in Standard | A lens of glass as the thumb |
+| Neumorphism | Filled and pressed in; the chosen day stands up | Pressed into the page, inside the ring or beside the line | A raised thumb in a tray |
+| Clay | A puffy bead of the color | The ring with a soft glow; a pastel row | A white puffy thumb in a groove |
+| Jelly | A drop of jelly of the color | The ring with a glow; a row tinted with the color | A drop of clear jelly as the thumb |
+| Skeuo | It lights up instead of filling: a ring of light, and the label glows | Lit from inside, with the same ring of light; a lit row | A raised key, its label lit |
+
+The soft look of a chip (`chip-soft`) keeps its surface when it is on, and gets the wash and a label in the color. The
+grouping check page of the playground (`gestalt.html#similarity`) shows all of this side by side.
 
 ### 2.6 Configuration attributes
 
