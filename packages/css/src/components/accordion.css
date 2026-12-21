@@ -8,9 +8,10 @@
     --ab-accordion-font-size: var(--ab-text-md);
     --ab-accordion-radius: var(--ab-radius-control);
 
-    border: var(--ab-border-width) solid var(--ab-color-border);
+    border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
     border-radius: var(--ab-accordion-radius);
-    background-color: var(--ab-color-base-100);
+    background-color: var(--ab-surface-region-fill, var(--ab-color-region));
+    box-shadow: var(--ab-surface-region-shadow, none);
     color: var(--ab-color-base-content);
     font-size: var(--ab-accordion-font-size);
   }
@@ -20,14 +21,14 @@
     overflow-wrap: break-word;
   }
   .accordion-item:where(:not(:first-child)) {
-    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   .accordion-item > :where(summary) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
     padding-block: var(--ab-accordion-padding-block);
     padding-inline: var(--ab-accordion-padding-inline);
@@ -52,6 +53,7 @@
     flex: none;
     inline-size: 0.5em;
     block-size: 0.5em;
+    /* stylelint-disable-next-line abgin/named-gap -- room for the corner of the turned mark */
     margin-inline-end: 0.15em;
     border: solid currentcolor;
     border-width: 0 2px 2px 0; /* both borders turn with the box, so the sides are physical */

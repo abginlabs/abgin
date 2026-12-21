@@ -5,7 +5,8 @@
 @layer abgin.design {
   [data-design="neumorphism"] .toggle {
     --ab-toggle-bg: var(--nm-bg);
-    --ab-toggle-knob: var(--nm-bg);
+    /* A gray bead while it is off: its place has to show without the shadows. */
+    --ab-toggle-knob: color-mix(in oklab, var(--ab-color-muted) 45%, var(--nm-bg));
     box-shadow: var(--nm-sink-sm);
   }
   [data-design="neumorphism"] .toggle::before {

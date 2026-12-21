@@ -18,7 +18,7 @@
     );
     --ab-code-entry-box: 2.75rem;
     --ab-code-entry-height: 3.25rem;
-    --ab-code-entry-gap: 0.5rem;
+    --ab-code-entry-gap: var(--ab-gap-related);
     --ab-code-entry-radius: var(--ab-radius-control);
     --ab-code-entry-font-size: 1.5rem;
     --ab-code-entry-bg: var(--ab-color-base-100);
@@ -244,31 +244,28 @@
   .code-entry-xs {
     --ab-code-entry-box: 1.75rem;
     --ab-code-entry-height: 2.25rem;
-    --ab-code-entry-gap: 0.25rem;
+    --ab-code-entry-gap: var(--ab-gap-tight);
     --ab-code-entry-font-size: 1rem;
   }
   .code-entry-sm {
     --ab-code-entry-box: 2.25rem;
     --ab-code-entry-height: 2.75rem;
-    --ab-code-entry-gap: 0.375rem;
+    --ab-code-entry-gap: var(--ab-gap-tight);
     --ab-code-entry-font-size: 1.25rem;
   }
   .code-entry-md {
     --ab-code-entry-box: 2.75rem;
     --ab-code-entry-height: 3.25rem;
-    --ab-code-entry-gap: 0.5rem;
     --ab-code-entry-font-size: 1.5rem;
   }
   .code-entry-lg {
     --ab-code-entry-box: 3.25rem;
     --ab-code-entry-height: 3.75rem;
-    --ab-code-entry-gap: 0.625rem;
     --ab-code-entry-font-size: 1.75rem;
   }
   .code-entry-xl {
     --ab-code-entry-box: 3.75rem;
     --ab-code-entry-height: 4.5rem;
-    --ab-code-entry-gap: 0.75rem;
     --ab-code-entry-font-size: 2.25rem;
   }
 

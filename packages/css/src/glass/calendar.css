@@ -1,0 +1,5 @@
+/* Calendar, glass: a calendar on the page itself lies on a region, so its days can be read over artwork. */
+
+@layer abgin.design {
+  /* @include bare-region */
+}

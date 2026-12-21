@@ -25,6 +25,7 @@ maintainer authorization. See the [release-readiness summary](RELEASE_READINESS.
 | 13 | Quality Assurance and Release Readiness | Accepted |
 | 14 | Official Website, Documentation Portal, Playground, and Donations | Not started |
 | 15 | Design Languages | Accepted |
+| 16 | Grouping and Emphasis | In progress |
 
 <a id="agreed-and-unvalidated"></a>
 
@@ -139,6 +140,23 @@ Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked befor
    the styles conformance test in four browsers, a Standard region inside a style that looks and moves as Standard,
    the Tailwind plugin and the class prefix drawing the same as the CSS, and the size budgets. (Done in 0.3.0:
    [STYLES.md](STYLES.md).)
+
+### 16 Grouping and Emphasis
+
+Makes every component and starter say clearly what belongs together and what matters first, in every style
+([D-114](DECISIONS.md)). There were no users yet, so names and looks could change without keeping the old ones. The
+maintainer looked at each step on a check page (`gestalt.html` in the playground) before the next one started.
+
+1. A page that shows the grouping cues side by side, in every style, light and dark. (Done.)
+2. Five named gaps in place of numbers, and spacing tuned until groups stand apart. (Done.)
+3. One look for each job: chosen, on and off, danger, read-only, disabled. (Done.)
+4. A surface ladder, one look for each kind of line, and text on one edge. (Done.)
+5. Text on the page itself readable over a picture in Glass, one main action for each area, and motion for groups. (Done.)
+6. The starters and examples on the named gaps, and the guide [How Abgin groups things](GROUPING.md). (Done.)
+7. The styles of `@abgin/styles` out of preview, and a style to pick in the create command. (Done: every starter opens in
+   every style, on a phone and on a desktop, with each piece of text measured against what is behind it.)
+8. A lint rule against distances without a name, tests for the space around groups, for lines with one job and for one
+   main action, and a last run of everything in four browsers. (Done.)
 
 ## Phase gate
 

@@ -39,7 +39,11 @@
       .segmented-neutral
     )
     > .segmented-item:has(> input:checked) {
-    color: var(--ab-color-primary);
+    color: color-mix(
+      in oklab,
+      var(--cl-ink) calc(var(--cl-ink-all) - 39% * var(--ab-private-dark)),
+      var(--ab-color-primary)
+    );
   }
 }
 

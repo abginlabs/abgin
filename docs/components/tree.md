@@ -50,7 +50,7 @@ link, or a button when it changes something on the page instead of going somewhe
 | `tree-xs`, `tree-sm`, `tree-md`, `tree-lg`, `tree-xl` | The size of the rows and their text; `md` is the default |
 
 The current row is the one with `aria-current` (`"page"` for a link to the page on show, `"true"` for a button) or
-`aria-selected="true"`. It gets a soft wash of the color and heavier text.
+`aria-selected="true"`. It gets a line at its start, a soft wash of the color and heavier text.
 
 ## Folders
 
@@ -96,9 +96,9 @@ everything under the tree down a little at a time. Reduced motion stops the turn
 | `--ab-tree-padding` | `--ab-control-padding-md` | The space at the sides of a row |
 | `--ab-tree-font-size` | `--ab-control-text-md` | The size of the text |
 | `--ab-tree-chevron` | `0.75em` | The size of a folder's chevron |
-| `--ab-tree-gap` | `--ab-space` × 1.5 | The space between the chevron and the name |
+| `--ab-tree-gap` | `--ab-gap-tight` (6px) | The space between the chevron and the name |
 | `--ab-tree-indent` | the chevron and the gap | How far the rows of a folder sit in |
-| `--ab-tree-guide` | `--ab-color-border` | The color of the lines of `tree-lines` |
+| `--ab-tree-guide` | `--ab-connector-color` | The color of the lines of `tree-lines` |
 
 ## Do and don't
 
@@ -126,7 +126,8 @@ and the lines run on the right. Left opens a folder and Right closes it.
 
 ## Standard and glass
 
-A tree looks the same in both appearances: it is content, and in Glass it sits on the glass of the sidebar around it.
+A tree is content, and in Glass it sits on the glass of the sidebar around it. On the page itself it gets the fill of a
+region there, so its rows can be read over artwork: also import `@abgin/css/glass/tree.css`.
 
 ## Disabled
 

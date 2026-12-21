@@ -3,15 +3,5 @@
 @layer abgin.design {
   [data-design="clay"] .accordion {
     --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
-    background-color: var(--cl-slab);
-    box-shadow: var(--cl-puff);
-  }
-  @media not (forced-colors: active) {
-    [data-design="clay"] .accordion {
-      border-color: transparent;
-    }
-    [data-design="clay"] .accordion-item:not(:first-child) {
-      border-block-start-color: color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
-    }
   }
 }

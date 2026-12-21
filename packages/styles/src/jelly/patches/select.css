@@ -6,7 +6,7 @@
     --ab-select-radius: var(--jl-pill);
   }
   @media not (prefers-contrast: more) {
-    [data-design="jelly"] .select:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="jelly"] .select:not(:user-invalid, [aria-invalid="true"], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-select-border) 45%, transparent);
     }
   }

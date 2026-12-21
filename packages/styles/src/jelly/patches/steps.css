@@ -2,9 +2,6 @@
    are on are drops of jelly of their color, with a glow of the color under them. */
 
 @layer abgin.design {
-  [data-design="jelly"] .steps {
-    --ab-steps-track: var(--jl-groove);
-  }
   [data-design="jelly"] .steps > li::before {
     border-color: transparent;
     box-shadow: var(--jl-sink-sm);

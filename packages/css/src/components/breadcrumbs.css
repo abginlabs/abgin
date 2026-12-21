@@ -4,10 +4,11 @@
 @layer abgin.components {
   .breadcrumbs {
     --ab-breadcrumbs-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-breadcrumbs-gap: calc(var(--ab-space) * 3);
+    --ab-breadcrumbs-gap: var(--ab-gap-related);
 
     min-inline-size: 0;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    text-shadow: var(--ab-text-halo, none);
     font-size: var(--ab-breadcrumbs-font-size);
     line-height: var(--ab-leading-normal);
   }
@@ -15,7 +16,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    row-gap: calc(var(--ab-space) * 1);
+    row-gap: var(--ab-gap-tight);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -33,7 +34,8 @@
     flex: none;
     inline-size: 0.4em;
     block-size: 0.4em;
-    margin-inline: calc(var(--ab-breadcrumbs-gap) * 0.75) var(--ab-breadcrumbs-gap);
+    /* Turned, the chevron stands in the end half of its box: less room before it makes both sides look even. */
+    margin-inline: calc(var(--ab-breadcrumbs-gap) * 0.65) var(--ab-breadcrumbs-gap);
     border: solid currentcolor;
     border-block-width: 1.5px 0;
     border-inline-width: 0 1.5px;
@@ -56,23 +58,20 @@
 
   .breadcrumbs-xs {
     --ab-breadcrumbs-font-size: var(--ab-control-text-xs);
-    --ab-breadcrumbs-gap: calc(var(--ab-space) * 2);
+    --ab-breadcrumbs-gap: var(--ab-gap-tight);
   }
   .breadcrumbs-sm {
     --ab-breadcrumbs-font-size: var(--ab-control-text-sm);
-    --ab-breadcrumbs-gap: calc(var(--ab-space) * 2.5);
+    --ab-breadcrumbs-gap: var(--ab-gap-tight);
   }
   .breadcrumbs-md {
     --ab-breadcrumbs-font-size: var(--ab-control-text-md);
-    --ab-breadcrumbs-gap: calc(var(--ab-space) * 3);
   }
   .breadcrumbs-lg {
     --ab-breadcrumbs-font-size: var(--ab-control-text-lg);
-    --ab-breadcrumbs-gap: calc(var(--ab-space) * 3.5);
   }
   .breadcrumbs-xl {
     --ab-breadcrumbs-font-size: var(--ab-control-text-xl);
-    --ab-breadcrumbs-gap: calc(var(--ab-space) * 4);
   }
 
   @media (pointer: coarse) {

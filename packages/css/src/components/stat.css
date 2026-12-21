@@ -11,12 +11,12 @@
   .stat {
     --ab-stat-min: 9.5rem;
     --ab-stat-padding: calc(var(--ab-space) * 5);
-    --ab-stat-gap: calc(var(--ab-space) * 1);
+    --ab-stat-gap: var(--ab-gap-tight);
     --ab-stat-radius: var(--ab-radius-container);
-    --ab-stat-bg: var(--ab-color-base-100);
-    --ab-stat-border: var(--ab-color-border);
-    --ab-stat-line: var(--ab-color-border);
-    --ab-stat-shadow: var(--ab-elevation-1);
+    --ab-stat-bg: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    --ab-stat-border: var(--ab-surface-container-edge, var(--ab-color-border));
+    --ab-stat-line: var(--ab-color-separator);
+    --ab-stat-shadow: var(--ab-surface-container-shadow, none);
     --ab-stat-label-size: var(--ab-text-sm);
     --ab-stat-value-size: var(--ab-text-2xl);
     --ab-stat-note-size: var(--ab-text-sm);
@@ -55,8 +55,8 @@
   .stat > div > dt {
     display: flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 1.5);
-    color: var(--ab-color-muted);
+    gap: var(--ab-gap-tight);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-stat-label-size);
     font-weight: var(--ab-weight-medium);
     line-height: var(--ab-leading-tight);
@@ -65,7 +65,7 @@
   /* A note: a change since last week, a goal, or a date. */
   .stat > div > dd {
     margin: 0;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-stat-note-size);
     line-height: var(--ab-leading-normal);
     /* A note that wraps keeps more than one word on its last line, where the browser can. */
@@ -85,16 +85,21 @@
 
   /* A unit after the number, such as "/ 5" or "kg". */
   .stat > div > dd:first-of-type small {
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-private-stat-unit);
     font-weight: var(--ab-weight-medium);
     letter-spacing: normal;
   }
 
+  .stat:where(:not(.stat-plain)) {
+    --ab-text-bare-muted: initial;
+  }
   .stat-plain {
     --ab-stat-bg: transparent;
     --ab-stat-border: transparent;
     --ab-stat-shadow: none;
+
+    text-shadow: var(--ab-text-halo, none);
   }
 
   .stat-xs {

@@ -4,18 +4,23 @@
 @layer abgin.components {
   .navbar {
     --ab-navbar-height: calc(var(--ab-private-height, var(--ab-control-height-md)) + var(--ab-space) * 4);
-    --ab-navbar-gap: calc(var(--ab-space) * 4);
+    --ab-navbar-gap: var(--ab-gap-group);
     --ab-private-navbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-navbar-bg: var(--ab-private-navbar-fill);
     --ab-navbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
     --ab-navbar-shadow: var(--ab-elevation-2);
     --ab-navbar-radius: 0;
+    --ab-navbar-current: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
 
     container: ab-navbar / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 2) var(--ab-navbar-gap);
+    gap: var(--ab-gap-related) var(--ab-navbar-gap);
     min-inline-size: 0;
     min-block-size: var(--ab-navbar-height);
     padding-block: calc(var(--ab-space) * 2);
@@ -34,7 +39,7 @@
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
     min-inline-size: var(--ab-target-min);
     max-inline-size: 100%;
@@ -49,7 +54,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 1);
+    gap: var(--ab-gap-tight);
     min-inline-size: 0;
     margin: 0;
     padding: 0;
@@ -59,7 +64,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     min-inline-size: 0;
     margin-inline-start: auto;
   }
@@ -88,8 +93,9 @@
   .navbar-link:where(:active) {
     background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
   }
-  /* The current page: a line besides the weight. */
+  /* The current page: a line and the weight besides the color, as a chosen tab. */
   .navbar-link:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-navbar-current);
     font-weight: var(--ab-weight-bold);
   }
   .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
@@ -164,8 +170,8 @@
   .navbar-floating {
     --ab-navbar-radius: var(--ab-radius-container);
 
-    inline-size: min(72rem, 100% - var(--ab-space) * 8);
-    margin-block-start: calc(var(--ab-space) * 4);
+    inline-size: min(72rem, 100% - var(--ab-gap-group) * 2);
+    margin-block-start: var(--ab-gap-group);
     margin-inline: auto;
     border-width: var(--ab-border-width);
   }
@@ -175,7 +181,7 @@
     z-index: 10;
   }
   .navbar-floating:where(.navbar-sticky) {
-    inset-block-start: calc(var(--ab-space) * 2);
+    inset-block-start: var(--ab-gap-related);
   }
 
   /* A size of the bar is the size of the controls in it; an own size wins. */

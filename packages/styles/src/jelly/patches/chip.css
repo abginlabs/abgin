@@ -1,5 +1,5 @@
-/* Chip, Jelly: a small pill of clear jelly. Chosen, it turns to jelly tinted with its color, with a soft glow of the
-   color round it, and its label takes the color. Held down, it squashes; let go, it wobbles back. */
+/* Chip, Jelly: a small pill of clear jelly. Chosen, it turns to jelly of its color, as every small thing that is
+   on; the soft look is only tinted with the color, its label in the color. Held down, it squashes; let go, it wobbles back. */
 
 @layer abgin.design {
   [data-design="jelly"] .chip {
@@ -30,10 +30,12 @@
       box-shadow calc(var(--ab-spring-snappy-duration) * 0.5 * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
   [data-design="jelly"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
-    --jl-tone: var(--jl-tint);
+    --jl-tone: var(--ab-private-chip-on);
     --ab-private-chip-bg: transparent;
-    --ab-private-chip-fg: var(--ab-private-chip-text);
     --ab-chip-border: transparent;
+  }
+  [data-design="jelly"] .chip-soft:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    --jl-tone: var(--jl-tint);
     box-shadow:
       var(--jl-object),
       0 0 0 1.5px color-mix(in oklab, var(--ab-chip-color, var(--ab-color-primary)) 30%, transparent),

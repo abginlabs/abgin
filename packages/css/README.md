@@ -41,7 +41,7 @@ With a static page, serve the built styles from the [standalone distribution](..
 
 ```html
 <button type="button" class="btn btn-primary">Save changes</button>
-<button type="button" class="btn btn-error btn-sm">Delete</button>
+<button type="button" class="btn btn-soft btn-error btn-sm">Delete</button>
 ```
 
 ## Only what an application uses

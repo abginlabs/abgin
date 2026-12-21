@@ -15,7 +15,7 @@
 @layer abgin.components {
   .carousel {
     --ab-carousel-size: 100%;
-    --ab-carousel-gap: 1rem;
+    --ab-carousel-gap: var(--ab-gap-group);
     --ab-carousel-inset: 0rem;
     --ab-carousel-radius: var(--ab-radius-container);
     --ab-carousel-button-size: 2.25rem;

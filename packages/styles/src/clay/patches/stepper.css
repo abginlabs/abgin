@@ -4,8 +4,8 @@
 @layer abgin.design {
   [data-design="clay"] .stepper {
     --ab-stepper-button-width: calc(var(--ab-stepper-height) - 0.6rem);
-    gap: 0.25rem;
-    padding: 0.3rem;
+    gap: var(--ab-gap-tight);
+    padding: 0.3rem; /* a thin rim: the height is fixed, so a wider one makes the buttons smaller */
     box-sizing: border-box;
   }
   [data-design="clay"] .stepper-button {

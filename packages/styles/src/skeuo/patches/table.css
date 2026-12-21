@@ -3,14 +3,10 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .table-scroll {
-    border-color: transparent;
     border-radius: var(--ab-radius-container);
-    background-color: var(--sk-plate-face);
     background-image: var(--sk-plate-image);
-    box-shadow: var(--sk-plate);
   }
   [data-design="skeuo"] .table {
-    --ab-table-border: var(--sk-edge);
     background-color: transparent;
     background-image: none;
   }
@@ -23,9 +19,6 @@
   }
   [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] > * {
     background-color: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
-  }
-  [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] > :first-child {
-    box-shadow: inset 3px 0 0 var(--ab-color-primary);
   }
   [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));

@@ -6,14 +6,14 @@
   --fern-hero-radius: 1.75rem;
   --fern-card-radius: 1.5rem;
 
-  background-color: var(--ab-color-base-200);
+  background-color: var(--ab-color-base-100);
 }
 
 /* Each screen fills the display, so it covers the one under it while they move, and leaves room for the tab bar. */
 .fern .screen {
   min-block-size: 100dvh;
   padding-block-end: calc(7rem + env(safe-area-inset-bottom, 0px));
-  background-color: var(--ab-color-base-200);
+  background-color: var(--ab-color-base-100);
 }
 
 .fern-page {
@@ -23,16 +23,16 @@
 }
 
 .fern-page > * + * {
-  margin-block-start: 1rem;
+  margin-block-start: var(--ab-gap-group);
 }
 
 .fern-page > .list-section,
 .fern-page > .list-section + * {
-  margin-block-start: 1.75rem;
+  margin-block-start: var(--ab-gap-section);
 }
 
 .fern-date {
-  margin-block-start: 0.25rem;
+  margin-block-start: var(--ab-gap-tight);
   color: var(--ab-color-muted);
   font-weight: 600;
 }
@@ -53,7 +53,7 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
   margin: 0;
   font-weight: 600;
   line-height: 1.2;
@@ -74,7 +74,7 @@
 
   background:
     radial-gradient(circle at 85% 10%, oklch(0.88 0.12 calc(var(--fern-hue) - 30) / 0.7), transparent 45%),
-    linear-gradient(160deg, oklch(0.62 0.14 var(--fern-hue)), oklch(0.38 0.1 calc(var(--fern-hue) + 30)));
+    linear-gradient(160deg, oklch(0.6 0.14 var(--fern-hue)), oklch(0.36 0.1 calc(var(--fern-hue) + 30)) 85%);
   background-position: center;
   background-size: cover;
   color: white;
@@ -82,11 +82,12 @@
 
 .fern-card[data-photo],
 .fern-hero-plant[data-photo] {
-  background-image: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent 65%), var(--fern-photo);
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 70%), var(--fern-photo);
 }
 
 .fern-hero-plant {
   min-block-size: 17rem;
+  /* stylelint-disable-next-line abgin/named-gap -- the picture runs under the app bar */
   margin-block-start: -4rem;
   border-radius: 0;
 }
@@ -94,12 +95,13 @@
 .fern-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 0.75rem;
+  gap: var(--ab-gap-group);
 }
 
 .fern-card {
   --ab-card-radius: var(--fern-card-radius);
   --ab-card-padding: 1rem;
+  /* stylelint-disable-next-line abgin/named-gap -- two lines of one text */
   --ab-card-gap: 0.125rem;
   --ab-card-title-size: 1.0625rem;
 
@@ -115,11 +117,11 @@
 }
 
 .fern-card .badge {
-  --ab-badge-bg: rgb(255 255 255 / 0.24);
+  --ab-badge-bg: rgb(0 0 0 / 0.5);
   --ab-badge-fg: white;
 
   align-self: start;
-  margin-block-start: 0.5rem;
+  margin-block-start: var(--ab-gap-related);
   border-color: transparent;
 }
 
@@ -135,6 +137,7 @@
 
 .fern-rooms {
   flex-wrap: nowrap;
+  /* stylelint-disable-next-line abgin/named-gap -- the row scrolls to the edges of the screen */
   margin-inline: -1rem;
   padding-inline: 1rem;
   overflow-x: auto;
@@ -148,13 +151,13 @@
 .fern-every {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
 }
 
 /* A row of tips you swipe through, one at a time, with the page control under it. */
 .fern-tips {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--ab-gap-group);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -167,7 +170,7 @@
 }
 
 .fern-tips + .page-control {
-  margin-block-start: 0.5rem;
+  margin-block-start: var(--ab-gap-related);
 }
 
 /* The wheels of the time sheet sit in the middle, as on a phone. */
@@ -181,16 +184,16 @@
 }
 
 .fern-destructive {
-  color: var(--ab-color-error);
+  color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-error));
 }
 
 .fern-form {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--ab-gap-group);
 }
 
 .fern-form .chip-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
 }

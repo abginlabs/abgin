@@ -25,6 +25,7 @@ import {
   type ThemeColors,
   type ThemeRules,
 } from "../src/theme.ts";
+import { keptName } from "../src/kept.ts";
 import {
   hostsMaterial,
   manifest,
@@ -182,10 +183,27 @@ function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true)
     .join("\n");
 }
 
-function themeBody(theme: ThemeTokens, scheme: string): string {
-  return `  color-scheme: ${scheme};\n${declarations(theme.tokens)}\n${derivedDeclarations(theme)
+/** `--ab-private-dark` is 1 in dark and 0 in light: styles count with it where `light-dark()` cannot help (a share). */
+function themeBody(theme: ThemeTokens, other: ThemeTokens, scheme: string): string {
+  return `  color-scheme: ${scheme};\n  --ab-private-dark: ${scheme === "dark" ? "1" : "0"};\n${declarations(theme.tokens)}\n${derivedDeclarations(
+    theme,
+  )
+    .concat(keptOf(theme, other))
     .map((line) => `  ${line}`)
     .join("\n")}`;
+}
+
+/**
+ * The second copy of the shares a style can change (src/kept.ts), where light and dark differ. Colors and shadows need
+ * none: the styles' build writes both of their values in one light-dark(), and a share can't have that.
+ */
+function keptOf(theme: ThemeTokens, other: ThemeTokens): string[] {
+  const others = new Set(derivedDeclarations(other));
+  return derivedDeclarations(theme).flatMap((line) => {
+    const name = line.slice(0, line.indexOf(":"));
+    const copy = keptName(name);
+    return copy && !others.has(line) ? [line.replace(name, copy)] : [];
+  });
 }
 
 function springs(system: TokenSet): string {
@@ -209,6 +227,20 @@ function isDial(path: string): boolean {
   );
 }
 
+/** Share of the text color in the fill of a region: a list, an accordion, or a table. */
+const REGION = 0.05;
+
+/** Shares of the text color in the line between the things of one group, and in the line that joins things. */
+const SEPARATOR = 0.12;
+const CONNECTOR = 0.28;
+
+/**
+ * The space between things, named by what it says, in units of --ab-space, so it follows the density (DESIGN_TOKENS.md,
+ * "Gaps"). A group stands at least twice as far from the next as its own things stand from each other. --ab-gap-scale
+ * is the one factor a style may set.
+ */
+const GAPS = { tight: 1.5, related: 2, group: 4, section: 8, page: 16 } as const;
+
 /** The dial tokens as formulas of --ab-roundness and --ab-density, with one step as the theme maker takes it (D-110). */
 function dialDeclarations(set: TokenSet): string {
   return [...set.values()]
@@ -224,6 +256,11 @@ function dialDeclarations(set: TokenSet): string {
             : DENSITY_STEP.padding;
       return `  ${cssName(t.path)}: calc(${value} + var(--ab-density, 0) * ${String(step)}rem);`;
     })
+    .concat(
+      Object.entries(GAPS).map(
+        ([name, units]) => `  --ab-gap-${name}: calc(var(--ab-space) * ${String(units)} * var(--ab-gap-scale, 1));`,
+      ),
+    )
     .join("\n");
 }
 
@@ -242,10 +279,10 @@ export const DIAL_PRESETS = `@layer abgin.utilities {
 /** tokens.css body: system tokens, both themes (R01 theme-resolution pattern), direction, motion preference. */
 export function tokensBody(model: TokenModel): { all: string; light: string; dark: string } {
   const [light, dark] = model.themes as [ThemeTokens, ThemeTokens];
-  const lightBlock = `  :root, [data-theme="light"], [data-theme="auto"] {\n${indent(themeBody(light, "light"))}\n  }`;
-  const darkBlock = `  [data-theme="dark"] {\n${indent(themeBody(dark, "dark"))}\n  }
+  const lightBlock = `  :root, [data-theme="light"], [data-theme="auto"] {\n${indent(themeBody(light, dark, "light"))}\n  }`;
+  const darkBlock = `  [data-theme="dark"] {\n${indent(themeBody(dark, light, "dark"))}\n  }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]), [data-theme="auto"] {\n${indent(indent(themeBody(dark, "dark")))}\n    }
+    :root:not([data-theme]), [data-theme="auto"] {\n${indent(indent(themeBody(dark, light, "dark")))}\n    }
   }`;
   const system = `  :root {
     --ab-prefix: "";
@@ -281,6 +318,18 @@ ${indent(dialDeclarations(model.system))}
   const neutrals = `  :is(:root, [data-theme]) {
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${MUTED * 100}%, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${BORDER_STRONG * 100}%, var(--ab-color-base-100));
+    /* A quiet box: the fill of a region, one step from the page (DESIGN_TOKENS.md, "The surface ladder"). */
+    --ab-color-region: color-mix(in oklab, var(--ab-color-base-content) ${REGION * 100}%, var(--ab-color-base-100));
+    /* Lines, from quiet to clear (DESIGN_TOKENS.md, "Lines"): between the things of one group, and joining things. The
+       edge of a group is the theme's own --ab-color-border. */
+    --ab-color-separator: color-mix(in oklab, var(--ab-color-base-content) ${SEPARATOR * 100}%, transparent);
+    --ab-connector-color: color-mix(in oklab, var(--ab-color-base-content) ${CONNECTOR * 100}%, transparent);
+  }
+  @media (prefers-contrast: more) {
+    :is(:root, [data-theme]) {
+      --ab-color-separator: var(--ab-color-border-strong);
+      --ab-connector-color: var(--ab-color-border-strong);
+    }
   }`;
   return {
     all: `/* Design tokens: generated by packages/css/scripts/build.ts from tokens/*.tokens.json. */\n@layer abgin.tokens {\n${system}\n  /* Themes: every block declares the complete set; auto follows the system at every depth. */\n${lightBlock}\n${darkBlock}\n${neutrals}\n${derived}\n}\n${DIAL_PRESETS}`,
@@ -452,6 +501,10 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
   // Surfaces redeclare the derived tokens too, so material tokens set on a surface or on any ancestor (subtree and
   // component overrides) reach its own fill and filter (D-75), not only values set with a configuration attribute.
   const surfaceBoundaries = [...materialSurfaces(components).map((e) => e.selector), "[data-surface]"].join(", ");
+  const opaqueBoundaries = manifest(components)
+    .surfaces.filter((e) => e.role === "container")
+    .map((e) => e.selector)
+    .join(", ");
   const largeBoundaries = [
     ...materialSurfaces(components)
       .filter((e) => e.role !== "control")
@@ -506,6 +559,16 @@ ${presets
     :root, [data-material] { --ab-material-opacity: 0.88; }
   }
 ${surfaceTokenRules(":root, [data-theme], [data-design], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
+  /* Text that lies on the page itself, over whatever picture is there: a halo in the page's color carries it. On a plain
+     page the halo can't be seen. A surface has its own fill, so its text needs none. */
+  :root, [data-theme], [data-design] {
+    --ab-private-text-halo: var(--ab-private-if-glass) ${textHalo};
+    --ab-text-halo: var(--ab-private-text-halo);
+    /* Quiet text can't also be gray there: size and weight keep it quiet. */
+    --ab-private-bare-muted: var(--ab-private-if-glass) color-mix(in oklab, var(--ab-color-base-content) 80%, var(--ab-color-muted));
+    --ab-text-bare-muted: var(--ab-private-bare-muted);
+  }
+  :where(${opaqueBoundaries}, ${surfaceBoundaries}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -542,6 +605,8 @@ ${nestedSurfaceCss(materialSurfaces(components))}
 ${glassSlotRules(manifest(components).surfaces)}`;
 }
 
+/** The halo of text over a picture: tight layers that fill the space around the letters, and a wide one that fades out. */
+const textHalo = [1, 1, 2, 2, 3, 6].map((blur) => `0 0 ${blur}px var(--ab-color-base-100)`).join(", ");
 const fill = (thickness: string, standard: string): string =>
   `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-material-legibility-floor), var(--ab-private-floor)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
 // For surfaces with text of any kind (D-89): the overlay material at the floor for such text.

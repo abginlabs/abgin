@@ -18,7 +18,7 @@
     --ab-calendar-day: 2.75rem;
     /* The widest the calendar gets when its box stretches, as in a form; the days spread out up to there. */
     --ab-calendar-max: 28rem;
-    --ab-calendar-gap: calc(var(--ab-space) * 2);
+    --ab-calendar-gap: var(--ab-gap-related);
     --ab-calendar-chevron: 1.25rem;
     --ab-calendar-color: var(--ab-color-primary);
     --ab-calendar-content: var(--ab-color-primary-content);
@@ -28,12 +28,12 @@
       var(--ab-color-base-content) var(--ab-private-calendar-ink, var(--ab-private-ink-primary)),
       var(--ab-calendar-color)
     );
-    --ab-calendar-soft: color-mix(in oklab, var(--ab-calendar-color) 16%, transparent);
 
     display: inline-grid;
     gap: var(--ab-calendar-gap);
     box-sizing: border-box;
     max-inline-size: min(100%, var(--ab-calendar-max));
+    padding: var(--ab-private-region-room, 0);
     color: var(--ab-color-base-content);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
   }
@@ -173,14 +173,11 @@
     color: var(--ab-calendar-text);
     font-weight: var(--ab-weight-semibold);
   }
+  /* The chosen day fills with the color, as a chosen chip does. */
   :where([aria-selected="true"]) > .calendar-day {
-    background-color: var(--ab-calendar-soft);
-    color: var(--ab-calendar-text);
-    font-weight: var(--ab-weight-semibold);
-  }
-  :where([aria-selected="true"]) > .calendar-day:where([aria-current="date"]) {
     background-color: var(--ab-calendar-color);
     color: var(--ab-calendar-content);
+    font-weight: var(--ab-weight-semibold);
   }
   @media (hover: hover) {
     .calendar-day:where(:hover:not([aria-disabled="true"], :disabled)) {

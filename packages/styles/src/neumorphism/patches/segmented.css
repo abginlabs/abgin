@@ -35,6 +35,9 @@
       .segmented-error
     )
     > .segmented-item:has(> input:checked) {
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+    color: light-dark(
+      var(--ab-private-segmented-text),
+      color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-private-segmented-text))
+    );
   }
 }

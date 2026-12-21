@@ -7,6 +7,7 @@
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
+    /* stylelint-disable-next-line abgin/named-gap -- hides the box, nothing stands beside it */
     margin: -1px;
     padding: 0;
     border: 0;
@@ -35,6 +36,12 @@
      glyphs, clocks, media controls, logos, check marks, or text. */
   .mirror-rtl {
     scale: var(--ab-direction-sign) 1;
+  }
+
+  /* Text of your own that lies on the page, not on a panel: in Glass a halo in the page's color keeps it readable over a
+     picture. In the other styles it changes nothing. For text, not for a box with buttons in it. */
+  .text-halo {
+    text-shadow: var(--ab-text-halo, none);
   }
 
   /* A query container for components and layouts: @container abgin (inline-size < 30rem) { ... }. */

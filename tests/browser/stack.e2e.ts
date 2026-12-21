@@ -14,7 +14,9 @@ const boxes = (page: Page, selector: string): Promise<{ x: number; y: number; wi
     }),
   );
 
-test("a column puts things one under the other, 12 px apart, as wide as the stack", async ({ page }) => {
+test("a column puts things one under the other, 16 px apart (the group gap), as wide as the stack", async ({
+  page,
+}) => {
   const errors = pageErrors(page);
   await open(
     page,
@@ -22,8 +24,8 @@ test("a column puts things one under the other, 12 px apart, as wide as the stac
     `<div class="stack" id="stack" style="inline-size: 300px"><span>One</span><span>Two</span><span>Three</span></div>`,
   );
   const [one, two, three] = await boxes(page, "#stack > span");
-  expect(two!.y - (one!.y + one!.height)).toBeCloseTo(12, 0);
-  expect(three!.y - (two!.y + two!.height)).toBeCloseTo(12, 0);
+  expect(two!.y - (one!.y + one!.height)).toBeCloseTo(16, 0);
+  expect(three!.y - (two!.y + two!.height)).toBeCloseTo(16, 0);
   expect(one!.width).toBeCloseTo(300, 0);
   expect(errors).toEqual([]);
 });
@@ -39,7 +41,7 @@ test("a row puts things side by side, centered on the line, and wraps when there
     </div>`,
   );
   const [tall, short, wrapped] = await boxes(page, "#stack > span");
-  expect(short!.x - (tall!.x + tall!.width)).toBeCloseTo(12, 0);
+  expect(short!.x - (tall!.x + tall!.width)).toBeCloseTo(16, 0);
   // Centered on the line: the short one sits 10 px down from the top of the tall one.
   expect(short!.y - tall!.y).toBeCloseTo(10, 0);
   // The third doesn't fit, so it starts the next line.
@@ -104,7 +106,7 @@ test("start, center, and end line things up across the stack", async ({ page }) 
   expect((await x("end")) - left).toBeCloseTo(200, 0);
 });
 
-test("the sizes space things from 4 px to 32 px", async ({ page }) => {
+test("the sizes are the five named gaps, from 6 px to 64 px", async ({ page }) => {
   await open(
     page,
     SHEETS,
@@ -115,7 +117,7 @@ test("the sizes space things from 4 px to 32 px", async ({ page }) => {
   const gaps = await page
     .locator(".stack")
     .evaluateAll((stacks) => stacks.map((stack) => parseFloat(getComputedStyle(stack).rowGap)));
-  expect(gaps).toEqual([4, 8, 12, 20, 32]);
+  expect(gaps).toEqual([6, 8, 16, 32, 64]);
 });
 
 test("stacks meet automated accessibility checks", async ({ page }) => {

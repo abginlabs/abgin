@@ -1,0 +1,667 @@
+// The blocks of the grouping check page: one for each Gestalt principle, made of real components, with what to look for
+// in plain words. The markup is what an application would write: every gap in it is a component's own, and the only
+// layout is Abgin's stack. Development only.
+
+export interface Block {
+  readonly id: string;
+  readonly name: string;
+  /** What people do, by the principle. */
+  readonly idea: string;
+  /** What to look for here. */
+  readonly look: string;
+  readonly parts: readonly (readonly [caption: string, html: string])[];
+}
+
+const icon = (name: string): string => `<span class="icon" data-icon="${name}"></span>`;
+
+function field(id: string, label: string, value: string, hint = ""): string {
+  const described = hint ? ` aria-describedby="${id}-hint"` : "";
+  const below = hint ? `<p class="field-hint" id="${id}-hint">${hint}</p>` : "";
+  return `<div class="field"><label class="field-label" for="${id}">${label}</label>
+    <input class="input" id="${id}" value="${value}"${described} />${below}</div>`;
+}
+
+function row(title: string, options: { icon?: string; trailing?: string; subtitle?: string } = {}): string {
+  const leading = options.icon ? `<span class="list-leading"><span data-icon="${options.icon}"></span></span>` : "";
+  const subtitle = options.subtitle ? `<span class="list-subtitle">${options.subtitle}</span>` : "";
+  const trailing = options.trailing ? `<span class="list-trailing">${options.trailing}</span>` : "";
+  return `<li><a class="list-item" href="#blocks">${leading}
+    <span class="list-content"><span class="list-title">${title}</span>${subtitle}</span>${trailing}
+    <span class="list-chevron" aria-hidden="true"></span></a></li>`;
+}
+
+const section = (id: string, title: string, rows: string, footer = ""): string =>
+  `<section class="list-section" aria-labelledby="${id}"><h4 id="${id}" class="list-header">${title}</h4>
+    <ul class="list">${rows}</ul>${footer ? `<p class="list-footer">${footer}</p>` : ""}</section>`;
+
+/** Radio buttons or checkboxes that look like `kind`; the one at `on` is chosen. */
+const options = (kind: string, type: string, name: string, words: readonly string[], on = 0): string =>
+  words
+    .map(
+      (word, i) =>
+        `<label class="${kind}"><input type="${type}" name="${name}" value="${word}"${i === on ? " checked" : ""} /> ${word}</label>`,
+    )
+    .join("");
+
+const inline = (kind: string, attributes: string, label: string): string =>
+  `<label class="field-inline"><input class="${kind}" ${attributes} /><span class="field-label">${label}</span></label>`;
+
+const dialog = (kind: string, id: string, title: string, text: string, actions: string): string =>
+  `<dialog class="modal ${kind} g-open" open id="${id}" aria-labelledby="${id}-title">
+    <form class="modal-box" method="dialog"><h4 class="modal-title" id="${id}-title">${title}</h4><p>${text}</p>
+    <div class="modal-actions">${actions}</div></form></dialog>`;
+
+const accordion = (name: string, items: readonly (readonly [string, string])[], open = false): string =>
+  `<div class="accordion">${items
+    .map(
+      ([question, answer], i) =>
+        `<details class="accordion-item" name="${name}"${open && !i ? " open" : ""}><summary>${question}</summary><p>${answer}</p></details>`,
+    )
+    .join("")}</div>`;
+
+const CHECKOUT = `<form class="card"><div class="card-body">
+  <h4 class="card-title">Checkout</h4>
+  <div class="stack stack-lg">
+  <fieldset class="field"><legend class="field-label">Contact</legend>
+    ${field("name", "Name", "Mina Rahimi")}
+    ${field("email", "Email", "mina@example.com", "The receipt goes here.")}
+  </fieldset>
+  <fieldset class="field"><legend class="field-label">Card</legend>
+    ${field("number", "Card number", "0000 0000 0000 0000")}
+    ${field("expiry", "Expiry", "09 / 28")}
+    ${inline("checkbox", `type="checkbox" checked`, "Save this card")}
+  </fieldset>
+  <div class="card-actions">
+    <button type="submit" class="btn btn-primary">Pay $24</button>
+    <button type="button" class="btn btn-ghost">Back</button>
+  </div>
+  </div>
+</div></form>`;
+
+const FILTERS = `<div class="stack">
+  <fieldset class="field"><legend class="field-label">Size</legend>
+    <div class="chip-group">${options("chip", "radio", "size", ["Small", "Medium", "Large"], 1)}</div></fieldset>
+  <fieldset class="field"><legend class="field-label">Color</legend>
+    <div class="chip-group">${options("chip", "checkbox", "color", ["Sand", "Moss", "Ink", "Clay"], 1)}</div></fieldset>
+</div>`;
+
+const SETTINGS =
+  section(
+    "connect",
+    "Connections",
+    row("Wi-Fi", { icon: "wifi", trailing: "Home" }) + row("Bluetooth", { icon: "bluetooth", trailing: "On" }),
+    "Turn both off to save battery.",
+  ) +
+  section(
+    "alerts",
+    "Alerts",
+    row("Notifications", { icon: "bell-bold" }) + row("Focus", { icon: "moon", trailing: "Off" }),
+  );
+
+const TILES = `<fieldset class="tile-group"><legend class="visually-hidden">Level</legend>
+  <label class="tile"><input type="radio" name="level" value="easy" checked />
+    <span class="tile-media" aria-hidden="true"><span data-icon="leaf"></span></span>
+    <span class="tile-label">Easy</span></label>
+  <label class="tile"><input type="radio" name="level" value="hard" />
+    <span class="tile-media" aria-hidden="true"><span data-icon="chart"></span></span>
+    <span class="tile-label">Hard</span></label>
+</fieldset>`;
+
+const CHOSEN = `<div class="stack">
+  ${inline("checkbox", `type="checkbox" checked`, "Checkbox")}
+  ${inline("radio", `type="radio" name="one" checked`, "Radio")}
+  <div class="chip-group">${options("chip", "checkbox", "chips", ["Chosen", "Not chosen"])}</div>
+  ${TILES}
+  <div class="stack stack-horizontal">
+    <button type="button" class="btn btn-square" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+    <button type="button" class="btn btn-square" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+    <div class="join" role="group" aria-label="View">
+      <button type="button" class="btn join-item" aria-pressed="true">Day</button>
+      <button type="button" class="btn join-item" aria-pressed="false">Week</button>
+    </div>
+  </div>
+</div>`;
+
+/** On and off beside each other: which is which has to be clear without the other one. */
+const ON_OFF = `<div class="stack">
+  ${inline("toggle", `type="checkbox" role="switch" switch checked`, "On")}
+  ${inline("toggle", `type="checkbox" role="switch" switch`, "Off")}
+  <fieldset class="segmented" aria-label="View">${options("segmented-item", "radio", "view", ["List", "Grid"])}</fieldset>
+  <fieldset class="segmented" aria-label="Range">
+    ${options("segmented-item", "radio", "range", ["Day", "Week", "Month"], 1)}</fieldset>
+</div>`;
+
+const CHOSEN_ROWS = `<div class="stack">
+  <ul class="menu" role="listbox" aria-label="Sort by">
+    <li class="menu-item" role="option" aria-selected="true">Newest</li>
+    <li class="menu-item" role="option" aria-selected="false">Oldest</li>
+  </ul>
+  <table class="table"><tbody>
+    <tr aria-selected="true"><td>1042</td><td>$24</td></tr>
+    <tr aria-selected="false"><td>1043</td><td>$8</td></tr></tbody></table>
+  <div class="calendar"><input type="date" name="day" value="2026-12-18" aria-label="Day" /></div>
+</div>`;
+
+const HERE = `<div class="stack">
+  <nav class="navbar" aria-label="Site"><ul class="navbar-items">
+    <li><a class="navbar-link" href="#blocks" aria-current="page">Docs</a></li>
+    <li><a class="navbar-link" href="#blocks">Blog</a></li></ul></nav>
+  <div class="tabs"><div class="tabs-list" role="tablist" aria-label="Account">
+    <button type="button" class="tab" role="tab" aria-selected="true">Profile</button>
+    <button type="button" class="tab" role="tab" aria-selected="false">Security</button>
+  </div></div>
+  <nav aria-label="Section"><ul class="menu">
+    <li><a class="menu-item" href="#blocks" aria-current="page">Overview</a></li>
+    <li><a class="menu-item" href="#blocks">Members</a></li>
+  </ul></nav>
+  <nav class="sidebar sidebar-floating" aria-label="Library"><ul class="sidebar-menu">
+    <li><a class="sidebar-item" href="#blocks" aria-current="page"><span class="sidebar-label">Albums</span></a></li>
+    <li><a class="sidebar-item" href="#blocks"><span class="sidebar-label">Artists</span></a></li>
+  </ul></nav>
+  <ul class="tree" aria-label="Files">
+    <li><button type="button" class="tree-item" aria-current="true">card.ts</button></li>
+    <li><button type="button" class="tree-item">main.ts</button></li></ul>
+  <nav class="pagination" aria-label="Pages"><ul>
+    <li><a href="#blocks" aria-current="page">1</a></li><li><a href="#blocks">2</a></li><li><a href="#blocks">3</a></li>
+  </ul></nav>
+</div>`;
+
+const PICK = `<section class="list-section"><h4 id="theme-pick" class="list-header">Theme</h4>
+  <ul class="list" role="radiogroup" aria-labelledby="theme-pick">${["Light", "Dark", "Like the system"]
+    .map(
+      (word, i) =>
+        `<li><label class="list-item"><span class="list-content"><span class="list-title">${word}</span></span><input class="list-check" type="radio" name="theme-pick" value="${word}"${i === 1 ? " checked" : ""} /></label></li>`,
+    )
+    .join("")}</ul></section>`;
+
+const GROUPED_TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Text">
+  <div role="group" aria-label="Style">
+    <button type="button" class="btn btn-soft btn-square" aria-label="Bold"><b>B</b></button>
+    <button type="button" class="btn btn-soft btn-square" aria-label="Italic"><i>I</i></button>
+  </div>
+  <div role="group" aria-label="History">
+    <button type="button" class="btn btn-soft">Undo</button>
+    <button type="button" class="btn btn-soft">Redo</button>
+  </div>
+</div>`;
+
+const SIDEBAR = `<nav class="sidebar sidebar-floating" aria-label="Library">
+  <h4 class="sidebar-title">Library</h4>
+  <ul class="sidebar-menu">${["Albums", "Artists"].map((word, i) => `<li><a class="sidebar-item" href="#blocks"${i ? "" : ` aria-current="page"`}><span class="sidebar-label">${word}</span></a></li>`).join("")}</ul>
+  <h4 class="sidebar-title">Playlists</h4>
+  <ul class="sidebar-menu">${["Morning", "Focus"].map((word) => `<li><a class="sidebar-item" href="#blocks"><span class="sidebar-label">${word}</span></a></li>`).join("")}</ul>
+</nav>`;
+
+const ACTIONS = `<dialog class="sheet sheet-actions g-open" open id="draft" aria-labelledby="draft-title">
+  <form class="sheet-body" method="dialog">
+    <h4 id="draft-title" class="sheet-title">Save this draft?</h4><p>You can finish it later from Drafts.</p>
+    <button class="btn btn-soft btn-error" value="delete">Delete draft</button>
+    <button class="btn btn-soft btn-primary" value="save">Save draft</button>
+    <button class="btn btn-soft" value="cancel">Cancel</button>
+  </form></dialog>`;
+
+const DANGER = `<div class="stack">
+  <div class="stack stack-horizontal">
+    <button type="button" class="btn btn-error">Delete</button>
+    <button type="button" class="btn btn-soft btn-error">Delete</button>
+    <button type="button" class="btn btn-ghost btn-error">Delete</button>
+  </div>
+  <div class="alert alert-error">${icon("close")}<span>The payment failed.</span></div>
+  <div class="field"><label class="field-label" for="code">Code</label>
+    <input class="input" id="code" value="12" aria-invalid="true" aria-describedby="code-error" />
+    <p class="field-error" id="code-error">Enter the 6 digits.</p></div>
+</div>`;
+
+/** The same field three times: one to type in, one to read, and one that is off. */
+const CLOSED = `<div class="stack">
+  ${field("open", "You can type here", "AB-1042")}
+  <div class="field"><label class="field-label" for="read">Read-only</label>
+    <input class="input" id="read" value="AB-1042" readonly /></div>
+  <div class="field"><label class="field-label" for="read-note">Read-only</label>
+    <textarea class="textarea" id="read-note" rows="2" readonly>Ring twice.</textarea></div>
+  <div class="field"><label class="field-label" for="shut">Disabled</label>
+    <input class="input" id="shut" value="AB-1042" disabled /></div>
+</div>`;
+
+const DISABLED = `<div class="stack">
+  <div class="stack stack-horizontal">
+    <button type="button" class="btn btn-primary" disabled>Save</button>
+    <button type="button" class="btn" disabled>Cancel</button>
+  </div>
+  <div class="chip-group">
+    <label class="chip"><input type="checkbox" checked disabled /> Chosen</label>
+    <label class="chip"><input type="checkbox" disabled /> Not chosen</label></div>
+  ${inline("checkbox", `type="checkbox" checked disabled`, "Checkbox")}
+  ${inline("toggle", `type="checkbox" role="switch" switch checked disabled`, "On")}
+  ${inline("toggle", `type="checkbox" role="switch" switch disabled`, "Off")}
+  <ul class="menu" role="none">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Open</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem" disabled>Paste</button></li></ul>
+</div>`;
+
+const UNREAD = `<div class="stack">
+  <div class="stack stack-horizontal"><span class="indicator">
+    <button type="button" class="btn btn-circle" aria-label="Messages, 3 new">${icon("bell")}</button>
+    <span class="indicator-item" aria-hidden="true">3</span>
+  </span>
+  <span class="indicator">
+    <button type="button" class="btn">Updates</button>
+    <span class="indicator-item" aria-hidden="true"></span>
+  </span></div>
+  <ul class="list">
+    <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Inbox</span></span>
+      <span class="list-trailing"><span class="badge badge-error badge-sm">3</span></span></a></li>
+    <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Sent</span></span></a></li>
+  </ul>
+</div>`;
+
+const HINTS = `<div class="stack">
+  ${field("city", "City", "Shiraz", "Where the parcel goes.")}
+  ${field("note", "Note", "Ring twice", "For the driver.")}
+</div>`;
+
+const TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Formatting">
+  <div role="group" aria-label="Style">
+    <button type="button" class="btn btn-ghost btn-square" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+    <button type="button" class="btn btn-ghost btn-square" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+  </div>
+  <div role="separator" aria-orientation="vertical"></div>
+  <button type="button" class="btn btn-ghost">Link</button>
+  <button type="button" class="btn btn-ghost">Undo</button>
+</div>`;
+
+const AVATARS = `<div class="avatar-group" role="group" aria-label="Reviewers">
+  <span class="avatar avatar-primary" role="img" aria-label="Arash Karimi">AK</span>
+  <span class="avatar avatar-accent" role="img" aria-label="Sara Ahmadi">SA</span>
+  <span class="avatar" role="img" aria-label="Two more">+2</span>
+</div>`;
+
+const MENU = `<ul class="menu" role="none">
+  <li role="none"><button type="button" class="menu-item" role="menuitem">New</button></li>
+  <li role="none"><button type="button" class="menu-item" role="menuitem">Open</button></li>
+  <li role="separator"></li>
+  <li role="none"><button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true">Word wrap</button></li>
+</ul>`;
+
+/** The four steps on each other: the page, a region on it, a raised card, and what opens over it. */
+const LIST = (rows: string): string => `<ul class="list">${rows}</ul>`;
+const LADDER = `<div class="stack">
+  ${LIST(row("A list on the page") + row("The next row"))}
+  <div class="card"><div class="card-body">
+    <h4 class="card-title">A card, one step up</h4>
+    ${LIST(row("A list in the card") + row("The next row"))}
+    <div><div class="dropdown-menu g-open" role="menu" aria-label="Over it">${MENU}</div></div>
+  </div></div>
+</div>`;
+
+const LAYERS = `<div class="card"><div class="card-body">
+  <h4 class="card-title">Notes</h4>
+  <p>The card sits on the page, and the menu on the card.</p>
+  <div class="dropdown-menu g-open" role="menu" aria-label="File">${MENU}</div>
+</div></div>`;
+
+const TOAST = `<div class="toast toast-success">
+  <div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div>
+  <button type="button" class="btn btn-ghost btn-square btn-sm" aria-label="Dismiss">×</button>
+</div>`;
+
+const FIGURES = `<dl class="stat">
+  <div><dt>Revenue</dt><dd>$10,980</dd><dd>Up 11% from last week</dd></div>
+  <div><dt>Orders</dt><dd>412</dd><dd>Up 6% from last week</dd></div>
+</dl>`;
+
+const STORAGE = `<div class="card"><div class="card-body">
+  <h4 class="card-title">Storage</h4>
+  <div class="alert alert-warning">${icon("bell")}<span>Almost full.</span></div>
+  <meter class="meter" value="0.86" aria-label="Storage used">86%</meter>
+  <p>43 of 50 GB used.</p>
+</div></div>`;
+
+const NOTHING = `<div class="empty-state">
+  <span class="empty-state-icon" data-icon="search-thin"></span>
+  <h4 class="empty-state-title">No results for “jazz”</h4>
+  <p>Check the spelling or try a new search.</p>
+  <div class="empty-state-actions"><button type="button" class="btn btn-soft btn-primary">Clear search</button></div>
+</div>`;
+
+const TICKETS = `<div class="stepper">
+  <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer tickets">−</button>
+  <input class="stepper-input" type="number" value="2" min="1" max="10" aria-label="Tickets" />
+  <button type="button" class="stepper-button" tabindex="-1" aria-label="More tickets">+</button>
+</div>`;
+
+const STEPS = `<ol class="steps" aria-label="Checkout">
+  <li>Cart</li><li>Shipping</li><li aria-current="step">Payment</li><li>Review</li></ol>`;
+
+const TIMELINE = `<ol class="timeline">
+  <li><time datetime="2026-07-01">July 1</time><strong>Notes written</strong><p>Mina wrote the first draft.</p></li>
+  <li><time datetime="2026-07-02">July 2</time><strong>Preview shared</strong><p>The whole team can open it.</p></li>
+  <li aria-current="time"><time datetime="2026-07-03">July 3</time><strong>In review</strong></li>
+</ol>`;
+
+const LINES = `<div class="stack">
+  <ul class="tree tree-lines" aria-label="Project">
+    <li><details open><summary class="tree-item">src</summary><ul>
+      <li><button type="button" class="tree-item" aria-current="true">card.ts</button></li>
+      <li><button type="button" class="tree-item">main.ts</button></li>
+    </ul></details></li>
+    <li><button type="button" class="tree-item">README.md</button></li>
+  </ul>
+  <div class="divider">or</div>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="#blocks">Home</a></li>
+    <li><a href="#blocks">Guides</a></li>
+    <li><a href="#blocks" aria-current="page">Lines</a></li>
+  </ol></nav>
+</div>`;
+
+const CARDS = `<div class="stack">
+  <article class="card"><div class="card-body">
+    <h4 class="card-title">Quarterly report</h4><p>Revenue grew in every region.</p>
+    <div class="card-actions">
+      <button type="button" class="btn btn-sm btn-primary">Open</button>
+      <button type="button" class="btn btn-sm btn-ghost">Share</button>
+    </div>
+  </div></article>
+  <article class="card"><div class="card-body">
+    <h4 class="card-title">Team lunch</h4><p>Friday at noon, on the roof.</p>
+    <div class="card-actions"><button type="button" class="btn btn-sm btn-primary">Join</button></div>
+  </div></article>
+</div>`;
+
+const NESTED = `<article class="card"><div class="card-body">
+  <h4 class="card-title">Trip to Shiraz</h4><p>Four days in spring.</p>
+  ${LIST(row("Hotel", { trailing: "Booked" }) + row("Train", { trailing: "To pay" }))}
+  <div class="card-actions"><button type="button" class="btn btn-primary">Pay</button></div>
+</div></article>`;
+
+const JOINED = `<div class="join" role="group" aria-label="View">
+  <button type="button" class="btn join-item" aria-pressed="true">Day</button>
+  <button type="button" class="btn join-item" aria-pressed="false">Week</button>
+  <button type="button" class="btn join-item" aria-pressed="false">Month</button>
+</div>`;
+
+const TABLE = `<table class="table">
+  <thead><tr><th scope="col">Order</th><th scope="col">Total</th></tr></thead>
+  <tbody><tr><td>1042</td><td>$24</td></tr><tr><td>1043</td><td>$8</td></tr></tbody>
+</table>`;
+
+const HERO = `<section class="hero hero-center"><div class="hero-content">
+  <h4 class="hero-title">Wake up somewhere new.</h4>
+  <p class="hero-lead">Quiet cabins, two hours from the city.</p>
+  <div class="hero-actions">
+    <button type="button" class="btn btn-primary">Find a cabin</button>
+    <button type="button" class="btn">Gift a stay</button>
+  </div>
+</div></section>`;
+
+const PLAN = `<div class="card"><div class="card-body">
+  <h4 class="card-title">Team <span class="badge badge-soft badge-primary">Popular</span></h4>
+  <p>$8 for each person, every month.</p>
+  <div class="card-actions">
+    <button type="button" class="btn btn-primary">Start free</button>
+    <button type="button" class="btn btn-ghost">Compare plans</button>
+  </div>
+</div></div>`;
+
+const NEWS = `<div class="stack stack-horizontal">
+  <span class="indicator">
+    <button type="button" class="btn btn-circle" aria-label="Messages, 3 new">${icon("bell")}</button>
+    <span class="indicator-item" aria-hidden="true">3</span>
+  </span>
+  <span class="badge badge-success">Paid</span><span class="badge">Draft</span>
+</div>`;
+
+const DECIDE = `<div class="card"><div class="card-body">
+  <h4 class="card-title">Delete this album?</h4>
+  <p>The 24 photos in it go too.</p>
+  <div class="card-actions">
+    <button type="button" class="btn btn-error">Delete</button>
+    <button type="button" class="btn">Keep it</button>
+  </div>
+</div></div>`;
+
+const FOCUS_BAR = `<div class="toolbar" role="toolbar" aria-label="Page">
+  <button type="button" class="btn btn-ghost">Undo</button>
+  <button type="button" class="btn btn-ghost">Preview</button>
+  <button type="button" class="btn btn-primary">Publish</button>
+</div>`;
+
+const mail = (from: string, about: string, read: boolean): string =>
+  `<li><div class="list-item"${read ? " data-read" : ""}><span class="list-content"><span class="list-title">${from}</span><span class="list-description">${about}</span></span></div></li>`;
+const LIVE_ROWS = `<div class="stack">
+  <ul class="list" data-rows>${mail("Mina", "The first draft", true)}${mail("Omid", "Lunch on Friday?", false)}${mail("Sara", "Photos from the trip", true)}${mail("Billing", "Your receipt", true)}${mail("Leila", "New cabin", false)}</ul>
+  <button type="button" class="btn" data-rows-go>Archive what I read</button>
+</div>`;
+
+const LIVE_TOASTS = `<button type="button" class="btn" data-toast>Show a message</button>`;
+
+const LIVE_MENU = `<div class="dropdown">
+  <button type="button" class="btn" popovertarget="file" aria-haspopup="menu">File</button>
+  <div class="dropdown-menu" popover id="file" role="menu" aria-label="File">${MENU}</div>
+</div>`;
+
+const LIVE_SHEET = `<button class="btn" type="button" command="show-modal" commandfor="share">Share</button>
+<dialog id="share" class="sheet sheet-medium" aria-labelledby="share-title" closedby="any">
+  <span class="sheet-grabber" aria-hidden="true"></span>
+  <div class="sheet-header">
+    <div><button class="sheet-button" type="button" command="close" commandfor="share" aria-label="Close">${icon("close")}</button></div>
+    <h2 id="share-title" class="sheet-title">Share</h2>
+  </div>
+  <div class="sheet-body"><p>Anyone with the link can see this album.</p>
+    <button class="btn btn-primary btn-block" type="button">Copy link</button></div>
+</dialog>`;
+
+export const BLOCKS: readonly Block[] = [
+  {
+    id: "proximity",
+    name: "Proximity",
+    idea: "Things that sit close read as one group.",
+    look: "The checkout shows two clear blocks, Contact and Card, not four loose fields. Each gap between groups is at least twice the gap inside one.",
+    parts: [
+      ["A form with two groups", CHECKOUT],
+      ["Two groups of filters", FILTERS],
+      ["Settings in sections", SETTINGS],
+      ["Pick one", PICK],
+      ["Groups in a toolbar", GROUPED_TOOLBAR],
+      ["Groups in a sidebar", SIDEBAR],
+      ["Choices, and the way out", ACTIONS],
+    ],
+  },
+  {
+    id: "similarity",
+    name: "Similarity: same job, same look",
+    idea: "Things that look alike read as the same kind.",
+    look: "Everything chosen says so in one way, and “on” can't be read as “off”. Danger looks like danger in every component. You can tell a field to read from one that is off.",
+    parts: [
+      ["Chosen", CHOSEN],
+      ["On and off", ON_OFF],
+      ["A chosen row or day", CHOSEN_ROWS],
+      ["Where you are", HERE],
+      ["Danger", DANGER],
+      ["To type in, to read, and off", CLOSED],
+      ["Disabled", DISABLED],
+      ["New", UNREAD],
+    ],
+  },
+  {
+    id: "continuity",
+    name: "Continuity",
+    idea: "The eye follows a line or an edge.",
+    look: "Titles in a list start on one edge, with or without an icon, and so do the names in a menu. The hint starts where the text in the field starts. The lines between rows start at the text and end with the row's content.",
+    parts: [
+      [
+        "Rows with an icon",
+        section(
+          "with",
+          "With icons",
+          row("Wi-Fi", { icon: "wifi" }) +
+            row("Bluetooth", { icon: "bluetooth" }) +
+            row("Sound", { icon: "bell-bold" }),
+        ),
+      ],
+      [
+        "Rows without one",
+        section(
+          "without",
+          "Without icons",
+          row("Language", { trailing: "English" }) + row("Backup", { subtitle: "Yesterday at 22:10" }),
+        ),
+      ],
+      [
+        "Only some with one",
+        section(
+          "some",
+          "Some with icons",
+          row("Wi-Fi", { icon: "wifi", trailing: "Home" }) +
+            row("Language", { trailing: "English" }) +
+            row("Sound", { icon: "bell-bold" }),
+        ),
+      ],
+      ["A menu with a mark", `<div class="dropdown-menu g-open" role="menu" aria-label="View">${MENU}</div>`],
+      ["A field and its hint", HINTS],
+      [
+        "A field with a message",
+        `<div class="field"><label class="field-label" for="edge">Code</label>
+          <input class="input" id="edge" value="12" aria-invalid="true" aria-describedby="edge-error" />
+          <p class="field-error" id="edge-error">Enter the 6 digits.</p></div>`,
+      ],
+    ],
+  },
+  {
+    id: "closure",
+    name: "Closure",
+    idea: "The eye finishes a shape that is only hinted at.",
+    look: "The toolbar reads as buttons without any borders. The circles read whole where they overlap.",
+    parts: [
+      ["Ghost buttons in a toolbar", TOOLBAR],
+      ["Circles that overlap", AVATARS],
+    ],
+  },
+  {
+    id: "ground",
+    name: "Figure and ground",
+    idea: "People split a view into front and back.",
+    look: "The steps are clear: the page, a quiet region on it, a raised card, and what opens over it. Each step looks different from the one below.",
+    parts: [
+      ["Page, region, card, menu", LADDER],
+      ["Page, card, menu", LAYERS],
+      [
+        "A dialog",
+        dialog(
+          "",
+          "rename",
+          "Rename the file?",
+          "Links to the old name stop working.",
+          `<button class="btn btn-ghost" value="cancel">Cancel</button><button class="btn btn-primary" value="ok">Rename</button>`,
+        ),
+      ],
+      ["A message", TOAST],
+    ],
+  },
+  {
+    id: "simplicity",
+    name: "Simplicity (Prägnanz)",
+    idea: "People read the simplest shape they can.",
+    look: "One clear cue for each edge, not a border, a fill and a shadow at once. Nothing is boxed more than two deep.",
+    parts: [
+      ["Figures", FIGURES],
+      ["A card with a message in it", STORAGE],
+      [
+        "Questions",
+        accordion(
+          "plan",
+          [
+            ["What is included?", "Everything in the list, and the support."],
+            ["Can I cancel?", "At any time."],
+          ],
+          true,
+        ),
+      ],
+    ],
+  },
+  {
+    id: "symmetry",
+    name: "Symmetry",
+    idea: "People look for balance.",
+    look: "Centered things are truly centered, also from right to left. Two actions weigh the same on both sides.",
+    parts: [
+      ["Nothing here yet", NOTHING],
+      [
+        "A question",
+        dialog(
+          "modal-alert",
+          "photo",
+          "Delete this photo?",
+          "It will be deleted from all your devices.",
+          `<button class="btn btn-soft" value="cancel">Cancel</button><button class="btn btn-error" value="delete">Delete</button>`,
+        ),
+      ],
+      ["A small count", TICKETS],
+    ],
+  },
+  {
+    id: "connection",
+    name: "Connection",
+    idea: "Things joined by a line read as linked.",
+    look: "The lines that join things are one family, with one weight and color: steps, timeline, tree. A divider parts things, so it is thinner.",
+    parts: [
+      ["Steps", STEPS],
+      ["Steps, one under the other", STEPS.replace("steps", "steps steps-vertical")],
+      ["Timeline", TIMELINE],
+      ["Tree, divider, breadcrumbs", LINES],
+    ],
+  },
+  {
+    id: "region",
+    name: "Common region",
+    idea: "Things inside one box read as related.",
+    look: "Lists, tables and questions share one quiet surface, cards and figures another. Lines inside a group are softer than its edge. Nothing is boxed more than two deep. In the soft styles, where depth takes the place of borders, the groups still read.",
+    parts: [
+      ["Two cards", CARDS],
+      ["A group in a card, two deep", NESTED],
+      ["Joined buttons", JOINED],
+      ["A table", `<div class="table-scroll" role="region" aria-label="Orders" tabindex="0">${TABLE}</div>`],
+      [
+        "Questions",
+        accordion("region", [
+          ["What is included?", "Everything in the list, and the support."],
+          ["Can I cancel?", "At any time."],
+        ]),
+      ],
+      ["Figures", FIGURES],
+    ],
+  },
+  {
+    id: "focus",
+    name: "Focal point",
+    idea: "People look first at what is different.",
+    look: "One main action in each area. Your eye lands on it first, and the others stay quiet.",
+    parts: [
+      ["One main action", HERO],
+      ["A plan to pick", PLAN],
+      ["A question", DECIDE],
+      ["A toolbar", FOCUS_BAR],
+      ["Something new", NEWS],
+    ],
+  },
+  {
+    id: "motion",
+    name: "Moving together",
+    idea: "Things that move together read as one group.",
+    look: "Try each one. The names in the menu follow each other. The sheet brings its content along. The rows leave to one side, and the rest close the gap as one. New messages push the others up together.",
+    parts: [
+      ["A menu", LIVE_MENU],
+      ["A sheet", LIVE_SHEET],
+      ["Rows that leave", LIVE_ROWS],
+      ["Messages", LIVE_TOASTS],
+      [
+        "Answers",
+        accordion("delivery", [
+          ["How long does it take?", "Two days, or one with express."],
+          ["Can I return it?", "Within 30 days."],
+        ]),
+      ],
+    ],
+  },
+];

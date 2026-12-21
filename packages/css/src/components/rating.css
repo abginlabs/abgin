@@ -20,6 +20,7 @@
     /* The empty part of a score: a light gray, since a meter has no rims. */
     --ab-private-rating-track: color-mix(in oklab, var(--ab-rating-empty) 55%, transparent);
     --ab-rating-star: 1.5rem;
+    /* stylelint-disable-next-line abgin/named-gap -- part of each star's target, so it grows with the star and not with the gaps of the page */
     --ab-rating-gap: 0.25rem;
     --ab-rating-target: var(--ab-target-min);
     --ab-rating-count: 5;
@@ -149,6 +150,7 @@
 
   /* @colors */
 
+  /* stylelint-disable abgin/named-gap -- the gap grows with the star, see above */
   .rating-xs {
     --ab-rating-star: 1rem;
     --ab-rating-gap: 0.125rem;
@@ -169,6 +171,7 @@
     --ab-rating-star: 2.5rem;
     --ab-rating-gap: 0.5rem;
   }
+  /* stylelint-enable abgin/named-gap */
 
   @media (pointer: coarse) {
     .rating {

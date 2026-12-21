@@ -79,9 +79,9 @@ Links with a class of their own, such as a [button](button.md) or a `link`, keep
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-footer-font-size` | `--ab-text-sm` | The size of the text |
-| `--ab-footer-padding` | `--ab-space` × 10 | The room above. The room below is a quarter more |
-| `--ab-footer-gap` | `--ab-space` × 8 | The space between the name, the columns, and the last line |
-| `--ab-footer-link-gap` | `--ab-space` × 2.5 | The space between links |
+| `--ab-footer-padding` | `--ab-gap-section` × 1.25 (40px) | The room above. The room below is a quarter more |
+| `--ab-footer-gap` | `--ab-gap-section` (32px) | The space between the name, the columns, and the last line |
+| `--ab-footer-link-gap` | `--ab-gap-related` (8px) | The space between links |
 | `--ab-footer-column` | `9rem` | The least width of a column of links. A long link makes it wider |
 | `--ab-footer-brand-basis` | `16rem` | How wide the name and its line want to be |
 | `--ab-footer-brand-measure` | `24rem` | The widest the name and its line get |
