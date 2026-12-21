@@ -22,6 +22,14 @@ export interface Specimen {
   readonly options?: readonly string[];
   /** The height of the frame in pixels: the least height, or the height of a `page`. */
   readonly height?: number;
+  /** Other kinds of the same component, each shown on a card of its own in the gallery. */
+  readonly kinds?: Readonly<Record<string, Kind>>;
+}
+
+/** Another kind of a component: its own name, what it is, and its own markup. */
+export interface Kind extends Omit<Specimen, "kinds"> {
+  readonly title: string;
+  readonly about: string;
 }
 
 type Change = (root: ParentNode) => void;
@@ -292,6 +300,115 @@ ${SCROLL}`,
   </div>
 </div>`,
     states: { disabled: disabled("input") },
+    kinds: {
+      select: {
+        title: "Select you can search",
+        layout: "fill",
+        about: "A select that opens its options with a search box, in their groups, each with a second line.",
+        height: 420,
+        hint: "Open it and type: the list keeps what matches, and the arrow keys and Enter choose.",
+        html: `<div class="field">
+  <label class="field-label" for="country">Country</label>
+  <div class="combobox">
+    <select class="select" id="country" name="country">
+      <option value="">Choose a country</option>
+      <optgroup label="Asia">
+        <option value="ir" data-detail="Tehran" selected>Iran</option>
+        <option value="jp" data-detail="Tokyo">Japan</option>
+        <option value="in" data-detail="New Delhi">India</option>
+      </optgroup>
+      <optgroup label="Europe">
+        <option value="de" data-detail="Berlin">Germany</option>
+        <option value="fr" data-detail="Paris" disabled>France</option>
+        <option value="it" data-detail="Rome">Italy</option>
+        <option value="pt" data-detail="Lisbon">Portugal</option>
+      </optgroup>
+    </select>
+  </div>
+</div>`,
+        states: { disabled: disabled("select"), required: set("select", "required") },
+      },
+      many: {
+        title: "Choose many",
+        layout: "fill",
+        about:
+          "A select of many: what is chosen shows as chips you can take away, and the count of those that don't fit.",
+        height: 460,
+        hint: "Choose up to four people. Backspace takes the last one away.",
+        html: `<div class="field">
+  <label class="field-label" for="reviewers">Reviewers</label>
+  <div class="combobox">
+    <select class="select" id="reviewers" name="reviewers" multiple data-max="4">
+      <option value="mina" data-avatar="" data-detail="Design" selected>Mina Rahimi</option>
+      <option value="arash" data-avatar="" data-detail="Engineering" selected>Arash Karimi</option>
+      <option value="sara" data-avatar="" data-detail="Research" selected>Sara Ahmadi</option>
+      <option value="reza" data-avatar="" data-detail="Engineering">Reza Moradi</option>
+      <option value="neda" data-avatar="" data-detail="Product">Neda Jafari</option>
+      <option value="omid" data-avatar="" data-detail="Support">Omid Tavakoli</option>
+    </select>
+  </div>
+</div>`,
+        states: { disabled: disabled("select") },
+      },
+      tags: {
+        title: "Tags",
+        layout: "fill",
+        about:
+          "Type a word and press Enter or a comma: it becomes a chip, and the form gets them all, joined by commas.",
+        height: 320,
+        hint: "Type a tag, paste a few with commas, or pick one of the suggestions.",
+        html: `<div class="field">
+  <label class="field-label" for="topics">Topics</label>
+  <div class="combobox">
+    <input class="input" id="topics" name="topics" data-tags data-max="8" value="design, motion" list="topic-ideas" placeholder="Add a topic" />
+    <datalist id="topic-ideas">
+      <option value="research"></option>
+      <option value="accessibility"></option>
+      <option value="typography"></option>
+      <option value="color"></option>
+    </datalist>
+  </div>
+</div>`,
+        states: { disabled: disabled("input") },
+      },
+      strict: {
+        title: "Only from the list",
+        layout: "fill",
+        about: "A field that suggests as you type, and takes only one of its suggestions.",
+        height: 320,
+        hint: "Type a city that isn't on the list and leave the field: it says so.",
+        html: `<div class="field field-validate" data-strict="Pick a city from the list.">
+  <label class="field-label" for="branch">Branch</label>
+  <div class="combobox">
+    <input class="input" id="branch" name="branch" list="branches" data-strict autocomplete="off" />
+    <datalist id="branches">
+      <option value="Tehran"></option>
+      <option value="Tabriz"></option>
+      <option value="Isfahan"></option>
+      <option value="Shiraz"></option>
+    </datalist>
+  </div>
+  <p class="field-error"></p>
+</div>`,
+        states: { disabled: disabled("input") },
+      },
+      server: {
+        title: "Options from your app",
+        layout: "fill",
+        about:
+          "Each search asks your application for options with one event; the list shows that it waits, and can ask for more.",
+        height: 420,
+        hint: "Type a name: the list waits for the answer, then shows it. Load more asks for the next ones.",
+        html: `<div class="field">
+  <label class="field-label" for="assignee">Assignee</label>
+  <div class="combobox" data-options="server" data-more>
+    <select class="select" id="assignee" name="assignee">
+      <option value="">Find a person</option>
+    </select>
+  </div>
+</div>`,
+      },
+    },
   },
   command: {
     height: 460,

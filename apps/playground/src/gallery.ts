@@ -15,7 +15,9 @@ import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts"
 import { enableTilt, type LightFollow, type LightState } from "@abgin/styles/light";
 import {
   applyLook,
+  answerOptions,
   components,
+  kindAbout,
   DESIGNS,
   JELLY_MODES,
   loadEngine,
@@ -82,6 +84,8 @@ const DOCS = import.meta.glob<string>("../../../docs/components/*.md", {
 });
 
 function summaryOf(c: Component): string {
+  const own = kindAbout(c.name);
+  if (own) return own;
   const text = DOCS[`../../../docs/components/${c.name}.md`] ?? "";
   const paragraph = text.split(/\r?\n\s*\r?\n/).find((part) => part.trim() && !part.trimStart().startsWith("#")) ?? "";
   const plain = paragraph
@@ -665,6 +669,7 @@ const onCardChange = (event: Event): void => {
   history.replaceState(null, "", address().replace(/#.*$/, "") + cardHash(c.name));
 };
 sections.addEventListener("change", onCardChange);
+answerOptions(document);
 find("card-sheet").addEventListener("change", onCardChange);
 
 /** Reset puts the card back as written, in the page's dials. */

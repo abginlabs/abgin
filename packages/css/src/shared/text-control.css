@@ -53,9 +53,9 @@
   }
 }
 
-/* A field shows its focus whenever it takes text, also after a click (the browser decides with :focus-visible). The
-   outline is for forced colors, which draw no shadows. */
-.NAME:where(:focus-visible) {
+/* A field shows its focus whenever it takes text, also after a click (the browser decides with :focus-visible), and while
+   the list it opened is open. The outline is for forced colors, which draw no shadows. */
+.NAME:where(:focus-visible, [aria-expanded="true"], :has(> input:focus-visible)) {
   --ab-private-field-on: 1;
   --ab-private-field-depth: var(--ab-field-depth-on, var(--ab-surface-well-shadow-on, var(--ab-private-field-rest)));
   /* Quiet text gets a little stronger over the light. */

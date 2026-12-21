@@ -5,7 +5,11 @@
 import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape } from "@abgin/core/config";
 import registry from "@abgin/css/components.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
-import { SPECIMENS, type Specimen } from "../../../examples/documentation/src/catalog/playground-specimens.ts";
+import {
+  SPECIMENS,
+  type Kind,
+  type Specimen,
+} from "../../../examples/documentation/src/catalog/playground-specimens.ts";
 import { dress } from "./clay-art/pictures.ts";
 import type { Light, LightFollow, LightState } from "@abgin/styles/light";
 
@@ -21,6 +25,8 @@ export interface Component {
     readonly layout: readonly string[];
     readonly own: readonly string[];
   };
+  /** Another kind of a component, on a card of its own: the component it is a kind of. */
+  readonly of?: string;
 }
 
 /** The languages the gallery offers: the two of @abgin/css, then the four of @abgin/styles (preview). */
@@ -61,8 +67,21 @@ export const COLORS = ["neutral", "primary", "secondary", "accent", "info", "suc
 export const THEMES = ["light", "dark"] as const;
 export type ThemeName = (typeof THEMES)[number];
 
-export const components = (registry.components as readonly Component[]).filter((c) => SPECIMENS[c.name]);
-export const specimenOf = (c: Component): Specimen => SPECIMENS[c.name] as Specimen;
+/** The kinds of the components, such as `combobox-tags`: each is a card of its own, after the component. */
+const KINDS = new Map<string, Kind>(
+  Object.entries(SPECIMENS).flatMap(([name, specimen]) =>
+    Object.entries(specimen.kinds ?? {}).map(([kind, about]) => [`${name}-${kind}`, about] as const),
+  ),
+);
+export const components = (registry.components as readonly Component[])
+  .filter((c) => SPECIMENS[c.name])
+  .flatMap((c) => [
+    c,
+    ...Object.keys(SPECIMENS[c.name]?.kinds ?? {}).map((kind) => ({ ...c, name: `${c.name}-${kind}`, of: c.name })),
+  ]);
+export const specimenOf = (c: Component): Specimen => (KINDS.get(c.name) ?? SPECIMENS[c.name]) as Specimen;
+/** What a kind of a component is, in a sentence. */
+export const kindAbout = (name: string): string | undefined => KINDS.get(name)?.about;
 /** Bars, shells and phone screens lay out a whole page: each gets a frame of its own. */
 export const needsFrame = (s: Specimen): boolean => s.layout === "page" || s.phone === true;
 /**
@@ -283,8 +302,9 @@ export function uniquify(root: DocumentFragment | Element, suffix: string): void
 }
 
 export const title = (name: string): string =>
+  KINDS.get(name)?.title ??
   (
-    ({
+    {
       appbar: "App bar",
       join: "Button group",
       kbd: "Keyboard key",
@@ -294,5 +314,53 @@ export const title = (name: string): string =>
       shell: "Application shell",
       swipe: "Swipe actions",
       tabbar: "Tab bar",
-    }) as Record<string, string>
-  )[name] ?? (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");
+    } as Record<string, string>
+  )[name] ??
+  (name.charAt(0).toUpperCase() + name.slice(1)).replace(/-/g, " ");
+
+/** People the demo "server" knows. */
+const PEOPLE = [
+  "Mina Rahimi",
+  "Arash Karimi",
+  "Sara Ahmadi",
+  "Reza Moradi",
+  "Neda Jafari",
+  "Omid Tavakoli",
+  "Leila Hosseini",
+  "Kian Safavi",
+  "Parisa Nouri",
+  "Dariush Kamali",
+  "Shirin Azadi",
+  "Babak Farahani",
+];
+
+/**
+ * Answers `abgin:options` the way an application would: a moment later, four people at a time, with `data-more` while
+ * there are more. The framework itself never fetches.
+ */
+export function answerOptions(doc: Document): void {
+  const pages = new WeakMap<HTMLElement, number>();
+  doc.addEventListener("abgin:options", (event) => {
+    const box = event.target as HTMLElement;
+    const { query, more } = (event as CustomEvent<{ query: string; more: boolean }>).detail;
+    const page = more ? (pages.get(box) ?? 1) + 1 : 1;
+    pages.set(box, page);
+    setTimeout(() => {
+      const found = PEOPLE.filter((name) => name.toLowerCase().includes(query.toLowerCase()));
+      const shown = found.slice(0, page * 4);
+      box.toggleAttribute("data-more", shown.length < found.length);
+      const select = box.querySelector("select");
+      if (select) {
+        const kept = [...select.selectedOptions].filter((option) => option.value && !shown.includes(option.value));
+        const first = [...select.options].find((option) => !option.value);
+        select.replaceChildren(
+          ...(first ? [first] : []),
+          ...kept,
+          ...shown.map((name) => new Option(name, name, false, select.value === name)),
+        );
+      }
+      const list = box.querySelector<HTMLInputElement>("input[aria-controls]")?.list ?? box.querySelector("datalist");
+      list?.replaceChildren(...shown.map((name) => new Option("", name)));
+    }, 600);
+  });
+}

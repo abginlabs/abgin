@@ -297,6 +297,7 @@ describe("the component registry (D-88)", () => {
 
   it("names the components a behavior creates markup for", () => {
     expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
+      ["combobox", ["button", "chip", "input"]],
       ["sidebar", ["tooltip"]],
       ["toast", ["button"]],
     ]);
