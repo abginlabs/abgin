@@ -1,5 +1,5 @@
-// The engine of Clay (@abgin/styles/clay/engine), optional. It starts the light the motion profile asks for, and adds
-// Clay's own motion, from the pieces the soft styles share (../shared):
+// The engine of Clay (@abgin/styles/clay/engine), optional. It adds Clay's own motion, from the pieces the soft
+// styles share (../shared), and moves the light when a page asks for it (`follow`):
 // - a knob you drag stretches along the drag with its speed and springs back round (shared/stretch.ts);
 // - a count in a badge bounces when its number changes (shared/counts.ts).
 

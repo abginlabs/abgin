@@ -14,7 +14,7 @@
   Opaque is the framework's own switch, as for Glass: data-transparency="reduced" on the region or around it, or the
   person asking their system for less transparency. A page can make Jelly opaque, never clearer than the person asked.
 
-  The light comes from --ab-light-angle, as in Neumorphism and Clay, so the shine and the glint follow the mouse.
+  The light comes from --ab-light-angle, as in Neumorphism and Clay, so the shine and the glint move with it.
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in jelly.json.
 */
 @layer abgin.design {
@@ -425,7 +425,7 @@
     --ab-press-depth: 0.7;
     --ab-press-squish: 0.85;
     --ab-drag-stretch: 0.8;
-    --ab-light-follow: pointer;
+    --ab-light-follow: none;
 
     /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */
     --ab-font-sans:
