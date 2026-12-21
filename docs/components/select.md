@@ -26,10 +26,9 @@ Element: `<select>`. JavaScript: none.
 | `select` | Base class |
 | `select-primary`, `select-secondary`, `select-accent`, `select-neutral`, `select-info`, `select-success`, `select-warning`, `select-error` | Semantic color |
 | `select-xs`, `select-sm`, `select-md`, `select-lg`, `select-xl` | Size; `md` is the default |
-| `select-outline` | Border without a fill |
-| `select-ghost` | Neither fill nor border at rest |
 
-Modifiers match the [input](input.md) styles. Use `multiple` or a `size` greater than one to display a list box.
+Modifiers match the [input](input.md) styles. The look (an edge, a line, a fill or a slab) comes from a [field look](field.md#looks) such as `field-outline`, on
+the control or on anything around it. Use `multiple` or a `size` greater than one to display a list box.
 
 ## How it moves
 
@@ -55,6 +54,7 @@ The list that opens is the browser's own, and moves the way the system does.
 | `--ab-select-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
 | `--ab-select-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
 | `--ab-select-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-select-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
 | `--ab-select-radius` | `--ab-radius-control` | The corners |
 
 ## Do and don't

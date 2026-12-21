@@ -144,7 +144,7 @@
         },
         "field": {
           "anchor": "field",
-          "interaction": "enhanced"
+          "interaction": "native"
         },
         "file-input": {
           "anchor": "file-input",
@@ -153,6 +153,10 @@
         "input": {
           "anchor": "input",
           "interaction": "native"
+        },
+        "input-group": {
+          "anchor": "input-group",
+          "interaction": "enhanced"
         },
         "knob": {
           "anchor": "knob",

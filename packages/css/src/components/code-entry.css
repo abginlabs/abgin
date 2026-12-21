@@ -19,10 +19,13 @@
     --ab-code-entry-box: 2.75rem;
     --ab-code-entry-height: 3.25rem;
     --ab-code-entry-gap: var(--ab-gap-related);
-    --ab-code-entry-radius: var(--ab-radius-control);
+    --ab-code-entry-radius: var(--ab-field-radius, var(--ab-radius-control));
     --ab-code-entry-font-size: 1.5rem;
-    --ab-code-entry-bg: var(--ab-color-base-100);
-    --ab-code-entry-border: var(--ab-code-entry-text, var(--ab-color-border-strong));
+    --ab-code-entry-bg: var(--ab-field-cell, var(--ab-color-base-100));
+    --ab-code-entry-border: var(
+      --ab-code-entry-text,
+      var(--ab-field-cell-edge, var(--ab-surface-well-cell-edge, var(--ab-color-border-strong)))
+    );
     --ab-code-entry-ring: var(--ab-code-entry-text, var(--ab-focus-color));
     /* The box the next character goes in, counted from 0. @abgin/ui/code-entry sets it. */
     --ab-code-entry-at: 0;
@@ -31,42 +34,67 @@
     --ab-private-code-entry-pitch: calc(var(--ab-code-entry-box) + var(--ab-code-entry-gap));
     --ab-private-code-entry-edge: var(--ab-border-width);
     --ab-private-code-entry-line: var(--ab-code-entry-border);
-    /* The other boxes are copies of the first, drawn in its shadow: each a fill over a slightly larger edge. */
+    /* How deep a style sinks the boxes. */
+    --ab-private-code-entry-sink: var(--ab-field-cell-sink, var(--ab-surface-well-cell-sink, 0px));
+    --ab-private-code-entry-in: calc((var(--ab-private-code-entry-edge) + var(--ab-private-code-entry-sink) / 2) * -1);
+    /* Every box is a copy of a hidden one before the first, drawn in its shadow: a fill over a slightly larger edge, and
+       what a raised box casts. */
     --ab-private-code-entry-1:
-      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 1 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 0 var(--ab-private-code-entry-line);
+      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 1) 3px 6px -1px var(--ab-field-cell-cast, transparent);
     --ab-private-code-entry-2:
       var(--ab-private-code-entry-1),
-      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 2 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 0 var(--ab-private-code-entry-line);
+      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 2) 3px 6px -1px var(--ab-field-cell-cast, transparent);
     --ab-private-code-entry-3:
       var(--ab-private-code-entry-2),
-      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 3 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 0 var(--ab-private-code-entry-line);
+      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 3) 3px 6px -1px var(--ab-field-cell-cast, transparent);
     --ab-private-code-entry-4:
       var(--ab-private-code-entry-3),
-      calc(var(--ab-private-code-entry-pitch) * 4) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 4 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 4) 0 0 0 var(--ab-private-code-entry-line);
+      calc(var(--ab-private-code-entry-pitch) * 4) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 4) 3px 6px -1px var(--ab-field-cell-cast, transparent);
     --ab-private-code-entry-5:
       var(--ab-private-code-entry-4),
-      calc(var(--ab-private-code-entry-pitch) * 5) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 5 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 5) 0 0 0 var(--ab-private-code-entry-line);
+      calc(var(--ab-private-code-entry-pitch) * 5) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 5) 3px 6px -1px var(--ab-field-cell-cast, transparent);
     --ab-private-code-entry-6:
       var(--ab-private-code-entry-5),
-      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 6 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 0 var(--ab-private-code-entry-line);
+      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 6) 3px 6px -1px var(--ab-field-cell-cast, transparent);
     --ab-private-code-entry-7:
       var(--ab-private-code-entry-6),
-      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 calc(-1 * var(--ab-private-code-entry-edge))
+      calc(var(--ab-private-code-entry-pitch) * 7 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
         var(--ab-code-entry-bg),
-      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 0 var(--ab-private-code-entry-line);
-    --ab-private-code-entry-boxes: var(--ab-private-code-entry-5);
+      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 7) 3px 6px -1px var(--ab-field-cell-cast, transparent);
+    --ab-private-code-entry-8:
+      var(--ab-private-code-entry-7),
+      calc(var(--ab-private-code-entry-pitch) * 8 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 8) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 8) 3px 6px -1px var(--ab-field-cell-cast, transparent);
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-6);
 
     position: relative;
     display: inline-block;
@@ -76,41 +104,46 @@
     );
     max-inline-size: 100%;
     block-size: var(--ab-code-entry-height);
+    background: repeating-linear-gradient(
+        90deg,
+        var(--ab-private-code-entry-under, var(--ab-code-entry-text, var(--ab-field-rule, transparent))) 0
+          var(--ab-code-entry-box),
+        transparent 0 var(--ab-private-code-entry-pitch)
+      )
+      0 100% / 100% calc(var(--ab-field-line, 0) * var(--ab-border-width)) no-repeat;
     /* A code reads left to right in every language, as digits do. */
     direction: ltr;
     vertical-align: middle;
   }
   .code-entry:where(:has(> input[maxlength="4"])) {
     --ab-private-code-entry-length: 4;
-    --ab-private-code-entry-boxes: var(--ab-private-code-entry-3);
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-4);
   }
   .code-entry:where(:has(> input[maxlength="5"])) {
     --ab-private-code-entry-length: 5;
-    --ab-private-code-entry-boxes: var(--ab-private-code-entry-4);
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-5);
   }
   .code-entry:where(:has(> input[maxlength="7"])) {
     --ab-private-code-entry-length: 7;
-    --ab-private-code-entry-boxes: var(--ab-private-code-entry-6);
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-7);
   }
   .code-entry:where(:has(> input[maxlength="8"])) {
     --ab-private-code-entry-length: 8;
-    --ab-private-code-entry-boxes: var(--ab-private-code-entry-7);
+    --ab-private-code-entry-boxes: var(--ab-private-code-entry-8);
   }
 
-  /* The first box; the others are its shadow. */
+  /* The hidden box the others are copied from. */
   .code-entry::before {
     content: "";
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    box-sizing: border-box;
+    inset-block: 0 calc(var(--ab-field-line, 0) * var(--ab-border-width));
+    inset-inline-start: calc(var(--ab-private-code-entry-pitch) * -1);
     inline-size: var(--ab-code-entry-box);
-    border: var(--ab-private-code-entry-edge) solid var(--ab-private-code-entry-line);
-    border-radius: var(--ab-code-entry-radius);
-    background-color: var(--ab-code-entry-bg);
+    border-radius: var(--ab-code-entry-radius) var(--ab-code-entry-radius)
+      calc(var(--ab-code-entry-radius) * var(--ab-field-foot, 1))
+      calc(var(--ab-code-entry-radius) * var(--ab-field-foot, 1));
     box-shadow: var(--ab-private-code-entry-boxes);
     pointer-events: none;
-    transition: border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
   /* The field: clear, over the boxes, each character in the middle of its box. It reaches past the last box, so the
@@ -135,6 +168,7 @@
     caret-color: var(--ab-code-entry-ring);
     font: var(--ab-weight-medium) var(--ab-code-entry-font-size) / var(--ab-code-entry-height) var(--ab-font-mono);
     font-variant-numeric: tabular-nums;
+    text-shadow: var(--ab-text-halo, none);
     letter-spacing: calc(var(--ab-private-code-entry-pitch) - 1ch);
     text-align: start;
   }
@@ -150,13 +184,24 @@
 
   @media (hover: hover) {
     .code-entry:where(:has(> input:hover:not(:disabled, :focus))) {
-      --ab-private-code-entry-line: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-code-entry-border));
+      /* The edge gets stronger where the look has one, or the line under the boxes. */
+      --ab-private-code-entry-line: color-mix(
+        in oklab,
+        var(--ab-color-base-content) calc(var(--ab-field-share, var(--ab-surface-well-share, 1)) * 35%),
+        var(--ab-code-entry-border)
+      );
+      --ab-private-code-entry-under: color-mix(
+        in oklab,
+        var(--ab-color-base-content) 35%,
+        var(--ab-field-rule, var(--ab-color-border-strong))
+      );
     }
   }
   /* Without the script, every box takes the focus color while the field has focus. */
   .code-entry:where(:not([data-abgin-code-entry]):has(> input:focus-visible)) {
     --ab-private-code-entry-edge: var(--ab-focus-width);
     --ab-private-code-entry-line: var(--ab-code-entry-ring);
+    --ab-private-code-entry-under: var(--ab-code-entry-ring);
   }
 
   /* The ring around the box where the next character goes, with the script. It glides from box to box. */
@@ -212,6 +257,7 @@
       var(--ab-color-error)
     );
     --ab-private-code-entry-line: var(--ab-code-entry-ring);
+    --ab-private-code-entry-under: var(--ab-code-entry-ring);
   }
   .code-entry:where(:has(> input[aria-invalid="true"])) {
     animation: ab-code-entry-shake calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);

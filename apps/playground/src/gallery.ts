@@ -1,9 +1,11 @@
 /// <reference types="vite/client" />
-// The gallery: every component, in every color, variant, size, shape, option and state, in light and dark side by
-// side, in one design language. It is for looking at while a language is being made, not a test: heavy on purpose.
+// The gallery: every component once, in one design language, in light and dark side by side. Each card has a bar of
+// its own to try the component's colors, sizes, variants, field looks, shapes, options and states (gallery-card.ts), so
+// the page stays light and every look is a click away.
 // The page itself is made of Abgin (a navbar, segmented controls, toggles, cards) and takes the style being looked at,
 // so in Neumorphism the whole page is soft plastic and in Glass it is glass. Every choice lives in the address
-// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&picture=on&light=on), and changes in place:
+// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&field=outline&picture=on&light=on), and changes in
+// place:
 // switching never reloads the page or loses your place. Development only.
 
 import { DENSITIES, SHAPES } from "@abgin/core/config";
@@ -13,29 +15,40 @@ import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts"
 import { enableTilt, type LightFollow, type LightState } from "@abgin/styles/light";
 import {
   applyLook,
-  COLORS,
+  answerOptions,
   components,
+  kindAbout,
   DESIGNS,
   JELLY_MODES,
   loadEngine,
   lookFrom,
   markup,
   needsFrame,
-  opens,
   searchOf,
   specimenCss,
   specimenOf,
   THEMES,
   title,
   uniquify,
-  type Choice,
   type Component,
   type DesignName,
   type Look,
   type PackEngine,
   type ThemeName,
+  FIELD_LOOKS,
+  fieldLookDial,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
+import {
+  barOf,
+  choiceOf,
+  paramsOf,
+  readControl,
+  settingsFrom,
+  tidy,
+  takeFieldLook,
+  type CardSettings,
+} from "./gallery-card.ts";
 
 const CATEGORIES: readonly (readonly [string, string])[] = [
   ["actions", "Actions"],
@@ -71,6 +84,8 @@ const DOCS = import.meta.glob<string>("../../../docs/components/*.md", {
 });
 
 function summaryOf(c: Component): string {
+  const own = kindAbout(c.name);
+  if (own) return own;
   const text = DOCS[`../../../docs/components/${c.name}.md`] ?? "";
   const paragraph = text.split(/\r?\n\s*\r?\n/).find((part) => part.trim() && !part.trimStart().startsWith("#")) ?? "";
   const plain = paragraph
@@ -166,6 +181,7 @@ function controls(): void {
       "Jelly",
       look.design !== "jelly",
     ),
+    `<div class="g-dial">${fieldLookDial(look.field, "shown")}</div>`,
     toggle("picture", "Picture", look.picture),
     toggle("light", "Moving light", look.light, " hidden"),
     `<button type="button" class="btn btn-sm g-dial" id="tilt" hidden>Tilt light</button>`,
@@ -189,39 +205,21 @@ function showDesign(): void {
   find("design-name").textContent = label;
 }
 
-// ---- The rows of one component ----
+// ---- Each card's own settings, over the page's dials ----
 
-interface Cell {
-  readonly label: string;
-  readonly choice: Choice;
-}
-type Row = readonly [title: string, cells: readonly Cell[]];
+const cards = new Map<string, CardSettings>();
+const settingsOf = (name: string): CardSettings => cards.get(name) ?? {};
 
-function rowsOf(c: Component): Row[] {
-  const s = specimenOf(c);
-  const m = c.modifiers;
-  const rows: Row[] = [["Default", [{ label: "As written", choice: {} }]]];
-  if (opens(c)) rows.push(["Open", [{ label: "open, shown in place", choice: { open: true } }]]);
-  const states = Object.keys(s.states ?? {});
-  if (needsFrame(s)) {
-    // A frame each: the default and the states are enough to see the language.
-    if (states.length) rows.push(["States", states.map((state) => ({ label: state, choice: { state } }))]);
-    return rows;
-  }
-  if (m.color) {
-    rows.push(["Colors", COLORS.map((color) => ({ label: color, choice: { color } }))]);
-    for (const variant of m.variant)
-      rows.push([`Variant: ${variant}`, COLORS.map((color) => ({ label: color, choice: { color, variant } }))]);
-  } else if (m.variant.length) {
-    rows.push(["Variants", m.variant.map((variant) => ({ label: variant, choice: { variant } }))]);
-  }
-  if (m.size.length) rows.push(["Sizes", m.size.map((size) => ({ label: size, choice: { size } }))]);
-  if (m.shape.length) rows.push(["Shapes", m.shape.map((shape) => ({ label: shape, choice: { shape } }))]);
-  const options = s.options ?? [...m.layout, ...m.own];
-  if (options.length) rows.push(["Options", options.map((option) => ({ label: option, choice: { option } }))]);
-  if (states.length) rows.push(["States", states.map((state) => ({ label: state, choice: { state } }))]);
-  return rows;
+/** The address of a card: its name, and its settings after it (#button?color=error&size=lg). */
+function cardHash(name: string): string {
+  const params = paramsOf(settingsOf(name));
+  return `#${name}${params ? `?${params}` : ""}`;
 }
+
+// A link may open a card with its settings.
+const [hashName = "", hashQuery = ""] = location.hash.slice(1).split("?");
+const linked = byName.get(hashName);
+if (linked) cards.set(linked.name, settingsFrom(linked, new URLSearchParams(hashQuery)));
 
 let count = 0;
 
@@ -232,14 +230,15 @@ function frameAddress(frame: HTMLIFrameElement): string {
   return `./gallery-frame.html${searchOf({ ...look, theme }, focal ? { ...extra, focal: "1" } : extra)}`;
 }
 
-function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
+function cell(c: Component, theme: ThemeName): HTMLElement {
+  const choice = choiceOf(c, settingsOf(c.name));
   const s = specimenOf(c);
   const figure = document.createElement("figure");
   figure.className = "g-cell";
   if (needsFrame(s)) {
     figure.classList.add("g-cell-frame");
     const frame = document.createElement("iframe");
-    frame.title = `${title(c.name)}, ${item.label}, ${theme}`;
+    frame.title = `${title(c.name)}, ${theme}`;
     frame.loading = "lazy";
     frame.width = String(s.phone ? 390 : 720);
     if (!s.phone) frame.style.inlineSize = "100%";
@@ -247,34 +246,56 @@ function cell(c: Component, item: Cell, theme: ThemeName): HTMLElement {
     frame.dataset["theme"] = theme;
     frame.dataset["extra"] = JSON.stringify({
       component: c.name,
-      ...(item.choice.state ? { state: item.choice.state } : {}),
-      ...(item.choice.open ? { open: "" } : {}),
+      ...(choice.state ? { state: choice.state } : {}),
+      ...(choice.open ? { open: "" } : {}),
     });
     frame.src = frameAddress(frame);
     figure.append(frame);
   } else {
     const box = document.createElement("div");
     box.className = `g-specimen g-${s.layout ?? "center"}`;
-    const fragment = markup(c, item.choice);
+    const fragment = markup(c, choice);
     uniquify(fragment, `g${String(count++)}`);
     // A panel shown open in place doesn't take the focus as the page loads: the browser would scroll to it.
-    if (item.choice.open)
+    if (choice.open)
       for (const control of fragment.querySelectorAll("[autofocus]")) control.removeAttribute("autofocus");
     // Ctrl+K is the gallery's own: the palettes on show open from their buttons only.
     for (const palette of fragment.querySelectorAll("dialog.command")) palette.setAttribute("data-shortcut", "none");
     box.append(fragment);
     figure.append(box);
   }
-  const caption = document.createElement("figcaption");
-  caption.textContent = item.label;
-  figure.append(caption);
   return figure;
 }
 
-/** A component: a card with its name, what it is, and its specimens in each theme shown. */
+/** Puts a theme column in the page's look, then in the card's own field look, if it has one. */
+function styleColumn(column: HTMLElement): void {
+  applyLook(column, look, column.dataset["theme"] === "dark" ? "dark" : "light");
+  const own = settingsOf(column.closest(".g-component")?.id ?? "").field;
+  if (own) for (const each of FIELD_LOOKS) column.classList.toggle(`field-${each}`, each === own);
+}
+
+/** The specimen of a component once in each theme the card shows: its own theme, or the page's. */
+function columnsOf(c: Component): HTMLElement {
+  const columns = document.createElement("div");
+  columns.className = "g-themes";
+  const theme = settingsOf(c.name).theme ?? look.theme;
+  for (const each of theme === "both" ? THEMES : [theme]) {
+    const column = document.createElement("div");
+    column.className = "g-theme";
+    column.dataset["theme"] = each;
+    column.setAttribute("aria-label", `${capital(each)} theme`);
+    column.setAttribute("role", "group");
+    column.append(cell(c, each));
+    columns.append(column);
+  }
+  return columns;
+}
+
+/** A component: a card with its name, what it is, its own settings, and its specimen in each theme shown. */
 function card(c: Component): HTMLElement {
   const article = document.createElement("article");
   article.className = "card g-component";
+  if (needsFrame(specimenOf(c)) || specimenOf(c).layout === "page") article.classList.add("g-wide");
   article.id = c.name;
   article.dataset["category"] = c.category;
   article.setAttribute("aria-labelledby", `${c.name}-title`);
@@ -296,34 +317,58 @@ function card(c: Component): HTMLElement {
   alone.dataset["only"] = c.name;
   alone.setAttribute("aria-label", `Show only ${title(c.name)}`);
   alone.textContent = "Only this";
-  head.append(heading, alone);
+  // On a phone the bar is in a sheet: this opens it.
+  const tune = document.createElement("button");
+  tune.type = "button";
+  tune.className = "btn btn-ghost btn-xs g-card-tune";
+  tune.dataset["tune"] = c.name;
+  tune.setAttribute("aria-label", `Settings for ${title(c.name)}`);
+  tune.textContent = "Settings";
+  const actions = document.createElement("div");
+  actions.className = "g-card-actions";
+  actions.append(tune, alone);
+  head.append(heading, actions);
   const about = document.createElement("p");
   about.textContent = summaryOf(c);
-  const columns = document.createElement("div");
-  columns.className = "g-themes";
-  for (const theme of look.theme === "both" ? THEMES : [look.theme]) {
-    const column = document.createElement("div");
-    column.className = "g-theme";
-    column.dataset["theme"] = theme;
-    column.setAttribute("aria-label", `${capital(theme)} theme`);
-    column.setAttribute("role", "group");
-    applyLook(column, look, theme);
-    for (const [name, cells] of rowsOf(c)) {
-      const row = document.createElement("div");
-      row.className = "g-row";
-      const label = document.createElement("h4");
-      label.textContent = name;
-      const list = document.createElement("div");
-      list.className = "g-cells";
-      list.append(...cells.map((item) => cell(c, item, theme)));
-      row.append(label, list);
-      column.append(row);
-    }
-    columns.append(column);
-  }
-  body.append(head, about, columns);
+  const bar = document.createElement("template");
+  bar.innerHTML = barOf(c, settingsOf(c.name), look.theme);
+  body.append(head, about, bar.content, columnsOf(c));
   article.append(body);
   return article;
+}
+
+/** Draws a card's specimen again, after one of its settings changed. */
+function redraw(c: Component): void {
+  const article = document.getElementById(c.name);
+  const old = article?.querySelector(".g-themes");
+  if (!article || !old) return;
+  const fresh = columnsOf(c);
+  old.replaceWith(fresh);
+  for (const column of fresh.querySelectorAll<HTMLElement>(".g-theme")) styleColumn(column);
+  if (loaded)
+    for (const frame of fresh.querySelectorAll("iframe"))
+      frame.addEventListener("load", () => loaded?.watch?.(frame.contentDocument ?? document), { once: true });
+  const bar = barFor(c.name);
+  const reset = bar?.querySelector<HTMLElement>("[data-reset]");
+  if (reset) reset.hidden = !paramsOf(settingsOf(c.name));
+}
+
+/** Where a card's bar is: in its card, or in the sheet on a phone. */
+const barFor = (name: string): HTMLElement | null => document.querySelector(`.g-card-bar[data-card="${name}"]`);
+
+/** Whether the field looks change each component: asked once, the first time the page is drawn. */
+const fieldTakers = new Map<string, boolean>();
+
+/** Shows the field look control on the cards whose component the field looks change. */
+function offerFieldLooks(): void {
+  const articles = [...sections.querySelectorAll<HTMLElement>(".g-component")];
+  const unknown = articles.filter((article) => !fieldTakers.has(article.id));
+  const columns = unknown.map((article) => article.querySelector<HTMLElement>(".g-theme") ?? article);
+  takeFieldLook(columns).forEach((takes, index) => fieldTakers.set(unknown[index]?.id ?? "", takes));
+  for (const article of articles) {
+    const control = barFor(article.id)?.querySelector<HTMLElement>('[data-key="field"]');
+    if (control) control.hidden = !fieldTakers.get(article.id);
+  }
 }
 
 function build(): void {
@@ -350,6 +395,10 @@ function build(): void {
     parts.push(section);
   }
   sections.replaceChildren(...parts);
+  for (const column of sections.querySelectorAll<HTMLElement>(".g-theme")) styleColumn(column);
+  // Asking costs three passes of styling over the page: the first time, it waits until the page is drawn and idle.
+  if (fieldTakers.size) offerFieldLooks();
+  else requestIdleCallback(offerFieldLooks, { timeout: 2000 });
   labelPicture();
   filter(false);
 }
@@ -436,7 +485,7 @@ function go(name: string): void {
   if (article.hidden) showAll();
   article.scrollIntoView({ block: "start", behavior: "instant" });
   article.focus({ preventScroll: true });
-  history.replaceState(null, "", address().replace(/#.*$/, "") + `#${name}`);
+  history.replaceState(null, "", address().replace(/#.*$/, "") + cardHash(name));
 }
 
 // ---- Changing the look in place ----
@@ -455,16 +504,14 @@ function keepPlace(change: () => void): void {
 
 /** Over the picture, plain text is lost: the labels sit on badges there, as an app puts text over a photo. */
 function labelPicture(): void {
-  for (const label of document.querySelectorAll(".g-row > h4, .g-cell > figcaption, #count"))
-    label.classList.toggle("badge", look.picture);
+  for (const label of document.querySelectorAll("#count")) label.classList.toggle("badge", look.picture);
 }
 
 /** The page, each theme column and each frame, in the look now chosen. */
 function restyle(): void {
   applyLook(root, look, pageTheme());
   labelPicture();
-  for (const column of gallery.querySelectorAll<HTMLElement>(".g-theme"))
-    applyLook(column, look, column.dataset["theme"] === "dark" ? "dark" : "light");
+  for (const column of gallery.querySelectorAll<HTMLElement>(".g-theme")) styleColumn(column);
   for (const frame of gallery.querySelectorAll<HTMLIFrameElement>("iframe")) {
     const url = frameAddress(frame);
     const inside = frame.contentWindow;
@@ -490,6 +537,7 @@ const handOn = (light: LightState): void => {
 };
 
 let engine: ReturnType<PackEngine["start"]> | undefined;
+let loaded: PackEngine | undefined;
 let loading = 0;
 let tilted = false;
 const coarse = matchMedia("(pointer: coarse)").matches;
@@ -505,12 +553,14 @@ async function startEngine(design: DesignName): Promise<void> {
   const tilt = document.getElementById("tilt");
   if (lightDial) lightDial.hidden = true;
   if (tilt) tilt.hidden = true;
-  const loaded = await loadEngine(design);
-  if (ticket !== loading || !loaded) return;
-  engine = loaded.start(root, { follow: wanted(), onLight: handOn });
+  loaded = undefined;
+  const pack = await loadEngine(design);
+  if (ticket !== loading || !pack) return;
+  loaded = pack;
+  engine = pack.start(root, { follow: wanted(), onLight: handOn });
   // The frames are pages of their own: they get the pack's own motion too.
   for (const frame of gallery.querySelectorAll("iframe"))
-    if (frame.contentDocument) loaded.watch?.(frame.contentDocument);
+    if (frame.contentDocument) pack.watch?.(frame.contentDocument);
   // The switch is there only when the style can move its light.
   if (lightDial) lightDial.hidden = false;
   if (tilt) tilt.hidden = !coarse;
@@ -533,8 +583,20 @@ function setDesign(design: DesignName): void {
   void startEngine(look.design);
 }
 
+function setField(field: Look["field"]): void {
+  look.field = field;
+  const select = document.querySelector<HTMLSelectElement>("#dial-field");
+  if (select) select.value = field;
+  keepPlace(restyle);
+  remember();
+}
+
 const onChange = (event: Event): void => {
   const input = event.target;
+  if (input instanceof HTMLSelectElement && input.name === "field") {
+    setField(input.value as Look["field"]);
+    return;
+  }
   if (!(input instanceof HTMLInputElement)) return;
   const value = input.value;
   switch (input.name) {
@@ -585,6 +647,69 @@ const onChange = (event: Event): void => {
 };
 top.addEventListener("change", onChange);
 find("settings").addEventListener("change", onChange);
+
+// ---- A card's own bar ----
+
+/** A control of a card's bar changed: the card takes it, and the address keeps it. */
+const onCardChange = (event: Event): void => {
+  const control = event.target;
+  if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) return;
+  const name = control.closest<HTMLElement>(".g-card-bar")?.dataset["card"];
+  const c = name ? byName.get(name) : undefined;
+  if (!c) return;
+  const read = readControl(c, control);
+  if (!read) return;
+  const [key, value] = read;
+  // The theme the page shows already is no setting of the card's own.
+  cards.set(
+    c.name,
+    tidy({ ...settingsOf(c.name), [key]: key === "theme" && value === look.theme ? undefined : value }),
+  );
+  redraw(c);
+  history.replaceState(null, "", address().replace(/#.*$/, "") + cardHash(c.name));
+};
+sections.addEventListener("change", onCardChange);
+answerOptions(document);
+find("card-sheet").addEventListener("change", onCardChange);
+
+/** Reset puts the card back as written, in the page's dials. */
+document.addEventListener("click", (event) => {
+  const reset = (event.target as Element).closest<HTMLElement>("[data-reset]");
+  const name = reset?.closest<HTMLElement>(".g-card-bar")?.dataset["card"];
+  const c = name ? byName.get(name) : undefined;
+  if (!reset || !c) return;
+  cards.delete(c.name);
+  const bar = barFor(c.name);
+  const fresh = document.createElement("template");
+  fresh.innerHTML = barOf(c, {}, look.theme);
+  const next = fresh.content.firstElementChild;
+  if (bar && next) {
+    bar.replaceWith(next);
+    const control = next.querySelector<HTMLElement>('[data-key="field"]');
+    if (control) control.hidden = !fieldTakers.get(c.name);
+  }
+  redraw(c);
+  next?.querySelector<HTMLElement>("input, select")?.focus();
+  history.replaceState(null, "", address().replace(/#.*$/, "") + `#${c.name}`);
+});
+
+// On a phone a card's bar opens in a sheet, and goes back to its card when the sheet closes.
+const sheet = find("card-sheet") as HTMLDialogElement;
+document.addEventListener("click", (event) => {
+  const tune = (event.target as Element).closest<HTMLElement>("[data-tune]");
+  const name = tune?.dataset["tune"] ?? "";
+  const bar = barFor(name);
+  if (!tune || !bar) return;
+  find("card-sheet-title").textContent = `${title(name)} settings`;
+  find("card-sheet-body").replaceChildren(bar);
+  sheet.showModal();
+});
+sheet.addEventListener("close", () => {
+  const bar = find("card-sheet-body").querySelector<HTMLElement>(".g-card-bar");
+  const home = bar ? document.getElementById(bar.dataset["card"] ?? "")?.querySelector(".card-body > p") : null;
+  if (bar && home) home.after(bar);
+  document.querySelector<HTMLElement>(`[data-tune="${bar?.dataset["card"] ?? ""}"]`)?.focus();
+});
 
 // On a phone the light can follow the tilt instead; iPhone and iPad ask first, from a tap.
 document.addEventListener("click", (event) => {
@@ -668,12 +793,21 @@ find("jump-list").innerHTML =
     "styles",
     "Styles",
     DESIGNS.map(([value, label]) => item("data-design", value, label, "Style", `style design look ${value}`)).join(""),
+  ) +
+  group(
+    "fields",
+    "Field looks",
+    FIELD_LOOKS.map((each) =>
+      item("data-field", each, capital(each.replace("-", " ")), `.field-${each}`, `field look input form ${each}`),
+    ).join(""),
   );
 find("jump-list").addEventListener("click", (event) => {
   const row = (event.target as Element).closest<HTMLElement>(".command-item");
   const name = row?.dataset["go"];
   const design = row?.dataset["design"];
+  const fieldLook = row?.dataset["field"];
   if (name) go(name);
+  if (fieldLook) setField(fieldLook as Look["field"]);
   if (design) {
     setDesign(design as DesignName);
     remember();
@@ -748,6 +882,6 @@ scope.listen(sections, "submit", (event) => {
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
   // The address may name a component: go there once the page is drawn.
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (hashName) document.getElementById(hashName)?.scrollIntoView();
   else if (shown.only) document.getElementById(shown.only)?.scrollIntoView();
 });

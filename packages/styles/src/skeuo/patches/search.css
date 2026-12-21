@@ -3,13 +3,7 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .search-icon {
-    color: var(--sk-soft-ink);
+    color: var(--ab-private-field-muted, var(--sk-soft-ink));
     filter: drop-shadow(var(--sk-engrave));
-  }
-  [data-design="skeuo"] .search:focus-within {
-    --ab-search-shadow:
-      var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 70%, transparent),
-      0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 45%, transparent),
-      0 0 12px -2px color-mix(in oklab, var(--ab-color-primary) 75%, transparent);
   }
 }

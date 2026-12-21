@@ -23,10 +23,9 @@ Element: `<textarea>`. JavaScript: none.
 | `textarea` | Base class |
 | `textarea-primary`, `textarea-secondary`, `textarea-accent`, `textarea-neutral`, `textarea-info`, `textarea-success`, `textarea-warning`, `textarea-error` | Semantic color |
 | `textarea-xs`, `textarea-sm`, `textarea-md`, `textarea-lg`, `textarea-xl` | Size; `md` is the default |
-| `textarea-outline` | Border without a fill |
-| `textarea-ghost` | Neither fill nor border at rest |
 
-Modifiers and states match the [input](input.md) styles. The size modifier changes text and padding. Set `rows` for the
+Modifiers and states match the [input](input.md) styles. The look (an edge, a line, a fill or a slab) comes from a [field look](field.md#looks) such as `field-outline`, on
+the control or on anything around it. The size modifier changes text and padding. Set `rows` for the
 initial number of visible lines.
 
 ## How it moves
@@ -53,6 +52,7 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-textarea-padding` | `--ab-control-padding-md` | The space at each end. The size classes set it |
 | `--ab-textarea-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |
 | `--ab-textarea-target` | `24px`, `44px` for a finger | The least height that reacts to a press |
+| `--ab-textarea-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
 | `--ab-textarea-radius` | `--ab-radius-control` | The corners |
 
 ## Do and don't

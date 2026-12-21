@@ -3,9 +3,8 @@
 // The state is in the HTML: `data-hidden` and `data-width` on a title. An application that remembers what people chose
 // listens for `abgin:columns` and prints the same attributes next time.
 
-import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
-import { classOf, COLUMNS_EVENT, nameOf, spreadColumns, type ColumnsDetail } from "./data-table-parts.ts";
+import { classOf, COLUMNS_EVENT, nameOf, prefixOf, spreadColumns, type ColumnsDetail } from "./data-table-parts.ts";
 import { directionOf } from "./direction.ts";
 
 /** No narrower than this, in CSS pixels: something of the title still shows. */
@@ -21,7 +20,7 @@ const TOTAL = "--ab-private-data-table-total";
 
 export function dataTableColumns(element: HTMLElement, table: HTMLTableElement, scope: Scope): void {
   const doc = element.ownerDocument;
-  const prefix = readPrefix(doc.documentElement);
+  const prefix = prefixOf(element);
   const heads = (): HTMLTableCellElement[] => [...(table.tHead?.rows[0]?.cells ?? [])];
   const control = ["-select", "-open", "-fit"].map((name) => classOf(element, name)).join();
   /** The columns with values. The first one names the row, so it always shows. */
@@ -95,7 +94,7 @@ export function dataTableColumns(element: HTMLElement, table: HTMLTableElement, 
         "aria-label": head.textContent.trim(),
         "aria-valuemin": String(LEAST),
         "aria-valuemax": String(MOST),
-        "aria-valuenow": String(Math.round(head.getBoundingClientRect().width)),
+        "aria-valuenow": head.dataset["width"] ?? String(USUAL), // the real one comes with the first size
       }))
         grip.setAttribute(name, value);
       head.append(grip);
@@ -177,6 +176,7 @@ export function dataTableColumns(element: HTMLElement, table: HTMLTableElement, 
       item.className = `${prefix}menu-item`;
       item.setAttribute("role", "menuitemcheckbox");
       item.textContent = head.textContent.trim();
+      item.setAttribute("aria-checked", String(head.dataset["hidden"] === undefined));
       items.set(item, head);
       entry.append(item);
       list.append(entry);
@@ -186,14 +186,15 @@ export function dataTableColumns(element: HTMLElement, table: HTMLTableElement, 
       list.remove();
     });
     const mark = (): void => {
-      // On a phone the titles are not what shows: there it is what the attribute says.
-      for (const [item, head] of items)
-        item.setAttribute(
-          "aria-checked",
-          String(head.dataset["hidden"] === undefined && (stacked() || shows(head) || !head.dataset["from"])),
-        );
+      // On a phone the titles are not what shows: there it is what the attribute says. Look at all of them first, then
+      // write: one after the other the browser would work out the page again for each.
+      const phone = stacked();
+      const now = [...items].map(
+        ([item, head]) =>
+          [item, head.dataset["hidden"] === undefined && (phone || shows(head) || !head.dataset["from"])] as const,
+      );
+      for (const [item, on] of now) item.setAttribute("aria-checked", String(on));
     };
-    mark();
     scope.listen(menu, "beforetoggle", mark);
     // Before the menu's own answer, which would close it: people often choose several.
     scope.listen(
@@ -219,9 +220,15 @@ export function dataTableColumns(element: HTMLElement, table: HTMLTableElement, 
     );
   }
 
+  /** At the start and whenever the table changes its size; the observer comes right after the layout, before it shows. */
   const start = (): void => {
     if (heads().some((head) => head.dataset["width"])) fix();
     draw();
+    const grips = [...element.querySelectorAll(classOf(element, "-grip"))];
+    const now = grips.map((grip) => grip.closest("th")?.getBoundingClientRect().width ?? 0);
+    grips.forEach((grip, i) => {
+      grip.setAttribute("aria-valuenow", String(Math.round(now[i] ?? 0)));
+    });
   };
   scope.track(new ResizeObserver(start)).observe(element);
   scope.onDispose(() => {
@@ -230,5 +237,4 @@ export function dataTableColumns(element: HTMLElement, table: HTMLTableElement, 
     table.style.removeProperty(TOTAL);
     for (const head of heads()) head.style.removeProperty(WIDTH);
   });
-  start();
 }

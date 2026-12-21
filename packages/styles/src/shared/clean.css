@@ -34,5 +34,20 @@
     --ab-surface-well-fill: initial;
     --ab-surface-well-edge: initial;
     --ab-surface-well-shadow: initial;
+    --ab-surface-well-shadow-on: initial;
+    --ab-surface-well-share: initial;
+    --ab-surface-well-radius: initial;
+    --ab-surface-well-radius-tall: initial;
+    --ab-surface-well-ring: initial;
+    --ab-surface-well-halo: initial;
+    --ab-surface-well-halo-blur: initial;
+    --ab-surface-well-halo-mix: initial;
+    --ab-surface-well-glow: initial;
+    --ab-surface-well-cell-edge: initial;
+    --ab-surface-well-cell-sink: initial;
+    --ab-surface-field-raised: initial;
+    --ab-surface-field-lifted: initial;
+    --ab-surface-field-cell-edge: initial;
+    --ab-surface-field-cell-cast: initial;
   }
 }

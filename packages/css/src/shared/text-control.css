@@ -1,5 +1,5 @@
 /* Input, textarea, and select: one text field design (NAME is the base class). */
-/* @include state-mix */
+/* @include field-look */
 
 .NAME {
   --ab-NAME-color: initial; /* set by semantic color modifiers: the color of the border */
@@ -8,14 +8,22 @@
     var(--ab-color-base-content) var(--ab-private-NAME-ink, 0%),
     var(--ab-NAME-color)
   );
-  --ab-NAME-bg: var(--ab-surface-well-fill, var(--ab-color-base-100));
+  --ab-private-NAME-tone: var(--ab-NAME-text);
+  --ab-NAME-bg: var(
+    --ab-field-fill,
+    var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-base-content) 2.5%, var(--ab-color-base-100)))
+  );
   --ab-NAME-fg: var(--ab-color-base-content);
-  --ab-NAME-border: var(--ab-NAME-text, var(--ab-surface-well-edge, var(--ab-color-border-strong)));
+  --ab-NAME-border: color-mix(
+    in oklab,
+    var(--ab-NAME-text, var(--ab-field-edge, var(--ab-surface-well-edge, var(--ab-color-border-strong))))
+      calc(var(--ab-private-field-share) * 100%),
+    transparent
+  );
   --ab-NAME-height: var(--ab-private-height, var(--ab-control-height-md));
   --ab-NAME-padding: var(--ab-private-padding, var(--ab-control-padding-md));
   --ab-NAME-font-size: var(--ab-private-text, var(--ab-control-text-md));
   --ab-NAME-target: var(--ab-target-min);
-  --ab-private-NAME-ring: var(--ab-surface-well-shadow, 0 0 #0000);
 
   appearance: none;
   inline-size: 100%;
@@ -25,50 +33,69 @@
   margin: 0;
   padding-block: calc(var(--ab-space) / 2);
   padding-inline: calc(var(--ab-NAME-padding) * 0.75);
-  border: var(--ab-border-width) solid var(--ab-NAME-border);
-  border-radius: var(--ab-NAME-radius, var(--ab-radius-control));
-  background-color: var(--ab-NAME-bg);
-  box-shadow: var(--ab-private-NAME-ring);
-  color: var(--ab-NAME-fg);
+  color: color-mix(
+    in oklab,
+    var(--ab-field-ink-on, var(--ab-NAME-fg)) calc(var(--ab-private-field-on) * 100%),
+    var(--ab-NAME-fg)
+  );
   font: var(--ab-weight-regular) var(--ab-NAME-font-size) / var(--ab-leading-normal) var(--ab-font-sans);
   text-align: start;
-  transition:
-    border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-    --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
 }
 
 .NAME::placeholder {
-  color: var(--ab-color-muted);
+  color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
   opacity: 1;
 }
 
 @media (hover: hover) {
-  .NAME:where(:hover) {
-    border-color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-NAME-border));
+  .NAME:where(:hover:not(:disabled, [aria-disabled="true"])) {
+    --ab-private-field-hover: 1;
   }
 }
 
-/* A field shows the ring whenever it takes text, also after a click (the browser decides with :focus-visible). The halo
-   goes around the field's own ring, so an invalid field still shows it while you type. */
-.NAME:where(:focus-visible) {
-  box-shadow:
-    0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-    var(--ab-private-NAME-ring);
+/* A field shows its focus whenever it takes text, also after a click (the browser decides with :focus-visible), and while
+   the list it opened is open. The outline is for forced colors, which draw no shadows. */
+.NAME:where(:focus-visible, [aria-expanded="true"], :has(> input:focus-visible)) {
+  --ab-private-field-on: 1;
+  --ab-private-field-depth: var(--ab-field-depth-on, var(--ab-surface-well-shadow-on, var(--ab-private-field-rest)));
+  /* Quiet text gets a little stronger over the light. */
+  --ab-private-field-muted: var(
+    --ab-field-muted-on,
+    color-mix(in oklab, var(--ab-color-base-content) 40%, var(--ab-color-muted))
+  );
+
+  outline: var(--ab-focus-width) solid transparent;
+  outline-offset: 0;
 }
 
-/* Read-only: no field to type into, but still text to select. In every style it lies flat inside a dashed line. */
+/* Read-only: no field to type into, but still text to select. In every style and look it lies flat inside a dashed
+   line. */
 .NAME:where([readonly]) {
+  --ab-field-fill-on: initial;
+  --ab-field-fill-hover: initial;
+  --ab-field-ink-on: initial;
+  --ab-field-line: 0;
+  --ab-field-ring: 1;
+  --ab-field-glow: 0%;
+  --ab-surface-field-backdrop: initial;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-border: var(--ab-NAME-text, color-mix(in oklab, var(--ab-color-muted), var(--ab-color-border-strong)));
-  --ab-private-NAME-ring: 0 0 #0000;
+  --ab-private-field-depth: 0 0 #0000;
+
   border-style: dashed;
+}
+.NAME:where([readonly]:not(:focus)) {
+  box-shadow: none;
 }
 
 /* Disabled stays legible: it loses its field (and the depth a style gives it), not its contrast. */
 .NAME:where(:disabled, [aria-disabled="true"]) {
-  --ab-private-NAME-ring: 0 0 #0000;
+  --ab-field-line: 0;
+  --ab-surface-field-backdrop: initial;
+  --ab-private-field-depth: 0 0 #0000;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-fg: var(--ab-color-muted);
+
   border-color: var(--ab-color-border);
   cursor: not-allowed;
   opacity: 1;
@@ -76,38 +103,23 @@
 
 /* @colors */
 
-.NAME-outline {
-  --ab-NAME-bg: transparent;
-}
-.NAME-ghost {
-  --ab-NAME-bg: transparent;
-  --ab-NAME-border: transparent;
-  --ab-private-state-mix: 0%;
-
-  background-color: color-mix(
-    in oklab,
-    color-mix(in oklab, var(--ab-color-base-content) 6%, transparent) var(--ab-private-state-mix),
-    var(--ab-NAME-bg)
-  );
-}
-@media (hover: hover) {
-  .NAME-ghost:where(:hover:not(:disabled, [aria-disabled="true"])) {
-    border-color: transparent;
-    --ab-private-state-mix: 100%;
-  }
-}
-.NAME-ghost:where(:focus) {
-  --ab-NAME-bg: var(--ab-color-base-100);
-}
-
 /* Invalid: a thicker line besides the color; the message is the field's (field-error). After the color modifiers. */
 .NAME:where(:user-invalid, [aria-invalid="true"]) {
-  --ab-NAME-border: color-mix(
+  --ab-private-field-wrong: 1;
+  --ab-private-field-accent: color-mix(
     in oklab,
     var(--ab-color-base-content) var(--ab-private-ink-error),
     var(--ab-color-error)
   );
-  --ab-private-NAME-ring: inset 0 0 0 1px var(--ab-NAME-border);
+  --ab-NAME-border: color-mix(
+    in oklab,
+    var(--ab-private-field-accent) calc((1 - var(--ab-field-line, 0)) * 100%),
+    transparent
+  );
+}
+/* Left with a wrong text, it shakes its head once. */
+.NAME:where(:user-invalid:not(:focus)) {
+  animation: ab-field-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
 }
 
 /* @sizes */

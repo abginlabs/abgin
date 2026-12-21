@@ -1,0 +1,73 @@
+/* Field looks, Jelly: field-filled is a block of colored gel, field-underline a bead of jelly drawn out under the text,
+   field-outline a clear tube bent around it, and the solo looks are bars of clear jelly. The wet rim wobbles once when
+   you start to type. */
+
+@layer abgin.design {
+  [data-design="jelly"] .field-filled {
+    --ab-field-fill: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) 9%, var(--jl-well)),
+      color-mix(in oklab, var(--ab-color-primary) 30%, var(--jl-slab))
+    );
+    --ab-field-cell: var(--ab-field-fill);
+    --ab-field-cell-sink: 2px;
+    --ab-field-cell-edge: var(--jl-lo-deep);
+    --ab-field-fill-hover: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-well)),
+      color-mix(in oklab, var(--ab-color-primary) 38%, var(--jl-slab))
+    );
+    --ab-field-depth: inset 0 2px 5px var(--jl-lo-deep), 0 1.5px 0 var(--jl-rim);
+    --ab-field-depth-on: inset 0 2px 8px var(--jl-lo-deep), 0 1.5px 0 var(--jl-rim);
+    --ab-field-radius: calc(var(--ab-radius-control) * 1.4);
+    --ab-field-foot: 0.4;
+    --ab-field-rule: transparent;
+    --ab-field-line-lit: 3px;
+    --ab-field-glow: 22%;
+  }
+  [data-design="jelly"] :is(.field-underline, .field-outline) {
+    --ab-field-rule: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) 36%, var(--jl-groove)),
+      oklch(58% 0.13 265)
+    );
+  }
+  [data-design="jelly"] .field-underline {
+    --ab-field-radius: var(--ab-radius-control);
+    --ab-field-radius-tall: var(--ab-radius-control);
+    --ab-field-line-size: 4px;
+    --ab-field-line-lit: 4px;
+    --ab-field-groove: linear-gradient(
+      var(--ab-field-rule),
+      color-mix(in oklab, var(--ab-field-rule) 45%, transparent) 60%,
+      var(--jl-hi)
+    );
+    --ab-field-glow: 20%;
+  }
+  [data-design="jelly"] .field-outline {
+    --ab-field-cell: var(--jl-slab);
+    --ab-field-cell-edge: var(--ab-field-rule);
+    --ab-field-edge: var(--ab-field-rule);
+    --ab-field-share: 1;
+    --ab-field-depth:
+      0 2px 6px -2px var(--jl-drop), inset 0 0 0 2px color-mix(in oklab, var(--ab-field-rule) 22%, var(--jl-rim)),
+      inset 0 0 0 3px color-mix(in oklab, var(--ab-field-rule) 45%, transparent), inset 0 4px 5px -2px var(--jl-lo-deep);
+    --ab-field-depth-on: var(--ab-field-depth);
+  }
+  [data-design="jelly"] .field-ghost {
+    --ab-field-cell: var(--jl-well);
+    --ab-field-depth-on: var(--jl-sink-sm);
+  }
+  [data-design="jelly"] .field-solo-filled {
+    --ab-field-fill: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
+    --ab-field-cell: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
+    --ab-field-cell-cast: transparent;
+    --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-primary) 9%, var(--jl-slab));
+  }
+
+  [data-design="jelly"]
+    :is(
+      :is(.input, .select, .textarea, .file-input):focus-visible,
+      :is(.input-group, .search, .stepper):has(:is(input, textarea, select):focus-visible)
+    ) {
+    animation: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.7 * var(--ab-motion-scale))
+      var(--ab-ease-standard);
+  }
+}
