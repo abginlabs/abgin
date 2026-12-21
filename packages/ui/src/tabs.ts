@@ -46,6 +46,15 @@ function setup(element: HTMLElement, scope: Scope): void {
   /** Position of the selected tab in the list when it was selected, for when it is removed. */
   let place = 0;
 
+  /** The tab's box at rest: while it is pressed, and as it springs back, it is drawn smaller around its middle. */
+  const boxOf = (tab: HTMLElement): DOMRect => {
+    const { left, top, width, height } = tab.getBoundingClientRect();
+    const [x = 1, y = x] = getComputedStyle(tab)
+      .scale.split(" ")
+      .map((value) => Number.parseFloat(value) || 1);
+    return new DOMRect(left + (width - width / x) / 2, top + (height - height / y) / 2, width / x, height / y);
+  };
+
   const indicator = doc.createElement("span");
   indicator.className = `${prefix}tabs-indicator`;
   indicator.setAttribute("aria-hidden", "true");
@@ -57,7 +66,7 @@ function setup(element: HTMLElement, scope: Scope): void {
     const style = getComputedStyle(list);
     const rtl = style.direction === "rtl";
     const l = list.getBoundingClientRect();
-    const t = current.getBoundingClientRect();
+    const t = boxOf(current);
     const scale = l.width / list.offsetWidth;
     const values: Record<string, number> =
       Math.abs(scale - 1) < 0.02
@@ -88,7 +97,7 @@ function setup(element: HTMLElement, scope: Scope): void {
   /** Scrolls the list, and nothing around it, so that the selected tab is in view. */
   const reveal = (tab: HTMLElement): void => {
     const l = list.getBoundingClientRect();
-    const t = tab.getBoundingClientRect();
+    const t = boxOf(tab);
     if (t.left < l.left) list.scrollLeft -= l.left - t.left;
     else if (t.right > l.right) list.scrollLeft += t.right - l.right;
     if (t.top < l.top) list.scrollTop -= l.top - t.top;
