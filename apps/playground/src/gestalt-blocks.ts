@@ -327,26 +327,11 @@ const SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
 </div>`;
 
 /** Every look of a field: each control next to the others, then the states and what can stand in a field. */
-const LOOKS: readonly (readonly [string, string])[] = [
-  ["box", "the look without a class"],
-  ["filled", "a tint and a line under it"],
-  ["outline", "an edge, and a gap in it for the label"],
-  ["underline", "only a line"],
-  ["ghost", "nothing until you point at it"],
-  ["solo", "stands on the page, and comes forward"],
-  ["solo-filled", "a tint that lifts when you type"],
-  ["solo-inverted", "turns over when you type"],
-];
-const looks = (inside: (look: string) => string): string =>
-  LOOKS.map(
-    ([look, words]) =>
-      `<section class="look field-${look}"><p class="look-name"><code>field-${look}</code> ${words}</p><div class="look-row">${inside(look)}</div></section>`,
-  ).join("");
 const said = (id: string, label: string, control: string): string =>
   `<div class="field"><label class="field-label" for="${id}">${label}</label>${control}</div>`;
 
-const LOOKS_CONTROLS = looks(
-  (look) => `
+const look = "one";
+const LOOKS_CONTROLS = `<div class="s-look-row">
   ${said(`lk-in-${look}`, "Full name", `<input class="input" id="lk-in-${look}" placeholder="Mina Karimi" />`)}
   ${said(`lk-se-${look}`, "Country", `<select class="select" id="lk-se-${look}"><option>Iran</option><option>Germany</option><option>Japan</option></select>`)}
   ${said(`lk-co-${look}`, "City", `<div class="combobox"><input class="input" id="lk-co-${look}" list="lk-l-${look}" value="Shiraz" /><datalist id="lk-l-${look}"><option value="Shiraz"></option><option value="Isfahan"></option><option value="Tabriz"></option></datalist></div>`)}
@@ -354,10 +339,8 @@ const LOOKS_CONTROLS = looks(
   ${said(`lk-te-${look}`, "Message", `<textarea class="textarea" id="lk-te-${look}" rows="2" placeholder="What should we know?"></textarea>`)}
   ${said(`lk-qu-${look}`, "Search", `<div class="search"><span class="search-icon" data-icon="search"></span><input class="search-input" id="lk-qu-${look}" type="search" placeholder="Orders" /></div>`)}
   ${said(`lk-st-${look}`, "Tickets", `<div class="stepper"><button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer">−</button><input class="stepper-input" id="lk-st-${look}" type="number" value="2" min="1" max="10" /><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div>`)}
-  ${said(`lk-cd-${look}`, "Code", `<div class="code-entry"><input id="lk-cd-${look}" type="text" inputmode="numeric" maxlength="4" value="48" /></div>`)}`,
-);
-const LOOKS_STATES = looks(
-  (look) => `
+  ${said(`lk-cd-${look}`, "Code", `<div class="code-entry"><input id="lk-cd-${look}" type="text" inputmode="numeric" maxlength="4" value="48" /></div>`)}</div>`;
+const LOOKS_STATES = `<div class="s-look-row">
   <div class="field"><div class="input input-group"><label class="input-float"><span>Full name</span><input autocomplete="off" placeholder=" " /></label></div></div>
   <div class="field"><div class="input input-group">${icon("people")}<label class="input-float"><span>Email</span><input type="email" value="mina@example.com" placeholder=" " /></label></div></div>
   <div class="field field-validate" data-type="That is no email address yet."><div class="input input-group input-group-check"><label class="input-float"><span>Work email</span><input type="email" value="mina@" aria-invalid="true" placeholder=" " required /></label></div><p class="field-error">That is no email address yet.</p></div>
@@ -365,8 +348,7 @@ const LOOKS_STATES = looks(
   ${box(`lk-pr-${look}`, "Price", `<span>$</span><input id="lk-pr-${look}" inputmode="decimal" value="48.00" /><span class="input-addon">USD</span>`)}
   ${box(`lk-cl-${look}`, "City", `${icon("home")}<input id="lk-cl-${look}" value="Shiraz" />${small("clear", "Clear")}`)}
   ${box(`lk-bu-${look}`, "Shop address", `<input id="lk-bu-${look}" value="mina" /><span>.abgin.dev</span>`, { data: 'aria-busy="true"' })}
-  ${box(`lk-of-${look}`, "Disabled", `${icon("lock")}<input id="lk-of-${look}" value="AB-1042" disabled />`)}`,
-);
+  ${box(`lk-of-${look}`, "Disabled", `${icon("lock")}<input id="lk-of-${look}" value="AB-1042" disabled />`)}</div>`;
 
 const DISABLED = `<div class="stack">
   <div class="stack stack-horizontal">
@@ -964,8 +946,8 @@ export const BLOCKS: readonly Block[] = [
     idea: "What belongs to a field stands inside it: one line and one ring go around everything.",
     look: "Click into a field: the ring goes around the whole box, not around a part of it. An icon or a unit is quiet, and what you typed is not. Show and hide the password and type in it: each rule gets its check. Clear, copy, and write a long note: the box grows. Type a number, a card, a phone or a day: the spaces and marks come by themselves, the caret stays where you are, and the line under it says what a form would get. In a label that floats, the words stay on one edge. A right, a busy and a wrong field each look the same as everywhere else.",
     parts: [
-      ["The looks, on every control", LOOKS_CONTROLS],
-      ["The looks, with a label inside, parts and states", LOOKS_STATES],
+      ["Every control, in the field look you pick at the top", LOOKS_CONTROLS],
+      ["A label inside, parts and states, in the same look", LOOKS_STATES],
       ["Icons, units and buttons inside", INSIDE],
       ["Password, clear, copy, count, grow", HELPERS],
       ["Numbers and money", NUMBERS],

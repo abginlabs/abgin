@@ -1,7 +1,7 @@
 // The grouping check: one block for each Gestalt principle, made of real components, in every style, light and dark, at
 // full width and at a phone's. It is for looking at while the gaps, surfaces and lines are tuned, not a test. Every
-// choice lives in the address (?design=clay&theme=dark&density=compact&dir=rtl&width=phone#proximity) and changes in
-// place. Development only.
+// choice lives in the address (?design=clay&theme=dark&density=compact&dir=rtl&field=outline&width=phone#proximity) and
+// changes in place. The fields show once, in the look chosen with Field look. Development only.
 
 import { DENSITIES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
@@ -13,6 +13,7 @@ import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts"
 import {
   applyLook,
   DESIGNS,
+  fieldLookDial,
   loadEngine,
   lookFrom,
   searchOf,
@@ -67,6 +68,7 @@ find("dials").innerHTML = [
   dial("width", "Width", WIDTHS, phone ? "phone" : "full"),
   dial("density", "Density", words(DENSITIES), look.density),
   dial("dir", "Direction", DIRECTIONS, look.dir),
+  fieldLookDial(look.field, "hidden"),
 ].join("");
 find("jumps").innerHTML = BLOCKS.map((b) => `<a class="chip chip-sm" href="#${b.id}">${b.name}</a>`).join("");
 
@@ -145,7 +147,7 @@ async function startEngine(design: DesignName): Promise<void> {
 const scope = createScope();
 scope.listen(bar, "change", (event) => {
   const input = event.target;
-  if (!(input instanceof HTMLInputElement)) return;
+  if (!(input instanceof HTMLInputElement || input instanceof HTMLSelectElement)) return;
   // The block at the top of the window stays there while the ones above it change their height.
   const below = bar.getBoundingClientRect().bottom + 8;
   const anchor = [...main.children].find((block) => block.getBoundingClientRect().bottom > below)?.id ?? "";
@@ -169,6 +171,9 @@ scope.listen(bar, "change", (event) => {
       break;
     case "width":
       phone = input.value === "phone";
+      break;
+    case "field":
+      look.field = input.value as typeof look.field;
       break;
   }
   show();
