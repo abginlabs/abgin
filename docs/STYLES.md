@@ -1,8 +1,5 @@
 # Styles
 
-> **Preview.** The styles are new in 0.3. Their look, their token names and the package layout may still change in a
-> later release, so pin the version if you use one in production.
-
 A style is a whole new look for the components: not only new surfaces, as a [pack](PACKS.md) gives, but buttons,
 switches, sliders and cards drawn in a new way. `@abgin/styles` has four:
 
@@ -17,7 +14,8 @@ Your markup stays the same. A style is one more value of `data-design`, for the 
 
 ## Use a style
 
-Install the package next to `@abgin/css`:
+The quickest way is a new app that opens in the style: `npm create @abgin@latest my-app -- --style clay`
+([@abgin/create](../packages/create/README.md)). In an app you have, install the package next to `@abgin/css`:
 
 ```sh
 npm install @abgin/styles
@@ -48,6 +46,28 @@ writeFileSync("abgin-selected.css", importCss(selection));
 ```
 
 You can load several styles at once. Each one only touches its own `data-design` region.
+
+## Your colors in a style
+
+Neumorphism takes the colors of your theme, and works out its light and shadow from the page color.
+
+Clay, Jelly and Skeuo have colors of their own, for the page, the text and each role, chosen so that letters read on
+their material. Your theme's colors don't reach into them, so put a brand color in on purpose, after the style's file:
+
+```css
+@layer abgin.design {
+  [data-design="clay"],
+  [data-design="clay"] [data-theme] {
+    --ab-color-primary: light-dark(oklch(48% 0.16 40), oklch(77% 0.13 45));
+    --ab-color-primary-content: light-dark(white, oklch(20% 0.05 40));
+  }
+}
+```
+
+`-content` is the color of the letters on it; keep the two at 4.5:1. Jelly uses one deep color for light and dark, with white
+letters, so give it one value without `light-dark()`. `npm create @abgin@latest my-app -- --style clay --color "#c2410c"`
+writes these lines for you, from
+one color. It makes the color a little deeper where white letters need it, as the style's own colors are.
 
 ## The engine
 
@@ -114,8 +134,7 @@ from the CSS (`--ab-prefix`), as the behaviors do, so they need no option.
 
 ## What every style keeps
 
-Like a pack, a style keeps the markup, the colors of your theme, keyboard behavior, focus rings and what screen
-readers hear. Each style is tested in Chrome, Edge, Firefox and WebKit for:
+Like a pack, a style keeps the markup, keyboard behavior, focus rings and what screen readers hear. Each style is tested in Chrome, Edge, Firefox and WebKit for:
 
 - text that stays readable (4.5:1) on every surface, in light and dark, whatever shows through;
 - solid surfaces when people ask for less transparency, and no backdrop in forced colors;
@@ -124,6 +143,18 @@ readers hear. Each style is tested in Chrome, Edge, Firefox and WebKit for:
 - a size limit of about 17 KB compressed for the whole style;
 - a Standard region inside it that looks and moves as it does on its own: the style's rules stop at its edge, and its
   colors go back to your theme's, and its motion and typeface to Standard's. The same goes for Glass, or another style, inside it.
+
+## What you can count on
+
+These names are settled. If one has to change, the changelog says so and says what to write in its place:
+
+- the names of the styles, as `data-design` values;
+- the files: `@abgin/styles/<style>.css`, `@abgin/styles/<style>/base.css`, one file for each component, the font, and
+  the format of `styles.json`;
+- the engines: `start()` and what it gives back.
+
+The look itself may still get better in small ways, such as a shadow or the depth of a color. The tokens a style uses
+inside (`--cl-`, `--jl-`, `--nm-` and `--sk-`) are its own business: read or set the `--ab-` tokens instead.
 
 ## What a style can't do yet
 
