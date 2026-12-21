@@ -8,6 +8,7 @@
   built-in themes' before. The theme maker writes the values the styles change a second time, so make your theme again
   with `@abgin/css/theme` or the theme builder to get this. Plain text in the region takes the theme's color too.
 - With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
+- Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
 
 ## [0.3.0] - 2026-12-21
 

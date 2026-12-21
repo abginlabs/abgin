@@ -199,7 +199,7 @@
     :where(
       .card,
       .stat,
-      .modal,
+      .modal-box,
       .sheet,
       .drawer,
       .toast,
@@ -438,7 +438,7 @@
         .alert,
         .textarea,
         .menu,
-        .modal,
+        .modal-box,
         .sheet,
         .drawer,
         .toast,
