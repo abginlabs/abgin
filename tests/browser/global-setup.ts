@@ -15,9 +15,10 @@ import { buildCatalogPage } from "./catalog-build.ts";
 /** The browsers Tailwind CSS 4.3 optimizes its output for (`@tailwindcss/node`): Safari 16.4, Chrome 111, Firefox 128. */
 const TAILWIND_TARGETS = { safari: (16 << 16) | (4 << 8), chrome: 111 << 16, firefox: 128 << 16 };
 
-async function verifyHostedWebGL(config: FullConfig) {
-  // WebKit runs only the component contract, which draws no WebGL.
-  for (const project of config.projects.filter((p) => p.name !== "webkit")) {
+/** Checks that the browser of project `name` draws WebGL 2 on a hosted runner, which installs no other browser. */
+async function verifyHostedWebGL(config: FullConfig, name: string) {
+  // The config holds every project, also with --project. WebKit's tests draw no WebGL.
+  for (const project of config.projects.filter((p) => p.name === name && p.name !== "webkit")) {
     const { channel, headless, launchOptions } = project.use;
     const type = project.name === "firefox" ? firefox : chromium;
     const browser = await type.launch({
@@ -42,7 +43,8 @@ async function verifyHostedWebGL(config: FullConfig) {
 }
 
 export default async function globalSetup(config: FullConfig): Promise<void> {
-  if (process.env["ABGIN_VERIFY_HOSTED_WEBGL"] === "1") await verifyHostedWebGL(config);
+  const hosted = process.env["ABGIN_VERIFY_HOSTED_WEBGL"];
+  if (hosted) await verifyHostedWebGL(config, hosted);
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const source = readFileSync(join(root, "packages", "css", "dist", "abgin.css"), "utf8");
   const out = join(root, "tests", "browser", ".generated");
