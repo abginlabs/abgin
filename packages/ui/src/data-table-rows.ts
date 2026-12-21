@@ -192,7 +192,7 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
       foot.hidden = total === 0;
       const [from, all] = range?.querySelectorAll("span") ?? [];
       const last = Math.min(first + size, total);
-      const text = (last > first ? [first + 1, last] : [last])
+      const text = (last - first > 1 ? [first + 1, last] : [last])
         .map((number) => number.toLocaleString(locale()))
         .join("–");
       if (from && from.textContent !== text) from.textContent = text;

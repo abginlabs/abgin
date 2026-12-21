@@ -488,7 +488,7 @@ const orders = (id: string, count: number, has: Orders = {}): string => {
     <div class="data-table-actions"><button type="button" class="btn btn-ghost btn-sm">Export</button>
     <button type="button" class="btn btn-primary btn-sm">Mark paid</button></div></div>
   ${pages ? tools : ""}
-  <div class="table-scroll" role="region" aria-labelledby="${id}" tabindex="0"><table class="table">
+  <div class="table-scroll" role="group" aria-labelledby="${id}" tabindex="0"><table class="table">
     <thead><tr><th scope="col" class="data-table-select"><input class="checkbox" type="checkbox" aria-label="All orders"></th>${
       has.details ? '<td class="data-table-open"></td>' : ""
     }${sort("Order", "number")}${sort("Customer")}${sort("Date", "date", "", ' data-from="sm"')}${sort("Status", "", "", ' data-column="status"')}${wideHeads}${sort("Total", "number", "data-table-end")}${
