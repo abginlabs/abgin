@@ -53,6 +53,7 @@
   `glass/calendar.css`.
 - Text starts on one edge: titles in a list where only some rows have an icon, the names in a menu with marks, and the
   hint or error under the text of its field. Separators in a list end where the content of the row ends.
+- Vertical steps with one-line names show the line that joins them. There was no room for it.
 
 ### Styles
 
