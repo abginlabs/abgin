@@ -3,7 +3,7 @@
 // side, in one design language. It is for looking at while a language is being made, not a test: heavy on purpose.
 // The page itself is made of Abgin (a navbar, segmented controls, toggles, cards) and takes the style being looked at,
 // so in Neumorphism the whole page is soft plastic and in Glass it is glass. Every choice lives in the address
-// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&picture=on&light=off), and changes in place:
+// (?design=neumorphism&theme=dark&shape=round&density=compact&dir=rtl&picture=on&light=on), and changes in place:
 // switching never reloads the page or loses your place. Development only.
 
 import { DENSITIES, SHAPES } from "@abgin/core/config";
@@ -478,16 +478,14 @@ function restyle(): void {
   }
 }
 
-// ---- The language's engine: Neumorphism's light follows the mouse ----
+// ---- The style's engine: its own motion, and the light that follows the mouse when the switch is on ----
 
 /** The frames are pages of their own: they get the same light. */
 const handOn = (light: LightState): void => {
   for (const frame of gallery.querySelectorAll("iframe")) {
     const frameRoot = frame.contentDocument?.documentElement;
     if (!frameRoot) continue;
-    frameRoot.style.setProperty("--ab-light-angle", `${light.angle.toFixed(2)}deg`);
-    frameRoot.style.setProperty("--ab-light-x", light.x.toFixed(3));
-    frameRoot.style.setProperty("--ab-light-y", light.y.toFixed(3));
+    frameRoot.style.setProperty("--ab-light-angle", `${light.angle.toFixed(1)}deg`);
   }
 };
 
@@ -496,8 +494,8 @@ let loading = 0;
 let tilted = false;
 const coarse = matchMedia("(pointer: coarse)").matches;
 
-/** What the light follows while it is on: the profile's choice, or the tilt once a phone allowed it. */
-const wanted = (): LightFollow => (engine && engine.profile !== "none" ? (tilted ? "tilt" : engine.profile) : "none");
+/** What the light follows: nothing until the switch is on, then the mouse, or the tilt once a phone allowed it. */
+const wanted = (): LightFollow => (!look.light ? "none" : tilted ? "tilt" : "pointer");
 
 async function startEngine(design: DesignName): Promise<void> {
   engine?.light.stop();
@@ -509,13 +507,11 @@ async function startEngine(design: DesignName): Promise<void> {
   if (tilt) tilt.hidden = true;
   const loaded = await loadEngine(design);
   if (ticket !== loading || !loaded) return;
-  engine = loaded.start(root, { follow: "none", onLight: handOn });
+  engine = loaded.start(root, { follow: wanted(), onLight: handOn });
   // The frames are pages of their own: they get the pack's own motion too.
   for (const frame of gallery.querySelectorAll("iframe"))
     if (frame.contentDocument) loaded.watch?.(frame.contentDocument);
-  // The switch is there only when the style moves its light.
-  if (engine.profile === "none") return;
-  engine.light.follow(look.light ? wanted() : "none");
+  // The switch is there only when the style can move its light.
   if (lightDial) lightDial.hidden = false;
   if (tilt) tilt.hidden = !coarse;
 }
@@ -580,7 +576,7 @@ const onChange = (event: Event): void => {
       break;
     case "light":
       look.light = input.checked;
-      engine?.light.follow(look.light ? wanted() : "none");
+      engine?.light.follow(wanted());
       break;
     default:
       return;
@@ -598,7 +594,7 @@ document.addEventListener("click", (event) => {
     if (!allowed) return;
     tilted = true;
     button.setAttribute("aria-pressed", "true");
-    if (look.light) engine?.light.follow("tilt");
+    engine?.light.follow(wanted());
   });
 });
 

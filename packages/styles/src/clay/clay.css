@@ -8,7 +8,7 @@
   strong colored pills with a lighter top and a glow of their color, pastel tints for everything soft, white puffy
   tiles for icons, big corners (squircles where the browser draws them) and a rounded typeface.
 
-  The light comes from --ab-light-angle, as in Neumorphism, so it can follow the mouse. Clay's colors are its own:
+  The light comes from --ab-light-angle, as in Neumorphism, so an app can make it follow the mouse. Clay's colors are its own:
   the pack sets the page, the surfaces and the semantic colors, in light and dark.
 
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in clay.json.
@@ -393,7 +393,7 @@
     --ab-press-depth: 0.6;
     --ab-press-squish: 0.6;
     --ab-drag-stretch: 0.5;
-    --ab-light-follow: pointer;
+    --ab-light-follow: none;
 
     /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */
     --ab-font-sans:
