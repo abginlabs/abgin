@@ -6,7 +6,8 @@
     --ab-textarea-radius: calc(var(--ab-radius-control) * 1.6);
   }
   @media not (prefers-contrast: more) {
-    [data-design="clay"] .textarea:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="clay"]
+      .textarea:not(:user-invalid, [aria-invalid="true"], [readonly], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-textarea-border) 45%, transparent);
     }
   }
