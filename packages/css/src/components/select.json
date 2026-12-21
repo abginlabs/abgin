@@ -5,10 +5,11 @@
   "native": "<select>",
   "modifiers": {
     "color": true,
-    "size": ["xs", "sm", "md", "lg", "xl"],
-    "variant": ["outline", "ghost"]
+    "size": ["xs", "sm", "md", "lg", "xl"]
   },
-  "defaults": { "color": "none" },
+  "defaults": {
+    "color": "none"
+  },
   "color": ["ink"],
   "scale": ["height", "padding", "font-size"],
   "surfaces": [

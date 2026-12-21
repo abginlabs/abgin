@@ -1,0 +1,64 @@
+/* Field looks, Neumorphism: one material, the page itself, shaped in four ways. field-filled is a whole well, a dish
+   with the light of the focus along its floor. field-underline leaves the text on the page over a groove cut 3px wide;
+   the color runs into the groove from where it was touched. field-outline is a thin raised rim around a flat middle.
+   The solo looks are pebbles that stand on the page. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .field-filled {
+    --ab-field-fill: var(--nm-bottom);
+    --ab-field-cell: var(--nm-bottom);
+    --ab-field-cell-sink: 4px;
+    --ab-field-cell-edge: var(--nm-lo);
+    --ab-field-fill-hover: initial;
+    /* Its light side lies outside, on the lip, so the floor stays free for the light of the focus. */
+    --ab-field-depth:
+      inset calc(5px * var(--nm-sx)) calc(5px * var(--nm-sy)) 11px var(--nm-lo),
+      calc(1.5px * var(--nm-sx)) calc(1.5px * var(--nm-sy)) 1px var(--nm-hi);
+    --ab-field-depth-on:
+      inset calc(6px * var(--nm-sx)) calc(6px * var(--nm-sy)) 13px var(--nm-lo),
+      calc(1.5px * var(--nm-sx)) calc(1.5px * var(--nm-sy)) 1px var(--nm-hi);
+    --ab-field-foot: 1;
+    --ab-field-rule: transparent;
+    --ab-field-line-lit: 3px;
+    --ab-field-glow: 20%;
+  }
+  [data-design="neumorphism"] .field-underline {
+    --ab-field-rule: color-mix(in oklab, var(--nm-soft-ink) 45%, var(--nm-bg));
+    --ab-field-line-size: 3px;
+    --ab-field-line-lit: 3px;
+    /* Shade on the side toward the light, light on the other; they change places when the light goes round. */
+    --ab-field-groove: linear-gradient(
+      color-mix(in oklab, var(--nm-lo) calc(50% + 50% * clamp(-1, var(--nm-sy), 1)), var(--nm-hi)) 0 1.5px,
+      color-mix(in oklab, var(--nm-hi) calc(50% + 50% * clamp(-1, var(--nm-sy), 1)), var(--nm-lo)) 0
+    );
+    --ab-field-glow: 16%;
+  }
+  [data-design="neumorphism"] .field-outline {
+    --ab-field-cell: var(--nm-bg);
+    --ab-field-cell-edge: var(--nm-hi);
+    --ab-field-cell-cast: var(--nm-lo);
+    --ab-field-edge: transparent;
+    --ab-field-share: 0.45;
+    --ab-field-depth:
+      var(--nm-raise-xs), inset 0 0 0 2px var(--nm-bg),
+      inset calc(1.5px * var(--nm-sx)) calc(1.5px * var(--nm-sy)) 3px 2px var(--nm-lo),
+      inset calc(-1.5px * var(--nm-sx)) calc(-1.5px * var(--nm-sy)) 3px 2px var(--nm-hi);
+    --ab-field-depth-on: var(--ab-field-depth);
+    --ab-field-ring: 0.5;
+  }
+  [data-design="neumorphism"] .field-ghost {
+    --ab-field-cell: var(--nm-bottom);
+    --ab-field-depth-on: var(--nm-sink-sm);
+  }
+  [data-design="neumorphism"] :is(.field-solo, .field-solo-filled, .field-solo-inverted) {
+    --ab-field-radius: var(--ab-radius-pill);
+    --ab-field-radius-tall: calc(var(--ab-radius-control) * 2);
+  }
+  [data-design="neumorphism"] .field-solo-filled {
+    --ab-field-fill: var(--nm-bottom);
+    --ab-field-cell: var(--nm-bottom);
+    --ab-field-cell-edge: transparent;
+    --ab-field-cell-cast: transparent;
+    --ab-field-fill-hover: var(--nm-bg);
+  }
+}

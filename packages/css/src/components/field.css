@@ -44,6 +44,18 @@
     font-weight: var(--ab-weight-semibold);
   }
 
+  /* The label takes the color of what happens in its field. */
+  .field-label {
+    transition: color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .field:where(:not(.field-inline):has(> :focus-within:not(.field))) > .field-label:where(label) {
+    color: var(--ab-focus-color);
+  }
+  .field:where(:has(> :user-invalid, > * > :user-invalid, > [aria-invalid="true"], > * > [aria-invalid="true"]))
+    > .field-label:where(label) {
+    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
+  }
+
   .field-hint,
   .field-error {
     margin: 0;
@@ -105,6 +117,166 @@
   /* The error shows by itself: only while the control is wrong, and not before someone was there. */
   .field-validate:where(:not(:has(:user-invalid, [aria-invalid="true"]))) > .field-error {
     display: none;
+  }
+
+  /* It slides out from under the field. Its place opens at once, so the page moves one time. */
+  .field-error {
+    transition:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  @starting-style {
+    .field:where(:has(:user-invalid)) > .field-error {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * -1.5);
+    }
+  }
+  @keyframes ab-field-nudge {
+    35% {
+      translate: calc(-3px * var(--ab-motion-scale)) 0;
+    }
+    75% {
+      translate: calc(2px * var(--ab-motion-scale)) 0;
+    }
+  }
+
+  /* A soft field gives a little and comes back. Only styles with something soft use it. */
+  @keyframes ab-field-wobble {
+    30% {
+      scale: calc(1 + 0.012 * var(--ab-press-squish) * var(--ab-motion-scale))
+        calc(1 - 0.06 * var(--ab-press-squish) * var(--ab-motion-scale));
+    }
+    65% {
+      scale: calc(1 - 0.006 * var(--ab-press-squish) * var(--ab-motion-scale))
+        calc(1 + 0.03 * var(--ab-press-squish) * var(--ab-motion-scale));
+    }
+  }
+
+  /* The look of the fields: on one control, a .field, a <fieldset> or a <form>, for every field in it. Each one fills all
+     slots, so a look inside another starts clean. Only fills, edges and depth change, never a size or a gap. */
+  .field-box,
+  .field-filled,
+  .field-outline,
+  .field-underline,
+  .field-ghost,
+  .field-solo,
+  .field-solo-filled,
+  .field-solo-inverted {
+    --ab-field-fill: var(
+      --ab-surface-well-fill,
+      color-mix(in oklab, var(--ab-color-base-content) 2.5%, var(--ab-color-base-100))
+    );
+    --ab-field-cell: var(--ab-field-fill);
+    --ab-field-cell-edge: var(--ab-surface-well-cell-edge, var(--ab-color-border-strong));
+    --ab-field-cell-sink: var(--ab-surface-well-cell-sink, 0px);
+    --ab-field-cell-cast: transparent;
+    --ab-field-fill-hover: initial;
+    --ab-field-fill-on: initial;
+    --ab-field-ink-on: initial;
+    --ab-field-muted-on: initial;
+    --ab-field-edge: var(--ab-surface-well-edge, var(--ab-color-border-strong));
+    --ab-field-share: var(--ab-surface-well-share, 1);
+    --ab-field-depth: var(--ab-surface-well-shadow, 0 0 #0000);
+    --ab-field-depth-on: var(--ab-surface-well-shadow-on, var(--ab-field-depth));
+    --ab-field-radius: var(--ab-surface-well-radius, var(--ab-radius-control));
+    --ab-field-radius-tall: var(--ab-surface-well-radius-tall, var(--ab-radius-control));
+    --ab-field-foot: 1;
+    --ab-field-ring: var(--ab-surface-well-ring, 1);
+    --ab-field-halo: var(--ab-surface-well-halo, 1);
+    --ab-field-halo-blur: var(--ab-surface-well-halo-blur, 3px);
+    --ab-field-line: 0;
+    --ab-field-rule: var(--ab-color-border-strong);
+    --ab-field-line-size: var(--ab-border-width);
+    --ab-field-line-lit: var(--ab-focus-width);
+    --ab-field-groove: initial;
+    --ab-field-glow: var(--ab-surface-well-glow, 9%);
+    --ab-field-backdrop: none;
+    --ab-field-notch: 0;
+    --ab-field-bare: initial;
+    --ab-field-float: 1;
+    --ab-field-tint: 1;
+  }
+  .field-filled {
+    --ab-field-fill: color-mix(in oklab, var(--ab-color-base-content) 7%, transparent);
+    --ab-field-cell: color-mix(in oklab, var(--ab-color-base-content) 7%, var(--ab-color-base-100));
+    --ab-field-cell-sink: 0px;
+    --ab-field-cell-edge: transparent;
+    --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
+    --ab-field-share: 0;
+    --ab-field-depth: 0 0 #0000;
+    --ab-field-depth-on: 0 0 #0000;
+    --ab-field-foot: 0;
+    --ab-field-ring: 0;
+    --ab-field-halo: 0;
+    --ab-field-line: 1;
+    --ab-field-glow: 16%;
+  }
+  .field-outline {
+    --ab-field-fill: transparent;
+    --ab-field-cell: var(--ab-color-base-100);
+    --ab-field-cell-sink: 0px;
+    --ab-field-cell-edge: var(--ab-color-border-strong);
+    --ab-field-edge: var(--ab-color-border-strong);
+    --ab-field-share: 1;
+    --ab-field-depth: 0 0 #0000;
+    --ab-field-depth-on: 0 0 #0000;
+    --ab-field-ring: 1;
+    --ab-field-notch: 1;
+  }
+  .field-underline {
+    --ab-field-fill: transparent;
+    --ab-field-cell: transparent;
+    --ab-field-cell-sink: 0px;
+    --ab-field-cell-edge: transparent;
+    --ab-field-share: 0;
+    --ab-field-depth: 0 0 #0000;
+    --ab-field-depth-on: 0 0 #0000;
+    --ab-field-foot: 0;
+    --ab-field-ring: 0;
+    --ab-field-halo: 0;
+    --ab-field-line: 1;
+    --ab-field-glow: 12%;
+    --ab-field-bare: ;
+  }
+  .field-ghost {
+    --ab-field-fill: transparent;
+    --ab-field-cell: color-mix(in oklab, var(--ab-color-base-content) 5%, var(--ab-color-base-100));
+    --ab-field-cell-sink: 0px;
+    --ab-field-cell-edge: transparent;
+    --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
+    --ab-field-fill-on: var(--ab-surface-well-fill, var(--ab-color-base-100));
+    --ab-field-share: 0;
+    --ab-field-depth: 0 0 #0000;
+    --ab-field-bare: ;
+  }
+  .field-solo,
+  .field-solo-filled,
+  .field-solo-inverted {
+    --ab-field-fill: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    --ab-field-edge: var(--ab-surface-container-edge, var(--ab-color-border));
+    --ab-field-depth: var(--ab-surface-field-raised, 0 0 #0000);
+    --ab-field-depth-on: var(
+      --ab-surface-field-lifted,
+      0 6px 16px -6px light-dark(oklch(20% 0.02 255 / 0.3), oklch(0% 0 0 / 0.7))
+    );
+    --ab-field-cell-edge: var(--ab-surface-field-cell-edge, var(--ab-color-border));
+    --ab-field-cell-sink: 0px;
+    --ab-field-cell-cast: var(--ab-surface-field-cell-cast, transparent);
+    --ab-field-float: 0;
+  }
+  .field-solo-filled {
+    --ab-field-fill: color-mix(in oklab, var(--ab-color-base-content) 7%, var(--ab-color-base-100));
+    --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-base-content) 4%, var(--ab-color-base-100));
+    --ab-field-fill-on: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    --ab-field-share: 0;
+    --ab-field-depth: 0 0 #0000;
+  }
+  .field-solo-inverted {
+    --ab-field-fill-on: var(--ab-color-base-content);
+    --ab-field-ink-on: var(--ab-color-base-100);
+    --ab-field-muted-on: color-mix(in oklab, var(--ab-color-base-100) 86%, var(--ab-color-base-content));
+    --ab-field-glow: 45%;
+    --ab-field-tint: 0;
   }
 
   /* A control beside its label: <label class="field field-inline"><input class="checkbox" type="checkbox"> ... */

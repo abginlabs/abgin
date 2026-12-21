@@ -138,3 +138,26 @@ body {
 .data-table {
   --ab-data-table-top: var(--s-bar, 0px);
 }
+
+/* The looks of a field: one row for each, the same controls under each other. */
+.s-part:has(.look) {
+  grid-column: 1 / -1;
+}
+.s-body:has(> .look) {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.look {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.look-name {
+  margin: 0;
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
+}
+.look-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+  gap: var(--ab-gap-group);
+  align-items: start;
+}
