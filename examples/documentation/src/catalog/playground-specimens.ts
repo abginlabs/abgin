@@ -543,6 +543,57 @@ ${SCROLL}`,
       required: set("input", "required"),
     },
   },
+  "input-group": {
+    layout: "fill",
+    hint: "Show the password and type in it, clear the search, copy the link, and write a long note.",
+    html: `<div class="stack">
+  <div class="input input-group">
+    <span data-icon="search"></span>
+    <input type="search" name="q" value="Tulips" aria-label="Search" />
+    <button type="button" class="input-clear" aria-label="Clear"></button>
+  </div>
+  <div class="field">
+    <label class="field-label" for="site">Website</label>
+    <div class="input input-group">
+      <span class="input-addon">https://</span>
+      <input id="site" name="site" value="abgin.dev" />
+      <button type="button" class="input-copy" aria-label="Copy"></button>
+    </div>
+  </div>
+  <div class="field">
+    <label class="field-label" for="amount">Amount</label>
+    <div class="input input-group">
+      <span>$</span>
+      <input id="amount" name="amount" inputmode="decimal" value="48.00" />
+      <button type="button" class="btn">Pay</button>
+    </div>
+  </div>
+  <div class="field">
+    <label class="field-label" for="secret">Password</label>
+    <div class="input input-group">
+      <input id="secret" type="password" name="secret" value="Shiraz-7" autocomplete="new-password" />
+      <button type="button" class="input-reveal" aria-label="Show password"></button>
+    </div>
+    <ul class="input-rules">
+      <li data-pattern=".{8}">8 letters or more</li>
+      <li data-pattern="[0-9]">A number</li>
+      <li data-pattern="[A-Z]">A capital letter</li>
+    </ul>
+  </div>
+  <div class="input input-group">
+    <label class="input-float"><span>Full name</span><input name="fullname" placeholder=" " /></label>
+  </div>
+  <div class="input input-group input-group-grow">
+    <textarea name="note" maxlength="120" placeholder="Add a note" aria-label="Note"></textarea>
+    <div class="input-bar"><span class="input-count"></span></div>
+  </div>
+</div>`,
+    states: {
+      disabled: disabled("input, textarea, button"),
+      readonly: set("input, textarea", "readonly"),
+      invalid: invalid("input, textarea"),
+    },
+  },
   join: {
     html: `<div class="join" role="group" aria-label="View">
   <button type="button" class="btn join-item" aria-pressed="true">Day</button>
