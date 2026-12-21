@@ -1,6 +1,6 @@
 {
   "name": "@abgin/styles",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Preview: design styles for Abgin that restyle the components, Neumorphism, Clay, Jelly and Skeuo, each a stylesheet with an optional motion script.",
   "keywords": [
     "abgin",
