@@ -4,9 +4,8 @@
 /reports/
 /experiments/
 
-# Local Claude Code instructions and tooling
+# Local Claude Code settings and personal notes (the shared rules are in AGENTS.md)
 /.claude/
-/CLAUDE.md
 CLAUDE.local.md
 
 # Secrets and local environment files

@@ -1,0 +1,46 @@
+# Instructions for AI agents
+
+These rules are for every AI agent that writes or changes anything in this repository: a feature, a fix, a new style, or
+a clean-up. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the checks.
+
+## Grouping and emphasis rules (Gestalt)
+
+People must see at a glance what belongs together and what matters first. Every component, style, starter, and example
+follows these rules, and so does every change to one. An optimization or a refactoring keeps them too.
+
+Read these before you change how anything looks:
+
+- [Grouping and emphasis](docs/spec/COMPONENT_STANDARD.md#211-grouping-and-emphasis), the full rules
+- [How Abgin groups things](docs/GROUPING.md), the guide with examples
+- [Gaps](docs/spec/DESIGN_TOKENS.md#gaps), [the surface ladder](docs/spec/DESIGN_TOKENS.md#the-surface-ladder), and
+  [lines](docs/spec/DESIGN_TOKENS.md#lines), the tokens
+
+### The rules
+
+1. **Use the five named gaps.** The space between two things is `--ab-gap-tight`, `--ab-gap-related`, `--ab-gap-group`,
+   `--ab-gap-section`, or `--ab-gap-page`. They follow `data-density` by themselves. Don't write a length of your own. If
+   nothing else works, say why in a comment. The lint rule `abgin/named-gap` checks this.
+2. **Keep groups apart.** The space around a group is at least twice the space inside it.
+3. **Same job, same look.** Chosen, on, danger, disabled, read-only, and new each look the same in every component. Take
+   the look from the [states table](docs/spec/COMPONENT_STANDARD.md#25-states), and check all six styles: Standard,
+   Glass, Neumorphism, Clay, Jelly, and Skeuo. Never show a state by color or by depth alone.
+4. **Take surfaces from the ladder.** Page, region, raised, overlay: use the surface tokens, and no fill, line, or shadow
+   of your own. One edge has at most two cues out of a tint, a line, and a shadow. In Standard, only what floats over the
+   page casts a shadow. Groups nest at most two deep.
+5. **Pick the line by its job.** A separator parts things (`--ab-color-separator`), a border shows where a group ends
+   (`--ab-color-border`), and a connector joins steps (`--ab-connector-color`, `--ab-connector-width`). Try space first.
+6. **Line text up.** Text in one column starts on one edge, with or without an icon in front of it.
+7. **One main action in each area.** A dialog, a card, a form, a bar, or a screen has one button filled with a color. The
+   others are quiet. Open the gallery or the grouping check with `?focal=1`: it outlines every area with more than one.
+8. **Move groups as one.** Items that come or go together take one direction and one curve, `--ab-motion-stagger` apart,
+   and the whole group is done within 320 ms. With reduced motion nothing travels; only a short fade stays. Use
+   `enterTogether`, `leaveTogether`, and `moveTogether` from `@abgin/core/motion`.
+9. **Add new things to the grouping check page.** A new component gets a place in
+   `apps/playground/src/gestalt-blocks.ts`, next to the ones that do the same job. A new style goes into `DESIGNS` in
+   `apps/playground/src/gallery-shared.ts`, so the page shows it.
+
+### Before you finish
+
+- Look at `gestalt.html` in the playground (`pnpm run dev`), in light and dark, in every style your change touches.
+- Run the lint, and `tests/browser/grouping.e2e.ts` for a change to spacing, lines, or buttons.
+- Never loosen a rule, a check, or a test to make a change pass. If a rule is in the way, stop and ask the maintainer.
