@@ -1,0 +1,19 @@
+/* Data table, Skeuo: one plate holds the bar, the head and the rows, so the table's own box draws nothing. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .data-table {
+    border-radius: var(--ab-radius-container);
+    background-image: var(--sk-plate-image);
+  }
+  /* The columns that stay are solid, and wear what their row wears. */
+  [data-design="skeuo"] .data-table {
+    --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
+  }
+  [data-design="skeuo"] .data-table table > thead > tr {
+    --ab-private-data-table-under: var(--sk-well);
+  }
+  [data-design="skeuo"] .data-table > :has(> table) {
+    border-radius: 0;
+    background-image: none;
+  }
+}

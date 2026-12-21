@@ -62,6 +62,7 @@ const OPTIONAL = [
   "combobox",
   "command",
   "context-menu",
+  "data-table",
   "display-text",
   "empty-state",
   "fab",

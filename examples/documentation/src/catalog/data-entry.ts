@@ -2,6 +2,7 @@ import { createScope } from "@abgin/core/lifecycle";
 import { calendar } from "@abgin/ui/calendar";
 import { codeEntry } from "@abgin/ui/code-entry";
 import { combobox } from "@abgin/ui/combobox";
+import { dataTable } from "@abgin/ui/data-table";
 import { fileInput } from "@abgin/ui/file-input";
 import { knob } from "@abgin/ui/knob";
 import { picker } from "@abgin/ui/picker";
@@ -37,6 +38,12 @@ const strictness = document.querySelector<HTMLElement>("#knob")!;
 knob.mount(strictness);
 scope.onDispose(() => {
   knob.unmount(strictness);
+});
+
+const reports = document.querySelector<HTMLElement>("#data-table")!;
+dataTable.mount(reports);
+scope.onDispose(() => {
+  dataTable.unmount(reports);
 });
 
 // The browser supplies the email validity check. This form presents and clears its own message.

@@ -386,6 +386,145 @@ const TABLE = `<table class="table">
   <tbody><tr><td>1042</td><td>$24</td></tr><tr><td>1043</td><td>$8</td></tr></tbody>
 </table>`;
 
+const PEOPLE = [
+  "Mina Rahimi",
+  "Contoso",
+  "Fabrikam",
+  "Omid Karimi",
+  "Northwind",
+  "Sara Lind",
+  "Tailspin",
+  "Reza Naderi",
+];
+const PAID = [
+  ["success", "Paid"],
+  ["warning", "Waiting"],
+  ["error", "Late"],
+] as const;
+interface Orders {
+  /** Rows that start checked. */
+  readonly chosen?: readonly number[];
+  /** Search, filters and pages, with this many rows on a page. */
+  readonly pages?: number;
+  /** A row opens to show what is in the order. */
+  readonly details?: boolean;
+  /** The buttons of a row in a menu, in a last column. */
+  readonly menu?: boolean;
+  /** More columns than fit, and the totals under them. */
+  readonly wide?: boolean;
+  /** Late orders get a wash of their color. */
+  readonly attention?: boolean;
+  readonly totals?: boolean;
+  /** A menu for the columns, and titles to drag wider. */
+  readonly arrange?: boolean;
+  /** Rows in groups by status, each with its sum. */
+  readonly groups?: boolean;
+  readonly busy?: boolean;
+  readonly classes?: string;
+}
+
+const ROW_MENU = (id: string, number: string): string => `<td class="data-table-fit"><div class="dropdown">
+  <button type="button" class="btn btn-ghost btn-sm btn-square" popovertarget="${id}-menu-${number}" aria-haspopup="menu" aria-label="Actions for order ${number}">${icon("more")}</button>
+  <div class="dropdown-menu" popover id="${id}-menu-${number}" role="menu" aria-label="Order ${number}"><ul class="menu" role="none">
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Edit</button></li>
+    <li role="none"><button type="button" class="menu-item" role="menuitem">Send a reminder</button></li>
+  </ul></div></div></td>`;
+
+/** What shows when nothing is there, and what helps. */
+const EMPTY = (cls: string, title: string, text: string, action: string): string =>
+  `<div class="empty-state ${cls}" hidden><span class="empty-state-icon" data-icon="${cls === "data-table-none" ? "search-thin" : "receipt"}"></span>
+    <h5 class="empty-state-title">${title}</h5><p>${text}</p><div class="empty-state-actions">${action}</div></div>`;
+
+/** A data table of `count` orders. */
+const orders = (id: string, count: number, has: Orders = {}): string => {
+  const { chosen = [], pages = 0 } = has;
+  const day = (at: number): string => {
+    const date = new Date(Date.UTC(2026, 11, at));
+    const text = date.toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+    return `<time datetime="${date.toISOString().slice(0, 10)}">${text}</time>`;
+  };
+  const columns = 6 + Number(has.details ?? 0) + Number(has.menu ?? 0) + (has.wide ? 4 : 0);
+  let sum = 0;
+  const sums = new Map<string, { rows: string[]; sum: number }>();
+  const rows = Array.from({ length: count }, (_, i) => {
+    const total = ((i * 7919) % 4000) / 10 + 8;
+    sum += total;
+    const [color, status] = PAID[(i * 5) % 3] ?? PAID[0];
+    const number = String(1042 + i);
+    const more = `${id}-more-${number}`;
+    const late = has.attention && color === "error" ? ' class="data-table-error"' : "";
+    const html = `<tr${late}${chosen.includes(i) ? ' aria-selected="true"' : ""}>
+      <td class="data-table-select"><input class="checkbox" type="checkbox"${chosen.includes(i) ? " checked" : ""} aria-label="Order ${number}"></td>
+      ${has.details ? `<td class="data-table-open"><button type="button" class="data-table-toggle" aria-expanded="${String(i === 1)}" aria-controls="${more}" aria-label="What is in order ${number}"></button></td>` : ""}
+      <th scope="row">${has.wide ? `<a class="data-table-row-link" href="#data-table">${number}</a>` : number}</th><td>${PEOPLE[(i * 3) % PEOPLE.length] ?? ""}</td>
+      <td>${day(20 - ((i * 7) % 40))}</td>
+      <td data-value="${status}"><span class="badge badge-soft badge-${color}">${status}</span></td>
+      ${has.wide ? `<td>${["Card", "Transfer", "Cash"][i % 3] ?? ""}</td><td>${["Berlin", "Tehran", "Oslo"][i % 3] ?? ""}</td><td>${day(24 - ((i * 7) % 40))}</td><td>${["Express", "Standard"][i % 2] ?? ""}</td>` : ""}
+      <td class="data-table-end">$${total.toFixed(2)}</td>${has.menu ? ROW_MENU(id, number) : ""}</tr>${
+        has.details
+          ? `<tr class="data-table-details" id="${more}"${i === 1 ? "" : " hidden"}><td colspan="${String(columns)}"><div>Two chairs and a lamp. Sent to the door, with a call before.</div></td></tr>`
+          : ""
+      }`;
+    const group = sums.get(status) ?? { rows: [], sum: 0 };
+    sums.set(status, { rows: [...group.rows, html], sum: group.sum + total });
+    return html;
+  }).join("");
+  const bodies = has.groups
+    ? [...sums]
+        .map(
+          ([status, group]) =>
+            `<tbody><tr class="data-table-group"><th scope="rowgroup" colspan="${String(columns)}"><span>${status}</span></th></tr>${group.rows.join("")}<tr class="data-table-subtotal"><td class="data-table-select"></td><th scope="row">${String(group.rows.length)} orders</th><td></td><td></td><td></td><td class="data-table-end">$${group.sum.toFixed(2)}</td>${has.menu ? '<td class="data-table-fit"></td>' : ""}</tr></tbody>`,
+        )
+        .join("")
+    : `<tbody>${rows}</tbody>`;
+  const sort = (name: string, kind = "", cls = "", more = ""): string =>
+    `<th scope="col"${kind && ` data-sort="${kind}"`}${cls && ` class="${cls}"`}${more}><button type="button" class="data-table-sort">${name}</button></th>`;
+  const tools = `<div class="data-table-tools" hidden>
+    <form class="search search-sm" role="search"><span class="search-icon" data-icon="search"></span>
+      <input class="search-input" type="search" placeholder="Search orders" aria-label="Search orders">
+      <button class="search-clear" type="reset" aria-label="Clear search"><span data-icon="clear"></span></button></form>
+    <select class="select select-sm" data-column="status" aria-label="Status"><option value="">Any status</option><option>Paid</option><option>Waiting</option><option>Late</option></select>${
+      has.arrange
+        ? `<div class="data-table-actions"><div class="dropdown"><button type="button" class="btn btn-ghost btn-sm" popovertarget="${id}-columns" aria-haspopup="menu">Columns</button><div class="dropdown-menu data-table-columns" popover id="${id}-columns" role="menu" aria-label="Columns"></div></div></div>`
+        : ""
+    }
+  </div>`;
+  const foot = `<div class="data-table-foot" hidden>
+    <p class="data-table-range"><span></span> of <span></span></p>
+    <label>Rows <select class="select select-sm data-table-size"><option>${String(pages)}</option><option>${String(pages * 2)}</option><option>${String(pages * 4)}</option></select></label>
+    <nav class="pagination pagination-sm" aria-label="Pages of orders"><ul>
+      <li><button type="button" data-page="previous" aria-label="Previous page">${icon("back")}</button></li>
+      <li><button type="button" data-page="next" aria-label="Next page">${icon("chevron-forward")}</button></li></ul></nav>
+  </div>`;
+  const wideHeads = has.wide
+    ? `<th scope="col">Paid with</th><th scope="col">City</th><th scope="col"${has.arrange ? " data-hidden" : ""}>Arrives</th><th scope="col">Delivery</th>`
+    : "";
+  return `<section class="data-table${has.classes ? ` ${has.classes}` : ""}" aria-labelledby="${id}"${has.busy ? ' aria-busy="true"' : ""}>
+  <header class="data-table-bar"><h4 class="data-table-title" id="${id}">Orders</h4>
+    <div class="data-table-actions"><button type="button" class="btn btn-soft btn-sm">New order</button></div></header>
+  <div class="data-table-bar data-table-selection" role="group" aria-label="Selected orders" hidden>
+    <p class="data-table-count"><span>0</span> selected</p>
+    <button type="button" class="btn btn-ghost btn-sm data-table-clear">Clear</button>
+    <div class="data-table-actions"><button type="button" class="btn btn-ghost btn-sm">Archive</button>
+    <button type="button" class="btn btn-primary btn-sm">Mark paid</button></div></div>
+  ${pages ? tools : ""}
+  <div class="table-scroll" role="group" aria-labelledby="${id}" tabindex="0"><table class="table">
+    <thead><tr><th scope="col" class="data-table-select"><input class="checkbox" type="checkbox" aria-label="All orders"></th>${
+      has.details ? '<td class="data-table-open"></td>' : ""
+    }${sort("Order", "number")}${sort("Customer")}${sort("Date", "date", "", ' data-from="sm"')}${sort("Status", "", "", ' data-column="status"')}${wideHeads}${sort("Total", "number", "data-table-end")}${
+      has.menu ? '<th scope="col" class="data-table-fit"><span class="visually-hidden">Actions</span></th>' : ""
+    }</tr></thead>
+    ${bodies}${
+      has.totals
+        ? `<tfoot><tr><td class="data-table-select"></td>${has.details ? '<td class="data-table-open"></td>' : ""}<th scope="row">${String(count)} orders</th><td></td><td></td><td></td>${has.wide ? "<td></td><td></td><td></td><td></td>" : ""}<td class="data-table-end">$${sum.toFixed(2)}</td>${has.menu ? '<td class="data-table-fit"></td>' : ""}</tr></tfoot>`
+        : ""
+    }</table></div>
+  ${pages ? EMPTY("data-table-none", "No orders found", "Try other words, or show every status.", '<button type="button" class="btn btn-soft btn-sm data-table-reset">Show all orders</button>') : ""}
+  ${count ? "" : EMPTY("data-table-empty", "No orders yet", "Orders show up here as soon as someone buys.", '<button type="button" class="btn btn-soft btn-sm">New order</button>')}
+  ${pages ? foot : ""}
+</section>`;
+};
+
 const HERO = `<section class="hero hero-center"><div class="hero-content">
   <h4 class="hero-title">Wake up somewhere new.</h4>
   <p class="hero-lead">Quiet cabins, two hours from the city.</p>
@@ -630,6 +769,48 @@ export const BLOCKS: readonly Block[] = [
         ]),
       ],
       ["Figures", FIGURES],
+    ],
+  },
+  {
+    id: "data-table",
+    name: "Data table",
+    idea: "A title, its actions, the column titles and the rows are one group.",
+    look: "The rows line up under their titles, and numbers at the end. Search, choose a status, turn the page, open a row: the title and the bars stay where they are. Check a row: the bar says how many and what you can do. In the wide table the first and the last column stay. In the table with a Columns button, choose which ones show, drag the end of a title, and sort by a second one with Shift. The title of a group stays while its rows pass. On a phone each row is a block that reads by itself.",
+    parts: [
+      ["Search, filter, pages and rows that open", orders("orders-long", 48, { pages: 6, details: true, menu: true })],
+      ["With rows chosen", orders("orders-chosen", 5, { chosen: [1, 3] })],
+      [
+        "Wide: the ends and the totals stay, and a row is a link",
+        orders("orders-wide", 24, {
+          chosen: [2],
+          menu: true,
+          wide: true,
+          totals: true,
+          attention: true,
+          classes: "data-table-pin-start data-table-pin-end data-table-pin-foot",
+        }),
+      ],
+      [
+        "Columns to show, hide and drag wider",
+        orders("orders-columns", 24, {
+          pages: 6,
+          menu: true,
+          wide: true,
+          arrange: true,
+          classes: "data-table-resize data-table-pin-end",
+        }),
+      ],
+      ["Groups, each with its sum", orders("orders-groups", 18, { groups: true, menu: true, totals: true })],
+      [
+        "Groups on a phone",
+        `<div style="inline-size: min(22.5rem, 100%)">${orders("orders-groups-phone", 6, { groups: true, menu: true })}</div>`,
+      ],
+      ["While it loads", orders("orders-busy", 3, { busy: true })],
+      ["Nothing there yet", orders("orders-none", 0)],
+      [
+        "On a phone",
+        `<div style="inline-size: min(22.5rem, 100%)">${orders("orders-phone", 9, { chosen: [2], pages: 3, details: true, menu: true, totals: true })}</div>`,
+      ],
     ],
   },
   {

@@ -45,7 +45,7 @@ Without a color modifier, a component shows its default color. Each component na
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
-| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well, code-entry, tile | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), code entry has the edges of a text field and the focus color, a tooltip is dark on light pages and light on dark ones, a card is a plain surface until a color makes it a callout, and so is a tile until a color fills it (chosen, its ring takes the color of its picture) |
+| `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well, code-entry, tile, data-table | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), code entry has the edges of a text field and the focus color, a tooltip is dark on light pages and light on dark ones, a card is a plain surface until a color makes it a callout, and so is a tile until a color fills it (chosen, its ring takes the color of its picture), and the rows of a data table until one asks for attention |
 
 For example, `<input class="toggle" type="checkbox" role="switch">` is primary, and `toggle toggle-success toggle-lg` is a large
 green one. Section 2.8 lists the components that take no colors, and why.
@@ -189,6 +189,7 @@ fail when a component has neither the classes nor a reason.
 | combobox | The field takes the colors of an input, such as input-primary, and the list those of a menu. | The field takes the sizes of an input, such as input-sm. The list has one size, like a menu. |
 | command | An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu. | It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text. |
 | context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
+| data-table | Yes | The table inside has the sizes, from table-xs to table-xl. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
@@ -547,6 +548,7 @@ reasoning for the components whose needs are not obvious.
 | Card | `<article>` or `<div>` | None | Static |
 | Menu (links and expandable navigation) | `<ul>`, `<details>`, `<summary>` | None for navigation | Native links and disclosure |
 | Table | `<table>` | None | Static; scroll wrapper is focusable |
+| Data table | `<section>` around a `<table>` | Optional | The rows read and scroll without a script. The browser can't sort, search, or page rows, or choose several with Shift, so `@abgin/ui/data-table` does it with the rows in the page, or asks the application for others with `abgin:rows` |
 | Navbar | `<nav>`, `<details>` or `popover` for the collapsed menu | None | Native disclosure |
 | Accordion | `<details name>` | None | Exclusive groups via `name` (Newly available 2024-09); without it several panels may open |
 | Modal | `<dialog>` | Optional | Invoker commands (`command="show-modal"`, Newly available 2025-12) open dialogs without script; `@abgin/ui/modal` provides a fallback and light dismiss (`closedby` is Limited: not in Safari) |
@@ -856,6 +858,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 |---|---|---|---|---|---|---|
 | Card | `card`, `card-media`, `card-body`, `card-title`, `card-actions` | `<article>` | None | container | color, size, variant | Required |
 | Table | `table`, `table-scroll`, `table-zebra` | `<table>` | None | container | size | Required |
+| Data table | `data-table`, `data-table-bar`, `data-table-title`, `data-table-selection`, `data-table-tools`, `data-table-sort`, `data-table-select`, `data-table-details`, `data-table-row-link`, `data-table-foot`, `data-table-pin-start`, `data-table-pin-end` and [the rest](../components/data-table.md#classes) | `<section>` around a `<table>` in its `table-scroll` | Optional (sorts, chooses rows, searches, filters, pages, opens rows, and asks a server for rows) | none | color | Implemented optional |
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |

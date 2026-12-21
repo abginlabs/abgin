@@ -19,6 +19,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "code-entry": ["code-entry", async () => (await import("./code-entry.ts")).codeEntry],
   combobox: ["combobox", async () => (await import("./combobox.ts")).combobox],
   command: ["command", async () => (await import("./command.ts")).command],
+  "data-table": ["data-table", async () => (await import("./data-table.ts")).dataTable],
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
