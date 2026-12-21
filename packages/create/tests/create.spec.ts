@@ -158,6 +158,17 @@ describe("the styles", () => {
       expect(css.slice(theme.length)).toContain(`[data-design="${style}"]`);
       expect(css.slice(theme.length)).toMatch(/--ab-color-primary: .*oklch\(/);
       expect(css.slice(theme.length)).toMatch(/--ab-color-primary-content: .*oklch\(/);
+      // As deep as the style's own colors, so white letters read under its light and shadow.
+      expect(css.slice(theme.length)).toMatch(/--ab-color-primary: (light-dark\()?oklch\(48% /);
+      expect(css.slice(theme.length)).not.toContain("ink");
+    }
+  });
+
+  it("keeps a bright brand color bright in a style, with more ink where it is text", () => {
+    for (const style of ["clay", "jelly", "skeuo"]) {
+      const css = themeFor("#fde047", style).slice(themeFor("#fde047").length);
+      expect(css).toMatch(/--ab-color-primary: (light-dark\()?oklch\(90\.\d+% /);
+      expect(css).toMatch(/-ink-(all|primary): calc\((62|70)%/);
     }
   });
 });

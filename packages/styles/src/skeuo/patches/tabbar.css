@@ -14,7 +14,7 @@
   }
   /* The current tab keeps its color: it takes less of the ink than small colored text does. */
   [data-design="skeuo"] .tabbar {
-    --ab-private-tabbar-ink: 35%;
+    --ab-private-tabbar-ink: calc(var(--ab-private-ink-primary) + 5% - 30% * var(--ab-private-dark));
   }
   [data-design="skeuo"] .tabbar-item {
     text-shadow: var(--sk-engrave);
