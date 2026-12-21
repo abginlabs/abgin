@@ -13,7 +13,7 @@
   "defaults": {
     "color": "primary"
   },
-  "color": [],
+  "color": ["ink"],
   "scale": ["height", "padding", "font-size"],
   "javascript": "required",
   "module": "tabs",

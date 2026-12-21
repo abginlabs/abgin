@@ -1,5 +1,100 @@
 # Changelog
 
+## Unreleased
+
+### Spacing
+
+- The space between things has five names: `--ab-gap-tight`, `-related`, `-group`, `-section` and `-page`. Every
+  component and the four styles use them in place of their own numbers, so most components move by 2 to 8 pixels:
+  icons sit closer to their labels, and the groups in a card stand further apart. The gaps follow `data-density`, also
+  in lists, app bars, sheets and tab bars, where they did not before. `--ab-gap-scale` changes all of them at once.
+- The sizes of `stack` are the five names, in order: `stack-xs` is `tight` and `stack-xl` is `page`. The larger ones
+  are wider than before.
+- Forms: the fields of one group stand 16 px apart, not 6, so a label reads with its own field. Choices in a group stand
+  8 px apart. Put groups in a `stack stack-lg` to keep them 32 px from each other.
+- The title of a group of fields is a step larger and bolder than the labels in it.
+- Bars: groups in a toolbar stand 16 px apart where no line parts them, and the title of a sidebar section stands near
+  its own items.
+- Dialogs: the title and the text under it stand together, apart from the buttons. In an action sheet, Cancel
+  (`value="cancel"`) stands apart from the choices.
+- Cards: a paragraph right under the title stands half as far from it as the other parts do. Heroes: the buttons stand
+  twice as far from the words as the title does from the lead.
+
+### Same job, same look
+
+- One rule for "chosen" in every component and style: a small thing fills with the color, a bigger one gets a ring of
+  it, a row a line at its start, and one of a few side by side takes the color in its label. The table is in
+  [the component standard](docs/spec/COMPONENT_STANDARD.md#25-states).
+- A pressed button has a wash and a ring of its color, primary when it has none, in place of gray and black.
+- The selected label of a segmented control and of tabs takes the color, and so do the current link of a navbar and its
+  line (`--ab-navbar-current`). In dark themes the thumb of a segmented control is lighter than its track, not darker.
+- The current row of a tree and a sidebar has a line at its start, as in a menu.
+- The chosen day of a calendar is a solid circle. `--ab-calendar-soft` is gone.
+- Read-only text fields lie flat inside a dashed line in every style. In Neumorphism, Clay, Jelly and Skeuo they looked
+  like any other field. Disabled fields are flat there too.
+- Neumorphism: a checkbox, radio, chip and page number that is on fills with its color, where only its depth and its
+  label told it before. A chosen tile and a pressed button have the ring. The knob of a toggle that is off is gray, so
+  you can see where it stands, and a disabled button keeps its shape.
+- Clay and Jelly: a chosen chip fills with its color. Skeuo: a chosen chip and tile have the ring of light every lit key
+  has.
+
+### Styles
+
+- The four styles of `@abgin/styles` are no longer a preview, and the format of a [pack](docs/PACKS.md) is stable.
+  [Styles](docs/STYLES.md#what-you-can-count-on) says which names you can count on, and how to put your brand color into
+  Clay, Jelly and Skeuo, which have colors of their own.
+- Words on small colored pieces read well in every style, in light and dark: badges, chips, avatars, icon tiles, the count
+  on a tab bar and chosen labels. Some colors of Clay and Jelly are a little deeper for it, the highlight of Jelly
+  stays above the letters on small pieces, and in dark, colored text takes more of the light text color.
+- A tab bar with a material (`data-material`) keeps readable labels in Clay, Jelly and Skeuo.
+- A picture in a list row has no square plate behind it, and an app bar is not painted as a band of its own.
+- The styles work with `standard.css` too. Before, their light had no direction there, and faces and shadows were missing.
+- In dark themes the chosen label of a segmented control is a little lighter.
+- Clay, Jelly and Skeuo now know a named dark theme (`mybrand-dark`) as dark, for the share of ink in colored text.
+- A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
+  built-in themes' before. The theme maker writes the values the styles change a second time, so make your theme again
+  with `@abgin/css/theme` or the theme builder to get this. Plain text in the region takes the theme's color too.
+- With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
+- Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
+
+### Surfaces and lines
+
+- Lines have three jobs, each with one look: `--ab-color-separator` between the things of one group,
+  `--ab-color-border` at the edge of a group, and `--ab-connector-color` with `--ab-connector-width` for a line that
+  joins things. The lines of steps, timelines and tree guides are now one color and 2px; before they had two weights
+  and two grays. Clay, Jelly, Neumorphism and Skeuo set each line once, so theirs match too, and show in dark.
+- Surfaces are a ladder of four levels: page, region, raised, overlay. In Standard a region is a tint, a raised thing has
+  a line, and only what floats has a shadow. Cards, tiles and stats lose their small shadow; accordions and tables
+  lose their outline and take the tint of a list. New: `--ab-color-region` and the `--ab-surface-region-fill`,
+  `-edge` and `-shadow` slots, which a style sets once for all three.
+- In Glass, a menu, a tree or a calendar on the page itself lies on a region, so its rows can be read over a picture.
+  Inside a card, a sidebar or any other surface it stays bare. New sheets: `glass/menu.css`, `glass/tree.css` and
+  `glass/calendar.css`.
+- Text starts on one edge: titles in a list where only some rows have an icon, the names in a menu with marks, and the
+  hint or error under the text of its field. Separators in a list end where the content of the row ends.
+- Vertical steps with one-line names show the line that joins them. There was no room for it.
+- In Glass, text that lies on the page itself stays readable over a busy picture: it has a soft halo in the page's color,
+  and quiet text is darker there. The new `text-halo` utility does the same for your own text. The check of a finished
+  step keeps its color over a picture, too.
+
+### One main action, and groups that move together
+
+- The rule: one button filled with a color in each dialog, card, form, or screen. The landing starter's bar has a soft
+  button now, because the hero has the main one.
+- The items of a menu come in one after another, all within 320 ms. The new `--ab-motion-stagger` token sets the step.
+- When a toast appears or goes, the others move as one instead of jumping.
+- New in `@abgin/core/motion`: `enterTogether`, `leaveTogether`, and `moveTogether` for lists of your own. With reduced
+  motion only a short fade stays.
+- Pages with many components start faster: the class prefix is read once, not once per component.
+
+### Starters and docs
+
+- `npm create @abgin` asks for a look after the starter: Standard, Glass, Neumorphism, Clay, Jelly or Skeuo, or takes
+  `--style clay`. The app opens in it, with the stylesheet, the script and the font it needs. A brand color from `--color`
+  goes into the styles that have colors of their own, too, a little deeper where white letters need it. From code: `style` in `createApp()`, and `styles()`.
+- The starters and the examples use the named gaps. The phone app's lists stand out from the page again.
+- New guide: [How Abgin groups things](docs/GROUPING.md).
+
 ## [0.3.0] - 2026-12-21
 
 Nothing to rename since 0.2.0. Coming from 0.1.2, make the renames of 0.2.0 below first.

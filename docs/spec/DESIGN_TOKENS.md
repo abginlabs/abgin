@@ -170,7 +170,10 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | `--ab-color-primary`, `-secondary`, `-accent`, `-neutral` | Brand and emphasis fills |
 | `--ab-color-info`, `-success`, `-warning`, `-error` | Status fills |
 | `--ab-color-<role>-content` | Foreground on each fill |
-| `--ab-color-border` | Default border and divider color |
+| `--ab-color-region` | The quiet fill of a region: a list, an accordion, or a table |
+| `--ab-color-border` | The edge of a group, and a divider between groups |
+| `--ab-color-separator` | The line between the things of one group: softer than its edge |
+| `--ab-connector-color` | The line that joins things |
 | `--ab-color-focus` | Focus indicator color |
 | `--ab-color-scrim` | Overlay behind modal dialogs |
 | `--ab-color-muted` | Secondary text. The bundled themes target 4.5:1 on each base color |
@@ -244,6 +247,30 @@ larger text setting in the browser or the system makes every style larger, and l
 - Control sizes (`xs` to `xl`) are defined as heights and inline padding derived from the base unit,
   per component.
 
+### Gaps
+
+The space between things says how they belong together, so it has a name. The padding inside a box is not a gap: it
+stays a multiple of `--ab-space`.
+
+| Token | Between | Units | At the regular density |
+|---|---|---|---|
+| `--ab-gap-tight` | The parts of one control: an icon and its label, a field and its label | 1.5 | 6 px |
+| `--ab-gap-related` | The items of one group: chips, buttons in a row, the parts of a list row | 2 | 8 px |
+| `--ab-gap-group` | Groups in a card, a sheet, or a form | 4 | 16 px |
+| `--ab-gap-section` | Sections of a page | 8 | 32 px |
+| `--ab-gap-page` | The edges of a page, and heroes | 16 | 64 px |
+
+- A group stands at least twice as far from the next group as its own items stand from each other. Each name from
+  `related` up is twice the one before it, so a step up in meaning is a step up in the names.
+- A title and the paragraph right under it are one group: in a card and a dialog they stand half as far apart as the
+  other parts do. The buttons are the next group.
+- A component uses a name for every gap. One that needs another value says why in a comment, such as the two lines of a
+  list row, or the room for the ring of a chosen tile.
+- The gaps are worked out from `--ab-space` wherever the density is, so `data-density` moves them too.
+- `--ab-gap-scale` (built-in `1`) is the one factor that makes every gap larger or smaller. A style sets it on its
+  `[data-design]` rule, and an application on an element with `data-design`, `data-shape`, or `data-density`. A style
+  never gives a gap another name or value.
+
 ## Radius and concentricity
 
 | Token | Meaning |
@@ -272,6 +299,21 @@ where supported (Geometry tokens, below).
 |---|---|---|
 | `--ab-border-width` | Default border | `1px` |
 | `--ab-border-width-strong` | Emphasis and increased-contrast borders | `2px` |
+| `--ab-connector-width` | A line that joins things | `2px` |
+
+### Lines
+
+A line does one of three jobs, and looks the same wherever it does it. Every component takes its lines from these, and a
+style sets each one once.
+
+| Job | Color | Weight | Where |
+|---|---|---|---|
+| Parts the things of one group | `--ab-color-separator` (12% of the text color) | `--ab-border-width` | Rows of a list, table, or accordion; menu, toolbar, sidebar, and stepper separators; the figures of a stat |
+| Shows where a group ends | `--ab-color-border` | `--ab-border-width` | Cards, panels, bars, and a divider between two groups |
+| Joins things | `--ab-connector-color` (28% of the text color) | `--ab-connector-width` | Steps, timeline, the guides of a tree |
+
+A control you type in or switch keeps the stronger `--ab-color-border-strong`. With increased contrast, separators and
+connectors take that color too.
 
 ## Shadows and elevation
 
@@ -280,13 +322,28 @@ Elevation levels describe distance from the content plane; each level maps to a 
 | Level | Token | Used by |
 |---|---|---|
 | 0 | none | Flat content |
-| 1 | `--ab-elevation-1` | Cards, raised content |
+| 1 | `--ab-elevation-1` | Small raised parts: a knob, the thumb of a segmented control |
 | 2 | `--ab-elevation-2` | Bars (navbar, toolbar) |
 | 3 | `--ab-elevation-3` | Menus, popovers, tooltips |
 | 4 | `--ab-elevation-4` | Modal dialogs, drawers |
 
 Values are `box-shadow` lists in OKLCH with alpha. Both appearances use the authored elevation values.
 Optical adaptation changes tint, dimming, edge light, and scattering (D-75).
+
+## The surface ladder
+
+A page has four levels, and each one differs from the level below by one or two cues: a tint, a line, or a shadow.
+Never all three, since more cues say nothing more.
+
+| Level | What it is | In Standard | Slots |
+|---|---|---|---|
+| Page | The ground everything lies on | `--ab-color-base-100` | |
+| Region | A quiet group on the page or in a card: list, accordion, table | A tint, `--ab-color-region` | `--ab-surface-region-*` |
+| Raised | A thing of its own: card, tile, stat | A line and the page's fill | `--ab-surface-container-*` |
+| Overlay | What opens over the rest: menu, popover, sheet, dialog | A line and a shadow | `--ab-surface-overlay-*` |
+
+Only what floats over the page casts a shadow in Standard. The other styles choose their own cue for each level:
+Neumorphism, Clay, Jelly and Skeuo raise a region a little and a card more, and draw no line.
 
 ## Surface slots
 
@@ -299,7 +356,8 @@ them with its own value as the fallback, so Standard looks exactly as before and
 | `--ab-surface-bar-fill`, `-edge`, `-shadow`, `-backdrop` | navbar, toolbar, tab bar, sidebar |
 | `--ab-surface-control-fill`, `-shadow` | carousel buttons, sheet buttons, app bar buttons (fill only); buttons read the shadow only (their fill is their color) |
 | `--ab-surface-control-shadow-pressed` | buttons while pressed |
-| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks) |
+| `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks), stats |
+| `--ab-surface-region-fill`, `-edge`, `-shadow` | lists, accordions, tables in a `table-scroll` |
 | `--ab-surface-well-fill`, `-edge`, `-shadow` | surfaces pressed into the page: text fields (input, textarea, select, file input), search field, segmented control, stepper; only text fields have an edge |
 
 `fill` and `edge` replace the component's own fill and border color. `backdrop` is a `backdrop-filter`. `shadow` adds
@@ -447,6 +505,10 @@ The following defaults apply to the bundled themes (D-58, D-75).
   34 and 23 percentage points for colors, 7 and 3 for muted text, 10 and 4 for borders). The build derives the numbers and
   fails where no share suffices. The GPU tiers read the target from `--ab-private-text-contrast` (registered, not inherited), which only
   raises `--ab-material-min-contrast`. `--ab-material-text-fill` is the fill at that floor.
+- **Text on the page itself.** Text with no surface under it (a timeline, breadcrumbs, the names of steps, a label or a hint, the
+  title above a list) can lie over any picture in Glass. It gets a halo in the page's color, `--ab-text-halo`, and its quiet parts
+  come closer to the text color, `--ab-text-bare-muted`. On a plain page the halo can't be seen. Every surface switches both off for
+  what is inside it. Other styles don't set them. For text of your own, use the `text-halo` utility.
 
 ### Material presets
 
@@ -578,6 +640,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 | `--ab-spring-<name>-duration` | `<time>` | Time until the response stays within 0.1% of the target | generated |
 | `--ab-direction-sign` | `<number>` | `1` in LTR, `-1` in RTL, for inline-axis motion and glyphs | set by `[dir]` and inherited; `:dir()` for `dir="auto"` and `<bdi>` only (D-80) |
 | `--ab-motion-scale` | `<number>` | `1` normally, `0` with reduced motion | preference-driven |
+| `--ab-motion-stagger` | `<time>` | How long after the one before it each item of a group starts to move | `30ms` |
 | `--ab-press-depth` | `<number>`, 0 to 1 | How far a pressed control sinks into the page; a design language's motion profile | `0` |
 | `--ab-press-squish` | `<number>`, 0 to 1 | How much a pressed control gives under the finger; a design language's motion profile | `0` |
 | `--ab-drag-stretch` | `<number>`, 0 to 1 | How much a dragged knob or thumb stretches; a design language's motion profile | `0` |

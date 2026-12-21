@@ -87,7 +87,7 @@ can link an animation to scrolling, such as Chrome, Edge, and Safari 26.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-page-control-dot` | `0.5rem` | The size of a dot |
-| `--ab-page-control-gap` | `0.5rem` | The space between dots |
+| `--ab-page-control-gap` | `--ab-gap-related` (8px) | The space between dots |
 | `--ab-page-control-target` | `1.5rem` | How tall the target of a dot is |
 | `--ab-page-control-max` | `9` | How many dots show at most |
 | `--ab-page-control-dim` | `0.3` | How bright the other dots are |

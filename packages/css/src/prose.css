@@ -6,7 +6,7 @@
 
   :where(.prose) :where(:not(.prose-exclude, .prose-exclude *)) {
     &:where(h1, h2, h3, h4, h5, h6) {
-      margin-block: calc(var(--ab-space) * 6) calc(var(--ab-space) * 2);
+      margin-block: var(--ab-gap-section) var(--ab-gap-related);
       font-weight: var(--ab-weight-semibold);
       line-height: var(--ab-leading-tight);
       overflow-wrap: anywhere;
@@ -29,7 +29,7 @@
     }
 
     &:where(p, ul, ol, dl, blockquote, pre, figure, table, hr, details) {
-      margin-block: calc(var(--ab-space) * 4);
+      margin-block: var(--ab-gap-group);
     }
 
     &:where(p, li, dd, blockquote) {
@@ -42,11 +42,11 @@
     }
 
     &:where(li :is(ul, ol)) {
-      margin-block: calc(var(--ab-space) * 2);
+      margin-block: var(--ab-gap-related);
     }
 
     &:where(li + li, dd + dt) {
-      margin-block-start: var(--ab-space);
+      margin-block-start: var(--ab-gap-tight);
     }
 
     &:where(a:any-link:not(.btn)) {
@@ -92,7 +92,7 @@
 
     &:where(table:not(.table) :is(th, td)):not(:where(.table *)) {
       padding: calc(var(--ab-space) * 2);
-      border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+      border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
       text-align: start;
       vertical-align: top;
       overflow-wrap: anywhere;
@@ -118,6 +118,7 @@
     }
 
     &:where(dd) {
+      /* stylelint-disable-next-line abgin/named-gap -- the indent of a definition, as deep as a list's */
       margin-inline-start: calc(var(--ab-space) * 6);
     }
 

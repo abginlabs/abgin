@@ -68,11 +68,12 @@ reserve space for it in your layout.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-navbar-height` | a control height plus `16px` | The least height. The size classes set it |
-| `--ab-navbar-gap` | `16px` | The space between the groups |
+| `--ab-navbar-gap` | `--ab-gap-group` (16px) | The space between the groups |
 | `--ab-navbar-bg` | the page color | The fill. Glass makes it see-through |
 | `--ab-navbar-border` | the border color | The line under it |
 | `--ab-navbar-shadow` | `--ab-elevation-2` | The shadow |
 | `--ab-navbar-radius` | `0` | The corners. `navbar-floating` rounds them |
+| `--ab-navbar-current` | primary, deep enough to read | The link of the current page and its line |
 
 ## Do and don't
 
@@ -84,7 +85,7 @@ reserve space for it in your layout.
 ## Accessibility
 
 - Give the `<nav>` a distinct name with `aria-label`. A page-level `<header>` can surround it as the banner.
-- Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight.
+- Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight besides the color.
 - Use a native list of links for site navigation. `role="menubar"` is reserved for application commands.
 - Links have a minimum height of 24 px, which increases to 44 px for coarse pointers. Add a skip link before the bar at
   the page level.

@@ -25,7 +25,6 @@
   }
   @media not (forced-colors: active) {
     [data-design="neumorphism"] .menu > :is([role="separator"], hr) {
-      border-block-start-color: color-mix(in oklch, var(--nm-lo) 80%, transparent);
       box-shadow: 0 1px 0 var(--nm-hi);
     }
   }

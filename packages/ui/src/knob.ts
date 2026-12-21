@@ -85,8 +85,8 @@ export const knob: Behavior = /* @__PURE__ */ defineBehavior({
     const update = (jump = false): void => {
       if (shown) shown.textContent = input.getAttribute("aria-valuetext") ?? input.value;
       const to = fractionOf(input);
-      scale = motionScale(element);
-      if (jump || press?.dragging || scale === 0) {
+      // A jump doesn't ask for the motion setting: after the write of the knob before it, that is a style pass of the page.
+      if (jump || press?.dragging || (scale = motionScale(element)) === 0) {
         stop?.();
         stop = null;
         needle.set(to);

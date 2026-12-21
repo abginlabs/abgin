@@ -5,6 +5,9 @@
   @media not (forced-colors: active) {
     [data-design="jelly"] .tabbar::before {
       --jl-height: 0.5;
+      /* The label stands low in the pill, where jelly is lightest: here it stays deep down to the edge. */
+      --jl-lite: color-mix(in oklab, var(--jl-tone) 88%, oklch(99% 0.03 230));
+      --jl-pool: radial-gradient(70% 18% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
       --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(36% 0.06 278 / 0.9));
       background-color: transparent;
       background-image: var(--jl-face);

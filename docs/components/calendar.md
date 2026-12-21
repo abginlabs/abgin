@@ -33,7 +33,7 @@ date.
 - The month of the input's value, or of today when it is empty, with arrows to the months before and after.
 - The days of the week across the top, starting on the day the region starts its week: Sunday in the United States,
   Monday in most of Europe, Saturday in Iran.
-- Today in the color, the chosen day in a soft circle of it, and both together as a solid circle.
+- Today in the color, and the chosen day in a solid circle of it.
 - Days before `min` or after `max` in gray. You can see them, but not choose them, and the arrows stop there.
 
 ## Languages and calendars
@@ -129,12 +129,11 @@ With reduced motion the month changes at once and nothing shrinks.
 |---|---|---|
 | `--ab-calendar-day` | `2.75rem` | The size of a day, and so of the whole calendar |
 | `--ab-calendar-max` | `28rem` | The widest it gets when its box stretches, as in a form; the days spread out up to there |
-| `--ab-calendar-gap` | `8px` | The space between the header and the grid |
+| `--ab-calendar-gap` | `--ab-gap-related` (8px) | The space between the header and the grid |
 | `--ab-calendar-chevron` | `1.25rem` | The size of the arrows |
 | `--ab-calendar-color` | primary | The color of today, the chosen day, and the arrows |
 | `--ab-calendar-content` | primary content | The text on the solid circle |
-| `--ab-calendar-text` | the color, deep enough to read | Today, the arrows, and the number of the chosen day |
-| `--ab-calendar-soft` | the color at 16% | The circle behind the chosen day |
+| `--ab-calendar-text` | the color, deep enough to read | Today and the arrows |
 
 ## Do and don't
 
@@ -161,7 +160,8 @@ key moves to the next day. The new month slides in from the left.
 
 ## Standard and glass
 
-The calendar has no surface of its own. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
+The calendar has no surface of its own. In Glass, one that lies on the page itself gets the fill of a region, so its days
+can be read over artwork: also import `@abgin/css/glass/calendar.css`. Put it on a card, a [sheet](sheet.md), or a [popover](popover.md), and it takes
 their look in each appearance. Its circles are tints of the color, so they read on solid and glass alike.
 
 ## Disabled

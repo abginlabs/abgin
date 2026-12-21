@@ -1,6 +1,6 @@
 # @abgin/styles
 
-**Preview.** Design styles for [Abgin](https://github.com/abginlabs/abgin): Neumorphism, Clay, Jelly and Skeuo.
+Design styles for [Abgin](https://github.com/abginlabs/abgin): Neumorphism, Clay, Jelly and Skeuo.
 Unlike a pack, which only fills in the surface tokens, a style restyles the components themselves. Your markup stays
 the same: you switch a style with one attribute, for the whole page or one part of it.
 
@@ -8,7 +8,11 @@ the same: you switch a style with one attribute, for the whole page or one part 
 <html data-design="clay">
 ```
 
-A preview works, but its details may still change before it is marked stable.
+## Start a new app in a style
+
+```sh
+npm create @abgin@latest my-app -- --style clay
+```
 
 ## Use a style
 
@@ -43,6 +47,12 @@ import { start } from "@abgin/styles/clay/engine";
 
 start(document.documentElement);
 ```
+
+## Colors
+
+Clay, Jelly and Skeuo have colors of their own, chosen for their material. To put your brand color in, see
+[Your colors in a style](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#your-colors-in-a-style).
+Neumorphism takes the colors of your theme.
 
 ## Fonts
 

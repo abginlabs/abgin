@@ -8,7 +8,8 @@
     --sk-lamp: var(--ab-textarea-color, var(--ab-color-primary));
   }
   @media not (prefers-contrast: more) {
-    [data-design="skeuo"] .textarea:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="skeuo"]
+      .textarea:not(:user-invalid, [aria-invalid="true"], [readonly], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-textarea-border) 35%, transparent);
     }
   }

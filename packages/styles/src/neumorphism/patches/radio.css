@@ -1,5 +1,5 @@
-/* Radio, Neumorphism: a small raised bead you can press. Chosen, it is pressed in, and a dot of its color sits at
-   the bottom of the dish. It sinks on the same calm spring as a button. */
+/* Radio, Neumorphism: a small raised bead you can press. Chosen, it is pressed in and fills with its
+   color, a white dot in the middle. It sinks on the same calm spring as a button. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .radio {
@@ -21,8 +21,9 @@
   }
   [data-design="neumorphism"] .radio:checked {
     --nm-depth: -1;
-    --ab-radio-bg: var(--nm-bg);
-    --ab-radio-content: var(--ab-radio-text);
+    --nm-dip-lo: oklch(0% 0 0 / 0.35);
+    --nm-dip-hi: oklch(100% 0 0 / 0.22);
+    background-image: var(--nm-jewel-face);
   }
   /* Disabled: barely raised (flat, it would vanish into the page). */
   [data-design="neumorphism"] .radio:is(:disabled, [aria-disabled="true"]):not(:checked) {

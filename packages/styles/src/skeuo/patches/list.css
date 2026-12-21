@@ -3,12 +3,9 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .list {
-    --ab-list-bg: var(--sk-plate-face);
     --ab-list-pressed: color-mix(in oklab, var(--sk-groove) 55%, transparent);
-    --ab-list-separator: var(--sk-edge);
     --ab-list-leading-size: 2.125rem;
     --ab-list-leading-radius: min(calc(0.45rem * var(--ab-roundness, 1)), 32%);
-    box-shadow: var(--sk-plate);
   }
   [data-design="skeuo"] .list-leading {
     --sk-lamp: var(--ab-color-primary);
@@ -21,6 +18,12 @@
       0 2px 0 var(--sk-side),
       calc(1px * var(--sk-sx)) 3px 4px -2px var(--sk-drop);
     filter: drop-shadow(0 0 4px color-mix(in oklab, var(--sk-lamp) 25%, transparent));
+  }
+  /* A picture of a person or a thing has a shape of its own: no tile behind it. */
+  [data-design="skeuo"] .list-leading:has(.avatar) {
+    background-image: none;
+    box-shadow: none;
+    filter: none;
   }
   [data-design="skeuo"] .list > li:nth-child(6n + 2) .list-leading {
     --sk-lamp: var(--ab-color-info);

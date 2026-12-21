@@ -45,7 +45,7 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--ab-space) * 1.5);
+    gap: var(--ab-gap-tight);
     box-sizing: border-box;
     min-block-size: var(--ab-chip-height);
     max-inline-size: 100%;
@@ -184,7 +184,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     min-inline-size: 0;
     margin: 0;
     padding: 0;

@@ -70,21 +70,23 @@ For a choice such as a theme, give each row a radio with `.list-check`. The chos
 Name the group with `role="radiogroup"` and `aria-labelledby`.
 
 ```html
-<h2 id="theme" class="list-header">Theme</h2>
-<ul class="list" role="radiogroup" aria-labelledby="theme">
-  <li>
-    <label class="list-item">
-      <span class="list-content"><span class="list-title">Light</span></span>
-      <input class="list-check" type="radio" name="theme" value="light" />
-    </label>
-  </li>
-  <li>
-    <label class="list-item">
-      <span class="list-content"><span class="list-title">Dark</span></span>
-      <input class="list-check" type="radio" name="theme" value="dark" checked />
-    </label>
-  </li>
-</ul>
+<section class="list-section">
+  <h2 id="theme" class="list-header">Theme</h2>
+  <ul class="list" role="radiogroup" aria-labelledby="theme">
+    <li>
+      <label class="list-item">
+        <span class="list-content"><span class="list-title">Light</span></span>
+        <input class="list-check" type="radio" name="theme" value="light" />
+      </label>
+    </li>
+    <li>
+      <label class="list-item">
+        <span class="list-content"><span class="list-title">Dark</span></span>
+        <input class="list-check" type="radio" name="theme" value="dark" checked />
+      </label>
+    </li>
+  </ul>
+</section>
 ```
 
 Use checkboxes instead of radios to let people pick more than one.
@@ -106,7 +108,8 @@ without being cut off.
 <span class="list-leading"><span class="avatar avatar-primary" aria-hidden="true">MR</span></span>
 ```
 
-When a row has a tile, its separator starts after the tile, so the tiles read as one column.
+When a row has a tile, its separator starts after the tile, so the tiles read as one column. A row without one in the
+same list keeps the room, so every title starts on one edge.
 
 ## Plain lists
 
@@ -150,12 +153,12 @@ A switch or a check in a row moves the way the [toggle](toggle.md) and the [chec
 | `--ab-list-radius` | `1.625rem`, times the shape dial | The corners of the card |
 | `--ab-list-row-height` | `3.25rem` | The least height of a row |
 | `--ab-list-padding` | `1rem` | The space at the start and end of a row |
-| `--ab-list-separator` | a faint line from the text color | The separators |
+| `--ab-list-separator` | `--ab-color-separator` | The separators |
 | `--ab-list-pressed` | a faint shade from the text color | The fill of a pressed row |
 | `--ab-list-leading-bg`, `--ab-list-leading-color` | primary | The tile and its icon |
 | `--ab-list-leading-size`, `--ab-list-leading-radius` | `1.875rem`, `0.5rem` times the shape dial | The size and corners of the tile |
 | `--ab-list-row-padding` | `0.625rem` | The space above and below the text of a row |
-| `--ab-list-gap` | `0.75rem` | The space between the tile and the text |
+| `--ab-list-gap` | `--ab-gap-related` (8px) | The space between the tile and the text |
 | `--ab-list-font-size` | the size of the text around it | The size of the text. `list-xs` and `list-sm` make it smaller |
 
 For the exact iOS look, make the page gray and the cards white in light, and the page the darkest with the cards a

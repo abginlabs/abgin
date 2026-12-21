@@ -33,8 +33,8 @@
       .btn-ghost,
       .btn-link
     ) {
-    --ab-btn-bg: var(--cl-white);
-    --ab-btn-fg: var(--cl-ink);
+    --ab-btn-bg: var(--ab-private-btn-on-bg, var(--cl-white));
+    --ab-btn-fg: var(--ab-private-btn-on-fg, var(--cl-ink));
   }
 
   /* Solid colors: a pill of the color, its top lit, its glow under it. */

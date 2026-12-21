@@ -28,6 +28,7 @@
     "$root": { "$value": { "value": 1, "unit": "px" } },
     "strong": { "$value": { "value": 2, "unit": "px" } }
   },
+  "connector-width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
   "font": {
     "$type": "fontFamily",
     "sans": {
@@ -184,6 +185,13 @@
     "loop": {
       "$value": { "value": 800, "unit": "ms" },
       "$description": "One turn of a busy indicator. The indeterminate progress bar takes two."
+    }
+  },
+  "motion": {
+    "stagger": {
+      "$type": "duration",
+      "$value": { "value": 30, "unit": "ms" },
+      "$description": "How long after the one before it each item of a group starts to move."
     }
   },
   "ease": {

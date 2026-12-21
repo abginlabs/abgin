@@ -114,7 +114,7 @@
     padding-inline: calc(var(--ab-private-command-start) + var(--ab-private-command-icon) + var(--ab-command-padding))
       var(--ab-private-command-start);
     border: 0;
-    border-block-end: var(--ab-border-width) solid var(--ab-command-border);
+    border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
     border-radius: 0;
     background: transparent;
     color: inherit;
@@ -194,7 +194,7 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     inline-size: 100%;
     min-block-size: max(var(--ab-control-height-lg), var(--ab-target-min));
     margin: 0;

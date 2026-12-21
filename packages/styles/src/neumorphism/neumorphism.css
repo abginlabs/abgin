@@ -1,5 +1,5 @@
 /*
-  Neumorphism, a style of @abgin/styles (preview): @abgin/styles/neumorphism.css, or base.css and the patches one by
+  Neumorphism, a style of @abgin/styles: @abgin/styles/neumorphism.css, or base.css and the patches one by
   one.
 
   The idea: soft plastic. There is one material, the page. Things rise out of it or sink into it, lit from the top left,
@@ -11,9 +11,6 @@
   light and dark versions of the shadows are picked with light-dark(), by the color scheme the theme sets.
 
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in neumorphism.json.
-
-  Known limit: the pack sets the base colors of its region to the page color, and a Standard or Glass region nested
-  inside keeps that page color (the slots are reset, the base colors can't be). Its surfaces are flat again.
 */
 @layer abgin.design {
   /* How far a pressable thing stands out of the page: 1 raised, 0 flat, -1 sunk. A registered number, so it can move
@@ -101,7 +98,13 @@
     --ab-color-base-200: var(--nm-bg);
     /* The theme's neutral is a step off its base colors, which is the color of this page: things drawn in it (a dot, a
        star, a line) would vanish. It moves a little toward the ink, keeping its own text readable on it. */
-    --ab-color-neutral: color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg));
+    --ab-color-neutral: light-dark(
+      color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg)),
+      color-mix(in oklab, var(--ab-color-base-content) 33%, var(--nm-bg))
+    );
+    /* A line inside a group is a fine groove; one that joins things is a wider one, a little toward the ink. */
+    --ab-color-separator: color-mix(in oklch, var(--nm-lo) 80%, transparent);
+    --ab-connector-color: color-mix(in oklab, var(--ab-color-base-content) 20%, var(--nm-bg));
 
     /* How high raised surfaces look: every component's own shadow comes from these. */
     --ab-elevation-1: var(--nm-raise-xs);
@@ -361,6 +364,11 @@
     --ab-surface-container-fill: var(--nm-bg);
     --ab-surface-container-edge: transparent;
     --ab-surface-container-shadow: var(--nm-raise-lg);
+
+    /* region: lists, accordions, tables. Raised, lower than a card. */
+    --ab-surface-region-fill: var(--nm-bg);
+    --ab-surface-region-edge: transparent;
+    --ab-surface-region-shadow: var(--nm-raise);
 
     /* well: text fields, search field, segmented control, stepper (only text fields have an edge). Pressed in, with
        no line around it: the shadows draw the edge. */

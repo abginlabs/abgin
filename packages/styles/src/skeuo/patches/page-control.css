@@ -4,7 +4,7 @@
   [data-design="skeuo"] .page-control {
     padding-inline: 0.25rem;
     padding-block: 0;
-    margin-block: calc(var(--ab-space) * 1.5);
+    margin-block: var(--ab-gap-tight);
     border-radius: var(--ab-radius-pill);
     background-color: var(--sk-groove);
     box-shadow: var(--sk-sink-sm);

@@ -76,7 +76,7 @@ The characters line up with the boxes because the field uses the monospace font.
 | `--ab-code-entry-text` | the color, mixed with the text color | The color as the edges and the ring use it, with contrast against the page |
 | `--ab-code-entry-box` | `2.75rem` | The width of a box |
 | `--ab-code-entry-height` | `3.25rem` | The height of the boxes |
-| `--ab-code-entry-gap` | `0.5rem` | The space between boxes |
+| `--ab-code-entry-gap` | `--ab-gap-related` (8px) | The space between boxes |
 | `--ab-code-entry-radius` | `--ab-radius-control` | The corners of a box |
 | `--ab-code-entry-font-size` | `1.5rem` | The size of the characters |
 | `--ab-code-entry-bg` | `--ab-color-base-100` | The fill of a box |

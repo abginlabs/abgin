@@ -1774,6 +1774,24 @@ Deviations from D-33 and their reasons:
 - **Agreed with the maintainer** on 2026-12-19, who chose the attribute name, building the dials now, the place of the
   showcase, light and depth in the contract, and the Clay and Neumorphism test.
 
+### D-114 Grouping and emphasis are part of the standard (Accepted, 2026-12-21; built in ROADMAP.md phase 16)
+
+- **Why:** the components were right one by one, but a page of them didn't always show what belongs together. Distances
+  were numbers, the same state looked different in two components, and some areas had two loud buttons.
+- **Decision:** the cues have names and one owner each: five gaps (`--ab-gap-tight` to `--ab-gap-page`), a surface
+  ladder (region, raised, overlay), three kinds of line (separator, border, connector), one look for each state, one main
+  action for each area, and motion for groups (`--ab-motion-stagger`, `enterTogether`, `leaveTogether`,
+  `moveTogether`).
+- **No aliases:** old names and looks are gone, because no one used them yet.
+- **No `cluster` component and no `data-gap` attribute:** `stack` and `stack-horizontal` already do the job, and two
+  ways to say one thing would be worse than one.
+- **No warnings in the packages:** an application can have a reason for two main actions. The playground shows them with
+  `?focal=1` instead.
+- **Glass:** text without a panel gets a halo in the page's color, and its quiet parts come closer to the text color. A
+  panel behind every piece of text would turn the page into a set of boxes.
+- **Cost:** about 3% more CSS for a whole application. The raised limits are in QUALITY_STRATEGY.md.
+- **Agreed with the maintainer** on 2026-12-21, who judged every step by eye.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

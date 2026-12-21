@@ -106,7 +106,7 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | `--ab-dropdown-radius` | `--ab-radius-container` | The corners |
 | `--ab-dropdown-min-size` | `10rem` | The narrowest the menu gets. It is never narrower than its button |
 | `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
-| `--ab-dropdown-offset` | `6px` | The space between the button and the menu |
+| `--ab-dropdown-offset` | `--ab-gap-tight` (6px) | The space between the button and the menu |
 
 ## Do and don't
 

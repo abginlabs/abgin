@@ -4,9 +4,9 @@
 @layer abgin.design {
   [data-design="clay"] .tabs-list {
     --ab-tabs-bg: var(--cl-well);
-    --ab-tabs-radius: calc(var(--ab-radius-control) + 0.35rem);
-    gap: 0.25rem;
-    padding: 0.35rem;
+    --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-tight);
     border: 0;
     box-shadow: var(--cl-sink);
   }
@@ -15,7 +15,7 @@
   }
   [data-design="clay"] .tab {
     --cl-height: 0;
-    border-radius: calc(var(--ab-tabs-radius) - 0.35rem);
+    border-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
     box-shadow: var(--cl-object);
     transform-origin: 50% 100%;
     transition:

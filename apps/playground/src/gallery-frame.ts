@@ -3,6 +3,7 @@
 
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { focalAsked, watchFocal } from "./focal.ts";
 import { applyLook, components, loadEngine, lookFrom, markup, specimenCss } from "./gallery-shared.ts";
 
 const query = new URLSearchParams(location.search);
@@ -16,6 +17,8 @@ const own = new CSSStyleSheet();
 own.replaceSync(specimenCss(component));
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
 stage.append(markup(component, { state: query.get("state") ?? "", open: query.has("open") }));
+
+if (focalAsked()) watchFocal(stage, "#stage");
 
 const scope = createScope();
 scope.listen(stage, "submit", (event) => {

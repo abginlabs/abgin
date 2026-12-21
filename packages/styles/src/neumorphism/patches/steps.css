@@ -2,9 +2,6 @@
    and the one you are on are jewels of their color standing in their cups. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .steps {
-    --ab-steps-track: color-mix(in oklab, var(--ab-color-base-content) 18%, var(--nm-bg));
-  }
   [data-design="neumorphism"] .steps > li::before {
     border-color: transparent;
     box-shadow: var(--nm-sink-xs);

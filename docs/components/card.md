@@ -38,8 +38,8 @@ Element: `<article>`, `<section>`, `<div>`. JavaScript: none.
 | `card-soft` | Quiet fill |
 | `card-outline` | Border without a fill |
 
-`card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border
-and a small shadow.
+`card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border.
+The line of an outline card is stronger, since it has only the line.
 
 ## How it moves
 
@@ -54,10 +54,10 @@ and a small shadow.
 | `--ab-card-color` | none | A tint for the line, and for the fill of `card-soft`. The color classes set it |
 | `--ab-card-bg` | base 100 | The fill |
 | `--ab-card-border` | the border color, or the tint | The line around it |
-| `--ab-card-shadow` | `--ab-elevation-1` | The shadow |
+| `--ab-card-shadow` | none | A shadow under the card |
 | `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
 | `--ab-card-padding` | `20px` | The space inside |
-| `--ab-card-gap` | `12px` | The space between the parts |
+| `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 
 ## Do and don't

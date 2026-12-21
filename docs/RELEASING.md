@@ -8,7 +8,7 @@ and [release-readiness summary](RELEASE_READINESS.md).
 ## Configure Trusted Publishing
 
 After merging the workflow into `abginlabs/abgin`, use **Settings → Trusted Publisher → GitHub Actions** on
-each of the eight npm package pages. Configure the following values for each package.
+each of the nine npm package pages. Configure the following values for each package.
 
 | Setting | Value |
 |---|---|

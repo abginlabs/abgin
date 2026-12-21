@@ -33,6 +33,7 @@ export default defineConfig({
         "device-scene": resolve(import.meta.dirname, "device-scene.html"),
         gallery: resolve(import.meta.dirname, "gallery.html"),
         "gallery-frame": resolve(import.meta.dirname, "gallery-frame.html"),
+        gestalt: resolve(import.meta.dirname, "gestalt.html"),
       },
     },
   },

@@ -2,6 +2,14 @@
    track has no material, and the mark itself is the glass, over whatever is behind the tabs. */
 
 @layer abgin.design {
+  /* Tabs without a track are text on the page. */
+  .tabs:where(:not(.tabs-soft)) > .tabs-list {
+    --ab-text-halo: var(--ab-private-in-glass, var(--ab-private-on-panel, var(--ab-private-text-halo)));
+    --ab-text-bare-muted: var(
+      --ab-private-in-glass,
+      var(--ab-private-on-panel, var(--ab-private-bare-muted, var(--ab-color-muted)))
+    );
+  }
   .tabs-soft > .tabs-list:where(:not([data-surface="container"])) {
     --ab-tabs-bg: var(
       --ab-private-in-glass,

@@ -18,6 +18,7 @@
     flex: none;
     inline-size: 0.45em;
     block-size: 0.45em;
+    /* stylelint-disable-next-line abgin/named-gap -- the dot is part of the word, and grows with it */
     margin-inline-end: 0.35em;
     border-radius: var(--ab-radius-pill);
     background: currentcolor;

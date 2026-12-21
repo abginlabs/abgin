@@ -5,7 +5,7 @@
     --cl-tile: var(--ab-avatar-color, var(--ab-color-primary));
     background-color: color-mix(in oklab, var(--cl-tile) 20%, var(--cl-white));
     background-image: var(--cl-face-strong);
-    color: color-mix(in oklab, var(--cl-tile) 85%, var(--cl-ink));
+    color: color-mix(in oklab, var(--cl-ink) var(--cl-ink-share), var(--cl-tile));
     box-shadow:
       calc(2px * var(--cl-sx)) calc(3px + 3px * var(--cl-sy)) 10px -3px
         color-mix(in oklch, var(--cl-tile) 35%, transparent),

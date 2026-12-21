@@ -144,7 +144,7 @@ or on any ancestor.
 | `--ab-sidebar-width` | `17rem` | Width when expanded |
 | `--ab-sidebar-rail-width` | item height plus padding | Width when collapsed |
 | `--ab-sidebar-inset` | `12px` | Padding inside the panel |
-| `--ab-sidebar-gap` | `4px` | Space between items |
+| `--ab-sidebar-gap` | `--ab-gap-tight` (6px) | Space between items |
 | `--ab-sidebar-icon-size` | `1.25em` | Size of icons in items |
 | `--ab-sidebar-radius`, `--ab-sidebar-item-radius` | `0`, concentric | Corners of the panel and of the items |
 | `--ab-sidebar-bg`, `--ab-sidebar-fg`, `--ab-sidebar-border`, `--ab-sidebar-shadow` | theme colors | Panel colors |
@@ -179,8 +179,8 @@ list, so people know it exists.
 ## Accessibility
 
 - Give the `<nav>` an `aria-label` that says what it navigates, such as "Main" or "Documentation".
-- Mark the current page with `aria-current="page"` on its item. The item gets a filled background and a heavier
-  weight, so the state does not depend on color.
+- Mark the current page with `aria-current="page"` on its item. The item gets a line at its start and a
+  heavier weight besides the soft fill, so the state does not depend on color.
 - Give the toggle an `aria-label`, such as "Collapse sidebar". The behavior adds `aria-expanded`.
 - Decorative icons take `aria-hidden="true"`. The `.sidebar-label` is the name of each item, also in the rail.
 - Items are at least 24 px tall, and 44 px on touch screens. With increased contrast the panel and the current item

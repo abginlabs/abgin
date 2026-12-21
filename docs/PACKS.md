@@ -7,8 +7,8 @@ repository is 253 bytes compressed) and works with components that come out afte
 This guide builds a pack called Legible: solid surfaces and strong edges, for people who want every surface to be
 easy to tell apart. The finished files are in `tests/packs/legible/`.
 
-> The pack format is new. The slot names and the manifest may still change in the release that introduces them, and
-> become stable in the release after.
+The pack format is stable: the names of the slots and the manifest stay as they are here. New slots may be added, and
+each has a value without your pack, so a pack you write now keeps working.
 
 ## A pack or a style?
 
@@ -40,14 +40,15 @@ Then your pack works with every theme, light and dark, and the contrast checks s
 
 ## 2. Fill in every slot
 
-There are five surface roles. Each slot says what a role is made of:
+There are six surface roles. Each slot says what a role is made of:
 
 | Role | Slots | What reads it |
 |---|---|---|
 | overlay | `fill`, `edge`, `shadow`, `backdrop` | Menus, popovers, modals, drawers, sheets, toasts |
 | bar | `fill`, `edge`, `shadow`, `backdrop` | Navbar, toolbar, tab bar, sidebar |
 | control | `fill`, `shadow`, `shadow-pressed` | Buttons (shadow only), carousel and sheet buttons |
-| container | `fill`, `edge`, `shadow` | Cards |
+| container | `fill`, `edge`, `shadow` | Cards, stats |
+| region | `fill`, `edge`, `shadow` | Quiet groups, a step below a card: lists, accordions, tables |
 | well | `fill`, `edge`, `shadow` | Surfaces pressed into the page: text fields, search, segmented control, stepper |
 
 The names follow one pattern, `--ab-surface-<role>-<slot>`. The [full table](spec/DESIGN_TOKENS.md#surface-slots)

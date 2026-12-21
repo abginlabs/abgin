@@ -11,7 +11,7 @@
 @layer abgin.components {
   .empty-state {
     --ab-empty-state-icon: 3.5rem;
-    --ab-empty-state-gap: calc(var(--ab-space) * 2);
+    --ab-empty-state-gap: var(--ab-gap-related);
     /* The widest the text gets, so a line stays short enough to read at a glance. */
     --ab-empty-state-max: 24rem;
     /* Set a height, such as 100%, to center it in the space of an empty list. */
@@ -24,7 +24,8 @@
     box-sizing: border-box;
     min-block-size: var(--ab-empty-state-min);
     padding: calc(var(--ab-space) * 10) calc(var(--ab-space) * 4);
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    text-shadow: var(--ab-text-halo, none);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
     text-align: center;
     transition: opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
@@ -46,7 +47,7 @@
   .empty-state-icon {
     inline-size: var(--ab-empty-state-icon);
     block-size: var(--ab-empty-state-icon);
-    margin-block-end: var(--ab-space);
+    margin-block-end: var(--ab-gap-related);
     color: color-mix(in oklab, var(--ab-color-base-content) 45%, transparent);
     font-size: var(--ab-empty-state-icon);
     line-height: 1;
@@ -67,6 +68,7 @@
     justify-content: center;
     gap: var(--ab-empty-state-gap);
     margin-block-start: var(--ab-empty-state-gap);
+    text-shadow: none;
   }
 
   @media (forced-colors: active) {

@@ -3,21 +3,20 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .list {
-    --ab-list-bg: var(--nm-bg);
-    --ab-list-separator: color-mix(in oklch, var(--nm-lo) 70%, transparent);
     --ab-list-leading-bg: var(--nm-bg);
     --ab-list-leading-color: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--ab-private-ink-primary),
       var(--ab-color-primary)
     );
-    box-shadow: var(--nm-raise);
-  }
-  [data-design="neumorphism"] .list-plain {
-    box-shadow: none;
   }
   [data-design="neumorphism"] .list-leading {
     background-image: var(--nm-sheen);
     box-shadow: var(--nm-raise-xs);
+  }
+  /* A picture of a person or a thing has a shape of its own: no tile behind it. */
+  [data-design="neumorphism"] .list-leading:has(.avatar) {
+    background-image: none;
+    box-shadow: none;
   }
 }

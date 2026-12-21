@@ -4,17 +4,18 @@
 @layer abgin.components {
   .divider {
     --ab-divider-color: var(--ab-color-border);
-    --ab-divider-space: calc(var(--ab-space) * 4);
+    --ab-divider-space: var(--ab-gap-group);
 
     display: flex;
     align-items: center;
     align-self: stretch;
-    gap: calc(var(--ab-space) * 3);
+    gap: var(--ab-gap-related);
     block-size: auto;
     margin-block: var(--ab-divider-space);
     margin-inline: 0;
     border: 0;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    text-shadow: var(--ab-text-halo, none);
     font-size: var(--ab-text-sm);
     line-height: var(--ab-leading-tight);
     overflow: visible;

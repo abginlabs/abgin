@@ -6,7 +6,7 @@
     --ab-file-input-radius: var(--cl-pill);
   }
   @media not (prefers-contrast: more) {
-    [data-design="clay"] .file-input:not(:user-invalid, [aria-invalid="true"]) {
+    [data-design="clay"] .file-input:not(:user-invalid, [aria-invalid="true"], :disabled, [aria-disabled="true"]) {
       border-color: color-mix(in oklch, var(--ab-file-input-border) 45%, transparent);
     }
   }

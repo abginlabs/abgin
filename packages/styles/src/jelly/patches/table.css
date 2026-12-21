@@ -3,13 +3,9 @@
 
 @layer abgin.design {
   [data-design="jelly"] .table-scroll {
-    border-color: transparent;
     border-radius: calc(var(--ab-radius-container) * 0.8);
-    background-color: var(--jl-slab);
-    box-shadow: var(--jl-still);
   }
   [data-design="jelly"] .table {
-    --ab-table-border: color-mix(in oklch, var(--ab-color-primary) 10%, transparent);
     background-color: transparent;
   }
   [data-design="jelly"] .table > thead > tr > * {

@@ -11,8 +11,15 @@
       inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.55),
       inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.12);
   }
+  /* Its sheen would be as wide as the words, so it has only the lit edge. */
   [data-design="clay"] .badge-soft {
     --ab-badge-bg: var(--cl-tint);
+    background-image: linear-gradient(
+      var(--cl-face-angle),
+      oklch(100% 0 0 / 0.16),
+      oklch(100% 0 0 / 0) 40%,
+      oklch(0% 0 0 / 0.06)
+    );
   }
   [data-design="clay"] .badge-outline {
     --ab-badge-bg: var(--cl-white);

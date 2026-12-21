@@ -31,7 +31,7 @@
     --ab-tabs-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-tabs-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-tabs-color: var(--ab-color-primary);
-    --ab-tabs-gap: calc(var(--ab-space) * 4);
+    --ab-tabs-gap: var(--ab-gap-group);
 
     display: flex;
     flex-direction: column;
@@ -84,7 +84,7 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-tight);
     min-block-size: max(var(--ab-tabs-height), var(--ab-target-min));
     min-inline-size: var(--ab-target-min);
     margin: 0;
@@ -93,7 +93,12 @@
     border: 0;
     border-radius: var(--ab-radius-control);
     background-color: transparent;
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-state-mix), var(--ab-color-muted));
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-state-mix),
+      var(--ab-text-bare-muted, var(--ab-color-muted))
+    );
+    text-shadow: var(--ab-text-halo, none);
     font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     white-space: nowrap;
     cursor: pointer;
@@ -118,7 +123,11 @@
     }
   }
   .tab:where([aria-selected="true"]) {
-    --ab-private-state-mix: 100%;
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-tabs-ink, var(--ab-private-ink-primary)),
+      var(--ab-tabs-color)
+    );
   }
   /* The list clips: the ring stays inside. */
   .tab:where(:focus-visible) {

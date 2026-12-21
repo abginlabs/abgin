@@ -69,7 +69,7 @@
 
     display: flex;
     flex-direction: column;
-    gap: calc(var(--ab-space) * 4);
+    gap: var(--ab-gap-group);
     inline-size: 100%;
     max-block-size: calc(100dvb - var(--ab-space) * 8);
     margin: 0;
@@ -95,11 +95,15 @@
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
+  /* The title and the text under it are one group; the actions are the next. */
+  .modal-box > .modal-title + :where(p) {
+    margin-block-start: calc(var(--ab-gap-group) * -0.5);
+  }
   .modal-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: end;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     margin-block-start: auto;
   }
 
@@ -120,7 +124,6 @@
     --ab-modal-padding: calc(var(--ab-space) * 5);
     --ab-modal-radius: calc(var(--ab-radius-container) * 2);
 
-    gap: calc(var(--ab-space) * 2);
     font-size: var(--ab-type-subheadline-size);
     line-height: var(--ab-type-subheadline-leading);
     text-wrap: pretty;
@@ -133,8 +136,6 @@
   .modal-alert > .modal-box > .modal-actions {
     --ab-btn-radius: var(--ab-radius-pill);
     --ab-private-height: var(--ab-control-height-lg);
-
-    margin-block-start: calc(var(--ab-space) * 3);
   }
   /* Each button takes half the width, or a whole line once its label needs more. */
   .modal-alert > .modal-box > .modal-actions > * {

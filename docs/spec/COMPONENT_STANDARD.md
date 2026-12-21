@@ -83,7 +83,8 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 | State | Expressed with | Notes |
 |---|---|---|
 | Disabled | `disabled` attribute, or `aria-disabled="true"` when the element must stay focusable | No `-disabled` class. Every component you can use has one: it fades to `--ab-state-disabled-opacity` and stops answering hover, presses, glass, and drags. Text fields stay readable instead. A link or summary with `aria-disabled="true"` can't be followed or opened (with `@abgin/ui/auto`, not from the keyboard either). `disabled.e2e.ts` fails for an interactive component without it |
-| Pressed (toggle button) | `aria-pressed="true"` | A ring supplements the color cue in both appearances |
+| Pressed (toggle button) | `aria-pressed="true"` | A ring besides the color, in every style |
+| Read-only | `readonly` (text fields) | A dashed line; the text can still be selected and copied |
 | Selected | `aria-selected="true"` (tabs, options) | |
 | Current (navigation) | `aria-current="page"` or another token | |
 | Expanded | `aria-expanded="true"` on the controlling element | |
@@ -93,13 +94,43 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 | Hover, active, focus | `:hover`, `:active`, `:focus-visible` | `:hover` styles are wrapped in `@media (hover: hover)` |
 
 The `@abgin/css/utilities.css` entry includes `visually-hidden` for assistive-technology text, `skip-link`,
-`mirror-rtl` (glyphs that point along the inline axis), and `responsive` (a query container). They are not modifiers and
+`mirror-rtl` (glyphs that point along the inline axis), `responsive` (a query container), and
+`text-halo` (text of your own on the page itself, readable over a picture in Glass). They are not modifiers and
 combine with any component.
 
 Use native attributes such as `disabled`, `readonly`, `required`, and `checked` where appropriate.
 Navigation uses `aria-current`, disclosure behaviors maintain `aria-expanded`, and overlay styles
 follow `:popover-open` or `dialog[open]`. The component pages describe the visual cues for invalid,
 indeterminate, pressed, selected, and busy states.
+
+**Same job, same look.** A state looks the same in every component of a style, so people learn it once. Each one shows
+in at least two ways, and never by color or by depth alone. The colors below are primary, or the component's own color
+class; danger takes the error color.
+
+| What it says | Where | How it looks, in every style |
+|---|---|---|
+| On: a small thing | Checkbox, radio, toggle, chip, the current page number, the chosen day | It fills with the color, and its mark or label turns to the color's content. A toggle's knob also moves to the other end |
+| Chosen: a bigger thing | Tile, pressed button | It keeps its surface and gets a ring of the color |
+| Chosen, or where you are: a row | Menu, sidebar, tree, table | A soft wash, a 3px line of the color at the start, and heavier text (a table row keeps its weight) |
+| Chosen, or where you are: one of a few side by side | Segmented control, tabs, navbar | One mark stands at the chosen one (a thumb or a line), and its label takes the color |
+| Danger | Buttons, alerts, fields | The error color on the thing itself or on its icon. An invalid field also has a thicker line, an icon and a message |
+| Disabled | Everything you can use | It fades to `--ab-state-disabled-opacity` and loses most of its depth. A field stays readable: a flat box, a faint line and quiet text |
+| Read-only | Input, textarea | A flat box with a dashed line. The text keeps its full color |
+| New | Indicator, badge | A small dot or count in the error color, or in the color you give it |
+
+What each style adds:
+
+| Style | On: a small thing | Chosen: a bigger thing or a row | Side by side |
+|---|---|---|---|
+| Standard | A flat fill | The ring; the wash | A white thumb, or a line under the label |
+| Glass | A flat fill, tinted glass on a checkbox and a toggle | As in Standard | A lens of glass as the thumb |
+| Neumorphism | Filled and pressed in; the chosen day stands up | Pressed into the page, inside the ring or beside the line | A raised thumb in a tray |
+| Clay | A puffy bead of the color | The ring with a soft glow; a pastel row | A white puffy thumb in a groove |
+| Jelly | A drop of jelly of the color | The ring with a glow; a row tinted with the color | A drop of clear jelly as the thumb |
+| Skeuo | It lights up instead of filling: a ring of light, and the label glows | Lit from inside, with the same ring of light; a lit row | A raised key, its label lit |
+
+The soft look of a chip (`chip-soft`) keeps its surface when it is on, and gets the wash and a label in the color. The
+grouping check page of the playground (`gestalt.html#similarity`) shows all of this side by side.
 
 ### 2.6 Configuration attributes
 
@@ -189,6 +220,56 @@ fail when a component has neither the classes nor a reason.
 | toolbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
 
 Every other component takes both. A component that takes colors names its default in section 2.1.
+
+### 2.9 Surfaces and nesting
+
+1. A surface is a page, a region, a raised thing, or an overlay ([the surface ladder](DESIGN_TOKENS.md#the-surface-ladder)).
+   A component takes its level from the slots and has no fill, line, or shadow of its own.
+2. One edge has at most two cues: of a tint, a line, and a shadow, pick two.
+3. Groups nest at most two deep: a list in a card is fine, a card in a list in a card is not. Inside the second level,
+   part things with space or a separator.
+4. A line is a separator, a border, or a connector ([Lines](DESIGN_TOKENS.md#lines)), and never a gray of its own.
+
+### 2.10 One main action
+
+An area has one main action, and it is the only button there filled with a color. People see it first.
+
+1. An area is what people take in at one look: a dialog, a sheet, a card, a toolbar, a form, a hero, or a whole screen. A
+   button counts for the nearest area around it.
+2. The main action takes a color class with no look class: `btn btn-primary`, or `btn btn-error` when it deletes.
+3. The other actions are quiet: `btn`, `btn-ghost`, or a color with `btn-soft` or `btn-outline`.
+4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
+5. Actions behind a swiped row are the exception. Each has its color, since the color says which is which.
+
+The packages don't check this, and print no warning. A browser test checks every example and starter
+(`tests/browser/grouping.e2e.ts`). In the playground, `?focal=1` on the gallery and on the grouping check
+outlines every area with more than one main action.
+
+### 2.11 Grouping and emphasis
+
+What people see as one group, and what they see first, comes from a few cues. Each has one job, and a component uses the
+weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the same with examples.
+
+| Cue | Says | Where it is defined |
+|---|---|---|
+| Space | These belong together | The named [gaps](DESIGN_TOKENS.md#gaps) |
+| A tint, a line, a shadow | This is a region, a thing, or on top of the page | [Surfaces and nesting](#29-surfaces-and-nesting) |
+| A connector | These follow each other | [Lines](DESIGN_TOKENS.md#lines) |
+| The same color and shape | These do the same job | [Semantic colors](#21-semantic-colors), [States](#25-states) |
+| The one filled button | Start here | [One main action](#210-one-main-action) |
+| Moving together | This is one group | [Motion](#51-motion), rule 9 |
+
+1. **Space comes first.** The space around a group is at least twice the space inside it. Add a tint or a line only when
+   space can't do it, for example in a long list.
+2. **Every distance between two things has a name.** A component, a starter, and an example use `--ab-gap-tight` to
+   `--ab-gap-page`, or a [stack](../components/stack.md), and no length of their own. Padding inside a box is a multiple
+   of `--ab-space`. The lint rule `abgin/named-gap` holds the stylesheets to it. The space inside a drawing, such as the
+   bars of a chart, is free, and says so: `/* stylelint-disable-next-line abgin/named-gap -- between the bars */`.
+3. **One edge.** Text in one column starts on one line, with or without an icon in front of it.
+4. **One look for one job.** Two components that show the same state show it the same way. A new component takes the look
+   that exists.
+5. **Quiet first.** Muted text, plain buttons, and thin lines are the default. Color is for the main action, for what is
+   chosen, and for what needs attention.
 
 ## 3. Theme and appearance inheritance
 
@@ -411,6 +492,23 @@ Every component follows these rules:
 7. **Follow the direction.** Inline movement is multiplied by `--ab-direction-sign`, so it reverses in right-to-left pages.
 8. **Reduced motion always wins.** With `data-motion="reduced"` or the system setting, `--ab-motion-scale` is 0: movement
    stops, and only short fades remain.
+9. **A group moves as a group.** Items that come or go together take one direction and one curve, and each starts
+   `--ab-motion-stagger` (30 ms) after the one before it. The whole group is done within `--ab-duration-slow`, so a long
+   one follows more closely. What stays closes the gap on one spring. The content of a panel moves with the panel and has
+   no motion of its own.
+
+The items of a menu do this in the stylesheet, and toasts in `@abgin/ui/toast`. For lists of your own, `@abgin/core/motion`
+has three functions:
+
+```js
+import { enterTogether, leaveTogether, moveTogether } from "@abgin/core/motion";
+
+enterTogether(newRows); // rows you just added come in
+await leaveTogether(archived); // rows leave to the end side and are removed, and the rest close the gap
+moveTogether(list.children, () => list.append(row)); // rows glide to their new places after a change
+```
+
+When a framework owns the rows, pass `remove` to `leaveTogether` and change your data there.
 
 The unit tests check rules 1 and 2 for every stylesheet. The [design tokens](DESIGN_TOKENS.md#motion) list the durations,
 curves, and springs.

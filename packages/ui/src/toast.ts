@@ -4,6 +4,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import { createScope, type Scope } from "@abgin/core/lifecycle";
+import { moveTogether } from "@abgin/core/motion";
 import { rememberFocus, type FocusReturn } from "./focus.ts";
 
 export type ToastColor = "neutral" | "info" | "success" | "warning" | "error";
@@ -84,6 +85,13 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
   let memory: FocusReturn | null = null;
 
   const visible = (): Item[] => items.filter((i) => i.element);
+  /** The toasts that stay make room, or close the gap, as one. */
+  const glide = (change: () => void): void => {
+    moveTogether(
+      visible().flatMap((i) => i.element ?? []),
+      change,
+    );
+  };
 
   /** The page behind a modal dialog is inert: toasts go into the topmost one. */
   const host = (): HTMLElement => {
@@ -231,13 +239,15 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
     filling = null;
     if (own.disposed) return;
     const free = max - visible().length;
-    for (const item of items.filter((i) => !i.element).slice(0, Math.max(0, free))) {
-      open();
-      const loud = item.options.assertive ?? item.options.color === "error";
-      item.element = build(item);
-      (loud ? assertive : polite)?.append(item.element);
-      start(item);
-    }
+    glide(() => {
+      for (const item of items.filter((i) => !i.element).slice(0, Math.max(0, free))) {
+        open();
+        const loud = item.options.assertive ?? item.options.color === "error";
+        item.element = build(item);
+        (loud ? assertive : polite)?.append(item.element);
+        start(item);
+      }
+    });
   }
   function schedule(): void {
     if (filling !== null || own.disposed) return;
@@ -262,7 +272,9 @@ export function createToaster(scope: Scope, options: ToasterOptions = {}): Toast
       if (next) next.focus();
       else (memory ?? rememberFocus(doc)).restore();
     }
-    element?.remove();
+    glide(() => {
+      element?.remove();
+    });
     if (!visible().length) {
       memory = null;
       pause(false);

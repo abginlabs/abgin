@@ -9,7 +9,7 @@ body {
   display: grid;
   box-sizing: border-box;
   grid-template-areas: "top" "choices" "preview" "report" "code";
-  gap: 1.5rem;
+  gap: var(--ab-gap-group);
   inline-size: min(100%, 76rem);
   margin-inline: auto;
   padding: 1.5rem 1rem 3rem;
@@ -31,7 +31,7 @@ body {
 }
 
 #top h1 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--ab-gap-related);
   font-size: 2rem;
   line-height: 1.1;
 }
@@ -52,19 +52,19 @@ h2 {
 #choices {
   display: grid;
   grid-area: choices;
-  gap: 1rem;
+  gap: var(--ab-gap-group);
 }
 
 #choices .group {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 #choices legend {
-  margin-block-end: 0.5rem;
+  margin-block-end: var(--ab-gap-related);
   padding: 0;
   font-weight: 600;
 }
@@ -74,7 +74,7 @@ h2 {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 0.25rem 0.5rem;
+  gap: var(--ab-gap-tight) var(--ab-gap-related);
 }
 
 .color-row .field-label {
@@ -111,7 +111,7 @@ h2 {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.25rem 0.75rem;
+  gap: var(--ab-gap-tight) var(--ab-gap-related);
 }
 
 #corners .field-label {
@@ -127,7 +127,7 @@ h2 {
 
 .choice {
   display: grid;
-  gap: 0.375rem;
+  gap: var(--ab-gap-tight);
 }
 
 #start-over {
@@ -139,14 +139,14 @@ h2 {
 #preview {
   display: grid;
   grid-area: preview;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
 }
 
 .bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
 }
 
 .bar h2 {
@@ -155,7 +155,7 @@ h2 {
 
 #panes {
   display: grid;
-  gap: 1rem;
+  gap: var(--ab-gap-group);
 }
 
 @media (min-width: 44rem) {
@@ -191,7 +191,7 @@ h2 {
 }
 
 .pane-label {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--ab-gap-related);
   color: var(--ab-color-muted);
   font-size: 0.875rem;
   font-weight: 600;
@@ -199,13 +199,13 @@ h2 {
 
 .kit {
   display: grid;
-  gap: 1rem;
+  gap: var(--ab-gap-group);
 }
 
 .kit-head {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
 }
 
 .kit-head p,
@@ -221,7 +221,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
   margin: 0;
 }
 
@@ -230,7 +230,7 @@ h2 {
 #report {
   display: grid;
   grid-area: report;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
 }
 
 #summary {
@@ -240,7 +240,7 @@ h2 {
 
 #notes {
   display: grid;
-  gap: 0.25rem;
+  gap: var(--ab-gap-tight);
   margin: 0;
   padding-inline-start: 1.25rem;
   color: var(--ab-color-muted);
@@ -254,7 +254,7 @@ h2 {
   display: inline-block;
   inline-size: 0.875rem;
   block-size: 0.875rem;
-  margin-inline-end: 0.375rem;
+  margin-inline-end: var(--ab-gap-tight);
   border: var(--ab-border-width) solid var(--ab-color-border-strong);
   border-radius: 50%;
   background-color: var(--swatch);
@@ -279,7 +279,7 @@ h2 {
 #code {
   display: grid;
   grid-area: code;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
 }
 
 #code figure {

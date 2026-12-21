@@ -8,6 +8,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { createTheme, themeCss, type TokenData } from "../../packages/css/src/theme.ts";
 import { CSS, open } from "./helpers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -86,8 +87,13 @@ const PROPERTIES = [
   "transition-timing-function",
   "filter",
 ];
-async function looks(page: Page, css: readonly string[], html: string): Promise<string[]> {
-  await open(page, css, html);
+async function looks(page: Page, css: readonly string[], html: string, theme = ""): Promise<string[]> {
+  await open(page, css);
+  // The theme first, then the components, so none of them is still fading to its colors.
+  if (theme) await page.addStyleTag({ content: theme });
+  await page.evaluate((text) => {
+    document.body.innerHTML = text;
+  }, html);
   return page.locator("#look").evaluate((look, names) => {
     const all = [look, ...look.querySelectorAll("*")];
     return all.flatMap((el) =>
@@ -97,6 +103,98 @@ async function looks(page: Page, css: readonly string[], html: string): Promise<
       }),
     );
   }, PROPERTIES);
+}
+
+/** A theme of someone's own, made with @abgin/css/theme: it changes every color, the shadows and the corners. */
+const OWN = createTheme(
+  { primary: "#c2410c", secondary: "#0f766e", accent: "#be185d", grays: "warm", roundness: 1.5 },
+  JSON.parse(readFileSync(join(ROOT, "packages", "css", "dist", "tokens.json"), "utf8")) as TokenData,
+);
+/** Where that theme applies: in place of the built-in themes, by name, or by the system; and a built-in one inside. */
+const THEMED = [
+  { title: "in place of the light theme", css: themeCss(OWN), attribute: `data-theme="light"` },
+  { title: "in place of the dark theme", css: themeCss(OWN), attribute: `data-theme="dark"` },
+  { title: "in the system's dark mode", css: themeCss(OWN), attribute: `data-theme="auto"`, system: "dark" as const },
+  { title: "by name", css: themeCss(OWN, { name: "ocean" }), attribute: `data-theme="ocean"` },
+  { title: "by name, dark", css: themeCss(OWN, { name: "ocean" }), attribute: `data-theme="ocean-dark"` },
+  {
+    title: "by name, with the built-in dark theme inside",
+    css: themeCss(OWN, { name: "ocean" }),
+    around: `data-theme="ocean"`,
+    attribute: `data-theme="dark"`,
+  },
+];
+
+/** The small colored pieces that hold a word: a style paints light and shade on them, right behind the letters. */
+const PIECES: Readonly<Record<string, string>> = {
+  btn: `<button type="button" class="btn btn-COLOR">Now</button>`,
+  "btn-soft": `<button type="button" class="btn btn-soft btn-COLOR">Now</button>`,
+  badge: `<span class="badge badge-COLOR">Now</span>`,
+  "badge-soft": `<span class="badge badge-soft badge-COLOR">Now</span>`,
+  "badge-outline": `<span class="badge badge-outline badge-COLOR">Now</span>`,
+  avatar: `<span class="avatar avatar-COLOR">M</span>`,
+};
+const COLORS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "error"];
+
+/**
+ * The lowest contrast of the word in each `[data-piece]`, against the pixels behind it: a picture of the page with the
+ * words hidden, read where the letters are. Contrast from the CSS alone can't see a highlight drawn over the color.
+ */
+async function wordContrast(page: Page): Promise<Record<string, number>> {
+  const words = await page.locator("[data-piece]").evaluateAll((pieces) =>
+    pieces.map((piece) => {
+      const el = piece.firstElementChild as HTMLElement;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const box = range.getBoundingClientRect();
+      const paint = document.createElement("canvas").getContext("2d")!;
+      paint.fillStyle = getComputedStyle(el).color;
+      paint.fillRect(0, 0, 1, 1);
+      const color = [...paint.getImageData(0, 0, 1, 1).data];
+      // The height of the small letters: above and below them a line of text is empty.
+      // In pixels of the picture, which has more of them on a sharp screen.
+      const at = [box.x, box.y + box.height * 0.3, box.width, box.height * 0.45].map((v) =>
+        Math.round(v * devicePixelRatio),
+      );
+      return { name: (piece as HTMLElement).dataset["piece"]!, color, at };
+    }),
+  );
+  await page.addStyleTag({
+    content:
+      "[data-piece] * { color: transparent !important; text-shadow: none !important; transition: none !important }",
+  });
+  const picture = (await page.screenshot({ animations: "disabled" })).toString("base64");
+  return page.evaluate(
+    async ([data, list]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const paint = canvas.getContext("2d")!;
+      paint.drawImage(image, 0, 0);
+      const light = (rgb: number[]): number => {
+        const [r, g, b] = rgb.map((v) => (v <= 10.31475 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      return Object.fromEntries(
+        list.map(({ name, color, at }) => {
+          const pixels = paint.getImageData(at[0]!, at[1]!, at[2]!, at[3]!).data;
+          let lowest = 21;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const behind = [pixels[i]!, pixels[i + 1]!, pixels[i + 2]!];
+            const alpha = color[3]! / 255;
+            const word = light(behind.map((v, c) => color[c]! * alpha + v * (1 - alpha)));
+            const back = light(behind);
+            lowest = Math.min(lowest, (Math.max(word, back) + 0.05) / (Math.min(word, back) + 0.05));
+          }
+          return [name, Math.round(lowest * 100) / 100];
+        }),
+      );
+    },
+    [picture, words] as const,
+  );
 }
 
 /** Computed fill and shadow of the bar (a navbar) inside `selector`. */
@@ -118,6 +216,23 @@ for (const name of styles) {
           // Over black and over white, so whatever is behind a see-through surface, its text stays readable.
           expect(Math.min(contrast.black, contrast.white), `${role} text`).toBeGreaterThanOrEqual(4.5);
         }
+      });
+
+    for (const theme of ["light", "dark"])
+      test(`keeps the words on small colored pieces readable, light and shade included, ${theme}`, async ({ page }) => {
+        const pieces = Object.entries(PIECES).flatMap(([piece, html]) =>
+          COLORS.map((color) => `<div data-piece="${piece} ${color}">${html.replaceAll("COLOR", color)}</div>`),
+        );
+        await open(page, [CSS.standard, "/packages/css/dist/components/avatar.css", url(name)]);
+        await page.evaluate(
+          ([html, design, scheme]) => {
+            document.documentElement.dataset["theme"] = scheme;
+            document.body.innerHTML = `<div data-design="${design}" style="display: grid; grid-template-columns: repeat(8, 5.5rem); gap: 1rem; padding: 1rem">${html}</div>`;
+          },
+          [pieces.join(""), name, theme] as const,
+        );
+        const low = Object.entries(await wordContrast(page)).filter(([, contrast]) => contrast < 4.5);
+        expect(low).toEqual([]);
       });
 
     test("is opaque with reduced transparency, and has no backdrop in forced colors", async ({ page }) => {
@@ -191,6 +306,20 @@ for (const name of styles) {
           `<div data-theme="${theme}"><div data-design="${name}"><div data-design="standard" id="look">${KIT}</div></div></div>`,
         );
         expect(inside).toEqual(alone);
+      });
+
+    // The theme and the style sit on one element here, as on <html>: the style's colors take the place of the theme's
+    // there, and the region inside must still find the theme's.
+    for (const { title, css, around = "", attribute, system } of THEMED)
+      test(`a Standard region inside it keeps a theme of your own, ${title}`, async ({ page }) => {
+        if (system) await page.emulateMedia({ colorScheme: system });
+        const inner = `<div data-design="standard" id="look">${KIT}</div>`;
+        const wrap = (design: string): string => `<div ${around}><div ${attribute}${design}>${inner}</div></div>`;
+        const alone = await looks(page, [CSS.all, ...EXTRA], wrap(""), css);
+        const inside = await looks(page, [CSS.all, ...EXTRA, url(name)], wrap(` data-design="${name}"`), css);
+        expect(inside).toEqual(alone);
+        // The theme does change what is compared.
+        if (!around) expect(alone).not.toEqual(await looks(page, [CSS.all, ...EXTRA], wrap("")));
       });
   });
 }

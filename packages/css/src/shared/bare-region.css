@@ -1,0 +1,21 @@
+/* A group with no panel around it (CLASS of the component NAME), glass: over artwork its rows could not be read, so it gets
+   the fill of a region, opaque like a card. In a panel it stays bare: --ab-private-in-glass is empty inside glass, and
+   --ab-private-on-panel in a card and in a group that has the fill already. With the glass weight 0 the fill is clear. */
+.CLASS:where(:not([popover])) {
+  --ab-private-region-room: var(
+    --ab-private-in-glass,
+    var(--ab-private-on-panel, calc(var(--ab-space) * 2 * var(--ab-private-gw)))
+  );
+
+  border-radius: calc(var(--ab-radius-container) * var(--ab-private-gw));
+  background-color: var(
+    --ab-private-in-glass,
+    var(
+      --ab-private-on-panel,
+      color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+    )
+  );
+}
+.CLASS > :where(*) {
+  --ab-private-on-panel:;
+}

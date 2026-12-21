@@ -115,7 +115,7 @@
     position: absolute;
     inset-block: 25%;
     inset-inline-start: 0;
-    border-inline-start: var(--ab-border-width) solid var(--ab-color-border);
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   .stepper-input {

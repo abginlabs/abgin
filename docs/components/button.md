@@ -65,7 +65,7 @@ Element: `<button>`, `<a>`. JavaScript: none.
 |---|---|---|
 | Disabled | `disabled` | Faded, no pointer response |
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
-| Pressed | `aria-pressed="true"` | Darker, with a ring |
+| Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
 | Busy | `aria-busy="true"` | A spinner in the place of the icons, or before the label when there is no icon |
 
 To prevent duplicate form submissions, have the form's `submit` handler ignore new submissions while a request is pending.
@@ -117,7 +117,7 @@ Set them on a class of your own to change some buttons and not others:
 | Do | Don't |
 |---|---|
 | Start the label with a verb: "Save changes", "Send invoice". | Write "Click here" or "OK" when a verb would say more. |
-| Give each screen one primary button, for its main action. | Make every button colorful. Then nothing stands out. |
+| Give each area (a dialog, a card, a form, a screen) one filled button in a color, for its main action. | Make every button colorful. Then nothing stands out. |
 | Use `<a class="btn">` to go somewhere and `<button>` to do something. | Use a `<button>` with a click handler to open another page. |
 | Say what is missing when a button can't be used yet. | Turn a button off without saying why. |
 

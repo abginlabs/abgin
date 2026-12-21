@@ -15,9 +15,9 @@
 @layer abgin.components {
   .footer {
     --ab-footer-font-size: var(--ab-text-sm);
-    --ab-footer-padding: calc(var(--ab-space) * 10);
-    --ab-footer-gap: calc(var(--ab-space) * 8);
-    --ab-footer-link-gap: calc(var(--ab-space) * 2.5);
+    --ab-footer-padding: calc(var(--ab-gap-section) * 1.25);
+    --ab-footer-gap: var(--ab-gap-section);
+    --ab-footer-link-gap: var(--ab-gap-related);
     --ab-footer-column: 9rem;
     --ab-footer-brand-basis: 16rem;
     --ab-footer-brand-measure: 24rem;
@@ -72,13 +72,13 @@
     flex: 1 1 var(--ab-footer-brand-basis);
     flex-direction: column;
     align-items: start;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     max-inline-size: var(--ab-footer-brand-measure);
   }
   .footer-brand > :where(:first-child) {
     display: inline-flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-related);
     color: var(--ab-footer-strong);
     font-weight: var(--ab-weight-semibold);
   }
@@ -101,7 +101,7 @@
   }
 
   .footer-title {
-    margin: 0 0 calc(var(--ab-space) * 3);
+    margin: 0 0 var(--ab-gap-related);
     color: var(--ab-footer-strong);
     font-size: inherit;
     font-weight: var(--ab-weight-semibold);
@@ -157,32 +157,25 @@
 
   .footer-xs {
     --ab-footer-font-size: var(--ab-text-xs);
-    --ab-footer-padding: calc(var(--ab-space) * 6);
-    --ab-footer-gap: calc(var(--ab-space) * 5);
-    --ab-footer-link-gap: calc(var(--ab-space) * 1.5);
+    --ab-footer-padding: calc(var(--ab-gap-section) * 0.75);
+    --ab-footer-gap: var(--ab-gap-group);
+    --ab-footer-link-gap: var(--ab-gap-tight);
   }
   .footer-sm {
     --ab-footer-font-size: var(--ab-text-sm);
-    --ab-footer-padding: calc(var(--ab-space) * 8);
-    --ab-footer-gap: calc(var(--ab-space) * 6);
-    --ab-footer-link-gap: calc(var(--ab-space) * 2);
+    --ab-footer-padding: var(--ab-gap-section);
+    --ab-footer-gap: var(--ab-gap-group);
   }
   .footer-md {
     --ab-footer-font-size: var(--ab-text-sm);
-    --ab-footer-padding: calc(var(--ab-space) * 10);
-    --ab-footer-gap: calc(var(--ab-space) * 8);
-    --ab-footer-link-gap: calc(var(--ab-space) * 2.5);
+    --ab-footer-padding: calc(var(--ab-gap-section) * 1.25);
   }
   .footer-lg {
     --ab-footer-font-size: var(--ab-text-md);
-    --ab-footer-padding: calc(var(--ab-space) * 12);
-    --ab-footer-gap: calc(var(--ab-space) * 10);
-    --ab-footer-link-gap: calc(var(--ab-space) * 3);
+    --ab-footer-padding: calc(var(--ab-gap-section) * 1.5);
   }
   .footer-xl {
     --ab-footer-font-size: var(--ab-text-lg);
-    --ab-footer-padding: calc(var(--ab-space) * 16);
-    --ab-footer-gap: calc(var(--ab-space) * 12);
-    --ab-footer-link-gap: calc(var(--ab-space) * 3.5);
+    --ab-footer-padding: var(--ab-gap-page);
   }
 }

@@ -2,9 +2,6 @@
    are on are puffy beads of their color, with a glow of the color under them. */
 
 @layer abgin.design {
-  [data-design="clay"] .steps {
-    --ab-steps-track: var(--cl-groove);
-  }
   [data-design="clay"] .steps > li::before {
     border-color: transparent;
     box-shadow: var(--cl-sink-sm);

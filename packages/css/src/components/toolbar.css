@@ -3,8 +3,8 @@
 
 @layer abgin.components {
   .toolbar {
-    --ab-toolbar-gap: calc(var(--ab-space) * 1);
-    --ab-toolbar-padding: calc(var(--ab-space) * 1);
+    --ab-toolbar-gap: var(--ab-gap-tight);
+    --ab-toolbar-padding: var(--ab-gap-tight);
     --ab-private-toolbar-fill: var(--ab-surface-bar-fill, var(--ab-color-base-100));
     --ab-toolbar-bg: var(--ab-private-toolbar-fill);
     --ab-toolbar-border: var(--ab-surface-bar-edge, var(--ab-color-border));
@@ -34,11 +34,16 @@
     gap: var(--ab-toolbar-gap);
     min-inline-size: 0;
   }
+  /* Groups with no line between them stand apart by the space alone. The space is at the end, so a group that wraps onto
+     a new line starts at its edge. */
+  .toolbar > :where([role="group"]:has(+ :not([role="separator"])), :not([role="separator"]):has(+ [role="group"])) {
+    margin-inline-end: calc(var(--ab-gap-group) - var(--ab-toolbar-gap));
+  }
   .toolbar > :where([role="separator"]) {
     align-self: stretch;
     margin: 0;
     border: 0;
-    border-inline-start: var(--ab-border-width) solid var(--ab-color-border);
+    border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
     min-block-size: 1em;
   }
   .toolbar:where([aria-orientation="vertical"]),
@@ -46,10 +51,15 @@
     flex-flow: column nowrap;
     align-items: stretch;
   }
+  .toolbar:where([aria-orientation="vertical"])
+    > :where([role="group"]:has(+ :not([role="separator"])), :not([role="separator"]):has(+ [role="group"])) {
+    margin-inline-end: 0;
+    margin-block-end: calc(var(--ab-gap-group) - var(--ab-toolbar-gap));
+  }
   .toolbar:where([aria-orientation="vertical"]) > :where([role="separator"]) {
     min-block-size: 0;
     border-inline-start: 0;
-    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   .toolbar-xs {

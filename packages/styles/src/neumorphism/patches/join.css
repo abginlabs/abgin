@@ -3,9 +3,9 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .join {
-    gap: 0.3rem;
-    padding: 0.3rem;
-    border-radius: calc(var(--ab-radius-control) + 0.3rem);
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-tight);
+    border-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     box-shadow: var(--nm-sink-sm);
   }
   [data-design="neumorphism"] .join > .join-item {

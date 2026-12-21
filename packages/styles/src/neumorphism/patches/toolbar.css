@@ -4,11 +4,9 @@
 @layer abgin.design {
   @media not (forced-colors: active) {
     [data-design="neumorphism"] .toolbar > [role="separator"] {
-      border-inline-start-color: color-mix(in oklch, var(--nm-lo) 80%, transparent);
       box-shadow: 1px 0 0 var(--nm-hi);
     }
     [data-design="neumorphism"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
-      border-block-start-color: color-mix(in oklch, var(--nm-lo) 80%, transparent);
       box-shadow: 0 1px 0 var(--nm-hi);
     }
   }

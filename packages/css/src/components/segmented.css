@@ -8,8 +8,23 @@
     --ab-segmented-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-segmented-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-segmented-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-segmented-color: var(--ab-private-segmented-thumb, var(--ab-color-base-100));
-    --ab-segmented-content: var(--ab-color-base-content);
+    /* Lighter than the track in both appearances, so the thumb stands up from it. */
+    --ab-private-segmented-solid: light-dark(
+      var(--ab-color-base-100),
+      color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-200))
+    );
+    --ab-segmented-color: var(--ab-private-segmented-thumb, var(--ab-private-segmented-solid));
+    /* The chosen label takes the color, so on is told by the place of the thumb and by a color. In dark the thumb is
+       lighter than the page, so the label takes a little more of the text color. */
+    --ab-private-segmented-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
+    --ab-segmented-content: light-dark(
+      var(--ab-private-segmented-text),
+      color-mix(in oklab, var(--ab-color-base-content) 25%, var(--ab-private-segmented-text))
+    );
     --ab-segmented-inset: 2px;
     --ab-segmented-radius: var(--ab-radius-pill);
     --ab-segmented-shadow: var(--ab-surface-well-shadow, none);
@@ -197,7 +212,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--ab-space) * 1.5);
+    gap: var(--ab-gap-tight);
     min-inline-size: 0;
     min-block-size: max(calc(var(--ab-segmented-height) - var(--ab-segmented-inset) * 2), var(--ab-target-min));
     padding-inline: var(--ab-segmented-padding);

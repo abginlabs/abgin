@@ -25,12 +25,47 @@
     min-inline-size: 0;
   }
 
+  /* The items of a menu that opens come in from the top, one after another, as one group. From the fifth on they come
+     together, so a long menu is there as soon as a short one. */
+  :where([popover]) > .menu > :where(li),
+  .menu:where([popover]) > :where(li) {
+    --ab-private-turn: 4;
+
+    transition:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      translate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    transition-delay: calc(
+      min(var(--ab-motion-stagger) * var(--ab-private-turn), var(--ab-duration-slow) - var(--ab-duration-normal)) *
+        var(--ab-motion-scale)
+    );
+  }
+  .menu > :where(li:first-child) {
+    --ab-private-turn: 0;
+  }
+  .menu > :where(li:nth-child(2)) {
+    --ab-private-turn: 1;
+  }
+  .menu > :where(li:nth-child(3)) {
+    --ab-private-turn: 2;
+  }
+  .menu > :where(li:nth-child(4)) {
+    --ab-private-turn: 3;
+  }
+  @starting-style {
+    :where([popover]) > .menu > :where(li),
+    .menu:where([popover]) > :where(li) {
+      opacity: 0;
+      translate: 0 calc(var(--ab-space) * -2 * var(--ab-motion-scale));
+    }
+  }
+
   .menu-item {
     --ab-private-item: transparent;
+    --ab-private-menu-mark: 0.75em;
 
     display: flex;
     align-items: center;
-    gap: calc(var(--ab-space) * 2);
+    gap: var(--ab-gap-tight);
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: max(calc(var(--ab-menu-height) * 0.85), var(--ab-target-min));
@@ -92,8 +127,14 @@
   .menu-item:where([role="menuitemcheckbox"], [role="menuitemradio"])::before {
     content: "";
     flex: none;
-    inline-size: 0.75em;
-    block-size: 0.75em;
+    inline-size: var(--ab-private-menu-mark);
+    block-size: var(--ab-private-menu-mark);
+  }
+  /* The other items of such a menu keep the room of the mark, so all the names start on one edge. */
+  .menu:where(:has(> li > :is([role="menuitemcheckbox"], [role="menuitemradio"])))
+    > :where(li)
+    > .menu-item:where(:not([role="menuitemcheckbox"], [role="menuitemradio"])) {
+    padding-inline-start: calc(var(--ab-menu-padding) * 0.75 + var(--ab-private-menu-mark) + var(--ab-gap-tight));
   }
   .menu-item:where([role="menuitemcheckbox"][aria-checked="true"])::before {
     background-color: currentcolor;
@@ -133,7 +174,7 @@
     margin-block: var(--ab-menu-inset);
     margin-inline: 0;
     border: 0;
-    border-block-start: var(--ab-border-width) solid var(--ab-color-border);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }
 
   /* @sizes */
