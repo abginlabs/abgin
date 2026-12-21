@@ -1,0 +1,181 @@
+// The grouping check: one block for each Gestalt principle, made of real components, in every style, light and dark, at
+// full width and at a phone's. It is for looking at while the gaps, surfaces and lines are tuned, not a test. Every
+// choice lives in the address (?design=clay&theme=dark&density=compact&dir=rtl&width=phone#proximity) and changes in
+// place. Development only.
+
+import { DENSITIES } from "@abgin/core/config";
+import { createScope } from "@abgin/core/lifecycle";
+import { autoInit } from "@abgin/ui/auto";
+import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import {
+  applyLook,
+  DESIGNS,
+  loadEngine,
+  lookFrom,
+  searchOf,
+  THEMES,
+  uniquify,
+  type DesignName,
+  type PackEngine,
+  type ThemeName,
+} from "./gallery-shared.ts";
+import { BLOCKS, type Block } from "./gestalt-blocks.ts";
+
+const look = lookFrom(location.search);
+let phone = new URLSearchParams(location.search).get("width") === "phone";
+const root = document.documentElement;
+const find = (id: string): HTMLElement => {
+  const element = document.getElementById(id);
+  if (!element) throw new Error(`missing #${id}`);
+  return element;
+};
+const bar = find("bar");
+const main = find("blocks");
+
+// ---- The controls ----
+
+type Options = readonly (readonly [value: string, label: string])[];
+const words = (values: readonly string[]): Options =>
+  values.map((word) => [word, word.charAt(0).toUpperCase() + word.slice(1)]);
+
+function dial(name: string, label: string, options: Options, current: string): string {
+  const items = options
+    .map(
+      ([value, text]) =>
+        `<label class="segmented-item"><input type="radio" name="${name}" value="${value}"${value === current ? " checked" : ""} />${text}</label>`,
+    )
+    .join("");
+  return `<fieldset class="segmented segmented-sm" aria-label="${label}">${items}</fieldset>`;
+}
+
+const WIDTHS: Options = [
+  ["full", "Full width"],
+  ["phone", "Phone"],
+];
+const DIRECTIONS: Options = [
+  ["ltr", "Left to right"],
+  ["rtl", "Right to left"],
+];
+find("styles").innerHTML = dial("design", "Style", DESIGNS, look.design);
+find("dials").innerHTML = [
+  dial("theme", "Theme", words([...THEMES, "both"]), look.theme),
+  dial("width", "Width", WIDTHS, phone ? "phone" : "full"),
+  dial("density", "Density", words(DENSITIES), look.density),
+  dial("dir", "Direction", DIRECTIONS, look.dir),
+].join("");
+find("jumps").innerHTML = BLOCKS.map((b) => `<a class="chip chip-sm" href="#${b.id}">${b.name}</a>`).join("");
+
+// ---- The blocks ----
+
+let count = 0;
+
+function column(block: Block, theme: ThemeName): HTMLElement {
+  const box = document.createElement("div");
+  box.className = "s-theme";
+  box.dataset["theme"] = theme;
+  box.setAttribute("role", "group");
+  box.setAttribute("aria-label", `${block.name}, ${theme}`);
+  for (const [caption, html] of block.parts) {
+    const part = document.createElement("figure");
+    part.className = "s-part";
+    const label = document.createElement("figcaption");
+    label.textContent = caption;
+    const template = document.createElement("template");
+    template.innerHTML = `<div class="s-body">${html}</div>`;
+    drawIcons(template.content);
+    uniquify(template.content, `s${String(count++)}`);
+    part.append(label, template.content);
+    box.append(part);
+  }
+  return box;
+}
+
+function build(): void {
+  const shown = look.theme === "both" ? THEMES : [look.theme];
+  main.replaceChildren(
+    ...BLOCKS.map((block, i) => {
+      const section = document.createElement("section");
+      section.className = "s-block";
+      section.id = block.id;
+      section.setAttribute("aria-labelledby", `${block.id}-name`);
+      const head = document.createElement("header");
+      head.innerHTML = `<h2 id="${block.id}-name">${String(i + 1)}. ${block.name}</h2><p>${block.idea}</p><p class="s-look"><strong>Look for:</strong> ${block.look}</p>`;
+      const themes = document.createElement("div");
+      themes.className = "s-themes";
+      themes.append(...shown.map((theme) => column(block, theme)));
+      section.append(head, themes);
+      return section;
+    }),
+  );
+}
+
+/** Puts the look on the page and on each column, and in the address. */
+function show(): void {
+  applyLook(root, look, look.theme === "both" ? "auto" : look.theme);
+  main.dataset["width"] = phone ? "phone" : "full";
+  for (const box of main.querySelectorAll<HTMLElement>(".s-theme"))
+    applyLook(box, look, box.dataset["theme"] === "dark" ? "dark" : "light");
+  document.title = `${DESIGNS.find(([name]) => name === look.design)?.[1] ?? ""} · Grouping check`;
+  history.replaceState(null, "", `./gestalt.html${searchOf(look, phone ? { width: "phone" } : {})}${location.hash}`);
+  find("gallery-link").setAttribute("href", `./gallery.html${searchOf(look)}`);
+}
+
+let engine: ReturnType<PackEngine["start"]> | undefined;
+let loading = 0;
+async function startEngine(design: DesignName): Promise<void> {
+  engine?.light.stop();
+  engine = undefined;
+  const ticket = ++loading;
+  const loaded = await loadEngine(design);
+  if (ticket !== loading || !loaded) return;
+  engine = loaded.start(root, { follow: "none" });
+  if (look.light && engine.profile !== "none") engine.light.follow(engine.profile);
+}
+
+const scope = createScope();
+scope.listen(bar, "change", (event) => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+  // The block at the top of the window stays there while the ones above it change their height.
+  const below = bar.getBoundingClientRect().bottom + 8;
+  const anchor = [...main.children].find((block) => block.getBoundingClientRect().bottom > below)?.id ?? "";
+  const topOf = (): number => document.getElementById(anchor)?.getBoundingClientRect().top ?? 0;
+  const before = topOf();
+  switch (input.name) {
+    case "design":
+      look.design = input.value as DesignName;
+      look.picture = look.design === "glass";
+      void startEngine(look.design);
+      break;
+    case "theme":
+      look.theme = input.value as typeof look.theme;
+      build();
+      break;
+    case "density":
+      look.density = input.value as typeof look.density;
+      break;
+    case "dir":
+      look.dir = input.value as typeof look.dir;
+      break;
+    case "width":
+      phone = input.value === "phone";
+      break;
+  }
+  show();
+  scrollBy({ top: topOf() - before, behavior: "instant" });
+});
+// The links and forms on show go nowhere.
+scope.listen(main, "submit", (event) => {
+  event.preventDefault();
+});
+scope.listen(main, "click", (event) => {
+  if (event.target instanceof Element && event.target.closest('a[href="#blocks"]')) event.preventDefault();
+});
+
+build();
+show();
+void startEngine(look.design);
+void autoInit(scope).ready.then(() => {
+  root.dataset["ready"] = "true";
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
