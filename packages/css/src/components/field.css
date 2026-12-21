@@ -57,7 +57,14 @@
   }
   /* Under a control you type in, they start where its text starts: the edge of the text goes on down. */
   .field:where(
-      :has(> :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])))
+      :has(
+        > :is(
+          .input-group,
+          textarea,
+          select,
+          input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])
+        )
+      )
     )
     > :where(.field-hint, .field-error) {
     padding-inline-start: calc(var(--ab-private-padding, var(--ab-control-padding-md)) * 0.75 + var(--ab-border-width));
@@ -88,10 +95,21 @@
   }
 
   /* Required controls say so themselves; the mark is for sighted users. */
-  .field:where(:has(> :required, > .join > :required)) > .field-label::after {
+  .field:where(:has(> :required, > :is(.join, .input-group) > :required)) > .field-label::after {
     content: " *";
     content: " *" / "";
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
+  }
+
+  /* The word for what may stay empty: <span class="field-optional">Optional</span> in the label. */
+  .field-optional {
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font-weight: var(--ab-weight-regular);
+  }
+
+  /* The error shows by itself: only while the control is wrong, and not before someone was there. */
+  .field-validate:where(:not(:has(:user-invalid, [aria-invalid="true"]))) > .field-error {
+    display: none;
   }
 
   /* A control beside its label: <label class="field field-inline"><input class="checkbox" type="checkbox"> ... */
@@ -118,7 +136,7 @@
   .field-inline:where(:has(> :disabled)) {
     cursor: not-allowed;
   }
-  .field:where(:disabled, :has(> :disabled)) > .field-label,
+  .field:where(:disabled, :has(> :disabled, > .input-group > :disabled)) > .field-label,
   .field-inline:where(:has(> :disabled)) > .field-label {
     color: var(--ab-color-muted);
   }

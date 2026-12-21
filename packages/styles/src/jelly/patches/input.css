@@ -5,13 +5,25 @@
   [data-design="jelly"] .input {
     --ab-input-radius: var(--jl-pill);
   }
+  /* An input group around several lines has the corners of a textarea. */
+  [data-design="jelly"] .input:has(textarea) {
+    --ab-input-radius: calc(var(--ab-radius-control) * 1.6);
+  }
   @media not (prefers-contrast: more) {
     [data-design="jelly"]
-      .input:not(:user-invalid, [aria-invalid="true"], [readonly], :disabled, [aria-disabled="true"]) {
+      .input:not(
+        :user-invalid,
+        [aria-invalid="true"],
+        [readonly],
+        :disabled,
+        [aria-disabled="true"],
+        :has(:user-invalid, [aria-invalid="true"]),
+        :has([readonly], :disabled)
+      ) {
       border-color: color-mix(in oklch, var(--ab-input-border) 45%, transparent);
     }
   }
-  [data-design="jelly"] .input:is(:user-invalid, [aria-invalid="true"]) {
+  [data-design="jelly"] .input:is(:user-invalid, [aria-invalid="true"], :has(:user-invalid, [aria-invalid="true"])) {
     --ab-private-input-ring: var(--jl-sink), inset 0 0 0 1px var(--ab-input-border);
   }
   [data-design="jelly"] .input-ghost {
