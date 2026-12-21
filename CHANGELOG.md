@@ -11,6 +11,10 @@
   grows with its text. `@abgin/ui/input-rules` ticks off what a password needs while people type.
 - `field-validate` shows an error only once a field is wrong, and `@abgin/ui/field` writes it in your words.
   `field-optional` is a quiet "Optional" for a label.
+- `@abgin/ui/input-format` writes numbers, money, dates, times, phones, cards and postcodes the way people read them
+  while they type, in the marks and calendar of the language, and the form still gets the plain value. `data-mask` is a
+  pattern of your own. Persian and Arabic digits are read everywhere. Without the script the field is the browser's own.
+  See [typing with a format](docs/components/input-group.md#typing-with-a-format).
 - Fields have eight looks: `field-box` (the default), `field-filled`, `field-outline`, `field-underline`, `field-ghost`,
   `field-solo`, `field-solo-filled` and `field-solo-inverted`. One class on a control, a group, a `.field` or a whole
   form gives every field in it the look: inputs, textareas, selects, comboboxes, searches, steppers, file inputs, code

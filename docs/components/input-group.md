@@ -145,6 +145,79 @@ see that the field is empty. An example in the placeholder shows once the field 
 check once the text matches. The bar fills up with them. It only shows: put the same rules in the `pattern` and
 `minlength` of the input, and check again on your server.
 
+## Typing with a format
+
+`@abgin/ui/input-format` writes numbers, money, dates, times, phones, cards and postcodes the way people read them while
+they type, and the form still gets the plain value. People see `1,234.50`, and the form sends `1234.50`. Put
+`input-format` on the control and `data-format` on it to say what it holds.
+
+```html
+<div class="field">
+  <label class="field-label" for="price">Price</label>
+  <div class="input input-group">
+    <span class="input-currency"></span>
+    <input id="price" name="price" class="input-format" type="number" data-format="money" data-currency="EUR" />
+  </div>
+</div>
+```
+
+Without the script the control is what its `type` says: a number, date or time field of the browser, which still works
+and sends the same value. A plain input works on its own too: `<input class="input input-format" data-format="phone">`.
+
+| `data-format` | What people see | What the form gets |
+|---|---|---|
+| `number` | `1,234`, in the marks of the language | `1234` |
+| `money` | `1,234.50`, with the decimals of the currency | `1234.50` |
+| `date` | `12/21/2026`, `21.12.2026`, `1405/09/30`, in the order and calendar of the language | `2026-12-21` |
+| `time` | `09:30` | `09:30` |
+| `expiry` | `12/28`, the end of a card | `12/28` |
+| `phone` | `+98 912 345 6789` | `+989123456789` |
+| `card` | `4242 4242 4242 4242`, or 4-6-5 for American Express | `4242424242424242` |
+| `postcode` | `K1A 0B1`, with the country from `data-country` or the `lang` | `K1A 0B1` |
+
+**Numbers and money.** The groups and the decimal mark are those of the nearest `lang`: `1.234,50` on a German page. A
+minus is there only where `min` is below zero. A number has as many decimals as its `step` (or `data-decimals`), and
+money as many as its currency. The arrow keys go up and down by the `step`. An `input-currency` in the same group gets
+the symbol, on the side where the language writes it. A pasted price such as `$1,234.56` or `1.234,56 €` comes out right
+whatever the marks of the page.
+
+**Patterns.** `data-mask` is a pattern of your own: `#` is a digit, `A` a letter, `*` either, and any other character
+stands there by itself. Write `\#`, `\A` or `\*` for one of those three, and put a `?` before the part that can be left
+out. `data-mask="\A\B-####"` writes `AB-1042`. Phones, cards and postcodes have patterns already: a phone finds its
+pattern from the country code typed, a card from its first digits, and a postcode from the country (17 countries; others
+take capital letters and digits). An `input-brand` in the same group shows the brand of the card, as its name or as the
+picture with the same `data-brand` inside it. The fixed characters come by themselves while you type, Backspace goes over
+them, and the caret stays with what you typed.
+
+```html
+<div class="input input-group" dir="ltr">
+  <select class="input-addon" aria-label="Country code">
+    <option data-mask="### ### ####">+1</option>
+    <option data-mask="## ## ## ## ##">+33</option>
+  </select>
+  <input class="input-format" type="tel" name="phone" aria-label="Phone" />
+</div>
+```
+
+A `<select>` in the same group can pick the pattern: the `data-mask` of its chosen option. The number stays as typed and
+takes the pattern of the new country.
+
+**Dates and times.** A 4 for a month can only be 04, so its zero comes by itself, and so does the mark after it. Two digits
+of a year are this century. The placeholder shows the order of the language, with the last day of this year. A day that
+does not exist sends nothing and is wrong.
+
+**Persian and Arabic digits.** Digits typed as ۱۲۳ or ١٢٣ are read as 123 in every format. `data-digits="native"` also
+shows the digits of the language: `۲٬۴۵۰٬۰۰۰` on a Persian page. A form gets the digits 0 to 9 either way. A Persian page
+types a date in the Persian calendar and sends the same `2026-12-21` as any other.
+
+**What is wrong.** `min`, `max` and `step` work as on the browser's own fields, and a pattern that is not finished is
+wrong too. The words are the browser's, or the field's own: `data-min`, `data-max`, `data-step` and `data-pattern` on the
+[field](field.md). A browser without a date or time field of its own says that a day is out of range in the words for
+a wrong format, unless the field gives its own.
+
+**In a script.** Each change fires `abgin:value` on the input, with `detail.value` (what the form gets) and `detail.text`
+(what people see). `readValue(input)` gives the plain value, and `writeValue(input, "2026-12-21")` shows one.
+
 ## States
 
 | State | How to set it | What you see |
@@ -159,8 +232,8 @@ check once the text matches. The bar fills up with them. It only shows: put the 
 
 ## Classes
 
-Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: optional, `@abgin/ui/input-group`, and
-`@abgin/ui/input-rules` for password rules.
+Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: optional, `@abgin/ui/input-group`,
+`@abgin/ui/input-rules` for password rules, and `@abgin/ui/input-format` for typing with a format.
 
 | Class | Meaning |
 |---|---|
@@ -174,7 +247,7 @@ Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: 
 | `input-copy` | A button that copies the text |
 | `input-count` | How much is written |
 | `input-rules` | A list of what a password needs |
-| `input-format` | A control that `@abgin/ui/input-format` writes while you type: numbers, money, dates, phones and cards |
+| `input-format` | A control that `@abgin/ui/input-format` writes while you type: numbers, money, dates, phones and cards. See [Typing with a format](#typing-with-a-format) |
 | `input-currency` | The currency symbol the script finds out |
 | `input-brand` | The brand of a card number, which the script finds out |
 | `input-group-check` | Shows the check by itself |
@@ -236,7 +309,9 @@ The box follows the [tokens of an input](input.md#customize-it).
 ## Direction
 
 Start and end follow the direction of the page. `https://`, `+49` and other text in an addon keep their own order. For a
-phone number set `dir="ltr"` on the group, so the country code stays in front.
+phone number set `dir="ltr"` on the group, so the country code stays in front of the number, in the order a phone number
+is written, also on a page that reads from right to left. Numbers, money and dates on such a page start at the right as
+other text does, and the currency stands where the language writes it.
 
 ## Standard and glass
 
