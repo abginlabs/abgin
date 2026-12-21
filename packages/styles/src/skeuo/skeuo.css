@@ -444,7 +444,7 @@
     :where(
       .card:not(.card-soft, .card-outline),
       .stat,
-      .modal,
+      .modal-box,
       .sheet,
       .drawer,
       .toast,
