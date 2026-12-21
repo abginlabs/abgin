@@ -134,6 +134,11 @@ Glass as the first two packs ([D-113](DECISIONS.md)). Each step is checked befor
 8. Write the guides: design languages, and how to write a pack. (Done: [DESIGN_LANGUAGES.md](DESIGN_LANGUAGES.md) and
    [PACKS.md](PACKS.md). Following the pack guide with a see-through pack showed that the conformance test refused
    the reduced transparency rules the guide asks for; it accepts them now, and Frosty joins Legible as a test pack.)
+9. Ship four styles that redraw the components, in a package of their own, `@abgin/styles`, as a preview:
+   Neumorphism, Clay, Jelly and Skeuo, each with a motion profile and an optional engine for the moving light. Gate:
+   the styles conformance test in four browsers, a Standard region inside a style that looks and moves as Standard,
+   the Tailwind plugin and the class prefix drawing the same as the CSS, and the size budgets. (Done in 0.3.0:
+   [STYLES.md](STYLES.md).)
 
 ## Phase gate
 
