@@ -1,8 +1,9 @@
 // The rows of a data table that has many: search and filters above it, pages below it, what it says when nothing is left,
-// and gray rows while it loads. data-table.ts loads this for a table that has one of them.
+// and rows of skeletons while it loads (.skeleton, with a stylesheet of its own). data-table.ts loads this for a table that has one of them.
 // It works on the rows that are in the page. With `data-rows="server"` it changes none of them: it sends `abgin:rows`, and
 // the application puts in the rows it got and says in `data-total` how many there are in all.
 
+import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import type { Announcer } from "./announce.ts";
 import {
@@ -21,6 +22,12 @@ import {
 
 /** An application that asks a server gets a search when the typing pauses, not one for each letter. */
 const PAUSE = 250;
+
+/** Skeletons for more rows than this are more than anybody sees. */
+const MOST = 30;
+
+/** The cells at the start of a row that hold no value. */
+const CONTROLS = ["-select", "-open"];
 
 /** How a word is compared: without case and accents, with the Persian and Arabic forms of a letter and of a digit as one. */
 const fold = (text: string): string =>
@@ -112,49 +119,69 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     if (held) pages.querySelector<HTMLElement>("[aria-current]")?.focus();
   };
 
-  /** Gray rows while the first ones load. Rows that are there already turn gray themselves (data-table.css). */
-  const wait = (busy: boolean, size: number): void => {
+  /** While it loads, rows of skeletons stand in for `shown`, or for a page of rows when there are none yet. */
+  const wait = (busy: boolean, shown: readonly HTMLTableRowElement[], size: number): void => {
     const waiting = classOf(element, "-waiting");
     const old = table.querySelectorAll(waiting);
     const body = table.tBodies[0];
-    if (!busy || itemsOf(table).length) {
+    if (!busy || !body) {
       for (const row of old) row.remove();
       return;
     }
-    if (old.length || !body) return;
-    for (let i = Math.min(size || 5, 10); i > 0; i--) {
-      const row = body.insertRow();
+    if (old.length) return;
+    const heads = [...(table.tHead?.rows[0]?.cells ?? [])];
+    const count = Math.min(shown.length || size || 5, MOST);
+    const rows = Array.from({ length: count }, (_, i) => {
+      const row = doc.createElement("tr");
       row.className = waiting.slice(1);
       row.setAttribute("aria-hidden", "true");
+      // As tall as the row it stands in for, so nothing below it moves.
+      const height = shown[i]?.getBoundingClientRect().height;
+      if (height) row.style.blockSize = `${String(height)}px`;
       let title = true;
-      for (const head of table.tHead?.rows[0]?.cells ?? []) {
+      for (const [column, head] of heads.entries()) {
         const cell = row.insertCell();
+        const real = shown[i]?.cells[column];
         cell.className = head.className;
-        cell.textContent = "\u00a0";
         const from = head.dataset["from"];
         if (from) cell.dataset["from"] = from;
-        // On a phone the first value is the title of its block, which has no label.
-        if (title && !cell.matches(`${classOf(element, "-select")}, ${classOf(element, "-open")}`)) {
-          cell.dataset["label"] = "";
-          title = false;
+        if (cell.matches([...CONTROLS, "-fit"].map((name) => classOf(element, name)).join())) {
+          // Nothing shows here, but the column stays as wide as what it holds.
+          const room = doc.createElement("span");
+          const held = real?.firstElementChild as HTMLElement | null | undefined;
+          room.style.display = "inline-block";
+          room.style.inlineSize = `${String(held?.offsetWidth ?? 0)}px`;
+          cell.append(room);
+          continue;
         }
+        // The skeleton takes the length of its text: of the real value, or of the title of the column.
+        const bar = doc.createElement("span");
+        bar.className = `${readPrefix(doc.documentElement)}skeleton`;
+        bar.textContent = (real ?? head).textContent.trim();
+        if (bar.textContent) cell.append(bar);
+        // On a phone the first value is the title of its block, which has no label.
+        if (title) cell.dataset["label"] = "";
+        title = false;
       }
-    }
+      return row;
+    });
+    body.append(...rows);
   };
 
   const apply = (): void => {
     const rows = itemsOf(table).filter((row) => !row.hidden || out.has(row));
     const busy = element.getAttribute("aria-busy") === "true";
     const size = foot ? pageSize(element) || 10 : 0;
-    wait(busy, size);
     const left = isServer(element) ? rows : matching(rows);
     const total = isServer(element) ? Number(element.dataset["total"] ?? left.length) : left.length;
     const count = size ? Math.max(1, Math.ceil(total / size)) : 1;
     const page = Math.min(pageOf(element), count);
     const first = size * (page - 1);
-    const shown = new Set(isServer(element) || !size ? left : left.slice(first, first + size));
+    const shown = isServer(element) || !size ? left : left.slice(first, first + size);
+    wait(busy, shown, size);
+    const visible = new Set(busy ? [] : shown);
     for (const row of rows) {
-      const hide = !shown.has(row);
+      const hide = !visible.has(row);
       if (hide) out.add(row);
       else out.delete(row);
       if (row.hidden !== hide) row.hidden = hide;
@@ -217,11 +244,10 @@ export function dataTableRows(element: HTMLElement, table: HTMLTableElement, sco
     if (field.matches(`select${classOf(element, "-size")}`)) change("page", 1);
     else if (tools?.contains(field) && field.dataset["column"]) change("filter", 1);
   });
-  // The gray bars breathe together, also in a column that showed up later than the others.
+  // The skeletons breathe together, also in a column that showed up later than the others.
   scope.listen(element, "animationstart", (event) => {
-    if (!element.matches('[aria-busy="true"]')) return;
-    const cell = event.target as HTMLElement;
-    if (cell.matches("td, th")) for (const each of cell.getAnimations({ subtree: true })) each.startTime = 0;
+    const bar = event.target as HTMLElement;
+    if (bar.closest(classOf(element, "-waiting"))) for (const each of bar.getAnimations()) each.startTime = 0;
   });
   // The cross of a search field resets its form, and the field is empty only after the event.
   scope.listen(element, "reset", () => {
