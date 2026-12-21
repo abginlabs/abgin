@@ -11,6 +11,7 @@ export const toolbar: Behavior = /* @__PURE__ */ defineBehavior({
   setup(element, scope) {
     rovingFocus(element, scope, {
       items: ITEMS,
+      later: true,
       orientation: () => (element.getAttribute("aria-orientation") === "vertical" ? "vertical" : "horizontal"),
       owns: (item) => {
         const nested = item.closest('[popover], dialog, [role="toolbar"]');

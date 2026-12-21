@@ -5,6 +5,7 @@
 import type { Scope } from "@abgin/core/lifecycle";
 import { directionOf } from "./direction.ts";
 import { navigationIndex, navigationIntent, usesArrowKeys, type Orientation } from "./keyboard.ts";
+import { together } from "./together.ts";
 
 const CANDIDATES =
   'a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, iframe, audio[controls], ' +
@@ -85,6 +86,8 @@ export interface RovingOptions {
   readonly owns?: (item: HTMLElement) => boolean;
   /** Whether navigation continues at the other end (default `true`). */
   readonly wrap?: boolean;
+  /** Finds the first Tab stop together with the other components a page starts with, a moment after this call. */
+  readonly later?: boolean;
   /** Called after the user moved to an item with the keyboard. */
   readonly onMove?: (item: HTMLElement) => void;
 }
@@ -104,7 +107,7 @@ export interface Roving {
  * stay there). Everything is released with the scope, and `tabindex` attributes are restored.
  */
 export function rovingFocus(container: HTMLElement, scope: Scope, options: RovingOptions): Roving {
-  const { items, orientation = "horizontal", owns = () => true, wrap = true, onMove } = options;
+  const { items, orientation = "horizontal", owns = () => true, wrap = true, later = false, onMove } = options;
   const original = new Map<HTMLElement, string | null>();
   let current: HTMLElement | null = null;
 
@@ -186,7 +189,15 @@ export function rovingFocus(container: HTMLElement, scope: Scope, options: Rovin
     original.clear();
     current = null;
   });
-  update();
+  if (later)
+    together(() => {
+      if (scope.disposed) return undefined;
+      const all = list();
+      return () => {
+        apply(preferred(all), all);
+      };
+    });
+  else update();
 
   return {
     get current() {
