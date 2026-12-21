@@ -118,6 +118,9 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   `css-empty` 2950 → 3050 B, `css-app-form` 8100 → 8400 B, `css-app-dashboard` 6650 → 6850 B, `css-app-workspace`
   8750 → 9050 B, `css-standard` 17050 → 17500 B, `css-all` 20200 → 20750 B, `tailwind-all` 18200 → 18850 B,
   `tailwind-all-glass` 23350 → 24150 B, `tailwind-all-clay` 26850 → 28250 B.
+- 2026-12-21, `css-menu` 1100 → 1200 B, `app-standard` 18250 → 18400 B: the items of a menu come in as a group.
+  `js-toast` 3100 → 3400 B: toasts make room and close a gap together. `css-tabs` 1350 → 1400 B, `css-glass-lite`
+  3250 → 3300 B: text on the page itself stays readable over a picture in Glass.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.
