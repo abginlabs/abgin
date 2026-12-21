@@ -92,10 +92,25 @@ export interface Look {
   light: boolean;
   /** Jelly's mode: see-through (the default) or solid gummy color. */
   jelly: JellyMode;
+  /** The look of every field, one of FIELD_LOOKS: a field-* class on the root, as an app puts it on a form. */
+  field: FieldLook;
 }
 
 export const JELLY_MODES = ["transparent", "opaque"] as const;
 export type JellyMode = (typeof JELLY_MODES)[number];
+
+/** The looks of a field, field-* classes: on a field, or on a form for all in it. */
+export const FIELD_LOOKS = [
+  "box",
+  "filled",
+  "outline",
+  "underline",
+  "ghost",
+  "solo",
+  "solo-filled",
+  "solo-inverted",
+] as const;
+export type FieldLook = (typeof FIELD_LOOKS)[number];
 
 const pick = <T extends string>(values: readonly T[], value: string | null, fallback: T): T =>
   values.find((v) => v === value) ?? fallback;
@@ -116,6 +131,7 @@ export function lookFrom(search: string): Look {
     picture: q.has("picture") ? q.get("picture") !== "off" : design === "glass",
     light: q.get("light") === "on",
     jelly: pick(JELLY_MODES, q.get("jelly"), "transparent"),
+    field: pick(FIELD_LOOKS, q.get("field"), "box"),
   };
 }
 
@@ -130,6 +146,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   if (look.picture !== (look.design === "glass")) q.set("picture", look.picture ? "on" : "off");
   if (look.light) q.set("light", "on");
   if (look.jelly !== "transparent") q.set("jelly", look.jelly);
+  if (look.field !== "box") q.set("field", look.field);
   for (const [name, value] of Object.entries(extra)) q.set(name, value);
   return q.size ? `?${q.toString()}` : "";
 }
@@ -153,23 +170,8 @@ export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "aut
   if (look.shape === "regular") root.removeAttribute("data-shape");
   if (look.density === "regular") root.removeAttribute("data-density");
   root.classList.toggle("picture", look.picture);
+  for (const each of FIELD_LOOKS) root.classList.toggle(`field-${each}`, each === look.field && each !== "box");
 }
-
-/** The looks of a field, field-* classes: they sit on the field, or on a form for all in it. */
-export const FIELD_LOOKS = ["box", "filled", "outline", "underline", "ghost", "solo", "solo-filled", "solo-inverted"];
-/** The components that take one. */
-export const LOOK_TAKERS = [
-  "field",
-  "input",
-  "input-group",
-  "textarea",
-  "select",
-  "combobox",
-  "search",
-  "stepper",
-  "code-entry",
-  "file-input",
-];
 
 export interface Choice {
   readonly color?: string;
@@ -177,8 +179,6 @@ export interface Choice {
   readonly variant?: string;
   readonly shape?: string;
   readonly option?: string;
-  /** The look of the fields: one of FIELD_LOOKS. */
-  readonly look?: string;
   readonly state?: string;
   /** Show the menus, popovers and dialogs open, in place, so they can be looked at without clicking. */
   readonly open?: boolean;
@@ -207,7 +207,6 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
     if (choice.shape !== undefined) swap(element, m.shape, choice.shape);
     if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
   }
-  if (choice.look) for (const child of root.children) child.classList.add(`field-${choice.look}`);
   if (choice.state) s.states?.[choice.state]?.(root);
   // Clay's own pictures, where a picture belongs; they show only in Clay.
   dress(root);
