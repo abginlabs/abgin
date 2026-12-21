@@ -8,13 +8,12 @@
     --ab-segmented-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-segmented-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-segmented-font-size: var(--ab-private-text, var(--ab-control-text-md));
-    --ab-segmented-color: var(
-      --ab-private-segmented-thumb,
-      light-dark(
-        var(--ab-color-base-100),
-        color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-200))
-      )
+    /* Lighter than the track in both appearances, so the thumb stands up from it. */
+    --ab-private-segmented-solid: light-dark(
+      var(--ab-color-base-100),
+      color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-200))
     );
+    --ab-segmented-color: var(--ab-private-segmented-thumb, var(--ab-private-segmented-solid));
     /* The chosen label takes the color, so on is told by the place of the thumb and by a color. */
     --ab-segmented-content: color-mix(
       in oklab,
