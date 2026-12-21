@@ -24,7 +24,12 @@ export default defineConfig({
   forbidOnly: CI,
   retries: 0,
   outputDir: "test-results/browser",
-  reporter: [["list"], ["json", { outputFile: "test-results/browser-results.json" }]],
+  // On CI the github reporter also writes each failure as an annotation of the run, which anyone can read without signing in.
+  reporter: [
+    ...(CI ? [["github"] as const] : []),
+    ["list"],
+    ["json", { outputFile: "test-results/browser-results.json" }],
+  ],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "off",
