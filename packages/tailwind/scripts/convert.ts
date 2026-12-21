@@ -283,6 +283,8 @@ export interface Subject {
   readonly classes: readonly string[];
   readonly element: string | null;
   readonly pseudoElement: string | null;
+  /** The design whose region the selector starts with (`[data-design="clay"] .btn`): rules of two designs never meet. */
+  readonly design?: string | null;
 }
 
 /** What the selector styles: the last compound's classes, element type, and pseudo-element. */
@@ -294,7 +296,13 @@ export function subject(selector: Complex): Subject {
   const compound = selector.slice(start);
   const pseudo = compound.find((p) => p.kind === "pseudo" && p.element);
   const type = compound.find((p) => p.kind === "simple" && p.element);
+  const first = selector[0];
+  const design =
+    first?.kind === "attribute" && first.name === "data-design"
+      ? (/^="([^"]*)"$/.exec(first.rest.trim())?.[1] ?? null)
+      : null;
   return {
+    design,
     classes: requiredClasses(compound),
     element: type?.kind === "simple" ? (type.element ?? null) : null,
     pseudoElement: pseudo?.kind === "pseudo" ? pseudo.name.replace(/^:+/, "::") : null,
@@ -350,6 +358,12 @@ export interface Rule {
   readonly layer: number;
   /** The component (or another source) the rule belongs to. */
   readonly group: string;
+  /**
+   * Rules of two groups of one family may come in any order when their specificity is equal, as two components of
+   * @abgin/css may (the default family); rules of two families keep the order of the style sheet. Each style of
+   * @abgin/styles is a family of its patches, and its base rules are one of their own.
+   */
+  readonly family?: string;
   /** The class Tailwind registers the rule under; rules of one class keep their order. */
   readonly key: string;
   /** Source order within the complete style sheet. */
@@ -393,6 +407,7 @@ export function propertyGroup(property: string): string {
  */
 export function canMeet(a: Subject, b: Subject, exclusive: ReadonlyMap<string, string>): boolean {
   if (a.pseudoElement !== b.pseudoElement) return false;
+  if (a.design && b.design && a.design !== b.design) return false;
   if (a.element && b.element && a.element !== b.element) return false;
   const families = new Map<string, string>();
   for (const cls of [...a.classes, ...b.classes]) {
@@ -442,7 +457,8 @@ export function cascadeLevels(rules: readonly Rule[], exclusive: ReadonlyMap<str
     if (!a || !b || !canMeet(a.subject, b.subject, exclusive)) return;
     const bySpecificity = compareSpecificity(a.specificity, b.specificity);
     // Within a layer, the order of two components does not matter; only their specificity does.
-    if (a.layer === b.layer && a.group !== b.group && bySpecificity === 0) return;
+    if (a.layer === b.layer && a.group !== b.group && (a.family ?? "") === (b.family ?? "") && bySpecificity === 0)
+      return;
     const bWins = a.layer !== b.layer ? b.layer > a.layer : bySpecificity !== 0 ? bySpecificity < 0 : b.order > a.order;
     const [winner, loser] = bWins ? [j, i] : [i, j];
     const w = rules[winner];

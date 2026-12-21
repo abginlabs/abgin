@@ -10,14 +10,11 @@
 
 import { motionScale } from "@abgin/core/motion";
 import { watchCounts } from "../shared/counts.ts";
-import { inStyle, once, playOnce } from "../shared/dom.ts";
+import { inStyle, once, playOnce, prefixOf, withPrefix } from "../shared/dom.ts";
 import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts";
 import { watchDrags } from "../shared/stretch.ts";
 
 export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
-
-/** Whether Jelly is the style in force where `element` is. */
-const inJelly = (element: Element): boolean => inStyle(element, "jelly");
 
 /** A count that changed jiggles: it swells, rocks from side to side and settles. */
 function jiggle(badge: HTMLElement): void {
@@ -79,11 +76,16 @@ function land(toggle: HTMLElement): void {
 
 /** Quick taps and presses from the keyboard wobble; a toggle that changes lands. */
 function watchPresses(doc: Document): void {
+  const prefix = prefixOf(doc);
+  const pieces = withPrefix(PIECES, prefix);
+  const toggles = withPrefix(".toggle", prefix);
+  /** Whether Jelly is the style in force where `element` is. */
+  const inJelly = (element: Element): boolean => inStyle(element, "jelly", prefix);
   const downs = new WeakMap<Element, number>();
   doc.addEventListener(
     "pointerdown",
     (event) => {
-      const piece = event.target instanceof Element ? event.target.closest(PIECES) : null;
+      const piece = event.target instanceof Element ? event.target.closest(pieces) : null;
       if (piece && inJelly(piece)) downs.set(piece, event.timeStamp);
     },
     true,
@@ -91,7 +93,7 @@ function watchPresses(doc: Document): void {
   doc.addEventListener(
     "pointerup",
     (event) => {
-      const piece = event.target instanceof Element ? event.target.closest<HTMLElement>(PIECES) : null;
+      const piece = event.target instanceof Element ? event.target.closest<HTMLElement>(pieces) : null;
       const down = piece ? downs.get(piece) : undefined;
       if (!piece || down === undefined) return;
       downs.delete(piece);
@@ -104,7 +106,7 @@ function watchPresses(doc: Document): void {
     "click",
     (event) => {
       if (event.detail !== 0) return;
-      const piece = event.target instanceof Element ? event.target.closest<HTMLElement>(PIECES) : null;
+      const piece = event.target instanceof Element ? event.target.closest<HTMLElement>(pieces) : null;
       if (piece && inJelly(piece)) wobble(piece);
     },
     true,
@@ -113,7 +115,7 @@ function watchPresses(doc: Document): void {
     "change",
     (event) => {
       const toggle = event.target;
-      if (toggle instanceof HTMLInputElement && toggle.matches(".toggle") && inJelly(toggle)) land(toggle);
+      if (toggle instanceof HTMLInputElement && toggle.matches(toggles) && inJelly(toggle)) land(toggle);
     },
     true,
   );

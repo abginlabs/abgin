@@ -62,6 +62,7 @@
     "@abgin/core": "workspace:*"
   },
   "devDependencies": {
+    "@abgin/css": "workspace:*",
     "lightningcss": "catalog:",
     "typescript": "catalog:"
   }
