@@ -3,13 +3,15 @@
   "base": "field",
   "category": "forms",
   "native": "<div> with <label for>, <fieldset> with <legend>, <label>",
-  "parts": ["label", "hint", "error"],
+  "parts": ["label", "hint", "error", "optional"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "own": ["inline"]
+    "own": ["inline", "validate"]
   },
   "exceptions": {
     "color": "A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color."
   },
+  "javascript": "optional",
+  "module": "field",
   "surfaces": []
 }

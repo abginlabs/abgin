@@ -1,0 +1,15 @@
+/* Input group, glass: a field stays solid, so there is nothing behind a button in it to look through. Clear glass would
+   leave only its word; it gets a thin gray instead. In a standard region the weight is 0 and nothing changes. */
+
+@layer abgin.design {
+  .input-group {
+    --ab-private-input-group-fill: var(--ab-material-control-fill);
+  }
+  .input-group > :is(button, a):not([class*="input-"]) {
+    --ab-material-control-fill: color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc(var(--ab-private-gw) * 10%),
+      var(--ab-private-input-group-fill)
+    );
+  }
+}

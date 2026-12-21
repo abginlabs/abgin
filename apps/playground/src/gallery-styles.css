@@ -37,6 +37,7 @@
 @import "@abgin/css/components/sidebar.css";
 @import "@abgin/css/components/skeleton.css";
 @import "@abgin/css/components/stack.css";
+@import "@abgin/css/components/input-group.css";
 @import "@abgin/css/components/knob.css";
 @import "@abgin/css/components/stat.css";
 @import "@abgin/css/components/stepper.css";
@@ -59,6 +60,7 @@
 @import "@abgin/css/glass/stepper.css";
 @import "@abgin/css/glass/tabbar.css";
 @import "@abgin/css/glass/tree.css";
+@import "@abgin/css/glass/input-group.css";
 @import "@abgin/css/glass/knob.css";
 @import "@abgin/styles/neumorphism.css";
 @import "@abgin/styles/fonts/nunito.css";

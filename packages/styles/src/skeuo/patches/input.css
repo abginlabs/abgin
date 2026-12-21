@@ -7,16 +7,33 @@
     --ab-input-radius: var(--sk-pill);
     --sk-lamp: var(--ab-input-color, var(--ab-color-primary));
   }
+  /* An input group around several lines has the corners of a textarea. */
+  [data-design="skeuo"] .input:has(textarea) {
+    --ab-input-radius: calc(var(--ab-radius-control) * 1.4);
+  }
   @media not (prefers-contrast: more) {
     [data-design="skeuo"]
-      .input:not(:user-invalid, [aria-invalid="true"], [readonly], :disabled, [aria-disabled="true"]) {
+      .input:not(
+        :user-invalid,
+        [aria-invalid="true"],
+        [readonly],
+        :disabled,
+        [aria-disabled="true"],
+        :has(:user-invalid, [aria-invalid="true"]),
+        :has([readonly], :disabled)
+      ) {
       border-color: color-mix(in oklch, var(--ab-input-border) 35%, transparent);
     }
   }
-  [data-design="skeuo"] .input:is(:user-invalid, [aria-invalid="true"]) {
+  [data-design="skeuo"] .input:is(:user-invalid, [aria-invalid="true"], :has(:user-invalid, [aria-invalid="true"])) {
     --ab-private-input-ring: var(--sk-sink), inset 0 0 0 1px var(--ab-input-border);
   }
-  [data-design="skeuo"] .input:is(:focus-visible, :focus-within):not(:user-invalid, [aria-invalid="true"]) {
+  [data-design="skeuo"]
+    .input:is(:focus-visible, :has(:is(input, textarea, select):focus)):not(
+      :user-invalid,
+      [aria-invalid="true"],
+      :has(:user-invalid, [aria-invalid="true"])
+    ) {
     --ab-private-input-ring:
       var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--sk-lamp) 70%, transparent),
       0 0 0 1px color-mix(in oklab, var(--sk-lamp) 45%, transparent),
