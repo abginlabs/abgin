@@ -19,9 +19,11 @@ import {
   type PackEngine,
   type ThemeName,
 } from "./gallery-shared.ts";
+import { focalAsked, watchFocal } from "./focal.ts";
 import { BLOCKS, type Block } from "./gestalt-blocks.ts";
 
 const look = lookFrom(location.search);
+const focal = focalAsked();
 let phone = new URLSearchParams(location.search).get("width") === "phone";
 const root = document.documentElement;
 const find = (id: string): HTMLElement => {
@@ -118,7 +120,11 @@ function show(): void {
   for (const box of main.querySelectorAll<HTMLElement>(".s-theme"))
     applyLook(box, look, box.dataset["theme"] === "dark" ? "dark" : "light");
   document.title = `${DESIGNS.find(([name]) => name === look.design)?.[1] ?? ""} · Grouping check`;
-  history.replaceState(null, "", `./gestalt.html${searchOf(look, phone ? { width: "phone" } : {})}${location.hash}`);
+  history.replaceState(
+    null,
+    "",
+    `./gestalt.html${searchOf(look, { ...(phone ? { width: "phone" } : {}), ...(focal ? { focal: "1" } : {}) })}${location.hash}`,
+  );
   find("gallery-link").setAttribute("href", `./gallery.html${searchOf(look)}`);
 }
 
@@ -166,6 +172,7 @@ scope.listen(bar, "change", (event) => {
   show();
   scrollBy({ top: topOf() - before, behavior: "instant" });
 });
+if (focal) watchFocal(main, ".s-body");
 // The links and forms on show go nowhere.
 scope.listen(main, "submit", (event) => {
   event.preventDefault();
