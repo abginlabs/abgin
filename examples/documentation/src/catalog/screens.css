@@ -61,5 +61,6 @@
 
 .screens-example-hero {
   block-size: 14rem;
+  /* stylelint-disable-next-line abgin/named-gap -- the picture runs under the app bar */
   margin-block-start: -4rem;
 }

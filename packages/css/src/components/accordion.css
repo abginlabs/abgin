@@ -53,6 +53,7 @@
     flex: none;
     inline-size: 0.5em;
     block-size: 0.5em;
+    /* stylelint-disable-next-line abgin/named-gap -- room for the corner of the turned mark */
     margin-inline-end: 0.15em;
     border: solid currentcolor;
     border-width: 0 2px 2px 0; /* both borders turn with the box, so the sides are physical */

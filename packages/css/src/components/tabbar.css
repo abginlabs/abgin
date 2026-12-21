@@ -9,7 +9,7 @@
     --ab-tabbar-mini-height: 3rem;
     --ab-tabbar-inset: 0.25rem;
     --ab-tabbar-gap: var(--ab-gap-related);
-    /* From the edge of the screen, clear of its round corners: not a gap between things. */
+    /* stylelint-disable-next-line abgin/named-gap -- from the edge of the screen, clear of its round corners */
     --ab-tabbar-margin: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
     --ab-tabbar-bottom: max(1.25rem, env(safe-area-inset-bottom));
     --ab-tabbar-max-width: 30rem;
@@ -137,7 +137,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    /* An icon over its small name reads as one mark: closer than any gap. */
+    /* stylelint-disable-next-line abgin/named-gap -- an icon over its small name reads as one mark: closer than any gap */
     gap: calc(var(--ab-space) * 0.5);
     min-inline-size: 0;
     padding-inline: 0.25rem;

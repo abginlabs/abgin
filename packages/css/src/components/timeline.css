@@ -38,7 +38,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    /* The lines of one event: closer than any gap. */
+    /* stylelint-disable-next-line abgin/named-gap -- the lines of one event: closer than any gap */
     gap: calc(var(--ab-space) * 0.5);
     min-inline-size: 0;
     padding-inline-start: calc(var(--ab-timeline-icon) + var(--ab-gap-related));

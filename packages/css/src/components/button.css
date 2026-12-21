@@ -218,6 +218,7 @@
     place-items: center;
     inline-size: var(--ab-btn-bead-size, var(--ab-private-btn-bead));
     block-size: var(--ab-btn-bead-size, var(--ab-private-btn-bead));
+    /* stylelint-disable-next-line abgin/named-gap -- the bead sits this far from the rim, as from the label */
     margin-inline: var(--ab-space) calc(var(--ab-space) * 1.5 - var(--ab-btn-padding));
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-btn-bead-bg, color-mix(in oklab, currentcolor 16%, transparent));
