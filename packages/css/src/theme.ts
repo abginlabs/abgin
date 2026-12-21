@@ -18,6 +18,7 @@ import {
   type Oklch,
   type Rgb,
 } from "./color.ts";
+import { keptName } from "./kept.ts";
 
 /** Reading and writing colors, for the fields of a theme editor. */
 export { formatHex, formatOklch, parseColor, type Oklch } from "./color.ts";
@@ -614,18 +615,48 @@ export function themeCss(theme: Theme, options: ThemeCssOptions = {}): string {
     body.length ? [`${indent}${selector} {`, ...body.map((line) => `${indent}  ${line}`), `${indent}}`] : [];
   const light = lines(theme.light);
   const dark = lines(theme.dark);
-  const auto = rule(':root:not([data-theme]), [data-theme="auto"]', dark, "    ");
-  const out = name
-    ? [...rule(`[data-theme="${name}"]`, light, "  "), ...rule(`[data-theme="${name}-dark"]`, dark, "  ")]
-    : [
-        ...rule(':root, [data-theme="light"], [data-theme="auto"]', light, "  "),
-        ...rule('[data-theme="dark"]', dark, "  "),
-        ...(auto.length ? ["  @media (prefers-color-scheme: dark) {", ...auto, "  }"] : []),
-      ];
+  const schemes = (light: readonly string[], dark: readonly string[]): string[] => {
+    if (name)
+      return [...rule(`[data-theme="${name}"]`, light, "  "), ...rule(`[data-theme="${name}-dark"]`, dark, "  ")];
+    const auto = rule(':root:not([data-theme]), [data-theme="auto"]', dark, "    ");
+    return [
+      ...rule(':root, [data-theme="light"], [data-theme="auto"]', light, "  "),
+      ...rule('[data-theme="dark"]', dark, "  "),
+      ...(auto.length ? ["  @media (prefers-color-scheme: dark) {", ...auto, "  }"] : []),
+    ];
+  };
+  const out = schemes(light, dark);
+  // The second copy of what the styles change. A token that differs in one scheme only is written in both: the copy is
+  // inherited, so a light one would reach a dark region inside. For the same reason any other theme inside drops it.
+  const tokensOf = {
+    light: Object.fromEntries(declarationsOf(theme.light)),
+    dark: Object.fromEntries(declarationsOf(theme.dark)),
+  };
+  const kept = Object.keys(tokensOf.light).filter(
+    (key) =>
+      keptName(key) &&
+      (name || tokensOf.light[key] !== theme.builtIn.light[key] || tokensOf.dark[key] !== theme.builtIn.dark[key]),
+  );
+  if (kept.length) {
+    const copies = (tokens: Readonly<Record<string, string>>): string[] =>
+      kept.map((key) => `${keptName(key)}: ${tokens[key] ?? "initial"};`);
+    out.push(
+      "  /* The same values again, for a Standard or Glass region inside a style of @abgin/styles. */",
+      ...rule(
+        ":where([data-theme])",
+        kept.map((key) => `${keptName(key)}: initial;`),
+        "  ",
+      ),
+      ...schemes(copies(tokensOf.light), copies(tokensOf.dark)),
+    );
+  }
   out.push(
     ...rule(
       ":root",
-      Object.entries(theme.globals).map(([key, value]) => `${key}: ${value};`),
+      Object.entries(theme.globals).flatMap(([key, value]) => [
+        `${key}: ${value};`,
+        ...(keptName(key) ? [`${keptName(key)}: ${value};`] : []),
+      ]),
       "  ",
     ),
   );

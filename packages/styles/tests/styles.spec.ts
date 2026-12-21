@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { brotliCompressSync, constants } from "node:zlib";
 import { Features, transform } from "lightningcss";
 import { describe, expect, it } from "vitest";
+import { createTheme, themeCss, type TokenData } from "../../css/src/theme.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -115,6 +116,14 @@ for (const [name, pack] of Object.entries(designs)) {
         const { code } = transform({ filename: path, code: readFileSync(file(path)), include: Features.Nesting });
         expect(code.toString(), path).not.toContain(":scope");
       }
+    });
+
+    it("reads back only what a theme of your own keeps a copy of", () => {
+      const tokens = JSON.parse(readFileSync(join(ROOT, "..", "css", "dist", "tokens.json"), "utf8")) as TokenData;
+      const theme = themeCss(createTheme({ roundness: 1.5 }, tokens), { name: "brand" });
+      const read = new Set([...whole.matchAll(/var\((--ab-private-theme-[\w-]+)/g)].map((m) => m[1]!));
+      expect(read.size).toBeGreaterThan(0);
+      for (const token of read) expect(theme, token).toMatch(new RegExp(`${token}: (?!initial)`));
     });
 
     it(`is no more than ${LIMIT} bytes compressed, the whole style`, () => {

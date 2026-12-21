@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Styles
+
+- A Standard or Glass region inside a style keeps the colors, shadows and corners of a theme of your own. It took the
+  built-in themes' before. The theme maker writes the values the styles change a second time, so make your theme again
+  with `@abgin/css/theme` or the theme builder to get this. Plain text in the region takes the theme's color too.
+- With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
+
 ## [0.3.0] - 2026-12-21
 
 Nothing to rename since 0.2.0. Coming from 0.1.2, make the renames of 0.2.0 below first.
