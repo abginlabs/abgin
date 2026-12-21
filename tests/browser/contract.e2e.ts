@@ -105,6 +105,12 @@ function markup(c: Published, cls: string): string {
       return `<fieldset class="${cls}" aria-label="x"><label class="segmented-item probe"><input type="radio" name="s" checked>One</label><label class="segmented-item probe"><input type="radio" name="s">Two</label></fieldset>`;
     case "sidebar":
       return `<nav class="${cls}" aria-label="x"><ul class="sidebar-menu"><li><a class="sidebar-item probe" href="#x" aria-current="page"><span class="sidebar-label">One</span></a></li><li><a class="sidebar-item probe" href="#y"><span class="sidebar-label">Two</span></a></li></ul></nav>`;
+    case "data-table": {
+      // Its colors go on rows and cells.
+      const color = ROLES.find((role) => cls.split(" ").includes(`data-table-${role}`));
+      const row = color ? ` class="data-table-${color}"` : "";
+      return `<section class="data-table" aria-label="x"><table class="table"><tbody><tr${row}><td class="probe">x</td></tr></tbody></table></section>`;
+    }
     case "table":
       return `<table class="${cls}"><tbody><tr><td>x</td></tr><tr><td class="probe">x</td></tr></tbody></table>`;
     case "accordion":

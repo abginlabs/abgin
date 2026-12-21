@@ -58,6 +58,46 @@ const SCROLL = `<ul class="list" aria-label="Recently played">
   <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Cooking</span><span class="list-subtitle">20 songs</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>
 </ul>`;
 
+/** The rows of the data table: an order, what is in it, and a menu. */
+const ORDERS = (
+  [
+    [1042, "Mina Rahimi", "2026-12-18", "Dec 18", "success", "Paid", "$24.00"],
+    [1043, "Contoso", "2026-12-17", "Dec 17", "warning", "Waiting", "$80.50"],
+    [1044, "Fabrikam", "2026-12-19", "Dec 19", "success", "Paid", "$2,310.00"],
+    [1045, "Omid Karimi", "2026-12-12", "Dec 12", "error", "Late", "$149.00"],
+    [1046, "Northwind", "2026-12-20", "Dec 20", "success", "Paid", "$61.25"],
+    [1047, "Sara Lind", "2026-12-09", "Dec 9", "error", "Late", "$320.00"],
+    [1048, "Tailspin", "2026-12-15", "Dec 15", "warning", "Waiting", "$18.75"],
+  ] as const
+)
+  .map(
+    ([number, name, date, day, color, status, total]) => `
+        <tr>
+          <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="${number}" aria-label="Order ${number}" /></td>
+          <td class="data-table-open"><button type="button" class="data-table-toggle" aria-expanded="false" aria-controls="order-${number}" aria-label="What is in order ${number}"></button></td>
+          <th scope="row">${number}</th>
+          <td>${name}</td>
+          <td><time datetime="${date}">${day}</time></td>
+          <td data-value="${status}"><span class="badge badge-soft badge-${color}">${status}</span></td>
+          <td class="data-table-end">${total}</td>
+          <td class="data-table-fit">
+            <div class="dropdown">
+              <button type="button" class="btn btn-ghost btn-sm btn-square" popovertarget="order-${number}-menu" aria-haspopup="menu" aria-label="Actions for order ${number}"><span class="icon" data-icon="more"></span></button>
+              <div class="dropdown-menu" popover id="order-${number}-menu" role="menu" aria-label="Order ${number}">
+                <ul class="menu" role="none">
+                  <li role="none"><button type="button" class="menu-item" role="menuitem">Edit</button></li>
+                  <li role="none"><button type="button" class="menu-item" role="menuitem">Send a reminder</button></li>
+                </ul>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr class="data-table-details" id="order-${number}" hidden>
+          <td colspan="8"><div>Two chairs and a lamp. Sent to the door, with a call before.</div></td>
+        </tr>`,
+  )
+  .join("");
+
 export const SPECIMENS: Readonly<Record<string, Specimen>> = {
   accordion: {
     layout: "fill",
@@ -1007,6 +1047,119 @@ ${SCROLL}`,
   </nav>
   <a class="tabbar-search" href="#" aria-label="Search"><span data-icon="search"></span></a>
 </div>`,
+  },
+  "data-table": {
+    layout: "fill",
+    height: 520,
+    html: `<section class="data-table data-table-resize" aria-labelledby="orders">
+  <header class="data-table-bar">
+    <h3 class="data-table-title" id="orders">Orders</h3>
+    <div class="data-table-actions"><button type="button" class="btn btn-soft btn-sm">New order</button></div>
+  </header>
+  <div class="data-table-bar data-table-selection" role="group" aria-label="Selected orders" hidden>
+    <p class="data-table-count"><span>0</span> selected</p>
+    <button type="button" class="btn btn-ghost btn-sm data-table-clear">Clear</button>
+    <div class="data-table-actions">
+      <button type="button" class="btn btn-ghost btn-sm">Archive</button>
+      <button type="button" class="btn btn-primary btn-sm">Mark paid</button>
+    </div>
+  </div>
+  <div class="data-table-tools" hidden>
+    <form class="search search-sm" role="search">
+      <span class="search-icon" data-icon="search"></span>
+      <input class="search-input" type="search" placeholder="Search orders" aria-label="Search orders" />
+      <button class="search-clear" type="reset" aria-label="Clear search"><span data-icon="clear"></span></button>
+    </form>
+    <select class="select select-sm" data-column="status" aria-label="Status">
+      <option value="">Any status</option>
+      <option>Paid</option>
+      <option>Waiting</option>
+      <option>Late</option>
+    </select>
+    <div class="data-table-actions">
+      <div class="dropdown">
+        <button type="button" class="btn btn-ghost btn-sm" popovertarget="orders-columns" aria-haspopup="menu">Columns</button>
+        <div class="dropdown-menu data-table-columns" popover id="orders-columns" role="menu" aria-label="Columns"></div>
+      </div>
+    </div>
+  </div>
+  <div class="table-scroll" role="group" aria-labelledby="orders" tabindex="0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="data-table-select"><input class="checkbox" type="checkbox" aria-label="All orders" /></th>
+          <td class="data-table-open"></td>
+          <th scope="col" data-sort="number"><button type="button" class="data-table-sort">Order</button></th>
+          <th scope="col"><button type="button" class="data-table-sort">Customer</button></th>
+          <th scope="col" data-sort="date" data-from="sm"><button type="button" class="data-table-sort">Date</button></th>
+          <th scope="col" data-column="status"><button type="button" class="data-table-sort">Status</button></th>
+          <th scope="col" data-sort="number" class="data-table-end"><button type="button" class="data-table-sort">Total</button></th>
+          <th scope="col" class="data-table-fit"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>${ORDERS}
+      </tbody>
+    </table>
+  </div>
+  <div class="empty-state data-table-none" hidden>
+    <span class="empty-state-icon" data-icon="search-thin"></span>
+    <h4 class="empty-state-title">No orders found</h4>
+    <p>Try other words, or show every status.</p>
+    <div class="empty-state-actions"><button type="button" class="btn btn-soft btn-sm data-table-reset">Show all orders</button></div>
+  </div>
+  <div class="empty-state data-table-empty" hidden>
+    <span class="empty-state-icon" data-icon="receipt"></span>
+    <h4 class="empty-state-title">No orders yet</h4>
+    <p>Orders show up here as soon as someone buys.</p>
+  </div>
+  <div class="data-table-foot" hidden>
+    <p class="data-table-range"><span></span> of <span></span></p>
+    <label>Rows <select class="select select-sm data-table-size"><option>5</option><option>10</option></select></label>
+    <nav class="pagination pagination-sm" aria-label="Pages of orders">
+      <ul>
+        <li><button type="button" data-page="previous" aria-label="Previous page"><span class="icon" data-icon="back"></span></button></li>
+        <li><button type="button" data-page="next" aria-label="Next page"><span class="icon" data-icon="chevron-forward"></span></button></li>
+      </ul>
+    </nav>
+  </div>
+</section>`,
+    states: {
+      "two rows chosen": (root) => {
+        for (const box of [...root.querySelectorAll<HTMLInputElement>("tbody input")].slice(1, 3))
+          box.setAttribute("checked", "");
+      },
+      "a row open": (root) => {
+        root.querySelector(".data-table-toggle")!.setAttribute("aria-expanded", "true");
+        root.querySelector<HTMLElement>(".data-table-details")!.hidden = false;
+      },
+      "in groups": (root) => {
+        const body = root.querySelector("tbody")!;
+        root.querySelector(".data-table-size option")!.textContent = "10";
+        for (const [status, sum] of [
+          ["Paid", "$2,395.25"],
+          ["Waiting", "$99.25"],
+          ["Late", "$469.00"],
+        ] as const) {
+          const group = document.createElement("tbody");
+          group.innerHTML = `<tr class="data-table-group"><th scope="rowgroup" colspan="8"><span>${status}</span></th></tr>`;
+          for (const row of [...body.children].filter((each) => each.querySelector(`[data-value="${status}"]`)))
+            group.append(...[row, row.nextElementSibling].filter((each) => each !== null));
+          group.insertAdjacentHTML(
+            "beforeend",
+            `<tr class="data-table-subtotal"><td class="data-table-select"></td><td class="data-table-open"></td><th scope="row">Together</th><td></td><td></td><td></td><td class="data-table-end">${sum}</td><td class="data-table-fit"></td></tr>`,
+          );
+          body.before(group);
+        }
+        body.remove();
+      },
+      loading: (root) => {
+        root.querySelector(".data-table")!.setAttribute("aria-busy", "true");
+        root.querySelector("tbody")!.replaceChildren();
+      },
+      empty: (root) => {
+        root.querySelector("tbody")!.replaceChildren();
+      },
+    },
   },
   table: {
     layout: "fill",

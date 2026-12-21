@@ -1,0 +1,49 @@
+{
+  "name": "data-table",
+  "base": "data-table",
+  "category": "data",
+  "native": "<section> around a <table> in its .table-scroll",
+  "optional": true,
+  "parts": [
+    "bar",
+    "title",
+    "selection",
+    "count",
+    "clear",
+    "actions",
+    "tools",
+    "reset",
+    "select",
+    "sort",
+    "end",
+    "fit",
+    "open",
+    "toggle",
+    "details",
+    "group",
+    "subtotal",
+    "columns",
+    "grip",
+    "row-link",
+    "waiting",
+    "empty",
+    "none",
+    "foot",
+    "range",
+    "size"
+  ],
+  "modifiers": {
+    "color": true,
+    "own": ["hover", "pin-start", "pin-end", "pin-foot", "resize"]
+  },
+  "color": [],
+  "defaults": {
+    "color": "none"
+  },
+  "exceptions": {
+    "size": "The table inside has the sizes, from table-xs to table-xl."
+  },
+  "javascript": "optional",
+  "module": "data-table",
+  "surfaces": []
+}

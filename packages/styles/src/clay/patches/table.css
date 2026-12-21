@@ -17,8 +17,8 @@
   [data-design="clay"] .table > tbody > tr[aria-selected="true"] {
     color: var(--ab-color-primary);
   }
-  [data-design="clay"] .table-zebra > tbody > tr:nth-child(even) > * {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
+  [data-design="clay"] .table-zebra {
+    --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
   }
   @media (forced-colors: active) {
     [data-design="clay"] .table {
