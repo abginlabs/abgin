@@ -135,7 +135,11 @@ test.describe("standard design", () => {
       // The component's own elements only: what it holds from other components is theirs, and bars and panels give their size
       // and their type to what is in them.
       const hosts = ["navbar", "toolbar", "dropdown", "popover", "toast"].filter((base) => base !== c.base);
-      const around = `:not(${hosts.map((base) => `.${base === "dropdown" ? "dropdown-menu" : base} *`).join(", ")})`;
+      // A field in a look (field-outline around it) takes the look from field.css: that part is the field's.
+      const looks = ["filled", "outline", "underline", "ghost", "solo", "solo-filled", "solo-inverted"].map(
+        (look) => `.field-${look} *`,
+      );
+      const around = `:not(${[...hosts.map((base) => `.${base === "dropdown" ? "dropdown-menu" : base} *`), ...looks].join(", ")})`;
       const own =
         c.base === "join"
           ? `.sheet .join${around}` // its items are other components
@@ -241,7 +245,7 @@ test.describe("modifiers", () => {
       if (c.base === "join")
         return `<div class="${cls}"><button type="button" class="btn join-item probe">x</button><button type="button" class="btn join-item">y</button></div>`;
       if (c.base === "field")
-        return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input" id="x"></div>`;
+        return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input probe" id="x"><p class="field-error probe">x</p></div>`;
       if (c.base === "card")
         return `<div class="${cls}"><div class="card-body probe"><h3 class="card-title probe">x</h3></div></div>`;
       if (c.base === "menu")
@@ -312,7 +316,8 @@ test.describe("modifiers", () => {
       });
     }
     // The default color of each component looks like no color class (a neutral toast does too, though toasts have none).
-    const defaults = [...required.map((c) => `${c.base}-${c.defaults.color ?? ""}`), "toast-neutral"];
+    // The box is the look of a field without a class.
+    const defaults = [...required.map((c) => `${c.base}-${c.defaults.color ?? ""}`), "toast-neutral", "field-box"];
     expect(modifiers).toBeGreaterThan(150);
     expect(unchanged.filter((name) => !defaults.includes(name))).toEqual([]);
   });
@@ -324,7 +329,7 @@ test.describe("modifiers", () => {
       `<button type="button" class="btn btn-outline btn-error btn-lg btn-pill" id="a">Delete</button>
        <button type="button" class="btn-pill btn-lg btn-error btn-outline btn" id="b">Delete</button>
        <span class="badge badge-soft badge-info badge-sm" id="c">New</span><span class="badge-sm badge-info badge-soft badge" id="d">New</span>
-       <input class="input input-sm input-ghost input-warning" id="e" aria-label="x"><input class="input-warning input-ghost input-sm input" id="f" aria-label="x">`,
+       <input class="input input-sm field-ghost input-warning" id="e" aria-label="x"><input class="input-warning field-ghost input-sm input" id="f" aria-label="x">`,
     );
     const [a, b, c, d, e, f] = await styles(page, "#a, #b, #c, #d, #e, #f");
     const rest = (s: string | undefined): string[] => (s ?? "").split("\n").slice(1);
@@ -550,7 +555,7 @@ test.describe("contrast", () => {
           window.probe.ratio([...window.probe.rgba(color)], against);
         const out: { what: string; ratio: number }[] = [];
         for (const el of document.querySelectorAll<HTMLInputElement>(
-          ".input:not(.input-ghost), .select, .textarea, .checkbox, .radio, .toggle",
+          ".input:not(.field-ghost > .input), .select, .textarea, .checkbox, .radio, .toggle",
         )) {
           if (el.disabled) continue;
           const style = getComputedStyle(el);
@@ -1510,7 +1515,7 @@ test.describe("design switching", () => {
     const translucent = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          ".card:not([data-surface], .card-outline), .table, .table td, .table th, .input:not(.input-ghost, .input-outline), .select, .textarea, .alert:not(.alert-outline), .accordion",
+          ".card:not([data-surface], .card-outline), .table, .table td, .table th, .input:not(.field-ghost > .input, .field-outline > .input), .select, .textarea, .alert:not(.alert-outline), .accordion",
         ),
       ].flatMap((el) => {
         const s = getComputedStyle(el);

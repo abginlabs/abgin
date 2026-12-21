@@ -29,7 +29,8 @@ const DIST = "/packages/css/dist";
 
 // A color class that looks exactly like the component without one, although the default is not that color: a neutral
 // toast keeps the strong border of the plain toast.
-const LOOKS_LIKE_DEFAULT = ["toast-neutral"];
+// The box is the look of a field without a class.
+const LOOKS_LIKE_DEFAULT = ["toast-neutral", "field-box"];
 
 /** Markup of one component with the given classes. Elements marked `probe` are read along with the root. */
 function markup(c: Published, cls: string): string {
@@ -120,7 +121,8 @@ function markup(c: Published, cls: string): string {
     case "join":
       return `<div class="${cls}"><button type="button" class="btn join-item probe">x</button><button type="button" class="btn join-item">y</button></div>`;
     case "field":
-      return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input" id="x"></div>`;
+      // A look changes the control in the field: it is read too.
+      return `<div class="${cls}"><label class="field-label probe" for="x">x</label><input class="input probe" id="x"></div>`;
     case "card":
       return `<div class="${cls}"><div class="card-body probe"><h3 class="card-title probe">x</h3></div></div>`;
     case "menu":
