@@ -1,5 +1,6 @@
 // Data table (docs/components/data-table.md): a plain table in a section, and what @abgin/ui/data-table adds to it: sorting,
-// choosing rows, search, filters and pages, rows that open or lead somewhere, columns that stay, and what shows without rows.
+// choosing rows, search, filters and pages, rows that open or lead somewhere, columns that stay, columns to choose and drag
+// wider, rows in groups, and what shows without rows.
 // Everything works on the rows in the page; with data-rows="server" it only asks, with one event.
 
 import AxeBuilder from "@axe-core/playwright";
@@ -23,10 +24,15 @@ interface Has {
   /** More columns than fit. */
   readonly wide?: boolean;
   readonly foot?: boolean;
+  /** A menu of the columns, and titles to drag wider. */
+  readonly arrange?: boolean;
+  /** Groups by status, each with a title and its sum. */
+  readonly groups?: boolean;
 }
 
 function markup(has: Has = {}): string {
   const { rows = 12, size = 5, classes = "", attributes = "", wide = false, foot = false } = has;
+  const { arrange = false, groups = false } = has;
   const extra = wide ? Array.from({ length: 9 }, (_, i) => `Extra column ${String(i)}`) : [];
   const row = (i: number): string => `<tr id="r${String(i)}">
     <td class="data-table-select"><input class="checkbox" type="checkbox" aria-label="Order ${String(i)}"></td>
@@ -40,10 +46,19 @@ function markup(has: Has = {}): string {
     <td class="data-table-fit"><div class="dropdown"><button type="button" class="btn btn-ghost btn-sm" popovertarget="m${String(i)}" aria-label="Actions for order ${String(i)}">…</button>
       <div popover id="m${String(i)}" class="dropdown-menu"><ul class="menu"><li><a class="menu-item" href="#edit">Edit</a></li></ul></div></div></td></tr>
     <tr class="data-table-details" id="d${String(i)}" hidden><td colspan="${String(8 + extra.length)}"><div>Two chairs</div></td></tr>`;
+  const all = Array.from({ length: rows }, (_, i) => i);
+  const bodies = groups
+    ? STATUS.map((status, s) => {
+        const own = all.filter((i) => i % 3 === s);
+        const sum = own.reduce((sum, i) => sum + total(i), 0).toLocaleString("en");
+        return `<tbody id="g${String(s)}"><tr class="data-table-group"><th scope="rowgroup" colspan="${String(8 + extra.length)}"><span>${status}</span></th></tr>${own.map(row).join("")}
+          <tr class="data-table-subtotal"><td></td><td></td><th scope="row">${String(own.length)} orders</th><td></td><td></td><td></td>${extra.map(() => "<td></td>").join("")}<td class="data-table-end">$${sum}.00</td><td></td></tr></tbody>`;
+      }).join("")
+    : `<tbody>${all.map(row).join("")}</tbody>`;
   const sort = (name: string, more = ""): string =>
     `<th scope="col" ${more}><button type="button" class="data-table-sort">${name}</button></th>`;
   return `<style>body { margin: 0; padding: 16px }</style>
-  <section class="data-table ${classes}" id="t" aria-labelledby="orders" ${attributes}>
+  <section class="data-table ${arrange ? "data-table-resize" : ""} ${classes}" id="t" aria-labelledby="orders" ${attributes}>
     <header class="data-table-bar"><h2 class="data-table-title" id="orders">Orders</h2>
       <div class="data-table-actions"><button type="button" class="btn btn-sm">New order</button></div></header>
     <div class="data-table-bar data-table-selection" role="group" aria-label="Selected orders" hidden>
@@ -52,14 +67,15 @@ function markup(has: Has = {}): string {
     <div class="data-table-tools" hidden>
       <form class="search search-sm" role="search"><input class="search-input" type="search" aria-label="Search orders">
         <button class="search-clear" type="reset" aria-label="Clear search">×</button></form>
-      <select class="select select-sm" data-column="status" aria-label="Status"><option value="">Any status</option>${STATUS.map((s) => `<option>${s}</option>`).join("")}</select></div>
+      <select class="select select-sm" data-column="status" aria-label="Status"><option value="">Any status</option>${STATUS.map((s) => `<option>${s}</option>`).join("")}</select>
+      ${arrange ? '<div class="dropdown" id="cols"><button type="button" class="btn btn-ghost btn-sm" popovertarget="columns" aria-haspopup="menu">Columns</button><div popover id="columns" class="dropdown-menu data-table-columns" role="menu" aria-label="Columns"></div></div>' : ""}</div>
     <div class="table-scroll" role="group" aria-labelledby="orders" tabindex="0"><table class="table">
       <thead><tr><th scope="col" class="data-table-select"><input class="checkbox" type="checkbox" aria-label="All orders"></th>
         <td class="data-table-open"></td>${sort("Order", 'data-sort="number"')}${sort("Customer")}
         ${sort("Date", 'data-sort="date" data-from="sm"')}${sort("Status", 'data-column="status"')}
         ${extra.map((name) => `<th scope="col">${name}</th>`).join("")}${sort("Total", 'data-sort="number" class="data-table-end"')}
         <th scope="col" class="data-table-fit"><span class="visually-hidden">Actions</span></th></tr></thead>
-      <tbody>${Array.from({ length: rows }, (_, i) => row(i)).join("")}</tbody>
+      ${bodies}
       ${foot ? `<tfoot><tr><td></td><td></td><th scope="row">All</th><td></td><td></td><td></td>${extra.map(() => "<td></td>").join("")}<td class="data-table-end">$999.00</td><td></td></tr></tfoot>` : ""}
     </table></div>
     <div class="empty-state data-table-none" hidden><h3 class="empty-state-title">No orders found</h3>
@@ -79,7 +95,7 @@ async function start(page: Page, has: Has = {}, sheets = SHEETS): Promise<void> 
   await page.evaluate(async () => {
     const log: { type: string; detail: Record<string, unknown> }[] = [];
     (window as unknown as { log: typeof log }).log = log;
-    for (const type of ["abgin:rows", "abgin:select", "abgin:expand"])
+    for (const type of ["abgin:rows", "abgin:select", "abgin:expand", "abgin:columns"])
       document.addEventListener(type, (event) => {
         const { rows, ...detail } = (event as CustomEvent<Record<string, unknown>>).detail;
         // Elements don't leave the page.
@@ -88,10 +104,14 @@ async function start(page: Page, has: Has = {}, sheets = SHEETS): Promise<void> 
       });
     const { dataTable } = await import("@abgin/ui/data-table");
     dataTable.mount(document.getElementById("t")!);
+    const columns = document.getElementById("cols");
+    if (columns) (await import("@abgin/ui/dropdown")).dropdown.mount(columns);
   });
   // Not `toBeVisible`: where that has to look more than once, Playwright's Firefox crashes when axe runs afterwards, also on
   // a page of plain HTML without Abgin.
   await page.waitForFunction(() => document.querySelector(".data-table-tools")?.checkVisibility());
+  if (has.arrange)
+    await page.waitForFunction(() => document.querySelector(".data-table-columns [role=menuitemcheckbox]"));
 }
 const log = (page: Page, type: string): Promise<Record<string, unknown>[]> =>
   page.evaluate(
@@ -104,7 +124,9 @@ const log = (page: Page, type: string): Promise<Record<string, unknown>[]> =>
 /** The numbers of the orders that show, in order. */
 const shown = (page: Page): Promise<number[]> =>
   page
-    .locator("#t tbody > tr:not([hidden], .data-table-details, .data-table-waiting) > th")
+    .locator(
+      "#t tbody > tr:not([hidden], .data-table-details, .data-table-waiting, .data-table-group, .data-table-subtotal) > th",
+    )
     .allTextContents()
     .then((all) => all.map(Number));
 const range = (page: Page): Promise<string | null> => page.locator(".data-table-range").textContent();
@@ -142,6 +164,38 @@ test("a title sorts its column by number, date or word, and says how", async ({ 
   expect((await shown(page)).slice(0, 5)).toEqual([8, 1, 11, 4, 9]);
   // The details of a row went with it.
   expect(await page.evaluate(() => document.getElementById("r4")?.nextElementSibling?.id)).toBe("d4");
+});
+
+test("Shift sorts by one more column, with numbers for the order, and the event names them all", async ({ page }) => {
+  await start(page, { size: 50 });
+  const title = (name: string) => page.locator(".data-table-sort", { hasText: name });
+  const by = (down = 1): number[] =>
+    Array.from({ length: 12 }, (_, i) => i).sort(
+      (a, b) => (STATUS[a % 3] ?? "").localeCompare(STATUS[b % 3] ?? "") || down * (total(a) - total(b)),
+    );
+  await title("Status").click();
+  await expect(page.locator("[data-order]")).toHaveCount(0);
+  await title("Total").click({ modifiers: ["Shift"] });
+  expect(await shown(page)).toEqual(by());
+  await expect(title("Status")).toHaveAttribute("data-order", "1");
+  await expect(title("Total")).toHaveAttribute("data-order", "2");
+  expect(await title("Total").evaluate((button) => getComputedStyle(button, "::before").content)).toBe('"2"');
+  // The same from the keyboard: down, and then out again.
+  await title("Total").focus();
+  await page.keyboard.press("Shift+Enter");
+  expect(await shown(page)).toEqual(by(-1));
+  expect((await log(page, "abgin:rows")).at(-1)?.["sort"]).toEqual([
+    { column: "status", direction: "ascending" },
+    { column: "6", direction: "descending" },
+  ]);
+  await page.keyboard.press("Shift+Enter");
+  await expect(page.locator("[aria-sort]")).toHaveCount(1);
+  await expect(page.locator("[data-order]")).toHaveCount(0);
+  // Without Shift only the one that is pressed counts.
+  await title("Total").click({ modifiers: ["Shift"] });
+  await title("Order").click();
+  await expect(page.locator("[aria-sort]")).toHaveCount(1);
+  expect(await shown(page)).toEqual(Array.from({ length: 12 }, (_, i) => i));
 });
 
 test("the head checks every row on show, Shift checks the ones between, and the bar counts them", async ({ page }) => {
@@ -350,6 +404,165 @@ test("a narrow table does without its less important columns, and a phone gets b
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test("the menu of columns shows and hides them, stays open, and says so", async ({ page }) => {
+  await start(page, { arrange: true });
+  await page.getByRole("button", { name: "Columns" }).click();
+  const item = (name: string) => page.getByRole("menuitemcheckbox", { name });
+  // Not the first column, which names the row, and not the ones without values.
+  expect(await page.getByRole("menuitemcheckbox").allTextContents()).toEqual(["Customer", "Date", "Status", "Total"]);
+  await item("Customer").click();
+  await expect(item("Customer")).toHaveAttribute("aria-checked", "false");
+  await expect(page.locator("#r0 > td").nth(2)).toBeHidden();
+  await expect(item("Customer")).toBeVisible();
+  await item("Status").focus();
+  await page.keyboard.press("Enter");
+  await expect(item("Status")).toHaveAttribute("aria-checked", "false");
+  await item("Customer").click();
+  await expect(page.locator("#r0 > td").nth(2)).toBeVisible();
+  expect((await log(page, "abgin:columns")).map((each) => each["hidden"])).toEqual([
+    ["3"],
+    ["3", "status"],
+    ["status"],
+  ]);
+  // A row that comes later leaves the column out too.
+  await page.locator("#t tbody").evaluate((body) => {
+    const row = body.querySelector("#r0")!.cloneNode(true) as HTMLElement;
+    row.id = "new";
+    for (const cell of row.children) cell.removeAttribute("data-hidden");
+    body.prepend(row);
+  });
+  await expect(page.locator("#new > td").nth(4)).toBeHidden();
+  // On a narrow table a column that left can come back.
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 620, height: 700 });
+  await expect(page.locator("#r1 time")).toBeHidden();
+  await page.getByRole("button", { name: "Columns" }).click();
+  await expect(item("Date")).toHaveAttribute("aria-checked", "false");
+  await item("Date").click();
+  await expect(page.locator("#r1 time")).toBeVisible();
+});
+
+for (const dir of ["ltr", "rtl"] as const)
+  test(`the end of a title drags its column wider, and keys and a double click do too, ${dir}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 700 });
+    await start(page, { arrange: true, attributes: `dir="${dir}"` });
+    const sign = dir === "rtl" ? -1 : 1;
+    const grip = page.getByRole("separator", { name: "Customer" });
+    const width = async (): Promise<number> => (await box(page, "#t thead th:nth-child(4)")).width;
+    const before = await width();
+    const order = (await box(page, "#t thead th:nth-child(3)")).width;
+    const at = await grip.boundingBox();
+    if (!at) throw new Error("The end of the title does not show");
+    const [x, y] = [at.x + at.width / 2, at.y + at.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60 * sign, y, { steps: 4 });
+    await page.mouse.up();
+    expect(Math.abs((await width()) - before - 60)).toBeLessThanOrEqual(1);
+    // The others keep their widths, dragging sorts nothing, and it is told once.
+    expect(Math.abs((await box(page, "#t thead th:nth-child(3)")).width - order)).toBeLessThanOrEqual(1);
+    await expect(page.locator("[aria-sort]")).toHaveCount(0);
+    expect(await log(page, "abgin:columns")).toEqual([{ hidden: [], widths: { "3": Math.round(await width()) } }]);
+    await grip.focus();
+    const dragged = await width();
+    await page.keyboard.press(dir === "rtl" ? "ArrowLeft" : "ArrowRight");
+    expect(Math.abs((await width()) - dragged - 16)).toBeLessThanOrEqual(1);
+    await expect(grip).toHaveAttribute("aria-valuenow", String(Math.round(await width())));
+    await page.keyboard.press("Home");
+    expect(await width()).toBeCloseTo(64, 0);
+    // What doesn't fit ends in "…", and a double click makes room for all of it.
+    const cut = (): Promise<number> =>
+      page
+        .locator("#t tbody > tr:not([hidden]) > td:nth-child(4)")
+        .evaluateAll((cells) => cells.filter((cell) => cell.scrollWidth > cell.clientWidth).length);
+    expect(await cut()).toBeGreaterThan(0);
+    await grip.dblclick();
+    expect(await cut()).toBe(0);
+    expect(await width()).toBeLessThan(before);
+  });
+
+test("data-hidden and data-width in the page are there from the start", async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 700 });
+  await open(page, SHEETS, markup({ arrange: true }));
+  await page.evaluate(async () => {
+    const titles = document.querySelectorAll<HTMLElement>("#t thead th");
+    titles[2]!.dataset["width"] = "240";
+    titles[4]!.dataset["hidden"] = "";
+    const { dataTable } = await import("@abgin/ui/data-table");
+    dataTable.mount(document.getElementById("t")!);
+  });
+  await expect.poll(async () => (await box(page, "#t thead th:nth-child(4)")).width).toBeCloseTo(240, 0);
+  await expect(page.locator("#r0 > td").nth(4)).toBeHidden();
+});
+
+test("rows in groups sort inside them, and the title and the sum show only where they are true", async ({ page }) => {
+  await start(page, { groups: true, size: 50 });
+  const group = (s: number): number[] => [s, s + 3, s + 6, s + 9];
+  await page.locator(".data-table-sort", { hasText: "Total" }).click();
+  expect(await shown(page)).toEqual([0, 1, 2].flatMap((s) => group(s).sort((a, b) => total(a) - total(b))));
+  // The title first and the sum last, as before.
+  expect(
+    await page
+      .locator("#t tbody")
+      .evaluateAll((bodies) =>
+        bodies.every(
+          (body) =>
+            body.firstElementChild?.matches(".data-table-group") &&
+            body.lastElementChild?.matches(".data-table-subtotal"),
+        ),
+      ),
+  ).toBe(true);
+  const title = (s: number) => page.locator(`#g${String(s)} > .data-table-group`);
+  const sum = (s: number) => page.locator(`#g${String(s)} > .data-table-subtotal`);
+  await page.getByLabel("Status", { exact: true }).selectOption("Late");
+  await expect(title(0)).toBeHidden();
+  await expect(sum(0)).toBeHidden();
+  await expect(title(1)).toBeVisible();
+  await expect(sum(1)).toBeVisible();
+  // Some of its rows are left out: the sum is no longer theirs.
+  await page.getByLabel("Search orders").fill("Contoso");
+  await expect(sum(1)).toBeHidden();
+  await expect(title(1)).toBeVisible();
+  expect(await shown(page)).toEqual([1]);
+  // The head chooses the orders, not the title of a group.
+  await page.locator("thead .checkbox").click();
+  await expect(page.locator(".data-table-count")).toHaveText("1 selected");
+});
+
+test("over several pages the sum of a group stands where it ends", async ({ page }) => {
+  await start(page, { groups: true, size: 5 });
+  expect(await shown(page)).toEqual([0, 3, 6, 9, 1]);
+  await expect(page.locator("#g0 > .data-table-subtotal")).toBeVisible();
+  await expect(page.locator("#g1 > .data-table-group")).toBeVisible();
+  await expect(page.locator("#g1 > .data-table-subtotal")).toBeHidden();
+  await page.getByLabel("Next page").click();
+  expect(await shown(page)).toEqual([4, 7, 10, 2, 5]);
+  await expect(page.locator("#g0 > .data-table-group")).toBeHidden();
+  await expect(page.locator("#g1 > .data-table-group")).toBeVisible();
+  await expect(page.locator("#g1 > .data-table-subtotal")).toBeVisible();
+});
+
+for (const width of [1100, 360])
+  test(`the title of a group stays under the head while its rows pass, ${String(width)} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 });
+    await start(page, { groups: true, rows: 27, size: 50 });
+    await page.locator("#r16").evaluate((row) => {
+      row.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+    const gap = async (): Promise<number> => {
+      const [head, title] = [await box(page, "#t thead"), await box(page, "#g1 > .data-table-group")];
+      return Math.abs(title.y - head.y - head.height);
+    };
+    await expect.poll(gap).toBeLessThanOrEqual(1);
+    // The rows pass under it, not through it.
+    expect(
+      await page.locator("#g1 > .data-table-group > th").evaluate((cell) => {
+        const { left, width, top, height } = cell.getBoundingClientRect();
+        return cell.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+      }),
+    ).toBe(true);
+  });
+
 test("while it loads, skeletons take the place of the rows, and nothing moves", async ({ page }) => {
   await start(page);
   const before = await box(page, "#t");
@@ -428,9 +641,11 @@ test("unmounting leaves a plain table, with no error", async ({ page }) => {
 
 for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])
   for (const theme of ["light", "dark"])
-    test(`it passes axe in ${design}, ${theme}, with a row open, one chosen, and on a phone`, async ({ page }) => {
+    test(`it passes axe in ${design}, ${theme}, in groups, with a row open, one chosen, two sorts, the menu, and on a phone`, async ({
+      page,
+    }) => {
       const own = design === "standard" || design === "glass" ? [] : [`/packages/styles/dist/${design}.css`];
-      await start(page, { rows: 6 }, [CSS.all, ...SHEETS.slice(1), ...own]);
+      await start(page, { rows: 6, arrange: true, groups: true }, [CSS.all, ...SHEETS.slice(1), ...own]);
       await page.evaluate(
         ([design, theme]) => {
           document.documentElement.dataset["design"] = design;
@@ -443,9 +658,11 @@ for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeu
       const ready = await page.evaluate(() => {
         document.querySelector<HTMLElement>("#r1 .data-table-toggle")?.click();
         document.querySelector<HTMLElement>("#r2 .checkbox")?.click();
-        return document.querySelectorAll("#d1:not([hidden]), #r2[aria-selected=true]").length;
+        for (const title of [...document.querySelectorAll(".data-table-sort")].slice(-2))
+          title.dispatchEvent(new MouseEvent("click", { bubbles: true, shiftKey: true }));
+        return document.querySelectorAll("#d1:not([hidden]), #r2[aria-selected=true], [data-order]").length;
       });
-      expect(ready).toBe(2);
+      expect(ready).toBe(4);
       await page.waitForTimeout(400);
       const check = async (): Promise<unknown> =>
         (await new AxeBuilder({ page }).include("#t").analyze()).violations.map((v) => ({
@@ -453,6 +670,14 @@ for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeu
           nodes: v.nodes.slice(0, 3).map((n) => `${String(n.target)} ${n.any[0]?.message ?? ""}`),
         }));
       expect(await check()).toEqual([]);
+      const menu = (open: boolean): Promise<void> =>
+        page.locator("#columns").evaluate((menu: HTMLElement, open) => {
+          menu.togglePopover(open);
+        }, open);
+      await menu(true);
+      await page.waitForTimeout(400);
+      expect(await check()).toEqual([]);
+      await menu(false);
       await page.setViewportSize({ width: 360, height: 800 });
       await page.waitForFunction(() => document.getElementById("t")?.dataset["abginDataTable"] === "stacked");
       expect(await check()).toEqual([]);
