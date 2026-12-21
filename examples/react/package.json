@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@abgin/core": "0.2.0",
-    "@abgin/css": "0.2.0",
-    "@abgin/ui": "0.2.0",
+    "@abgin/core": "0.3.0",
+    "@abgin/css": "0.3.0",
+    "@abgin/ui": "0.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

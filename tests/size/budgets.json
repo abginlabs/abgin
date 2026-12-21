@@ -78,8 +78,8 @@
     },
     "css-segmented": {
       "what": "Optional component CSS: segmented (increment)",
-      "budget": 1500,
-      "accepted": 1461
+      "budget": 1550,
+      "accepted": 1506
     },
     "css-glass-segmented": {
       "what": "Optional glass rules: segmented (increment)",
@@ -89,7 +89,7 @@
     "css-glass-knob": {
       "what": "Optional glass rules: knob (increment)",
       "budget": 300,
-      "accepted": 190
+      "accepted": 183
     },
     "css-appbar": {
       "what": "Optional component CSS: appbar (increment)",
@@ -429,7 +429,7 @@
     "css-knob": {
       "what": "Optional component CSS: knob (increment)",
       "budget": 1050,
-      "accepted": 948
+      "accepted": 964
     },
     "css-link": {
       "what": "One component's CSS: link (increment)",
@@ -823,8 +823,8 @@
     },
     "style-neumorphism": {
       "what": "Preview style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 6750,
-      "accepted": 6100
+      "budget": 7050,
+      "accepted": 6871
     },
     "style-neumorphism-engine": {
       "what": "Preview style: Neumorphism, its optional engine (@abgin/styles/neumorphism/engine)",
@@ -833,8 +833,8 @@
     },
     "style-clay": {
       "what": "Preview style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 8100,
-      "accepted": 7327
+      "budget": 8600,
+      "accepted": 8364
     },
     "style-clay-engine": {
       "what": "Preview style: Clay, its optional engine (@abgin/styles/clay/engine)",
@@ -843,8 +843,8 @@
     },
     "style-jelly": {
       "what": "Preview style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
-      "budget": 9000,
-      "accepted": 8170
+      "budget": 9475,
+      "accepted": 9222
     },
     "style-jelly-engine": {
       "what": "Preview style: Jelly, its optional engine (@abgin/styles/jelly/engine)",
@@ -853,8 +853,8 @@
     },
     "style-skeuo": {
       "what": "Preview style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 10700,
-      "accepted": 9716
+      "budget": 10975,
+      "accepted": 10693
     },
     "style-skeuo-engine": {
       "what": "Preview style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
@@ -880,6 +880,11 @@
       "what": "Tailwind plugin: every class, glass on",
       "budget": 23350,
       "accepted": 22738
+    },
+    "tailwind-all-clay": {
+      "what": "Tailwind plugin: every class, the Clay style on (preview)",
+      "budget": 26850,
+      "accepted": 26190
     }
   }
 }
