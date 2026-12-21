@@ -79,6 +79,7 @@ function column(block: Block, theme: ThemeName): HTMLElement {
     const part = document.createElement("figure");
     part.className = "s-part";
     const label = document.createElement("figcaption");
+    label.className = "text-halo";
     label.textContent = caption;
     const template = document.createElement("template");
     template.innerHTML = `<div class="s-body">${html}</div>`;
@@ -99,6 +100,7 @@ function build(): void {
       section.id = block.id;
       section.setAttribute("aria-labelledby", `${block.id}-name`);
       const head = document.createElement("header");
+      head.className = "text-halo";
       head.innerHTML = `<h2 id="${block.id}-name">${String(i + 1)}. ${block.name}</h2><p>${block.idea}</p><p class="s-look"><strong>Look for:</strong> ${block.look}</p>`;
       const themes = document.createElement("div");
       themes.className = "s-themes";

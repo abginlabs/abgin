@@ -498,6 +498,10 @@ export function glassBaseBody(model: TokenModel, components: readonly ComponentM
   // Surfaces redeclare the derived tokens too, so material tokens set on a surface or on any ancestor (subtree and
   // component overrides) reach its own fill and filter (D-75), not only values set with a configuration attribute.
   const surfaceBoundaries = [...materialSurfaces(components).map((e) => e.selector), "[data-surface]"].join(", ");
+  const opaqueBoundaries = manifest(components)
+    .surfaces.filter((e) => e.role === "container")
+    .map((e) => e.selector)
+    .join(", ");
   const largeBoundaries = [
     ...materialSurfaces(components)
       .filter((e) => e.role !== "control")
@@ -552,6 +556,16 @@ ${presets
     :root, [data-material] { --ab-material-opacity: 0.88; }
   }
 ${surfaceTokenRules(":root, [data-theme], [data-design], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
+  /* Text that lies on the page itself, over whatever picture is there: a halo in the page's color carries it. On a plain
+     page the halo can't be seen. A surface has its own fill, so its text needs none. */
+  :root, [data-theme], [data-design] {
+    --ab-private-text-halo: var(--ab-private-if-glass) ${textHalo};
+    --ab-text-halo: var(--ab-private-text-halo);
+    /* Quiet text can't also be gray there: size and weight keep it quiet. */
+    --ab-private-bare-muted: var(--ab-private-if-glass) color-mix(in oklab, var(--ab-color-base-content) 80%, var(--ab-color-muted));
+    --ab-text-bare-muted: var(--ab-private-bare-muted);
+  }
+  :where(${opaqueBoundaries}, ${surfaceBoundaries}) { --ab-text-halo: none; --ab-text-bare-muted: initial; }
   /* Glass shapes (data-glass-shape, D-76): they set the radius and corner tokens; \`auto\` restores the
      component's own shape. */
   [data-glass-shape="auto"] { --ab-glass-radius: initial; --ab-glass-corner-smoothing: 0; }
@@ -588,6 +602,8 @@ ${nestedSurfaceCss(materialSurfaces(components))}
 ${glassSlotRules(manifest(components).surfaces)}`;
 }
 
+/** The halo of text over a picture: tight layers that fill the space around the letters, and a wide one that fades out. */
+const textHalo = [1, 1, 2, 2, 3, 6].map((blur) => `0 0 ${blur}px var(--ab-color-base-100)`).join(", ");
 const fill = (thickness: string, standard: string): string =>
   `color-mix(in oklch, color-mix(in oklch, var(--ab-material-tint) calc(max(min(1, var(--ab-material-opacity) * var(${thickness})), var(--ab-material-legibility-floor), var(--ab-private-floor)) * 100%), transparent) calc(var(--ab-private-gw) * 100%), var(${standard}))`;
 // For surfaces with text of any kind (D-89): the overlay material at the floor for such text.

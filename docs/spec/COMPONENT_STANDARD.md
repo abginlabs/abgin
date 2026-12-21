@@ -94,7 +94,8 @@ until it has 4.5:1 on every base color and on its own soft fill (D-89).
 | Hover, active, focus | `:hover`, `:active`, `:focus-visible` | `:hover` styles are wrapped in `@media (hover: hover)` |
 
 The `@abgin/css/utilities.css` entry includes `visually-hidden` for assistive-technology text, `skip-link`,
-`mirror-rtl` (glyphs that point along the inline axis), and `responsive` (a query container). They are not modifiers and
+`mirror-rtl` (glyphs that point along the inline axis), `responsive` (a query container), and
+`text-halo` (text of your own on the page itself, readable over a picture in Glass). They are not modifiers and
 combine with any component.
 
 Use native attributes such as `disabled`, `readonly`, `required`, and `checked` where appropriate.

@@ -54,6 +54,9 @@
 - Text starts on one edge: titles in a list where only some rows have an icon, the names in a menu with marks, and the
   hint or error under the text of its field. Separators in a list end where the content of the row ends.
 - Vertical steps with one-line names show the line that joins them. There was no room for it.
+- In Glass, text that lies on the page itself stays readable over a busy picture: it has a soft halo in the page's color,
+  and quiet text is darker there. The new `text-halo` utility does the same for your own text. The check of a finished
+  step keeps its color over a picture, too.
 
 ### Styles
 
