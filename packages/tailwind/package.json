@@ -48,6 +48,8 @@
   },
   "devDependencies": {
     "@abgin/css": "workspace:*",
+    "@abgin/styles": "workspace:*",
+    "lightningcss": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
   }

@@ -260,3 +260,51 @@ export function resetOf(
     problems,
   };
 }
+
+/**
+ * The same CSS without the nesting: the gate goes back on each rule that held &, and its wrappers go. For tools that read
+ * the rules one by one (the Tailwind plugin's build); the text of every value stays as it is.
+ */
+export function unnest(css: string): string {
+  const stack: ("at" | "gate" | "rule")[] = [];
+  let gateText = "";
+  let out = "";
+  let copied = 0;
+  let prelude = 0;
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i]!;
+    if (c === "/" && css[i + 1] === "*") {
+      i = css.indexOf("*/", i + 2) + 1;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      i = css.indexOf(c, i + 1);
+      continue;
+    }
+    if (c === "{") {
+      const text = css.slice(prelude, i);
+      const bare = text.replace(/\/\*[\s\S]*?\*\//g, "").trim();
+      if (bare.startsWith("@")) stack.push("at");
+      else if (!stack.includes("gate") && bare.startsWith(":where(:not(")) {
+        // The gate itself: its braces go, its text goes onto the rules inside.
+        stack.push("gate");
+        gateText = bare;
+        out += css.slice(copied, prelude);
+        copied = i + 1;
+      } else {
+        stack.push("rule");
+        out += css.slice(copied, prelude) + text.replaceAll("&", gateText);
+        copied = i;
+      }
+      prelude = i + 1;
+    } else if (c === "}") {
+      if (stack.pop() === "gate") {
+        out += css.slice(copied, i);
+        copied = i + 1;
+      }
+      prelude = i + 1;
+    } else if (c === ";") prelude = i + 1;
+  }
+  if (stack.length) throw new Error("unnest: unbalanced braces");
+  return out + css.slice(copied);
+}

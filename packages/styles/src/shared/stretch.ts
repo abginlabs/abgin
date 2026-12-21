@@ -5,7 +5,7 @@
 // while nothing is dragged.
 
 import { animate, createSpring, motionScale, readSpring, velocityOf, type PointerSample } from "@abgin/core/motion";
-import { inStyle } from "./dom.ts";
+import { inStyle, prefixOf, withPrefix } from "./dom.ts";
 
 export interface StretchOptions {
   /** The most a knob stretches at --ab-drag-stretch 1, as a share of its length: 0.4 is two fifths longer. */
@@ -14,17 +14,18 @@ export interface StretchOptions {
 
 /** The knobs that stretch, and the way each one moves. */
 const KNOBS = ".toggle, .range, .segmented, .sheet-grabber";
-const along = (knob: Element): "x" | "y" => (knob.matches(".sheet-grabber, .range-vertical") ? "y" : "x");
+const along = (knob: Element, prefix: string): "x" | "y" =>
+  knob.matches(withPrefix(".sheet-grabber, .range-vertical", prefix)) ? "y" : "x";
 /** A drag this fast (px per second) stretches a knob by its full amount at --ab-drag-stretch 1. */
 const FULL_SPEED = 1200;
 
 /** Stretches `knob` while the pointer `id` drags it. */
-function follow(knob: HTMLElement, id: number, most: number): void {
+function follow(knob: HTMLElement, id: number, most: number, prefix: string): void {
   const doc = knob.ownerDocument;
   const amount = Number.parseFloat(getComputedStyle(knob).getPropertyValue("--ab-drag-stretch")) || 0;
   const scale = motionScale(knob);
   if (!(amount > 0) || !(scale > 0)) return;
-  const axis = along(knob);
+  const axis = along(knob, prefix);
   const samples: PointerSample[] = [];
   const stretch = createSpring({ parameters: readSpring(knob, "snappy") });
   let held = true;
@@ -80,11 +81,13 @@ function follow(knob: HTMLElement, id: number, most: number): void {
 /** Watches the drags of a document's knobs wherever the language `design` is in force: a region of another style
     inside it keeps its own knobs. */
 export function watchDrags(doc: Document, design: string, options: StretchOptions): void {
+  const prefix = prefixOf(doc);
+  const knobs = withPrefix(KNOBS, prefix);
   doc.addEventListener(
     "pointerdown",
     (event) => {
-      const knob = event.target instanceof Element ? event.target.closest<HTMLElement>(KNOBS) : null;
-      if (knob && inStyle(knob, design)) follow(knob, event.pointerId, options.most);
+      const knob = event.target instanceof Element ? event.target.closest<HTMLElement>(knobs) : null;
+      if (knob && inStyle(knob, design, prefix)) follow(knob, event.pointerId, options.most, prefix);
     },
     true,
   );

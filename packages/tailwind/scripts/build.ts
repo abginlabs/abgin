@@ -8,8 +8,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { transform } from "lightningcss";
 import { SEMANTIC_ROLES } from "../../css/scripts/components.ts";
 import { CONFIG_ATTRIBUTES } from "../../css/scripts/prefix.ts";
+import { unnest } from "../../styles/scripts/nesting.ts";
 import {
   cascadeLevels,
   conflicts,
@@ -28,6 +30,8 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CSS = join(dirname(createRequire(import.meta.url).resolve("@abgin/css/package.json")), "dist");
+/** The styles of @abgin/styles (preview), which the plugin adds by name, like Glass. */
+const STYLES = join(dirname(createRequire(import.meta.url).resolve("@abgin/styles/package.json")), "dist");
 /** Stands for the prefix in the data; the plugin replaces it (`""` without a prefix). */
 export const PREFIX = "abginprefix0-";
 /** Stands for the base classes of the glass components the plugin includes. */
@@ -207,6 +211,31 @@ const glass = parsed.map((c) => {
 const utilities = entries("utilities", parseCss(read("utilities.css")), null);
 if (glassDefs.length || glass.some((c) => c.defs.length)) throw new Error("Definitions in a glass layer");
 
+// The styles. Each file holds its rules in one nesting gate (packages/styles/scripts/nesting.ts); the converter reads
+// them without the nesting, every rule with the gate on the element it styles. A style's base rules are global like Glass's, and
+// each patch belongs to its component.
+interface StyleManifest {
+  designs: Record<string, { label: string; css: string; patches: Record<string, string> }>;
+}
+const styleManifest = JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as StyleManifest;
+const flat = (path: string): CssNode[] => {
+  const file = join(STYLES, path.replace(/^@abgin\/styles\//, ""));
+  // Printed by Lightning CSS first, as @abgin/css is, so values are written alike (`.5`, not `0.5`).
+  return parseCss(unnest(transform({ filename: file, code: readFileSync(file) }).code.toString()));
+};
+const metaOf = new Map(components.map((meta) => [meta.name, meta]));
+const styleSheets = Object.entries(styleManifest.designs).map(([name, design]) => {
+  const defs: CssObject[] = [];
+  const global = entries(name, flat(design.css), ANCHORS, defs).map((e) => ({ ...e, family: `${name} base` }));
+  const patches = Object.entries(design.patches).map(([component, path]): [string, Entry[]] => {
+    const meta = metaOf.get(component);
+    if (!meta) throw new Error(`${name}: no component "${component}"`);
+    const rules = entries(`${name}:${component}`, flat(path), anchorOf(meta), defs);
+    return [component, rules.map((e) => ({ ...e, family: name }))];
+  });
+  return { name, label: design.label, defs, global, patches };
+});
+
 // Exclusive modifier families: an element never has two sizes, two colors, two variants, or two shapes of one component.
 const exclusive = new Map<string, string>();
 for (const meta of components) {
@@ -233,10 +262,25 @@ for (let grown = true; grown;) {
 glassAnchored.sort((a, b) => a.order - b.order);
 const glassDesign = glassGlobal.filter((e) => !glassAnchored.includes(e));
 
+// The same split for each style: its global rules that a component rule, or one of its own patches, can conflict with
+// are registered under the components it patches; the rest are base styles.
+const styles = styleSheets.map((sheet) => {
+  const own = sheet.patches.flatMap(([, rules]) => rules);
+  const anchored = sheet.global.filter((e) => conflicts(e, [...componentRules, ...own], exclusive));
+  for (let grown = true; grown;) {
+    const more = sheet.global.filter((e) => !anchored.includes(e) && conflicts(e, anchored, exclusive));
+    anchored.push(...more);
+    grown = more.length > 0;
+  }
+  anchored.sort((a, b) => a.order - b.order);
+  return { ...sheet, anchored, design: sheet.global.filter((e) => !anchored.includes(e)) };
+});
+
 const all: Entry[] = [
   ...standard.flatMap((c) => c.rules),
   ...glassAnchored,
   ...glass.flatMap((c) => c.rules),
+  ...styles.flatMap((style) => [...style.anchored, ...style.patches.flatMap(([, rules]) => rules)]),
   ...utilities,
 ];
 const levels = cascadeLevels(
@@ -291,6 +335,26 @@ const data = {
     ]),
   ),
   utilities: compact(utilities),
+  styles: Object.fromEntries(
+    styles.map((style) => [
+      style.name,
+      {
+        label: style.label,
+        base: [
+          ...style.defs,
+          {
+            "@layer abgin.design": style.design.map((e) => {
+              let body: CssObject = declarations(e.declarations);
+              for (const condition of [...e.conditions].reverse()) body = { [condition]: body };
+              return { [prefixList(e.source)]: body };
+            }),
+          },
+        ],
+        global: compact(style.anchored),
+        components: Object.fromEntries(style.patches.map(([component, rules]) => [component, compact(rules)])),
+      },
+    ]),
+  ),
 };
 
 mkdirSync(join(ROOT, "dist"), { recursive: true });
@@ -324,6 +388,17 @@ export interface Data {
   glassGlobal: Entry[];
   components: Record<string, ComponentData>;
   utilities: Entry[];
+  /** The styles of @abgin/styles (preview), by name. */
+  styles: Record<string, StyleData>;
+}
+export interface StyleData {
+  label: string;
+  /** Registered properties and the rules no component rule conflicts with, as base styles. */
+  base: CssObject[];
+  /** Global rules registered under every component the style patches that the plugin includes. */
+  global: Entry[];
+  /** The patches of the style, by component. */
+  components: Record<string, Entry[]>;
 }
 declare const data: Data;
 export default data;

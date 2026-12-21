@@ -194,3 +194,32 @@ for (const name of styles) {
       });
   });
 }
+
+// The engines find what they move by the class prefix the CSS declares (--ab-prefix), as the components' behaviors do:
+// with the prefixed CSS (the Tailwind plugin's prefix, or the prefix transform), a count still jiggles and a piece
+// pressed from the keyboard still wobbles.
+for (const prefix of ["", "ab-"])
+  test(`the Jelly engine moves its pieces${prefix ? ", with a class prefix" : ""}`, async ({ page }) => {
+    await open(
+      page,
+      prefix ? [CSS.prefixed, "/tests/browser/.generated/jelly.ab.css"] : [CSS.all, url("jelly")],
+      `<div data-${prefix}design="jelly" id="region">
+        <span class="${prefix}badge" id="badge">1</span><button class="${prefix}btn" id="press">Go</button>
+      </div>`,
+    );
+    const moved = await page.evaluate(async () => {
+      const { start } = await import("@abgin/styles/jelly/engine");
+      const byId = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
+      start(byId("region"));
+      byId("badge").textContent = "2";
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      // A click with no pointer behind it comes from the keyboard.
+      byId("press").click();
+      const ids = (id: string): string[] =>
+        byId(id)
+          .getAnimations()
+          .map((a) => a.id);
+      return { badge: ids("badge"), press: ids("press") };
+    });
+    expect(moved).toEqual({ badge: ["jl-count"], press: ["jl-wobble"] });
+  });

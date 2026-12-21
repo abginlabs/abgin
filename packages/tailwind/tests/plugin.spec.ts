@@ -140,6 +140,20 @@ describe("@abgin/tailwind", () => {
     expect(glass).toContain("backdrop-filter");
   });
 
+  it("adds a style of @abgin/styles by name, with its patches for the components used", async () => {
+    const standard = await build(css(), ["btn", "navbar"]);
+    expect(standard).not.toContain('data-design="clay"');
+    const clay = await build(css("languages: clay;"), ["btn"]);
+    // The region's material is a base style; the button's patch comes with the button, behind the style's gate.
+    expect(clay).toContain("--cl-page");
+    expect(clay).toMatch(/\[data-design="clay"\] \.btn[^{]*:where\(:not\(\[data-design="clay"\] \[data-design\]/);
+    const prefixed = await build(css(`languages: clay; prefix: "ab-";`), ["ab-btn"]);
+    expect(prefixed).toContain(`[data-ab-design="clay"] .ab-btn`);
+    expect(prefixed).not.toMatch(/\[data-design=|[^-]\.btn\b/);
+    expect(() => styles({ languages: "clay, glass, jelly, neumorphism, skeuo" })).not.toThrow();
+    expect(() => styles({ languages: "clay, neon" })).toThrow(/known: glass, clay, jelly, neumorphism, skeuo/);
+  });
+
   it("emits what a behavior creates with the component that uses it", async () => {
     const out = await build(css(), ["tabs", "tabs-list", "tab"]);
     expect(out).toContain(".tabs-indicator");

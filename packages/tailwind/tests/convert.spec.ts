@@ -46,10 +46,19 @@ describe("selectors", () => {
 
   it("describes the subject of a selector", () => {
     expect(subject(parseSelector(".card > svg.icon::before"))).toEqual({
+      design: null,
       classes: ["icon"],
       element: "svg",
       pseudoElement: "::before",
     });
+  });
+
+  it("knows the design a selector starts in, and that two designs never style one element", () => {
+    const clay = subject(parseSelector(`[data-design="clay"] .btn:where(:not(.x))`));
+    const jelly = subject(parseSelector(`[data-design="jelly"] .btn`));
+    expect(clay.design).toBe("clay");
+    expect(canMeet(clay, jelly, new Map())).toBe(false);
+    expect(canMeet(clay, subject(parseSelector(".btn")), new Map())).toBe(true);
   });
 });
 
@@ -91,6 +100,16 @@ describe("cascade levels", () => {
     const standard = rule(0, ["color"], { specificity: [0, 2, 0] });
     const glass = rule(1, ["color"], { layer: 1 });
     expect(cascadeLevels([standard, glass], none)).toEqual([0, 1]);
+  });
+
+  it("lets two components of one family tie, and keeps the order of a style over the components", () => {
+    const button = rule(0, ["color"]);
+    const card = rule(1, ["color"], { group: "card" });
+    expect(cascadeLevels([button, card], none)).toEqual([0, 0]);
+    const clay = rule(1, ["color"], { group: "clay:card", family: "clay" });
+    expect(cascadeLevels([button, clay], none)).toEqual([0, 1]);
+    const clayButton = rule(2, ["color"], { group: "clay:button", family: "clay" });
+    expect(cascadeLevels([clay, clayButton], none)).toEqual([0, 0]);
   });
 
   it("groups shorthands with their longhands", () => {

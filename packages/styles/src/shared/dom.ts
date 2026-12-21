@@ -2,9 +2,20 @@
 // only, until the packs ship.
 
 /** Whether `design` is the style in force where `element` is: the nearest data-design wins, so a region of another
-    style inside it keeps its own. */
-export const inStyle = (element: Element, design: string): boolean =>
-  element.closest("[data-design]")?.getAttribute("data-design") === design;
+    style inside it keeps its own. With a class prefix the attribute is data-<prefix>design. */
+export const inStyle = (element: Element, design: string, prefix = ""): boolean =>
+  element.closest(`[data-${prefix}design]`)?.getAttribute(`data-${prefix}design`) === design;
+
+/** The class prefix the document's Abgin CSS declares (--ab-prefix), read as @abgin/core reads it (readPrefix). */
+export function prefixOf(doc: Document): string {
+  const raw = getComputedStyle(doc.documentElement).getPropertyValue("--ab-prefix").trim();
+  const value = raw.replace(/^(["'])(.*)\1$/, "$2");
+  return /^[a-z][a-z0-9]*-$/.test(value) ? value : "";
+}
+
+/** `selector` with `prefix` on its class names: `.btn:not(.btn-ghost)` becomes `.ab-btn:not(.ab-btn-ghost)`. */
+export const withPrefix = (selector: string, prefix: string): string =>
+  prefix ? selector.replace(/\.(?=[a-z])/g, `.${prefix}`) : selector;
 
 const watched = new WeakMap<Document, Set<string>>();
 

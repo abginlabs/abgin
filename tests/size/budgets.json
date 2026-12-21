@@ -880,6 +880,11 @@
       "what": "Tailwind plugin: every class, glass on",
       "budget": 23350,
       "accepted": 22738
+    },
+    "tailwind-all-clay": {
+      "what": "Tailwind plugin: every class, the Clay style on (preview)",
+      "budget": 26850,
+      "accepted": 26190
     }
   }
 }
