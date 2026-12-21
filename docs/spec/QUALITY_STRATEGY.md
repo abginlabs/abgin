@@ -142,6 +142,21 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   between two compressed files, and the errors that show by themselves are new in the smaller one. The accepted size of
   `style-skeuo` follows within its limit (+2.2%: a field now looks at the control inside it), and so does `js-data-table`
   (+2.5%: tables measure together and wait until they are on screen) and `tailwind-all-clay` (+2.1%, the new classes).
+- 2026-12-21, the looks of a field (eight, from `field-box` to `field-solo-inverted`), and how a field moves: a light that
+  spreads from where it was touched, a line that grows, a label that floats, a nudge when it is wrong. Every field control
+  now carries the slots a look fills, so each grew: `css-field` 800 → 1550 B (the eight looks themselves, about 280 B),
+  `css-input` 1100 → 1650 B, `css-select` 1200 → 1750 B, `css-textarea` 1050 → 1600 B, `css-file-input` 2300 → 2650 B,
+  `css-search` 800 → 1450 B, `css-stepper` 1200 → 1900 B and `css-input-group` 2700 → 3800 B (the label inside, the gap of
+  the outline, the check mark). Together: `css-standard` 17500 → 19100 B, `css-all` 20750 → 22600 B, `css-app-form`
+  8400 → 9900 B, `app-standard` 18500 → 20300 B, `css-glass-lite` 3400 → 3500 B, and `css-glass-field` 250 B is new (the
+  thin frosted layer of the underline and ghost looks). Each style says how its fields look: `style-neumorphism`
+  7050 → 7400 B, `style-clay` 8700 → 9100 B, `style-jelly` 9475 → 9950 B. Tailwind: `tailwind-base` 3650 → 3850 B,
+  `tailwind-all` 18850 → 20950 B, `tailwind-all-glass` 24150 → 26800 B, `tailwind-all-clay` 28250 → 30500 B; a page that uses
+  no look gets none of their rules. Scripts: `js-field` 1900 → 2000 B and `js-input-group` 2600 → 2700 B, for the point
+  where a field was touched and the width of the label in the outline's gap. The owner approved these on 2026-12-21.
+  `dist-standard-css` 17500 → 19100 B and `dist-abgin-css` 20750 → 22600 B are the same stylesheets in the standalone
+  package, at the limits `css-standard` and `css-all` now have. The other accepted sizes follow what they are now, within
+  their limits.
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material
