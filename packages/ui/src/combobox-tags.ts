@@ -7,7 +7,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { motionScale } from "@abgin/core/motion";
-import { fold, newId, suggest, wordsOf } from "./combobox.ts";
+import { fold, newId, quiet, suggest, wordsOf } from "./combobox.ts";
 import { chipFor, dropChip, fieldFor } from "./combobox-chip.ts";
 
 /** Where one tag ends and the next begins in a pasted list. */
@@ -25,7 +25,6 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
   typing.className = `${prefix}combobox-type`;
   typing.type = "text";
   typing.id = newId();
-  typing.autocomplete = "off";
   typing.enterKeyHint = "enter";
   typing.placeholder = input.placeholder;
   const label = input.labels?.[0];
@@ -37,15 +36,19 @@ export function tagBox(element: HTMLElement, input: HTMLInputElement, scope: Sco
   if (described) typing.setAttribute("aria-describedby", described);
   const list = input.getAttribute("list");
   if (list) typing.setAttribute("list", list);
+  quiet(typing, scope);
   field.append(typing);
 
   const before = [input.getAttribute("tabindex"), input.getAttribute("aria-hidden")] as const;
+  // The field that stays in the form keeps no list either, so the browser has no suggestions of its own to show.
+  input.removeAttribute("list");
   input.classList.add(`${prefix}combobox-native`);
   input.tabIndex = -1;
   input.setAttribute("aria-hidden", "true");
   input.after(field);
   scope.onDispose(() => {
     field.remove();
+    if (list) input.setAttribute("list", list);
     input.classList.remove(`${prefix}combobox-native`);
     if (before[0] === null) input.removeAttribute("tabindex");
     else input.setAttribute("tabindex", before[0]);
