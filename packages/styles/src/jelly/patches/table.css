@@ -17,7 +17,7 @@
   [data-design="jelly"] .table > tbody > tr[aria-selected="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
   }
-  [data-design="jelly"] .table-zebra > tbody > tr:nth-child(even) > * {
+  [data-design="jelly"] .table-zebra > tbody > tr:nth-child(even of :not([hidden], .data-table-details)) > * {
     background-color: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
   }
   @media (forced-colors: active) {
