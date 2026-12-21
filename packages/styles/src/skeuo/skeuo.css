@@ -227,9 +227,9 @@
   }
 
   [data-design="skeuo"] {
-    /* A chosen row (menus, lists, sidebars): a thin line of light down its start and a faint glow. */
+    /* A chosen row (menus, lists, sidebars): a faint edge and glow of light; the line down its start is the component's. */
     --sk-chosen:
-      inset 3px 0 0 var(--ab-color-primary), 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),
       0 0 12px -4px color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
     /* The dials' starting point: machined, a little rounded. data-shape and data-density win. */
     --ab-roundness: 1.25;
