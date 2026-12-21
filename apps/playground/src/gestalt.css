@@ -52,7 +52,7 @@ body {
 }
 
 .s-look {
-  color: var(--ab-color-muted);
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
 }
 
 /* Light and dark side by side where there is room. Each is a page of its own in the style. */
@@ -83,7 +83,7 @@ body {
 
 .s-part > figcaption {
   margin-block-end: 0.75rem;
-  color: var(--ab-color-muted);
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
   font: var(--ab-type-footnote-weight) var(--ab-type-footnote-size) / var(--ab-type-footnote-leading)
     var(--ab-font-sans);
 }

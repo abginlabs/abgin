@@ -24,7 +24,8 @@
     box-sizing: border-box;
     min-block-size: var(--ab-empty-state-min);
     padding: calc(var(--ab-space) * 10) calc(var(--ab-space) * 4);
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    text-shadow: var(--ab-text-halo, none);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
     text-align: center;
     transition: opacity calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard);
@@ -67,6 +68,7 @@
     justify-content: center;
     gap: var(--ab-empty-state-gap);
     margin-block-start: var(--ab-empty-state-gap);
+    text-shadow: none;
   }
 
   @media (forced-colors: active) {

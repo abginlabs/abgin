@@ -14,7 +14,8 @@
     margin-block: var(--ab-divider-space);
     margin-inline: 0;
     border: 0;
-    color: var(--ab-color-muted);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    text-shadow: var(--ab-text-halo, none);
     font-size: var(--ab-text-sm);
     line-height: var(--ab-leading-tight);
     overflow: visible;
