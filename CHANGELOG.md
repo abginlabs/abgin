@@ -12,6 +12,7 @@
   are wider than before.
 - Forms: the fields of one group stand 16 px apart, not 6, so a label reads with its own field. Choices in a group stand
   8 px apart. Put groups in a `stack stack-lg` to keep them 32 px from each other.
+- The title of a group of fields is a step larger and bolder than the labels in it.
 
 ### Styles
 

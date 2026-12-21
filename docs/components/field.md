@@ -26,7 +26,7 @@ A group of controls is a `<fieldset>` with a `<legend>`:
 ```
 
 Fields go in a group the same way, and a [stack](stack.md) keeps the groups apart. Each label then belongs to its own
-field, and each field to its own group:
+field, and each field to its own group. The title of such a group is a step larger and bolder than the labels in it:
 
 ```html
 <form class="stack stack-lg">
