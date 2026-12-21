@@ -91,12 +91,14 @@ test("near the corner of the window it opens up and back, inside the window", as
   await page.setViewportSize({ width: 600, height: 400 });
   await open(page, SHEETS, markup("ltr", "position: fixed; inset: auto 0 0 auto; inline-size: 200px"));
   await mount(page);
-  // The second item sits near the bottom right corner; there is no room below or after the pointer.
+  // The second item sits near the bottom right corner; there is no room below or after the pointer. The right edge is
+  // where the page ends: a scroll bar that takes room, as in Firefox on Linux, sits after it.
   const item = await box(page, "#t2");
+  const edge = await page.evaluate(() => document.documentElement.clientWidth);
   const y = Math.round(item.bottom - 5);
-  await page.mouse.click(590, y, { button: "right" });
+  await page.mouse.click(edge - 10, y, { button: "right" });
   const menu = await settled(page);
-  expect(menu.right).toBeLessThanOrEqual(592 + 1);
+  expect(menu.right).toBeLessThanOrEqual(edge - 8 + 1);
   expect(menu.bottom).toBeLessThanOrEqual(y + 1);
   expect(menu.top).toBeGreaterThanOrEqual(8);
 });

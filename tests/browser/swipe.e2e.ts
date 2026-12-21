@@ -25,7 +25,8 @@ const shifts = (page: Page): Promise<number[]> =>
   page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>(".swipe")].map((swipe) => {
       const row = swipe.querySelector(":scope > a")!;
-      return Math.round(swipe.getBoundingClientRect().left - row.getBoundingClientRect().left);
+      // + 0: a fraction of a pixel to the left rounds to -0.
+      return Math.round(swipe.getBoundingClientRect().left - row.getBoundingClientRect().left) + 0;
     }),
   );
 /** Each row within a pixel of where it should be: Safari scrolls by whole pixels, and buttons are rarely that wide. */
@@ -151,8 +152,12 @@ test.describe("with @abgin/ui/swipe", () => {
 
   test("an action does its work and the row closes behind it; Escape closes it and returns to the row", async ({
     page,
-    browserName,
   }) => {
+    // Safari on a Mac, and Playwright's WebKit on Windows, leave links out of the Tab order; WebKit on Linux keeps them.
+    await page.setContent(`<button type="button" id="x">x</button><a href="#y" id="y">y</a>`);
+    await page.locator("#x").focus();
+    await page.keyboard.press("Tab");
+    const linksTab = await page.evaluate(() => document.activeElement?.id === "y");
     await open(page, SHEETS, `<button type="button" id="before">Before</button>${markup()}`);
     await mount(page);
     await page.evaluate(() => {
@@ -175,12 +180,12 @@ test.describe("with @abgin/ui/swipe", () => {
     await expect(page.locator("#a1")).toBeFocused();
     await first(page, 0);
 
-    // Shift+Tab back to the row closes it too. Safari leaves links out of the Tab order, so there the focus goes on to
-    // the button before the list, and the row closes all the same.
+    // Shift+Tab back to the row closes it too. Where links are out of the Tab order, the focus goes on to the button
+    // before the list, and the row closes all the same.
     await page.keyboard.press("Tab");
     await first(page, actions);
     await page.keyboard.press("Shift+Tab");
-    await expect(page.locator(browserName === "webkit" ? "#before" : "#a1")).toBeFocused();
+    await expect(page.locator(linksTab ? "#a1" : "#before")).toBeFocused();
     await first(page, 0);
 
     // Tab past the last action closes the row behind it.
