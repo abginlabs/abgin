@@ -146,8 +146,10 @@ describe("the component registry (D-88)", () => {
       for (const [bundle, combined] of defaults)
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
-      // Display text is no surface, but its letters turn into glass; nor is a knob, but its cap turns into a lens.
-      if (c.name === "display-text" || c.name === "knob") expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
+      // Display text is no surface, but its letters turn into glass; nor is a knob, but its cap turns into a lens. A
+      // calendar and a tree on the page itself get the opaque fill of a region in glass.
+      if (["calendar", "display-text", "knob", "tree"].includes(c.name))
+        expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
       else {
         const glass = file(c.glass ?? "");
@@ -169,11 +171,12 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text and the knob", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, and the groups that get a region", () => {
     const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
       "button",
+      "calendar",
       "card",
       "carousel",
       "checkbox",
@@ -185,6 +188,7 @@ describe("the component registry (D-88)", () => {
       "dropdown",
       "join",
       "knob",
+      "menu",
       "modal",
       "navbar",
       "popover",
@@ -201,6 +205,7 @@ describe("the component registry (D-88)", () => {
       "toggle",
       "toolbar",
       "tooltip",
+      "tree",
     ]);
     for (const c of components)
       if (c.surfaces.some((s) => s.role !== "container")) expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
