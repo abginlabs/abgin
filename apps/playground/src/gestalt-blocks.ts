@@ -412,6 +412,30 @@ const NEWS = `<div class="stack stack-horizontal">
   <span class="badge badge-success">Paid</span><span class="badge">Draft</span>
 </div>`;
 
+const DECIDE = `<div class="card"><div class="card-body">
+  <h4 class="card-title">Delete this album?</h4>
+  <p>The 24 photos in it go too.</p>
+  <div class="card-actions">
+    <button type="button" class="btn btn-error">Delete</button>
+    <button type="button" class="btn">Keep it</button>
+  </div>
+</div></div>`;
+
+const FOCUS_BAR = `<div class="toolbar" role="toolbar" aria-label="Page">
+  <button type="button" class="btn btn-ghost">Undo</button>
+  <button type="button" class="btn btn-ghost">Preview</button>
+  <button type="button" class="btn btn-primary">Publish</button>
+</div>`;
+
+const mail = (from: string, about: string, read: boolean): string =>
+  `<li><div class="list-item"${read ? " data-read" : ""}><span class="list-content"><span class="list-title">${from}</span><span class="list-description">${about}</span></span></div></li>`;
+const LIVE_ROWS = `<div class="stack">
+  <ul class="list" data-rows>${mail("Mina", "The first draft", true)}${mail("Omid", "Lunch on Friday?", false)}${mail("Sara", "Photos from the trip", true)}${mail("Billing", "Your receipt", true)}${mail("Leila", "New cabin", false)}</ul>
+  <button type="button" class="btn" data-rows-go>Archive what I read</button>
+</div>`;
+
+const LIVE_TOASTS = `<button type="button" class="btn" data-toast>Show a message</button>`;
+
 const LIVE_MENU = `<div class="dropdown">
   <button type="button" class="btn" popovertarget="file" aria-haspopup="menu">File</button>
   <div class="dropdown-menu" popover id="file" role="menu" aria-label="File">${MENU}</div>
@@ -616,6 +640,8 @@ export const BLOCKS: readonly Block[] = [
     parts: [
       ["One main action", HERO],
       ["A plan to pick", PLAN],
+      ["A question", DECIDE],
+      ["A toolbar", FOCUS_BAR],
       ["Something new", NEWS],
     ],
   },
@@ -623,10 +649,12 @@ export const BLOCKS: readonly Block[] = [
     id: "motion",
     name: "Moving together",
     idea: "Things that move together read as one group.",
-    look: "Open each one. The menu, the sheet and the answer arrive as one piece.",
+    look: "Try each one. The names in the menu follow each other. The sheet brings its content along. The rows leave to one side, and the rest close the gap as one. New messages push the others up together.",
     parts: [
       ["A menu", LIVE_MENU],
       ["A sheet", LIVE_SHEET],
+      ["Rows that leave", LIVE_ROWS],
+      ["Messages", LIVE_TOASTS],
       [
         "Answers",
         accordion("delivery", [
