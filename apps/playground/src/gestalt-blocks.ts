@@ -283,6 +283,17 @@ const MENU = `<ul class="menu" role="none">
   <li role="none"><button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true">Word wrap</button></li>
 </ul>`;
 
+/** The four steps on each other: the page, a region on it, a raised card, and what opens over it. */
+const LIST = (rows: string): string => `<ul class="list">${rows}</ul>`;
+const LADDER = `<div class="stack">
+  ${LIST(row("A list on the page") + row("The next row"))}
+  <div class="card"><div class="card-body">
+    <h4 class="card-title">A card, one step up</h4>
+    ${LIST(row("A list in the card") + row("The next row"))}
+    <div><div class="dropdown-menu g-open" role="menu" aria-label="Over it">${MENU}</div></div>
+  </div></div>
+</div>`;
+
 const LAYERS = `<div class="card"><div class="card-body">
   <h4 class="card-title">Notes</h4>
   <p>The card sits on the page, and the menu on the card.</p>
@@ -357,6 +368,12 @@ const CARDS = `<div class="stack">
     <div class="card-actions"><button type="button" class="btn btn-sm btn-primary">Join</button></div>
   </div></article>
 </div>`;
+
+const NESTED = `<article class="card"><div class="card-body">
+  <h4 class="card-title">Trip to Shiraz</h4><p>Four days in spring.</p>
+  ${LIST(row("Hotel", { trailing: "Booked" }) + row("Train", { trailing: "To pay" }))}
+  <div class="card-actions"><button type="button" class="btn btn-primary">Pay</button></div>
+</div></article>`;
 
 const JOINED = `<div class="join" role="group" aria-label="View">
   <button type="button" class="btn join-item" aria-pressed="true">Day</button>
@@ -447,7 +464,7 @@ export const BLOCKS: readonly Block[] = [
     id: "continuity",
     name: "Continuity",
     idea: "The eye follows a line or an edge.",
-    look: "Titles in a list start on one edge. The hint starts where the field starts. The lines between rows stop at the text.",
+    look: "Titles in a list start on one edge, with or without an icon, and so do the names in a menu. The hint starts where the text in the field starts. The lines between rows start at the text and end with the row's content.",
     parts: [
       [
         "Rows with an icon",
@@ -467,7 +484,24 @@ export const BLOCKS: readonly Block[] = [
           row("Language", { trailing: "English" }) + row("Backup", { subtitle: "Yesterday at 22:10" }),
         ),
       ],
+      [
+        "Only some with one",
+        section(
+          "some",
+          "Some with icons",
+          row("Wi-Fi", { icon: "wifi", trailing: "Home" }) +
+            row("Language", { trailing: "English" }) +
+            row("Sound", { icon: "bell-bold" }),
+        ),
+      ],
+      ["A menu with a mark", `<div class="dropdown-menu g-open" role="menu" aria-label="View">${MENU}</div>`],
       ["A field and its hint", HINTS],
+      [
+        "A field with a message",
+        `<div class="field"><label class="field-label" for="edge">Code</label>
+          <input class="input" id="edge" value="12" aria-invalid="true" aria-describedby="edge-error" />
+          <p class="field-error" id="edge-error">Enter the 6 digits.</p></div>`,
+      ],
     ],
   },
   {
@@ -484,8 +518,9 @@ export const BLOCKS: readonly Block[] = [
     id: "ground",
     name: "Figure and ground",
     idea: "People split a view into front and back.",
-    look: "The steps are clear: the page, the card on it, the menu on the card, the dialog on top.",
+    look: "The steps are clear: the page, a quiet region on it, a raised card, and what opens over it. Each step looks different from the one below.",
     parts: [
+      ["Page, region, card, menu", LADDER],
       ["Page, card, menu", LAYERS],
       [
         "A dialog",
@@ -545,9 +580,10 @@ export const BLOCKS: readonly Block[] = [
     id: "connection",
     name: "Connection",
     idea: "Things joined by a line read as linked.",
-    look: "The lines of the steps, the timeline, the tree and the divider are one family: the same weight and color.",
+    look: "The lines that join things are one family, with one weight and color: steps, timeline, tree. A divider parts things, so it is thinner.",
     parts: [
       ["Steps", STEPS],
+      ["Steps, one under the other", STEPS.replace("steps", "steps steps-vertical")],
       ["Timeline", TIMELINE],
       ["Tree, divider, breadcrumbs", LINES],
     ],
@@ -556,11 +592,20 @@ export const BLOCKS: readonly Block[] = [
     id: "region",
     name: "Common region",
     idea: "Things inside one box read as related.",
-    look: "Each card, list or bar holds one group. In the soft styles, where depth takes the place of borders, the groups still read.",
+    look: "Lists, tables and questions share one quiet surface, cards and figures another. Lines inside a group are softer than its edge. Nothing is boxed more than two deep. In the soft styles, where depth takes the place of borders, the groups still read.",
     parts: [
       ["Two cards", CARDS],
+      ["A group in a card, two deep", NESTED],
       ["Joined buttons", JOINED],
-      ["A table", TABLE],
+      ["A table", `<div class="table-scroll" role="region" aria-label="Orders" tabindex="0">${TABLE}</div>`],
+      [
+        "Questions",
+        accordion("region", [
+          ["What is included?", "Everything in the list, and the support."],
+          ["Can I cancel?", "At any time."],
+        ]),
+      ],
+      ["Figures", FIGURES],
     ],
   },
   {
