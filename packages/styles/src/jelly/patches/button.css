@@ -37,7 +37,7 @@
       .btn-ghost,
       .btn-link
     ) {
-    --ab-btn-fg: var(--jl-ink);
+    --ab-btn-fg: var(--ab-private-btn-on-fg, var(--jl-ink));
   }
 
   /* Solid colors: jelly of the color, a label that stands out of it. */
@@ -99,6 +99,21 @@
   /* A pressed toggle rests down, its glow low. */
   [data-design="jelly"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --jl-height: 0.3;
+  }
+  [data-design="jelly"]
+    .btn.btn:not(
+      .btn-primary,
+      .btn-secondary,
+      .btn-accent,
+      .btn-info,
+      .btn-success,
+      .btn-warning,
+      .btn-error,
+      .btn-neutral,
+      .btn-ghost,
+      .btn-link
+    )[aria-pressed="true"] {
+    --jl-tone: color-mix(in oklab, var(--ab-color-primary) 22%, var(--jl-clear));
   }
 
   /* Disabled: no glow, and the page shows through it more, so it doesn't look pressable. */
