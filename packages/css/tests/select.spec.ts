@@ -288,8 +288,9 @@ describe("checkMarkup", () => {
 describe("the real stylesheets", () => {
   it("the manifest lists every class of every entry point, and nothing else", () => {
     const m = built();
-    expect(Object.keys(m.components)).toHaveLength(75);
-    const base: Readonly<Record<string, string>> = { button: "btn" };
+    expect(Object.keys(m.components)).toHaveLength(76);
+    // The parts of an input group start with `input-`: input-addon, input-clear.
+    const base: Readonly<Record<string, string>> = { button: "btn", "input-group": "input" };
     for (const [name, { classes }] of Object.entries(m.components)) {
       const defined = classesIn(out.files.get(`components/${name}.css`) ?? "");
       // A single tab of the tabs is a class of its own (COMPONENT_STANDARD.md section 13).
@@ -297,11 +298,12 @@ describe("the real stylesheets", () => {
       const own = defined.filter(
         (c) => c === (base[name] ?? name) || c === single[name] || c.startsWith(`${base[name] ?? name}-`),
       );
-      // Classes of other components it only names: the buttons a group joins or an alert holds, a group in a field.
+      // Classes of other components it only names: the buttons a group joins or an alert holds, a group in a field, and
+      // the input that is a box around its control.
       const named: Readonly<Record<string, string[]>> = {
         alert: ["btn"],
         breadcrumbs: ["btn"],
-        field: ["join"],
+        field: ["input", "join"],
         join: ["btn", "btn-outline"],
         menu: ["dropdown-menu"],
         toolbar: ["join"],
