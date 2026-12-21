@@ -126,6 +126,15 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
 - 2026-12-21, `dist-standard-css` 17050 → 17500 B, `dist-abgin-css` 20250 → 20750 B: the same stylesheets in the standalone
   package, at the limits `css-standard` and `css-all` already have. `dist-abgin-js` 3500 → 3600 B: a page with many
   components starts faster, since the class prefix is read once.
+- 2026-12-21, the data table: `css-data-table` 2700 B and `js-data-table` 6800 B are new, and `js-behaviors-all`
+  29300 → 34600 B holds its script. A page that uses `@abgin/ui/auto` loads that script only where there is a data table,
+  and its part for search and pages only where there is one of those. `style-clay` 8600 → 8700 B: the look of a data table.
+  The accepted sizes of `js-tabs`, `dist-standard-css` and `dist-abgin-css` follow what they grew to within their limits
+  since 0.3.0: components take their first measures together, and stripes count only the rows that show.
+
+The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
+they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material
+starts; everything else that is Glass still fails in it, and Standard may not even name it.
 
 Standard-only fixtures must contain zero Glass engine modules. Glass fixtures also verify that the entry excludes
 the engine and that the backend and motion remain lazy.

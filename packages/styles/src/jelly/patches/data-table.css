@@ -8,10 +8,10 @@
   [data-design="jelly"] .data-table {
     --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 12%, var(--jl-slab));
   }
-  [data-design="jelly"] .data-table .table > thead > tr {
+  [data-design="jelly"] .data-table table > thead > tr {
     --ab-private-data-table-under: var(--jl-well);
   }
-  [data-design="jelly"] .data-table > .table-scroll {
+  [data-design="jelly"] .data-table > :has(> table) {
     border-radius: 0;
   }
 }

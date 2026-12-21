@@ -7,10 +7,10 @@
     /* The columns that stay are solid, and wear what their row wears. */
     --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
   }
-  [data-design="clay"] .data-table > .table-scroll {
+  [data-design="clay"] .data-table > :has(> table) {
     border-radius: 0;
   }
-  [data-design="clay"] .data-table .table > thead > tr > * {
+  [data-design="clay"] .data-table table > thead > tr > * {
     --ab-private-data-table-under: color-mix(in oklab, var(--cl-well) 45%, var(--cl-slab));
 
     background-color: var(--ab-private-data-table-under);
