@@ -61,8 +61,8 @@ as a new choice would. A form reset empties the list too.
 ## Color, size, and look
 
 The field takes the classes of an [input](input.md): a color such as `file-input-primary` colors its border and tints
-its button, a size from `file-input-xs` to `file-input-xl` changes its height and text, and `file-input-outline` or
-`file-input-ghost` changes its fill. Without a color the button is a soft gray.
+its button, a size from `file-input-xs` to `file-input-xl` changes its height and text, and a [field look](field.md#looks)
+such as `field-outline` changes its edge and fill. Without a color the button is a soft gray.
 
 ## Classes
 
@@ -73,8 +73,6 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 | `file-input` | Base class, on the `<input type="file">`. |
 | `file-input-primary`, `file-input-secondary`, `file-input-accent`, `file-input-neutral`, `file-input-info`, `file-input-success`, `file-input-warning`, `file-input-error` | Semantic color: the border, and a wash of it on the button |
 | `file-input-xs`, `file-input-sm`, `file-input-md`, `file-input-lg`, `file-input-xl` | Size; `md` is the default |
-| `file-input-outline` | No fill |
-| `file-input-ghost` | Neither fill nor border at rest |
 | `file-input-zone` | On a `<label>` around the field, for a dashed zone to drop files on. An `<svg>` or `<img>` in it is the picture, and `<strong>` text is darker. |
 | `file-input-list` | The list of chosen files under the zone. The script makes it, with the classes below. |
 | `file-input-item` | One chosen file. |
@@ -95,6 +93,7 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 | `--ab-file-input-bg` | base 100 | The fill |
 | `--ab-file-input-fg` | the quiet text color | The name of the chosen file |
 | `--ab-file-input-border` | the strong border color | The line around it |
+| `--ab-file-input-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
 | `--ab-file-input-height` | `--ab-control-height-md` | How tall it is. The size classes set it |
 | `--ab-file-input-padding` | `--ab-control-padding-md` | The space inside the button and after it. The size classes set it |
 | `--ab-file-input-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it. On touch screens it never goes under 16 px, so phones don't zoom in |

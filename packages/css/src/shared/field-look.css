@@ -62,9 +62,6 @@
     var(--ab-field-radius, var(--ab-surface-well-radius, var(--ab-radius-control)))
   );
   --ab-private-field-light: var(--ab-private-field-on);
-  /* Where the text stands on the page itself, it reads as every bare text of the style does. */
-  --ab-private-field-halo: var(--ab-field-bare) var(--ab-text-halo);
-  --ab-private-field-quiet: var(--ab-field-bare) var(--ab-text-bare-muted);
 
   /* The ring, the halo around it, the thicker edge of a wrong field, and the depth of the style. */
   --ab-private-field-cast:
@@ -106,7 +103,9 @@
   background-origin: border-box;
   background-repeat: no-repeat;
   box-shadow: var(--ab-private-field-cast);
-  text-shadow: var(--ab-private-field-halo, none);
+  backdrop-filter: var(--ab-surface-field-backdrop,);
+  /* Where the text stands on the page itself (a look with no fill), it reads as every bare text of the style does. */
+  text-shadow: var(--ab-field-text-halo, none);
   transition:
     border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
     background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),

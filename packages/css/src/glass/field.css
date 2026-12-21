@@ -1,6 +1,7 @@
 /* The looks of a field, glass: the solo ones are slabs of frosted glass that float over the page, with a rim that gets
    brighter while you type. field-filled and field-outline are flat panes of it, so what you type never stands on a busy
-   picture. In a glass surface they have no glass of their own. With the glass weight 0 everything is as in Standard. */
+   picture. field-underline and field-ghost get a thin film of it for the same reason. In a glass surface they have no
+   glass of their own. With the glass weight 0 everything is as in Standard. */
 
 @layer abgin.design {
   .field-solo,
@@ -28,7 +29,7 @@
       --ab-private-field-slab-rim-on,
       var(--ab-surface-field-lifted, 0 6px 16px -6px light-dark(oklch(20% 0.02 255 / 0.3), oklch(0% 0 0 / 0.7)))
     );
-    --ab-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+    --ab-surface-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
   }
   .field-filled,
   .field-outline {
@@ -36,7 +37,7 @@
       --ab-private-in-glass,
       var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-text-fill)
     );
-    --ab-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+    --ab-surface-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
   }
   .field-filled {
     --ab-field-fill: color-mix(in oklab, var(--ab-color-base-content) 7%, var(--ab-private-field-pane, transparent));
@@ -49,9 +50,18 @@
   .field-outline {
     --ab-field-fill: var(--ab-private-field-pane, transparent);
   }
-  /* On the bare picture a colored icon would get lost. */
-  .field-underline {
-    --ab-field-tint: calc(1 - var(--ab-private-gw));
+  .field-underline,
+  .field-ghost {
+    --ab-private-field-film: var(
+      --ab-private-in-glass,
+      var(--ab-private-if-glass) var(--ab-private-if-transparent)
+        color-mix(in oklab, var(--ab-material-text-fill) 62%, transparent)
+    );
+    --ab-field-fill: var(--ab-private-field-film, transparent);
+    --ab-surface-field-backdrop: var(--ab-private-in-glass, var(--ab-private-overlay-filter, none));
+  }
+  .field-ghost {
+    --ab-field-fill-hover: var(--ab-private-field-film, initial);
   }
   .field-solo,
   .field-solo-inverted {
