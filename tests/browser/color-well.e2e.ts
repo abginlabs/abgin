@@ -148,9 +148,11 @@ test("a small well reaches further than it is drawn, and takes only its own size
     one.y + 2,
   ] as const);
   expect(hit).toBe("one");
-  // The focus ring keeps its usual distance from the circle, not from the edge of the target.
+  // The focus ring keeps its usual distance from the circle, not from the edge of the target. The focus comes from a
+  // keyboard focus on the button before, not by Tab: WebKit on Linux does not Tab to a color input.
   await page.locator("#before").focus();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift");
+  await page.locator("#one").focus();
   await expect(page.locator("#one")).toBeFocused();
   // After the ring has faded in.
   await expect.poll(() => page.locator("#one").evaluate((el) => getComputedStyle(el).outlineOffset)).toBe("-4px");

@@ -77,7 +77,8 @@ test("sizes grow from xs to xl, and a size on the group sizes every avatar in it
   for (let i = 1; i < widths.length; i++) expect(widths[i]).toBeGreaterThan(widths[i - 1] ?? 0);
   const single = await page.locator("#single").boundingBox();
   const inGroup = await page.locator("#group .avatar").first().boundingBox();
-  expect(inGroup?.width).toBe(single?.width);
+  // To a thousandth of a pixel: Firefox can lay the same size out a few hundred-thousandths apart.
+  expect(inGroup?.width).toBeCloseTo(single?.width ?? 0, 3);
 });
 
 test("avatar-square rounds the corners instead of a circle", async ({ page }) => {
