@@ -1,0 +1,52 @@
+// What a password needs: `<ul class="input-rules">` with a `<li data-pattern="\d">` for each rule, in the `.field` of its
+// input. A rule gets its check once the text matches its pattern, and the bar over the rules fills up. It only shows: the
+// `pattern` and `minlength` of the input, and the server, decide. A screen reader hears a rule when it is met, after the
+// word in `data-done`.
+
+import { readPrefix } from "@abgin/core/config";
+import type { Scope } from "@abgin/core/lifecycle";
+import { createAnnouncer } from "./announce.ts";
+import { defineBehavior, type Behavior } from "./behavior.ts";
+
+/** Mount it on each `input-rules`, or let `@abgin/ui/auto` do it. */
+export const inputRules: Behavior = /* @__PURE__ */ defineBehavior({
+  name: "input-rules",
+  setup(element: HTMLElement, scope: Scope) {
+    const doc = element.ownerDocument;
+    const prefix = readPrefix(doc.documentElement);
+    const found = element.closest(`.${prefix}field`)?.querySelector("input");
+    const rules = [...element.querySelectorAll<HTMLElement>("[data-pattern]")].map(
+      (item) => [item, new RegExp(item.dataset["pattern"] ?? "", "u")] as const,
+    );
+    if (!element.matches(`.${prefix}input-rules`) || !found || !rules.length) return;
+    const input = found;
+    const announcer = createAnnouncer(scope, doc.body);
+
+    const update = (): void => {
+      const news: string[] = [];
+      let met = 0;
+      for (const [item, pattern] of rules) {
+        if (!pattern.test(input.value)) {
+          delete item.dataset["met"];
+          continue;
+        }
+        met++;
+        if (item.dataset["met"] === undefined) news.push(item.textContent.trim());
+        item.dataset["met"] = "";
+      }
+      const part = met / rules.length;
+      element.style.setProperty("--ab-private-input-group-part", String(part));
+      element.dataset["level"] = part === 1 ? "strong" : part >= 0.5 ? "fair" : "weak";
+      if (news.length && doc.activeElement === input)
+        announcer.announce(`${element.dataset["done"] ?? "Done"}: ${news.join(", ")}`);
+    };
+    scope.listen(input, "input", update);
+    scope.listen(input, "change", update);
+    update();
+    scope.onDispose(() => {
+      element.style.removeProperty("--ab-private-input-group-part");
+      delete element.dataset["level"];
+      for (const [item] of rules) delete item.dataset["met"];
+    });
+  },
+});
