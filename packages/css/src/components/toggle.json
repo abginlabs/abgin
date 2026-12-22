@@ -5,7 +5,8 @@
   "native": "<input type=\"checkbox\" role=\"switch\" switch>",
   "modifiers": {
     "color": true,
-    "size": ["xs", "sm", "md", "lg", "xl"]
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["icons"]
   },
   "defaults": { "color": "primary" },
   "javascript": "optional",

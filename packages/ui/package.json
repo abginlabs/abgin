@@ -52,6 +52,10 @@
       "types": "./dist/drawer.d.ts",
       "default": "./dist/drawer.js"
     },
+    "./color-field": {
+      "types": "./dist/color-field.d.ts",
+      "default": "./dist/color-field.js"
+    },
     "./combobox": {
       "types": "./dist/combobox.d.ts",
       "default": "./dist/combobox.js"
@@ -167,6 +171,10 @@
     "./screen": {
       "types": "./dist/screen.d.ts",
       "default": "./dist/screen.js"
+    },
+    "./range-pair": {
+      "types": "./dist/range-pair.d.ts",
+      "default": "./dist/range-pair.js"
     },
     "./stepper": {
       "types": "./dist/stepper.d.ts",

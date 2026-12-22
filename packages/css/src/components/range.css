@@ -118,6 +118,111 @@
       calc(50% - var(--ab-range-track-size) / 2) / 100vw 0;
   }
 
+  /* A pair: two ranges on one track for a lowest and a highest value, such as a price from and to. Each is an ordinary
+     range with its own label and keys, so a form gets both values. The color and size classes go on the pair.
+     <div class="range-pair">
+       <input class="range" type="range" name="from" min="0" max="500" value="80" aria-label="Lowest price">
+       <input class="range" type="range" name="to" min="0" max="500" value="320" aria-label="Highest price">
+     </div>
+     @abgin/ui/range-pair fills the band between the two handles, keeps the first below the second, writes each value
+     over its handle, and moves the nearer handle where you press the track. */
+  .range-pair {
+    --ab-range-color: var(--ab-color-primary);
+    --ab-range-size: calc(var(--ab-private-height, var(--ab-control-height-md)) * 0.5);
+    --ab-range-band: var(--ab-range-color);
+    /* How thick the band is: the track of the style. */
+    --ab-range-band-size: calc(var(--ab-range-size) * 0.3);
+    /* Where the handles are, from 0 to 1. The script writes both. */
+    --ab-range-low: 0;
+    --ab-range-high: 0;
+    --ab-private-range-vivid: initial;
+    --ab-private-range-room: calc(var(--ab-range-size) * 0.5);
+
+    position: relative;
+    display: grid;
+    padding-block-start: var(--ab-private-range-bubbles, 0);
+  }
+  .range-pair:where([data-abgin-range-pair]) {
+    --ab-private-range-bubbles: calc(1lh + var(--ab-gap-tight));
+  }
+  .range-pair > .range {
+    --ab-range-color: inherit;
+    --ab-range-size: inherit;
+    --ab-private-range-vivid: inherit;
+    /* The band is the pair's: each range leaves its own fill out. */
+    --ab-range-fill: transparent;
+
+    grid-area: 1 / 1;
+    pointer-events: none;
+  }
+  /* The second range lies over the first, with no track of its own. */
+  .range-pair > .range + .range {
+    --ab-range-track: transparent;
+  }
+  .range-pair > .range::-webkit-slider-thumb {
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+  }
+  .range-pair > .range::-moz-range-thumb {
+    pointer-events: auto;
+  }
+  /* When both handles are at the far end, the first one is on top, so it can come back. */
+  .range-pair:where([data-abgin-range-pair~="first"]) > .range:first-child {
+    z-index: 1;
+  }
+  .range-pair:where([data-abgin-range-pair]) > .range:focus-visible {
+    z-index: 2;
+  }
+  /* The band between the handles, at their middles. */
+  .range-pair::before {
+    content: "";
+    position: absolute;
+    inset-block-end: calc(max(var(--ab-range-size), var(--ab-range-target, var(--ab-target-min))) / 2);
+    inset-inline-start: calc(
+      var(--ab-private-range-room) + var(--ab-range-low) * (100% - var(--ab-private-range-room) * 2)
+    );
+    inline-size: calc((var(--ab-range-high) - var(--ab-range-low)) * (100% - var(--ab-private-range-room) * 2));
+    block-size: var(--ab-range-band-size);
+    translate: 0 50%;
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-private-range-vivid, var(--ab-range-band));
+    pointer-events: none;
+  }
+  .range-pair:where(:has(> .range:disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+  }
+  .range-pair:where(:has(> .range:disabled)) > .range {
+    opacity: 1;
+  }
+  /* The value over each handle. Two handles close together share one: "80 – 120". */
+  .range-bubble {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(
+      var(--ab-private-range-room) + var(--ab-private-range-at) * (100% - var(--ab-private-range-room) * 2)
+    );
+    translate: calc(-50% * var(--ab-direction-sign)) 0;
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-medium) var(--ab-type-footnote-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .range-bubble:where(:first-of-type) {
+    --ab-private-range-at: var(--ab-range-low);
+  }
+  .range-bubble:where(:last-of-type) {
+    --ab-private-range-at: var(--ab-range-high);
+  }
+  .range-pair:where([data-abgin-range-pair~="near"]) > .range-bubble:where(:first-of-type) {
+    --ab-private-range-at: calc((var(--ab-range-low) + var(--ab-range-high)) / 2);
+  }
+  .range-pair:where([data-abgin-range-pair~="near"]) > .range-bubble:where(:last-of-type) {
+    opacity: 0;
+  }
+
   /* @colors */
 
   .range-xs {

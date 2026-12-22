@@ -62,4 +62,9 @@
       --ab-toggle-border: transparent;
     }
   }
+
+  /* Marks: the bead is the color of the page when off, so its mark is quiet ink. */
+  [data-design="neumorphism"] .toggle-icons:not(:checked) {
+    --ab-toggle-mark: var(--ab-color-muted);
+  }
 }

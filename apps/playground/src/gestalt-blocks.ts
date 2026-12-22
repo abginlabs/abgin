@@ -345,6 +345,61 @@ const PICKING_SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
   )
   .join("")}</div>`;
 
+/** The rest of the inputs: two handles, marks in a switch, a color and its code, files on their way, codes in groups,
+ * amounts with a unit. */
+const pair = (
+  id: string,
+  label: string,
+  from: number,
+  to: number,
+  has: { max?: number; step?: number; data?: string; around?: string; cls?: string } = {},
+): string =>
+  `<div class="field" ${has.around ?? ""}><span class="field-label" id="${id}">${label}</span><div class="range-pair ${has.cls ?? ""}" role="group" aria-labelledby="${id}" ${has.data ?? ""}><input class="range" type="range" name="${id}-from" min="0" max="${has.max ?? 500}" step="${has.step ?? 10}" value="${from}" aria-label="From" /><input class="range" type="range" name="${id}-to" min="0" max="${has.max ?? 500}" step="${has.step ?? 10}" value="${to}" aria-label="To" /></div></div>`;
+const presets = (name: string, chosen: string): string =>
+  `<fieldset class="color-well-group"><legend class="visually-hidden">Presets</legend>${["#0a84ff", "#30d158", "#ff9f0a", "#ff375f", "#bf5af2", "#1c1c1e"].map((code) => `<input class="color-well color-well-sm" type="radio" name="${name}" value="${code}" aria-label="${code}"${code === chosen ? " checked" : ""} />`).join("")}</fieldset>`;
+const colored = (
+  id: string,
+  label: string,
+  code: string,
+  has: { cls?: string; around?: string; presets?: boolean } = {},
+): string =>
+  `<div class="field" ${has.around ?? ""}><label class="field-label" for="${id}-code">${label}</label><div class="color-field ${has.cls ?? ""}"><input class="color-field-swatch" type="color" name="${id}" value="${code.toLowerCase()}" aria-label="Pick a color" /><input class="color-field-code" id="${id}-code" value="${code}" spellcheck="false" autocomplete="off" /></div>${has.presets ? presets(`${id}-preset`, code.toLowerCase()) : ""}</div>`;
+const marked = (label: string, attributes: string, style = ""): string =>
+  `<label class="field-inline"><input class="toggle toggle-icons" type="checkbox" role="switch" switch ${attributes} ${style ? `style="${style}"` : ""} /><span class="field-label">${label}</span></label>`;
+const unit = (
+  id: string,
+  label: string,
+  value: number,
+  word: string,
+  has: { around?: string; step?: string } = {},
+): string =>
+  `<div class="field" ${has.around ?? ""}><label class="field-label" for="${id}">${label}</label><div class="stepper"><button type="button" class="stepper-button" tabindex="-1" aria-label="Less">−</button><input class="stepper-input" id="${id}" type="number" value="${value}" min="0" max="200" step="${has.step ?? "1"}" /><span class="stepper-unit">${word}</span><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div></div>`;
+const file = (name: string, kind: string, state: string, small: string, progress?: number): string =>
+  `<li class="file-input-item" data-state="${state}"><span class="file-input-thumb">${kind}</span><span class="file-input-name"><span>${name}</span><small>${small}</small>${progress === undefined ? "" : `<progress class="file-input-progress" max="1" value="${progress}" aria-label="${name}"></progress>`}</span><button type="button" class="file-input-remove" aria-label="Remove ${name}"></button></li>`;
+const FINISHING = `<div class="stack">
+  ${pair("rp-price", "Price", 80, 320, { data: 'data-label="${value}"', around: 'lang="en-US"' })}
+  ${pair("rp-age", "Age, close together", 30, 36, { max: 100, step: 1, cls: "range-success", around: 'lang="en-US"' })}
+  ${pair("rp-gheymat", "قیمت", 120, 400, { data: 'data-label="{value} هزار تومان"', around: 'dir="rtl" lang="fa"' })}
+  <div class="cluster">
+    ${marked("Wi-Fi", "checked")}
+    ${marked("Dark", "", "--ab-toggle-icon-off: '☀'; --ab-toggle-icon-on: '☾'")}
+    ${marked("Locked", "checked disabled")}
+  </div>
+  ${colored("cf-accent", "Accent", "#0A84FF", { presets: true })}
+  ${colored("cf-rang", "رنگ", "#FF375F", { around: 'dir="rtl" lang="fa"', presets: true })}
+  <ul class="file-input-list" lang="en-US">
+    ${file("beach.jpg", "jpg", "loading", "40% · 2.4 MB", 0.4)}
+    ${file("contract.pdf", "pdf", "done", "812 kB")}
+    ${file("slides.key", "key", "error", "The file is larger than 25 MB")}
+  </ul>
+  <div class="field"><label class="field-label" for="ce-groups">Code, in two groups</label><div class="code-entry" data-groups="3 3"><input id="ce-groups" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482" /></div></div>
+  <div class="field"><label class="field-label" for="ce-key">Licence key</label><div class="code-entry" data-groups="4 4" style="--ab-code-entry-box: 2rem; --ab-code-entry-height: 2.5rem; --ab-code-entry-font-size: 1.125rem"><input id="ce-key" type="text" maxlength="8" value="AB7K" /></div></div>
+  <div class="cluster">
+    ${unit("un-weight", "Weight", 72, "kg")}
+    ${unit("un-vazn", "وزن", 72, "کیلو", { around: 'dir="rtl" lang="fa"' })}
+  </div>
+</div>`;
+
 /** A field of the choosing part: a label, a combobox, and what a form would get. */
 const choose = (
   id: string,
@@ -422,6 +477,7 @@ const LOOKS_CONTROLS = `<div class="s-look-row">
   ${said(`lk-te-${look}`, "Message", `<textarea class="textarea" id="lk-te-${look}" rows="2" placeholder="What should we know?"></textarea>`)}
   ${said(`lk-qu-${look}`, "Search", `<div class="search"><span class="search-icon" data-icon="search"></span><input class="search-input" id="lk-qu-${look}" type="search" placeholder="Orders" /></div>`)}
   ${said(`lk-st-${look}`, "Tickets", `<div class="stepper"><button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer">−</button><input class="stepper-input" id="lk-st-${look}" type="number" value="2" min="1" max="10" /><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div>`)}
+  ${said(`lk-cf-${look}`, "Color", `<div class="color-field"><input class="color-field-swatch" type="color" value="#30d158" aria-label="Pick a color" /><input class="color-field-code" id="lk-cf-${look}" value="#30D158" spellcheck="false" autocomplete="off" /></div>`)}
   ${said(`lk-cd-${look}`, "Code", `<div class="code-entry"><input id="lk-cd-${look}" type="text" inputmode="numeric" maxlength="4" value="48" /></div>`)}</div>`;
 const LOOKS_STATES = `<div class="s-look-row">
   <div class="field"><div class="input input-group"><label class="input-float"><span>Full name</span><input autocomplete="off" placeholder=" " /></label></div></div>
@@ -1040,6 +1096,7 @@ export const BLOCKS: readonly Block[] = [
       ["Picking a date in every size", PICKING_SIZES],
       ["Choosing: search, many, tags, only the list, from your app", CHOOSING],
       ["Choosing in every size", CHOOSING_SIZES],
+      ["Two handles, marks in a switch, a color, files on their way, codes in groups, units", FINISHING],
       ["The label inside the field", FLOATING],
       ["Right, busy, wrong, read-only, off", ANSWERS],
       ["Sizes and looks", SIZES],

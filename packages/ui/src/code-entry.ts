@@ -1,6 +1,8 @@
 // Code entry: the field of `code-entry` is one ordinary input, drawn as a box for each character. This rings the box where
 // the next character goes, as iOS does, by passing its number to the stylesheet as `--ab-code-entry-at`, and follows the
 // caret as people type, delete, paste, click, or use the arrow keys. Without it, every box shows the focus.
+// `data-groups="3 3"` or `"4 4"` shows the code in groups, 123 456, with the pattern typing of `@abgin/ui/input-format`:
+// a pasted or offered code fills every box, and a form gets the characters without the space.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
@@ -16,6 +18,13 @@ export function boxOf(input: HTMLInputElement): number {
   return Math.max(0, Math.min(caret, length - 1));
 }
 
+/** The groups of a code: `data-groups="3 3"` is two groups of three. */
+const groupsOf = (element: HTMLElement): number[] =>
+  (element.dataset["groups"] ?? "")
+    .split(/\s+/)
+    .map(Number)
+    .filter((size) => size > 0);
+
 /** Mount it on each `code-entry`, or let `@abgin/ui/auto` do it. */
 export const codeEntry: Behavior = /* @__PURE__ */ defineBehavior({
   name: "code-entry",
@@ -24,9 +33,15 @@ export const codeEntry: Behavior = /* @__PURE__ */ defineBehavior({
     const input = element.querySelector<HTMLInputElement>(":scope > input");
     if (!element.classList.contains(`${prefix}code-entry`) || !input) return;
 
+    // In groups, the space between them is a place of its own, with no box: the caret is never there.
+    const groups = groupsOf(element);
+    const gaps = new Set(groups.slice(0, -1).map((_, i) => groups.slice(0, i + 1).reduce((a, b) => a + b, 0) + i));
+    if (groups.length > 1) grouped(input, groups, scope, prefix);
+
     // "caret" when that box is still empty, so the stylesheet draws a caret in it.
     const update = (): void => {
-      const box = boxOf(input);
+      let box = boxOf(input);
+      if (gaps.has(box)) box++;
       element.style.setProperty(CODE_ENTRY_PROPERTY, String(box));
       element.setAttribute("data-abgin-code-entry", box >= input.value.length ? "caret" : "");
     };
@@ -40,3 +55,45 @@ export const codeEntry: Behavior = /* @__PURE__ */ defineBehavior({
     });
   },
 });
+
+/** Shows the code in groups: a pattern for the typing format, as long as the groups and the spaces between them. */
+function grouped(input: HTMLInputElement, groups: number[], scope: Scope, prefix: string): void {
+  const digits = input.inputMode === "numeric";
+  const mask = groups.map((size) => (digits ? "#" : "*").repeat(size)).join(" ");
+  const had = {
+    format: input.dataset["format"],
+    mask: input.dataset["mask"],
+    maxlength: input.getAttribute("maxlength"),
+    pattern: input.getAttribute("pattern"),
+    formatted: input.classList.contains(`${prefix}input-format`),
+  };
+  input.dataset["format"] = "mask";
+  input.dataset["mask"] = mask;
+  input.maxLength = mask.length;
+  // The pattern says what the characters are; the typing format checks the code is whole, with its space.
+  input.removeAttribute("pattern");
+  input.classList.add(`${prefix}input-format`);
+  void scope
+    .settle(import("./input-format.ts"))
+    .then(({ inputFormat }) => {
+      if (scope.disposed) return;
+      inputFormat.mount(input);
+      scope.onDispose(() => {
+        inputFormat.unmount(input);
+      });
+    })
+    .catch((error: unknown) => {
+      if (!scope.disposed) throw error;
+    });
+  scope.onDispose(() => {
+    const put = (name: string, value: string | null | undefined): void => {
+      if (value == null) input.removeAttribute(name);
+      else input.setAttribute(name, value);
+    };
+    put("data-format", had.format);
+    put("data-mask", had.mask);
+    put("maxlength", had.maxlength);
+    put("pattern", had.pattern);
+    if (!had.formatted) input.classList.remove(`${prefix}input-format`);
+  });
+}

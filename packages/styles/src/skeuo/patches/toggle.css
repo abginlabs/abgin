@@ -94,4 +94,15 @@
       box-shadow: none;
     }
   }
+
+  /* Marks: engraved in the cap instead of the grip lines, a cut with light along its lower edge. */
+  [data-design="skeuo"] .toggle-icons {
+    --ab-toggle-mark: color-mix(in oklab, var(--sk-metal-cut), oklch(0% 0 0) 45%);
+  }
+  [data-design="skeuo"] .toggle-icons::before {
+    background-image: var(--sk-grain), var(--sk-sheen), var(--sk-metal);
+    background-size: auto;
+    background-repeat: repeat, no-repeat, no-repeat;
+    text-shadow: 0 1px 0 var(--sk-metal-lit);
+  }
 }

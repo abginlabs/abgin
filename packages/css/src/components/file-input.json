@@ -4,7 +4,7 @@
   "category": "forms",
   "native": "<input type=\"file\">",
   "optional": true,
-  "parts": ["zone", "list", "item", "thumb", "name", "remove"],
+  "parts": ["zone", "list", "item", "thumb", "name", "remove", "progress"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"]

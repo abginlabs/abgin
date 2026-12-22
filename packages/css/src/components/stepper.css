@@ -140,6 +140,21 @@
     text-align: center;
     text-shadow: inherit;
   }
+  /* A unit after the value, such as kg: the two read as one, in the middle between the buttons. */
+  .stepper-input:where(:has(+ .stepper-unit)) {
+    inline-size: calc(var(--ab-stepper-input-width) + var(--ab-space));
+    padding-inline-start: var(--ab-space);
+    text-align: end;
+  }
+  .stepper-unit {
+    align-self: center;
+    flex: none;
+    padding-inline: calc(var(--ab-space) * 0.5) var(--ab-space);
+    color: var(--ab-color-muted);
+    font-weight: var(--ab-weight-regular);
+    user-select: none;
+  }
+
   /* The buttons step the value, so the browser's own arrows go. */
   .stepper-input::-webkit-inner-spin-button,
   .stepper-input::-webkit-outer-spin-button {
