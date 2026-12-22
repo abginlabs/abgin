@@ -88,6 +88,9 @@
   .combobox-field {
     --ab-private-combobox-arrow: 0.375rem;
     --ab-private-combobox-end: var(--ab-input-padding, var(--ab-control-padding-md));
+    /* How much higher the chips stand in a look with a line under the field. */
+    --ab-private-combobox-lift: calc(var(--ab-field-line, 0) * var(--ab-gap-tight));
+    --ab-private-combobox-top: max(0px, calc(var(--ab-space) / 2 - var(--ab-private-combobox-lift)));
 
     position: relative;
     display: flex;
@@ -95,6 +98,9 @@
     align-items: center;
     gap: var(--ab-gap-tight);
     padding-inline-end: calc(var(--ab-private-combobox-end) * 1.25 + var(--ab-private-combobox-arrow) * 2);
+    /* In a look with a line under the field, the chips stand a little higher, so they keep clear of the line as text
+       does; the field keeps its height. */
+    padding-block: var(--ab-private-combobox-top) calc(var(--ab-space) / 2 + var(--ab-private-combobox-lift));
     overflow: hidden;
     cursor: pointer;
     user-select: none;

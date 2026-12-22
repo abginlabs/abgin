@@ -64,9 +64,9 @@ export const colorField: Behavior = /* @__PURE__ */ defineBehavior({
         for (const radio of radios()) radio.checked = colorOfPreset(radio) === color;
       }
     });
-    // Leaving the field writes the code out in full, or marks it when it is no color.
+    // Leaving the field writes the code out in full, or marks it when it is no color. Left empty, it shows the color again.
     scope.listen(code, "change", () => {
-      const color = colorOf(code.value);
+      const color = code.value.trim() ? colorOf(code.value) : swatch.value;
       if (color) show(color);
       else code.setAttribute("aria-invalid", "true");
     });

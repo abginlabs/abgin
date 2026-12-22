@@ -174,17 +174,19 @@
   .range-pair:where([data-abgin-range-pair]) > .range:focus-visible {
     z-index: 2;
   }
-  /* The band between the handles, at their middles. */
+  /* The band between the handles, at their middles. It shares the cell of the two ranges and stands in its middle, where
+     every style puts the track, whatever height the range has. */
   .range-pair::before {
     content: "";
-    position: absolute;
-    inset-block-end: calc(max(var(--ab-range-size), var(--ab-range-target, var(--ab-target-min))) / 2);
-    inset-inline-start: calc(
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: start;
+    margin-inline-start: calc(
       var(--ab-private-range-room) + var(--ab-range-low) * (100% - var(--ab-private-range-room) * 2)
     );
     inline-size: calc((var(--ab-range-high) - var(--ab-range-low)) * (100% - var(--ab-private-range-room) * 2));
     block-size: var(--ab-range-band-size);
-    translate: 0 50%;
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-private-range-vivid, var(--ab-range-band));
     pointer-events: none;
