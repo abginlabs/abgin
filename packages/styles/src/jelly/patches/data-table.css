@@ -2,7 +2,7 @@
 
 @layer abgin.design {
   [data-style="jelly"] .data-table {
-    border-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-data-table-radius: calc(var(--ab-radius-container) * 0.8);
   }
   /* The columns that stay are solid, and wear what their row wears. */
   [data-style="jelly"] .data-table {
@@ -10,8 +10,5 @@
   }
   [data-style="jelly"] .data-table table > thead > tr {
     --ab-private-data-table-under: var(--jl-well);
-  }
-  [data-style="jelly"] .data-table > :has(> table) {
-    border-radius: 0;
   }
 }

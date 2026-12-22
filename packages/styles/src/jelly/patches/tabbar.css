@@ -9,31 +9,29 @@
       --jl-lite: color-mix(in oklab, var(--jl-tone) 88%, oklch(99% 0.03 230));
       --jl-pool: radial-gradient(70% 18% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
       --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(36% 0.06 278 / 0.9));
-      background-color: transparent;
-      background-image: var(--jl-face);
-      box-shadow: var(--jl-object);
+      --ab-tabbar-before-fill: transparent;
+      --ab-tabbar-before-face: var(--jl-face);
+      --ab-tabbar-before-depth: var(--jl-object);
     }
   }
   [data-style="jelly"] .tabbar-search {
-    background-image: var(--jl-face);
+    --ab-tabbar-search-face: var(--jl-face);
   }
   [data-style="jelly"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--jl-still-xs);
   }
   [data-style="jelly"] .tabbar-badge {
     --jl-tone: var(--ab-color-error);
-    background-color: transparent;
-    background-image: var(--jl-face);
-    box-shadow:
-      0 0 0 2px var(--jl-slab),
-      var(--jl-object);
+    --ab-tabbar-badge-fill: transparent;
+    --ab-tabbar-badge-face: var(--jl-face);
+    --ab-tabbar-badge-depth: 0 0 0 2px var(--jl-slab), var(--jl-object);
   }
 }
 
 /* The drop: the leading edge on the snappy spring, the trailing edge on the smooth one, a moment later. */
 @layer abgin.design {
   [data-style="jelly"] .tabbar::before {
-    transition:
+    --ab-tabbar-before-motion:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       --ab-private-tabbar-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       --ab-private-tabbar-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)

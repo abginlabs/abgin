@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-style="jelly"] .hero-media {
-    box-shadow: var(--jl-still-lg);
+    --ab-hero-media-depth: var(--jl-still-lg);
   }
 }

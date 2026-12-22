@@ -5,20 +5,20 @@
   [data-style="jelly"] .tabs-list {
     --ab-tabs-bg: var(--jl-well);
     --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
-    gap: var(--ab-gap-tight);
-    padding: var(--ab-gap-tight);
-    border: 0;
-    box-shadow: var(--jl-sink);
+    --ab-tabs-list-gap: var(--ab-gap-tight);
+    --ab-tabs-list-padding: var(--ab-gap-tight);
+    --ab-tabs-list-line: 0;
+    --ab-tabs-list-depth: var(--jl-sink);
   }
   [data-style="jelly"] .tabs-list:not([aria-orientation="vertical"]) {
     --ab-tabs-radius: var(--ab-radius-pill);
   }
   [data-style="jelly"] .tab {
     --jl-height: 0;
-    border-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
-    box-shadow: var(--jl-object);
-    transform-origin: 50% 100%;
-    transition:
+    --ab-tab-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
+    --ab-tab-depth: var(--jl-object);
+    --ab-tab-origin: 50% 100%;
+    --ab-tab-motion:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
@@ -32,32 +32,31 @@
     --jl-tone-pool: transparent;
     --jl-tone-touch: transparent;
     --jl-edge: 0%;
-    backdrop-filter: none;
   }
   [data-style="jelly"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
-    border-radius: var(--ab-radius-pill);
+    --ab-tab-radius: var(--ab-radius-pill);
   }
   [data-style="jelly"] .tab[aria-selected="true"] {
     --jl-height: 0.5;
     --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(36% 0.06 278 / 0.9));
-    background-color: transparent;
-    background-image: var(--jl-face);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-tabs-color));
+    --ab-tab-fill: transparent;
+    --ab-tab-face: var(--jl-face);
+    --ab-tab-ink: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-tabs-color));
   }
   [data-style="jelly"] .tab:active:not(:disabled, [aria-disabled="true"]) {
     --jl-height: 0.1;
-    scale: calc(1 + 0.07 * var(--ab-press-squish) * var(--ab-motion-scale))
+    --ab-tab-scale: calc(1 + 0.07 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.12 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
   [data-style="jelly"] .tab:focus-visible {
-    box-shadow:
-      inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--jl-object);
+    --ab-tab-depth: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--jl-object);
   }
   @media not (forced-colors: active) {
-    [data-style="jelly"] .tabs-indicator,
+    [data-style="jelly"] .tabs-indicator {
+      --ab-tabs-indicator-display: none;
+    }
     [data-style="jelly"] .tab::before {
-      display: none;
+      --ab-tab-before-display: none;
     }
   }
 }
@@ -65,7 +64,7 @@
 /* The indicator, where it shows, moves like a drop: leading edges on the snappy spring, trailing ones on the smooth. */
 @layer abgin.design {
   [data-style="jelly"] .tabs-indicator[data-moving] {
-    transition:
+    --ab-tabs-indicator-motion:
       --ab-private-tabs-lead-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
         var(--ab-spring-snappy),
       --ab-private-tabs-lead-end calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),

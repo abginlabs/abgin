@@ -17,10 +17,11 @@
   /* Hold to confirm: the fill is liquid jelly, a sheen along its top, and the button sinks into it; full, it jiggles. */
   [data-style="jelly"] .btn.btn-hold:is([data-saying="holding"]) {
     --jl-height: calc(1 - 0.7 * var(--ab-private-hold));
-    transition: none;
+    --ab-control-motion: none;
+    --ab-control-motion-press: none;
   }
   [data-style="jelly"] .btn-hold::before {
-    background-image: linear-gradient(color-mix(in oklab, white 30%, transparent), transparent 60%);
+    --ab-btn-hold-before-face: linear-gradient(color-mix(in oklab, white 30%, transparent), transparent 60%);
   }
   [data-style="jelly"] .btn.btn-hold:is([data-saying="done"]) {
     --ab-private-held-1: calc(1 + 0.08 * var(--ab-motion-scale)) calc(1 - 0.08 * var(--ab-motion-scale));
@@ -28,6 +29,6 @@
     --ab-private-held-3: calc(1 + 0.03 * var(--ab-motion-scale)) calc(1 - 0.03 * var(--ab-motion-scale));
     --ab-private-held-4: calc(1 - 0.01 * var(--ab-motion-scale)) calc(1 + 0.01 * var(--ab-motion-scale));
 
-    transform: none;
+    --ab-btn-transform: none;
   }
 }

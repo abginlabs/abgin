@@ -75,6 +75,7 @@
     transition:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    background-image: var(--ab-page-control-dot-before-face, none);
   }
   @supports (animation-timeline: view()) {
     .page-control-dot::before {

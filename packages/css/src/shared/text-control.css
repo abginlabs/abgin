@@ -119,7 +119,22 @@
 }
 /* Pressed, a style can give it a motion of its own (Clay wobbles it); unset, nothing moves. */
 .NAME:where(:active:not(:disabled, :has(:disabled, button:active))) {
-  animation: var(--ab-NAME-press-motion, none calc(0 * var(--ab-duration-fast)));
+  --ab-NAME-press-motion: initial; /* a style's motion for it (the Look Contract) */
+  --ab-private-NAME-press-motion: var(--ab-NAME-press-motion);
+  animation: var(--ab-private-NAME-press-motion, none calc(0 * var(--ab-duration-fast)));
+}
+/* Focused, a style can give it a motion of its own (Jelly wobbles it) in place of the ring's; pressed, the press motion
+   wins. */
+.NAME:where(:focus-visible) {
+  --ab-NAME-focus-motion: initial; /* a style's motion for it (the Look Contract) */
+  --ab-private-NAME-focus-motion: var(--ab-NAME-focus-motion);
+  animation: var(
+    --ab-private-NAME-press-motion,
+    var(
+      --ab-private-NAME-focus-motion,
+      ab-focus-in calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard)
+    )
+  );
 }
 /* Left with a wrong text, it shakes its head once. */
 .NAME:where(:user-invalid:not(:focus)) {

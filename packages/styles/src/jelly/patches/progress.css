@@ -9,30 +9,26 @@
       radial-gradient(circle at 18% 45%, oklch(100% 0 0 / 0.7) 0 1.5px, oklch(100% 0 0 / 0) 2.2px),
       radial-gradient(circle at 46% 30%, oklch(100% 0 0 / 0.6) 0 1px, oklch(100% 0 0 / 0) 1.7px),
       radial-gradient(circle at 71% 60%, oklch(100% 0 0 / 0.55) 0 1.3px, oklch(100% 0 0 / 0) 2px);
-    box-shadow: var(--jl-sink-sm);
-    backdrop-filter: none;
+    --ab-progress-depth: var(--jl-sink-sm);
   }
   [data-style="jelly"] .progress::-webkit-progress-value {
-    background-image:
+    --ab-progress-value-face:
       var(--jl-bubbles), linear-gradient(oklch(100% 0 0 / 0) 10%, oklch(100% 0 0 / 0.55) 22%, oklch(100% 0 0 / 0) 45%),
       var(--jl-body);
-    box-shadow:
-      inset 0 -2px 3px -1px var(--jl-tone-pool),
-      0 1px 8px -1px var(--jl-tone-drop);
+    --ab-progress-value-depth: inset 0 -2px 3px -1px var(--jl-tone-pool), 0 1px 8px -1px var(--jl-tone-drop);
   }
   [data-style="jelly"] .progress::-moz-progress-bar {
-    background-image:
+    --ab-progress-value-face:
       var(--jl-bubbles), linear-gradient(oklch(100% 0 0 / 0) 10%, oklch(100% 0 0 / 0.55) 22%, oklch(100% 0 0 / 0) 45%),
       var(--jl-body);
-    box-shadow:
-      inset 0 -2px 3px -1px var(--jl-tone-pool),
-      0 1px 8px -1px var(--jl-tone-drop);
+    --ab-progress-value-depth: inset 0 -2px 3px -1px var(--jl-tone-pool), 0 1px 8px -1px var(--jl-tone-drop);
   }
 }
 
 /* When it grows, the rod springs to its new length and a little past it (Chrome and Safari; Firefox jumps). */
 @layer abgin.design {
   [data-style="jelly"] .progress::-webkit-progress-value {
-    transition: inline-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+    --ab-progress-value-motion: inline-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
   }
 }

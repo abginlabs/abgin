@@ -250,6 +250,10 @@
       inset 0 0 0.6em -0.1em color-mix(in oklab, var(--jl-deep) var(--jl-edge), transparent);
     backdrop-filter: var(--jl-blur);
   }
+  /* A groove, and a tab that is not chosen, lie in the page: nothing behind them to blur. */
+  [data-style="jelly"] :where(.range, .progress, .tab:not([aria-selected="true"])) {
+    backdrop-filter: none;
+  }
   /* Small things keep a smaller glint. */
   [data-style="jelly"] :where(.checkbox, .radio, .badge, .range, .progress) {
     --jl-glint-in: 0.42em;

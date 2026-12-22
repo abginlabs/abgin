@@ -321,6 +321,7 @@
         calc((1 - var(--ab-direction-sign)) * (1 - var(--ab-private-hold)) * 50%)
     );
     pointer-events: none;
+    background-image: var(--ab-btn-hold-before-face, none);
     box-shadow: var(--ab-btn-hold-before-depth, none);
   }
   /* Full: a ring goes out from the button and fades. */
@@ -403,6 +404,7 @@
     z-index: 0;
     border: calc(var(--ab-border-width) * 3) solid var(--ab-btn-color, var(--ab-color-error));
     background: none;
+    background-image: var(--ab-btn-hold-before-face, none);
     clip-path: none;
     mask: conic-gradient(#000 calc(var(--ab-private-hold) * 360deg), transparent 0);
   }

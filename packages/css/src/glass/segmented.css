@@ -30,11 +30,14 @@
   .segmented::before {
     --ab-private-lens-amount: var(--ab-private-segmented-moving);
 
-    background-color: color-mix(
-      in oklab,
-      var(--ab-private-lens-fill)
-        calc(var(--ab-private-segmented-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 60%),
-      var(--ab-segmented-color)
+    background-color: var(
+      --ab-segmented-before-fill,
+      color-mix(
+        in oklab,
+        var(--ab-private-lens-fill)
+          calc(var(--ab-private-segmented-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 60%),
+        var(--ab-segmented-color)
+      )
     );
     box-shadow:
       var(--ab-private-lens-edge, 0 0 transparent), var(--ab-private-segmented-thumb-edge, var(--ab-elevation-1));
