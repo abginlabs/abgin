@@ -3,7 +3,7 @@
 
 @layer abgin.design {
   [data-style="clay"] .rating {
-    --ab-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
+    --ab-rating-empty: var(--cl-rating-empty);
   }
   [data-style="clay"] .rating > input {
     --ab-rating-input-filter: drop-shadow(

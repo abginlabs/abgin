@@ -3,8 +3,8 @@
 @layer abgin.design {
   [data-style="clay"] .tooltip {
     /* Its own colors, unless a color class gives it one: the color is part of the message. */
-    --ab-tooltip-bg: var(--ab-tooltip-color, light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290)));
-    --ab-tooltip-fg: var(--ab-tooltip-content, light-dark(oklch(98% 0.01 290), oklch(22% 0.05 290)));
+    --ab-tooltip-bg: var(--ab-tooltip-color, var(--cl-tip-fill));
+    --ab-tooltip-fg: var(--ab-tooltip-content, var(--cl-tip-ink));
     --ab-tooltip-border: transparent;
     --ab-tooltip-shadow:
       calc(2px * var(--cl-sx)) calc(4px + 3px * var(--cl-sy)) 14px -4px var(--cl-drop),
