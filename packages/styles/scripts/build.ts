@@ -135,8 +135,7 @@ function themeOf(style: string, css: string): { css: string; theme: string | nul
   const body = css.slice(at + ":--theme {".length, css.indexOf("}", at));
   const own = ["light", "dark", "auto", style, `${style}-dark`].map((t) => `[data-theme="${t}"]`).join(", ");
   const paired =
-    `[data-style="${style}"]:where([data-theme]):where(${own}),\n  ` +
-    `[data-style="${style}"]:where(:not([data-theme])):not(:where([data-theme]:not(${own})) *),\n  ` +
+    `[data-style="${style}"]:where([data-theme]:where(${own}), :not([data-theme]):not(:where([data-theme]:not(${own})) *)),\n  ` +
     `[data-style="${style}"] [data-theme]:where(${own})`;
   const colors = body
     .replace(/\/\*[\s\S]*?\*\//g, "")
