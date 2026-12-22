@@ -520,10 +520,10 @@ ${SCROLL}`,
         height: 620,
         hint: "Pick a range: the months are Persian, the week starts on Saturday, and Friday is the weekend.",
         html: `<div class="field" dir="rtl" lang="fa">
-  <label class="field-label" for="trip-from">سفر</label>
-  <div class="date-field" data-presets="last-7 this-month" data-last-7="۷ روز گذشته" data-this-month="این ماه" data-clear="پاک کردن" data-days="{count} روز" data-pick-end="حالا روز آخر را انتخاب کنید" data-disabled-days="weekend">
-    <input class="input" type="date" id="trip-from" name="from" value="2026-12-20" aria-label="رفت" />
-    <input type="date" id="trip-to" name="to" value="2026-12-27" aria-label="برگشت" />
+  <label class="field-label" for="trip-from">تاریخ</label>
+  <div class="date-field" data-presets="last-7 this-month" data-last-7="۷ روز گذشته" data-this-month="این ماه" data-clear="پاک کردن" data-days="{count} روز" data-pick-end="حالا تاریخ پایان را انتخاب کنید" data-disabled-days="weekend">
+    <input class="input" type="date" id="trip-from" name="from" value="2026-12-20" aria-label="از" />
+    <input type="date" id="trip-to" name="to" value="2026-12-27" aria-label="تا" />
   </div>
 </div>`,
       },
