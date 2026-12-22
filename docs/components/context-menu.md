@@ -7,7 +7,7 @@ Rename, or Delete.
 **Any screen.** A right click opens it on a desktop, and a long press on a phone.
 
 Import `@abgin/css/components/context-menu.css` or `abgin/components/context-menu.css` alongside the tokens and base
-stylesheet. For Glass, also import `@abgin/css/glass/context-menu.css`. It needs `@abgin/ui/context-menu`, or
+stylesheet. For Glass, also import `@abgin/styles/glass/context-menu.css`. It needs `@abgin/ui/context-menu`, or
 `@abgin/ui/auto`, which loads it when a page has a context menu.
 
 ```html

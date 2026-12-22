@@ -2,7 +2,7 @@
 // entry points and the surface manifest, and runs every file through Lightning CSS for the release targets.
 // Usage: node scripts/build.ts (from packages/css). Fails on any token, contrast, gamut, or CSS error.
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import browserslist from "browserslist";
@@ -55,7 +55,7 @@ export { SEMANTIC_ROLES } from "./components.ts";
 const THEMES = ["light", "dark"] as const;
 const PRESET_PARAMS = ["opacity", "blur", "saturation", "brightness", "dim", "contrast", "edge-strength"] as const;
 /** Presets whose floors are derived over the backdrop range their own filter leaves (the vivid material). */
-const NARROW_PRESETS = ["vivid"] as const;
+export const NARROW_PRESETS = ["vivid"] as const;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -758,7 +758,7 @@ export function classesIn(css: string, filename = "classes.css"): string[] {
 }
 
 /** Every component with its rules expanded, in alphabetical order; no component relies on the order of others. */
-export function readComponents(): { meta: Component; css: string; glass: string | null }[] {
+export function readComponents(): { meta: Component; css: string }[] {
   const dir = join(SRC, "components");
   const shared = (name: string): string => readText(join(SRC, "shared", `${name}.css`));
   // Sorted by name, so code comes before code-entry ("code.json" sorts after "code-entry.json").
@@ -769,14 +769,9 @@ export function readComponents(): { meta: Component; css: string; glass: string 
     .map((file) => {
       const meta = JSON.parse(readText(join(dir, file))) as Component;
       validate(meta, file);
-      const glassFile = join(SRC, "glass", `${meta.name}.css`);
-      const component = {
-        meta,
-        css: expand(readText(join(dir, `${meta.name}.css`)), meta, shared),
-        glass: exists(glassFile) ? expand(readText(glassFile), meta, shared) : null,
-      };
+      const component = { meta, css: expand(readText(join(dir, `${meta.name}.css`)), meta, shared) };
       // The metadata is the class API: the stylesheets define exactly its classes, and only classes of the component.
-      const defined = classesIn(`${component.css}\n${component.glass ?? ""}`).filter((c) => isOwn(c, meta));
+      const defined = classesIn(component.css).filter((c) => isOwn(c, meta));
       const declared = classesOf(meta).sort();
       const missing = declared.filter((c) => !defined.includes(c));
       const extra = defined.filter((c) => !declared.includes(c));
@@ -789,7 +784,6 @@ export function readComponents(): { meta: Component; css: string; glass: string 
 }
 
 const readText = (file: string): string => readFileSync(file, "utf8");
-const exists = (file: string): boolean => existsSync(file);
 
 export interface BuildOutput {
   files: Map<string, string>;
@@ -804,10 +798,6 @@ export function buildCss(): BuildOutput {
   const tokens = tokensBody(model);
   const base = readText(join(SRC, "base.css"));
   const utilities = readText(join(SRC, "utilities.css"));
-  const glassBase = glassBaseBody(
-    model,
-    bundled.map((c) => c.meta),
-  );
   // Lightning CSS shortens a layer statement that is followed by layer blocks (it kept only the first name), so
   // the body is lowered on its own and the complete order statement is prepended afterwards.
   const file = (body: string, name = "body.css"): string => `${LAYERS}\n\n${lower(body, name)}`;
@@ -819,21 +809,9 @@ export function buildCss(): BuildOutput {
   files.set("base.css", file(base));
   files.set("utilities.css", file(utilities));
   for (const name of OPTIONAL_STYLESHEETS) files.set(name, file(readText(join(SRC, name)), name));
-  for (const c of components) {
-    files.set(`components/${c.meta.name}.css`, file(c.css));
-    if (c.glass)
-      files.set(
-        `glass/${c.meta.name}.css`,
-        file(c.meta.optional ? `${optionalSurfaceCss(c.meta.surfaces)}\n${c.glass}` : c.glass),
-      );
-  }
-  files.set("glass/base.css", file(glassBase));
-  for (const name of NARROW_PRESETS) files.set(`glass/${name}.css`, file(narrowPresetBody(model, name)));
+  for (const c of components) files.set(`components/${c.meta.name}.css`, file(c.css));
   const componentCss = bundled.map((c) => c.css).join("\n");
-  const glassCss = [glassBase, ...bundled.map((c) => c.glass ?? "")].join("\n");
   files.set("standard.css", file([tokens.all, base, componentCss, utilities].join("\n")));
-  files.set("glass.css", file(glassCss));
-  files.set("abgin.css", file([tokens.all, base, componentCss, glassCss, utilities].join("\n")));
   files.set("surfaces.json", `${JSON.stringify(manifest(components.map((c) => c.meta)), null, 2)}\n`);
   // Every part a style draws by its role: the surfaces, and the roles of components.json (docs/LOOK_CONTRACT.md).
   const looks = [
@@ -850,24 +828,13 @@ export function buildCss(): BuildOutput {
         { classes: classesOf(c.meta).sort(), ...(c.meta.requires ? { requires: c.meta.requires } : {}) },
       ]),
     ),
-    designs: {
-      glass: {
-        version: 1,
-        name: "glass",
-        label: "Glass",
-        css: "glass/base.css",
-        patches: Object.fromEntries(
-          components.filter((c) => c.glass !== null).map((c) => [c.meta.name, `glass/${c.meta.name}.css`]),
-        ),
-        engine: "@abgin/glass",
-      },
-    },
+    designs: {},
     utilities: classesIn(utilities),
   };
   files.set("classes.json", `${JSON.stringify(classes, null, 2)}\n`);
   files.set(
     "components.json",
-    `${JSON.stringify({ version: 1, components: components.map((c) => publish(c.meta, c.glass !== null)) }, null, 2)}\n`,
+    `${JSON.stringify({ version: 1, components: components.map((c) => publish(c.meta)) }, null, 2)}\n`,
   );
   files.set(
     "tokens.json",

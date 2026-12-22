@@ -1,6 +1,7 @@
 /* What the gallery and its frames load: every component, every Glass patch, and the four styles of @abgin/styles.
    Each language is scoped to its own data-style value, so all of them can be loaded at once. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 @import "@abgin/css/components/appbar.css";
 @import "@abgin/css/components/avatar.css";
 @import "@abgin/css/components/button-extra.css";
@@ -49,22 +50,22 @@
 @import "@abgin/css/components/timeline.css";
 @import "@abgin/css/components/tree.css";
 @import "@abgin/css/components/tabbar.css";
-@import "@abgin/css/glass/appbar.css";
-@import "@abgin/css/glass/calendar.css";
-@import "@abgin/css/glass/combobox.css";
-@import "@abgin/css/glass/command.css";
-@import "@abgin/css/glass/context-menu.css";
-@import "@abgin/css/glass/date-field.css";
-@import "@abgin/css/glass/display-text.css";
-@import "@abgin/css/glass/search.css";
-@import "@abgin/css/glass/segmented.css";
-@import "@abgin/css/glass/sheet.css";
-@import "@abgin/css/glass/sidebar.css";
-@import "@abgin/css/glass/stepper.css";
-@import "@abgin/css/glass/tabbar.css";
-@import "@abgin/css/glass/tree.css";
-@import "@abgin/css/glass/input-group.css";
-@import "@abgin/css/glass/knob.css";
+@import "@abgin/styles/glass/appbar.css";
+@import "@abgin/styles/glass/calendar.css";
+@import "@abgin/styles/glass/combobox.css";
+@import "@abgin/styles/glass/command.css";
+@import "@abgin/styles/glass/context-menu.css";
+@import "@abgin/styles/glass/date-field.css";
+@import "@abgin/styles/glass/display-text.css";
+@import "@abgin/styles/glass/search.css";
+@import "@abgin/styles/glass/segmented.css";
+@import "@abgin/styles/glass/sheet.css";
+@import "@abgin/styles/glass/sidebar.css";
+@import "@abgin/styles/glass/stepper.css";
+@import "@abgin/styles/glass/tabbar.css";
+@import "@abgin/styles/glass/tree.css";
+@import "@abgin/styles/glass/input-group.css";
+@import "@abgin/styles/glass/knob.css";
 @import "@abgin/styles/neumorphism.css";
 @import "@abgin/styles/fonts/nunito.css";
 @import "@abgin/styles/clay.css";

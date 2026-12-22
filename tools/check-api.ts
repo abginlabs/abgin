@@ -21,7 +21,13 @@ const optionalStylesheets = new Map(OPTIONAL_STYLESHEETS.map((name) => [name, re
 const componentSheets = Object.keys(classes.components).map((name) =>
   readFileSync(join(css, "components", `${name}.css`), "utf8"),
 );
-const publicCss = [readFileSync(join(css, "abgin.css"), "utf8"), ...componentSheets, ...optionalStylesheets.values()];
+// Standard and Glass, which @abgin/styles builds from the same tokens.
+const publicCss = [
+  readFileSync(join(css, "standard.css"), "utf8"),
+  readFileSync(join(root, "packages", "styles", "dist", "glass.css"), "utf8"),
+  ...componentSheets,
+  ...optionalStylesheets.values(),
+];
 const customProperties = [
   ...new Set(
     publicCss.flatMap((sheet) =>

@@ -1,8 +1,9 @@
 import { expect, type Page } from "@playwright/test";
 
-/** Stylesheets on the test server (built by `pnpm run build`; the prefixed file by the global setup). */
+/** Stylesheets on the test server (built by `pnpm run build`; Standard with Glass, and that prefixed, by the global
+    setup). */
 export const CSS = {
-  all: "/packages/css/dist/abgin.css",
+  all: "/tests/browser/.generated/abgin.css",
   standard: "/packages/css/dist/standard.css",
   prefixed: "/tests/browser/.generated/abgin.ab.css",
 } as const;

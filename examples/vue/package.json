@@ -12,6 +12,7 @@
   "dependencies": {
     "@abgin/core": "0.3.0",
     "@abgin/css": "0.3.0",
+    "@abgin/styles": "0.3.0",
     "@abgin/ui": "0.3.0",
     "vue": "3.5.46"
   },

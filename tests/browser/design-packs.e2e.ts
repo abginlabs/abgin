@@ -45,7 +45,7 @@ const SURFACES = [
   { role: "well", html: `<input class="input" id="well" value="Sara" aria-label="Name">` },
 ];
 const APPBAR = "/packages/css/dist/components/appbar.css";
-const GLASS_APPBAR = "/packages/css/dist/glass/appbar.css";
+const GLASS_APPBAR = "/packages/styles/dist/glass/appbar.css";
 
 interface Pack {
   readonly name: string;

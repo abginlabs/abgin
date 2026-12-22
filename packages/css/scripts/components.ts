@@ -233,10 +233,9 @@ export interface PublishedComponent {
   readonly module: string | null;
   readonly requires: readonly string[];
   readonly css: string;
-  readonly glass: string | null;
 }
 
-export function publish(meta: Component, glass: boolean): PublishedComponent {
+export function publish(meta: Component): PublishedComponent {
   const m = meta.modifiers ?? {};
   return {
     name: meta.name,
@@ -262,6 +261,5 @@ export function publish(meta: Component, glass: boolean): PublishedComponent {
     module: meta.module ? `@abgin/ui/${meta.module}` : null,
     requires: meta.requires ?? [],
     css: `components/${meta.name}.css`,
-    glass: glass ? `glass/${meta.name}.css` : null,
   };
 }

@@ -6,7 +6,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
 
-const SHEETS = [CSS.all, "/packages/css/dist/components/input-group.css", "/packages/css/dist/glass/input-group.css"];
+const SHEETS = [
+  CSS.all,
+  "/packages/css/dist/components/input-group.css",
+  "/packages/styles/dist/glass/input-group.css",
+];
 const STYLES = ["neumorphism", "clay", "jelly", "skeuo"];
 const LOOKS = ["box", "filled", "outline", "underline", "ghost", "solo", "solo-filled", "solo-inverted"];
 /** What a look changes: the fill, the edge, the depth and the corners. */

@@ -9,6 +9,7 @@
 //                                 a theme for any style: data-theme="<style>" and "<style>-dark"
 //
 // and dist/styles.json, every style as a pack manifest whose files are full import paths, for `selectCss` and tools.
+// Glass is generated from the tokens of @abgin/css instead (scripts/glass.ts): src/glass holds its patches only.
 // It also copies the optional fonts. TypeScript (the engines) is built by `tsc -b` after this.
 // Usage: node scripts/build.ts
 
@@ -17,6 +18,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "lightningcss";
 import { keptName } from "../../css/src/kept.ts";
+import { buildGlass } from "./glass.ts";
 import { gate, resetOf } from "./nesting.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -255,6 +257,24 @@ for (const style of styles) {
   };
 }
 
+// Glass: its base comes from the token model, and its rules are gated by its own weight instead of a scope.
+if (existsSync(join(SRC, "glass", "patches"))) {
+  const glass = buildGlass(join(SRC, "glass"), join(ROOT, "..", "css", "src", "shared"));
+  problems.push(...glass.problems);
+  for (const [name, css] of glass.files) {
+    mkdirSync(dirname(join(DIST, name)), { recursive: true });
+    writeFileSync(join(DIST, name), css);
+  }
+  designs["glass"] = {
+    version: 1,
+    name: "glass",
+    label: "Glass",
+    css: `${PACKAGE}/glass/base.css`,
+    patches: Object.fromEntries(glass.patched.map((c) => [c, `${PACKAGE}/glass/${c}.css`])),
+    engine: "@abgin/glass",
+  };
+}
+
 // The optional fonts, as they are.
 const fonts = join(SRC, "fonts");
 if (existsSync(fonts)) {
@@ -268,4 +288,4 @@ if (problems.length) {
   console.error(problems.map((p) => `@abgin/styles: ${p}`).join("\n"));
   process.exit(1);
 }
-console.log(`@abgin/styles: ${styles.length} styles (${styles.join(", ") || "none yet"})`);
+console.log(`@abgin/styles: ${styles.length + (designs["glass"] ? 1 : 0)} styles (${Object.keys(designs).join(", ")})`);

@@ -9,7 +9,7 @@ it. Use it in forms, where a date is one field among others. To keep a month on 
 Import `@abgin/css/components/date-field.css` or `abgin/components/date-field.css` with the tokens and base stylesheet,
 and the stylesheets it uses: [input](input.md), [button](button.md), and [calendar](calendar.md). Mount
 `@abgin/ui/date-field`, or use `@abgin/ui/auto`, which loads it when a page has a date field. For the glass look, also
-import `@abgin/css/glass/date-field.css`.
+import `@abgin/styles/glass/date-field.css`.
 
 ```html
 <div class="field">
@@ -202,7 +202,7 @@ from right to left with its arrows trading places.
 ## Standard and glass
 
 The panel is an overlay surface, like a [popover](popover.md): in Standard it floats over the page with a shadow. In
-Glass it is frosted: also import `@abgin/css/glass/date-field.css`. The calendar inside takes the look of the panel.
+Glass it is frosted: also import `@abgin/styles/glass/date-field.css`. The calendar inside takes the look of the panel.
 
 ## Disabled
 

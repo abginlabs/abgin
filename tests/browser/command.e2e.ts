@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
-const SHEETS = [CSS.all, "/packages/css/dist/components/command.css", "/packages/css/dist/glass/command.css"];
+const SHEETS = [CSS.all, "/packages/css/dist/components/command.css", "/packages/styles/dist/glass/command.css"];
 
 /** A palette of three pages and three actions, one of them disabled, with a button that opens it. */
 const PALETTE = (attributes = ""): string =>

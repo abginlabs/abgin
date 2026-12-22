@@ -16,7 +16,7 @@ import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 import browserslist from "browserslist";
 import { browserslistToTargets, bundleAsync, transform } from "lightningcss";
 import { rolldown } from "rolldown";
-import { checkMarkup, importCss, selectCss, type ClassManifest } from "../packages/css/src/select.ts";
+import { checkMarkup, importCss, selectCss, type ClassManifest, type DesignPack } from "../packages/css/src/select.ts";
 import { build as buildTailwind } from "../packages/tailwind/tests/compile.ts";
 import { accept, evaluate, failures, table, type BudgetFile } from "./size-budgets.ts";
 
@@ -214,13 +214,22 @@ async function generated(name: string, css: string): Promise<{ sizes: Sizes; cod
 }
 const published = (file: string): unknown =>
   JSON.parse(readFileSync(requireFromFixtures.resolve(`@abgin/css/${file}`), "utf8"));
-const imports = (...files: string[]): string => files.map((f) => `@import "@abgin/css/${f}";\n`).join("");
-const registry = (
-  published("components.json") as { components: { name: string; glass: string | null; optional?: true }[] }
-).components;
+/** Files of @abgin/css by their path in it; full import paths (Glass, in @abgin/styles) as they are. */
+const imports = (...files: string[]): string =>
+  files.map((f) => `@import "${f.startsWith("@") ? f : `@abgin/css/${f}`}";\n`).join("");
+/** Glass, a style of @abgin/styles: its base and a patch for some components. */
+const glassPack = (
+  JSON.parse(readFileSync(requireFromFixtures.resolve("@abgin/styles/styles.json"), "utf8")) as {
+    designs: Record<string, DesignPack>;
+  }
+).designs["glass"];
+if (!glassPack) throw new Error("@abgin/styles has no Glass");
+const registry = (published("components.json") as { components: { name: string; optional?: true }[] }).components.map(
+  (c) => ({ ...c, glass: glassPack.patches?.[c.name] ?? null }),
+);
 const classes = published("classes.json") as ClassManifest;
 const bare = (await generated("empty", imports("tokens.css", "base.css"))).sizes;
-const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.css", "glass/base.css"))).sizes;
+const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.css", glassPack.css))).sizes;
 /** A CSS-only design pack (D-113): the Legible test pack stands for any pack without patches. */
 const pack = (
   await generated("pack-legible", readFileSync(join(ROOT, "tests", "packs", "legible", "legible.css"), "utf8"))
@@ -268,17 +277,13 @@ for (const c of registry) {
     ? (
         await generated(
           `${c.name}-glass`,
-          imports("tokens.css", "base.css", "glass/base.css", `components/${c.name}.css`, c.glass),
+          imports("tokens.css", "base.css", glassPack.css, `components/${c.name}.css`, c.glass),
         )
       ).sizes
     : null;
   const standardOnGlass = c.glass
-    ? (
-        await generated(
-          `${c.name}-both`,
-          imports("tokens.css", "base.css", "glass/base.css", `components/${c.name}.css`),
-        )
-      ).sizes
+    ? (await generated(`${c.name}-both`, imports("tokens.css", "base.css", glassPack.css, `components/${c.name}.css`)))
+        .sizes
     : null;
   componentSizes.push({
     name: c.name,
@@ -309,7 +314,10 @@ for (const [name, markup] of Object.entries(APPLICATIONS)) {
   const sources = [{ name: "page.html", text: markup }];
   const selection = selectCss({ manifest: classes, sources, languages: [] });
   const standard = await generated(`app-${name}`, importCss(selection));
-  const withGlass = await generated(`app-${name}-glass`, importCss(selectCss({ manifest: classes, sources })));
+  const withGlass = await generated(
+    `app-${name}-glass`,
+    importCss(selectCss({ manifest: classes, sources, designs: { glass: glassPack } })),
+  );
   for (const missing of checkMarkup({ manifest: classes, css: standard.code, markup: sources }))
     componentViolations.push(`${name}: .${missing.token} is used and not defined`);
   applicationSizes.push({ name, components: selection.components, standard: standard.sizes, glass: withGlass.sizes });

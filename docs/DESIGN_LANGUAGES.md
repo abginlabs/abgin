@@ -71,22 +71,23 @@ A language may come with its own starting point for the dials. What you set alwa
 Standard needs nothing extra. Every other language is one more stylesheet, plus small patches for the few components
 that really look different in it.
 
-- With the full stylesheet, `abgin.css` already holds Glass. `standard.css` holds Standard only.
-- With `@abgin/css/select`, name the languages you use. Leave the option out to get every built-in one, or pass an
-  empty list for Standard only:
+- With the full stylesheets, `@abgin/css/standard.css` holds Standard, and `@abgin/styles/glass.css` adds Glass.
+- With `@abgin/css/select`, give it the styles of `@abgin/styles` and name the ones you use. Leave `languages` out to
+  get every one you gave, or pass an empty list for Standard only:
 
   ```js
   import { selectCss, importCss } from "@abgin/css/select";
+  import styles from "@abgin/styles/styles.json" with { type: "json" };
 
-  const selection = selectCss({ manifest, sources, languages: ["glass"] });
+  const selection = selectCss({ manifest, sources, designs: styles.designs, languages: ["glass"] });
   writeFileSync("abgin-selected.css", importCss(selection));
   ```
 
 - With Tailwind, add `languages: glass` to the plugin's options.
 
-A language from another package ships its own stylesheet. Load it after Abgin's. Then `data-style` takes its name
-like any built-in one. The styles of `@abgin/styles` work this way, and `selectCss` can pick them through its
-`designs` option ([Styles](STYLES.md#use-a-style)).
+A language from another package ships its own stylesheet. Load it after Abgin's. Then `data-style` takes its name.
+Glass and the other styles of `@abgin/styles` work this way, and `selectCss` picks them through its `designs` option
+([Styles](STYLES.md#use-a-style)).
 
 Glass can also draw with the GPU where the device can afford it. That is its engine, a separate package you start
 yourself; the CSS material works without it. See [Glass](INSTALLATION.md#5-glass).

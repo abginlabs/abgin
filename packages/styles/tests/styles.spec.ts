@@ -77,14 +77,39 @@ function parts(list: string): string[] {
   return out.map((p) => p.trim());
 }
 
+/**
+ * Glass is generated from the token model of @abgin/css (scripts/glass.ts): its rules are not scoped to a region but
+ * weighted by its own switch, which outside Glass leaves every value to the style around it, and its base carries the
+ * material tokens. Its own checks are in packages/css/tests, next to the model it comes from.
+ */
+const GENERATED = new Set(["glass"]);
+
 describe("@abgin/styles", () => {
   it("lists every style it has", () => {
-    const folders = readdirSync(SRC).filter((dir) => existsSync(join(SRC, dir, `${dir}.json`)));
+    const folders = readdirSync(SRC).filter(
+      (dir) =>
+        existsSync(join(SRC, dir, `${dir}.json`)) || (GENERATED.has(dir) && existsSync(join(SRC, dir, "patches"))),
+    );
     expect(Object.keys(designs).sort()).toEqual(folders.sort());
+  });
+
+  it("builds Glass as a style: its base, every patch it has, the opt-in material, and its engine in @abgin/glass", () => {
+    const glass = designs["glass"];
+    expect(glass?.css).toBe("@abgin/styles/glass/base.css");
+    expect(glass?.engine).toBe("@abgin/glass");
+    const patches = readdirSync(join(SRC, "glass", "patches")).map((f) => f.replace(/\.css$/, ""));
+    expect(Object.keys(glass?.patches ?? {}).sort()).toEqual(patches.sort());
+    for (const [component, path] of Object.entries(glass?.patches ?? {})) {
+      expect(path, component).toBe(`@abgin/styles/glass/${component}.css`);
+      expect(existsSync(file(path)), path).toBe(true);
+    }
+    for (const path of ["glass.css", "glass/base.css", "glass/vivid.css"])
+      expect(existsSync(join(DIST, path)), path).toBe(true);
+    expect(existsSync(join(DIST, "glass", "engine.js"))).toBe(false);
   });
 });
 
-for (const [name, pack] of Object.entries(designs)) {
+for (const [name, pack] of Object.entries(designs).filter(([name]) => !GENERATED.has(name))) {
   describe(`style ${name}`, () => {
     const whole = readFileSync(join(DIST, `${name}.css`), "utf8");
 

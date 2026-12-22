@@ -34,7 +34,7 @@ describe("spring presets in CSS and in the engine", () => {
   });
 
   it("the preset tokens of glass CSS are the same springs", () => {
-    const css = readFileSync(new URL("../../packages/css/dist/glass/base.css", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../../packages/styles/dist/glass/base.css", import.meta.url), "utf8");
     for (const [name, response, damping] of PRESETS) {
       const block = css.split(`[data-glass-motion="${name}"]`)[1]?.split("}")[0] ?? "";
       const p = springFromResponse(response, damping);

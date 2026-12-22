@@ -1,2 +1,3 @@
 /* Glass lite tier: everything, CSS only (standard + glass). Measures the cost of glass lite CSS. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";

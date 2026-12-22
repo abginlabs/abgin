@@ -31,6 +31,7 @@ export async function buildCatalogPage(root: string, out: string, name: string):
   await bundle.close();
   const page = readFileSync(join(example, `${name}.html`), "utf8")
     .replaceAll('href="@abgin/css/', 'href="/packages/css/dist/')
+    .replaceAll('href="@abgin/styles/', 'href="/packages/styles/dist/')
     .replaceAll('href="./src/', 'href="/examples/documentation/src/')
     .replace(`src="./src/catalog/${name}.ts"`, `src="./${name}.js"`);
   writeFileSync(join(out, `${name}.html`), page);

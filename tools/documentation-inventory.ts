@@ -38,7 +38,7 @@ export interface Inventory {
 const idPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const sourcePath =
   /^(?:[a-z][a-z0-9-]*\.html|src\/(?:catalog\/)?[a-z][a-z0-9-]*\.(?:css|js|ts)|assets\/[a-z][a-z0-9-]*\.(?:png|webp|jpg|svg))$/;
-const packagePath = /^@abgin\/(?:core|css|glass|ui)(?:\/[a-z0-9][a-z0-9./-]*)?$/;
+const packagePath = /^@abgin\/(?:core|css|glass|styles|ui)(?:\/[a-z0-9][a-z0-9./-]*)?$/;
 
 export function documentationInventory(): Inventory {
   return JSON.parse(readFileSync(join(documentationRoot, "examples.json"), "utf8")) as Inventory;

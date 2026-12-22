@@ -40,7 +40,7 @@ export function frameworkTests(url: string, name: string): void {
     const loaded = requests(page);
     await page.goto(url);
     await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", "none");
-    await page.addStyleTag({ url: `${STATIC}/${name}/node_modules/@abgin/css/dist/glass.css` });
+    await page.addStyleTag({ url: `${STATIC}/${name}/node_modules/@abgin/styles/dist/glass.css` });
     await page.locator("html").evaluate((element) => {
       element.setAttribute("data-style", "glass");
     });

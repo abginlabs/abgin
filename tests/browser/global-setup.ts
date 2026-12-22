@@ -46,9 +46,14 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const hosted = process.env["ABGIN_VERIFY_HOSTED_WEBGL"];
   if (hosted) await verifyHostedWebGL(config, hosted);
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-  const source = readFileSync(join(root, "packages", "css", "dist", "abgin.css"), "utf8");
+  // Standard and Glass in one file, as a page that loads both has them, and the same prefixed.
+  const source = [
+    readFileSync(join(root, "packages", "css", "dist", "standard.css"), "utf8"),
+    readFileSync(join(root, "packages", "styles", "dist", "glass.css"), "utf8"),
+  ].join("\n");
   const out = join(root, "tests", "browser", ".generated");
   mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, "abgin.css"), source);
   writeFileSync(join(out, "abgin.ab.css"), prefixCss(source, "ab-"));
   for (const name of [
     "sample-app",
@@ -78,7 +83,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
         designs: Record<string, unknown>;
       }
     ).designs,
-  );
+  ).filter((name) => name !== "glass");
   for (const style of styles) {
     const css = readFileSync(join(root, "packages", "styles", "dist", `${style}.css`), "utf8");
     const prefixedCss = prefixCss(css, "ab-", `${style}.css`);

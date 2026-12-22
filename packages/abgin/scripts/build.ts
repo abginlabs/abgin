@@ -28,6 +28,8 @@ const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { na
 const BANNER = `/*! ${pkg.name} ${pkg.version} | MIT License */`;
 const require = createRequire(import.meta.url);
 const CSS = join(dirname(require.resolve("@abgin/css/package.json")), "dist");
+/** Glass comes from @abgin/styles: its files keep the names they had here (glass.css, glass/<component>.css). */
+const STYLES = join(dirname(require.resolve("@abgin/styles/package.json")), "dist");
 const TARGETS = browserslistToTargets(browserslist("baseline widely available with downstream"));
 const WORKSPACE = join(ROOT, "..", "..");
 
@@ -104,13 +106,18 @@ const types = readFileSync(join(DIST, "types", "index.d.ts"), "utf8");
 if (/from\s+["']@abgin\//.test(types)) throw new Error("dist/types/index.d.ts imports another package");
 copyFileSync(join(DIST, "types", "index.d.ts"), join(DIST, "index.d.ts"));
 
-// Style sheets: every file of @abgin/css, minified, under the same names. The minifier shortens the layer order statement
+// Style sheets: every file of @abgin/css and of Glass, minified, under the same names. The minifier shortens the layer order statement
 // to the layers a file defines later; the whole statement is restored, so that the order is the same whichever file a page
 // loads first and whatever layers the page declares in between (BUILD_AND_DISTRIBUTION.md section 4).
 const ORDER = "@layer abgin.reset,abgin.tokens,abgin.base,abgin.components,abgin.design,abgin.utilities;";
-for (const source of files(CSS).filter((f) => f.endsWith(".css"))) {
-  const name = relative(CSS, source).replaceAll("\\", "/");
-  const original = readFileSync(source, "utf8");
+/** Every style sheet of the bundle by its name: @abgin/css, Glass, and abgin.css, which is Standard and Glass in one. */
+const sheets = new Map<string, string>();
+for (const source of files(CSS).filter((f) => f.endsWith(".css")))
+  sheets.set(relative(CSS, source).replaceAll("\\", "/"), readFileSync(source, "utf8"));
+for (const source of [join(STYLES, "glass.css"), ...files(join(STYLES, "glass"))].filter((f) => f.endsWith(".css")))
+  sheets.set(relative(STYLES, source).replaceAll("\\", "/"), readFileSync(source, "utf8"));
+sheets.set("abgin.css", `${sheets.get("standard.css") ?? ""}\n${sheets.get("glass.css") ?? ""}`);
+for (const [name, original] of sheets) {
   const { code } = transform({ filename: name, code: Buffer.from(original), minify: true, targets: TARGETS });
   let css = code.toString();
   if (original.startsWith("@layer abgin.reset, abgin.tokens,")) {
@@ -125,20 +132,25 @@ for (const source of files(CSS).filter((f) => f.endsWith(".css"))) {
 // Checked against the registry and the tokens: every style sheet and behavior of a component is here, and minification
 // dropped no custom property.
 const registry = JSON.parse(readFileSync(join(CSS, "components.json"), "utf8")) as {
-  components: { name: string; css: string; glass: string | null; module: string | null }[];
+  components: { name: string; css: string; module: string | null }[];
 };
+const glassPatches = (
+  JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as {
+    designs: Record<string, { patches: Record<string, string> }>;
+  }
+).designs["glass"]?.patches;
+if (!glassPatches) throw new Error("@abgin/styles has no Glass");
 const bundled = new Set(chunks.flatMap((c) => c.modules));
 for (const component of registry.components) {
-  for (const file of [component.css, component.glass])
+  for (const file of [component.css, glassPatches[component.name]?.replace(/^@abgin\/styles\//, "")])
     if (file && !existsSync(join(DIST, "css", file))) throw new Error(`css/${file} of ${component.name} is missing`);
   const module = component.module?.replace(/^@abgin\/ui\//, "@abgin/ui/dist/");
   if (module && !bundled.has(`${module}.js`)) throw new Error(`${component.module ?? ""} is in no chunk`);
 }
 const declared = (css: string): Set<string> => new Set([...css.matchAll(/(--ab-[\w-]+)\s*:/g)].map((m) => m[1] ?? ""));
-for (const source of files(CSS).filter((f) => f.endsWith(".css"))) {
-  const name = relative(CSS, source).replaceAll("\\", "/");
+for (const [name, original] of sheets) {
   const kept = declared(readFileSync(join(DIST, "css", name), "utf8"));
-  const lost = [...declared(readFileSync(source, "utf8"))].filter((p) => !kept.has(p));
+  const lost = [...declared(original)].filter((p) => !kept.has(p));
   if (lost.length) throw new Error(`css/${name} lost ${lost.join(", ")}`);
 }
 

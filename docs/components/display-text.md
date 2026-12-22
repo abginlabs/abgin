@@ -8,7 +8,7 @@ picture.
 **Any screen.**
 
 Import `@abgin/css/components/display-text.css` or `abgin/components/display-text.css` alongside the tokens and base
-stylesheet. For the glass letters, also import `@abgin/css/glass/display-text.css`.
+stylesheet. For the glass letters, also import `@abgin/styles/glass/display-text.css`.
 
 ```html
 <div data-style="glass" style="background: url(wallpaper.jpg) center / cover">

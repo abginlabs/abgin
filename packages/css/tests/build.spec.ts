@@ -1,13 +1,14 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES, type BuildOutput } from "../scripts/build.ts";
+import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES } from "../scripts/build.ts";
 import { composite, contrast, legibilityFloor, mixOklab, oklchToSrgb } from "../scripts/color.ts";
 import { prefixCss } from "../scripts/prefix.ts";
 import { PART_TOKENS } from "./contract.ts";
+import { withGlass, type WithGlass } from "./with-glass.ts";
 import type { ColorValue } from "../scripts/tokens.ts";
 
-let out: BuildOutput;
+let out: WithGlass;
 beforeAll(() => {
-  out = buildCss();
+  out = withGlass(buildCss());
 });
 const file = (name: string): string => {
   const code = out.files.get(name);
@@ -16,7 +17,7 @@ const file = (name: string): string => {
 };
 
 describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
-  it("emits every documented entry point plus glass/base.css", () => {
+  it("emits every documented entry point, and leaves Glass to @abgin/styles", () => {
     for (const name of [
       "abgin.css",
       "standard.css",
@@ -41,6 +42,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
     ]) {
       expect(out.files.has(name), name).toBe(true);
     }
+    expect([...out.css.keys()].filter((name) => /^(?:abgin|glass)\.css$|^glass\//.test(name))).toEqual([]);
   });
 
   it("starts every stylesheet with the same layer order statement", () => {

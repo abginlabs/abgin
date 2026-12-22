@@ -1,10 +1,11 @@
 /* The Glass page: everything, and a picture behind the stage so the material has something to show. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 @import "./scene.css";
-@import "@abgin/css/glass/appbar.css";
-@import "@abgin/css/glass/segmented.css";
-@import "@abgin/css/glass/stepper.css";
-@import "@abgin/css/glass/tabbar.css";
+@import "@abgin/styles/glass/appbar.css";
+@import "@abgin/styles/glass/segmented.css";
+@import "@abgin/styles/glass/stepper.css";
+@import "@abgin/styles/glass/tabbar.css";
 @import "./layout.css";
 
 .stage > .backdrop {
