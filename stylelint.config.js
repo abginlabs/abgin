@@ -18,7 +18,8 @@ export default {
     "color-no-invalid-hex": true,
     "declaration-block-no-duplicate-properties": [true, { ignore: ["consecutive-duplicates-with-different-values"] }],
     "property-no-unknown": [true, { ignoreProperties: ["text-size-adjust"] }],
-    "selector-pseudo-class-no-unknown": true,
+    // A style names a role, :--control, which the styles build turns into the components that have it.
+    "selector-pseudo-class-no-unknown": [true, { ignorePseudoClasses: ["/^--[a-z]+$/"] }],
     "selector-pseudo-element-no-unknown": true,
     "at-rule-no-unknown": true,
     "unit-no-unknown": true,
