@@ -160,9 +160,12 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       return { header, title, grid, weekdays, weeks };
     };
     const arrows = make("span", "");
+    // The arrows are buttons: quiet and round, in the look of the page's style.
     const previous = make("button", "button");
     const next = make("button", "button");
     previous.type = next.type = "button";
+    for (const arrow of [previous, next])
+      arrow.classList.add(...["btn", "btn-ghost", "btn-circle"].map((c) => prefix + c));
     arrows.append(previous, next);
     const panes = [pane()];
     const first = panes[0] as Pane;

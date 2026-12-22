@@ -1,13 +1,7 @@
-/* Carousel, Clay: the slides are puffy slabs; the arrows white puffy clay. */
+/* Carousel, Clay: the slides are puffy slabs. The arrows are buttons, with the buttons' look. */
 
 @layer abgin.design {
   [data-design="clay"] .carousel-item {
     box-shadow: var(--cl-puff);
-  }
-  [data-design="clay"] :is(.carousel-previous, .carousel-next) {
-    background-image: var(--cl-face);
-  }
-  [data-design="clay"] :is(.carousel-previous, .carousel-next):active:not([aria-disabled="true"]) {
-    --ab-surface-control-shadow: var(--cl-puff-xs);
   }
 }

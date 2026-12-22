@@ -1,7 +1,7 @@
 {
   "components/accordion.css": 6,
   "components/alert.css": 2,
-  "components/appbar.css": 10,
+  "components/appbar.css": 8,
   "components/badge.css": 2,
   "components/breadcrumbs.css": 5,
   "components/button.css": 9,
@@ -16,7 +16,7 @@
   "components/progress.css": 3,
   "components/search.css": 2,
   "components/segmented.css": 3,
-  "components/sheet.css": 17,
+  "components/sheet.css": 13,
   "components/sidebar.css": 14,
   "components/spinner.css": 1,
   "components/tabbar.css": 14,

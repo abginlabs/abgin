@@ -17,5 +17,6 @@
   },
   "javascript": "required",
   "module": "calendar",
+  "requires": ["button"],
   "surfaces": []
 }

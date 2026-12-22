@@ -83,7 +83,7 @@ const ORDERS = (
     ([number, name, date, day, color, status, total]) => `
         <tr>
           <td class="data-table-select"><input class="checkbox" type="checkbox" name="order" value="${number}" aria-label="Order ${number}" /></td>
-          <td class="data-table-open"><button type="button" class="data-table-toggle" aria-expanded="false" aria-controls="order-${number}" aria-label="What is in order ${number}"></button></td>
+          <td class="data-table-open"><button type="button" class="btn btn-ghost btn-square btn-xs data-table-toggle" aria-expanded="false" aria-controls="order-${number}" aria-label="What is in order ${number}"></button></td>
           <th scope="row">${number}</th>
           <td>${name}</td>
           <td><time datetime="${date}">${day}</time></td>
@@ -135,13 +135,13 @@ export const SPECIMENS: Readonly<Record<string, Specimen>> = {
     hint: "Scroll the list. The large title moves into the bar.",
     html: `<header class="appbar">
   <div class="appbar-leading">
-    <a class="appbar-button" href="#" aria-label="Back to Library"><span class="icon" data-icon="back"></span></a>
+    <a class="btn btn-soft btn-circle" href="#" aria-label="Back to Library"><span class="icon" data-icon="back"></span></a>
   </div>
   <h1 class="appbar-title">Playlists</h1>
   <div class="appbar-trailing">
     <div class="appbar-group">
-      <button class="appbar-button" type="button" aria-label="Share"><span class="icon" data-icon="share"></span></button>
-      <button class="appbar-button" type="button" aria-label="More"><span class="icon" data-icon="more"></span></button>
+      <button class="btn btn-ghost btn-circle" type="button" aria-label="Share"><span class="icon" data-icon="share"></span></button>
+      <button class="btn btn-ghost btn-circle" type="button" aria-label="More"><span class="icon" data-icon="more"></span></button>
     </div>
   </div>
 </header>
@@ -333,8 +333,8 @@ ${SCROLL}`,
   <div class="stack stack-horizontal">
     <h2 id="tips-title">Plant tips</h2>
     <span class="stack-spacer"></span>
-    <button class="carousel-previous" type="button" aria-label="Previous tip"></button>
-    <button class="carousel-next" type="button" aria-label="Next tip"></button>
+    <button class="btn btn-soft btn-circle carousel-previous" type="button" aria-label="Previous tip"></button>
+    <button class="btn btn-soft btn-circle carousel-next" type="button" aria-label="Next tip"></button>
   </div>
   <div class="carousel-track" tabindex="0">
     <article class="card carousel-item" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="card-body"><h3 class="card-title">Water in the morning</h3><p>The soil dries slower, and the leaves have the whole day to dry.</p></div></article>
@@ -1237,7 +1237,7 @@ ${SCROLL}`,
 <section class="screen" id="lunch" aria-labelledby="lunch-title">
   <header class="appbar">
     <div class="appbar-leading">
-      <a class="appbar-button screen-back" href="#inbox" aria-label="Inbox"><span class="icon" data-icon="back"></span></a>
+      <a class="btn btn-soft btn-circle screen-back" href="#inbox" aria-label="Inbox"><span class="icon" data-icon="back"></span></a>
     </div>
     <h1 class="appbar-title" id="lunch-title">Lunch on Friday</h1>
   </header>
@@ -1282,7 +1282,7 @@ ${SCROLL}`,
   <span class="sheet-grabber" aria-hidden="true"></span>
   <div class="sheet-header">
     <div>
-      <button class="sheet-button" type="button" command="close" commandfor="share-sheet" aria-label="Close"><span class="icon" data-icon="close"></span></button>
+      <button class="btn btn-soft btn-circle" type="button" command="close" commandfor="share-sheet" aria-label="Close"><span class="icon" data-icon="close"></span></button>
     </div>
     <h2 id="share-title" class="sheet-title">Share</h2>
   </div>

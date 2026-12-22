@@ -75,7 +75,13 @@
       <header class="appbar">
         <h1 class="appbar-title" id="plants-title">Plants</h1>
         <div class="appbar-trailing">
-          <button class="appbar-button" type="button" command="show-modal" commandfor="add" aria-label="Add a plant">
+          <button
+            class="btn btn-soft btn-circle"
+            type="button"
+            command="show-modal"
+            commandfor="add"
+            aria-label="Add a plant"
+          >
             <span class="icon" data-icon="plus" aria-hidden="true"></span>
           </button>
         </div>
@@ -114,13 +120,19 @@
     <section class="screen" id="plant" aria-labelledby="plant-title">
       <header class="appbar">
         <div class="appbar-leading">
-          <a class="appbar-button screen-back" id="plant-back" href="#plants" aria-label="Plants">
+          <a class="btn btn-soft btn-circle screen-back" id="plant-back" href="#plants" aria-label="Plants">
             <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
           </a>
         </div>
         <h1 class="appbar-title" id="plant-title">Plant</h1>
         <div class="appbar-trailing">
-          <button class="appbar-button" type="button" command="show-modal" commandfor="plant-actions" aria-label="More">
+          <button
+            class="btn btn-soft btn-circle"
+            type="button"
+            command="show-modal"
+            commandfor="plant-actions"
+            aria-label="More"
+          >
             <span class="icon" data-icon="more" aria-hidden="true"></span>
           </button>
         </div>
@@ -333,7 +345,7 @@
     <section class="screen" id="household" aria-labelledby="household-title">
       <header class="appbar">
         <div class="appbar-leading">
-          <a class="appbar-button screen-back" href="#settings" aria-label="Settings">
+          <a class="btn btn-soft btn-circle screen-back" href="#settings" aria-label="Settings">
             <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
           </a>
         </div>
@@ -399,9 +411,9 @@
 
     <dialog id="add" class="sheet" aria-labelledby="add-title">
       <div class="sheet-header">
-        <div><button class="sheet-button" type="button" command="close" commandfor="add">Cancel</button></div>
+        <div><button class="btn btn-soft btn-pill" type="button" command="close" commandfor="add">Cancel</button></div>
         <h2 id="add-title" class="sheet-title">New plant</h2>
-        <div><button class="sheet-button" type="submit" form="add-form">Add</button></div>
+        <div><button class="btn btn-primary btn-pill" type="submit" form="add-form">Add</button></div>
       </div>
       <form id="add-form" class="sheet-body fern-form" method="dialog">
         <div class="field">
@@ -469,9 +481,11 @@
     <dialog id="when-sheet" class="sheet sheet-medium" aria-labelledby="when-title" closedby="any">
       <span class="sheet-grabber" aria-hidden="true"></span>
       <div class="sheet-header">
-        <div><button class="sheet-button" type="button" command="close" commandfor="when-sheet">Cancel</button></div>
+        <div>
+          <button class="btn btn-soft btn-pill" type="button" command="close" commandfor="when-sheet">Cancel</button>
+        </div>
         <h2 id="when-title" class="sheet-title">Last watered</h2>
-        <div><button class="sheet-button" type="submit" form="when-form">Done</button></div>
+        <div><button class="btn btn-primary btn-pill" type="submit" form="when-form">Done</button></div>
       </div>
       <form id="when-form" class="sheet-body" method="dialog">
         <div class="calendar">
@@ -483,9 +497,11 @@
     <dialog id="time-sheet" class="sheet sheet-medium" aria-labelledby="time-title" closedby="any">
       <span class="sheet-grabber" aria-hidden="true"></span>
       <div class="sheet-header">
-        <div><button class="sheet-button" type="button" command="close" commandfor="time-sheet">Cancel</button></div>
+        <div>
+          <button class="btn btn-soft btn-pill" type="button" command="close" commandfor="time-sheet">Cancel</button>
+        </div>
         <h2 id="time-title" class="sheet-title">Reminder time</h2>
-        <div><button class="sheet-button" type="submit" form="time-form">Done</button></div>
+        <div><button class="btn btn-primary btn-pill" type="submit" form="time-form">Done</button></div>
       </div>
       <form id="time-form" class="sheet-body" method="dialog">
         <fieldset class="picker" id="time-picker">

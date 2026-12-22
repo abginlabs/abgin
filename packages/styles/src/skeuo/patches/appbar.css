@@ -1,25 +1,11 @@
-/* App bar, Skeuo: its buttons are round keys; a group of them sits in a slot cut into the plate. Pressed, a key goes
-   down 2px. */
+/* App bar, Skeuo: its buttons are buttons, with the buttons' look; a group of them sits in a slot cut into the
+   plate. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .appbar-button {
-    --ab-appbar-shadow:
-      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge), 0 3px 0 var(--sk-side), 0 5px 8px -3px var(--sk-drop);
-    background-image: var(--sk-face);
-    box-shadow: var(--ab-appbar-shadow);
-    transition: translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
-  }
-  [data-design="skeuo"] .appbar-button:active:not(:disabled, [aria-disabled="true"]) {
-    --ab-appbar-shadow: inset 0 2px 3px var(--sk-lo-deep), 0 0 0 1px var(--sk-edge), 0 1px 0 var(--sk-side);
-    translate: 0 2px;
-  }
   [data-design="skeuo"] .appbar-group {
     --ab-appbar-shadow: var(--sk-sink-sm);
     gap: var(--ab-gap-tight);
     padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
     background-image: none;
-  }
-  [data-design="skeuo"] .appbar-group > .appbar-button {
-    --ab-appbar-bg: var(--sk-key);
   }
 }

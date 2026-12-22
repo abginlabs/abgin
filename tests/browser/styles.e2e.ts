@@ -48,7 +48,7 @@ const SURFACES = [
   { role: "container", html: `<div class="card" id="container"><div class="card-body">Card</div></div>` },
   {
     role: "control",
-    html: `<header class="appbar"><button type="button" class="appbar-button" id="control">Done</button></header>`,
+    html: `<header class="appbar"><button type="button" class="btn btn-soft btn-pill" id="control">Done</button></header>`,
   },
   { role: "well", html: `<input class="input" id="well" value="Sara" aria-label="Name">` },
 ];

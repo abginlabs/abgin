@@ -356,11 +356,6 @@
       "budget": 1300,
       "accepted": 957
     },
-    "css-glass-carousel": {
-      "what": "Optional glass rules: carousel (increment)",
-      "budget": 350,
-      "accepted": 105
-    },
     "css-refresh": {
       "what": "Optional component CSS: pull to refresh (increment)",
       "budget": 950,

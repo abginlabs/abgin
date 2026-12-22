@@ -94,6 +94,17 @@ const CASES: Case[] = [
     legible: true,
   },
   {
+    component: "date-field",
+    html: '<div class="date-field"><input class="input" type="date" value="2026-12-21" aria-label="x" id="p" {off}></div>',
+    off: "disabled",
+    legible: true,
+  },
+  {
+    component: "color-field",
+    html: '<fieldset {off} style="border: 0; margin: 0; padding: 0"><div class="color-field" id="p"><input class="color-field-swatch" type="color" value="#0a84ff" aria-label="x"><input class="color-field-code" value="#0A84FF" aria-label="x"></div></fieldset>',
+    off: "disabled",
+  },
+  {
     component: "select",
     html: '<select class="select" aria-label="x" id="p" {off}><option>x</option></select>',
     off: "disabled",
@@ -163,7 +174,7 @@ const CASES: Case[] = [
   {
     component: "appbar",
     html: `<header class="appbar"><h1 class="appbar-title">Notes</h1><div class="appbar-trailing">
-      <button type="button" class="appbar-button" aria-label="Share" id="p" {off}>${ICON}</button></div></header>`,
+      <button type="button" class="btn btn-soft btn-circle" aria-label="Share" id="p" {off}>${ICON}</button></div></header>`,
     off: "disabled",
   },
   {
@@ -248,7 +259,7 @@ const CASES: Case[] = [
     component: "calendar",
     html: `<div class="calendar" id="p" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day" {off}>
       <div class="calendar-header"><span class="calendar-title">December 2026</span><span>
-      <button type="button" class="calendar-button" aria-label="last month"></button></span></div>
+      <button type="button" class="calendar-button btn btn-ghost btn-circle" aria-label="last month"></button></span></div>
       <div class="calendar-grid" role="grid"><div class="calendar-weeks" role="rowgroup"><div class="calendar-week" role="row">
       <span role="gridcell" aria-selected="false"><button type="button" class="calendar-day">1</button></span>
       <span role="gridcell" aria-selected="true"><button type="button" class="calendar-day">2</button></span></div></div></div></div>`,
@@ -269,7 +280,7 @@ const CASES: Case[] = [
     component: "calendar",
     html: `<div class="calendar" data-abgin-calendar><input type="date" value="2026-12-02" aria-label="Day">
       <div class="calendar-header"><span class="calendar-title">December 2026</span><span>
-      <button type="button" class="calendar-button" aria-label="last month" id="p" {off}></button></span></div></div>`,
+      <button type="button" class="calendar-button btn btn-ghost btn-circle" aria-label="last month" id="p" {off}></button></span></div></div>`,
     off: 'aria-disabled="true"',
   },
   {
@@ -288,7 +299,7 @@ const CASES: Case[] = [
   },
   {
     component: "sheet",
-    html: `<div class="sheet-header"><button type="submit" class="sheet-button" id="p" {off}>Done</button></div>`,
+    html: `<div class="sheet-header"><button type="submit" class="btn btn-primary btn-pill" id="p" {off}>Done</button></div>`,
     off: "disabled",
   },
 ];
@@ -336,6 +347,7 @@ const CONTENT: Record<string, string> = {
   swipe: "a row that slides; its actions are buttons",
   table: "content",
   toast: "content; its actions are buttons",
+  "button-extra": "parts inside a button, which has its own",
   toolbar: "groups buttons, which have their own",
   tooltip: "content",
 };
