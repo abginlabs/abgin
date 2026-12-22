@@ -11,6 +11,7 @@
 import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { enableTilt, type LightFollow, type LightState } from "@abgin/styles/light";
 import {
@@ -922,6 +923,8 @@ if (focal) watchFocal(gallery);
 scope.listen(sections, "submit", (event) => {
   event.preventDefault();
 });
+// Copy buttons copy, and say so.
+mountClipboard(document, scope);
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
   // The address may name a component: go there once the page is drawn.

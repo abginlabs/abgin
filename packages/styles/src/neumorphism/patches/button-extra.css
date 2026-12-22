@@ -9,4 +9,15 @@
   [data-design="neumorphism"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
     --nm-depth: -1;
   }
+
+  /* Hold to confirm: it sinks deeper into the page as it fills, then rises, raised higher than at rest. */
+  [data-design="neumorphism"] .btn.btn-hold:is([data-saying="holding"]) {
+    --nm-depth: calc(1 - 2 * var(--ab-private-hold));
+    transition: none;
+  }
+  [data-design="neumorphism"] .btn.btn-hold:is([data-saying="done"]) {
+    --nm-depth: 1.6;
+    --ab-private-state-mix: 0%;
+    transform: none;
+  }
 }

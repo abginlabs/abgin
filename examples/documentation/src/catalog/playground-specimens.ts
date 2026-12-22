@@ -220,6 +220,36 @@ ${SCROLL}`,
       </div>
     </div>
   </div>
+  <div class="stack stack-horizontal" role="group" aria-label="Careful actions">
+    <button type="button" class="btn btn-error btn-hold" data-hold>
+      <span class="btn-say">
+        <span>Hold to delete<span class="visually-hidden">, hold it for a moment or press it twice</span></span>
+        <span data-say="holding" aria-hidden="true">Keep holding…</span>
+        <span data-say="armed" aria-hidden="true">Press again to delete</span>
+        <span data-say="done" aria-hidden="true">Deleted</span>
+      </span>
+    </button>
+    <button type="button" class="btn btn-error btn-circle btn-hold" data-hold aria-label="Empty the bin, hold it for a moment or press it twice"><span class="icon" data-icon="trash"></span></button>
+    <button type="button" class="btn btn-soft btn-error" data-press-twice>
+      <span class="btn-say">
+        <span>Remove member</span>
+        <span data-say="armed" aria-hidden="true">Sure? Press again</span>
+        <span data-say="done" aria-hidden="true">Removed</span>
+      </span>
+    </button>
+  </div>
+  <div class="stack stack-horizontal" role="group" aria-label="Copy">
+    <code id="invite-link">abgin.dev/i/7Kq2</code>
+    <button type="button" class="btn btn-outline btn-copy" data-copy-from="invite-link">
+      <span class="icon" data-icon="copy"></span>
+      <span class="btn-say">
+        <span>Copy link</span>
+        <span data-say="done" aria-hidden="true">Copied</span>
+        <span data-say="failed" aria-hidden="true">Couldn’t copy</span>
+      </span>
+    </button>
+    <button type="button" class="btn btn-ghost btn-square btn-copy" data-copy-from="invite-link" aria-label="Copy the link"><span class="icon" data-icon="copy"></span></button>
+  </div>
   <div class="stack stack-horizontal" role="group" aria-label="Feedback">
     <button type="button" class="btn btn-primary">Save changes</button>
     <button type="button" class="btn"><span class="icon" data-icon="share"></span>Send</button>
@@ -244,6 +274,19 @@ ${SCROLL}`,
     states: {
       // A split button with its menu open: the toggle rests down and its arrow turns over.
       open: set(".btn-split-toggle", "aria-expanded", "true"),
+      // The careful actions at their moments: held part way from near the start, asking again, and done.
+      holding: (root) => {
+        for (const b of root.querySelectorAll<HTMLElement>("[data-hold]")) {
+          b.setAttribute("data-saying", "holding");
+          b.style.setProperty("--ab-btn-hold", "0.55");
+          b.style.setProperty("--ab-btn-hold-x", "0.3");
+        }
+      },
+      armed: set("[data-hold], [data-press-twice]", "data-saying", "armed"),
+      confirmed: (root) => {
+        set("[data-hold], [data-press-twice], .btn-copy", "data-saying", "done")(root);
+        for (const b of root.querySelectorAll<HTMLElement>("[data-hold]")) b.style.setProperty("--ab-btn-hold", "1");
+      },
       busy: (root) => {
         set(FEEDBACK, "data-feedback", "busy")(root);
         set(FEEDBACK, "aria-busy", "true")(root);

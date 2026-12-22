@@ -245,6 +245,256 @@
     transition: scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
+  /* Careful actions, from @abgin/ui/button. What the button says is a stack of short texts in one place: the first is
+     its name, each of the others waits for its moment (data-say), and the script names the moment (data-saying). The
+     button is as wide as its longest text, so nothing moves when the words change.
+     <button type="button" class="btn btn-hold" data-hold>
+       <span class="btn-say">
+         <span>Hold to delete</span>
+         <span data-say="holding" aria-hidden="true">Keep holding…</span>
+         <span data-say="armed" aria-hidden="true">Press again to delete</span>
+         <span data-say="done" aria-hidden="true">Deleted</span>
+       </span>
+     </button> */
+  .btn-say {
+    display: inline-grid;
+    border-radius: inherit;
+  }
+  .btn-say > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* The words of a moment wait below; the name leaves upward. */
+  .btn-say > [data-say],
+  :is([data-saying]) > .btn-say > * {
+    opacity: 0;
+    translate: 0 calc(var(--ab-private-btn-rise) * -1);
+  }
+  .btn-say > [data-say] {
+    translate: 0 var(--ab-private-btn-rise);
+  }
+  :is([data-saying="holding"]) > .btn-say > [data-say="holding"],
+  :is([data-saying="armed"]) > .btn-say > [data-say="armed"],
+  :is([data-saying="done"]) > .btn-say > [data-say="done"],
+  :is([data-saying="failed"]) > .btn-say > [data-say="failed"] {
+    opacity: 1;
+    translate: none;
+  }
+  .btn-say,
+  .btn-copy {
+    --ab-private-btn-rise: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.6 * var(--ab-motion-scale));
+  }
+
+  /* Hold to confirm, in the button's color: btn-error for what can't be undone. Held, a fill sweeps out from the point
+     you pressed to both ends at once, its two edges bright, and the button gives way under your finger. In glass the
+     fill is light pouring in, the rim brightens, and done is a clear flash. Let go early and
+     it drains back. Full, a ring goes out from the button, a tick draws itself, and the button says it is done. The
+     script sets how full it is (--ab-btn-hold, 0 to 1) and where you pressed (--ab-btn-hold-x, 0 to 1 from the left).
+     Only the clip, the mask, the transform and the opacity change while it fills. */
+  .btn-hold {
+    --ab-private-hold: var(--ab-btn-hold, 0);
+    --ab-private-hold-x: var(--ab-btn-hold-x, 0.5);
+    --ab-private-hold-fill: color-mix(
+      in oklab,
+      white calc(var(--ab-private-gw, 0) * 45%),
+      color-mix(in oklab, var(--ab-btn-fg, currentcolor) 26%, transparent)
+    );
+    --ab-private-hold-edge: color-mix(
+      in oklab,
+      white calc(var(--ab-private-gw, 0) * 100%),
+      color-mix(in oklab, var(--ab-btn-fg, currentcolor) 75%, transparent)
+    );
+    position: relative;
+    isolation: isolate;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    transform: scale(calc(1 - 0.04 * var(--ab-private-hold) * var(--ab-motion-scale)));
+  }
+  /* Your finger moves it, frame by frame: no easing on top. */
+  .btn-hold:is([data-saying="holding"]) {
+    transition: none;
+  }
+  /* The fill: the whole button, uncovered from the press point outward. */
+  .btn-hold::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--ab-private-hold-fill);
+    clip-path: inset(
+      0 calc((1 - var(--ab-private-hold-x)) * (1 - var(--ab-private-hold)) * 100%) 0
+        calc(var(--ab-private-hold-x) * (1 - var(--ab-private-hold)) * 100%)
+    );
+    pointer-events: none;
+  }
+  /* The two bright edges: one spark where you pressed, which parts in two and runs to both ends. */
+  .btn-hold > .btn-say::before {
+    --ab-private-hold-start: calc(var(--ab-private-hold-x) * (1 - var(--ab-private-hold)) * 100%);
+    --ab-private-hold-end: calc(
+      (var(--ab-private-hold-x) + (1 - var(--ab-private-hold-x)) * var(--ab-private-hold)) * 100%
+    );
+    --ab-private-hold-glow: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.7);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--ab-private-hold-edge);
+    mask: linear-gradient(
+      to right,
+      transparent calc(var(--ab-private-hold-start) - var(--ab-private-hold-glow)),
+      #000 var(--ab-private-hold-start),
+      transparent calc(var(--ab-private-hold-start) + var(--ab-private-hold-glow)),
+      transparent calc(var(--ab-private-hold-end) - var(--ab-private-hold-glow)),
+      #000 var(--ab-private-hold-end),
+      transparent calc(var(--ab-private-hold-end) + var(--ab-private-hold-glow))
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .btn-hold:is([data-saying="holding"]) > .btn-say::before {
+    opacity: 1;
+  }
+  /* Held, in glass: its rim brightens as it fills. Full: a ring goes out from the button and fades; in glass a clear
+     flash goes with it. */
+  .btn-hold:is([data-saying="holding"], [data-saying="done"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .btn-hold:is([data-saying="holding"])::after {
+    border: calc(var(--ab-border-width) * 1.5) solid color-mix(in oklab, white 85%, transparent);
+    opacity: calc(var(--ab-private-hold) * var(--ab-private-gw, 0));
+  }
+  .btn-hold:is([data-saying="done"])::after {
+    border: calc(var(--ab-border-width) * 2) solid var(--ab-btn-color, var(--ab-color-error));
+    background-color: color-mix(in oklab, white calc(var(--ab-private-gw, 0) * 60%), transparent);
+    animation: ab-btn-ring calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard) both;
+  }
+  @keyframes ab-btn-ring {
+    from {
+      opacity: 0.8;
+    }
+    to {
+      opacity: 0;
+      scale: calc(1 + 18 / var(--ab-btn-hold-w, 160)) calc(1 + 18 / var(--ab-btn-hold-h, 40));
+    }
+  }
+  /* Full, a style may move the button: the shapes it passes through (--ab-private-held-0 to 4) are its own. In Standard
+     they are all at rest. */
+  .btn-hold:is([data-saying="done"]) {
+    animation: ab-btn-held calc(var(--ab-spring-bouncy-duration) * 1.6 * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @keyframes ab-btn-held {
+    0% {
+      scale: var(--ab-private-held-0, 1);
+    }
+    20% {
+      scale: var(--ab-private-held-1, 1);
+      translate: 0 var(--ab-private-held-lift, 0);
+    }
+    40% {
+      scale: var(--ab-private-held-2, 1);
+    }
+    60% {
+      scale: var(--ab-private-held-3, 1);
+    }
+    80% {
+      scale: var(--ab-private-held-4, 1);
+    }
+  }
+  /* The tick before the words of done draws itself: its short stroke, then its long one. */
+  .btn-hold > .btn-say > [data-say="done"]::before,
+  .btn-copy:is([data-saying="done"])::before {
+    --ab-private-btn-mark: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.95);
+    --ab-private-btn-stroke: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.14);
+
+    content: "";
+    display: inline-block;
+    inline-size: calc(var(--ab-private-btn-mark) * 0.4);
+    block-size: calc(var(--ab-private-btn-mark) * 0.8);
+    margin-inline: calc(var(--ab-private-btn-mark) * 0.15) calc(var(--ab-private-btn-mark) * 0.45);
+    background:
+      linear-gradient(currentcolor 0 0) 100% 100% / var(--ab-private-btn-stroke) 100% no-repeat,
+      linear-gradient(currentcolor 0 0) 100% 100% / 100% var(--ab-private-btn-stroke) no-repeat;
+    rotate: 45deg;
+    translate: 0 calc(var(--ab-private-btn-mark) * -0.1);
+    vertical-align: middle;
+  }
+  .btn-hold:is([data-saying="done"]) > .btn-say > [data-say="done"]::before {
+    animation: ab-btn-draw calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard) both;
+  }
+  @keyframes ab-btn-draw {
+    from {
+      clip-path: inset(calc(100% - var(--ab-private-btn-stroke)) 100% 0 0);
+    }
+    40% {
+      clip-path: inset(calc(100% - var(--ab-private-btn-stroke)) 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  /* An icon-only hold button has no words to fill behind: a ring around it fills instead, from the top, clockwise. */
+  .btn-hold:not(:has(> .btn-say))::before {
+    inset: calc(var(--ab-gap-tight) * -1);
+    z-index: 0;
+    border: calc(var(--ab-border-width) * 3) solid var(--ab-btn-color, var(--ab-color-error));
+    background: none;
+    clip-path: none;
+    mask: conic-gradient(#000 calc(var(--ab-private-hold) * 360deg), transparent 0);
+  }
+
+  /* Press twice, and the second press of a hold button: the first one asks again, and a line along its foot runs out
+     while it waits. */
+  :is([data-saying="armed"]) {
+    --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
+    position: relative;
+  }
+  :is([data-saying="armed"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(currentcolor 0 0) 50% 100% / 100% calc(var(--ab-border-width) * 3) no-repeat;
+    opacity: 1;
+    pointer-events: none;
+    /* As long as the script waits for the second press (--ab-btn-wait). */
+    animation: ab-btn-wait var(--ab-btn-wait, var(--ab-duration-slow)) linear both;
+  }
+  @keyframes ab-btn-wait {
+    to {
+      clip-path: inset(0 calc((1 + var(--ab-direction-sign)) * 50%) 0 calc((1 - var(--ab-direction-sign)) * 50%));
+    }
+  }
+  :is([data-saying="failed"]) {
+    animation: ab-btn-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+
+  /* Copy: its icon turns into a tick for a moment, and its words say Copied. */
+  .btn-copy > :not(.btn-say) {
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .btn-copy:is([data-saying="done"]) > :not(.btn-say) {
+    display: none;
+  }
+  .btn-copy:is([data-saying="done"])::before {
+    margin-inline: calc(var(--ab-private-btn-mark) * 0.3);
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  @starting-style {
+    .btn-copy:is([data-saying="done"])::before {
+      scale: 0;
+    }
+  }
+
   @media (forced-colors: active) {
     .btn-dot {
       background-color: Highlight;

@@ -220,7 +220,18 @@ export interface Choice {
   /** Where a tooltip, popover or menu goes beside its control (data-placement): the side, and along it. */
   readonly side?: string;
   readonly align?: string;
+  /** How long a hold-to-confirm button is held, in milliseconds (data-hold). */
+  readonly hold?: string;
 }
+
+/** The hold times a card offers, for specimens with a button you hold. */
+export const HOLDS = [
+  ["600", "0.6 s"],
+  ["1200", "1.2 s"],
+  ["2000", "2 s"],
+] as const;
+/** Whether the component shows a button you hold to confirm. */
+export const holds = (c: Component): boolean => /\sdata-hold[\s=>]/.test(specimenOf(c).html);
 
 /** The sides and alignments of a panel beside its control, with the words the card shows. */
 export const SIDES = [
@@ -266,6 +277,8 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
     if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
   }
   if (choice.state) s.states?.[choice.state]?.(root);
+  if (choice.hold)
+    for (const button of root.querySelectorAll("[data-hold]")) button.setAttribute("data-hold", choice.hold);
   const placed = placedAt(c);
   if (placed && (choice.side || choice.align))
     for (const panel of root.querySelectorAll(".tooltip[popover], .popover[popover], .dropdown-menu[popover]"))

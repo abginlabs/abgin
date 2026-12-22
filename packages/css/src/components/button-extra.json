@@ -13,7 +13,10 @@
     "btn-external",
     "btn-dash",
     "btn-split",
-    "btn-split-toggle"
+    "btn-split-toggle",
+    "btn-say",
+    "btn-hold",
+    "btn-copy"
   ],
   "exceptions": {
     "color": "They are parts of a button and take its colors, such as btn-primary.",

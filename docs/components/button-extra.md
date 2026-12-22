@@ -42,6 +42,9 @@ Element: inside a `<button>` or an `<a>` with the `btn` class. JavaScript: none.
 | `btn-dash` | A dashed line, for a button that adds something: in the label's color on a button with a color, and the strong line of the page on one without. With `btn-outline`, `btn-soft` or `btn-ghost` |
 | `btn-split` | On a [button group](join.md): a split button, the main action and a narrow button at its end that opens a menu of other ways to do it |
 | `btn-split-toggle` | The narrow button of a split button. Open, it rests pressed and its arrow turns over |
+| `btn-say` | Inside a button: what it says, a stack of short texts in one place. The first is its name; each other waits for its moment, named with `data-say` (`holding`, `armed`, `done`, `failed`). The button is as wide as the longest |
+| `btn-hold` | A button you hold to confirm, with `data-hold` and `@abgin/ui/button`: a fill sweeps out from where you pressed, then a ring and a tick. In its color: `btn-error` for what can't be undone. Without words, a ring around it fills |
+| `btn-copy` | A copy button, with `data-copy-from` and `@abgin/ui/clipboard`: its icon turns into a tick for a moment |
 
 A folding label needs a container to measure: give the bar `container-type: inline-size`.
 
