@@ -537,6 +537,13 @@ const TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Formatting">
   <button type="button" class="btn btn-ghost">Undo</button>
 </div>`;
 
+/** A tooltip shown for good, its arrow pointing at the button it describes. */
+const POINTED = `<div class="toolbar" role="toolbar" aria-label="Page">
+  <button type="button" class="btn btn-ghost btn-square" aria-label="Search" aria-describedby="tip-search">${icon("search")}</button>
+  <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications" aria-describedby="tip-bell">${icon("bell")}</button>
+</div>
+<span class="tooltip tooltip-open" role="tooltip" popover="manual" id="tip-bell" data-placement="inline-end center">Three new since this morning</span>`;
+
 const AVATARS = `<div class="avatar-group" role="group" aria-label="Reviewers">
   <span class="avatar avatar-primary" role="img" aria-label="Arash Karimi">AK</span>
   <span class="avatar avatar-accent" role="img" aria-label="Sara Ahmadi">SA</span>
@@ -1010,12 +1017,13 @@ export const BLOCKS: readonly Block[] = [
     id: "connection",
     name: "Connection",
     idea: "Things joined by a line read as linked.",
-    look: "The lines that join things are one family, with one weight and color: steps, timeline, tree. A divider parts things, so it is thinner.",
+    look: "The lines that join things are one family, with one weight and color: steps, timeline, tree. A divider parts things, so it is thinner. A tooltip's arrow joins it to the one button it describes, not to its neighbour.",
     parts: [
       ["Steps", STEPS],
       ["Steps, one under the other", STEPS.replace("steps", "steps steps-vertical")],
       ["Timeline", TIMELINE],
       ["Tree, divider, breadcrumbs", LINES],
+      ["A tooltip and the button it describes", POINTED],
     ],
   },
   {
