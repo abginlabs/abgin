@@ -4,4 +4,9 @@
   [data-design="neumorphism"] .btn.btn-dash {
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
   }
+  /* An open split button rests down, as a pressed toggle does. */
+  [data-design="neumorphism"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
+  [data-design="neumorphism"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
+    --nm-depth: -1;
+  }
 }

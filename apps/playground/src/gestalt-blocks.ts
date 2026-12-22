@@ -665,6 +665,16 @@ const JOINED = `<div class="join" role="group" aria-label="View">
   <button type="button" class="btn join-item" aria-pressed="false">Month</button>
 </div>`;
 
+// A split button: one action and its other ways, joined as one control.
+const SPLIT = `<div class="dropdown"><div class="join btn-split" role="group" aria-label="Send">
+  <button type="button" class="btn btn-primary join-item">Send</button>
+  <button type="button" class="btn btn-primary join-item btn-split-toggle" popovertarget="send-ways" aria-haspopup="menu" aria-label="More ways to send">${icon("chevron-down")}</button>
+</div>
+<div class="dropdown-menu" popover id="send-ways" role="menu" aria-label="More ways to send" data-placement="block-end end"><ul class="menu" role="none">
+  <li role="none"><button type="button" class="menu-item" role="menuitem">Send later</button></li>
+  <li role="none"><button type="button" class="menu-item" role="menuitem">Send a copy to me</button></li>
+</ul></div></div>`;
+
 const TABLE = `<table class="table">
   <thead><tr><th scope="col">Order</th><th scope="col">Total</th></tr></thead>
   <tbody><tr><td>1042</td><td>$24</td></tr><tr><td>1043</td><td>$8</td></tr></tbody>
@@ -1049,6 +1059,7 @@ export const BLOCKS: readonly Block[] = [
       ["Two cards", CARDS],
       ["A group in a card, two deep", NESTED],
       ["Joined buttons", JOINED],
+      ["A split button: one action, and a menu of other ways to do it", SPLIT],
       ["A table", `<div class="table-scroll" role="region" aria-label="Orders" tabindex="0">${TABLE}</div>`],
       [
         "Questions",

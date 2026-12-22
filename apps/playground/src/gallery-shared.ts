@@ -282,6 +282,8 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
       }
       panel.removeAttribute("popover");
       panel.classList.add("g-open");
+      // Its button shows that it is open, as the script would say.
+      if (panel.id) root.querySelector(`[popovertarget="${panel.id}"]`)?.setAttribute("aria-expanded", "true");
     }
     for (const dialog of root.querySelectorAll("dialog")) {
       dialog.setAttribute("open", "");

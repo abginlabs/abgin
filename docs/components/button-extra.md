@@ -40,6 +40,8 @@ name of a folded or icon-only button on hover and focus.
 | `btn-kbd` | A key that does the same, at the end, on a `<kbd>`. Hidden on a touch screen |
 | `btn-external` | On a link that opens a new tab: an arrow out of a box after the label |
 | `btn-dash` | A dashed line, for a button that adds something: in the label's color on a button with a color, and the strong line of the page on one without. With `btn-outline`, `btn-soft` or `btn-ghost` |
+| `btn-split` | On a [button group](join.md): a split button, the main action and a narrow button at its end that opens a menu of other ways to do it |
+| `btn-split-toggle` | The narrow button of a split button. Open, it rests pressed and its arrow turns over |
 
 A folding label needs a container to measure: give the bar `container-type: inline-size`.
 

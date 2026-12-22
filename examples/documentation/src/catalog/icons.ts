@@ -23,6 +23,11 @@ const ICONS: Readonly<Record<string, IconShape>> = {
     fill: "none",
     body: '<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
   },
+  "chevron-down": {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
   bell: {
     viewBox: "0 0 24 24",
     fill: "none",

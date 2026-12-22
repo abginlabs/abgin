@@ -6,7 +6,17 @@
   "optional": true,
   "javascript": "optional",
   "module": "tooltip",
-  "classes": ["btn-sub", "btn-fold", "btn-count", "btn-dot", "btn-kbd", "btn-external", "btn-dash"],
+  "classes": [
+    "btn-sub",
+    "btn-fold",
+    "btn-count",
+    "btn-dot",
+    "btn-kbd",
+    "btn-external",
+    "btn-dash",
+    "btn-split",
+    "btn-split-toggle"
+  ],
   "exceptions": {
     "color": "They are parts of a button and take its colors, such as btn-primary.",
     "size": "They are parts of a button and grow with its size, such as btn-lg."

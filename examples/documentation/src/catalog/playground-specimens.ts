@@ -180,8 +180,8 @@ ${SCROLL}`,
     },
   },
   "button-extra": {
-    // What goes inside a button; three buttons whose feedback the states show; and one bar wide and in a narrow
-    // container, where the labels fold away.
+    // What goes inside a button; two split buttons; three buttons whose feedback the states show; and one bar wide and
+    // in a narrow container, where the labels fold away.
     html: `<div class="stack">
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-primary"><span class="icon" data-icon="share"></span><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
@@ -192,6 +192,33 @@ ${SCROLL}`,
     <a class="btn btn-ghost btn-external" href="https://example.com" target="_blank">Read the docs</a>
     <button type="button" class="btn btn-outline btn-dash"><span class="icon" data-icon="plus"></span>Add a column</button>
     <button type="button" class="btn btn-soft btn-primary btn-dash"><span class="icon" data-icon="plus"></span>New board</button>
+  </div>
+  <div class="stack stack-horizontal">
+    <div class="dropdown">
+      <div class="join btn-split" role="group" aria-label="Save">
+        <button type="button" class="btn btn-primary join-item">Save</button>
+        <button type="button" class="btn btn-primary join-item btn-split-toggle" popovertarget="save-ways" aria-haspopup="menu" aria-label="More ways to save"><span class="icon" data-icon="chevron-down"></span></button>
+      </div>
+      <div class="dropdown-menu" popover id="save-ways" role="menu" aria-label="More ways to save" data-placement="block-end end">
+        <ul class="menu" role="none">
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Save as draft</button></li>
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Save a copy</button></li>
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Save and close</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dropdown">
+      <div class="join btn-split" role="group" aria-label="Merge">
+        <button type="button" class="btn btn-outline join-item">Merge</button>
+        <button type="button" class="btn btn-outline join-item btn-split-toggle" popovertarget="merge-ways" aria-haspopup="menu" aria-label="More ways to merge"><span class="icon" data-icon="chevron-down"></span></button>
+      </div>
+      <div class="dropdown-menu" popover id="merge-ways" role="menu" aria-label="More ways to merge" data-placement="block-end end">
+        <ul class="menu" role="none">
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Squash and merge</button></li>
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Rebase and merge</button></li>
+        </ul>
+      </div>
+    </div>
   </div>
   <div class="stack stack-horizontal" role="group" aria-label="Feedback">
     <button type="button" class="btn btn-primary">Save changes</button>
@@ -215,6 +242,8 @@ ${SCROLL}`,
 }`,
     // What @abgin/ui/button sets on the three buttons of the feedback row.
     states: {
+      // A split button with its menu open: the toggle rests down and its arrow turns over.
+      open: set(".btn-split-toggle", "aria-expanded", "true"),
       busy: (root) => {
         set(FEEDBACK, "data-feedback", "busy")(root);
         set(FEEDBACK, "aria-busy", "true")(root);
