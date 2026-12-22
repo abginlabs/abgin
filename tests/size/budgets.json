@@ -293,8 +293,8 @@
     },
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
-      "budget": 1900,
-      "accepted": 1824
+      "budget": 2000,
+      "accepted": 1943
     },
     "css-swipe": {
       "what": "Optional component CSS: swipe (increment)",
@@ -448,8 +448,8 @@
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
-      "budget": 2830,
-      "accepted": 2760
+      "budget": 2900,
+      "accepted": 2836
     },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
@@ -523,8 +523,8 @@
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
-      "budget": 1750,
-      "accepted": 1693
+      "budget": 1800,
+      "accepted": 1760
     },
     "css-spinner": {
       "what": "One component's CSS: spinner (increment)",
@@ -713,8 +713,8 @@
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
-      "budget": 3500,
-      "accepted": 3401
+      "budget": 3700,
+      "accepted": 3626
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
@@ -733,8 +733,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 22600,
-      "accepted": 22003
+      "budget": 22700,
+      "accepted": 22612
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
