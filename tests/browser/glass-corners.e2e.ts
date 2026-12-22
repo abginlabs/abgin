@@ -33,7 +33,7 @@ function pageErrors(page: Page): string[] {
 const STAGE = (inner: string, attrs = "") => `
   <div id="stage" ${attrs} style="position: relative; width: 900px; height: 560px; margin: 10px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 900px; height: 560px; object-fit: none; object-position: 0 0">
-    <div id="region" data-design="glass" data-theme="light">${inner}</div>
+    <div id="region" data-style="glass" data-theme="light">${inner}</div>
   </div>`;
 
 const at = (id: string, x: number, y: number, w: number, h: number, css = "", attrs = "") =>
@@ -804,7 +804,7 @@ test("modes: standard, lite, and WebGL render the same CSS corners; nothing is d
     );
     await page.evaluate((mode) => {
       const region = document.getElementById("region")!;
-      if (mode === "standard") region.dataset["design"] = "standard";
+      if (mode === "standard") region.dataset["style"] = "standard";
       if (mode === "lite") region.dataset["quality"] = "lite";
     }, mode);
     if (mode === "webgl") await start(page);

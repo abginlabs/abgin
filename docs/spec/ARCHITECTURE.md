@@ -112,9 +112,9 @@ an adapter, or application code). It does not import `css`.
 
 ### 6.1 Configuration resolution
 
-- Attributes on any element: `data-design`, `data-theme`, `data-quality`, `data-material`,
+- Attributes on any element: `data-style`, `data-theme`, `data-quality`, `data-material`,
   `data-transparency`, `data-motion`, plus the standard `dir`. Names gain the class prefix when one is configured
-  (`data-ab-design`). Values are listed in [DESIGN_TOKENS.md](DESIGN_TOKENS.md#dimensions).
+  (`data-ab-style`). Values are listed in [DESIGN_TOKENS.md](DESIGN_TOKENS.md#dimensions).
 - CSS resolves appearance and theme by custom-property inheritance; no JavaScript is involved.
 - JavaScript resolves the same values with `element.closest()` and reads computed custom properties
   when it must agree exactly with CSS.
@@ -289,7 +289,7 @@ This section describes the target that [D-113](../DECISIONS.md) sets. It is buil
 [roadmap phase 15](../ROADMAP.md#15-design-languages); until a step lands, the other specifications describe what is
 built.
 
-A design language is data, never component code. One attribute, `data-design`, picks it for an element and everything
+A design language is data, never component code. One attribute, `data-style`, picks it for an element and everything
 inside it, so the same markup, classes, and behaviors serve every language, and languages mix on one page.
 
 ```text
@@ -304,7 +304,7 @@ Language packs            standard, glass      Dials: data-theme, data-shape, da
 | Part | What it is | Lives in |
 |---|---|---|
 | Surface contract | The slot tokens of each surface role, and the shared light direction `--ab-light-angle` | `@abgin/css` tokens |
-| Language pack | One CSS file of slot values, scoped to `[data-design="<name>"]`, and a JSON manifest: dial defaults, nesting, an optional engine, optional patches | `@abgin/css` for built-in packs; any package for others |
+| Language pack | One CSS file of slot values, scoped to `[data-style="<name>"]`, and a JSON manifest: dial defaults, nesting, an optional engine, optional patches | `@abgin/css` for built-in packs; any package for others |
 | Patch | A small stylesheet for one component in one pack, selected only when both are | Beside its pack |
 | Engine | Optional rendering code a pack names in its manifest, loaded on demand (Glass: the optical engine) | Its own package |
 | Dials | `data-shape` and `data-density`; a pack sets their defaults and the application can override each | `@abgin/css` tokens |

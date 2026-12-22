@@ -2,7 +2,7 @@
    buttons are buttons, with the buttons' look. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .sheet-grabber {
+  [data-style="skeuo"] .sheet-grabber {
     background-color: var(--sk-groove);
     box-shadow: var(--sk-sink-sm);
   }

@@ -313,7 +313,7 @@ test.describe("toast", () => {
   });
 
   test("a container gives its theme, design, and direction; without it the body does", async ({ page }) => {
-    await overlayPage(page, [CSS.all], `<div id="part" data-theme="dark" data-design="glass" dir="rtl"></div>`);
+    await overlayPage(page, [CSS.all], `<div id="part" data-theme="dark" data-style="glass" dir="rtl"></div>`);
     const look = (): Promise<string[]> =>
       page.evaluate(() => {
         const t = document.querySelector(".toast")!;

@@ -3,7 +3,7 @@
    groove, a lit line of the color across its middle, with a firm grip and no give. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .range {
+  [data-style="skeuo"] .range {
     --sk-tone: var(--ab-range-fill);
     --sk-cap-long: calc(var(--ab-range-size) * 1.45);
     --sk-cap-short: calc(var(--ab-range-size) * 0.72);
@@ -25,20 +25,20 @@
     background-repeat: no-repeat;
     backdrop-filter: none;
   }
-  [data-design="skeuo"] .range::-webkit-slider-runnable-track {
+  [data-style="skeuo"] .range::-webkit-slider-runnable-track {
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .range::-moz-range-track {
+  [data-style="skeuo"] .range::-moz-range-track {
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .range::-moz-range-progress {
+  [data-style="skeuo"] .range::-moz-range-progress {
     block-size: var(--sk-fill);
     box-shadow: 0 0 6px color-mix(in oklab, var(--sk-tone) 80%, transparent);
   }
 
   /* The cap. In Chromium the thumb also paints the line behind it (its border image), so the line takes the thin
      height here, and the glow round both comes from one drop shadow. */
-  [data-design="skeuo"] .range::-webkit-slider-thumb {
+  [data-style="skeuo"] .range::-webkit-slider-thumb {
     inline-size: var(--sk-cap-short);
     block-size: var(--sk-cap-long);
     margin-block-start: calc((var(--ab-range-track-size) - var(--sk-cap-long)) / 2);
@@ -67,7 +67,7 @@
     filter: drop-shadow(0 0 3px color-mix(in oklab, var(--sk-tone) 55%, transparent))
       drop-shadow(calc(1px * var(--sk-sx)) 2px 2px var(--sk-drop));
   }
-  [data-design="skeuo"] .range::-moz-range-thumb {
+  [data-style="skeuo"] .range::-moz-range-thumb {
     inline-size: var(--sk-cap-short);
     block-size: var(--sk-cap-long);
     border-radius: calc(var(--ab-range-size) * 0.18);
@@ -86,7 +86,7 @@
   }
   /* Vertical, it is the channel fader of a mixing desk: the groove runs up the plate with its ticks either side, and the
      cap lies across it with its line level, as the turned writing mode lays it. The ticks and the lit line turn here. */
-  [data-design="skeuo"] .range-vertical {
+  [data-style="skeuo"] .range-vertical {
     background-image:
       repeating-linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10)),
       repeating-linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10));
@@ -95,32 +95,32 @@
       calc(50% - var(--ab-range-track-size) / 2 - var(--ab-range-size) * 0.32) 50%,
       calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32) 50%;
   }
-  [data-design="skeuo"] .range-vertical::-webkit-slider-thumb {
+  [data-style="skeuo"] .range-vertical::-webkit-slider-thumb {
     border-image: linear-gradient(0deg, var(--sk-tone) 50%, transparent 0) 1 0 / 100vw calc(50% - var(--sk-fill) / 2) /
       100vw 0;
   }
 
   /* Held, the cap is gripped: a touch darker, never bigger. */
-  [data-design="skeuo"] .range:active:not(:disabled, [aria-disabled="true"])::-webkit-slider-thumb {
+  [data-style="skeuo"] .range:active:not(:disabled, [aria-disabled="true"])::-webkit-slider-thumb {
     background-color: var(--sk-metal-bottom);
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .range {
+    [data-style="skeuo"] .range {
       background-image: none;
     }
-    [data-design="skeuo"] .range::-webkit-slider-thumb {
+    [data-style="skeuo"] .range::-webkit-slider-thumb {
       background-image: none;
       box-shadow: inset 0 0 0 2px CanvasText;
       filter: none;
     }
-    [data-design="skeuo"] .range::-moz-range-thumb {
+    [data-style="skeuo"] .range::-moz-range-thumb {
       background-image: none;
       box-shadow: inset 0 0 0 2px CanvasText;
     }
   }
 
   /* Two handles: the band is the thin line of light in the groove, and ends at the middles of the caps. */
-  [data-design="skeuo"] .range-pair {
+  [data-style="skeuo"] .range-pair {
     --ab-range-band-size: max(2px, calc(max(4px, calc(var(--ab-range-size) * 0.3)) * 0.4));
     --ab-private-range-room: calc(var(--ab-range-size) * 0.36);
   }

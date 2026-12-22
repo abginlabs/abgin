@@ -204,7 +204,7 @@ test("long labels wrap in a narrow zoomed menu and markers survive forced colors
   const summary = page.locator("#examples-summary");
   await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
   await page.locator("html").evaluate((root) => {
-    root.setAttribute("data-design", "glass");
+    root.setAttribute("data-style", "glass");
     root.setAttribute("data-theme", "dark");
     root.setAttribute("dir", "rtl");
   });
@@ -238,7 +238,7 @@ test("a disclosure keeps custom theme colors and keyboard focus when its glass c
       --ab-color-primary: rgb(95 30 140);
       --ab-color-focus: rgb(110 69 12);
     } }</style>
-    <article class="card" data-theme="brand" data-design="glass" data-surface="overlay">
+    <article class="card" data-theme="brand" data-style="glass" data-surface="overlay">
       <div class="card-body">${navigation()}</div>
     </article>`,
   );

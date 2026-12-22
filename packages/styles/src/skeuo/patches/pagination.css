@@ -2,7 +2,7 @@
    light round it. Pressed, a key goes down 2px and clicks back. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .pagination :is(a, button) {
+  [data-style="skeuo"] .pagination :is(a, button) {
     --sk-height: 0.8;
     border-color: transparent;
     background-color: transparent;
@@ -12,11 +12,11 @@
     translate: 0 var(--sk-travel);
     transition: var(--sk-click);
   }
-  [data-design="skeuo"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
+  [data-style="skeuo"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
     --sk-height: 0;
     scale: none;
   }
-  [data-design="skeuo"] .pagination [aria-current="page"] {
+  [data-style="skeuo"] .pagination [aria-current="page"] {
     --sk-tone: var(--ab-pagination-color, var(--ab-color-primary));
     --sk-height: 0.3;
     --sk-lit: 1;
@@ -24,16 +24,16 @@
     font-weight: var(--ab-weight-bold);
     text-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
   }
-  [data-design="skeuo"] .pagination :is(:disabled, [aria-disabled="true"]) {
+  [data-style="skeuo"] .pagination :is(:disabled, [aria-disabled="true"]) {
     --sk-height: 0.3;
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .pagination :is(a, button) {
+    [data-style="skeuo"] .pagination :is(a, button) {
       background-image: none;
       text-shadow: none;
       translate: none;
     }
-    [data-design="skeuo"] .pagination [aria-current="page"] {
+    [data-style="skeuo"] .pagination [aria-current="page"] {
       border-color: Highlight;
       background-color: Highlight;
       color: HighlightText;

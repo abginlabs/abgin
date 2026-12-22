@@ -11,7 +11,7 @@ export interface AbginTailwindOptions {
   /** Components to include, by name (`button`, `modal`), as a list or a comma-separated string. Default: all. */
   readonly components?: readonly string[] | string;
   /**
-   * Design packs to add (D-113), as a list or a comma-separated string: `glass` adds `data-design="glass"`, its tokens
+   * Design packs to add (D-113), as a list or a comma-separated string: `glass` adds `data-style="glass"`, its tokens
    * and its patches for the components. The styles of @abgin/styles (preview) come the same way, by name: `clay`,
    * `jelly`, `neumorphism`, `skeuo`. Default: none, so the plugin builds Standard only.
    */

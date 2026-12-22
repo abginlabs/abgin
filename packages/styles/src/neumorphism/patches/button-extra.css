@@ -1,26 +1,26 @@
 /* More for buttons, Neumorphism: a dashed button is pressed into the surface: the dash is the only line on it. The rest of the parts take the button's colors. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .btn.btn-dash {
+  [data-style="neumorphism"] .btn.btn-dash {
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
   }
   /* An open split button rests down, as a pressed toggle does. */
-  [data-design="neumorphism"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
-  [data-design="neumorphism"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
+  [data-style="neumorphism"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
+  [data-style="neumorphism"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
     --nm-depth: -1;
   }
 
   /* Hold to confirm: it sinks deeper into the page as it fills, then rises, raised higher than at rest. The fill lies in
      a channel sunk into it. */
-  [data-design="neumorphism"] .btn-hold::before {
+  [data-style="neumorphism"] .btn-hold::before {
     box-shadow: inset 0 calc(var(--ab-space) * 0.25) calc(var(--ab-space) * 0.75)
       color-mix(in oklab, black 22%, transparent);
   }
-  [data-design="neumorphism"] .btn.btn-hold:is([data-saying="holding"]) {
+  [data-style="neumorphism"] .btn.btn-hold:is([data-saying="holding"]) {
     --nm-depth: calc(1 - 2 * var(--ab-private-hold));
     transition: none;
   }
-  [data-design="neumorphism"] .btn.btn-hold:is([data-saying="done"]) {
+  [data-style="neumorphism"] .btn.btn-hold:is([data-saying="done"]) {
     --nm-depth: 1.6;
     --ab-private-state-mix: 0%;
     transform: none;

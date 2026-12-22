@@ -410,7 +410,7 @@ for (const design of ["standard", "glass"] as const)
       await page.evaluate(
         ([on, off, design]) => {
           document.body.innerHTML = `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>
-            <div data-design="${design}" style="padding: 2rem; inline-size: 30rem">
+            <div data-style="${design}" style="padding: 2rem; inline-size: 30rem">
               <div id="on">${on}</div><div id="off">${off}</div></div>`;
           document.querySelector("#on #p")!.id = "enabled";
           document.querySelector("#off #p")!.id = "disabled";

@@ -71,19 +71,19 @@ export function nestedSurfaceCss(entries: readonly SurfaceEntry[], boundaries = 
   if (!boundaries)
     return `@layer abgin.design {
   ${surfaces} > * { --ab-private-in-glass: var(--ab-private-parent-glass); }
-  [data-design]:not([data-design="glass"]) { --ab-private-in-glass: initial; }${top}
+  [data-style]:not([data-style="glass"]) { --ab-private-in-glass: initial; }${top}
 }
 `;
   return `/* Nested surfaces (no glass on glass), generated from the surface manifest. */
 @layer abgin.design {
   /* Design of the parent element, set on the children of every design boundary. */
   :root { --ab-private-parent-glass: initial; --ab-private-in-glass: initial; }
-  [data-design="glass"] > * { --ab-private-parent-glass: ; }
-  [data-design]:not([data-design="glass"]) > * { --ab-private-parent-glass: initial; }
+  [data-style="glass"] > * { --ab-private-parent-glass: ; }
+  [data-style]:not([data-style="glass"]) > * { --ab-private-parent-glass: initial; }
   /* Children of a glass surface (every role except container) are inside glass. */
   ${surfaces} > * { --ab-private-in-glass: var(--ab-private-parent-glass); }
   /* Any other design restores rendering without glass for its subtree. */
-  [data-design]:not([data-design="glass"]) { --ab-private-in-glass: initial; }${
+  [data-style]:not([data-style="glass"]) { --ab-private-in-glass: initial; }${
     top ||
     `
   /* Overlays in the top layer start a new glass layer (emitted after the rule above: equal specificity). */

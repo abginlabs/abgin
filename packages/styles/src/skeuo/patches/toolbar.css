@@ -2,10 +2,10 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .toolbar > [role="separator"] {
+    [data-style="skeuo"] .toolbar > [role="separator"] {
       box-shadow: 1px 0 0 var(--sk-hi);
     }
-    [data-design="skeuo"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
+    [data-style="skeuo"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
       box-shadow: 0 1px 0 var(--sk-hi);
     }
   }

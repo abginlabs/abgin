@@ -5,7 +5,7 @@
    with no give. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .knob {
+  [data-style="skeuo"] .knob {
     --sk-tick: light-dark(oklch(50% 0.015 265 / 0.6), oklch(88% 0.01 275 / 0.45));
     --ab-knob-track: var(--sk-groove);
     --ab-knob-gap: calc(var(--ab-knob-size) * 0.09);
@@ -15,14 +15,14 @@
     --sk-cap-top: light-dark(oklch(100% 0 0), var(--sk-metal-top));
     --sk-cap-bottom: light-dark(oklch(92% 0.005 265), var(--sk-metal-bottom));
   }
-  [data-design="skeuo"] .knob-label {
+  [data-style="skeuo"] .knob-label {
     font-weight: var(--ab-weight-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-shadow: var(--sk-engrave);
   }
   /* The arc sits in a groove, lit along its length: the colored part grows brighter toward where the knob points. */
-  [data-design="skeuo"] .knob[data-abgin-knob]::before {
+  [data-style="skeuo"] .knob[data-abgin-knob]::before {
     background: conic-gradient(
       from 225deg,
       color-mix(in oklab, var(--ab-knob-fill) 55%, var(--ab-knob-track)) 0,
@@ -32,7 +32,7 @@
     );
   }
   /* The ticks: a ring of marks in the gap between the cap and the arc, at every tenth. */
-  [data-design="skeuo"] .knob[data-abgin-knob]::after {
+  [data-style="skeuo"] .knob[data-abgin-knob]::after {
     content: "";
     position: absolute;
     inset-block-start: 0;
@@ -75,7 +75,7 @@
     pointer-events: none;
   }
   /* The cap: knurled edge, turned face, a lit rim at the top and its shadow on the plate. */
-  [data-design="skeuo"] .knob[data-abgin-knob] .knob-input {
+  [data-style="skeuo"] .knob[data-abgin-knob] .knob-input {
     background-color: var(--sk-cap-bottom);
     background-image:
       radial-gradient(circle closest-side, transparent 0 78%, oklch(0% 0 0 / 0.22) 78.5%, transparent 80.5%),
@@ -96,10 +96,10 @@
       calc(2px * var(--sk-sx)) calc(5px + 2px * var(--sk-sy)) 10px -3px var(--sk-drop);
   }
   /* The pointer: a lit line of the color. */
-  [data-design="skeuo"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
+  [data-style="skeuo"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
     filter: drop-shadow(0 0 2px color-mix(in oklab, var(--ab-knob-fill) 80%, transparent));
   }
-  [data-design="skeuo"] .knob[data-abgin-knob] .knob-input:focus-visible {
+  [data-style="skeuo"] .knob[data-abgin-knob] .knob-input:focus-visible {
     box-shadow:
       inset 0 1px 0 light-dark(oklch(100% 0 0), oklch(100% 0 0 / 0.5)),
       0 0 0 1px var(--sk-edge),
@@ -107,7 +107,7 @@
       calc(2px * var(--sk-sx)) calc(5px + 2px * var(--sk-sy)) 10px -3px var(--sk-drop);
   }
   /* The value reads off a small dark screen under the knob. */
-  [data-design="skeuo"] .knob-value {
+  [data-style="skeuo"] .knob-value {
     padding: 0.1em 0.45em;
     border-radius: 0.3rem;
     background: var(--sk-screen);
@@ -119,14 +119,14 @@
     text-shadow: 0 0 6px oklch(86% 0.13 200 / 0.6);
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .knob[data-abgin-knob]::after {
+    [data-style="skeuo"] .knob[data-abgin-knob]::after {
       display: none;
     }
-    [data-design="skeuo"] .knob[data-abgin-knob] .knob-input {
+    [data-style="skeuo"] .knob[data-abgin-knob] .knob-input {
       background-image: none;
       box-shadow: none;
     }
-    [data-design="skeuo"] .knob-value {
+    [data-style="skeuo"] .knob-value {
       background: none;
       box-shadow: none;
       color: CanvasText;

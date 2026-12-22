@@ -2,7 +2,7 @@
    it. */
 
 @layer abgin.design {
-  [data-design="jelly"] .avatar {
+  [data-style="jelly"] .avatar {
     --jl-tile: var(--ab-avatar-color, var(--ab-color-primary));
     --jl-tone: color-mix(in oklab, var(--jl-tile) 26%, var(--jl-tint-base));
     --jl-height: 0.6;
@@ -13,7 +13,7 @@
     box-shadow: var(--jl-object);
   }
   /* A group with no color: each one its own color, like a bag of jelly sweets. */
-  [data-design="jelly"]
+  [data-style="jelly"]
     .avatar-group:not(
       [class*="-neutral"],
       [class*="-primary"],
@@ -36,7 +36,7 @@
     ):nth-child(5n + 2) {
     --jl-tile: var(--ab-color-success);
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .avatar-group:not(
       [class*="-neutral"],
       [class*="-primary"],
@@ -59,7 +59,7 @@
     ):nth-child(5n + 3) {
     --jl-tile: var(--ab-color-secondary);
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .avatar-group:not(
       [class*="-neutral"],
       [class*="-primary"],
@@ -82,7 +82,7 @@
     ):nth-child(5n + 4) {
     --jl-tile: var(--ab-color-info);
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .avatar-group:not(
       [class*="-neutral"],
       [class*="-primary"],

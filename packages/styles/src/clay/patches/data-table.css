@@ -2,15 +2,15 @@
    nothing. The head is a lighter well than a plain table's, or the empty checkbox in it would be lost. */
 
 @layer abgin.design {
-  [data-design="clay"] .data-table {
+  [data-style="clay"] .data-table {
     border-radius: calc(var(--ab-radius-container) * 0.8);
     /* The columns that stay are solid, and wear what their row wears. */
     --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
   }
-  [data-design="clay"] .data-table > :has(> table) {
+  [data-style="clay"] .data-table > :has(> table) {
     border-radius: 0;
   }
-  [data-design="clay"] .data-table table > thead > tr > * {
+  [data-style="clay"] .data-table table > thead > tr > * {
     --ab-private-data-table-under: color-mix(in oklab, var(--cl-well) 45%, var(--cl-slab));
 
     background-color: var(--ab-private-data-table-under);

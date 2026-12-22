@@ -4,11 +4,11 @@
    Pressed, it squashes (--ab-press-squish); let go, it springs up past its shape and wobbles before it settles. */
 
 @layer abgin.design {
-  [data-design="jelly"] .btn:not(.btn-square, .btn-circle) {
+  [data-style="jelly"] .btn:not(.btn-square, .btn-circle) {
     --ab-btn-radius: var(--jl-pill);
   }
 
-  [data-design="jelly"] .btn:not(.btn-ghost, .btn-link) {
+  [data-style="jelly"] .btn:not(.btn-ghost, .btn-link) {
     --ab-private-btn-add: var(--jl-object);
     --ab-btn-border: transparent;
     /* The jelly is the face; under it, only the state's veil. */
@@ -22,7 +22,7 @@
   }
 
   /* Plain and neutral-free: clear jelly with dark ink. */
-  [data-design="jelly"]
+  [data-style="jelly"]
     .btn.btn:not(
       .btn-primary,
       .btn-secondary,
@@ -41,7 +41,7 @@
   }
 
   /* Solid colors: jelly of the color, a label that stands out of it. */
-  [data-design="jelly"]
+  [data-style="jelly"]
     .btn.btn:is(
       .btn-primary,
       .btn-secondary,
@@ -56,35 +56,35 @@
     /* --jl-glow 0 takes the shadow off the label, while busy (button-extra.css). */
     text-shadow: 0 1px 1.5px color-mix(in oklab, var(--jl-deep) calc(60% * var(--jl-glow, 1)), transparent);
   }
-  [data-design="jelly"] .btn.btn-warning:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link) {
+  [data-style="jelly"] .btn.btn-warning:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link) {
     text-shadow: 0 1px 0 oklch(100% 0 0 / calc(0.35 * var(--jl-glow, 1)));
   }
 
   /* Soft: clear jelly with some of the color, the label in the color. */
-  [data-design="jelly"] .btn.btn-soft {
+  [data-style="jelly"] .btn.btn-soft {
     --jl-tone: var(--jl-tint, var(--jl-clear));
   }
 
   /* Outline: clear jelly with a ring and a label of the color. */
-  [data-design="jelly"] .btn.btn-outline {
+  [data-style="jelly"] .btn.btn-outline {
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-border-strong)) 45%, transparent);
   }
 
   /* Ghost and link are no jelly. */
-  [data-design="jelly"] :is(.btn-ghost, .btn-link) {
+  [data-style="jelly"] :is(.btn-ghost, .btn-link) {
     background-image: none;
   }
 
   /* A hover makes it glow a little more. */
   @media (hover: hover) {
-    [data-design="jelly"] .btn.btn:not(.btn-ghost, .btn-link):hover:not(:disabled, [aria-disabled="true"]) {
+    [data-style="jelly"] .btn.btn:not(.btn-ghost, .btn-link):hover:not(:disabled, [aria-disabled="true"]) {
       --jl-height: 1.45;
     }
   }
 
   /* Held down: it squashes, flatter and wider, from the bottom, and its glow comes in. Let go, it springs up past its
      shape on the bouncy spring (the transition above) and wobbles; going down is quick. */
-  [data-design="jelly"] .btn.btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="jelly"] .btn.btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]) {
     --jl-height: calc(1 - 0.75 * var(--ab-press-depth));
     --ab-private-btn-add: var(--jl-object);
     transform: scale(
@@ -98,10 +98,10 @@
   }
 
   /* A pressed toggle rests down, its glow low. */
-  [data-design="jelly"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
+  [data-style="jelly"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --jl-height: 0.3;
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .btn.btn:not(
       .btn-primary,
       .btn-secondary,
@@ -118,14 +118,14 @@
   }
 
   /* Disabled: no glow, and the page shows through it more, so it doesn't look pressable. */
-  [data-design="jelly"] .btn.btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
+  [data-style="jelly"] .btn.btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
     --jl-height: 0;
     --jl-tone-drop: transparent;
   }
 
   /* Forced colors: the system draws the button. */
   @media (forced-colors: active) {
-    [data-design="jelly"] .btn {
+    [data-style="jelly"] .btn {
       background-image: none;
       text-shadow: none;
     }
@@ -135,7 +135,7 @@
 /* End bead: a bead of clear jelly with the icon in the button's color, sitting in the pill; on a clear button it has a
    little of the color in it. It comes down with the button. */
 @layer abgin.design {
-  [data-design="jelly"] .btn-bead {
+  [data-style="jelly"] .btn-bead {
     --jl-height: 0.35;
     --jl-glint-in: 0.55em;
     --jl-glint-down: 0.4em;
@@ -146,10 +146,10 @@
     background-image: var(--jl-face);
     text-shadow: none;
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-neutral)
     > .btn-bead,
-  [data-design="jelly"] .btn:is(.btn-soft, .btn-outline, .btn-ghost, .btn-link) > .btn-bead {
+  [data-style="jelly"] .btn:is(.btn-soft, .btn-outline, .btn-ghost, .btn-link) > .btn-bead {
     --jl-tone: color-mix(in oklab, var(--ab-btn-color, var(--ab-color-primary)) 22%, var(--jl-clear));
     --ab-btn-bead-fg: var(--ab-btn-text, var(--ab-color-primary));
   }
@@ -157,16 +157,16 @@
 
 /* Small things give more than big ones: a press squashes a tiny button further than a wide one. */
 @layer abgin.design {
-  [data-design="jelly"] .btn-xs {
+  [data-style="jelly"] .btn-xs {
     --jl-give: 1.4;
   }
-  [data-design="jelly"] .btn-sm {
+  [data-style="jelly"] .btn-sm {
     --jl-give: 1.2;
   }
-  [data-design="jelly"] .btn-lg {
+  [data-style="jelly"] .btn-lg {
     --jl-give: 0.8;
   }
-  [data-design="jelly"] :is(.btn-xl, .btn-block) {
+  [data-style="jelly"] :is(.btn-xl, .btn-block) {
     --jl-give: 0.6;
   }
 }

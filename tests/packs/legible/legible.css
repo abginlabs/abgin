@@ -3,11 +3,11 @@
   plainest pack there can be, so the conformance test (tests/browser/design-packs.e2e.ts) has a pack that passes for
   the right reasons. It is not shipped.
 
-  A pack is one stylesheet in the design layer. It sets the surface slots on [data-design="<name>"] and resets them on
+  A pack is one stylesheet in the design layer. It sets the surface slots on [data-style="<name>"] and resets them on
   every other design, so a Standard or Glass region inside it is untouched. It never selects a component.
 */
 @layer abgin.design {
-  [data-design="legible"] {
+  [data-style="legible"] {
     --ab-surface-overlay-fill: var(--ab-color-base-100);
     --ab-surface-overlay-edge: var(--ab-color-base-content);
     --ab-surface-overlay-shadow: 0 0 0 1px var(--ab-color-base-content);
@@ -27,7 +27,7 @@
     --ab-surface-well-shadow: inset 0 0 0 1px var(--ab-color-base-content);
   }
 
-  :where([data-design]:not([data-design="legible"])) {
+  :where([data-style]:not([data-style="legible"])) {
     --ab-surface-overlay-fill: initial;
     --ab-surface-overlay-edge: initial;
     --ab-surface-overlay-shadow: initial;

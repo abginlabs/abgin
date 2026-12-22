@@ -110,7 +110,7 @@ right edge.
 
 ## Standard and glass
 
-In Standard the menu is a solid panel with a soft shadow. With `data-design="glass"` it is glass, like a dropdown
+In Standard the menu is a solid panel with a soft shadow. With `data-style="glass"` it is glass, like a dropdown
 menu, and with reduced transparency it turns solid again.
 
 ## Disabled

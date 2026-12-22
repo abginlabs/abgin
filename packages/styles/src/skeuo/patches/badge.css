@@ -3,7 +3,7 @@
    color round the slot. An empty badge is the LED alone. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .badge {
+  [data-style="skeuo"] .badge {
     --sk-lamp: var(--ab-badge-color, var(--ab-color-neutral));
     --ab-badge-bg: var(--sk-well);
     --ab-badge-fg: var(--sk-ink);
@@ -13,7 +13,7 @@
     font-weight: var(--ab-weight-bold);
     letter-spacing: 0.04em;
   }
-  [data-design="skeuo"] .badge::before {
+  [data-style="skeuo"] .badge::before {
     content: "";
     display: inline-block;
     inline-size: 0.5em;
@@ -30,28 +30,28 @@
     box-shadow: 0 0 5px 1px color-mix(in oklab, var(--sk-lamp) 65%, transparent);
     vertical-align: 0.08em;
   }
-  [data-design="skeuo"] .badge:empty::before {
+  [data-style="skeuo"] .badge:empty::before {
     margin-inline-end: 0;
     vertical-align: middle;
   }
-  [data-design="skeuo"] .badge-soft {
+  [data-style="skeuo"] .badge-soft {
     --ab-badge-bg: color-mix(in oklab, var(--sk-lamp) 14%, var(--sk-well));
   }
-  [data-design="skeuo"] .badge-outline {
+  [data-style="skeuo"] .badge-outline {
     box-shadow:
       var(--sk-sink-sm),
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-badge-text, var(--ab-color-border-strong)) 55%, transparent);
   }
-  [data-design="skeuo"] .badge-ghost {
+  [data-style="skeuo"] .badge-ghost {
     --ab-badge-bg: transparent;
     box-shadow: none;
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .badge {
+    [data-style="skeuo"] .badge {
       border-color: CanvasText;
       box-shadow: none;
     }
-    [data-design="skeuo"] .badge::before {
+    [data-style="skeuo"] .badge::before {
       background: CanvasText;
       box-shadow: none;
     }

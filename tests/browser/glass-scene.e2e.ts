@@ -8,7 +8,7 @@ import { glassPage, IMAGE_STAGE } from "./glass-helpers.ts";
 test("registration: incremental discovery, idempotent attach, removal, and no duplicate observers", async ({
   page,
 }) => {
-  await glassPage(page, '<div id="region" data-design="glass"></div><div id="standard"></div>');
+  await glassPage(page, '<div id="region" data-style="glass"></div><div id="standard"></div>');
   const result = await page.evaluate(async () => {
     const h = await import("glass-harness");
     const { startGlass } = await import("@abgin/glass");
@@ -109,9 +109,9 @@ test("nested design: suppressed controls, standard regions, lite, reduced transp
 }) => {
   await glassPage(
     page,
-    `<div id="g" data-design="glass">
+    `<div id="g" data-style="glass">
        <div data-surface="bar" id="bar"><button type="button" class="btn" id="in-bar">A</button></div>
-       <div data-design="standard"><button type="button" class="btn" id="std">B</button></div>
+       <div data-style="standard"><button type="button" class="btn" id="std">B</button></div>
        <button type="button" class="btn" id="plain">C</button>
        <div data-quality="lite"><button type="button" class="btn" id="lite">D</button></div>
        <div data-transparency="reduced"><button type="button" class="btn" id="reduced">E</button></div>
@@ -146,10 +146,10 @@ test("nested design: suppressed controls, standard regions, lite, reduced transp
     await settled();
     const initial = read();
     const g = document.getElementById("g")!;
-    g.dataset["design"] = "standard";
+    g.dataset["style"] = "standard";
     await h.frames(2);
     const standard = controller.stats().surfaces;
-    g.dataset["design"] = "glass";
+    g.dataset["style"] = "glass";
     await h.frames(2);
     await settled();
     const again = read();
@@ -244,20 +244,20 @@ test("scroll relationships (D-54): GPU layers only where surface and source move
     // Two columns, so every stage starts in the viewport (offscreen surfaces are not classified).
     `<div style="display: grid; grid-template-columns: 600px 600px; gap: 0">
      <div style="position: relative; width: 600px; height: 300px">${img("doc-src")}
-       <div data-design="glass" style="position: absolute; left: 300px; top: 120px"><button type="button" class="btn" id="doc">Document</button></div>
+       <div data-style="glass" style="position: absolute; left: 300px; top: 120px"><button type="button" class="btn" id="doc">Document</button></div>
      </div>
-     <nav data-design="glass" style="position: fixed; left: 300px; top: 40px"><button type="button" class="btn" id="fixed">Fixed</button></nav>
+     <nav data-style="glass" style="position: fixed; left: 300px; top: 40px"><button type="button" class="btn" id="fixed">Fixed</button></nav>
      <div style="position: relative; width: 600px; height: 300px">${img("sticky-src")}
-       <div data-design="glass" style="position: sticky; top: 0; padding: 40px"><button type="button" class="btn" id="sticky">Sticky</button></div>
+       <div data-style="glass" style="position: sticky; top: 0; padding: 40px"><button type="button" class="btn" id="sticky">Sticky</button></div>
      </div>
      <div id="scroller" style="position: relative; width: 600px; height: 200px; overflow: auto">
        <div style="position: relative; height: 600px">${img("nested-src")}
-         <div data-design="glass" style="position: absolute; left: 40px; top: 60px"><button type="button" class="btn" id="nested">Nested</button></div>
+         <div data-style="glass" style="position: absolute; left: 40px; top: 60px"><button type="button" class="btn" id="nested">Nested</button></div>
        </div>
      </div>
      <div style="position: relative; width: 600px; height: 200px">
        <div id="scroller2" style="position: absolute; inset: 0; overflow: auto"><div style="position: relative; height: 600px">${img("independent-src")}</div></div>
-       <div data-design="glass" style="position: absolute; left: 40px; top: 60px"><button type="button" class="btn" id="independent">Independent</button></div>
+       <div data-style="glass" style="position: absolute; left: 40px; top: 60px"><button type="button" class="btn" id="independent">Independent</button></div>
      </div>
      </div>
      <div style="height: 1500px"></div>`,
@@ -375,7 +375,7 @@ test("RTL and LTR: the same markup gives mirrored geometry and the matching part
   const stage = (dir: string) => `
     <div dir="${dir}" style="position: relative; width: 600px; height: 300px; margin: 10px">
       <img id="src-${dir}" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 300px">
-      <div data-design="glass" style="position: absolute; inset-inline-start: 40px; top: 40px"><button type="button" class="btn" id="s-${dir}">Glass</button></div>
+      <div data-style="glass" style="position: absolute; inset-inline-start: 40px; top: 40px"><button type="button" class="btn" id="s-${dir}">Glass</button></div>
     </div>`;
   await glassPage(page, stage("ltr") + stage("rtl"));
   const result = await page.evaluate(async () => {
@@ -409,7 +409,7 @@ test("RTL and LTR: the same markup gives mirrored geometry and the matching part
 test("shadow roots: tracked only after observe(); surfaces and sources inside work; host removal releases them", async ({
   page,
 }) => {
-  await glassPage(page, '<div id="host" data-design="glass" style="width: 600px; height: 300px"></div>');
+  await glassPage(page, '<div id="host" data-style="glass" style="width: 600px; height: 300px"></div>');
   const result = await page.evaluate(async () => {
     const h = await import("glass-harness");
     const { startGlass } = await import("@abgin/glass");

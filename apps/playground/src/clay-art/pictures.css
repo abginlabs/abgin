@@ -7,11 +7,11 @@
 }
 
 /* Avatar: the picture sits on the avatar's pastel tile, in place of the initials. */
-[data-design="clay"] .avatar:has(> [data-clay-art]) {
+[data-style="clay"] .avatar:has(> [data-clay-art]) {
   position: relative;
   color: transparent;
 }
-[data-design="clay"] .avatar > img[data-clay-art] {
+[data-style="clay"] .avatar > img[data-clay-art] {
   display: block;
   position: absolute;
   inset: 0;
@@ -21,7 +21,7 @@
 }
 
 /* Card and carousel slide: the picture is the card's media, on a soft pastel backdrop. */
-[data-design="clay"] .card > img.card-media[data-clay-art] {
+[data-style="clay"] .card > img.card-media[data-clay-art] {
   display: block;
   box-sizing: border-box;
   aspect-ratio: 2 / 1;
@@ -36,18 +36,18 @@
 }
 
 /* Empty state: the picture on the big pastel tile, in place of the icon. */
-[data-design="clay"] .empty-state > img.empty-state-icon[data-clay-art] {
+[data-style="clay"] .empty-state > img.empty-state-icon[data-clay-art] {
   display: block;
   inline-size: var(--ab-empty-state-icon);
   block-size: var(--ab-empty-state-icon);
   object-fit: contain;
 }
-[data-design="clay"] .empty-state:has(> [data-clay-art]) > .empty-state-icon:not([data-clay-art]) {
+[data-style="clay"] .empty-state:has(> [data-clay-art]) > .empty-state-icon:not([data-clay-art]) {
   display: none;
 }
 
 /* Hero: the picture in the middle of a pastel sky, in place of the painted hills. */
-[data-design="clay"] .hero-media:has(> [data-clay-art]) {
+[data-style="clay"] .hero-media:has(> [data-clay-art]) {
   display: grid;
   place-items: center;
   background:
@@ -58,7 +58,7 @@
       color-mix(in oklab, var(--ab-color-secondary) 20%, var(--ab-color-base-100))
     );
 }
-[data-design="clay"] .hero-media > img[data-clay-art] {
+[data-style="clay"] .hero-media > img[data-clay-art] {
   display: block;
   inline-size: 55%;
   block-size: 80%;
@@ -66,10 +66,10 @@
 }
 
 /* A list row's tile: the picture in place of the icon. */
-[data-design="clay"] .list-leading:has(> [data-clay-art]) > :not([data-clay-art]) {
+[data-style="clay"] .list-leading:has(> [data-clay-art]) > :not([data-clay-art]) {
   display: none;
 }
-[data-design="clay"] .list-leading > img[data-clay-art] {
+[data-style="clay"] .list-leading > img[data-clay-art] {
   display: block;
   inline-size: 86%;
   block-size: 86%;
@@ -77,17 +77,17 @@
 }
 
 /* Tile: the picture in place of the icon, a little bigger than the icon, so the tile reads as a picture with a label. */
-[data-design="clay"] .tile-media:has(> [data-clay-art]) {
+[data-style="clay"] .tile-media:has(> [data-clay-art]) {
   inline-size: calc(var(--ab-tile-media-size, 2.75rem) * 1.45);
   block-size: calc(var(--ab-tile-media-size, 2.75rem) * 1.45);
 }
-[data-design="clay"] .tile-media > img[data-clay-art] {
+[data-style="clay"] .tile-media > img[data-clay-art] {
   display: block;
   grid-area: 1 / 1;
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
 }
-[data-design="clay"] .tile-media:has(> [data-clay-art]) > :not([data-clay-art]) {
+[data-style="clay"] .tile-media:has(> [data-clay-art]) > :not([data-clay-art]) {
   display: none;
 }

@@ -1,7 +1,7 @@
 /* Drawer, Neumorphism: a slab of the page that slides over it (the overlay slot), rounded where it is free. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .drawer {
+  [data-style="neumorphism"] .drawer {
     --ab-drawer-radius: calc(var(--ab-radius-container) * 1.1);
   }
 }

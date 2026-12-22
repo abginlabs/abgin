@@ -2,7 +2,7 @@
    color. Held down, a tab comes down and squashes. */
 
 @layer abgin.design {
-  [data-design="clay"] .tabs-list {
+  [data-style="clay"] .tabs-list {
     --ab-tabs-bg: var(--cl-well);
     --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     gap: var(--ab-gap-tight);
@@ -10,10 +10,10 @@
     border: 0;
     box-shadow: var(--cl-sink);
   }
-  [data-design="clay"] .tabs-list:not([aria-orientation="vertical"]) {
+  [data-style="clay"] .tabs-list:not([aria-orientation="vertical"]) {
     --ab-tabs-radius: var(--ab-radius-pill);
   }
-  [data-design="clay"] .tab {
+  [data-style="clay"] .tab {
     --cl-height: 0;
     border-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
     box-shadow: var(--cl-object);
@@ -24,33 +24,33 @@
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  [data-design="clay"] .tab:not([aria-selected="true"]) {
+  [data-style="clay"] .tab:not([aria-selected="true"]) {
     --cl-tone-hi: transparent;
     --cl-tone-lo: transparent;
     --cl-tone-drop: transparent;
   }
-  [data-design="clay"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
+  [data-style="clay"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
     border-radius: var(--ab-radius-pill);
   }
-  [data-design="clay"] .tab[aria-selected="true"] {
+  [data-style="clay"] .tab[aria-selected="true"] {
     --cl-height: 0.6;
     background-color: var(--cl-white);
     background-image: var(--cl-face);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--cl-ink-share), var(--ab-tabs-color));
   }
-  [data-design="clay"] .tab:active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="clay"] .tab:active:not(:disabled, [aria-disabled="true"]) {
     --cl-height: 0.15;
     scale: calc(1 + 0.05 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.1 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
-  [data-design="clay"] .tab:focus-visible {
+  [data-style="clay"] .tab:focus-visible {
     box-shadow:
       inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
       var(--cl-object);
   }
   @media not (forced-colors: active) {
-    [data-design="clay"] .tabs-indicator,
-    [data-design="clay"] .tab::before {
+    [data-style="clay"] .tabs-indicator,
+    [data-style="clay"] .tab::before {
       display: none;
     }
   }
@@ -58,7 +58,7 @@
 
 /* The indicator slides with a bounce: its leading edges on the bouncy spring, the trailing ones on the snappy. */
 @layer abgin.design {
-  [data-design="clay"] .tabs-indicator[data-moving] {
+  [data-style="clay"] .tabs-indicator[data-moving] {
     transition:
       --ab-private-tabs-lead-start calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
         var(--ab-spring-bouncy),

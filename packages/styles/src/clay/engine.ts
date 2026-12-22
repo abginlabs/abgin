@@ -33,7 +33,7 @@ export function watch(doc: Document): void {
   });
 }
 
-/** Starts the style's motion for `region` (an element with `data-design="clay"`). */
+/** Starts the style's motion for `region` (an element with `data-style="clay"`). */
 export function start(region: HTMLElement, options: EngineOptions = {}): Engine {
   watch(region.ownerDocument);
   return startLight(region, options);

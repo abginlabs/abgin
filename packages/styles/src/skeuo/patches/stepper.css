@@ -2,12 +2,12 @@
    stepper's own). Pressed, a key goes down 2px and clicks back; held, it repeats. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .stepper {
+  [data-style="skeuo"] .stepper {
     padding-block-end: calc(var(--ab-private-field-inset) + var(--sk-key-depth));
     --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
     gap: var(--ab-gap-tight);
   }
-  [data-design="skeuo"] .stepper-button {
+  [data-style="skeuo"] .stepper-button {
     --sk-height: 0.8;
     background-color: transparent;
     background-image: var(--sk-face);
@@ -20,16 +20,16 @@
     translate: 0 var(--sk-travel);
     transition: var(--sk-click);
   }
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
     --sk-height: 0;
     scale: none;
   }
-  [data-design="skeuo"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
+  [data-style="skeuo"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
     --sk-height: 0.3;
   }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .stepper-button + .stepper-button::before {
+    [data-style="skeuo"] .stepper-button + .stepper-button::before {
       display: none;
     }
   }

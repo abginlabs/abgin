@@ -2,15 +2,15 @@
    floor of the dish in its color; the rest of it is the dish itself. A dot of the color marks where the disc points. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .knob {
+  [data-style="neumorphism"] .knob {
     --ab-knob-track: transparent;
     --ab-knob-gap: calc(var(--ab-knob-size) * 0.1);
   }
-  [data-design="neumorphism"] .knob[data-abgin-knob] {
+  [data-style="neumorphism"] .knob[data-abgin-knob] {
     isolation: isolate;
   }
   /* The dish: the whole dial pressed into the page, under the arc. */
-  [data-design="neumorphism"] .knob[data-abgin-knob]::after {
+  [data-style="neumorphism"] .knob[data-abgin-knob]::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -25,21 +25,21 @@
     pointer-events: none;
   }
   /* The disc. */
-  [data-design="neumorphism"] .knob[data-abgin-knob] .knob-input {
+  [data-style="neumorphism"] .knob[data-abgin-knob] .knob-input {
     background-color: var(--nm-bg);
     background-image: var(--nm-sheen);
     box-shadow: var(--nm-raise-sm);
   }
-  [data-design="neumorphism"] .knob[data-abgin-knob] .knob-input:focus-visible {
+  [data-style="neumorphism"] .knob[data-abgin-knob] .knob-input:focus-visible {
     box-shadow: var(--nm-raise-sm);
   }
   /* The pointer: a short line of the color near the rim. */
-  [data-design="neumorphism"] .knob {
+  [data-style="neumorphism"] .knob {
     --ab-knob-needle-from: 22%;
     --ab-knob-needle-length: 16%;
   }
   @media (forced-colors: active) {
-    [data-design="neumorphism"] .knob[data-abgin-knob]::after {
+    [data-style="neumorphism"] .knob[data-abgin-knob]::after {
       display: none;
     }
   }

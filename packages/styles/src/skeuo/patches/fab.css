@@ -2,7 +2,7 @@
    gives it its cap, its light and its travel. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .fab {
+  [data-style="skeuo"] .fab {
     --ab-fab-shadow: 0 0 transparent;
   }
 }

@@ -48,7 +48,7 @@ for (const config of CONFIGURATIONS) {
     await select(page, "design", config.design);
     await expect(page.locator("html")).toHaveAttribute("data-theme", config.theme);
     await expect(page.locator("html")).toHaveAttribute("dir", config.direction);
-    await expect(page.locator("html")).toHaveAttribute("data-design", config.design);
+    await expect(page.locator("html")).toHaveAttribute("data-style", config.design);
     await audit(page, config.label);
   });
 }

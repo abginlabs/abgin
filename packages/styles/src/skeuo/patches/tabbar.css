@@ -4,7 +4,7 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .tabbar::before {
+    [data-style="skeuo"] .tabbar::before {
       --sk-height: calc(1 - var(--ab-private-tabbar-held, 0));
       background-color: transparent;
       background-image: var(--sk-face);
@@ -13,21 +13,21 @@
     }
   }
   /* The current tab keeps its color: it takes less of the ink than small colored text does. */
-  [data-design="skeuo"] .tabbar {
+  [data-style="skeuo"] .tabbar {
     --ab-private-tabbar-ink: calc(var(--ab-private-ink-primary) + 5% - 30% * var(--ab-private-dark));
   }
-  [data-design="skeuo"] .tabbar-item {
+  [data-style="skeuo"] .tabbar-item {
     text-shadow: var(--sk-engrave);
   }
-  [data-design="skeuo"] .tabbar-item:active:not([aria-disabled="true"]) {
+  [data-style="skeuo"] .tabbar-item:active:not([aria-disabled="true"]) {
     scale: none;
   }
-  [data-design="skeuo"] .tabbar-label {
+  [data-style="skeuo"] .tabbar-label {
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   /* The LED: dark on every tab, lit on the current one. */
-  [data-design="skeuo"] .tabbar-item::after {
+  [data-style="skeuo"] .tabbar-item::after {
     content: "";
     position: absolute;
     inset-block-start: calc(50% - 0.1875rem);
@@ -41,7 +41,7 @@
       background-color calc(80ms * var(--ab-motion-scale)) linear,
       box-shadow calc(80ms * var(--ab-motion-scale)) linear;
   }
-  [data-design="skeuo"] .tabbar-item[aria-current]:not([aria-current="false"])::after {
+  [data-style="skeuo"] .tabbar-item[aria-current]:not([aria-current="false"])::after {
     --sk-lamp: var(--ab-tabbar-color, var(--ab-tabbar-current, var(--ab-color-primary)));
     background-color: var(--sk-lamp);
     background-image: radial-gradient(
@@ -51,25 +51,25 @@
     );
     box-shadow: 0 0 6px 1px color-mix(in oklab, var(--sk-lamp) 70%, transparent);
   }
-  [data-design="skeuo"] .tabbar-item[aria-current]:not([aria-current="false"]) {
+  [data-style="skeuo"] .tabbar-item[aria-current]:not([aria-current="false"]) {
     text-shadow: 0 0 8px
       color-mix(in oklab, var(--ab-tabbar-color, var(--ab-tabbar-current, var(--ab-color-primary))) 40%, transparent);
   }
-  [data-design="skeuo"] .tabbar-search {
+  [data-style="skeuo"] .tabbar-search {
     background-image: var(--sk-face);
   }
-  [data-design="skeuo"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="skeuo"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--sk-sink-sm);
     scale: none;
   }
-  [data-design="skeuo"] .tabbar-badge {
+  [data-style="skeuo"] .tabbar-badge {
     background-image: radial-gradient(circle at 50% 0%, oklch(100% 0 0 / 0.3), transparent 35%);
     box-shadow:
       0 0 0 2px var(--sk-plate-face),
       0 0 8px color-mix(in oklab, var(--ab-color-error) 70%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .tabbar-item::after {
+    [data-style="skeuo"] .tabbar-item::after {
       display: none;
     }
   }
@@ -77,7 +77,7 @@
 
 /* The key slides on the firm spring, both edges together: hardware does not stretch. */
 @layer abgin.design {
-  [data-design="skeuo"] .tabbar::before {
+  [data-style="skeuo"] .tabbar::before {
     transition:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       --ab-private-tabbar-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),

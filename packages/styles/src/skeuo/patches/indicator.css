@@ -2,7 +2,7 @@
    of the plate it sits on. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .indicator-item {
+  [data-style="skeuo"] .indicator-item {
     --ab-indicator-ring: var(--sk-plate-face);
     /* In the light look the LED is a little deeper, so its white number reads. */
     background-color: light-dark(
@@ -15,7 +15,7 @@
       0 0 8px color-mix(in oklab, var(--ab-indicator-color, var(--ab-color-error)) 70%, transparent);
   }
   /* Warning carries dark ink: it stays bright. */
-  [data-design="skeuo"] .indicator-item:is(.indicator-warning, .indicator-warning *) {
+  [data-style="skeuo"] .indicator-item:is(.indicator-warning, .indicator-warning *) {
     background-color: var(--ab-indicator-color, var(--ab-color-warning));
   }
 }

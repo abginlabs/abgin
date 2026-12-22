@@ -7,13 +7,13 @@
 // passed) must be named in `include`; `checkMarkup()` finds what was missed in rendered pages.
 
 /**
- * A design language pack (D-113): one stylesheet scoped to `[data-design="<name>"]`, and patches for the few components
+ * A design language pack (D-113): one stylesheet scoped to `[data-style="<name>"]`, and patches for the few components
  * whose look really differs in it. The built-in packs are listed in `classes.json`; a pack from another package ships
  * the same JSON beside its stylesheet. Experimental: the format may still change in the release that introduces it.
  */
 export interface DesignPack {
   readonly version: 1;
-  /** The value of `data-design` that turns the pack on. */
+  /** The value of `data-style` that turns the pack on. */
   readonly name: string;
   /** Shown to people, for example in a design switcher. */
   readonly label: string;

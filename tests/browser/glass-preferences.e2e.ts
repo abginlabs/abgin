@@ -21,7 +21,7 @@ test.describe.configure({ mode: "default", timeout: 120_000 });
 const STAGE = `
   <div style="position: relative; width: 800px; height: 420px; margin: 20px">
     <canvas id="src" data-backdrop-source width="800" height="420" style="position: absolute; inset: 0"></canvas>
-    <div id="region" data-design="glass" data-theme="light">
+    <div id="region" data-style="glass" data-theme="light">
       <button type="button" class="btn" id="b" data-glass-drag="x" style="position: absolute; left: 40px; top: 40px; width: 160px; height: 56px">Button</button>
       <button type="button" class="btn" id="m" data-glass-morph="circle" style="position: absolute; left: 240px; top: 40px; width: 200px; height: 56px">Morph</button>
       <div id="g" data-glass-group style="position: absolute; left: 40px; top: 160px; display: flex; gap: 12px; --ab-glass-merge-distance: 0px">
@@ -317,7 +317,7 @@ test("CSS press feedback with reduced motion: the color changes, nothing moves (
   await glassPage(
     page,
     `<div data-theme="light"><button type="button" class="btn" id="standard">Standard</button>
-     <span data-design="glass" data-quality="lite"><button type="button" class="btn" id="lite">Lite</button></span></div>`,
+     <span data-style="glass" data-quality="lite"><button type="button" class="btn" id="lite">Lite</button></span></div>`,
   );
   for (const reduced of [false, true]) {
     await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
@@ -364,8 +364,8 @@ test("precedence: the system can only reduce, an author can reduce further, and 
 }) => {
   await glassPage(
     page,
-    `<div id="plain" data-motion="auto" data-transparency="auto" data-design="glass"><button class="btn">a</button></div>
-     <div data-motion="reduced" data-transparency="reduced" data-design="glass"><div id="nested" data-motion="auto" data-transparency="auto"><button class="btn">b</button></div></div>
+    `<div id="plain" data-motion="auto" data-transparency="auto" data-style="glass"><button class="btn">a</button></div>
+     <div data-motion="reduced" data-transparency="reduced" data-style="glass"><div id="nested" data-motion="auto" data-transparency="auto"><button class="btn">b</button></div></div>
      <div id="light" data-theme="light"></div><div id="dark" data-theme="dark"></div><div id="auto" data-theme="auto"></div>`,
   );
   const state = () =>

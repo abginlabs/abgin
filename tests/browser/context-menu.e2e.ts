@@ -209,7 +209,7 @@ test("in glass the menu is glass, and with less transparency it is solid", async
   await open(page, SHEETS, markup());
   await mount(page);
   await page.evaluate(() => {
-    document.documentElement.setAttribute("data-design", "glass");
+    document.documentElement.setAttribute("data-style", "glass");
   });
   const item = await box(page, "#t1");
   await page.mouse.click(item.left + 20, item.top + 10, { button: "right" });

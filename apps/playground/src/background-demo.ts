@@ -11,7 +11,7 @@ function showPath(text: string): void {
 }
 
 function setDesign(mode: string): void {
-  root.dataset["design"] = mode === "standard" ? "standard" : "glass";
+  root.dataset["style"] = mode === "standard" ? "standard" : "glass";
   if (mode !== "optical") {
     optics?.close();
     optics = null;

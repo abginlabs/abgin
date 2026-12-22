@@ -2,7 +2,7 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .footer {
+    [data-style="skeuo"] .footer {
       --ab-footer-border: var(--ab-border-width) solid var(--sk-edge);
     }
   }

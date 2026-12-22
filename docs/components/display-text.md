@@ -11,7 +11,7 @@ Import `@abgin/css/components/display-text.css` or `abgin/components/display-tex
 stylesheet. For the glass letters, also import `@abgin/css/glass/display-text.css`.
 
 ```html
-<div data-design="glass" style="background: url(wallpaper.jpg) center / cover">
+<div data-style="glass" style="background: url(wallpaper.jpg) center / cover">
   <p>Thursday 3 December</p>
   <time class="display-text display-text-xl" datetime="09:41">9:41</time>
 </div>
@@ -81,7 +81,7 @@ The text follows the reading direction like any other text. The light always com
 
 ## Standard and glass
 
-In Standard it is solid text in its color. With `data-design="glass"`, the letters are cut out of the page behind
+In Standard it is solid text in its color. With `data-style="glass"`, the letters are cut out of the page behind
 them, blurred, brightened, and tinted, with a rim of light. This works in Chrome, Edge, and Safari over anything behind
 the text. Firefox cannot cut a backdrop to the shape of letters yet, so there the letters brighten what is behind them
 instead, without the blur.

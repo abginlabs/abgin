@@ -1,7 +1,7 @@
 /* Swipe actions, Clay: the buttons behind a row are flat, so the row slides over them cleanly. */
 
 @layer abgin.design {
-  [data-design="clay"] .swipe-actions .btn {
+  [data-style="clay"] .swipe-actions .btn {
     --ab-private-btn-add: 0 0 transparent;
     --ab-btn-shadow: 0 0 transparent;
     transform: none;

@@ -3,7 +3,7 @@
    and then clicks across past the middle on a quick stiff spring, whether you drag it or press it. It never stretches. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .toggle {
+  [data-style="skeuo"] .toggle {
     --ab-toggle-bg: var(--sk-groove);
     --ab-toggle-knob: var(--sk-metal-mid);
     /* Where the cap shows: the nearer end, plus a quarter of the way the script has it from there. */
@@ -14,12 +14,12 @@
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 45%, transparent);
   }
   /* Metal does not stretch: the held cap keeps its size. */
-  [data-design="skeuo"] .toggle:active:not(:disabled, [aria-disabled="true"]),
-  [data-design="skeuo"] .toggle[data-abgin-toggle~="pressed"] {
+  [data-style="skeuo"] .toggle:active:not(:disabled, [aria-disabled="true"]),
+  [data-style="skeuo"] .toggle[data-abgin-toggle~="pressed"] {
     --ab-private-toggle-grow: 0;
   }
 
-  [data-design="skeuo"] .toggle::before {
+  [data-style="skeuo"] .toggle::before {
     /* Three grip lines across the middle of the cap: a cut with a line of light beside it. */
     --sk-grip: calc(var(--ab-private-toggle-knob) * 0.16);
     background-color: var(--sk-metal-mid);
@@ -50,16 +50,16 @@
       )
       0;
   }
-  [data-design="skeuo"] .toggle:active:not(:disabled, [aria-disabled="true"])::before {
+  [data-style="skeuo"] .toggle:active:not(:disabled, [aria-disabled="true"])::before {
     filter: brightness(0.95);
   }
   /* The script drives the place frame by frame; the click over the middle still takes the quick spring. */
-  [data-design="skeuo"] .toggle[data-abgin-toggle~="moving"]::before {
+  [data-style="skeuo"] .toggle[data-abgin-toggle~="moving"]::before {
     transition: translate calc(120ms * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 
   /* On: the slot fills with a glow of the color, brightest at the lit end, and gives off a little light. */
-  [data-design="skeuo"] .toggle:checked {
+  [data-style="skeuo"] .toggle:checked {
     --ab-toggle-bg: var(--sk-groove);
     background-image:
       radial-gradient(
@@ -77,29 +77,29 @@
       inset 0 0 6px color-mix(in oklab, var(--ab-toggle-color) 80%, transparent),
       0 0 12px -2px color-mix(in oklab, var(--ab-toggle-color) 75%, transparent);
   }
-  [data-design="skeuo"] .toggle:is(:disabled, [aria-disabled="true"])::before {
+  [data-style="skeuo"] .toggle:is(:disabled, [aria-disabled="true"])::before {
     box-shadow:
       inset 0 1px 0 var(--sk-metal-lit),
       0 0 0 1px var(--sk-edge);
   }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .toggle:not(:user-invalid, [aria-invalid="true"]) {
+    [data-style="skeuo"] .toggle:not(:user-invalid, [aria-invalid="true"]) {
       --ab-toggle-border: transparent;
     }
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .toggle,
-    [data-design="skeuo"] .toggle::before {
+    [data-style="skeuo"] .toggle,
+    [data-style="skeuo"] .toggle::before {
       background-image: none;
       box-shadow: none;
     }
   }
 
   /* Marks: engraved in the cap instead of the grip lines, a cut with light along its lower edge. */
-  [data-design="skeuo"] .toggle-icons {
+  [data-style="skeuo"] .toggle-icons {
     --ab-toggle-mark: color-mix(in oklab, var(--sk-metal-cut), oklch(0% 0 0) 45%);
   }
-  [data-design="skeuo"] .toggle-icons::before {
+  [data-style="skeuo"] .toggle-icons::before {
     background-image: var(--sk-grain), var(--sk-sheen), var(--sk-metal);
     background-size: auto;
     background-repeat: repeat, no-repeat, no-repeat;

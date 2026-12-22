@@ -2,7 +2,7 @@
    takes text a ring of light runs round the slot, in the primary color. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .search-icon {
+  [data-style="skeuo"] .search-icon {
     color: var(--ab-private-field-muted, var(--sk-soft-ink));
     filter: drop-shadow(var(--sk-engrave));
   }

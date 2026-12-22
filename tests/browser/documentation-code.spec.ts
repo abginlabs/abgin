@@ -25,7 +25,7 @@ test("Code copies the final source exactly and reports a denied write", async ({
   await page.goto("/code.html");
   const source = page.locator("#canonical-source");
   const canonical = await source.textContent();
-  expect(canonical).toContain('\n\nconfigure({\n  design: "glass",\n  theme: "auto",\n});\n');
+  expect(canonical).toContain('\n\nconfigure({\n  style: "glass",\n  theme: "auto",\n});\n');
   expect(canonical?.endsWith("\n")).toBe(true);
   await expect(page.locator("#annotated-lines .code-line-removed")).toContainText('design: "standard"');
   await expect(page.locator("#annotated-lines .code-line-added")).toContainText('design: "glass"');

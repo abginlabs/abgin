@@ -1,7 +1,7 @@
 /* Tooltip, Jelly: a small dark jelly pill with light letters. */
 
 @layer abgin.design {
-  [data-design="jelly"] .tooltip {
+  [data-style="jelly"] .tooltip {
     /* Its own colors, unless a color class gives it one: the color is part of the message. */
     --ab-tooltip-bg: var(--ab-tooltip-color, light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290)));
     --ab-tooltip-fg: var(--ab-tooltip-content, light-dark(oklch(98% 0.01 290), oklch(22% 0.05 290)));
@@ -17,7 +17,7 @@
 /* Opening, Jelly: a drop of gel that comes out of its arrow, thin and wide, stretches past its shape and wobbles once
    before it settles, on Jelly's wobbly spring. */
 @layer abgin.design {
-  [data-design="jelly"] .tooltip {
+  [data-style="jelly"] .tooltip {
     --ab-tooltip-grow: 0.55;
     --ab-tooltip-stretch: 0.45;
     --ab-tooltip-travel: calc(var(--ab-gap-tight) * 2);

@@ -2,15 +2,15 @@
    color, as the icon of an alert does. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .toast {
+  [data-style="neumorphism"] .toast {
     --ab-toast-radius: calc(var(--ab-radius-container) * 0.8);
   }
-  [data-design="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+  [data-style="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
     border-color: transparent;
     box-shadow: var(--nm-sink-sm);
   }
   @media (forced-colors: active) {
-    [data-design="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
+    [data-style="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
       border-color: CanvasText;
     }
   }

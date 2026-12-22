@@ -148,7 +148,7 @@ describe("theme resolution pattern (DESIGN_TOKENS.md)", () => {
 
   it("redeclares derived material tokens on every boundary that can change their inputs, surfaces included", () => {
     expect(file("glass/base.css")).toMatch(
-      /:root, \[data-theme\], \[data-design\], \[data-material\], \[data-transparency\], \.btn, (?:\.[a-z-]+, )+\[data-surface\] \{[^}]*--ab-material-control-fill/,
+      /:root, \[data-theme\], \[data-style\], \[data-material\], \[data-transparency\], \.btn, (?:\.[a-z-]+, )+\[data-surface\] \{[^}]*--ab-material-control-fill/,
     );
   });
 

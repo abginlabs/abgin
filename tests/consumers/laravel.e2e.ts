@@ -85,7 +85,7 @@ test("theme and design are attributes the server sets; glass needs no script of 
   await expect(page.locator(".navbar")).toHaveCSS("backdrop-filter", "none");
   const light = await page.locator("body").evaluate((el) => getComputedStyle(el).color);
   await open(page, "/?design=glass&theme=dark");
-  await expect(page.locator("html")).toHaveAttribute("data-design", "glass");
+  await expect(page.locator("html")).toHaveAttribute("data-style", "glass");
   await expect(page.locator(".navbar")).not.toHaveCSS("backdrop-filter", "none");
   await expect(page.locator("body")).not.toHaveCSS("color", light);
   await tabsWork(page, "#task-tabs", "#tab-open", "#tab-done");

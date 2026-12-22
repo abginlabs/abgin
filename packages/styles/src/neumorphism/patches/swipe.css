@@ -2,7 +2,7 @@
    shadow there would fall on the row. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .swipe-actions .btn {
+  [data-style="neumorphism"] .swipe-actions .btn {
     --ab-private-btn-add: 0 0 transparent;
     --ab-btn-shadow: 0 0 transparent;
   }

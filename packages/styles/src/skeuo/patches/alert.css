@@ -2,18 +2,18 @@
    glowing. The outline look is a plain plate with a fine line of the color round it. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .alert {
+  [data-style="skeuo"] .alert {
     --ab-alert-bg: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 10%, var(--sk-plate-face));
     --ab-alert-fg: var(--sk-ink);
     --ab-alert-border: transparent;
     background-image: var(--sk-grain), var(--sk-sheen);
     box-shadow: var(--sk-plate-sm);
   }
-  [data-design="skeuo"] .alert-outline {
+  [data-style="skeuo"] .alert-outline {
     --ab-alert-bg: var(--sk-plate-face);
     --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 45%, transparent);
   }
-  [data-design="skeuo"] .alert > .icon:first-child {
+  [data-style="skeuo"] .alert > .icon:first-child {
     box-sizing: content-box;
     padding: 0.35em;
     border-radius: calc(0.45rem * var(--ab-roundness, 1));

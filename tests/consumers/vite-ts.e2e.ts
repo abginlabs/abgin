@@ -43,7 +43,7 @@ test("glass loads on demand: its style sheet and the loader, and the same markup
   const initial = loaded.length;
   await page.locator("#account-button").click();
   await page.locator("#glass").click();
-  await expect(page.locator("html")).toHaveAttribute("data-design", "glass");
+  await expect(page.locator("html")).toHaveAttribute("data-style", "glass");
   // The glass style sheet and the loader came after the page; the software renderer of a test browser is not used, so
   // the CSS material draws the glass.
   expect(loaded.slice(initial).some((p) => p.endsWith(".css"))).toBe(true);

@@ -2,11 +2,11 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .footer {
+    [data-style="neumorphism"] .footer {
       --ab-footer-border: var(--ab-border-width) solid color-mix(in oklch, var(--nm-lo) 80%, transparent);
     }
-    [data-design="neumorphism"] .footer,
-    [data-design="neumorphism"] .footer-bottom:not(:first-child) {
+    [data-style="neumorphism"] .footer,
+    [data-style="neumorphism"] .footer-bottom:not(:first-child) {
       box-shadow: inset 0 1px 0 var(--nm-hi);
     }
   }

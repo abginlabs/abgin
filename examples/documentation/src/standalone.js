@@ -1,7 +1,7 @@
 import { start } from "../node_modules/@abgin/abgin/dist/abgin.js";
 
 const optical = new URLSearchParams(location.search).has("optical");
-if (optical) document.documentElement.dataset.design = "glass";
+if (optical) document.documentElement.dataset.style = "glass";
 const app = start({ glass: optical && { allowSoftware: true } });
 await app.ready;
 document.getElementById("dark-theme").addEventListener("click", () => {

@@ -2,7 +2,7 @@
    the buttons' look. */
 
 @layer abgin.design {
-  [data-design="clay"] .sheet-grabber {
+  [data-style="clay"] .sheet-grabber {
     background-color: var(--cl-groove);
     box-shadow: var(--cl-sink-sm);
   }

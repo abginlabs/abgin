@@ -1,7 +1,7 @@
 /* Link, Jelly: a soft underline in the color of the text. */
 
 @layer abgin.design {
-  [data-design="jelly"] .link {
+  [data-style="jelly"] .link {
     text-decoration-color: color-mix(in oklch, currentcolor 45%, transparent);
   }
 }

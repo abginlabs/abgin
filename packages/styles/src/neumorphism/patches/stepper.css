@@ -2,11 +2,11 @@
    symbols in the primary color (or the stepper's own). A key sinks while it is held. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .stepper {
+  [data-style="neumorphism"] .stepper {
     --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
     gap: var(--ab-gap-tight);
   }
-  [data-design="neumorphism"] .stepper-button {
+  [data-style="neumorphism"] .stepper-button {
     background-color: color-mix(
       in oklab,
       var(--ab-private-stepper-symbol, var(--ab-color-primary)) var(--ab-private-stepper-press),
@@ -19,17 +19,17 @@
       color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary))
     );
   }
-  [data-design="neumorphism"]
+  [data-style="neumorphism"]
     .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
     background-image: var(--nm-dish);
     box-shadow: var(--nm-sink-xs);
   }
-  [data-design="neumorphism"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
+  [data-style="neumorphism"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
     box-shadow: none;
   }
   /* The keys stand apart, so they need no line between them. */
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .stepper-button + .stepper-button::before {
+    [data-style="neumorphism"] .stepper-button + .stepper-button::before {
       display: none;
     }
   }

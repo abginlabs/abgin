@@ -4,7 +4,7 @@
    a big thing gives less) and wobbles back; chosen, it wears a ring and a glow of its color. */
 
 @layer abgin.design {
-  [data-design="jelly"] .tile {
+  [data-style="jelly"] .tile {
     --jl-height: 1.2;
     --jl-glint-in: 1.1em;
     --jl-glint-down: 0.6em;
@@ -26,7 +26,7 @@
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
   /* The shine of a square is a band across its top. */
-  [data-design="jelly"] .tile {
+  [data-style="jelly"] .tile {
     --jl-shine: radial-gradient(
       60% 40% at calc(50% - 8% * var(--jl-sx)) 0%,
       oklch(100% 0 0 / 0.78),
@@ -34,7 +34,7 @@
       oklch(100% 0 0 / 0) 86%
     );
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .tile:is(
       .tile-primary,
       .tile-secondary,
@@ -50,11 +50,11 @@
     --ab-tile-media-color: currentcolor;
     text-shadow: 0 1px 1.5px color-mix(in oklab, var(--jl-deep) 60%, transparent);
   }
-  [data-design="jelly"] .tile-soft {
+  [data-style="jelly"] .tile-soft {
     --jl-tone: var(--jl-tint, var(--jl-clear));
     --jl-height: 0.5;
   }
-  [data-design="jelly"] .tile-outline {
+  [data-style="jelly"] .tile-outline {
     box-shadow:
       var(--ab-private-tile-chosen, 0 0 transparent),
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-tile-color, var(--ab-color-primary)) 40%, transparent),
@@ -62,12 +62,12 @@
   }
 
   @media (hover: hover) {
-    [data-design="jelly"]
+    [data-style="jelly"]
       .tile:is(a, button, label):hover:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
       --jl-height: 1.6;
     }
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .tile:is(a, button, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --jl-height: calc(1.2 - 1 * var(--ab-press-depth));
     transform: scale(
@@ -79,18 +79,18 @@
       transform calc(var(--ab-spring-snappy-duration) * 0.5 * var(--ab-motion-scale)) var(--ab-spring-snappy),
       box-shadow calc(var(--ab-spring-snappy-duration) * 0.5 * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
     --ab-private-tile-chosen:
       0 0 0 2.5px color-mix(in oklab, var(--ab-private-tile-on) 60%, transparent),
       0 0 22px -2px color-mix(in oklab, var(--ab-private-tile-on) 50%, transparent);
   }
-  [data-design="jelly"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  [data-style="jelly"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --jl-height: 0;
     --jl-tone-drop: transparent;
   }
   @media (forced-colors: active) {
-    [data-design="jelly"] .tile {
+    [data-style="jelly"] .tile {
       background-image: none;
       text-shadow: none;
     }

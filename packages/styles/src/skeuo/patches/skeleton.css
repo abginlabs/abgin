@@ -1,7 +1,7 @@
 /* Skeleton, Skeuo: shallow slots cut where the content will come. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .skeleton {
+  [data-style="skeuo"] .skeleton {
     --ab-skeleton-fill: var(--sk-well);
     box-shadow: var(--sk-sink-sm);
   }

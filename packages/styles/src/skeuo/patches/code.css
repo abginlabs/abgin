@@ -2,13 +2,13 @@
    code is a small slot cut into the line. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .code-block {
+  [data-style="skeuo"] .code-block {
     padding: calc(var(--ab-space) * 2);
     background-color: var(--sk-plate-face);
     background-image: var(--sk-plate-image);
     box-shadow: var(--sk-plate);
   }
-  [data-design="skeuo"] .code-caption {
+  [data-style="skeuo"] .code-caption {
     border-block-end-color: transparent;
     background-color: transparent;
     font-weight: var(--ab-weight-bold);
@@ -16,21 +16,21 @@
     text-transform: uppercase;
     text-shadow: var(--sk-engrave);
   }
-  [data-design="skeuo"] .code-scroll {
+  [data-style="skeuo"] .code-scroll {
     border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
     background-color: var(--sk-well);
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .code-inline {
+  [data-style="skeuo"] .code-inline {
     background-color: var(--sk-well);
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .code-line-highlight {
+  [data-style="skeuo"] .code-line-highlight {
     background-color: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
     box-shadow: inset 2px 0 0 var(--ab-color-primary);
   }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .code-block {
+    [data-style="skeuo"] .code-block {
       border-color: transparent;
     }
   }

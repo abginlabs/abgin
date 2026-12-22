@@ -1,10 +1,10 @@
 /* Sidebar, Clay: a clay strip. The current item is a lavender tint with a soft violet glow, its label in the color. */
 
 @layer abgin.design {
-  [data-design="clay"] .sidebar:not(.sidebar-floating) {
+  [data-style="clay"] .sidebar:not(.sidebar-floating) {
     --ab-sidebar-shadow: var(--cl-puff-sm);
   }
-  [data-design="clay"] .sidebar {
+  [data-style="clay"] .sidebar {
     --ab-sidebar-current-bg: color-mix(in oklab, var(--ab-sidebar-color, var(--ab-color-primary)) 14%, var(--cl-slab));
     --ab-sidebar-current-fg: color-mix(
       in oklab,
@@ -12,7 +12,7 @@
       var(--ab-sidebar-color, var(--ab-color-primary))
     );
   }
-  [data-design="clay"] .sidebar-item[aria-current]:not([aria-current="false"]) {
+  [data-style="clay"] .sidebar-item[aria-current]:not([aria-current="false"]) {
     box-shadow: var(--cl-chosen);
   }
 }

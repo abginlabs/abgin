@@ -8,7 +8,7 @@ import { CSS, open } from "./helpers.ts";
 
 const page = (design: string): string => `
   <style>*, *::before, *::after { transition: none !important }</style>
-  <div data-design="${design}" style="padding: 2rem; display: grid; gap: 2rem; justify-items: start">
+  <div data-style="${design}" style="padding: 2rem; display: grid; gap: 2rem; justify-items: start">
     <input class="checkbox" id="c" type="checkbox" aria-label="c">
     <input class="radio" id="o" type="radio" aria-label="o">
     <input class="range" id="r" type="range" value="50" aria-label="r" style="inline-size: 20rem">
@@ -88,7 +88,7 @@ const SELECTION = [
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>';
 const selection = (design: string, still = true): string => `
   ${still ? "<style>*, *::before, *::after { transition: none !important }</style>" : ""}
-  <div data-design="${design}" style="padding: 2rem; display: grid; gap: 2rem">
+  <div data-style="${design}" style="padding: 2rem; display: grid; gap: 2rem">
     <fieldset class="segmented" id="s" style="inline-size: 24rem"><legend class="visually-hidden">View</legend>
       <label class="segmented-item" id="day"><input type="radio" name="s" checked>Day</label>
       <label class="segmented-item"><input type="radio" name="s">Week</label>
@@ -193,7 +193,7 @@ test("with reduced motion the selection jumps to the new segment and never grows
 });
 
 const tabsPage = (orientation: string, design = "standard"): string => `
-  <div data-design="${design}" style="padding: 2rem; inline-size: 36rem">
+  <div data-style="${design}" style="padding: 2rem; inline-size: 36rem">
     <div class="tabs tabs-soft" id="tabs">
       <div class="tabs-list" role="tablist" aria-label="Account" aria-orientation="${orientation}">
         <button type="button" class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Profile</button>
@@ -317,7 +317,7 @@ test("a tab gives a little under a press and springs back", async ({ page: p }) 
 
 const buttons = (design: string, theme = "light"): string => `
   <style>*, *::before, *::after { transition: none !important }</style>
-  <div data-design="${design}" data-theme="${theme}" style="padding: 2rem; display: flex; gap: 1rem">
+  <div data-style="${design}" data-theme="${theme}" style="padding: 2rem; display: flex; gap: 1rem">
     <button class="btn" id="n">Share</button>
     <button class="btn btn-primary" id="b">Save</button>
     <button class="btn btn-ghost" id="g">Cancel</button>

@@ -3,7 +3,7 @@
    The raised tab is the mark, so the line under it goes (forced colors keep it, as the shadows are gone there). */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .tabs-list {
+  [data-style="neumorphism"] .tabs-list {
     --ab-tabs-bg: var(--nm-bg);
     --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     gap: var(--ab-gap-tight);
@@ -11,11 +11,11 @@
     border: 0;
     box-shadow: var(--nm-sink);
   }
-  [data-design="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) {
+  [data-style="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) {
     --ab-tabs-radius: var(--ab-radius-pill);
   }
   /* A tab lies flat in the tray until it is chosen. */
-  [data-design="neumorphism"] .tab {
+  [data-style="neumorphism"] .tab {
     --nm-depth: 0;
     --nm-lift: 2px;
     --nm-dip: 2px;
@@ -26,27 +26,27 @@
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       var(--nm-depth-move);
   }
-  [data-design="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
+  [data-style="neumorphism"] .tabs-list:not([aria-orientation="vertical"]) > .tab {
     border-radius: var(--ab-radius-pill);
   }
-  [data-design="neumorphism"] .tab[aria-selected="true"] {
+  [data-style="neumorphism"] .tab[aria-selected="true"] {
     --nm-depth: 1;
     background-color: var(--nm-bg);
     background-image: var(--nm-face);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--nm-ink), var(--ab-tabs-color));
   }
-  [data-design="neumorphism"] .tab:active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="neumorphism"] .tab:active:not(:disabled, [aria-disabled="true"]) {
     --nm-depth: calc(-0.6 * var(--ab-press-depth));
     scale: calc(1 - 0.04 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
-  [data-design="neumorphism"] .tab:focus-visible {
+  [data-style="neumorphism"] .tab:focus-visible {
     box-shadow:
       inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
       var(--nm-press);
   }
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .tabs-indicator,
-    [data-design="neumorphism"] .tab::before {
+    [data-style="neumorphism"] .tabs-indicator,
+    [data-style="neumorphism"] .tab::before {
       display: none;
     }
   }

@@ -10,7 +10,7 @@ import { glassPage } from "./glass-helpers.ts";
 const stage = (content: string, attributes = ""): string => `
   <div id="stage" style="position: relative; width: 720px; height: 420px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 720px; height: 420px; object-fit: cover">
-    <div id="region" data-design="glass" ${attributes} style="position: absolute; left: 24px; top: 24px; width: 660px">${content}</div>
+    <div id="region" data-style="glass" ${attributes} style="position: absolute; left: 24px; top: 24px; width: 660px">${content}</div>
   </div>`;
 
 /** Starts the engine with the WebGL backend and returns the path of every element with an id. */
@@ -314,7 +314,7 @@ test("a modifier change is drawn: variant, color, and size of a running surface"
 test("pages of content and native controls never load the engine; one button does", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => requests.push(new URL(r.url()).pathname));
-  const quiet = `<div data-design="glass" id="region"><article class="card">A</article><table class="table"><tbody><tr><td>B</td></tr></tbody></table>
+  const quiet = `<div data-style="glass" id="region"><article class="card">A</article><table class="table"><tbody><tr><td>B</td></tr></tbody></table>
     <input class="input" aria-label="x"><textarea class="textarea" aria-label="x"></textarea><select class="select" aria-label="x"><option>x</option></select>
     <input class="checkbox" type="checkbox" aria-label="x"><input class="radio" type="radio" aria-label="x"><input class="toggle" type="checkbox" aria-label="x"><input class="range" type="range" aria-label="x">
     <span class="badge">C</span><div class="alert">D</div><progress class="progress" aria-label="x"></progress><details class="accordion-item"><summary>E</summary></details><a class="link" href="#x">F</a></div>`;
@@ -357,7 +357,7 @@ test("a page with every component comes to rest: no frames, no passes, no new la
   await glassPage(
     page,
     `${SHEET_STYLE(true)}<img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 100%; height: 2400px">
-     <div id="region" data-design="glass" style="position: relative">${["actions", "forms", "data"].map((n) => `<div class="sheet" style="background: none">${SHEETS[n] ?? ""}</div>`).join("")}</div>`,
+     <div id="region" data-style="glass" style="position: relative">${["actions", "forms", "data"].map((n) => `<div class="sheet" style="background: none">${SHEETS[n] ?? ""}</div>`).join("")}</div>`,
   );
   const result = await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -383,7 +383,7 @@ test("a page with every component comes to rest: no frames, no passes, no new la
       );
     }).length;
     const surfaces = controller.stats().surfaces;
-    (document.getElementById("region") as HTMLElement).dataset["design"] = "standard";
+    (document.getElementById("region") as HTMLElement).dataset["style"] = "standard";
     await h.frames(4);
     const standard = {
       surfaces: controller.stats().surfaces,

@@ -74,7 +74,7 @@ for (const component of registry.components) {
     for (const look of looks) {
       for (const [name, value] of Object.entries(look)) await press(page, name, value);
       const html = stage(page).locator("html");
-      await expect(html).toHaveAttribute("data-design", look.look);
+      await expect(html).toHaveAttribute("data-style", look.look);
       await expect(html).toHaveAttribute("data-theme", look.theme);
       await expect(html).toHaveAttribute("dir", look.dir);
       expect(await violations(page), JSON.stringify(look)).toEqual([]);
@@ -228,7 +228,7 @@ test("the look, the theme, the direction, and the width apply to the frame and t
   const frame = page.locator("#frame iframe");
   const html = stage(page).locator("html");
   await press(page, "look", "glass");
-  await expect(html).toHaveAttribute("data-design", "glass");
+  await expect(html).toHaveAttribute("data-style", "glass");
   await press(page, "theme", "dark");
   await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -253,7 +253,7 @@ test("a component made for phones starts on a phone-wide screen", async ({ page 
 test("the switches start where the address says", async ({ page }) => {
   await open(page, "component=card&look=glass&theme=dark&dir=rtl&width=phone");
   const html = stage(page).locator("html");
-  await expect(html).toHaveAttribute("data-design", "glass");
+  await expect(html).toHaveAttribute("data-style", "glass");
   await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(html).toHaveAttribute("dir", "rtl");
   for (const value of ["glass", "dark", "rtl", "phone"])

@@ -37,7 +37,7 @@ async function show(page: Page, look: string, html: string, attributes: Record<s
       for (const [name, value] of Object.entries(all)) document.documentElement.setAttribute(name, value);
       document.body.innerHTML = html;
     },
-    [{ "data-design": look, ...attributes }, html] as const,
+    [{ "data-style": look, ...attributes }, html] as const,
   );
 }
 
@@ -241,7 +241,7 @@ for (const look of ["standard", "skeuo"].filter((each) => LOOKS.includes(each)))
     await open(page, [...sheets(look), ...FIELD_SHEETS]);
     await page.evaluate(
       ([look, html]) => {
-        document.documentElement.setAttribute("data-design", look);
+        document.documentElement.setAttribute("data-style", look);
         document.body.innerHTML = html;
       },
       [

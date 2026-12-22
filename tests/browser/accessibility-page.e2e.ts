@@ -44,7 +44,7 @@ async function settled(page: Page): Promise<void> {
   const gpu = await page.evaluate(() => {
     const root = document.documentElement;
     return (
-      root.dataset["design"] === "glass" &&
+      root.dataset["style"] === "glass" &&
       root.dataset["quality"] !== "lite" &&
       root.dataset["transparency"] !== "reduced" &&
       !matchMedia("(forced-colors: active)").matches &&
@@ -237,8 +237,8 @@ for (const design of ["standard", "lite", "glass"] as const) {
     const kept = await page.evaluate(async () => {
       const root = document.documentElement;
       const changes: [string, string][] = [
-        ["data-design", "standard"],
-        ["data-design", "glass"],
+        ["data-style", "standard"],
+        ["data-style", "glass"],
         ["data-theme", "dark"],
         ["dir", "rtl"],
         ["data-transparency", "reduced"],

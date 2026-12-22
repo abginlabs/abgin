@@ -2,12 +2,12 @@
    color, each row in the next color of the set. A pressed row sinks a little: a shade falls over it. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .list {
+  [data-style="skeuo"] .list {
     --ab-list-pressed: color-mix(in oklab, var(--sk-groove) 55%, transparent);
     --ab-list-leading-size: 2.125rem;
     --ab-list-leading-radius: min(calc(0.45rem * var(--ab-roundness, 1)), 32%);
   }
-  [data-design="skeuo"] .list-leading {
+  [data-style="skeuo"] .list-leading {
     --sk-lamp: var(--ab-color-primary);
     --ab-list-leading-bg: var(--sk-key);
     --ab-list-leading-color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--sk-lamp));
@@ -20,24 +20,24 @@
     filter: drop-shadow(0 0 4px color-mix(in oklab, var(--sk-lamp) 25%, transparent));
   }
   /* A picture of a person or a thing has a shape of its own: no tile behind it. */
-  [data-design="skeuo"] .list-leading:has(.avatar) {
+  [data-style="skeuo"] .list-leading:has(.avatar) {
     background-image: none;
     box-shadow: none;
     filter: none;
   }
-  [data-design="skeuo"] .list > li:nth-child(6n + 2) .list-leading {
+  [data-style="skeuo"] .list > li:nth-child(6n + 2) .list-leading {
     --sk-lamp: var(--ab-color-info);
   }
-  [data-design="skeuo"] .list > li:nth-child(6n + 3) .list-leading {
+  [data-style="skeuo"] .list > li:nth-child(6n + 3) .list-leading {
     --sk-lamp: var(--ab-color-success);
   }
-  [data-design="skeuo"] .list > li:nth-child(6n + 4) .list-leading {
+  [data-style="skeuo"] .list > li:nth-child(6n + 4) .list-leading {
     --sk-lamp: var(--ab-color-warning);
   }
-  [data-design="skeuo"] .list > li:nth-child(6n + 5) .list-leading {
+  [data-style="skeuo"] .list > li:nth-child(6n + 5) .list-leading {
     --sk-lamp: var(--ab-color-secondary);
   }
-  [data-design="skeuo"] .list > li:nth-child(6n) .list-leading {
+  [data-style="skeuo"] .list > li:nth-child(6n) .list-leading {
     --sk-lamp: var(--ab-color-accent);
   }
 }

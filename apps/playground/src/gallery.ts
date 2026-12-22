@@ -836,7 +836,7 @@ find("jump-list").innerHTML =
   group(
     "styles",
     "Styles",
-    DESIGNS.map(([value, label]) => item("data-design", value, label, "Style", `style design look ${value}`)).join(""),
+    DESIGNS.map(([value, label]) => item("data-style", value, label, "Style", `style design look ${value}`)).join(""),
   ) +
   group(
     "fields",
@@ -848,7 +848,7 @@ find("jump-list").innerHTML =
 find("jump-list").addEventListener("click", (event) => {
   const row = (event.target as Element).closest<HTMLElement>(".command-item");
   const name = row?.dataset["go"];
-  const design = row?.dataset["design"];
+  const design = row?.dataset["style"];
   const fieldLook = row?.dataset["field"];
   if (name) go(name);
   if (fieldLook) setField(fieldLook as Look["field"]);

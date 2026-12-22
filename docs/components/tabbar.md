@@ -162,6 +162,6 @@ the right, and search is on the left.
 ## Standard and glass
 
 In Standard, the bar, the search button, and the accessory are solid rounded surfaces with a soft shadow. With
-`data-design="glass"`, each is its own glass surface, side by side and never stacked, as on iOS. The lens of the
+`data-style="glass"`, each is its own glass surface, side by side and never stacked, as on iOS. The lens of the
 current tab turns into clear glass with a bright rim while it moves or while you hold it. For the
 see-through look of iOS 27, add `data-material="vivid"` to the dock and import `@abgin/css/glass/vivid.css`.

@@ -4,7 +4,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}"
       dir="{{ request('dir') === 'rtl' ? 'rtl' : 'ltr' }}"
       data-theme="{{ in_array(request('theme'), ['light', 'dark'], true) ? request('theme') : 'auto' }}"
-      data-design="{{ request('design') === 'glass' ? 'glass' : 'standard' }}">
+      data-style="{{ request('design') === 'glass' ? 'glass' : 'standard' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

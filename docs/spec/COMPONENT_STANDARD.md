@@ -141,7 +141,7 @@ grouping check page of the playground (`gestalt.html#similarity`) shows all of t
 | Attribute | Values | Scope |
 |---|---|---|
 | `data-theme` | `light`, `dark`, `auto`, or a custom name | Element and descendants |
-| `data-design` | `standard`, `glass`, or the name of a loaded pack | Element and descendants |
+| `data-style` | `standard`, `glass`, or the name of a loaded pack | Element and descendants |
 | `data-shape` | `square`, `soft`, `regular`, `round` | Element and descendants: scales the radii |
 | `data-density` | `compact`, `regular`, `roomy` | Element and descendants: control heights, padding, and spacing |
 | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | Element and descendants (glass only) |
@@ -174,7 +174,7 @@ may reuse them.
 ### 2.7 Optional prefix
 
 With prefix `ab-`, classes become `ab-btn ab-btn-primary` and prefixed appearance attributes include
-`data-ab-theme` and `data-ab-design`. Keep `dir`, `data-copy-from`, and `data-copy-status` literal.
+`data-ab-theme` and `data-ab-style`. Keep `dir`, `data-copy-from`, and `data-copy-status` literal.
 Custom properties always use `--ab-`.
 
 ### 2.8 Colors and sizes for every component
@@ -301,9 +301,9 @@ weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the sa
   `light` page, or a single button in glass:
 
 ```html
-<html data-theme="auto" data-design="standard">
+<html data-theme="auto" data-style="standard">
   <body>
-    <nav class="navbar" data-design="glass">
+    <nav class="navbar" data-style="glass">
       <button class="btn btn-primary btn-sm">Sign in</button>
     </nav>
     <section data-theme="dark">
@@ -362,8 +362,8 @@ boundaries keep working at any depth. The mechanism is CSS only, so it holds in 
 @layer abgin.design {
   /* Appearance of the parent element, set on the children of every appearance boundary. */
   :root { --ab-private-parent-glass: initial; --ab-private-in-glass: initial; }
-  [data-design="glass"] > * { --ab-private-parent-glass: ; }
-  [data-design="standard"] > * { --ab-private-parent-glass: initial; }
+  [data-style="glass"] > * { --ab-private-parent-glass: ; }
+  [data-style="standard"] > * { --ab-private-parent-glass: initial; }
 
   /* Generated from the surface manifest: children of a glass surface (every role except container) are
      inside glass. An explicit data-surface replaces the role implied by the class. */
@@ -372,7 +372,7 @@ boundaries keep working at any depth. The mechanism is CSS only, so it holds in 
     --ab-private-in-glass: var(--ab-private-parent-glass);
   }
   /* A standard boundary restores standard rendering for its subtree. */
-  [data-design="standard"] { --ab-private-in-glass: initial; }
+  [data-style="standard"] { --ab-private-in-glass: initial; }
   /* Overlays in the top layer start a new glass layer. An overlay outside the top layer stays under its
      glass ancestor's backdrop root, keeps the flag, and uses the opaque material below. */
   :where(:is(.dropdown-menu, .popover, .tooltip, .modal-box, .drawer, .toast):not([data-surface]), [data-surface="overlay"]):where(:popover-open, :modal),
@@ -405,7 +405,7 @@ How it works:
    `data-surface` value except `container` and `text`. An explicit `data-surface` replaces the role implied by the class
    (`:not([data-surface])`), so `<nav class="navbar" data-surface="container">` marks nothing.
 3. A `standard` boundary resets the flag, so standard rendering returns at any depth. A `glass` boundary
-   keeps the inherited flag: inside a glass surface it stays on, so a redundant `data-design="glass"`
+   keeps the inherited flag: inside a glass surface it stays on, so a redundant `data-style="glass"`
    cannot produce glass on glass; inside standard content it is off, so the region draws its own material.
 4. Overlays in the top layer (`:popover-open`, `:modal`, or a direct child of either) reset the flag on
    themselves and start a new glass layer; their children are marked by the surface rule. An overlay outside
@@ -418,9 +418,9 @@ How it works:
 6. Semantic tints survive: `--ab-btn-tint` is read first, so `btn-primary` keeps its color on a glass bar
    without a second backdrop filter.
 7. With a class prefix, the generated selectors use the prefixed attribute and class names
-   (`[data-ab-design="glass"] > *`, `.ab-navbar`).
+   (`[data-ab-style="glass"] > *`, `.ab-navbar`).
 
-Precedence: the reset `[data-design="standard"]` (specificity 0,1,0) wins over the surface-children
+Precedence: the reset `[data-style="standard"]` (specificity 0,1,0) wins over the surface-children
 rule (0,0,0). The overlay reset and the surface-children rule both have zero specificity, so the generated
 CSS emits the overlay reset after the surface-children rule. The two child-combinator rules on appearance
 boundaries are private plumbing for this flag; component styles still never depend on ancestor attributes
@@ -444,7 +444,7 @@ Chrome and Edge, and in Firefox through an operating-system capture: a top-layer
 it, an overlay outside the top layer inside a glass bar renders opaque, and a forced backdrop filter on such an
 overlay sees only the bar.
 
-Authors decide where glass appears by scoping `data-design`: on the root for an all-glass interface, or
+Authors decide where glass appears by scoping `data-style`: on the root for an all-glass interface, or
 only on bars and overlays for the layering the design reference recommends.
 
 ### Material presets
@@ -472,7 +472,7 @@ any role can use any preset.
   Built-in legibility floors and the optical label contrast minimum are raise-only.
 
 ```html
-<header class="navbar" data-design="glass" data-material="clear">
+<header class="navbar" data-style="glass" data-material="clear">
   <a class="navbar-brand" href="/">Studio</a>
   <button class="btn btn-primary btn-sm">Watch</button>
 </header>

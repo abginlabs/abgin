@@ -1,15 +1,15 @@
 /* Color well, Neumorphism: every swatch is a round jewel that stands on the page. The one chosen keeps its ring. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .color-well {
+  [data-style="neumorphism"] .color-well {
     --ab-private-color-well-edge:
       inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / 0.35),
       inset calc(-1px * var(--nm-sx)) calc(-1px * var(--nm-sy)) 2px oklch(0% 0 0 / 0.2);
   }
-  [data-design="neumorphism"] .color-well:where([type="radio"])::after {
+  [data-style="neumorphism"] .color-well:where([type="radio"])::after {
     box-shadow: var(--ab-private-color-well-edge), var(--nm-raise-xs);
   }
-  [data-design="neumorphism"] .color-well:where([type="color"]):not(:focus-visible) {
+  [data-style="neumorphism"] .color-well:where([type="color"]):not(:focus-visible) {
     box-shadow: var(--nm-raise-sm);
     background-clip: padding-box;
   }

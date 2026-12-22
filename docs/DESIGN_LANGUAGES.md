@@ -5,7 +5,7 @@ that lets the page show through in Glass. Your markup stays the same. You switch
 you can switch it for the whole page or for one part of it.
 
 ```html
-<html data-design="glass">
+<html data-style="glass">
 ```
 
 Abgin comes with two languages:
@@ -19,25 +19,25 @@ To see both side by side, run `pnpm run showcase` in the repository. Every page 
 the same markup.
 
 Four more looks come in a separate package: Neumorphism, Clay, Jelly and Skeuo. They redraw the
-components, not only the surfaces, and switch the same way (`data-design="clay"`). See [Styles](STYLES.md).
+components, not only the surfaces, and switch the same way (`data-style="clay"`). See [Styles](STYLES.md).
 
 ## Switch the language
 
-Set `data-design` on the root element, or call `configure()`:
+Set `data-style` on the root element, or call `configure()`:
 
 ```js
 import { configure } from "@abgin/core/config";
 
-configure({ design: "glass" });
+configure({ style: "glass" });
 ```
 
 A region can have its own language. A Standard settings panel inside a Glass app keeps solid surfaces, and a Glass
 player inside a Standard page gets the material:
 
 ```html
-<html data-design="standard">
+<html data-style="standard">
   …
-  <section class="player" data-design="glass">…</section>
+  <section class="player" data-style="glass">…</section>
 </html>
 ```
 
@@ -54,7 +54,7 @@ Two dials change the feel of a page without changing its language:
 | `data-density` | `compact`, `regular` (default), `roomy` | How tall controls are, how much padding they have, and the gaps between things |
 
 ```html
-<html data-design="glass" data-shape="round" data-density="compact">
+<html data-style="glass" data-shape="round" data-density="compact">
   …
   <aside data-density="roomy">…</aside>
 </html>
@@ -84,7 +84,7 @@ that really look different in it.
 
 - With Tailwind, add `languages: glass` to the plugin's options.
 
-A language from another package ships its own stylesheet. Load it after Abgin's. Then `data-design` takes its name
+A language from another package ships its own stylesheet. Load it after Abgin's. Then `data-style` takes its name
 like any built-in one. The styles of `@abgin/styles` work this way, and `selectCss` can pick them through its
 `designs` option ([Styles](STYLES.md#use-a-style)).
 

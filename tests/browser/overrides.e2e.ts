@@ -14,7 +14,7 @@ test("token overrides apply per subtree and per component in both designs", asyn
        <button type="button" class="btn btn-primary" id="default">A</button>
        <div style="--ab-color-primary: ${GREEN}"><button type="button" class="btn btn-primary" id="subtree">A</button></div>
        <button type="button" class="btn btn-primary" id="component" style="--ab-btn-color: ${GREEN}">A</button>
-       <div data-design="glass" style="--ab-color-primary: ${GREEN}"><button type="button" class="btn btn-primary" id="glass">A</button></div>
+       <div data-style="glass" style="--ab-color-primary: ${GREEN}"><button type="button" class="btn btn-primary" id="glass">A</button></div>
        <button type="button" class="btn" id="radius" style="--ab-btn-radius: 0px">A</button>
      </div>`,
   );

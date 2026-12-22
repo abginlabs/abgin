@@ -19,7 +19,7 @@ test("WebGL 2 measurements: initialization, uploads, render cost, shared resourc
 }, info) => {
   await glassPage(
     page,
-    `<div id="region" data-design="glass">
+    `<div id="region" data-style="glass">
        <div style="position: relative; width: 1200px; height: 600px">
          <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 1200px; height: 600px; object-fit: cover">${grid(24)}
        </div>
@@ -186,7 +186,7 @@ test("reference screenshots: CSS material and WebGL 2 material, light and dark, 
     `<div id="wrap" style="padding: 10px; width: 640px">
        <div id="stage" style="position: relative; width: 640px; height: 200px">
          <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 640px; height: 200px">
-         <div id="region" data-design="glass" style="position: absolute; inset: 0">
+         <div id="region" data-style="glass" style="position: absolute; inset: 0">
            <button type="button" class="btn" style="position: absolute; left: 30px; top: 30px; width: 170px; height: 64px">Save changes</button>
            <button type="button" class="btn btn-primary" style="position: absolute; left: 230px; top: 30px; width: 170px; height: 64px">Primary</button>
            <button type="button" class="btn" style="position: absolute; left: 430px; top: 20px; width: 180px; height: 160px; border-radius: 32px">Lens</button>

@@ -13,7 +13,7 @@
     initial-value: -45deg;
   }
 
-  :where([data-design]) {
+  :where([data-style]) {
     --ab-surface-overlay-fill: initial;
     --ab-surface-overlay-edge: initial;
     --ab-surface-overlay-shadow: initial;

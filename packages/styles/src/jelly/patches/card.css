@@ -2,14 +2,14 @@
    the color; the outline look is a white slab with a faint ring of the color. */
 
 @layer abgin.design {
-  [data-design="jelly"] .card:not(.card-outline) {
+  [data-style="jelly"] .card:not(.card-outline) {
     --ab-card-border: transparent;
   }
   /* In the transparent mode the page shows through a card, blurred. */
-  [data-design="jelly"] .card {
+  [data-style="jelly"] .card {
     backdrop-filter: var(--jl-panel-blur);
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .card:is(
       .card-primary,
       .card-secondary,
@@ -22,24 +22,24 @@
     ):not(.card-outline) {
     --ab-card-bg: var(--jl-tint);
   }
-  [data-design="jelly"] .card-soft {
+  [data-style="jelly"] .card-soft {
     --ab-card-bg: var(--jl-tint, var(--jl-well));
     --ab-card-border: transparent;
     box-shadow: var(--jl-still);
   }
-  [data-design="jelly"] .card-outline {
+  [data-style="jelly"] .card-outline {
     --ab-card-bg: var(--jl-slab);
     --ab-card-border: color-mix(in oklab, var(--ab-card-color, var(--ab-color-primary)) 20%, transparent);
     box-shadow: var(--jl-still-sm);
   }
-  [data-design="jelly"] .card-media {
+  [data-style="jelly"] .card-media {
     border-radius: calc(var(--ab-radius-container) * 0.75);
   }
 }
 
 /* On a tinted card the quiet text is a little stronger, so it stays legible in dark. */
 @layer abgin.design {
-  [data-design="jelly"]
+  [data-style="jelly"]
     .card:is(
       .card-primary,
       .card-secondary,

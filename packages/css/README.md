@@ -70,9 +70,9 @@ Import Prose and Background explicitly even when a build script selects componen
 ## Themes, appearance, and direction
 
 - `data-theme="light" | "dark" | "auto"` on any element; `auto` follows `prefers-color-scheme` at any depth.
-- With the glass stylesheet loaded, `data-design="glass"` switches a subtree to the CSS Glass material
+- With the glass stylesheet loaded, `data-style="glass"` switches a subtree to the CSS Glass material
   with a backdrop filter and translucent fill. The built-in themes calculate the fill's legibility floor
-  against black and white backdrops. `data-design="standard"` restores Standard at any depth. Controls inside
+  against black and white backdrops. `data-style="standard"` restores Standard at any depth. Controls inside
   a glass bar share its backdrop.
 - Reduced transparency, increased contrast, and forced colors replace glass with opaque material.
 - `data-material="regular" | "clear" | "frosted"`, or any custom name defined in application CSS, selects a material

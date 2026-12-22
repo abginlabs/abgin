@@ -2,12 +2,12 @@
    its icon in a deeper tone. A pressed row turns tinted with the primary color. */
 
 @layer abgin.design {
-  [data-design="jelly"] .list {
+  [data-style="jelly"] .list {
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-primary) 14%, transparent);
     --ab-list-leading-size: 2.125rem;
     --ab-list-leading-radius: min(calc(0.5rem * var(--ab-roundness, 1)), 32%);
   }
-  [data-design="jelly"] .list-leading {
+  [data-style="jelly"] .list-leading {
     --jl-tile: var(--ab-color-primary);
     --ab-list-leading-bg: color-mix(in oklab, var(--jl-tile) 20%, var(--jl-clear));
     --ab-list-leading-color: color-mix(in oklab, var(--jl-ink) var(--jl-ink-share), var(--jl-tile));
@@ -20,23 +20,23 @@
         color-mix(in oklch, var(--jl-tile) 25%, transparent);
   }
   /* A picture of a person or a thing has a shape of its own: no tile behind it. */
-  [data-design="jelly"] .list-leading:has(.avatar) {
+  [data-style="jelly"] .list-leading:has(.avatar) {
     background-image: none;
     box-shadow: none;
   }
-  [data-design="jelly"] .list > li:nth-child(6n + 2) .list-leading {
+  [data-style="jelly"] .list > li:nth-child(6n + 2) .list-leading {
     --jl-tile: var(--ab-color-info);
   }
-  [data-design="jelly"] .list > li:nth-child(6n + 3) .list-leading {
+  [data-style="jelly"] .list > li:nth-child(6n + 3) .list-leading {
     --jl-tile: var(--ab-color-success);
   }
-  [data-design="jelly"] .list > li:nth-child(6n + 4) .list-leading {
+  [data-style="jelly"] .list > li:nth-child(6n + 4) .list-leading {
     --jl-tile: var(--ab-color-warning);
   }
-  [data-design="jelly"] .list > li:nth-child(6n + 5) .list-leading {
+  [data-style="jelly"] .list > li:nth-child(6n + 5) .list-leading {
     --jl-tile: var(--ab-color-secondary);
   }
-  [data-design="jelly"] .list > li:nth-child(6n) .list-leading {
+  [data-style="jelly"] .list > li:nth-child(6n) .list-leading {
     --jl-tile: var(--ab-color-accent);
   }
 }

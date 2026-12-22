@@ -10,7 +10,7 @@ switches, sliders and cards drawn in a new way. `@abgin/styles` has four:
 | Jelly (`jelly`) | Jelly sweets: deep, wet, see-through pieces that squash when pressed and wobble back. It also has an opaque mode |
 | Skeuo (`skeuo`) | Studio hardware: keys that travel and click, knobs, faders in grooves, LEDs and dark glass screens |
 
-Your markup stays the same. A style is one more value of `data-design`, for the whole page or for one part of it.
+Your markup stays the same. A style is one more value of `data-style`, for the whole page or for one part of it.
 
 ## Use a style
 
@@ -29,7 +29,7 @@ Load the style after Abgin's CSS, then set the attribute:
 ```
 
 ```html
-<html data-design="clay">
+<html data-style="clay">
 ```
 
 `@abgin/styles/clay.css` is the whole style. If your build picks components, use the pieces instead:
@@ -45,7 +45,7 @@ const selection = selectCss({ manifest, sources, designs: styles.designs, langua
 writeFileSync("abgin-selected.css", importCss(selection));
 ```
 
-You can load several styles at once. Each one only touches its own `data-design` region.
+You can load several styles at once. Each one only touches its own `data-style` region.
 
 ## Your colors in a style
 
@@ -56,8 +56,8 @@ their material. Your theme's colors don't reach into them, so put a brand color 
 
 ```css
 @layer abgin.design {
-  [data-design="clay"],
-  [data-design="clay"] [data-theme] {
+  [data-style="clay"],
+  [data-style="clay"] [data-theme] {
     --ab-color-primary: light-dark(oklch(48% 0.16 40), oklch(77% 0.13 45));
     --ab-color-primary-content: light-dark(white, oklch(20% 0.05 40));
   }
@@ -81,7 +81,7 @@ import { start } from "@abgin/styles/clay/engine";
 const engine = start(document.documentElement);
 ```
 
-Pass the element that has `data-design`. Reduced motion stops all of it, and nothing runs while nothing moves.
+Pass the element that has `data-style`. Reduced motion stops all of it, and nothing runs while nothing moves.
 
 ### A moving light
 
@@ -118,7 +118,7 @@ Jelly is see-through by default: the page shows through, blurred and tinted. Its
 Jelly turns opaque the same way Glass turns solid:
 
 ```html
-<section data-design="jelly" data-transparency="reduced">…</section>
+<section data-style="jelly" data-transparency="reduced">…</section>
 ```
 
 It is also opaque when the person has asked their system for less transparency. A page can make Jelly opaque, but
@@ -143,7 +143,7 @@ tests compare every computed property of every component, in development and pro
 ## With a class prefix
 
 The styles take the class prefix like the rest of Abgin. With the Tailwind plugin's `prefix: "ab-"`, the style's rules
-are written for `.ab-btn` and `data-ab-design="clay"`. Without Tailwind, the prefix transform of `@abgin/css`
+are written for `.ab-btn` and `data-ab-style="clay"`. Without Tailwind, the prefix transform of `@abgin/css`
 (BUILD_AND_DISTRIBUTION.md section 5) works on a style's files as it does on Abgin's own. The engines read the prefix
 from the CSS (`--ab-prefix`), as the behaviors do, so they need no option.
 
@@ -163,7 +163,7 @@ Like a pack, a style keeps the markup, keyboard behavior, focus rings and what s
 
 These names are settled. If one has to change, the changelog says so and says what to write in its place:
 
-- the names of the styles, as `data-design` values;
+- the names of the styles, as `data-style` values;
 - the files: `@abgin/styles/<style>.css`, `@abgin/styles/<style>/base.css`, one file for each component, the font, and
   the format of `styles.json`;
 - the engines: `start()` and what it gives back.

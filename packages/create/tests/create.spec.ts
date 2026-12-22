@@ -116,7 +116,7 @@ describe("the styles", () => {
         const app = createApp({ directory: dir, template: starter.name, style });
         expect(app.style).toMatchObject({ name: style, title });
         const html = read(dir, "index.html");
-        expect(html).toContain(`data-design="${style}"`);
+        expect(html).toContain(`data-style="${style}"`);
         // The look switch offers Standard and this style, with this style on.
         expect(
           [...html.matchAll(/type="radio" name="(?:design|look)" value="(\w+)"( checked)? \/>(\w+)</g)].map((m) =>
@@ -158,7 +158,7 @@ describe("the styles", () => {
     for (const style of ["clay", "jelly", "skeuo"]) {
       const css = themeFor("#c2410c", style);
       expect(css.startsWith(theme)).toBe(true);
-      expect(css.slice(theme.length)).toContain(`[data-design="${style}"]`);
+      expect(css.slice(theme.length)).toContain(`[data-style="${style}"]`);
       expect(css.slice(theme.length)).toMatch(/--ab-color-primary: .*oklch\(/);
       expect(css.slice(theme.length)).toMatch(/--ab-color-primary-content: .*oklch\(/);
       // As deep as the style's own colors, so white letters read under its light and shadow.

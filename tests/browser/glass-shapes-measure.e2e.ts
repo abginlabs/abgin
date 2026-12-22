@@ -15,7 +15,7 @@ test.describe.configure({ timeout: 90000 });
 const STAGE = (n: number) => `
   <div id="stage" style="position: relative; width: 1200px; height: 600px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 1200px; height: 600px; object-fit: none; object-position: 0 0">
-    <div id="region" data-design="glass" data-theme="light">
+    <div id="region" data-style="glass" data-theme="light">
       <div id="group" data-glass-group style="position: absolute; left: 20px; top: 40px; display: flex; flex-wrap: wrap; gap: 8px; width: 520px">
         ${Array.from({ length: n }, (_, i) => `<button type="button" class="btn btn-circle" style="width: 56px; height: 56px">${i}</button>`).join("")}
       </div>
@@ -317,7 +317,7 @@ test("reference screenshots: shapes, morph states, merged and split groups, and 
     `<div id="wrap" style="padding: 10px; width: 760px">
        <div id="stage" style="position: relative; width: 760px; height: 300px">
          <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 760px; height: 300px">
-         <div id="region" data-design="glass" data-theme="light">
+         <div id="region" data-style="glass" data-theme="light">
            <div id="shapes">
              ${button("rect", 20, 20, 160, 64, 'data-glass-shape="rect"', "Rect", "--ab-glass-radius: 14px")}
              ${button("capsule", 200, 24, 180, 56, 'data-glass-shape="capsule"', "Capsule")}

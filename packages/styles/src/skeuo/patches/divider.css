@@ -1,7 +1,7 @@
 /* Divider, Skeuo: a fine line cut into the plate, with a line of light beside it. */
 
 @layer abgin.design {
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .divider:not(
       .divider-primary,
       .divider-secondary,

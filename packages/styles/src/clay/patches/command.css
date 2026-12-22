@@ -2,7 +2,7 @@
    chosen item is a lavender tint with a soft violet glow. */
 
 @layer abgin.design {
-  [data-design="clay"] .command-input {
+  [data-style="clay"] .command-input {
     inline-size: calc(100% - var(--ab-command-padding) * 2);
     margin: var(--ab-command-padding) var(--ab-command-padding) 0;
     border-block-end-color: transparent;
@@ -10,10 +10,10 @@
     background-color: var(--cl-well);
     box-shadow: var(--cl-sink);
   }
-  [data-design="clay"] .command-input:focus {
+  [data-style="clay"] .command-input:focus {
     box-shadow: var(--cl-sink);
   }
-  [data-design="clay"] .command-item[aria-selected="true"] {
+  [data-style="clay"] .command-item[aria-selected="true"] {
     --ab-private-command-item: color-mix(in oklab, var(--ab-color-primary) 14%, var(--cl-slab));
     box-shadow: var(--cl-chosen);
     color: var(--ab-color-primary);

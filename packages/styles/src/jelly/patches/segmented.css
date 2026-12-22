@@ -4,10 +4,10 @@
    drag (engine.ts). The chosen label takes the primary color. */
 
 @layer abgin.design {
-  [data-design="jelly"] .segmented {
+  [data-style="jelly"] .segmented {
     --ab-segmented-inset: 0.3rem;
   }
-  [data-design="jelly"] .segmented::before {
+  [data-style="jelly"] .segmented::before {
     --jl-height: calc(0.6 - 0.5 * var(--ab-private-segmented-held, 0) * var(--ab-press-depth));
     --jl-tone: var(--ab-segmented-color, light-dark(oklch(99.5% 0.006 265 / 0.8), oklch(36% 0.06 278 / 0.9)));
     --ab-private-segmented-thumb-edge: var(--jl-object);
@@ -17,7 +17,7 @@
     /* Held, it gives a little; dragged, it stretches with the speed of the drag (engine.ts). */
     scale: calc(var(--jl-held) * var(--pack-stretch-x, 1)) calc(var(--jl-held) * var(--pack-stretch-y, 1));
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .segmented:not(
       .segmented-primary,
       .segmented-secondary,
@@ -35,7 +35,7 @@
 
 /* The drop: the leading edge on the snappy spring, the trailing edge on the smooth one, a moment later. */
 @layer abgin.design {
-  [data-design="jelly"] .segmented::before {
+  [data-style="jelly"] .segmented::before {
     transition:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       --ab-private-segmented-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
@@ -53,14 +53,14 @@
    go there, and the thumb keeps the rest. */
 @layer abgin.design {
   @supports (anchor-scope: all) and (inline-size: abs(1px)) {
-    [data-design="jelly"] .segmented {
+    [data-style="jelly"] .segmented {
       transition:
         --ab-private-segmented-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
           var(--ab-spring-snappy),
         --ab-private-segmented-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
           var(--ab-spring-smooth) calc(40ms * var(--ab-motion-scale));
     }
-    [data-design="jelly"] .segmented::before {
+    [data-style="jelly"] .segmented::before {
       transition:
         opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
         --ab-private-segmented-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))

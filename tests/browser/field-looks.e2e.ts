@@ -33,7 +33,7 @@ const designs = async (page: Page, design: string, theme = "light"): Promise<voi
   if (STYLES.includes(design)) await page.addStyleTag({ url: `/packages/styles/dist/${design}.css` });
   await page.locator("html").evaluate(
     (el, [d, t]) => {
-      el.setAttribute("data-design", d!);
+      el.setAttribute("data-style", d!);
       el.setAttribute("data-theme", t!);
     },
     [design, theme],

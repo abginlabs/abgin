@@ -3,7 +3,7 @@
    you start to type. */
 
 @layer abgin.design {
-  [data-design="jelly"] .field-filled {
+  [data-style="jelly"] .field-filled {
     --ab-field-fill: light-dark(
       color-mix(in oklab, var(--ab-color-primary) 9%, var(--jl-well)),
       color-mix(in oklab, var(--ab-color-primary) 30%, var(--jl-slab))
@@ -23,13 +23,13 @@
     --ab-field-line-lit: 3px;
     --ab-field-glow: 22%;
   }
-  [data-design="jelly"] :is(.field-underline, .field-outline) {
+  [data-style="jelly"] :is(.field-underline, .field-outline) {
     --ab-field-rule: light-dark(
       color-mix(in oklab, var(--ab-color-primary) 36%, var(--jl-groove)),
       oklch(58% 0.13 265)
     );
   }
-  [data-design="jelly"] .field-underline {
+  [data-style="jelly"] .field-underline {
     --ab-field-radius: var(--ab-radius-control);
     --ab-field-radius-tall: var(--ab-radius-control);
     --ab-field-line-size: 4px;
@@ -41,7 +41,7 @@
     );
     --ab-field-glow: 20%;
   }
-  [data-design="jelly"] .field-outline {
+  [data-style="jelly"] .field-outline {
     --ab-field-cell: var(--jl-slab);
     --ab-field-cell-edge: var(--ab-field-rule);
     --ab-field-edge: var(--ab-field-rule);
@@ -51,18 +51,18 @@
       inset 0 0 0 3px color-mix(in oklab, var(--ab-field-rule) 45%, transparent), inset 0 4px 5px -2px var(--jl-lo-deep);
     --ab-field-depth-on: var(--ab-field-depth);
   }
-  [data-design="jelly"] .field-ghost {
+  [data-style="jelly"] .field-ghost {
     --ab-field-cell: var(--jl-well);
     --ab-field-depth-on: var(--jl-sink-sm);
   }
-  [data-design="jelly"] .field-solo-filled {
+  [data-style="jelly"] .field-solo-filled {
     --ab-field-fill: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
     --ab-field-cell: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
     --ab-field-cell-cast: transparent;
     --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-primary) 9%, var(--jl-slab));
   }
 
-  [data-design="jelly"]
+  [data-style="jelly"]
     :is(
       :is(.input, .select, .textarea, .file-input):focus-visible,
       :is(.input-group, .search, .stepper):has(:is(input, textarea, select):focus-visible)

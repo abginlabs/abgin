@@ -2,7 +2,7 @@
    glossy jewel of its color that glows. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .avatar {
+  [data-style="neumorphism"] .avatar {
     --ab-private-avatar-top: var(--nm-top);
     --ab-private-avatar-bottom: var(--nm-bottom);
     --ab-private-avatar-ink: color-mix(
@@ -19,7 +19,7 @@
     );
     box-shadow: var(--nm-raise-xs);
   }
-  [data-design="neumorphism"]
+  [data-style="neumorphism"]
     .avatar:is(
       .avatar-primary,
       .avatar-secondary,

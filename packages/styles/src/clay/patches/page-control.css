@@ -1,7 +1,7 @@
 /* Page control, Clay: the dots sit in a little groove; the current one is a longer violet bead. */
 
 @layer abgin.design {
-  [data-design="clay"] .page-control {
+  [data-style="clay"] .page-control {
     padding-inline: 0.25rem;
     padding-block: 0;
     margin-block: var(--ab-gap-tight);
@@ -9,7 +9,7 @@
     background-color: var(--cl-groove);
     box-shadow: var(--cl-sink-sm);
   }
-  [data-design="clay"] .page-control-dot[aria-current="true"]::before {
+  [data-style="clay"] .page-control-dot[aria-current="true"]::before {
     inline-size: calc(var(--ab-page-control-dot) * 1.75);
   }
 }

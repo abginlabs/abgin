@@ -1,14 +1,14 @@
 /* Picker, Skeuo: a plate with a drum of values turning in it; the chosen row sits in a slot cut across the plate. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .picker {
+  [data-style="skeuo"] .picker {
     --ab-picker-band: var(--sk-well);
     border-radius: var(--ab-radius-container);
     background-color: var(--sk-plate-face);
     background-image: var(--sk-plate-image);
     box-shadow: var(--sk-plate);
   }
-  [data-design="skeuo"] .picker::before {
+  [data-style="skeuo"] .picker::before {
     box-shadow: var(--sk-sink-sm);
   }
 }

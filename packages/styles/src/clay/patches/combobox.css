@@ -1,7 +1,7 @@
 /* Combobox, Clay: the list is a puffy slab; the chosen option is a lavender tint with a soft violet glow. */
 
 @layer abgin.design {
-  [data-design="clay"] .combobox-option[aria-selected="true"] {
+  [data-style="clay"] .combobox-option[aria-selected="true"] {
     --ab-private-option: color-mix(in oklab, var(--ab-color-primary) 14%, var(--cl-slab));
     box-shadow: var(--cl-chosen);
     color: var(--ab-color-primary);

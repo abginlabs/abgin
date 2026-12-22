@@ -2,10 +2,10 @@
    in the color. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .sidebar:not(.sidebar-floating) {
+  [data-style="skeuo"] .sidebar:not(.sidebar-floating) {
     --ab-sidebar-shadow: var(--sk-plate-sm);
   }
-  [data-design="skeuo"] .sidebar {
+  [data-style="skeuo"] .sidebar {
     --ab-sidebar-current-bg: color-mix(in oklab, var(--ab-sidebar-color, var(--ab-color-primary)) 10%, var(--sk-well));
     --ab-sidebar-current-fg: color-mix(
       in oklab,
@@ -13,7 +13,7 @@
       var(--ab-sidebar-color, var(--ab-color-primary))
     );
   }
-  [data-design="skeuo"] .sidebar-item[aria-current]:not([aria-current="false"]) {
+  [data-style="skeuo"] .sidebar-item[aria-current]:not([aria-current="false"]) {
     box-shadow: var(--sk-chosen);
   }
 }

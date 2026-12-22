@@ -109,7 +109,7 @@ test.describe("standard design", () => {
       await open(
         page,
         [CSS.all],
-        `<div data-design="glass">${all(`data-theme="${theme}" data-design="standard"`)}</div>`,
+        `<div data-style="glass">${all(`data-theme="${theme}" data-style="standard"`)}</div>`,
       );
       expect(await styles(page, ".sheet *")).toEqual(standard);
     });
@@ -178,8 +178,8 @@ test.describe("standard design", () => {
           const own = (n: string): string => (/^(sheet|row|grid)$/.test(n) ? n : `ab-${n}`);
           return `class="${names.split(/\s+/).map(own).join(" ")}"`;
         })
-        .replace(/data-(theme|design|surface)=/g, "data-ab-$1=");
-    for (const attributes of [`data-theme="light"`, `data-theme="dark" data-design="glass"`]) {
+        .replace(/data-(theme|style|surface)=/g, "data-ab-$1=");
+    for (const attributes of [`data-theme="light"`, `data-theme="dark" data-style="glass"`]) {
       await open(page, [CSS.all], all(attributes));
       const plain = await styles(page, ".sheet *");
       await open(page, [CSS.prefixed], prefixed(all(attributes)));
@@ -473,7 +473,7 @@ test.describe("contrast", () => {
         await open(
           page,
           [CSS.all],
-          `${still}<div data-theme="${theme}" data-design="glass" data-material="${preset}">${markup}</div>`,
+          `${still}<div data-theme="${theme}" data-style="glass" data-material="${preset}">${markup}</div>`,
         );
         const measure = (): Promise<{ id: string; alpha: number; worst: number }[]> =>
           page.evaluate(() =>
@@ -505,7 +505,7 @@ test.describe("contrast", () => {
       await open(
         page,
         [CSS.all],
-        `${still}<div data-theme="${theme}" data-design="glass"><article class="card" data-surface="overlay" id="card"><div class="card-body">
+        `${still}<div data-theme="${theme}" data-style="glass"><article class="card" data-surface="overlay" id="card"><div class="card-body">
           <h3 class="card-title">Title</h3><p>Text</p><p class="field-hint">Hint</p><p class="field-error">Error</p>
           <a class="link" href="#x">Link</a>${ROLES.map((r) => `<a class="link link-${r}" href="#x">${r}</a> <button type="button" class="btn btn-outline btn-${r}">${r}</button> <button type="button" class="btn btn-ghost btn-${r}">${r}</button> <span class="badge badge-outline badge-${r}">${r}</span>`).join(" ")}
           <label class="field field-inline"><input class="checkbox" type="checkbox" id="check"><span class="field-label">Label</span></label>
@@ -620,7 +620,7 @@ test.describe("focus and targets", () => {
     for (const attributes of [
       `data-theme="light"`,
       `data-theme="dark" dir="rtl"`,
-      `data-theme="light" data-design="glass"`,
+      `data-theme="light" data-style="glass"`,
     ]) {
       await open(page, [CSS.all], all(attributes));
       const missing = await page.evaluate(() => {
@@ -796,7 +796,7 @@ test.describe("native behavior", () => {
     ["glass", "rtl"],
   ] as const)
     test(`a form works with the keyboard alone (${design}, ${direction})`, async ({ page }) => {
-      await open(page, [CSS.all], `<div data-design="${design}" dir="${direction}">${FORM}</div>`);
+      await open(page, [CSS.all], `<div data-style="${design}" dir="${direction}">${FORM}</div>`);
       const data = (): Promise<Record<string, unknown>> =>
         page.evaluate(() => Object.fromEntries(new FormData(document.getElementById("form") as HTMLFormElement)));
       await page.evaluate(() => {
@@ -948,7 +948,7 @@ test.describe("native behavior", () => {
       await open(
         page,
         [CSS.all],
-        `${still}<div data-design="${design}">${["a", "b", "c"].map((v) => `<input class="radio" type="radio" name="g" value="${v}" id="${v}" aria-label="${v}">`).join("")}<input class="toggle" type="checkbox" role="switch" id="t" aria-label="t"></div>`,
+        `${still}<div data-style="${design}">${["a", "b", "c"].map((v) => `<input class="radio" type="radio" name="g" value="${v}" id="${v}" aria-label="${v}">`).join("")}<input class="toggle" type="checkbox" role="switch" id="t" aria-label="t"></div>`,
       );
       const marks = (): Promise<string[]> =>
         page.locator(".radio").evaluateAll((list) => list.map((el) => getComputedStyle(el, "::before").scale));
@@ -1115,7 +1115,7 @@ test.describe("direction", () => {
     ["glass", "dark"],
   ] as const)
     test(`RTL is the mirror image of LTR, element by element (${design})`, async ({ page }) => {
-      const attributes = `data-theme="${theme}" data-design="${design}"`;
+      const attributes = `data-theme="${theme}" data-style="${design}"`;
       await open(page, [CSS.all], all(`${attributes} dir="ltr"`));
       const ltr = await boxes(page);
       // The direction is switched on the page itself: no component keeps state about it.
@@ -1229,7 +1229,7 @@ test.describe("preferences", () => {
     await open(
       page,
       [CSS.all],
-      SHEET_STYLE() + NAMES.map((n) => `<div class="sheet" data-design="glass">${SHEETS[n] ?? ""}</div>`).join(""),
+      SHEET_STYLE() + NAMES.map((n) => `<div class="sheet" data-style="glass">${SHEETS[n] ?? ""}</div>`).join(""),
     );
     await page.waitForTimeout(600);
     const animated = async (): Promise<string[]> => {
@@ -1269,11 +1269,11 @@ test.describe("preferences", () => {
               : [];
           }),
       );
-    await open(page, [CSS.all], all(`data-design="glass" data-transparency="reduced"`));
+    await open(page, [CSS.all], all(`data-style="glass" data-transparency="reduced"`));
     expect(await opaque()).toEqual([]);
     if (browserName !== "firefox") {
       await emulate(page, { contrast: "more" });
-      await open(page, [CSS.all], all(`data-design="glass"`));
+      await open(page, [CSS.all], all(`data-style="glass"`));
       expect(await opaque()).toEqual([]);
       const borders = await page.evaluate(
         () =>
@@ -1287,7 +1287,7 @@ test.describe("preferences", () => {
 
   test("forced colors: no material, visible boundaries, and states that do not depend on fills", async ({ page }) => {
     await emulate(page, { forcedColors: "active" });
-    await open(page, [CSS.all], all(`data-design="glass"`));
+    await open(page, [CSS.all], all(`data-style="glass"`));
     const active = await page.evaluate(() => matchMedia("(forced-colors: active)").matches);
     test.skip(!active, "this browser does not emulate forced colors");
     const result = await page.evaluate(() => {
@@ -1366,7 +1366,7 @@ test.describe("responsive layout", () => {
   for (const width of [320, 375, 768, 1024, 1440])
     test(`no overflow at ${String(width)} px, in both designs and directions`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
-      for (const attributes of [`dir="ltr"`, `dir="rtl" data-design="glass"`]) {
+      for (const attributes of [`dir="ltr"`, `dir="rtl" data-style="glass"`]) {
         await open(page, [CSS.all], all(attributes));
         expect(await overflow(page), attributes).toEqual([]);
       }
@@ -1429,7 +1429,7 @@ test.describe("automated accessibility (axe); one part of the evidence", () => {
       ["glass", "dark", "ltr"],
     ] as const)
       test(`no violations: ${name}, ${design}, ${theme}, ${dir}`, async ({ page }) => {
-        await open(page, [CSS.all], sheet(name, `data-theme="${theme}" data-design="${design}" dir="${dir}"`, true));
+        await open(page, [CSS.all], sheet(name, `data-theme="${theme}" data-style="${design}" dir="${dir}"`, true));
         expect(await audit(page)).toEqual([]);
       });
 });
@@ -1442,7 +1442,7 @@ test.describe("design switching", () => {
     const before = await styles(page, ".sheet *");
     const set = (value: string): Promise<void> =>
       page.evaluate((value) => {
-        (document.getElementById("root") as HTMLElement).dataset["design"] = value;
+        (document.getElementById("root") as HTMLElement).dataset["style"] = value;
       }, value);
     await set("glass");
     const glass = await styles(page, ".sheet *");
@@ -1476,7 +1476,7 @@ test.describe("design switching", () => {
     await name.focus();
     await page.evaluate(() => {
       const root = document.getElementById("root") as HTMLElement;
-      root.dataset["design"] = "glass";
+      root.dataset["style"] = "glass";
       root.dataset["theme"] = "dark";
       root.dir = "rtl";
     });
@@ -1489,7 +1489,7 @@ test.describe("design switching", () => {
     await open(
       page,
       [CSS.all],
-      `<div data-design="glass"><article class="card" data-surface="overlay" id="outer"><div class="card-body">
+      `<div data-style="glass"><article class="card" data-surface="overlay" id="outer"><div class="card-body">
         <button type="button" class="btn" id="plain">A</button><button type="button" class="btn btn-primary" id="color">B</button><button type="button" class="btn btn-soft btn-error" id="soft">C</button>
         <input class="toggle" type="checkbox" id="toggle" aria-label="x"><article class="card" data-surface="overlay" id="inner">D</article></div></article></div>`,
     );
@@ -1511,7 +1511,7 @@ test.describe("design switching", () => {
   });
 
   test("content stays opaque in the glass design: cards, tables, fields, alerts, and accordions", async ({ page }) => {
-    await open(page, [CSS.all], all(`data-design="glass"`));
+    await open(page, [CSS.all], all(`data-style="glass"`));
     const translucent = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(

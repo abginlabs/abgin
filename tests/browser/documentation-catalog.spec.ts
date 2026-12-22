@@ -119,7 +119,7 @@ test("narrow RTL reading and navigation meet automated accessibility checks", as
       const root = document.documentElement;
       root.dir = "rtl";
       root.dataset["theme"] = "dark";
-      root.dataset["design"] = "glass";
+      root.dataset["style"] = "glass";
     });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     const result = await new AxeBuilder({ page })

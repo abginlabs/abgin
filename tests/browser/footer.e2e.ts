@@ -171,7 +171,7 @@ test("the sizes grow the text and the room around it", async ({ page }) => {
 test("a footer has no glass of its own: it scrolls with the page, like the content", async ({ page }) => {
   await open(page, SHEETS, FOOTER());
   await page.evaluate(() => {
-    document.documentElement.dataset["design"] = "glass";
+    document.documentElement.dataset["style"] = "glass";
   });
   expect(await style(page, "#footer", "backdrop-filter")).toBe("none");
   expect(await style(page, "#footer", "background-color")).toBe("rgba(0, 0, 0, 0)");

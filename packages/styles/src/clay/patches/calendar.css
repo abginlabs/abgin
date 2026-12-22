@@ -2,7 +2,7 @@
    the color under it. */
 
 @layer abgin.design {
-  [data-design="clay"] .calendar {
+  [data-style="clay"] .calendar {
     padding: calc(var(--ab-space) * 4);
     /* The rim gives way in a narrow place, down to none, so seven days of full size still fit in a row. */
     padding-inline: clamp(0px, calc((100% - 7 * var(--ab-calendar-day)) / 2), calc(var(--ab-space) * 4));
@@ -10,11 +10,11 @@
     background-color: var(--cl-slab);
     box-shadow: var(--cl-puff-lg);
   }
-  [data-design="clay"] .calendar-day:where([aria-current="date"]) {
+  [data-style="clay"] .calendar-day:where([aria-current="date"]) {
     background-color: var(--cl-groove);
     box-shadow: var(--cl-sink-sm);
   }
-  [data-design="clay"] :where([aria-selected="true"]) > .calendar-day {
+  [data-style="clay"] :where([aria-selected="true"]) > .calendar-day {
     background-color: var(--ab-calendar-color);
     background-image: var(--cl-face-strong);
     box-shadow:

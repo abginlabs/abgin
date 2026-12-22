@@ -2,7 +2,7 @@
    glows under it; pressed, it sinks in and the glow goes with its height. The button patch gives it its face. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .fab {
+  [data-style="neumorphism"] .fab {
     --ab-fab-shadow:
       calc(7px * var(--nm-up) * var(--nm-sx)) calc(7px * var(--nm-up) * var(--nm-sy)) calc(16px * var(--nm-up))
         color-mix(in oklab, var(--nm-lo) var(--nm-up-ink), transparent),

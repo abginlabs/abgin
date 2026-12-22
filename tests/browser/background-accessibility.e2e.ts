@@ -89,9 +89,9 @@ for (const design of ["standard", "glass"]) {
     await page.goto("/apps/playground/dist/background.html");
     // Set the design without a native select interaction, which can crash headless Firefox during axe.
     await page.locator("html").evaluate((root, value) => {
-      root.setAttribute("data-design", value);
+      root.setAttribute("data-style", value);
     }, design);
-    await expect(page.locator("html")).toHaveAttribute("data-design", design);
+    await expect(page.locator("html")).toHaveAttribute("data-style", design);
     await expect(page.getByRole("img")).toHaveCount(0);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations).toEqual([]);

@@ -2,7 +2,7 @@
    over the page with a shadow of the color under it; a deeper dot of the color marks where it points. */
 
 @layer abgin.design {
-  [data-design="clay"] .knob {
+  [data-style="clay"] .knob {
     --cl-knob-tone: var(--ab-knob-color);
     --ab-knob-arc: calc(var(--ab-knob-size) * 0.11);
     --ab-knob-gap: calc(var(--ab-knob-size) * 0.06);
@@ -14,13 +14,13 @@
     --ab-knob-needle-length: 14%;
   }
   /* The rope: round ends would need a script; a soft inner shade makes it puffy. */
-  [data-design="clay"] .knob[data-abgin-knob]::before {
+  [data-style="clay"] .knob[data-abgin-knob]::before {
     box-shadow:
       inset 0 2px 3px oklch(100% 0 0 / 0.5),
       inset 0 -2px 4px oklch(0% 0 0 / 0.08);
   }
   /* The ball. */
-  [data-design="clay"] .knob[data-abgin-knob] .knob-input {
+  [data-style="clay"] .knob[data-abgin-knob] .knob-input {
     background-color: var(--cl-white);
     background-image: var(--cl-face);
     box-shadow:
@@ -30,7 +30,7 @@
       inset calc(-4px * var(--cl-sx)) calc(-6px * var(--cl-sy)) 10px
         color-mix(in oklch, var(--cl-knob-tone) 22%, transparent);
   }
-  [data-design="clay"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
+  [data-style="clay"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
     border-radius: var(--ab-radius-pill);
   }
 }

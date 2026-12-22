@@ -2,7 +2,7 @@
    ink. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .search-icon {
+  [data-style="neumorphism"] .search-icon {
     color: var(--ab-private-field-muted, var(--nm-soft-ink));
   }
 }

@@ -2,7 +2,7 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="jelly"] .footer {
+    [data-style="jelly"] .footer {
       --ab-footer-border: var(--ab-border-width) solid color-mix(in oklch, var(--ab-color-primary) 12%, transparent);
     }
   }

@@ -23,8 +23,8 @@
   }
 
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
-  [data-design="neumorphism"],
-  [data-design="neumorphism"] [data-theme] {
+  [data-style="neumorphism"],
+  [data-style="neumorphism"] [data-theme] {
     /* The page: a step lighter than the theme's deepest base color in light themes, a step darker in dark ones. */
     --nm-bg: light-dark(
       oklch(from var(--ab-color-base-300) calc(l + 0.017) calc(c * 1.4) h),
@@ -119,8 +119,8 @@
      shrink to nothing. A patch sets how high (--nm-lift) and how deep (--nm-dip) its thing goes and the depth of each
      state, and can give the shadows other colors (--nm-press-lo, --nm-press-hi, --nm-dip-lo, --nm-dip-hi). Built on
      the element itself, because the depth is its own. */
-  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)),
-  [data-design="neumorphism"] :is(.toggle, .segmented)::before {
+  [data-style="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)),
+  [data-style="neumorphism"] :is(.toggle, .segmented)::before {
     --nm-lift: 4px;
     --nm-dip: 3px;
     --nm-up: max(var(--nm-depth), 0);
@@ -159,38 +159,38 @@
     --nm-depth-move: --nm-depth calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
       var(--nm-depth-delay);
   }
-  [data-design="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)):active {
+  [data-style="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)):active {
     --nm-depth-delay: 0s;
   }
 
   /* How much of the page ink a semantic color needs to be legible as text, as the theme says for each color. Patches
      that print a color as text (a chosen tab, the current page) mix with it. Primary unless a color class says. */
-  [data-design="neumorphism"] {
+  [data-style="neumorphism"] {
     --nm-ink: var(--ab-private-ink-primary);
   }
-  [data-design="neumorphism"] [class*="-neutral"] {
+  [data-style="neumorphism"] [class*="-neutral"] {
     --nm-ink: var(--ab-private-ink-neutral);
   }
-  [data-design="neumorphism"] [class*="-secondary"] {
+  [data-style="neumorphism"] [class*="-secondary"] {
     --nm-ink: var(--ab-private-ink-secondary);
   }
-  [data-design="neumorphism"] [class*="-accent"] {
+  [data-style="neumorphism"] [class*="-accent"] {
     --nm-ink: var(--ab-private-ink-accent);
   }
-  [data-design="neumorphism"] [class*="-info"] {
+  [data-style="neumorphism"] [class*="-info"] {
     --nm-ink: var(--ab-private-ink-info);
   }
-  [data-design="neumorphism"] [class*="-success"] {
+  [data-style="neumorphism"] [class*="-success"] {
     --nm-ink: var(--ab-private-ink-success);
   }
-  [data-design="neumorphism"] [class*="-warning"] {
+  [data-style="neumorphism"] [class*="-warning"] {
     --nm-ink: var(--ab-private-ink-warning);
   }
-  [data-design="neumorphism"] [class*="-error"] {
+  [data-style="neumorphism"] [class*="-error"] {
     --nm-ink: var(--ab-private-ink-error);
   }
 
-  [data-design="neumorphism"] {
+  [data-style="neumorphism"] {
     /* The dials' starting point: soft plastic is round. data-shape and data-density win. */
     --ab-roundness: 1.6;
 

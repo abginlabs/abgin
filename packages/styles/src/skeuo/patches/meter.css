@@ -3,7 +3,7 @@
    disc with the lit arc on it. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .meter {
+  [data-style="skeuo"] .meter {
     /* One segment and the gap after it. */
     --sk-seg: max(6px, calc(var(--ab-meter-size) * 1.25));
     /* stylelint-disable-next-line abgin/named-gap -- inside a drawing: between the segments of a meter */
@@ -16,7 +16,7 @@
     --ab-meter-track: var(--sk-screen);
     --ab-meter-radius: calc(var(--ab-meter-size) * 0.3 + 2px);
   }
-  [data-design="skeuo"] .meter:not(.meter-circle) {
+  [data-style="skeuo"] .meter:not(.meter-circle) {
     block-size: calc(var(--ab-meter-size) + 6px);
     padding: 3px;
     /* The unlit segments: faint shapes behind the glass. */
@@ -34,36 +34,36 @@
       inset 0 2px 4px oklch(0% 0 0 / 0.6),
       0 1px 0 light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.08));
   }
-  [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-inner-element,
-  [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-bar {
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-inner-element,
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-bar {
     border-radius: 1px;
   }
-  [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-optimum-value,
-  [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-suboptimum-value,
-  [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-even-less-good-value {
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-optimum-value,
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-suboptimum-value,
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-even-less-good-value {
     border-radius: 1px;
     box-shadow: none;
     background-image: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
     mask: var(--sk-segments);
   }
-  [data-design="skeuo"] .meter:not(.meter-circle)::-moz-meter-bar {
+  [data-style="skeuo"] .meter:not(.meter-circle)::-moz-meter-bar {
     border-radius: 1px;
     box-shadow: none;
     mask: var(--sk-segments);
   }
 
   /* The ring: a dark glass disc, the lit arc in the color. */
-  [data-design="skeuo"] .meter-circle {
+  [data-style="skeuo"] .meter-circle {
     --ab-meter-track: light-dark(oklch(30% 0.02 255), oklch(26% 0.02 255));
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .meter:not(.meter-circle) {
+    [data-style="skeuo"] .meter:not(.meter-circle) {
       background: Canvas;
       box-shadow: inset 0 0 0 1px CanvasText;
     }
-    [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-optimum-value,
-    [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-suboptimum-value,
-    [data-design="skeuo"] .meter:not(.meter-circle)::-webkit-meter-even-less-good-value {
+    [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-optimum-value,
+    [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-suboptimum-value,
+    [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-even-less-good-value {
       mask: none;
     }
   }

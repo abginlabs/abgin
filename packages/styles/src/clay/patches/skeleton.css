@@ -1,7 +1,7 @@
 /* Skeleton, Clay: soft dents where the content will come. */
 
 @layer abgin.design {
-  [data-design="clay"] .skeleton {
+  [data-style="clay"] .skeleton {
     --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-primary) 6%, var(--cl-well));
     box-shadow: var(--cl-sink-sm);
   }

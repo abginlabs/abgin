@@ -3,10 +3,10 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .toolbar > [role="separator"] {
+    [data-style="neumorphism"] .toolbar > [role="separator"] {
       box-shadow: 1px 0 0 var(--nm-hi);
     }
-    [data-design="neumorphism"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
+    [data-style="neumorphism"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
       box-shadow: 0 1px 0 var(--nm-hi);
     }
   }

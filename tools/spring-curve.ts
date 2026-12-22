@@ -4,7 +4,7 @@
 //
 //   node tools/spring-curve.ts 600ms 1 calm
 //
-// prints the four tokens of a preset named `calm`, ready for the pack's [data-design] scope:
+// prints the four tokens of a preset named `calm`, ready for the pack's [data-style] scope:
 //   --ab-spring-calm-response, --ab-spring-calm-damping, --ab-spring-calm, --ab-spring-calm-duration
 // A damping ratio of 1 settles without overshoot; less overshoots and rings, more creeps (up to 3).
 

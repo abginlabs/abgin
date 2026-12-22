@@ -2,10 +2,10 @@
    look. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .carousel {
+  [data-style="neumorphism"] .carousel {
     --ab-carousel-shadow: 0 0 transparent;
   }
-  [data-design="neumorphism"] .carousel-item {
+  [data-style="neumorphism"] .carousel-item {
     box-shadow: var(--nm-sink-sm);
   }
 }

@@ -2,7 +2,7 @@
    plate. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .appbar-group {
+  [data-style="skeuo"] .appbar-group {
     --ab-appbar-shadow: var(--sk-sink-sm);
     gap: var(--ab-gap-tight);
     padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */

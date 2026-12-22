@@ -97,7 +97,7 @@ test("standard is the default and renders identically with and without the glass
   await open(page, [CSS.all], STANDARD_PAGE);
   const withGlass = await computed(page);
   await page.evaluate(() => {
-    document.documentElement.setAttribute("data-design", "standard");
+    document.documentElement.setAttribute("data-style", "standard");
   });
   const explicit = await computed(page);
   expect(Object.keys(standardOnly)).toHaveLength(20);
@@ -116,7 +116,7 @@ for (const scheme of ["light", "dark"] as const) {
   test(`glass lite material (${scheme}): backdrop filter, legibility floor, and measured text contrast`, async ({
     page,
   }) => {
-    await open(page, [CSS.all], `<div data-theme="${scheme}" data-design="glass">${buttons()}</div>`);
+    await open(page, [CSS.all], `<div data-theme="${scheme}" data-style="glass">${buttons()}</div>`);
     expect(
       await page.evaluate(() => matchMedia("(prefers-reduced-transparency: reduce)").matches),
       "reduced transparency must be off for this test",
@@ -146,65 +146,65 @@ for (const scheme of ["light", "dark"] as const) {
 
 /** Each case wraps a plain and a primary button; `kind` is what both must render as. */
 const NESTING: { name: string; open: string; close: string; kind: "standard" | "glass" | "nested" }[] = [
-  { name: "glass root", open: '<div data-design="glass">', close: "</div>", kind: "glass" },
+  { name: "glass root", open: '<div data-style="glass">', close: "</div>", kind: "glass" },
   {
     name: "standard in glass",
-    open: '<div data-design="glass"><div data-design="standard">',
+    open: '<div data-style="glass"><div data-style="standard">',
     close: "</div></div>",
     kind: "standard",
   },
   {
     name: "glass in standard",
-    open: '<div data-design="standard"><div data-design="glass">',
+    open: '<div data-style="standard"><div data-style="glass">',
     close: "</div></div>",
     kind: "glass",
   },
   {
     name: "glass in standard in glass",
-    open: '<div data-design="glass"><div data-design="standard"><div data-design="glass">',
+    open: '<div data-style="glass"><div data-style="standard"><div data-style="glass">',
     close: "</div></div></div>",
     kind: "glass",
   },
   {
     name: "control on a glass bar",
-    open: '<div data-design="glass"><div data-surface="bar">',
+    open: '<div data-style="glass"><div data-surface="bar">',
     close: "</div></div>",
     kind: "nested",
   },
   {
     name: "control on a glass bar through wrappers",
-    open: '<div data-design="glass"><div data-surface="bar"><div><section>',
+    open: '<div data-style="glass"><div data-surface="bar"><div><section>',
     close: "</section></div></div></div>",
     kind: "nested",
   },
   {
     name: "redundant glass boundary inside a glass bar",
-    open: '<div data-design="glass"><div data-surface="bar"><div data-design="glass">',
+    open: '<div data-style="glass"><div data-surface="bar"><div data-style="glass">',
     close: "</div></div></div>",
     kind: "nested",
   },
   {
     name: "standard boundary inside a glass bar",
-    open: '<div data-design="glass"><div data-surface="bar"><div data-design="standard">',
+    open: '<div data-style="glass"><div data-surface="bar"><div data-style="standard">',
     close: "</div></div></div>",
     kind: "standard",
   },
   {
     name: "standard bar inside glass",
-    open: '<div data-design="glass"><div data-surface="bar" data-design="standard">',
+    open: '<div data-style="glass"><div data-surface="bar" data-style="standard">',
     close: "</div></div>",
     kind: "standard",
   },
   {
     name: "container role marks nothing",
-    open: '<div data-design="glass"><div data-surface="container">',
+    open: '<div data-style="glass"><div data-surface="container">',
     close: "</div></div>",
     kind: "glass",
   },
   { name: "bar in standard content", open: '<div data-surface="bar">', close: "</div>", kind: "standard" },
   {
     name: "control inside a glass button",
-    open: '<div data-design="glass"><span class="btn">',
+    open: '<div data-style="glass"><span class="btn">',
     close: "</span></div>",
     kind: "nested",
   },
@@ -247,7 +247,7 @@ test("a top-layer overlay starts a new glass layer and its controls draw no seco
   await open(
     page,
     [CSS.all],
-    `<div data-design="glass"><div data-surface="bar">
+    `<div data-style="glass"><div data-surface="bar">
        <div id="overlay" data-surface="overlay" popover><button type="button" class="btn" id="inner">A</button></div>
      </div></div>`,
   );
@@ -264,7 +264,7 @@ test("reduced transparency is reduce-only and replaces glass with the opaque mat
     page,
     [CSS.all],
     `<div data-theme="light"><button type="button" class="btn" id="ref">A</button><button type="button" class="btn btn-primary" id="ref-p">B</button></div>
-     <div data-theme="light" data-design="glass" data-transparency="reduced">
+     <div data-theme="light" data-style="glass" data-transparency="reduced">
        <button type="button" class="btn" id="reduced">A</button><button type="button" class="btn btn-primary" id="reduced-p">B</button>
        <div data-transparency="auto"><button type="button" class="btn" id="auto-in-reduced">A</button></div>
      </div>`,
@@ -286,8 +286,8 @@ test("with less transparency an outline button in Glass gets a solid fill, and s
     [CSS.all],
     `<div data-theme="light" style="background: linear-gradient(90deg, #111, #eee)">
        <button type="button" class="btn btn-outline" id="standard">A</button>
-       <div data-design="glass"><button type="button" class="btn btn-outline btn-primary" id="glass">B</button></div>
-       <div data-design="glass" data-transparency="reduced">
+       <div data-style="glass"><button type="button" class="btn btn-outline btn-primary" id="glass">B</button></div>
+       <div data-style="glass" data-transparency="reduced">
          <button type="button" class="btn btn-outline" id="reduced">C</button>
          <button type="button" class="btn btn-outline btn-primary" id="reduced-p">D</button>
          <nav class="navbar"><button type="button" class="btn btn-outline" id="in-bar">E</button></nav>
@@ -308,7 +308,7 @@ test("with less transparency an outline button in Glass gets a solid fill, and s
 
 test("increased contrast preference replaces glass with the opaque material", async ({ page }) => {
   await page.emulateMedia({ contrast: "more" });
-  await open(page, [CSS.all], `<div data-design="glass">${buttons()}</div>`);
+  await open(page, [CSS.all], `<div data-style="glass">${buttons()}</div>`);
   test.skip(
     !(await page.evaluate(() => matchMedia("(prefers-contrast: more)").matches)),
     "prefers-contrast emulation is not supported here",
@@ -321,7 +321,7 @@ test("increased contrast preference replaces glass with the opaque material", as
 
 test("forced colors: glass draws no material", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
-  await open(page, [CSS.all], `<div data-design="glass">${buttons()}</div>`);
+  await open(page, [CSS.all], `<div data-style="glass">${buttons()}</div>`);
   test.skip(
     !(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)),
     "forced-colors emulation is not supported here",
@@ -336,7 +336,7 @@ test("material presets set the backdrop blur of the control role", async ({ page
   await open(
     page,
     [CSS.all],
-    `<div data-design="glass">${["regular", "clear", "frosted"].map((m) => `<div data-material="${m}"><button type="button" class="btn" id="${m}">A</button></div>`).join("")}</div>`,
+    `<div data-style="glass">${["regular", "clear", "frosted"].map((m) => `<div data-material="${m}"><button type="button" class="btn" id="${m}">A</button></div>`).join("")}</div>`,
   );
   const blur = Object.fromEntries(
     (await read(page, "button")).map((s) => [
@@ -358,8 +358,8 @@ test("prefixed CSS styles only prefixed classes and prefixed configuration attri
     page,
     [CSS.prefixed],
     `<div data-ab-theme="light"><button type="button" class="ab-btn ab-btn-primary" id="std">A</button></div>
-     <div data-ab-theme="light" data-ab-design="glass"><button type="button" class="ab-btn ab-btn-primary" id="glass">A</button></div>
-     <div data-ab-theme="light" data-design="glass"><button type="button" class="ab-btn ab-btn-primary" id="unprefixed-attr">A</button></div>
+     <div data-ab-theme="light" data-ab-style="glass"><button type="button" class="ab-btn ab-btn-primary" id="glass">A</button></div>
+     <div data-ab-theme="light" data-style="glass"><button type="button" class="ab-btn ab-btn-primary" id="unprefixed-attr">A</button></div>
      <div data-ab-theme="light"><button type="button" class="btn btn-primary" id="unprefixed-class">A</button></div>`,
   );
   const s = new Map((await read(page, "button")).map((x) => [x.id, x]));
@@ -374,7 +374,7 @@ for (const design of ["standard", "glass"]) {
     await open(
       page,
       [CSS.all],
-      `<div data-theme="light" data-design="${design}"><button type="button" class="btn btn-primary">Save changes</button></div>`,
+      `<div data-theme="light" data-style="${design}"><button type="button" class="btn btn-primary">Save changes</button></div>`,
     );
     await page.keyboard.press("Tab");
     // The ring fades in: read it once it is all there, not halfway, which depends on the speed of the machine.

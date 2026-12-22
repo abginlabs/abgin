@@ -2,7 +2,7 @@
    buttons are buttons, with the buttons' look. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .sheet-grabber {
+  [data-style="neumorphism"] .sheet-grabber {
     background-color: transparent;
     box-shadow: var(--nm-sink-xs);
   }

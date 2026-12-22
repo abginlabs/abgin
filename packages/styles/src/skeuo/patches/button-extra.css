@@ -2,40 +2,40 @@
    of a label is written as it is, under the engraved capitals. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .btn.btn-dash {
+  [data-style="skeuo"] .btn.btn-dash {
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
   }
-  [data-design="skeuo"] .btn-sub {
+  [data-style="skeuo"] .btn-sub {
     letter-spacing: normal;
     text-transform: none;
   }
   /* Busy, done and failed hide the label, its glow too. */
-  [data-design="skeuo"] .btn[data-feedback] {
+  [data-style="skeuo"] .btn[data-feedback] {
     --sk-label-glow: 0;
     --sk-engrave: none;
   }
   /* An open split button rests down, as a pressed toggle does. */
-  [data-design="skeuo"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
-  [data-design="skeuo"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
+  [data-style="skeuo"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
+  [data-style="skeuo"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
     --sk-height: 0;
   }
 
   /* Hold to confirm: the fill is a bar of LED segments behind the words, lit one by one from the start while the key
      goes down; full, it latches down with its lamp on. The unlit segments show while it is held. */
-  [data-design="skeuo"] .btn.btn-hold {
+  [data-style="skeuo"] .btn.btn-hold {
     --sk-leds: 8;
     transform: none;
   }
-  [data-design="skeuo"] .btn.btn-hold:is([data-saying="holding"]) {
+  [data-style="skeuo"] .btn.btn-hold:is([data-saying="holding"]) {
     --sk-height: calc(1 - 0.6 * var(--ab-private-hold));
     transition: none;
   }
-  [data-design="skeuo"] .btn.btn-hold:is([data-saying="done"]) {
+  [data-style="skeuo"] .btn.btn-hold:is([data-saying="done"]) {
     --sk-height: 0;
     --sk-lit: 1;
   }
-  [data-design="skeuo"] .btn-hold:has(> .btn-say)::before,
-  [data-design="skeuo"] .btn-hold > .btn-say::before {
+  [data-style="skeuo"] .btn-hold:has(> .btn-say)::before,
+  [data-style="skeuo"] .btn-hold > .btn-say::before {
     inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
     border-radius: calc(var(--ab-space) * 0.5);
     mask: repeating-linear-gradient(
@@ -45,7 +45,7 @@
     );
   }
   /* Lit, in steps: whole segments only. */
-  [data-design="skeuo"] .btn-hold:has(> .btn-say)::before {
+  [data-style="skeuo"] .btn-hold:has(> .btn-say)::before {
     --sk-on: calc((1 - round(down, var(--ab-private-hold) * var(--sk-leds), 1) / var(--sk-leds)) * 100%);
 
     background-color: color-mix(
@@ -58,7 +58,7 @@
         calc((1 - var(--ab-direction-sign)) * var(--sk-on) / 2)
     );
   }
-  [data-design="skeuo"] .btn-hold > .btn-say::before {
+  [data-style="skeuo"] .btn-hold > .btn-say::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -66,7 +66,7 @@
     opacity: 0;
     pointer-events: none;
   }
-  [data-design="skeuo"] .btn-hold:is([data-saying="holding"]) > .btn-say::before {
+  [data-style="skeuo"] .btn-hold:is([data-saying="holding"]) > .btn-say::before {
     opacity: 1;
   }
 }

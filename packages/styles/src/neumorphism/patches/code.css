@@ -2,26 +2,26 @@
    Inline code is a small dish in the line. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .code-block {
+  [data-style="neumorphism"] .code-block {
     padding: calc(var(--ab-space) * 2);
     box-shadow: var(--nm-raise);
   }
-  [data-design="neumorphism"] .code-caption {
+  [data-style="neumorphism"] .code-caption {
     border-block-end-color: transparent;
     background-color: transparent;
   }
-  [data-design="neumorphism"] .code-scroll {
+  [data-style="neumorphism"] .code-scroll {
     border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
     box-shadow: var(--nm-sink-sm);
   }
-  [data-design="neumorphism"] .code-inline {
+  [data-style="neumorphism"] .code-inline {
     box-shadow: var(--nm-sink-xs);
   }
-  [data-design="neumorphism"] .code-line-highlight {
+  [data-style="neumorphism"] .code-line-highlight {
     background-color: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
   }
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .code-block {
+    [data-style="neumorphism"] .code-block {
       border-color: transparent;
     }
   }

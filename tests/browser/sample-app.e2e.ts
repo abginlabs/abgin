@@ -249,7 +249,7 @@ test("Settings switch the look, the theme, the language and the motion, and keep
   };
   await expect(tab(page, "Settings")).toHaveAttribute("aria-current", "page");
   await choose('input[name="design"][value="glass"]');
-  await expect(html).toHaveAttribute("data-design", "glass");
+  await expect(html).toHaveAttribute("data-style", "glass");
   await choose('input[name="theme"][value="dark"]');
   await expect(html).toHaveAttribute("data-theme", "dark");
   await choose("#reduce-motion");
@@ -266,7 +266,7 @@ test("Settings switch the look, the theme, the language and the motion, and keep
 
   await page.reload();
   await page.locator("html[data-ready]").waitFor({ state: "attached" });
-  await expect(html).toHaveAttribute("data-design", "glass");
+  await expect(html).toHaveAttribute("data-style", "glass");
   await expect(html).toHaveAttribute("data-motion", "reduced");
   await expect(html).toHaveAttribute("dir", "rtl");
   await expect(page.locator("#due-list .list-title").first()).toHaveText("پوتوس طلایی");

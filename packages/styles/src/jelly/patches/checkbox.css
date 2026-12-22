@@ -3,7 +3,7 @@
    squashes. */
 
 @layer abgin.design {
-  [data-design="jelly"] :is(.checkbox, .radio) {
+  [data-style="jelly"] :is(.checkbox, .radio) {
     --jl-height: 0.6;
     --ab-checkbox-bg: var(--jl-groove);
     --ab-radio-bg: var(--jl-groove);
@@ -18,36 +18,36 @@
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  [data-design="jelly"] .checkbox:is(:checked, :indeterminate),
-  [data-design="jelly"] .radio:checked {
+  [data-style="jelly"] .checkbox:is(:checked, :indeterminate),
+  [data-style="jelly"] .radio:checked {
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
   }
-  [data-design="jelly"] .checkbox:is(:checked, :indeterminate) {
+  [data-style="jelly"] .checkbox:is(:checked, :indeterminate) {
     --jl-tone: var(--ab-checkbox-color);
     --ab-checkbox-bg: transparent;
   }
-  [data-design="jelly"] .radio:checked {
+  [data-style="jelly"] .radio:checked {
     --jl-tone: var(--ab-radio-color);
     --ab-radio-bg: transparent;
   }
-  [data-design="jelly"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="jelly"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
     --jl-height: calc(0.6 - 0.5 * var(--ab-press-depth));
     scale: calc(1 + 0.12 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.18 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
-  [data-design="jelly"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate) {
+  [data-style="jelly"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate) {
     --jl-height: 0;
     --jl-tone-drop: transparent;
   }
   @media not (forced-colors: active) {
-    [data-design="jelly"] :is(.checkbox, .radio):not(:user-invalid, [aria-invalid="true"]) {
+    [data-style="jelly"] :is(.checkbox, .radio):not(:user-invalid, [aria-invalid="true"]) {
       --ab-checkbox-border: transparent;
       --ab-radio-border: transparent;
     }
   }
   @media (forced-colors: active) {
-    [data-design="jelly"] :is(.checkbox, .radio) {
+    [data-style="jelly"] :is(.checkbox, .radio) {
       background-image: none;
     }
   }
@@ -55,7 +55,7 @@
 
 /* The mark pops in: on the bouncy spring it grows past its size and settles. */
 @layer abgin.design {
-  [data-design="jelly"] :is(.checkbox, .radio):is(:checked, :indeterminate)::before {
+  [data-style="jelly"] :is(.checkbox, .radio):is(:checked, :indeterminate)::before {
     transition: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
   }
 }

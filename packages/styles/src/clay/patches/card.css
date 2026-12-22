@@ -2,10 +2,10 @@
    the color; the outline look is a white slab with a faint ring of the color. */
 
 @layer abgin.design {
-  [data-design="clay"] .card:not(.card-outline) {
+  [data-style="clay"] .card:not(.card-outline) {
     --ab-card-border: transparent;
   }
-  [data-design="clay"]
+  [data-style="clay"]
     .card:is(
       .card-primary,
       .card-secondary,
@@ -18,24 +18,24 @@
     ):not(.card-outline) {
     --ab-card-bg: var(--cl-tint);
   }
-  [data-design="clay"] .card-soft {
+  [data-style="clay"] .card-soft {
     --ab-card-bg: var(--cl-tint, var(--cl-well));
     --ab-card-border: transparent;
     box-shadow: var(--cl-puff);
   }
-  [data-design="clay"] .card-outline {
+  [data-style="clay"] .card-outline {
     --ab-card-bg: var(--cl-slab);
     --ab-card-border: color-mix(in oklab, var(--ab-card-color, var(--ab-color-primary)) 20%, transparent);
     box-shadow: var(--cl-puff-sm);
   }
-  [data-design="clay"] .card-media {
+  [data-style="clay"] .card-media {
     border-radius: calc(var(--ab-radius-container) * 0.75);
   }
 }
 
 /* On a pastel card the quiet text is a little stronger, so it stays legible in dark. */
 @layer abgin.design {
-  [data-design="clay"]
+  [data-style="clay"]
     .card:is(
       .card-primary,
       .card-secondary,

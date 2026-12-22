@@ -2,19 +2,19 @@
    line. */
 
 @layer abgin.design {
-  [data-design="clay"] .file-input::file-selector-button {
+  [data-style="clay"] .file-input::file-selector-button {
     color: var(--ab-file-input-text, var(--ab-color-base-content));
     border-radius: var(--ab-radius-pill);
     background-color: var(--cl-white);
     background-image: var(--cl-face);
     box-shadow: var(--cl-puff-xs);
   }
-  [data-design="clay"] .file-input-zone {
+  [data-style="clay"] .file-input-zone {
     --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-primary) 30%, transparent);
     background-color: var(--cl-well);
     box-shadow: var(--cl-sink);
   }
-  [data-design="clay"] .file-input-item {
+  [data-style="clay"] .file-input-item {
     background-color: var(--cl-white);
     box-shadow: var(--cl-puff-xs);
   }

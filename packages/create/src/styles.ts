@@ -4,7 +4,7 @@
 import { createTheme, formatOklch, parseColor, type TokenData } from "@abgin/css/theme";
 
 export interface StyleInfo {
-  /** What you pass as `style`, and the value of `data-design`: `standard`, `glass`, `clay`, ... */
+  /** What you pass as `style`, and the value of `data-style`: `standard`, `glass`, `clay`, ... */
   readonly name: string;
   readonly title: string;
   readonly description: string;
@@ -121,8 +121,8 @@ export function restyle(files: Readonly<Record<string, string>>, style: Style): 
 
   edit(
     "index.html",
-    '<html lang="en" data-theme="auto" data-design="standard">',
-    `<html lang="en" data-theme="auto" data-design="${style.name}">`,
+    '<html lang="en" data-theme="auto" data-style="standard">',
+    `<html lang="en" data-theme="auto" data-style="${style.name}">`,
   );
   edit("index.html", 'value="standard" checked />', 'value="standard" />');
   edit("index.html", 'value="glass" />Glass<', `value="${style.name}" checked />${style.title}<`);
@@ -136,7 +136,7 @@ export function restyle(files: Readonly<Record<string, string>>, style: Style): 
       edit("src/sample-app-fa.ts", `"${GLASS.persian.note}"`, `"${style.persian.note}"`);
     }
   }
-  edit("README.md", 'set `data-design="glass"`', 'set `data-design="standard"`');
+  edit("README.md", 'set `data-style="glass"`', 'set `data-style="standard"`');
 
   if (style.extra) {
     const font = style.nunito ? 'import "@abgin/styles/fonts/nunito.css";\n' : "";
@@ -180,7 +180,7 @@ export function brandInStyle(style: Style, color: string, data: TokenData): stri
   return (
     `\n/* ${style.title} has colors of its own. This puts your brand color in place of its main one. */\n` +
     "@layer abgin.design {\n" +
-    `  [data-design="${style.name}"], [data-design="${style.name}"] :is([data-theme], [data-material]) {\n` +
+    `  [data-style="${style.name}"], [data-style="${style.name}"] :is([data-theme], [data-material]) {\n` +
     `${[...lines, ...(bright ? (style.brightInk ?? []) : [])].map((line) => `    ${line}\n`).join("")}  }\n}\n`
   );
 }

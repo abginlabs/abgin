@@ -155,7 +155,7 @@ function configurePreview(): void {
   for (const region of [preview, gallery]) {
     configure(
       {
-        design: design === "standard" ? "standard" : "glass",
+        style: design === "standard" ? "standard" : "glass",
         quality:
           design === "lite" ? "lite" : value("quality") === "auto" ? null : (value("quality") as "balanced" | "ultra"),
         theme: value("theme"),

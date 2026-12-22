@@ -2,11 +2,11 @@
    a bead squashes and wobbles back. */
 
 @layer abgin.design {
-  [data-design="jelly"] .stepper {
+  [data-style="jelly"] .stepper {
     --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
     gap: var(--ab-gap-tight);
   }
-  [data-design="jelly"] .stepper-button {
+  [data-style="jelly"] .stepper-button {
     --jl-tone: var(--jl-clear);
     --jl-height: 0.5;
     background-color: color-mix(
@@ -27,17 +27,17 @@
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  [data-design="jelly"]
+  [data-style="jelly"]
     .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
     --jl-height: calc(0.5 - 0.4 * var(--ab-press-depth));
     scale: calc(1 + 0.1 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.15 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
-  [data-design="jelly"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
+  [data-style="jelly"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
     box-shadow: none;
   }
   @media not (forced-colors: active) {
-    [data-design="jelly"] .stepper-button + .stepper-button::before {
+    [data-style="jelly"] .stepper-button + .stepper-button::before {
       display: none;
     }
   }

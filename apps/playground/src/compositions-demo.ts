@@ -22,7 +22,7 @@ if (settings) {
     const data = new FormData(settings);
     configure({
       theme: data.get("theme") === "dark" ? "dark" : "light",
-      design: data.get("design") === "glass" ? "glass" : "standard",
+      style: data.get("design") === "glass" ? "glass" : "standard",
       direction: data.get("direction") === "rtl" ? "rtl" : "ltr",
     });
   });

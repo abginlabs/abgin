@@ -2,26 +2,26 @@
    lavender tint. */
 
 @layer abgin.design {
-  [data-design="clay"] .table-scroll {
+  [data-style="clay"] .table-scroll {
     border-radius: calc(var(--ab-radius-container) * 0.8);
   }
-  [data-design="clay"] .table {
+  [data-style="clay"] .table {
     background-color: transparent;
   }
-  [data-design="clay"] .table > thead > tr > * {
+  [data-style="clay"] .table > thead > tr > * {
     background-color: var(--cl-well);
   }
-  [data-design="clay"] .table > tbody > tr[aria-selected="true"] > * {
+  [data-style="clay"] .table > tbody > tr[aria-selected="true"] > * {
     background-color: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
   }
-  [data-design="clay"] .table > tbody > tr[aria-selected="true"] {
+  [data-style="clay"] .table > tbody > tr[aria-selected="true"] {
     color: var(--ab-color-primary);
   }
-  [data-design="clay"] .table-zebra {
+  [data-style="clay"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="clay"] .table {
+    [data-style="clay"] .table {
       --ab-table-border: CanvasText;
     }
   }

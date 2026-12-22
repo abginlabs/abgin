@@ -18,7 +18,7 @@ const grid = (prefix: string, n: number) =>
 test("scene measurements: idle frames, passes, invalidations, renders, and pass duration", async ({ page }, info) => {
   await glassPage(
     page,
-    `<div data-design="glass">
+    `<div data-style="glass">
        <div style="position: relative; width: 600px; height: 220px">
          <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 220px">${grid("b1-", 24)}
        </div>

@@ -1,7 +1,7 @@
 /* Tooltip, Clay: a small dark clay pill, puffy, with light letters. */
 
 @layer abgin.design {
-  [data-design="clay"] .tooltip {
+  [data-style="clay"] .tooltip {
     /* Its own colors, unless a color class gives it one: the color is part of the message. */
     --ab-tooltip-bg: var(--ab-tooltip-color, light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290)));
     --ab-tooltip-fg: var(--ab-tooltip-content, light-dark(oklch(98% 0.01 290), oklch(22% 0.05 290)));
@@ -17,7 +17,7 @@
 /* Opening, Clay: it pops out of its control squashed flat toward it, overshoots into a stretch on the bouncy spring,
    and settles. */
 @layer abgin.design {
-  [data-design="clay"] .tooltip {
+  [data-style="clay"] .tooltip {
     --ab-tooltip-grow: 0.6;
     --ab-tooltip-stretch: 0.75;
     --ab-tooltip-travel: calc(var(--ab-gap-tight) * 2);

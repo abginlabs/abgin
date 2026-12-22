@@ -391,7 +391,7 @@ test("prefixed source and classes retain ownership within an observed shadow roo
   );
   await glassPage(page, '<div id="host"></div>', [CSS.prefixed, path]);
   const markup = `${styles}
-    <main data-ab-design="glass" data-ab-quality="ultra">${scene("shadow")
+    <main data-ab-style="glass" data-ab-quality="ultra">${scene("shadow")
       .replaceAll(/([ "])((?:background|btn)[\w-]*)(?=[ "])/g, "$1ab-$2")
       .replace("data-backdrop-source", "data-ab-backdrop-source")}</main>`;
   await startBackground(page, "material", "ab-");

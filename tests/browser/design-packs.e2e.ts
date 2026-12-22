@@ -1,5 +1,5 @@
 // Design packs (D-113): the conformance test every pack passes, run here on the test packs in tests/packs/. A pack is
-// one stylesheet and a JSON manifest. It sets the surface slots on [data-design="<name>"], resets them on every other
+// one stylesheet and a JSON manifest. It sets the surface slots on [data-style="<name>"], resets them on every other
 // design, selects no component, and keeps text readable on each of its surfaces in light and dark. Several packs can be
 // loaded at once: each resets the slots with no specificity of its own, so it never wins over another pack's region. Glass is a pack too,
 // but it sets its slots on each surface (DESIGN_TOKENS.md "Surface slots"), so its own tests cover it.
@@ -61,7 +61,7 @@ const packs: Pack[] = readdirSync(PACKS).map((dir) => {
 });
 
 const markup = (design: string, inner = SURFACES.map((s) => s.html).join("")): string =>
-  `<div data-design="${design}" id="region">${inner}</div>`;
+  `<div data-style="${design}" id="region">${inner}</div>`;
 
 /** Computed fill of the bar (a navbar) inside `selector`. */
 const barFill = (page: Page, selector: string): Promise<string> =>
@@ -80,8 +80,8 @@ for (const pack of packs) {
         .filter((s) => !s.startsWith("@"));
       for (const selector of selectors) {
         const rest = selector
-          .replaceAll(`:where([data-design]:not([data-design="${pack.name}"]))`, "")
-          .replaceAll(`[data-design="${pack.name}"]`, "")
+          .replaceAll(`:where([data-style]:not([data-style="${pack.name}"]))`, "")
+          .replaceAll(`[data-style="${pack.name}"]`, "")
           // A pack with transparency answers the reduced transparency setting, on its region or around it.
           .replaceAll(`[data-transparency="reduced"]`, "")
           .replace(/[\s,]/g, "");
@@ -94,8 +94,8 @@ for (const pack of packs) {
         const start = pack.text.indexOf(`${selector} {`);
         return start < 0 ? "" : pack.text.slice(start, pack.text.indexOf("}", start));
       };
-      const own = block(`[data-design="${pack.name}"]`);
-      const reset = block(`:where([data-design]:not([data-design="${pack.name}"]))`);
+      const own = block(`[data-style="${pack.name}"]`);
+      const reset = block(`:where([data-style]:not([data-style="${pack.name}"]))`);
       for (const slot of SLOTS) {
         expect(own, `sets ${slot}`).toContain(`${slot}:`);
         // An empty value would leave the component a shadow list that starts with a comma; `initial` adds nothing.
@@ -146,10 +146,10 @@ for (const pack of packs) {
       await open(
         page,
         [CSS.all, pack.url],
-        `<div id="glass" data-design="glass">${nav}</div><div id="standard">${nav}</div>` +
+        `<div id="glass" data-style="glass">${nav}</div><div id="standard">${nav}</div>` +
           markup(
             pack.name,
-            `${nav}<div id="in-standard" data-design="standard">${nav}</div><div id="in-glass" data-design="glass">${nav}</div>`,
+            `${nav}<div id="in-standard" data-style="standard">${nav}</div><div id="in-glass" data-style="glass">${nav}</div>`,
           ),
       );
       for (const id of ["in-standard", "in-glass"]) {
@@ -179,14 +179,10 @@ for (const pack of packs) {
         );
       await open(page, [CSS.standard, APPBAR, pack.url], markup(pack.name));
       const own = await looks();
-      await open(
-        page,
-        [CSS.all, APPBAR, GLASS_APPBAR, pack.url],
-        `<div data-design="glass">${markup(pack.name)}</div>`,
-      );
+      await open(page, [CSS.all, APPBAR, GLASS_APPBAR, pack.url], `<div data-style="glass">${markup(pack.name)}</div>`);
       expect(await looks(), "inside Glass").toEqual(own);
       await page.locator("body > div").evaluate((el) => {
-        el.removeAttribute("data-design");
+        el.removeAttribute("data-style");
       });
       expect(await looks(), "with Glass loaded").toEqual(own);
     });
@@ -198,7 +194,7 @@ test("packs side by side each keep their own region", async ({ page }) => {
   await open(page, [CSS.standard, ...packs.map((p) => p.url)], regions.join(""));
   for (const pack of packs) {
     const fill = await page
-      .locator(`[data-design="${pack.name}"]`)
+      .locator(`[data-style="${pack.name}"]`)
       .evaluate((el) => getComputedStyle(el).getPropertyValue("--ab-surface-bar-fill").trim());
     expect(fill, `${pack.name} keeps its bar fill`).not.toBe("");
   }

@@ -68,7 +68,7 @@ for (const look of ["standard", "glass"] as const) {
         page,
         `?primary=${encodeURIComponent(primary)}&secondary=%2334c759&grays=${grays}${look === "glass" ? "&look=glass" : ""}`,
       );
-      await expect(pane(page, "light")).toHaveAttribute("data-design", look);
+      await expect(pane(page, "light")).toHaveAttribute("data-style", look);
       for (const theme of ["light", "dark"] as const)
         expect(await violations(page, `.pane[data-theme="${theme}"]`), `${look} ${theme}`).toEqual([]);
       expect(errors).toEqual([]);

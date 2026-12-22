@@ -2,7 +2,7 @@
    on. */
 
 @layer abgin.design {
-  [data-design="clay"] .indicator-item {
+  [data-style="clay"] .indicator-item {
     --ab-indicator-ring: var(--cl-white);
     background-image: var(--cl-face-strong);
     box-shadow:

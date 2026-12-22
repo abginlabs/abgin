@@ -283,7 +283,7 @@ export interface Subject {
   readonly classes: readonly string[];
   readonly element: string | null;
   readonly pseudoElement: string | null;
-  /** The design whose region the selector starts with (`[data-design="clay"] .btn`): rules of two designs never meet. */
+  /** The design whose region the selector starts with (`[data-style="clay"] .btn`): rules of two designs never meet. */
   readonly design?: string | null;
 }
 
@@ -298,7 +298,7 @@ export function subject(selector: Complex): Subject {
   const type = compound.find((p) => p.kind === "simple" && p.element);
   const first = selector[0];
   const design =
-    first?.kind === "attribute" && first.name === "data-design"
+    first?.kind === "attribute" && first.name === "data-style"
       ? (/^="([^"]*)"$/.exec(first.rest.trim())?.[1] ?? null)
       : null;
   return {

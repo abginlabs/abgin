@@ -2,7 +2,7 @@
    pooled at the bottom, with a few bubbles in it and a glow under it. */
 
 @layer abgin.design {
-  [data-design="jelly"] .progress {
+  [data-style="jelly"] .progress {
     --jl-tone: var(--ab-progress-fill);
     --ab-progress-track: var(--jl-groove);
     --jl-bubbles:
@@ -12,7 +12,7 @@
     box-shadow: var(--jl-sink-sm);
     backdrop-filter: none;
   }
-  [data-design="jelly"] .progress::-webkit-progress-value {
+  [data-style="jelly"] .progress::-webkit-progress-value {
     background-image:
       var(--jl-bubbles), linear-gradient(oklch(100% 0 0 / 0) 10%, oklch(100% 0 0 / 0.55) 22%, oklch(100% 0 0 / 0) 45%),
       var(--jl-body);
@@ -20,7 +20,7 @@
       inset 0 -2px 3px -1px var(--jl-tone-pool),
       0 1px 8px -1px var(--jl-tone-drop);
   }
-  [data-design="jelly"] .progress::-moz-progress-bar {
+  [data-style="jelly"] .progress::-moz-progress-bar {
     background-image:
       var(--jl-bubbles), linear-gradient(oklch(100% 0 0 / 0) 10%, oklch(100% 0 0 / 0.55) 22%, oklch(100% 0 0 / 0) 45%),
       var(--jl-body);
@@ -32,7 +32,7 @@
 
 /* When it grows, the rod springs to its new length and a little past it (Chrome and Safari; Firefox jumps). */
 @layer abgin.design {
-  [data-design="jelly"] .progress::-webkit-progress-value {
+  [data-style="jelly"] .progress::-webkit-progress-value {
     transition: inline-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
   }
 }

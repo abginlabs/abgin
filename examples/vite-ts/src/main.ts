@@ -71,7 +71,7 @@ let glass: Promise<void> | null = null;
 byId("glass").addEventListener("click", () => {
   glass ??= startGlass();
   void glass.then(() => {
-    configure({ design: "glass" });
+    configure({ style: "glass" });
   });
 });
 

@@ -430,7 +430,7 @@ scope.listen(sidebar, "abgin:sidebar", nameToggle);
 
 // The look and the theme. Dark mode starts from the system setting.
 scope.listen(doc.querySelector(".dash-look")!, "change", (event) => {
-  html.dataset["design"] = (event.target as HTMLInputElement).value;
+  html.dataset["style"] = (event.target as HTMLInputElement).value;
 });
 const dark = $("dark");
 const system = matchMedia("(prefers-color-scheme: dark)");

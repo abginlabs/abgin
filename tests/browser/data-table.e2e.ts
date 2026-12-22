@@ -648,7 +648,7 @@ for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeu
       await start(page, { rows: 6, arrange: true, groups: true }, [CSS.all, ...SHEETS.slice(1), ...own]);
       await page.evaluate(
         ([design, theme]) => {
-          document.documentElement.dataset["design"] = design;
+          document.documentElement.dataset["style"] = design;
           document.documentElement.dataset["theme"] = theme;
         },
         [design, theme] as const,

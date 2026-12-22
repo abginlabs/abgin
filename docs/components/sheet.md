@@ -198,6 +198,6 @@ The header follows the direction of the page: the close button sits at the start
 
 ## Standard and glass
 
-In Standard the sheet is solid. With `data-design="glass"`, a floating sheet is glass and the page shows through
+In Standard the sheet is solid. With `data-style="glass"`, a floating sheet is glass and the page shows through
 it softly, as on iOS. At full height it turns solid, so long content stays easy to read. The header buttons draw no
 glass of their own inside a glass sheet.

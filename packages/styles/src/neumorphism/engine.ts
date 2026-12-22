@@ -6,7 +6,7 @@ import { startLight, type Engine, type EngineOptions } from "../shared/engine.ts
 
 export { profileOf, type Engine, type EngineOptions } from "../shared/engine.ts";
 
-/** Starts the style's motion for `region` (an element with `data-design="neumorphism"`). */
+/** Starts the style's motion for `region` (an element with `data-style="neumorphism"`). */
 export function start(region: HTMLElement, options: EngineOptions = {}): Engine {
   return startLight(region, options);
 }

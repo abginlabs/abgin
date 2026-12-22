@@ -1,7 +1,7 @@
 /* Input group, Skeuo: a button in the field is a key, so its side keeps clear of the field's line as its face does. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .input-group > :is(button, a):not([class*="input-"]) {
+  [data-style="skeuo"] .input-group > :is(button, a):not([class*="input-"]) {
     --ab-private-height: calc(
       var(--ab-private-input-group-cell) - var(--ab-input-group-inset) * 2 - var(--sk-key-depth)
     );

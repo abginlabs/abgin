@@ -2,7 +2,7 @@
    with the buttons' look. */
 
 @layer abgin.design {
-  [data-design="jelly"] .sheet-grabber {
+  [data-style="jelly"] .sheet-grabber {
     background-color: var(--jl-groove);
     box-shadow: var(--jl-sink-sm);
   }

@@ -2,7 +2,7 @@
    band of colored jelly in a groove, wet and lit at the top. A drop of the color marks where it points. */
 
 @layer abgin.design {
-  [data-design="jelly"] .knob {
+  [data-style="jelly"] .knob {
     --ab-knob-track: var(--jl-groove);
     --ab-knob-arc: calc(var(--ab-knob-size) * 0.1);
     --ab-knob-needle: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-knob-color));
@@ -11,7 +11,7 @@
     --ab-knob-needle-length: 16%;
   }
   /* The band: its color, with a wet light along it. */
-  [data-design="jelly"] .knob[data-abgin-knob]::before {
+  [data-style="jelly"] .knob[data-abgin-knob]::before {
     background:
       radial-gradient(
         farthest-side,
@@ -27,14 +27,14 @@
       );
   }
   /* The drop. */
-  [data-design="jelly"] .knob[data-abgin-knob] .knob-input {
+  [data-style="jelly"] .knob[data-abgin-knob] .knob-input {
     --jl-tone: var(--jl-clear);
     --jl-height: 0.8;
     background-color: transparent;
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
   }
-  [data-design="jelly"] .knob[data-abgin-knob] .knob-input:focus-visible {
+  [data-style="jelly"] .knob[data-abgin-knob] .knob-input:focus-visible {
     box-shadow: var(--jl-object);
   }
 }

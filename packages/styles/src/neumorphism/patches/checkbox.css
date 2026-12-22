@@ -2,7 +2,7 @@
    its color, the check white on it. It sinks on the same calm spring as a button. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .checkbox {
+  [data-style="neumorphism"] .checkbox {
     --nm-lift: 2px;
     background-image: var(--nm-face);
     box-shadow: var(--nm-press);
@@ -13,25 +13,25 @@
       var(--nm-depth-move);
   }
   /* Held down, it gives a little; checked, it rests sunk all the way. */
-  [data-design="neumorphism"] .checkbox:active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="neumorphism"] .checkbox:active:not(:disabled, [aria-disabled="true"]) {
     scale: calc(1 - 0.1 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
-  [data-design="neumorphism"] .checkbox:active:not(:disabled, [aria-disabled="true"], :checked, :indeterminate) {
+  [data-style="neumorphism"] .checkbox:active:not(:disabled, [aria-disabled="true"], :checked, :indeterminate) {
     --nm-depth: calc(-0.6 * var(--ab-press-depth));
   }
-  [data-design="neumorphism"] .checkbox:is(:checked, :indeterminate) {
+  [data-style="neumorphism"] .checkbox:is(:checked, :indeterminate) {
     --nm-depth: -1;
     --nm-dip-lo: oklch(0% 0 0 / 0.35);
     --nm-dip-hi: oklch(100% 0 0 / 0.22);
     background-image: var(--nm-jewel-face);
   }
   /* Disabled: barely raised (flat, it would vanish into the page). */
-  [data-design="neumorphism"] .checkbox:is(:disabled, [aria-disabled="true"]):not(:checked, :indeterminate) {
+  [data-style="neumorphism"] .checkbox:is(:disabled, [aria-disabled="true"]):not(:checked, :indeterminate) {
     --nm-depth: 0.5;
   }
   /* The shadows draw the edge. Forced colors keep the line, as the shadows are gone there. */
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .checkbox:not(:user-invalid, [aria-invalid="true"]) {
+    [data-style="neumorphism"] .checkbox:not(:user-invalid, [aria-invalid="true"]) {
       --ab-checkbox-border: transparent;
     }
   }

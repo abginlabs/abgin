@@ -25,8 +25,8 @@ for (const prefix of ["", "ab-"]) {
               const inner = document.createElement("div");
               if (outerTheme) outer.setAttribute(a("theme"), outerTheme);
               if (innerTheme) inner.setAttribute(a("theme"), innerTheme);
-              if (outerDesign) outer.setAttribute(a("design"), outerDesign);
-              if (innerDesign) inner.setAttribute(a("design"), innerDesign);
+              if (outerDesign) outer.setAttribute(a("style"), outerDesign);
+              if (innerDesign) inner.setAttribute(a("style"), innerDesign);
               outer.append(inner);
               document.body.append(outer);
               const r = resolve(inner, { prefix: p });
@@ -35,11 +35,11 @@ for (const prefix of ["", "ab-"]) {
               // A custom theme without CSS inherits the parent's scheme; resolve() reports colorScheme null.
               const cssScheme = style.colorScheme;
               const schemeOk = r.colorScheme === null || r.colorScheme === cssScheme;
-              const designOk = (r.design === "glass") === (glass === "1");
+              const designOk = (r.style === "glass") === (glass === "1");
               if (!schemeOk || !designOk) {
                 failures.push(
                   `${String(outerTheme)}/${String(innerTheme)} ${String(outerDesign)}/${String(innerDesign)}: ` +
-                    `resolve=${r.design},${String(r.colorScheme)} css=${glass},${cssScheme}`,
+                    `resolve=${r.style},${String(r.colorScheme)} css=${glass},${cssScheme}`,
                 );
               }
               outer.remove();
@@ -59,7 +59,7 @@ test("readPrefix() is empty without Abgin CSS", async ({ page }) => {
 });
 
 test("resolve() continues through shadow roots as CSS inheritance does", async ({ page }) => {
-  await open(page, [CSS.all], '<div id="host" data-theme="dark" data-design="glass" dir="rtl"></div>');
+  await open(page, [CSS.all], '<div id="host" data-theme="dark" data-style="glass" dir="rtl"></div>');
   const result = await page.evaluate(async () => {
     const { resolve } = await import("@abgin/core/config");
     const host = document.getElementById("host")!;
@@ -69,7 +69,7 @@ test("resolve() continues through shadow roots as CSS inheritance does", async (
     const r = resolve(inner);
     const style = getComputedStyle(inner);
     return {
-      resolved: [r.colorScheme, r.design, r.direction],
+      resolved: [r.colorScheme, r.style, r.direction],
       css: [style.colorScheme, style.getPropertyValue("--ab-private-glass").trim(), style.direction],
     };
   });
@@ -90,7 +90,7 @@ test("configure() writes attributes that CSS applies, removes them with null, an
       backdrop: getComputedStyle(el).backdropFilter,
       resolved: resolve(el),
     });
-    configure({ theme: "dark", design: "glass", material: "frosted", motion: "reduced" });
+    configure({ theme: "dark", style: "glass", material: "frosted", motion: "reduced" });
     const set = {
       ...state(),
       attrs: html
@@ -98,7 +98,7 @@ test("configure() writes attributes that CSS applies, removes them with null, an
         .filter((n) => n.startsWith("data-"))
         .sort(),
     };
-    configure({ theme: null, design: null, material: null, motion: null });
+    configure({ theme: null, style: null, material: null, motion: null });
     const cleared = { ...state(), attrs: html.getAttributeNames().filter((n) => n.startsWith("data-")) };
     const errors: string[] = [];
     for (const bad of [{ design: "Liquid!" }, { theme: "Dark" }, { direction: "up" }, { quality: "max" }]) {
@@ -114,16 +114,16 @@ test("configure() writes attributes that CSS applies, removes them with null, an
   expect(result.set.backdrop).toMatch(/blur\(/);
   expect(result.set.resolved).toMatchObject({
     theme: "dark",
-    design: "glass",
+    style: "glass",
     material: "frosted",
     reducedMotion: true,
   });
-  expect(result.set.attrs).toEqual(["data-design", "data-material", "data-motion", "data-ready", "data-theme"]);
+  expect(result.set.attrs).toEqual(["data-material", "data-motion", "data-ready", "data-style", "data-theme"]);
   expect(result.cleared.scheme).toBe("light");
   expect(result.cleared.backdrop).toBe("none");
   expect(result.cleared.resolved).toMatchObject({
     theme: "auto",
-    design: "standard",
+    style: "standard",
     material: "regular",
     reducedMotion: false,
   });
