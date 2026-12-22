@@ -80,13 +80,13 @@
     --ab-tooltip-offset: calc(var(--ab-tooltip-arrow-size) + var(--ab-gap-tight));
     /* How it opens. It grows out of its arrow: from this size (--ab-tooltip-grow), flatter toward the arrow below 1
        (--ab-tooltip-stretch), coming this far from its control (--ab-tooltip-travel), on this curve. Design languages
-       set their own. Closing is always quicker; with reduced motion only a short fade stays. */
+       set their own. Closing is always quicker; with reduced motion it is just there and just gone. */
     --ab-tooltip-grow: var(--ab-private-tooltip-glass-grow, 0.96);
     --ab-tooltip-stretch: 1;
     --ab-tooltip-travel: var(--ab-private-tooltip-glass-travel, var(--ab-gap-tight));
     --ab-tooltip-open-duration: var(--ab-private-tooltip-glass-duration, var(--ab-duration-fast));
     --ab-tooltip-open-ease: var(--ab-private-tooltip-glass-ease, var(--ab-ease-standard));
-    /* How it fades in: a fade stays also with reduced motion. */
+    /* How it fades in. */
     --ab-tooltip-fade-duration: var(--ab-duration-fast);
     --ab-tooltip-fade-ease: var(--ab-ease-standard);
     --ab-private-tooltip-dx: 0;
@@ -116,7 +116,7 @@
     /* The arrow stands outside the box. */
     overflow: visible;
     transition:
-      opacity var(--ab-tooltip-fade-duration) var(--ab-tooltip-fade-ease),
+      opacity calc(var(--ab-tooltip-fade-duration) * var(--ab-motion-scale)) var(--ab-tooltip-fade-ease),
       scale calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease),
       translate calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease),
       filter calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease),
@@ -139,7 +139,7 @@
     translate: var(--ab-private-tooltip-from-move);
     filter: var(--ab-private-tooltip-from-blur);
     transition:
-      opacity var(--ab-private-tooltip-close) var(--ab-ease-standard),
+      opacity calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
       translate calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
       filter calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
@@ -156,19 +156,18 @@
   @supports (overlay: auto) {
     .tooltip:where([popover]:not(:popover-open)) {
       transition:
-        opacity var(--ab-private-tooltip-close) var(--ab-ease-standard),
+        opacity calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
         scale calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
         translate calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
         filter calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
         box-shadow calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
-        display var(--ab-private-tooltip-close) allow-discrete,
-        overlay var(--ab-private-tooltip-close) allow-discrete;
+        display calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) allow-discrete;
     }
   }
   /* Open as the page loads (tooltip-open): it is just there. */
   .tooltip:where([data-still]) {
     transition: none;
-    animation: none;
   }
 
   /* The arrow is a triangle of the fill, outside the box on the side of the control. Its place is measured in the

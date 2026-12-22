@@ -75,7 +75,7 @@ export default defineConfig({
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
       // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a
       // data table, the layouts of a hero, the columns of a footer, the rings of color wells, the boxes of code entry,
-      // the pages of a carousel, the colors of a color field, the two handles of a range pair, the pull of pull to refresh, the suggestions of a combobox, the search of a command
+      // the pages of a carousel, the arrows of tooltips, the colors of a color field, the two handles of a range pair, the pull of pull to refresh, the suggestions of a combobox, the search of a command
       // palette, the files of a file input, the moves between screens, Fern, the sample app that puts them all together,
       // and every component in the playground, which catch a style or a gesture that only works in Chromium and Firefox;
       // real Safari stays a release check.
@@ -129,6 +129,7 @@ export default defineConfig({
         "theme-builder.e2e.ts",
         "timeline.e2e.ts",
         "toggle.e2e.ts",
+        "tooltip.e2e.ts",
         "tree.e2e.ts",
       ],
       use: { ...devices["Desktop Safari"] },

@@ -76,7 +76,7 @@ Focus stays on the control.
 | `--ab-tooltip-delay`, `--ab-tooltip-close-delay` | none, so `0ms` and `120ms` | Time before it shows, and before it hides after the pointer leaves. `data-delay` and `data-close-delay` on one tooltip come first |
 | `--ab-tooltip-grow`, `--ab-tooltip-stretch`, `--ab-tooltip-travel` | `0.96`, `1`, `--ab-gap-tight` | How it opens: the size it starts at, how flat toward its arrow (below 1), and how far from its control. Each style sets its own |
 | `--ab-tooltip-open-duration`, `--ab-tooltip-open-ease` | `--ab-duration-fast`, `--ab-ease-standard` | The time and the curve it opens on. Closing is always quicker |
-| `--ab-tooltip-fade-duration`, `--ab-tooltip-fade-ease` | `--ab-duration-fast`, `--ab-ease-standard` | How it fades in. The fade stays with reduced motion |
+| `--ab-tooltip-fade-duration`, `--ab-tooltip-fade-ease` | `--ab-duration-fast`, `--ab-ease-standard` | How it fades in |
 | `--ab-tooltip-blur` | `0px` | How out of focus it starts. Glass blooms out of a blur |
 
 ## Do and don't

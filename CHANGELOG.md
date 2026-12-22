@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Tooltip
+
+- A tooltip has an arrow that is part of its box and points at the middle of its control, on any side:
+  `data-placement` takes `block-start`, `block-end`, `inline-start` or `inline-end` and `start`, `center` or `end`.
+  It flips and shifts to stay on screen, in both directions, and the arrow follows.
+- It shows at once. `data-delay`, `data-close-delay`, `--ab-tooltip-delay` and `--ab-tooltip-close-delay` ask for a wait.
+- `tooltip-open` keeps one shown, several at once, without motion as the page loads.
+- Each style opens it its own way: Glass comes into focus, Neumorphism rises out of the surface, Clay and Jelly pop
+  out of the arrow, Skeuo flickers on like a backlit label. With reduced motion it is just there. See
+  [the page](docs/components/tooltip.md).
+- Content beside its control (`inline-start`, `inline-end`) is placed by the script where the browser would put it in
+  the wrong place, as Firefox does today.
+
 ### Inputs
 
 - A new component, `input-group`, puts things inside a field: an icon, a unit, a currency, a country code, a button, a
