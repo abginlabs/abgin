@@ -3,6 +3,12 @@
 These rules are for every AI agent that writes or changes anything in this repository: a feature, a fix, a new style, or
 a clean-up. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the checks.
 
+## How styles reach the components
+
+Abgin is moving to one contract between the components and the styles: a component reads named slots, and a style
+only fills them in. Read [the Look Contract](docs/LOOK_CONTRACT.md) before you add a component or a style, or change
+how one looks. It is a proposal until the owner approves it; until then, follow what the code does today.
+
 ## Grouping and emphasis rules (Gestalt)
 
 People must see at a glance what belongs together and what matters first. Every component, style, starter, and example
