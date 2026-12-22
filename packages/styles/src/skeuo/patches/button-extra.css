@@ -9,4 +9,9 @@
     letter-spacing: normal;
     text-transform: none;
   }
+  /* Busy, done and failed hide the label, its glow too. */
+  [data-design="skeuo"] .btn[data-feedback] {
+    --sk-label-glow: 0;
+    --sk-engrave: none;
+  }
 }

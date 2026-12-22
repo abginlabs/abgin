@@ -122,6 +122,81 @@
     border-style: dashed;
   }
 
+  /* Feedback, from @abgin/ui/button. Busy, done and failed take the place of the label, which keeps its room, so the
+     button keeps its size; what it says comes back after. The mark is drawn in the label's color. */
+  .btn:where([data-feedback]) {
+    position: relative;
+    color: transparent;
+    text-shadow: none;
+  }
+  .btn:where([data-feedback]) > * {
+    visibility: hidden;
+  }
+  .btn[data-feedback][aria-busy="true"] > :where(svg, img, .btn-bead) {
+    display: revert;
+  }
+  .btn:where([data-feedback])::before {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--ab-btn-fg);
+  }
+  /* Done: a tick pops in. Failed: a cross, and the button shakes its head once, as a field with a wrong value does. */
+  .btn:where([data-feedback="done"], [data-feedback="failed"])::before {
+    --ab-private-btn-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.25 3.25L13 5'/%3E%3C/svg%3E");
+
+    content: "";
+    inline-size: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 1.15);
+    block-size: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 1.15);
+    background-color: var(--ab-btn-fg);
+    mask: var(--ab-private-btn-mark) center / contain no-repeat;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .btn:where([data-feedback="failed"])::before {
+    --ab-private-btn-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E");
+  }
+  .btn:where([data-feedback="failed"]) {
+    animation: ab-btn-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .btn:where([data-feedback="done"], [data-feedback="failed"])::before {
+      scale: 0;
+    }
+  }
+  @keyframes ab-btn-nudge {
+    35% {
+      translate: calc(var(--ab-space) * -0.75 * var(--ab-motion-scale)) 0;
+    }
+    75% {
+      translate: calc(var(--ab-space) * 0.5 * var(--ab-motion-scale)) 0;
+    }
+  }
+
+  /* Progress: a fill grows from the start under the label, in the label's color. */
+  .btn:where([data-progress]) {
+    position: relative;
+    isolation: isolate;
+  }
+  /* The fill says it is working: no spinner. */
+  .btn[data-progress]::before {
+    display: none;
+  }
+  .btn:where([data-progress])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: color-mix(in oklab, var(--ab-btn-fg) 22%, transparent);
+    /* Cut straight where it has got to; its start keeps the button's corners. */
+    clip-path: inset(0 calc(100% - var(--ab-btn-progress, 0) * 100%) 0 0);
+    pointer-events: none;
+    transition: clip-path calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .btn:where([data-progress]):dir(rtl)::after {
+    clip-path: inset(0 0 0 calc(100% - var(--ab-btn-progress, 0) * 100%));
+  }
+
   @media (forced-colors: active) {
     .btn-dot {
       background-color: Highlight;
