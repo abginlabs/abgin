@@ -35,7 +35,7 @@
     /* Room for #RRGGBB. */
     --ab-color-field-code-width: 7.5ch;
     /* How far the swatch sits from the edge of the field: its corners follow the field's. */
-    --ab-private-color-field-inset: calc(var(--ab-space) * 0.75);
+    --ab-private-color-field-inset: var(--ab-private-field-inset);
     --ab-private-color-field-swatch: calc(
       max(var(--ab-color-field-height), var(--ab-target-min)) - var(--ab-border-width) * 2 -
         var(--ab-private-color-field-inset) * 2

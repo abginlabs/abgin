@@ -212,6 +212,103 @@ for (const look of LOOKS)
     }
   });
 
+// Room inside a field: whatever stands in it (a button, a chip, a swatch, the keys of a stepper) keeps the field's inset
+// from its edges and its line, the tight gap or 15% of the field's height in a field too short for it. Checked in every
+// field look and size, in Standard and in Skeuo, whose keys and buttons are the tallest.
+const FIELD_SHEETS = ["input-group", "stepper", "search", "color-field", "combobox"].map(
+  (name) => `/packages/css/dist/components/${name}.css`,
+);
+const FIELD_LOOKS = ["box", "filled", "outline", "underline", "ghost", "solo", "solo-filled", "solo-inverted"];
+const FIELD_SIZES = ["xs", "sm", "md", "lg", "xl"];
+const ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /></svg>`;
+const insideFields = (size: string): string => `
+  <div class="input input-group input-${size}"><input aria-label="Find" value="Shiraz" /><button type="button" class="input-action" aria-label="Pick">${ICON}</button><button type="button" class="btn">Go</button></div>
+  <div class="stepper stepper-${size}"><button type="button" class="stepper-button" tabindex="-1" aria-label="Less">−</button><input class="stepper-input" type="number" value="72" aria-label="Weight" /><span class="stepper-unit">kg</span><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div>
+  <div class="color-field color-field-${size}"><input class="color-field-swatch" type="color" value="#30d158" aria-label="Pick a color" /><input class="color-field-code" value="#30D158" aria-label="Color code" /></div>
+  <form class="search search-${size}" role="search"><input class="search-input" type="search" value="Orders" aria-label="Search" /><button type="reset" class="search-clear" aria-label="Clear">${ICON}</button></form>
+  <div class="combobox"><select class="input input-${size}" multiple aria-label="People"><option selected>Mina</option><option selected>Reza</option><option>Sara</option></select></div>`;
+const ITEMS = [
+  ".input-group > .btn",
+  ".input-action",
+  ".stepper-button",
+  ".color-field-swatch",
+  ".search-clear",
+  ".combobox-chip",
+].join(", ");
+
+for (const look of ["standard", "skeuo"].filter((each) => LOOKS.includes(each)))
+  test(`${look}: what stands inside a field keeps clear of its edges and its line`, async ({ page }) => {
+    await open(page, [...sheets(look), ...FIELD_SHEETS]);
+    await page.evaluate(
+      ([look, html]) => {
+        document.documentElement.setAttribute("data-design", look);
+        document.body.innerHTML = html;
+      },
+      [
+        look,
+        FIELD_LOOKS.map(
+          (each) =>
+            `<div class="stack field-${each}" data-look="${each}">${FIELD_SIZES.map(insideFields).join("")}</div>`,
+        ).join(""),
+      ] as const,
+    );
+    await page.evaluate(async () => {
+      const { combobox } = await import("@abgin/ui/combobox");
+      for (const element of document.querySelectorAll<HTMLElement>(".combobox")) combobox.mount(element);
+    });
+    await expect(page.locator(".combobox-chip").first()).toBeVisible();
+    await atRest(page);
+    const tight = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.cssText = "display: block; inline-size: var(--ab-gap-tight)";
+      const width = probe.getBoundingClientRect().width;
+      probe.remove();
+      return width;
+    });
+    const touching = await page.evaluate(
+      ([items, tight]) => {
+        const found: string[] = [];
+        const inner = (element: Element): DOMRect => {
+          const box = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          // A transparent border is room around what it paints, as the small buttons of a group have.
+          const clear = (side: string): number =>
+            style.getPropertyValue(`border-${side}-color`) === "rgba(0, 0, 0, 0)"
+              ? parseFloat(style.getPropertyValue(`border-${side}-width`))
+              : 0;
+          return new DOMRect(
+            box.left + clear("left"),
+            box.top + clear("top"),
+            box.width - clear("left") - clear("right"),
+            box.height - clear("top") - clear("bottom"),
+          );
+        };
+        for (const item of document.querySelectorAll(items)) {
+          const field = item.parentElement!;
+          const box = field.getBoundingClientRect();
+          const edge = getComputedStyle(field).borderTopWidth;
+          // A border is drawn in whole pixels, so the room may come out a part of a pixel smaller.
+          const inset = Math.floor(Math.min(tight, Math.max(box.height, 24) * 0.15)) - 0.25;
+          const own = inner(item);
+          const gaps = {
+            top: own.top - box.top - parseFloat(edge),
+            bottom: box.bottom - parseFloat(edge) - own.bottom,
+            start: own.left - box.left - parseFloat(edge),
+            end: box.right - parseFloat(edge) - own.right,
+          };
+          const short = Object.entries(gaps).filter(([, gap]) => gap < inset);
+          if (short.length)
+            found.push(
+              `${item.closest("[data-look]")!.getAttribute("data-look")} ${field.className} > ${item.className}: ${short.map(([side, gap]) => `${side} ${gap.toFixed(1)}`).join(", ")} (needs ${inset.toFixed(1)})`,
+            );
+        }
+        return found;
+      },
+      [ITEMS, tight] as const,
+    );
+    expect(touching).toEqual([]);
+  });
+
 /** The areas of the page as it is now that have more than one main action, and how many main actions there are. */
 const mainActions = (page: Page): Promise<{ all: number; double: string[] }> =>
   page.evaluate(

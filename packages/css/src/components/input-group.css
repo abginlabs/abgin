@@ -12,7 +12,8 @@
 @layer abgin.components {
   .input-group {
     --ab-input-group-gap: var(--ab-gap-tight);
-    --ab-input-group-inset: var(--ab-space);
+    /* How far what stands inside keeps from the edges: the field's own inset. */
+    --ab-input-group-inset: var(--ab-private-field-inset, var(--ab-gap-tight));
     --ab-input-group-icon: 1.15em;
     --ab-input-group-rows: 2;
     --ab-input-group-max-rows: 10;
@@ -174,7 +175,13 @@
   }
   .input-group > :is(button, a):not([class*="input-"]) {
     --ab-private-height: calc(var(--ab-private-input-group-cell) - var(--ab-input-group-inset) * 2);
+    /* No taller than the room the field leaves, so the field keeps its height. A small field leaves less than a whole
+       target: the inset around the button is no one else's, so it still has the room a target needs (WCAG 2.5.8). */
+    --ab-btn-target: min(var(--ab-target-min), var(--ab-private-height));
     --ab-private-padding: var(--ab-input-padding, var(--ab-control-padding-md));
+
+    padding-block: 0;
+    line-height: 1;
     --ab-private-text: var(--ab-input-font-size, var(--ab-control-text-md));
 
     flex: none;

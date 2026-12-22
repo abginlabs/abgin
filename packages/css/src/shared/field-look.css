@@ -62,6 +62,10 @@
     var(--ab-field-radius, var(--ab-surface-well-radius, var(--ab-radius-control)))
   );
   --ab-private-field-light: var(--ab-private-field-on);
+  /* How far everything inside the field keeps from its edges and its line: buttons, chips, a swatch, the keys of a
+     stepper. The tight gap, or less in a field too short for it (15% of its height), so a small field keeps room for
+     what is in it. What stands inside takes its height from the field, never the other way round. */
+  --ab-private-field-inset: min(var(--ab-gap-tight), max(var(--ab-NAME-height), var(--ab-target-min)) * 0.15);
 
   /* The ring, the halo around it, the thicker edge of a wrong field, and the depth of the style. */
   --ab-private-field-cast:
