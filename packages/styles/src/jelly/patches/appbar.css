@@ -1,6 +1,10 @@
-/* App bar, Jelly: its buttons are buttons, with the buttons' look; a group of them sits in a well. */
+/* App bar, Jelly: its buttons are buttons, with the buttons' look, of firmer jelly, as the bar floats over the page; a
+   group of them sits in a well. */
 
 @layer abgin.design {
+  [data-design="jelly"] .appbar .btn {
+    --jl-clear: var(--jl-slab);
+  }
   [data-design="jelly"] .appbar-group {
     --ab-appbar-shadow: var(--jl-sink-sm);
     gap: var(--ab-gap-tight);
