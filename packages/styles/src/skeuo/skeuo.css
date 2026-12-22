@@ -204,7 +204,8 @@
     --sk-click:
       translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       box-shadow calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      color calc(80ms * var(--ab-motion-scale)) linear, text-shadow calc(80ms * var(--ab-motion-scale)) linear;
+      color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      text-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
   /* Controls: keys. A cap with a lit top edge and a 3px side under it, its label engraved in bold capitals, set a
