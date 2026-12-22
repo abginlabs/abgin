@@ -178,9 +178,11 @@
     ),
   [data-style="skeuo"] :where(.toggle, .segmented, .tabbar)::before,
   [data-style="skeuo"] :where(.tabs-indicator) {
-    --sk-tone: var(--ab-color-primary);
-    --sk-height: 1;
-    --sk-lit: 0;
+    /* A control's own color, height and light, from the Look Contract: a solid colored one is lit, and so is a toggle
+       that is on, unless it is disabled. */
+    --sk-tone: var(--ab-part-color, var(--ab-color-primary));
+    --sk-height: var(--ab-lift, 1);
+    --sk-lit: calc(max(var(--ab-part-vivid, 0), var(--ab-part-on, 0)) * (1 - var(--ab-part-off, 0)));
     --sk-down: calc(1 - var(--sk-height));
     /* The light the tone gives off: a soft glow, and the brighter core of an LED. */
     --sk-glow: color-mix(in oklab, var(--sk-tone) 70%, transparent);
@@ -203,6 +205,50 @@
       translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       box-shadow calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       color calc(80ms * var(--ab-motion-scale)) linear, text-shadow calc(80ms * var(--ab-motion-scale)) linear;
+  }
+
+  /* Controls: keys. A cap with a lit top edge and a 3px side under it, its label engraved in bold capitals, set a
+     little smaller and spaced out, as printed on hardware, on one line. A solid colored key is lit: its label glows in
+     the color and a ring of light runs round the cap (the ring is its line when it is on). Soft has a little of the
+     color's light in its face; outline a line of the color and no glow; ghost and link are printed on the plate, and a
+     ghost toggle that is on sits in a slot cut into it. Pressed, a key travels 2px down, its side shrinks to 1px and a
+     shade falls inside, then it clicks back on the firm spring; a toggle that is on rests down. */
+  [data-style="skeuo"] :--control {
+    --ab-control-text-scale: 0.86;
+    --ab-control-weight: var(--ab-weight-bold);
+    --ab-control-tracking: 0.12em;
+    --ab-control-case: uppercase;
+    --ab-control-wrap: nowrap;
+    --ab-control-radius: var(--sk-pill);
+    --ab-control-paint: transparent;
+    --ab-control-ink: var(--sk-ink);
+    --ab-control-ink-soft: var(--sk-ink);
+    --ab-control-ink-color: var(--ab-part-text);
+    --ab-control-face: var(--sk-face);
+    --ab-control-face-soft:
+      var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-tint, var(--sk-key)), var(--sk-tint, var(--sk-key)));
+    --ab-control-ink-shadow: var(--sk-engrave);
+    --ab-control-ink-shadow-flat: var(--sk-engrave);
+    --ab-control-ink-shadow-off: none;
+    /* --sk-label-glow 0 puts the glow out, while busy (button-extra.css). */
+    --ab-control-ink-shadow-color: 0 0 10px
+      color-mix(in oklab, var(--sk-tone) calc(55% * var(--sk-label-glow, 1)), transparent);
+    --ab-control-edge-outline: light-dark(
+      color-mix(in oklab, var(--ab-part-text, var(--ab-color-border-strong)) 70%, transparent),
+      var(--ab-part-color, var(--ab-color-border-strong))
+    );
+    --ab-control-depth: var(--sk-object);
+    --ab-control-shift: 0 var(--sk-travel);
+    --ab-control-lift-press: 0;
+    --ab-control-lift-on: 0;
+    --ab-control-lift-off: 0.5;
+    --ab-control-on-ring: none;
+    --ab-control-flat-on-fill: var(--sk-well);
+    --ab-control-flat-on-depth: var(--sk-sink-sm);
+    --ab-control-flat-on-mix: 0%;
+    --ab-control-motion:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      var(--sk-click);
   }
 
   [data-style="skeuo"] {

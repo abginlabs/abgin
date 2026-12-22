@@ -31,10 +31,9 @@
         ),
       transparent
     );
-    --ab-btn-bg: var(
-      --ab-private-btn-tint,
-      var(--ab-private-btn-on-bg, var(--ab-private-in-glass, var(--ab-material-control-fill)))
-    );
+    /* Glass fills the control slots (docs/LOOK_CONTRACT.md), so a style's own slots win over them. */
+    --ab-control-fill-color: var(--ab-private-btn-tint);
+    --ab-control-fill: var(--ab-private-in-glass, var(--ab-material-control-fill));
     --ab-private-btn-floor: initial; /* each semantic color uses its own floor (below) */
     /* Design fill for GPU tiers: the same tint without the legibility floor; the engine adds tint per pixel
        where the measured backdrop needs it (D-58). Not used by the CSS material itself. */
@@ -55,15 +54,14 @@
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
     box-shadow: var(
       --ab-private-in-glass,
-      var(
-        --ab-private-control-edge,
-        var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
-        var(--ab-btn-shadow)
-      )
+      var(--ab-private-control-edge, var(--ab-private-btn-depth), var(--ab-btn-shadow))
     );
     /* Glass shape (D-76): data-glass-shape or --ab-glass-radius in the glass appearance, the component's radius
        otherwise. Squircle corners where the browser supports corner-shape (circular elsewhere). */
-    border-radius: var(--ab-private-shape-radius, var(--ab-btn-radius, var(--ab-radius-control)));
+    border-radius: var(
+      --ab-private-shape-radius,
+      var(--ab-btn-radius, var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control))))
+    );
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
   }
 
@@ -86,13 +84,13 @@
     background-color: color-mix(
       in oklab,
       var(--ab-btn-fg) calc(var(--ab-private-state-mix) - var(--ab-private-btn-press) * var(--ab-private-btn-lift)),
-      var(--ab-btn-bg)
+      var(--ab-control-paint, var(--ab-btn-bg))
     );
-    background-image: var(--ab-private-btn-glow, none);
+    background-image: var(--ab-private-btn-glow, var(--ab-private-btn-face));
   }
   /* A pressed toggle keeps its fill, but the light is for the moment of the press only. */
   .btn:where([aria-pressed="true"]:not(:active)) {
-    --ab-private-btn-glow: none;
+    --ab-private-btn-glow: initial;
   }
 
   /* The optical motion renderer supplies the hover and press feedback for these buttons. */
@@ -119,7 +117,7 @@
       var(--ab-private-btn-soft) calc(var(--ab-material-color-opacity) * 100%),
       transparent
     );
-    --ab-btn-bg: var(
+    --ab-control-fill-soft: var(
       --ab-private-btn-wash,
       color-mix(
         in oklab,
@@ -147,7 +145,7 @@
   .btn-outline {
     --ab-private-btn-design: initial;
     --ab-private-btn-solid: calc(var(--ab-private-glass) * (1 - var(--ab-private-transparent)) * 100%);
-    --ab-btn-bg: var(
+    --ab-control-fill-outline: var(
       --ab-private-in-glass,
       color-mix(
         in oklab,
@@ -171,7 +169,6 @@
   }
   .btn-ghost,
   .btn-link {
-    --ab-btn-bg: transparent;
     --ab-private-btn-lift: 0;
     backdrop-filter: none;
     box-shadow: var(--ab-private-btn-add), var(--ab-btn-shadow);
@@ -184,7 +181,7 @@
   .btn:where(:focus-visible) {
     box-shadow:
       0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
+      var(--ab-private-btn-depth),
       var(--ab-btn-shadow);
   }
 

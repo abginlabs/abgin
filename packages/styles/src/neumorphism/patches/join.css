@@ -9,7 +9,10 @@
     box-shadow: var(--nm-sink-sm);
   }
   [data-style="neumorphism"] .join > .join-item {
-    border-radius: var(--ab-btn-radius, var(--ab-radius-control));
+    border-radius: var(
+      --ab-btn-radius,
+      var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control)))
+    );
   }
   /* The buttons stand apart, so they need no line between them. Forced colors keep their borders. */
   @media not (forced-colors: active) {

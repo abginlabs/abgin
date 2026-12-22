@@ -9,7 +9,10 @@
     box-shadow: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .join > .join-item {
-    border-radius: var(--ab-btn-radius, var(--ab-radius-control));
+    border-radius: var(
+      --ab-btn-radius,
+      var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control)))
+    );
   }
   @media not (forced-colors: active) {
     [data-style="skeuo"] .join > .join-item.btn {
