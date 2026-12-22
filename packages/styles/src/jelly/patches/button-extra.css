@@ -14,26 +14,13 @@
     --jl-height: 0.3;
   }
 
-  /* Hold to confirm: jelly fills with its own liquid from the bottom, its surface rolling as it rises; full, it jiggles. */
+  /* Hold to confirm: the fill is liquid jelly, a sheen along its top, and the button sinks into it; full, it jiggles. */
   [data-design="jelly"] .btn.btn-hold:is([data-saying="holding"]) {
     --jl-height: calc(1 - 0.7 * var(--ab-private-hold));
     transition: none;
   }
   [data-design="jelly"] .btn-hold::before {
-    --jl-wave: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 1.8);
-    --jl-crest: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.3);
-    --jl-level: calc((1 - var(--ab-private-hold)) * (var(--ab-btn-hold-h, 40) * 1px + var(--jl-crest)));
-
-    clip-path: none;
-    mask:
-      radial-gradient(calc(var(--jl-wave) / 2) var(--jl-crest) at 50% 100%, #000 96%, transparent)
-        calc(var(--jl-wave) * 3 * var(--ab-private-hold)) calc(var(--jl-level) - var(--jl-crest)) / var(--jl-wave)
-        var(--jl-crest) repeat-x,
-      linear-gradient(#000 0 0) 0 100% / 100% max(0px, 100% - var(--jl-level)) no-repeat;
-  }
-  /* The surface is the edge: no sparks. */
-  [data-design="jelly"] .btn-hold > .btn-say::before {
-    display: none;
+    background-image: linear-gradient(color-mix(in oklab, white 30%, transparent), transparent 60%);
   }
   [data-design="jelly"] .btn.btn-hold:is([data-saying="done"]) {
     --ab-private-held-1: calc(1 + 0.08 * var(--ab-motion-scale)) calc(1 - 0.08 * var(--ab-motion-scale));

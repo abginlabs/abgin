@@ -274,12 +274,11 @@ ${SCROLL}`,
     states: {
       // A split button with its menu open: the toggle rests down and its arrow turns over.
       open: set(".btn-split-toggle", "aria-expanded", "true"),
-      // The careful actions at their moments: held part way from near the start, asking again, and done.
+      // The careful actions at their moments: held part way, asking again, and done.
       holding: (root) => {
         for (const b of root.querySelectorAll<HTMLElement>("[data-hold]")) {
           b.setAttribute("data-saying", "holding");
           b.style.setProperty("--ab-btn-hold", "0.55");
-          b.style.setProperty("--ab-btn-hold-x", "0.3");
         }
       },
       armed: set("[data-hold], [data-press-twice]", "data-saying", "armed"),

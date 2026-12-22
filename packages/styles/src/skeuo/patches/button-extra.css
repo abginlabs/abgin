@@ -20,8 +20,8 @@
     --sk-height: 0;
   }
 
-  /* Hold to confirm: a row of LEDs along the foot of the key lights up one by one while the key goes down; full, it
-     latches down with its lamp on. The unlit LEDs show while it is held. */
+  /* Hold to confirm: the fill is a bar of LED segments behind the words, lit one by one from the start while the key
+     goes down; full, it latches down with its lamp on. The unlit segments show while it is held. */
   [data-design="skeuo"] .btn.btn-hold {
     --sk-leds: 8;
     transform: none;
@@ -34,35 +34,39 @@
     --sk-height: 0;
     --sk-lit: 1;
   }
-  [data-design="skeuo"] .btn-hold::before,
+  [data-design="skeuo"] .btn-hold:has(> .btn-say)::before,
   [data-design="skeuo"] .btn-hold > .btn-say::before {
-    inset: auto calc(var(--ab-space) * 3) calc(var(--ab-space) * 1.25);
-    block-size: calc(var(--ab-space) * 0.75);
-    border-radius: 0;
+    inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
+    border-radius: calc(var(--ab-space) * 0.5);
     mask: repeating-linear-gradient(
       to right,
-      #000 0 calc(100% / var(--sk-leds) - var(--ab-space) * 0.75),
+      #000 0 calc(100% / var(--sk-leds) - var(--ab-space) * 0.5),
       transparent 0 calc(100% / var(--sk-leds))
     );
   }
-  /* Lit, in steps: whole LEDs only, from the start. */
-  [data-design="skeuo"] .btn-hold::before {
+  /* Lit, in steps: whole segments only. */
+  [data-design="skeuo"] .btn-hold:has(> .btn-say)::before {
     --sk-on: calc((1 - round(down, var(--ab-private-hold) * var(--sk-leds), 1) / var(--sk-leds)) * 100%);
 
-    z-index: 0;
-    background-color: color-mix(in oklab, var(--sk-tone, var(--ab-color-warning)) 80%, white);
+    background-color: color-mix(
+      in oklab,
+      var(--sk-tone, var(--ab-btn-fg, var(--ab-color-base-content))) 28%,
+      transparent
+    );
     clip-path: inset(
       0 calc((1 + var(--ab-direction-sign)) * var(--sk-on) / 2) 0
         calc((1 - var(--ab-direction-sign)) * var(--sk-on) / 2)
     );
-    filter: drop-shadow(
-      0 0 calc(var(--ab-space) * 0.75) color-mix(in oklab, var(--sk-tone, var(--ab-color-warning)) 70%, white)
-    );
   }
   [data-design="skeuo"] .btn-hold > .btn-say::before {
-    background-color: color-mix(in oklab, var(--sk-ink, black) 35%, transparent);
-  }
-  [data-design="skeuo"] .btn.btn-hold:not(:is([data-saying="holding"], [data-saying="done"]))::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background-color: color-mix(in oklab, var(--sk-ink, var(--ab-color-base-content)) 7%, transparent);
     opacity: 0;
+    pointer-events: none;
+  }
+  [data-design="skeuo"] .btn-hold:is([data-saying="holding"]) > .btn-say::before {
+    opacity: 1;
   }
 }
