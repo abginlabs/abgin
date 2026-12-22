@@ -19,4 +19,50 @@
   [data-design="skeuo"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
     --sk-height: 0;
   }
+
+  /* Hold to confirm: a row of LEDs along the foot of the key lights up one by one while the key goes down; full, it
+     latches down with its lamp on. The unlit LEDs show while it is held. */
+  [data-design="skeuo"] .btn.btn-hold {
+    --sk-leds: 8;
+    transform: none;
+  }
+  [data-design="skeuo"] .btn.btn-hold:is([data-saying="holding"]) {
+    --sk-height: calc(1 - 0.6 * var(--ab-private-hold));
+    transition: none;
+  }
+  [data-design="skeuo"] .btn.btn-hold:is([data-saying="done"]) {
+    --sk-height: 0;
+    --sk-lit: 1;
+  }
+  [data-design="skeuo"] .btn-hold::before,
+  [data-design="skeuo"] .btn-hold > .btn-say::before {
+    inset: auto calc(var(--ab-space) * 3) calc(var(--ab-space) * 1.25);
+    block-size: calc(var(--ab-space) * 0.75);
+    border-radius: 0;
+    mask: repeating-linear-gradient(
+      to right,
+      #000 0 calc(100% / var(--sk-leds) - var(--ab-space) * 0.75),
+      transparent 0 calc(100% / var(--sk-leds))
+    );
+  }
+  /* Lit, in steps: whole LEDs only, from the start. */
+  [data-design="skeuo"] .btn-hold::before {
+    --sk-on: calc((1 - round(down, var(--ab-private-hold) * var(--sk-leds), 1) / var(--sk-leds)) * 100%);
+
+    z-index: 0;
+    background-color: color-mix(in oklab, var(--sk-tone, var(--ab-color-warning)) 80%, white);
+    clip-path: inset(
+      0 calc((1 + var(--ab-direction-sign)) * var(--sk-on) / 2) 0
+        calc((1 - var(--ab-direction-sign)) * var(--sk-on) / 2)
+    );
+    filter: drop-shadow(
+      0 0 calc(var(--ab-space) * 0.75) color-mix(in oklab, var(--sk-tone, var(--ab-color-warning)) 70%, white)
+    );
+  }
+  [data-design="skeuo"] .btn-hold > .btn-say::before {
+    background-color: color-mix(in oklab, var(--sk-ink, black) 35%, transparent);
+  }
+  [data-design="skeuo"] .btn.btn-hold:not(:is([data-saying="holding"], [data-saying="done"]))::before {
+    opacity: 0;
+  }
 }

@@ -1,3 +1,4 @@
+import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { createLiveAnnouncer, queueLiveText, type LiveAnnouncer } from "./live-region.ts";
 
@@ -11,6 +12,7 @@ export interface ClipboardOptions {
 }
 
 const roots = new WeakSet<Document | ShadowRoot>();
+const shown = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 const defaultMessages = { copied: "Copied.", failed: "Couldn't copy. Select the text and copy it manually." };
 
 interface Attempt {
@@ -88,6 +90,17 @@ export function mountClipboard(root: Document | ShadowRoot, scope: Scope, option
         // A denied, unavailable, or failed write leaves the source available for manual copying.
       }
       if (!isCurrent()) return;
+
+      // The button shows it too (btn-copy in button-extra.css): Copied, or a shake, for a moment.
+      const saying = `data-${readPrefix(doc.documentElement)}saying`;
+      trigger.setAttribute(saying, message === messages.copied ? "done" : "failed");
+      clearTimeout(shown.get(trigger));
+      shown.set(
+        trigger,
+        setTimeout(() => {
+          trigger.removeAttribute(saying);
+        }, 1600),
+      );
 
       if (status) {
         attempt.cancelFeedback = queueLiveText(own, status, message, isCurrent);

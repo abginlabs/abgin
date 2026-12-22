@@ -48,8 +48,8 @@ const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>
   popover: ["popover", async () => (await import("./popover.ts")).popover],
   // Buttons that show only an icon, or fold their label away, show their name as a tooltip.
   tooltip: ["tooltip,btn-square,btn-circle,btn-fold", async () => (await import("./tooltip.ts")).tooltip],
-  // A form that makes the button that sent it busy.
-  button: ["[data-busy-on-submit]", async () => (await import("./button.ts")).button],
+  // A form that makes the button that sent it busy; a button you hold or press twice.
+  button: ["[data-busy-on-submit],[data-hold],[data-press-twice]", async () => (await import("./button.ts")).button],
   modal: ["modal", async () => (await import("./modal.ts")).modal],
   screen: ["screen", async () => (await import("./screen.ts")).screen],
   drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
@@ -170,7 +170,7 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["class", `data-${prefix}busy-on-submit`],
+    attributeFilter: ["class", ...["busy-on-submit", "hold", "press-twice"].map((name) => `data-${prefix}${name}`)],
   });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
   scope.listen(root, "touchstart", () => undefined, { passive: true });

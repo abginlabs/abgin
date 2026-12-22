@@ -7,6 +7,8 @@ import {
   COLORS,
   FIELD_LOOKS,
   ALIGNS,
+  HOLDS,
+  holds,
   needsFrame,
   opens,
   placedAt,
@@ -32,6 +34,8 @@ export interface CardSettings {
   side?: string | undefined;
   align?: string | undefined;
   theme?: Look["theme"] | undefined;
+  /** How long its hold-to-confirm buttons are held, in milliseconds. */
+  hold?: string | undefined;
   /** The look of the fields in this card, over the page's Field look. */
   field?: FieldLook | undefined;
 }
@@ -101,6 +105,12 @@ export function settingsFrom(c: Component, params: URLSearchParams): CardSetting
         )
       : undefined,
     theme: one("theme", THEME_CHOICES) as Look["theme"] | undefined,
+    hold: holds(c)
+      ? one(
+          "hold",
+          HOLDS.map(([value]) => value),
+        )
+      : undefined,
     field: one("field", FIELD_LOOKS) as FieldLook | undefined,
   };
   return tidy(found);
@@ -124,6 +134,7 @@ export const choiceOf = (c: Component, settings: CardSettings): Choice => ({
   ...(settings.state ? { state: settings.state } : {}),
   ...(settings.side ? { side: settings.side } : {}),
   ...(settings.align ? { align: settings.align } : {}),
+  ...(settings.hold ? { hold: settings.hold } : {}),
   ...(offers(c).opens && settings.open !== false ? { open: true } : {}),
 });
 
@@ -188,6 +199,9 @@ export function barOf(c: Component, settings: CardSettings, pageTheme: Look["the
       `<span data-key="side">${segmented(id("side"), "Side", SIDES, settings.side ?? placed[0])}</span>`,
       `<span data-key="align">${segmented(id("align"), "Align", ALIGNS, settings.align ?? placed[1])}</span>`,
     );
+  // How long a button you hold to confirm takes.
+  if (holds(c))
+    parts.push(`<span data-key="hold">${segmented(id("hold"), "Hold time", HOLDS, settings.hold ?? "1200")}</span>`);
   // Shown once the card knows that the field looks change its component (see takesFieldLook).
   parts.push(
     `<span data-key="field" hidden>${select(id("field"), id("field"), "Field look", "Page look", FIELD_LOOKS, settings.field)}</span>`,
@@ -244,6 +258,7 @@ export function readControl(
   if (key === "open") return [key, control instanceof HTMLInputElement && control.checked ? undefined : false];
   const value = control.value;
   if (key === "size" && value === "md") return [key, undefined];
+  if (key === "hold" && value === "1200") return [key, undefined];
   return [key, value || undefined];
 }
 

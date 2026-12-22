@@ -9,4 +9,23 @@
   [data-design="clay"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
     --cl-height: 0.3;
   }
+
+  /* Hold to confirm: it comes down and squashes, wider and lower, as it fills; full, it bounces up. */
+  [data-design="clay"] .btn.btn-hold:is([data-saying="holding"]) {
+    --cl-height: calc(1 - 0.8 * var(--ab-private-hold));
+    transform: scale(
+      calc(1 + 0.07 * var(--ab-private-hold) * var(--ab-motion-scale)),
+      calc(1 - 0.1 * var(--ab-private-hold) * var(--ab-motion-scale))
+    );
+    transition: none;
+  }
+  [data-design="clay"] .btn.btn-hold:is([data-saying="done"]) {
+    --ab-private-held-0: calc(1 + 0.07 * var(--ab-motion-scale)) calc(1 - 0.1 * var(--ab-motion-scale));
+    --ab-private-held-1: calc(1 - 0.05 * var(--ab-motion-scale)) calc(1 + 0.12 * var(--ab-motion-scale));
+    --ab-private-held-lift: calc(var(--ab-space) * -1.5 * var(--ab-motion-scale));
+    --ab-private-held-2: calc(1 + 0.03 * var(--ab-motion-scale)) calc(1 - 0.04 * var(--ab-motion-scale));
+    --ab-private-held-3: calc(1 - 0.01 * var(--ab-motion-scale)) calc(1 + 0.02 * var(--ab-motion-scale));
+
+    transform: none;
+  }
 }
