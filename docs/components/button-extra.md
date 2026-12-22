@@ -27,8 +27,8 @@ its text color. Import `@abgin/css/components/button-extra.css` next to the butt
 
 ## Classes
 
-Element: inside a `<button>` or an `<a>` with the `btn` class. JavaScript: optional, `@abgin/ui/tooltip` shows the
-name of a folded or icon-only button on hover and focus.
+Element: inside a `<button>` or an `<a>` with the `btn` class. JavaScript: none. The [tooltip](tooltip.md) script,
+`@abgin/ui/tooltip`, shows the name of a folded or icon-only button on hover and focus.
 
 | Class | Meaning |
 |---|---|

@@ -187,6 +187,11 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   `js-combobox`, which shares it, 5400 → 5450 B. With them `css-standard` 19100 → 19700 B, `css-all` 22700 → 23100 B,
   `app-standard` 20300 → 20850 B, `js-behaviors-all` 37000 → 37650 B, and `style-skeuo` 11200 → 11250 B for its
   flickering label. The owner approved these on 2026-12-22.
+- 2026-12-22, buttons, parts 1 and 2: the extras inside a button and its feedback while work runs, in their own
+  stylesheet, `css-button-extra`, 1200 B. The tooltip shows the name of a folded or icon-only button, `js-tooltip` 5400 →
+  5550 B; a form that is sent once loads `@abgin/ui/button` from the auto loader, `js-auto` 2850 → 2950 B; with them
+  `js-behaviors-all` 37650 → 37800 B, and `style-skeuo` 11250 → 11300 B for its patch of the extras. The owner approved
+  these on 2026-12-22.
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material
