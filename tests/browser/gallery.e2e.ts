@@ -118,3 +118,41 @@ test("the bars pass the automated accessibility checks", async ({ page }) => {
   const results = await new AxeBuilder({ page }).include(".g-card-bar").analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" ")}`)).toEqual([]);
 });
+
+// Every specimen fits its column: centered content never goes past the start edge, two themes that don't fit side by side
+// stack, and a card that is still too wide takes the whole row. What scrolls or clips on purpose inside its own box (a
+// carousel, a data table) shows what it hides itself; a code entry's field reaches past its boxes and is clear there.
+for (const width of [1440, 390])
+  for (const design of ["standard", "skeuo"])
+    for (const dir of ["ltr", "rtl"])
+      test(`every specimen fits its column: ${design}, ${String(width)} px, ${dir}`, async ({ page }) => {
+        test.slow();
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, `?theme=both&design=${design}&dir=${dir}`);
+        // Cards out of view are laid out once they are scrolled to; a frame for the sizes to settle.
+        await page.evaluate(async () => {
+          for (const article of document.querySelectorAll<HTMLElement>(".g-component"))
+            article.style.contentVisibility = "visible";
+          await new Promise((done) => setTimeout(done, 500));
+        });
+        const cut = await page.evaluate(() => {
+          const found: string[] = [];
+          for (const column of document.querySelectorAll<HTMLElement>(".g-theme")) {
+            const box = column.getBoundingClientRect();
+            let out = column.scrollWidth - column.clientWidth;
+            for (const element of column.querySelectorAll("*")) {
+              if (element.closest("[popover]:not(:popover-open), dialog:not([open]), [hidden], .code-entry > input"))
+                continue;
+              let inside = element.parentElement;
+              while (inside && inside !== column && getComputedStyle(inside).overflowX === "visible")
+                inside = inside.parentElement;
+              if (inside !== column) continue;
+              const r = element.getBoundingClientRect();
+              if (r.width && r.height) out = Math.max(out, box.left - r.left, r.right - box.right);
+            }
+            if (out > 1) found.push(`${column.closest("article")?.id ?? "?"} ${String(Math.round(out))} px`);
+          }
+          return [...new Set(found)];
+        });
+        expect(cut).toEqual([]);
+      });

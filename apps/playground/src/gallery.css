@@ -166,6 +166,10 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--ab-gap-related);
 }
+/* A specimen too wide for half a whole row: its themes one under the other (gallery.ts measures). */
+.g-stacked .g-themes {
+  grid-template-columns: minmax(0, 1fr);
+}
 
 /* A theme column: the style's page, in that theme, pressed in as a well where the style has wells. */
 /* What is wider than the column (a big table, a long carousel) scrolls inside it, the page never does. */
@@ -180,10 +184,11 @@ body {
   color: var(--ab-color-base-content);
 }
 
+/* Centered, but never past the start edge: what is wider than its place grows toward the end. */
 .g-cell {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: safe center;
   gap: var(--ab-space);
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -194,8 +199,8 @@ body {
 .g-specimen {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: safe center;
+  justify-content: safe center;
   gap: calc(var(--ab-space) * 3);
   max-inline-size: 100%;
   contain: layout;
@@ -285,8 +290,9 @@ body {
     padding-inline: calc(var(--ab-space) * 2);
   }
 
+  /* On a phone the column keeps only a small rim, so a specimen gets the room it would have on a real screen. */
   .g-theme {
-    padding: calc(var(--ab-space) * 3);
+    padding: calc(var(--ab-space) * 2);
   }
 
   /* A card's settings go into a sheet: its head keeps a button for them. */

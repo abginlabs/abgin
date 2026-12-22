@@ -274,10 +274,42 @@ function styleColumn(column: HTMLElement): void {
   if (own) for (const each of FIELD_LOOKS) column.classList.toggle(`field-${each}`, each === own);
 }
 
+/** A card whose specimen is wider than its column takes the whole row, and if it is still too wide its themes stack. */
+const fitting = new ResizeObserver((entries) => {
+  for (const entry of entries) fit(entry.target.closest<HTMLElement>(".g-component"));
+});
+function fit(article: HTMLElement | null): void {
+  if (!article || article.dataset["wide"] === "always") return;
+  const over = (): boolean => [...article.querySelectorAll<HTMLElement>(".g-theme")].some(sticksOut);
+  article.classList.remove("g-wide", "g-stacked");
+  if (over()) article.classList.add("g-wide");
+  if (over()) article.classList.add("g-stacked");
+}
+
+/**
+ * Whether anything in a column reaches past its edges. A specimen's overflow is only ink (it has layout containment),
+ * so the boxes are measured. What scrolls or clips inside its own box shows what it hides itself, and a code entry's
+ * field reaches past its boxes on purpose.
+ */
+function sticksOut(column: HTMLElement): boolean {
+  const box = column.getBoundingClientRect();
+  for (const element of column.querySelectorAll("*")) {
+    if (element.closest("[popover]:not(:popover-open), dialog:not([open]), [hidden], .code-entry > input")) continue;
+    let inside = element.parentElement;
+    while (inside && inside !== column && getComputedStyle(inside).overflowX === "visible")
+      inside = inside.parentElement;
+    if (inside !== column) continue;
+    const r = element.getBoundingClientRect();
+    if (r.width && r.height && (r.left < box.left - 1 || r.right > box.right + 1)) return true;
+  }
+  return false;
+}
+
 /** The specimen of a component once in each theme the card shows: its own theme, or the page's. */
 function columnsOf(c: Component): HTMLElement {
   const columns = document.createElement("div");
   columns.className = "g-themes";
+  fitting.observe(columns);
   const theme = settingsOf(c.name).theme ?? look.theme;
   for (const each of theme === "both" ? THEMES : [theme]) {
     const column = document.createElement("div");
@@ -286,6 +318,8 @@ function columnsOf(c: Component): HTMLElement {
     column.setAttribute("aria-label", `${capital(each)} theme`);
     column.setAttribute("role", "group");
     column.append(cell(c, each));
+    // A script may draw the specimen later (a calendar its month): measured again when it grows.
+    if (column.firstElementChild) fitting.observe(column.firstElementChild);
     columns.append(column);
   }
   return columns;
@@ -295,9 +329,16 @@ function columnsOf(c: Component): HTMLElement {
 function card(c: Component): HTMLElement {
   const article = document.createElement("article");
   article.className = "card g-component";
-  if (needsFrame(specimenOf(c)) || specimenOf(c).layout === "page") article.classList.add("g-wide");
+  if (needsFrame(specimenOf(c)) || specimenOf(c).layout === "page") {
+    article.classList.add("g-wide");
+    article.dataset["wide"] = "always";
+  }
   article.id = c.name;
   article.dataset["category"] = c.category;
+  // A card is laid out once it comes into view (content-visibility): measured then.
+  article.addEventListener("contentvisibilityautostatechange", (event) => {
+    if (!(event as Event & { skipped: boolean }).skipped) fit(article);
+  });
   article.setAttribute("aria-labelledby", `${c.name}-title`);
   article.tabIndex = -1;
   const body = document.createElement("div");

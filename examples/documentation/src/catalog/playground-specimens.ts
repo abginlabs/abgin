@@ -209,12 +209,8 @@ ${SCROLL}`,
     <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
   </div>
 </div>`,
-    css: `[role="toolbar"] {
+    css: `[aria-label="Narrow bar"] {
   container-type: inline-size;
-  inline-size: 32rem;
-  max-inline-size: 100%;
-}
-[aria-label="Narrow bar"] {
   inline-size: 12rem;
 }`,
     // What @abgin/ui/button sets on the three buttons of the feedback row.

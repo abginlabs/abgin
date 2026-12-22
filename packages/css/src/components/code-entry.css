@@ -425,6 +425,16 @@
     --ab-code-entry-height: 4.5rem;
     --ab-code-entry-font-size: 2.25rem;
   }
+  /* Reflow (WCAG 1.4.10): in a narrow window every size but xs takes the small boxes, so six of them and a dash between
+     groups fit in 320 px. */
+  @media (max-width: 30rem) {
+    .code-entry:not(.code-entry-xs) {
+      --ab-code-entry-box: 2.25rem;
+      --ab-code-entry-height: 2.75rem;
+      --ab-code-entry-gap: var(--ab-gap-tight);
+      --ab-code-entry-font-size: 1.25rem;
+    }
+  }
 
   @media (prefers-contrast: more) {
     .code-entry {
