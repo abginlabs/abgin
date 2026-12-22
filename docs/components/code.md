@@ -41,6 +41,19 @@ The [annotated source example](../../examples/documentation/code.html#code) show
 | Anything | Code doesn't move. Long lines scroll inside the block |
 | Copy | The copy button presses like any [button](button.md) |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-code-block-depth`, `--ab-code-block-edge`, `--ab-code-block-face`, `--ab-code-block-fill`, `--ab-code-block-padding` | Unset | The code: its shadow, outline, painted face, fill color and inner space |
+| `--ab-code-caption-fill`, `--ab-code-caption-ink-shadow`, `--ab-code-caption-line`, `--ab-code-caption-tracking`, `--ab-code-caption-weight` | Unset | The caption: its fill color, letter shadow, line, letter spacing and font weight |
+| `--ab-code-inline-depth`, `--ab-code-inline-fill` | Unset | The inline: its shadow and fill color |
+| `--ab-code-line-highlight-depth`, `--ab-code-line-highlight-fill` | Unset | The line highlight: its shadow and fill color |
+| `--ab-code-scroll-depth`, `--ab-code-scroll-fill`, `--ab-code-scroll-radius` | Unset | The scroll: its shadow, fill color and corners |
+
 ## Do and don't
 
 | Do | Don't |

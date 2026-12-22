@@ -39,6 +39,15 @@ The default color is primary.
 | `--ab-link-color` | primary | The color. The color classes set it |
 | `--ab-link-text` | the color, deep enough to read | The color of the text as drawn |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-link-line` | Unset | The link: its line |
+
 ## Do and don't
 
 | Do | Don't |

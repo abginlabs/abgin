@@ -100,6 +100,16 @@ A footer with a shade of its own, across the whole page:
 }
 ```
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-footer-bottom-depth` | Unset | The bottom: its shadow |
+| `--ab-footer-depth` | Unset | The footer: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

@@ -58,6 +58,15 @@ With reduced motion it appears at once.
 | `--ab-empty-state-max` | `24rem` | The widest a line of text gets |
 | `--ab-empty-state-min` | `auto` | The least height. Set it to `100%` to center it in the space of an empty list |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-empty-state-icon-box-sizing`, `--ab-empty-state-icon-depth`, `--ab-empty-state-icon-face`, `--ab-empty-state-icon-fill`, `--ab-empty-state-icon-filter`, `--ab-empty-state-icon-ink`, `--ab-empty-state-icon-padding`, `--ab-empty-state-icon-radius` | Unset | The icon: its box sizing, shadow, painted face, fill color, filter, letter color, inner space and corners |
+
 ## Do and don't
 
 | Do | Don't |

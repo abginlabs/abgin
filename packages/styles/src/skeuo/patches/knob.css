@@ -95,9 +95,7 @@
   }
   /* The pointer: a lit line of the color. */
   [data-style="skeuo"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
-    --ab-knob-input--webkit-slider-thumb-filter: drop-shadow(
-      0 0 2px color-mix(in oklab, var(--ab-knob-fill) 80%, transparent)
-    );
+    --ab-knob-thumb-filter: drop-shadow(0 0 2px color-mix(in oklab, var(--ab-knob-fill) 80%, transparent));
   }
   [data-style="skeuo"] .knob[data-abgin-knob] .knob-input:focus-visible {
     --ab-knob-input-depth:

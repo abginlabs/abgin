@@ -69,6 +69,16 @@ Element: `<input type="color">` for a well, `<input type="radio">` for a swatch.
 | `--ab-color-well-surface` | `--ab-color-base-100` | The color of the gap in Firefox; set it to the color of the surface under the well |
 | `--ab-color-well-target` | `--ab-target-min`, `--ab-target-coarse` for touch | How far the target reaches around a small well |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-color-well-after-depth` | Unset | Its ::after part: its shadow |
+| `--ab-color-well-depth` | Unset | The color well: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

@@ -288,6 +288,15 @@ The numbers of the counter follow the nearest `lang`, so a page in Persian shows
 
 The box follows the [tokens of an input](input.md#customize-it).
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-input-group-focus-motion` | Unset | The input group: its motion when focused |
+
 ## Do and don't
 
 | Do | Don't |

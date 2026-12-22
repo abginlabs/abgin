@@ -158,6 +158,16 @@ flat and fades out at the top and bottom.
 
 A wheel centers its text. For a wheel of words, such as months, set `text-align: start` on it so they line up.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-picker-before-depth` | Unset | Its ::before part: its shadow |
+| `--ab-picker-depth`, `--ab-picker-face`, `--ab-picker-fill`, `--ab-picker-radius` | Unset | The picker: its shadow, painted face, fill color and corners |
+
 ## Do and don't
 
 | Do | Don't |

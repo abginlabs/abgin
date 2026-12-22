@@ -79,6 +79,16 @@ Neumorphism sinks a pressed or chosen tile into the page inside its ring, and Cl
 | `--ab-tile-padding`, `--ab-tile-gap` | 0.75rem and `--ab-gap-related` (8px) at md | The space inside the tile, and between the picture and the label |
 | `--ab-tile-font-size` | the small text size | The label |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tile-depth`, `--ab-tile-face`, `--ab-tile-ink-shadow`, `--ab-tile-motion`, `--ab-tile-origin`, `--ab-tile-transform`, `--ab-tile-translate` | Unset | The tile: its shadow, painted face, letter shadow, motion, transform origin, transform and shift |
+| `--ab-tile-outline-depth` | Unset | The outline: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

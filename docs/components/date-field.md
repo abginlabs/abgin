@@ -176,6 +176,15 @@ With reduced motion the panel and the sheet appear at once, and nothing grows or
 | `--ab-date-field-radius` | `--ab-radius-container` | The corners of the panel |
 | `--ab-date-field-bg`, `--ab-date-field-fg`, `--ab-date-field-border`, `--ab-date-field-shadow` | the overlay surface | The colors and shadow of the panel |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-date-field-face` | Unset | The date field: its painted face |
+
 ## Do and don't
 
 | Do | Don't |

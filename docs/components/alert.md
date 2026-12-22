@@ -54,6 +54,16 @@ A message that arrives later, after something happened, belongs in a [toast](toa
 | `--ab-alert-padding-block`, `--ab-alert-padding-inline` | `12px`, `16px` | The space inside |
 | `--ab-alert-radius` | `--ab-radius-control` | The corners |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-alert-depth`, `--ab-alert-face` | Unset | The alert: its shadow and painted face |
+| `--ab-alert-icon-box-sizing`, `--ab-alert-icon-depth`, `--ab-alert-icon-face`, `--ab-alert-icon-fill`, `--ab-alert-icon-ink`, `--ab-alert-icon-padding`, `--ab-alert-icon-radius` | Unset | The icon: its box sizing, shadow, painted face, fill color, letter color, inner space and corners |
+
 ## Do and don't
 
 | Do | Don't |

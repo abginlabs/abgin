@@ -88,6 +88,15 @@ A cover that runs from edge to edge of the screen:
 }
 ```
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-hero-media-depth` | Unset | The media: its shadow |
+
 ## Do and don't
 
 | Do | Don't |
