@@ -281,6 +281,26 @@
      the color in it, outline a ring and a label of its color. The body (--jl-face) is the fill, so the page shows
      through in the transparent mode. A hover makes it glow more; pressed, it squashes from the bottom
      (--ab-press-squish), and let go it springs up past its shape and wobbles (the engine). */
+  /* Things that hold content (the container slots): a still jelly panel, with no edge; in the transparent mode the page
+     shows through, blurred. A colored card and the soft look are tinted with the color; the outline look is a slab
+     with a faint ring of the color. On a tint the quiet text is a little stronger, so it stays legible in dark. */
+  [data-style="jelly"] :--container {
+    --ab-surface-container-backdrop: var(--jl-panel-blur);
+    --ab-container-edge-color: transparent;
+    --ab-container-fill-color: var(--jl-tint);
+    --ab-container-fill-soft: var(--jl-tint, var(--jl-well));
+    --ab-container-depth-soft: var(--jl-still);
+    --ab-container-fill-outline: var(--jl-slab);
+    --ab-container-edge-outline: color-mix(in oklab, var(--ab-part-color, var(--ab-color-primary)) 20%, transparent);
+    --ab-container-depth-outline: var(--jl-still-sm);
+    --ab-container-media-radius: calc(var(--ab-radius-container) * 0.75);
+    --ab-color-muted: color-mix(
+      in oklab,
+      light-dark(var(--jl-soft-ink), oklch(90% 0.03 290)) calc(var(--ab-part-tinted, 0) * 100%),
+      var(--jl-soft-ink)
+    );
+  }
+
   [data-style="jelly"] :--control {
     --jl-give: var(--ab-press-give, 1);
     --ab-control-radius: var(--jl-pill);

@@ -214,6 +214,42 @@
      color's light in its face; outline a line of the color and no glow; ghost and link are printed on the plate, and a
      ghost toggle that is on sits in a slot cut into it. Pressed, a key travels 2px down, its side shrinks to 1px and a
      shade falls inside, then it clicks back on the firm spring; a toggle that is on rests down. */
+  /* Things that hold content (the container slots): a machined plate fixed on the chassis, with a lit top edge, the
+     grain and the sheen. A colored card and the soft look have a little of the color's light in the plate, which comes
+     through the face, so it keeps the light from the top; the outline look is a plate with a fine line of the color.
+     A picture sits in a recess cut into the plate. */
+  [data-style="skeuo"] :--container {
+    --ab-container-edge-color: transparent;
+    --ab-container-fill-color: color-mix(
+      in oklab,
+      var(--ab-part-color, var(--ab-color-primary)) 10%,
+      var(--sk-plate-face)
+    );
+    --ab-container-face:
+      var(--sk-grain), var(--sk-sheen),
+      linear-gradient(
+        color-mix(in oklab, var(--sk-plate-top) 60%, var(--ab-part-fill, var(--sk-plate-face))),
+        color-mix(in oklab, var(--sk-plate-bottom) 60%, var(--ab-part-fill, var(--sk-plate-face)))
+      );
+    --ab-container-fill-soft: color-mix(
+      in oklab,
+      var(--ab-part-color, var(--ab-color-neutral)) 8%,
+      var(--sk-plate-face)
+    );
+    --ab-container-face-soft: var(--sk-plate-image);
+    --ab-container-depth-soft: var(--sk-plate-sm);
+    --ab-container-fill-outline: var(--sk-plate-face);
+    --ab-container-edge-outline: color-mix(
+      in oklab,
+      var(--ab-part-color, var(--ab-color-border-strong)) 45%,
+      transparent
+    );
+    --ab-container-face-outline: var(--sk-plate-image);
+    --ab-container-depth-outline: var(--sk-plate-sm);
+    --ab-container-media-radius: calc(var(--ab-radius-container) * 0.6);
+    --ab-container-media-depth: var(--sk-sink-sm);
+  }
+
   [data-style="skeuo"] :--control {
     --ab-control-text-scale: 0.86;
     --ab-control-weight: var(--ab-weight-bold);
@@ -488,10 +524,10 @@
     --sk-tint: color-mix(in oklab, var(--ab-color-neutral) 8%, var(--sk-key));
   }
 
-  /* Plates carry the grain and the sheen. Weaker than any patch, so a plate that paints its own face keeps it. */
+  /* Plates carry the grain and the sheen. Weaker than any patch, so a plate that paints its own face keeps it. A card
+     takes its face from the container slots (above). */
   [data-style="skeuo"]
     :where(
-      .card:not(.card-soft, .card-outline),
       .stat,
       .modal-box,
       .sheet,

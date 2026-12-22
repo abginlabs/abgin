@@ -61,6 +61,7 @@
        Standard. The face and the shade of the label follow the kind of button (below); its height, --ab-lift,
        follows its state, and a style draws its depth from it. */
     --ab-private-btn-face: var(--ab-control-face);
+    --ab-private-btn-paint: var(--ab-control-paint);
     --ab-private-btn-ink-shadow: var(--ab-control-ink-shadow);
     --ab-private-btn-rest: var(--ab-control-lift, 1);
     --ab-private-btn-depth: var(
@@ -106,7 +107,7 @@
     background-color: color-mix(
       in oklab,
       var(--ab-btn-fg) var(--ab-private-state-mix),
-      var(--ab-control-paint, var(--ab-btn-bg))
+      var(--ab-private-btn-paint, var(--ab-btn-bg))
     );
     background-image: var(--ab-private-btn-face, revert-layer);
     box-shadow: var(--ab-private-btn-depth), var(--ab-btn-shadow);
@@ -369,6 +370,8 @@
     --ab-btn-fg: var(--ab-control-flat-on-ink, var(--ab-btn-text, var(--ab-color-base-content)));
     --ab-private-btn-add: var(--ab-control-flat-on-depth, 0 0 transparent);
     --ab-private-state-mix: var(--ab-control-flat-on-mix, calc(var(--ab-state-active-mix) * 100%));
+    /* Its well is its fill, even where a style paints the buttons with a face only. */
+    --ab-private-btn-paint: initial;
   }
   .btn-link {
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));

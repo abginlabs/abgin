@@ -58,6 +58,27 @@ export const CONTROL_SLOTS: ReadonlySet<string> = new Set(
   ].map((slot) => `--ab-control-${slot}`),
 );
 
+/** The container slots: a style fills them in on the container role, and the card reads them. Unset, each is
+    Standard. */
+export const CONTAINER_SLOTS: ReadonlySet<string> = new Set(
+  [
+    "depth-outline",
+    "depth-soft",
+    "edge-color",
+    "edge-outline",
+    "face",
+    "face-outline",
+    "face-soft",
+    "fill-color",
+    "fill-outline",
+    "fill-soft",
+    "glow-color",
+    "media-depth",
+    "media-radius",
+    "ring-outline",
+  ].map((slot) => `--ab-container-${slot}`),
+);
+
 /** The numbers and colors a component gives a style to read. Registered without inheritance, so what sits inside a part
     (a badge, a bead) never reads its part's. */
 export const PART_TOKENS: readonly string[] = [

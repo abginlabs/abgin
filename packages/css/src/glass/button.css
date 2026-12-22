@@ -84,7 +84,7 @@
     background-color: color-mix(
       in oklab,
       var(--ab-btn-fg) calc(var(--ab-private-state-mix) - var(--ab-private-btn-press) * var(--ab-private-btn-lift)),
-      var(--ab-control-paint, var(--ab-btn-bg))
+      var(--ab-private-btn-paint, var(--ab-btn-bg))
     );
     background-image: var(--ab-private-btn-glow, var(--ab-private-btn-face));
   }
