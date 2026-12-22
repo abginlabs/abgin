@@ -60,26 +60,38 @@
   [data-style="jelly"] [data-theme] {
     /* The page, the panels on it, the wells set into them (grooves are the small, deeper ones: tracks, empty checks),
        and clear jelly, the color of plain pieces. In dark, panels and clear jelly are denser than in light, so light
-       text on them stays readable over a bright page. */
-    --jl-page: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
+       text on them stays readable over a bright page. Made from the theme; with Jelly's own theme the values in the
+       theme block below are exact. */
+    --jl-page: var(--ab-color-base-100);
+    --jl-slab-solid: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), white 88%),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
+    );
     --jl-slab: light-dark(
-      oklch(99.6% 0.006 265 / var(--jl-panel-a)),
-      oklch(27% 0.05 278 / calc(var(--jl-panel-a) * 0.7 + 0.3))
+      oklch(from var(--jl-slab-solid) l c h / var(--jl-panel-a)),
+      oklch(from var(--jl-slab-solid) l c h / calc(var(--jl-panel-a) * 0.7 + 0.3))
     );
-    --jl-well: light-dark(oklch(93.4% 0.022 265 / var(--jl-panel-a)), oklch(16.5% 0.04 278 / var(--jl-panel-a)));
-    --jl-groove: light-dark(oklch(90.5% 0.03 265), oklch(15% 0.04 278));
+    --jl-well: oklch(from var(--ab-color-base-200) l c h / var(--jl-panel-a));
+    --jl-groove: color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300));
+    --jl-clear-solid: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), white 70%),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 20%)
+    );
     --jl-clear: light-dark(
-      oklch(99% 0.008 265 / var(--jl-clear-a)),
-      oklch(37% 0.06 278 / calc(var(--jl-clear-a) * 0.3 + 0.7))
+      oklch(from var(--jl-clear-solid) l c h / var(--jl-clear-a)),
+      oklch(from var(--jl-clear-solid) l c h / calc(var(--jl-clear-a) * 0.3 + 0.7))
     );
-    --jl-ink: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
-    --jl-soft-ink: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
+    --jl-ink: var(--ab-color-base-content);
+    --jl-soft-ink: var(--ab-color-muted);
+    --jl-tint-dark: color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%);
+    --jl-tinted-ink: color-mix(in oklab, var(--ab-color-base-content) 92%, var(--ab-color-primary));
+    --jl-rating-empty: color-mix(in oklab, var(--ab-color-border-strong) 60%, var(--ab-color-base-100));
 
     /* The shadow under panels, the wet light on their rims, a soft shade, a deeper one for wells. */
-    --jl-drop: light-dark(oklch(45% 0.12 270 / 0.2), oklch(3% 0.02 278 / 0.6));
+    --jl-drop: light-dark(color-mix(in oklab, var(--ab-color-primary) 20%, transparent), oklch(3% 0 0 / 0.6));
     --jl-hi: light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.14));
-    --jl-lo: light-dark(oklch(50% 0.1 270 / 0.12), oklch(0% 0 0 / 0.3));
-    --jl-lo-deep: light-dark(oklch(45% 0.1 270 / 0.24), oklch(0% 0 0 / 0.55));
+    --jl-lo: light-dark(color-mix(in oklab, var(--ab-color-primary) 12%, transparent), oklch(0% 0 0 / 0.3));
+    --jl-lo-deep: light-dark(color-mix(in oklab, var(--ab-color-primary) 24%, transparent), oklch(0% 0 0 / 0.55));
     --jl-rim: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.1));
 
     /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
@@ -117,38 +129,6 @@
       oklch(100% 0 0 / 0) 2.75rem
     );
 
-    /* Jelly's colors: deep and saturated, so a white label reads on them in both themes and both modes. */
-    --ab-color-primary: oklch(49.5% 0.2 260);
-    --ab-color-primary-content: oklch(99% 0.01 260);
-    --ab-color-secondary: oklch(53% 0.22 352);
-    --ab-color-secondary-content: oklch(99% 0.01 352);
-    --ab-color-accent: oklch(51% 0.23 300);
-    --ab-color-accent-content: oklch(99% 0.01 300);
-    --ab-color-info: oklch(47% 0.11 225);
-    --ab-color-info-content: oklch(99% 0.01 225);
-    --ab-color-success: oklch(46.5% 0.15 150);
-    --ab-color-success-content: oklch(99% 0.01 150);
-    --ab-color-warning: oklch(80% 0.16 72);
-    --ab-color-warning-content: oklch(26% 0.07 60);
-    --ab-color-error: oklch(52.5% 0.21 25);
-    --ab-color-error-content: oklch(99% 0.01 25);
-    --ab-color-neutral: light-dark(oklch(38% 0.05 272), oklch(86% 0.03 275));
-    --ab-color-neutral-content: light-dark(oklch(99% 0.01 272), oklch(22% 0.05 275));
-    /* As text, each color takes some ink, so it reads at AA on the page and on its own tint; warning is too light for
-       text: more than half ink. The shares are below, with the tints. */
-
-    /* The page and its surfaces. */
-    --ab-color-base-100: var(--jl-page);
-    --ab-color-base-200: light-dark(oklch(93.4% 0.022 265), oklch(16.5% 0.04 278));
-    --ab-color-base-300: light-dark(oklch(89% 0.03 265), oklch(13% 0.035 278));
-    --ab-color-base-content: var(--jl-ink);
-    --ab-color-muted: var(--jl-soft-ink);
-    --ab-color-border: light-dark(oklch(89% 0.03 265), oklch(34% 0.05 278));
-    --ab-color-border-strong: light-dark(oklch(78% 0.05 265), oklch(46% 0.06 278));
-    --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
-    --ab-connector-color: var(--ab-color-border-strong);
-    --ab-color-scrim: light-dark(oklch(35% 0.08 270 / 0.3), oklch(5% 0.03 278 / 0.6));
-
     /* How high raised surfaces look: every component's own shadow comes from these. */
     --ab-elevation-1: var(--jl-still-xs);
     --ab-elevation-2: var(--jl-still-sm);
@@ -173,6 +153,73 @@
         oklch(90% 0.09 165 / 0) 70%
       );
     background-attachment: fixed;
+  }
+
+  /* Jelly's own colors: its theme. @abgin/styles/themes/jelly.css gives them as data-theme="jelly" and "jelly-dark",
+     for any style. A Jelly region takes them by itself while its theme is a built-in one (light, dark, auto) or Jelly's;
+     with any other theme, that theme's colors make the jelly. The --jl- values are the jelly of these colors, exact. */
+  :--theme {
+    --jl-page: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
+    --jl-slab-solid: light-dark(oklch(99.6% 0.006 265), oklch(27% 0.05 278));
+    --jl-slab: light-dark(
+      oklch(99.6% 0.006 265 / var(--jl-panel-a)),
+      oklch(27% 0.05 278 / calc(var(--jl-panel-a) * 0.7 + 0.3))
+    );
+    --jl-well: light-dark(oklch(93.4% 0.022 265 / var(--jl-panel-a)), oklch(16.5% 0.04 278 / var(--jl-panel-a)));
+    --jl-groove: light-dark(oklch(90.5% 0.03 265), oklch(15% 0.04 278));
+    --jl-clear-solid: light-dark(oklch(99% 0.008 265), oklch(37% 0.06 278));
+    --jl-clear: light-dark(
+      oklch(99% 0.008 265 / var(--jl-clear-a)),
+      oklch(37% 0.06 278 / calc(var(--jl-clear-a) * 0.3 + 0.7))
+    );
+    --jl-ink: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
+    --jl-soft-ink: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
+    --jl-drop: light-dark(oklch(45% 0.12 270 / 0.2), oklch(3% 0.02 278 / 0.6));
+    --jl-lo: light-dark(oklch(50% 0.1 270 / 0.12), oklch(0% 0 0 / 0.3));
+    --jl-lo-deep: light-dark(oklch(45% 0.1 270 / 0.24), oklch(0% 0 0 / 0.55));
+    --jl-tint-dark: oklch(30% 0.04 278);
+    --jl-tinted-ink: oklch(90% 0.03 290);
+    --jl-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
+
+    /* Jelly's colors: deep and saturated, so a white label reads on them in both themes and both modes. */
+    --ab-color-primary: oklch(49.5% 0.2 260);
+    --ab-color-primary-content: oklch(99% 0.01 260);
+    --ab-color-secondary: oklch(53% 0.22 352);
+    --ab-color-secondary-content: oklch(99% 0.01 352);
+    --ab-color-accent: oklch(51% 0.23 300);
+    --ab-color-accent-content: oklch(99% 0.01 300);
+    --ab-color-info: oklch(47% 0.11 225);
+    --ab-color-info-content: oklch(99% 0.01 225);
+    --ab-color-success: oklch(46.5% 0.15 150);
+    --ab-color-success-content: oklch(99% 0.01 150);
+    --ab-color-warning: oklch(80% 0.16 72);
+    --ab-color-warning-content: oklch(26% 0.07 60);
+    --ab-color-error: oklch(52.5% 0.21 25);
+    --ab-color-error-content: oklch(99% 0.01 25);
+    --ab-color-neutral: light-dark(oklch(38% 0.05 272), oklch(86% 0.03 275));
+    --ab-color-neutral-content: light-dark(oklch(99% 0.01 272), oklch(22% 0.05 275));
+    /* As text, each color takes some ink, so it reads at AA on the page and on its own tint; warning is too light for
+       text: more than half ink. The shares are below, with the tints. */
+
+    /* The page and its surfaces. */
+    --ab-color-base-100: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
+    --ab-color-base-200: light-dark(oklch(93.4% 0.022 265), oklch(16.5% 0.04 278));
+    --ab-color-base-300: light-dark(oklch(89% 0.03 265), oklch(13% 0.035 278));
+    --ab-color-base-content: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
+    --ab-color-muted: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
+    --ab-color-border: light-dark(oklch(89% 0.03 265), oklch(34% 0.05 278));
+    --ab-color-border-strong: light-dark(oklch(78% 0.05 265), oklch(46% 0.06 278));
+    --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
+    --ab-connector-color: var(--ab-color-border-strong);
+    --ab-color-scrim: light-dark(oklch(35% 0.08 270 / 0.3), oklch(5% 0.03 278 / 0.6));
+    --ab-private-ink-primary: calc(30% + 40% * var(--ab-private-dark));
+    --ab-private-ink-secondary: calc(30% + 40% * var(--ab-private-dark));
+    --ab-private-ink-accent: calc(30% + 40% * var(--ab-private-dark));
+    --ab-private-ink-info: calc(30% + 40% * var(--ab-private-dark));
+    --ab-private-ink-success: calc(30% + 40% * var(--ab-private-dark));
+    --ab-private-ink-warning: max(60%, calc(30% + 40% * var(--ab-private-dark)));
+    --ab-private-ink-error: calc(30% + 40% * var(--ab-private-dark));
+    --ab-private-ink-neutral: calc(30% + 40% * var(--ab-private-dark));
   }
 
   /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none). --jl-height
@@ -300,7 +347,7 @@
     --ab-container-media-radius: calc(var(--ab-radius-container) * 0.75);
     --ab-color-muted: color-mix(
       in oklab,
-      light-dark(var(--jl-soft-ink), oklch(90% 0.03 290)) calc(var(--ab-part-tinted, 0) * 100%),
+      light-dark(var(--jl-soft-ink), var(--jl-tinted-ink)) calc(var(--ab-part-tinted, 0) * 100%),
       var(--jl-soft-ink)
     );
   }
@@ -536,8 +583,8 @@
        (shadow and backdrop only). Clear jelly slabs floating high; in the transparent mode the page shows through,
        blurred. */
     --ab-surface-overlay-fill: light-dark(
-      oklch(99.6% 0.006 265 / calc(var(--jl-panel-a) * 0.5 + 0.5)),
-      oklch(27% 0.05 278 / calc(var(--jl-panel-a) * 0.4 + 0.6))
+      oklch(from var(--jl-slab-solid) l c h / calc(var(--jl-panel-a) * 0.5 + 0.5)),
+      oklch(from var(--jl-slab-solid) l c h / calc(var(--jl-panel-a) * 0.4 + 0.6))
     );
     --ab-surface-overlay-edge: transparent;
     --ab-surface-overlay-shadow: var(--jl-still-lg);
@@ -604,7 +651,7 @@
     --ab-private-ink-warning: max(60%, var(--jl-ink-all));
     --ab-private-ink-error: var(--jl-ink-all);
     --ab-private-ink-neutral: var(--jl-ink-all);
-    --jl-tint-base: light-dark(var(--jl-clear), oklch(30% 0.04 278 / var(--jl-clear-a)));
+    --jl-tint-base: light-dark(var(--jl-clear), oklch(from var(--jl-tint-dark) l c h / var(--jl-clear-a)));
   }
   [data-style="jelly"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
     --jl-tint: light-dark(
