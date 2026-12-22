@@ -1,9 +1,1 @@
-/* Sheet, Skeuo: a raised plate with a bevel, rising from the bottom. The grabber is a short groove cut into it. The
-   buttons are buttons, with the buttons' look. */
-
-@layer abgin.design {
-  [data-style="skeuo"] .sheet-grabber {
-    background-color: var(--sk-groove);
-    box-shadow: var(--sk-sink-sm);
-  }
-}
+/* Sheet, Skeuo: its look is on the roles and the values of skeuo.css. */

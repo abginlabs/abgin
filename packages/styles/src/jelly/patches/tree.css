@@ -10,13 +10,4 @@
   [data-style="jelly"] .tree-item {
     border-radius: var(--ab-radius-control);
   }
-  [data-style="jelly"] .tree-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
-    --ab-private-tree-item: color-mix(in oklab, var(--ab-tree-color, var(--ab-color-primary)) 14%, var(--jl-slab));
-    box-shadow: var(--jl-chosen);
-    color: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--jl-ink-share),
-      var(--ab-tree-color, var(--ab-color-primary))
-    );
-  }
 }

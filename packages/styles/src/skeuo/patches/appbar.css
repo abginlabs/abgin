@@ -1,11 +1,1 @@
-/* App bar, Skeuo: its buttons are buttons, with the buttons' look; a group of them sits in a slot cut into the
-   plate. */
-
-@layer abgin.design {
-  [data-style="skeuo"] .appbar-group {
-    --ab-appbar-shadow: var(--sk-sink-sm);
-    gap: var(--ab-gap-tight);
-    padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
-    background-image: none;
-  }
-}
+/* Appbar, Skeuo: its look is on the roles and the values of skeuo.css. */

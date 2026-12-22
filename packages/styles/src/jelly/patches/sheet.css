@@ -1,9 +1,1 @@
-/* Sheet, Jelly: a still jelly panel rising from the bottom. The grabber is a little groove. The buttons are buttons,
-   with the buttons' look. */
-
-@layer abgin.design {
-  [data-style="jelly"] .sheet-grabber {
-    background-color: var(--jl-groove);
-    box-shadow: var(--jl-sink-sm);
-  }
-}
+/* Sheet, Jelly: its look is on the roles and the values of jelly.css. */

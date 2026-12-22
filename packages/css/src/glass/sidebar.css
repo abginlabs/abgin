@@ -11,7 +11,7 @@
     --ab-sidebar-item-bg: color-mix(
       in oklab,
       currentcolor calc(var(--ab-state-soft-mix) * var(--ab-private-gw) * 100%),
-      var(--ab-sidebar-current-bg)
+      var(--ab-private-sidebar-current)
     );
   }
 }

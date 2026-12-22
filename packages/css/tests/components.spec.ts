@@ -13,7 +13,7 @@ import {
   type PublishedComponent,
 } from "../scripts/components.ts";
 import { prefixCss } from "../scripts/prefix.ts";
-import { CONTAINER_SLOTS, CONTROL_SLOTS, MOTION_SLOTS, PART_TOKENS } from "./contract.ts";
+import { CONTAINER_SLOTS, CONTROL_SLOTS, ITEM_SLOTS, MOTION_SLOTS, PART_SLOTS, PART_TOKENS } from "./contract.ts";
 
 /** A transition through a private motion value that a style may give (the Look Contract), `var(--ab-private-…-motion, …)`:
     the Standard one it falls back to. What a style gives is checked with the motion tests. */
@@ -554,7 +554,12 @@ describe("component stylesheets", () => {
       const css = file(`components/${name}.css`);
       const own = declared(css);
       const missing = [...needed(css)].filter(
-        (p) => !own.has(p) && !shared.has(p) && !CONTROL_SLOTS.has(p) && !CONTAINER_SLOTS.has(p),
+        (p) =>
+          !own.has(p) &&
+          !shared.has(p) &&
+          ![CONTROL_SLOTS, CONTAINER_SLOTS, ITEM_SLOTS, PART_SLOTS].some((slots) => slots.has(p)) &&
+          // A panel's own face, which a style may give it (shared/panel.css).
+          p !== `--ab-${name.replace(/-(list|menu|panel)$/, "")}-face`,
       );
       // A value that is meant to be invalid until a modifier sets it is declared as `initial` by its component. The
       // slots of the Look Contract (contract.ts) are unset until a style fills them in, and each one unset is Standard.

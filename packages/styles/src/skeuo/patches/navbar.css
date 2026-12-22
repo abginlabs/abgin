@@ -1,18 +1,1 @@
-/* Navbar, Skeuo: a plate strip (the bar slot). The current link is a small key, its label lit in the primary color. */
-
-@layer abgin.design {
-  [data-style="skeuo"] .navbar-link[aria-current]:not([aria-current="false"]) {
-    background-color: var(--sk-key);
-    background-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
-    box-shadow:
-      inset 0 1px 0 var(--sk-hi),
-      0 0 0 1px var(--sk-edge),
-      0 2px 0 var(--sk-side),
-      0 3px 4px -2px var(--sk-drop);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
-    text-shadow: 0 0 8px color-mix(in oklab, var(--ab-color-primary) 45%, transparent);
-  }
-  [data-style="skeuo"] .navbar-link[aria-current]:not([aria-current="false"])::after {
-    display: none;
-  }
-}
+/* Navbar, Skeuo: its look is on the roles and the values of skeuo.css. */

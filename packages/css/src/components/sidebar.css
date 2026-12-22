@@ -22,12 +22,9 @@
     --ab-sidebar-radius: 0;
     --ab-sidebar-item-radius: max(var(--ab-radius-indicator), calc(var(--ab-sidebar-radius) - var(--ab-sidebar-inset)));
     --ab-sidebar-item-bg: transparent;
-    --ab-sidebar-current-bg: color-mix(
-      in oklab,
-      var(--ab-sidebar-color, var(--ab-color-primary)) calc(var(--ab-state-soft-mix) * 100%),
-      transparent
-    );
-    --ab-sidebar-current-fg: inherit;
+    /* Unset, the current item takes the look a style gives a chosen item, or Standard's soft wash. */
+    --ab-sidebar-current-bg: initial;
+    --ab-sidebar-current-fg: initial;
     --ab-sidebar-brand-size: calc(var(--ab-sidebar-height) * 1.2);
     /* Icons from the icon component take this size, unless one has a size class of its own. */
     --ab-icon-size: var(--ab-sidebar-icon-size);
@@ -159,10 +156,25 @@
   }
   /* The current page: a line and the weight besides the soft wash, as in a menu. */
   .sidebar-item:where([aria-current]:not([aria-current="false"])) {
-    --ab-sidebar-item-bg: var(--ab-sidebar-current-bg);
+    --ab-private-sidebar-current: var(
+      --ab-sidebar-current-bg,
+      var(
+        --ab-item-chosen-fill,
+        color-mix(
+          in oklab,
+          var(--ab-sidebar-color, var(--ab-color-primary)) calc(var(--ab-state-soft-mix) * 100%),
+          transparent
+        )
+      )
+    );
+    --ab-sidebar-item-bg: var(--ab-private-sidebar-current);
+    --ab-part-color: var(--ab-sidebar-color);
 
-    color: var(--ab-sidebar-current-fg);
+    color: var(--ab-sidebar-current-fg, var(--ab-item-chosen-ink, inherit));
     font-weight: var(--ab-weight-semibold);
+    background-image: var(--ab-item-chosen-face, none);
+    box-shadow: var(--ab-item-chosen-depth, none);
+    text-shadow: var(--ab-item-chosen-ink-shadow, none);
   }
   .sidebar-item:where([aria-current]:not([aria-current="false"]))::before {
     content: "";

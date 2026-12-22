@@ -69,6 +69,18 @@ export interface Component extends ComponentMeta {
   readonly defaults?: Defaults;
   /** Why the component does not take the colors or the sizes, in a sentence for the reader of the standard. */
   readonly exceptions?: Exceptions;
+  /**
+   * Parts that are not surfaces but that a style draws by their role (docs/LOOK_CONTRACT.md, section 3): `item`, a row
+   * or link of a list or bar that can be the chosen one.
+   */
+  readonly roles?: readonly LookRole[];
+}
+
+/** The roles of the Look Contract that are not surfaces. */
+export const LOOK_ROLES = ["item"] as const;
+export interface LookRole {
+  readonly selector: string;
+  readonly role: (typeof LOOK_ROLES)[number];
 }
 
 export type DefaultColor = (typeof SEMANTIC_ROLES)[number] | "none";
@@ -127,6 +139,11 @@ export function validate(meta: Component, file: string): void {
   }
   for (const s of meta.surfaces)
     if (!isOwn(s.selector.slice(1), meta)) problem(`surface ${s.selector} is not a class of ${meta.base}`);
+  for (const r of meta.roles ?? []) {
+    if (!(LOOK_ROLES as readonly string[]).includes(r.role)) problem(`unknown role "${r.role}"`);
+    if (!/^\.[a-z][a-z0-9-]*$/.test(r.selector) || !isOwn(r.selector.slice(1), meta))
+      problem(`role ${r.selector} is not a class of ${meta.base}`);
+  }
 }
 
 /** Whether a class belongs to the component. */
@@ -210,6 +227,7 @@ export interface PublishedComponent {
   readonly defaults: Defaults;
   readonly exceptions: Exceptions;
   readonly surfaces: ComponentMeta["surfaces"];
+  readonly roles: readonly LookRole[];
   /** JavaScript the component needs, and the entry point that has it (`@abgin/ui/tabs`). */
   readonly javascript: "none" | "optional" | "required";
   readonly module: string | null;
@@ -239,6 +257,7 @@ export function publish(meta: Component, glass: boolean): PublishedComponent {
     defaults: meta.defaults ?? {},
     exceptions: meta.exceptions ?? {},
     surfaces: meta.surfaces,
+    roles: meta.roles ?? [],
     javascript: meta.javascript ?? "none",
     module: meta.module ? `@abgin/ui/${meta.module}` : null,
     requires: meta.requires ?? [],

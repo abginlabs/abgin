@@ -1,11 +1,1 @@
-/* Combobox, Neumorphism: the field is a well (the slot), and the list is an overlay. The suggestion the arrow keys are
-   on is pressed into the list, in the primary color. */
-
-@layer abgin.design {
-  [data-style="neumorphism"] .combobox-option[aria-selected="true"] {
-    --ab-private-option: transparent;
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-xs);
-    color: var(--ab-color-primary);
-  }
-}
+/* Combobox, Neumorphism: its look is on the roles and the values of neumorphism.css. */

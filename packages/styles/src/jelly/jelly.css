@@ -301,6 +301,39 @@
     );
   }
 
+  /* A chosen item, in a list or a bar: a soft wash of its color on the slab, a ring, and its color near the ink. */
+  [data-style="jelly"] :--item {
+    --ab-item-chosen-fill: color-mix(in oklab, var(--ab-part-color, var(--ab-color-primary)) 14%, var(--jl-slab));
+    --ab-item-chosen-depth: var(--jl-chosen);
+    --ab-item-chosen-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--jl-ink-share),
+      var(--ab-part-color, var(--ab-color-primary))
+    );
+  }
+  /* Overlays: the groove of a handle, a field set into a palette as a well, and the marks of a state. */
+  [data-style="jelly"] :--overlay {
+    --ab-groove-fill: var(--jl-groove);
+    --ab-groove-depth: var(--jl-sink-sm);
+    --ab-well-fill: var(--jl-well);
+    --ab-well-depth: var(--jl-sink);
+    --ab-well-radius: var(--ab-radius-pill);
+    --ab-well-line: transparent;
+    --ab-well-inset: 1;
+    --ab-indicator-edge: transparent;
+    --ab-indicator-face: var(--jl-face-strong);
+    --ab-indicator-depth:
+      inset calc(1px * var(--jl-sx)) calc(1px * var(--jl-sy)) 1px oklch(100% 0 0 / 0.5),
+      inset calc(-1.5px * var(--jl-sx)) calc(-2px * var(--jl-sy)) 3px oklch(0% 0 0 / 0.15);
+  }
+  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller), and the
+     line under the current item inside its fill. */
+  [data-style="jelly"] :--bar {
+    --ab-well-depth-sm: var(--jl-sink-sm);
+    --ab-bar-item-mark-inset: 0.3em;
+    --ab-well-rim: 0.25rem;
+    --ab-well-gap: var(--ab-gap-tight);
+  }
   [data-style="jelly"] :--control {
     --jl-give: var(--ab-press-give, 1);
     --ab-control-radius: var(--jl-pill);

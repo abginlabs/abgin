@@ -45,6 +45,8 @@
     border: 0;
     border-inline-start: var(--ab-border-width) solid var(--ab-color-separator);
     min-block-size: 1em;
+    /* A style may catch light on the far side of the line, so it reads as a fine groove. */
+    box-shadow: var(--ab-border-width) 0 0 var(--ab-separator-light, transparent);
   }
   .toolbar:where([aria-orientation="vertical"]),
   .toolbar:where([aria-orientation="vertical"]) :where([role="group"]:not(.join)) {
@@ -58,6 +60,7 @@
   }
   .toolbar:where([aria-orientation="vertical"]) > :where([role="separator"]) {
     min-block-size: 0;
+    box-shadow: 0 var(--ab-border-width) 0 var(--ab-separator-light, transparent);
     border-inline-start: 0;
     border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
   }

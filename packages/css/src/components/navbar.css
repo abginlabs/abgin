@@ -84,27 +84,38 @@
     font-weight: var(--ab-weight-medium);
     text-decoration: none;
     overflow-wrap: anywhere;
+    background-color: var(--ab-private-navbar-link, transparent);
   }
   @media (hover: hover) {
     .navbar-link:where(:hover) {
-      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+      --ab-private-navbar-link: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
     }
   }
   .navbar-link:where(:active) {
-    background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+    --ab-private-navbar-link: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
   }
   /* The current page: a line and the weight besides the color, as a chosen tab. */
   .navbar-link:where([aria-current]:not([aria-current="false"])) {
-    color: var(--ab-navbar-current);
     font-weight: var(--ab-weight-bold);
+    /* The look of a chosen item (docs/LOOK_CONTRACT.md): a style may give it a fill, a face, a depth and its ink, and
+       a different one to an item in a bar. */
+    background-color: var(
+      --ab-bar-item-chosen-fill,
+      var(--ab-item-chosen-fill, var(--ab-private-navbar-link, transparent))
+    );
+    background-image: var(--ab-bar-item-chosen-face, var(--ab-item-chosen-face, none));
+    box-shadow: var(--ab-bar-item-chosen-depth, var(--ab-item-chosen-depth, none));
+    color: var(--ab-bar-item-chosen-ink, var(--ab-item-chosen-ink, var(--ab-navbar-current)));
+    text-shadow: var(--ab-bar-item-chosen-ink-shadow, var(--ab-item-chosen-ink-shadow, none));
   }
   .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
     content: "";
     position: absolute;
     inset-inline: calc(var(--ab-space) * 3);
-    inset-block-end: 0;
+    inset-block-end: var(--ab-bar-item-mark-inset, 0);
     border-block-end: 2px solid currentcolor;
     border-radius: var(--ab-radius-pill);
+    display: var(--ab-bar-item-mark, block);
   }
 
   /* A list that can be opened is part of the bar while there is room for it. */

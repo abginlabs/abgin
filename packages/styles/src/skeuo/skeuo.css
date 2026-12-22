@@ -250,6 +250,57 @@
     --ab-container-media-depth: var(--sk-sink-sm);
   }
 
+  /* A chosen item in a list is lit from inside: a wash of its color in the well, a lit rim, and its color near the ink. */
+  [data-style="skeuo"] :--item {
+    --ab-item-chosen-fill: color-mix(in oklab, var(--ab-part-color, var(--ab-color-primary)) 10%, var(--sk-well));
+    --ab-item-chosen-depth: var(--sk-chosen);
+    --ab-item-chosen-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--ab-part-color, var(--ab-color-primary))
+    );
+  }
+  /* Overlays: the groove of a handle, a field set into a palette as a well, and the marks of a state. */
+  /* A separator catches light on its far side, so it reads as a fine groove. */
+  [data-style="skeuo"] :is(:--container, :--bar, :--overlay) {
+    --ab-separator-light: var(--sk-hi);
+  }
+  [data-style="skeuo"] :--overlay {
+    --ab-groove-fill: var(--sk-groove);
+    --ab-groove-depth: var(--sk-sink-sm);
+    --ab-well-fill: var(--sk-well);
+    --ab-well-depth: var(--sk-sink);
+    --ab-well-depth-focus:
+      var(--sk-sink), inset 0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 70%, transparent),
+      0 0 12px -2px color-mix(in oklab, var(--ab-color-primary) 75%, transparent);
+    --ab-well-radius: var(--sk-pill);
+    --ab-well-line: transparent;
+    --ab-well-inset: 1;
+    --ab-indicator-edge: transparent;
+    --ab-indicator-face: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.4), transparent 70%);
+    --ab-indicator-depth:
+      inset 0 0 0 1px oklch(0% 0 0 / 0.15), 0 0 8px color-mix(in oklab, currentcolor 60%, transparent);
+  }
+  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller), and the
+     line under the current item inside its fill. */
+  [data-style="skeuo"] :--bar {
+    --ab-well-depth-sm: var(--sk-sink-sm);
+    /* The current item of a bar is a key held down, its label lit, with no line under it. */
+    --ab-bar-item-chosen-fill: var(--sk-key);
+    --ab-bar-item-chosen-face:
+      var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
+    --ab-bar-item-chosen-depth:
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge), 0 2px 0 var(--sk-side), 0 3px 4px -2px var(--sk-drop);
+    --ab-bar-item-chosen-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--sk-ink-share),
+      var(--ab-color-primary)
+    );
+    --ab-bar-item-chosen-ink-shadow: 0 0 8px color-mix(in oklab, var(--ab-color-primary) 45%, transparent);
+    --ab-bar-item-mark: none;
+    --ab-well-rim: 0.25rem;
+    --ab-well-gap: var(--ab-gap-tight);
+  }
   [data-style="skeuo"] :--control {
     --ab-control-text-scale: 0.86;
     --ab-control-weight: var(--ab-weight-bold);

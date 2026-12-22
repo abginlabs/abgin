@@ -15,5 +15,6 @@
   "scale": ["height", "padding", "font-size"],
   "javascript": "optional",
   "module": "menu",
-  "surfaces": []
+  "surfaces": [],
+  "roles": [{ "selector": ".menu-item", "role": "item" }]
 }

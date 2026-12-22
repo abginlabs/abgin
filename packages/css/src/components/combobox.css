@@ -62,6 +62,12 @@
   /* The suggestion the arrow keys are on, which Enter puts in the field. */
   .combobox-option[aria-selected="true"] {
     --ab-private-option: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+    /* The look of a chosen item (docs/LOOK_CONTRACT.md): a style may give it a fill, a face, a depth and its ink. */
+    background-color: var(--ab-item-chosen-fill, var(--ab-private-option));
+    background-image: var(--ab-item-chosen-face, none);
+    box-shadow: var(--ab-item-chosen-depth, none);
+    color: var(--ab-item-chosen-ink, inherit);
+    text-shadow: var(--ab-item-chosen-ink-shadow, none);
   }
 
   /* The select or input the script stands in for: still in the form, out of sight. A message of the browser about it
