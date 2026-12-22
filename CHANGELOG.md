@@ -13,6 +13,13 @@
   fill for an upload, drawn by `button-extra.css`. A form with `data-busy-on-submit` is sent once until you say how
   it went. See
   [feedback while work runs](docs/components/button.md#feedback-while-work-runs).
+- A split button (`btn-split`, `btn-split-toggle`): the main action, and a narrow button at its end that opens a menu
+  of other ways to do it. Its arrow turns over while the menu is open.
+- Careful actions in `@abgin/ui/button`: hold a `btn-hold` button with `data-hold` to confirm, as a progress fill
+  grows behind its words, or press a `data-press-twice` button twice. Both send `abgin:confirm`, and a hold let go
+  early takes a second press too. Each style gives the hold its own fill and motion; `data-hold-sound` adds a click.
+  What a button says at each moment goes in `btn-say`. See [careful actions](docs/components/button-extra.md#careful-actions).
+- A copy button of `@abgin/ui/clipboard` with `btn-copy` turns its icon into a tick and says it copied.
 
 ### Tooltip
 
