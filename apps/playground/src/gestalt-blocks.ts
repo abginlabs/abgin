@@ -361,11 +361,22 @@ const CHOOSERS = [
   ["neda", "Neda Jafari", "Product"],
   ["omid", "Omid Tavakoli", "Support"],
 ] as const;
-const people = (chosen: readonly string[]): string =>
-  CHOOSERS.map(
-    ([value, name, team]) =>
-      `<option value="${value}" data-avatar="" data-detail="${team}"${chosen.includes(value) ? " selected" : ""}>${name}</option>`,
-  ).join("");
+/** The same team, for the Persian sample: names and teams in Persian. */
+const HAMKARAN = [
+  ["mina", "مینا رحیمی", "طراحی"],
+  ["arash", "آرش کریمی", "فنی"],
+  ["sara", "سارا احمدی", "پژوهش"],
+  ["reza", "رضا مرادی", "فنی"],
+  ["neda", "ندا جعفری", "محصول"],
+  ["omid", "امید توکلی", "پشتیبانی"],
+] as const;
+const people = (chosen: readonly string[], list: typeof CHOOSERS | typeof HAMKARAN = CHOOSERS): string =>
+  list
+    .map(
+      ([value, name, team]) =>
+        `<option value="${value}" data-avatar="" data-detail="${team}"${chosen.includes(value) ? " selected" : ""}>${name}</option>`,
+    )
+    .join("");
 const COUNTRIES = `<option value="">Choose a country</option>
   <optgroup label="Asia"><option value="ir" data-detail="Tehran">Iran</option><option value="jp" data-detail="Tokyo">Japan</option><option value="in" data-detail="New Delhi">India</option></optgroup>
   <optgroup label="Europe"><option value="de" data-detail="Berlin">Germany</option><option value="fr" data-detail="Paris" disabled>France</option><option value="it" data-detail="Rome">Italy</option><option value="pt" data-detail="Lisbon">Portugal</option></optgroup>`;
@@ -376,7 +387,7 @@ const CHOOSING = `<div class="stack">
   ${choose("ch-tags", "Topics", `<input class="input" id="ch-tags" name="topics" data-tags value="design, motion" list="ch-ideas" placeholder="Add a topic" /><datalist id="ch-ideas"><option value="research"></option><option value="accessibility"></option><option value="typography"></option><option value="color"></option></datalist>`)}
   ${choose("ch-branch", "Branch, only from the list", `<input class="input" id="ch-branch" name="branch" list="ch-branches" data-strict /><datalist id="ch-branches"><option value="Tehran"></option><option value="Tabriz"></option><option value="Isfahan"></option><option value="Shiraz"></option></datalist>`, { field: "field-validate", words: 'data-strict="Pick a branch from the list."' })}
   ${choose("ch-assignee", "Assignee, from your app", `<select class="select" id="ch-assignee" name="assignee"><option value="">Find a person</option></select>`, { box: 'data-options="server" data-more' })}
-  ${choose("ch-shi", "همکاران", `<select class="select" id="ch-shi" name="hamkaran" multiple>${people(["mina", "reza"])}</select>`, { words: 'dir="rtl" lang="fa"', box: 'data-search="جستجو" data-empty="چیزی پیدا نشد" data-all="همه" data-none="پاک کردن" data-chosen="{count} نفر انتخاب شده" data-placeholder="انتخاب کنید"' })}
+  ${choose("ch-shi", "همکاران", `<select class="select" id="ch-shi" name="hamkaran" multiple>${people(["mina", "reza"], HAMKARAN)}</select>`, { words: 'dir="rtl" lang="fa"', box: 'data-search="جستجو" data-empty="چیزی پیدا نشد" data-all="همه" data-none="پاک کردن" data-chosen="{count} نفر انتخاب شده" data-placeholder="انتخاب کنید"' })}
   ${choose("ch-off", "Disabled", `<select class="select" id="ch-off" multiple disabled>${people(["neda"])}</select>`)}
 </div>`;
 const CHOOSING_SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
