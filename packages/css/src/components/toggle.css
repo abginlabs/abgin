@@ -67,13 +67,16 @@
     block-size: var(--ab-private-toggle-knob);
     inline-size: calc(var(--ab-private-toggle-knob) + var(--ab-private-toggle-extra));
     border-radius: inherit;
-    background-color: var(--ab-toggle-knob);
-    translate: calc(
-        var(--ab-private-toggle-at) *
-          (var(--ab-private-toggle-width) - var(--ab-toggle-size) - var(--ab-private-toggle-extra)) *
-          var(--ab-direction-sign)
-      )
-      0;
+    background-color: var(--ab-toggle-before-fill, var(--ab-toggle-knob));
+    translate: var(
+      --ab-toggle-before-translate,
+      calc(
+          var(--ab-private-toggle-at) *
+            (var(--ab-private-toggle-width) - var(--ab-toggle-size) - var(--ab-private-toggle-extra)) *
+            var(--ab-direction-sign)
+        )
+        0
+    );
     transition: var(
       --ab-private-toggle-before-motion,
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
@@ -85,6 +88,7 @@
     background-image: var(--ab-toggle-before-face, revert-layer);
     box-shadow: var(--ab-toggle-before-depth, revert-layer);
     scale: var(--ab-toggle-before-scale, revert-layer);
+    filter: var(--ab-toggle-before-filter, none);
   }
   .toggle:where(:checked) {
     --ab-private-toggle-at: 1;
@@ -108,6 +112,8 @@
     color: var(--ab-toggle-mark);
     font: var(--ab-weight-bold) calc(var(--ab-private-toggle-knob) * 0.6) / 1 var(--ab-font-sans);
     overflow: hidden;
+    background-image: var(--ab-toggle-icons-before-face, var(--ab-toggle-before-face, revert-layer));
+    text-shadow: var(--ab-toggle-icons-before-ink-shadow, revert-layer);
   }
   .toggle-icons:where(:checked)::before {
     content: var(--ab-toggle-icon-on) / "";

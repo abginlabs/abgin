@@ -31,11 +31,14 @@
   --ab-private-NAME-moving: min(1, max(var(--ab-private-NAME-held), var(--ab-private-NAME-span) * 4));
 
   inline-size: calc(var(--ab-private-NAME-slot) * (1 + var(--ab-private-NAME-span)));
-  translate: calc(
-      min(var(--ab-private-NAME-lead), var(--ab-private-NAME-tail)) * 100% / (1 + var(--ab-private-NAME-span)) *
-        var(--ab-direction-sign)
-    )
-    0;
+  translate: var(
+    --ab-NAME-before-translate,
+    calc(
+        min(var(--ab-private-NAME-lead), var(--ab-private-NAME-tail)) * 100% / (1 + var(--ab-private-NAME-span)) *
+          var(--ab-direction-sign)
+      )
+      0
+  );
   transition: var(
     --ab-private-NAME-before-motion,
     opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),

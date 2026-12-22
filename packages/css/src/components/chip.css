@@ -85,6 +85,9 @@
     );
     transform-origin: var(--ab-chip-origin, revert-layer);
     box-shadow: var(--ab-chip-depth, revert-layer);
+    font-weight: var(--ab-chip-weight, var(--ab-weight-medium));
+    text-shadow: var(--ab-chip-ink-shadow, revert-layer);
+    translate: var(--ab-chip-translate, none);
   }
   /* A finger gets a target as tall as the rules ask, above and below the capsule, without making it look bigger. */
   .chip::before {

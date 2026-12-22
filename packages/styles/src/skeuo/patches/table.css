@@ -3,25 +3,24 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .table-scroll {
-    border-radius: var(--ab-radius-container);
-    background-image: var(--sk-plate-image);
+    --ab-table-scroll-radius: var(--ab-radius-container);
+    --ab-table-scroll-face: var(--sk-plate-image);
   }
   [data-style="skeuo"] .table {
-    background-color: transparent;
-    background-image: none;
+    --ab-table-fill: transparent;
   }
   [data-style="skeuo"] .table > thead > tr > * {
-    background-color: var(--sk-well);
+    --ab-table-cell-fill: var(--sk-well);
     font-size: 0.86em;
-    letter-spacing: 0.08em;
+    --ab-table-cell-tracking: 0.08em;
     text-transform: uppercase;
-    text-shadow: var(--sk-engrave);
+    --ab-table-cell-ink-shadow: var(--sk-engrave);
   }
   [data-style="skeuo"] .table > tbody > tr[aria-selected="true"] > * {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
+    --ab-table-cell-fill: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
   }
   [data-style="skeuo"] .table > tbody > tr[aria-selected="true"] {
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
+    --ab-table-tr-ink: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
   }
   [data-style="skeuo"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--sk-well) 45%, transparent);

@@ -4,39 +4,38 @@
 @layer abgin.design {
   [data-style="skeuo"] .pagination :is(a, button) {
     --sk-height: 0.8;
-    border-color: transparent;
-    background-color: transparent;
-    background-image: var(--sk-face);
-    box-shadow: var(--sk-object);
-    text-shadow: var(--sk-engrave);
-    translate: 0 var(--sk-travel);
-    transition: var(--sk-click);
+    --ab-pagination-item-edge: transparent;
+    --ab-pagination-item-fill: transparent;
+    --ab-pagination-item-face: var(--sk-face);
+    --ab-pagination-item-depth: var(--sk-object);
+    --ab-pagination-item-ink-shadow: var(--sk-engrave);
+    --ab-pagination-item-translate: 0 var(--sk-travel);
+    --ab-pagination-item-motion: var(--sk-click);
   }
   [data-style="skeuo"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
     --sk-height: 0;
-    scale: none;
+    --ab-pagination-item-scale: none;
   }
   [data-style="skeuo"] .pagination [aria-current="page"] {
     --sk-tone: var(--ab-pagination-color, var(--ab-color-primary));
     --sk-height: 0.3;
     --sk-lit: 1;
-    color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--sk-tone));
-    font-weight: var(--ab-weight-bold);
-    text-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
+    --ab-pagination-current-fill: transparent;
+    --ab-pagination-current-ink: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--sk-tone));
+    --ab-pagination-current-weight: var(--ab-weight-bold);
+    --ab-pagination-current-ink-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
   }
   [data-style="skeuo"] .pagination :is(:disabled, [aria-disabled="true"]) {
     --sk-height: 0.3;
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .pagination :is(a, button) {
-      background-image: none;
-      text-shadow: none;
-      translate: none;
+      --ab-pagination-item-face: none;
+      --ab-pagination-item-ink-shadow: none;
+      --ab-pagination-item-translate: none;
     }
     [data-style="skeuo"] .pagination [aria-current="page"] {
-      border-color: Highlight;
-      background-color: Highlight;
-      color: HighlightText;
+      --ab-pagination-current-ink-shadow: none;
     }
   }
 }

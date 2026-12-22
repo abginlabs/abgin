@@ -3,13 +3,13 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .tree {
-    padding: calc(var(--ab-space) * 2);
-    border-radius: var(--ab-radius-container);
-    background-color: var(--sk-plate-face);
-    background-image: var(--sk-plate-image);
-    box-shadow: var(--sk-plate);
+    --ab-tree-inset: calc(var(--ab-space) * 2);
+    --ab-tree-radius: var(--ab-radius-container);
+    --ab-tree-fill: var(--sk-plate-face);
+    --ab-tree-face: var(--sk-plate-image);
+    --ab-tree-depth: var(--sk-plate);
   }
   [data-style="skeuo"] .tree-item {
-    border-radius: var(--ab-radius-control);
+    --ab-tree-item-radius: var(--ab-radius-control);
   }
 }

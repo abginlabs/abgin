@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .link {
-    text-decoration-color: color-mix(in oklch, currentcolor 50%, transparent);
+    --ab-link-line: color-mix(in oklch, currentcolor 50%, transparent);
   }
 }

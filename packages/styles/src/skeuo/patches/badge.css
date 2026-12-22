@@ -9,9 +9,9 @@
     --ab-badge-fg: var(--sk-ink);
     --ab-badge-border: transparent;
     border-color: transparent;
-    box-shadow: var(--sk-sink-sm);
-    font-weight: var(--ab-weight-bold);
-    letter-spacing: 0.04em;
+    --ab-badge-depth: var(--sk-sink-sm);
+    --ab-badge-weight: var(--ab-weight-bold);
+    --ab-badge-tracking: 0.04em;
   }
   [data-style="skeuo"] .badge::before {
     content: "";
@@ -38,18 +38,18 @@
     --ab-badge-bg: color-mix(in oklab, var(--sk-lamp) 14%, var(--sk-well));
   }
   [data-style="skeuo"] .badge-outline {
-    box-shadow:
+    --ab-badge-depth:
       var(--sk-sink-sm),
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-badge-text, var(--ab-color-border-strong)) 55%, transparent);
   }
   [data-style="skeuo"] .badge-ghost {
     --ab-badge-bg: transparent;
-    box-shadow: none;
+    --ab-badge-depth: none;
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .badge {
       border-color: CanvasText;
-      box-shadow: none;
+      --ab-badge-depth: none;
     }
     [data-style="skeuo"] .badge::before {
       background: CanvasText;

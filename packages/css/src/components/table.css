@@ -18,6 +18,7 @@
     border-radius: var(--ab-table-scroll-radius, var(--ab-radius-control));
     background-color: var(--ab-surface-region-fill, var(--ab-color-region));
     box-shadow: var(--ab-surface-region-shadow, none);
+    background-image: var(--ab-table-scroll-face, none);
   }
 
   .table {
@@ -136,5 +137,13 @@
   .table > tbody > tr + tr,
   .table > tbody > tr[aria-selected="true"] {
     box-shadow: var(--ab-table-tr-depth, none);
+  }
+
+  .table > thead > tr > * {
+    letter-spacing: var(--ab-table-cell-tracking, revert-layer);
+  }
+
+  .table > thead > tr > * {
+    text-shadow: var(--ab-table-cell-ink-shadow, revert-layer);
   }
 }

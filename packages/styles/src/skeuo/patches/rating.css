@@ -5,9 +5,9 @@
     --ab-rating-empty: var(--sk-groove);
   }
   [data-style="skeuo"] .rating > input {
-    filter: drop-shadow(0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.08)));
+    --ab-rating-input-filter: drop-shadow(0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.08)));
   }
   [data-style="skeuo"] .rating > input:is(:checked, :has(~ input:checked)) {
-    filter: drop-shadow(0 0 4px color-mix(in oklab, var(--ab-color-warning) 60%, transparent));
+    --ab-rating-input-filter: drop-shadow(0 0 4px color-mix(in oklab, var(--ab-color-warning) 60%, transparent));
   }
 }

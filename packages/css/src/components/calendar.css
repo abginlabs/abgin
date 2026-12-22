@@ -40,6 +40,7 @@
     border-radius: var(--ab-calendar-radius, revert-layer);
     background-color: var(--ab-calendar-fill, revert-layer);
     box-shadow: var(--ab-calendar-depth, revert-layer);
+    background-image: var(--ab-calendar-face, none);
   }
   .calendar:where([data-abgin-calendar]) > :where(input[type="date"]) {
     display: none;
@@ -162,16 +163,17 @@
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
     box-shadow: var(--ab-calendar-day-depth, revert-layer);
     background-image: var(--ab-calendar-day-face, revert-layer);
+    text-shadow: var(--ab-calendar-day-ink-shadow, revert-layer);
   }
   .calendar-day:where([aria-current="date"]) {
     color: var(--ab-calendar-day-ink, var(--ab-calendar-text));
-    font-weight: var(--ab-weight-semibold);
+    font-weight: var(--ab-calendar-day-weight, var(--ab-weight-semibold));
   }
   /* The chosen day fills with the color, as a chosen chip does. */
   :where([aria-selected="true"]) > .calendar-day {
     background-color: var(--ab-calendar-day-fill, var(--ab-calendar-color));
     color: var(--ab-calendar-day-ink, var(--ab-calendar-content));
-    font-weight: var(--ab-weight-semibold);
+    font-weight: var(--ab-calendar-day-weight, var(--ab-weight-semibold));
   }
   @media (hover: hover) {
     .calendar-day:where(:hover:not([aria-disabled="true"], :disabled)) {

@@ -55,7 +55,7 @@
   inline-size: calc(var(--ab-NAME-size) * 0.6);
   block-size: calc(var(--ab-NAME-size) * 0.6);
   background-color: currentcolor;
-  scale: 0;
+  scale: var(--ab-NAME-before-scale, 0);
   /* The mark springs in when checked, and goes quickly when cleared. */
   transition: var(
     --ab-private-NAME-before-motion,
@@ -69,7 +69,7 @@
 .NAME:where(:checked, :indeterminate:not([type="radio"], [role="switch"]))::before {
   --ab-NAME-before-motion: initial; /* a style's motion for it (the Look Contract) */
   --ab-private-NAME-before-motion: var(--ab-NAME-before-motion);
-  scale: 1;
+  scale: var(--ab-NAME-before-scale, 1);
   transition: var(
     --ab-private-NAME-before-motion,
     scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)

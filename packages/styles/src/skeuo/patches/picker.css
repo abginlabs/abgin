@@ -3,12 +3,12 @@
 @layer abgin.design {
   [data-style="skeuo"] .picker {
     --ab-picker-band: var(--sk-well);
-    border-radius: var(--ab-radius-container);
-    background-color: var(--sk-plate-face);
-    background-image: var(--sk-plate-image);
-    box-shadow: var(--sk-plate);
+    --ab-picker-radius: var(--ab-radius-container);
+    --ab-picker-fill: var(--sk-plate-face);
+    --ab-picker-face: var(--sk-plate-image);
+    --ab-picker-depth: var(--sk-plate);
   }
   [data-style="skeuo"] .picker::before {
-    box-shadow: var(--sk-sink-sm);
+    --ab-picker-before-depth: var(--sk-sink-sm);
   }
 }

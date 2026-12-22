@@ -68,6 +68,7 @@
     box-shadow: var(--ab-picker-depth, revert-layer);
     border-radius: var(--ab-picker-radius, revert-layer);
     background-color: var(--ab-picker-fill, revert-layer);
+    background-image: var(--ab-picker-face, none);
   }
 
   /* The band: the row on it is the value. */

@@ -27,7 +27,7 @@
     --ab-tile-shadow: 0 0 transparent;
     --ab-tile-radius: calc(var(--ab-radius-container) * 0.7);
     /* The light inside the pad, from its middle out, and the matte rubber face over it. */
-    background-image:
+    --ab-tile-face:
       radial-gradient(
         75% 75% at 50% 55%,
         color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 40%), transparent),
@@ -35,18 +35,17 @@
         transparent
       ),
       var(--sk-grain), var(--sk-sheen);
-    box-shadow:
+    --ab-tile-depth:
       inset 0 0 calc(14px * var(--sk-inner))
         color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
       0 0 calc(18px * var(--sk-inner)) calc(-2px * var(--sk-inner))
         color-mix(in oklab, var(--sk-glow) calc(var(--sk-inner) * 100%), transparent),
       var(--sk-object);
-    text-shadow: var(--sk-engrave);
-    translate: 0 var(--sk-travel);
-    transition:
+    --ab-tile-ink-shadow: var(--sk-engrave);
+    --ab-tile-translate: 0 var(--sk-travel);
+    --ab-tile-motion:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      --sk-inner calc(120ms * var(--ab-motion-scale)) linear,
-      var(--sk-click);
+      --sk-inner calc(120ms * var(--ab-motion-scale)) linear, var(--sk-click);
   }
   /* A colored pad is backlit: its face takes the color's light. */
   [data-style="skeuo"]
@@ -67,7 +66,7 @@
     --sk-pad: var(--sk-tint, var(--sk-key));
   }
   [data-style="skeuo"] .tile-outline {
-    box-shadow:
+    --ab-tile-outline-depth:
       inset 0 0 calc(14px * var(--sk-inner))
         color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-tile-color, var(--ab-color-primary)) 50%, transparent),
@@ -77,7 +76,7 @@
   [data-style="skeuo"]
     .tile:is(a, button, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0;
-    transform: none;
+    --ab-tile-transform: none;
   }
   /* Chosen: lit from inside. It stays down a little, as a latched pad. */
   [data-style="skeuo"]
@@ -93,9 +92,9 @@
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .tile {
-      background-image: none;
-      text-shadow: none;
-      translate: none;
+      --ab-tile-face: none;
+      --ab-tile-ink-shadow: none;
+      --ab-tile-translate: none;
     }
   }
 }

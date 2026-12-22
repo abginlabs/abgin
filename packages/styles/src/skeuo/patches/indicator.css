@@ -5,17 +5,17 @@
   [data-style="skeuo"] .indicator-item {
     --ab-indicator-ring: var(--sk-plate-face);
     /* In the light look the LED is a little deeper, so its white number reads. */
-    background-color: light-dark(
+    --ab-indicator-item-fill: light-dark(
       color-mix(in oklab, var(--ab-indicator-color, var(--ab-color-error)) 72%, oklch(22% 0.03 270)),
       var(--ab-indicator-color, var(--ab-color-error))
     );
-    background-image: radial-gradient(70% 45% at 50% 12%, oklch(100% 0 0 / 0.35), transparent);
-    box-shadow:
+    --ab-indicator-item-face: radial-gradient(70% 45% at 50% 12%, oklch(100% 0 0 / 0.35), transparent);
+    --ab-indicator-item-depth:
       0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
       0 0 8px color-mix(in oklab, var(--ab-indicator-color, var(--ab-color-error)) 70%, transparent);
   }
   /* Warning carries dark ink: it stays bright. */
   [data-style="skeuo"] .indicator-item:is(.indicator-warning, .indicator-warning *) {
-    background-color: var(--ab-indicator-color, var(--ab-color-warning));
+    --ab-indicator-item-fill: var(--ab-indicator-color, var(--ab-color-warning));
   }
 }

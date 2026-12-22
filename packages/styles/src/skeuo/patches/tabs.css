@@ -6,64 +6,64 @@
   [data-style="skeuo"] .tabs-list {
     --ab-tabs-bg: var(--sk-well);
     --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
-    gap: var(--ab-gap-tight);
-    padding: var(--ab-gap-tight);
+    --ab-tabs-list-gap: var(--ab-gap-tight);
+    --ab-tabs-list-padding: var(--ab-gap-tight);
     border: 0;
-    box-shadow: var(--sk-sink);
+    --ab-tabs-list-depth: var(--sk-sink);
   }
   [data-style="skeuo"] .tabs-list:not([aria-orientation="vertical"]) {
     --ab-tabs-radius: var(--sk-pill);
   }
   [data-style="skeuo"] .tab {
     --sk-height: 0;
-    border-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
+    --ab-tab-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
     font-size: calc(var(--ab-tabs-font-size) * 0.86);
-    font-weight: var(--ab-weight-bold);
-    letter-spacing: 0.08em;
+    --ab-tab-weight: var(--ab-weight-bold);
+    --ab-tab-tracking: 0.08em;
     text-transform: uppercase;
-    text-shadow: var(--sk-engrave);
-    translate: 0 var(--sk-travel);
-    transition:
+    --ab-tab-ink-shadow: var(--sk-engrave);
+    --ab-tab-translate: 0 var(--sk-travel);
+    --ab-tab-motion:
       --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       var(--sk-click);
   }
   [data-style="skeuo"] .tab:not([aria-selected="true"]) {
-    translate: none;
+    --ab-tab-translate: none;
   }
   [data-style="skeuo"] .tab[aria-selected="true"] {
     --sk-height: 1;
-    background-image: var(--sk-face);
-    box-shadow: var(--sk-object);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-tabs-color));
-    text-shadow: 0 0 8px color-mix(in oklab, var(--ab-tabs-color) 45%, transparent);
+    --ab-tab-face: var(--sk-face);
+    --ab-tab-depth: var(--sk-object);
+    --ab-tab-ink: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-tabs-color));
+    --ab-tab-ink-shadow: 0 0 8px color-mix(in oklab, var(--ab-tabs-color) 45%, transparent);
   }
   /* A key does not shrink: it goes down. */
   [data-style="skeuo"] .tab:active:not(:disabled, [aria-disabled="true"]) {
-    scale: none;
+    --ab-tab-scale: none;
   }
   [data-style="skeuo"] .tab[aria-selected="true"]:active:not(:disabled, [aria-disabled="true"]) {
     --sk-height: 0;
   }
   [data-style="skeuo"] .tab:focus-visible {
-    box-shadow:
-      inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--sk-object);
+    --ab-tab-depth: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--sk-object);
   }
   [data-style="skeuo"] .tab:not([aria-selected="true"]):focus-visible {
-    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    --ab-tab-depth: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
   }
   /* The key is the mark: the line under the chosen tab and the moving indicator stay hidden. */
   @media not (forced-colors: active) {
-    [data-style="skeuo"] .tabs-indicator,
+    [data-style="skeuo"] .tabs-indicator {
+      --ab-tabs-indicator-display: none;
+    }
     [data-style="skeuo"] .tab::before {
-      display: none;
+      --ab-tab-before-display: none;
     }
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .tab {
-      background-image: none;
-      text-shadow: none;
-      translate: none;
+      --ab-tab-face: none;
+      --ab-tab-ink-shadow: none;
+      --ab-tab-translate: none;
     }
   }
 }

@@ -2,8 +2,6 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .hero-media {
-    box-shadow:
-      inset 0 0 0 1px var(--sk-edge),
-      var(--sk-plate-lg);
+    --ab-hero-media-depth: inset 0 0 0 1px var(--sk-edge), var(--sk-plate-lg);
   }
 }

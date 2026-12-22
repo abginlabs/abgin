@@ -150,6 +150,7 @@
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    text-shadow: var(--ab-tabbar-item-ink-shadow, revert-layer);
   }
   .tabbar-item > :where(svg, img) {
     flex: none;
@@ -170,7 +171,7 @@
 
   /* Pressing gives way, like a key: the item sinks a little and springs back. */
   .tabbar-item:where(:active:not([aria-disabled="true"])) {
-    scale: 0.92;
+    scale: var(--ab-tabbar-item-scale, 0.92);
   }
   /* An unavailable tab fades, and can't be followed (base.css). */
   .tabbar-item:where([aria-disabled="true"]) {
@@ -187,6 +188,7 @@
     line-height: 1.2;
     text-overflow: ellipsis;
     white-space: nowrap;
+    letter-spacing: var(--ab-tabbar-label-tracking, revert-layer);
   }
   .tabbar-badge {
     position: absolute;
@@ -231,7 +233,7 @@
     background-image: var(--ab-tabbar-search-face, revert-layer);
   }
   .tabbar-search:where(:active:not(:disabled, [aria-disabled="true"])) {
-    scale: 0.92;
+    scale: var(--ab-tabbar-search-scale, 0.92);
   }
   .tabbar-search:where(:disabled, [aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);
@@ -269,7 +271,7 @@
   .tabbar-minimized > .tabbar::before {
     inset: 0;
     inline-size: 100%;
-    translate: none;
+    translate: var(--ab-tabbar-before-translate, none);
     opacity: 0;
   }
   .tabbar-minimized > .tabbar > .tabbar-item:where(:not([aria-current]), [aria-current="false"]) {

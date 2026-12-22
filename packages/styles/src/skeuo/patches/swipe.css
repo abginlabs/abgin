@@ -4,8 +4,8 @@
   [data-style="skeuo"] .swipe-actions .btn {
     --ab-private-btn-add: 0 0 transparent;
     --ab-btn-shadow: 0 0 transparent;
-    background-image: none;
-    text-shadow: none;
-    translate: none;
+    --ab-btn-face: none;
+    --ab-btn-ink-shadow: none;
+    --ab-btn-translate: none;
   }
 }

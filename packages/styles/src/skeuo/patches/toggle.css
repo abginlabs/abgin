@@ -9,9 +9,7 @@
     /* Where the cap shows: the nearer end, plus a quarter of the way the script has it from there. */
     --sk-near: round(var(--ab-private-toggle-at), 1);
     --sk-at: calc(var(--sk-near) + (var(--ab-private-toggle-at) - var(--sk-near)) * 0.25);
-    box-shadow:
-      var(--sk-sink-sm),
-      inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 45%, transparent);
+    --ab-toggle-depth: var(--sk-sink-sm), inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 45%, transparent);
   }
   /* Metal does not stretch: the held cap keeps its size. */
   [data-style="skeuo"] .toggle:active:not(:disabled, [aria-disabled="true"]),
@@ -22,8 +20,8 @@
   [data-style="skeuo"] .toggle::before {
     /* Three grip lines across the middle of the cap: a cut with a line of light beside it. */
     --sk-grip: calc(var(--ab-private-toggle-knob) * 0.16);
-    background-color: var(--sk-metal-mid);
-    background-image:
+    --ab-toggle-before-fill: var(--sk-metal-mid);
+    --ab-toggle-before-face:
       repeating-linear-gradient(
         90deg,
         var(--sk-metal-cut) 0 1px,
@@ -38,30 +36,27 @@
       auto;
     background-position: center;
     background-repeat: no-repeat, repeat, no-repeat, no-repeat;
-    box-shadow:
-      inset 0 1px 0 var(--sk-metal-lit),
-      inset 0 -1px 0 oklch(0% 0 0 / 0.12),
-      0 0 0 1px var(--sk-edge),
-      0 1.5px 0 var(--sk-side),
-      calc(1px * var(--sk-sx)) 3px 4px -1px var(--sk-drop);
-    translate: calc(
+    --ab-toggle-before-depth:
+      inset 0 1px 0 var(--sk-metal-lit), inset 0 -1px 0 oklch(0% 0 0 / 0.12), 0 0 0 1px var(--sk-edge),
+      0 1.5px 0 var(--sk-side), calc(1px * var(--sk-sx)) 3px 4px -1px var(--sk-drop);
+    --ab-toggle-before-translate: calc(
         var(--sk-at) * (var(--ab-private-toggle-width) - var(--ab-toggle-size) - var(--ab-private-toggle-extra)) *
           var(--ab-direction-sign)
       )
       0;
   }
   [data-style="skeuo"] .toggle:active:not(:disabled, [aria-disabled="true"])::before {
-    filter: brightness(0.95);
+    --ab-toggle-before-filter: brightness(0.95);
   }
   /* The script drives the place frame by frame; the click over the middle still takes the quick spring. */
   [data-style="skeuo"] .toggle[data-abgin-toggle~="moving"]::before {
-    transition: translate calc(120ms * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    --ab-toggle-before-motion: translate calc(120ms * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 
   /* On: the slot fills with a glow of the color, brightest at the lit end, and gives off a little light. */
   [data-style="skeuo"] .toggle:checked {
     --ab-toggle-bg: var(--sk-groove);
-    background-image:
+    --ab-toggle-face:
       radial-gradient(
         120% 90% at calc(50% + 30% * var(--ab-direction-sign)) 50%,
         oklch(100% 0 0 / 0.35),
@@ -72,15 +67,12 @@
         color-mix(in oklab, var(--ab-toggle-color) 55%, var(--sk-groove)),
         var(--ab-toggle-color)
       );
-    box-shadow:
-      var(--sk-sink-sm),
-      inset 0 0 6px color-mix(in oklab, var(--ab-toggle-color) 80%, transparent),
+    --ab-toggle-depth:
+      var(--sk-sink-sm), inset 0 0 6px color-mix(in oklab, var(--ab-toggle-color) 80%, transparent),
       0 0 12px -2px color-mix(in oklab, var(--ab-toggle-color) 75%, transparent);
   }
   [data-style="skeuo"] .toggle:is(:disabled, [aria-disabled="true"])::before {
-    box-shadow:
-      inset 0 1px 0 var(--sk-metal-lit),
-      0 0 0 1px var(--sk-edge);
+    --ab-toggle-before-depth: inset 0 1px 0 var(--sk-metal-lit), 0 0 0 1px var(--sk-edge);
   }
   @media not (forced-colors: active) {
     [data-style="skeuo"] .toggle:not(:user-invalid, [aria-invalid="true"]) {
@@ -88,10 +80,13 @@
     }
   }
   @media (forced-colors: active) {
-    [data-style="skeuo"] .toggle,
+    [data-style="skeuo"] .toggle {
+      --ab-toggle-face: none;
+      --ab-toggle-depth: none;
+    }
     [data-style="skeuo"] .toggle::before {
-      background-image: none;
-      box-shadow: none;
+      --ab-toggle-before-face: none;
+      --ab-toggle-before-depth: none;
     }
   }
 
@@ -100,9 +95,9 @@
     --ab-toggle-mark: color-mix(in oklab, var(--sk-metal-cut), oklch(0% 0 0) 45%);
   }
   [data-style="skeuo"] .toggle-icons::before {
-    background-image: var(--sk-grain), var(--sk-sheen), var(--sk-metal);
+    --ab-toggle-icons-before-face: var(--sk-grain), var(--sk-sheen), var(--sk-metal);
     background-size: auto;
     background-repeat: repeat, no-repeat, no-repeat;
-    text-shadow: 0 1px 0 var(--sk-metal-lit);
+    --ab-toggle-icons-before-ink-shadow: 0 1px 0 var(--sk-metal-lit);
   }
 }

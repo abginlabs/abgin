@@ -597,4 +597,8 @@
     ) {
     background-image: var(--sk-plate-image);
   }
+  /* A table's plate is its scroll box: the table itself lies on it bare. */
+  [data-style="skeuo"] :where(.table) {
+    background-image: none;
+  }
 }

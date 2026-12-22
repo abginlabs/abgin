@@ -162,6 +162,7 @@
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
     background-image: var(--ab-list-leading-face, revert-layer);
     box-shadow: var(--ab-list-leading-depth, revert-layer);
+    filter: var(--ab-list-leading-filter, none);
   }
   .list-leading > :where(svg, img) {
     inline-size: 1em;

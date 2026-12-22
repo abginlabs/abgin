@@ -109,7 +109,7 @@
       var(--ab-btn-fg) var(--ab-private-state-mix),
       var(--ab-private-btn-paint, var(--ab-btn-bg))
     );
-    background-image: var(--ab-private-btn-face, revert-layer);
+    background-image: var(--ab-btn-face, var(--ab-private-btn-face, revert-layer));
     box-shadow: var(--ab-private-btn-depth), var(--ab-btn-shadow);
     color: var(--ab-btn-fg);
     font: var(--ab-control-weight, var(--ab-weight-semibold))
@@ -118,9 +118,9 @@
     letter-spacing: var(--ab-control-tracking, revert-layer);
     text-transform: var(--ab-control-case, revert-layer);
     white-space: var(--ab-control-wrap, revert-layer);
-    text-shadow: var(--ab-private-btn-ink-shadow, revert-layer);
+    text-shadow: var(--ab-btn-ink-shadow, var(--ab-private-btn-ink-shadow, revert-layer));
     transform-origin: var(--ab-private-btn-origin, revert-layer);
-    translate: var(--ab-private-btn-shift, revert-layer);
+    translate: var(--ab-btn-translate, var(--ab-private-btn-shift, revert-layer));
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -247,7 +247,10 @@
   }
   .btn:where(:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link)) {
     --ab-lift: var(--ab-control-lift-off, var(--ab-private-btn-rest));
-    text-shadow: var(--ab-control-ink-shadow-off, var(--ab-private-btn-ink-shadow, revert-layer));
+    text-shadow: var(
+      --ab-btn-ink-shadow,
+      var(--ab-control-ink-shadow-off, var(--ab-private-btn-ink-shadow, revert-layer))
+    );
   }
   .btn:where([aria-pressed="true"])::after {
     content: "";

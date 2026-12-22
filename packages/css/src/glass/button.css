@@ -86,7 +86,7 @@
       var(--ab-btn-fg) calc(var(--ab-private-state-mix) - var(--ab-private-btn-press) * var(--ab-private-btn-lift)),
       var(--ab-private-btn-paint, var(--ab-btn-bg))
     );
-    background-image: var(--ab-private-btn-glow, var(--ab-private-btn-face));
+    background-image: var(--ab-btn-face, var(--ab-private-btn-glow, var(--ab-private-btn-face)));
   }
   /* A pressed toggle keeps its fill, but the light is for the moment of the press only. */
   .btn:where([aria-pressed="true"]:not(:active)) {
@@ -95,9 +95,14 @@
 
   /* The optical motion renderer supplies the hover and press feedback for these buttons. */
   .btn:where([data-abgin-motion~="press"]) {
+    --ab-btn-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-btn-motion: var(--ab-btn-motion);
     --ab-private-btn-lift: 0;
 
-    transition: transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    transition: var(
+      --ab-private-btn-motion,
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
   }
 
   /* @floors */

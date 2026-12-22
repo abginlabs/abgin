@@ -4,6 +4,7 @@
   .checkbox {
     transform-origin: var(--ab-checkbox-origin, revert-layer);
     background-image: var(--ab-checkbox-face, none);
+    translate: var(--ab-checkbox-translate, none);
   }
   .checkbox:is(:checked, :indeterminate) {
     background-image: var(--ab-checkbox-face, revert-layer);
@@ -12,6 +13,9 @@
 
   .checkbox::before {
     clip-path: polygon(14% 44%, 0 59%, 41% 100%, 100% 22%, 84% 8%, 39% 69%);
+    color: var(--ab-checkbox-before-ink, revert-layer);
+    background-image: var(--ab-checkbox-before-face, none);
+    box-shadow: var(--ab-checkbox-before-depth, none);
   }
   .checkbox:where(:indeterminate)::before {
     clip-path: inset(40% 0);

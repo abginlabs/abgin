@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .carousel-item {
-    box-shadow: var(--sk-sink-sm);
+    --ab-carousel-item-depth: var(--sk-sink-sm);
   }
 }

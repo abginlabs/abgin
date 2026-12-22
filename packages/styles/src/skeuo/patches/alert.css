@@ -6,23 +6,26 @@
     --ab-alert-bg: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 10%, var(--sk-plate-face));
     --ab-alert-fg: var(--sk-ink);
     --ab-alert-border: transparent;
-    background-image: var(--sk-grain), var(--sk-sheen);
-    box-shadow: var(--sk-plate-sm);
+    --ab-alert-face: var(--sk-grain), var(--sk-sheen);
+    --ab-alert-depth: var(--sk-plate-sm);
   }
   [data-style="skeuo"] .alert-outline {
     --ab-alert-bg: var(--sk-plate-face);
     --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 45%, transparent);
   }
   [data-style="skeuo"] .alert > .icon:first-child {
-    box-sizing: content-box;
-    padding: 0.35em;
-    border-radius: calc(0.45rem * var(--ab-roundness, 1));
-    background-color: var(--sk-key);
-    background-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
-    color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--ab-alert-color, var(--ab-color-primary)));
-    box-shadow:
-      inset 0 1px 0 var(--sk-hi),
-      0 0 0 1px var(--sk-edge),
+    --ab-alert-icon-box-sizing: content-box;
+    --ab-alert-icon-padding: 0.35em;
+    --ab-alert-icon-radius: calc(0.45rem * var(--ab-roundness, 1));
+    --ab-alert-icon-fill: var(--sk-key);
+    --ab-alert-icon-face: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
+    --ab-alert-icon-ink: color-mix(
+      in oklab,
+      var(--sk-ink) var(--sk-ink-share),
+      var(--ab-alert-color, var(--ab-color-primary))
+    );
+    --ab-alert-icon-depth:
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge),
       0 0 0 2px color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 60%, transparent),
       0 0 10px color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 45%, transparent),
       0 2px 0 var(--sk-side);

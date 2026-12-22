@@ -56,12 +56,20 @@
     font-size: var(--ab-text-sm);
     font-weight: var(--ab-weight-semibold);
     line-height: 1.2;
+    padding: var(--ab-knob-value-padding, revert-layer);
+    border-radius: var(--ab-knob-value-radius, revert-layer);
+    box-shadow: var(--ab-knob-value-depth, none);
+    color: var(--ab-knob-value-ink, revert-layer);
+    text-shadow: var(--ab-knob-value-ink-shadow, revert-layer);
   }
 
   .knob-label {
     color: var(--ab-color-muted);
     font-size: var(--ab-text-xs);
     line-height: 1.2;
+    font-weight: var(--ab-knob-label-weight, revert-layer);
+    letter-spacing: var(--ab-knob-label-tracking, revert-layer);
+    text-shadow: var(--ab-knob-label-ink-shadow, revert-layer);
   }
 
   /* The dial, once the script runs. */
@@ -195,5 +203,9 @@
     .knob[data-abgin-knob] .knob-input {
       border: var(--ab-border-width) solid CanvasText;
     }
+  }
+
+  .knob-input::-webkit-slider-thumb {
+    filter: var(--ab-knob-input--webkit-slider-thumb-filter, none);
   }
 }
