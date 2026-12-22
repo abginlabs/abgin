@@ -169,6 +169,11 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   `js-date-field` 5000 B counts only its entry, since the panel with the calendar, the presets and the list of times
   loads when it first opens; `css-date-field` 2130 B and `css-glass-date-field` 300 B. `js-behaviors-all` 34700 →
   36700 B, as it holds the date field too. The owner approved these on 2026-12-22.
+- 2026-12-22, room inside a field: whatever stands in a field keeps the tight gap from its edges and its line, and
+  every field carries that room, so `css-select` 1750 → 1800 B. The keys of a stepper stand inside it, 1900 → 2000 B
+  for `css-stepper`, and chips take their height from the field, 2830 → 2900 B for `css-combobox`. With them
+  `css-all` 22600 → 22700 B and `css-glass-lite`, which is counted from it, 3500 → 3700 B. The owner approved these
+  on 2026-12-22.
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material
