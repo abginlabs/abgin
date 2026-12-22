@@ -192,7 +192,70 @@
     --ab-private-calendar-press: calc(var(--ab-state-active-mix) * 100%);
     scale: calc(1 - 0.08 * var(--ab-motion-scale));
   }
-  /* A day before min or after max shows, but you cannot choose it. */
+  /* A range: the days from its start to its end are one band, round at the ends and at the edges of a week. */
+  .calendar-week > :where([data-range]) {
+    background-color: color-mix(in oklab, var(--ab-calendar-color) 14%, transparent);
+  }
+  .calendar-week > :where([data-range="start"], :first-child) {
+    border-start-start-radius: var(--ab-radius-pill);
+    border-end-start-radius: var(--ab-radius-pill);
+  }
+  .calendar-week > :where([data-range="end"], :last-child) {
+    border-start-end-radius: var(--ab-radius-pill);
+    border-end-end-radius: var(--ab-radius-pill);
+  }
+  /* While only the start is chosen, the band shows where it would end: fainter, and the end outlined. */
+  .calendar:where([data-preview]) .calendar-week > :where([data-range]) {
+    background-color: color-mix(in oklab, var(--ab-calendar-color) 7%, transparent);
+  }
+  .calendar:where([data-preview]) :where([data-range="end"]) > .calendar-day {
+    outline: var(--ab-border-width-strong) dashed var(--ab-calendar-text);
+    outline-offset: calc(var(--ab-border-width-strong) * -1);
+  }
+
+  /* Two or three months side by side, each with its title, the arrows at the outer ends. */
+  .calendar:where([data-months="2"], [data-months="3"]) {
+    grid-template-rows: auto 1fr;
+    grid-auto-flow: column;
+    column-gap: var(--ab-gap-section);
+    max-inline-size: none;
+  }
+  .calendar:where([data-months="2"], [data-months="3"]) > .calendar-header {
+    display: grid;
+    grid-template-columns: var(--ab-calendar-day) 1fr var(--ab-calendar-day);
+    padding-inline-start: 0;
+  }
+  .calendar:where([data-months="2"], [data-months="3"]) > .calendar-header > .calendar-title {
+    grid-area: 1 / 2;
+    font-size: var(--ab-type-title-3-size);
+    text-align: center;
+  }
+  .calendar:where([data-months="2"], [data-months="3"]) > .calendar-header > :where(:not(.calendar-title)) {
+    grid-area: 1 / 1;
+  }
+  .calendar:where([data-months="2"], [data-months="3"])
+    > .calendar-header:where(:nth-last-child(2))
+    > :where(:not(.calendar-title)) {
+    grid-area: 1 / 3;
+  }
+
+  /* With more months, each arrow is alone in its header: the first one goes back and the last one on. */
+  .calendar:where([data-months="2"], [data-months="3"]) .calendar-button::before {
+    scale: 1;
+  }
+  .calendar:where([data-months="2"], [data-months="3"])
+    .calendar-header:where(:nth-last-child(2))
+    .calendar-button::before,
+  .calendar:where([data-months="2"], [data-months="3"]):where(:dir(rtl)) .calendar-button::before {
+    scale: -1 1;
+  }
+  .calendar:where([data-months="2"], [data-months="3"]):where(:dir(rtl))
+    .calendar-header:where(:nth-last-child(2))
+    .calendar-button::before {
+    scale: 1;
+  }
+
+  /* A day before min or after max, or one the page blocks, shows, but you cannot choose it. */
   .calendar-day:where([aria-disabled="true"]) {
     color: color-mix(in oklab, var(--ab-color-base-content) 35%, transparent);
     cursor: not-allowed;

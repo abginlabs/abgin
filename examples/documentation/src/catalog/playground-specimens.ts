@@ -456,6 +456,79 @@ ${SCROLL}`,
   </ul>
 </div>`,
   },
+  "date-field": {
+    layout: "fill",
+    height: 560,
+    hint: "Type a date, or open the calendar with the button or Alt+ArrowDown.",
+    html: `<div class="field">
+  <label class="field-label" for="due">Due date</label>
+  <div class="date-field" data-presets="today tomorrow next-week">
+    <input class="input" type="date" id="due" name="due" value="2026-12-24" />
+  </div>
+</div>`,
+    states: { disabled: disabled("input"), required: set("input", "required") },
+    kinds: {
+      range: {
+        title: "Date range",
+        layout: "fill",
+        about: "Two dates in one box, and one calendar with two months: the days between them show as one band.",
+        height: 620,
+        hint: "Choose the first day, then the last. Before you do, the band follows the pointer.",
+        html: `<div class="field">
+  <label class="field-label" for="stay-from">Stay</label>
+  <div class="date-field" data-presets="this-week last-7 last-30 this-month last-month">
+    <input class="input" type="date" id="stay-from" name="from" value="2026-12-18" aria-label="Arrival" />
+    <input type="date" id="stay-to" name="to" value="2026-12-23" aria-label="Departure" />
+  </div>
+</div>`,
+        states: { disabled: disabled("input") },
+      },
+      time: {
+        title: "Time",
+        layout: "fill",
+        about: "A time you type, or pick from a list a step apart, in the hours of the language: 2:30 PM, or 14:30.",
+        height: 460,
+        hint: "Type a time, or open the list and pick one. step sets how far apart the times are.",
+        html: `<div class="field">
+  <label class="field-label" for="meet">Meeting</label>
+  <div class="date-field">
+    <input class="input" type="time" id="meet" name="meet" value="14:30" step="900" min="08:00" max="19:00" />
+  </div>
+</div>`,
+        states: { disabled: disabled("input") },
+      },
+      blocked: {
+        title: "Days you cannot choose",
+        layout: "fill",
+        about: "Limits, holidays and weekends show in the calendar, but cannot be chosen, and are wrong when typed.",
+        height: 560,
+        hint: "Weekends and the holidays are grayed out. Type one of them and leave the field: it says so.",
+        html: `<div class="field field-validate">
+  <label class="field-label" for="delivery">Delivery</label>
+  <div class="date-field" data-disabled-days="weekend" data-disabled-dates="2026-12-25 2026-12-26 2027-01-01">
+    <input class="input" type="date" id="delivery" name="delivery" min="2026-12-21" max="2027-02-28" />
+  </div>
+  <p class="field-error"></p>
+</div>`,
+        states: { disabled: disabled("input") },
+      },
+      persian: {
+        title: "Persian calendar",
+        layout: "fill",
+        about:
+          "In Persian the field types and the calendar shows the Persian calendar, right to left; the form still gets 2026-12-21.",
+        height: 620,
+        hint: "Pick a range: the months are Persian, the week starts on Saturday, and Friday is the weekend.",
+        html: `<div class="field" dir="rtl" lang="fa">
+  <label class="field-label" for="trip-from">سفر</label>
+  <div class="date-field" data-presets="last-7 this-month" data-last-7="۷ روز گذشته" data-this-month="این ماه" data-clear="پاک کردن" data-days="{count} روز" data-pick-end="حالا روز آخر را انتخاب کنید" data-disabled-days="weekend">
+    <input class="input" type="date" id="trip-from" name="from" value="2026-12-20" aria-label="رفت" />
+    <input type="date" id="trip-to" name="to" value="2026-12-27" aria-label="برگشت" />
+  </div>
+</div>`,
+      },
+    },
+  },
   "display-text": {
     hint: "Switch to Glass to see the numbers turn to glass.",
     html: `<p>Thursday 3 December</p>

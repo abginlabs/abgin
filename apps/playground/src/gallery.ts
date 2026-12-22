@@ -398,7 +398,9 @@ function build(): void {
   for (const column of sections.querySelectorAll<HTMLElement>(".g-theme")) styleColumn(column);
   // Asking costs three passes of styling over the page: the first time, it waits until the page is drawn and idle.
   if (fieldTakers.size) offerFieldLooks();
-  else requestIdleCallback(offerFieldLooks, { timeout: 2000 });
+  // Safari has no idle callback: a moment later does the same.
+  else if ("requestIdleCallback" in window) requestIdleCallback(offerFieldLooks, { timeout: 2000 });
+  else setTimeout(offerFieldLooks, 200);
   labelPicture();
   filter(false);
 }
