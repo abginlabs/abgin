@@ -249,6 +249,10 @@ An area has one main action, and it is the only button there filled with a color
 3. The other actions are quiet: `btn`, `btn-ghost`, or a color with `btn-soft` or `btn-outline`.
 4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
 5. Actions behind a swiped row are the exception. Each has its color, since the color says which is which.
+6. A button inside another component is a `btn` too, so it takes every style and every feature of the button; the
+   component only places it and sizes it. A component keeps a look of its own only for what is not a button by role: a
+   day of a calendar, a tab, an option of a segmented control, the mark that removes a chip, a row of a tree or a list,
+   a page of a pagination, a menu item, and the keys and helpers in the well of a field.
 
 The packages don't check this, and print no warning. A browser test checks every example and starter
 (`tests/browser/grouping.e2e.ts`). In the playground, `?focal=1` on the gallery and on the grouping check
@@ -902,7 +906,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
-| App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-button`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
+| App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |
 | Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | color, size | Required |
@@ -937,7 +941,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Dropdown | `dropdown`, `dropdown-menu` | `popover` | Required for `role="menu"` | overlay | size | Required |
 | Popover | `popover` | element with the `popover` attribute | Optional (positioning fallback) | overlay | size | Required |
 | Tooltip | `tooltip` | `popover="manual"` | Required | overlay | color, size | Required |
-| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-button`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
+| Sheet | `sheet`, `sheet-grabber`, `sheet-header`, `sheet-title`, `sheet-body`, `sheet-medium`, `sheet-expanded`, `sheet-actions` | `<dialog>` | Optional (drag to resize and close) | overlay; control (buttons) | none | Implemented optional |
 | Context menu | `context-menu` | `popover` with `role="menu"`, named by `data-context-menu` on its item | Required (right click, menu key, long press) | overlay | none | Implemented optional |
 | Command palette | `command`, `command-input`, `command-list`, `command-group`, `command-item`, `command-empty` | `<dialog>` with a search field and lists of links and buttons | Required (searches the rows, the arrow keys, ⌘K or Ctrl+K from anywhere) | overlay | none | Implemented optional |
 

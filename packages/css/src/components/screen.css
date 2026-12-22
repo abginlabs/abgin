@@ -29,7 +29,7 @@
   }
 
   /* The link back to the screen before: a chevron and that screen's title, side by side. In an app bar, the
-     appbar-button look wins. With the script it is also where a swipe back goes after a shared link opened the screen. */
+     button look wins. With the script it is also where a swipe back goes after a shared link opened the screen. */
   :where(.screen-back) {
     display: inline-flex;
     align-items: center;

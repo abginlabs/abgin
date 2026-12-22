@@ -136,7 +136,7 @@ The script draws everything but the `calendar` itself. The classes are here so y
 | `calendar-primary`, `calendar-secondary`, `calendar-accent`, `calendar-neutral`, `calendar-info`, `calendar-success`, `calendar-warning`, `calendar-error` | The color of today, the chosen day, and the arrows. Primary when you add none. |
 | `calendar-header` | The row with the month and the arrows. |
 | `calendar-title` | The month and year. |
-| `calendar-button` | An arrow: the first goes back a month, the last goes on. |
+| `calendar-button` | An arrow: the first goes back a month, the last goes on. A quiet round [button](button.md), `btn btn-ghost btn-circle`, as tall as a day |
 | `calendar-grid` | The grid of days, with the days of the week on top. |
 | `calendar-week` | One row: the days of the week, or a week of the month. |
 | `calendar-weekday` | The short name of a day of the week. |

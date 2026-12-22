@@ -14,8 +14,8 @@ its sides. Show only a few items this way: what people must see belongs in a lis
     <article class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 of 3">…</article>
     <article class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 of 3">…</article>
   </div>
-  <button class="carousel-previous" type="button" aria-label="Previous"></button>
-  <button class="carousel-next" type="button" aria-label="Next"></button>
+  <button class="btn btn-soft btn-circle carousel-previous" type="button" aria-label="Previous"></button>
+  <button class="btn btn-soft btn-circle carousel-next" type="button" aria-label="Next"></button>
 </section>
 ```
 
@@ -41,7 +41,7 @@ optional, `@abgin/ui/carousel`, which `@abgin/ui/auto` mounts on every `carousel
 | `carousel` | Base class, on the element around everything |
 | `carousel-track` | The row that scrolls, a `<div>` or a `<ul>`. Each child is an item |
 | `carousel-item` | One item. It stops at the start of the track |
-| `carousel-previous`, `carousel-next` | The buttons that go a page back and on. Right inside the carousel, they float at the sides of the track. Anywhere else inside it, such as beside a title, they sit where you put them |
+| `carousel-previous`, `carousel-next` | The buttons that go a page back and on, on a round [button](button.md): `btn btn-soft btn-circle`, or another look of the button. Right inside the carousel, they float at the sides of the track. Anywhere else inside it, such as beside a title, they sit where you put them |
 | `carousel-center` | Each item stops in the middle of the track, with a little of the items beside it showing. Items are 80% of the track wide |
 
 ## How wide the items are
@@ -103,8 +103,7 @@ Reduced motion makes the glide jump at once.
 | `--ab-carousel-radius` | `--ab-radius-container` | The corners of an item, and of a photo in it |
 | `--ab-carousel-button-size` | `2.25rem` | The size of the previous and next buttons |
 | `--ab-carousel-button-inset` | `0.75rem` | How far the floating buttons sit from the sides |
-| `--ab-carousel-bg` | a light gray, from the page and text colors | The fill of the buttons. In Glass, glass |
-| `--ab-carousel-shadow` | `--ab-elevation-2` | The shadow under the buttons |
+| `--ab-carousel-shadow` | `--ab-elevation-2` | The shadow under the buttons that float over the items |
 
 ## Do and don't
 
@@ -133,8 +132,9 @@ chevrons point the way the row goes.
 
 ## Standard and glass
 
-In Standard, the buttons are a light gray fill with a soft shadow. In Glass, they are small glass
-buttons floating over the items, as on iOS. The items are yours, so they look the same in both.
+The buttons are [buttons](button.md), so they take the look of buttons in every style: in Standard a light gray fill
+with a soft shadow, in Glass small glass buttons floating over the items, as on iOS. The items are yours, so they look
+the same in both.
 
 ## Disabled
 

@@ -4,7 +4,7 @@
   "category": "overlays",
   "native": "<dialog>",
   "optional": true,
-  "parts": ["grabber", "header", "title", "button", "body"],
+  "parts": ["grabber", "header", "title", "body"],
   "modifiers": { "own": ["medium", "expanded", "actions"] },
   "exceptions": {
     "color": "An overlay has no semantic color of its own. Its content carries the color.",
@@ -12,8 +12,5 @@
   },
   "javascript": "optional",
   "module": "sheet",
-  "surfaces": [
-    { "selector": ".sheet", "role": "overlay" },
-    { "selector": ".sheet-button", "role": "control" }
-  ]
+  "surfaces": [{ "selector": ".sheet", "role": "overlay" }]
 }

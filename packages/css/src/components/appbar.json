@@ -4,7 +4,7 @@
   "category": "navigation",
   "native": "<header> with buttons and a heading",
   "optional": true,
-  "parts": ["leading", "title", "trailing", "group", "button", "large-title"],
+  "parts": ["leading", "title", "trailing", "group", "large-title"],
   "modifiers": { "own": ["scrolled"] },
   "exceptions": {
     "color": "Bars take their colors from the theme and the material, so every screen matches.",
@@ -12,8 +12,5 @@
   },
   "javascript": "optional",
   "module": "appbar",
-  "surfaces": [
-    { "selector": ".appbar-group", "role": "bar" },
-    { "selector": ".appbar-button", "role": "control" }
-  ]
+  "surfaces": [{ "selector": ".appbar-group", "role": "bar" }]
 }

@@ -749,7 +749,7 @@ const orders = (id: string, count: number, has: Orders = {}): string => {
     const late = has.attention && color === "error" ? ' class="data-table-error"' : "";
     const html = `<tr${late}${chosen.includes(i) ? ' aria-selected="true"' : ""}>
       <td class="data-table-select"><input class="checkbox" type="checkbox"${chosen.includes(i) ? " checked" : ""} aria-label="Order ${number}"></td>
-      ${has.details ? `<td class="data-table-open"><button type="button" class="data-table-toggle" aria-expanded="${String(i === 1)}" aria-controls="${more}" aria-label="What is in order ${number}"></button></td>` : ""}
+      ${has.details ? `<td class="data-table-open"><button type="button" class="btn btn-ghost btn-square btn-xs data-table-toggle" aria-expanded="${String(i === 1)}" aria-controls="${more}" aria-label="What is in order ${number}"></button></td>` : ""}
       <th scope="row">${has.wide ? `<a class="data-table-row-link" href="#data-table">${number}</a>` : number}</th><td>${PEOPLE[(i * 3) % PEOPLE.length] ?? ""}</td>
       <td>${day(20 - ((i * 7) % 40))}</td>
       <td data-value="${status}"><span class="badge badge-soft badge-${color}">${status}</span></td>
@@ -878,7 +878,7 @@ const LIVE_SHEET = `<button class="btn" type="button" command="show-modal" comma
 <dialog id="share" class="sheet sheet-medium" aria-labelledby="share-title" closedby="any">
   <span class="sheet-grabber" aria-hidden="true"></span>
   <div class="sheet-header">
-    <div><button class="sheet-button" type="button" command="close" commandfor="share" aria-label="Close">${icon("close")}</button></div>
+    <div><button class="btn btn-soft btn-circle" type="button" command="close" commandfor="share" aria-label="Close">${icon("close")}</button></div>
     <h2 id="share-title" class="sheet-title">Share</h2>
   </div>
   <div class="sheet-body"><p>Anyone with the link can see this album.</p>

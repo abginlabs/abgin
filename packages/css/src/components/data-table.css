@@ -479,23 +479,13 @@
     text-align: end;
   }
 
-  /* Opens the details under a row: a small arrow that points along the row, and down when it is open. */
+  /* Opens the details under a row: a small quiet button (btn btn-ghost btn-square btn-xs) with an arrow that points
+     along the row, and down when it is open. */
   .data-table-toggle {
-    display: inline-grid;
-    place-items: center;
-    inline-size: var(--ab-target-min);
-    block-size: var(--ab-target-min);
     /* Pulled back to the height of a line, so the row is as tall as one without it. */
     /* stylelint-disable-next-line abgin/named-gap -- not a gap: it takes the target's extra height back */
-    margin: calc((1lh - var(--ab-target-min)) / 2) 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--ab-radius-indicator);
-    background: none;
-    color: var(--ab-color-muted);
-    font: inherit;
+    margin-block: calc((1lh - var(--ab-target-min)) / 2);
     vertical-align: middle;
-    cursor: pointer;
   }
   .data-table-toggle::before {
     inline-size: var(--ab-private-data-table-arrow);
@@ -511,9 +501,6 @@
   }
   .data-table-toggle[aria-expanded="true"]::before {
     rotate: 90deg;
-  }
-  .data-table-toggle:is(:hover, [aria-expanded="true"]) {
-    color: var(--ab-color-base-content);
   }
   /* The details belong to the row above them: no line parts the two. */
   .data-table table > tbody > tr:has(+ .data-table-details:not([hidden])) > * {
