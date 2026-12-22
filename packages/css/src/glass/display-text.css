@@ -14,7 +14,7 @@
     --ab-private-display-text-on: var(--ab-private-if-glass) var(--ab-private-if-transparent);
     --ab-private-display-text-tint: var(--ab-display-text-color, white);
 
-    color: var(--ab-private-display-text-ink, var(--ab-display-text-color, currentcolor));
+    color: var(--ab-display-text-ink, var(--ab-private-display-text-ink, var(--ab-display-text-color, currentcolor)));
     -webkit-text-stroke: var(--ab-private-display-text-on) var(--ab-display-text-rim-width) var(--ab-display-text-rim);
   }
 

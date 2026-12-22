@@ -5,7 +5,18 @@
 @layer abgin.components {
   /* Pressed, a style can give it a motion of its own (Clay wobbles it); unset, nothing moves. */
   .search:where(:active:not(:disabled, :has(:disabled, button:active))) {
-    animation: var(--ab-search-press-motion, none calc(0 * var(--ab-duration-fast)));
+    --ab-search-press-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-search-press-motion: var(--ab-search-press-motion);
+    animation: var(--ab-private-search-press-motion, none calc(0 * var(--ab-duration-fast)));
+  }
+  /* Focused, a style can give it a motion of its own (Jelly wobbles it); pressed, the press motion wins. */
+  .search:where(:has(:is(input, textarea, select):focus-visible)) {
+    --ab-search-focus-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-search-focus-motion: var(--ab-search-focus-motion);
+    animation: var(
+      --ab-private-search-press-motion,
+      var(--ab-private-search-focus-motion, none calc(0 * var(--ab-duration-fast)))
+    );
   }
   /* @include field-look */
 

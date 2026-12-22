@@ -4,25 +4,25 @@
 @layer abgin.design {
   [data-style="jelly"] .stepper {
     --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
-    gap: var(--ab-gap-tight);
+    --ab-stepper-gap: var(--ab-gap-tight);
   }
   [data-style="jelly"] .stepper-button {
     --jl-tone: var(--jl-clear);
     --jl-height: 0.5;
-    background-color: color-mix(
+    --ab-stepper-button-fill: color-mix(
       in oklab,
       var(--ab-private-stepper-symbol, var(--ab-color-primary)) var(--ab-private-stepper-press),
       transparent
     );
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-object);
-    color: color-mix(
+    --ab-stepper-button-face: var(--jl-face);
+    --ab-stepper-button-depth: var(--jl-object);
+    --ab-stepper-button-ink: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--jl-ink-share),
       var(--ab-private-stepper-symbol, var(--ab-color-primary))
     );
-    transform-origin: 50% 100%;
-    transition:
+    --ab-stepper-button-origin: 50% 100%;
+    --ab-stepper-button-motion:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
@@ -30,15 +30,15 @@
   [data-style="jelly"]
     .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
     --jl-height: calc(0.5 - 0.4 * var(--ab-press-depth));
-    scale: calc(1 + 0.1 * var(--ab-press-squish) * var(--ab-motion-scale))
+    --ab-stepper-button-scale: calc(1 + 0.1 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.15 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
   [data-style="jelly"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
-    box-shadow: none;
+    --ab-stepper-button-depth: none;
   }
   @media not (forced-colors: active) {
     [data-style="jelly"] .stepper-button + .stepper-button::before {
-      display: none;
+      --ab-stepper-button-before-display: none;
     }
   }
 }

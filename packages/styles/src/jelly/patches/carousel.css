@@ -6,6 +6,6 @@
     --jl-clear: var(--jl-slab);
   }
   [data-style="jelly"] .carousel-item {
-    box-shadow: var(--jl-still);
+    --ab-carousel-item-depth: var(--jl-still);
   }
 }

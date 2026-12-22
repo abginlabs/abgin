@@ -81,6 +81,7 @@
     );
     background-image: var(--ab-tile-face, revert-layer);
     transform-origin: var(--ab-tile-origin, revert-layer);
+    text-shadow: var(--ab-tile-ink-shadow, revert-layer);
   }
   .tile:where(a, button, label) {
     cursor: pointer;

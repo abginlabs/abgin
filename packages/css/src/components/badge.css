@@ -28,7 +28,7 @@
     padding-inline: var(--ab-badge-padding);
     border: var(--ab-border-width) solid var(--ab-badge-border);
     border-radius: var(--ab-badge-radius, var(--ab-radius-pill));
-    background-color: var(--ab-badge-bg);
+    background-color: var(--ab-badge-fill, var(--ab-badge-bg));
     color: var(--ab-badge-fg);
     font-size: var(--ab-badge-font-size);
     font-weight: var(--ab-badge-weight, var(--ab-weight-medium));
@@ -38,6 +38,7 @@
     vertical-align: middle;
     background-image: var(--ab-badge-face, revert-layer);
     box-shadow: var(--ab-badge-depth, revert-layer);
+    text-shadow: var(--ab-badge-ink-shadow, revert-layer);
   }
   .badge > :where(svg, img) {
     vertical-align: -0.15em;
@@ -53,7 +54,7 @@
       var(--ab-color-base-100)
     );
     --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
-    background-image: var(--ab-badge-soft-face, revert-layer);
+    background-image: var(--ab-badge-soft-face, var(--ab-badge-face, revert-layer));
   }
   .badge-outline {
     --ab-badge-bg: transparent;

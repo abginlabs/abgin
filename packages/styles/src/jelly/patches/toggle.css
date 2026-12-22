@@ -6,18 +6,16 @@
   [data-style="jelly"] .toggle {
     --ab-toggle-bg: var(--jl-groove);
     --ab-toggle-knob: transparent;
-    box-shadow:
-      var(--jl-sink-sm),
-      inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 70%, transparent);
+    --ab-toggle-depth: var(--jl-sink-sm), inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 70%, transparent);
   }
   [data-style="jelly"] .toggle::before {
     --jl-height: 0.5;
     --jl-tone: light-dark(oklch(99.5% 0.006 265 / 0.85), oklch(93% 0.02 270 / 0.8));
     --jl-glint-in: 0.4em;
     --jl-glint-down: 0.32em;
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-object);
-    scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
+    --ab-toggle-before-face: var(--jl-face);
+    --ab-toggle-before-depth: var(--jl-object);
+    --ab-toggle-before-scale: var(--pack-stretch-x, 1) var(--pack-stretch-y, 1);
   }
   [data-style="jelly"] .toggle:active:not(:disabled, [aria-disabled="true"]) {
     --ab-private-toggle-grow: calc(var(--ab-motion-scale) * var(--ab-drag-stretch));
@@ -30,10 +28,9 @@
     --jl-tone: var(--ab-toggle-color);
     --jl-height: 0.6;
     --ab-toggle-bg: transparent;
-    background-image: var(--jl-pool), var(--jl-body);
-    box-shadow:
-      inset 0 2px 4px color-mix(in oklab, var(--jl-deep) 55%, transparent),
-      inset 0 0 0 1px oklch(100% 0 0 / 0.25),
+    --ab-toggle-face: var(--jl-pool), var(--jl-body);
+    --ab-toggle-depth:
+      inset 0 2px 4px color-mix(in oklab, var(--jl-deep) 55%, transparent), inset 0 0 0 1px oklch(100% 0 0 / 0.25),
       0 3px 12px -3px var(--jl-tone-drop);
   }
   [data-style="jelly"] .toggle:is(:disabled, [aria-disabled="true"])::before {

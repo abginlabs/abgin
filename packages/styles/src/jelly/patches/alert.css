@@ -6,20 +6,20 @@
     --ab-alert-bg: var(--jl-tint, var(--jl-slab));
     --ab-alert-fg: var(--jl-ink);
     --ab-alert-border: transparent;
-    box-shadow: var(--jl-still-sm);
+    --ab-alert-depth: var(--jl-still-sm);
   }
   [data-style="jelly"] .alert-outline {
     --ab-alert-bg: var(--jl-slab);
     --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 30%, transparent);
   }
   [data-style="jelly"] .alert > .icon:first-child {
-    box-sizing: content-box;
-    padding: 0.35em;
-    border-radius: calc(0.6rem * var(--ab-roundness, 1));
-    background-color: var(--ab-alert-color, var(--ab-color-primary));
-    background-image: var(--jl-face-strong);
-    color: var(--ab-alert-content, var(--ab-color-primary-content));
-    box-shadow:
+    --ab-alert-icon-box-sizing: content-box;
+    --ab-alert-icon-padding: 0.35em;
+    --ab-alert-icon-radius: calc(0.6rem * var(--ab-roundness, 1));
+    --ab-alert-icon-fill: var(--ab-alert-color, var(--ab-color-primary));
+    --ab-alert-icon-face: var(--jl-face-strong);
+    --ab-alert-icon-ink: var(--ab-alert-content, var(--ab-color-primary-content));
+    --ab-alert-icon-depth:
       inset calc(1px * var(--jl-sx)) calc(1px * var(--jl-sy)) 1px oklch(100% 0 0 / 0.5),
       inset calc(-1.5px * var(--jl-sx)) calc(-2px * var(--jl-sy)) 3px oklch(0% 0 0 / 0.15);
   }

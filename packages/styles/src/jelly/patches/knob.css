@@ -30,11 +30,11 @@
   [data-style="jelly"] .knob[data-abgin-knob] .knob-input {
     --jl-tone: var(--jl-clear);
     --jl-height: 0.8;
-    background-color: transparent;
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-object);
+    --ab-knob-input-fill: transparent;
+    --ab-knob-input-face: var(--jl-face);
+    --ab-knob-input-depth: var(--jl-object);
   }
   [data-style="jelly"] .knob[data-abgin-knob] .knob-input:focus-visible {
-    box-shadow: var(--jl-object);
+    --ab-knob-input-depth: var(--jl-object);
   }
 }

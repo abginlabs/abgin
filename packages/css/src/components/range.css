@@ -48,6 +48,7 @@
     block-size: var(--ab-range-track-size);
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-range-fill);
+    background-image: var(--ab-range-progress-face, none);
   }
 
   .range::-webkit-slider-thumb {

@@ -3,25 +3,40 @@
    squashes. */
 
 @layer abgin.design {
-  [data-style="jelly"] :is(.checkbox, .radio) {
+  [data-style="jelly"] .checkbox {
     --jl-height: 0.6;
     --ab-checkbox-bg: var(--jl-groove);
     --ab-radio-bg: var(--jl-groove);
     /* Empty, the dent keeps a ring dark enough to find (3:1). */
-    box-shadow:
-      var(--jl-sink-sm),
-      inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 80%, transparent);
-    transform-origin: 50% 100%;
-    transition:
+    --ab-checkbox-depth:
+      var(--jl-sink-sm), inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 80%, transparent);
+    --ab-checkbox-origin: 50% 100%;
+    --ab-checkbox-motion:
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  [data-style="jelly"] .checkbox:is(:checked, :indeterminate),
+  [data-style="jelly"] .radio {
+    --jl-height: 0.6;
+    --ab-checkbox-bg: var(--jl-groove);
+    --ab-radio-bg: var(--jl-groove);
+    /* Empty, the dent keeps a ring dark enough to find (3:1). */
+    --ab-radio-depth: var(--jl-sink-sm), inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 80%, transparent);
+    --ab-radio-origin: 50% 100%;
+    --ab-radio-motion:
+      border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+  }
+  [data-style="jelly"] .checkbox:is(:checked, :indeterminate) {
+    --ab-checkbox-face: var(--jl-face);
+    --ab-checkbox-depth: var(--jl-object);
+  }
   [data-style="jelly"] .radio:checked {
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-object);
+    --ab-radio-face: var(--jl-face);
+    --ab-radio-depth: var(--jl-object);
   }
   [data-style="jelly"] .checkbox:is(:checked, :indeterminate) {
     --jl-tone: var(--ab-checkbox-color);
@@ -31,9 +46,14 @@
     --jl-tone: var(--ab-radio-color);
     --ab-radio-bg: transparent;
   }
-  [data-style="jelly"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="jelly"] .checkbox:active:not(:disabled, [aria-disabled="true"]) {
     --jl-height: calc(0.6 - 0.5 * var(--ab-press-depth));
-    scale: calc(1 + 0.12 * var(--ab-press-squish) * var(--ab-motion-scale))
+    --ab-checkbox-scale: calc(1 + 0.12 * var(--ab-press-squish) * var(--ab-motion-scale))
+      calc(1 - 0.18 * var(--ab-press-squish) * var(--ab-motion-scale));
+  }
+  [data-style="jelly"] .radio:active:not(:disabled, [aria-disabled="true"]) {
+    --jl-height: calc(0.6 - 0.5 * var(--ab-press-depth));
+    --ab-radio-scale: calc(1 + 0.12 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.18 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
   [data-style="jelly"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate) {
@@ -47,15 +67,23 @@
     }
   }
   @media (forced-colors: active) {
-    [data-style="jelly"] :is(.checkbox, .radio) {
-      background-image: none;
+    [data-style="jelly"] .checkbox {
+      --ab-checkbox-face: none;
+    }
+    [data-style="jelly"] .radio {
+      --ab-radio-face: none;
     }
   }
 }
 
 /* The mark pops in: on the bouncy spring it grows past its size and settles. */
 @layer abgin.design {
-  [data-style="jelly"] :is(.checkbox, .radio):is(:checked, :indeterminate)::before {
-    transition: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+  [data-style="jelly"] .checkbox:is(:checked, :indeterminate)::before {
+    --ab-checkbox-before-motion: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
+  }
+  [data-style="jelly"] .radio:is(:checked, :indeterminate)::before {
+    --ab-radio-before-motion: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
   }
 }

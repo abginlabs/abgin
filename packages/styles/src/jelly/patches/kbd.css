@@ -2,13 +2,13 @@
 
 @layer abgin.design {
   [data-style="jelly"] .kbd {
-    background-color: var(--jl-clear);
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-still-xs);
+    --ab-kbd-fill: var(--jl-clear);
+    --ab-kbd-face: var(--jl-face);
+    --ab-kbd-depth: var(--jl-still-xs);
   }
   @media not (forced-colors: active) {
     [data-style="jelly"] .kbd {
-      border-color: transparent;
+      --ab-kbd-edge: transparent;
     }
   }
 }

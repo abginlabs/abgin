@@ -180,6 +180,12 @@
     outline: none;
     box-shadow: none;
   }
+  /* Focused, a style can give it a motion of its own (Jelly wobbles it); pressed, the press motion wins. */
+  .stepper:where(:has(:is(input, textarea, select):focus-visible)) {
+    --ab-stepper-focus-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-stepper-focus-motion: var(--ab-stepper-focus-motion);
+    animation: var(--ab-private-stepper-focus-motion, none calc(0 * var(--ab-duration-fast)));
+  }
   .stepper:where(:has(> .stepper-input:focus-visible)) {
     --ab-private-field-on: 1;
     --ab-private-field-depth: var(--ab-field-depth-on, var(--ab-surface-well-shadow-on, var(--ab-private-field-rest)));

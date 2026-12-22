@@ -81,9 +81,9 @@
   }
   .pagination > :where(ul, ol) > :where(li) > :where([aria-current="page"]) {
     border-color: var(--ab-pagination-item-edge, var(--ab-pagination-color, var(--ab-color-primary)));
-    background-color: var(--ab-pagination-color, var(--ab-color-primary));
+    background-color: var(--ab-pagination-current-fill, var(--ab-pagination-color, var(--ab-color-primary)));
     color: var(--ab-pagination-content, var(--ab-color-primary-content));
-    text-shadow: none;
+    text-shadow: var(--ab-pagination-current-ink-shadow, none);
     font-weight: var(--ab-pagination-current-weight, var(--ab-weight-bold));
   }
 

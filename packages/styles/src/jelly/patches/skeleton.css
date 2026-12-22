@@ -3,6 +3,6 @@
 @layer abgin.design {
   [data-style="jelly"] .skeleton {
     --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-primary) 6%, var(--jl-well));
-    box-shadow: var(--jl-sink-sm);
+    --ab-skeleton-depth: var(--jl-sink-sm);
   }
 }

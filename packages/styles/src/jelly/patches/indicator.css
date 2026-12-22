@@ -5,10 +5,9 @@
   [data-style="jelly"] .indicator-item {
     --jl-height: 0.4;
     --ab-indicator-ring: var(--jl-page);
-    background-image: var(--jl-shine), var(--jl-pool);
-    box-shadow:
+    --ab-indicator-item-face: var(--jl-shine), var(--jl-pool);
+    --ab-indicator-item-depth:
       0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
-      0 calc(2px + 1px * var(--jl-sy)) 6px -1px var(--jl-drop),
-      inset 0 -2px 3px -1px oklch(100% 0 0 / 0.35);
+      0 calc(2px + 1px * var(--jl-sy)) 6px -1px var(--jl-drop), inset 0 -2px 3px -1px oklch(100% 0 0 / 0.35);
   }
 }
