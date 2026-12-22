@@ -9,9 +9,9 @@
     --ab-tile-bg: var(--nm-bg);
     --ab-tile-border: transparent;
     --ab-tile-shadow: 0 0 transparent;
-    background-image: var(--nm-face);
-    box-shadow: var(--ab-private-tile-chosen, 0 0 transparent), var(--nm-press), var(--ab-tile-shadow);
-    transition:
+    --ab-tile-face: var(--nm-face);
+    --ab-tile-depth: var(--ab-private-tile-chosen, 0 0 transparent), var(--nm-press), var(--ab-tile-shadow);
+    --ab-tile-motion:
       --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       var(--nm-depth-move);
@@ -28,20 +28,20 @@
       0 calc(10px * var(--nm-up)) calc(22px * var(--nm-up)) -8px
         color-mix(in oklch, var(--ab-tile-color) calc(min(var(--nm-up) * 2, 1) * 70%), transparent),
       inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / calc(0.45 * var(--nm-up)));
-    background-image: var(--nm-jewel-face);
+    --ab-tile-face: var(--nm-jewel-face);
   }
   [data-style="neumorphism"] .tile-soft {
     --ab-tile-bg: color-mix(in oklch, var(--ab-tile-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
   }
   [data-style="neumorphism"] .tile-outline {
     --nm-depth: -0.6;
-    background-image: none;
+    --ab-tile-face: none;
   }
 
   [data-style="neumorphism"]
     .tile:is(a, button, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --nm-depth: calc(-0.8 * var(--ab-press-depth));
-    transform: scale(calc(1 - 0.02 * var(--ab-press-squish) * var(--ab-motion-scale)));
+    --ab-tile-transform: scale(calc(1 - 0.02 * var(--ab-press-squish) * var(--ab-motion-scale)));
   }
   [data-style="neumorphism"]
     .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
@@ -49,9 +49,8 @@
     --nm-depth: -1;
   }
   [data-style="neumorphism"] .tile:is(:focus-visible, :has(> input:focus-visible)) {
-    box-shadow:
-      0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--nm-press),
+    --ab-tile-depth:
+      0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo), var(--nm-press),
       var(--ab-tile-shadow);
   }
   [data-style="neumorphism"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
@@ -59,7 +58,7 @@
   }
   @media (forced-colors: active) {
     [data-style="neumorphism"] .tile {
-      background-image: none;
+      --ab-tile-face: none;
     }
   }
 }

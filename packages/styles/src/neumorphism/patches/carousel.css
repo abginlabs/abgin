@@ -6,6 +6,13 @@
     --ab-carousel-shadow: 0 0 transparent;
   }
   [data-style="neumorphism"] .carousel-item {
-    box-shadow: var(--nm-sink-sm);
+    --ab-carousel-item-depth: var(--nm-sink-sm);
+  }
+  /* A slide that is a card too: the card draws the shadow, so it gets the slide's. A card inside one is a card again. */
+  [data-style="neumorphism"] .carousel-item.card {
+    --ab-surface-container-shadow: var(--nm-sink-sm);
+  }
+  [data-style="neumorphism"] .carousel-item.card > * {
+    --ab-surface-container-shadow: var(--nm-raise-lg);
   }
 }

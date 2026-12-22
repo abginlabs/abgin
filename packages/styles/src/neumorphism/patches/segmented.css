@@ -10,7 +10,7 @@
     --nm-lift: 2px;
     --nm-depth: calc(1 - 0.8 * var(--ab-private-segmented-held, 0) * var(--ab-press-depth));
     --ab-private-segmented-thumb-edge: var(--nm-press);
-    background-image: var(--nm-face);
+    --ab-segmented-before-face: var(--nm-face);
   }
   [data-style="neumorphism"]
     .segmented:is(
@@ -22,7 +22,7 @@
       .segmented-warning,
       .segmented-error
     )::before {
-    background-image: var(--nm-jewel-face);
+    --ab-segmented-before-face: var(--nm-jewel-face);
   }
   [data-style="neumorphism"]
     .segmented:not(
@@ -35,7 +35,7 @@
       .segmented-error
     )
     > .segmented-item:has(> input:checked) {
-    color: light-dark(
+    --ab-segmented-item-ink: light-dark(
       var(--ab-private-segmented-text),
       color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-private-segmented-text))
     );

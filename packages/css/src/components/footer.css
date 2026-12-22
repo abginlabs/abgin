@@ -37,6 +37,7 @@
     color: var(--ab-footer-fg);
     font-size: var(--ab-footer-font-size);
     line-height: var(--ab-leading-normal);
+    box-shadow: var(--ab-footer-depth, none);
   }
 
   .footer :where(ul:not([class])) {
@@ -115,6 +116,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--ab-footer-link-gap) var(--ab-footer-gap);
+    box-shadow: var(--ab-footer-bottom-depth, none);
   }
   .footer-bottom:where(:not(:first-child)) {
     padding-block-start: calc(var(--ab-footer-gap) * 0.75);

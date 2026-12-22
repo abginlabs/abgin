@@ -2,6 +2,12 @@
    <div class="divider">or</div>. */
 
 @layer abgin.components {
+  .divider::before {
+    box-shadow: var(--ab-divider-before-depth, none);
+  }
+  .divider::after {
+    box-shadow: var(--ab-divider-after-depth, none);
+  }
   .divider {
     --ab-divider-color: var(--ab-color-border);
     --ab-divider-space: var(--ab-gap-group);
