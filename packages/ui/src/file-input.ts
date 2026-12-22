@@ -4,6 +4,8 @@
 // Under the zone it lists the chosen files: a preview of a picture or the type of another file, the name, the size in the
 // page's language, and a button that removes the file from the field, firing `input` and `change` as a new choice would.
 // The remove buttons say "Remove" and the name; give the field `data-remove-label` to say it in another language.
+// The framework sends nothing: an app that uploads the files shows how far each one is with `setFileState`, a bar while it
+// goes, a check when it is done, and its message in red when it failed.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
@@ -28,6 +30,20 @@ export function formatSize(bytes: number, locale?: string): string {
     unitDisplay: unit === 0 ? "long" : "short",
     maximumFractionDigits: unit > 1 ? 1 : 0,
   }).format(bytes);
+}
+
+/** How far the upload of a file is: `progress` from 0 to 1 while it goes, then `done`, or `error` with a message. */
+export interface FileState {
+  readonly progress?: number;
+  readonly state?: "done" | "error";
+  readonly message?: string;
+}
+
+const painters = new WeakMap<HTMLInputElement, (file: File | number, state: FileState | null) => void>();
+
+/** Shows how far the upload of a file of the field is, by the file or its place in the list; null clears it. */
+export function setFileState(input: HTMLInputElement, file: File | number, state: FileState | null): void {
+  painters.get(input)?.(file, state);
 }
 
 /** Mount it on each zone, or let `@abgin/ui/auto` do it. */
@@ -60,10 +76,49 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
       element.className = `${prefix}file-input-${part}`;
       return element;
     };
+    /** What the app said about each file. */
+    const states = new Map<File, FileState>();
+    const locale = (): string | undefined => input.closest<HTMLElement>("[lang]")?.lang || undefined;
+    /** Writes the state of a file into its row: the bar, the line under the name, and `data-state`. */
+    const paint = (item: HTMLElement, file: File): void => {
+      const state = states.get(file);
+      const size = item.querySelector("small");
+      let bar = item.querySelector<HTMLProgressElement>(`.${prefix}file-input-progress`);
+      const going = state?.progress !== undefined && !state.state;
+      if (going && !bar) {
+        bar = make("progress", "progress");
+        bar.max = 1;
+        bar.setAttribute("aria-label", file.name);
+        item.querySelector(`.${prefix}file-input-name`)?.append(bar);
+      }
+      if (bar && going) bar.value = Math.min(1, Math.max(0, state.progress ?? 0));
+      else bar?.remove();
+      item.dataset["state"] = state?.state ?? (going ? "loading" : "");
+      if (!item.dataset["state"]) delete item.dataset["state"];
+      if (size)
+        size.textContent =
+          state?.state === "error"
+            ? (state.message ?? input.dataset["errorLabel"] ?? "Couldn't upload")
+            : going
+              ? `${new Intl.NumberFormat(locale(), { style: "percent" }).format(state.progress ?? 0)} · ${formatSize(file.size, locale())}`
+              : formatSize(file.size, locale());
+    };
+    painters.set(input, (which, state) => {
+      const files = [...(input.files ?? [])];
+      const file = typeof which === "number" ? files[which] : which;
+      if (!file) return;
+      if (state) states.set(file, state);
+      else states.delete(file);
+      const item = list.children[files.indexOf(file)];
+      if (item instanceof HTMLElement) paint(item, file);
+    });
+    scope.onDispose(() => {
+      painters.delete(input);
+    });
     const render = (): void => {
       release();
-      const locale = input.closest<HTMLElement>("[lang]")?.lang || undefined;
       const files = [...(input.files ?? [])];
+      for (const file of states.keys()) if (!files.includes(file)) states.delete(file);
       list.replaceChildren(
         ...files.map((file) => {
           const item = make("li", "item");
@@ -79,13 +134,13 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
           const title = doc.createElement("span");
           const size = doc.createElement("small");
           title.textContent = file.name;
-          size.textContent = formatSize(file.size, locale);
           name.append(title, size);
           const remove = make("button", "remove");
           remove.type = "button";
           remove.disabled = input.disabled;
           remove.setAttribute("aria-label", `${input.dataset["removeLabel"] ?? "Remove"} ${file.name}`);
           item.append(thumb, name, remove);
+          paint(item, file);
           return item;
         }),
       );
