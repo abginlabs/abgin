@@ -1,6 +1,10 @@
-/* Carousel, Jelly: the slides are still jelly panels. The arrows are buttons, with the buttons' look. */
+/* Carousel, Jelly: the slides are still jelly panels. The buttons in it, the arrows first, are of firmer jelly, as
+   they may float over a picture. */
 
 @layer abgin.design {
+  [data-design="jelly"] .carousel .btn {
+    --jl-clear: var(--jl-slab);
+  }
   [data-design="jelly"] .carousel-item {
     box-shadow: var(--jl-still);
   }

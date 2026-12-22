@@ -197,6 +197,76 @@ async function wordContrast(page: Page): Promise<Record<string, number>> {
   );
 }
 
+/**
+ * The words of the control (a button) read from a picture of it, over a black and over a white ground: some styles draw
+ * a button's face as an image, which its fill color alone can't show. Gives the lowest contrast of the words against the
+ * pixels behind them on each ground, and whether the face hides the ground (the same pixels on both).
+ */
+async function face(page: Page, id: string): Promise<{ black: number; white: number; opaque: boolean }> {
+  const { color, at } = await page.locator(`#${id}`).evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const box = range.getBoundingClientRect();
+    const paint = document.createElement("canvas").getContext("2d")!;
+    paint.fillStyle = getComputedStyle(el).color;
+    paint.fillRect(0, 0, 1, 1);
+    // The height of the small letters: above and below them a line of text is empty.
+    const at = { x: box.x, y: box.y + box.height * 0.3, width: box.width, height: box.height * 0.45 };
+    return { color: [...paint.getImageData(0, 0, 1, 1).data], at };
+  });
+  const hide = await page.addStyleTag({
+    content: `#${id}, #${id} * { color: transparent !important; text-shadow: none !important; transition: none !important }`,
+  });
+  const pictures: string[] = [];
+  for (const ground of ["rgb(0, 0, 0)", "rgb(255, 255, 255)"]) {
+    await page.locator(`#${id}`).evaluate((el, g) => {
+      el.parentElement!.style.background = g;
+    }, ground);
+    pictures.push((await page.screenshot({ clip: at, animations: "disabled", scale: "css" })).toString("base64"));
+  }
+  await hide.evaluate((style) => {
+    (style as ChildNode).remove();
+  });
+  await page.locator(`#${id}`).evaluate((el) => {
+    el.parentElement!.style.background = "";
+  });
+  return page.evaluate(
+    async ([list, word]) => {
+      const read = async (data: string): Promise<Uint8ClampedArray> => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const paint = canvas.getContext("2d")!;
+        paint.drawImage(image, 0, 0);
+        return paint.getImageData(0, 0, image.width, image.height).data;
+      };
+      const light = (rgb: number[]): number => {
+        const [r, g, b] = rgb.map((v) => (v <= 10.31475 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const lowest = (pixels: Uint8ClampedArray): number => {
+        let low = 21;
+        const alpha = word[3]! / 255;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const behind = [pixels[i]!, pixels[i + 1]!, pixels[i + 2]!];
+          const ink = light(behind.map((v, c) => word[c]! * alpha + v * (1 - alpha)));
+          const back = light(behind);
+          low = Math.min(low, (Math.max(ink, back) + 0.05) / (Math.min(ink, back) + 0.05));
+        }
+        return Math.round(low * 100) / 100;
+      };
+      const [black, white] = await Promise.all(list.map(read));
+      let opaque = true;
+      for (let i = 0; i < black!.length; i++) if (i % 4 !== 3 && Math.abs(black![i]! - white![i]!) > 2) opaque = false;
+      return { black: lowest(black!), white: lowest(white!), opaque };
+    },
+    [pictures, color] as const,
+  );
+}
+
 /** Computed fill and shadow of the bar (a navbar) inside `selector`. */
 const bar = (page: Page, selector: string): Promise<string> =>
   page
@@ -213,8 +283,12 @@ for (const name of styles) {
         }, theme);
         await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
         for (const { role } of SURFACES) {
-          const contrast = await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el));
-          // Over black and over white, so whatever is behind a see-through surface, its text stays readable.
+          // Over black and over white, so whatever is behind a see-through surface, its text stays readable. A
+          // control is a button, whose face may be an image: it is read from a picture.
+          const contrast =
+            role === "control"
+              ? await face(page, role)
+              : await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el));
           expect(Math.min(contrast.black, contrast.white), `${role} text`).toBeGreaterThanOrEqual(4.5);
         }
       });
@@ -243,7 +317,12 @@ for (const name of styles) {
       });
       await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
       for (const { role } of SURFACES) {
-        const alpha = await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el).alpha);
+        const alpha =
+          role === "control"
+            ? (await face(page, role)).opaque
+              ? 1
+              : 0
+            : await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el).alpha);
         expect(alpha, `${role} fill`).toBe(1);
       }
       await page.emulateMedia({ forcedColors: "active" });
