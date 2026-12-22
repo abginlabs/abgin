@@ -19,9 +19,10 @@
   .accordion-item {
     min-inline-size: 0;
     overflow-wrap: break-word;
+    box-shadow: var(--ab-accordion-item-depth, none);
   }
   .accordion-item:where(:not(:first-child)) {
-    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+    border-block-start: var(--ab-border-width) solid var(--ab-accordion-item-line, var(--ab-color-separator));
   }
 
   .accordion-item > :where(summary) {

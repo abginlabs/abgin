@@ -768,4 +768,12 @@
       border-block-end-style: none;
     }
   }
+  .data-table[data-abgin-data-table="scrolls"]
+    table
+    > tbody
+    > tr:not(.data-table-details)
+    + tr:not(.data-table-details)
+    > * {
+    box-shadow: var(--ab-data-table-cell-depth, none);
+  }
 }

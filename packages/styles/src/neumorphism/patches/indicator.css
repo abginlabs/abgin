@@ -3,8 +3,8 @@
 @layer abgin.design {
   [data-style="neumorphism"] .indicator-item {
     --ab-indicator-ring: var(--nm-bg);
-    background-image: var(--nm-jewel);
-    box-shadow:
+    --ab-indicator-item-face: var(--nm-jewel);
+    --ab-indicator-item-depth:
       0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
       calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo);
   }

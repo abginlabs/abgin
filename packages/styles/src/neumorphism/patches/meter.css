@@ -5,10 +5,10 @@
     --ab-meter-track: var(--nm-bg);
   }
   [data-style="neumorphism"] .meter:not(.meter-circle) {
-    box-shadow: var(--nm-sink-xs);
+    --ab-meter-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .meter-circle {
     --ab-meter-track: color-mix(in oklab, var(--ab-color-base-content) 10%, var(--nm-bg));
-    box-shadow: var(--nm-raise-xs);
+    --ab-meter-circle-depth: var(--nm-raise-xs);
   }
 }

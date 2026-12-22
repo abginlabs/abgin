@@ -128,4 +128,13 @@
       border-inline-start-color: Highlight;
     }
   }
+
+  .table > thead {
+    box-shadow: var(--ab-table-thead-depth, none);
+  }
+
+  .table > tbody > tr + tr,
+  .table > tbody > tr[aria-selected="true"] {
+    box-shadow: var(--ab-table-tr-depth, none);
+  }
 }

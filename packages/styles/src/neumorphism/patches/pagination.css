@@ -6,31 +6,22 @@
     --nm-depth: 0;
     --nm-lift: 2px;
     --nm-dip: 2.5px;
-    box-shadow: var(--nm-press);
-    transition: var(--nm-depth-move);
+    --ab-pagination-item-depth: var(--nm-press);
+    --ab-pagination-item-motion: var(--nm-depth-move);
   }
   [data-style="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
     --nm-depth: 1;
-    background-image: var(--nm-face);
+    --ab-pagination-item-face: var(--nm-face);
   }
   [data-style="neumorphism"] .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
     --nm-depth: calc(-1 * var(--ab-press-depth));
-    background-image: var(--nm-face);
+    --ab-pagination-item-face: var(--nm-face);
   }
   [data-style="neumorphism"] .pagination [aria-current="page"] {
     --nm-depth: -1;
     --nm-dip-lo: oklch(0% 0 0 / 0.35);
     --nm-dip-hi: oklch(100% 0 0 / 0.22);
-    border-color: transparent;
-    background-color: var(--ab-pagination-color, var(--ab-color-primary));
-    background-image: var(--nm-jewel-face);
-    color: var(--ab-pagination-content, var(--ab-color-primary-content));
-  }
-  @media (forced-colors: active) {
-    [data-style="neumorphism"] .pagination [aria-current="page"] {
-      border-color: Highlight;
-      background-color: Highlight;
-      color: HighlightText;
-    }
+    --ab-pagination-item-edge: transparent;
+    --ab-pagination-item-face: var(--nm-jewel-face);
   }
 }

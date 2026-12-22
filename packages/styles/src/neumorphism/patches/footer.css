@@ -5,9 +5,11 @@
     [data-style="neumorphism"] .footer {
       --ab-footer-border: var(--ab-border-width) solid color-mix(in oklch, var(--nm-lo) 80%, transparent);
     }
-    [data-style="neumorphism"] .footer,
+    [data-style="neumorphism"] .footer {
+      --ab-footer-depth: inset 0 1px 0 var(--nm-hi);
+    }
     [data-style="neumorphism"] .footer-bottom:not(:first-child) {
-      box-shadow: inset 0 1px 0 var(--nm-hi);
+      --ab-footer-bottom-depth: inset 0 1px 0 var(--nm-hi);
     }
   }
 }

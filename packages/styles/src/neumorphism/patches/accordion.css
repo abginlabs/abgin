@@ -6,8 +6,8 @@
   }
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .accordion-item:not(:first-child) {
-      border-block-start-color: transparent;
-      box-shadow: var(--nm-groove);
+      --ab-accordion-item-line: transparent;
+      --ab-accordion-item-depth: var(--nm-groove);
     }
   }
 }

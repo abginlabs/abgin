@@ -31,7 +31,7 @@
     background-color: var(--ab-badge-bg);
     color: var(--ab-badge-fg);
     font-size: var(--ab-badge-font-size);
-    font-weight: var(--ab-weight-medium);
+    font-weight: var(--ab-badge-weight, var(--ab-weight-medium));
     line-height: var(--ab-leading-tight);
     overflow-wrap: break-word; /* not `anywhere`: a badge in a table column would shrink to single letters */
     text-align: center;

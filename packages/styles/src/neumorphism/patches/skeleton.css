@@ -3,6 +3,6 @@
 @layer abgin.design {
   [data-style="neumorphism"] .skeleton {
     --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-base-content) 4%, transparent);
-    box-shadow: var(--nm-sink-xs);
+    --ab-skeleton-depth: var(--nm-sink-xs);
   }
 }

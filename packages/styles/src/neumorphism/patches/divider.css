@@ -14,12 +14,16 @@
     ) {
     --ab-divider-color: color-mix(in oklch, var(--nm-lo) 80%, transparent);
   }
-  [data-style="neumorphism"] .divider::before,
-  [data-style="neumorphism"] .divider::after {
-    box-shadow: 0 1px 0 var(--nm-hi);
+  [data-style="neumorphism"] .divider::before {
+    --ab-divider-before-depth: 0 1px 0 var(--nm-hi);
   }
-  [data-style="neumorphism"] .divider[aria-orientation="vertical"]::before,
+  [data-style="neumorphism"] .divider::after {
+    --ab-divider-after-depth: 0 1px 0 var(--nm-hi);
+  }
+  [data-style="neumorphism"] .divider[aria-orientation="vertical"]::before {
+    --ab-divider-before-depth: 1px 0 0 var(--nm-hi);
+  }
   [data-style="neumorphism"] .divider[aria-orientation="vertical"]::after {
-    box-shadow: 1px 0 0 var(--nm-hi);
+    --ab-divider-after-depth: 1px 0 0 var(--nm-hi);
   }
 }

@@ -7,30 +7,30 @@
     --ab-range-thumb: var(--nm-bg);
   }
   [data-style="neumorphism"] .range::-webkit-slider-runnable-track {
-    box-shadow: var(--nm-sink-xs);
+    --ab-range-track-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .range::-moz-range-track {
-    box-shadow: var(--nm-sink-xs);
+    --ab-range-track-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .range::-webkit-slider-thumb {
-    background-image: radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%), var(--nm-sheen);
-    box-shadow:
+    --ab-range-thumb-face: radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%), var(--nm-sheen);
+    --ab-range-thumb-depth:
       calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
       calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
   }
   [data-style="neumorphism"] .range::-moz-range-thumb {
-    background-image: radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%), var(--nm-sheen);
-    box-shadow:
+    --ab-range-thumb-face: radial-gradient(circle, var(--ab-range-text) 0 22%, transparent 26%), var(--nm-sheen);
+    --ab-range-thumb-depth:
       calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
       calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
   }
   /* Forced colors: the bead needs its line again, as shadows are gone. */
   @media (forced-colors: active) {
     [data-style="neumorphism"] .range::-webkit-slider-thumb {
-      box-shadow: inset 0 0 0 2px CanvasText;
+      --ab-range-thumb-depth: inset 0 0 0 2px CanvasText;
     }
     [data-style="neumorphism"] .range::-moz-range-thumb {
-      box-shadow: inset 0 0 0 2px CanvasText;
+      --ab-range-thumb-depth: inset 0 0 0 2px CanvasText;
     }
   }
 }

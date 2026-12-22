@@ -4,25 +4,25 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .file-input::file-selector-button {
-    color: var(--ab-file-input-text, var(--ab-color-base-content));
-    background-color: var(--nm-bg);
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
+    --ab-file-input-button-ink: var(--ab-file-input-text, var(--ab-color-base-content));
+    --ab-file-input-button-fill: var(--nm-bg);
+    --ab-file-input-button-face: var(--nm-sheen);
+    --ab-file-input-button-depth: var(--nm-raise-xs);
   }
   [data-style="neumorphism"] .file-input:active:not(:disabled)::file-selector-button {
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-xs);
+    --ab-file-input-button-face: var(--nm-dish);
+    --ab-file-input-button-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .file-input-zone {
     --ab-file-input-zone-border: color-mix(in oklch, var(--nm-soft-ink) 35%, transparent);
-    box-shadow: var(--nm-sink);
+    --ab-file-input-zone-depth: var(--nm-sink);
   }
   [data-style="neumorphism"] .file-input-item {
-    background-color: transparent;
-    box-shadow: var(--nm-raise-xs);
+    --ab-file-input-item-fill: transparent;
+    --ab-file-input-item-depth: var(--nm-raise-xs);
   }
   [data-style="neumorphism"] .file-input-thumb {
-    background-color: transparent;
-    box-shadow: var(--nm-sink-xs);
+    --ab-file-input-thumb-fill: transparent;
+    --ab-file-input-thumb-depth: var(--nm-sink-xs);
   }
 }

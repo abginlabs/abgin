@@ -2,13 +2,13 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .page-control {
-    padding-inline: 0.25rem;
-    padding-block: 0;
-    margin-block: var(--ab-gap-tight);
-    border-radius: var(--ab-radius-pill);
-    box-shadow: var(--nm-sink-xs);
+    --ab-page-control-padding-inline: 0.25rem;
+    --ab-page-control-padding-block: 0;
+    --ab-page-control-margin-block: var(--ab-gap-tight);
+    --ab-page-control-radius: var(--ab-radius-pill);
+    --ab-page-control-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .page-control-dot[aria-current="true"]::before {
-    inline-size: calc(var(--ab-page-control-dot) * 1.75);
+    --ab-page-control-dot-before-inline-size: calc(var(--ab-page-control-dot) * 1.75);
   }
 }

@@ -3,6 +3,7 @@
 @layer abgin.components {
   .checkbox {
     transform-origin: var(--ab-checkbox-origin, revert-layer);
+    background-image: var(--ab-checkbox-face, none);
   }
   .checkbox:is(:checked, :indeterminate) {
     background-image: var(--ab-checkbox-face, revert-layer);
