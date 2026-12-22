@@ -576,6 +576,10 @@
           "types": "./dist/behavior.d.ts",
           "default": "./dist/behavior.js"
         },
+        "./button": {
+          "types": "./dist/button.d.ts",
+          "default": "./dist/button.js"
+        },
         "./calendar": {
           "types": "./dist/calendar.d.ts",
           "default": "./dist/calendar.js"
@@ -768,6 +772,16 @@
           "Behavior",
           "BehaviorDefinition",
           "defineBehavior"
+        ],
+        "./button": [
+          "Feedback",
+          "FeedbackOptions",
+          "busy",
+          "button",
+          "done",
+          "failed",
+          "idle",
+          "progress"
         ],
         "./calendar": [
           "CALENDAR_ATTRIBUTE",
@@ -1133,6 +1147,16 @@
       "btn-wide",
       "btn-xl",
       "btn-xs"
+    ],
+    "button-extra": [
+      "btn-count",
+      "btn-dash",
+      "btn-dot",
+      "btn-external",
+      "btn-fold",
+      "btn-kbd",
+      "btn-label",
+      "btn-sub"
     ],
     "calendar": [
       "calendar",
@@ -2367,10 +2391,13 @@
     "--ab-btn-border",
     "--ab-btn-color",
     "--ab-btn-content",
+    "--ab-btn-dot-color",
+    "--ab-btn-dot-ring",
     "--ab-btn-fg",
     "--ab-btn-font-size",
     "--ab-btn-height",
     "--ab-btn-padding",
+    "--ab-btn-progress",
     "--ab-btn-radius",
     "--ab-btn-shadow",
     "--ab-btn-target",

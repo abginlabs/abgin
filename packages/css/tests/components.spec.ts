@@ -53,6 +53,7 @@ const REQUIRED = [
 const OPTIONAL = [
   "appbar",
   "avatar",
+  "button-extra",
   "calendar",
   "carousel",
   "chip",

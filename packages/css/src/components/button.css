@@ -107,9 +107,9 @@
     animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
   /* The spinner takes the place of the icons, and of everything in an icon-only button. A class and an attribute, so
-     the display of an icon (icon.css) can't bring it back. */
-  .btn[aria-busy="true"] > :where(svg, img, .btn-bead),
-  .btn:where(.btn-square, .btn-circle)[aria-busy="true"] > * {
+     the display of an icon (icon.css) can't bring it back. A progress fill says it is working: the icons stay. */
+  .btn[aria-busy="true"]:not([data-progress]) > :where(svg, img, .btn-bead),
+  .btn:where(.btn-square, .btn-circle)[aria-busy="true"]:not([data-progress]) > * {
     display: none;
   }
 
@@ -243,6 +243,92 @@
     .btn {
       overflow-wrap: anywhere;
     }
+  }
+
+  /* Feedback, from @abgin/ui/button. Busy, done and failed take the place of the label, which keeps its room, so the
+     button keeps its size; what it says comes back after. The mark is drawn in the label's color. */
+  .btn:where([data-feedback]) {
+    position: relative;
+    color: transparent;
+    text-shadow: none;
+  }
+  .btn:where([data-feedback]) > * {
+    visibility: hidden;
+  }
+  .btn[data-feedback][aria-busy="true"] > :where(svg, img, .btn-bead) {
+    display: revert;
+  }
+  .btn:where([data-feedback])::before {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--ab-btn-fg);
+  }
+  /* Done: a tick pops in. Failed: a cross, and the button shakes its head once, as a field with a wrong value does. */
+  .btn:where([data-feedback="done"], [data-feedback="failed"])::before {
+    --ab-private-btn-mark: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.95);
+    --ab-private-btn-stroke: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.14);
+
+    content: "";
+    rotate: 45deg;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* The tick: two edges of a box, turned. */
+  .btn:where([data-feedback="done"])::before {
+    inline-size: calc(var(--ab-private-btn-mark) * 0.4);
+    block-size: calc(var(--ab-private-btn-mark) * 0.8);
+    /* Drawn from its bottom right corner, the same in both directions: a tick is not mirrored. */
+    background:
+      linear-gradient(var(--ab-btn-fg) 0 0) 100% 100% / var(--ab-private-btn-stroke) 100% no-repeat,
+      linear-gradient(var(--ab-btn-fg) 0 0) 100% 100% / 100% var(--ab-private-btn-stroke) no-repeat;
+    translate: 0 calc(var(--ab-private-btn-mark) * -0.1);
+  }
+  /* The cross: two bars, turned. */
+  .btn:where([data-feedback="failed"])::before {
+    inline-size: var(--ab-private-btn-mark);
+    block-size: var(--ab-private-btn-mark);
+    background:
+      linear-gradient(var(--ab-btn-fg) 0 0) center / 100% var(--ab-private-btn-stroke) no-repeat,
+      linear-gradient(var(--ab-btn-fg) 0 0) center / var(--ab-private-btn-stroke) 100% no-repeat;
+  }
+  .btn:where([data-feedback="failed"]) {
+    animation: ab-btn-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .btn:where([data-feedback="done"], [data-feedback="failed"])::before {
+      scale: 0;
+    }
+  }
+  @keyframes ab-btn-nudge {
+    35% {
+      translate: calc(var(--ab-space) * -0.75 * var(--ab-motion-scale)) 0;
+    }
+    75% {
+      translate: calc(var(--ab-space) * 0.5 * var(--ab-motion-scale)) 0;
+    }
+  }
+
+  /* Progress: a fill grows from the start under the label, in the label's color. */
+  .btn:where([data-progress]) {
+    position: relative;
+    isolation: isolate;
+    /* The fill keeps inside the button's corners. */
+    overflow: clip;
+  }
+  /* The fill says it is working: no spinner. */
+  .btn[data-progress]::before {
+    display: none;
+  }
+  .btn:where([data-progress])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in oklab, var(--ab-btn-fg) 22%, transparent);
+    pointer-events: none;
+    scale: var(--ab-btn-progress, 0) 1;
+    transform-origin: calc(50% - 50% * var(--ab-direction-sign)) 50%;
+    transition: scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
   @media (prefers-contrast: more) {
