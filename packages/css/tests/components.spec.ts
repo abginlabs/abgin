@@ -13,7 +13,7 @@ import {
   type PublishedComponent,
 } from "../scripts/components.ts";
 import { prefixCss } from "../scripts/prefix.ts";
-import { CONTROL_SLOTS, MOTION_SLOTS, PART_TOKENS } from "./contract.ts";
+import { CONTAINER_SLOTS, CONTROL_SLOTS, MOTION_SLOTS, PART_TOKENS } from "./contract.ts";
 
 /** A transition through a private motion value that a style may give (the Look Contract), `var(--ab-private-…-motion, …)`:
     the Standard one it falls back to. What a style gives is checked with the motion tests. */
@@ -553,7 +553,9 @@ describe("component stylesheets", () => {
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       const own = declared(css);
-      const missing = [...needed(css)].filter((p) => !own.has(p) && !shared.has(p) && !CONTROL_SLOTS.has(p));
+      const missing = [...needed(css)].filter(
+        (p) => !own.has(p) && !shared.has(p) && !CONTROL_SLOTS.has(p) && !CONTAINER_SLOTS.has(p),
+      );
       // A value that is meant to be invalid until a modifier sets it is declared as `initial` by its component. The
       // slots of the Look Contract (contract.ts) are unset until a style fills them in, and each one unset is Standard.
       expect(missing, name).toEqual([]);
