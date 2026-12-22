@@ -90,6 +90,7 @@ is `@abgin/css/components.json`.
 | [App bar](appbar.md) | `appbar` | `@abgin/css/components/appbar.css`, `@abgin/css/glass/appbar.css`, and `@abgin/ui/appbar` |
 | [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
 | [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
+| [Button extras](button-extra.md) | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | `@abgin/css/components/button-extra.css`, and `@abgin/ui/tooltip` for the name of a folded button |
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
 | [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, `@abgin/css/glass/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons |
 | [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css` |

@@ -41,7 +41,8 @@ The [release card example](../../examples/documentation/reading.html#button) has
 
 ## Classes
 
-Element: `<button>`, `<a>`. JavaScript: none.
+Element: `<button>`, `<a>`. JavaScript: optional, `@abgin/ui/button` for [feedback while work runs](#feedback-while-work-runs).
+The [button extras](button-extra.md) add a second line, a count, a dot, a key hint and a folding label.
 
 | Class | Meaning |
 |---|---|
@@ -67,9 +68,48 @@ Element: `<button>`, `<a>`. JavaScript: none.
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
 | Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
 | Busy | `aria-busy="true"` | A spinner in the place of the icons, or before the label when there is no icon |
+| Busy, at its size | `busy()` from `@abgin/ui/button` | A spinner in the middle, where the label was; the button keeps its width |
+| Done | `done()` | A tick pops in for a moment, then the label comes back |
+| Failed | `failed()` | A cross, and the button shakes its head once, then the label comes back |
+| Progress | `progress(button, 0.4)` | A fill grows from the start under the label |
 
-To prevent duplicate form submissions, have the form's `submit` handler ignore new submissions while a request is pending.
-Set `aria-busy="true"` on the submit button during that request to show the spinner.
+## Feedback while work runs
+
+`@abgin/ui/button` shows that a button is working, and then how it went, in the button's own place: the label makes room
+for a spinner, a tick, or a cross, and the button keeps its size, so nothing around it moves. It only draws: your code
+says when the work starts and how it ended.
+
+```js
+import { busy, done, failed, idle, progress } from "@abgin/ui/button";
+
+// With a promise: busy now, then done or failed when it settles.
+await busy(save, fetch("/api/profile", { method: "POST", body }));
+
+// By hand.
+busy(save);
+done(save, { hold: 2000 }); // the tick shows for 2 s; 1.4 s by default
+failed(save);
+idle(save); // the label again, at once
+
+// A fill for an upload, from 0 to 1; null takes it away.
+progress(upload, 0.4);
+```
+
+A form with `data-busy-on-submit` makes the button that sent it busy, and a second press does nothing until you call
+`done`, `failed` or `idle` on that button. Load the behavior with `@abgin/ui/auto`, or start it on a root:
+
+```html
+<form data-busy-on-submit>
+  <button type="submit" class="btn btn-primary">Save changes</button>
+</form>
+```
+
+```js
+import { button } from "@abgin/ui/button";
+button.mount(document);
+```
+
+When the page comes back from the browser's history, busy buttons are themselves again.
 
 ## How it moves
 
@@ -79,10 +119,14 @@ Set `aria-busy="true"` on the submit button during that request to show the spin
 | Press | The button gives way a little, like a key, and springs back. In Glass, a button with its own glass also lights up from the middle, as iPhone glass lights up under your finger, and its fill stays as it was on hover so the light reads |
 | Keyboard focus | A focus ring with a soft halo around it |
 | Busy | A spinner turns in the place of the icons |
+| Done | A tick pops in on the snappy spring |
+| Failed | A cross pops in, and the button shakes its head once, as a field with a wrong value does |
+| Progress | The fill moves to its new share |
 | Disabled | Faded to `--ab-state-disabled-opacity`, no hover, no press |
 
 Ghost and link buttons, and buttons inside a glass bar, have no glass of their own, so they don't light up. With reduced
-motion the button doesn't move; the color and the light still change.
+motion the button doesn't move or shake, the tick and the cross are just there, and the fill jumps; the color and the
+light still change.
 
 ## Customize it
 
@@ -102,6 +146,8 @@ motion the button doesn't move; the color and the light still change.
 | `--ab-btn-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
 | `--ab-btn-radius` | `--ab-radius-control` | The corners. `btn-pill` and `btn-circle` make it a capsule |
 | `--ab-btn-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
+| `--ab-btn-progress` | 0 | How far the progress fill has got, from 0 to 1. `progress()` sets it |
+| `--ab-btn-dot-color`, `--ab-btn-dot-ring` | `--ab-color-error`, `--ab-color-base-100` | The dot of the [button extras](button-extra.md) and the ring around it |
 
 Set them on a class of your own to change some buttons and not others:
 
@@ -126,6 +172,8 @@ Set them on a class of your own to change some buttons and not others:
 - Set `type="button"` for an action that should leave its form untouched. The native default is `submit`.
 - Give icon-only buttons an accessible name such as `aria-label`. A busy button keeps its name in the accessibility
   tree.
+- A busy button keeps its focus and its place in the Tab order, and doesn't look disabled: it is only waiting. Say how
+  the work went in words too, in a [toast](toast.md) or the form's message: a tick is only seen.
 - Buttons have a minimum target size of 24 × 24 px, which increases to 44 × 44 px for coarse pointers.
 - `btn-link` retains native button behavior when applied to a button. Use [`link`](link.md) for navigation within text.
 

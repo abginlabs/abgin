@@ -4,6 +4,8 @@
   "category": "actions",
   "native": "Elements inside a <button> or <a> with the btn class",
   "optional": true,
+  "javascript": "optional",
+  "module": "tooltip",
   "classes": ["btn-sub", "btn-fold", "btn-count", "btn-dot", "btn-kbd", "btn-external", "btn-dash"],
   "exceptions": {
     "color": "They are parts of a button and take its colors, such as btn-primary.",

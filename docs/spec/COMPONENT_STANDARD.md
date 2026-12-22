@@ -188,6 +188,7 @@ fail when a component has neither the classes nor a reason.
 | accordion | A disclosure takes the colors of the surface it sits on. Put color on its content instead. | Yes |
 | appbar | Bars take their colors from the theme and the material, so every screen matches. | Bars have one height, as on iOS. Their content sets the rest. |
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
+| button-extra | They are parts of a button and take its colors, such as btn-primary. | They are parts of a button and grow with its size, such as btn-lg. |
 | calendar | Yes | A calendar has one size, as on iOS; --ab-calendar-day changes the size of a day. |
 | carousel | The items are yours and keep their own colors; the buttons take the page's colors. | An item is as wide as --ab-carousel-size says, and as tall as what is in it. |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
@@ -840,7 +841,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Button | `btn` | `<button>`, `<a>` | None | control | color, size, variant, shape, layout | Required |
+| Button | `btn` | `<button>`, `<a>` | Optional (busy, done, failed and progress while work runs, and one send per form) | control | color, size, variant, shape, layout | Required |
+| Button extras | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | Elements inside a `<button>` or `<a>` with `btn` | Optional (the name of a folded or icon-only button, shown on hover and focus) | none | none | Implemented optional |
 | Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
 | Tile | `tile`, `tile-media`, `tile-label`, `tile-group` | `<a>` or `<button>` holding a picture and a label, or a `<label>` around a radio button or checkbox | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |

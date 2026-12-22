@@ -1,5 +1,5 @@
-// Button feedback (docs/components/button-extra.md): a button says it is working, then that it worked or failed, in its
-// own place and at its own size. The look is button-extra.css; this sets the attributes it draws. A form that asks for
+// Button feedback (docs/components/button.md): a button says it is working, then that it worked or failed, in its own
+// place and at its own size. The look is in button.css; this sets the attributes it draws. A form that asks for
 // it with data-busy-on-submit makes the button that sent it busy until you say how it went.
 
 import { readPrefix } from "@abgin/core/config";
