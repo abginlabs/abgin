@@ -14,4 +14,9 @@
     --sk-label-glow: 0;
     --sk-engrave: none;
   }
+  /* An open split button rests down, as a pressed toggle does. */
+  [data-design="skeuo"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
+  [data-design="skeuo"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
+    --sk-height: 0;
+  }
 }

@@ -8,4 +8,9 @@
   [data-design="jelly"] .btn[data-feedback] {
     --jl-glow: 0;
   }
+  /* An open split button rests down, as a pressed toggle does. */
+  [data-design="jelly"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
+  [data-design="jelly"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
+    --jl-height: 0.3;
+  }
 }
