@@ -34,9 +34,9 @@ repository with its own browser tests, so a new app starts from a page that is c
 | Jelly | `jelly` | See-through jelly sweets that squash and wobble. |
 | Skeuo | `skeuo` | Studio hardware: keys that travel, knobs, and metal plates. |
 
-The app opens in the look you pick, and its look switch offers Standard and that look. Standard and Glass are part of
-`@abgin/css`. For the other four, the app also gets [@abgin/styles](../styles/README.md): the stylesheet, a small script
-for the light that follows the mouse, and the Nunito font for Clay and Jelly.
+The app opens in the look you pick, and its look switch offers Standard and that look. Standard comes from `@abgin/css`
+and Glass from [@abgin/styles](../styles/README.md). For the other four, the app also loads the style's stylesheet, a
+small script for the light that follows the mouse, and the Nunito font for Clay and Jelly.
 
 To change the look later, change `data-style` on the `<html>` tag and the lines in `src/main.ts` that name the style.
 
@@ -71,9 +71,8 @@ starter and the Standard look unless you name them.
 | `src/icons.ts` | The icons, drawn wherever the page says `data-icon`. Use any icon set the same way. |
 | `README.md` | Where everything is, and how to make it yours. |
 
-The app depends on `@abgin/css`, `@abgin/core`, and `@abgin/ui` at the same version as this command (and on
-`@abgin/styles` in four of the looks), and on Vite and
-TypeScript for building.
+The app depends on `@abgin/css`, `@abgin/styles`, `@abgin/core`, and `@abgin/ui` at the same version as this command,
+and on Vite and TypeScript for building.
 
 ## From code
 

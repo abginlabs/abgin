@@ -1,5 +1,6 @@
-/* Abgin with the glass appearance (CSS only; `@abgin/css/standard.css` alone without it). With Tailwind, see the README. */
+/* Abgin with the glass appearance (CSS only; `@abgin/css` alone without it). With Tailwind, see the README. */
 @import "@abgin/css";
+@import "@abgin/styles/glass.css";
 
 /* Something for the glass to show, light or dark like the theme. */
 :root[data-style="glass"] {

@@ -82,7 +82,7 @@ describe("the starters", () => {
         expect(manifest.scripts).toEqual({ dev: "vite", build: "tsc && vite build", preview: "vite preview" });
         const used = new Set(["@abgin/css"]);
         for (const file of app.files.filter((f) => f.endsWith(".ts")))
-          for (const m of read(dir, file).matchAll(/from "(@abgin\/[\w-]+)/g)) used.add(m[1]!);
+          for (const m of read(dir, file).matchAll(/(?:from|import) "(@abgin\/[\w-]+)/g)) used.add(m[1]!);
         expect(manifest.dependencies).toEqual(Object.fromEntries([...used].sort().map((name) => [name, version])));
         expect(Object.keys(manifest.devDependencies)).toEqual(["typescript", "vite"]);
       });
@@ -98,9 +98,10 @@ describe("the starters", () => {
 
 describe("the styles", () => {
   const STYLES_PACKAGE = join(PACKAGE, "..", "styles");
+  // The styles a starter loads on top: every style of @abgin/styles but Glass, which every starter has.
   const extra = Object.keys(
     (JSON.parse(read(STYLES_PACKAGE, "dist", "styles.json")) as { designs: Record<string, unknown> }).designs,
-  );
+  ).filter((name) => name !== "glass");
 
   it("are Standard, Glass, and every style of @abgin/styles", () => {
     const names = styles().map((one) => one.name);
@@ -131,14 +132,16 @@ describe("the styles", () => {
         const sheet = `import "@abgin/styles/${style}.css";`;
         const engine = `import { start as startStyle } from "@abgin/styles/${style}/engine";`;
         const wired = extra.includes(style);
-        expect(main.includes(sheet)).toBe(wired);
+        // Glass's stylesheet is in every starter, with Standard's.
+        expect(main.includes(sheet)).toBe(wired || style === "glass");
         // Only Clay and Jelly have motion that needs a script, and no starter turns the moving light on.
         const moves = ["clay", "jelly"].includes(style);
         expect(main.includes(engine)).toBe(moves);
         expect(main.includes("startStyle(document.documentElement);")).toBe(moves);
         expect(main).not.toMatch(/follow: "|light\.follow/);
         expect(main.includes("fonts/nunito.css")).toBe(["clay", "jelly"].includes(style));
-        expect("@abgin/styles" in dependencies).toBe(wired);
+        // Glass, in every starter's look switch, comes from @abgin/styles too.
+        expect("@abgin/styles" in dependencies).toBe(true);
         // The style comes after Abgin's own stylesheets and before the theme and the page.
         if (wired) {
           expect(main.lastIndexOf('import "@abgin/css')).toBeLessThan(main.indexOf(sheet));

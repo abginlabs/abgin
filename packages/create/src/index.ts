@@ -136,7 +136,7 @@ export function createApp(options: CreateOptions): CreateResult {
     if (content !== text[file]) writeFileSync(join(directory, file), content);
   if (theme !== undefined) writeFileSync(join(directory, "src", "theme.css"), theme);
 
-  const packages = [...starter.packages, ...(style.extra ? ["@abgin/styles"] : [])].sort();
+  const packages = [...new Set([...starter.packages, ...(style.extra ? ["@abgin/styles"] : [])])].sort();
   const manifest = {
     name,
     private: true,

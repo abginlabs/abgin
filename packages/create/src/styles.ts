@@ -1,5 +1,6 @@
-// The looks a new app can start in, and what each one changes in a starter. Standard and Glass are part of @abgin/css.
-// The others come from @abgin/styles: a stylesheet, and for two of them a font and a small script for their own motion.
+// The looks a new app can start in, and what each one changes in a starter. Every starter has Standard (@abgin/css) and
+// Glass (@abgin/styles).
+// The others add their stylesheet from @abgin/styles, and for two of them a font and a small script for their own motion.
 
 import { createTheme, formatOklch, parseColor, type TokenData } from "@abgin/css/theme";
 
