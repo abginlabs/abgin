@@ -8,6 +8,7 @@
     "@abgin/core": "workspace:*",
     "@abgin/css": "workspace:*",
     "@abgin/glass": "workspace:*",
+    "@abgin/styles": "workspace:*",
     "@abgin/ui": "workspace:*"
   }
 }

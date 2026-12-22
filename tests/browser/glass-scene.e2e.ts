@@ -419,7 +419,7 @@ test("shadow roots: tracked only after observe(); surfaces and sources inside wo
     const url = await h.image("red");
     const link = Object.assign(document.createElement("link"), {
       rel: "stylesheet",
-      href: "/packages/css/dist/abgin.css",
+      href: "/tests/browser/.generated/abgin.css",
     });
     const loaded = new Promise((r) => (link.onload = r));
     root.append(link);

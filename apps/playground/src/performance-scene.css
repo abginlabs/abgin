@@ -1,5 +1,6 @@
 /* The measured scene of the performance lab: application CSS around Abgin surfaces. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 
 body {
   margin: 0;

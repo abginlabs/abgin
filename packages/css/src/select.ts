@@ -58,13 +58,13 @@ export interface SelectOptions {
   readonly include?: readonly string[];
   /**
    * The design packs to add, by name, with their patches for the selected components. Standard needs no pack, so `[]`
-   * builds Standard only. Default: every pack, the built-in ones (`["glass"]`) and those of `designs`.
+   * builds Standard only. Default: every pack of `designs`.
    */
   readonly languages?: readonly string[];
   /**
-   * Packs from other packages, by name, such as the styles of `@abgin/styles` (the `designs` of its `styles.json`).
-   * Their files are full import paths. They join the built-in packs, so `languages` can name them; without
-   * `languages`, every pack is added, these too.
+   * Packs from other packages, by name, such as the styles of `@abgin/styles`, Glass among them (the `designs` of its
+   * `styles.json`). Their files are full import paths. `languages` can name them; without `languages`, every pack is
+   * added.
    */
   readonly designs?: Readonly<Record<string, DesignPack>>;
   /** The class prefix of the application, if it uses one (`ab-`). */

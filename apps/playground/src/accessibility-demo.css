@@ -1,5 +1,6 @@
 /* Accessibility page (Phase 08). Application CSS: logical properties, container queries, no fixed heights around text. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 
 body {
   padding: clamp(0.75rem, 3vi, 2rem);

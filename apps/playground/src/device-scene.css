@@ -1,10 +1,11 @@
 /* The app scene of the Glass check: a list of cards that scrolls under a glass app bar and a floating tab bar, the
    most common place glass costs something on a phone. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 @import "@abgin/css/components/appbar.css";
-@import "@abgin/css/glass/appbar.css";
+@import "@abgin/styles/glass/appbar.css";
 @import "@abgin/css/components/tabbar.css";
-@import "@abgin/css/glass/tabbar.css";
+@import "@abgin/styles/glass/tabbar.css";
 
 body {
   margin: 0;

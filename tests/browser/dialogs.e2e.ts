@@ -625,7 +625,7 @@ test.describe("alert", () => {
   });
 });
 
-const SHEET_CSS = [CSS.all, "/packages/css/dist/components/sheet.css", "/packages/css/dist/glass/sheet.css"];
+const SHEET_CSS = [CSS.all, "/packages/css/dist/components/sheet.css", "/packages/styles/dist/glass/sheet.css"];
 const ACTIONS = `
   <button type="button" class="btn" command="show-modal" commandfor="s" id="open">Close</button>
   <div id="viewport" style="position: fixed; inset: 0; pointer-events: none"></div>

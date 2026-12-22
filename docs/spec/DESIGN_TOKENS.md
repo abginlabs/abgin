@@ -561,7 +561,7 @@ Rules:
   derived over that range instead and are much lower: text-heavy glass needs about half the tint of `regular`
   (light 0.46, dark 0.52, against 0.72 and 0.87). Labels, muted text, and control borders on it use the full
   text color, and semantic text takes the share of the text color that keeps 4.5:1 there (D-105). A nested
-  `data-theme` restores the theme's own, higher floors. It is opt-in: import `@abgin/css/glass/vivid.css` after
+  `data-theme` restores the theme's own, higher floors. It is opt-in: import `@abgin/styles/glass/vivid.css` after
   the glass stylesheet, so other applications do not pay for it.
 - **Custom presets.** Any other name is a custom preset defined in CSS:
   `[data-material="brand"] { --ab-material-opacity: 0.4; --ab-material-blur: 16px; }`. Tokens a custom

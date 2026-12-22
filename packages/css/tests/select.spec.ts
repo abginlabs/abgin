@@ -5,9 +5,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundleAsync } from "lightningcss";
 import { beforeAll, describe, expect, it } from "vitest";
-import { buildCss, classesIn, LAYERS, type BuildOutput } from "../scripts/build.ts";
+import { buildCss, classesIn, LAYERS } from "../scripts/build.ts";
 import { prefixCss } from "../scripts/prefix.ts";
 import { checkMarkup, importCss, selectCss, type ClassManifest, type SourceText } from "../src/select.ts";
+import { withGlass, type WithGlass } from "./with-glass.ts";
 
 const FIXTURES = fileURLToPath(new URL("./fixtures/sources/", import.meta.url));
 const source = (name: string): SourceText => ({ name, text: readFileSync(join(FIXTURES, name), "utf8") });
@@ -33,9 +34,9 @@ const manifest: ClassManifest = {
 };
 const select = (sources: SourceText[], include: string[] = []) => selectCss({ manifest, sources, include });
 
-let out: BuildOutput;
+let out: WithGlass;
 beforeAll(() => {
-  out = buildCss();
+  out = withGlass(buildCss());
 });
 const built = (): ClassManifest => JSON.parse(out.files.get("classes.json") ?? "null") as ClassManifest;
 
@@ -309,7 +310,7 @@ describe("the real stylesheets", () => {
         toolbar: ["join"],
       };
       expect(defined.filter((c) => !own.includes(c))).toEqual(named[name] ?? []);
-      const patch = m.designs["glass"]?.patches?.[name];
+      const patch = out.glass.patches?.[name];
       const inGlass = patch ? classesIn(out.files.get(patch) ?? "") : [];
       expect([...new Set([...own, ...inGlass])].sort()).toEqual(classes);
     }
@@ -318,7 +319,7 @@ describe("the real stylesheets", () => {
   });
 
   it("a selection defines every class of its components and no class of others", async () => {
-    const s = selectCss({ manifest: built(), sources: [text('<button class="btn">')] });
+    const s = selectCss({ manifest: built(), sources: [text('<button class="btn">')], designs: { glass: out.glass } });
     const { code } = await bundleAsync({
       filename: "entry.css",
       resolver: {

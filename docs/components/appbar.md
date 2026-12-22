@@ -10,7 +10,7 @@ to read.
 Use it for the screens of an app. For the header of a website, with a logo and links, use the [Navbar](navbar.md).
 
 Import `@abgin/css/components/appbar.css` or `abgin/components/appbar.css` alongside the tokens and base stylesheet,
-and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/css/glass/appbar.css`.
+and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/styles/glass/appbar.css`.
 
 ```html
 <header class="appbar">

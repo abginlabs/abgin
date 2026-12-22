@@ -7,7 +7,7 @@ real search form, so pressing Enter submits it, and it works without JavaScript.
 **Any screen.**
 
 Import `@abgin/css/components/search.css` or `abgin/components/search.css` alongside the tokens and base
-stylesheet. For Glass, also import `@abgin/css/glass/search.css`.
+stylesheet. For Glass, also import `@abgin/styles/glass/search.css`.
 
 ```html
 <form class="search" role="search" action="/search">

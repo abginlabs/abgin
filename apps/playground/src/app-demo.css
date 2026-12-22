@@ -1,5 +1,6 @@
 /* Application demo. Application CSS: layout only; what the components look like is Abgin's. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 
 body {
   margin: 0;

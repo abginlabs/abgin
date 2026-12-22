@@ -13,6 +13,7 @@
     "@abgin/core": "0.3.0",
     "@abgin/css": "0.3.0",
     "@abgin/glass": "0.3.0",
+    "@abgin/styles": "0.3.0",
     "@abgin/ui": "0.3.0"
   },
   "devDependencies": {

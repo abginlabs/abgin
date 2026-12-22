@@ -65,8 +65,6 @@ Rules:
 | `@abgin/css/background.css` | Explicit opt-in for decorative scene backgrounds |
 | `@abgin/css/utilities.css` | Accessibility and layout utilities |
 | `@abgin/css/components/<name>.css` | One component (for example `button.css`) |
-| `@abgin/css/glass.css` | Glass `lite` tier for every surface role |
-| `@abgin/css/glass/<name>.css` | Glass rules for one component |
 | `@abgin/css/surfaces.json` | Surface manifest for the glass engine |
 | `@abgin/css/select` | JavaScript for build scripts: which entry points an application needs (section 4.2) |
 | `@abgin/css/theme` | JavaScript that makes a theme from a few choices and checks its contrast ([themes](../THEMES.md), D-110) |
@@ -190,9 +188,8 @@ Contract:
   the check that production CSS is complete for those pages. Classes added later by script are covered if the page is
   captured after they were added.
 - **Design packs (D-113):** `languages` names the packs to add; each brings its stylesheet and its patches for the
-  selected components. The default is every pack of @abgin/css (`["glass"]`), and `languages: []` builds Standard only.
-  An unknown name throws. A pack from another package is not in `classes.json`: the application imports its stylesheet
-  itself.
+  selected components. The packs come from `designs`, such as the `designs` of `@abgin/styles/styles.json`, Glass
+  among them. The default is every pack given, and `languages: []` builds Standard only. An unknown name throws.
 - **Prefix:** `prefix: "ab-"` accepts prefixed names only. The prefixed stylesheets themselves are a build-time transform
   (section 5).
 

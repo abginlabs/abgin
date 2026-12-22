@@ -1,14 +1,13 @@
 {
   "name": "@abgin/css",
   "version": "0.3.0",
-  "description": "Abgin design tokens, themes, base styles, component CSS, and the CSS-only glass lite tier. Works without JavaScript.",
+  "description": "Abgin design tokens, themes, base styles, and component CSS: the Standard style. Works without JavaScript.",
   "keywords": [
     "abgin",
     "css",
     "design-tokens",
     "components",
-    "rtl",
-    "glass"
+    "rtl"
   ],
   "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/css#readme",
   "bugs": {
@@ -25,8 +24,7 @@
     "*.css"
   ],
   "exports": {
-    ".": "./dist/abgin.css",
-    "./abgin.css": "./dist/abgin.css",
+    ".": "./dist/standard.css",
     "./standard.css": "./dist/standard.css",
     "./layers.css": "./dist/layers.css",
     "./tokens.css": "./dist/tokens.css",
@@ -36,8 +34,6 @@
     "./background.css": "./dist/background.css",
     "./utilities.css": "./dist/utilities.css",
     "./components/*.css": "./dist/components/*.css",
-    "./glass.css": "./dist/glass.css",
-    "./glass/*.css": "./dist/glass/*.css",
     "./select": {
       "types": "./dist/select.d.ts",
       "default": "./dist/select.js"

@@ -76,7 +76,7 @@ byId("glass").addEventListener("click", () => {
 });
 
 async function startGlass(): Promise<void> {
-  await import("@abgin/css/glass.css");
+  await import("@abgin/styles/glass.css");
   const [{ createGlassLoader }, { createWebGLDescriptor }, surfaces] = await Promise.all([
     import("@abgin/glass/loader"),
     import("@abgin/glass/webgl"),

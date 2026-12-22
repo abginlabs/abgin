@@ -1,3 +1,4 @@
 /* Everything: standard appearance plus the CSS-only glass lite tier. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 @import "./layout.css";

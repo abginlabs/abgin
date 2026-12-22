@@ -13,7 +13,7 @@ sends what it always sends, and without the script it is the browser's own.
 **Any screen.**
 
 Import `@abgin/css/components/combobox.css` or `abgin/components/combobox.css` alongside the tokens and base
-stylesheet. For the glass look, also import `@abgin/css/glass/combobox.css`. The list needs `@abgin/ui/combobox`, or
+stylesheet. For the glass look, also import `@abgin/styles/glass/combobox.css`. The list needs `@abgin/ui/combobox`, or
 `@abgin/ui/auto`, which loads it when a page has a combobox.
 
 ```html

@@ -52,7 +52,6 @@ interface Meta {
   requires?: string[];
   modifiers: { color: boolean; size: string[]; variant: string[]; shape: string[] };
   css: string;
-  glass: string | null;
 }
 
 const read = (file: string): string => readFileSync(join(CSS, file), "utf8");
@@ -190,15 +189,24 @@ function anchored(selector: Complex, anchor: string | null, text: string): strin
   return `:is(:where(${anchor}), ${written})${tail.length ? writeSelector(tail, { ...options, key: null }) : ""}`;
 }
 
-// Read every style sheet in the order of abgin.css: tokens and base, the components, the glass, the utilities.
+// The styles of @abgin/styles, Glass among them.
+interface StyleManifest {
+  designs: Record<string, { label: string; css: string; patches: Record<string, string> }>;
+}
+const styleManifest = JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as StyleManifest;
+const inStyles = (path: string): string => readFileSync(join(STYLES, path.replace(/^@abgin\/styles\//, "")), "utf8");
+const glassPack = styleManifest.designs["glass"];
+if (!glassPack) throw new Error("@abgin/tailwind: @abgin/styles has no Glass");
+
+// Read every style sheet in the order of a page with Standard and Glass: tokens and base, the components, the glass,
+// the utilities.
 const tokens = parseCss(read("tokens.css"));
 const base = parseCss(read("base.css"));
-const glassBaseNodes = parseCss(read("glass/base.css"));
-const parsed = components.map((meta) => ({
-  meta,
-  standard: parseCss(read(meta.css)),
-  glass: meta.glass ? parseCss(read(meta.glass)) : null,
-}));
+const glassBaseNodes = parseCss(inStyles(glassPack.css));
+const parsed = components.map((meta) => {
+  const patch = glassPack.patches[meta.name];
+  return { meta, standard: parseCss(read(meta.css)), glass: patch ? parseCss(inStyles(patch)) : null };
+});
 const anchorOf = (meta: Meta): string => `.${PREFIX}${meta.base}:not(*)`;
 const standard = parsed.map((c) => {
   const defs: CssObject[] = [];
@@ -213,30 +221,28 @@ const glass = parsed.map((c) => {
 const utilities = entries("utilities", parseCss(read("utilities.css")), null);
 if (glassDefs.length || glass.some((c) => c.defs.length)) throw new Error("Definitions in a glass layer");
 
-// The styles. Each file holds its rules in one nesting gate (packages/styles/scripts/nesting.ts); the converter reads
-// them without the nesting, every rule with the gate on the element it styles. A style's base rules are global like Glass's, and
-// each patch belongs to its component.
-interface StyleManifest {
-  designs: Record<string, { label: string; css: string; patches: Record<string, string> }>;
-}
-const styleManifest = JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as StyleManifest;
+// The other styles. Each file holds its rules in one nesting gate (packages/styles/scripts/nesting.ts); the converter
+// reads them without the nesting, every rule with the gate on the element it styles. A style's base rules are global like
+// Glass's, and each patch belongs to its component.
 const flat = (path: string): CssNode[] => {
   const file = join(STYLES, path.replace(/^@abgin\/styles\//, ""));
   // Printed by Lightning CSS first, as @abgin/css is, so values are written alike (`.5`, not `0.5`).
   return parseCss(unnest(transform({ filename: file, code: readFileSync(file) }).code.toString()));
 };
 const metaOf = new Map(components.map((meta) => [meta.name, meta]));
-const styleSheets = Object.entries(styleManifest.designs).map(([name, design]) => {
-  const defs: CssObject[] = [];
-  const global = entries(name, flat(design.css), ANCHORS, defs).map((e) => ({ ...e, family: `${name} base` }));
-  const patches = Object.entries(design.patches).map(([component, path]): [string, Entry[]] => {
-    const meta = metaOf.get(component);
-    if (!meta) throw new Error(`${name}: no component "${component}"`);
-    const rules = entries(`${name}:${component}`, flat(path), anchorOf(meta), defs);
-    return [component, rules.map((e) => ({ ...e, family: name }))];
+const styleSheets = Object.entries(styleManifest.designs)
+  .filter(([name]) => name !== "glass")
+  .map(([name, design]) => {
+    const defs: CssObject[] = [];
+    const global = entries(name, flat(design.css), ANCHORS, defs).map((e) => ({ ...e, family: `${name} base` }));
+    const patches = Object.entries(design.patches).map(([component, path]): [string, Entry[]] => {
+      const meta = metaOf.get(component);
+      if (!meta) throw new Error(`${name}: no component "${component}"`);
+      const rules = entries(`${name}:${component}`, flat(path), anchorOf(meta), defs);
+      return [component, rules.map((e) => ({ ...e, family: name }))];
+    });
+    return { name, label: design.label, defs, global, patches };
   });
-  return { name, label: design.label, defs, global, patches };
-});
 
 // Exclusive modifier families: an element never has two sizes, two colors, two variants, or two shapes of one component.
 const exclusive = new Map<string, string>();

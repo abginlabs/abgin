@@ -1,5 +1,6 @@
 /* Core components page. Application CSS: layout only; what the components look like is Abgin's. */
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
+@import "@abgin/styles/glass.css";
 @import "@abgin/css/components/code.css";
 @import "@abgin/css/components/kbd.css";
 

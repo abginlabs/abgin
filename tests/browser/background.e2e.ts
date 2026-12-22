@@ -9,7 +9,7 @@ async function render(page: Page, markup: string): Promise<void> {
       contentType: "text/html",
       body: `<!doctype html><html lang="en" data-theme="light"><head><title>Background contract</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="/packages/css/dist/abgin.css">
+        <link rel="stylesheet" href="/tests/browser/.generated/abgin.css">
         <link rel="stylesheet" href="/packages/css/dist/background.css">
       </head><body style="background: white">${markup}</body></html>`,
     }),
