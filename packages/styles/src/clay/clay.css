@@ -245,6 +245,25 @@
      color under it; soft is a pastel pill; outline a white pill with a ring of its color. A hover lifts it a little;
      pressed, it comes down to the page and squashes from the bottom (--ab-press-squish), and bounces back when let go. A
      toggle that is on rests down, a disabled one almost flat. */
+  /* Things that hold content (the container slots): a big puffy slab, with no edge. A colored card and the soft look
+     are the pastel of the color; the outline look is a white slab with a faint ring of the color. On a pastel the quiet
+     text is a little stronger, so it stays legible in dark. */
+  [data-style="clay"] :--container {
+    --ab-container-edge-color: transparent;
+    --ab-container-fill-color: var(--cl-tint);
+    --ab-container-fill-soft: var(--cl-tint, var(--cl-well));
+    --ab-container-depth-soft: var(--cl-puff);
+    --ab-container-fill-outline: var(--cl-slab);
+    --ab-container-edge-outline: color-mix(in oklab, var(--ab-part-color, var(--ab-color-primary)) 20%, transparent);
+    --ab-container-depth-outline: var(--cl-puff-sm);
+    --ab-container-media-radius: calc(var(--ab-radius-container) * 0.75);
+    --ab-color-muted: color-mix(
+      in oklab,
+      light-dark(var(--cl-soft-ink), oklch(90% 0.03 290)) calc(var(--ab-part-tinted, 0) * 100%),
+      var(--cl-soft-ink)
+    );
+  }
+
   [data-style="clay"] :--control {
     --ab-control-radius: var(--cl-pill);
     --ab-control-fill: var(--cl-white);

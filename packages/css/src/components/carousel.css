@@ -21,6 +21,8 @@
     --ab-carousel-button-size: 2.25rem;
     --ab-carousel-button-inset: 0.75rem;
     --ab-carousel-shadow: var(--ab-elevation-2);
+    /* Not a card: the picture corners of a card around it do not reach its items; an item that is a card sets its own. */
+    --ab-container-media-radius: initial;
     --ab-private-carousel-chevron-width: 0.5rem;
     --ab-private-carousel-chevron-height: 0.875rem;
 
@@ -62,7 +64,8 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    border-radius: inherit;
+    /* The picture of an item that is a card keeps the corners a style gives a card's picture. */
+    border-radius: var(--ab-container-media-radius, inherit);
     object-fit: cover;
   }
 

@@ -27,6 +27,16 @@
     --ab-card-border: var(--ab-private-card-tinted, var(--ab-surface-container-edge, var(--ab-color-border)));
     --ab-card-shadow: 0 0 #0000;
     --ab-radius-outer: var(--ab-card-radius);
+    /* The container slots of the Look Contract (docs/LOOK_CONTRACT.md): a style fills them in, and each one unset is
+       Standard. The look of the card (plain, soft, outline) picks its face and its depth. */
+    --ab-private-card-face: var(--ab-container-face);
+    --ab-private-card-depth: var(--ab-surface-container-shadow, 0 0 transparent);
+    /* What a style's recipes may read: the fill, the color and its line, and whether the color is a semantic one. */
+    --ab-part-fill: var(--ab-card-bg);
+    --ab-part-color: var(--ab-card-color);
+    --ab-part-text: var(--ab-private-card-line);
+    --ab-part-vivid: 0;
+    --ab-part-tinted: 0;
     --ab-inset: var(--ab-card-padding);
 
     display: flex;
@@ -36,24 +46,52 @@
     border: var(--ab-border-width) solid var(--ab-card-border);
     border-radius: var(--ab-card-radius);
     background-color: var(--ab-card-bg);
-    box-shadow: var(--ab-surface-container-shadow, 0 0 transparent), var(--ab-card-shadow);
+    background-image: var(--ab-private-card-face, revert-layer);
+    box-shadow: var(--ab-private-card-depth), var(--ab-card-shadow);
+    backdrop-filter: var(--ab-surface-container-backdrop,);
     color: var(--ab-color-base-content);
   }
 
-  /* Clipped by its own radius, not by the card: focus rings and glass layers of other content are never cut off. */
+  /* A card with a color. A style may give it a fill, an edge and a glow of its own. It is tinted, as a soft card is: a
+     style may make quiet text stronger on it. Neutral is a color, but not a semantic one. */
+  .card-primary,
+  .card-secondary,
+  .card-accent,
+  .card-info,
+  .card-success,
+  .card-warning,
+  .card-error,
+  .card-neutral {
+    --ab-card-bg: var(--ab-container-fill-color, var(--ab-private-card-fill));
+    --ab-card-border: var(--ab-container-edge-color, var(--ab-private-card-tinted));
+    --ab-card-shadow: var(--ab-container-glow-color, 0 0 #0000);
+    --ab-part-vivid: 1;
+    --ab-part-tinted: 1;
+  }
+  .card-neutral {
+    --ab-part-vivid: 0;
+  }
+  .card-soft {
+    --ab-part-tinted: 1;
+  }
+
+  /* Clipped by its own radius, not by the card: focus rings and glass layers of other content are never cut off. A
+     style may round it and sink it into the card. */
   .card-media {
+    border-radius: var(--ab-container-media-radius, revert-layer);
+    box-shadow: var(--ab-container-media-depth, revert-layer);
     display: block;
     inline-size: 100%;
     block-size: auto;
     object-fit: cover;
   }
   .card-media:where(:first-child, [data-abgin-layer] + .card-media) {
-    border-start-start-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
-    border-start-end-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
+    border-start-start-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
+    border-start-end-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
   }
   .card-media:where(:last-child) {
-    border-end-start-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
-    border-end-end-radius: calc(var(--ab-card-radius) - var(--ab-border-width));
+    border-end-start-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
+    border-end-end-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
   }
 
   .card-body {
@@ -91,14 +129,18 @@
   /* @colors */
 
   .card-soft {
-    --ab-private-card-fill: var(--ab-private-card-soft, var(--ab-color-base-200));
+    --ab-private-card-fill: var(--ab-container-fill-soft, var(--ab-private-card-soft, var(--ab-color-base-200)));
     --ab-card-border: transparent;
-    --ab-card-shadow: 0 0 #0000;
+    --ab-private-card-face: var(--ab-container-face-soft, var(--ab-container-face));
+    --ab-private-card-depth: var(--ab-container-depth-soft, var(--ab-surface-container-shadow, 0 0 transparent));
   }
   .card-outline {
-    --ab-private-card-fill: transparent;
-    --ab-card-border: var(--ab-private-card-line, var(--ab-color-border-strong));
-    --ab-card-shadow: 0 0 #0000;
+    --ab-private-card-fill: var(--ab-container-fill-outline, transparent);
+    --ab-card-bg: var(--ab-private-card-fill);
+    --ab-card-border: var(--ab-container-edge-outline, var(--ab-private-card-line, var(--ab-color-border-strong)));
+    --ab-card-shadow: var(--ab-container-ring-outline, 0 0 #0000);
+    --ab-private-card-face: var(--ab-container-face-outline, var(--ab-container-face));
+    --ab-private-card-depth: var(--ab-container-depth-outline, var(--ab-surface-container-shadow, 0 0 transparent));
   }
 
   .card-xs {
