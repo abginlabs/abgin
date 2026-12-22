@@ -11,5 +11,6 @@
   },
   "javascript": "required",
   "module": "command",
-  "surfaces": [{ "selector": ".command", "role": "overlay" }]
+  "surfaces": [{ "selector": ".command", "role": "overlay" }],
+  "roles": [{ "selector": ".command-item", "role": "item" }]
 }

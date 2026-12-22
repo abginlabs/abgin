@@ -4,15 +4,4 @@
   [data-style="jelly"] .sidebar:not(.sidebar-floating) {
     --ab-sidebar-shadow: var(--jl-still-sm);
   }
-  [data-style="jelly"] .sidebar {
-    --ab-sidebar-current-bg: color-mix(in oklab, var(--ab-sidebar-color, var(--ab-color-primary)) 14%, var(--jl-slab));
-    --ab-sidebar-current-fg: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--jl-ink-share),
-      var(--ab-sidebar-color, var(--ab-color-primary))
-    );
-  }
-  [data-style="jelly"] .sidebar-item[aria-current]:not([aria-current="false"]) {
-    box-shadow: var(--jl-chosen);
-  }
 }

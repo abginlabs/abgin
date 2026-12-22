@@ -5,10 +5,4 @@
   [data-style="jelly"] .appbar .btn {
     --jl-clear: var(--jl-slab);
   }
-  [data-style="jelly"] .appbar-group {
-    --ab-appbar-shadow: var(--jl-sink-sm);
-    gap: var(--ab-gap-tight);
-    padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
-    background-image: none;
-  }
 }

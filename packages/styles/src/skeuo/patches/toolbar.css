@@ -1,12 +1,1 @@
-/* Toolbar, Skeuo: a plate strip; separators are fine cut lines with a line of light beside them. */
-
-@layer abgin.design {
-  @media not (forced-colors: active) {
-    [data-style="skeuo"] .toolbar > [role="separator"] {
-      box-shadow: 1px 0 0 var(--sk-hi);
-    }
-    [data-style="skeuo"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
-      box-shadow: 0 1px 0 var(--sk-hi);
-    }
-  }
-}
+/* Toolbar, Skeuo: its look is on the roles and the values of skeuo.css. */

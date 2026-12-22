@@ -10,7 +10,7 @@
       calc(2px * var(--cl-sx)) calc(4px + 3px * var(--cl-sy)) 14px -4px var(--cl-drop),
       inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.25),
       inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.25);
-    background-image: var(--cl-face);
+    --ab-tooltip-face: var(--cl-face);
   }
 }
 

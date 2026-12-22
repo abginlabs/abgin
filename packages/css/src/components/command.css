@@ -107,16 +107,20 @@
     flex: none;
     display: none;
     box-sizing: border-box;
-    inline-size: 100%;
+    /* A style may set the field into the palette as a well, inset by the palette's padding (docs/LOOK_CONTRACT.md). */
+    --ab-private-command-well: calc(var(--ab-command-padding) * var(--ab-well-inset, 0));
+
+    inline-size: calc(100% - var(--ab-private-command-well) * 2);
     min-block-size: max(var(--ab-control-height-xl), var(--ab-target-min));
-    margin: 0;
+    margin: var(--ab-private-command-well) var(--ab-private-command-well) 0;
     padding-block: var(--ab-command-padding);
     padding-inline: calc(var(--ab-private-command-start) + var(--ab-private-command-icon) + var(--ab-command-padding))
       var(--ab-private-command-start);
     border: 0;
-    border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
-    border-radius: 0;
-    background: transparent;
+    border-block-end: var(--ab-border-width) solid var(--ab-well-line, var(--ab-color-separator));
+    border-radius: var(--ab-well-radius, 0);
+    background: var(--ab-well-fill, transparent);
+    box-shadow: var(--ab-well-depth, none);
     color: inherit;
     font: inherit;
     font-size: var(--ab-command-input-size);
@@ -128,7 +132,7 @@
   /* The field is where the keyboard always is while the palette is open, and the marked row shows where Enter goes. */
   .command-input:where(:focus) {
     outline: 0;
-    box-shadow: none;
+    box-shadow: var(--ab-well-depth-focus, var(--ab-well-depth, none));
   }
   .command-input::placeholder {
     color: var(--ab-color-muted);
@@ -240,6 +244,12 @@
   /* The row Enter runs: the best match, or the one the arrow keys or the pointer are on. */
   .command-item:where([aria-selected="true"]) {
     --ab-private-command-item: var(--ab-command-active);
+    /* The look of a chosen item (docs/LOOK_CONTRACT.md): a style may give it a fill, a face, a depth and its ink. */
+    background-color: var(--ab-item-chosen-fill, var(--ab-private-command-item));
+    background-image: var(--ab-item-chosen-face, none);
+    box-shadow: var(--ab-item-chosen-depth, none);
+    color: var(--ab-item-chosen-ink, inherit);
+    text-shadow: var(--ab-item-chosen-ink-shadow, none);
   }
   .command-item:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));

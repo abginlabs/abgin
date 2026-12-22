@@ -106,7 +106,9 @@
     block-size: 0.3125rem;
     margin-block: var(--ab-gap-tight) 0;
     border-radius: var(--ab-radius-pill);
-    background-color: color-mix(in oklab, var(--ab-color-base-content) 28%, transparent);
+    /* A groove, where a style cuts one (docs/LOOK_CONTRACT.md). */
+    background-color: var(--ab-groove-fill, color-mix(in oklab, var(--ab-color-base-content) 28%, transparent));
+    box-shadow: var(--ab-groove-depth, none);
     touch-action: none;
     cursor: grab;
   }

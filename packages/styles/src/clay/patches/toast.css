@@ -4,16 +4,4 @@
   [data-style="clay"] .toast {
     --ab-toast-radius: calc(var(--ab-radius-container) * 0.8);
   }
-  [data-style="clay"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
-    border-color: transparent;
-    background-image: var(--cl-face-strong);
-    box-shadow:
-      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.5),
-      inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.15);
-  }
-  @media (forced-colors: active) {
-    [data-style="clay"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
-      border-color: CanvasText;
-    }
-  }
 }

@@ -15,5 +15,6 @@
   "scale": ["height", "padding", "font-size"],
   "javascript": "optional",
   "module": "tree",
-  "surfaces": []
+  "surfaces": [],
+  "roles": [{ "selector": ".tree-item", "role": "item" }]
 }

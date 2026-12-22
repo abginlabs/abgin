@@ -1,12 +1,1 @@
-/* Navbar, Clay: a clay strip (the bar slot). The current link is a lavender tint pill with a soft violet glow. */
-
-@layer abgin.design {
-  [data-style="clay"] .navbar-link[aria-current]:not([aria-current="false"]) {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 14%, var(--cl-slab));
-    box-shadow: var(--cl-chosen);
-    color: var(--ab-color-primary);
-  }
-  [data-style="clay"] .navbar-link[aria-current]:not([aria-current="false"])::after {
-    inset-block-end: 0.3em;
-  }
-}
+/* Navbar, Clay: its look is on the roles and the values of clay.css. */
