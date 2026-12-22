@@ -338,7 +338,7 @@ export const dateField: Behavior = /* @__PURE__ */ defineBehavior({
         summary.textContent =
           range && from != null
             ? to != null
-              ? `${text.format(from)} – ${text.format(to)} · ${word("days", "{count} days").replace("{count}", String(Math.round((to - from) / DAY) + 1))}`
+              ? `${text.format(from)} – ${text.format(to)} · ${word("days", "{count} days").replace("{count}", (Math.round((to - from) / DAY) + 1).toLocaleString(lang))}`
               : word("pick-end", "Now pick the end")
             : "";
       };
