@@ -48,6 +48,8 @@ const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>
   popover: ["popover", async () => (await import("./popover.ts")).popover],
   // Buttons that show only an icon, or fold their label away, show their name as a tooltip.
   tooltip: ["tooltip,btn-square,btn-circle,btn-fold", async () => (await import("./tooltip.ts")).tooltip],
+  // A form that makes the button that sent it busy.
+  button: ["[data-busy-on-submit]", async () => (await import("./button.ts")).button],
   modal: ["modal", async () => (await import("./modal.ts")).modal],
   screen: ["screen", async () => (await import("./screen.ts")).screen],
   drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
@@ -79,8 +81,12 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     ((error: unknown) => {
       console.error("Abgin:", error);
     });
-  /** One class, or several with commas between them. */
-  const selector = (cls: string): string => cls.replaceAll(",", `, .${prefix}`).replace(/^/, `.${prefix}`);
+  /** One class, or several with commas between them; a data attribute in brackets. */
+  const selector = (cls: string): string =>
+    cls
+      .split(",")
+      .map((part) => (part.startsWith("[data-") ? part.replace("[data-", `[data-${prefix}`) : `.${prefix}${part}`))
+      .join(", ");
   const loading = new Map<string, Promise<Behavior>>();
   const roots = new Set<string>();
   /** Mounted elements and their behaviors, by name. Entries go when the element leaves or loses its class. */
@@ -160,7 +166,12 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
       if (removed) release();
     }),
   );
-  observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  observer.observe(root, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class", `data-${prefix}busy-on-submit`],
+  });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
   scope.listen(root, "touchstart", () => undefined, { passive: true });
   // An unavailable link or summary (aria-disabled="true") stays focusable, so Enter would still follow or open it. Nothing

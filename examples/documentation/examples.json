@@ -22,6 +22,10 @@
           "anchor": "button",
           "interaction": "native"
         },
+        "button-extra": {
+          "anchor": "button-extra",
+          "interaction": "static"
+        },
         "card": {
           "anchor": "release-card",
           "interaction": "static"

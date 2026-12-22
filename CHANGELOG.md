@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Buttons
+
+- More inside a button, in `button-extra.css`: a second line (`btn-sub`), a count (`btn-count`), a dot for something
+  new (`btn-dot`), a key that does the same (`btn-kbd`, hidden on a touch screen), a mark for a link that opens a new
+  tab (`btn-external`), and a dashed line for a button that adds something (`btn-dash`). In a narrow bar `btn-fold`
+  folds the label away and the button turns square around its icon. See [the page](docs/components/button-extra.md).
+- `@abgin/ui/tooltip` shows the name of a folded button, and of an icon-only one with an `aria-label`, on hover and focus.
+- `@abgin/ui/button` shows that a button is working, then a tick or a cross, at the button's own size, and a progress
+  fill for an upload. A form with `data-busy-on-submit` is sent once until you say how it went. See
+  [feedback while work runs](docs/components/button.md#feedback-while-work-runs).
+
 ### Tooltip
 
 - A tooltip has an arrow that is part of its box and points at the middle of its control, on any side:

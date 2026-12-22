@@ -1,0 +1,306 @@
+// Buttons, more inside them (docs/components/button-extra.md) and feedback while work runs (docs/components/button.md):
+// a second line, a count, a dot, a key hint, a mark for a new tab, a dashed line, a label that folds away in a narrow bar
+// and is then shown as a tooltip, and @abgin/ui/button, which shows busy, done, failed and progress at the button's size
+// and lets a form be sent once.
+
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { CSS, pageErrors } from "./helpers.ts";
+import { mountRoot, overlayPage, rect } from "./overlay-helpers.ts";
+
+const EXTRA = "/packages/css/dist/components/button-extra.css";
+
+declare global {
+  interface Window {
+    sent: number;
+  }
+}
+
+const PARTS = `
+  <div style="padding: 48px; display: flex; flex-wrap: wrap; gap: 16px; align-items: start">
+    <button type="button" class="btn btn-primary" id="two"><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
+    <button type="button" class="btn" id="one">Download</button>
+    <button type="button" class="btn" id="count">Inbox<span class="btn-count">12</span></button>
+    <button type="button" class="btn btn-square" id="dot" aria-label="Messages, new ones"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"></svg><span class="btn-dot"></span></button>
+    <button type="button" class="btn" id="kbd" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+    <a class="btn btn-external" id="out" href="https://example.com/" target="_blank">Read the docs</a>
+    <button type="button" class="btn btn-outline btn-dash" id="dash">Add a column</button>
+    <button type="button" class="btn btn-soft btn-primary btn-dash" id="dash-color">New board</button>
+  </div>`;
+
+const BAR = (width: string): string => `
+  <div role="toolbar" aria-label="Message" style="container-type: inline-size; inline-size: ${width}; display: flex; gap: 8px; margin: 80px">
+    <button type="button" class="btn btn-fold" id="fold"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"></svg><span class="btn-label">Archive</span></button>
+    <button type="button" class="btn btn-square" id="icon" aria-label="Share"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"></svg></button>
+  </div>`;
+
+const FORM = `
+  <form data-busy-on-submit id="f" style="margin: 40px">
+    <button type="submit" class="btn btn-primary" id="save">Save changes</button>
+  </form>`;
+
+const ui = (page: Page, run: string): Promise<unknown> =>
+  page.evaluate(async (run) => {
+    const feedback = await import("@abgin/ui/button");
+    const save = document.getElementById("save")!;
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval -- the step to run comes from the test itself
+    const step = new Function("ui", "save", run) as (ui: unknown, save: HTMLElement) => unknown;
+    return step(feedback, save);
+  }, run);
+
+test("the parts sit in the button: a second line, a count, a dot on the corner, a key, and a dashed line", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await overlayPage(page, [CSS.all, EXTRA], PARTS);
+  // Two lines start on one edge, and the second is smaller and lighter.
+  const lines = await page.evaluate(() => {
+    const label = document.querySelector("#two .btn-label")!;
+    const sub = document.querySelector<HTMLElement>("#two .btn-sub")!;
+    const range = document.createRange();
+    range.selectNodeContents(label.firstChild!);
+    return {
+      first: range.getBoundingClientRect().left,
+      second: sub.getBoundingClientRect().left,
+      below: sub.getBoundingClientRect().top >= range.getBoundingClientRect().bottom - 1,
+      smaller: parseFloat(getComputedStyle(sub).fontSize) < parseFloat(getComputedStyle(label).fontSize),
+      weight: getComputedStyle(sub).fontWeight,
+    };
+  });
+  expect(Math.abs(lines.first - lines.second)).toBeLessThanOrEqual(1);
+  expect(lines.below).toBe(true);
+  expect(lines.smaller).toBe(true);
+  expect(lines.weight).toBe("400");
+  // The count is a capsule after the label.
+  const count = await page.locator("#count .btn-count").evaluate((e) => ({
+    radius: parseFloat(getComputedStyle(e).borderTopLeftRadius),
+    height: e.getBoundingClientRect().height,
+  }));
+  expect(count.radius).toBeGreaterThanOrEqual(count.height / 2 - 1);
+  // The dot sits inside the top end corner, the gap-tight away from both edges.
+  const button = await rect(page, "#dot");
+  const dot = await rect(page, "#dot .btn-dot");
+  expect(dot.top - button.top).toBeGreaterThan(0);
+  expect(dot.top - button.top).toBeLessThan(8);
+  expect(button.right - dot.right).toBeGreaterThan(0);
+  expect(button.right - dot.right).toBeLessThan(8);
+  // The key goes to the end, in a monospaced face.
+  expect(await page.locator("#kbd .btn-kbd").evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/mono/i);
+  // A dashed line: in the label's color on a button with a color, and the strong line of the page on one without.
+  const dash = (id: string): Promise<{ style: string; line: string; text: string }> =>
+    page.locator(id).evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { style: s.borderTopStyle, line: s.borderTopColor, text: s.color };
+    });
+  expect((await dash("#dash")).style).toBe("dashed");
+  const colored = await dash("#dash-color");
+  expect(colored.style).toBe("dashed");
+  expect(colored.line).toBe(colored.text);
+  expect(errors).toEqual([]);
+});
+
+test("the dot sits on the top left corner right to left, and the new-tab arrow turns", async ({ page }) => {
+  await overlayPage(page, [CSS.all, EXTRA], `<div dir="rtl">${PARTS}</div>`);
+  const button = await rect(page, "#dot");
+  const dot = await rect(page, "#dot .btn-dot");
+  expect(dot.left - button.left).toBeGreaterThan(0);
+  expect(dot.left - button.left).toBeLessThan(8);
+  const turn = (id: string): Promise<string> => page.locator(id).evaluate((e) => getComputedStyle(e, "::after").scale);
+  expect(await turn("#out")).toBe("-1 1");
+});
+
+test("a link to a new tab says so, and the dot and the key hint keep the button's name", async ({ page }) => {
+  await overlayPage(page, [CSS.all, EXTRA], PARTS);
+  await expect(page.getByRole("link", { name: /Read the docs.*opens in a new tab/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Messages, new ones" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Search/ })).toHaveAttribute("aria-keyshortcuts", "Control+K");
+});
+
+test("a key hint goes on a touch screen", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  const page = await context.newPage();
+  // A phone with no mouse: WebKit and Chromium report a coarse pointer for it; Firefox has no such phone.
+  await overlayPage(page, [CSS.all, EXTRA], PARTS);
+  const coarse = await page.evaluate(() => matchMedia("(pointer: coarse) and (not (any-pointer: fine))").matches);
+  test.skip(!coarse, "This browser has no phone to be");
+  await expect(page.locator("#kbd .btn-kbd")).toBeHidden();
+  await context.close();
+});
+
+test("in a narrow bar the label folds away, the button turns square, and its name shows as a tooltip", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await overlayPage(page, [CSS.all, EXTRA], BAR("40rem"));
+  await mountRoot(page, "tooltip");
+  const wide = await rect(page, "#fold");
+  expect(wide.right - wide.left).toBeGreaterThan(wide.bottom - wide.top + 20);
+  await page.locator("[role=toolbar]").evaluate((bar) => {
+    bar.style.inlineSize = "12rem";
+  });
+  await expect
+    .poll(async () => {
+      const r = await rect(page, "#fold");
+      return Math.round(r.right - r.left - (r.bottom - r.top));
+    })
+    .toBe(0);
+  // Folded from sight only: the button keeps its name.
+  await expect(page.getByRole("button", { name: "Archive" })).toBeVisible();
+  // Its name and the name of an icon-only button show on hover and on focus, in one tooltip for all.
+  await page.hover("#fold");
+  const tip = page.locator(".tooltip:popover-open");
+  await expect(tip).toHaveText("Archive");
+  await expect(tip).toHaveAttribute("aria-hidden", "true");
+  await page.mouse.move(0, 0);
+  await expect(tip).toHaveCount(0);
+  await page.focus("#icon");
+  await expect(page.locator(".tooltip:popover-open")).toHaveText("Share");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".tooltip:popover-open")).toHaveCount(0);
+  await expect(page.locator(".tooltip")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("a label with room shows no tooltip", async ({ page }) => {
+  await overlayPage(page, [CSS.all, EXTRA], BAR("40rem"));
+  await mountRoot(page, "tooltip");
+  await page.hover("#fold");
+  await page.waitForTimeout(300);
+  await expect(page.locator(".tooltip:popover-open")).toHaveCount(0);
+});
+
+test("busy keeps the button's width and shows a spinner in the middle; done and failed come back to the label", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await overlayPage(page, [CSS.all], FORM, { motion: true });
+  const before = await rect(page, "#save");
+  await ui(page, "ui.busy(save)");
+  const save = page.locator("#save");
+  await expect(save).toHaveAttribute("aria-busy", "true");
+  await expect(save).toHaveAttribute("data-feedback", "busy");
+  const busy = await rect(page, "#save");
+  expect(busy.right - busy.left).toBeCloseTo(before.right - before.left, 0);
+  expect(busy.bottom - busy.top).toBeCloseTo(before.bottom - before.top, 0);
+  // The label keeps its room and goes out of sight; the spinner is in the middle.
+  const look = await save.evaluate((e) => {
+    const box = e.getBoundingClientRect();
+    const spin = getComputedStyle(e, "::before");
+    return {
+      color: getComputedStyle(e).color,
+      width: parseFloat(spin.inlineSize),
+      position: spin.position,
+      middle: box.width / 2,
+    };
+  });
+  expect(look.color).toBe("rgba(0, 0, 0, 0)");
+  expect(look.position).toBe("absolute");
+  expect(look.width).toBeGreaterThan(0);
+  // Done: a tick, no longer busy, and after the hold the label again.
+  await ui(page, "ui.done(save, { hold: 300 })");
+  await expect(save).toHaveAttribute("data-feedback", "done");
+  await expect(save).not.toHaveAttribute("aria-busy");
+  expect(await save.evaluate((e) => getComputedStyle(e, "::before").rotate)).toBe("45deg");
+  await expect(save).not.toHaveAttribute("data-feedback");
+  const after = await rect(page, "#save");
+  expect(after.right - after.left).toBeCloseTo(before.right - before.left, 0);
+  // Failed: a cross, and a shake.
+  await ui(page, "ui.failed(save, { hold: 300 })");
+  await expect(save).toHaveAttribute("data-feedback", "failed");
+  expect(await save.evaluate((e) => getComputedStyle(e).animationName)).toBe("ab-btn-nudge");
+  await expect(save).not.toHaveAttribute("data-feedback");
+  expect(errors).toEqual([]);
+});
+
+test("busy with a promise shows done when it keeps it, failed when it breaks it, and hands on what it gives", async ({
+  page,
+}) => {
+  await overlayPage(page, [CSS.all], FORM);
+  const save = page.locator("#save");
+  expect(await ui(page, "return ui.busy(save, Promise.resolve(7), { hold: 5000 })")).toBe(7);
+  await expect(save).toHaveAttribute("data-feedback", "done");
+  expect(
+    await ui(page, "return ui.busy(save, Promise.reject(new Error('no')), { hold: 5000 }).catch((e) => e.message)"),
+  ).toBe("no");
+  await expect(save).toHaveAttribute("data-feedback", "failed");
+  await ui(page, "ui.idle(save)");
+  await expect(save).not.toHaveAttribute("data-feedback");
+});
+
+for (const dir of ["ltr", "rtl"] as const)
+  test(`progress fills from the start, ${dir}, and is busy until it is full`, async ({ page }) => {
+    await overlayPage(page, [CSS.all], `<div dir="${dir}">${FORM}</div>`);
+    const save = page.locator("#save");
+    await ui(page, "ui.progress(save, 0.4)");
+    await expect(save).toHaveAttribute("aria-busy", "true");
+    const fill = await save.evaluate((e) => {
+      const after = getComputedStyle(e, "::after");
+      return { scale: after.scale, origin: parseFloat(after.transformOrigin), width: e.clientWidth };
+    });
+    expect(fill.scale).toBe("0.4 1");
+    expect(fill.origin).toBeCloseTo(dir === "ltr" ? 0 : fill.width, 0);
+    // No spinner: the fill says it is working, and the label stays.
+    expect(await save.evaluate((e) => getComputedStyle(e, "::before").display)).toBe("none");
+    await ui(page, "ui.progress(save, 2)");
+    expect(await save.evaluate((e) => getComputedStyle(e, "::after").scale)).toBe("1");
+    await expect(save).not.toHaveAttribute("aria-busy");
+    await ui(page, "ui.progress(save, null)");
+    await expect(save).not.toHaveAttribute("data-progress");
+  });
+
+test("a form with data-busy-on-submit is sent once: a second press waits until the app says how it went", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await overlayPage(page, [CSS.all], FORM);
+  await page.evaluate(async () => {
+    window.sent = 0;
+    document.getElementById("f")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.sent++;
+    });
+    const { autoInit } = await import("@abgin/ui/auto");
+    const { createScope } = await import("@abgin/core/lifecycle");
+    await autoInit(createScope()).ready;
+  });
+  const save = page.locator("#save");
+  await save.click();
+  await expect(save).toHaveAttribute("data-feedback", "busy");
+  await save.click();
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.sent)).toBe(1);
+  await ui(page, "ui.idle(save)");
+  await save.click();
+  expect(await page.evaluate(() => window.sent)).toBe(2);
+  // From the keyboard too, and busy keeps focus and stays in the Tab order: it is only waiting.
+  await ui(page, "ui.idle(save)");
+  await save.focus();
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => window.sent)).toBe(3);
+  await expect(save).toHaveAttribute("data-feedback", "busy");
+  await expect(save).toBeFocused();
+  await expect(save).not.toHaveAttribute("aria-disabled");
+  expect(errors).toEqual([]);
+});
+
+test("with reduced motion the tick and the cross are just there, and nothing shakes", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await overlayPage(page, [CSS.all, EXTRA], FORM + PARTS, { motion: true });
+  await ui(page, "ui.failed(save, { hold: 5000 })");
+  const moves = await page.evaluate(() => {
+    const save = document.getElementById("save")!;
+    return {
+      shake: parseFloat(getComputedStyle(save).animationDuration),
+      mark: parseFloat(getComputedStyle(save, "::before").transitionDuration),
+      dot: parseFloat(getComputedStyle(document.querySelector(".btn-dot")!).transitionDuration),
+    };
+  });
+  expect(moves).toEqual({ shake: 0, mark: 0, dot: 0 });
+});
+
+test("the parts and the feedback pass the automated accessibility checks", async ({ page }) => {
+  await overlayPage(page, [CSS.all, EXTRA], `<main>${PARTS}${BAR("12rem")}${FORM}</main>`);
+  await ui(page, "ui.busy(save)");
+  const results = await new AxeBuilder({ page }).include("main").analyze();
+  expect(results.violations).toEqual([]);
+});

@@ -82,6 +82,7 @@ export default defineConfig({
       name: "webkit",
       testMatch: [
         "avatar.e2e.ts",
+        "button-extra.e2e.ts",
         "calendar.e2e.ts",
         "carousel.e2e.ts",
         "chip.e2e.ts",

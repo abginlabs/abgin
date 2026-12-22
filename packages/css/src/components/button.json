@@ -3,6 +3,8 @@
   "base": "btn",
   "category": "actions",
   "native": "<button>, <a>",
+  "javascript": "optional",
+  "module": "button",
   "parts": ["bead"],
   "modifiers": {
     "color": true,
