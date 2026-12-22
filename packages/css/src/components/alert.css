@@ -44,6 +44,7 @@
     line-height: var(--ab-leading-normal);
     overflow-wrap: anywhere;
     box-shadow: var(--ab-alert-depth, revert-layer);
+    background-image: var(--ab-alert-face, none);
   }
   .alert > :where(svg, img) {
     flex: none;

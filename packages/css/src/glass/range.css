@@ -16,10 +16,9 @@
     );
   }
   .range:where(:active:not(:disabled, [aria-disabled="true"]))::-webkit-slider-thumb {
-    background-color: color-mix(
-      in oklab,
-      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
-      var(--ab-range-thumb)
+    background-color: var(
+      --ab-range-thumb-fill,
+      color-mix(in oklab, var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%), var(--ab-range-thumb))
     );
     box-shadow: var(
       --ab-range-thumb-depth,
@@ -28,10 +27,9 @@
     backdrop-filter: var(--ab-private-lens-filter);
   }
   .range:where(:active:not(:disabled, [aria-disabled="true"]))::-moz-range-thumb {
-    background-color: color-mix(
-      in oklab,
-      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
-      var(--ab-range-thumb)
+    background-color: var(
+      --ab-range-thumb-fill,
+      color-mix(in oklab, var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%), var(--ab-range-thumb))
     );
     box-shadow: var(
       --ab-range-thumb-depth,

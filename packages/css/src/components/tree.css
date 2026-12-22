@@ -35,6 +35,7 @@
     list-style: none;
     border-radius: var(--ab-tree-radius, revert-layer);
     background-color: var(--ab-tree-fill, revert-layer);
+    background-image: var(--ab-tree-face, none);
     box-shadow: var(--ab-tree-depth, revert-layer);
   }
   .tree :where(ul) {

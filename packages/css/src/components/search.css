@@ -72,6 +72,7 @@
     block-size: var(--ab-icon-size);
     pointer-events: none;
     color: var(--ab-search-icon-ink, revert-layer);
+    filter: var(--ab-search-icon-filter, none);
   }
 
   .search-input {

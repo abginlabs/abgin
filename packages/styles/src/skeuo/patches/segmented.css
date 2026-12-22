@@ -22,18 +22,18 @@
   [data-style="skeuo"] .segmented::before {
     --sk-height: calc(1 - var(--ab-private-segmented-held, 0) * 0.6);
     --ab-private-segmented-thumb-edge: var(--sk-object);
-    background-color: transparent;
-    background-image: var(--sk-face);
+    --ab-segmented-before-fill: transparent;
+    --ab-segmented-before-face: var(--sk-face);
   }
   [data-style="skeuo"] .segmented > .segmented-item {
-    font-weight: var(--ab-weight-bold);
-    letter-spacing: 0.08em;
+    --ab-segmented-item-weight: var(--ab-weight-bold);
+    --ab-segmented-item-tracking: 0.08em;
     text-transform: uppercase;
     font-size: 0.86em;
-    text-shadow: var(--sk-engrave);
+    --ab-segmented-item-ink-shadow: var(--sk-engrave);
   }
   [data-style="skeuo"] .segmented > .segmented-item:has(> input:checked) {
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--sk-seg-light));
-    text-shadow: 0 0 8px color-mix(in oklab, var(--sk-seg-light) 50%, transparent);
+    --ab-segmented-item-ink: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--sk-seg-light));
+    --ab-segmented-item-ink-shadow: 0 0 8px color-mix(in oklab, var(--sk-seg-light) 50%, transparent);
   }
 }

@@ -47,11 +47,13 @@
     );
     color: var(--ab-file-input-button-ink, var(--ab-file-input-text, var(--ab-private-file-input-pen)));
     font: inherit;
-    font-weight: var(--ab-weight-medium);
+    font-weight: var(--ab-file-input-button-weight, var(--ab-weight-medium));
     cursor: inherit;
     transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
     background-image: var(--ab-file-input-button-face, revert-layer);
     box-shadow: var(--ab-file-input-button-depth, revert-layer);
+    letter-spacing: var(--ab-file-input-button-tracking, revert-layer);
+    text-shadow: var(--ab-file-input-button-ink-shadow, revert-layer);
   }
   @media (hover: hover) {
     .file-input:where(:hover:not(:disabled)) {
@@ -152,6 +154,7 @@
       opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
       translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
     box-shadow: var(--ab-file-input-item-depth, revert-layer);
+    background-image: var(--ab-file-input-item-face, none);
   }
   @starting-style {
     .file-input-item {

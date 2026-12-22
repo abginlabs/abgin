@@ -2,8 +2,8 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .data-table {
-    border-radius: var(--ab-radius-container);
-    background-image: var(--sk-plate-image);
+    --ab-data-table-radius: var(--ab-radius-container);
+    --ab-data-table-face: var(--sk-plate-image);
   }
   /* The columns that stay are solid, and wear what their row wears. */
   [data-style="skeuo"] .data-table {
@@ -13,7 +13,7 @@
     --ab-private-data-table-under: var(--sk-well);
   }
   [data-style="skeuo"] .data-table > :has(> table) {
-    border-radius: 0;
-    background-image: none;
+    --ab-table-scroll-radius: 0;
+    --ab-table-scroll-face: none;
   }
 }

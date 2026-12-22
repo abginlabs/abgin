@@ -8,19 +8,18 @@
     --sk-height: 0.8;
     --ab-chip-fill: transparent;
     --ab-chip-border: transparent;
-    background-image: var(--sk-face);
-    box-shadow: var(--sk-object);
-    font-weight: var(--ab-weight-semibold);
-    text-shadow: var(--sk-engrave);
-    translate: 0 var(--sk-travel);
-    transition:
-      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      var(--sk-click);
+    --ab-chip-face: var(--sk-face);
+    --ab-chip-depth: var(--sk-object);
+    --ab-chip-weight: var(--ab-weight-semibold);
+    --ab-chip-ink-shadow: var(--sk-engrave);
+    --ab-chip-translate: 0 var(--sk-travel);
+    --ab-chip-motion:
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard), var(--sk-click);
   }
   [data-style="skeuo"]
     .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0;
-    transform: none;
+    --ab-chip-transform: none;
   }
   [data-style="skeuo"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
     --sk-tone: var(--ab-private-chip-on);
@@ -29,21 +28,19 @@
     --ab-private-chip-bg: transparent;
     --ab-private-chip-fg: var(--ab-private-chip-text);
     --ab-chip-border: transparent;
-    text-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
+    --ab-chip-ink-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
   }
   [data-style="skeuo"] .chip:has(> input:focus-visible) {
-    box-shadow:
-      0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo),
-      var(--sk-object);
+    --ab-chip-depth: 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo), var(--sk-object);
   }
   [data-style="skeuo"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0.4;
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .chip {
-      background-image: none;
-      text-shadow: none;
-      translate: none;
+      --ab-chip-face: none;
+      --ab-chip-ink-shadow: none;
+      --ab-chip-translate: none;
     }
   }
 }

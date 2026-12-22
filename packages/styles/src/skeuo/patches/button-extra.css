@@ -6,7 +6,7 @@
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
   }
   [data-style="skeuo"] .btn-sub {
-    letter-spacing: normal;
+    --ab-btn-sub-tracking: normal;
     text-transform: none;
   }
   /* Busy, done and failed hide the label, its glow too. */
@@ -24,17 +24,26 @@
      goes down; full, it latches down with its lamp on. The unlit segments show while it is held. */
   [data-style="skeuo"] .btn.btn-hold {
     --sk-leds: 8;
-    transform: none;
+    --ab-btn-transform: none;
   }
   [data-style="skeuo"] .btn.btn-hold:is([data-saying="holding"]) {
     --sk-height: calc(1 - 0.6 * var(--ab-private-hold));
-    transition: none;
+    --ab-control-motion: none;
+    --ab-control-motion-press: none;
   }
   [data-style="skeuo"] .btn.btn-hold:is([data-saying="done"]) {
     --sk-height: 0;
     --sk-lit: 1;
   }
-  [data-style="skeuo"] .btn-hold:has(> .btn-say)::before,
+  [data-style="skeuo"] .btn-hold:has(> .btn-say)::before {
+    inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
+    --ab-btn-hold-before-radius: calc(var(--ab-space) * 0.5);
+    mask: repeating-linear-gradient(
+      to right,
+      #000 0 calc(100% / var(--sk-leds) - var(--ab-space) * 0.5),
+      transparent 0 calc(100% / var(--sk-leds))
+    );
+  }
   [data-style="skeuo"] .btn-hold > .btn-say::before {
     inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
     border-radius: calc(var(--ab-space) * 0.5);

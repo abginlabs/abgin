@@ -10,10 +10,9 @@
   }
 
   .toggle:where(:active:not(:disabled, [aria-disabled="true"]), [data-abgin-toggle~="pressed"])::before {
-    background-color: color-mix(
-      in oklab,
-      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
-      var(--ab-toggle-knob)
+    background-color: var(
+      --ab-toggle-before-fill,
+      color-mix(in oklab, var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%), var(--ab-toggle-knob))
     );
     box-shadow: var(--ab-toggle-before-depth, var(--ab-private-lens-edge));
     backdrop-filter: var(--ab-private-lens-filter);

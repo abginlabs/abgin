@@ -7,16 +7,11 @@
       inset 0 -8px 10px -6px oklch(100% 0 0 / 0.25);
   }
   [data-style="skeuo"] .color-well:where([type="radio"])::after {
-    box-shadow:
-      var(--ab-private-color-well-edge),
-      0 0 0 2px var(--sk-metal-mid),
-      0 0 0 3px var(--sk-edge);
+    --ab-color-well-after-depth:
+      var(--ab-private-color-well-edge), 0 0 0 2px var(--sk-metal-mid), 0 0 0 3px var(--sk-edge);
   }
   [data-style="skeuo"] .color-well:where([type="color"]):not(:focus-visible) {
-    box-shadow:
-      0 0 0 2px var(--sk-metal-mid),
-      0 0 0 3px var(--sk-edge),
-      var(--sk-plate-xs);
+    --ab-color-well-depth: 0 0 0 2px var(--sk-metal-mid), 0 0 0 3px var(--sk-edge), var(--sk-plate-xs);
     background-clip: padding-box;
   }
 }

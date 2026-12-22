@@ -2,21 +2,22 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .join {
-    gap: var(--ab-gap-tight);
-    padding: var(--ab-gap-tight);
-    border-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
-    background-color: var(--sk-well);
-    box-shadow: var(--sk-sink-sm);
+    --ab-join-gap: var(--ab-gap-tight);
+    --ab-join-padding: var(--ab-gap-tight);
+    --ab-join-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
+    --ab-join-fill: var(--sk-well);
+    --ab-join-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .join > .join-item {
-    border-radius: var(
+    --ab-join-item-radius: var(
       --ab-btn-radius,
       var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control)))
     );
   }
   @media not (forced-colors: active) {
     [data-style="skeuo"] .join > .join-item.btn {
-      border-color: transparent;
+      --ab-btn-border: transparent;
+      --ab-join-item-edge: transparent;
     }
   }
 }

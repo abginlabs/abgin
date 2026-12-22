@@ -3,7 +3,7 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .display-text {
-    text-shadow: var(--sk-engrave);
+    --ab-display-text-ink-shadow: var(--sk-engrave);
   }
   [data-style="skeuo"]
     .display-text:is(
@@ -16,14 +16,13 @@
       .display-text-error,
       .display-text-neutral
     ) {
-    color: color-mix(
+    --ab-display-text-ink: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--sk-ink-share),
       var(--ab-display-text-color, currentcolor)
     );
-    text-shadow:
-      var(--sk-engrave),
-      0 0 18px color-mix(in oklab, var(--ab-display-text-color, currentcolor) 35%, transparent);
+    --ab-display-text-ink-shadow:
+      var(--sk-engrave), 0 0 18px color-mix(in oklab, var(--ab-display-text-color, currentcolor) 35%, transparent);
   }
   /* Warning is too light to read on white ceramic, even big: it takes more than half ink there. */
   [data-style="skeuo"] .display-text-warning {

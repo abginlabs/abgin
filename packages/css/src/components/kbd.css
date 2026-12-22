@@ -19,6 +19,7 @@
     unicode-bidi: isolate;
     background-image: var(--ab-kbd-face, revert-layer);
     box-shadow: var(--ab-kbd-depth, revert-layer);
+    text-shadow: var(--ab-kbd-ink-shadow, revert-layer);
   }
 
   /* Sizes. md is the plain key, a little smaller than body text. */

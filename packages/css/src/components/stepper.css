@@ -94,6 +94,7 @@
     background-image: var(--ab-stepper-button-face, revert-layer);
     transform-origin: var(--ab-stepper-button-origin, revert-layer);
     box-shadow: var(--ab-stepper-button-depth, revert-layer);
+    translate: var(--ab-stepper-button-translate, none);
   }
   /* Icons in place of the − and + characters take the size of the text. */
   .stepper-button > :where(svg) {

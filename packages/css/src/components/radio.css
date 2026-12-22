@@ -7,10 +7,14 @@
     --ab-radio-radius: var(--ab-radius-pill);
     transform-origin: var(--ab-radio-origin, revert-layer);
     background-image: var(--ab-radio-face, revert-layer);
+    translate: var(--ab-radio-translate, none);
   }
   .radio::before {
     border-radius: var(--ab-radius-pill);
     inline-size: calc(var(--ab-radio-size) * 0.45);
     block-size: calc(var(--ab-radio-size) * 0.45);
+    color: var(--ab-radio-before-ink, revert-layer);
+    box-shadow: var(--ab-radio-before-depth, none);
+    background-image: var(--ab-radio-before-face, none);
   }
 }

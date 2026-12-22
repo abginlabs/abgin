@@ -40,7 +40,7 @@
     font-family: var(--ab-font-sans);
     /* Initials take two fifths of the circle, as a monogram does on iOS. */
     font-size: calc(var(--ab-private-avatar-size) * 0.4);
-    font-weight: var(--ab-weight-semibold);
+    font-weight: var(--ab-avatar-weight, var(--ab-weight-semibold));
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
@@ -51,6 +51,8 @@
     user-select: none;
     background-color: var(--ab-avatar-fill, revert-layer);
     box-shadow: var(--ab-avatar-depth, revert-layer);
+    text-shadow: var(--ab-avatar-ink-shadow, revert-layer);
+    padding: var(--ab-avatar-padding, revert-layer);
   }
   .avatar > :where(img, svg, video) {
     grid-area: 1 / 1;
@@ -58,6 +60,7 @@
     block-size: 100%;
     border-radius: inherit;
     object-fit: cover;
+    box-shadow: var(--ab-avatar-media-depth, revert-layer);
   }
 
   .avatar-square {
@@ -117,5 +120,9 @@
     .avatar {
       border: var(--ab-border-width) solid CanvasText;
     }
+  }
+
+  .avatar > svg {
+    filter: var(--ab-avatar-svg-filter, none);
   }
 }

@@ -108,7 +108,7 @@
         var(--ab-text-bare-muted, var(--ab-color-muted))
       )
     );
-    text-shadow: var(--ab-text-halo, none);
+    text-shadow: var(--ab-tab-ink-shadow, var(--ab-text-halo, none));
     font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     white-space: nowrap;
     cursor: pointer;
@@ -120,6 +120,9 @@
     box-shadow: var(--ab-tab-depth, revert-layer);
     transform-origin: var(--ab-tab-origin, revert-layer);
     background-image: var(--ab-tab-face, revert-layer);
+    font-weight: var(--ab-tab-weight, var(--ab-weight-medium));
+    letter-spacing: var(--ab-tab-tracking, revert-layer);
+    translate: var(--ab-tab-translate, none);
   }
   /* A press gives way a little, like a key, and springs back. */
   .tab:where(:active:not(:disabled, [aria-disabled="true"])) {
