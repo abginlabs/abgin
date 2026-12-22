@@ -15,7 +15,8 @@
   max-block-size: calc(100dvb - var(--ab-space) * 4);
   margin: 0;
   border: var(--ab-border-width) solid var(--ab-NAME-border);
-  border-radius: var(--ab-NAME-radius);
+  border-radius: var(--ab-shape-radius, var(--ab-NAME-radius));
+  corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
   background-color: var(--ab-NAME-bg);
   /* What a style paints on it, a gradient or a grain, as a value (docs/LOOK_CONTRACT.md). */
   background-image: var(--ab-NAME-face, none);

@@ -695,8 +695,8 @@ function surfaceShapeRules(surfaces: string): string {
   return `  /* Resolved on each surface, so the shape applies in the glass design only: in the standard design both
      are invalid and components keep their own radius and circular corners. */
   ${surfaces} {
-    --ab-private-shape-radius: var(--ab-private-if-glass) var(--ab-glass-radius);
-    --ab-private-corner-smoothing: var(--ab-private-if-glass) var(--ab-glass-corner-smoothing);
+    --ab-shape-radius: var(--ab-private-if-glass) var(--ab-glass-radius);
+    --ab-shape-smoothing: var(--ab-private-if-glass) var(--ab-glass-corner-smoothing);
   }
 `;
 }

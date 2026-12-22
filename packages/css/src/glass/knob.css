@@ -4,17 +4,19 @@
 
 @layer abgin.design {
   /* @include lens */
-
-  .knob[data-abgin-knob] .knob-input {
-    background-color: var(
-      --ab-knob-input-fill,
-      color-mix(in oklab, var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%), var(--ab-knob-cap))
+  /* Without weight, so a style's own values for the cap win (glass is gated by its weight, not by a scope). */
+  :where(.knob[data-abgin-knob] .knob-input) {
+    --ab-knob-input-fill: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
+      var(--ab-knob-cap)
     );
-    box-shadow: var(--ab-knob-input-depth, var(--ab-private-lens-edge, var(--ab-knob-cap-shadow)));
-    backdrop-filter: var(--ab-private-lens-filter);
-    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    --ab-knob-input-depth: var(--ab-private-lens-edge, var(--ab-knob-cap-shadow));
   }
-  .knob[data-abgin-knob]:where([data-abgin-knob~="dragging"], :active) .knob-input {
-    scale: var(--ab-private-lens-scale);
+  .knob[data-abgin-knob] .knob-input {
+    backdrop-filter: var(--ab-private-lens-filter);
+  }
+  :where(.knob[data-abgin-knob]:where([data-abgin-knob~="dragging"], :active) .knob-input) {
+    --ab-knob-input-scale: var(--ab-private-lens-scale);
   }
 }

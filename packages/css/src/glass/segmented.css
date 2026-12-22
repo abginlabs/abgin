@@ -21,41 +21,32 @@
       var(--ab-private-control-edge),
       var(--ab-elevation-1)
     );
-
-    border-radius: var(--ab-private-shape-radius, var(--ab-segmented-radius));
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
   }
 
   /* The glass weight is 0 in standard, so there the thumb keeps its color, its shadow, and its press. */
   .segmented::before {
     --ab-private-lens-amount: var(--ab-private-segmented-moving);
 
-    background-color: var(
-      --ab-segmented-before-fill,
-      color-mix(
-        in oklab,
-        var(--ab-private-lens-fill)
-          calc(var(--ab-private-segmented-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 60%),
-        var(--ab-segmented-color)
-      )
+    --ab-segmented-before-fill: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill)
+        calc(var(--ab-private-segmented-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 60%),
+      var(--ab-segmented-color)
     );
-    box-shadow:
+    --ab-segmented-before-depth:
       var(--ab-private-lens-edge, 0 0 transparent), var(--ab-private-segmented-thumb-edge, var(--ab-elevation-1));
-    scale: var(
-      --ab-segmented-before-scale,
+    --ab-segmented-before-scale: calc(
+        (1 + var(--ab-private-lens-scale)) / 2 - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale) *
+          (1 - var(--ab-private-gw))
+      )
       calc(
-          (1 + var(--ab-private-lens-scale)) / 2 - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale) *
-            (1 - var(--ab-private-gw))
-        )
-        calc(
-          var(--ab-private-lens-scale) - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale) *
-            (1 - var(--ab-private-gw))
-        )
-    );
+        var(--ab-private-lens-scale) - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale) *
+          (1 - var(--ab-private-gw))
+      );
   }
   @media (forced-colors: active) {
     .segmented::before {
-      background-color: Highlight;
+      --ab-segmented-before-fill: Highlight;
     }
   }
 }

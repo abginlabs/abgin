@@ -2,11 +2,6 @@
    are the surfaces, which merge. */
 
 @layer abgin.design {
-  .toolbar {
-    border-radius: var(--ab-private-shape-radius, var(--ab-toolbar-radius));
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
-  }
-
   .toolbar:where([data-surface="container"]) {
     --ab-toolbar-bg: color-mix(
       in oklab,
@@ -22,6 +17,6 @@
     --ab-private-toolbar-none: var(--ab-private-if-glass) var(--ab-private-if-transparent) none;
 
     backdrop-filter: none;
-    box-shadow: var(--ab-private-toolbar-none, var(--ab-toolbar-shadow));
+    --ab-toolbar-depth: var(--ab-private-toolbar-none, var(--ab-toolbar-shadow));
   }
 }
