@@ -49,9 +49,28 @@
     --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-primary) 7%, var(--cl-slab));
   }
 
-  [data-style="clay"]
-    :is(.input, .select, .textarea, .file-input, .search):active:not(:disabled, :has(:disabled, button:active)) {
-    animation: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
+  [data-style="clay"] .input:active:not(:disabled, :has(:disabled, button:active)) {
+    --ab-input-press-motion: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
+  }
+
+  [data-style="clay"] .select:active:not(:disabled, :has(:disabled, button:active)) {
+    --ab-select-press-motion: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
+  }
+
+  [data-style="clay"] .textarea:active:not(:disabled, :has(:disabled, button:active)) {
+    --ab-textarea-press-motion: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
+  }
+
+  [data-style="clay"] .file-input:active:not(:disabled, :has(:disabled, button:active)) {
+    --ab-file-input-press-motion: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
+  }
+
+  [data-style="clay"] .search:active:not(:disabled, :has(:disabled, button:active)) {
+    --ab-search-press-motion: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.6 * var(--ab-motion-scale))
       var(--ab-spring-bouncy);
   }
 }

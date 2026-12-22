@@ -5,10 +5,10 @@
     --ab-meter-track: var(--cl-groove);
   }
   [data-style="clay"] .meter:not(.meter-circle) {
-    box-shadow: var(--cl-sink-sm);
+    --ab-meter-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] .meter-circle {
     --ab-meter-track: var(--cl-groove);
-    box-shadow: var(--cl-puff-sm);
+    --ab-meter-circle-depth: var(--cl-puff-sm);
   }
 }

@@ -3,24 +3,24 @@
 
 @layer abgin.design {
   [data-style="clay"] .calendar {
-    padding: calc(var(--ab-space) * 4);
+    --ab-calendar-padding: calc(var(--ab-space) * 4);
     /* The rim gives way in a narrow place, down to none, so seven days of full size still fit in a row. */
-    padding-inline: clamp(0px, calc((100% - 7 * var(--ab-calendar-day)) / 2), calc(var(--ab-space) * 4));
-    border-radius: calc(var(--ab-radius-container) * 1.1);
-    background-color: var(--cl-slab);
-    box-shadow: var(--cl-puff-lg);
+    --ab-calendar-padding-inline: clamp(0px, calc((100% - 7 * var(--ab-calendar-day)) / 2), calc(var(--ab-space) * 4));
+    --ab-calendar-radius: calc(var(--ab-radius-container) * 1.1);
+    --ab-calendar-fill: var(--cl-slab);
+    --ab-calendar-depth: var(--cl-puff-lg);
   }
   [data-style="clay"] .calendar-day:where([aria-current="date"]) {
-    background-color: var(--cl-groove);
-    box-shadow: var(--cl-sink-sm);
+    --ab-calendar-day-fill: var(--cl-groove);
+    --ab-calendar-day-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] :where([aria-selected="true"]) > .calendar-day {
-    background-color: var(--ab-calendar-color);
-    background-image: var(--cl-face-strong);
-    box-shadow:
+    --ab-calendar-day-fill: var(--ab-calendar-color);
+    --ab-calendar-day-face: var(--cl-face-strong);
+    --ab-calendar-day-depth:
       0 calc(4px + 2px * var(--cl-sy)) 12px -4px color-mix(in oklch, var(--ab-calendar-color) 70%, transparent),
       inset calc(1px * var(--cl-sx)) calc(1.5px * var(--cl-sy)) 1.5px oklch(100% 0 0 / 0.5),
       inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.15);
-    color: var(--ab-calendar-content);
+    --ab-calendar-day-ink: var(--ab-calendar-content);
   }
 }

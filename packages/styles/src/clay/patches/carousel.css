@@ -2,6 +2,13 @@
 
 @layer abgin.design {
   [data-style="clay"] .carousel-item {
-    box-shadow: var(--cl-puff);
+    --ab-carousel-item-depth: var(--cl-puff);
+  }
+  /* A slide that is a card too: the card draws the shadow, so it gets the slide's. A card inside one is a card again. */
+  [data-style="clay"] .carousel-item.card {
+    --ab-surface-container-shadow: var(--cl-puff);
+  }
+  [data-style="clay"] .carousel-item.card > * {
+    --ab-surface-container-shadow: var(--cl-puff-lg);
   }
 }

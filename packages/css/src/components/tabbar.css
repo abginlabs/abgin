@@ -87,9 +87,10 @@
     inset-block: var(--ab-tabbar-inset);
     inset-inline-start: var(--ab-tabbar-inset);
     border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-tabbar-lens);
+    background-color: var(--ab-tabbar-before-fill, var(--ab-tabbar-lens));
     opacity: 0;
     pointer-events: none;
+    background-image: var(--ab-tabbar-before-face, revert-layer);
   }
   .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"])))::before {
     opacity: 1;
@@ -202,6 +203,8 @@
     line-height: 1.125rem;
     text-align: center;
     font-variant-numeric: tabular-nums;
+    background-image: var(--ab-tabbar-badge-face, revert-layer);
+    box-shadow: var(--ab-tabbar-badge-depth, revert-layer);
   }
   .tabbar-badge:where(:empty) {
     min-inline-size: 0.625rem;
@@ -225,6 +228,7 @@
       inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       scale calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+    background-image: var(--ab-tabbar-search-face, revert-layer);
   }
   .tabbar-search:where(:active:not(:disabled, [aria-disabled="true"])) {
     scale: 0.92;

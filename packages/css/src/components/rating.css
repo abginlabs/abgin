@@ -8,6 +8,9 @@
    rate an app on iPhone. */
 
 @layer abgin.components {
+  .rating > input {
+    filter: var(--ab-rating-input-filter, revert-layer);
+  }
   .rating {
     --ab-rating-color: var(--ab-color-warning);
     /* The rim of a chosen star, deep enough to stand out from the page (3:1), even for a light gold. */

@@ -36,6 +36,8 @@
     overflow-wrap: break-word; /* not `anywhere`: a badge in a table column would shrink to single letters */
     text-align: center;
     vertical-align: middle;
+    background-image: var(--ab-badge-face, revert-layer);
+    box-shadow: var(--ab-badge-depth, revert-layer);
   }
   .badge > :where(svg, img) {
     vertical-align: -0.15em;
@@ -51,6 +53,7 @@
       var(--ab-color-base-100)
     );
     --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
+    background-image: var(--ab-badge-soft-face, revert-layer);
   }
   .badge-outline {
     --ab-badge-bg: transparent;

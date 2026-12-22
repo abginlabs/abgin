@@ -7,12 +7,15 @@
     var(--ab-private-on-panel, calc(var(--ab-space) * 2 * var(--ab-private-gw)))
   );
 
-  border-radius: calc(var(--ab-radius-container) * var(--ab-private-gw));
+  border-radius: var(--ab-CLASS-radius, calc(var(--ab-radius-container) * var(--ab-private-gw)));
   background-color: var(
-    --ab-private-in-glass,
+    --ab-CLASS-fill,
     var(
-      --ab-private-on-panel,
-      color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+      --ab-private-in-glass,
+      var(
+        --ab-private-on-panel,
+        color-mix(in oklab, var(--ab-color-region) calc(var(--ab-private-gw) * 100%), transparent)
+      )
     )
   );
 }

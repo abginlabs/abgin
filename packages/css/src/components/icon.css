@@ -6,6 +6,14 @@
    the control. */
 
 @layer abgin.components {
+  svg:is(.icon, [aria-hidden="true"]) :is([stroke]:not([stroke="none"]), [stroke-width]) {
+    stroke-width: var(--ab-icon-stroke-width, revert-layer);
+    stroke-linecap: var(--ab-icon-stroke-cap, revert-layer);
+    stroke-linejoin: var(--ab-icon-stroke-join, revert-layer);
+  }
+  :is(svg.icon, .icon > svg) {
+    filter: var(--ab-icon-filter, revert-layer);
+  }
   /* The tokens are read with fallbacks, not declared here, so a container can set them for every icon in it. */
   .icon {
     display: inline-block;

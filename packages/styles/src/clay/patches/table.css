@@ -3,19 +3,19 @@
 
 @layer abgin.design {
   [data-style="clay"] .table-scroll {
-    border-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-table-scroll-radius: calc(var(--ab-radius-container) * 0.8);
   }
   [data-style="clay"] .table {
-    background-color: transparent;
+    --ab-table-fill: transparent;
   }
   [data-style="clay"] .table > thead > tr > * {
-    background-color: var(--cl-well);
+    --ab-table-cell-fill: var(--cl-well);
   }
   [data-style="clay"] .table > tbody > tr[aria-selected="true"] > * {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
+    --ab-table-cell-fill: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
   }
   [data-style="clay"] .table > tbody > tr[aria-selected="true"] {
-    color: var(--ab-color-primary);
+    --ab-table-tr-ink: var(--ab-color-primary);
   }
   [data-style="clay"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);

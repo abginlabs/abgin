@@ -48,9 +48,15 @@
     inline-size: var(--ab-empty-state-icon);
     block-size: var(--ab-empty-state-icon);
     margin-block-end: var(--ab-gap-related);
-    color: color-mix(in oklab, var(--ab-color-base-content) 45%, transparent);
+    color: var(--ab-empty-state-icon-ink, color-mix(in oklab, var(--ab-color-base-content) 45%, transparent));
     font-size: var(--ab-empty-state-icon);
     line-height: 1;
+    box-sizing: var(--ab-empty-state-icon-box-sizing, revert-layer);
+    padding: var(--ab-empty-state-icon-padding, revert-layer);
+    border-radius: var(--ab-empty-state-icon-radius, revert-layer);
+    background-color: var(--ab-empty-state-icon-fill, revert-layer);
+    background-image: var(--ab-empty-state-icon-face, revert-layer);
+    box-shadow: var(--ab-empty-state-icon-depth, revert-layer);
   }
   .empty-state-title {
     --ab-private-empty-state-tracking: calc(var(--ab-type-title-2-tracking) * 1em);

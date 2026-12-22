@@ -9,7 +9,17 @@
    .chip-group lines chips up and wraps them. */
 
 @layer abgin.components {
+  .chip,
+  .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    background-image: var(--ab-chip-face, revert-layer);
+  }
+  .chip-soft:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+    background-image: var(--ab-chip-soft-face, revert-layer);
+    box-shadow: var(--ab-chip-soft-depth, revert-layer);
+  }
   .chip {
+    --ab-chip-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-chip-motion: var(--ab-chip-motion);
     --ab-chip-color: initial;
     --ab-chip-content: initial;
     /* Off: a see-through gray, so a chip sits on any surface, glass included. */
@@ -66,11 +76,15 @@
     white-space: nowrap;
     vertical-align: middle;
     user-select: none;
-    transition:
+    transition: var(
+      --ab-private-chip-motion,
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
+    transform-origin: var(--ab-chip-origin, revert-layer);
+    box-shadow: var(--ab-chip-depth, revert-layer);
   }
   /* A finger gets a target as tall as the rules ask, above and below the capsule, without making it look bigger. */
   .chip::before {
@@ -109,7 +123,7 @@
   /* A press squeezes it a little and springs back. Reduced motion keeps the color only (--ab-motion-scale is 0). */
   .chip:where(button, a, label):where(:active:not(:disabled, [aria-disabled="true"], :has(> input:disabled))) {
     --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
-    transform: scale(calc(1 - 0.04 * var(--ab-motion-scale)));
+    transform: var(--ab-chip-transform, scale(calc(1 - 0.04 * var(--ab-motion-scale))));
   }
 
   /* The ring of the focused checkbox, around the capsule, with the same halo as every focus ring. */
@@ -118,13 +132,13 @@
 
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: var(--ab-focus-offset);
-    box-shadow: 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo);
+    box-shadow: var(--ab-chip-depth, 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo));
   }
 
   .chip:where(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     opacity: var(--ab-state-disabled-opacity);
     cursor: not-allowed;
-    transform: none;
+    transform: var(--ab-chip-transform, none);
   }
 
   /* A picture or an avatar at the start hugs the round end of the capsule. */

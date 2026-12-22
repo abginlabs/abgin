@@ -7,6 +7,9 @@
    .data-table-empty and .data-table-none for what shows without rows. aria-busy="true" shows that rows are loading. */
 
 @layer abgin.components {
+  .data-table table > thead > tr > * {
+    background-color: var(--ab-data-table-cell-fill, revert-layer);
+  }
   .data-table {
     /* Where the bar and the head stop at the top: under an app bar of yours, say. */
     --ab-data-table-top: 0px;
@@ -37,7 +40,7 @@
     inline-size: 100%;
     overflow: clip;
     border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
-    border-radius: var(--ab-radius-control);
+    border-radius: var(--ab-data-table-radius, var(--ab-radius-control));
     background-color: var(--ab-surface-region-fill, var(--ab-color-region));
     box-shadow: var(--ab-surface-region-shadow, none);
     color: var(--ab-color-base-content);

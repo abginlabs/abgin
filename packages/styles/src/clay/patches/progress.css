@@ -3,21 +3,22 @@
 @layer abgin.design {
   [data-style="clay"] .progress {
     --ab-progress-track: var(--cl-groove);
-    box-shadow: var(--cl-sink-sm);
+    --ab-progress-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] .progress::-webkit-progress-value {
-    background-image: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
-    box-shadow: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
+    --ab-progress-value-face: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
+    --ab-progress-value-depth: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
   }
   [data-style="clay"] .progress::-moz-progress-bar {
-    background-image: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
-    box-shadow: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
+    --ab-progress-value-face: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
+    --ab-progress-value-depth: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
   }
 }
 
 /* When it grows, the rod springs to its new length and a little past it (Chrome and Safari; Firefox jumps). */
 @layer abgin.design {
   [data-style="clay"] .progress::-webkit-progress-value {
-    transition: inline-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
+    --ab-progress-value-motion: inline-size calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
+      var(--ab-spring-bouncy);
   }
 }

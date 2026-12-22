@@ -15,8 +15,8 @@
       var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
       var(--ab-toggle-knob)
     );
-    box-shadow: var(--ab-private-lens-edge);
+    box-shadow: var(--ab-toggle-before-depth, var(--ab-private-lens-edge));
     backdrop-filter: var(--ab-private-lens-filter);
-    scale: var(--ab-private-lens-scale);
+    scale: var(--ab-toggle-before-scale, var(--ab-private-lens-scale));
   }
 }

@@ -2,13 +2,20 @@
    scrolls instead of the page. Density is the size. */
 
 @layer abgin.components {
+  .table > thead > tr > *,
+  .table > tbody > tr[aria-selected="true"] > * {
+    background-color: var(--ab-table-cell-fill, revert-layer);
+  }
+  .table > tbody > tr[aria-selected="true"] {
+    color: var(--ab-table-tr-ink, revert-layer);
+  }
   /* Positioned, so text hidden with visually-hidden inside the table stays in the scroller and never widens the page. */
   .table-scroll {
     position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
     border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
-    border-radius: var(--ab-radius-control);
+    border-radius: var(--ab-table-scroll-radius, var(--ab-radius-control));
     background-color: var(--ab-surface-region-fill, var(--ab-color-region));
     box-shadow: var(--ab-surface-region-shadow, none);
   }
@@ -22,7 +29,7 @@
     inline-size: 100%;
     border-collapse: collapse;
     border-spacing: 0;
-    background-color: var(--ab-color-base-100);
+    background-color: var(--ab-table-fill, var(--ab-color-base-100));
     color: var(--ab-color-base-content);
     font-size: var(--ab-table-font-size);
     line-height: var(--ab-leading-normal);
@@ -30,7 +37,7 @@
   }
   /* In its scroller the table lies on the region. */
   .table-scroll > .table {
-    background-color: inherit;
+    background-color: var(--ab-table-fill, inherit);
   }
   .table-scroll:where(:focus-visible) {
     box-shadow:

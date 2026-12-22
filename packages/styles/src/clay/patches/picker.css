@@ -3,11 +3,11 @@
 @layer abgin.design {
   [data-style="clay"] .picker {
     --ab-picker-band: var(--cl-well);
-    border-radius: calc(var(--ab-radius-container) * 1.1);
-    background-color: var(--cl-slab);
-    box-shadow: var(--cl-puff);
+    --ab-picker-radius: calc(var(--ab-radius-container) * 1.1);
+    --ab-picker-fill: var(--cl-slab);
+    --ab-picker-depth: var(--cl-puff);
   }
   [data-style="clay"] .picker::before {
-    box-shadow: var(--cl-sink-sm);
+    --ab-picker-before-depth: var(--cl-sink-sm);
   }
 }

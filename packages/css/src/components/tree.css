@@ -29,10 +29,13 @@
     --ab-private-tree-halo: calc(var(--ab-focus-width) + 2px);
 
     margin: 0;
-    padding: var(--ab-private-region-room, 0);
+    padding: var(--ab-tree-inset, var(--ab-private-region-room, 0));
     min-inline-size: 0;
     font-size: var(--ab-tree-font-size);
     list-style: none;
+    border-radius: var(--ab-tree-radius, revert-layer);
+    background-color: var(--ab-tree-fill, revert-layer);
+    box-shadow: var(--ab-tree-depth, revert-layer);
   }
   .tree :where(ul) {
     margin: 0;
@@ -58,7 +61,7 @@
     padding-inline: calc(var(--ab-private-tree-start) + var(--ab-tree-chevron) + var(--ab-tree-gap))
       calc(var(--ab-tree-padding) * 0.75);
     border: 0;
-    border-radius: var(--ab-radius-indicator);
+    border-radius: var(--ab-tree-item-radius, var(--ab-radius-indicator));
     background-color: var(--ab-private-tree-item);
     color: inherit;
     font: inherit;
