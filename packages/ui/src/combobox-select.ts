@@ -6,7 +6,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
-import { asker, fold, marked, newId, quiet, wordsOf } from "./combobox.ts";
+import { asker, fold, marked, newId, quiet, wordsOf } from "./combobox-parts.ts";
 import { chipFor, dropChip, fieldFor, pictureOf } from "./combobox-chip.ts";
 import { anchorTo } from "./position.ts";
 import { revealIn } from "./reveal.ts";
@@ -286,7 +286,15 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
         const placeholder = make("span", "placeholder");
         placeholder.textContent = hint();
         field.replaceChildren(placeholder);
-      } else field.replaceChildren(...items, overflow);
+      } else {
+        // Only what changed moves: a chip put back in the page would pop in again.
+        const want: Element[] = [...items, overflow];
+        for (const child of [...field.children]) if (!want.includes(child)) child.remove();
+        let at = field.firstElementChild;
+        for (const node of want)
+          if (node === at) at = node.nextElementSibling;
+          else field.insertBefore(node, at);
+      }
       fit();
     }
     const disabled = off();
@@ -296,9 +304,13 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
     if (field.hasAttribute("aria-invalid") && select.checkValidity()) field.removeAttribute("aria-invalid");
   };
 
+  /** Whether the events are its own: the field is drawn already, and a chip may still be shrinking away. */
+  let telling = false;
   const tell = (): void => {
+    telling = true;
     select.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     select.dispatchEvent(new Event("change", { bubbles: true }));
+    telling = false;
   };
   const close = (focus = true): void => {
     if (!isOpen()) return;
@@ -378,6 +390,8 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
       event.preventDefault();
       open(printable(event) ? key : "");
     } else if (key === "Backspace" && many) {
+      // Safari goes back a page on Backspace when no text field has the focus.
+      event.preventDefault();
       const last = chosen()
         .filter((option) => !option.disabled)
         .at(-1);
@@ -464,7 +478,9 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   scope.listen(select, "invalid", () => {
     field.setAttribute("aria-invalid", "true");
   });
-  scope.listen(select, "change", show);
+  scope.listen(select, "change", () => {
+    if (!telling) show();
+  });
   if (select.form) {
     const { form } = select;
     scope.listen(form, "reset", () => {

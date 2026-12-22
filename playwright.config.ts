@@ -88,6 +88,7 @@ export default defineConfig({
         "code-entry.e2e.ts",
         "color-well.e2e.ts",
         "combobox.e2e.ts",
+        "combobox-choose.e2e.ts",
         "command.e2e.ts",
         "context-menu.e2e.ts",
         "contract.e2e.ts",

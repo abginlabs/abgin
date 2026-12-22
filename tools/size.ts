@@ -433,6 +433,20 @@ for (const chunk of componentMotion)
       behaviorViolations.push(`glass-components: ${chunk.file} contains ${id}`);
 const behaviorBrotli = (name: string): number =>
   behaviorSizes.find((b) => b.name === name)?.chunks.reduce((a, c) => a + c.brotli, 0) ?? 0;
+/**
+ * What loads at once: the entry chunk. The combobox loads its select and its tags only where a page has one, so they
+ * are measured on their own, each with the chips they share.
+ */
+const entryBrotli = (name: string): number =>
+  behaviorSizes
+    .find((b) => b.name === name)
+    ?.chunks.filter((c) => c.kind === "entry")
+    .reduce((a, c) => a + c.brotli, 0) ?? 0;
+const laterBrotli = (name: string, file: RegExp): number =>
+  behaviorSizes
+    .find((b) => b.name === name)
+    ?.chunks.filter((c) => c.kind === "lazy" && file.test(c.file))
+    .reduce((a, c) => a + c.brotli, 0) ?? 0;
 
 /**
  * Distribution (D-100, D-101): the standalone package as built (its manifest has the sizes), and what the Tailwind
@@ -528,7 +542,10 @@ const measured: Record<string, number> = {
   "app-standard": cssBrotli("standard-runtime") + jsBrotli("standard-runtime"),
   "js-no-glass-consumer": jsBrotli("no-glass-consumer"),
   ...Object.fromEntries(Object.keys(BEHAVIORS).map((name) => [`js-${name}`, behaviorBrotli(name)])),
-  "js-behaviors-all": behaviorBrotli("all"),
+  "js-combobox": entryBrotli("combobox"),
+  "js-combobox-select": laterBrotli("combobox", /^combobox-(select|chip)-/),
+  "js-combobox-tags": laterBrotli("combobox", /^combobox-(tags|chip)-/),
+  "js-behaviors-all": entryBrotli("all"),
   "js-auto": auto.filter((c) => c.kind === "entry").reduce((a, c) => a + c.brotli, 0),
   "glass-components": behaviorBrotli("glass-components"),
   "glass-loader": entry("glass-loader"),

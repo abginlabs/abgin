@@ -4,6 +4,12 @@ A combobox is a text field that suggests what to type. As you type, a list under
 suggestions that match, and you pick one with a tap, a click, or the arrow keys and Enter. Use it for a city, a
 person, a tag, or anything else with many likely answers where people may still type their own.
 
+The same component chooses too. Around a `<select>` it is [a select you can search](#a-select-you-can-search), around
+a `<select multiple>` it [chooses many](#choose-many) with chips, and around an `<input data-tags>` it makes
+[tags](#tags). It can take [only a value from its list](#only-from-the-list), and the options can come
+[from your application](#options-from-your-application). In every case the control in your HTML stays in the form and
+sends what it always sends, and without the script it is the browser's own.
+
 **Any screen.**
 
 Import `@abgin/css/components/combobox.css` or `abgin/components/combobox.css` alongside the tokens and base
@@ -36,7 +42,8 @@ The suggestions are a plain `<datalist>`, so the field works before the script l
 shows them in a popup of its own. The script shows them in a list that matches the rest of the page instead.
 
 The value is whatever is in the field. A suggestion only fills it in, so people can always type something that is
-not on the list. To make them pick from a fixed set, use a [select](select.md) or a [picker](picker.md).
+not on the list. To make them pick from the list, add [`data-strict`](#only-from-the-list), or use
+[a select you can search](#a-select-you-can-search).
 
 ## When to use it
 
@@ -58,7 +65,9 @@ not on the list. To make them pick from a fixed set, use a [select](select.md) o
 - When nothing matches, or the only match is already in the field, the list stays closed.
 - Only this list shows. The script takes the `list` off the field, and sets `autocomplete="abgin-off"` on every
   field it types in: Chrome and Firefox show saved addresses over a field they take for a city even with `"off"`, and a
-  value they don't know stops them. An `autocomplete` of your own, other than `"off"`, stays.
+  value they don't know stops them. An `autocomplete` of your own, other than `"off"`, stays. Accessibility checkers
+  such as axe call `"abgin-off"` an invalid value; that is a choice. The fields that ask for your own details, like a
+  name or an address, keep a real value when you give them one.
 
 ## Suggestions with a detail
 
@@ -74,25 +83,163 @@ typing matches both.
 
 A disabled `<option>` never shows.
 
-## Suggestions from a server
+## A select you can search
 
-Change the options of the datalist whenever you like, for example with results you fetch as someone types. The list
-shows the new ones at once.
+Put a `<select>` in the combobox. The script hides it and puts a field in its place that shows the choice. A click,
+Enter, Space, or an arrow key opens the options in a panel with a search box at the top, and a letter typed on the field
+starts the search with it.
+
+```html
+<label for="country" class="field-label">Country</label>
+<div class="combobox">
+  <select class="select" id="country" name="country">
+    <option value="">Choose a country</option>
+    <optgroup label="Asia">
+      <option value="ir" data-detail="Tehran">Iran</option>
+      <option value="jp" data-detail="Tokyo">Japan</option>
+    </optgroup>
+    <optgroup label="Europe">
+      <option value="fr" data-detail="Paris" disabled>France</option>
+      <option value="de" data-detail="Berlin">Germany</option>
+    </optgroup>
+  </select>
+</div>
+```
+
+- The option with an empty value is what the field says while nothing is chosen.
+- Each `<optgroup>` is a group with its label as a header. A disabled option or group shows, but cannot be chosen.
+- `data-detail` is a second line under the option. `data-image` is a picture at its start, and `data-avatar` a round
+  one for a person: a URL, or nothing for the initials of its name.
+- Typing keeps the options whose name or second line contains the text anywhere, ignoring capital letters and
+  accents, and marks the part that matches. When nothing does, the panel says "No matches".
+- ArrowDown and ArrowUp move past what cannot be chosen and go round at the ends; Home and End go to the first and last.
+  Enter or a click chooses and closes the panel. Escape, Tab, or a click anywhere else closes it without choosing.
+- The `<select>` gets the choice, and fires `input` and `change`. A change you make to the select or its options,
+  or a reset of its form, shows in the field at once.
+
+## Choose many
+
+With `<select multiple>` each choice is a chip in the field, and the panel stays open while people choose.
+
+```html
+<label for="reviewers" class="field-label">Reviewers</label>
+<div class="combobox">
+  <select class="select" id="reviewers" name="reviewers" multiple data-max="4">
+    <option value="mina" data-avatar selected>Mina Rahimi</option>
+    <option value="arash" data-avatar>Arash Karimi</option>
+    <option value="sara" data-avatar>Sara Ahmadi</option>
+  </select>
+</div>
+```
+
+- Enter or a click on an option chooses it, or takes it away when it is chosen already.
+- A chip's × takes it away, and so does Backspace on the field, or in the empty search box, for the last chip.
+- The chips that don't fit on one line are counted instead: "+2".
+- Under the options the panel counts the choices and has two actions, Select all (of what the search shows) and Clear.
+- `data-max` is the most people can choose. Once it is full the other options cannot be chosen, and the count says
+  "3 of 4".
+- `data-placeholder` on the select is what the field says while nothing is chosen.
+
+## Tags
+
+An `<input data-tags>` makes a chip of each word people type. The input stays in the form, with the tags joined by a
+comma and a space: `design, ui, motion`.
+
+```html
+<label for="topics" class="field-label">Topics</label>
+<div class="combobox">
+  <input class="input" id="topics" name="topics" data-tags data-max="8" list="ideas" placeholder="Add a topic">
+  <datalist id="ideas">
+    <option value="research"></option>
+    <option value="motion"></option>
+  </datalist>
+</div>
+```
+
+- Enter or a comma makes a tag of what is typed, and a paste makes one of each part between commas, semicolons, tabs,
+  or lines. What is left when people leave the field is a tag too.
+- Backspace in the empty field takes the last tag, and a chip's × takes its own.
+- The same tag twice, ignoring capital letters and accents, is refused with a small shake of the one there already.
+  `data-duplicates="allow"` lets it in.
+- `data-max` is the most tags; once it is full the field takes no more.
+- A `list` suggests tags, without those that are there already.
+
+## Only from the list
+
+`data-strict` on a field with a datalist takes only a value that is in the list. Anything else makes the field
+invalid, like a `required` field left empty, so it shows its error in the [field](field.md)'s way and the form is not
+sent. What matches a suggestion but for capital letters or accents is written as the list has it.
+
+```html
+<div class="field field-validate" data-strict="Pick a branch from the list.">
+  <label for="branch" class="field-label">Branch</label>
+  <div class="combobox">
+    <input class="input" id="branch" name="branch" list="branches" data-strict required>
+    <datalist id="branches">
+      <option value="main"></option>
+      <option value="develop"></option>
+    </datalist>
+  </div>
+  <p class="field-error">Pick a branch from the list.</p>
+</div>
+```
+
+The words of the error are `data-strict` on the `.field`, or on the combobox. An empty field is left to `required`.
+
+## Options from your application
+
+Abgin never fetches anything. With `data-options="server"` the combobox asks your application for options instead of
+searching them itself: a moment after the last key it fires `abgin:options` on the combobox, with the text in
+`detail.query`. It shows that it waits until the options change. Fill them in, and set `data-more` on the combobox when
+there are more: a "Load more" row asks for them, with `detail.more` set to `true`.
 
 ```js
-const field = document.querySelector("#city");
-const cities = document.querySelector("#cities");
+const combobox = document.querySelector("#assignee");
+const select = combobox.querySelector("select");
 
-field.addEventListener("input", async () => {
-  const response = await fetch(`/cities?q=${encodeURIComponent(field.value)}`);
-  const names = await response.json();
-  cities.replaceChildren(...names.map((name) => new Option("", name)));
+combobox.addEventListener("abgin:options", async (event) => {
+  const { query, more } = event.detail;
+  const page = more ? select.options.length : 0;
+  const response = await fetch(`/people?q=${encodeURIComponent(query)}&from=${page}`);
+  const { people, hasMore } = await response.json();
+  // Keep what is chosen, and replace the rest.
+  if (!more) for (const option of [...select.options]) if (!option.selected) option.remove();
+  select.append(...people.map((person) => new Option(person.name, person.id)));
+  combobox.toggleAttribute("data-more", hasMore);
 });
 ```
 
+It works the same on a datalist field: fill the datalist. The panel opens on the first click and asks for the first
+options with an empty `query`. Only the newest answer matters: change the options for that one, and ignore an older
+one that comes late.
+
+## On a phone
+
+On a screen narrower than 40rem the panel of a select is a sheet at the bottom of the screen, with the search box at
+its top and the page dimmed behind it. A tap on the page closes it.
+
+## Words
+
+Every word the combobox shows can be changed with an attribute on the combobox, for any language. `{count}`, `{max}`,
+and `{item}` take a value.
+
+| Attribute | Default |
+|---|---|
+| `data-search` | Search |
+| `data-empty` | No matches |
+| `data-loading` | Loading… |
+| `data-load` | Load more |
+| `data-all`, `data-none` | Select all, Clear |
+| `data-count`, `data-chosen` | {count} of {max}, {count} chosen |
+| `data-overflow` | +{count} |
+| `data-remove` | Remove {item} |
+| `data-placeholder` | Choose |
+| `data-strict` | Pick one from the list. |
+
 ## Classes
 
-Element: a `<div>` around an `<input list>` and its `<datalist>`. JavaScript: optional, `@abgin/ui/combobox`.
+Element: a `<div>` around an `<input list>` and its `<datalist>`, a `<select>`, or an `<input data-tags>`. JavaScript:
+optional, `@abgin/ui/combobox`. A select or tags also need the [chip](chip.md) and [button](button.md) stylesheets.
 
 | Class | Use |
 |---|---|
@@ -122,14 +269,24 @@ one with a problem.
 | The list opens | It grows a little out of the field and fades in, on the smooth spring |
 | The list closes | It fades out a little faster, shrinking back toward the field |
 | A suggestion is marked | Its gray fill fades in (`--ab-duration-fast`) |
+| The arrow of a select | Turns over as the panel opens, on the snappy spring |
+| A chip comes | It pops in on the snappy spring |
+| A chip goes | It shrinks and fades (`--ab-duration-fast`), and the chips after it move up together |
+| The sheet on a phone | Slides up from the bottom edge on the smooth spring, over a dimmed page |
 
 The list opens again with every letter you type, so it only grows from 94% of its size, not from half like a menu.
-With reduced motion it appears and goes at once.
+With reduced motion it appears and goes at once, and so do the
+chips and the sheet.
 
 ## Events
 
 Picking a suggestion fires `input` and then `change` on the field, the same events typing and leaving the field
-fire. A form, a validator, or a framework sees no difference.
+fire. A form, a validator, or a framework sees no difference. A select or tags fire them on the `<select>` or the
+`<input>` in your HTML.
+
+| Event | On | When | `detail` |
+|---|---|---|---|
+| `abgin:options` | the combobox | With `data-options="server"`, a moment after the last key, or at once for more | `{ query, more }` |
 
 ## Customize it
 
@@ -156,13 +313,20 @@ fire. A form, a validator, or a framework sees no difference.
 - The focus stays in the field the whole time, so people can keep typing. The arrow keys mark a suggestion with
   `aria-activedescendant`, and screen readers read it out.
 - The script turns off the browser's own autofill list for the field, so the two lists never cover each other.
+- The field of a select is a combobox that opens a list box, named by the label of the select; the label still moves
+  the focus to it. In the panel the focus is in the search box, and the arrow keys mark an option with
+  `aria-activedescendant`. A select of many is a list box with more than one choice, and each option says whether it is
+  chosen. Groups have their header as their name.
+- A chip's × is named "Remove" and the name of the chip, and the keyboard reaches it with Backspace instead of Tab, so
+  a field with many chips is one stop.
+- "No matches" is said by screen readers when it shows.
 - A disabled or read-only field shows no list.
 - Each suggestion is at least 44 px tall on touch screens, like the items of a [menu](menu.md).
 
 ## Direction
 
 The list lines up with the start edge of the field: the left edge in left-to-right text, the right edge in
-right-to-left. Near the bottom of the window it opens above the field instead.
+right-to-left. Chips, the arrow of a select, and the line of the chosen option follow too. Near the bottom of the window it opens above the field instead.
 
 ## Standard and glass
 

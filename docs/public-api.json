@@ -777,6 +777,8 @@
           "codeEntry"
         ],
         "./combobox": [
+          "OPTIONS_EVENT",
+          "OptionsDetail",
           "combobox"
         ],
         "./command": [
@@ -1240,8 +1242,33 @@
     ],
     "combobox": [
       "combobox",
+      "combobox-avatar",
+      "combobox-chip",
+      "combobox-chip-text",
+      "combobox-count",
+      "combobox-empty",
+      "combobox-field",
+      "combobox-foot",
+      "combobox-group",
+      "combobox-head",
+      "combobox-header",
       "combobox-list",
-      "combobox-option"
+      "combobox-load",
+      "combobox-loading",
+      "combobox-match",
+      "combobox-more",
+      "combobox-native",
+      "combobox-option",
+      "combobox-panel",
+      "combobox-picture",
+      "combobox-placeholder",
+      "combobox-remove",
+      "combobox-scroll",
+      "combobox-search",
+      "combobox-tags",
+      "combobox-text",
+      "combobox-type",
+      "combobox-value"
     ],
     "command": [
       "command",

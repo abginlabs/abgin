@@ -7,7 +7,7 @@
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { motionScale } from "@abgin/core/motion";
-import { fold, newId, quiet, suggest, wordsOf } from "./combobox.ts";
+import { fold, newId, quiet, suggest, wordsOf } from "./combobox-parts.ts";
 import { chipFor, dropChip, fieldFor } from "./combobox-chip.ts";
 
 /** Where one tag ends and the next begins in a pasted list. */
