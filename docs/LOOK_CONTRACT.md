@@ -1,6 +1,6 @@
 # The Look Contract
 
-Status: proposed, waiting for the owner's OK. Nothing is built yet.
+Status: approved by the owner on 2026-12-22. The move (section 11) is under way.
 
 This is the plan for how a look (Standard, Glass, Neumorphism, Clay, Jelly, Skeuo, and any that come later) talks to
 the components. It replaces the two ways we have today, [packs](PACKS.md) and [styles](STYLES.md), with one.
@@ -30,7 +30,8 @@ The four styles in `@abgin/styles` reach into the components:
 | Jelly | 57 | 328 | 555 | 279 (50%) |
 | Skeuo | 61 | 366 | 785 | 544 (69%) |
 
-Glass lives apart, in `@abgin/css`, with 35 files and 112 rules, and its own switch (`data-material`).
+Glass lives apart, in `@abgin/css`, with 35 files and 112 rules. It is switched like the others, and `data-material`
+picks how thick its glass is.
 
 Together that is 2,318 declarations, and 1,409 of them (61%) set a property on a component directly instead of a
 value the component reads. Because of this:
@@ -121,14 +122,15 @@ a component selector by hand, and a new component joins its role on its own.
 
 ## 5. Switching styles
 
-- **One attribute, on any element:** the page, a section, or a single card. This plan proposes `data-style` and
-  retiring `data-design` and `data-material`. The name is an open question (section 12).
+- **One attribute, on any element:** `data-style`, on the page, a section, or a single card. It replaces
+  `data-design`, with no old name kept. `data-material` stays: it is not a style but an option of Glass (how thick its
+  glass is), as `data-transparency` is an option of Jelly.
 - **Standard is just the default values.** No attribute means Standard.
 - **Glass becomes a style like the others.** Its WebGL engine stays an optional extra, the way Clay's and Jelly's motion
   scripts are.
 - **A style inside another style** (a Jelly card on a Skeuo page) uses `@scope`, so the nearest style wins at any
   depth. `@scope` is in every current major browser, but it is newer than our support line. In an older browser a
-  style still works for the whole page and one level of nesting, and we say so in the docs.
+  style works for the whole page and one level of nesting, and the docs say so. That is enough.
 
 ## 6. Builds
 
@@ -230,10 +232,10 @@ WebKit, and a commit for the owner's eye.
 5. **Clean-up:** the old attribute names, the per-component patches, and the old pack and style guides, replaced by one
    guide to writing a style.
 
-## 12. Open questions for the owner
+## 12. The owner's answers
 
-1. **The attribute name:** `data-style` (as proposed), or keep `data-design`?
-2. **Colors:** Clay, Jelly and Skeuo bring their own colors today. Under this contract each palette becomes a theme of
-   its own (for example `clay`), which any style can use, and a plain theme can be used with Clay. Is that how you want
-   it?
-3. **Nesting in older browsers:** is "the whole page and one level deep" enough there?
+1. **The attribute is `data-style`.** It replaces `data-design` everywhere, with no old name kept: Abgin has no users
+   yet, so a clean break costs nothing.
+2. **Each style's own palette becomes a theme** (Clay, Jelly and Skeuo, and Neumorphism if it has one), paired with its
+   style by default, so nothing looks different. Any theme can still go on any style.
+3. **In browsers without `@scope`,** a style for the whole page plus one level of nesting is enough.
