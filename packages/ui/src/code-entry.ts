@@ -63,12 +63,15 @@ function grouped(input: HTMLInputElement, groups: number[], scope: Scope, prefix
   const had = {
     format: input.dataset["format"],
     mask: input.dataset["mask"],
+    send: input.dataset["send"],
     maxlength: input.getAttribute("maxlength"),
     pattern: input.getAttribute("pattern"),
     formatted: input.classList.contains(`${prefix}input-format`),
   };
   input.dataset["format"] = "mask";
   input.dataset["mask"] = mask;
+  // The form gets the characters only, without the spaces between the groups.
+  input.dataset["send"] = "typed";
   input.maxLength = mask.length;
   // The pattern says what the characters are; the typing format checks the code is whole, with its space.
   input.removeAttribute("pattern");
@@ -92,6 +95,7 @@ function grouped(input: HTMLInputElement, groups: number[], scope: Scope, prefix
     };
     put("data-format", had.format);
     put("data-mask", had.mask);
+    put("data-send", had.send);
     put("maxlength", had.maxlength);
     put("pattern", had.pattern);
     if (!had.formatted) input.classList.remove(`${prefix}input-format`);

@@ -277,3 +277,33 @@ test("in a form field it is as wide as its buttons, not the whole field", async 
   const width = await page.locator("#narrow").evaluate((stepper) => stepper.getBoundingClientRect().width);
   expect(width).toBeLessThan(200);
 });
+
+test("a unit stands inside the capsule after the value, and the keys still step", async ({ page }) => {
+  await open(
+    page,
+    SHEETS,
+    `<div style="padding: 3rem">
+      <div class="stepper" id="s">
+        <button type="button" class="stepper-button" id="down" tabindex="-1" aria-label="Less weight">−</button>
+        <input class="stepper-input" id="n" type="number" value="72.5" min="30" max="200" step="0.5" aria-label="Weight" />
+        <span class="stepper-unit" id="unit">kg</span>
+        <button type="button" class="stepper-button" id="up" tabindex="-1" aria-label="More weight">+</button>
+      </div>
+    </div>`,
+  );
+  await mount(page);
+  const boxes = await page.evaluate(() =>
+    ["s", "n", "unit", "up"].map((id) => document.getElementById(id)!.getBoundingClientRect().toJSON() as DOMRect),
+  );
+  const [capsule, input, unit, up] = boxes;
+  if (!capsule || !input || !unit || !up) throw new Error("not drawn");
+  expect(unit.left).toBeGreaterThanOrEqual(input.right - 0.5);
+  expect(unit.right).toBeLessThanOrEqual(up.left + 0.5);
+  expect(unit.top).toBeGreaterThanOrEqual(capsule.top);
+  expect(unit.bottom).toBeLessThanOrEqual(capsule.bottom);
+  await page.locator("#up").click();
+  expect(await value(page)).toBe("73");
+  await page.locator("#n").focus();
+  await page.keyboard.press("ArrowDown");
+  expect(await value(page)).toBe("72.5");
+});

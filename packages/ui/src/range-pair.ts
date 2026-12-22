@@ -71,6 +71,8 @@ export const rangePair: Behavior = /* @__PURE__ */ defineBehavior({
     scope.listen(element, "pointerdown", (event) => {
       const { clientX, target } = event as PointerEvent;
       if (target !== element || low.disabled) return;
+      // The handle that moves takes the focus, so the press must not give it back to the page.
+      event.preventDefault();
       const box = low.getBoundingClientRect();
       const room = box.height / 2;
       let at = (clientX - box.left - room) / Math.max(1, box.width - room * 2);

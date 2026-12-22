@@ -1,0 +1,6 @@
+/* Color field, glass: the field is a bar surface, as the capsule of a stepper is. With the glass weight 0 everything
+   is as in Standard. */
+
+@layer abgin.design {
+  /* @include field-glass */
+}

@@ -31,6 +31,14 @@
   days, Today and Clear, and days you cannot pick: weekends where the language has them, and holidays. It follows the
   language of the page, the Persian calendar too. Without the script the inputs are the browser's own. See
   [the page](docs/components/date-field.md).
+- A new component, `color-field`, is a color you can pick, or type and paste as a code such as `#f80`, with presets
+  from a row of color wells. See [the page](docs/components/color-field.md).
+- `range-pair` puts two handles on one track, for a value from and to, with the values over them. `toggle-icons` puts
+  a mark in a switch. A file input shows how far each file is, once it is done, or what went wrong, with
+  `setFileState`; the upload stays your app's. `data-groups` writes a code in groups, such as 482 913, and
+  `stepper-unit` puts a unit inside a stepper.
+- Whatever stands inside a field, such as a button, a chip, a swatch or the keys of a stepper, keeps the same room from
+  its edges and its line, in every look and size.
 - The calendar takes two inputs for a range, shows up to three months with `data-months`, and takes days away with
   `data-disabled-days` and `data-disabled-dates`.
 - On a Persian or Arabic page, a combobox writes its counts in the digits of the language, and two initials no longer

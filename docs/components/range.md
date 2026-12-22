@@ -24,8 +24,32 @@ Element: `<input type="range">`. JavaScript: none.
 | `range-primary`, `range-secondary`, `range-accent`, `range-neutral`, `range-info`, `range-success`, `range-warning`, `range-error` | Semantic color |
 | `range-xs`, `range-sm`, `range-md`, `range-lg`, `range-xl` | Size; `md` is the default |
 | `range-vertical` | Stands up, its start at the bottom, as a fader; 10rem long unless you give it a height |
+| `range-pair` | On a `<div>` around two ranges: a lowest and a highest value on one track. See [from and to](#from-and-to) |
+| `range-bubble` | The value over a handle of a pair. The script writes it; you don't add it |
 
 The default color is primary.
+
+## From and to
+
+Two ranges in a `range-pair` share one track, for a price from and to, or the hours of a day. Each stays an ordinary
+range, with its own name in the form, its own label, and its own keys:
+
+```html
+<p id="price">Price</p>
+<div class="range-pair" role="group" aria-labelledby="price" data-label="{value} €">
+  <input class="range" type="range" name="from" min="0" max="500" step="10" value="80" aria-label="Lowest price" />
+  <input class="range" type="range" name="to" min="0" max="500" step="10" value="320" aria-label="Highest price" />
+</div>
+```
+
+`@abgin/ui/range-pair` (or `@abgin/ui/auto`) does the rest:
+
+- It fills the band between the handles, and keeps the first at or below the second: a handle stops at the other one.
+- A press on the track moves the handle nearer to it.
+- It writes each value over its handle, and one label for both when they come close. `data-label` gives the values a
+  unit, such as `{value} €`, and screen readers hear the same; the numbers take the digits of the page's language.
+
+Without the script both handles work and the form gets both values, but the band between them isn't drawn.
 
 ## How it moves
 
@@ -51,6 +75,9 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-thumb` | base 100 | The fill of the thumb |
 | `--ab-range-text` | the color, deep enough to see | The ring around the thumb |
 | `--ab-range-target` | `24px`, `44px` for a finger | The height that reacts to a press |
+| `--ab-range-band` | the color | The band between the handles of a pair |
+| `--ab-range-band-size` | 30% of the thumb | How thick that band is |
+| `--ab-range-low`, `--ab-range-high` | `0` | Where the band starts and ends, from 0 to 1. The script sets them |
 
 ## Do and don't
 
