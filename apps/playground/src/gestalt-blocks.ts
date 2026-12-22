@@ -514,12 +514,22 @@ const UNREAD = `<div class="stack">
   <span class="indicator">
     <button type="button" class="btn">Updates</button>
     <span class="indicator-item" aria-hidden="true"></span>
-  </span></div>
+  </span>
+  <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones">${icon("bell")}<span class="btn-dot"></span></button></div>
   <ul class="list">
     <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Inbox</span></span>
       <span class="list-trailing"><span class="badge badge-error badge-sm">3</span></span></a></li>
     <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Sent</span></span></a></li>
   </ul>
+</div>`;
+
+/** The same actions with their labels, and folded away in a narrow container, where the icons say enough. */
+const FOLDED = (
+  narrow: boolean,
+): string => `<div class="toolbar" role="toolbar" aria-label="${narrow ? "Narrow" : "Wide"} actions"${narrow ? ' style="container-type: inline-size; inline-size: 13rem"' : ""}>
+  <button type="button" class="btn btn-ghost btn-fold">${icon("box")}<span class="btn-label">Archive</span></button>
+  <button type="button" class="btn btn-ghost btn-fold">${icon("share")}<span class="btn-label">Share</span></button>
+  <button type="button" class="btn btn-outline btn-dash">${icon("plus")}<span class="btn-label">Add</span></button>
 </div>`;
 
 const HINTS = `<div class="stack">
@@ -979,6 +989,10 @@ export const BLOCKS: readonly Block[] = [
     look: "One clear cue for each edge, not a border, a fill and a shadow at once. Nothing is boxed more than two deep.",
     parts: [
       ["Figures", FIGURES],
+      [
+        "Actions with their labels, and folded away where there is no room",
+        `<div class="stack">${FOLDED(false)}${FOLDED(true)}</div>`,
+      ],
       ["A card with a message in it", STORAGE],
       [
         "Questions",
