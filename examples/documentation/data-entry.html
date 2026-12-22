@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
     <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
+    <link rel="stylesheet" href="@abgin/css/components/color-field.css" />
     <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/components/data-table.css" />
     <link rel="stylesheet" href="@abgin/css/components/date-field.css" />
@@ -20,6 +21,7 @@
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/components/tile.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/color-field.css" />
     <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/glass/date-field.css" />
     <link rel="stylesheet" href="@abgin/css/glass/input-group.css" />
@@ -198,6 +200,20 @@
             <input class="input" id="window-from" type="date" name="window-from" value="2026-12-14" aria-label="From" />
             <input id="window-to" type="date" name="window-to" value="2026-12-18" aria-label="To" />
           </div>
+        </div>
+        <div class="field">
+          <label for="label-code" class="field-label">Label color</label>
+          <div class="color-field" id="color-field">
+            <input
+              class="color-field-swatch"
+              type="color"
+              name="label-color"
+              value="#30d158"
+              aria-label="Pick a color"
+            />
+            <input class="color-field-code" id="label-code" value="#30D158" spellcheck="false" autocomplete="off" />
+          </div>
+          <p class="field-hint">The review gets a label in this color. Type or paste a code, such as #f80.</p>
         </div>
         <div class="field">
           <p class="field-label" id="time-title">Review time</p>

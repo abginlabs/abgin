@@ -592,6 +592,10 @@
           "types": "./dist/code-entry.d.ts",
           "default": "./dist/code-entry.js"
         },
+        "./color-field": {
+          "types": "./dist/color-field.d.ts",
+          "default": "./dist/color-field.js"
+        },
         "./combobox": {
           "types": "./dist/combobox.d.ts",
           "default": "./dist/combobox.js"
@@ -689,6 +693,10 @@
           "types": "./dist/position.d.ts",
           "default": "./dist/position.js"
         },
+        "./range-pair": {
+          "types": "./dist/range-pair.d.ts",
+          "default": "./dist/range-pair.js"
+        },
         "./refresh": {
           "types": "./dist/refresh.d.ts",
           "default": "./dist/refresh.js"
@@ -780,6 +788,10 @@
           "boxOf",
           "codeEntry"
         ],
+        "./color-field": [
+          "colorField",
+          "colorOf"
+        ],
         "./combobox": [
           "OPTIONS_EVENT",
           "OptionsDetail",
@@ -837,8 +849,10 @@
         ],
         "./file-input": [
           "FILE_INPUT_ATTRIBUTE",
+          "FileState",
           "fileInput",
-          "formatSize"
+          "formatSize",
+          "setFileState"
         ],
         "./focus": [
           "FocusReturn",
@@ -934,6 +948,10 @@
           "originOf",
           "parsePlacement",
           "supportsAnchors"
+        ],
+        "./range-pair": [
+          "RANGE_PAIR_ATTRIBUTE",
+          "rangePair"
         ],
         "./refresh": [
           "REFRESH_ATTRIBUTE",
@@ -1230,6 +1248,24 @@
       "code-entry-xl",
       "code-entry-xs"
     ],
+    "color-field": [
+      "color-field",
+      "color-field-accent",
+      "color-field-code",
+      "color-field-error",
+      "color-field-info",
+      "color-field-lg",
+      "color-field-md",
+      "color-field-neutral",
+      "color-field-primary",
+      "color-field-secondary",
+      "color-field-sm",
+      "color-field-success",
+      "color-field-swatch",
+      "color-field-warning",
+      "color-field-xl",
+      "color-field-xs"
+    ],
     "color-well": [
       "color-well",
       "color-well-accent",
@@ -1433,6 +1469,7 @@
       "file-input-name",
       "file-input-neutral",
       "file-input-primary",
+      "file-input-progress",
       "file-input-remove",
       "file-input-secondary",
       "file-input-sm",
@@ -1750,11 +1787,13 @@
     "range": [
       "range",
       "range-accent",
+      "range-bubble",
       "range-error",
       "range-info",
       "range-lg",
       "range-md",
       "range-neutral",
+      "range-pair",
       "range-primary",
       "range-secondary",
       "range-sm",
@@ -1941,6 +1980,7 @@
       "stepper-secondary",
       "stepper-sm",
       "stepper-success",
+      "stepper-unit",
       "stepper-warning",
       "stepper-xl",
       "stepper-xs"
@@ -2093,6 +2133,7 @@
       "toggle",
       "toggle-accent",
       "toggle-error",
+      "toggle-icons",
       "toggle-info",
       "toggle-lg",
       "toggle-md",
@@ -2392,6 +2433,15 @@
     "--ab-color-border-strong",
     "--ab-color-error",
     "--ab-color-error-content",
+    "--ab-color-field-bg",
+    "--ab-color-field-border",
+    "--ab-color-field-code-width",
+    "--ab-color-field-color",
+    "--ab-color-field-font-size",
+    "--ab-color-field-height",
+    "--ab-color-field-radius",
+    "--ab-color-field-shadow",
+    "--ab-color-field-text",
     "--ab-color-focus",
     "--ab-color-info",
     "--ab-color-info-content",
@@ -2558,6 +2608,7 @@
     "--ab-file-input-height",
     "--ab-file-input-inset",
     "--ab-file-input-padding",
+    "--ab-file-input-progress",
     "--ab-file-input-radius",
     "--ab-file-input-shadow",
     "--ab-file-input-target",
@@ -2867,9 +2918,13 @@
     "--ab-radius-indicator",
     "--ab-radius-outer",
     "--ab-radius-pill",
+    "--ab-range-band",
+    "--ab-range-band-size",
     "--ab-range-color",
     "--ab-range-fill",
+    "--ab-range-high",
     "--ab-range-lens-scale",
+    "--ab-range-low",
     "--ab-range-size",
     "--ab-range-target",
     "--ab-range-text",
@@ -3138,8 +3193,11 @@
     "--ab-toggle-border",
     "--ab-toggle-color",
     "--ab-toggle-content",
+    "--ab-toggle-icon-off",
+    "--ab-toggle-icon-on",
     "--ab-toggle-knob",
     "--ab-toggle-lens-scale",
+    "--ab-toggle-mark",
     "--ab-toggle-radius",
     "--ab-toggle-size",
     "--ab-toggle-stretch",

@@ -96,6 +96,7 @@ is `@abgin/css/components.json`.
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Combobox](combobox.md) | `combobox` | `@abgin/css/components/combobox.css`, `@abgin/css/glass/combobox.css`, and `@abgin/ui/combobox` for a list in the look of the page |
 | [Code entry](code-entry.md) | `code-entry` | `@abgin/css/components/code-entry.css`, and `@abgin/ui/code-entry` to ring the box the next digit goes in |
+| [Color field](color-field.md) | `color-field` | `@abgin/css/components/color-field.css`, `@abgin/css/glass/color-field.css`, and `@abgin/ui/color-field` to keep the swatch and the code in step |
 | [Color well](color-well.md) | `color-well` | `@abgin/css/components/color-well.css` |
 | [Context menu](context-menu.md) | `context-menu` | `@abgin/css/components/context-menu.css`, `@abgin/css/glass/context-menu.css`, and `@abgin/ui/context-menu` |
 | [Data table](data-table.md) | `data-table` | `@abgin/css/components/data-table.css`, and `@abgin/ui/data-table` to sort, choose, search, and page |

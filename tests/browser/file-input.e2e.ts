@@ -221,3 +221,50 @@ test("on a right-to-left page an English size stays whole and lines up at the st
   expect(size).toBe(true);
   expect(title).toBeLessThan(1);
 });
+
+test("the app tells each file how far it is: a bar, a check when done, or what went wrong", async ({ page }) => {
+  const errors = pageErrors(page);
+  const sent: string[] = [];
+  page.on("request", (request) => {
+    if (["fetch", "xhr"].includes(request.resourceType())) sent.push(request.url());
+  });
+  await open(page, SHEETS, zone());
+  await mount(page);
+  await page.locator("#files").setInputFiles(FILES);
+  const tell = (file: number, state: unknown): Promise<void> =>
+    page.evaluate(
+      async ([file, state]) => {
+        const { setFileState } = await import("@abgin/ui/file-input");
+        setFileState(document.getElementById("files") as HTMLInputElement, file, state as never);
+      },
+      [file, state] as const,
+    );
+  const items = page.locator(".file-input-item");
+  await tell(1, { progress: 0.4 });
+  await expect(items.nth(1)).toHaveAttribute("data-state", "loading");
+  const bar = items.nth(1).locator(".file-input-progress");
+  await expect(bar).toHaveAttribute("aria-label", "Lease agreement.pdf");
+  expect(
+    await bar.evaluate((el: HTMLProgressElement) => [el.value, el.style.getPropertyValue("--ab-file-input-progress")]),
+  ).toEqual([0.4, "0.4"]);
+  await expect(items.nth(1).locator("small")).toHaveText("40% · 2.4 MB");
+  await tell(1, { state: "done" });
+  await expect(items.nth(1)).toHaveAttribute("data-state", "done");
+  await expect(bar).toHaveCount(0);
+  await expect(items.nth(1).locator("small")).toHaveText("2.4 MB");
+  await tell(2, { state: "error", message: "No room left" });
+  await expect(items.nth(2)).toHaveAttribute("data-state", "error");
+  await expect(items.nth(2).locator("small")).toHaveText("No room left");
+  await tell(0, { state: "error" });
+  await expect(items.nth(0).locator("small")).toHaveText("Couldn't upload");
+  await tell(2, null);
+  await expect(items.nth(2)).not.toHaveAttribute("data-state", /./);
+  await expect(items.nth(2).locator("small")).toHaveText("12 bytes");
+  // Removing a file still works while others are on their way, and the framework itself sends nothing.
+  await tell(0, { progress: 0.1 });
+  await items.nth(1).locator(".file-input-remove").click();
+  expect(await names(page)).toEqual(["beach.png", "notes.txt"]);
+  await expect(page.locator(".file-input-item").first()).toHaveAttribute("data-state", "loading");
+  expect(sent).toEqual([]);
+  expect(errors).toEqual([]);
+});
