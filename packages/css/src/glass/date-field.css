@@ -1,0 +1,9 @@
+/* Date field, glass: the panel with the calendar or the times is an overlay surface, like a popover. */
+
+@layer abgin.design {
+  /* On a phone the panel is a sheet whose bottom corners meet the screen, so only the panel beside the field rounds. */
+  .date-field-panel:where(:not([data-sheet])) {
+    border-radius: var(--ab-private-shape-radius, var(--ab-date-field-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+}

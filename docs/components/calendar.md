@@ -35,6 +35,7 @@ date.
   Monday in most of Europe, Saturday in Iran.
 - Today in the color, and the chosen day in a solid circle of it.
 - Days before `min` or after `max` in gray. You can see them, but not choose them, and the arrows stop there.
+- Days the page takes away, in gray as well: see [Days you cannot pick](#days-you-cannot-pick).
 
 ## Languages and calendars
 
@@ -51,6 +52,36 @@ hear all follow. The value in the input stays an ordinary `yyyy-mm-dd` date, so 
 
 To pick a calendar or a first day yourself, add it to the language tag: `lang="en-u-ca-persian"` shows the Persian
 calendar in English, and `lang="en-US-u-fw-mon"` starts an American week on Monday where the browser supports it.
+
+## A range
+
+Two date inputs in one calendar make a range: the first is the start, the second the end. The first tap picks the
+start, the second the end, and the days between show as one band with the ends in solid circles. While you point at a
+day after the start, the band shows where the range would end. A day before the start begins a new range.
+
+```html
+<div class="calendar" data-months="2">
+  <input type="date" name="from" value="2026-12-18" aria-label="Arrival" />
+  <input type="date" name="to" value="2026-12-23" aria-label="Departure" />
+</div>
+```
+
+`data-months` shows two or three months side by side, which suits a range. The first month has the arrow back and the
+last the arrow on. For a range in a form field, with a box for each end, use a [date field](date-field.md).
+
+## Days you cannot pick
+
+`data-disabled-days="weekend"` takes away the weekend where the language is spoken: Saturday and Sunday in most places,
+Friday in Iran. Weekday numbers work too, from `0` for Sunday to `6` for Saturday. `data-disabled-dates` lists single
+days, such as holidays. They show in gray and say they are unavailable: the keys can land on them, but they cannot be chosen. A range can still run across them.
+
+```html
+<div class="calendar" data-disabled-days="weekend" data-disabled-dates="2026-12-25 2026-12-26">
+  <input type="date" name="delivery" aria-label="Delivery" />
+</div>
+```
+
+Changing these attributes, or `data-months`, redraws the calendar.
 
 ## How you choose
 
@@ -120,6 +151,7 @@ The script draws everything but the `calendar` itself. The classes are here so y
 | You press a day or an arrow | It shrinks a little, then springs back |
 | You choose a day | The circle fades out of the old day and into the new one |
 | The month turns | The new month slides in from the side it comes from, and fades in |
+| You point at a day after the start of a range | The band reaches to it in a lighter tint, and the day gets a dashed ring |
 
 With reduced motion the month changes at once and nothing shrinks.
 
