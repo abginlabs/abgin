@@ -135,6 +135,19 @@ field the word to use: `data-remove-label="حذف"`.
 
 With reduced motion everything changes at once.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-file-input-button-depth`, `--ab-file-input-button-face`, `--ab-file-input-button-fill`, `--ab-file-input-button-ink`, `--ab-file-input-button-ink-shadow`, `--ab-file-input-button-radius`, `--ab-file-input-button-tracking`, `--ab-file-input-button-weight` | Unset | The button: its shadow, painted face, fill color, letter color, letter shadow, corners, letter spacing and font weight |
+| `--ab-file-input-focus-motion`, `--ab-file-input-press-motion` | Unset | The file input: its motion when focused and motion when pressed |
+| `--ab-file-input-item-depth`, `--ab-file-input-item-face`, `--ab-file-input-item-fill` | Unset | The item: its shadow, painted face and fill color |
+| `--ab-file-input-thumb-depth`, `--ab-file-input-thumb-fill` | Unset | The thumb: its shadow and fill color |
+| `--ab-file-input-zone-depth`, `--ab-file-input-zone-fill` | Unset | The zone: its shadow and fill color |
+
 ## Do and don't
 
 | Do | Don't |

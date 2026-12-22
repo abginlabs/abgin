@@ -60,6 +60,15 @@ The line of an outline card is stronger, since it has only the line.
 | `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-card-depth` | Unset | The card: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

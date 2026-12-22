@@ -92,6 +92,16 @@ into place immediately and nothing presses in.
 | `--ab-tabs-radius` | `0`, rounded in `tabs-soft` | The corners of that fill |
 | `--ab-tabs-indicator` | base 100 | The pill behind the selected tab in `tabs-soft` |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tabs-indicator-depth`, `--ab-tabs-indicator-display`, `--ab-tabs-indicator-motion` | Unset | The indicator: its shadow, whether it shows and motion |
+| `--ab-tabs-list-depth`, `--ab-tabs-list-gap`, `--ab-tabs-list-line`, `--ab-tabs-list-padding` | Unset | The list: its shadow, gap between items, line and inner space |
+
 ## Do and don't
 
 | Do | Don't |

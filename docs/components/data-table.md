@@ -382,6 +382,16 @@ at once and nothing breathes.
 The size of the rows is the table's: `table-xs` to `table-xl`, on the `<table>`. `table-zebra` counts only the rows that
 show.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-data-table-cell-depth`, `--ab-data-table-cell-fill` | Unset | The cell: its shadow and fill color |
+| `--ab-data-table-face`, `--ab-data-table-radius` | Unset | The data table: its painted face and corners |
+
 ## Do and don't
 
 | Do | Don't |

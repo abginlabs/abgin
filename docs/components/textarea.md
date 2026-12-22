@@ -55,6 +55,15 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-textarea-shadow` | the well shadow of the style | The depth of the field, when no look sets one |
 | `--ab-textarea-radius` | `--ab-radius-control` | The corners |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-textarea-focus-motion`, `--ab-textarea-press-motion` | Unset | The textarea: its motion when focused and motion when pressed |
+
 ## Do and don't
 
 | Do | Don't |

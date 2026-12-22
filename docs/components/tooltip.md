@@ -79,6 +79,15 @@ Focus stays on the control.
 | `--ab-tooltip-fade-duration`, `--ab-tooltip-fade-ease` | `--ab-duration-fast`, `--ab-ease-standard` | How it fades in |
 | `--ab-tooltip-blur` | `0px` | How out of focus it starts. Glass blooms out of a blur |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tooltip-face`, `--ab-tooltip-tracking` | Unset | The tooltip: its painted face and letter spacing |
+
 ## Do and don't
 
 | Do | Don't |

@@ -73,6 +73,18 @@ There are no classes inside. The parts come from the elements:
 | `--ab-stat-value-size` | `--ab-text-2xl` | The size of the numbers |
 | `--ab-stat-note-size` | `--ab-text-sm` | The size of the notes |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-stat-dd-box-sizing`, `--ab-stat-dd-depth`, `--ab-stat-dd-ink`, `--ab-stat-dd-ink-shadow`, `--ab-stat-dd-inline-size`, `--ab-stat-dd-padding`, `--ab-stat-dd-radius`, `--ab-stat-dd-tracking`, `--ab-stat-dd-weight` | Unset | The value (dd): its box sizing, shadow, letter color, letter shadow, width, inner space, corners, letter spacing and font weight |
+| `--ab-stat-dt-ink-shadow`, `--ab-stat-dt-tracking`, `--ab-stat-dt-weight` | Unset | The label (dt): its letter shadow, letter spacing and font weight |
+| `--ab-stat-plain-face` | Unset | The plain: its painted face |
+| `--ab-stat-small-ink` | Unset | The small text: its letter color |
+
 ## Do and don't
 
 | Do | Don't |

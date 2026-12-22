@@ -61,6 +61,15 @@ Without a color class the glass is clear, with a white light from above. Add a s
 | `--ab-display-text-blur` | 0.05em | How much the page behind the letters is blurred. `0` makes them clear. |
 | `--ab-display-text-rim`, `--ab-display-text-rim-width` | white at 60%, 0.016em | The rim of light along the edges. |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-display-text-ink`, `--ab-display-text-ink-shadow` | Unset | The display text: its letter color and letter shadow |
+
 ## Do and don't
 
 | Do | Don't |

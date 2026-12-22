@@ -80,6 +80,19 @@ A drag fires `input` as it goes and one `change` when you let go, as a slider do
 The script sets `--ab-knob-value` and `data-abgin-knob` on the wrapper. Design languages draw their own dial
 from those: a machined knob in Skeuo, a puffy ball in Clay, a lens in Glass.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-knob-before-depth` | Unset | Its ::before part: its shadow |
+| `--ab-knob-input-depth`, `--ab-knob-input-face`, `--ab-knob-input-fill`, `--ab-knob-input-motion`, `--ab-knob-input-scale` | Unset | The input: its shadow, painted face, fill color, motion and scale |
+| `--ab-knob-label-ink-shadow`, `--ab-knob-label-tracking`, `--ab-knob-label-weight` | Unset | The label: its letter shadow, letter spacing and font weight |
+| `--ab-knob-thumb-filter`, `--ab-knob-thumb-radius` | Unset | The thumb: its filter and corners |
+| `--ab-knob-value-depth`, `--ab-knob-value-ink`, `--ab-knob-value-ink-shadow`, `--ab-knob-value-padding`, `--ab-knob-value-radius` | Unset | The value: its shadow, letter color, letter shadow, inner space and corners |
+
 ## Do and don't
 
 | Do | Don't |

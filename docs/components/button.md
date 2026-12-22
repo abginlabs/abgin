@@ -169,6 +169,18 @@ Set them on a class of your own to change some buttons and not others:
 }
 ```
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-btn-bead-bg-plain`, `--ab-btn-bead-face`, `--ab-btn-bead-fg-plain`, `--ab-btn-bead-ink-shadow`, `--ab-btn-bead-paint` | Unset | The bead: its plain background, painted face, plain text color, letter shadow and paint |
+| `--ab-btn-depth`, `--ab-btn-face`, `--ab-btn-fill`, `--ab-btn-ink-shadow`, `--ab-btn-transform`, `--ab-btn-translate` | Unset | The button: its shadow, painted face, fill color, letter shadow, transform and shift |
+| `--ab-btn-hold-before-depth`, `--ab-btn-hold-before-face`, `--ab-btn-hold-before-radius` | Unset | The ::before part of the hold: its shadow, painted face and corners |
+| `--ab-btn-sub-tracking` | Unset | The second line: its letter spacing |
+
 ## Do and don't
 
 | Do | Don't |

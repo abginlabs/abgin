@@ -87,6 +87,15 @@ With reduced motion the menu appears and disappears at once, and the item doesn'
 | `--ab-context-menu-border` | the border color | The line around it |
 | `--ab-context-menu-shadow` | `--ab-elevation-3` | The shadow |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-context-menu-face` | Unset | The context menu: its painted face |
+
 ## Do and don't
 
 | Do | Don't |

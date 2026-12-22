@@ -66,6 +66,15 @@ With reduced motion the colors change at once, and nothing squeezes.
 | `--ab-steps-font-size` | `--ab-control-text-md` | The size of the names |
 | `--ab-steps-check` | a check mark | The mark of a done step, as an image used as a mask |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-steps-step-before-depth`, `--ab-steps-step-before-edge`, `--ab-steps-step-before-face` | Unset | The ::before part of the step: its shadow, outline and painted face |
+
 ## Do and don't
 
 | Do | Don't |

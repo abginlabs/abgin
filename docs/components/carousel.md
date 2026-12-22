@@ -105,6 +105,15 @@ Reduced motion makes the glide jump at once.
 | `--ab-carousel-button-inset` | `0.75rem` | How far the floating buttons sit from the sides |
 | `--ab-carousel-shadow` | `--ab-elevation-2` | The shadow under the buttons that float over the items |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-carousel-item-depth` | Unset | The item: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

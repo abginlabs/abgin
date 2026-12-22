@@ -87,6 +87,16 @@ away.
 <input class="search-input" type="search" aria-label="Search" disabled />
 ```
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-search-focus-motion`, `--ab-search-press-motion` | Unset | The search: its motion when focused and motion when pressed |
+| `--ab-search-icon-filter`, `--ab-search-icon-ink` | Unset | The icon: its filter and letter color |
+
 ## Do and don't
 
 | Do | Don't |

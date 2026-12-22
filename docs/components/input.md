@@ -66,6 +66,15 @@ Fields never move or grow, so text stays where you are typing.
 | `--ab-input-label-size`, `--ab-input-label-start` | none | The width and the place of a label inside, for the gap of `field-outline`. `@abgin/ui/input-group` measures them |
 | `--ab-input-radius` | `--ab-radius-control` | The corners |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-input-focus-motion`, `--ab-input-press-motion` | Unset | The input: its motion when focused and motion when pressed |
+
 ## Do and don't
 
 | Do | Don't |

@@ -105,6 +105,17 @@ fires `input` and `change`, the same events a click fires.
 }
 ```
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toggle-before-depth`, `--ab-toggle-before-face`, `--ab-toggle-before-fill`, `--ab-toggle-before-filter`, `--ab-toggle-before-motion`, `--ab-toggle-before-scale`, `--ab-toggle-before-translate` | Unset | Its ::before part: its shadow, painted face, fill color, filter, motion, scale and shift |
+| `--ab-toggle-depth`, `--ab-toggle-face` | Unset | The toggle: its shadow and painted face |
+| `--ab-toggle-icons-before-face`, `--ab-toggle-icons-before-ink-shadow` | Unset | The ::before part of the icons: its painted face and letter shadow |
+
 ## Do and don't
 
 | Do | Don't |

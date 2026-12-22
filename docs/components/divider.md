@@ -37,6 +37,16 @@ Element: `<hr>`, `<div role="separator">`. JavaScript: none.
 | `--ab-divider-color` | the border color | The line. The color classes set it |
 | `--ab-divider-space` | `--ab-gap-group` (16px) | The space on each side of the line |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-divider-after-depth` | Unset | Its ::after part: its shadow |
+| `--ab-divider-before-depth` | Unset | Its ::before part: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

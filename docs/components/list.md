@@ -178,6 +178,15 @@ body {
 A row that can't be used right now takes `disabled` (a button row) or `aria-disabled="true"` (a link or label row). It
 fades and ignores presses. A switch inside a row has its own `disabled`.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-list-leading-depth`, `--ab-list-leading-face`, `--ab-list-leading-filter` | Unset | The leading: its shadow, painted face and filter |
+
 ## Do and don't
 
 | Do | Don't |

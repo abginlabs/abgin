@@ -65,6 +65,15 @@ or Enter (Enter needs `@abgin/ui/auto`). It stays in the Tab order, so people ca
 | `--ab-accordion-font-size` | `--ab-text-md` | The size of the text. The size classes set it |
 | `--ab-accordion-radius` | `--ab-radius-control` | The corners |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-accordion-item-depth`, `--ab-accordion-item-line` | Unset | The item: its shadow and line |
+
 ## Do and don't
 
 | Do | Don't |

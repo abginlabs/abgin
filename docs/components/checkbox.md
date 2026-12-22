@@ -58,6 +58,16 @@ With reduced motion the box doesn't move; the colors still change.
 | `--ab-checkbox-radius` | `--ab-radius-indicator` | The corners |
 | `--ab-checkbox-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the box without making it look bigger |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-checkbox-before-depth`, `--ab-checkbox-before-face`, `--ab-checkbox-before-ink`, `--ab-checkbox-before-motion`, `--ab-checkbox-before-scale` | Unset | Its ::before part: its shadow, painted face, letter color, motion and scale |
+| `--ab-checkbox-depth`, `--ab-checkbox-face`, `--ab-checkbox-motion`, `--ab-checkbox-origin`, `--ab-checkbox-scale`, `--ab-checkbox-translate` | Unset | The checkbox: its shadow, painted face, motion, transform origin, scale and shift |
+
 ## Do and don't
 
 | Do | Don't |

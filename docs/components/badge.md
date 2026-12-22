@@ -47,6 +47,16 @@ Element: `<span>`. JavaScript: none.
 | `--ab-badge-font-size` | `--ab-text-xs` | The size of the text |
 | `--ab-badge-radius` | `--ab-radius-pill` | The corners |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-badge-depth`, `--ab-badge-face`, `--ab-badge-fill`, `--ab-badge-ink-shadow`, `--ab-badge-tracking`, `--ab-badge-weight` | Unset | The badge: its shadow, painted face, fill color, letter shadow, letter spacing and font weight |
+| `--ab-badge-soft-face` | Unset | The soft: its painted face |
+
 ## Do and don't
 
 | Do | Don't |

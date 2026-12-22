@@ -52,6 +52,17 @@ Element: `<img>`, or a `<span>` with initials. JavaScript: none.
 
 Initials take two fifths of the circle and are always capitals, so `mr` and `MR` look the same. Use one or two letters.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-avatar-depth`, `--ab-avatar-face`, `--ab-avatar-fill`, `--ab-avatar-ink`, `--ab-avatar-ink-shadow`, `--ab-avatar-padding`, `--ab-avatar-weight` | Unset | The avatar: its shadow, painted face, fill color, letter color, letter shadow, inner space and font weight |
+| `--ab-avatar-media-depth` | Unset | The media: its shadow |
+| `--ab-avatar-svg-filter` | Unset | The svg: its filter |
+
 ## Do and don't
 
 | Do | Don't |

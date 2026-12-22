@@ -214,6 +214,6 @@
   }
 
   .knob-input::-webkit-slider-thumb {
-    filter: var(--ab-knob-input--webkit-slider-thumb-filter, none);
+    filter: var(--ab-knob-thumb-filter, none);
   }
 }

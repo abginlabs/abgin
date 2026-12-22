@@ -53,6 +53,16 @@ Use `<button type="button">` when changing pages in place. Use a `<span>` for no
 | `--ab-pagination-font-size` | `--ab-control-text-md` | The size of the numbers. The size classes set it |
 | `--ab-pagination-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-pagination-current-fill`, `--ab-pagination-current-ink`, `--ab-pagination-current-ink-shadow`, `--ab-pagination-current-weight` | Unset | The current: its fill color, letter color, letter shadow and font weight |
+| `--ab-pagination-item-depth`, `--ab-pagination-item-edge`, `--ab-pagination-item-face`, `--ab-pagination-item-fill`, `--ab-pagination-item-ink-shadow`, `--ab-pagination-item-motion`, `--ab-pagination-item-origin`, `--ab-pagination-item-scale`, `--ab-pagination-item-translate` | Unset | The item: its shadow, outline, painted face, fill color, letter shadow, motion, transform origin, scale and shift |
+
 ## Do and don't
 
 | Do | Don't |

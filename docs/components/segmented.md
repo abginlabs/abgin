@@ -79,6 +79,17 @@ With reduced motion the thumb jumps to the new segment, and it never presses in 
 | `--ab-segmented-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
 | `--ab-segmented-shadow` | none | A shadow under the track |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-segmented-before-depth`, `--ab-segmented-before-face`, `--ab-segmented-before-fill`, `--ab-segmented-before-motion`, `--ab-segmented-before-scale`, `--ab-segmented-before-translate` | Unset | Its ::before part: its shadow, painted face, fill color, motion, scale and shift |
+| `--ab-segmented-item-ink`, `--ab-segmented-item-ink-shadow`, `--ab-segmented-item-tracking`, `--ab-segmented-item-weight` | Unset | The item: its letter color, letter shadow, letter spacing and font weight |
+| `--ab-segmented-motion` | Unset | The segmented: its motion |
+
 ## Do and don't
 
 | Do | Don't |

@@ -79,6 +79,18 @@ With reduced motion the lens still shows in Glass, but the thumb doesn't grow.
 | `--ab-range-band-size` | 30% of the thumb | How thick that band is |
 | `--ab-range-low`, `--ab-range-high` | `0` | Where the band starts and ends, from 0 to 1. The script sets them |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-range-face` | Unset | The range: its painted face |
+| `--ab-range-progress-depth`, `--ab-range-progress-face` | Unset | The progress: its shadow and painted face |
+| `--ab-range-thumb-depth`, `--ab-range-thumb-face`, `--ab-range-thumb-fill`, `--ab-range-thumb-filter`, `--ab-range-thumb-inline-size`, `--ab-range-thumb-radius`, `--ab-range-thumb-scale` | Unset | The thumb: its shadow, painted face, fill color, filter, width, corners and scale |
+| `--ab-range-track-depth` | Unset | The track: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

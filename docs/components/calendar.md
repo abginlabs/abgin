@@ -167,6 +167,16 @@ With reduced motion the month changes at once and nothing shrinks.
 | `--ab-calendar-content` | primary content | The text on the solid circle |
 | `--ab-calendar-text` | the color, deep enough to read | Today and the arrows |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-calendar-day-depth`, `--ab-calendar-day-face`, `--ab-calendar-day-fill`, `--ab-calendar-day-ink`, `--ab-calendar-day-ink-shadow`, `--ab-calendar-day-weight` | Unset | The day: its shadow, painted face, fill color, letter color, letter shadow and font weight |
+| `--ab-calendar-depth`, `--ab-calendar-face`, `--ab-calendar-fill`, `--ab-calendar-padding`, `--ab-calendar-padding-inline`, `--ab-calendar-radius` | Unset | The calendar: its shadow, painted face, fill color, inner space, inner space at the sides and corners |
+
 ## Do and don't
 
 | Do | Don't |

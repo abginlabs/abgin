@@ -125,6 +125,15 @@ first letters of an item to move to it. Typeahead uses `aria-label` when present
 | `--ab-menu-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
 | `--ab-menu-inset` | `6px` | The space between the edge of the menu and its items |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-menu-fill`, `--ab-menu-radius` | Unset | The menu: its fill color and corners |
+
 ## Do and don't
 
 | Do | Don't |

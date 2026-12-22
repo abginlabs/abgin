@@ -73,6 +73,15 @@ Text fields keep their own arrow keys. Navigation skips `disabled` controls and 
 | `--ab-toolbar-shadow` | `--ab-elevation-2` | The shadow |
 | `--ab-toolbar-radius` | the control radius plus the padding | The corners, so the buttons inside sit concentric |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toolbar-depth` | Unset | The toolbar: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

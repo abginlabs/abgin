@@ -36,6 +36,15 @@ The [Code and Kbd example](../../examples/documentation/code.html#kbd) displays 
 |---|---|---|
 | `--ab-kbd-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-kbd-depth`, `--ab-kbd-edge`, `--ab-kbd-face`, `--ab-kbd-fill`, `--ab-kbd-ink-shadow` | Unset | The kbd: its shadow, outline, painted face, fill color and letter shadow |
+
 ## Do and don't
 
 | Do | Don't |

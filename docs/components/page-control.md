@@ -94,6 +94,16 @@ can link an animation to scrolling, such as Chrome, Edge, and Safari 26.
 | `--ab-page-control-edge` | `0.5` | How small the dots at the ends of a long row get |
 | `--ab-page-control-color` | none, so the text color | The color of the dots. The color classes set it |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-page-control-depth`, `--ab-page-control-fill`, `--ab-page-control-margin-block`, `--ab-page-control-padding-block`, `--ab-page-control-padding-inline`, `--ab-page-control-radius` | Unset | The page control: its shadow, fill color, space above and below, inner space above and below, inner space at the sides and corners |
+| `--ab-page-control-dot-before-depth`, `--ab-page-control-dot-before-face`, `--ab-page-control-dot-before-inline-size` | Unset | The ::before part of the dot: its shadow, painted face and width |
+
 ## Do and don't
 
 | Do | Don't |
