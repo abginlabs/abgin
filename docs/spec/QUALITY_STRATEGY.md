@@ -157,6 +157,13 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   `dist-standard-css` 17500 → 19100 B and `dist-abgin-css` 20750 → 22600 B are the same stylesheets in the standalone
   package, at the limits `css-standard` and `css-all` now have. The other accepted sizes follow what they are now, within
   their limits.
+- 2026-12-22, choosing in a combobox: a select you can search, choosing many with chips, tags, only from the list, and
+  options from your application. What loads later is now measured on its own, so `js-combobox` counts only its entry:
+  4600 → 5400 B (the list that answers your application, the phone sheet, and the guard against the browser's own list).
+  `js-combobox-select` 4800 B (the searchable select and the chips of many) and `js-combobox-tags` 2600 B (tags you type)
+  are new; a page loads each only when it has one. `css-combobox` 1300 → 2830 B: the chips, the tags, the search inside
+  the list and the sheet on a phone. `js-behaviors-all` comes down 37800 → 34700 B, since the parts that load later no
+  longer count in it. The owner approved these on 2026-12-22.
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material

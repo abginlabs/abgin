@@ -242,9 +242,19 @@
       "accepted": 5208
     },
     "js-combobox": {
-      "what": "One behavior with its runtime: combobox",
-      "budget": 4600,
-      "accepted": 4437
+      "what": "One behavior with its runtime: combobox (its entry; the parts that load later are measured on their own)",
+      "budget": 5400,
+      "accepted": 5258
+    },
+    "js-combobox-select": {
+      "what": "The part of combobox that loads later: a select you can search, and choosing many with chips",
+      "budget": 4800,
+      "accepted": 4677
+    },
+    "js-combobox-tags": {
+      "what": "The part of combobox that loads later: tags you type",
+      "budget": 2600,
+      "accepted": 2533
     },
     "js-picker": {
       "what": "One behavior with its runtime: picker",
@@ -428,8 +438,8 @@
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
-      "budget": 1300,
-      "accepted": 1090
+      "budget": 2830,
+      "accepted": 2760
     },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
@@ -793,8 +803,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 37800,
-      "accepted": 37287
+      "budget": 34700,
+      "accepted": 34562
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
