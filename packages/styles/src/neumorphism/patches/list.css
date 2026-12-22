@@ -11,12 +11,12 @@
     );
   }
   [data-style="neumorphism"] .list-leading {
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
+    --ab-list-leading-face: var(--nm-sheen);
+    --ab-list-leading-depth: var(--nm-raise-xs);
   }
   /* A picture of a person or a thing has a shape of its own: no tile behind it. */
   [data-style="neumorphism"] .list-leading:has(.avatar) {
-    background-image: none;
-    box-shadow: none;
+    --ab-list-leading-face: none;
+    --ab-list-leading-depth: none;
   }
 }

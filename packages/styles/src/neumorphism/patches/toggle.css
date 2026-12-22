@@ -7,13 +7,13 @@
     --ab-toggle-bg: var(--nm-bg);
     /* A gray bead while it is off: its place has to show without the shadows. */
     --ab-toggle-knob: color-mix(in oklab, var(--ab-color-muted) 45%, var(--nm-bg));
-    box-shadow: var(--nm-sink-sm);
+    --ab-toggle-depth: var(--nm-sink-sm);
   }
   [data-style="neumorphism"] .toggle::before {
     --nm-lift: 2px;
-    background-image: var(--nm-face);
-    box-shadow: var(--nm-press);
-    transition:
+    --ab-toggle-before-face: var(--nm-face);
+    --ab-toggle-before-depth: var(--nm-press);
+    --ab-toggle-before-motion:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
@@ -26,7 +26,7 @@
     --nm-depth-delay: 0s;
   }
   [data-style="neumorphism"] .toggle[data-abgin-toggle~="moving"]::before {
-    transition:
+    --ab-toggle-before-motion:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
@@ -44,8 +44,8 @@
   [data-style="neumorphism"] .toggle:checked {
     --ab-toggle-bg: var(--ab-toggle-color);
     --ab-toggle-knob: oklch(98.5% 0.004 255);
-    background-image: var(--nm-jewel-pressed);
-    box-shadow:
+    --ab-toggle-face: var(--nm-jewel-pressed);
+    --ab-toggle-depth:
       inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 6px oklch(0% 0 0 / 0.3),
       0 0 14px -2px color-mix(in oklch, var(--ab-toggle-color) 60%, transparent);
   }
@@ -54,7 +54,7 @@
     --nm-lift: 1.2px;
     --nm-press-lo: oklch(0% 0 0 / 0.38);
     --nm-press-hi: transparent;
-    background-image: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.6), oklch(0% 0 0 / 0.06));
+    --ab-toggle-before-face: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.6), oklch(0% 0 0 / 0.06));
   }
   /* The shadows draw the edge. Forced colors keep the line. */
   @media not (forced-colors: active) {

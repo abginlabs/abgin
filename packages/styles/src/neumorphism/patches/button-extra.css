@@ -13,16 +13,17 @@
   /* Hold to confirm: it sinks deeper into the page as it fills, then rises, raised higher than at rest. The fill lies in
      a channel sunk into it. */
   [data-style="neumorphism"] .btn-hold::before {
-    box-shadow: inset 0 calc(var(--ab-space) * 0.25) calc(var(--ab-space) * 0.75)
+    --ab-btn-hold-before-depth: inset 0 calc(var(--ab-space) * 0.25) calc(var(--ab-space) * 0.75)
       color-mix(in oklab, black 22%, transparent);
   }
   [data-style="neumorphism"] .btn.btn-hold:is([data-saying="holding"]) {
     --nm-depth: calc(1 - 2 * var(--ab-private-hold));
-    transition: none;
+    --ab-control-motion: none;
+    --ab-control-motion-press: none;
   }
   [data-style="neumorphism"] .btn.btn-hold:is([data-saying="done"]) {
     --nm-depth: 1.6;
     --ab-private-state-mix: 0%;
-    transform: none;
+    --ab-btn-transform: none;
   }
 }

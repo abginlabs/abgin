@@ -6,7 +6,7 @@
     --ab-alert-bg: var(--nm-bg);
     --ab-alert-fg: var(--ab-color-base-content);
     --ab-alert-radius: calc(var(--ab-radius-container) * 0.8);
-    box-shadow: var(--nm-raise);
+    --ab-alert-depth: var(--nm-raise);
   }
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .alert {
@@ -14,18 +14,17 @@
     }
   }
   [data-style="neumorphism"] .alert > svg:first-child {
-    box-sizing: content-box;
-    padding: 0.45rem;
-    border-radius: var(--ab-radius-pill);
-    box-shadow: var(--nm-sink-sm);
-    color: var(--ab-alert-text, var(--ab-color-base-content));
+    --ab-alert-icon-box-sizing: content-box;
+    --ab-alert-icon-padding: 0.45rem;
+    --ab-alert-icon-radius: var(--ab-radius-pill);
+    --ab-alert-icon-depth: var(--nm-sink-sm);
+    --ab-alert-icon-ink: var(--ab-alert-text, var(--ab-color-base-content));
   }
   [data-style="neumorphism"] .alert-soft {
     --ab-alert-bg: color-mix(in oklch, var(--ab-alert-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
   }
   [data-style="neumorphism"] .alert-outline {
-    box-shadow:
-      var(--nm-raise),
-      inset 0 0 0 1.5px color-mix(in oklch, var(--ab-alert-text, var(--nm-soft-ink)) 50%, transparent);
+    --ab-alert-depth:
+      var(--nm-raise), inset 0 0 0 1.5px color-mix(in oklch, var(--ab-alert-text, var(--nm-soft-ink)) 50%, transparent);
   }
 }

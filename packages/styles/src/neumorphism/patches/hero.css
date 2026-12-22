@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .hero-media {
-    box-shadow: var(--nm-raise-lg);
+    --ab-hero-media-depth: var(--nm-raise-lg);
   }
 }

@@ -3,26 +3,26 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .code-block {
-    padding: calc(var(--ab-space) * 2);
-    box-shadow: var(--nm-raise);
+    --ab-code-block-padding: calc(var(--ab-space) * 2);
+    --ab-code-block-depth: var(--nm-raise);
   }
   [data-style="neumorphism"] .code-caption {
-    border-block-end-color: transparent;
-    background-color: transparent;
+    --ab-code-caption-line: transparent;
+    --ab-code-caption-fill: transparent;
   }
   [data-style="neumorphism"] .code-scroll {
-    border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
-    box-shadow: var(--nm-sink-sm);
+    --ab-code-scroll-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    --ab-code-scroll-depth: var(--nm-sink-sm);
   }
   [data-style="neumorphism"] .code-inline {
-    box-shadow: var(--nm-sink-xs);
+    --ab-code-inline-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .code-line-highlight {
-    background-color: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
+    --ab-code-line-highlight-fill: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
   }
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .code-block {
-      border-color: transparent;
+      --ab-code-block-edge: transparent;
     }
   }
 }

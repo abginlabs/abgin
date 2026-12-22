@@ -2,14 +2,12 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .kbd {
-    background-image: var(--nm-convex);
-    box-shadow:
-      var(--nm-raise-xs),
-      inset 0 -2px 0 var(--nm-lo);
+    --ab-kbd-face: var(--nm-convex);
+    --ab-kbd-depth: var(--nm-raise-xs), inset 0 -2px 0 var(--nm-lo);
   }
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .kbd {
-      border-color: transparent;
+      --ab-kbd-edge: transparent;
     }
   }
 }

@@ -170,11 +170,15 @@
     block-size: var(--ab-file-input-thumb);
     overflow: hidden;
     border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
-    background-color: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
+    background-color: var(
+      --ab-file-input-thumb-fill,
+      color-mix(in oklab, var(--ab-color-base-content) 10%, transparent)
+    );
     color: var(--ab-color-muted);
     font-size: var(--ab-text-xs);
     font-weight: var(--ab-weight-semibold);
     text-transform: uppercase;
+    box-shadow: var(--ab-file-input-thumb-depth, none);
   }
   .file-input-thumb > img {
     inline-size: 100%;

@@ -3,10 +3,10 @@
 @layer abgin.design {
   [data-style="neumorphism"] .picker {
     --ab-picker-band: transparent;
-    border-radius: calc(var(--ab-radius-container) * 1.1);
-    box-shadow: var(--nm-raise);
+    --ab-picker-radius: calc(var(--ab-radius-container) * 1.1);
+    --ab-picker-depth: var(--nm-raise);
   }
   [data-style="neumorphism"] .picker::before {
-    box-shadow: var(--nm-sink-sm);
+    --ab-picker-before-depth: var(--nm-sink-sm);
   }
 }

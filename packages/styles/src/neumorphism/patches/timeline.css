@@ -3,27 +3,26 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .timeline > li::before {
-    background-image: var(--nm-jewel);
-    box-shadow: var(--nm-raise-xs);
+    --ab-timeline-step-before-face: var(--nm-jewel);
+    --ab-timeline-step-before-depth: var(--nm-raise-xs);
   }
   [data-style="neumorphism"] .timeline > li[aria-current="time"]::before {
-    box-shadow:
-      var(--nm-raise-xs),
-      0 0 10px color-mix(in oklch, var(--ab-private-timeline-dot) 60%, transparent);
+    --ab-timeline-step-before-depth:
+      var(--nm-raise-xs), 0 0 10px color-mix(in oklch, var(--ab-private-timeline-dot) 60%, transparent);
   }
   [data-style="neumorphism"] .timeline > li:is([aria-current="time"] ~ li)::before {
-    border-color: transparent;
-    background-image: none;
-    box-shadow: var(--nm-sink-xs);
+    --ab-timeline-step-before-edge: transparent;
+    --ab-timeline-step-before-face: none;
+    --ab-timeline-step-before-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .timeline-icon {
-    background-color: var(--nm-bg);
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
+    --ab-timeline-icon-fill: var(--nm-bg);
+    --ab-timeline-icon-face: var(--nm-sheen);
+    --ab-timeline-icon-depth: var(--nm-raise-xs);
   }
   @media (forced-colors: active) {
     [data-style="neumorphism"] .timeline > li:is([aria-current="time"] ~ li)::before {
-      border-color: CanvasText;
+      --ab-timeline-step-before-edge: CanvasText;
     }
   }
 }

@@ -5,19 +5,19 @@
 @layer abgin.design {
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .tabbar::before {
-      background-color: transparent;
-      background-image: var(--nm-dish);
-      box-shadow: var(--nm-sink-sm);
+      --ab-tabbar-before-fill: transparent;
+      --ab-tabbar-before-face: var(--nm-dish);
+      --ab-tabbar-before-depth: var(--nm-sink-sm);
     }
   }
   [data-style="neumorphism"] .tabbar-search {
-    background-image: var(--nm-sheen);
+    --ab-tabbar-search-face: var(--nm-sheen);
   }
   [data-style="neumorphism"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--nm-sink-sm);
-    background-image: var(--nm-dish);
+    --ab-tabbar-search-face: var(--nm-dish);
   }
   [data-style="neumorphism"] .tabbar-badge {
-    box-shadow: 0 0 0 2px var(--nm-bg);
+    --ab-tabbar-badge-depth: 0 0 0 2px var(--nm-bg);
   }
 }

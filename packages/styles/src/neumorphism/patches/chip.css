@@ -8,9 +8,9 @@
     --ab-chip-fill: var(--nm-bg);
     --nm-lift: 2px;
     --nm-chip-shadow: var(--nm-press);
-    background-image: var(--nm-face);
-    box-shadow: var(--nm-chip-shadow);
-    transition:
+    --ab-chip-face: var(--nm-face);
+    --ab-chip-depth: var(--nm-chip-shadow);
+    --ab-chip-motion:
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
@@ -20,13 +20,13 @@
   [data-style="neumorphism"] .chip-outline {
     --ab-chip-border: transparent;
     --nm-depth: -0.67;
-    background-image: none;
+    --ab-chip-face: none;
   }
   /* Held down, it gives a little (an outline chip, already a dish, all the way); on, it rests sunk all the way. */
   [data-style="neumorphism"]
     .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --nm-depth: calc(-0.6 * var(--ab-press-depth));
-    transform: scale(calc(1 - 0.04 * var(--ab-press-squish) * var(--ab-motion-scale)));
+    --ab-chip-transform: scale(calc(1 - 0.04 * var(--ab-press-squish) * var(--ab-motion-scale)));
   }
   [data-style="neumorphism"]
     .chip-outline:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)),
@@ -39,18 +39,16 @@
     --nm-depth: -1;
     --nm-dip-lo: oklch(0% 0 0 / 0.35);
     --nm-dip-hi: oklch(100% 0 0 / 0.22);
-    background-image: var(--nm-jewel-face);
+    --ab-chip-face: var(--nm-jewel-face);
   }
   [data-style="neumorphism"] .chip-soft:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
     --ab-private-chip-bg: var(--nm-bg);
     --nm-dip-lo: initial;
     --nm-dip-hi: initial;
-    background-image: var(--nm-face);
+    --ab-chip-soft-face: var(--nm-face);
   }
   [data-style="neumorphism"] .chip:has(> input:focus-visible) {
-    box-shadow:
-      0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo),
-      var(--nm-chip-shadow);
+    --ab-chip-depth: 0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo), var(--nm-chip-shadow);
   }
   [data-style="neumorphism"]
     .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)):not(

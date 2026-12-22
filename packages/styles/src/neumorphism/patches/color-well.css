@@ -7,10 +7,10 @@
       inset calc(-1px * var(--nm-sx)) calc(-1px * var(--nm-sy)) 2px oklch(0% 0 0 / 0.2);
   }
   [data-style="neumorphism"] .color-well:where([type="radio"])::after {
-    box-shadow: var(--ab-private-color-well-edge), var(--nm-raise-xs);
+    --ab-color-well-after-depth: var(--ab-private-color-well-edge), var(--nm-raise-xs);
   }
   [data-style="neumorphism"] .color-well:where([type="color"]):not(:focus-visible) {
-    box-shadow: var(--nm-raise-sm);
+    --ab-color-well-depth: var(--nm-raise-sm);
     background-clip: padding-box;
   }
 }

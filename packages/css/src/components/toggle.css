@@ -58,6 +58,8 @@
   /* The knob. Its travel is inline, so the direction sign turns it around. Stretched, it grows toward the other end, so an
      "on" knob grows back toward "off". */
   .toggle::before {
+    --ab-toggle-before-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-toggle-before-motion: var(--ab-toggle-before-motion);
     content: "";
     position: absolute;
     inset-block-start: calc(var(--ab-private-toggle-inset) - 1.5px);
@@ -72,12 +74,14 @@
           var(--ab-direction-sign)
       )
       0;
-    transition:
+    transition: var(
+      --ab-private-toggle-before-motion,
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
     background-image: var(--ab-toggle-before-face, revert-layer);
     box-shadow: var(--ab-toggle-before-depth, revert-layer);
     scale: var(--ab-toggle-before-scale, revert-layer);
@@ -115,10 +119,14 @@
   }
   /* The script moves the knob and stretches it on its springs; the stylesheet only fades the colors. */
   .toggle:where([data-abgin-toggle~="moving"])::before {
-    transition:
+    --ab-toggle-before-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-toggle-before-motion: var(--ab-toggle-before-motion);
+    transition: var(
+      --ab-private-toggle-before-motion,
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       box-shadow calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
   }
 
   @media (hover: hover) {

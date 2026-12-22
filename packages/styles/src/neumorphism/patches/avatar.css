@@ -12,12 +12,12 @@
     );
     --ab-private-avatar-tint-top: color-mix(in oklch, var(--ab-avatar-color), white 16%);
     --ab-private-avatar-tint-bottom: color-mix(in oklch, var(--ab-avatar-color), black 10%);
-    background-image: linear-gradient(
+    --ab-avatar-face: linear-gradient(
       var(--nm-face-angle),
       var(--ab-private-avatar-tint-top, var(--ab-private-avatar-top)),
       var(--ab-private-avatar-tint-bottom, var(--ab-private-avatar-bottom))
     );
-    box-shadow: var(--nm-raise-xs);
+    --ab-avatar-depth: var(--nm-raise-xs);
   }
   [data-style="neumorphism"]
     .avatar:is(
@@ -29,8 +29,6 @@
       .avatar-warning,
       .avatar-error
     ) {
-    box-shadow:
-      var(--nm-raise-xs),
-      0 6px 14px -5px color-mix(in oklch, var(--ab-avatar-color) 70%, transparent);
+    --ab-avatar-depth: var(--nm-raise-xs), 0 6px 14px -5px color-mix(in oklch, var(--ab-avatar-color) 70%, transparent);
   }
 }

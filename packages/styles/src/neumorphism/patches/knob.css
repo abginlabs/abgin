@@ -26,12 +26,12 @@
   }
   /* The disc. */
   [data-style="neumorphism"] .knob[data-abgin-knob] .knob-input {
-    background-color: var(--nm-bg);
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-sm);
+    --ab-knob-input-fill: var(--nm-bg);
+    --ab-knob-input-face: var(--nm-sheen);
+    --ab-knob-input-depth: var(--nm-raise-sm);
   }
   [data-style="neumorphism"] .knob[data-abgin-knob] .knob-input:focus-visible {
-    box-shadow: var(--nm-raise-sm);
+    --ab-knob-input-depth: var(--nm-raise-sm);
   }
   /* The pointer: a short line of the color near the rim. */
   [data-style="neumorphism"] .knob {

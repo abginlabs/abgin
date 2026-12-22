@@ -69,7 +69,7 @@
   /* The focus ring keeps its usual distance from the circle, not from the reach around it. */
   .color-well:where(:focus-visible) {
     outline-offset: calc(var(--ab-focus-offset) - var(--ab-private-color-well-reach));
-    box-shadow: 0 0 0 var(--ab-private-color-well-halo) var(--ab-focus-halo);
+    box-shadow: var(--ab-color-well-depth, 0 0 0 var(--ab-private-color-well-halo) var(--ab-focus-halo));
   }
   .color-well:where(:disabled, [aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);

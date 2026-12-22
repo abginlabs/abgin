@@ -2,10 +2,14 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .empty-state-icon {
-    box-sizing: content-box;
-    padding: calc(var(--ab-empty-state-icon) * 0.3);
-    border-radius: var(--ab-radius-pill);
-    box-shadow: var(--nm-sink);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+    --ab-empty-state-icon-box-sizing: content-box;
+    --ab-empty-state-icon-padding: calc(var(--ab-empty-state-icon) * 0.3);
+    --ab-empty-state-icon-radius: var(--ab-radius-pill);
+    --ab-empty-state-icon-depth: var(--nm-sink);
+    --ab-empty-state-icon-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
   }
 }

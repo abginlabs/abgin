@@ -3,18 +3,17 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .steps > li::before {
-    border-color: transparent;
-    box-shadow: var(--nm-sink-xs);
+    --ab-steps-step-before-edge: transparent;
+    --ab-steps-step-before-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
-    background-image: var(--nm-jewel);
-    box-shadow:
-      var(--nm-raise-xs),
-      0 4px 10px -3px color-mix(in oklch, var(--ab-steps-color) 70%, transparent);
+    --ab-steps-step-before-face: var(--nm-jewel);
+    --ab-steps-step-before-depth:
+      var(--nm-raise-xs), 0 4px 10px -3px color-mix(in oklch, var(--ab-steps-color) 70%, transparent);
   }
   @media (forced-colors: active) {
     [data-style="neumorphism"] .steps > li::before {
-      border-color: CanvasText;
+      --ab-steps-step-before-edge: CanvasText;
     }
   }
 }

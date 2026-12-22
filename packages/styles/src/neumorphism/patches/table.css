@@ -3,24 +3,28 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .table-scroll {
-    border-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-table-scroll-radius: calc(var(--ab-radius-container) * 0.8);
   }
   [data-style="neumorphism"] .table {
     --ab-table-border: transparent;
-    background-color: transparent;
+    --ab-table-fill: transparent;
   }
   [data-style="neumorphism"] .table > thead {
-    box-shadow: var(--nm-sink-xs);
+    --ab-table-thead-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .table > tbody > tr + tr {
-    box-shadow: var(--nm-groove);
+    --ab-table-tr-depth: var(--nm-groove);
   }
   [data-style="neumorphism"] .table > tbody > tr[aria-selected="true"] {
-    box-shadow: var(--nm-sink-sm);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
+    --ab-table-tr-depth: var(--nm-sink-sm);
+    --ab-table-tr-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-primary),
+      var(--ab-color-primary)
+    );
   }
   [data-style="neumorphism"] .table > tbody > tr[aria-selected="true"] > * {
-    background-color: transparent;
+    --ab-table-cell-fill: transparent;
   }
   [data-style="neumorphism"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-base-content) 3%, transparent);

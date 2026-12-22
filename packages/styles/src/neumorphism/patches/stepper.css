@@ -4,33 +4,33 @@
 @layer abgin.design {
   [data-style="neumorphism"] .stepper {
     --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
-    gap: var(--ab-gap-tight);
+    --ab-stepper-gap: var(--ab-gap-tight);
   }
   [data-style="neumorphism"] .stepper-button {
-    background-color: color-mix(
+    --ab-stepper-button-fill: color-mix(
       in oklab,
       var(--ab-private-stepper-symbol, var(--ab-color-primary)) var(--ab-private-stepper-press),
       var(--nm-bg)
     );
-    background-image: var(--nm-sheen);
-    box-shadow: var(--nm-raise-xs);
-    color: var(
+    --ab-stepper-button-face: var(--nm-sheen);
+    --ab-stepper-button-depth: var(--nm-raise-xs);
+    --ab-stepper-button-ink: var(
       --ab-private-stepper-symbol,
       color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary))
     );
   }
   [data-style="neumorphism"]
     .stepper-button:is(:active, [data-abgin-stepper~="pressed"]):not(:disabled, [aria-disabled="true"]) {
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-xs);
+    --ab-stepper-button-face: var(--nm-dish);
+    --ab-stepper-button-depth: var(--nm-sink-xs);
   }
   [data-style="neumorphism"] .stepper-button:is(:disabled, [aria-disabled="true"]) {
-    box-shadow: none;
+    --ab-stepper-button-depth: none;
   }
   /* The keys stand apart, so they need no line between them. */
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .stepper-button + .stepper-button::before {
-      display: none;
+      --ab-stepper-button-before-display: none;
     }
   }
 }

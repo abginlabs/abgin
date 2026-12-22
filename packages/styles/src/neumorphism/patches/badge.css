@@ -5,8 +5,8 @@
   [data-style="neumorphism"] .badge {
     --ab-badge-bg: var(--nm-bg);
     --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
-    box-shadow: var(--nm-sink-sm);
-    font-weight: var(--ab-weight-bold);
+    --ab-badge-depth: var(--nm-sink-sm);
+    --ab-badge-weight: var(--ab-weight-bold);
   }
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .badge {

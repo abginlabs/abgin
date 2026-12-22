@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .link {
-    text-decoration-color: color-mix(in oklch, currentcolor 45%, transparent);
+    --ab-link-line: color-mix(in oklch, currentcolor 45%, transparent);
   }
 }
