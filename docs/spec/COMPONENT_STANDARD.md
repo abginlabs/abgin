@@ -161,6 +161,7 @@ grouping check page of the playground (`gestalt.html#similarity`) shows all of t
 | `data-placement` | `<side> <align>` with side `block-start`, `block-end`, `inline-start`, or `inline-end` and alignment `start`, `center`, or `end` | Places a panel by its control or a toast region in the viewport |
 | `data-activation` | `manual` | Makes tab arrow keys move focus without selecting |
 | `data-delay` | milliseconds | Time before the tooltip appears |
+| `data-close-delay` | milliseconds | Time a tooltip stays after the pointer leaves its control |
 | `data-copy-from` | literal element ID in the mounted document or shadow root | Enables a copy button and identifies its text source |
 | `data-copy-status` | optional literal element ID in the mounted document or shadow root | Identifies the status region for a copy button |
 
