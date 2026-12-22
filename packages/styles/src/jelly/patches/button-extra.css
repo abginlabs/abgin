@@ -4,4 +4,8 @@
   [data-design="jelly"] .btn.btn-dash {
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
   }
+  /* Busy, done and failed hide the label, its shadow too. */
+  [data-design="jelly"] .btn[data-feedback] {
+    --jl-glow: 0;
+  }
 }

@@ -116,6 +116,10 @@
       "types": "./dist/sheet.d.ts",
       "default": "./dist/sheet.js"
     },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "default": "./dist/button.js"
+    },
     "./calendar": {
       "types": "./dist/calendar.d.ts",
       "default": "./dist/calendar.js"

@@ -53,10 +53,11 @@
       .btn-neutral
     ):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link) {
     --jl-tone: var(--ab-btn-color, var(--ab-color-neutral));
-    text-shadow: 0 1px 1.5px color-mix(in oklab, var(--jl-deep) 60%, transparent);
+    /* --jl-glow 0 takes the shadow off the label, while busy (button-extra.css). */
+    text-shadow: 0 1px 1.5px color-mix(in oklab, var(--jl-deep) calc(60% * var(--jl-glow, 1)), transparent);
   }
   [data-design="jelly"] .btn.btn-warning:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link) {
-    text-shadow: 0 1px 0 oklch(100% 0 0 / 0.35);
+    text-shadow: 0 1px 0 oklch(100% 0 0 / calc(0.35 * var(--jl-glow, 1)));
   }
 
   /* Soft: clear jelly with some of the color, the label in the color. */

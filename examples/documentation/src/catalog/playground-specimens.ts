@@ -52,6 +52,7 @@ const both =
     for (const change of changes) change(root);
   };
 
+const FEEDBACK = '[aria-label="Feedback"] .btn';
 const disabled = (selector: string): Change => set(selector, "disabled");
 const invalid = (selector: string): Change => set(selector, "aria-invalid", "true");
 
@@ -179,29 +180,58 @@ ${SCROLL}`,
     },
   },
   "button-extra": {
-    // What goes inside a button, then one bar wide and in a narrow container, where the labels fold away.
-    html: `<div class="g-extra">
-  <div class="g-extra-row">
+    // What goes inside a button; three buttons whose feedback the states show; and one bar wide and in a narrow
+    // container, where the labels fold away.
+    html: `<div class="stack">
+  <div class="stack stack-horizontal">
     <button type="button" class="btn btn-primary"><span class="icon" data-icon="share"></span><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
     <button type="button" class="btn btn-soft">Inbox<span class="btn-count">12</span></button>
     <button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
   </div>
-  <div class="g-extra-row">
-    <a class="btn btn-ghost btn-external" href="#main" target="_blank">Read the docs</a>
+  <div class="stack stack-horizontal">
+    <a class="btn btn-ghost btn-external" href="https://example.com" target="_blank">Read the docs</a>
     <button type="button" class="btn btn-outline btn-dash"><span class="icon" data-icon="plus"></span>Add a column</button>
     <button type="button" class="btn btn-soft btn-primary btn-dash"><span class="icon" data-icon="plus"></span>New board</button>
   </div>
-  <div class="g-extra-bar" role="toolbar" aria-label="Wide bar">
+  <div class="stack stack-horizontal" role="group" aria-label="Feedback">
+    <button type="button" class="btn btn-primary">Save changes</button>
+    <button type="button" class="btn"><span class="icon" data-icon="share"></span>Send</button>
+    <button type="button" class="btn btn-soft btn-primary">Upload photos</button>
+  </div>
+  <div class="toolbar" role="toolbar" aria-label="Wide bar">
     <button type="button" class="btn btn-primary btn-fold"><span class="icon" data-icon="box"></span><span class="btn-label">Archive</span></button>
     <button type="button" class="btn btn-fold"><span class="icon" data-icon="folder"></span><span class="btn-label">Move</span></button>
     <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
   </div>
-  <div class="g-extra-bar g-extra-narrow" role="toolbar" aria-label="Narrow bar">
+  <div class="toolbar" role="toolbar" aria-label="Narrow bar">
     <button type="button" class="btn btn-primary btn-fold"><span class="icon" data-icon="box"></span><span class="btn-label">Archive</span></button>
     <button type="button" class="btn btn-fold"><span class="icon" data-icon="folder"></span><span class="btn-label">Move</span></button>
     <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
   </div>
 </div>`,
+    css: `[role="toolbar"] {
+  container-type: inline-size;
+  inline-size: 32rem;
+  max-inline-size: 100%;
+}
+[aria-label="Narrow bar"] {
+  inline-size: 12rem;
+}`,
+    // What @abgin/ui/button sets on the three buttons of the feedback row.
+    states: {
+      busy: (root) => {
+        set(FEEDBACK, "data-feedback", "busy")(root);
+        set(FEEDBACK, "aria-busy", "true")(root);
+      },
+      done: set(FEEDBACK, "data-feedback", "done"),
+      failed: set(FEEDBACK, "data-feedback", "failed"),
+      progress: (root) => {
+        set(FEEDBACK, "data-progress")(root);
+        set(FEEDBACK, "aria-busy", "true")(root);
+        for (const [i, b] of [...root.querySelectorAll<HTMLElement>(FEEDBACK)].entries())
+          b.style.setProperty("--ab-btn-progress", String(0.3 + i * 0.25));
+      },
+    },
   },
   calendar: {
     html: `<div class="calendar">
