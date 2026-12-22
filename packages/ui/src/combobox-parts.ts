@@ -21,11 +21,18 @@ export interface OptionsDetail {
 /** Text to compare: lowercase, without accents. */
 export const fold = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 
-/** The words of a combobox: its `data-` attribute, or English. `{name}` takes a value. */
-export const wordsOf =
-  (element: HTMLElement) =>
-  (name: string, english: string, values: Readonly<Record<string, string | number>> = {}): string =>
-    (element.dataset[name] ?? english).replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
+/**
+ * The words of a combobox: its `data-` attribute, or English. `{name}` takes a value; a number is written in the digits
+ * of the page's language, so a Persian page says ۲.
+ */
+export const wordsOf = (element: HTMLElement) => {
+  const lang = element.closest("[lang]")?.getAttribute("lang") || undefined;
+  return (name: string, english: string, values: Readonly<Record<string, string | number>> = {}): string =>
+    (element.dataset[name] ?? english).replace(/\{(\w+)\}/g, (_, key: string) => {
+      const value = values[key] ?? "";
+      return typeof value === "number" ? value.toLocaleString(lang) : value;
+    });
+};
 
 /** `text` with the part that matches `query` (folded) in a `<mark>`. */
 export function marked(doc: Document, prefix: string, text: string, query: string): (string | Node)[] {
