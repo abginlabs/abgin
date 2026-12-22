@@ -4,6 +4,7 @@
 
 import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape } from "@abgin/core/config";
 import registry from "@abgin/css/components.json" with { type: "json" };
+import themeList from "@abgin/css/themes.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import {
   SPECIMENS,
@@ -98,10 +99,38 @@ export const specimenCss = (only?: Component): string =>
     .filter(Boolean)
     .join("\n");
 
+/** The color themes of @abgin/css besides the built-in ones, each a light and a dark one: a new theme file of
+    @abgin/css joins the colors dial by itself. */
+export const THEME_FAMILIES: readonly { name: string; label: string; light: string; dark: string; css: string }[] =
+  themeList.themes;
+/** The colors dial: `own` is the built-in themes, which a style with colors of its own turns into its own. */
+export const COLOR_CHOICES = ["own", ...THEME_FAMILIES.map((f) => f.name)] as const;
+const THEME_CSS = import.meta.glob<string>("../../../packages/css/dist/themes/*.css", {
+  query: "?inline",
+  import: "default",
+  eager: true,
+});
+
+/** Puts the stylesheet of every theme family in a document, once: after Abgin's, as an app loads a theme. */
+function loadThemes(doc: Document): void {
+  if (doc.getElementById("g-themes-css")) return;
+  const style = doc.createElement("style");
+  style.id = "g-themes-css";
+  style.textContent = THEME_FAMILIES.map((f) => THEME_CSS[`../../../packages/css/dist/${f.css}`] ?? "").join("\n");
+  doc.head.append(style);
+}
+
+/** The scheme a region of the gallery stands for, light or dark, whatever theme it is in. */
+export function schemeOf(element: HTMLElement): "light" | "dark" {
+  return (element.dataset["scheme"] ?? element.dataset["theme"]) === "dark" ? "dark" : "light";
+}
+
 export interface Look {
   design: DesignName;
   /** `both` shows light and dark side by side. */
   theme: ThemeName | "both";
+  /** The colors: `own`, or a theme family of @abgin/css by name, in the scheme of `theme`. */
+  colors: string;
   shape: Shape;
   density: Density;
   dir: Direction;
@@ -130,6 +159,22 @@ export const FIELD_LOOKS = [
   "solo-inverted",
 ] as const;
 export type FieldLook = (typeof FIELD_LOOKS)[number];
+
+/** The "Colors" dial: one select, since the theme files of @abgin/css can be many. */
+export function colorsDial(current: string, label: "shown" | "hidden"): string {
+  const choices: [string, string][] = [
+    ["own", "Built-in"],
+    ...THEME_FAMILIES.map((f): [string, string] => [f.name, f.label]),
+  ];
+  const options = choices
+    .map(([value, text]) => `<option value="${value}"${value === current ? " selected" : ""}>${text}</option>`)
+    .join("");
+  const select = (named: string): string =>
+    `<select class="select select-sm" id="dial-colors" name="colors"${named}>${options}</select>`;
+  return label === "shown"
+    ? `<label class="field-label" for="dial-colors">Colors</label>${select("")}`
+    : select(' aria-label="Colors"');
+}
 
 /**
  * The "Field look" dial of the gallery and the grouping check: one select, since eight looks are too many to stand side by
@@ -160,6 +205,7 @@ export function lookFrom(search: string): Look {
   return {
     design,
     theme: pick(["both", ...THEMES], q.get("theme"), "both"),
+    colors: pick(COLOR_CHOICES, q.get("colors"), "own"),
     shape: pick(SHAPES, q.get("shape"), "regular"),
     density: pick(DENSITIES, q.get("density"), "regular"),
     dir: pick(["ltr", "rtl"] as const, q.get("dir"), "ltr"),
@@ -175,6 +221,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
   const q = new URLSearchParams();
   if (look.design !== "standard") q.set("design", look.design);
   if (look.theme !== "both") q.set("theme", look.theme);
+  if (look.colors !== "own") q.set("colors", look.colors);
   if (look.shape !== "regular") q.set("shape", look.shape);
   if (look.density !== "regular") q.set("density", look.density);
   if (look.dir !== "ltr") q.set("dir", look.dir);
@@ -188,10 +235,19 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
 
 /** Puts a region in a language and a theme (`auto` follows the system), with the dials, the way an application would. */
 export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "auto"): void {
+  const family = THEME_FAMILIES.find((f) => f.name === look.colors);
+  if (family) loadThemes(root.ownerDocument);
+  const scheme =
+    theme === "auto"
+      ? root.ownerDocument.defaultView?.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+      : theme;
+  root.dataset["scheme"] = theme;
   configure(
     {
       style: look.design,
-      theme,
+      theme: family ? family[scheme] : theme,
       shape: look.shape,
       density: look.density,
       direction: look.dir,

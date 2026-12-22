@@ -275,6 +275,7 @@
           "types": "./dist/theme.d.ts",
           "default": "./dist/theme.js"
         },
+        "./themes.json": "./dist/themes.json",
         "./themes/*.css": "./dist/themes/*.css",
         "./tokens.css": "./dist/tokens.css",
         "./tokens.json": "./dist/tokens.json",

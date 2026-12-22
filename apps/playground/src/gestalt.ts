@@ -23,6 +23,8 @@ import {
   type DesignName,
   type PackEngine,
   type ThemeName,
+  colorsDial,
+  schemeOf,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 import { BLOCKS, type Block } from "./gestalt-blocks.ts";
@@ -70,6 +72,7 @@ find("dials").innerHTML = [
   dial("density", "Density", words(DENSITIES), look.density),
   dial("dir", "Direction", DIRECTIONS, look.dir),
   fieldLookDial(look.field, "hidden"),
+  colorsDial(look.colors, "hidden"),
 ].join("");
 find("jumps").innerHTML = BLOCKS.map((b) => `<a class="chip chip-sm" href="#${b.id}">${b.name}</a>`).join("");
 
@@ -123,8 +126,7 @@ function build(): void {
 function show(): void {
   applyLook(root, look, look.theme === "both" ? "auto" : look.theme);
   main.dataset["width"] = phone ? "phone" : "full";
-  for (const box of main.querySelectorAll<HTMLElement>(".s-theme"))
-    applyLook(box, look, box.dataset["theme"] === "dark" ? "dark" : "light");
+  for (const box of main.querySelectorAll<HTMLElement>(".s-theme")) applyLook(box, look, schemeOf(box));
   document.title = `${DESIGNS.find(([name]) => name === look.design)?.[1] ?? ""} · Grouping check`;
   history.replaceState(
     null,
@@ -175,6 +177,9 @@ scope.listen(bar, "change", (event) => {
       break;
     case "field":
       look.field = input.value as typeof look.field;
+      break;
+    case "colors":
+      look.colors = input.value;
       break;
   }
   show();

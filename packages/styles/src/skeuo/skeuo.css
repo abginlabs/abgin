@@ -138,10 +138,10 @@
     background-attachment: fixed;
   }
 
-  /* Skeuo's own colors: its theme. @abgin/styles/themes/skeuo.css gives them as data-theme="skeuo" and "skeuo-dark",
-     for any style. A Skeuo region takes them by itself while its theme is a built-in one (light, dark, auto) or
-     Skeuo's; with any other theme, that theme's colors make the hardware. The --sk- values are the hardware of these
-     colors, exact. */
+  /* Skeuo's own colors are the skeuo theme (@abgin/css, tokens/themes/skeuo.tokens.json and skeuo-dark): the build
+     puts them here. A Skeuo region takes them by itself while its theme is a built-in one (light, dark, auto) or
+     Skeuo's; with any other theme, that theme's colors make the hardware. The --sk- values are the hardware of
+     these colors, exact. */
   :--theme {
     --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(39% 0.026 278));
     --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(29% 0.02 278));
@@ -160,44 +160,6 @@
     --sk-edge: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
     --sk-side: light-dark(oklch(83% 0.01 265), oklch(22% 0.016 278));
     --sk-drop: light-dark(oklch(35% 0.03 265 / 0.24), oklch(3% 0.01 278 / 0.6));
-
-    /* The colors: lit things glow in them. In the dark look they are bright, as light is on slate; in the light look
-       deep enough to read on white. Labels and text mix in the ink by the share below. */
-    --ab-color-primary: light-dark(oklch(54% 0.2 258), oklch(78% 0.13 252));
-    --ab-color-primary-content: light-dark(oklch(99% 0.01 258), oklch(20% 0.04 258));
-    --ab-color-secondary: light-dark(oklch(60% 0.19 45), oklch(77% 0.16 55));
-    --ab-color-secondary-content: light-dark(oklch(99% 0.01 45), oklch(22% 0.05 50));
-    --ab-color-accent: light-dark(oklch(53% 0.23 296), oklch(76% 0.14 296));
-    --ab-color-accent-content: light-dark(oklch(99% 0.01 296), oklch(20% 0.05 296));
-    --ab-color-info: light-dark(oklch(60% 0.12 220), oklch(83% 0.12 210));
-    --ab-color-info-content: light-dark(oklch(99% 0.01 220), oklch(22% 0.04 220));
-    --ab-color-success: light-dark(oklch(58% 0.16 152), oklch(82% 0.17 152));
-    --ab-color-success-content: light-dark(oklch(99% 0.01 152), oklch(22% 0.05 152));
-    --ab-color-warning: light-dark(oklch(76% 0.16 75), oklch(84% 0.15 82));
-    --ab-color-warning-content: light-dark(oklch(26% 0.06 60), oklch(24% 0.05 70));
-    --ab-color-error: light-dark(oklch(56% 0.21 25), oklch(76% 0.15 22));
-    --ab-color-error-content: light-dark(oklch(99% 0.01 25), oklch(20% 0.05 25));
-    --ab-color-neutral: light-dark(oklch(36% 0.02 270), oklch(86% 0.012 275));
-    --ab-color-neutral-content: light-dark(oklch(99% 0.005 270), oklch(24% 0.02 275));
-    /* The chassis and its plates. */
-    --ab-color-base-100: light-dark(oklch(98.4% 0.002 265), oklch(38% 0.024 278));
-    --ab-color-base-200: light-dark(oklch(95.5% 0.004 265), oklch(35% 0.022 278));
-    --ab-color-base-300: light-dark(oklch(91% 0.006 265), oklch(28% 0.018 278));
-    --ab-color-base-content: light-dark(oklch(25% 0.015 270), oklch(94% 0.008 275));
-    --ab-color-muted: light-dark(oklch(42% 0.02 270), oklch(88% 0.012 275));
-    --ab-color-border: light-dark(oklch(88% 0.008 265), oklch(30% 0.018 278));
-    --ab-color-border-strong: light-dark(oklch(74% 0.012 265), oklch(52% 0.022 278));
-    --ab-color-separator: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
-    --ab-connector-color: var(--ab-color-border-strong);
-    --ab-color-scrim: light-dark(oklch(40% 0.02 265 / 0.3), oklch(6% 0.01 278 / 0.6));
-    --ab-private-ink-primary: calc(30% + 30% * var(--ab-private-dark));
-    --ab-private-ink-secondary: calc(45% + 15% * var(--ab-private-dark));
-    --ab-private-ink-accent: calc(20% + 43% * var(--ab-private-dark));
-    --ab-private-ink-info: calc(55% + 5% * var(--ab-private-dark));
-    --ab-private-ink-success: calc(45% + 15% * var(--ab-private-dark));
-    --ab-private-ink-warning: calc(70% - 10% * var(--ab-private-dark));
-    --ab-private-ink-error: calc(25% + 38% * var(--ab-private-dark));
-    --ab-private-ink-neutral: 20%;
   }
 
   /* The share of ink in each color as text, so it reads. On slate the colors are bright, but a key face is not dark:

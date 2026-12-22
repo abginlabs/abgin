@@ -3,6 +3,7 @@
   "name": "skeuo",
   "label": "Skeuo",
   "css": "skeuo.css",
+  "theme": "skeuo",
   "engine": "engine.ts",
   "patches": {
     "button": "patches/button.css",

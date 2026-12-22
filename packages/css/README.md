@@ -12,7 +12,8 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css` (`standard.css`) | Tokens, themes, base, 31 required components, and utilities |
 | `@abgin/css/layers.css` | The cascade-layer order statement only |
 | `@abgin/css/tokens.css` | System tokens, light and dark themes, direction and motion tokens |
-| `@abgin/css/themes/light.css`, `themes/dark.css` | One theme each |
+| `@abgin/css/themes/light.css`, `themes/dark.css` | One built-in theme each |
+| `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](../../docs/THEMES.md#ready-made-themes), light and dark: `clay`, `jelly`, `skeuo`; and the list of them |
 | `@abgin/css/base.css` | Reset, typography defaults, focus indicator |
 | `@abgin/css/prose.css` | Optional [scoped article typography](../../docs/PROSE.md) |
 | `@abgin/css/background.css` | Optional [decorative scene backgrounds](../../docs/BACKGROUND.md) |
@@ -122,7 +123,8 @@ check its contrast yourself. See [Make your own theme](../../docs/THEMES.md).
 
 ## Token workflow
 
-Source tokens are DTCG 2025.10 JSON files in `tokens/` (`reference`, `system`, `material`, and `themes/*`). The
+Source tokens are DTCG 2025.10 JSON files in `tokens/` (`reference`, `system`, `material`, and `themes/*`: the
+built-in `light` and `dark`, and one file for each light or dark half of a [ready-made theme](../../docs/THEMES.md#ready-made-themes)). The
 build (`node scripts/build.ts`, run by `pnpm run build`) resolves aliases, validates types, checks that every
 color is in the sRGB gamut and every content color reaches 4.5:1, computes the legibility floors, generates
 `dist/`, and lowers the CSS with Lightning CSS for the support targets (`baseline widely available with

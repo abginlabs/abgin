@@ -3,6 +3,7 @@
   "name": "jelly",
   "label": "Jelly",
   "css": "jelly.css",
+  "theme": "jelly",
   "engine": "engine.ts",
   "patches": {
     "button": "patches/button.css",

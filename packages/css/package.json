@@ -46,6 +46,7 @@
     "./components.json": "./dist/components.json",
     "./surfaces.json": "./dist/surfaces.json",
     "./tokens.json": "./dist/tokens.json",
+    "./themes.json": "./dist/themes.json",
     "./package.json": "./package.json"
   },
   "files": [
