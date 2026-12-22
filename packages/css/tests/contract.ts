@@ -95,3 +95,21 @@ export const PART_TOKENS: readonly string[] = [
 /** The slots that hold a whole transition. A component falls back to Standard's, so a style's value is checked where the
     style gives it. */
 export const MOTION_SLOTS: readonly string[] = ["--ab-control-motion", "--ab-control-motion-press"];
+
+/** The slots of a chosen item (`item` role), the same for an item in a bar, and the line under the current one in a bar. */
+const CHOSEN = ["fill", "face", "depth", "ink", "ink-shadow"];
+export const ITEM_SLOTS: ReadonlySet<string> = new Set([
+  ...CHOSEN.map((slot) => `--ab-item-chosen-${slot}`),
+  ...CHOSEN.map((slot) => `--ab-bar-item-chosen-${slot}`),
+  "--ab-bar-item-mark",
+  "--ab-bar-item-mark-inset",
+]);
+
+/** Slots of the parts set into a surface or marking a state: grooves, wells, marks, and the light on a separator. */
+export const PART_SLOTS: ReadonlySet<string> = new Set([
+  "--ab-groove-fill",
+  "--ab-groove-depth",
+  ...["fill", "depth", "depth-sm", "depth-focus", "radius", "line", "inset", "rim", "gap"].map((s) => `--ab-well-${s}`),
+  ...["edge", "face", "depth"].map((slot) => `--ab-indicator-${slot}`),
+  "--ab-separator-light",
+]);

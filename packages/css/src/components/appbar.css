@@ -79,10 +79,13 @@
   .appbar-group {
     --ab-private-appbar-fill: var(--ab-color-base-200);
     --ab-appbar-bg: var(--ab-private-appbar-fill);
-    --ab-appbar-shadow: none;
+    /* Where a style sinks the group into the bar, as a well with a thin rim (docs/LOOK_CONTRACT.md). */
+    --ab-appbar-shadow: var(--ab-well-depth-sm, none);
 
     display: inline-flex;
     align-items: center;
+    gap: var(--ab-well-gap, 0);
+    padding: var(--ab-well-rim, 0);
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-appbar-bg);
     box-shadow: var(--ab-appbar-shadow);

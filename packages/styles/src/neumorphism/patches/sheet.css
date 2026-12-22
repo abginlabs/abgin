@@ -1,9 +1,1 @@
-/* Sheet, Neumorphism: a slab of the page that rises from the bottom (the overlay slot). Its grabber is a groove. Its
-   buttons are buttons, with the buttons' look. */
-
-@layer abgin.design {
-  [data-style="neumorphism"] .sheet-grabber {
-    background-color: transparent;
-    box-shadow: var(--nm-sink-xs);
-  }
-}
+/* Sheet, Neumorphism: its look is on the roles and the values of neumorphism.css. */

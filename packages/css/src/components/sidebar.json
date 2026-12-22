@@ -23,5 +23,6 @@
       "selector": ".sidebar",
       "role": "bar"
     }
-  ]
+  ],
+  "roles": [{ "selector": ".sidebar-item", "role": "item" }]
 }

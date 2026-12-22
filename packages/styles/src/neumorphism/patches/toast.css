@@ -5,13 +5,4 @@
   [data-style="neumorphism"] .toast {
     --ab-toast-radius: calc(var(--ab-radius-container) * 0.8);
   }
-  [data-style="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
-    border-color: transparent;
-    box-shadow: var(--nm-sink-sm);
-  }
-  @media (forced-colors: active) {
-    [data-style="neumorphism"] .toast:is(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
-      border-color: CanvasText;
-    }
-  }
 }

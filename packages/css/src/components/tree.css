@@ -132,6 +132,18 @@
 
     position: relative;
     font-weight: var(--ab-weight-semibold);
+    /* The look of a chosen item (docs/LOOK_CONTRACT.md): a style may give it a fill, a face, a depth and its ink. */
+    --ab-part-color: var(--ab-tree-color);
+    background-color: var(--ab-item-chosen-fill, var(--ab-private-tree-item));
+    background-image: var(--ab-item-chosen-face, none);
+    box-shadow: var(--ab-item-chosen-depth, none);
+    color: var(--ab-item-chosen-ink, inherit);
+    text-shadow: var(--ab-item-chosen-ink-shadow, none);
+  }
+  .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"]):where(:focus-visible) {
+    box-shadow:
+      inset 0 0 0 var(--ab-private-tree-halo) var(--ab-focus-halo),
+      var(--ab-item-chosen-depth, 0 0 #0000);
   }
   .tree-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::after {
     content: "";

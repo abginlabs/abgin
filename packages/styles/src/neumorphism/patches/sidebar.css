@@ -5,16 +5,4 @@
   [data-style="neumorphism"] .sidebar:not(.sidebar-floating) {
     --ab-sidebar-shadow: var(--nm-raise-sm);
   }
-  [data-style="neumorphism"] .sidebar {
-    --ab-sidebar-current-bg: transparent;
-    --ab-sidebar-current-fg: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--nm-ink),
-      var(--ab-sidebar-color, var(--ab-color-primary))
-    );
-  }
-  [data-style="neumorphism"] .sidebar-item[aria-current]:not([aria-current="false"]) {
-    background-image: var(--nm-dish);
-    box-shadow: var(--nm-sink-xs);
-  }
 }

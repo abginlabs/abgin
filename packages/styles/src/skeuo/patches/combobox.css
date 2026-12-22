@@ -9,9 +9,4 @@
     );
     margin-block-end: var(--sk-key-depth);
   }
-  [data-style="skeuo"] .combobox-option[aria-selected="true"] {
-    --ab-private-option: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-well));
-    box-shadow: var(--sk-chosen);
-    color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
-  }
 }

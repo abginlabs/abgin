@@ -835,6 +835,12 @@ export function buildCss(): BuildOutput {
   files.set("glass.css", file(glassCss));
   files.set("abgin.css", file([tokens.all, base, componentCss, glassCss, utilities].join("\n")));
   files.set("surfaces.json", `${JSON.stringify(manifest(components.map((c) => c.meta)), null, 2)}\n`);
+  // Every part a style draws by its role: the surfaces, and the roles of components.json (docs/LOOK_CONTRACT.md).
+  const looks = [
+    ...manifest(components.map((c) => c.meta)).surfaces.map(({ selector, role }) => ({ selector, role })),
+    ...components.flatMap((c) => c.meta.roles ?? []),
+  ].sort((x, y) => x.role.localeCompare(y.role) || x.selector.localeCompare(y.selector));
+  files.set("roles.json", `${JSON.stringify({ version: 1, roles: looks }, null, 2)}\n`);
   // The classes of every entry point, for `@abgin/css/select` (D-86).
   const classes: ClassManifest = {
     version: 2,

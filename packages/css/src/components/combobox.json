@@ -45,5 +45,6 @@
       "selector": ".combobox-list",
       "role": "overlay"
     }
-  ]
+  ],
+  "roles": [{ "selector": ".combobox-option", "role": "item" }]
 }

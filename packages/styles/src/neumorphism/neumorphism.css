@@ -196,6 +196,40 @@
     --ab-container-fill-soft: color-mix(in oklch, var(--ab-part-color, var(--ab-color-base-content)) 8%, var(--nm-bg));
   }
 
+  /* A chosen item, in a list or a bar, is pressed into the surface: a dish, a small sink, and its color near the ink. */
+  [data-style="neumorphism"] :--item {
+    --ab-item-chosen-fill: transparent;
+    --ab-item-chosen-face: var(--nm-dish);
+    --ab-item-chosen-depth: var(--nm-sink-xs);
+    --ab-item-chosen-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--nm-ink),
+      var(--ab-part-color, var(--ab-color-primary))
+    );
+  }
+  /* Overlays: the groove of a handle, a field set into a palette as a well, and the marks of a state. */
+  /* A separator catches light on its far side, so it reads as a fine groove. */
+  [data-style="neumorphism"] :is(:--container, :--bar, :--overlay) {
+    --ab-separator-light: var(--nm-hi);
+  }
+  [data-style="neumorphism"] :--overlay {
+    --ab-groove-fill: transparent;
+    --ab-groove-depth: var(--nm-sink-xs);
+    --ab-well-depth: var(--nm-sink);
+    --ab-well-radius: var(--ab-radius-pill);
+    --ab-well-line: transparent;
+    --ab-well-inset: 1;
+    --ab-indicator-edge: transparent;
+    --ab-indicator-depth: var(--nm-sink-sm);
+  }
+  /* Bars: a group of buttons sunk into the bar as a well, with a thin rim (a wider one makes the bar taller), and the
+     line under the current item inside its fill. */
+  [data-style="neumorphism"] :--bar {
+    --ab-well-depth-sm: var(--nm-sink-xs);
+    --ab-bar-item-mark-inset: 0.3em;
+    --ab-well-rim: 0.25rem;
+    --ab-well-gap: var(--ab-gap-tight);
+  }
   [data-style="neumorphism"] :--control {
     --nm-depth: var(--ab-lift, 1);
     --nm-dip-lo: color-mix(in oklab, oklch(0% 0 0 / 0.35) calc(var(--ab-part-vivid, 0) * 100%), var(--nm-lo));

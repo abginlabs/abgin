@@ -11,5 +11,6 @@
   "exceptions": {
     "color": "Bars take their colors from the theme and the material, so every screen matches."
   },
-  "surfaces": [{ "selector": ".navbar", "role": "bar" }]
+  "surfaces": [{ "selector": ".navbar", "role": "bar" }],
+  "roles": [{ "selector": ".navbar-link", "role": "item" }]
 }

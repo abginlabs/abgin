@@ -1,13 +1,1 @@
-/* Toolbar, Neumorphism: a raised strip of the page (the bar slot), with no line around it. Its separators are fine
-   grooves. */
-
-@layer abgin.design {
-  @media not (forced-colors: active) {
-    [data-style="neumorphism"] .toolbar > [role="separator"] {
-      box-shadow: 1px 0 0 var(--nm-hi);
-    }
-    [data-style="neumorphism"] .toolbar[aria-orientation="vertical"] > [role="separator"] {
-      box-shadow: 0 1px 0 var(--nm-hi);
-    }
-  }
-}
+/* Toolbar, Neumorphism: its look is on the roles and the values of neumorphism.css. */

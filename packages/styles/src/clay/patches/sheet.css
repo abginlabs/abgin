@@ -1,9 +1,1 @@
-/* Sheet, Clay: a big puffy slab rising from the bottom. The grabber is a little groove. The buttons are buttons, with
-   the buttons' look. */
-
-@layer abgin.design {
-  [data-style="clay"] .sheet-grabber {
-    background-color: var(--cl-groove);
-    box-shadow: var(--cl-sink-sm);
-  }
-}
+/* Sheet, Clay: its look is on the roles and the values of clay.css. */

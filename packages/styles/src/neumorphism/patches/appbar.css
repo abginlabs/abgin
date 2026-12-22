@@ -1,11 +1,1 @@
-/* App bar, Neumorphism: its buttons are buttons, with the buttons' look. A group of them sits in a shallow tray pressed
-   into the page. */
-
-@layer abgin.design {
-  [data-style="neumorphism"] .appbar-group {
-    --ab-appbar-shadow: var(--nm-sink-xs);
-    gap: var(--ab-gap-tight);
-    padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */
-    background-image: none;
-  }
-}
+/* Appbar, Neumorphism: its look is on the roles and the values of neumorphism.css. */
