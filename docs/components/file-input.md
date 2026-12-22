@@ -79,11 +79,33 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 | `file-input-thumb` | Its preview, or the type of the file. |
 | `file-input-name` | Its name, with the size under it. |
 | `file-input-remove` | The × button that takes it out. |
+| `file-input-progress` | The bar under a name while the file is on its way. The script makes it. |
+
+## Files on their way
+
+The framework uploads nothing: your app does, and tells each row how far it is with `setFileState`, from
+`@abgin/ui/file-input`. The row shows a bar and how far it is, such as "40% · 2.4 MB", then a check when it is done, or
+what went wrong:
+
+```js
+import { setFileState } from "@abgin/ui/file-input";
+
+setFileState(input, file, { progress: 0.4 });
+setFileState(input, file, { state: "done" });
+setFileState(input, file, { state: "error", message: "No room left" });
+setFileState(input, file, null); // back to a plain row
+```
+
+`file` is the `File`, or its place in `input.files`. Without a message an error says "Couldn't upload", or the text of
+`data-error-label` on the input. The bar is a `<progress>` named after the file, so a screen reader can tell how far
+it is; the script also writes how far it is into `--ab-file-input-progress` on the bar, which draws it. A row written
+by hand, as on a server, says the same: `style="--ab-file-input-progress: 0.4"`.
 
 ## Customize it
 
 | Token | Default | What it changes |
 |---|---|---|
+| `--ab-file-input-progress` | `0` | How far the bar of a file on its way is, from 0 to 1. The script sets it |
 | `--ab-file-input-inset` | `3px` | The space between the button and the edges of the field. |
 | `--ab-file-input-zone-border` | `--ab-color-border-strong` | The color of the dashed line. |
 | `--ab-file-input-zone-icon` | `2.5rem` | The size of the picture in the zone. |

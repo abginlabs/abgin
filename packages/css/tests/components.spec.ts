@@ -58,6 +58,7 @@ const OPTIONAL = [
   "chip",
   "code",
   "code-entry",
+  "color-field",
   "color-well",
   "combobox",
   "command",
@@ -184,6 +185,7 @@ describe("the component registry (D-88)", () => {
       "card",
       "carousel",
       "checkbox",
+      "color-field",
       "combobox",
       "command",
       "context-menu",
@@ -571,7 +573,7 @@ describe("component stylesheets", () => {
     const withStateMix = new Set(["button", "tabs"]);
     // Every field lights up from the point it was touched (shared/field-look.css): the light is a number that moves. The
     // group opens the gap in its edge and draws its check mark the same way, and runs a light along the line while it works.
-    const withFieldLight = new Set(["file-input", "input", "search", "select", "stepper", "textarea"]);
+    const withFieldLight = new Set(["color-field", "file-input", "input", "search", "select", "stepper", "textarea"]);
     // A sliding selection animates its two edges and its press (shared/slide.css).
     const withSlide = new Set(["segmented", "tabbar"]);
     // A moving screen changes its progress in every frame; it does not inherit, so nothing inside the screen restyles.

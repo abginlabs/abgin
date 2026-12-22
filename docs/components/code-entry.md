@@ -60,6 +60,20 @@ The boxes are a drawing. Underneath, it is one ordinary field, so everything peo
 
 The characters line up with the boxes because the field uses the monospace font.
 
+## Codes in groups
+
+`data-groups="3 3"` splits the boxes into groups with a dash between them, as many sign-in messages write a code, and
+`"4 4"` makes two groups of four, as for a licence key. A code pasted with or without its space, such as `482 913` or
+`482913`, fills every box, and the form still gets the characters only. It needs the script; without it the boxes are
+in one row.
+
+```html
+<label for="code-groups">Enter the code we sent to ••• 4567</label>
+<div class="code-entry" data-groups="3 3">
+  <input id="code-groups" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+</div>
+```
+
 ## How it moves
 
 | Moment | What you see |

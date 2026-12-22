@@ -91,6 +91,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
         { selector: ".carousel-next", role: "control" },
         { selector: ".carousel-previous", role: "control" },
         { selector: ".checkbox", role: "control", layer: false },
+        { selector: ".color-field", role: "bar" },
         { selector: ".combobox-list", role: "overlay" },
         { selector: ".command", role: "overlay" },
         { selector: ".context-menu", role: "overlay" },

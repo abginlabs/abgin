@@ -219,3 +219,34 @@ for (const design of ["standard", "glass"] as const)
       const results = await new AxeBuilder({ page }).disableRules(["page-has-heading-one"]).analyze();
       expect(results.violations).toEqual([]);
     });
+
+test("data-groups shows the code in groups; a pasted code fills every box, and the form gets the digits only", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await open(
+    page,
+    SHEETS,
+    `<form id="f" style="padding: 2rem">
+       <label for="code">Code</label>
+       <div class="code-entry" id="boxes" data-groups="3 3"><input id="code" name="code" type="text" inputmode="numeric"
+         autocomplete="one-time-code" maxlength="6"></div>
+     </form>`,
+  );
+  await mount(page);
+  await expect(page.locator("#boxes")).toHaveAttribute("data-abgin-code-entry", /.*/);
+  await expect(page.locator("#code")).toHaveAttribute("data-mask", "### ###");
+  for (const pasted of ["482 913", "482913"]) {
+    await page.locator("#code").fill("");
+    await page.locator("#code").focus();
+    await page.keyboard.insertText(pasted);
+    await expect(page.locator("#code")).toHaveValue("482 913");
+    const sent = await page.evaluate(() => [...new FormData(document.getElementById("f") as HTMLFormElement)]);
+    expect(sent, pasted).toEqual([["code", "482913"]]);
+  }
+  // The space between the groups is no box: the caret never stops there.
+  await page.locator("#code").fill("");
+  await page.keyboard.type("482");
+  expect(await page.locator("#code").evaluate((input: HTMLInputElement) => input.selectionStart)).not.toBe(3);
+  expect(errors).toEqual([]);
+});

@@ -142,6 +142,10 @@
           "anchor": "data-table",
           "interaction": "enhanced"
         },
+        "color-field": {
+          "anchor": "color-field",
+          "interaction": "enhanced"
+        },
         "date-field": {
           "anchor": "date-field",
           "interaction": "enhanced"

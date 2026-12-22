@@ -378,3 +378,31 @@ test.describe("with @abgin/ui/toggle", () => {
     ).toEqual([null, null]);
   });
 });
+
+test("toggle-icons marks the knob: a cross when off, a check when on, or marks of your own", async ({ page }) => {
+  await open(
+    page,
+    [CSS.all],
+    `<div style="padding: 2rem">
+       <label class="field-inline"><input class="toggle toggle-icons" id="t" type="checkbox" role="switch" switch><span class="field-label">Wi-Fi</span></label>
+       <label class="field-inline"><input class="toggle toggle-icons" id="m" type="checkbox" role="switch" switch checked
+         style='--ab-toggle-icon-off: "☀"; --ab-toggle-icon-on: "☾"'><span class="field-label">Dark</span></label>
+     </div>`,
+  );
+  const mark = (id: string): Promise<{ content: string; color: string; knob: string }> =>
+    page.evaluate((id) => {
+      const style = getComputedStyle(document.getElementById(id)!, "::before");
+      return { content: style.content, color: style.color, knob: style.backgroundColor };
+    }, id);
+  const off = await mark("t");
+  expect(off.content).toContain("✕");
+  // The mark is drawn in another color than the knob, so it shows.
+  expect(off.color).not.toBe(off.knob);
+  await page.locator("#t").check();
+  expect((await mark("t")).content).toContain("✓");
+  expect((await mark("m")).content).toContain("☾");
+  await page.locator("#m").uncheck();
+  expect((await mark("m")).content).toContain("☀");
+  // The mark is a drawing: a screen reader hears the switch and its label only.
+  await expect(page.locator("#t")).toHaveAccessibleName("Wi-Fi");
+});

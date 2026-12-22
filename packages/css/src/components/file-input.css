@@ -199,13 +199,18 @@
     background-color: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
     color: var(--ab-color-primary);
   }
+  /* Where the browser lets the bar be drawn whole, it grows by scaling from its start, which moves nothing around it;
+     --ab-file-input-progress says how far it is, as the script writes it. Elsewhere the browser draws the part that is
+     done. */
   .file-input-progress::-webkit-progress-bar {
-    background-color: transparent;
-  }
-  .file-input-progress::-webkit-progress-value {
     border-radius: inherit;
     background-color: currentcolor;
-    transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    transform: scaleX(var(--ab-file-input-progress, 0));
+    transform-origin: calc(50% - 50% * var(--ab-direction-sign)) 50%;
+    transition: transform calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .file-input-progress::-webkit-progress-value {
+    background-color: transparent;
   }
   .file-input-progress::-moz-progress-bar {
     border-radius: inherit;

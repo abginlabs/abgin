@@ -28,8 +28,30 @@ Element: `<input type="checkbox" role="switch" switch>`. JavaScript: optional, `
 | `toggle` | Base class |
 | `toggle-primary`, `toggle-secondary`, `toggle-accent`, `toggle-neutral`, `toggle-info`, `toggle-success`, `toggle-warning`, `toggle-error` | Semantic color |
 | `toggle-xs`, `toggle-sm`, `toggle-md`, `toggle-lg`, `toggle-xl` | Size; `md` is the default |
+| `toggle-icons` | A mark in the knob: a cross when off and a check when on, or two characters of your own |
 
 The default color is primary.
+
+## Marks in the switch
+
+`toggle-icons` puts a mark in the knob, so on and off don't rest on color alone. The marks are text in a token, so a
+switch for dark mode can show a sun and a moon:
+
+```html
+<label class="field-inline">
+  <input class="toggle toggle-icons" type="checkbox" role="switch" switch name="wifi" checked />
+  <span class="field-label">Wi-Fi</span>
+</label>
+```
+
+```css
+.dark-mode {
+  --ab-toggle-icon-off: "☀";
+  --ab-toggle-icon-on: "☾";
+}
+```
+
+The mark is a drawing: screen readers hear the switch and its label, on or off, as for any switch.
 
 ## How it moves
 
@@ -62,6 +84,8 @@ fires `input` and `change`, the same events a click fires.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-toggle-color` | `--ab-color-primary` | Track color when on |
+| `--ab-toggle-icon-off`, `--ab-toggle-icon-on` | `"✕"`, `"✓"` | The marks of `toggle-icons`, as text, such as `"☀"` and `"☾"` |
+| `--ab-toggle-mark` | the color of the track | The color of the mark |
 | `--ab-toggle-size` | from the size class | Height of the track |
 | `--ab-toggle-stretch` | `1.3` | How much wider the knob gets while you press it. `1` turns the stretch off |
 | `--ab-toggle-lens-scale` | `1.4` | How much the glass lens grows while you hold the knob. It is bigger than other lenses because your thumb covers the knob |

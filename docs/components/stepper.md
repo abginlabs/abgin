@@ -64,6 +64,7 @@ them, kept dark enough (or light enough in dark mode) to read as text.
 | `stepper` | The capsule around the buttons and the input. |
 | `stepper-button` | A `<button type="button">`. The first one counts down, the second one up. |
 | `stepper-input` | The `<input type="number">` that keeps the value. |
+| `stepper-unit` | A `<span>` right after the input for its unit, such as kg, inside the capsule. It is text, so screen readers read it after the value. |
 | `stepper-primary`, `stepper-secondary`, `stepper-accent`, `stepper-neutral`, `stepper-info`, `stepper-success`, `stepper-warning`, `stepper-error` | The color of the − and +. |
 | `stepper-xs`, `stepper-sm`, `stepper-md`, `stepper-lg`, `stepper-xl` | The height and text size, as for buttons and fields. `md` is the default. |
 

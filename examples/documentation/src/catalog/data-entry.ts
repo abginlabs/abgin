@@ -1,6 +1,7 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { calendar } from "@abgin/ui/calendar";
 import { codeEntry } from "@abgin/ui/code-entry";
+import { colorField } from "@abgin/ui/color-field";
 import { combobox } from "@abgin/ui/combobox";
 import { dataTable } from "@abgin/ui/data-table";
 import { dateField } from "@abgin/ui/date-field";
@@ -35,6 +36,12 @@ const peopleList = document.querySelector<HTMLDataListElement>("#people")!;
 stepper.mount(reviewers);
 scope.onDispose(() => {
   stepper.unmount(reviewers);
+});
+
+const labelColor = document.querySelector<HTMLElement>("#color-field")!;
+colorField.mount(labelColor);
+scope.onDispose(() => {
+  colorField.unmount(labelColor);
 });
 
 const site = document.querySelector<HTMLElement>("#input-group")!;

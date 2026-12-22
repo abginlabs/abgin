@@ -91,8 +91,11 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
         bar.setAttribute("aria-label", file.name);
         item.querySelector(`.${prefix}file-input-name`)?.append(bar);
       }
-      if (bar && going) bar.value = Math.min(1, Math.max(0, state.progress ?? 0));
-      else bar?.remove();
+      if (bar && going) {
+        bar.value = Math.min(1, Math.max(0, state.progress ?? 0));
+        // The stylesheet grows the bar by scaling it, which moves nothing around it.
+        bar.style.setProperty("--ab-file-input-progress", String(bar.value));
+      } else bar?.remove();
       item.dataset["state"] = state?.state ?? (going ? "loading" : "");
       if (!item.dataset["state"]) delete item.dataset["state"];
       if (size)
