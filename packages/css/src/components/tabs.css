@@ -62,7 +62,8 @@
     margin: 0;
     padding: var(--ab-tabs-list-padding, 0);
     border-block-end: var(--ab-tabs-list-line, var(--ab-border-width) solid var(--ab-color-border));
-    border-radius: var(--ab-tabs-radius);
+    border-radius: var(--ab-shape-radius, var(--ab-tabs-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-tabs-bg);
     overflow: auto;
     overscroll-behavior: contain;
@@ -267,9 +268,10 @@
     --ab-tabs-indicator: var(--ab-color-base-100);
 
     border: 1px solid var(--ab-color-border-strong);
-    border-radius: var(--ab-radius-control);
+    border-radius: var(--ab-shape-radius, var(--ab-radius-control));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-tabs-indicator);
-    box-shadow: var(--ab-elevation-1);
+    box-shadow: var(--ab-tabs-indicator-depth, var(--ab-elevation-1));
   }
   .tabs-outline > .tabs-list > :where(.tab[aria-selected="true"])::before,
   .tabs-outline > .tabs-list > .tabs-indicator {

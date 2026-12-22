@@ -1,10 +1,6 @@
 /* Tooltip, glass: an overlay surface. */
 
 @layer abgin.design {
-  .tooltip {
-    border-radius: var(--ab-private-tooltip-corner, var(--ab-private-shape-radius, var(--ab-tooltip-radius)));
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
-  }
   /* The arrow is the same frosted material as the box. */
   .tooltip::before {
     backdrop-filter: var(--ab-surface-overlay-backdrop,);

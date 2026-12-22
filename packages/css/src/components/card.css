@@ -44,10 +44,11 @@
     min-inline-size: 0;
     max-inline-size: 100%;
     border: var(--ab-border-width) solid var(--ab-card-border);
-    border-radius: var(--ab-card-radius);
+    border-radius: var(--ab-shape-radius, var(--ab-card-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-card-bg);
     background-image: var(--ab-private-card-face, revert-layer);
-    box-shadow: var(--ab-private-card-depth), var(--ab-card-shadow);
+    box-shadow: var(--ab-card-depth, var(--ab-private-card-depth), var(--ab-card-shadow));
     backdrop-filter: var(--ab-surface-container-backdrop,);
     color: var(--ab-color-base-content);
   }

@@ -10,12 +10,13 @@
   }
 
   .toggle:where(:active:not(:disabled, [aria-disabled="true"]), [data-abgin-toggle~="pressed"])::before {
-    background-color: var(
-      --ab-toggle-before-fill,
-      color-mix(in oklab, var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%), var(--ab-toggle-knob))
+    --ab-toggle-before-fill: color-mix(
+      in oklab,
+      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
+      var(--ab-toggle-knob)
     );
-    box-shadow: var(--ab-toggle-before-depth, var(--ab-private-lens-edge));
+    --ab-toggle-before-depth: var(--ab-private-lens-edge);
     backdrop-filter: var(--ab-private-lens-filter);
-    scale: var(--ab-toggle-before-scale, var(--ab-private-lens-scale));
+    --ab-toggle-before-scale: var(--ab-private-lens-scale);
   }
 }

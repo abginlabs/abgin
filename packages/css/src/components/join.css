@@ -17,7 +17,6 @@
 
   .join-item {
     min-inline-size: 0;
-    border-radius: var(--ab-join-item-radius, revert-layer);
   }
 
   /* @include join-corners */

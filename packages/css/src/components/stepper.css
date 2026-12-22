@@ -14,7 +14,7 @@
     --ab-stepper-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-stepper-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-stepper-color: initial;
-    --ab-stepper-radius: var(--ab-field-radius, var(--ab-radius-pill));
+    --ab-stepper-radius: var(--ab-shape-radius, var(--ab-field-radius, var(--ab-radius-pill)));
     --ab-stepper-border: color-mix(
       in oklab,
       var(--ab-field-edge, transparent) calc(var(--ab-private-field-share) * 100%),
