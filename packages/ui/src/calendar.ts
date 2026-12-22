@@ -5,6 +5,11 @@
 // input and fires `input` and `change`. The arrow keys move a day or a week, Home and End go to the ends of the week,
 // Page Up and Page Down go a month, and a year with Shift. Days before `min` or after `max` show, but you cannot choose
 // them or move to them.
+// - Two date inputs make a range: the first day you choose is the start, the next the end, and the days between them
+//   show as one band. While only the start is chosen, the day under the pointer or the focus shows where it would end.
+// - `data-months="2"` shows two months side by side.
+// - `data-disabled-dates="2026-12-25 2026-12-31"` and `data-disabled-days="weekend"` (or weekday numbers, 0 for Sunday)
+//   are days that show but cannot be chosen. The weekend is that of the region.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
@@ -24,6 +29,10 @@ const SUNDAY = new Set(
 );
 const SATURDAY = new Set("AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY".split(" "));
 const WATCHED = ["value", "min", "max", "disabled", "readonly"];
+/** Regions whose weekend is Friday alone, or Friday and Saturday, for browsers that cannot tell. Others rest on Saturday
+ * and Sunday. */
+const FRIDAY = new Set(["IR", "AF"]);
+const FRIDAY_SATURDAY = new Set("AE BH DZ EG IQ JO KW LY OM QA SA SD SY YE".split(" "));
 
 let ids = 0;
 
@@ -90,14 +99,41 @@ function months(locale: string): {
   return { day, start, next, shift };
 }
 
+/** The weekdays of the weekend, 0 for Sunday. */
+function weekend(locale: string): number[] {
+  try {
+    const intl = new Intl.Locale(locale) as Intl.Locale & {
+      getWeekInfo?: () => { weekend: number[] };
+      weekInfo?: { weekend: number[] };
+    };
+    const info = intl.getWeekInfo?.() ?? intl.weekInfo;
+    if (info) return info.weekend.map((day) => day % 7);
+    const region = intl.maximize().region ?? "";
+    return FRIDAY.has(region) ? [5] : FRIDAY_SATURDAY.has(region) ? [5, 6] : [6, 0];
+  } catch {
+    return [6, 0];
+  }
+}
+
+interface Pane {
+  readonly header: HTMLElement;
+  readonly title: HTMLElement;
+  readonly grid: HTMLElement;
+  readonly weekdays: HTMLElement;
+  readonly weeks: HTMLElement;
+}
+
 /** Mount it on each calendar, or let `@abgin/ui/auto` do it. */
 export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
   name: "calendar",
   setup(element: HTMLElement, scope: Scope) {
     const doc = element.ownerDocument;
     const prefix = readPrefix(doc.documentElement);
-    const input = element.querySelector<HTMLInputElement>(":scope > input[type=date]");
+    const inputs = [...element.querySelectorAll<HTMLInputElement>(":scope > input[type=date]")];
+    const [input, last] = inputs;
     if (!element.classList.contains(`${prefix}calendar`) || !input) return;
+    /** The input of the end of a range, or null for one day. */
+    const end = last ?? null;
 
     const make = <K extends keyof HTMLElementTagNameMap>(
       tag: K,
@@ -109,22 +145,29 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       if (role) node.setAttribute("role", role);
       return node;
     };
-    const header = make("div", "header");
-    const title = make("span", "title");
-    title.id = `ab-calendar-${String(++ids)}`;
-    title.setAttribute("aria-live", "polite");
+    const pane = (): Pane => {
+      const header = make("div", "header");
+      const title = make("span", "title");
+      title.id = `ab-calendar-${String(++ids)}`;
+      title.setAttribute("aria-live", "polite");
+      header.append(title);
+      const grid = make("div", "grid", "grid");
+      grid.setAttribute("aria-labelledby", title.id);
+      if (end) grid.setAttribute("aria-multiselectable", "true");
+      const weekdays = make("div", "week", "row");
+      const weeks = make("div", "weeks", "rowgroup");
+      grid.append(weekdays, weeks);
+      return { header, title, grid, weekdays, weeks };
+    };
     const arrows = make("span", "");
     const previous = make("button", "button");
     const next = make("button", "button");
     previous.type = next.type = "button";
     arrows.append(previous, next);
-    header.append(title, arrows);
-    const grid = make("div", "grid", "grid");
-    grid.setAttribute("aria-labelledby", title.id);
-    const weekdays = make("div", "week", "row");
-    const weeks = make("div", "weeks", "rowgroup");
-    grid.append(weekdays, weeks);
-    element.append(header, grid);
+    const panes = [pane()];
+    const first = panes[0] as Pane;
+    first.header.append(arrows);
+    element.append(first.header, first.grid);
     element.setAttribute(CALENDAR_ATTRIBUTE, "");
 
     // The calendar is named by its input, so a screen reader hears what the date is for.
@@ -135,8 +178,10 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       element.setAttribute("aria-label", name);
     }
     scope.onDispose(() => {
-      header.remove();
-      grid.remove();
+      for (const { header, grid } of panes) {
+        header.remove();
+        grid.remove();
+      }
       element.removeAttribute(CALENDAR_ATTRIBUTE);
       if (disabledByInput) element.removeAttribute("aria-disabled");
       if (named && name) {
@@ -159,28 +204,63 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
 
     let locale = localeOf(element);
     let calc = months(locale);
-    /** The first day of the month on show, and the day that takes the focus in it. */
+    const count = (): number => Math.min(3, Math.max(1, Number(element.dataset["months"]) || 1));
+    /** The first day of the first month on show, and the day that takes the focus. */
     let view = calc.start(clamp(parse(input.value) ?? today()));
     let active = clamp(parse(input.value) ?? today());
     let value = input.value;
+    let endValue = end?.value ?? "";
+    /** The day under the pointer or the focus, where a range would end. */
+    let hover: number | null = null;
+    /** The first day after the months on show. */
+    const after = (): number => {
+      let to = view;
+      for (let i = 0; i < count(); i++) to = calc.next(to);
+      return to;
+    };
 
     const day = (ms: number): HTMLButtonElement | null =>
-      weeks.querySelector<HTMLButtonElement>(`[data-date="${iso(ms)}"]`);
+      element.querySelector<HTMLButtonElement>(`[data-date="${iso(ms)}"]`);
+    /** Whether a day cannot be chosen, though it is in range: a date or a weekday the page blocks. */
+    const blocked = (): ((ms: number) => boolean) => {
+      const dates = new Set((element.dataset["disabledDates"] ?? "").split(/[\s,]+/).filter(Boolean));
+      const listed = element.dataset["disabledDays"] ?? "";
+      const days = new Set(
+        listed === "weekend"
+          ? weekend(locale)
+          : listed
+              .split(/[\s,]+/)
+              .filter(Boolean)
+              .map(Number),
+      );
+      return (ms) => dates.has(iso(ms)) || days.has(new Date(ms).getUTCDay());
+    };
 
     /** Whether aria-disabled on the calendar comes from its disabled input, and not from the page. */
     let disabledByInput = false;
-    /** Marks the chosen day, today, the days out of range, and the one Tab reaches. */
+    /** Marks the chosen days, the band of a range, today, the days you cannot choose, and the one Tab reaches. */
     const paint = (): void => {
       const chosen = parse(input.value);
+      const until = end
+        ? (parse(end.value) ?? (chosen !== null && hover !== null && hover > chosen ? hover : null))
+        : null;
       const now = today();
       const [min, max] = bounds();
       const off = input.disabled;
-      for (const button of weeks.querySelectorAll<HTMLButtonElement>("[data-date]")) {
+      const no = blocked();
+      element.toggleAttribute("data-preview", !!end && chosen !== null && !end.value && until !== null);
+      for (const button of element.querySelectorAll<HTMLButtonElement>("[data-date]")) {
         const ms = parse(button.dataset["date"] ?? "") ?? 0;
-        button.parentElement?.setAttribute("aria-selected", String(ms === chosen));
+        const cell = button.parentElement;
+        const edge = ms === chosen || (until !== null && ms === until && !!end?.value);
+        // The ends are what is chosen; the days between are the band, which the summary of a date field says in words.
+        cell?.setAttribute("aria-selected", String(edge));
+        if (end && chosen !== null && until !== null && ms >= chosen && ms <= until)
+          cell?.setAttribute("data-range", ms === chosen ? "start" : ms === until ? "end" : "between");
+        else cell?.removeAttribute("data-range");
         if (ms === now) button.setAttribute("aria-current", "date");
         else button.removeAttribute("aria-current");
-        if (ms < min || ms > max) button.setAttribute("aria-disabled", "true");
+        if (ms < min || ms > max || no(ms)) button.setAttribute("aria-disabled", "true");
         else button.removeAttribute("aria-disabled");
         button.tabIndex = ms === active ? 0 : -1;
         button.disabled = off;
@@ -193,99 +273,149 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
         element.removeAttribute("aria-disabled");
         disabledByInput = false;
       }
-      const end = calc.next(view);
       previous.disabled = next.disabled = off;
       if (view <= min) previous.setAttribute("aria-disabled", "true");
       else previous.removeAttribute("aria-disabled");
-      if (end > max) next.setAttribute("aria-disabled", "true");
+      if (after() > max) next.setAttribute("aria-disabled", "true");
       else next.removeAttribute("aria-disabled");
     };
 
-    /** Draws the month on show; a new month slides in from the side it comes from. */
+    /** The months on show: one pane each; with more than one, the arrow on to the next month sits on the last one. */
+    const arrange = (): void => {
+      const n = count();
+      while (panes.length < n) {
+        const added = pane();
+        (panes.at(-1) as Pane).grid.after(added.header, added.grid);
+        panes.push(added);
+      }
+      while (panes.length > n) {
+        const gone = panes.pop() as Pane;
+        gone.header.remove();
+        gone.grid.remove();
+      }
+      if (n > 1) {
+        const lastHeader = (panes.at(-1) as Pane).header;
+        if (next.parentElement !== lastHeader) {
+          const holder = make("span", "");
+          holder.append(next);
+          lastHeader.append(holder);
+        }
+      } else if (next.parentElement !== arrows) {
+        next.parentElement?.remove();
+        arrows.append(next);
+      }
+    };
+
+    /** Draws the months on show; a new month slides in from the side it comes from. */
     const build = (way?: "next" | "previous"): void => {
-      const first = firstDay(locale);
-      const end = calc.next(view);
-      if (active < view || active >= end) {
+      arrange();
+      const firstWeekday = firstDay(locale);
+      const stop = after();
+      if (active < view || active >= stop) {
         const chosen = parse(input.value);
         const now = today();
         active = clamp(
-          chosen !== null && chosen >= view && chosen < end ? chosen : now >= view && now < end ? now : view,
+          chosen !== null && chosen >= view && chosen < stop ? chosen : now >= view && now < stop ? now : view,
         );
       }
       const text = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat =>
         new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options });
       const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-      title.textContent = text({ month: "long", year: "numeric" }).format(view);
       previous.setAttribute("aria-label", relative.format(-1, "month"));
       next.setAttribute("aria-label", relative.format(1, "month"));
 
       // Short names of the weekdays, or single letters where short ones are long, as in Persian.
       const sunday = 3 * DAY;
-      const order = Array.from({ length: 7 }, (_, i) => sunday + ((first + i) % 7) * DAY);
+      const order = Array.from({ length: 7 }, (_, i) => sunday + ((firstWeekday + i) % 7) * DAY);
       const short = order.map((ms) => text({ weekday: "short" }).format(ms));
-      const names = short.every((name) => name.length <= 4)
+      const names = short.every((label) => label.length <= 4)
         ? short
         : order.map((ms) => text({ weekday: "narrow" }).format(ms));
       const long = text({ weekday: "long" });
-      weekdays.replaceChildren(
-        ...order.map((ms, i) => {
-          const cell = make("span", "weekday", "columnheader");
-          cell.textContent = names[i] ?? "";
-          cell.setAttribute("aria-label", long.format(ms));
-          return cell;
-        }),
-      );
-
       const number = text({ day: "numeric" });
       const full = text({ dateStyle: "full" });
-      const lead = (new Date(view).getUTCDay() - first + 7) % 7;
-      const count = Math.round((end - view) / DAY);
-      const rows: HTMLElement[] = [];
-      for (let i = 0; i < Math.ceil((lead + count) / 7) * 7; i++) {
-        if (i % 7 === 0) rows.push(make("div", "week", "row"));
-        const cell = make("span", "", "gridcell");
-        const n = i - lead;
-        if (n >= 0 && n < count) {
-          const ms = view + n * DAY;
-          const button = make("button", "day");
-          button.type = "button";
-          button.dataset["date"] = iso(ms);
-          button.textContent = number.formatToParts(ms).find((part) => part.type === "day")?.value ?? "";
-          button.setAttribute("aria-label", full.format(ms));
-          cell.append(button);
+      const focused =
+        element.contains(doc.activeElement) && !!(doc.activeElement as HTMLElement | null)?.dataset["date"];
+      let month = view;
+      for (const { title, weekdays, weeks } of panes) {
+        const ends = calc.next(month);
+        title.textContent = text({ month: "long", year: "numeric" }).format(month);
+        weekdays.replaceChildren(
+          ...order.map((ms, i) => {
+            const cell = make("span", "weekday", "columnheader");
+            cell.textContent = names[i] ?? "";
+            cell.setAttribute("aria-label", long.format(ms));
+            return cell;
+          }),
+        );
+        const lead = (new Date(month).getUTCDay() - firstWeekday + 7) % 7;
+        const days = Math.round((ends - month) / DAY);
+        const rows: HTMLElement[] = [];
+        for (let i = 0; i < Math.ceil((lead + days) / 7) * 7; i++) {
+          if (i % 7 === 0) rows.push(make("div", "week", "row"));
+          const cell = make("span", "", "gridcell");
+          const n = i - lead;
+          if (n >= 0 && n < days) {
+            const ms = month + n * DAY;
+            const button = make("button", "day");
+            button.type = "button";
+            button.dataset["date"] = iso(ms);
+            button.textContent = number.formatToParts(ms).find((part) => part.type === "day")?.value ?? "";
+            button.setAttribute("aria-label", full.format(ms));
+            cell.append(button);
+          }
+          rows.at(-1)?.append(cell);
         }
-        rows.at(-1)?.append(cell);
-      }
-      const focused = weeks.contains(doc.activeElement);
-      weeks.replaceChildren(...rows);
-      weeks.removeAttribute(CALENDAR_ATTRIBUTE);
-      if (way) {
-        // Read the layout once, so the animation starts again when the months change quickly.
-        weeks.getBoundingClientRect();
-        weeks.setAttribute(CALENDAR_ATTRIBUTE, way);
+        weeks.replaceChildren(...rows);
+        weeks.removeAttribute(CALENDAR_ATTRIBUTE);
+        if (way) {
+          // Read the layout once, so the animation starts again when the months change quickly.
+          weeks.getBoundingClientRect();
+          weeks.setAttribute(CALENDAR_ATTRIBUTE, way);
+        }
+        month = ends;
       }
       paint();
       if (focused) day(active)?.focus();
     };
+    const onDay = (event: Event): number | null => {
+      const button = (event.target as Element).closest<HTMLButtonElement>("[data-date]");
+      return button && element.contains(button) ? parse(button.dataset["date"] ?? "") : null;
+    };
     // The day you focus, by Tab, a click, or a script, is where the keys go on from.
-    scope.listen(weeks, "focusin", (event) => {
-      const ms = parse((event.target as HTMLElement).dataset["date"] ?? "");
-      if (ms === null || ms === active) return;
+    scope.listen(element, "focusin", (event) => {
+      const ms = onDay(event);
+      if (ms === null) return;
+      if (end) hover = ms;
+      if (ms === active && !end) return;
       active = ms;
       paint();
     });
-    scope.listen(weeks, "animationend", () => {
-      weeks.removeAttribute(CALENDAR_ATTRIBUTE);
+    scope.listen(element, "animationend", (event) => {
+      const target = event.target as Element;
+      if (target.classList.contains(`${prefix}calendar-weeks`)) target.removeAttribute(CALENDAR_ATTRIBUTE);
     });
+    // While only the start of a range is chosen, the day under the pointer shows where it would end.
+    if (end) {
+      scope.listen(element, "pointerover", (event) => {
+        const ms = onDay(event);
+        if (ms === null || ms === hover) return;
+        hover = ms;
+        if (input.value && !end.value) paint();
+      });
+      scope.listen(element, "pointerleave", () => {
+        hover = null;
+        if (input.value && !end.value) paint();
+      });
+    }
 
-    /** Moves the focus to a day, turning the month if it is in another one. */
+    /** Moves the focus to a day, turning the months if it is not on show. */
     const go = (ms: number): void => {
       const target = clamp(ms);
-      const start = calc.start(target);
       active = target;
-      if (start !== view) {
-        const way = start > view ? "next" : "previous";
-        view = start;
+      if (target < view || target >= after()) {
+        const way = target > view ? "next" : "previous";
+        view = way === "next" ? calc.start(calc.shift(target, 1 - count())) : calc.start(target);
         build(way);
       } else paint();
       day(target)?.focus();
@@ -295,7 +425,10 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
     const turn = (by: number): void => {
       const start = by > 0 ? calc.next(view) : calc.start(view - DAY);
       const [min, max] = bounds();
-      if (start > max || calc.next(start) <= min) return;
+      // The last month that would show must start by max, and the first one end after min.
+      let lastStart = start;
+      for (let i = 1; i < count(); i++) lastStart = calc.next(lastStart);
+      if (lastStart > max || calc.next(start) <= min) return;
       view = start;
       active = calc.shift(active, by);
       build(by > 0 ? "next" : "previous");
@@ -307,27 +440,41 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       if (!next.hasAttribute("aria-disabled")) turn(1);
     });
 
-    /** Sets the input to a day, as choosing it on a phone does. */
+    const set = (field: HTMLInputElement, date: string): void => {
+      if (field.value === date) return;
+      field.value = date;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    /** Sets the input to a day, as choosing it on a phone does; in a range, the start and then the end. */
     const choose = (ms: number): void => {
       if (input.disabled || input.readOnly) return;
       active = ms;
       const date = iso(ms);
-      if (input.value !== date) {
-        input.value = value = date;
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-        input.dispatchEvent(new Event("change", { bubbles: true }));
+      const from = parse(input.value);
+      if (!end) {
+        value = date;
+        set(input, date);
+      } else if (from === null || end.value || ms < from) {
+        value = date;
+        endValue = "";
+        set(end, "");
+        set(input, date);
+      } else {
+        endValue = date;
+        set(end, date);
       }
       paint();
     };
-    scope.listen(weeks, "click", (event) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>("[data-date]");
-      const ms = parse(button?.dataset["date"] ?? "");
-      if (button && ms !== null && !button.hasAttribute("aria-disabled")) choose(ms);
+    scope.listen(element, "click", (event) => {
+      const ms = onDay(event);
+      const button = (event.target as Element).closest("[data-date]");
+      if (ms !== null && button && !button.hasAttribute("aria-disabled")) choose(ms);
     });
 
-    scope.listen(weeks, "keydown", (event) => {
+    scope.listen(element, "keydown", (event) => {
       const key = event as KeyboardEvent;
-      if (key.altKey || key.ctrlKey || key.metaKey || !(key.target as Element).closest("[data-date]")) return;
+      if (key.altKey || key.ctrlKey || key.metaKey || onDay(event) === null) return;
       const rtl = directionOf(element) === "rtl";
       const column = (new Date(active).getUTCDay() - firstDay(locale) + 7) % 7;
       const moves: Record<string, () => number> = {
@@ -346,7 +493,7 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       go(move());
     });
 
-    // The input changed from elsewhere: a script, a form that was reset, new limits. The calendar shows its month.
+    // The inputs changed from elsewhere: a script, a form that was reset, new limits. The calendar shows their month.
     const sync = (): void => {
       let month = view;
       const lang = localeOf(element);
@@ -358,15 +505,27 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       if (input.value !== value) {
         value = input.value;
         active = parse(value) ?? active;
+      } else if (end && end.value !== endValue) {
+        endValue = end.value;
+        active = parse(endValue) ?? active;
       }
-      if (calc.start(active) === month) paint();
+      if (active >= month && active < after() && panes.length === count()) paint();
       else {
         view = calc.start(active);
         build();
       }
     };
-    scope.track(new MutationObserver(sync)).observe(input, { attributeFilter: WATCHED });
-    scope.listen(input, "change", sync);
+    for (const field of inputs.slice(0, 2)) {
+      scope.track(new MutationObserver(sync)).observe(field, { attributeFilter: WATCHED });
+      scope.listen(field, "change", sync);
+    }
+    scope
+      .track(
+        new MutationObserver(() => {
+          build();
+        }),
+      )
+      .observe(element, { attributeFilter: ["data-disabled-dates", "data-disabled-days", "data-months"] });
     if (input.form)
       scope.listen(input.form, "reset", () => {
         setTimeout(sync);

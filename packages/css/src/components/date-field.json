@@ -1,0 +1,21 @@
+{
+  "name": "date-field",
+  "base": "date-field",
+  "category": "forms",
+  "native": "<input type=\"date\">, two for a range, or <input type=\"time\">",
+  "optional": true,
+  "parts": ["button", "box", "part", "dash", "panel", "presets", "foot", "summary", "times", "time"],
+  "exceptions": {
+    "color": "The field takes the colors of an input, such as input-primary, and the calendar its own.",
+    "size": "The field takes the sizes of an input, such as input-sm. The panel has one size, like a menu."
+  },
+  "javascript": "optional",
+  "module": "date-field",
+  "requires": ["button", "calendar", "input"],
+  "surfaces": [
+    {
+      "selector": ".date-field-panel",
+      "role": "overlay"
+    }
+  ]
+}
