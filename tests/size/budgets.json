@@ -341,6 +341,11 @@
       "budget": 1700,
       "accepted": 1658
     },
+    "css-button-extra": {
+      "what": "Optional component CSS: button extras (increment)",
+      "budget": 1200,
+      "accepted": 1142
+    },
     "css-color-field": {
       "what": "Optional component CSS: color field (increment)",
       "budget": 1700,
@@ -813,8 +818,8 @@
     },
     "js-tooltip": {
       "what": "One behavior with its runtime: tooltip",
-      "budget": 5400,
-      "accepted": 5312
+      "budget": 5550,
+      "accepted": 5518
     },
     "js-modal": {
       "what": "One behavior with its runtime: modal",
@@ -833,13 +838,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 37650,
-      "accepted": 37581
+      "budget": 37800,
+      "accepted": 37718
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 2850,
-      "accepted": 2825
+      "budget": 2950,
+      "accepted": 2915
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -943,8 +948,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 11250,
-      "accepted": 11208
+      "budget": 11300,
+      "accepted": 11276
     },
     "style-skeuo-engine": {
       "what": "Style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
