@@ -15,7 +15,7 @@
 }
 
 /* Opening, Skeuo: a small backlit label that flickers on, quick and firm. It doesn't grow or travel: its light comes on
-   in two short flickers, an easing that goes up and down. With reduced motion it only fades in. */
+   in two short flickers, an easing that goes up and down. With reduced motion it is just there, as everything is. */
 @layer abgin.design {
   [data-design="skeuo"] .tooltip {
     --ab-tooltip-grow: 1;
@@ -23,15 +23,5 @@
     --ab-tooltip-blur: 0px;
     --ab-tooltip-fade-duration: var(--ab-duration-normal);
     --ab-tooltip-fade-ease: linear(0, 0.9 12%, 0.15 24%, 1 42%, 0.5 56%, 1 70%, 1);
-  }
-  [data-design="skeuo"][data-motion="reduced"] .tooltip {
-    --ab-tooltip-fade-duration: var(--ab-duration-fast);
-    --ab-tooltip-fade-ease: var(--ab-ease-standard);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-design="skeuo"] .tooltip {
-      --ab-tooltip-fade-duration: var(--ab-duration-fast);
-      --ab-tooltip-fade-ease: var(--ab-ease-standard);
-    }
   }
 }

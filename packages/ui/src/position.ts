@@ -178,6 +178,12 @@ function anchorsMixed(doc: Document): boolean {
   return works;
 }
 
+/**
+ * Whether the browser places content beside its anchor on the inline axis, learnt once a document from the first such
+ * content, a frame after it was placed: Firefox 159 moves it to the top of the viewport once it weighs its fallbacks.
+ */
+const beside = new WeakMap<Document, boolean>();
+
 export interface AnchorOptions {
   readonly fallback: Placement;
   /** Gap in CSS px, for the script (default: the block or inline margin the stylesheet gives the panel, 6). */
@@ -225,31 +231,46 @@ export function anchorTo(floating: HTMLElement, anchor: HTMLElement, scope: Scop
       clear(floating);
     });
   });
-  if (!supportsAnchors()) {
+  const inline = parsePlacement(
+    floating.getAttribute(`data-${readPrefix(doc.documentElement)}placement`),
+    options.fallback,
+  ).side.startsWith("inline");
+  if (!supportsAnchors() || (inline && beside.get(doc) === false)) {
     byScript(floating, anchor, scope, options);
-    grow();
-    return;
-  }
-  if (anchorsMixed(doc)) {
-    byBrowser(floating, anchor, scope, options);
     grow();
     return;
   }
   let own: Scope | null = null;
   let same: boolean | null = null;
   const choose = (): void => {
-    const now = directionOf(floating.parentElement ?? floating) === directionOf(doc.documentElement);
+    const now =
+      anchorsMixed(doc) || directionOf(floating.parentElement ?? floating) === directionOf(doc.documentElement);
     if (now === same) return;
     same = now;
     own?.dispose();
     own = scope.child();
-    (same ? byBrowser : byScript)(floating, anchor, own, options);
+    (same && !(inline && beside.get(doc) === false) ? byBrowser : byScript)(floating, anchor, own, options);
     grow();
   };
   choose();
   scope
     .track(new MutationObserver(choose))
     .observe(doc.documentElement, { subtree: true, attributes: true, attributeFilter: ["dir"] });
+  const view = doc.defaultView;
+  if (!inline || beside.has(doc) || !view) return;
+  // The first content beside its anchor in this document: is it there a frame later?
+  view.requestAnimationFrame(() => {
+    if (scope.disposed || !floating.isConnected || !same) return;
+    const a = anchor.getBoundingClientRect();
+    const p = floating.getBoundingClientRect();
+    const works = p.bottom > a.top && p.top < a.bottom;
+    beside.set(doc, works);
+    if (works) return;
+    own?.dispose();
+    own = scope.child();
+    byScript(floating, anchor, own, options);
+    grow();
+  });
 }
 
 function byBrowser(floating: HTMLElement, anchor: HTMLElement, scope: Scope, { implicit }: AnchorOptions): void {
