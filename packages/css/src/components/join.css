@@ -5,6 +5,11 @@
   .join {
     display: inline-flex;
     max-inline-size: 100%;
+    gap: var(--ab-join-gap, revert-layer);
+    padding: var(--ab-join-padding, revert-layer);
+    border-radius: var(--ab-join-radius, revert-layer);
+    background-color: var(--ab-join-fill, revert-layer);
+    box-shadow: var(--ab-join-depth, revert-layer);
   }
   .join-vertical {
     flex-direction: column;
@@ -12,16 +17,17 @@
 
   .join-item {
     min-inline-size: 0;
+    border-radius: var(--ab-join-item-radius, revert-layer);
   }
 
   /* @include join-corners */
 
   /* Two fills next to each other need a line between them; bordered items have one. */
   .join:where(:not(.join-vertical)) > .join-item:where(.btn:not(.btn-outline, :nth-last-child(1 of .join-item))) {
-    border-inline-end-color: color-mix(in oklab, currentcolor 25%, transparent);
+    border-inline-end-color: var(--ab-join-item-edge, color-mix(in oklab, currentcolor 25%, transparent));
   }
   .join-vertical > .join-item:where(.btn:not(.btn-outline, :nth-last-child(1 of .join-item))) {
-    border-block-end-color: color-mix(in oklab, currentcolor 25%, transparent);
+    border-block-end-color: var(--ab-join-item-edge, color-mix(in oklab, currentcolor 25%, transparent));
   }
 
   /* A size for all items; an item's own size wins. */

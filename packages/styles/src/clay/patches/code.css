@@ -2,29 +2,29 @@
 
 @layer abgin.design {
   [data-style="clay"] .code-block {
-    padding: calc(var(--ab-space) * 2);
-    background-color: var(--cl-slab);
-    box-shadow: var(--cl-puff);
+    --ab-code-block-padding: calc(var(--ab-space) * 2);
+    --ab-code-block-fill: var(--cl-slab);
+    --ab-code-block-depth: var(--cl-puff);
   }
   [data-style="clay"] .code-caption {
-    border-block-end-color: transparent;
-    background-color: transparent;
+    --ab-code-caption-line: transparent;
+    --ab-code-caption-fill: transparent;
   }
   [data-style="clay"] .code-scroll {
-    border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
-    background-color: var(--cl-well);
-    box-shadow: var(--cl-sink-sm);
+    --ab-code-scroll-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    --ab-code-scroll-fill: var(--cl-well);
+    --ab-code-scroll-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] .code-inline {
-    background-color: var(--cl-well);
-    box-shadow: var(--cl-sink-sm);
+    --ab-code-inline-fill: var(--cl-well);
+    --ab-code-inline-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] .code-line-highlight {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
+    --ab-code-line-highlight-fill: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
   }
   @media not (forced-colors: active) {
     [data-style="clay"] .code-block {
-      border-color: transparent;
+      --ab-code-block-edge: transparent;
     }
   }
 }

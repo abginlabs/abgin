@@ -2,6 +2,24 @@
    buttons where the page changes in place; aria-current="page" marks the current one, aria-disabled="true" an end. */
 
 @layer abgin.components {
+  .pagination :is(a, button),
+  .pagination [aria-current="page"] {
+    background-image: var(--ab-pagination-item-face, revert-layer);
+  }
+  .pagination :is(a, button) {
+    --ab-pagination-item-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-pagination-item-motion: var(--ab-pagination-item-motion);
+    box-shadow: var(--ab-pagination-item-depth, revert-layer);
+    transform-origin: var(--ab-pagination-item-origin, revert-layer);
+    /* Standard: it changes at once. */
+    transition: var(
+      --ab-private-pagination-item-motion,
+      background-color calc(0 * var(--ab-duration-fast) * var(--ab-motion-scale))
+    );
+  }
+  .pagination :is(a, button):not(:disabled, [aria-disabled="true"]):active {
+    scale: var(--ab-pagination-item-scale, revert-layer);
+  }
   .pagination {
     --ab-pagination-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-pagination-font-size: var(--ab-private-text, var(--ab-control-text-md));
@@ -29,9 +47,9 @@
     margin: 0;
     padding-block: 0;
     padding-inline: calc(var(--ab-space) * 2);
-    border: var(--ab-border-width) solid transparent;
+    border: var(--ab-border-width) solid var(--ab-pagination-item-edge, transparent);
     border-radius: var(--ab-radius-control);
-    background-color: transparent;
+    background-color: var(--ab-pagination-item-fill, transparent);
     color: var(--ab-color-base-content);
     text-shadow: var(--ab-text-halo, none);
     font: var(--ab-weight-medium) var(--ab-pagination-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
@@ -46,21 +64,27 @@
       > :where(ul, ol)
       > :where(li)
       > :where(a[href], button):where(:hover:not(:disabled, [aria-disabled="true"], [aria-current="page"])) {
-      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+      background-color: var(
+        --ab-pagination-item-fill,
+        color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent)
+      );
     }
   }
   .pagination
     > :where(ul, ol)
     > :where(li)
     > :where(a[href], button):where(:active:not(:disabled, [aria-disabled="true"], [aria-current="page"])) {
-    background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+    background-color: var(
+      --ab-pagination-item-fill,
+      color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent)
+    );
   }
   .pagination > :where(ul, ol) > :where(li) > :where([aria-current="page"]) {
-    border-color: var(--ab-pagination-color, var(--ab-color-primary));
+    border-color: var(--ab-pagination-item-edge, var(--ab-pagination-color, var(--ab-color-primary)));
     background-color: var(--ab-pagination-color, var(--ab-color-primary));
     color: var(--ab-pagination-content, var(--ab-color-primary-content));
     text-shadow: none;
-    font-weight: var(--ab-weight-bold);
+    font-weight: var(--ab-pagination-current-weight, var(--ab-weight-bold));
   }
 
   /* The color of the current page. */

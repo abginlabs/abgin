@@ -2,7 +2,7 @@
 
 @layer abgin.design {
   [data-style="clay"] .display-text {
-    text-shadow:
+    --ab-display-text-ink-shadow:
       calc(-1px * var(--cl-sx)) calc(-1px * var(--cl-sy)) 0 var(--cl-hi),
       calc(2px * var(--cl-sx)) calc(3px + 2px * var(--cl-sy)) 6px var(--cl-drop);
   }

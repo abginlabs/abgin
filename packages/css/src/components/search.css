@@ -3,6 +3,10 @@
    there is text, and clears the field without a script, because it resets its form. */
 
 @layer abgin.components {
+  /* Pressed, a style can give it a motion of its own (Clay wobbles it); unset, nothing moves. */
+  .search:where(:active:not(:disabled, :has(:disabled, button:active))) {
+    animation: var(--ab-search-press-motion, none calc(0 * var(--ab-duration-fast)));
+  }
   /* @include field-look */
 
   .search {
@@ -56,6 +60,7 @@
     inline-size: var(--ab-icon-size);
     block-size: var(--ab-icon-size);
     pointer-events: none;
+    color: var(--ab-search-icon-ink, revert-layer);
   }
 
   .search-input {

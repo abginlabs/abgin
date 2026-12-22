@@ -88,6 +88,7 @@
     flex: 1 1 var(--ab-hero-media-basis);
     min-inline-size: 0;
     max-inline-size: 100%;
+    box-shadow: var(--ab-hero-media-depth, revert-layer);
   }
   .hero-media:where(img, video, picture, svg) {
     display: block;

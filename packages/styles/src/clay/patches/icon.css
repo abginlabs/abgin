@@ -6,16 +6,16 @@
 
 @layer abgin.design {
   [data-style="clay"] svg:is(.icon, [aria-hidden="true"]) :is([stroke]:not([stroke="none"]), [stroke-width]) {
-    stroke-width: 2.4px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    --ab-icon-stroke-width: 2.4px;
+    --ab-icon-stroke-cap: round;
+    --ab-icon-stroke-join: round;
   }
   [data-style="clay"] :is(svg.icon, .icon > svg) {
-    filter: drop-shadow(0 1px 1px color-mix(in oklch, currentcolor 30%, transparent));
+    --ab-icon-filter: drop-shadow(0 1px 1px color-mix(in oklch, currentcolor 30%, transparent));
   }
   @media (forced-colors: active) {
     [data-style="clay"] :is(svg.icon, .icon > svg) {
-      filter: none;
+      --ab-icon-filter: none;
     }
   }
 }

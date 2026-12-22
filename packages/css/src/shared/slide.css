@@ -19,6 +19,8 @@
   initial-value: 0;
 }
 .NAME::before {
+  --ab-NAME-before-motion: initial; /* a style's motion for it (the Look Contract) */
+  --ab-private-NAME-before-motion: var(--ab-NAME-before-motion);
   --ab-private-NAME-lead: var(--ab-private-NAME-index);
   --ab-private-NAME-tail: var(--ab-private-NAME-index);
   /* How far apart the edges are, in slots: 0 at rest. */
@@ -34,9 +36,11 @@
         var(--ab-direction-sign)
     )
     0;
-  transition:
+  transition: var(
+    --ab-private-NAME-before-motion,
     opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
     --ab-private-NAME-lead calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
     --ab-private-NAME-tail calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
-    --ab-private-NAME-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    --ab-private-NAME-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+  );
 }

@@ -5,6 +5,8 @@
 
   .radio {
     --ab-radio-radius: var(--ab-radius-pill);
+    transform-origin: var(--ab-radio-origin, revert-layer);
+    background-image: var(--ab-radio-face, revert-layer);
   }
   .radio::before {
     border-radius: var(--ab-radius-pill);

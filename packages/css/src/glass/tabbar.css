@@ -22,13 +22,16 @@
   .tabbar::before {
     --ab-private-lens-amount: var(--ab-private-tabbar-moving);
 
-    background-color: color-mix(
-      in oklab,
-      var(--ab-private-lens-fill)
-        calc(var(--ab-private-tabbar-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 100%),
-      var(--ab-tabbar-lens)
+    background-color: var(
+      --ab-tabbar-before-fill,
+      color-mix(
+        in oklab,
+        var(--ab-private-lens-fill)
+          calc(var(--ab-private-tabbar-moving) * var(--ab-private-gw) * var(--ab-private-transparent) * 100%),
+        var(--ab-tabbar-lens)
+      )
     );
-    box-shadow: var(--ab-private-lens-edge, none);
+    box-shadow: var(--ab-tabbar-before-depth, var(--ab-private-lens-edge, none));
     scale: calc((1 + var(--ab-private-lens-scale)) / 2) var(--ab-private-lens-scale);
   }
 }

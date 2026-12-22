@@ -33,9 +33,13 @@
     gap: var(--ab-calendar-gap);
     box-sizing: border-box;
     max-inline-size: min(100%, var(--ab-calendar-max));
-    padding: var(--ab-private-region-room, 0);
+    padding: var(--ab-calendar-padding, var(--ab-private-region-room, 0));
     color: var(--ab-color-base-content);
     font: var(--ab-weight-regular) var(--ab-type-body-size) / var(--ab-type-body-leading) var(--ab-font-sans);
+    padding-inline: var(--ab-calendar-padding-inline, revert-layer);
+    border-radius: var(--ab-calendar-radius, revert-layer);
+    background-color: var(--ab-calendar-fill, revert-layer);
+    box-shadow: var(--ab-calendar-depth, revert-layer);
   }
   .calendar:where([data-abgin-calendar]) > :where(input[type="date"]) {
     display: none;
@@ -143,8 +147,11 @@
     padding: 0;
     border: 0;
     border-radius: var(--ab-radius-pill);
-    background-color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-calendar-press), transparent);
-    color: inherit;
+    background-color: var(
+      --ab-calendar-day-fill,
+      color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-calendar-press), transparent)
+    );
+    color: var(--ab-calendar-day-ink, inherit);
     font: inherit;
     font-size: var(--ab-type-title-3-size);
     font-variant-numeric: tabular-nums;
@@ -153,15 +160,17 @@
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    box-shadow: var(--ab-calendar-day-depth, revert-layer);
+    background-image: var(--ab-calendar-day-face, revert-layer);
   }
   .calendar-day:where([aria-current="date"]) {
-    color: var(--ab-calendar-text);
+    color: var(--ab-calendar-day-ink, var(--ab-calendar-text));
     font-weight: var(--ab-weight-semibold);
   }
   /* The chosen day fills with the color, as a chosen chip does. */
   :where([aria-selected="true"]) > .calendar-day {
-    background-color: var(--ab-calendar-color);
-    color: var(--ab-calendar-content);
+    background-color: var(--ab-calendar-day-fill, var(--ab-calendar-color));
+    color: var(--ab-calendar-day-ink, var(--ab-calendar-content));
     font-weight: var(--ab-weight-semibold);
   }
   @media (hover: hover) {
@@ -238,7 +247,7 @@
 
   /* A day before min or after max, or one the page blocks, shows, but you cannot choose it. */
   .calendar-day:where([aria-disabled="true"]) {
-    color: color-mix(in oklab, var(--ab-color-base-content) 35%, transparent);
+    color: var(--ab-calendar-day-ink, color-mix(in oklab, var(--ab-color-base-content) 35%, transparent));
     cursor: not-allowed;
   }
 

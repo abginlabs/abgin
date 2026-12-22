@@ -13,6 +13,10 @@
    time. Without it, the buttons stay hidden and a mouse gets a thin scroll bar instead. */
 
 @layer abgin.components {
+  /* Under any component the item also is (a card), so that one's own shadow stays. */
+  :where(.carousel-item) {
+    box-shadow: var(--ab-carousel-item-depth, revert-layer);
+  }
   .carousel {
     --ab-carousel-size: 100%;
     --ab-carousel-gap: var(--ab-gap-group);

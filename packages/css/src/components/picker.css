@@ -65,6 +65,9 @@
     font: var(--ab-weight-regular) var(--ab-picker-text) / var(--ab-picker-row) var(--ab-font-sans);
     font-variant-numeric: tabular-nums;
     user-select: none;
+    box-shadow: var(--ab-picker-depth, revert-layer);
+    border-radius: var(--ab-picker-radius, revert-layer);
+    background-color: var(--ab-picker-fill, revert-layer);
   }
 
   /* The band: the row on it is the value. */
@@ -78,6 +81,7 @@
     border-radius: var(--ab-picker-band-radius);
     background-color: var(--ab-picker-band);
     pointer-events: none;
+    box-shadow: var(--ab-picker-before-depth, revert-layer);
   }
 
   .picker-wheel {

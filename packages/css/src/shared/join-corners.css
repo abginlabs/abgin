@@ -5,19 +5,19 @@
 }
 .join:where(:not(.join-vertical)) > .join-item:where(:not(:nth-child(1 of .join-item))) {
   border-inline-start-width: 0;
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
+  border-start-start-radius: var(--ab-join-item-radius, 0);
+  border-end-start-radius: var(--ab-join-item-radius, 0);
 }
 .join:where(:not(.join-vertical)) > .join-item:where(:not(:nth-last-child(1 of .join-item))) {
-  border-start-end-radius: 0;
-  border-end-end-radius: 0;
+  border-start-end-radius: var(--ab-join-item-radius, 0);
+  border-end-end-radius: var(--ab-join-item-radius, 0);
 }
 .join:where(.join-vertical) > .join-item:where(:not(:nth-child(1 of .join-item))) {
   border-block-start-width: 0;
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
+  border-start-start-radius: var(--ab-join-item-radius, 0);
+  border-start-end-radius: var(--ab-join-item-radius, 0);
 }
 .join:where(.join-vertical) > .join-item:where(:not(:nth-last-child(1 of .join-item))) {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+  border-end-start-radius: var(--ab-join-item-radius, 0);
+  border-end-end-radius: var(--ab-join-item-radius, 0);
 }

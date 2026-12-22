@@ -7,10 +7,9 @@
       inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px oklch(0% 0 0 / 0.18);
   }
   [data-style="clay"] .color-well:where([type="radio"])::after {
-    box-shadow: var(--ab-private-color-well-edge), var(--cl-puff-xs);
+    --ab-color-well-after-depth: var(--ab-private-color-well-edge), var(--cl-puff-xs);
   }
   [data-style="clay"] .color-well:where([type="color"]):not(:focus-visible) {
-    box-shadow: var(--cl-puff-sm);
-    background-clip: padding-box;
+    --ab-color-well-depth: var(--cl-puff-sm);
   }
 }

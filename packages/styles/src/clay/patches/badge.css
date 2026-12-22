@@ -3,9 +3,9 @@
 
 @layer abgin.design {
   [data-style="clay"] .badge {
-    border-color: transparent;
-    background-image: var(--cl-face-strong);
-    box-shadow:
+    --ab-badge-border: transparent;
+    --ab-badge-face: var(--cl-face-strong);
+    --ab-badge-depth:
       calc(1px * var(--cl-sx)) calc(1.5px + 1.5px * var(--cl-sy)) 6px -2px
         color-mix(in oklch, var(--ab-badge-bg) 75%, transparent),
       inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.55),
@@ -14,7 +14,7 @@
   /* Its sheen would be as wide as the words, so it has only the lit edge. */
   [data-style="clay"] .badge-soft {
     --ab-badge-bg: var(--cl-tint);
-    background-image: linear-gradient(
+    --ab-badge-soft-face: linear-gradient(
       var(--cl-face-angle),
       oklch(100% 0 0 / 0.16),
       oklch(100% 0 0 / 0) 40%,
@@ -23,6 +23,5 @@
   }
   [data-style="clay"] .badge-outline {
     --ab-badge-bg: var(--cl-white);
-    --ab-badge-border: transparent;
   }
 }

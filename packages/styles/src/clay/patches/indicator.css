@@ -4,8 +4,8 @@
 @layer abgin.design {
   [data-style="clay"] .indicator-item {
     --ab-indicator-ring: var(--cl-white);
-    background-image: var(--cl-face-strong);
-    box-shadow:
+    --ab-indicator-item-face: var(--cl-face-strong);
+    --ab-indicator-item-depth:
       0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring),
       calc(1px * var(--cl-sx)) calc(2px + 1px * var(--cl-sy)) 5px -1px var(--cl-drop);
   }

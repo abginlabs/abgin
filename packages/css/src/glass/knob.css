@@ -6,12 +6,11 @@
   /* @include lens */
 
   .knob[data-abgin-knob] .knob-input {
-    background-color: color-mix(
-      in oklab,
-      var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%),
-      var(--ab-knob-cap)
+    background-color: var(
+      --ab-knob-input-fill,
+      color-mix(in oklab, var(--ab-private-lens-fill) calc(var(--ab-private-gw) * 100%), var(--ab-knob-cap))
     );
-    box-shadow: var(--ab-private-lens-edge, var(--ab-knob-cap-shadow));
+    box-shadow: var(--ab-knob-input-depth, var(--ab-private-lens-edge, var(--ab-knob-cap-shadow)));
     backdrop-filter: var(--ab-private-lens-filter);
     transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }

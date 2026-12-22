@@ -10,9 +10,10 @@
     --cl-tone: var(--ab-segmented-color, var(--cl-white));
     --ab-private-segmented-thumb-edge: var(--cl-object);
     --cl-held: calc(1 - 0.05 * var(--ab-private-segmented-held, 0) * var(--ab-motion-scale));
-    background-image: var(--cl-face);
+    --ab-segmented-before-face: var(--cl-face);
     /* Held, it gives a little; dragged, it stretches with the speed of the drag (engine.ts). */
-    scale: calc(var(--cl-held) * var(--pack-stretch-x, 1)) calc(var(--cl-held) * var(--pack-stretch-y, 1));
+    --ab-segmented-before-scale: calc(var(--cl-held) * var(--pack-stretch-x, 1))
+      calc(var(--cl-held) * var(--pack-stretch-y, 1));
   }
   [data-style="clay"]
     .segmented:is(
@@ -25,7 +26,7 @@
       .segmented-error,
       .segmented-neutral
     )::before {
-    background-image: var(--cl-face-strong);
+    --ab-segmented-before-face: var(--cl-face-strong);
   }
   [data-style="clay"]
     .segmented:not(
@@ -39,7 +40,7 @@
       .segmented-neutral
     )
     > .segmented-item:has(> input:checked) {
-    color: color-mix(
+    --ab-segmented-item-ink: color-mix(
       in oklab,
       var(--cl-ink) calc(var(--cl-ink-all) - 39% * var(--ab-private-dark)),
       var(--ab-color-primary)
@@ -51,7 +52,7 @@
    and the trailing edge catches up on the snappy one. */
 @layer abgin.design {
   [data-style="clay"] .segmented::before {
-    transition:
+    --ab-segmented-before-motion:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       --ab-private-segmented-lead calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
         var(--ab-spring-bouncy),
@@ -69,14 +70,14 @@
 @layer abgin.design {
   @supports (anchor-scope: all) and (inline-size: abs(1px)) {
     [data-style="clay"] .segmented {
-      transition:
+      --ab-segmented-motion:
         --ab-private-segmented-lead calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
           var(--ab-spring-bouncy),
         --ab-private-segmented-tail calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
           var(--ab-spring-snappy);
     }
     [data-style="clay"] .segmented::before {
-      transition:
+      --ab-segmented-before-motion:
         opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
         --ab-private-segmented-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
           var(--ab-spring-snappy),

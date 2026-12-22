@@ -3,19 +3,19 @@
 
 @layer abgin.design {
   [data-style="clay"] .file-input::file-selector-button {
-    color: var(--ab-file-input-text, var(--ab-color-base-content));
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--cl-white);
-    background-image: var(--cl-face);
-    box-shadow: var(--cl-puff-xs);
+    --ab-file-input-button-ink: var(--ab-file-input-text, var(--ab-color-base-content));
+    --ab-file-input-button-radius: var(--ab-radius-pill);
+    --ab-file-input-button-fill: var(--cl-white);
+    --ab-file-input-button-face: var(--cl-face);
+    --ab-file-input-button-depth: var(--cl-puff-xs);
   }
   [data-style="clay"] .file-input-zone {
     --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-primary) 30%, transparent);
-    background-color: var(--cl-well);
-    box-shadow: var(--cl-sink);
+    --ab-file-input-zone-fill: var(--cl-well);
+    --ab-file-input-zone-depth: var(--cl-sink);
   }
   [data-style="clay"] .file-input-item {
-    background-color: var(--cl-white);
-    box-shadow: var(--cl-puff-xs);
+    --ab-file-input-item-fill: var(--cl-white);
+    --ab-file-input-item-depth: var(--cl-puff-xs);
   }
 }

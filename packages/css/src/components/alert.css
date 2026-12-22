@@ -2,6 +2,16 @@
    page from the start needs none. Icon, text, and actions are children. */
 
 @layer abgin.components {
+  /* The icon in front: a style may put it on a tile. */
+  .alert > :where(svg):first-child {
+    box-sizing: var(--ab-alert-icon-box-sizing, revert-layer);
+    padding: var(--ab-alert-icon-padding, revert-layer);
+    border-radius: var(--ab-alert-icon-radius, revert-layer);
+    background-color: var(--ab-alert-icon-fill, revert-layer);
+    background-image: var(--ab-alert-icon-face, revert-layer);
+    box-shadow: var(--ab-alert-icon-depth, revert-layer);
+    color: var(--ab-alert-icon-ink, revert-layer);
+  }
   .alert {
     --ab-alert-color: initial;
     --ab-private-alert-vivid: initial;
@@ -33,6 +43,7 @@
     font-size: var(--ab-alert-font-size);
     line-height: var(--ab-leading-normal);
     overflow-wrap: anywhere;
+    box-shadow: var(--ab-alert-depth, revert-layer);
   }
   .alert > :where(svg, img) {
     flex: none;

@@ -45,6 +45,7 @@
     pointer-events: none;
     user-select: none;
     animation: ab-skeleton calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
+    box-shadow: var(--ab-skeleton-depth, revert-layer);
   }
   /* What is inside keeps its size but doesn't show. */
   .skeleton * {

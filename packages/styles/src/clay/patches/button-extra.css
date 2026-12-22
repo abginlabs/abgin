@@ -14,11 +14,12 @@
      tint of its ink. */
   [data-style="clay"] .btn.btn-hold:is([data-saying="holding"]) {
     --cl-height: calc(1 - 0.8 * var(--ab-private-hold));
-    transform: scale(
+    --ab-btn-transform: scale(
       calc(1 + 0.07 * var(--ab-private-hold) * var(--ab-motion-scale)),
       calc(1 - 0.1 * var(--ab-private-hold) * var(--ab-motion-scale))
     );
-    transition: none;
+    --ab-control-motion: none;
+    --ab-control-motion-press: none;
   }
   [data-style="clay"] .btn.btn-hold:is([data-saying="done"]) {
     --ab-private-held-0: calc(1 + 0.07 * var(--ab-motion-scale)) calc(1 - 0.1 * var(--ab-motion-scale));
@@ -27,6 +28,6 @@
     --ab-private-held-2: calc(1 + 0.03 * var(--ab-motion-scale)) calc(1 - 0.04 * var(--ab-motion-scale));
     --ab-private-held-3: calc(1 - 0.01 * var(--ab-motion-scale)) calc(1 + 0.02 * var(--ab-motion-scale));
 
-    transform: none;
+    --ab-btn-transform: none;
   }
 }

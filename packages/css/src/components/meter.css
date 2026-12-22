@@ -57,6 +57,7 @@
     background: var(--ab-meter-track);
     overflow: hidden;
     vertical-align: middle;
+    box-shadow: var(--ab-meter-depth, revert-layer);
   }
 
   /* The bar. Chromium draws its own in the middle half of the meter; it gets all of it here. */
@@ -139,6 +140,7 @@
       #000 var(--ab-private-meter-hole)
     );
     transition: --ab-meter-value calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    box-shadow: var(--ab-meter-circle-depth, revert-layer);
   }
   .meter-circle::-webkit-meter-bar,
   .meter-circle::-webkit-meter-optimum-value,

@@ -2,14 +2,14 @@
 
 @layer abgin.design {
   [data-style="clay"] .page-control {
-    padding-inline: 0.25rem;
-    padding-block: 0;
-    margin-block: var(--ab-gap-tight);
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--cl-groove);
-    box-shadow: var(--cl-sink-sm);
+    --ab-page-control-padding-inline: 0.25rem;
+    --ab-page-control-padding-block: 0;
+    --ab-page-control-margin-block: var(--ab-gap-tight);
+    --ab-page-control-radius: var(--ab-radius-pill);
+    --ab-page-control-fill: var(--cl-groove);
+    --ab-page-control-depth: var(--cl-sink-sm);
   }
   [data-style="clay"] .page-control-dot[aria-current="true"]::before {
-    inline-size: calc(var(--ab-page-control-dot) * 1.75);
+    --ab-page-control-dot-before-inline-size: calc(var(--ab-page-control-dot) * 1.75);
   }
 }

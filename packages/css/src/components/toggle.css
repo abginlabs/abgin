@@ -46,6 +46,7 @@
     transition:
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    background-image: var(--ab-toggle-face, revert-layer);
   }
 
   .toggle::after {
@@ -77,6 +78,9 @@
       translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    background-image: var(--ab-toggle-before-face, revert-layer);
+    box-shadow: var(--ab-toggle-before-depth, revert-layer);
+    scale: var(--ab-toggle-before-scale, revert-layer);
   }
   .toggle:where(:checked) {
     --ab-private-toggle-at: 1;

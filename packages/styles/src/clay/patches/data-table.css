@@ -3,16 +3,13 @@
 
 @layer abgin.design {
   [data-style="clay"] .data-table {
-    border-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-data-table-radius: calc(var(--ab-radius-container) * 0.8);
     /* The columns that stay are solid, and wear what their row wears. */
     --ab-private-data-table-chosen: color-mix(in oklab, var(--ab-color-primary) 12%, var(--cl-slab));
-  }
-  [data-style="clay"] .data-table > :has(> table) {
-    border-radius: 0;
   }
   [data-style="clay"] .data-table table > thead > tr > * {
     --ab-private-data-table-under: color-mix(in oklab, var(--cl-well) 45%, var(--cl-slab));
 
-    background-color: var(--ab-private-data-table-under);
+    --ab-data-table-cell-fill: var(--ab-private-data-table-under);
   }
 }

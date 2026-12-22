@@ -6,6 +6,9 @@
    hears are the range input's own. */
 
 @layer abgin.components {
+  .knob[data-abgin-knob]::before {
+    box-shadow: var(--ab-knob-before-depth, revert-layer);
+  }
   .knob {
     --ab-knob-color: var(--ab-color-primary);
     --ab-private-knob-vivid: initial;
@@ -104,9 +107,13 @@
     border: 0;
     border-radius: var(--ab-radius-pill);
     background: var(--ab-knob-cap);
-    box-shadow:
+    background-color: var(--ab-knob-input-fill, var(--ab-knob-cap));
+    background-image: var(--ab-knob-input-face, none);
+    box-shadow: var(
+      --ab-knob-input-depth,
       var(--ab-knob-cap-shadow),
-      inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+      inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 12%, transparent)
+    );
     pointer-events: none;
   }
   .knob[data-abgin-knob] .knob-input::-webkit-slider-runnable-track {
@@ -128,7 +135,7 @@
     inline-size: var(--ab-private-knob-cap);
     block-size: var(--ab-private-knob-cap);
     border: 0;
-    border-radius: var(--ab-radius-pill);
+    border-radius: var(--ab-knob-thumb-radius, var(--ab-radius-pill));
     background: linear-gradient(var(--ab-knob-needle), var(--ab-knob-needle)) 50%
       calc(50% - var(--ab-knob-needle-from) - var(--ab-knob-needle-length) / 2) / var(--ab-knob-needle-width)
       var(--ab-knob-needle-length) no-repeat;
@@ -149,7 +156,7 @@
   /* The focus ring sits in the gap between the cap and the arc. */
   .knob[data-abgin-knob] .knob-input:focus-visible {
     outline-offset: calc(var(--ab-knob-gap) * 0.3);
-    box-shadow: var(--ab-knob-cap-shadow);
+    box-shadow: var(--ab-knob-input-depth, var(--ab-knob-cap-shadow));
   }
   .knob[data-abgin-knob]:has(.knob-input:disabled, .knob-input[aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);

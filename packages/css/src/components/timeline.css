@@ -60,9 +60,11 @@
     box-sizing: border-box;
     inline-size: var(--ab-timeline-dot);
     block-size: var(--ab-timeline-dot);
-    border: var(--ab-timeline-line) solid var(--ab-private-timeline-dot);
+    border: var(--ab-timeline-line) solid var(--ab-timeline-step-before-edge, var(--ab-private-timeline-dot));
     border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-private-timeline-dot);
+    background-color: var(--ab-timeline-step-before-fill, var(--ab-private-timeline-dot));
+    background-image: var(--ab-timeline-step-before-face, none);
+    box-shadow: var(--ab-timeline-step-before-depth, none);
   }
 
   /* The line down to the next event, with a little space at both ends. */
@@ -87,13 +89,18 @@
     inline-size: var(--ab-timeline-icon);
     block-size: var(--ab-timeline-icon);
     border-radius: var(--ab-radius-pill);
-    background-color: color-mix(in oklab, var(--ab-private-timeline-dot) 18%, var(--ab-color-base-100));
+    background-color: var(
+      --ab-timeline-icon-fill,
+      color-mix(in oklab, var(--ab-private-timeline-dot) 18%, var(--ab-color-base-100))
+    );
     /* Deepened enough to read on the tint, for light colors such as amber too. */
     color: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--ab-private-timeline-ink, 0%),
       var(--ab-timeline-color, var(--ab-color-muted))
     );
+    background-image: var(--ab-timeline-icon-face, revert-layer);
+    box-shadow: var(--ab-timeline-icon-depth, revert-layer);
   }
   .timeline-icon > :where(svg, img, [class~="icon"]) {
     inline-size: 60%;
@@ -125,12 +132,14 @@
 
   /* Now: a ring around the dot. */
   .timeline > li[aria-current="time"]::before {
-    box-shadow: 0 0 0 calc(var(--ab-timeline-line) * 2)
-      color-mix(in oklab, var(--ab-private-timeline-dot) 25%, transparent);
+    box-shadow: var(
+      --ab-timeline-step-before-depth,
+      0 0 0 calc(var(--ab-timeline-line) * 2) color-mix(in oklab, var(--ab-private-timeline-dot) 25%, transparent)
+    );
   }
   /* Still to come: a hollow dot, and a dashed line to it. */
   .timeline > li:where([aria-current="time"] ~ li)::before {
-    background-color: var(--ab-color-base-100);
+    background-color: var(--ab-timeline-step-before-fill, var(--ab-color-base-100));
   }
   /* One dash and one gap, as a tile repeated down the line: Firefox draws a repeating gradient on so thin a line as
      faint specks. */
