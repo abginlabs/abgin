@@ -1,18 +1,18 @@
 /* Join, Clay: the joined buttons sit in a pill-shaped well, each its own puffy pill. */
 
 @layer abgin.design {
-  [data-design="clay"] .join {
+  [data-style="clay"] .join {
     gap: var(--ab-gap-tight);
     padding: var(--ab-gap-tight);
     border-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     background-color: var(--cl-well);
     box-shadow: var(--cl-sink-sm);
   }
-  [data-design="clay"] .join > .join-item {
+  [data-style="clay"] .join > .join-item {
     border-radius: var(--ab-btn-radius, var(--ab-radius-control));
   }
   @media not (forced-colors: active) {
-    [data-design="clay"] .join > .join-item.btn {
+    [data-style="clay"] .join > .join-item.btn {
       border-color: transparent;
     }
   }

@@ -26,7 +26,7 @@ test("material measurements: backdrop readback, adaptation cost, material switch
 }, info) => {
   await glassPage(
     page,
-    `<style>${BRAND}</style><div id="region" data-design="glass">
+    `<style>${BRAND}</style><div id="region" data-style="glass">
        <div style="position: relative; width: 1200px; height: 600px">
          <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 1200px; height: 600px; object-fit: cover">${grid(24)}
        </div>
@@ -227,7 +227,7 @@ test("reference screenshots: every preset with the CSS material and the WebGL 2 
     `<style>${BRAND}</style><div id="wrap" style="padding: 10px; width: 760px">
        <div id="stage" style="position: relative; width: 760px; height: 220px">
          <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 760px; height: 220px">
-         <div id="region" data-design="glass" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 16px">
+         <div id="region" data-style="glass" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 16px">
            ${PRESETS.map((p) => `<div data-material="${p}" style="display: flex; flex-direction: column; gap: 12px"><button type="button" class="btn">${p}</button><button type="button" class="btn btn-primary">Primary</button><button type="button" class="btn btn-warning">Warning</button></div>`).join("")}
          </div>
        </div>

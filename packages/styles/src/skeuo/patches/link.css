@@ -1,7 +1,7 @@
 /* Link, Skeuo: a fine underline in the color of the text. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .link {
+  [data-style="skeuo"] .link {
     text-decoration-color: color-mix(in oklch, currentcolor 50%, transparent);
   }
 }

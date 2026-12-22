@@ -1,7 +1,7 @@
 /* Skeleton, Jelly: soft dents where the content will come. */
 
 @layer abgin.design {
-  [data-design="jelly"] .skeleton {
+  [data-style="jelly"] .skeleton {
     --ab-skeleton-fill: color-mix(in oklab, var(--ab-color-primary) 6%, var(--jl-well));
     box-shadow: var(--jl-sink-sm);
   }

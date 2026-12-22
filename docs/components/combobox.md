@@ -331,4 +331,4 @@ right-to-left. Chips, the arrow of a select, and the line of the chosen option f
 ## Standard and glass
 
 In Standard the list is a solid panel with a shadow, like a [dropdown](dropdown.md) menu. With
-`data-design="glass"` it is a glass panel. With reduced transparency it turns back into a solid one.
+`data-style="glass"` it is a glass panel. With reduced transparency it turns back into a solid one.

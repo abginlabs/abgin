@@ -4,7 +4,7 @@
 
 @layer abgin.design {
   /* The button in it is a small key. */
-  [data-design="skeuo"] .file-input::file-selector-button {
+  [data-style="skeuo"] .file-input::file-selector-button {
     color: var(--ab-file-input-text, var(--ab-color-base-content));
     border-radius: var(--sk-pill);
     background-color: var(--sk-key);
@@ -20,12 +20,12 @@
     text-shadow: var(--sk-engrave);
   }
   /* The drop zone: a wide slot with a fine dashed line cut round it. */
-  [data-design="skeuo"] .file-input-zone {
+  [data-style="skeuo"] .file-input-zone {
     --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-border-strong) 70%, transparent);
     background-color: var(--sk-well);
     box-shadow: var(--sk-sink);
   }
-  [data-design="skeuo"] .file-input-item {
+  [data-style="skeuo"] .file-input-item {
     background-color: var(--sk-plate-face);
     background-image: var(--sk-plate-image);
     box-shadow: var(--sk-plate-xs);

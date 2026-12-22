@@ -1,7 +1,7 @@
 /* Keyboard key, Skeuo: a little keycap with a 2px side under it, its letter printed on top. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .kbd {
+  [data-style="skeuo"] .kbd {
     background-color: var(--sk-key);
     background-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
     box-shadow:
@@ -13,7 +13,7 @@
     text-shadow: var(--sk-engrave);
   }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .kbd {
+    [data-style="skeuo"] .kbd {
       border-color: transparent;
     }
   }

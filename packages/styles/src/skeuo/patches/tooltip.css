@@ -1,7 +1,7 @@
 /* Tooltip, Skeuo: a small dark plate with light letters, in both looks, as a label on a dark strip of a console. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .tooltip {
+  [data-style="skeuo"] .tooltip {
     /* Its own colors, unless a color class gives it one: the color is part of the message. */
     --ab-tooltip-bg: var(--ab-tooltip-color, oklch(24% 0.02 270));
     --ab-tooltip-fg: var(--ab-tooltip-content, oklch(96% 0.006 270));
@@ -17,7 +17,7 @@
 /* Opening, Skeuo: a small backlit label that flickers on, quick and firm. It doesn't grow or travel: its light comes on
    in two short flickers, an easing that goes up and down. With reduced motion it is just there, as everything is. */
 @layer abgin.design {
-  [data-design="skeuo"] .tooltip {
+  [data-style="skeuo"] .tooltip {
     --ab-tooltip-grow: 1;
     --ab-tooltip-travel: 0px;
     --ab-tooltip-blur: 0px;

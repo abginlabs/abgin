@@ -1,18 +1,18 @@
 /* Join, Skeuo: the joined buttons sit side by side in a slot cut into the plate, each its own key. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .join {
+  [data-style="skeuo"] .join {
     gap: var(--ab-gap-tight);
     padding: var(--ab-gap-tight);
     border-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     background-color: var(--sk-well);
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .join > .join-item {
+  [data-style="skeuo"] .join > .join-item {
     border-radius: var(--ab-btn-radius, var(--ab-radius-control));
   }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .join > .join-item.btn {
+    [data-style="skeuo"] .join > .join-item.btn {
       border-color: transparent;
     }
   }

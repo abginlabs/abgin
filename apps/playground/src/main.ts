@@ -12,7 +12,7 @@ function render(): void {
   output.textContent = samples
     .map((el) => {
       const r = resolve(el);
-      return `${(el.dataset["sample"] ?? "").padEnd(18)} design=${r.design} theme=${r.theme} scheme=${String(r.colorScheme)} dir=${r.direction}`;
+      return `${(el.dataset["sample"] ?? "").padEnd(18)} design=${r.style} theme=${r.theme} scheme=${String(r.colorScheme)} dir=${r.direction}`;
     })
     .join("\n");
 }
@@ -26,7 +26,7 @@ form?.addEventListener("change", () => {
   configure({
     theme: value("theme"),
     direction: value("direction") as Direction,
-    design: value("design"),
+    style: value("design"),
   });
   render();
 });

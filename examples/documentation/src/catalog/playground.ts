@@ -262,7 +262,7 @@ function look(): void {
   if (radio) radio.checked = true;
   const html = stageDocument?.documentElement;
   if (html) {
-    html.dataset["design"] = view.look;
+    html.dataset["style"] = view.look;
     html.dataset["theme"] = view.theme;
     html.dataset["layout"] = specimen.layout ?? "center";
     html.dataset["width"] = width;

@@ -4,7 +4,7 @@
    The solo looks are pebbles that stand on the page. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .field-filled {
+  [data-style="neumorphism"] .field-filled {
     --ab-field-fill: var(--nm-bottom);
     --ab-field-cell: var(--nm-bottom);
     --ab-field-cell-sink: 4px;
@@ -22,7 +22,7 @@
     --ab-field-line-lit: 3px;
     --ab-field-glow: 20%;
   }
-  [data-design="neumorphism"] .field-underline {
+  [data-style="neumorphism"] .field-underline {
     --ab-field-rule: color-mix(in oklab, var(--nm-soft-ink) 45%, var(--nm-bg));
     --ab-field-line-size: 3px;
     --ab-field-line-lit: 3px;
@@ -33,7 +33,7 @@
     );
     --ab-field-glow: 16%;
   }
-  [data-design="neumorphism"] .field-outline {
+  [data-style="neumorphism"] .field-outline {
     --ab-field-cell: var(--nm-bg);
     --ab-field-cell-edge: var(--nm-hi);
     --ab-field-cell-cast: var(--nm-lo);
@@ -46,15 +46,15 @@
     --ab-field-depth-on: var(--ab-field-depth);
     --ab-field-ring: 0.5;
   }
-  [data-design="neumorphism"] .field-ghost {
+  [data-style="neumorphism"] .field-ghost {
     --ab-field-cell: var(--nm-bottom);
     --ab-field-depth-on: var(--nm-sink-sm);
   }
-  [data-design="neumorphism"] :is(.field-solo, .field-solo-filled, .field-solo-inverted) {
+  [data-style="neumorphism"] :is(.field-solo, .field-solo-filled, .field-solo-inverted) {
     --ab-field-radius: var(--ab-radius-pill);
     --ab-field-radius-tall: calc(var(--ab-radius-control) * 2);
   }
-  [data-design="neumorphism"] .field-solo-filled {
+  [data-style="neumorphism"] .field-solo-filled {
     --ab-field-fill: var(--nm-bottom);
     --ab-field-cell: var(--nm-bottom);
     --ab-field-cell-edge: transparent;

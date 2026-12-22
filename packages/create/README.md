@@ -38,7 +38,7 @@ The app opens in the look you pick, and its look switch offers Standard and that
 `@abgin/css`. For the other four, the app also gets [@abgin/styles](../styles/README.md): the stylesheet, a small script
 for the light that follows the mouse, and the Nunito font for Clay and Jelly.
 
-To change the look later, change `data-design` on the `<html>` tag and the lines in `src/main.ts` that name the style.
+To change the look later, change `data-style` on the `<html>` tag and the lines in `src/main.ts` that name the style.
 
 ## Options
 

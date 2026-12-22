@@ -31,7 +31,7 @@ function describe(): void {
   const config = resolve(document.documentElement);
   const controller = loader.controller;
   const lines = [
-    `design ${config.design}, quality ${config.quality}, theme ${config.theme} (${String(config.colorScheme)}), direction ${config.direction}`,
+    `design ${config.style}, quality ${config.quality}, theme ${config.theme} (${String(config.colorScheme)}), direction ${config.direction}`,
     `reduced motion ${String(config.reducedMotion)}, reduced transparency ${String(config.reducedTransparency)}, contrast more ${media("(prefers-contrast: more)")}, forced colors ${media("(forced-colors: active)")}, coarse pointer ${media("(pointer: coarse)")}`,
     `loader ${loader.state}, engine ${controller ? `${controller.stats().backend.state}, ${String(controller.stats().layered)} layers` : "not loaded"}`,
   ];
@@ -54,7 +54,7 @@ scope.listen(form, "change", () => {
   };
   const design = value("design");
   configure({
-    design: design === "standard" ? "standard" : "glass",
+    style: design === "standard" ? "standard" : "glass",
     quality: design === "lite" ? "lite" : null,
     direction: value("direction") as Direction,
     theme: value("theme"),

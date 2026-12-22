@@ -22,11 +22,11 @@ with every component. Start with a pack. If the slots can't say what you need, t
 
 ## 1. Start the stylesheet
 
-Everything goes in the `abgin.design` layer, on one selector: the value of `data-design` that turns your pack on.
+Everything goes in the `abgin.design` layer, on one selector: the value of `data-style` that turns your pack on.
 
 ```css
 @layer abgin.design {
-  [data-design="legible"] {
+  [data-style="legible"] {
     --ab-surface-overlay-fill: var(--ab-color-base-100);
     --ab-surface-overlay-edge: var(--ab-color-base-content);
     --ab-surface-overlay-shadow: 0 0 0 1px var(--ab-color-base-content);
@@ -72,7 +72,7 @@ A Standard or Glass region inside your pack must start clean. Add a second rule 
 
 ```css
 @layer abgin.design {
-  :where([data-design]:not([data-design="legible"])) {
+  :where([data-style]:not([data-style="legible"])) {
     --ab-surface-overlay-fill: initial;
     --ab-surface-overlay-edge: initial;
     /* …every slot you set above… */
@@ -88,7 +88,7 @@ A pack can give the [dials](DESIGN_LANGUAGES.md#turn-the-dials) a starting point
 rounder; a dense tool might start compact:
 
 ```css
-[data-design="puffy"] {
+[data-style="puffy"] {
   --ab-roundness: 1.5;
   --ab-density: 1;
 }
@@ -107,7 +107,7 @@ A pack can move in its own way too. Set its motion profile on your region, besid
 
 ```css
 @layer abgin.design {
-  [data-design="puffy"] {
+  [data-style="puffy"] {
     --ab-spring-snappy-response: 300ms;
     --ab-spring-snappy-damping: 1;
     --ab-spring-snappy: linear(0, 0.023, 0.0792, …, 1);
@@ -143,20 +143,20 @@ backdrop in forced colors:
 
 ```css
 @layer abgin.design {
-  [data-design="frosty"][data-transparency="reduced"],
-  [data-design="frosty"] [data-transparency="reduced"],
-  [data-transparency="reduced"] [data-design="frosty"] {
+  [data-style="frosty"][data-transparency="reduced"],
+  [data-style="frosty"] [data-transparency="reduced"],
+  [data-transparency="reduced"] [data-style="frosty"] {
     --ab-surface-bar-fill: var(--ab-color-base-100);
     --ab-surface-bar-backdrop: none;
   }
   @media (prefers-reduced-transparency: reduce) {
-    [data-design="frosty"] {
+    [data-style="frosty"] {
       --ab-surface-bar-fill: var(--ab-color-base-100);
       --ab-surface-bar-backdrop: none;
     }
   }
   @media (forced-colors: active) {
-    [data-design="frosty"] {
+    [data-style="frosty"] {
       --ab-surface-bar-backdrop: none;
     }
   }

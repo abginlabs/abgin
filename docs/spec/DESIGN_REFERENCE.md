@@ -46,7 +46,7 @@ published one, and Abgin does not attempt to reproduce it exactly.
 - **[Abgin]** Component CSS assigns each component a *surface role* (bar, control, overlay,
   container). In the glass appearance, bars, overlays, and controls receive glass; content containers
   such as cards and tables keep a standard material unless `data-surface` assigns another role; a
-  control placed on a glass surface draws no material of its own. Authors scope `data-design` to
+  control placed on a glass surface draws no material of its own. Authors scope `data-style` to
   choose where glass appears. See [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md#4-surface-roles).
 
 ### 2.2 Optics: lensing, refraction, highlights, shadows

@@ -826,7 +826,7 @@ test.describe("changes of the document while something is open", () => {
     const seen = [await look()];
     for (const [name, value] of [
       ["data-theme", "dark"],
-      ["data-design", "glass"],
+      ["data-style", "glass"],
       ["dir", "rtl"],
     ] as const) {
       await page.evaluate(

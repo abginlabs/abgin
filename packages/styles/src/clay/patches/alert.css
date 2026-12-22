@@ -2,17 +2,17 @@
    slab with a faint ring of the color. */
 
 @layer abgin.design {
-  [data-design="clay"] .alert {
+  [data-style="clay"] .alert {
     --ab-alert-bg: var(--cl-tint, var(--cl-slab));
     --ab-alert-fg: var(--cl-ink);
     --ab-alert-border: transparent;
     box-shadow: var(--cl-puff-sm);
   }
-  [data-design="clay"] .alert-outline {
+  [data-style="clay"] .alert-outline {
     --ab-alert-bg: var(--cl-slab);
     --ab-alert-border: color-mix(in oklab, var(--ab-alert-color, var(--ab-color-primary)) 30%, transparent);
   }
-  [data-design="clay"] .alert > .icon:first-child {
+  [data-style="clay"] .alert > .icon:first-child {
     box-sizing: content-box;
     padding: 0.35em;
     border-radius: calc(0.6rem * var(--ab-roundness, 1));

@@ -5,7 +5,7 @@ Unlike a pack, which only fills in the surface tokens, a style restyles the comp
 the same: you switch a style with one attribute, for the whole page or one part of it.
 
 ```html
-<html data-design="clay">
+<html data-style="clay">
 ```
 
 ## Start a new app in a style

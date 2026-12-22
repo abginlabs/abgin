@@ -2,7 +2,7 @@
    on is pressed into the list, in the primary color. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .combobox-option[aria-selected="true"] {
+  [data-style="neumorphism"] .combobox-option[aria-selected="true"] {
     --ab-private-option: transparent;
     background-image: var(--nm-dish);
     box-shadow: var(--nm-sink-xs);

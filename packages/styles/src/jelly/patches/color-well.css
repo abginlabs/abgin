@@ -1,15 +1,15 @@
 /* Color well, Jelly: jelly beads of their color, lit at the top. */
 
 @layer abgin.design {
-  [data-design="jelly"] .color-well {
+  [data-style="jelly"] .color-well {
     --ab-private-color-well-edge:
       inset calc(1.5px * var(--jl-sx)) calc(2px * var(--jl-sy)) 2px oklch(100% 0 0 / 0.5),
       inset calc(-2px * var(--jl-sx)) calc(-3px * var(--jl-sy)) 5px oklch(0% 0 0 / 0.18);
   }
-  [data-design="jelly"] .color-well:where([type="radio"])::after {
+  [data-style="jelly"] .color-well:where([type="radio"])::after {
     box-shadow: var(--ab-private-color-well-edge), var(--jl-still-xs);
   }
-  [data-design="jelly"] .color-well:where([type="color"]):not(:focus-visible) {
+  [data-style="jelly"] .color-well:where([type="color"]):not(:focus-visible) {
     box-shadow: var(--jl-still-sm);
     background-clip: padding-box;
   }

@@ -4,20 +4,20 @@
 
 @layer abgin.design {
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .tabbar::before {
+    [data-style="neumorphism"] .tabbar::before {
       background-color: transparent;
       background-image: var(--nm-dish);
       box-shadow: var(--nm-sink-sm);
     }
   }
-  [data-design="neumorphism"] .tabbar-search {
+  [data-style="neumorphism"] .tabbar-search {
     background-image: var(--nm-sheen);
   }
-  [data-design="neumorphism"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="neumorphism"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--nm-sink-sm);
     background-image: var(--nm-dish);
   }
-  [data-design="neumorphism"] .tabbar-badge {
+  [data-style="neumorphism"] .tabbar-badge {
     box-shadow: 0 0 0 2px var(--nm-bg);
   }
 }

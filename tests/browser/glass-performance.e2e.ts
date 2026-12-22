@@ -57,7 +57,7 @@ const STAGE = ({ buttons = 8, attrs = "", source = "image", extra = "", css = ""
     ${source === "image" ? `<img id="src" data-backdrop-source alt="">` : `<canvas id="src" data-backdrop-source width="500" height="250"></canvas>`}
     ${extra}
     <div id="content"><div id="above"></div>
-      <div id="region" data-design="glass" data-theme="light" ${attrs}>
+      <div id="region" data-style="glass" data-theme="light" ${attrs}>
         ${list.map((style, i) => `<button type="button" class="btn" id="b${String(i)}" style="${style}">Button ${String(i)}</button>`).join("\n        ")}
       </div>
     </div>
@@ -560,7 +560,7 @@ test("modules: CSS-only pages request no script; repeated switching requests eve
   expect(await page.locator(".btn").evaluate((el) => getComputedStyle(el).backdropFilter)).not.toBe("none");
   expect(scripts).toEqual([]);
 
-  await glassPage(page, STAGE({ buttons: 4, attrs: "" }).replace('data-design="glass"', 'data-design="standard"'));
+  await glassPage(page, STAGE({ buttons: 4, attrs: "" }).replace('data-style="glass"', 'data-style="standard"'));
   scripts.length = 0;
   const r = await page.evaluate(async () => {
     const h = await import("glass-harness");
@@ -572,13 +572,13 @@ test("modules: CSS-only pages request no script; repeated switching requests eve
     const region = document.getElementById("region")!;
     const runs: unknown[] = [];
     for (let i = 0; i < 6; i++) {
-      region.dataset["design"] = "glass";
+      region.dataset["style"] = "glass";
       await h.waitFor(() => loader.controller?.stats().layered === 4, 8000);
       const glass = {
         listeners: h.documentListeners(),
         layers: document.querySelectorAll("[data-abgin-layer]").length,
       };
-      region.dataset["design"] = "standard";
+      region.dataset["style"] = "standard";
       await h.waitFor(() => loader.state === "idle", 8000);
       await h.frames(2);
       runs.push({

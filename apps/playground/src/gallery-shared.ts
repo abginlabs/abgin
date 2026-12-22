@@ -190,7 +190,7 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
 export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "auto"): void {
   configure(
     {
-      design: look.design,
+      style: look.design,
       theme,
       shape: look.shape,
       density: look.density,

@@ -1,29 +1,29 @@
 /* Code, Clay: a block is a puffy slab with the code in a well pressed into it; inline code is a little dent. */
 
 @layer abgin.design {
-  [data-design="clay"] .code-block {
+  [data-style="clay"] .code-block {
     padding: calc(var(--ab-space) * 2);
     background-color: var(--cl-slab);
     box-shadow: var(--cl-puff);
   }
-  [data-design="clay"] .code-caption {
+  [data-style="clay"] .code-caption {
     border-block-end-color: transparent;
     background-color: transparent;
   }
-  [data-design="clay"] .code-scroll {
+  [data-style="clay"] .code-scroll {
     border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
     background-color: var(--cl-well);
     box-shadow: var(--cl-sink-sm);
   }
-  [data-design="clay"] .code-inline {
+  [data-style="clay"] .code-inline {
     background-color: var(--cl-well);
     box-shadow: var(--cl-sink-sm);
   }
-  [data-design="clay"] .code-line-highlight {
+  [data-style="clay"] .code-line-highlight {
     background-color: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
   }
   @media not (forced-colors: active) {
-    [data-design="clay"] .code-block {
+    [data-style="clay"] .code-block {
       border-color: transparent;
     }
   }

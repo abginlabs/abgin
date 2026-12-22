@@ -248,7 +248,7 @@ document.querySelector("#controls")?.addEventListener("change", (event) => {
     renderer = input.value;
     start();
   }
-  if (input.name === "design") scenes?.setAttribute("data-design", input.value);
+  if (input.name === "design") scenes?.setAttribute("data-style", input.value);
   if (input.name === "quality") scenes?.setAttribute("data-quality", input.value);
   if (input.name === "transparency") scenes?.setAttribute("data-transparency", input.value);
   if (input.name === "theme") document.documentElement.dataset["theme"] = input.value;

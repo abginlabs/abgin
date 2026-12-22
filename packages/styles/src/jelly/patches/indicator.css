@@ -2,7 +2,7 @@
    that changes jiggles (engine.ts). */
 
 @layer abgin.design {
-  [data-design="jelly"] .indicator-item {
+  [data-style="jelly"] .indicator-item {
     --jl-height: 0.4;
     --ab-indicator-ring: var(--jl-page);
     background-image: var(--jl-shine), var(--jl-pool);

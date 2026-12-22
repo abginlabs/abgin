@@ -104,8 +104,8 @@ for (const [name, pack] of Object.entries(designs)) {
         expect(within[0], `"${selector}" is in @layer abgin.design`).toBe("@layer abgin.design");
         for (const part of parts(selector))
           // The one shared rule a region of another style starts clean with.
-          if (part !== ":where([data-design])")
-            expect(part, `"${part}" stays inside [data-design="${name}"]`).toContain(`[data-design="${name}"]`);
+          if (part !== ":where([data-style])")
+            expect(part, `"${part}" stays inside [data-style="${name}"]`).toContain(`[data-style="${name}"]`);
       }
     });
 

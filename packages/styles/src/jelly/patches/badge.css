@@ -2,7 +2,7 @@
    with the color, letters in the color; outline is clear jelly with a ring. A count that changes jiggles (engine.ts). */
 
 @layer abgin.design {
-  [data-design="jelly"] .badge {
+  [data-style="jelly"] .badge {
     --jl-height: 0.4;
     --jl-tone: var(--ab-badge-bg);
     border-color: transparent;
@@ -10,13 +10,13 @@
     background-image: var(--jl-face);
     box-shadow: var(--jl-object);
   }
-  [data-design="jelly"] .badge:not(.badge-soft, .badge-outline, .badge-ghost) {
+  [data-style="jelly"] .badge:not(.badge-soft, .badge-outline, .badge-ghost) {
     text-shadow: 0 1px 1px color-mix(in oklab, var(--jl-deep) 55%, transparent);
   }
-  [data-design="jelly"] .badge-soft {
+  [data-style="jelly"] .badge-soft {
     --ab-badge-bg: var(--jl-tint);
   }
-  [data-design="jelly"] .badge-outline {
+  [data-style="jelly"] .badge-outline {
     --ab-badge-bg: var(--jl-clear);
     --ab-badge-border: transparent;
     box-shadow:
@@ -24,7 +24,7 @@
       var(--jl-object);
   }
   @media (forced-colors: active) {
-    [data-design="jelly"] .badge {
+    [data-style="jelly"] .badge {
       background-image: none;
       text-shadow: none;
     }

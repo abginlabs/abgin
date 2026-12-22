@@ -4,7 +4,7 @@
    light comes on fast, as an LED does. */
 
 @layer abgin.design {
-  [data-design="skeuo"] :is(.checkbox, .radio) {
+  [data-style="skeuo"] :is(.checkbox, .radio) {
     --sk-height: 1;
     --ab-checkbox-bg: transparent;
     --ab-radio-bg: transparent;
@@ -16,26 +16,26 @@
       var(--sk-click);
   }
   /* The LED: unlit, a dark dot set into the key; lit, the mark in the color. */
-  [data-design="skeuo"] :is(.checkbox, .radio)::before {
+  [data-style="skeuo"] :is(.checkbox, .radio)::before {
     color: color-mix(in oklab, var(--sk-groove) 85%, var(--sk-ink));
     transition:
       color calc(80ms * var(--ab-motion-scale)) linear,
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
-  [data-design="skeuo"] .radio::before {
+  [data-style="skeuo"] .radio::before {
     scale: 0.8;
     box-shadow: inset 0 1px 1px oklch(0% 0 0 / 0.35);
   }
-  [data-design="skeuo"] .checkbox:is(:checked, :indeterminate) {
+  [data-style="skeuo"] .checkbox:is(:checked, :indeterminate) {
     --sk-tone: var(--ab-checkbox-color);
     --ab-checkbox-bg: transparent;
   }
-  [data-design="skeuo"] .radio:checked {
+  [data-style="skeuo"] .radio:checked {
     --sk-tone: var(--ab-radio-color);
     --ab-radio-bg: transparent;
   }
-  [data-design="skeuo"] .checkbox:is(:checked, :indeterminate),
-  [data-design="skeuo"] .radio:checked {
+  [data-style="skeuo"] .checkbox:is(:checked, :indeterminate),
+  [data-style="skeuo"] .radio:checked {
     --sk-height: 0.25;
     box-shadow:
       var(--sk-object),
@@ -43,42 +43,42 @@
       inset 0 0 7px color-mix(in oklab, var(--sk-tone) 40%, transparent),
       0 0 9px -1px color-mix(in oklab, var(--sk-tone) 55%, transparent);
   }
-  [data-design="skeuo"] .checkbox:is(:checked, :indeterminate)::before,
-  [data-design="skeuo"] .radio:checked::before {
+  [data-style="skeuo"] .checkbox:is(:checked, :indeterminate)::before,
+  [data-style="skeuo"] .radio:checked::before {
     color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--sk-tone));
   }
   /* A lit dot: a bright core in the color. */
-  [data-design="skeuo"] .radio:checked::before {
+  [data-style="skeuo"] .radio:checked::before {
     scale: 1;
     background-image: radial-gradient(circle at 50% 40%, var(--sk-led-core), transparent 70%);
     box-shadow: 0 0 6px 1px color-mix(in oklab, var(--sk-tone) 70%, transparent);
   }
-  [data-design="skeuo"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="skeuo"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
     --sk-height: 0;
     scale: none;
   }
-  [data-design="skeuo"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]) {
+  [data-style="skeuo"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]) {
     box-shadow: var(--sk-object);
   }
   @media not (forced-colors: active) {
-    [data-design="skeuo"] :is(.checkbox, .radio):not(:user-invalid, [aria-invalid="true"]) {
+    [data-style="skeuo"] :is(.checkbox, .radio):not(:user-invalid, [aria-invalid="true"]) {
       --ab-checkbox-border: transparent;
       --ab-radio-border: transparent;
     }
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] :is(.checkbox, .radio) {
+    [data-style="skeuo"] :is(.checkbox, .radio) {
       background-image: none;
       box-shadow: none;
       translate: none;
     }
-    [data-design="skeuo"] :is(.checkbox, .radio)::before {
+    [data-style="skeuo"] :is(.checkbox, .radio)::before {
       color: CanvasText;
       background-image: none;
       box-shadow: none;
     }
-    [data-design="skeuo"] .checkbox:not(:checked, :indeterminate)::before,
-    [data-design="skeuo"] .radio:not(:checked)::before {
+    [data-style="skeuo"] .checkbox:not(:checked, :indeterminate)::before,
+    [data-style="skeuo"] .radio:not(:checked)::before {
       scale: 0;
     }
   }

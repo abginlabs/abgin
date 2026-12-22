@@ -64,7 +64,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
 
   // Reduced observer set (glass regions, three attributes, three media queries).
   const prefix = doc ? (options.prefix ?? readPrefix(doc.documentElement)) : "";
-  const design = attributeName("design", prefix);
+  const design = attributeName("style", prefix);
   const quality = attributeName("quality", prefix);
   const transparency = attributeName("transparency", prefix);
   const tracked = `[${design}="glass"], [${quality}]`;
@@ -89,7 +89,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
     for (const el of regions) {
       if (!el.isConnected || !visible.has(el)) continue;
       const config = resolve(el, { prefix });
-      if (config.design !== "glass" || !qualityAllows(config.quality, options.maxQuality) || config.reducedTransparency)
+      if (config.style !== "glass" || !qualityAllows(config.quality, options.maxQuality) || config.reducedTransparency)
         continue;
       if (el.matches(surfaceSelector) || el.querySelector(surfaceSelector)) return true;
     }

@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
 const markup = (design = "standard", dir = "ltr", attributes = ""): string => `
-  <div data-design="${design}" dir="${dir}" style="padding: 2rem">
+  <div data-style="${design}" dir="${dir}" style="padding: 2rem">
     <label class="field-inline"><input class="toggle toggle-lg" id="t" type="checkbox" role="switch" switch ${attributes}><span class="field-label">Mail me</span></label>
   </div>`;
 

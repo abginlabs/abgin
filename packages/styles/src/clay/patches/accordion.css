@@ -1,7 +1,7 @@
 /* Accordion, Clay: a big puffy slab; its sections are parted by soft lavender lines. */
 
 @layer abgin.design {
-  [data-design="clay"] .accordion {
+  [data-style="clay"] .accordion {
     --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
   }
 }

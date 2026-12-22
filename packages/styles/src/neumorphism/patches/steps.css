@@ -2,18 +2,18 @@
    and the one you are on are jewels of their color standing in their cups. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .steps > li::before {
+  [data-style="neumorphism"] .steps > li::before {
     border-color: transparent;
     box-shadow: var(--nm-sink-xs);
   }
-  [data-design="neumorphism"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+  [data-style="neumorphism"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
     background-image: var(--nm-jewel);
     box-shadow:
       var(--nm-raise-xs),
       0 4px 10px -3px color-mix(in oklch, var(--ab-steps-color) 70%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="neumorphism"] .steps > li::before {
+    [data-style="neumorphism"] .steps > li::before {
       border-color: CanvasText;
     }
   }

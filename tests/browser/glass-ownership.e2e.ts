@@ -18,7 +18,7 @@ const STAGE = (style = "", css = "", attributes = "") => `
   <style>${css}</style>
   <div style="position: relative; width: 800px; height: 420px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 800px; height: 420px; object-fit: fill">
-    <div data-design="glass" data-theme="light"><button type="button" class="btn" id="s" ${attributes} style="position: absolute; left: 200px; top: 150px; width: 160px; height: 56px; ${style}">Glass</button></div>
+    <div data-style="glass" data-theme="light"><button type="button" class="btn" id="s" ${attributes} style="position: absolute; left: 200px; top: 150px; width: 160px; height: 56px; ${style}">Glass</button></div>
   </div>`;
 
 function warnings(page: Page): string[] {
@@ -340,7 +340,7 @@ test("drags: application writes compose, conflicts end cleanly, and no style att
     const { controller } = (window as unknown as { glass: Glass }).glass;
     document.body.insertAdjacentHTML(
       "beforeend",
-      '<div data-design="glass"><button type="button" class="btn" id="bare">Bare</button></div>',
+      '<div data-style="glass"><button type="button" class="btn" id="bare">Bare</button></div>',
     );
     const el = document.getElementById("bare")!;
     await h.frames(6);

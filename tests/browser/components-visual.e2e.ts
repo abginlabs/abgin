@@ -30,7 +30,7 @@ for (const name of Object.keys(SHEETS))
         "reference pictures exist for Windows with the installed browsers",
       );
       test.skip(info.project.name === "msedge", "the engine of Chrome, which is compared");
-      await open(page, [CSS.all], sheet(name, `data-theme="${theme}" data-design="${design}" dir="${dir}"`, true));
+      await open(page, [CSS.all], sheet(name, `data-theme="${theme}" data-style="${design}" dir="${dir}"`, true));
       await page.evaluate(async () => {
         const mixed = document.querySelectorAll<HTMLInputElement>(".checkbox")[2];
         if (mixed) mixed.indeterminate = true;

@@ -28,7 +28,7 @@ const STAGE = (inner = "", options: { wrap?: string; attrs?: string; button?: st
   <div class="wrap" id="wrap" ${options.attrs ?? ""} style="${options.wrap ?? ""}">
     <img id="src" data-backdrop-source alt="">
     <div id="content">${inner}
-      <div id="region" data-design="glass" data-theme="light"><button type="button" class="btn" id="s1" style="margin: 20px; width: 120px; ${options.button ?? ""}">Glass</button></div>
+      <div id="region" data-style="glass" data-theme="light"><button type="button" class="btn" id="s1" style="margin: 20px; width: 120px; ${options.button ?? ""}">Glass</button></div>
     </div>
   </div>`;
 
@@ -565,7 +565,7 @@ test("groups, morphs, and scaled surfaces follow layout changes", async ({ page 
       "group",
       STAGE('<div id="above" style="height: 10px"></div>').replace(
         /<div id="region".*?<\/div>/s,
-        `<div id="region" data-design="glass" data-theme="light"><div data-glass-group style="display: flex; gap: 10px; margin: 20px"><button type="button" class="btn" id="s1" style="width: 90px">A</button><button type="button" class="btn" id="s2" style="width: 90px">B</button></div></div>`,
+        `<div id="region" data-style="glass" data-theme="light"><div data-glass-group style="display: flex; gap: 10px; margin: 20px"><button type="button" class="btn" id="s1" style="width: 90px">A</button><button type="button" class="btn" id="s2" style="width: 90px">B</button></div></div>`,
       ),
     ],
     [
@@ -637,7 +637,7 @@ const RESPONSIVE = `
     @container page (min-width: 64rem) { .row { justify-content: space-between } }
   </style>
   <main id="page"><section class="hero"><img id="src" data-backdrop-source alt="">
-    <div class="row" data-design="glass" data-theme="light">
+    <div class="row" data-style="glass" data-theme="light">
       <button type="button" class="btn" id="s1">Primary action</button>
       <button type="button" class="btn btn-primary" id="s2">ذخیره تغییرات</button>
       <button type="button" class="btn" id="s3">حفظ</button>

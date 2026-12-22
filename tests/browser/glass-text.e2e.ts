@@ -14,7 +14,7 @@ const SHEETS = [CSS.all, `${DIST}/components/display-text.css`, `${DIST}/glass/d
 const STAGE = (text: string, style = ""): string => `
   <div id="stage" style="position: relative; width: 600px; height: 300px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; inset: 0; width: 600px; height: 300px">
-    <div data-design="glass" style="position: absolute; left: 40px; top: 40px">
+    <div data-style="glass" style="position: absolute; left: 40px; top: 40px">
       <h1 class="display-text display-text-xl" id="t" style="margin: 0; ${style}">${text}</h1>
     </div>
   </div>`;

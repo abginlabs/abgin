@@ -1,7 +1,7 @@
 /* Display text, Jelly: big letters of jelly, a bright edge toward the light and a soft shadow under them. */
 
 @layer abgin.design {
-  [data-design="jelly"] .display-text {
+  [data-style="jelly"] .display-text {
     text-shadow:
       calc(-1px * var(--jl-sx)) calc(-1px * var(--jl-sy)) 0 var(--jl-hi),
       calc(2px * var(--jl-sx)) calc(3px + 2px * var(--jl-sy)) 6px var(--jl-drop);
@@ -10,7 +10,7 @@
 
 /* Colored letters take some ink, as all of Jelly's colored text does, so they read in dark too. */
 @layer abgin.design {
-  [data-design="jelly"]
+  [data-style="jelly"]
     .display-text:is(
       .display-text-primary,
       .display-text-secondary,
@@ -30,7 +30,7 @@
 
 /* Warning is too light to read on the page, even big: it takes more than half ink. */
 @layer abgin.design {
-  [data-design="jelly"] .display-text-warning {
+  [data-style="jelly"] .display-text-warning {
     --ab-display-text-color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-warning));
   }
 }

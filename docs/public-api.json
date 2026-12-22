@@ -2246,7 +2246,7 @@
       "values": "`light`, `dark`, `auto`, or a custom name"
     },
     {
-      "name": "data-design",
+      "name": "data-style",
       "values": "`standard`, `glass`, or the name of a loaded pack"
     },
     {

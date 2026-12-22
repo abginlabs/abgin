@@ -27,7 +27,7 @@ test("every language page shows the same scene, and only the design attribute di
   const scenes: string[] = [];
   for (const language of LANGUAGES) {
     await open(page, language);
-    await expect(page.locator("html")).toHaveAttribute("data-design", language);
+    await expect(page.locator("html")).toHaveAttribute("data-style", language);
     await expect(page.locator("#scene .appbar-title")).toHaveText("September");
     scenes.push(await page.locator("#scene").evaluate((el) => el.innerHTML));
   }
@@ -41,7 +41,7 @@ test("the Standard page loads no Glass rule and no Glass code", async ({ page })
     const rules = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText));
     const scripts = performance.getEntriesByType("resource").map((entry) => entry.name);
     return {
-      glassRules: rules.filter((text) => text.includes('data-design="glass"')).length,
+      glassRules: rules.filter((text) => text.includes('data-style="glass"')).length,
       backdrop: rules.some((text) => /backdrop-filter:\s*blur/.test(text)),
       engine: scripts.filter((name) => /engine|webgl|loader/.test(name)),
     };

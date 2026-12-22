@@ -107,6 +107,6 @@ The magnifying glass is at the start and the clear button at the end, so they sw
 
 ## Standard and glass
 
-In Standard, the field is a soft gray capsule. With `data-design="glass"`, it becomes a glass bar on its own, like
+In Standard, the field is a soft gray capsule. With `data-style="glass"`, it becomes a glass bar on its own, like
 the search field at the bottom of iOS. Inside a glass bar or sidebar it draws no glass of its own, so there is never
 glass on glass.

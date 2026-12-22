@@ -54,8 +54,8 @@ describe("selectors", () => {
   });
 
   it("knows the design a selector starts in, and that two designs never style one element", () => {
-    const clay = subject(parseSelector(`[data-design="clay"] .btn:where(:not(.x))`));
-    const jelly = subject(parseSelector(`[data-design="jelly"] .btn`));
+    const clay = subject(parseSelector(`[data-style="clay"] .btn:where(:not(.x))`));
+    const jelly = subject(parseSelector(`[data-style="jelly"] .btn`));
     expect(clay.design).toBe("clay");
     expect(canMeet(clay, jelly, new Map())).toBe(false);
     expect(canMeet(clay, subject(parseSelector(".btn")), new Map())).toBe(true);

@@ -3,7 +3,7 @@
    overlay fill of the page. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .tooltip {
+  [data-style="neumorphism"] .tooltip {
     --ab-tooltip-bg: var(--ab-tooltip-color, var(--ab-color-base-content));
     --ab-tooltip-fg: var(--ab-tooltip-content, var(--nm-bg));
     background-image: linear-gradient(var(--nm-face-angle), oklch(100% 0 0 / 0.12), oklch(0% 0 0 / 0.08));
@@ -13,7 +13,7 @@
 /* Opening, Neumorphism: it rises out of the page. It starts flat on it, without a shadow, and its shadows grow as it
    lifts, on the calm spring. */
 @layer abgin.design {
-  [data-design="neumorphism"] .tooltip {
+  [data-style="neumorphism"] .tooltip {
     --ab-tooltip-grow: 0.9;
     --ab-tooltip-travel: calc(var(--ab-gap-tight) * 0.5);
     --ab-tooltip-fade-duration: var(--ab-duration-normal);
@@ -27,11 +27,11 @@
       calc(-7px * var(--nm-tip-lift) * var(--nm-sx)) calc(-7px * var(--nm-tip-lift) * var(--nm-sy))
         calc(16px * var(--nm-tip-lift)) var(--nm-hi);
   }
-  [data-design="neumorphism"] .tooltip:where([popover]:not(:popover-open)) {
+  [data-style="neumorphism"] .tooltip:where([popover]:not(:popover-open)) {
     --nm-tip-lift: 0;
   }
   @starting-style {
-    [data-design="neumorphism"] .tooltip:where(:popover-open) {
+    [data-style="neumorphism"] .tooltip:where(:popover-open) {
       --nm-tip-lift: 0;
     }
   }

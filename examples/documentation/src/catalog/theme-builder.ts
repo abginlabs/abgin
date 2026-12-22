@@ -244,7 +244,7 @@ function update(): void {
   const theme = createTheme(choices, data);
   // The page loads the theme the way a site would: after the Abgin stylesheets, in place of light and dark.
   style.textContent = themeCss(theme);
-  for (const pane of document.querySelectorAll<HTMLElement>(".pane")) pane.dataset["design"] = radio("look");
+  for (const pane of document.querySelectorAll<HTMLElement>(".pane")) pane.dataset["style"] = radio("look");
   report(theme, choices);
   code(theme, choices);
   address(choices);

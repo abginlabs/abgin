@@ -19,7 +19,7 @@ function pageErrors(page: Page): string[] {
 const STAGE = (inner: string, attrs = "", region = "") => `
   <div id="stage" ${attrs} style="position: relative; width: 800px; height: 420px; margin: 20px">
     <img id="src" data-backdrop-source alt="" style="position: absolute; left: 0; top: 0; width: 800px; height: 420px">
-    <div id="region" data-design="glass" data-theme="light" ${region}>${inner}</div>
+    <div id="region" data-style="glass" data-theme="light" ${region}>${inner}</div>
   </div>`;
 
 const at = (id: string, x: number, y: number, w: number, h: number, css = "", attrs = "") =>
@@ -1422,7 +1422,7 @@ test("isolation: standard and lite surfaces get no motion attributes, listeners,
     await glassPage(
       page,
       mode === "standard"
-        ? html.replace('data-design="glass"', 'data-design="standard"')
+        ? html.replace('data-style="glass"', 'data-style="standard"')
         : html.replace('id="region"', 'id="region" data-quality="lite"'),
     );
     requests.length = 0;

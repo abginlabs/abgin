@@ -3,7 +3,7 @@
    and clicks back. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .chip {
+  [data-style="skeuo"] .chip {
     --sk-tone: var(--ab-private-chip-on);
     --sk-height: 0.8;
     --ab-chip-fill: transparent;
@@ -17,12 +17,12 @@
       background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       var(--sk-click);
   }
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .chip:is(button, a, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0;
     transform: none;
   }
-  [data-design="skeuo"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
+  [data-style="skeuo"] .chip:is([aria-pressed="true"], [aria-selected="true"], :has(> input:checked)) {
     --sk-tone: var(--ab-private-chip-on);
     --sk-height: 0.25;
     --sk-lit: 1;
@@ -31,16 +31,16 @@
     --ab-chip-border: transparent;
     text-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 45%, transparent);
   }
-  [data-design="skeuo"] .chip:has(> input:focus-visible) {
+  [data-style="skeuo"] .chip:has(> input:focus-visible) {
     box-shadow:
       0 0 0 var(--ab-private-chip-halo) var(--ab-focus-halo),
       var(--sk-object);
   }
-  [data-design="skeuo"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  [data-style="skeuo"] .chip:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0.4;
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .chip {
+    [data-style="skeuo"] .chip {
       background-image: none;
       text-shadow: none;
       translate: none;

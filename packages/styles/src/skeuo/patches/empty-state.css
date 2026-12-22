@@ -1,7 +1,7 @@
 /* Empty state, Skeuo: the icon (or a picture) sits on a big round key with the icon lit in the primary color. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .empty-state-icon {
+  [data-style="skeuo"] .empty-state-icon {
     box-sizing: content-box;
     padding: calc(var(--ab-empty-state-icon) * 0.3);
     border-radius: 50%;

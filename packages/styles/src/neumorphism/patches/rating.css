@@ -2,7 +2,7 @@
    are filled with their warm color. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .rating > input {
+  [data-style="neumorphism"] .rating > input {
     filter: drop-shadow(calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 0.5px var(--nm-hi))
       drop-shadow(calc(-0.5px * var(--nm-sx)) calc(-0.5px * var(--nm-sy)) 0.5px var(--nm-lo));
   }

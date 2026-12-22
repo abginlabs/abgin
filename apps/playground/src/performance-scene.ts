@@ -55,7 +55,7 @@ const wait = (ms: number): Promise<void> =>
 
 const region = find("region");
 const stage = find("stage");
-region.dataset["design"] = parameters.get("design") === "standard" ? "standard" : "glass";
+region.dataset["style"] = parameters.get("design") === "standard" ? "standard" : "glass";
 region.dataset["quality"] = parameters.get("quality") ?? "auto";
 if (parameters.has("motion")) region.dataset["glassMotion"] = "none";
 if (parameters.get("direction") === "rtl") document.documentElement.dir = "rtl";
@@ -134,7 +134,7 @@ async function settled(): Promise<void> {
   while (performance.now() < end) {
     const stats = loader.controller?.stats();
     if (stats && stats.layered + stats.grouped >= number) break;
-    if (region.dataset["design"] === "standard" || region.dataset["quality"] === "lite") break;
+    if (region.dataset["style"] === "standard" || region.dataset["quality"] === "lite") break;
     await wait(50);
   }
   await wait(300);

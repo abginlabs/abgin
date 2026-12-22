@@ -1,7 +1,7 @@
 /* App bar, Clay: its buttons are buttons, with the buttons' look; a group of them sits in a well. */
 
 @layer abgin.design {
-  [data-design="clay"] .appbar-group {
+  [data-style="clay"] .appbar-group {
     --ab-appbar-shadow: var(--cl-sink-sm);
     gap: var(--ab-gap-tight);
     padding: 0.25rem; /* a thin rim: a wider one makes the bar taller */

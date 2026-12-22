@@ -3,7 +3,7 @@
    calm spring; chosen, it rests sunk all the way inside a ring of its color. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .tile {
+  [data-style="neumorphism"] .tile {
     --nm-lift: 6px;
     --nm-dip: 5px;
     --ab-tile-bg: var(--nm-bg);
@@ -16,7 +16,7 @@
       transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
       var(--nm-depth-move);
   }
-  [data-design="neumorphism"]
+  [data-style="neumorphism"]
     .tile:is(.tile-primary, .tile-secondary, .tile-accent, .tile-info, .tile-success, .tile-warning, .tile-error):not(
       .tile-soft,
       .tile-outline
@@ -30,35 +30,35 @@
       inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / calc(0.45 * var(--nm-up)));
     background-image: var(--nm-jewel-face);
   }
-  [data-design="neumorphism"] .tile-soft {
+  [data-style="neumorphism"] .tile-soft {
     --ab-tile-bg: color-mix(in oklch, var(--ab-tile-color, var(--ab-color-base-content)) 9%, var(--nm-bg));
   }
-  [data-design="neumorphism"] .tile-outline {
+  [data-style="neumorphism"] .tile-outline {
     --nm-depth: -0.6;
     background-image: none;
   }
 
-  [data-design="neumorphism"]
+  [data-style="neumorphism"]
     .tile:is(a, button, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --nm-depth: calc(-0.8 * var(--ab-press-depth));
     transform: scale(calc(1 - 0.02 * var(--ab-press-squish) * var(--ab-motion-scale)));
   }
-  [data-design="neumorphism"]
+  [data-style="neumorphism"]
     .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
     --ab-private-tile-chosen: 0 0 0 2.5px var(--ab-private-tile-on);
     --nm-depth: -1;
   }
-  [data-design="neumorphism"] .tile:is(:focus-visible, :has(> input:focus-visible)) {
+  [data-style="neumorphism"] .tile:is(:focus-visible, :has(> input:focus-visible)) {
     box-shadow:
       0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
       var(--nm-press),
       var(--ab-tile-shadow);
   }
-  [data-design="neumorphism"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  [data-style="neumorphism"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --nm-depth: 0.4;
   }
   @media (forced-colors: active) {
-    [data-design="neumorphism"] .tile {
+    [data-style="neumorphism"] .tile {
       background-image: none;
     }
   }
