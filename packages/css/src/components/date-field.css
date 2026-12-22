@@ -129,13 +129,6 @@
     flex-direction: column;
     gap: var(--ab-gap-group);
   }
-  /* The calendar fills the panel, as on a phone. */
-  .date-field-panel > .calendar {
-    --ab-calendar-day: 2.5rem;
-
-    max-inline-size: none;
-  }
-
   /* Quick choices: a row of quiet buttons over the calendar. */
   .date-field-presets {
     display: flex;
@@ -270,9 +263,6 @@
   }
   .date-field-panel[data-sheet]::backdrop {
     background-color: color-mix(in oklab, var(--ab-color-scrim) 70%, transparent);
-  }
-  .date-field-panel[data-sheet] > .calendar {
-    --ab-calendar-day: 2.75rem;
   }
 
   @media (pointer: coarse) {
