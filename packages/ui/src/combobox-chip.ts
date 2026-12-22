@@ -15,6 +15,19 @@ export function fieldFor(control: HTMLElement, prefix: string): HTMLDivElement {
   return field;
 }
 
+/**
+ * Two initials of a name. Letters of a script that joins them (Persian, Arabic) keep apart with a zero-width non-joiner,
+ * so م and ر show as two letters and not as one word.
+ */
+export function initialsOf(name: string): string {
+  const letters =
+    name
+      .match(/(?<!\S)\S/gu)
+      ?.slice(0, 2)
+      .join("") ?? "";
+  return letters.replace(/(?<=\p{Script=Arabic})(?=\p{Script=Arabic})/gu, "\u200C").toLocaleUpperCase();
+}
+
 /** A picture for an option: `data-image` (a flag, a logo) or `data-avatar` (a person, round), or initials. */
 export function pictureOf(option: HTMLElement, label: string, prefix: string): HTMLElement | null {
   const { image, avatar } = option.dataset;
@@ -30,13 +43,7 @@ export function pictureOf(option: HTMLElement, label: string, prefix: string): H
     img.alt = "";
     img.loading = "lazy";
     box.append(img);
-  } else
-    box.textContent = label
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((word) => Array.from(word)[0] ?? "")
-      .join("")
-      .toLocaleUpperCase();
+  } else box.textContent = initialsOf(label);
   return box;
 }
 

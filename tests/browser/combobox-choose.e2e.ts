@@ -294,6 +294,28 @@ test.describe("a select of many", () => {
     );
     for (const middle of middles) expect(Math.abs(middle - (middles[0] ?? 0))).toBeLessThan(2);
   });
+
+  test("in Persian the initials keep apart and the counts are in Persian digits", async ({ page }) => {
+    await open(
+      page,
+      SHEETS,
+      page$(`<div dir="rtl" lang="fa">
+        <label for="hamkaran">همکاران</label>
+        <div class="combobox" id="fa" data-count="{count} از {max}">
+          <select class="select" id="hamkaran" name="hamkaran" multiple data-max="3">
+            <option value="mina" data-avatar selected>مینا رحیمی</option>
+            <option value="reza" data-avatar selected>رضا مرادی</option>
+            <option value="sara" data-avatar>سارا احمدی</option>
+          </select>
+        </div>
+      </div>`),
+    );
+    await mount(page);
+    // A zero-width non-joiner between the two letters, so they don't join into a word.
+    await expect(page.locator("#fa .combobox-field .combobox-avatar").first()).toHaveText("م\u200Cر");
+    await page.locator("#fa .combobox-field").click({ position: { x: 4, y: 4 } });
+    await expect(page.locator("#fa .combobox-count")).toHaveText("۲ از ۳");
+  });
 });
 
 test.describe("tags", () => {
