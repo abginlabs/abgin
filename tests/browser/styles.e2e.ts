@@ -12,13 +12,20 @@ import { createTheme, themeCss, type TokenData } from "../../packages/css/src/th
 import { CSS, open } from "./helpers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
+/** The scoped styles of @abgin/styles; Glass, built from the tokens instead, has tests of its own. */
 const styles = Object.keys(
   (
     JSON.parse(readFileSync(join(ROOT, "packages", "styles", "dist", "styles.json"), "utf8")) as {
       designs: Record<string, unknown>;
     }
   ).designs,
-);
+).filter((name) => name !== "glass");
+/** The theme files of @abgin/css, each with the stylesheet it comes in: a new one is checked with every style. */
+const NAMED_THEMES = (
+  JSON.parse(readFileSync(join(ROOT, "packages", "css", "dist", "themes.json"), "utf8")) as {
+    themes: { light: string; dark: string; css: string }[];
+  }
+).themes.flatMap((f) => [f.light, f.dark].map((name) => ({ name, css: `/packages/css/dist/${f.css}` })));
 
 /** The slots components read (DESIGN_TOKENS.md "Surface slots"). */
 const SLOTS = [
@@ -272,6 +279,70 @@ const bar = (page: Page, selector: string): Promise<string> =>
   page
     .locator(`${selector} > .navbar`)
     .evaluate((el) => `${getComputedStyle(el).backgroundColor} | ${getComputedStyle(el).boxShadow}`);
+
+/**
+ * The pairs of a style and a theme file whose text is still below 4.5:1, as "<style> <theme> pieces" or "surfaces".
+ * Each style's own theme was made for that style; with another style some of its text shares are too light. They are
+ * checked all the same and must still fail: a pair that comes to read leaves this list. Nothing is added to it.
+ */
+const GAPS = new Set([
+  "standard clay pieces",
+  "standard skeuo pieces",
+  "clay skeuo pieces",
+  "clay skeuo-dark pieces",
+  "jelly clay pieces",
+  "jelly clay-dark surfaces",
+  "jelly skeuo pieces",
+  "jelly skeuo-dark surfaces",
+  "jelly skeuo-dark pieces",
+  "neumorphism clay pieces",
+  "neumorphism clay-dark pieces",
+  "neumorphism jelly pieces",
+  "neumorphism jelly-dark pieces",
+  "neumorphism skeuo pieces",
+  "neumorphism skeuo-dark pieces",
+  "skeuo jelly-dark pieces",
+]);
+
+// Every theme file with every style and with Standard: the text on each surface and on the small colored pieces.
+for (const name of ["standard", ...styles])
+  test.describe(`style ${name} in the theme files`, () => {
+    const own = name === "standard" ? [] : [url(name)];
+    for (const theme of NAMED_THEMES) {
+      test(`keeps text readable on every surface, ${theme.name}`, async ({ page }) => {
+        test.fail(GAPS.has(`${name} ${theme.name} surfaces`), "a known gap: see GAPS");
+        await open(page, [CSS.standard, APPBAR, ...own, theme.css], markup(name));
+        await page.locator("html").evaluate((html, t) => {
+          html.setAttribute("data-theme", t);
+        }, theme.name);
+        await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
+        for (const { role } of SURFACES) {
+          const contrast =
+            role === "control"
+              ? await face(page, role)
+              : await page.locator(`#${role}`).evaluate((el) => window.probe.textContrast(el));
+          expect(Math.min(contrast.black, contrast.white), `${role} text`).toBeGreaterThanOrEqual(4.5);
+        }
+      });
+
+      test(`keeps the words on small colored pieces readable, ${theme.name}`, async ({ page }) => {
+        test.fail(GAPS.has(`${name} ${theme.name} pieces`), "a known gap: see GAPS");
+        const pieces = Object.entries(PIECES).flatMap(([piece, html]) =>
+          COLORS.map((color) => `<div data-piece="${piece} ${color}">${html.replaceAll("COLOR", color)}</div>`),
+        );
+        await open(page, [CSS.standard, "/packages/css/dist/components/avatar.css", ...own, theme.css]);
+        await page.evaluate(
+          ([html, design, t]) => {
+            document.documentElement.dataset["theme"] = t;
+            document.body.innerHTML = `<div data-style="${design}" style="display: grid; grid-template-columns: repeat(8, 5.5rem); gap: 1rem; padding: 1rem">${html}</div>`;
+          },
+          [pieces.join(""), name, theme.name] as const,
+        );
+        const low = Object.entries(await wordContrast(page)).filter(([, contrast]) => contrast < 4.5);
+        expect(low).toEqual([]);
+      });
+    }
+  });
 
 for (const name of styles) {
   test.describe(`style ${name}`, () => {
