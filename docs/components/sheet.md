@@ -16,7 +16,7 @@ For Glass, also import `@abgin/css/glass/sheet.css`. For the drag, mount `@abgin
   <span class="sheet-grabber" aria-hidden="true"></span>
   <div class="sheet-header">
     <div>
-      <button class="sheet-button" type="button" command="close" commandfor="share" aria-label="Close">
+      <button class="btn btn-soft btn-circle" type="button" command="close" commandfor="share" aria-label="Close">
         <svg>…</svg>
       </button>
     </div>
@@ -64,18 +64,19 @@ Without the behavior the sheet still opens, closes, and scrolls. Only the drag n
 
 ## Header buttons
 
-`.sheet-button` is a round button for an icon, and a capsule for a word. A submit button takes the primary color,
-for the action that confirms, such as Done.
+The header holds [buttons](button.md), so they take the look of buttons in every style: `btn btn-soft btn-circle`
+for an icon, and `btn btn-soft btn-pill` for a word. The action that confirms, such as Done, is a submit button with
+`btn-primary`, the one filled with a color.
 
 ```html
 <dialog id="edit" class="sheet" aria-labelledby="edit-title">
   <div class="sheet-header">
     <div>
-      <button class="sheet-button" type="button" command="close" commandfor="edit">Cancel</button>
+      <button class="btn btn-soft btn-pill" type="button" command="close" commandfor="edit">Cancel</button>
     </div>
     <h2 id="edit-title" class="sheet-title">Edit</h2>
     <div>
-      <button class="sheet-button" type="submit" form="edit-form">Done</button>
+      <button class="btn btn-primary btn-pill" type="submit" form="edit-form">Done</button>
     </div>
   </div>
   <form id="edit-form" class="sheet-body" method="dialog">…</form>
@@ -132,7 +133,6 @@ thumb. On a wide screen it becomes a small card in the middle.
 | `sheet-grabber` | The small bar at the top that says the sheet can be pulled. |
 | `sheet-header` | A row with buttons at the ends and the title in the middle. |
 | `sheet-title` | The title in the header. |
-| `sheet-button` | A button in the header. |
 | `sheet-body` | The content. It scrolls when it is taller than the sheet. |
 | `sheet-medium` | Opens at half the screen. |
 | `sheet-expanded` | Full height. |
@@ -164,8 +164,6 @@ With reduced motion it appears, changes height, and closes at once.
 | `--ab-sheet-scrim` | a soft dark shade | The shade over the page |
 | `--ab-sheet-top` | `12px` below the safe area | The gap above a full-height sheet, where the page still shows |
 | `--ab-sheet-shadow` | `--ab-elevation-4` | The shadow |
-| `--ab-sheet-button-bg` | a soft gray, primary for the submit button | The fill of the round buttons in the header |
-| `--ab-sheet-button-shadow` | none | A shadow under the header buttons |
 
 For rounded content inside the sheet, take the sheet's corners minus its padding, so the corners nest:
 `border-radius: calc(var(--ab-sheet-radius) - var(--ab-sheet-padding))`.
@@ -175,7 +173,7 @@ For rounded content inside the sheet, take the sheet's corners minus its padding
 Make Done `disabled` until there's something to save. It fades and stops responding to presses, as on iOS.
 
 ```html
-<button class="sheet-button" type="submit" disabled>Done</button>
+<button class="btn btn-primary btn-pill" type="submit" disabled>Done</button>
 ```
 
 ## Do and don't

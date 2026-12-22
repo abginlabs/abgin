@@ -5,7 +5,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
-const SHEETS = [CSS.all, "/packages/css/dist/components/carousel.css", "/packages/css/dist/glass/carousel.css"];
+const SHEETS = [CSS.all, "/packages/css/dist/components/carousel.css"];
 
 /** A carousel 600 px wide of `count` items, each 100 px tall. */
 const CAROUSEL = (count = 4, extra = "", css = ""): string =>
@@ -14,8 +14,8 @@ const CAROUSEL = (count = 4, extra = "", css = ""): string =>
      <div class="carousel-track" id="track" tabindex="0">
        ${Array.from({ length: count }, (_, i) => `<div class="carousel-item" id="item-${String(i + 1)}" role="group" aria-roledescription="slide" aria-label="${String(i + 1)} of ${String(count)}">${String(i + 1)}</div>`).join("")}
      </div>
-     <button class="carousel-previous" id="previous" type="button" aria-label="Previous"></button>
-     <button class="carousel-next" id="next" type="button" aria-label="Next"></button>
+     <button class="btn btn-soft btn-circle carousel-previous" id="previous" type="button" aria-label="Previous"></button>
+     <button class="btn btn-soft btn-circle carousel-next" id="next" type="button" aria-label="Next"></button>
    </section>`;
 
 const mount = (page: Page): Promise<void> =>
@@ -115,8 +115,8 @@ test("buttons beside a title always show, and the one that can go no further dim
   );
   await page.locator("#buttons").evaluate((place) => {
     place.innerHTML =
-      '<button class="carousel-previous" id="previous" type="button" aria-label="Previous"></button>' +
-      '<button class="carousel-next" id="next" type="button" aria-label="Next"></button>';
+      '<button class="btn btn-soft btn-circle carousel-previous" id="previous" type="button" aria-label="Previous"></button>' +
+      '<button class="btn btn-soft btn-circle carousel-next" id="next" type="button" aria-label="Next"></button>';
   });
   await mount(page);
   // No pointer over the carousel, and still they show.

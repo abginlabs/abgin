@@ -1,19 +1,7 @@
-/* App bar, Neumorphism: its buttons are round raised keys that sink while pressed. A group of them sits in a shallow
-   tray pressed into the page. */
+/* App bar, Neumorphism: its buttons are buttons, with the buttons' look. A group of them sits in a shallow tray pressed
+   into the page. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .appbar-button {
-    --ab-appbar-shadow: var(--nm-raise-xs);
-    background-image: var(--nm-sheen);
-    box-shadow: var(--ab-appbar-shadow);
-  }
-  [data-design="neumorphism"] .appbar-group > .appbar-button {
-    --ab-appbar-bg: var(--nm-bg);
-  }
-  [data-design="neumorphism"] .appbar-button:active:not(:disabled, [aria-disabled="true"]) {
-    --ab-appbar-shadow: var(--nm-sink-xs);
-    background-image: var(--nm-dish);
-  }
   [data-design="neumorphism"] .appbar-group {
     --ab-appbar-shadow: var(--nm-sink-xs);
     gap: var(--ab-gap-tight);

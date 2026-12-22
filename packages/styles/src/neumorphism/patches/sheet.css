@@ -1,20 +1,9 @@
-/* Sheet, Neumorphism: a slab of the page that rises from the bottom (the overlay slot). Its grabber is a groove, and
-   its buttons are round raised keys that sink while pressed. */
+/* Sheet, Neumorphism: a slab of the page that rises from the bottom (the overlay slot). Its grabber is a groove. Its
+   buttons are buttons, with the buttons' look. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .sheet-grabber {
     background-color: transparent;
     box-shadow: var(--nm-sink-xs);
-  }
-  [data-design="neumorphism"] .sheet-button {
-    --ab-sheet-button-shadow: var(--nm-raise-xs);
-    background-image: var(--nm-sheen);
-  }
-  [data-design="neumorphism"] .sheet-button:active:not(:disabled, [aria-disabled="true"]) {
-    --ab-sheet-button-shadow: var(--nm-sink-xs);
-    background-image: var(--nm-dish);
-  }
-  [data-design="neumorphism"] .sheet-button[type="submit"] {
-    background-image: var(--nm-jewel);
   }
 }

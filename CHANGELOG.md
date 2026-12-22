@@ -20,6 +20,12 @@
   early takes a second press too. Each style gives the hold its own fill and motion; `data-hold-sound` adds a click.
   What a button says at each moment goes in `btn-say`. See [careful actions](docs/components/button-extra.md#careful-actions).
 - A copy button of `@abgin/ui/clipboard` with `btn-copy` turns its icon into a tick and says it copied.
+- One button everywhere: the buttons inside other components are buttons now (`btn`), so they take every style
+  and every feature of the button. The arrows of the calendar and the carousel, the toggle of a table row, and the
+  buttons of the sheet header and the app bar. `sheet-button` and `appbar-button` are gone, with their tokens
+  `--ab-sheet-button-bg`, `--ab-sheet-button-shadow`, `--ab-appbar-button-size` and `--ab-carousel-bg`, and the
+  carousel's glass file. A component keeps a look of its own only for what is not a button by role, such as a day, a
+  tab or a menu item.
 
 ### Tooltip
 

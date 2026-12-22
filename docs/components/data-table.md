@@ -97,7 +97,7 @@ For the rows:
 | `data-table-count` | How many are chosen, with the number in a `<span>` |
 | `data-table-clear` | The button that chooses nothing again |
 | `data-table-open` | The cell of the arrow that opens a row |
-| `data-table-toggle` | The button with that arrow |
+| `data-table-toggle` | The button with that arrow, on a quiet small [button](button.md): `btn btn-ghost btn-square btn-xs` |
 | `data-table-details` | The row under a row, with what it holds |
 | `data-table-row-link` | The link a click anywhere on the row follows |
 | `data-table-group` | The row with the title of a group |
@@ -215,7 +215,7 @@ These parts are components of their own. Import the stylesheets of the ones you 
 ```html
 <tr>
   <td class="data-table-open">
-    <button type="button" class="data-table-toggle" aria-expanded="false" aria-controls="order-1042"
+    <button type="button" class="btn btn-ghost btn-square btn-xs data-table-toggle" aria-expanded="false" aria-controls="order-1042"
       aria-label="What is in order 1042"></button>
   </td>
   <th scope="row"><a class="data-table-row-link" href="/orders/1042">1042</a></th>

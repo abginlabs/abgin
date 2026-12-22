@@ -39,13 +39,13 @@ export function sceneHtml(): string {
     .join("");
   return `<header class="appbar">
     <div class="appbar-leading">
-      <a class="appbar-button" href="#scene" aria-label="Back to accounts">${icon(ICONS.back)}</a>
+      <a class="btn btn-soft btn-circle" href="#scene" aria-label="Back to accounts">${icon(ICONS.back)}</a>
     </div>
     <h2 class="appbar-title">September</h2>
     <div class="appbar-trailing">
       <div class="appbar-group">
-        <button class="appbar-button" type="button" aria-label="Add an expense">${icon(ICONS.plus)}</button>
-        <button class="appbar-button" type="button" aria-label="More">${icon(ICONS.more)}</button>
+        <button class="btn btn-ghost btn-circle" type="button" aria-label="Add an expense">${icon(ICONS.plus)}</button>
+        <button class="btn btn-ghost btn-circle" type="button" aria-label="More">${icon(ICONS.more)}</button>
       </div>
     </div>
   </header>

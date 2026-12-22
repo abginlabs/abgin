@@ -25,7 +25,7 @@ it when a page has a screen.
 <section class="screen" id="lunch" aria-labelledby="lunch-title">
   <header class="appbar">
     <div class="appbar-leading">
-      <a class="appbar-button screen-back" href="#inbox" aria-label="Inbox">
+      <a class="btn btn-soft btn-circle screen-back" href="#inbox" aria-label="Inbox">
         <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
       </a>
     </div>

@@ -20,11 +20,6 @@
     --ab-carousel-radius: var(--ab-radius-container);
     --ab-carousel-button-size: 2.25rem;
     --ab-carousel-button-inset: 0.75rem;
-    --ab-private-carousel-fill: var(
-      --ab-surface-control-fill,
-      color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
-    );
-    --ab-carousel-bg: var(--ab-private-carousel-fill);
     --ab-carousel-shadow: var(--ab-elevation-2);
     --ab-private-carousel-chevron-width: 0.5rem;
     --ab-private-carousel-chevron-height: 0.875rem;
@@ -79,47 +74,25 @@
     scroll-snap-align: center;
   }
 
-  /* Previous and next: round buttons, hidden until @abgin/ui/carousel makes them work. Right inside the carousel they
-     float at the sides of the track and show while the pointer is over the carousel or the keyboard is in it; placed
-     anywhere else inside it, such as beside a title, they always show, and the one that can go no further dims. */
+  /* Previous and next: round buttons (btn btn-soft btn-circle), hidden until @abgin/ui/carousel makes them work. Right
+     inside the carousel they float at the sides of the track and show while the pointer is over the carousel or the
+     keyboard is in it; placed anywhere else inside it, such as beside a title, they always show, and the one that can
+     go no further dims, as a disabled button does. */
   .carousel-previous,
   .carousel-next {
-    display: none;
+    --ab-private-height: var(--ab-carousel-button-size);
+
     flex: none;
-    place-items: center;
-    inline-size: var(--ab-carousel-button-size);
-    block-size: var(--ab-carousel-button-size);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-carousel-bg);
-    box-shadow: var(--ab-surface-control-shadow, 0 0 transparent), var(--ab-carousel-shadow);
-    color: var(--ab-color-base-content);
-    cursor: pointer;
-    opacity: var(--ab-private-carousel-button-opacity, 1);
-    transition:
-      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .carousel :is(.carousel-previous, .carousel-next) {
+    display: none;
   }
   .carousel:where([data-abgin-carousel]:not([data-abgin-carousel="fits"])) :is(.carousel-previous, .carousel-next) {
-    display: inline-grid;
+    display: inline-flex;
   }
   .carousel-previous:where([aria-disabled="true"]),
   .carousel-next:where([aria-disabled="true"]) {
     --ab-private-carousel-button-opacity: var(--ab-state-disabled-opacity);
-
-    cursor: not-allowed;
-  }
-  .carousel-previous:where(:active:not([aria-disabled="true"])),
-  .carousel-next:where(:active:not([aria-disabled="true"])) {
-    scale: 0.9;
-  }
-  @media (hover: hover) {
-    .carousel-previous:where(:hover:not([aria-disabled="true"])),
-    .carousel-next:where(:hover:not([aria-disabled="true"])) {
-      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), var(--ab-carousel-bg));
-    }
   }
   /* The chevron, unless the button holds an icon of its own. It points the way the row goes, so it turns around in a
      right-to-left page. */
@@ -147,6 +120,21 @@
     z-index: 1;
     margin-block: auto;
     opacity: calc(var(--ab-private-carousel-shown, 0) * var(--ab-private-carousel-button-opacity, 1));
+    transition:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* Floating over the items, they cast a shadow, drawn by a layer of their own as the floating button's is: the
+     button's own shadow belongs to its material. */
+  .carousel > :is(.carousel-previous, .carousel-next):where(:not(:focus-visible))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--ab-carousel-shadow);
+    pointer-events: none;
   }
   .carousel > .carousel-previous {
     inset-inline-start: var(--ab-carousel-button-inset);
@@ -177,10 +165,6 @@
   }
 
   @media (forced-colors: active) {
-    .carousel-previous,
-    .carousel-next {
-      border: var(--ab-border-width) solid ButtonText;
-    }
     .carousel-previous::before,
     .carousel-next::before {
       background-color: ButtonText;

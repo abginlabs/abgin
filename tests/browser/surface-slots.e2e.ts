@@ -52,12 +52,6 @@ const CASES: { role: string; html: string; reads: ("fill" | "edge" | "shadow")[]
   },
   { role: "bar", html: `<nav class="sidebar" id="x">Side</nav>`, reads: ["fill", "edge"], css: "sidebar" },
   { role: "control", html: `<button type="button" class="btn" id="x">Save</button>`, reads: ["shadow"] },
-  {
-    role: "control",
-    html: `<header class="appbar"><button type="button" class="appbar-button" id="x">Done</button></header>`,
-    reads: ["fill"],
-    css: "appbar",
-  },
   { role: "container", html: `<div class="card" id="x">Card</div>`, reads: ["fill", "edge", "shadow"] },
 ];
 
@@ -94,9 +88,11 @@ test("buttons in an app bar group share the group's surface and take no shadow o
   await open(
     page,
     sheets("appbar"),
-    `<div style="${SLOTS("control")}"><div class="appbar-group"><button type="button" class="appbar-button" id="x">A</button></div></div>`,
+    `<div style="${SLOTS("control")}"><div class="appbar-group"><button type="button" class="btn btn-ghost btn-circle" id="x">A</button></div></div>`,
   );
-  expect(await page.locator("#x").evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+  const shadow = await page.locator("#x").evaluate((el) => getComputedStyle(el).boxShadow);
+  // Each shadow in the list is see-through: none of the control slot's shadow.
+  expect(shadow.replace(/rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?/g, ""), shadow).toBe("");
 });
 
 test("the focus halo goes around a button's shadow, and around the pressed shadow while it is pressed", async ({

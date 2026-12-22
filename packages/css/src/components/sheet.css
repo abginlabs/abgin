@@ -1,6 +1,6 @@
 /* Sheet: the iOS card that slides up from the bottom. <dialog class="sheet" aria-labelledby="..."> opened with
    showModal() or <button command="show-modal" commandfor="...">, holding a .sheet-grabber, a .sheet-header with a
-   .sheet-title and .sheet-button controls, and a .sheet-body that scrolls. sheet-medium stops it at half the screen,
+   .sheet-title and buttons (btn btn-soft, round or a capsule), and a .sheet-body that scrolls. sheet-medium stops it at half the screen,
    floating with its corners inside the corners of the display; sheet-expanded (set by @abgin/ui/sheet when the sheet
    is pulled up) makes it full height, anchored to the edges. On wide screens it is a centered card. */
 
@@ -142,58 +142,6 @@
     white-space: nowrap;
   }
 
-  /* Header buttons: round for an icon, a capsule for a word, as on iOS. */
-  .sheet-button {
-    --ab-private-sheet-button-fill: var(
-      --ab-surface-control-fill,
-      color-mix(in oklab, var(--ab-color-base-content) 8%, var(--ab-color-base-100))
-    );
-    --ab-sheet-button-bg: var(--ab-private-sheet-button-fill);
-    --ab-sheet-button-shadow: none;
-    --ab-icon-size: 1.25rem;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--ab-gap-tight);
-    box-sizing: border-box;
-    min-inline-size: 2.75rem;
-    block-size: 2.75rem;
-    margin: 0;
-    padding: 0 0.75rem;
-    border: 0;
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-sheet-button-bg);
-    box-shadow: var(--ab-sheet-button-shadow);
-    color: var(--ab-color-base-content);
-    font: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
-  }
-  .sheet-button:where(:has(> :only-child:is(svg, img))) {
-    padding: 0;
-  }
-  .sheet-button > :where(svg, img) {
-    inline-size: var(--ab-icon-size);
-    block-size: var(--ab-icon-size);
-  }
-  .sheet-button:where(:active:not(:disabled, [aria-disabled="true"])) {
-    scale: 0.92;
-  }
-  /* Done before there is anything to save: faded, as on iOS. */
-  .sheet-button:where(:disabled, [aria-disabled="true"]) {
-    opacity: var(--ab-state-disabled-opacity);
-    cursor: not-allowed;
-  }
-  /* The button that confirms, such as Done or a checkmark, is a submit button and takes the primary color. */
-  .sheet-button:where([type="submit"]) {
-    --ab-private-sheet-button-fill: var(--ab-color-primary);
-
-    color: var(--ab-color-primary-content);
-  }
-
   .sheet-body {
     flex: 1 1 auto;
     min-block-size: 0;
@@ -271,9 +219,6 @@
     }
     .sheet-grabber {
       background-color: CanvasText;
-    }
-    .sheet-button {
-      border: 1px solid ButtonText;
     }
   }
 }

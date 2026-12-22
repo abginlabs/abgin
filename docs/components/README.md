@@ -92,7 +92,7 @@ is `@abgin/css/components.json`.
 | [Avatar](avatar.md) | `avatar`, `avatar-group` | `@abgin/css/components/avatar.css` |
 | [Button extras](button-extra.md) | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | `@abgin/css/components/button-extra.css`, and `@abgin/ui/tooltip` for the name of a folded button |
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
-| [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, `@abgin/css/glass/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons |
+| [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons, which are [buttons](button.md) |
 | [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css` |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Combobox](combobox.md) | `combobox` | `@abgin/css/components/combobox.css`, `@abgin/css/glass/combobox.css`, and `@abgin/ui/combobox` for a list in the look of the page |

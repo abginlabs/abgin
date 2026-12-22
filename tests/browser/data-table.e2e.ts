@@ -36,7 +36,7 @@ function markup(has: Has = {}): string {
   const extra = wide ? Array.from({ length: 9 }, (_, i) => `Extra column ${String(i)}`) : [];
   const row = (i: number): string => `<tr id="r${String(i)}">
     <td class="data-table-select"><input class="checkbox" type="checkbox" aria-label="Order ${String(i)}"></td>
-    <td class="data-table-open"><button type="button" class="data-table-toggle" aria-expanded="false" aria-controls="d${String(i)}" aria-label="What is in order ${String(i)}"></button></td>
+    <td class="data-table-open"><button type="button" class="btn btn-ghost btn-square btn-xs data-table-toggle" aria-expanded="false" aria-controls="d${String(i)}" aria-label="What is in order ${String(i)}"></button></td>
     <th scope="row"><a class="data-table-row-link" href="#order-${String(i)}">${String(i)}</a></th>
     <td>${NAMES[i % NAMES.length] ?? ""}</td>
     <td><time datetime="2026-12-${String(28 - i).padStart(2, "0")}">Dec ${String(28 - i)}</time></td>

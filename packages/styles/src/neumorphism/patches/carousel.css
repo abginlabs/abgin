@@ -1,5 +1,5 @@
-/* Carousel, Neumorphism: the slides sit in dishes pressed into the page, and the arrows are raised round keys (the
-   control slot) that sink while pressed. */
+/* Carousel, Neumorphism: the slides sit in dishes pressed into the page. The arrows are buttons, with the buttons'
+   look. */
 
 @layer abgin.design {
   [data-design="neumorphism"] .carousel {
@@ -7,12 +7,5 @@
   }
   [data-design="neumorphism"] .carousel-item {
     box-shadow: var(--nm-sink-sm);
-  }
-  [data-design="neumorphism"] :is(.carousel-previous, .carousel-next) {
-    background-image: var(--nm-sheen);
-  }
-  [data-design="neumorphism"] :is(.carousel-previous, .carousel-next):active:not([aria-disabled="true"]) {
-    --ab-surface-control-shadow: var(--nm-sink-sm);
-    background-image: var(--nm-dish);
   }
 }

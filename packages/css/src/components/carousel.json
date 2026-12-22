@@ -14,8 +14,5 @@
   },
   "javascript": "optional",
   "module": "carousel",
-  "surfaces": [
-    { "selector": ".carousel-previous", "role": "control" },
-    { "selector": ".carousel-next", "role": "control" }
-  ]
+  "surfaces": []
 }
