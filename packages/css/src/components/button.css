@@ -1,6 +1,41 @@
 /* Button: <button class="btn btn-primary">Save changes</button>, or a link that looks like one. One markup for both
    appearances. Modifiers change component tokens only; states use native attributes. Logical properties only. */
 
+/* What a part says about itself to a style (docs/LOOK_CONTRACT.md). Not inherited: a badge or a bead inside a button
+   is a part of its own, and starts from nothing. */
+@property --ab-lift {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-fill {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-fill-off {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-text {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-vivid {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-on {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-part-off {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer abgin.components {
   /* @include state-mix */
 
@@ -13,15 +48,44 @@
       var(--ab-color-base-content) var(--ab-private-btn-ink, 0%),
       var(--ab-btn-color, var(--ab-private-btn-on))
     );
-    --ab-btn-bg: var(--ab-btn-color, var(--ab-color-neutral));
-    --ab-btn-fg: var(--ab-btn-content, var(--ab-color-neutral-content));
+    --ab-btn-bg: var(--ab-control-fill-color, var(--ab-btn-color, var(--ab-control-fill, var(--ab-color-neutral))));
+    --ab-btn-fg: var(--ab-btn-content, var(--ab-control-ink, var(--ab-color-neutral-content)));
     --ab-btn-border: transparent;
-    --ab-btn-shadow: 0 0 #0000;
+    --ab-btn-shadow: var(--ab-private-btn-halo, 0 0 #0000);
     --ab-btn-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-btn-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-btn-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-btn-target: var(--ab-target-min);
     --ab-private-state-mix: 0%;
+    /* The control slots of the Look Contract (docs/LOOK_CONTRACT.md). A style fills them in; each one unset is
+       Standard. The face and the shade of the label follow the kind of button (below); its height, --ab-lift,
+       follows its state, and a style draws its depth from it. */
+    --ab-private-btn-face: var(--ab-control-face);
+    --ab-private-btn-ink-shadow: var(--ab-control-ink-shadow);
+    --ab-private-btn-rest: var(--ab-control-lift, 1);
+    --ab-private-btn-depth: var(
+      --ab-private-btn-add,
+      var(--ab-control-depth, var(--ab-surface-control-shadow, 0 0 transparent))
+    );
+    --ab-lift: var(--ab-private-btn-rest);
+    /* How it moves, and how a press changes its shape; unset, Standard's (where they are used). Ghost and link
+       buttons keep Standard's (below). */
+    --ab-private-btn-motion: var(--ab-control-motion);
+    --ab-private-btn-motion-press: var(--ab-control-motion-press, var(--ab-control-motion));
+    --ab-private-btn-squeeze: var(--ab-control-press);
+    --ab-private-btn-origin: var(--ab-control-press-origin);
+    --ab-private-btn-shift: var(--ab-control-shift);
+    --ab-private-btn-ring: var(--ab-control-on-ring);
+    /* What a style's recipes may read: its fill now and when it is off, its color, its text color, and three numbers,
+       0 or 1: a solid semantic color, a toggle that is on, a disabled button. */
+    --ab-part-fill: var(--ab-btn-bg);
+    --ab-part-fill-off: var(--ab-btn-bg);
+    --ab-part-color: var(--ab-btn-color, var(--ab-private-btn-on));
+    --ab-part-text: var(--ab-btn-text);
+    --ab-part-vivid: 0;
+    --ab-part-on: 0;
+    --ab-part-off: 0;
+    --ab-private-btn-plain: calc(1 - var(--ab-part-vivid));
 
     display: inline-flex;
     align-items: center;
@@ -34,32 +98,118 @@
     padding-block: calc(var(--ab-space) / 2);
     padding-inline: var(--ab-btn-padding);
     border: var(--ab-border-width) solid var(--ab-btn-border);
-    border-radius: var(--ab-btn-radius, var(--ab-radius-control));
+    border-radius: var(
+      --ab-btn-radius,
+      var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control)))
+    );
     /* Mixed in oklab: in oklch, Chrome gives a pale color the hue of the text even at 0%. */
-    background-color: color-mix(in oklab, var(--ab-btn-fg) var(--ab-private-state-mix), var(--ab-btn-bg));
-    box-shadow: var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)), var(--ab-btn-shadow);
+    background-color: color-mix(
+      in oklab,
+      var(--ab-btn-fg) var(--ab-private-state-mix),
+      var(--ab-control-paint, var(--ab-btn-bg))
+    );
+    background-image: var(--ab-private-btn-face, revert-layer);
+    box-shadow: var(--ab-private-btn-depth), var(--ab-btn-shadow);
     color: var(--ab-btn-fg);
-    font: var(--ab-weight-semibold) var(--ab-btn-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
+    font: var(--ab-control-weight, var(--ab-weight-semibold))
+      calc(var(--ab-btn-font-size) * var(--ab-control-text-scale, 1)) / var(--ab-leading-tight) var(--ab-font-sans);
+    /* Unset, each of these is as if it were not here: revert-layer leaves it to the browser and the layers below. */
+    letter-spacing: var(--ab-control-tracking, revert-layer);
+    text-transform: var(--ab-control-case, revert-layer);
+    white-space: var(--ab-control-wrap, revert-layer);
+    text-shadow: var(--ab-private-btn-ink-shadow, revert-layer);
+    transform-origin: var(--ab-private-btn-origin, revert-layer);
+    translate: var(--ab-private-btn-shift, revert-layer);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
     user-select: none;
-    transition:
+    transition: var(
+      --ab-private-btn-motion,
       --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
+  }
+
+  /* The kind of button picks its slots: a semantic color may look other than a plain one. Neutral is a color too,
+     unless a style gives it slots of its own. */
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent,
+  .btn-info,
+  .btn-success,
+  .btn-warning,
+  .btn-error {
+    --ab-private-btn-color-ink: var(--ab-control-ink-color, var(--ab-btn-content));
+    --ab-btn-fg: var(--ab-private-btn-color-ink);
+    --ab-private-btn-face: var(--ab-control-face-color, var(--ab-control-face));
+    --ab-private-btn-ink-shadow: var(--ab-control-ink-shadow-color, var(--ab-control-ink-shadow));
+    --ab-private-btn-halo: var(--ab-control-glow-color);
+    --ab-part-vivid: 1;
+  }
+  .btn-warning {
+    --ab-private-btn-ink-shadow: var(
+      --ab-control-ink-shadow-warning,
+      var(--ab-control-ink-shadow-color, var(--ab-control-ink-shadow))
+    );
+  }
+  .btn-neutral {
+    --ab-private-btn-color-ink: var(--ab-control-ink-neutral, var(--ab-control-ink-color, var(--ab-btn-content)));
+    --ab-btn-bg: var(--ab-control-fill-neutral, var(--ab-control-fill-color, var(--ab-btn-color)));
+    /* On, neutral keeps its color where it is a color, and takes the wash of a plain button where a style makes it
+       plain (--ab-control-neutral-vivid 0). */
+    --ab-private-btn-on-color: color-mix(
+      in oklab,
+      var(--ab-control-fill-color, var(--ab-btn-color)) calc(var(--ab-part-vivid) * 100%),
+      var(--ab-control-fill-on, var(--ab-private-btn-on-bg))
+    );
+    --ab-btn-fg: var(--ab-private-btn-color-ink);
+    --ab-private-btn-face: var(--ab-control-face-neutral, var(--ab-control-face-color, var(--ab-control-face)));
+    --ab-private-btn-ink-shadow: var(
+      --ab-control-ink-shadow-neutral,
+      var(--ab-control-ink-shadow-color, var(--ab-control-ink-shadow))
+    );
+    --ab-private-btn-halo: var(--ab-control-glow-neutral, var(--ab-control-glow-color));
+    --ab-part-vivid: var(--ab-control-neutral-vivid, 1);
+  }
+
+  /* Small things give more than big ones: a style that squashes a pressed button reads this. */
+  .btn-xs {
+    --ab-press-give: 1.4;
+  }
+  .btn-sm {
+    --ab-press-give: 1.2;
+  }
+  .btn-lg {
+    --ab-press-give: 0.8;
+  }
+  .btn-xl,
+  .btn-block {
+    --ab-press-give: 0.6;
   }
 
   @media (hover: hover) {
     .btn:where(:hover:not(:disabled, [aria-disabled="true"])) {
       --ab-private-state-mix: calc(var(--ab-state-hover-mix) * 100%);
+      --ab-lift: var(--ab-control-lift-hover, var(--ab-private-btn-rest));
     }
   }
 
   /* Reduced motion keeps the color and drops the movement (--ab-motion-scale is 0). */
   .btn:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
-    transform: scale(calc(1 - 0.03 * var(--ab-motion-scale)));
-    --ab-private-btn-add: var(--ab-surface-control-shadow-pressed, var(--ab-surface-control-shadow, 0 0 transparent));
+    --ab-lift: var(--ab-control-lift-press, var(--ab-private-btn-rest));
+    transform: var(--ab-private-btn-squeeze, scale(calc(1 - 0.03 * var(--ab-motion-scale))));
+    transition: var(
+      --ab-private-btn-motion-press,
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
+    /* A style that draws depth from the lift keeps its depth; a pack gives a pressed shadow of its own. */
+    --ab-private-btn-add: var(
+      --ab-control-depth,
+      var(--ab-surface-control-shadow-pressed, var(--ab-surface-control-shadow, 0 0 transparent))
+    );
   }
 
   /* A pressed toggle is chosen, as a chosen tile is: a wash and a ring of the button's color, primary when it has none
@@ -79,9 +229,24 @@
       var(--ab-color-base-content) var(--ab-private-ink-primary),
       var(--ab-color-primary)
     );
-    --ab-btn-bg: var(--ab-btn-color, var(--ab-private-btn-on-bg));
-    --ab-btn-fg: var(--ab-btn-content, var(--ab-private-btn-on-fg));
-    --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
+    --ab-btn-bg: var(
+      --ab-private-btn-on-color,
+      var(--ab-control-fill-color, var(--ab-btn-color, var(--ab-control-fill-on, var(--ab-private-btn-on-bg))))
+    );
+    --ab-btn-fg: var(--ab-private-btn-color-ink, var(--ab-control-ink-on, var(--ab-private-btn-on-fg)));
+    --ab-private-state-mix: var(--ab-control-on-mix, calc(var(--ab-state-active-mix) * 100%));
+    --ab-part-fill-off: var(--ab-btn-color, var(--ab-control-fill, var(--ab-color-neutral)));
+    --ab-part-on: 1;
+    --ab-lift: var(--ab-control-lift-on, var(--ab-private-btn-rest));
+  }
+  /* The height a style draws follows the state: a toggle that is on, a hover and a press set it above, and a
+     disabled button here. Ghost and link buttons stand on nothing, so they keep the height of rest (below). */
+  .btn:where(:disabled, [aria-disabled="true"]) {
+    --ab-part-off: 1;
+  }
+  .btn:where(:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link)) {
+    --ab-lift: var(--ab-control-lift-off, var(--ab-private-btn-rest));
+    text-shadow: var(--ab-control-ink-shadow-off, var(--ab-private-btn-ink-shadow, revert-layer));
   }
   .btn:where([aria-pressed="true"])::after {
     content: "";
@@ -90,6 +255,7 @@
     border: 2px solid currentcolor;
     border-radius: inherit;
     pointer-events: none;
+    display: var(--ab-private-btn-ring, revert-layer);
   }
 
   /* Busy: a spinner before the label; in icon-only buttons it takes the place of the icon. */
@@ -118,7 +284,7 @@
   .btn:where(:focus-visible) {
     box-shadow:
       0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
-      var(--ab-private-btn-add, var(--ab-surface-control-shadow, 0 0 transparent)),
+      var(--ab-private-btn-depth),
       var(--ab-btn-shadow);
   }
 
@@ -126,6 +292,9 @@
   .btn-pill,
   .btn-circle {
     --ab-btn-radius: var(--ab-radius-pill);
+  }
+  .btn-square {
+    --ab-private-btn-shape: var(--ab-radius-control);
   }
   .btn-square,
   .btn-circle {
@@ -157,20 +326,49 @@
         calc(var(--ab-state-soft-mix) * 100%),
       var(--ab-color-base-100)
     );
-    --ab-btn-bg: var(--ab-private-btn-soft);
-    --ab-btn-fg: var(--ab-btn-text, var(--ab-color-base-content));
+    --ab-btn-bg: var(--ab-control-fill-soft, var(--ab-private-btn-soft));
+    --ab-btn-fg: var(--ab-btn-text, var(--ab-control-ink-soft, var(--ab-color-base-content)));
+    --ab-private-btn-face: var(--ab-control-face-soft, var(--ab-control-face));
+    --ab-private-btn-ink-shadow: var(--ab-control-ink-shadow);
+    --ab-private-btn-halo: initial;
+    --ab-part-vivid: 0;
+    --ab-part-fill-off: var(--ab-btn-bg);
   }
   .btn-outline {
-    --ab-btn-bg: transparent;
-    --ab-btn-fg: var(--ab-btn-text, var(--ab-color-base-content));
-    --ab-btn-border: var(--ab-btn-text, var(--ab-color-border-strong));
+    --ab-btn-bg: var(--ab-control-fill-outline, transparent);
+    --ab-btn-fg: var(--ab-btn-text, var(--ab-control-ink-soft, var(--ab-color-base-content)));
+    --ab-btn-border: var(--ab-control-edge-outline, var(--ab-btn-text, var(--ab-color-border-strong)));
+    --ab-private-btn-face: var(--ab-control-face-outline, var(--ab-control-face));
+    --ab-private-btn-ink-shadow: var(--ab-control-ink-shadow);
+    --ab-private-btn-rest: var(--ab-control-lift-outline, var(--ab-control-lift, 1));
+    --ab-private-btn-halo: initial;
+    --ab-part-vivid: 0;
+    --ab-part-fill-off: var(--ab-btn-bg);
   }
-  /* No surface of their own, so none of the shadows a design language gives buttons. */
+  /* No surface of their own, so none of the shadows or faces a style gives buttons. */
   .btn-ghost,
   .btn-link {
     --ab-btn-bg: transparent;
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-base-content));
     --ab-private-btn-add: 0 0 transparent;
+    --ab-private-btn-face: none;
+    --ab-private-btn-ink-shadow: var(--ab-control-ink-shadow-flat);
+    --ab-lift: var(--ab-private-btn-rest);
+    --ab-private-btn-motion: initial;
+    --ab-private-btn-motion-press: initial;
+    --ab-private-btn-squeeze: initial;
+    --ab-private-btn-origin: initial;
+    --ab-private-btn-shift: initial;
+    --ab-private-btn-ring: initial;
+    --ab-private-btn-halo: initial;
+    --ab-part-vivid: 0;
+  }
+  /* A ghost toggle that is on may sit in a well of its own. */
+  .btn-ghost:where([aria-pressed="true"]) {
+    --ab-btn-bg: var(--ab-control-flat-on-fill, transparent);
+    --ab-btn-fg: var(--ab-control-flat-on-ink, var(--ab-btn-text, var(--ab-color-base-content)));
+    --ab-private-btn-add: var(--ab-control-flat-on-depth, 0 0 transparent);
+    --ab-private-state-mix: var(--ab-control-flat-on-mix, calc(var(--ab-state-active-mix) * 100%));
   }
   .btn-link {
     --ab-btn-fg: var(--ab-btn-text, var(--ab-color-primary));
@@ -213,6 +411,22 @@
      the text color, so it suits every color and look; design languages give it their own material. */
   .btn-bead {
     --ab-private-btn-bead: calc(var(--ab-btn-height) - var(--ab-space) * 2);
+    /* The bead is a part of its own, with its own fill (a style may draw it with --ab-btn-bead-paint transparent). On
+       a button that is not a solid color, a style may give it another fill and ink (both, with -plain). */
+    --ab-private-bead-bg: color-mix(
+      in oklab,
+      var(--ab-btn-bead-bg-plain) calc(var(--ab-private-btn-plain) * 100%),
+      var(--ab-btn-bead-bg)
+    );
+    --ab-private-bead-fg: color-mix(
+      in oklab,
+      var(--ab-btn-bead-fg-plain) calc(var(--ab-private-btn-plain) * 100%),
+      var(--ab-btn-bead-fg)
+    );
+    --ab-part-fill: var(
+      --ab-private-bead-bg,
+      var(--ab-btn-bead-bg, color-mix(in oklab, currentcolor 16%, transparent))
+    );
 
     display: inline-grid;
     flex: none;
@@ -222,9 +436,11 @@
     /* stylelint-disable-next-line abgin/named-gap -- the bead sits this far from the rim, as from the label */
     margin-inline: var(--ab-space) calc(var(--ab-space) * 1.5 - var(--ab-btn-padding));
     border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-btn-bead-bg, color-mix(in oklab, currentcolor 16%, transparent));
-    color: var(--ab-btn-bead-fg, inherit);
+    background-color: var(--ab-btn-bead-paint, var(--ab-part-fill));
+    color: var(--ab-private-bead-fg, var(--ab-btn-bead-fg, inherit));
     box-shadow: var(--ab-btn-bead-shadow, 0 0 transparent);
+    background-image: var(--ab-btn-bead-face, revert-layer);
+    text-shadow: var(--ab-btn-bead-ink-shadow, revert-layer);
   }
   .btn-bead > * {
     inline-size: 60%;
@@ -256,7 +472,11 @@
   /* Fills are the system's: states need a border or a system color of their own. */
   @media (forced-colors: active) {
     .btn {
+      --ab-private-btn-ring: initial;
       border-color: ButtonText;
+      background-image: none;
+      text-shadow: none;
+      translate: none;
     }
     .btn:where([aria-pressed="true"])::after {
       border-color: Highlight;

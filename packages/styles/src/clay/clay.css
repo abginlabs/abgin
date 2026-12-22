@@ -225,8 +225,9 @@
   [data-style="clay"]
     :is(.btn:not(.btn-ghost, .btn-link), .chip, .tile, .checkbox, .radio, .tab, .pagination :is(a, button)),
   [data-style="clay"] :is(.toggle, .segmented)::before {
-    --cl-tone: var(--cl-white);
-    --cl-height: 1;
+    /* A control's own fill and height, from the Look Contract: a toggle that is on keeps the tone of its off fill. */
+    --cl-tone: var(--ab-part-fill-off, var(--cl-white));
+    --cl-height: var(--ab-lift, 1);
     --cl-tone-drop: light-dark(
       oklch(from var(--cl-tone) calc(l - 0.3) calc(c * 1.1 + 0.06) h / 0.36),
       oklch(from var(--cl-tone) 0.06 calc(c * 0.6) h / 0.65)
@@ -238,6 +239,44 @@
         calc(8px + 10px * var(--cl-height)) -4px var(--cl-tone-drop),
       inset calc(1.5px * var(--cl-sx)) calc(2px * var(--cl-sy)) 2px var(--cl-tone-hi),
       inset calc(-3px * var(--cl-sx)) calc(-4px * var(--cl-sy)) 8px var(--cl-tone-lo);
+  }
+
+  /* Controls: white puffy pills; a solid colored one is a pill of its color, lighter at the top, with a glow of its
+     color under it; soft is a pastel pill; outline a white pill with a ring of its color. A hover lifts it a little;
+     pressed, it comes down to the page and squashes from the bottom (--ab-press-squish), and bounces back when let go. A
+     toggle that is on rests down, a disabled one almost flat. */
+  [data-style="clay"] :--control {
+    --ab-control-radius: var(--cl-pill);
+    --ab-control-fill: var(--cl-white);
+    --ab-control-ink: var(--cl-ink);
+    --ab-control-face: var(--cl-face);
+    --ab-control-face-color: var(--cl-face-strong);
+    --ab-control-fill-neutral: var(--cl-white);
+    --ab-control-ink-neutral: var(--cl-ink);
+    --ab-control-face-neutral: var(--cl-face);
+    --ab-control-neutral-vivid: 0;
+    --ab-control-fill-soft: var(--cl-tint, var(--cl-well));
+    --ab-control-fill-outline: var(--cl-white);
+    --ab-control-edge-outline: color-mix(in oklab, var(--ab-part-text, var(--ab-color-border-strong)) 45%, transparent);
+    --ab-control-depth: var(--cl-object);
+    --ab-control-lift-hover: 1.35;
+    --ab-control-lift-press: calc(1 - 0.7 * var(--ab-press-depth));
+    --ab-control-lift-on: 0.3;
+    --ab-control-lift-off: 0.2;
+    --ab-control-press: scale(
+      calc(1 + 0.083 * var(--ab-press-squish) * var(--ab-press-give, 1) * var(--ab-motion-scale)),
+      calc(1 - 0.133 * var(--ab-press-squish) * var(--ab-press-give, 1) * var(--ab-motion-scale))
+    );
+    --ab-control-press-origin: 50% 100%;
+    /* Going down is quick; let go, it bounces back on the bouncy spring. */
+    --ab-control-motion:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
+      box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
+    --ab-control-motion-press:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * 0.6 * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      box-shadow calc(var(--ab-spring-snappy-duration) * 0.6 * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
 
   [data-style="clay"] {

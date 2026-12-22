@@ -24,6 +24,8 @@ const PACKAGE = "@abgin/styles";
 const COMPONENTS = join(ROOT, "..", "css", "src", "components");
 /** The built tokens of @abgin/css: what a region of another design inside a style goes back to. */
 const TOKENS = join(ROOT, "..", "css", "dist", "tokens.css");
+/** The built roles of @abgin/css: which components are controls, overlays, bars (components.json, `surfaces`). */
+const SURFACES = join(ROOT, "..", "css", "dist", "surfaces.json");
 
 interface StyleManifest {
   readonly version: 1;
@@ -68,6 +70,23 @@ const components = new Set(
     .map((f) => f.slice(0, -".json".length)),
 );
 const clean = read(join(SRC, "shared", "clean.css"));
+if (!existsSync(SURFACES)) throw new Error("@abgin/styles: build @abgin/css first (its dist/surfaces.json is missing)");
+
+/** A style writes its values for a role, `:--control`, and never names a component (docs/LOOK_CONTRACT.md, section
+    3): this turns each role into the list of the components that have it, so a new component joins its role on its
+    own. */
+const roleLists = new Map<string, string[]>();
+for (const { selector, role } of (JSON.parse(read(SURFACES)) as { surfaces: { selector: string; role: string }[] })
+  .surfaces)
+  roleLists.set(role, [...(roleLists.get(role) ?? []), selector]);
+function roles(name: string, css: string): string {
+  return css.replace(/:--([a-z]+)\b/g, (_, role: string) => {
+    const list = roleLists.get(role);
+    if (list) return `:is(${list.join(", ")})`;
+    problems.push(`${name}: :--${role} is not a role of @abgin/css`);
+    return `:--${role}`;
+  });
+}
 if (!existsSync(TOKENS)) throw new Error("@abgin/styles: build @abgin/css first (its dist/tokens.css is missing)");
 const tokens = read(TOKENS);
 const styles = readdirSync(SRC).filter((dir) => existsSync(join(SRC, dir, `${dir}.json`)));
@@ -89,7 +108,7 @@ for (const style of styles) {
   const dir = join(SRC, style);
   const manifest = JSON.parse(read(join(dir, `${style}.json`))) as StyleManifest;
   if (manifest.name !== style) problems.push(`${style}: its manifest is named "${manifest.name}"`);
-  const source = read(join(dir, manifest.css));
+  const source = roles(`${style}/${manifest.css}`, read(join(dir, manifest.css)));
   inLayer(`${style}/${manifest.css}`, source);
   // Every rule that reaches into the region stays out of a region of another design inside it (nesting.ts).
   const gated = gate(source, style);
@@ -106,7 +125,7 @@ for (const style of styles) {
       problems.push(`${style}: ${file} is missing`);
       continue;
     }
-    const patch = read(path);
+    const patch = roles(`${style}/${file}`, read(path));
     inLayer(`${style}/${file}`, patch);
     const { css, inherited, problems: found } = gate(patch, style);
     problems.push(...found.map((p) => `${style}/${file}: ${p}`));

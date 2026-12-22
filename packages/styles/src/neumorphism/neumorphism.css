@@ -122,7 +122,8 @@
   [data-style="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)),
   [data-style="neumorphism"] :is(.toggle, .segmented)::before {
     --nm-lift: 4px;
-    --nm-dip: 3px;
+    /* A solid colored control, a jewel, sinks a little deeper. */
+    --nm-dip: calc(3px + 1px * var(--ab-part-vivid, 0));
     --nm-up: max(var(--nm-depth), 0);
     --nm-down: max(-1 * var(--nm-depth), 0);
     /* A shadow keeps its color until it is almost gone, then fades with its size. */
@@ -161,6 +162,43 @@
   }
   [data-style="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)):active {
     --nm-depth-delay: 0s;
+  }
+
+  /* Controls: a raised piece of the page with a convex face; a solid colored one is a jewel set in it, with a gloss and
+     a glow of its color, and a darker dish when it sinks; an outline one is a dish pressed in. Pressed, it sinks in on
+     a calm spring as deep as the motion profile says (--ab-press-depth); a toggle that is on rests sunk all the way. */
+  [data-style="neumorphism"] :--control {
+    --nm-depth: var(--ab-lift, 1);
+    --nm-dip-lo: color-mix(in oklab, oklch(0% 0 0 / 0.35) calc(var(--ab-part-vivid, 0) * 100%), var(--nm-lo));
+    --nm-dip-hi: color-mix(in oklab, oklch(100% 0 0 / 0.22) calc(var(--ab-part-vivid, 0) * 100%), var(--nm-hi));
+    --ab-control-fill: var(--nm-bg);
+    --ab-control-fill-on: var(--nm-bg);
+    --ab-control-ink: var(--ab-color-base-content);
+    --ab-control-face: var(--nm-face);
+    --ab-control-face-color: var(--nm-jewel-face);
+    --ab-control-face-outline: none;
+    --ab-control-fill-neutral: var(--nm-bg);
+    --ab-control-ink-neutral: var(--ab-color-base-content);
+    --ab-control-face-neutral: var(--nm-face);
+    --ab-control-glow-neutral: 0 0 #0000;
+    --ab-control-neutral-vivid: 0;
+    --ab-control-fill-soft: var(--nm-bg);
+    --ab-control-edge-outline: transparent;
+    --ab-control-glow-color:
+      0 calc(8px * var(--nm-up)) calc(18px * var(--nm-up)) -6px
+        color-mix(in oklch, var(--ab-part-fill) calc(min(var(--nm-up) * 2, 1) * 70%), transparent),
+      inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / calc(0.45 * var(--nm-up)));
+    --ab-control-depth: var(--nm-press);
+    --ab-control-lift-outline: -0.7;
+    --ab-control-lift-press: calc(-1 * var(--ab-press-depth));
+    --ab-control-lift-on: -1;
+    --ab-control-lift-off: 0.35;
+    --ab-control-on-mix: calc(var(--ab-part-vivid) * var(--ab-state-active-mix) * 100%);
+    --ab-control-press: scale(calc(1 - 0.03 * var(--ab-press-squish) * var(--ab-motion-scale)));
+    --ab-control-motion:
+      --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      var(--nm-depth-move);
   }
 
   /* How much of the page ink a semantic color needs to be legible as text, as the theme says for each color. Patches
