@@ -58,10 +58,11 @@ Clay, Jelly and Skeuo have colors of their own, chosen for their material. To pu
 [Your colors in a style](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#your-colors-in-a-style).
 Neumorphism takes the colors of your theme.
 
-Clay's and Jelly's colors are themes: a Clay or Jelly region takes its style's colors by itself while its theme is a
-built-in one (light, dark, auto). Give it any other theme and that theme's colors make the clay or the jelly. To use
-them with another style, load `@abgin/styles/themes/clay.css` or `themes/jelly.css` and set `data-theme="clay"` or
-`"jelly"`, or `"clay-dark"` or `"jelly-dark"` for dark.
+The colors of Clay, Jelly and Skeuo are themes: a region of one of them takes its style's colors by itself while its
+theme is a built-in one (light, dark, auto). Give it any other theme and that theme's colors make the clay, the jelly or
+the hardware. To use them with another style, load `@abgin/styles/themes/clay.css`, `themes/jelly.css` or
+`themes/skeuo.css` and set `data-theme` to `"clay"`, `"jelly"` or `"skeuo"`, or `"clay-dark"`, `"jelly-dark"` or
+`"skeuo-dark"` for dark.
 
 ## Fonts
 
