@@ -842,7 +842,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
 | Button | `btn` | `<button>`, `<a>` | Optional (busy, done, failed and progress while work runs, and one send per form) | control | color, size, variant, shape, layout | Required |
-| Button extras | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | Elements inside a `<button>` or `<a>` with `btn` | Optional (the name of a folded or icon-only button, shown on hover and focus) | none | none | Implemented optional |
+| Button extras | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | Elements inside a `<button>` or `<a>` with `btn` | None | none | none | Implemented optional |
 | Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
 | Tile | `tile`, `tile-media`, `tile-label`, `tile-group` | `<a>` or `<button>` holding a picture and a label, or a `<label>` around a radio button or checkbox | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |

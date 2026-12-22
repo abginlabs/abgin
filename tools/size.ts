@@ -380,6 +380,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "color-field": ["color-field", "behavior"],
   screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],
+  button: ["button", "behavior", "overlay"],
 };
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }
