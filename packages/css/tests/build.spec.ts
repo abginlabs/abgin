@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss, classesIn, LAYERS, SEMANTIC_ROLES, type BuildOutput } from "../scripts/build.ts";
 import { composite, contrast, legibilityFloor, mixOklab, oklchToSrgb } from "../scripts/color.ts";
 import { prefixCss } from "../scripts/prefix.ts";
+import { PART_TOKENS } from "./contract.ts";
 import type { ColorValue } from "../scripts/tokens.ts";
 
 let out: BuildOutput;
@@ -51,8 +52,12 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
   it("keeps glass out of the standard stylesheets", () => {
     for (const name of ["standard.css", "tokens.css", "base.css", "utilities.css", "components/button.css"]) {
       const code = file(name);
+      // Registered here: a few private numbers that move, and the part tokens of the Look Contract.
+      const registered = String.raw`--ab-private-(?:state-mix|field-light|tabs-(?:lead|tail)-(?:start|end))|${PART_TOKENS.join("|")}`;
       expect(code, name).not.toMatch(
-        /backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+--ab-private-(?:state-mix|field-light|tabs-(?:lead|tail)-(?:start|end))\s*\{)/,
+        new RegExp(
+          String.raw`backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+(?:${registered})\s*\{)`,
+        ),
       );
     }
     expect(file("glass.css")).toMatch(/backdrop-filter/);

@@ -13,6 +13,12 @@ import {
   type PublishedComponent,
 } from "../scripts/components.ts";
 import { prefixCss } from "../scripts/prefix.ts";
+import { CONTROL_SLOTS, MOTION_SLOTS, PART_TOKENS } from "./contract.ts";
+
+/** A transition through a private motion value that a style may give (the Look Contract), `var(--ab-private-…-motion, …)`:
+    the Standard one it falls back to. What a style gives is checked with the motion tests. */
+const standardMotion = (value: string): string =>
+  value.trim().replace(/^var\(--ab-private-[a-z-]*motion[a-z-]*,\s*([\s\S]*)\)$/, "$1");
 import type { ColorValue } from "../scripts/tokens.ts";
 import type { ClassManifest } from "../src/select.ts";
 
@@ -336,7 +342,9 @@ describe("the component registry (D-88)", () => {
       const used = SEMANTIC_ROLES.filter(
         (role) =>
           base.includes(`--ab-${c.base}-color: var(--ab-color-${role})`) ||
-          base.includes(`var(--ab-${c.base}-color, var(--ab-color-${role}))`),
+          base.includes(`var(--ab-${c.base}-color, var(--ab-color-${role}))`) ||
+          // A control's fill: its color, then the fill a style gives every control (the Look Contract), then the default.
+          base.includes(`var(--ab-${c.base}-color, var(--ab-control-fill, var(--ab-color-${role})))`),
       );
       expect(used, c.name).toEqual(c.defaults.color === "none" ? [] : [c.defaults.color]);
     }
@@ -545,8 +553,9 @@ describe("component stylesheets", () => {
     for (const name of IMPLEMENTED) {
       const css = file(`components/${name}.css`);
       const own = declared(css);
-      const missing = [...needed(css)].filter((p) => !own.has(p) && !shared.has(p));
-      // A value that is meant to be invalid until a modifier sets it is declared as `initial` by its component.
+      const missing = [...needed(css)].filter((p) => !own.has(p) && !shared.has(p) && !CONTROL_SLOTS.has(p));
+      // A value that is meant to be invalid until a modifier sets it is declared as `initial` by its component. The
+      // slots of the Look Contract (contract.ts) are unset until a style fills them in, and each one unset is Standard.
       expect(missing, name).toEqual([]);
       expect(css.startsWith(LAYERS), name).toBe(true);
     }
@@ -597,6 +606,7 @@ describe("component stylesheets", () => {
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
           ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
           ...(name === "meter" ? ["--ab-meter-value"] : []),
+          ...(name === "button" ? PART_TOKENS : []),
         ]),
       );
       expect(css, name).not.toMatch(/!important/);
@@ -633,7 +643,8 @@ describe("component stylesheets", () => {
       const css = file(name);
       for (const [, value = ""] of css.matchAll(/[\s;{]transition:\s*([^;}]+)/g))
         if (value.trim() !== "none")
-          for (const part of value.split(/,(?![^(]*\))/)) expect(part, name).toContain("--ab-motion-scale");
+          for (const part of standardMotion(value).split(/,(?![^(]*\))/))
+            expect(part, name).toContain("--ab-motion-scale");
     }
     // Looping animations: the rotation of busy indicators loses its angle, the progress stripe its duration.
     expect(file("base.css")).toMatch(/@keyframes ab-spin[\s\S]*--ab-motion-scale/);
@@ -750,12 +761,45 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     for (const [name, css] of stylesheets())
       for (const [, value = ""] of css.matchAll(/(?<![\w-])transition(?:-property)?:\s*([^;]+);/g)) {
         if (value.trim() === "none") continue;
-        for (const part of parts(value)) {
+        for (const part of parts(standardMotion(value))) {
           const property = /^(calc|var)\(/.test(part) ? "all" : (part.split(/\s+/)[0] ?? "");
           if (property.startsWith("--") || PAINT_ONLY.has(property)) continue;
           expect(MOVES_LAYOUT[name] ?? [], `${name}: ${part}`).toContain(property);
         }
       }
+  });
+
+  it("takes a style's motion, given through a slot, from the motion tokens, scaled by the motion preference", () => {
+    const time = /(?<![\w-])\d*\.?\d+m?s\b/;
+    const curve = /(?<![\w-])(ease|ease-in|ease-out|ease-in-out|cubic-bezier\(|steps\()/;
+    const root = new URL("../../styles/src/", import.meta.url);
+    const styles = readdirSync(root, { withFileTypes: true })
+      .filter(
+        (entry) => entry.isDirectory() && readdirSync(new URL(`${entry.name}/`, root)).includes(`${entry.name}.css`),
+      )
+      .map((entry) => entry.name);
+    expect(styles.length).toBeGreaterThan(0);
+    let seen = 0;
+    for (const style of styles) {
+      const css = readFileSync(new URL(`${style}/${style}.css`, root), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      // A style's own value (--cl-…, --nm-…) stands for what it holds.
+      const own = (value: string): string =>
+        value.replace(
+          /var\((--(?!ab-)[a-z]{2}-[a-z-]+)\)/g,
+          (whole, name: string) => new RegExp(`${name}:\\s*([^;]+);`).exec(css)?.[1] ?? whole,
+        );
+      for (const slot of MOTION_SLOTS)
+        for (const [, value = ""] of css.matchAll(new RegExp(`${slot}:\\s*([^;]+);`, "g")))
+          for (const part of parts(own(value))) {
+            seen++;
+            const property = part.split(/\s+/)[0] ?? "";
+            expect(property.startsWith("--") || PAINT_ONLY.has(property), `${style}: ${part}`).toBe(true);
+            expect(part, style).not.toMatch(time);
+            expect(part, style).not.toMatch(curve);
+            expect(part, style).toContain("var(--ab-motion-scale)");
+          }
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   it("takes every time and curve from the motion tokens, scaled by the motion preference", () => {
@@ -764,7 +808,7 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     for (const [name, css] of stylesheets()) {
       for (const [, value = ""] of css.matchAll(/(?<![\w-])transition:\s*([^;]+);/g)) {
         if (value.trim() === "none") continue;
-        for (const part of parts(value)) {
+        for (const part of parts(standardMotion(value))) {
           expect(part, name).not.toMatch(time);
           expect(part, name).not.toMatch(curve);
           expect(part, name).toContain("var(--ab-motion-scale)");
