@@ -68,7 +68,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
 | Pressed | `aria-pressed="true"` | A wash and a ring of its color, or of primary when it has none |
 | Busy | `aria-busy="true"` | A spinner in the place of the icons, or before the label when there is no icon |
-| Busy, at its size | `busy()` from `@abgin/ui/button` | A spinner in the middle, where the label was; the button keeps its width |
+| Busy, at its size | `busy()` from `@abgin/ui/button`, with `button-extra.css` | A spinner in the middle, where the label was; the button keeps its width |
 | Done | `done()` | A tick pops in for a moment, then the label comes back |
 | Failed | `failed()` | A cross, and the button shakes its head once, then the label comes back |
 | Progress | `progress(button, 0.4)` | A fill grows from the start under the label |
@@ -77,7 +77,9 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 
 `@abgin/ui/button` shows that a button is working, and then how it went, in the button's own place: the label makes room
 for a spinner, a tick, or a cross, and the button keeps its size, so nothing around it moves. It only draws: your code
-says when the work starts and how it ended.
+says when the work starts and how it ended. The look is in the [button extras](button-extra.md) stylesheet,
+`@abgin/css/components/button-extra.css`, so pages without it don't pay for it; without it a busy button shows the
+spinner beside its label, and done and failed show nothing.
 
 ```js
 import { busy, done, failed, idle, progress } from "@abgin/ui/button";
