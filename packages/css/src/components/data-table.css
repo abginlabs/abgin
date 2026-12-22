@@ -8,7 +8,7 @@
 
 @layer abgin.components {
   .data-table table > thead > tr > * {
-    background-color: var(--ab-data-table-cell-fill, revert-layer);
+    background-color: var(--ab-data-table-cell-fill, var(--ab-table-cell-fill, revert-layer));
   }
   .data-table {
     /* Where the bar and the head stop at the top: under an app bar of yours, say. */

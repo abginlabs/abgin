@@ -16,7 +16,7 @@
 
     display: inline-block;
     max-inline-size: 100%;
-    color: var(--ab-display-text-color, currentcolor);
+    color: var(--ab-display-text-ink, var(--ab-display-text-color, currentcolor));
     font-size: var(--ab-display-text-size);
     font-weight: var(--ab-display-text-weight);
     font-variant-numeric: tabular-nums;

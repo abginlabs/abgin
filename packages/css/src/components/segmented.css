@@ -67,7 +67,7 @@
     inset-block: var(--ab-segmented-inset);
     inset-inline-start: var(--ab-segmented-inset);
     border-radius: calc(var(--ab-segmented-radius) - var(--ab-segmented-inset));
-    background-color: var(--ab-segmented-color);
+    background-color: var(--ab-segmented-before-fill, var(--ab-segmented-color));
     box-shadow: var(--ab-private-segmented-thumb-edge, var(--ab-elevation-1));
     opacity: 0;
     scale: var(--ab-segmented-before-scale, calc(1 - 0.05 * var(--ab-private-segmented-held) * var(--ab-motion-scale)));

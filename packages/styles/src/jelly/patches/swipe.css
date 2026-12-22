@@ -4,6 +4,6 @@
   [data-style="jelly"] .swipe-actions .btn {
     --ab-private-btn-add: 0 0 transparent;
     --ab-btn-shadow: 0 0 transparent;
-    transform: none;
+    --ab-btn-transform: none;
   }
 }

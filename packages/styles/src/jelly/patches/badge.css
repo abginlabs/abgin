@@ -5,13 +5,13 @@
   [data-style="jelly"] .badge {
     --jl-height: 0.4;
     --jl-tone: var(--ab-badge-bg);
-    border-color: transparent;
-    background-color: transparent;
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-object);
+    --ab-badge-border: transparent;
+    --ab-badge-fill: transparent;
+    --ab-badge-face: var(--jl-face);
+    --ab-badge-depth: var(--jl-object);
   }
   [data-style="jelly"] .badge:not(.badge-soft, .badge-outline, .badge-ghost) {
-    text-shadow: 0 1px 1px color-mix(in oklab, var(--jl-deep) 55%, transparent);
+    --ab-badge-ink-shadow: 0 1px 1px color-mix(in oklab, var(--jl-deep) 55%, transparent);
   }
   [data-style="jelly"] .badge-soft {
     --ab-badge-bg: var(--jl-tint);
@@ -19,14 +19,14 @@
   [data-style="jelly"] .badge-outline {
     --ab-badge-bg: var(--jl-clear);
     --ab-badge-border: transparent;
-    box-shadow:
+    --ab-badge-depth:
       inset 0 0 0 1.5px color-mix(in oklab, var(--ab-badge-color, var(--ab-color-primary)) 40%, transparent),
       var(--jl-object);
   }
   @media (forced-colors: active) {
     [data-style="jelly"] .badge {
-      background-image: none;
-      text-shadow: none;
+      --ab-badge-face: none;
+      --ab-badge-ink-shadow: none;
     }
   }
 }

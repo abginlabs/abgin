@@ -2,15 +2,19 @@
 
 @layer abgin.design {
   [data-style="jelly"] .page-control {
-    padding-inline: 0.25rem;
-    padding-block: 0;
-    margin-block: var(--ab-gap-tight);
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--jl-groove);
-    box-shadow: var(--jl-sink-sm);
+    --ab-page-control-padding-inline: 0.25rem;
+    --ab-page-control-padding-block: 0;
+    --ab-page-control-margin-block: var(--ab-gap-tight);
+    --ab-page-control-radius: var(--ab-radius-pill);
+    --ab-page-control-fill: var(--jl-groove);
+    --ab-page-control-depth: var(--jl-sink-sm);
   }
   [data-style="jelly"] .page-control-dot[aria-current="true"]::before {
-    inline-size: calc(var(--ab-page-control-dot) * 1.75);
-    background-image: linear-gradient(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0) 50%, oklch(100% 0 0 / 0.3));
+    --ab-page-control-dot-before-inline-size: calc(var(--ab-page-control-dot) * 1.75);
+    --ab-page-control-dot-before-face: linear-gradient(
+      oklch(100% 0 0 / 0.55),
+      oklch(100% 0 0 / 0) 50%,
+      oklch(100% 0 0 / 0.3)
+    );
   }
 }

@@ -2,30 +2,30 @@
 
 @layer abgin.design {
   [data-style="jelly"] .timeline > li::before {
-    background-image: var(--jl-face-strong);
-    box-shadow:
+    --ab-timeline-step-before-face: var(--jl-face-strong);
+    --ab-timeline-step-before-depth:
       calc(1px * var(--jl-sx)) calc(2px + 1px * var(--jl-sy)) 5px -1px var(--jl-drop),
       inset calc(1px * var(--jl-sx)) calc(1px * var(--jl-sy)) 1px oklch(100% 0 0 / 0.5);
   }
   [data-style="jelly"] .timeline > li[aria-current="time"]::before {
-    box-shadow:
+    --ab-timeline-step-before-depth:
       0 0 0 3px color-mix(in oklch, var(--ab-private-timeline-dot) 20%, transparent),
       0 2px 10px color-mix(in oklch, var(--ab-private-timeline-dot) 60%, transparent);
   }
   [data-style="jelly"] .timeline > li:is([aria-current="time"] ~ li)::before {
-    border-color: transparent;
-    background-color: var(--jl-groove);
-    background-image: none;
-    box-shadow: var(--jl-sink-sm);
+    --ab-timeline-step-before-edge: transparent;
+    --ab-timeline-step-before-fill: var(--jl-groove);
+    --ab-timeline-step-before-face: none;
+    --ab-timeline-step-before-depth: var(--jl-sink-sm);
   }
   [data-style="jelly"] .timeline-icon {
-    background-color: var(--jl-clear);
-    background-image: var(--jl-face);
-    box-shadow: var(--jl-still-xs);
+    --ab-timeline-icon-fill: var(--jl-clear);
+    --ab-timeline-icon-face: var(--jl-face);
+    --ab-timeline-icon-depth: var(--jl-still-xs);
   }
   @media (forced-colors: active) {
     [data-style="jelly"] .timeline > li:is([aria-current="time"] ~ li)::before {
-      border-color: CanvasText;
+      --ab-timeline-step-before-edge: CanvasText;
     }
   }
 }

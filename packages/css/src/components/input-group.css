@@ -427,6 +427,12 @@
       transparent
     );
   }
+  /* Focused, a style can give it a motion of its own (Jelly wobbles it); pressed, the press motion wins. */
+  .input-group:where(:has(:is(input, textarea, select):focus-visible)) {
+    --ab-input-group-focus-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-input-group-focus-motion: var(--ab-input-group-focus-motion);
+    animation: var(--ab-private-input-group-focus-motion, none calc(0 * var(--ab-duration-fast)));
+  }
   .input-group:has(:user-invalid:not(:focus)) {
     animation: ab-field-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }

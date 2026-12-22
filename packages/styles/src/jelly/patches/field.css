@@ -62,12 +62,15 @@
     --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-primary) 9%, var(--jl-slab));
   }
 
-  [data-style="jelly"]
-    :is(
-      :is(.input, .select, .textarea, .file-input):focus-visible,
-      :is(.input-group, .search, .stepper):has(:is(input, textarea, select):focus-visible)
-    ) {
-    animation: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.7 * var(--ab-motion-scale))
+  [data-style="jelly"] :is(.input, .select, .textarea, .file-input, .input-group, .search, .stepper) {
+    --jl-wobble: ab-field-wobble calc(var(--ab-spring-bouncy-duration) * 0.7 * var(--ab-motion-scale))
       var(--ab-ease-standard);
+    --ab-input-focus-motion: var(--jl-wobble);
+    --ab-select-focus-motion: var(--jl-wobble);
+    --ab-textarea-focus-motion: var(--jl-wobble);
+    --ab-file-input-focus-motion: var(--jl-wobble);
+    --ab-input-group-focus-motion: var(--jl-wobble);
+    --ab-search-focus-motion: var(--jl-wobble);
+    --ab-stepper-focus-motion: var(--jl-wobble);
   }
 }
