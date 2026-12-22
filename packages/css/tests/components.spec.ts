@@ -725,6 +725,7 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     "border-color",
     "outline-color",
     "text-decoration-color",
+    "text-shadow",
     "fill",
     "stroke",
     "box-shadow",
