@@ -321,3 +321,25 @@ body {
   padding-block: calc(var(--ab-space) * 12);
   padding-inline: calc(var(--ab-space) * 32);
 }
+
+/* More for buttons: two rows of parts, then one bar wide and narrow. */
+.g-extra {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+.g-extra-row,
+.g-extra-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+.g-extra-bar {
+  container-type: inline-size;
+  inline-size: 32rem;
+  max-inline-size: 100%;
+}
+.g-extra-narrow {
+  inline-size: 12rem;
+}

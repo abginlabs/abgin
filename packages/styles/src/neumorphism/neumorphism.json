@@ -6,6 +6,7 @@
   "engine": "engine.ts",
   "patches": {
     "button": "patches/button.css",
+    "button-extra": "patches/button-extra.css",
     "fab": "patches/fab.css",
     "join": "patches/join.css",
     "link": "patches/link.css",

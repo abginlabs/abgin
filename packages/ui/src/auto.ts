@@ -46,7 +46,8 @@ const ROOTS: Readonly<Record<string, readonly [cls: string, load: Loader<Root>]>
   "context-menu": ["context-menu", async () => (await import("./context-menu.ts")).contextMenu],
   dropdown: ["dropdown-menu", async () => (await import("./dropdown.ts")).dropdown],
   popover: ["popover", async () => (await import("./popover.ts")).popover],
-  tooltip: ["tooltip", async () => (await import("./tooltip.ts")).tooltip],
+  // Buttons that show only an icon, or fold their label away, show their name as a tooltip.
+  tooltip: ["tooltip,btn-square,btn-circle,btn-fold", async () => (await import("./tooltip.ts")).tooltip],
   modal: ["modal", async () => (await import("./modal.ts")).modal],
   screen: ["screen", async () => (await import("./screen.ts")).screen],
   drawer: ["drawer", async () => (await import("./drawer.ts")).drawer],
@@ -78,7 +79,8 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     ((error: unknown) => {
       console.error("Abgin:", error);
     });
-  const selector = (cls: string): string => `.${prefix}${cls}`;
+  /** One class, or several with commas between them. */
+  const selector = (cls: string): string => cls.replaceAll(",", `, .${prefix}`).replace(/^/, `.${prefix}`);
   const loading = new Map<string, Promise<Behavior>>();
   const roots = new Set<string>();
   /** Mounted elements and their behaviors, by name. Entries go when the element leaves or loses its class. */

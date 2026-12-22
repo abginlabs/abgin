@@ -1,0 +1,7 @@
+/* More for buttons, Clay: a dashed button is a line pressed into the clay, stronger than the outline's ring. The rest of the parts take the button's colors. */
+
+@layer abgin.design {
+  [data-design="clay"] .btn.btn-dash {
+    --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
+  }
+}

@@ -1,0 +1,7 @@
+/* More for buttons, Neumorphism: a dashed button is pressed into the surface: the dash is the only line on it. The rest of the parts take the button's colors. */
+
+@layer abgin.design {
+  [data-design="neumorphism"] .btn.btn-dash {
+    --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
+  }
+}

@@ -1,0 +1,7 @@
+/* More for buttons, Jelly: a dashed button is a line drawn on the jelly, stronger than the outline's ring. The rest of the parts take the button's colors. */
+
+@layer abgin.design {
+  [data-design="jelly"] .btn.btn-dash {
+    --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
+  }
+}

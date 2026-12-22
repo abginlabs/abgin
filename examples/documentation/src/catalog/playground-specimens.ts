@@ -178,6 +178,31 @@ ${SCROLL}`,
       busy: set(".btn", "aria-busy", "true"),
     },
   },
+  "button-extra": {
+    // What goes inside a button, then one bar wide and in a narrow container, where the labels fold away.
+    html: `<div class="g-extra">
+  <div class="g-extra-row">
+    <button type="button" class="btn btn-primary"><span class="icon" data-icon="share"></span><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
+    <button type="button" class="btn btn-soft">Inbox<span class="btn-count">12</span></button>
+    <button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+  </div>
+  <div class="g-extra-row">
+    <a class="btn btn-ghost btn-external" href="#main" target="_blank">Read the docs</a>
+    <button type="button" class="btn btn-outline btn-dash"><span class="icon" data-icon="plus"></span>Add a column</button>
+    <button type="button" class="btn btn-soft btn-primary btn-dash"><span class="icon" data-icon="plus"></span>New board</button>
+  </div>
+  <div class="g-extra-bar" role="toolbar" aria-label="Wide bar">
+    <button type="button" class="btn btn-primary btn-fold"><span class="icon" data-icon="box"></span><span class="btn-label">Archive</span></button>
+    <button type="button" class="btn btn-fold"><span class="icon" data-icon="folder"></span><span class="btn-label">Move</span></button>
+    <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
+  </div>
+  <div class="g-extra-bar g-extra-narrow" role="toolbar" aria-label="Narrow bar">
+    <button type="button" class="btn btn-primary btn-fold"><span class="icon" data-icon="box"></span><span class="btn-label">Archive</span></button>
+    <button type="button" class="btn btn-fold"><span class="icon" data-icon="folder"></span><span class="btn-label">Move</span></button>
+    <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
+  </div>
+</div>`,
+  },
   calendar: {
     html: `<div class="calendar">
   <input type="date" name="check-in" value="2026-12-18" min="2026-12-01" aria-label="Check-in" />

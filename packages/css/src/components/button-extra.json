@@ -1,0 +1,13 @@
+{
+  "name": "button-extra",
+  "base": "btn-label",
+  "category": "actions",
+  "native": "Elements inside a <button> or <a> with the btn class",
+  "optional": true,
+  "classes": ["btn-sub", "btn-fold", "btn-count", "btn-dot", "btn-kbd", "btn-external", "btn-dash"],
+  "exceptions": {
+    "color": "They are parts of a button and take its colors, such as btn-primary.",
+    "size": "They are parts of a button and grow with its size, such as btn-lg."
+  },
+  "surfaces": []
+}
