@@ -94,6 +94,7 @@ export default defineConfig({
         "contract.e2e.ts",
         "controls-motion.e2e.ts",
         "dashboard.e2e.ts",
+        "date-field.e2e.ts",
         "data-table.e2e.ts",
         "dials.e2e.ts",
         "design-packs.e2e.ts",

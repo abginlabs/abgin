@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
     <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
     <link rel="stylesheet" href="@abgin/css/components/data-table.css" />
+    <link rel="stylesheet" href="@abgin/css/components/date-field.css" />
     <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
     <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
     <link rel="stylesheet" href="@abgin/css/components/input-group.css" />
@@ -20,6 +21,7 @@
     <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
     <link rel="stylesheet" href="@abgin/css/components/tile.css" />
     <link rel="stylesheet" href="@abgin/css/glass/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/date-field.css" />
     <link rel="stylesheet" href="@abgin/css/glass/input-group.css" />
     <link rel="stylesheet" href="@abgin/css/glass/knob.css" />
     <link rel="stylesheet" href="@abgin/css/glass/stepper.css" />
@@ -184,6 +186,18 @@
             />
           </div>
           <output id="review-date" class="field-hint">Friday, December 18</output>
+        </div>
+        <div class="field">
+          <label for="window-from" class="field-label">Review window</label>
+          <div
+            class="date-field"
+            id="date-field"
+            data-presets="this-week last-7 this-month"
+            data-disabled-days="weekend"
+          >
+            <input class="input" id="window-from" type="date" name="window-from" value="2026-12-14" aria-label="From" />
+            <input id="window-to" type="date" name="window-to" value="2026-12-18" aria-label="To" />
+          </div>
         </div>
         <div class="field">
           <p class="field-label" id="time-title">Review time</p>

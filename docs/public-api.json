@@ -608,6 +608,10 @@
           "types": "./dist/data-table.d.ts",
           "default": "./dist/data-table.js"
         },
+        "./date-field": {
+          "types": "./dist/date-field.d.ts",
+          "default": "./dist/date-field.js"
+        },
         "./direction": {
           "types": "./dist/direction.d.ts",
           "default": "./dist/direction.js"
@@ -808,6 +812,9 @@
           "dataTable",
           "selectedRows",
           "sortTable"
+        ],
+        "./date-field": [
+          "dateField"
         ],
         "./direction": [
           "Direction",
@@ -1322,6 +1329,19 @@
       "data-table-tools",
       "data-table-waiting",
       "data-table-warning"
+    ],
+    "date-field": [
+      "date-field",
+      "date-field-box",
+      "date-field-button",
+      "date-field-dash",
+      "date-field-foot",
+      "date-field-panel",
+      "date-field-part",
+      "date-field-presets",
+      "date-field-summary",
+      "date-field-time",
+      "date-field-times"
     ],
     "display-text": [
       "display-text",
@@ -2445,6 +2465,14 @@
     "--ab-data-table-color",
     "--ab-data-table-height",
     "--ab-data-table-top",
+    "--ab-date-field-bg",
+    "--ab-date-field-border",
+    "--ab-date-field-fg",
+    "--ab-date-field-inset",
+    "--ab-date-field-max-size",
+    "--ab-date-field-offset",
+    "--ab-date-field-radius",
+    "--ab-date-field-shadow",
     "--ab-density",
     "--ab-direction-sign",
     "--ab-display-text-blur",

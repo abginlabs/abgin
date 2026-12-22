@@ -63,6 +63,7 @@ const OPTIONAL = [
   "command",
   "context-menu",
   "data-table",
+  "date-field",
   "display-text",
   "empty-state",
   "fab",
@@ -186,6 +187,7 @@ describe("the component registry (D-88)", () => {
       "combobox",
       "command",
       "context-menu",
+      "date-field",
       "display-text",
       "drawer",
       "dropdown",
@@ -298,6 +300,7 @@ describe("the component registry (D-88)", () => {
   it("names the components a behavior creates markup for", () => {
     expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
       ["combobox", ["button", "chip", "input"]],
+      ["date-field", ["button", "calendar", "input"]],
       ["sidebar", ["tooltip"]],
       ["toast", ["button"]],
     ]);

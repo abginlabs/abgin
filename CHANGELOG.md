@@ -26,6 +26,15 @@
   Clear, and a limit; around an `<input data-tags>` it makes tags. `data-strict` takes only a value from the list, and
   `data-options="server"` asks your application for options with one event, `abgin:options`. On a phone the options
   open as a sheet. Without the script each is the browser's own control. See [choosing](docs/components/combobox.md).
+- A new component, `date-field`, is a date, a range or a time you can type, with a button that opens the calendar, two
+  months for a range, or a list of times beside the field, and a sheet on a phone. It has quick choices such as Last 7
+  days, Today and Clear, and days you cannot pick: weekends where the language has them, and holidays. It follows the
+  language of the page, the Persian calendar too. Without the script the inputs are the browser's own. See
+  [the page](docs/components/date-field.md).
+- The calendar takes two inputs for a range, shows up to three months with `data-months`, and takes days away with
+  `data-disabled-days` and `data-disabled-dates`.
+- On a Persian or Arabic page, a combobox writes its counts in the digits of the language, and two initials no longer
+  join into one word.
 - Breaking: `input-outline`, `input-ghost`, `select-outline`, `select-ghost`, `textarea-outline`, `textarea-ghost`,
   `file-input-outline` and `file-input-ghost` are gone. Use `field-outline` or `field-ghost` on the control instead.
 

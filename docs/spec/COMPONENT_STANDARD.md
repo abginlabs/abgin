@@ -194,6 +194,7 @@ fail when a component has neither the classes nor a reason.
 | command | An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu. | It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text. |
 | context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
 | data-table | Yes | The table inside has the sizes, from table-xs to table-xl. |
+| date-field | The field takes the colors of an input, such as input-primary, and the calendar its own. | The field takes the sizes of an input, such as input-sm. The panel has one size, like a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
@@ -570,6 +571,7 @@ reasoning for the components whose needs are not obvious.
 | Combobox | `<input list>` with a `<datalist>` | Optional | The browser shows the datalist in a popup of its own, with no way to style it. `@abgin/ui/combobox` shows the suggestions in a list of the page instead, filters them as you type, and moves through them with the arrow keys, while the focus stays in the field |
 | File input | `<input type="file">` | Optional | The field opens the picker and takes dropped files by itself, in a zone too. The browser shows only the name of one file, or how many, so `@abgin/ui/file-input` lists the chosen files with a preview, the size, and a button to remove each, and lets a drop land anywhere in the zone |
 | Calendar (date picker) | `<input type="date">` | Required | The browser's own date input opens a month in a popup it draws itself, and only for a moment. `@abgin/ui/calendar` keeps a month on the page instead, drawn from the input in the page's language and calendar, and keeps the two in step; without it the native input shows |
+| Date field | `<input type="date">` or `<input type="time">`, two date inputs for a range | Optional | The browser's own date and time inputs open a picker it draws itself, in its own look, and never a range. `@abgin/ui/date-field` adds a button that opens the calendar or a list of times in the look of the page, keeps two dates in one box for a range, and types the date in the page's language; without it the native inputs show and send the same values |
 | Command palette | `<dialog>` with a search field and lists of links and buttons | Required | A dialog opens without a script, but the browser can't search its rows or open it from a key on the keyboard. `@abgin/ui/command` keeps the rows that match what you type, marks the best one, moves the mark with the arrow keys while the keyboard stays in the field, runs the row on Enter, and opens the palette with ⌘K or Ctrl+K from anywhere on the page. Without the script the field stays hidden, and the dialog is a plain list of links and buttons |
 | Tabs | `role="tablist"` | Required | Arrow-key navigation and selection state |
 | Tooltip | `popover="manual"` | Required | Show on hover and focus, hide on Escape; `popover="hint"` and interest invokers are Limited |
@@ -858,6 +860,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Code entry | `code-entry` | `<input inputmode="numeric" autocomplete="one-time-code" maxlength>` in a `<div>` | Optional (rings the box the next character goes in, with a caret in the middle) | none | color, size | Implemented optional |
 | Color well | `color-well`, `color-well-group` | `<input type="color">`, or radio inputs in a `<fieldset>` for a few colors to choose from | None | none | color, size | Implemented optional |
 | Date picker (calendar) | `calendar`, `calendar-header`, `calendar-title`, `calendar-button`, `calendar-grid`, `calendar-week`, `calendar-weekday`, `calendar-weeks`, `calendar-day` | `<input type="date">`, which the script turns into a month of days | Required (draws the month from the input, moves with the keys, keeps the two in step) | none | color | Implemented optional |
+| Date field | `date-field`, `date-field-button`, `date-field-box`, `date-field-part`, `date-field-dash`, `date-field-panel`, `date-field-presets`, `date-field-foot`, `date-field-summary`, `date-field-times`, `date-field-time` | `<input type="date">`, two for a range, or `<input type="time">`, in a `<div>` | Optional (a button that opens a calendar or a list of times beside the field, or as a sheet on a phone; typing with the date format; quick choices) | overlay | none | Implemented optional |
 
 ### Data display
 
