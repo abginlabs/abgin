@@ -45,7 +45,8 @@
     --sk-tone: var(--ab-btn-color, var(--ab-color-neutral));
     --sk-lit: 1;
     --ab-btn-fg: var(--ab-btn-text);
-    text-shadow: 0 0 10px color-mix(in oklab, var(--sk-tone) 55%, transparent);
+    /* --sk-label-glow 0 puts the glow out, while busy (button-extra.css). */
+    text-shadow: 0 0 10px color-mix(in oklab, var(--sk-tone) calc(55% * var(--sk-label-glow, 1)), transparent);
   }
 
   /* Soft: the color's light in the face, the label in the color. */
