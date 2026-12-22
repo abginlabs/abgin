@@ -304,3 +304,288 @@ test("the parts and the feedback pass the automated accessibility checks", async
   const results = await new AxeBuilder({ page }).include("main").analyze();
   expect(results.violations).toEqual([]);
 });
+
+// ---- Part 3: the split button ----
+
+const SPLIT = `
+  <div style="margin: 48px">
+    <div class="dropdown">
+      <div class="join btn-split" role="group" aria-label="Save">
+        <button type="button" class="btn btn-primary join-item" id="main">Save</button>
+        <button type="button" class="btn btn-primary join-item btn-split-toggle" id="more" popovertarget="ways" aria-haspopup="menu" aria-label="More ways to save"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"></svg></button>
+      </div>
+      <div class="dropdown-menu" popover id="ways" role="menu" aria-label="More ways to save" data-placement="block-end end">
+        <ul class="menu" role="none">
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Save as draft</button></li>
+          <li role="none"><button type="button" class="menu-item" role="menuitem">Save a copy</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
+
+/** Where an element is, and its size. */
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  width: number;
+  height: number;
+}
+const box = (page: Page, selector: string): Promise<Box> =>
+  page.locator(selector).evaluate((e) => {
+    const { left, right, top, width, height } = e.getBoundingClientRect();
+    return { left, right, top, width, height };
+  });
+
+const turn = (page: Page): Promise<string> => page.locator("#more > svg").evaluate((e) => getComputedStyle(e).rotate);
+
+test("a split button: one action and a narrow arrow, of one height, that opens its menu and turns over while open", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await overlayPage(page, [CSS.all, EXTRA], SPLIT);
+  await mountRoot(page, "dropdown");
+  const main = await box(page, "#main");
+  const more = await box(page, "#more");
+  expect(more.height).toBeCloseTo(main.height, 0);
+  expect(more.width).toBeLessThan(main.width);
+  expect(more.width).toBeGreaterThanOrEqual(24);
+  expect(more.left).toBeCloseTo(main.right, 0);
+  expect(await turn(page)).toBe("none");
+  await page.locator("#more").click();
+  await expect(page.locator("#ways")).toBeVisible();
+  await expect(page.locator("#more")).toHaveAttribute("aria-expanded", "true");
+  expect(await turn(page)).toBe("180deg");
+  // It rests pressed while open.
+  expect(
+    await page.locator("#more").evaluate((e) => getComputedStyle(e).getPropertyValue("--ab-private-state-mix")),
+  ).not.toBe("0%");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#ways")).toBeHidden();
+  expect(await turn(page)).toBe("none");
+  expect(errors).toEqual([]);
+});
+
+test("without the script, the open menu itself turns the arrow over", async ({ page }) => {
+  await overlayPage(page, [CSS.all, EXTRA], SPLIT);
+  await page.locator("#ways").evaluate((e: HTMLElement) => {
+    e.showPopover();
+  });
+  expect(await turn(page)).toBe("180deg");
+});
+
+// ---- Part 4: careful actions ----
+
+const SAY = (name: string, extra = ""): string =>
+  `<span class="btn-say"><span>${name}</span>${extra}<span data-say="done" aria-hidden="true">Deleted</span></span>`;
+const CAREFUL = `
+  <div style="margin: 48px; display: flex; gap: 16px; align-items: center">
+    <button type="button" class="btn btn-error btn-hold" id="hold" data-hold="400">${SAY(
+      "Hold to delete",
+      '<span data-say="holding" aria-hidden="true">Keep holding…</span><span data-say="armed" aria-hidden="true">Press again to delete</span>',
+    )}</button>
+    <button type="button" class="btn btn-error btn-circle btn-hold" id="ring" data-hold="400" aria-label="Empty the bin"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"></svg></button>
+    <button type="button" class="btn btn-soft btn-error" id="twice" data-press-twice>${SAY(
+      "Remove member",
+      '<span data-say="armed" aria-hidden="true">Sure? Press again</span>',
+    )}</button>
+  </div>
+  <code id="link">abgin.dev/i/7Kq2</code>
+  <button type="button" class="btn btn-outline btn-copy" id="copy" data-copy-from="link"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"></svg><span class="btn-say"><span>Copy link</span><span data-say="done" aria-hidden="true">Copied</span><span data-say="failed" aria-hidden="true">Couldn’t copy</span></span></button>`;
+
+declare global {
+  interface Window {
+    confirmed: string[];
+  }
+}
+
+/** The page with the careful actions, the button script mounted, and every abgin:confirm counted. */
+async function careful(page: Page, dir: "ltr" | "rtl" = "ltr", motion = false): Promise<void> {
+  await overlayPage(page, [CSS.all, EXTRA], `<main dir="${dir}">${CAREFUL}</main>`, { motion });
+  await page.evaluate(async () => {
+    window.confirmed = [];
+    document.addEventListener("abgin:confirm", (e) => window.confirmed.push((e.target as HTMLElement).id));
+    const { button } = await import("@abgin/ui/button");
+    button.mount(document);
+  });
+}
+
+const saying = (page: Page, id: string): Promise<string | null> => page.locator(`#${id}`).getAttribute("data-saying");
+const shown = (page: Page, id: string): Promise<string[]> =>
+  page
+    .locator(`#${id} .btn-say > *`)
+    .evaluateAll((all) => all.filter((e) => getComputedStyle(e).opacity === "1").map((e) => e.textContent));
+
+test("held to the end, a hold button fills, says so, sends abgin:confirm once, and comes back", async ({ page }) => {
+  const errors = pageErrors(page);
+  await careful(page);
+  const width = (): Promise<number> => page.locator("#hold").evaluate((e: HTMLElement) => e.offsetWidth);
+  const before = await width();
+  const where = await box(page, "#hold");
+  await page.mouse.move(where.left + 20, where.top + where.height / 2);
+  await page.mouse.down();
+  await expect.poll(() => saying(page, "hold")).toBe("holding");
+  expect(await shown(page, "hold")).toEqual(["Keep holding…"]);
+  await expect.poll(() => saying(page, "hold")).toBe("done");
+  await page.mouse.up();
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["hold"]);
+  expect(await shown(page, "hold")).toEqual(["Deleted"]);
+  // The words change in one place: the button keeps its width (it only gives way under the finger while full).
+  expect(await width()).toBe(before);
+  // The click that ends the hold is part of it, not a second press.
+  await expect.poll(() => saying(page, "hold"), { timeout: 4000 }).toBeNull();
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["hold"]);
+  await expect.poll(() => page.locator("#hold").evaluate((e) => e.style.getPropertyValue("--ab-btn-hold"))).toBe("0");
+  expect(errors).toEqual([]);
+});
+
+test("let go early, it drains back and asks for a second press, which confirms; unanswered, it stops asking", async ({
+  page,
+}) => {
+  await careful(page);
+  const hold = page.locator("#hold");
+  await page.mouse.move((await box(page, "#hold")).left + 30, (await box(page, "#hold")).top + 10);
+  await page.mouse.down();
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await expect.poll(() => saying(page, "hold")).toBe("armed");
+  expect(await shown(page, "hold")).toEqual(["Press again to delete"]);
+  await expect.poll(() => hold.evaluate((e) => e.style.getPropertyValue("--ab-btn-hold"))).toBe("0");
+  await hold.click();
+  await expect.poll(() => saying(page, "hold")).toBe("done");
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["hold"]);
+  // Asked again and left alone: after the wait it shows its name again, and confirms nothing.
+  await expect.poll(() => saying(page, "hold"), { timeout: 4000 }).toBeNull();
+  await page.locator("#twice").click();
+  await expect.poll(() => saying(page, "twice")).toBe("armed");
+  await expect.poll(() => saying(page, "twice"), { timeout: 5000 }).toBeNull();
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["hold"]);
+});
+
+test("from the keyboard: Space held to the end confirms, and Enter pressed twice does too", async ({ page }) => {
+  await careful(page);
+  await page.locator("#hold").focus();
+  await page.keyboard.down(" ");
+  await expect.poll(() => saying(page, "hold")).toBe("done");
+  await page.keyboard.up(" ");
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["hold"]);
+  await expect.poll(() => saying(page, "hold"), { timeout: 4000 }).toBeNull();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => saying(page, "hold")).toBe("armed");
+  await page.keyboard.press("Enter");
+  await expect.poll(() => saying(page, "hold")).toBe("done");
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["hold", "hold"]);
+  await expect(page.locator("#hold")).toBeFocused();
+});
+
+test("press twice: the first press asks, with a line that runs out, the second confirms", async ({ page }) => {
+  await careful(page, "ltr", true);
+  const twice = page.locator("#twice");
+  const width = (await box(page, "#twice")).width;
+  await twice.click();
+  expect(await saying(page, "twice")).toBe("armed");
+  await expect.poll(() => shown(page, "twice")).toEqual(["Sure? Press again"]);
+  expect(await twice.evaluate((e) => getComputedStyle(e, "::after").animationName)).toBe("ab-btn-wait");
+  expect((await box(page, "#twice")).width).toBeCloseTo(width, 0);
+  await twice.click();
+  expect(await saying(page, "twice")).toBe("done");
+  expect(await page.evaluate(() => window.confirmed)).toEqual(["twice"]);
+});
+
+for (const dir of ["ltr", "rtl"] as const)
+  test(`the hold fill grows from the start, ${dir}, as the progress fill does`, async ({ page }) => {
+    await careful(page, dir);
+    const clip = await page.locator("#hold").evaluate((e) => {
+      e.style.setProperty("--ab-btn-hold", "0.4");
+      return getComputedStyle(e, "::before").clipPath;
+    });
+    expect(clip).toBe(dir === "ltr" ? "inset(0px 60% 0px 0%)" : "inset(0px 0% 0px 60%)");
+    // Without words, a ring around the button fills instead.
+    const ring = await page.locator("#ring").evaluate((e) => {
+      e.style.setProperty("--ab-btn-hold", "0.4");
+      const s = getComputedStyle(e, "::before");
+      return { mask: s.maskImage, clip: s.clipPath, wider: e.getBoundingClientRect().width };
+    });
+    expect(ring.mask).toContain("conic-gradient");
+    expect(ring.clip).toBe("none");
+  });
+
+test("a copy button shows a tick and Copied for a moment, or a shake when it can't copy", async ({ page }) => {
+  await careful(page);
+  await page.evaluate(async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.resolve() },
+    });
+    const { mountClipboard } = await import("@abgin/ui/clipboard");
+    const { createScope } = await import("@abgin/core/lifecycle");
+    mountClipboard(document, createScope());
+  });
+  const copy = page.locator("#copy");
+  await copy.click();
+  await expect.poll(() => saying(page, "copy")).toBe("done");
+  expect(await shown(page, "copy")).toEqual(["Copied"]);
+  const tick = await copy.evaluate((e) => ({
+    mark: getComputedStyle(e, "::before").content,
+    icon: getComputedStyle(e.querySelector("svg")!).display,
+  }));
+  expect(tick).toEqual({ mark: '""', icon: "none" });
+  await expect.poll(() => saying(page, "copy"), { timeout: 3000 }).toBeNull();
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error("denied")) },
+    });
+  });
+  await copy.click();
+  await expect.poll(() => saying(page, "copy")).toBe("failed");
+  expect(await shown(page, "copy")).toEqual(["Couldn’t copy"]);
+});
+
+test("the auto loader loads the button script for hold and press-twice buttons", async ({ page }) => {
+  await overlayPage(page, [CSS.all, EXTRA], `<main>${CAREFUL}</main>`);
+  await page.evaluate(async () => {
+    const { autoInit } = await import("@abgin/ui/auto");
+    const { createScope } = await import("@abgin/core/lifecycle");
+    await autoInit(createScope()).ready;
+  });
+  await page.locator("#twice").click();
+  await expect.poll(() => saying(page, "twice")).toBe("armed");
+});
+
+test("with reduced motion a hold still fills, but nothing gives way, rings out or travels", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await careful(page, "ltr", true);
+  const held = await page.locator("#hold").evaluate((e) => {
+    e.style.setProperty("--ab-btn-hold", "0.5");
+    e.setAttribute("data-saying", "holding");
+    return {
+      transform: getComputedStyle(e).transform,
+      clip: getComputedStyle(e, "::before").clipPath,
+      words: getComputedStyle(e.querySelector(".btn-say > *")!).translate,
+    };
+  });
+  expect(held.transform).toBe("matrix(1, 0, 0, 1, 0, 0)");
+  expect(held.clip).toBe("inset(0px 50% 0px 0%)");
+  const done = await page.locator("#hold").evaluate((e) => {
+    e.setAttribute("data-saying", "done");
+    return parseFloat(getComputedStyle(e, "::after").animationDuration);
+  });
+  expect(done).toBe(0);
+});
+
+test("the split button and the careful actions pass the automated accessibility checks, at rest and asking", async ({
+  page,
+}) => {
+  await careful(page);
+  await page.locator("main").evaluate((main, split) => {
+    main.insertAdjacentHTML("beforeend", split);
+  }, SPLIT);
+  await page.locator("#twice").click();
+  await page.locator("#hold").evaluate((e) => {
+    e.setAttribute("data-saying", "holding");
+    e.style.setProperty("--ab-btn-hold", "0.5");
+  });
+  const results = await new AxeBuilder({ page }).include("main").analyze();
+  expect(results.violations).toEqual([]);
+});
