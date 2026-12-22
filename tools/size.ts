@@ -343,6 +343,20 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   stepper: ["stepper", "behavior", "live-region"],
   picker: ["picker", "behavior"],
   calendar: ["calendar", "behavior", "direction"],
+  // The calendar and the typing format load later, when a field needs them; js-date-field counts what loads first.
+  "date-field": [
+    "date-field",
+    "behavior",
+    "position",
+    "direction",
+    "calendar",
+    "input-format",
+    "input-format-date",
+    "input-format-mask",
+    "input-format-number",
+    // The format of numbers steps them as the stepper does; a date field never loads it.
+    "stepper",
+  ],
   meter: ["meter", "behavior"],
   knob: ["knob", "behavior"],
   field: ["field", "behavior"],
@@ -545,6 +559,7 @@ const measured: Record<string, number> = {
   "js-combobox": entryBrotli("combobox"),
   "js-combobox-select": laterBrotli("combobox", /^combobox-(select|chip)-/),
   "js-combobox-tags": laterBrotli("combobox", /^combobox-(tags|chip)-/),
+  "js-date-field": entryBrotli("date-field"),
   "js-behaviors-all": entryBrotli("all"),
   "js-auto": auto.filter((c) => c.kind === "entry").reduce((a, c) => a + c.brotli, 0),
   "glass-components": behaviorBrotli("glass-components"),
