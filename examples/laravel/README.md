@@ -20,8 +20,8 @@ php artisan serve
 - Livewire morphs the tabs, list, and validation messages in `TaskList`. Automatic mounting follows those updates.
   The browser handler in [app.js](resources/js/app.js) converts the component's `notify` event to a toast.
 - With `wire:navigate`, the app module initializes once and automatic mounting follows the new page content.
-- The example imports `@abgin/css`, which includes CSS Glass. A Standard-only application can import
-  `@abgin/css/standard.css`.
+- The example imports `@abgin/css`, which is Standard, and `@abgin/styles/glass.css` for CSS Glass. A Standard-only
+  application leaves out the second import.
 
 For a Tailwind build, use the [verified Tailwind and Vite versions](../../packages/tailwind/README.md) and add
 `tailwindcss()` alongside Laravel's Vite plugin. Use `@import "tailwindcss";` and `@plugin "@abgin/tailwind";` in

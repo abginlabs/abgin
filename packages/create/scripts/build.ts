@@ -150,8 +150,9 @@ function buildStarter(starter: Starter): string[] {
 
   write(join(dir, "README.md"), readme(starter, [...localModules(`${starter.page}.ts`)]));
 
-  // The Abgin packages it needs: @abgin/css for the stylesheets, and every package its scripts import.
-  const packages = new Set(["@abgin/css"]);
+  // The Abgin packages it needs: those of its stylesheets (@abgin/css, and @abgin/styles for Glass), and every package
+  // its scripts import.
+  const packages = new Set(["@abgin/css", ...sheets.map(([, href]) => /^@abgin\/[\w-]+/.exec(href!)![0])]);
   for (const name of ["main.ts", ...localModules(`${starter.page}.ts`)])
     for (const match of read(join(dir, "src", name)).matchAll(/from\s+"(@abgin\/[\w-]+)/g)) packages.add(match[1]!);
   return [...packages].sort();
