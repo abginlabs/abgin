@@ -4,4 +4,9 @@
   [data-design="clay"] .btn.btn-dash {
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
   }
+  /* An open split button rests down, as a pressed toggle does. */
+  [data-design="clay"] .btn-split > .btn-split-toggle:is([aria-expanded="true"]),
+  [data-design="clay"] .btn-split:has(~ :popover-open) > .btn-split-toggle {
+    --cl-height: 0.3;
+  }
 }

@@ -1156,6 +1156,8 @@
       "btn-fold",
       "btn-kbd",
       "btn-label",
+      "btn-split",
+      "btn-split-toggle",
       "btn-sub"
     ],
     "calendar": [

@@ -123,6 +123,40 @@
     border-style: dashed;
   }
 
+  /* A split button: the main action, and at its end a narrow button that opens a menu of other ways to do it. The
+     group is a button group, and with its menu it is a dropdown; the menu opens at the group's end.
+     <div class="dropdown">
+       <div class="join btn-split" role="group" aria-label="Save">
+         <button class="btn btn-primary join-item">Save</button>
+         <button class="btn btn-primary join-item btn-split-toggle" popovertarget="m" aria-haspopup="menu"
+           aria-label="More ways to save"><svg …></svg></button>
+       </div>
+       <div class="dropdown-menu" popover id="m" role="menu" data-placement="block-end end">…</div>
+     </div> */
+  .btn-split {
+    position: relative;
+  }
+  .btn-split-toggle {
+    flex: none;
+    inline-size: max(
+      calc(var(--ab-btn-height, var(--ab-control-height-md)) * 0.8),
+      var(--ab-btn-target, var(--ab-target-min))
+    );
+    padding-inline: 0;
+  }
+  .btn-split-toggle > * {
+    transition: rotate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* Open, it rests pressed and its arrow turns over: from the script, or from the open menu itself. */
+  .btn-split-toggle:is([aria-expanded="true"]),
+  .btn-split:has(~ :popover-open) > .btn-split-toggle {
+    --ab-private-state-mix: calc(var(--ab-state-active-mix) * 100%);
+  }
+  .btn-split-toggle:is([aria-expanded="true"]) > *,
+  .btn-split:has(~ :popover-open) > .btn-split-toggle > * {
+    rotate: 180deg;
+  }
+
   /* Feedback, from @abgin/ui/button, which sets these attributes on a button. Busy, done and failed take the place of
      the label, which keeps its room, so the button keeps its size; what it says comes back after. The mark is drawn in
      the label's color. Without this stylesheet a busy button shows the spinner of button.css. */
