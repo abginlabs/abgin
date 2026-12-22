@@ -2,6 +2,13 @@
    and a faint glow, its label lit in the primary color. */
 
 @layer abgin.design {
+  /* A chip in the field is a key: its side keeps clear of the field's line. */
+  [data-design="skeuo"] .combobox-field > .combobox-chip {
+    --ab-chip-height: calc(
+      var(--ab-private-combobox-inner) - var(--ab-private-combobox-inset) * 2 - var(--sk-key-depth)
+    );
+    margin-block-end: var(--sk-key-depth);
+  }
   [data-design="skeuo"] .combobox-option[aria-selected="true"] {
     --ab-private-option: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-well));
     box-shadow: var(--sk-chosen);

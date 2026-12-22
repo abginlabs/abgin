@@ -37,6 +37,8 @@
     isolation: isolate;
     display: inline-flex;
     align-items: stretch;
+    /* The keys keep the field's inset from its edges and its line. */
+    padding: var(--ab-private-field-inset);
     /* As wide as its buttons, also in a grid such as a field, which would stretch it. */
     inline-size: fit-content;
     max-inline-size: 100%;
@@ -52,6 +54,8 @@
 
   .stepper-button {
     --ab-private-stepper-press: 0%;
+    /* The corners of a key follow the corners of the field, one inset in. */
+    --ab-private-stepper-key-radius: max(0px, calc(var(--ab-stepper-radius) - var(--ab-private-field-inset)));
 
     position: relative;
     display: inline-flex;
@@ -62,7 +66,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--ab-stepper-radius);
+    border-radius: var(--ab-private-stepper-key-radius);
     background-color: color-mix(
       in oklab,
       var(--ab-private-stepper-symbol, currentcolor) var(--ab-private-stepper-press),
@@ -206,7 +210,9 @@
 
   @media (pointer: coarse) {
     .stepper {
-      --ab-private-stepper-reach: calc((var(--ab-stepper-height) - var(--ab-target-coarse)) / 2);
+      --ab-private-stepper-reach: calc(
+        (var(--ab-stepper-height) - var(--ab-target-coarse)) / 2 - var(--ab-private-field-inset)
+      );
       /* Smaller text makes some phones zoom the page when the input takes the focus. */
       --ab-private-stepper-input-text: max(1rem, var(--ab-stepper-font-size));
     }

@@ -28,7 +28,7 @@
     min-inline-size: 0;
     min-block-size: max(var(--ab-search-height), var(--ab-target-min));
     margin: 0;
-    padding-inline: 0.75em 0.375em;
+    padding-inline: 0.75em var(--ab-private-field-inset);
     color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
     font-size: var(--ab-search-font-size);
     cursor: text;
@@ -93,13 +93,22 @@
   /* Clear: a small filled circle with a cross, only while there is text. */
   .search-clear {
     --ab-icon-size: 1.1em;
+    /* As big as the field leaves room for inside its inset; the press reaches past it to the edges of the field. */
+    --ab-private-search-clear: min(
+      1.75em,
+      calc(
+        max(var(--ab-search-height), var(--ab-target-min)) - var(--ab-border-width) * 2 -
+          var(--ab-private-field-inset) * 2
+      )
+    );
 
+    position: relative;
     display: none;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: max(1.75em, var(--ab-target-min));
-    block-size: max(1.75em, var(--ab-target-min));
+    inline-size: var(--ab-private-search-clear);
+    block-size: var(--ab-private-search-clear);
     margin: 0;
     padding: 0;
     border: 0;
@@ -107,6 +116,11 @@
     background: transparent;
     color: inherit;
     cursor: pointer;
+  }
+  .search-clear::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--ab-private-field-inset) * -1);
   }
   .search-clear > :where(svg, img) {
     inline-size: var(--ab-icon-size);

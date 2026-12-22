@@ -3,10 +3,8 @@
 
 @layer abgin.design {
   [data-design="neumorphism"] .stepper {
-    --ab-stepper-button-width: calc(var(--ab-stepper-height) - 0.6rem);
+    --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
     gap: var(--ab-gap-tight);
-    padding: 0.3rem; /* a thin rim: the height is fixed, so a wider one makes the buttons smaller */
-    box-sizing: border-box;
   }
   [data-design="neumorphism"] .stepper-button {
     background-color: color-mix(

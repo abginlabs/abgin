@@ -3,10 +3,9 @@
 
 @layer abgin.design {
   [data-design="skeuo"] .stepper {
-    --ab-stepper-button-width: calc(var(--ab-stepper-height) - 0.6rem);
+    padding-block-end: calc(var(--ab-private-field-inset) + var(--sk-key-depth));
+    --ab-stepper-button-width: calc(var(--ab-stepper-height) - var(--ab-private-field-inset) * 2);
     gap: var(--ab-gap-tight);
-    padding: 0.3rem; /* a thin rim: the height is fixed, so a wider one makes the buttons smaller */
-    box-sizing: border-box;
   }
   [data-design="skeuo"] .stepper-button {
     --sk-height: 0.8;
