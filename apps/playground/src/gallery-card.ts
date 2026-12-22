@@ -6,8 +6,11 @@
 import {
   COLORS,
   FIELD_LOOKS,
+  ALIGNS,
   needsFrame,
   opens,
+  placedAt,
+  SIDES,
   specimenOf,
   THEMES,
   title,
@@ -26,6 +29,8 @@ export interface CardSettings {
   state?: string | undefined;
   /** Whether a menu, popover or dialog is shown open in place. Open unless turned off. */
   open?: boolean | undefined;
+  side?: string | undefined;
+  align?: string | undefined;
   theme?: Look["theme"] | undefined;
   /** The look of the fields in this card, over the page's Field look. */
   field?: FieldLook | undefined;
@@ -83,6 +88,18 @@ export function settingsFrom(c: Component, params: URLSearchParams): CardSetting
     option: one("option", offer.options),
     state: one("state", offer.states),
     open: offer.opens && params.get("open") === "off" ? false : undefined,
+    side: placedAt(c)
+      ? one(
+          "side",
+          SIDES.map(([value]) => value),
+        )
+      : undefined,
+    align: placedAt(c)
+      ? one(
+          "align",
+          ALIGNS.map(([value]) => value),
+        )
+      : undefined,
     theme: one("theme", THEME_CHOICES) as Look["theme"] | undefined,
     field: one("field", FIELD_LOOKS) as FieldLook | undefined,
   };
@@ -105,6 +122,8 @@ export const choiceOf = (c: Component, settings: CardSettings): Choice => ({
   ...(settings.shape ? { shape: settings.shape } : {}),
   ...(settings.option ? { option: settings.option } : {}),
   ...(settings.state ? { state: settings.state } : {}),
+  ...(settings.side ? { side: settings.side } : {}),
+  ...(settings.align ? { align: settings.align } : {}),
   ...(offers(c).opens && settings.open !== false ? { open: true } : {}),
 });
 
@@ -161,6 +180,13 @@ export function barOf(c: Component, settings: CardSettings, pageTheme: Look["the
   if (offer.variants.length)
     parts.push(
       `<span data-key="variant">${select(id("variant"), id("variant"), "Variant", "Default variant", offer.variants, settings.variant)}</span>`,
+    );
+  // A panel beside its control: which side, and where along it.
+  const placed = placedAt(c);
+  if (placed)
+    parts.push(
+      `<span data-key="side">${segmented(id("side"), "Side", SIDES, settings.side ?? placed[0])}</span>`,
+      `<span data-key="align">${segmented(id("align"), "Align", ALIGNS, settings.align ?? placed[1])}</span>`,
     );
   // Shown once the card knows that the field looks change its component (see takesFieldLook).
   parts.push(

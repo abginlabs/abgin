@@ -14,3 +14,15 @@
     --ab-tooltip-fg: var(--ab-tooltip-content, var(--ab-private-tooltip-ink, var(--ab-color-base-100)));
   }
 }
+
+/* Opening, glass: a frosted pane that blooms out of its control, sharpening as it comes. Only where glass is on: in
+   Standard the tooltip.css values stay. */
+@layer abgin.design {
+  .tooltip {
+    --ab-private-tooltip-glass-grow: var(--ab-private-if-glass) 0.8;
+    --ab-private-tooltip-glass-travel: var(--ab-private-if-glass) calc(var(--ab-gap-tight) * 1.5);
+    --ab-private-tooltip-glass-duration: var(--ab-private-if-glass) var(--ab-spring-smooth-duration);
+    --ab-private-tooltip-glass-ease: var(--ab-private-if-glass) var(--ab-spring-smooth);
+    --ab-private-tooltip-glass-blur: var(--ab-private-if-glass) calc(var(--ab-space) * 2);
+  }
+}

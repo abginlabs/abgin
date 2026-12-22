@@ -70,3 +70,140 @@
     --ab-private-origin-block: 1;
   }
 }
+
+/* The arrow, and the way it opens. @abgin/ui/tooltip sets data-side, the side of its control it ended up on (top,
+   bottom, left, right, also after the browser flipped it), and --ab-private-tooltip-arrow-at, how far along that side
+   the middle of its control is, so the arrow points at the control also where the tooltip had to shift. */
+@layer abgin.components {
+  .tooltip {
+    --ab-tooltip-arrow-size: calc(var(--ab-space) * 1.5);
+    --ab-tooltip-offset: calc(var(--ab-tooltip-arrow-size) + var(--ab-gap-tight));
+    /* How it opens. It grows out of its arrow: from this size (--ab-tooltip-grow), flatter toward the arrow below 1
+       (--ab-tooltip-stretch), coming this far from its control (--ab-tooltip-travel), on this curve. Design languages
+       set their own. Closing is always quicker; with reduced motion only a short fade stays. */
+    --ab-tooltip-grow: var(--ab-private-tooltip-glass-grow, 0.96);
+    --ab-tooltip-stretch: 1;
+    --ab-tooltip-travel: var(--ab-private-tooltip-glass-travel, var(--ab-gap-tight));
+    --ab-tooltip-open-duration: var(--ab-private-tooltip-glass-duration, var(--ab-duration-fast));
+    --ab-tooltip-open-ease: var(--ab-private-tooltip-glass-ease, var(--ab-ease-standard));
+    /* How it fades in: a fade stays also with reduced motion. */
+    --ab-tooltip-fade-duration: var(--ab-duration-fast);
+    --ab-tooltip-fade-ease: var(--ab-ease-standard);
+    --ab-private-tooltip-dx: 0;
+    --ab-private-tooltip-dy: 1;
+    --ab-private-tooltip-ax: 0;
+    --ab-private-tooltip-across: calc(1 - (1 - var(--ab-tooltip-grow)) * var(--ab-motion-scale));
+    --ab-private-tooltip-along: calc(
+      1 - (1 - var(--ab-tooltip-grow) * var(--ab-tooltip-stretch)) * var(--ab-motion-scale)
+    );
+    --ab-private-tooltip-from-scale: calc(
+        var(--ab-private-tooltip-ax) * var(--ab-private-tooltip-along) + (1 - var(--ab-private-tooltip-ax)) *
+          var(--ab-private-tooltip-across)
+      )
+      calc(
+        var(--ab-private-tooltip-ax) * var(--ab-private-tooltip-across) + (1 - var(--ab-private-tooltip-ax)) *
+          var(--ab-private-tooltip-along)
+      );
+    --ab-private-tooltip-from-move: calc(
+        var(--ab-private-tooltip-dx) * var(--ab-tooltip-travel) * var(--ab-motion-scale)
+      )
+      calc(var(--ab-private-tooltip-dy) * var(--ab-tooltip-travel) * var(--ab-motion-scale));
+    --ab-private-tooltip-close: calc(var(--ab-duration-fast) * 0.6);
+    /* How out of focus it starts (Glass); and filter and box-shadow move with it, for design languages that open with them. */
+    --ab-tooltip-blur: var(--ab-private-tooltip-glass-blur, 0px);
+    --ab-private-tooltip-from-blur: blur(calc(var(--ab-tooltip-blur) * var(--ab-motion-scale)));
+
+    /* The arrow stands outside the box. */
+    overflow: visible;
+    transition:
+      opacity var(--ab-tooltip-fade-duration) var(--ab-tooltip-fade-ease),
+      scale calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease),
+      translate calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease),
+      filter calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease),
+      box-shadow calc(var(--ab-tooltip-open-duration) * var(--ab-motion-scale)) var(--ab-tooltip-open-ease);
+  }
+  .tooltip:where([data-side="bottom"]) {
+    --ab-private-tooltip-dy: -1;
+  }
+  .tooltip:where([data-side="left"], [data-side="right"]) {
+    --ab-private-tooltip-dx: 1;
+    --ab-private-tooltip-dy: 0;
+    --ab-private-tooltip-ax: 1;
+  }
+  .tooltip:where([data-side="right"]) {
+    --ab-private-tooltip-dx: -1;
+  }
+  .tooltip:where([popover]:not(:popover-open)) {
+    opacity: 0;
+    scale: var(--ab-private-tooltip-from-scale);
+    translate: var(--ab-private-tooltip-from-move);
+    filter: var(--ab-private-tooltip-from-blur);
+    transition:
+      opacity var(--ab-private-tooltip-close) var(--ab-ease-standard),
+      scale calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      translate calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      filter calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      box-shadow calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .tooltip:where(:popover-open) {
+      opacity: 0;
+      scale: var(--ab-private-tooltip-from-scale);
+      translate: var(--ab-private-tooltip-from-move);
+      filter: var(--ab-private-tooltip-from-blur);
+    }
+  }
+  @supports (overlay: auto) {
+    .tooltip:where([popover]:not(:popover-open)) {
+      transition:
+        opacity var(--ab-private-tooltip-close) var(--ab-ease-standard),
+        scale calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        translate calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        filter calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        box-shadow calc(var(--ab-private-tooltip-close) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display var(--ab-private-tooltip-close) allow-discrete,
+        overlay var(--ab-private-tooltip-close) allow-discrete;
+    }
+  }
+  /* Open as the page loads (tooltip-open): it is just there. */
+  .tooltip:where([data-still]) {
+    transition: none;
+    animation: none;
+  }
+
+  /* The arrow is a triangle of the fill, outside the box on the side of the control. Its place is measured in the
+     page's own terms (left and top), as the script measures it. */
+  .tooltip::before {
+    --ab-private-tooltip-arrow-long: calc(var(--ab-tooltip-arrow-size) * 2);
+
+    position: absolute;
+    inset: calc(100% + var(--ab-border-width)) auto auto var(--ab-private-tooltip-arrow-at, 50%);
+    inline-size: var(--ab-private-tooltip-arrow-long);
+    block-size: var(--ab-tooltip-arrow-size);
+    translate: -50% 0;
+    background-color: var(--ab-tooltip-bg);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+  }
+  .tooltip:where([data-side="bottom"])::before {
+    inset: auto auto calc(100% + var(--ab-border-width)) var(--ab-private-tooltip-arrow-at, 50%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .tooltip:where([data-side="left"], [data-side="right"])::before {
+    inline-size: var(--ab-tooltip-arrow-size);
+    block-size: var(--ab-private-tooltip-arrow-long);
+    translate: 0 -50%;
+  }
+  .tooltip:where([data-side="left"])::before {
+    inset: var(--ab-private-tooltip-arrow-at, 50%) auto auto calc(100% + var(--ab-border-width));
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .tooltip:where([data-side="right"])::before {
+    inset: var(--ab-private-tooltip-arrow-at, 50%) calc(100% + var(--ab-border-width)) auto auto;
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  }
+  /* A tooltip that sits in the page where it is (no Popover API, or shown in place) has no control beside it. */
+  .tooltip:where(:not([popover]))::before {
+    content: none;
+  }
+}

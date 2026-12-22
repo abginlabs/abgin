@@ -217,7 +217,30 @@ export interface Choice {
   readonly state?: string;
   /** Show the menus, popovers and dialogs open, in place, so they can be looked at without clicking. */
   readonly open?: boolean;
+  /** Where a tooltip, popover or menu goes beside its control (data-placement): the side, and along it. */
+  readonly side?: string;
+  readonly align?: string;
 }
+
+/** The sides and alignments of a panel beside its control, with the words the card shows. */
+export const SIDES = [
+  ["block-start", "Top"],
+  ["block-end", "Bottom"],
+  ["inline-start", "Start"],
+  ["inline-end", "End"],
+] as const;
+export const ALIGNS = [
+  ["start", "Start"],
+  ["center", "Center"],
+  ["end", "End"],
+] as const;
+/** Where each placeable panel goes when nothing is chosen. */
+const PLACED: Readonly<Record<string, readonly [string, string]>> = {
+  tooltip: ["block-start", "center"],
+  popover: ["block-end", "start"],
+  dropdown: ["block-end", "start"],
+};
+export const placedAt = (c: Component): readonly [string, string] | undefined => PLACED[c.base];
 
 /** Whether the component has a panel that opens: a popover or a dialog. The menus in a table's rows are not its own. */
 export const opens = (c: Component): boolean =>
@@ -243,11 +266,20 @@ export function markup(c: Component, choice: Choice): DocumentFragment {
     if (choice.option) element.classList.add(`${c.base}-${choice.option}`);
   }
   if (choice.state) s.states?.[choice.state]?.(root);
+  const placed = placedAt(c);
+  if (placed && (choice.side || choice.align))
+    for (const panel of root.querySelectorAll(".tooltip[popover], .popover[popover], .dropdown-menu[popover]"))
+      panel.setAttribute("data-placement", `${choice.side ?? placed[0]} ${choice.align ?? placed[1]}`);
   // Clay's own pictures, where a picture belongs; they show only in Clay.
   dress(root);
   if (choice.open) {
     // In the page's flow rather than the top layer: as many can be open as the gallery shows.
     for (const panel of root.querySelectorAll("[popover]")) {
+      // A tooltip has its own way to stay open, beside its control, with its arrow.
+      if (panel.classList.contains("tooltip")) {
+        panel.classList.add("tooltip-open");
+        continue;
+      }
       panel.removeAttribute("popover");
       panel.classList.add("g-open");
     }

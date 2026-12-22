@@ -315,3 +315,9 @@ body {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 20rem;
 }
+
+/* A tooltip shown open stands beside its button: room for it on every side it can go. */
+.g-specimen:has(> .tooltip) {
+  padding-block: calc(var(--ab-space) * 12);
+  padding-inline: calc(var(--ab-space) * 32);
+}

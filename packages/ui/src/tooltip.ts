@@ -7,7 +7,8 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 import { tabbable } from "./focus.ts";
 import { documentOf, openFrom, type Root } from "./overlay.ts";
-import { anchorTo } from "./position.ts";
+import { directionOf, physicalSide, type PhysicalSide } from "./direction.ts";
+import { anchorTo, parsePlacement, type Placement } from "./position.ts";
 
 export interface TooltipOptions {
   /** Time the pointer rests on a control before its tooltip is shown, in milliseconds (default 500). */
@@ -21,6 +22,93 @@ const WARM = 400;
 /** How long a finger holds a control before its tooltip is shown, and how long it stays after that. */
 const HOLD = 500;
 const STAY = 2500;
+const ABOVE: Placement = { side: "block-start", align: "center" };
+
+/** The box of a tooltip as laid out, without the scale and the move it opens with. */
+function laidOut(tip: HTMLElement): { left: number; top: number; width: number; height: number } {
+  const r = tip.getBoundingClientRect();
+  const style = getComputedStyle(tip);
+  const [ox = 0, oy = 0] = style.transformOrigin.split(" ").map(parseFloat);
+  const [sx = 1, sy = sx] = style.scale === "none" ? [] : style.scale.split(" ").map(Number);
+  const [tx = 0, ty = 0] = style.translate === "none" ? [] : style.translate.split(" ").map(parseFloat);
+  return {
+    left: r.left - ox * (1 - sx) - tx,
+    top: r.top - oy * (1 - sy) - ty,
+    width: tip.offsetWidth,
+    height: tip.offsetHeight,
+  };
+}
+
+/**
+ * Shows a tooltip beside its control until the scope is disposed. The arrow is told the side the tooltip ended up on and
+ * where the middle of the control is along it, also after the browser flipped or shifted it.
+ */
+function place(tip: HTMLElement, trigger: HTMLElement, scope: Scope, prefix: string): void {
+  const doc = tip.ownerDocument;
+  const view = doc.defaultView;
+  const side = `data-${prefix}side`;
+  const wanted = parsePlacement(tip.getAttribute(`data-${prefix}placement`), ABOVE);
+  tip.setAttribute(side, physicalSide(wanted.side, directionOf(tip.parentElement ?? tip)));
+  let frame = 0;
+  // Run last (a scope cleans up in reverse): the placement lets go of it while it is still open, so it shrinks back
+  // toward its control.
+  scope.onDispose(() => {
+    if (view && frame) view.cancelAnimationFrame(frame);
+    if (tip.isConnected && tip.matches(":popover-open")) tip.hidePopover();
+  });
+  openFrom(tip, trigger);
+  const source = "source" in (view?.ToggleEvent.prototype ?? {});
+  anchorTo(tip, trigger, scope, { fallback: ABOVE, implicit: source });
+  /** Points the arrow; returns where both were, to see whether they still move. */
+  const aim = (): string => {
+    if (scope.disposed || !tip.isConnected || !trigger.isConnected) return "";
+    const a = trigger.getBoundingClientRect();
+    const b = laidOut(tip);
+    const room: [PhysicalSide, number][] = [
+      ["top", a.top - (b.top + b.height)],
+      ["bottom", b.top - a.bottom],
+      ["left", a.left - (b.left + b.width)],
+      ["right", b.left - a.right],
+    ];
+    const [where] = room.reduce((best, each) => (each[1] > best[1] ? each : best));
+    const across = where === "top" || where === "bottom";
+    const length = across ? b.width : b.height;
+    const middle = across ? a.left + a.width / 2 - b.left : a.top + a.height / 2 - b.top;
+    const edge = Math.min(length / 2, parseFloat(getComputedStyle(tip).borderRadius) + 8);
+    tip.setAttribute(side, where);
+    tip.style.setProperty(
+      "--ab-private-tooltip-arrow-at",
+      `${String(Math.round(Math.min(Math.max(middle, edge), length - edge)))}px`,
+    );
+    return `${String(Math.round(a.left))} ${String(Math.round(a.top))} ${String(Math.round(b.left))} ${String(Math.round(b.top))}`;
+  };
+  // Aimed again on every frame while it or its control still moves (it opens, the page settles), then left alone
+  // until something changes.
+  let last = aim();
+  let still = 0;
+  const later = (): void => {
+    still = 0;
+    if (view)
+      frame ||= view.requestAnimationFrame(function step() {
+        const now = aim();
+        still = now === last ? still + 1 : 0;
+        last = now;
+        frame = now && still < 20 ? view.requestAnimationFrame(step) : 0;
+      });
+  };
+  later();
+  if (view) {
+    scope.listen(view, "resize", later, { passive: true });
+    scope.listen(doc, "scroll", later, { passive: true, capture: true });
+    // Its size or its control's changed, or a direction did: it may have moved to another side.
+    const sizes = scope.track(new view.ResizeObserver(later));
+    sizes.observe(tip);
+    sizes.observe(trigger);
+    scope
+      .track(new view.MutationObserver(later))
+      .observe(doc.documentElement, { subtree: true, attributes: true, attributeFilter: ["dir"] });
+  }
+}
 
 export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }: TooltipOptions = {}): void {
   const doc = documentOf(root);
@@ -30,6 +118,8 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
   let timer: ReturnType<typeof setTimeout> | null = null;
   let hiddenAt = -Infinity;
   let held: HTMLElement | null = null;
+  /** Tooltips shown for good (tooltip-open), each with its own scope. */
+  const forced = new Map<HTMLElement, Scope>();
 
   const cancel = (): void => {
     if (timer !== null) clearTimeout(timer);
@@ -53,7 +143,7 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
       const ids = `${el.getAttribute("aria-describedby") ?? ""} ${el.getAttribute("aria-labelledby") ?? ""}`;
       for (const id of ids.split(/\s+/)) {
         const tip = id ? root.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
-        if (tip?.matches(selector)) return { tip, trigger: el };
+        if (tip?.matches(selector) && !forced.has(tip)) return { tip, trigger: el };
       }
     }
     return null;
@@ -66,7 +156,6 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
     shown = null;
     hiddenAt = performance.now();
     current.scope.dispose();
-    if (current.tip.isConnected && current.tip.matches(":popover-open")) current.tip.hidePopover();
   }
   function show(tip: HTMLElement, trigger: HTMLElement): void {
     if (shown?.tip === tip && shown.trigger === trigger) {
@@ -78,11 +167,9 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
     if (!tip.isConnected || !trigger.isConnected) return;
     const own = scope.child();
     shown = { tip, trigger, scope: own };
-    openFrom(tip, trigger);
+    place(tip, trigger, own, prefix);
     if (tabbable(tip).length)
       console.warn("Abgin tooltip: content that can be focused belongs in a popover, not in a tooltip.", tip);
-    const source = "source" in (doc.defaultView?.ToggleEvent.prototype ?? {});
-    anchorTo(tip, trigger, own, { fallback: { side: "block-start", align: "center" }, implicit: source });
     // Closed by something else, or the control is gone.
     own.listen(tip, "toggle", (event) => {
       if ((event as ToggleEvent).newState === "closed" && shown?.tip === tip) hide();
@@ -180,7 +267,57 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
     else cancel();
   };
   for (const type of ["pointerup", "pointercancel"]) scope.listen(root, type, lift, true);
-  scope.onDispose(hide);
+
+  // tooltip-open: shown for good beside its control, also as many at once; as the page loads, without moving.
+  const still = `data-${prefix}still`;
+  const open = `${prefix}tooltip-open`;
+  const sync = (first: boolean): void => {
+    for (const [tip, own] of forced)
+      if (!tip.isConnected || !tip.classList.contains(open)) {
+        forced.delete(tip);
+        own.dispose();
+      }
+    for (const tip of root.querySelectorAll<HTMLElement>(`.${open}[popover]`)) {
+      if (forced.has(tip) || !tip.id) continue;
+      const id = CSS.escape(tip.id);
+      const trigger = root.querySelector<HTMLElement>(`[aria-describedby~="${id}"], [aria-labelledby~="${id}"]`);
+      if (!trigger) continue;
+      if (shown?.tip === tip) hide();
+      const own = scope.child();
+      forced.set(tip, own);
+      if (first) {
+        tip.setAttribute(still, "");
+        own.onDispose(() => {
+          tip.removeAttribute(still);
+        });
+      }
+      place(tip, trigger, own, prefix);
+    }
+  };
+  sync(true);
+  let pending = false;
+  scope
+    .track(
+      new MutationObserver(() => {
+        if (pending) return;
+        pending = true;
+        queueMicrotask(() => {
+          pending = false;
+          if (!scope.disposed) sync(false);
+        });
+      }),
+    )
+    .observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "aria-describedby", "aria-labelledby"],
+    });
+  scope.onDispose(() => {
+    hide();
+    for (const own of forced.values()) own.dispose();
+    forced.clear();
+  });
 }
 
 /** Mount it on a document once; tooltips that are inserted later need nothing. */
