@@ -20,6 +20,7 @@
     color: var(--ab-color-base-content);
     padding: var(--ab-code-block-padding, revert-layer);
     box-shadow: var(--ab-code-block-depth, revert-layer);
+    background-image: var(--ab-code-block-face, none);
   }
 
   .code-caption {
@@ -35,6 +36,9 @@
     background-color: var(--ab-code-caption-fill, var(--ab-color-base-200));
     font-size: var(--ab-text-sm);
     overflow-wrap: anywhere;
+    font-weight: var(--ab-code-caption-weight, revert-layer);
+    letter-spacing: var(--ab-code-caption-tracking, revert-layer);
+    text-shadow: var(--ab-code-caption-ink-shadow, revert-layer);
   }
 
   .code-label {
@@ -106,6 +110,7 @@
 
     border-inline-start-color: currentcolor;
     background-color: var(--ab-code-line-highlight-fill, var(--ab-color-base-200));
+    box-shadow: var(--ab-code-line-highlight-depth, none);
   }
 
   .code-line-added {

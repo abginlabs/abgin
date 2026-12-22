@@ -5,29 +5,26 @@
 @layer abgin.design {
   /* The button in it is a small key. */
   [data-style="skeuo"] .file-input::file-selector-button {
-    color: var(--ab-file-input-text, var(--ab-color-base-content));
-    border-radius: var(--sk-pill);
-    background-color: var(--sk-key);
-    background-image: var(--sk-face);
-    box-shadow:
-      inset 0 1px 0 var(--sk-hi),
-      0 0 0 1px var(--sk-edge),
-      0 2px 0 var(--sk-side),
-      0 3px 4px -2px var(--sk-drop);
-    font-weight: var(--ab-weight-bold);
-    letter-spacing: 0.06em;
+    --ab-file-input-button-ink: var(--ab-file-input-text, var(--ab-color-base-content));
+    --ab-file-input-button-radius: var(--sk-pill);
+    --ab-file-input-button-fill: var(--sk-key);
+    --ab-file-input-button-face: var(--sk-face);
+    --ab-file-input-button-depth:
+      inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge), 0 2px 0 var(--sk-side), 0 3px 4px -2px var(--sk-drop);
+    --ab-file-input-button-weight: var(--ab-weight-bold);
+    --ab-file-input-button-tracking: 0.06em;
     text-transform: uppercase;
-    text-shadow: var(--sk-engrave);
+    --ab-file-input-button-ink-shadow: var(--sk-engrave);
   }
   /* The drop zone: a wide slot with a fine dashed line cut round it. */
   [data-style="skeuo"] .file-input-zone {
     --ab-file-input-zone-border: color-mix(in oklch, var(--ab-color-border-strong) 70%, transparent);
-    background-color: var(--sk-well);
-    box-shadow: var(--sk-sink);
+    --ab-file-input-zone-fill: var(--sk-well);
+    --ab-file-input-zone-depth: var(--sk-sink);
   }
   [data-style="skeuo"] .file-input-item {
-    background-color: var(--sk-plate-face);
-    background-image: var(--sk-plate-image);
-    box-shadow: var(--sk-plate-xs);
+    --ab-file-input-item-fill: var(--sk-plate-face);
+    --ab-file-input-item-face: var(--sk-plate-image);
+    --ab-file-input-item-depth: var(--sk-plate-xs);
   }
 }

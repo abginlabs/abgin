@@ -3,7 +3,7 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .search-icon {
-    color: var(--ab-private-field-muted, var(--sk-soft-ink));
-    filter: drop-shadow(var(--sk-engrave));
+    --ab-search-icon-ink: var(--ab-private-field-muted, var(--sk-soft-ink));
+    --ab-search-icon-filter: drop-shadow(var(--sk-engrave));
   }
 }

@@ -3,6 +3,6 @@
 @layer abgin.design {
   [data-style="skeuo"] .skeleton {
     --ab-skeleton-fill: var(--sk-well);
-    box-shadow: var(--sk-sink-sm);
+    --ab-skeleton-depth: var(--sk-sink-sm);
   }
 }

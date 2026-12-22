@@ -57,6 +57,7 @@
     background-color: var(--ab-empty-state-icon-fill, revert-layer);
     background-image: var(--ab-empty-state-icon-face, revert-layer);
     box-shadow: var(--ab-empty-state-icon-depth, revert-layer);
+    filter: var(--ab-empty-state-icon-filter, none);
   }
   .empty-state-title {
     --ab-private-empty-state-tracking: calc(var(--ab-type-title-2-tracking) * 1em);

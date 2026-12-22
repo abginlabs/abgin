@@ -10,6 +10,7 @@
     --ab-tooltip-font-size: var(--ab-text-xs);
     --ab-tooltip-padding-block: calc(var(--ab-space) * 1);
     --ab-tooltip-padding-inline: calc(var(--ab-space) * 2);
+    letter-spacing: var(--ab-tooltip-tracking, revert-layer);
   }
   /* @include panel tooltip */
   .tooltip {

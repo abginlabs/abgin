@@ -15,7 +15,7 @@
     /* Room for the tall cap and the ticks round the groove. */
     block-size: max(calc(var(--sk-cap-long) + 4px), var(--ab-range-target));
     /* The ticks: from the middle of the cap at one end to its middle at the other, a tick at every tenth. */
-    background-image:
+    --ab-range-face:
       repeating-linear-gradient(90deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10)),
       repeating-linear-gradient(90deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10));
     background-size: calc(100% - var(--sk-cap-short) + 1px) calc(var(--ab-range-size) * 0.28);
@@ -23,28 +23,27 @@
       50% calc(50% - var(--ab-range-track-size) / 2 - var(--ab-range-size) * 0.32),
       50% calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32);
     background-repeat: no-repeat;
-    backdrop-filter: none;
   }
   [data-style="skeuo"] .range::-webkit-slider-runnable-track {
-    box-shadow: var(--sk-sink-sm);
+    --ab-range-track-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .range::-moz-range-track {
-    box-shadow: var(--sk-sink-sm);
+    --ab-range-track-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .range::-moz-range-progress {
     block-size: var(--sk-fill);
-    box-shadow: 0 0 6px color-mix(in oklab, var(--sk-tone) 80%, transparent);
+    --ab-range-progress-depth: 0 0 6px color-mix(in oklab, var(--sk-tone) 80%, transparent);
   }
 
   /* The cap. In Chromium the thumb also paints the line behind it (its border image), so the line takes the thin
      height here, and the glow round both comes from one drop shadow. */
   [data-style="skeuo"] .range::-webkit-slider-thumb {
-    inline-size: var(--sk-cap-short);
+    --ab-range-thumb-inline-size: var(--sk-cap-short);
     block-size: var(--sk-cap-long);
     margin-block-start: calc((var(--ab-range-track-size) - var(--sk-cap-long)) / 2);
-    border-radius: calc(var(--ab-range-size) * 0.18);
-    background-color: var(--sk-metal-mid);
-    background-image:
+    --ab-range-thumb-radius: calc(var(--ab-range-size) * 0.18);
+    --ab-range-thumb-fill: var(--sk-metal-mid);
+    --ab-range-thumb-face:
       linear-gradient(
         transparent calc(50% - 1px),
         color-mix(in oklab, var(--sk-ink) 20%, var(--sk-tone)) calc(50% - 1px) calc(50% + 1px),
@@ -60,34 +59,30 @@
       var(--sk-sheen), var(--sk-metal);
     border-image: linear-gradient(calc(90deg * var(--ab-direction-sign)), var(--sk-tone) 50%, transparent 0) 0 1 /
       calc(50% - var(--sk-fill) / 2) 100vw / 0 100vw;
-    box-shadow:
-      inset 0 1px 0 var(--sk-metal-lit),
-      inset 0 -1px 0 oklch(0% 0 0 / 0.15),
-      0 0 0 1px var(--sk-edge);
-    filter: drop-shadow(0 0 3px color-mix(in oklab, var(--sk-tone) 55%, transparent))
+    --ab-range-thumb-depth:
+      inset 0 1px 0 var(--sk-metal-lit), inset 0 -1px 0 oklch(0% 0 0 / 0.15), 0 0 0 1px var(--sk-edge);
+    --ab-range-thumb-filter: drop-shadow(0 0 3px color-mix(in oklab, var(--sk-tone) 55%, transparent))
       drop-shadow(calc(1px * var(--sk-sx)) 2px 2px var(--sk-drop));
   }
   [data-style="skeuo"] .range::-moz-range-thumb {
-    inline-size: var(--sk-cap-short);
+    --ab-range-thumb-inline-size: var(--sk-cap-short);
     block-size: var(--sk-cap-long);
-    border-radius: calc(var(--ab-range-size) * 0.18);
-    background-color: var(--sk-metal-mid);
-    background-image:
+    --ab-range-thumb-radius: calc(var(--ab-range-size) * 0.18);
+    --ab-range-thumb-fill: var(--sk-metal-mid);
+    --ab-range-thumb-face:
       linear-gradient(
         transparent calc(50% - 1px),
         color-mix(in oklab, var(--sk-ink) 20%, var(--sk-tone)) calc(50% - 1px) calc(50% + 1px),
         transparent calc(50% + 1px)
       ),
       var(--sk-sheen), var(--sk-metal);
-    box-shadow:
-      inset 0 1px 0 var(--sk-metal-lit),
-      0 0 0 1px var(--sk-edge),
-      calc(1px * var(--sk-sx)) 2px 3px var(--sk-drop);
+    --ab-range-thumb-depth:
+      inset 0 1px 0 var(--sk-metal-lit), 0 0 0 1px var(--sk-edge), calc(1px * var(--sk-sx)) 2px 3px var(--sk-drop);
   }
   /* Vertical, it is the channel fader of a mixing desk: the groove runs up the plate with its ticks either side, and the
      cap lies across it with its line level, as the turned writing mode lays it. The ticks and the lit line turn here. */
   [data-style="skeuo"] .range-vertical {
-    background-image:
+    --ab-range-face:
       repeating-linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10)),
       repeating-linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10));
     background-size: calc(var(--ab-range-size) * 0.28) calc(100% - var(--sk-cap-short) + 1px);
@@ -102,20 +97,20 @@
 
   /* Held, the cap is gripped: a touch darker, never bigger. */
   [data-style="skeuo"] .range:active:not(:disabled, [aria-disabled="true"])::-webkit-slider-thumb {
-    background-color: var(--sk-metal-bottom);
+    --ab-range-thumb-fill: var(--sk-metal-bottom);
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .range {
-      background-image: none;
+      --ab-range-face: none;
     }
     [data-style="skeuo"] .range::-webkit-slider-thumb {
-      background-image: none;
-      box-shadow: inset 0 0 0 2px CanvasText;
-      filter: none;
+      --ab-range-thumb-face: none;
+      --ab-range-thumb-depth: inset 0 0 0 2px CanvasText;
+      --ab-range-thumb-filter: none;
     }
     [data-style="skeuo"] .range::-moz-range-thumb {
-      background-image: none;
-      box-shadow: inset 0 0 0 2px CanvasText;
+      --ab-range-thumb-face: none;
+      --ab-range-thumb-depth: inset 0 0 0 2px CanvasText;
     }
   }
 

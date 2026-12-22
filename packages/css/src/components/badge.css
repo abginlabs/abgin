@@ -39,6 +39,7 @@
     background-image: var(--ab-badge-face, revert-layer);
     box-shadow: var(--ab-badge-depth, revert-layer);
     text-shadow: var(--ab-badge-ink-shadow, revert-layer);
+    letter-spacing: var(--ab-badge-tracking, revert-layer);
   }
   .badge > :where(svg, img) {
     vertical-align: -0.15em;

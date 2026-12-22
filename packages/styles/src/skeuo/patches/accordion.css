@@ -3,7 +3,7 @@
 @layer abgin.design {
   @media not (forced-colors: active) {
     [data-style="skeuo"] .accordion-item:not(:first-child) {
-      box-shadow: inset 0 1px 0 var(--sk-hi);
+      --ab-accordion-item-depth: inset 0 1px 0 var(--sk-hi);
     }
   }
 }

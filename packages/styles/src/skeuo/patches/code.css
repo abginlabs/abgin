@@ -3,35 +3,35 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .code-block {
-    padding: calc(var(--ab-space) * 2);
-    background-color: var(--sk-plate-face);
-    background-image: var(--sk-plate-image);
-    box-shadow: var(--sk-plate);
+    --ab-code-block-padding: calc(var(--ab-space) * 2);
+    --ab-code-block-fill: var(--sk-plate-face);
+    --ab-code-block-face: var(--sk-plate-image);
+    --ab-code-block-depth: var(--sk-plate);
   }
   [data-style="skeuo"] .code-caption {
     border-block-end-color: transparent;
-    background-color: transparent;
-    font-weight: var(--ab-weight-bold);
-    letter-spacing: 0.08em;
+    --ab-code-caption-fill: transparent;
+    --ab-code-caption-weight: var(--ab-weight-bold);
+    --ab-code-caption-tracking: 0.08em;
     text-transform: uppercase;
-    text-shadow: var(--sk-engrave);
+    --ab-code-caption-ink-shadow: var(--sk-engrave);
   }
   [data-style="skeuo"] .code-scroll {
-    border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
-    background-color: var(--sk-well);
-    box-shadow: var(--sk-sink-sm);
+    --ab-code-scroll-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    --ab-code-scroll-fill: var(--sk-well);
+    --ab-code-scroll-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .code-inline {
-    background-color: var(--sk-well);
-    box-shadow: var(--sk-sink-sm);
+    --ab-code-inline-fill: var(--sk-well);
+    --ab-code-inline-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .code-line-highlight {
-    background-color: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
-    box-shadow: inset 2px 0 0 var(--ab-color-primary);
+    --ab-code-line-highlight-fill: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
+    --ab-code-line-highlight-depth: inset 2px 0 0 var(--ab-color-primary);
   }
   @media not (forced-colors: active) {
     [data-style="skeuo"] .code-block {
-      border-color: transparent;
+      --ab-code-block-edge: transparent;
     }
   }
 }

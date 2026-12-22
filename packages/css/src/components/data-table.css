@@ -44,6 +44,7 @@
     background-color: var(--ab-surface-region-fill, var(--ab-color-region));
     box-shadow: var(--ab-surface-region-shadow, none);
     color: var(--ab-color-base-content);
+    background-image: var(--ab-data-table-face, none);
   }
 
   /* The bar: the title with what you can do here, or, while rows are chosen, how many and what you can do with them. One

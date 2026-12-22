@@ -58,14 +58,16 @@
     gap: var(--ab-gap-tight);
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
     font-size: var(--ab-stat-label-size);
-    font-weight: var(--ab-weight-medium);
+    font-weight: var(--ab-stat-dt-weight, var(--ab-weight-medium));
     line-height: var(--ab-leading-tight);
+    letter-spacing: var(--ab-stat-dt-tracking, revert-layer);
+    text-shadow: var(--ab-stat-dt-ink-shadow, revert-layer);
   }
 
   /* A note: a change since last week, a goal, or a date. */
   .stat > div > dd {
     margin: 0;
-    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    color: var(--ab-stat-dd-ink, var(--ab-text-bare-muted, var(--ab-color-muted)));
     font-size: var(--ab-stat-note-size);
     line-height: var(--ab-leading-normal);
     /* A note that wraps keeps more than one word on its last line, where the browser can. */
@@ -74,18 +76,24 @@
 
   /* The number. Its digits keep one width, so a changing figure doesn't shake. */
   .stat > div > dd:first-of-type {
-    color: var(--ab-color-base-content);
+    color: var(--ab-stat-dd-ink, var(--ab-color-base-content));
     font-size: var(--ab-stat-value-size);
-    font-weight: var(--ab-weight-semibold);
+    font-weight: var(--ab-stat-dd-weight, var(--ab-weight-semibold));
     font-variant-numeric: tabular-nums;
     line-height: var(--ab-leading-tight);
-    letter-spacing: var(--ab-private-stat-tracking);
+    letter-spacing: var(--ab-stat-dd-tracking, var(--ab-private-stat-tracking));
     overflow-wrap: anywhere;
+    inline-size: var(--ab-stat-dd-inline-size, revert-layer);
+    box-sizing: var(--ab-stat-dd-box-sizing, revert-layer);
+    padding: var(--ab-stat-dd-padding, revert-layer);
+    border-radius: var(--ab-stat-dd-radius, revert-layer);
+    box-shadow: var(--ab-stat-dd-depth, none);
+    text-shadow: var(--ab-stat-dd-ink-shadow, revert-layer);
   }
 
   /* A unit after the number, such as "/ 5" or "kg". */
   .stat > div > dd:first-of-type small {
-    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    color: var(--ab-stat-small-ink, var(--ab-text-bare-muted, var(--ab-color-muted)));
     font-size: var(--ab-private-stat-unit);
     font-weight: var(--ab-weight-medium);
     letter-spacing: normal;
@@ -100,6 +108,8 @@
     --ab-stat-shadow: none;
 
     text-shadow: var(--ab-text-halo, none);
+
+    background-image: var(--ab-stat-plain-face, none);
   }
 
   .stat-xs {

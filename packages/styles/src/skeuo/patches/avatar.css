@@ -5,37 +5,34 @@
   [data-style="skeuo"] .avatar {
     --sk-height: 0.6;
     --sk-anodise: var(--ab-avatar-color, transparent);
-    background-color: var(--sk-metal-mid);
-    background-image:
+    --ab-avatar-fill: var(--sk-metal-mid);
+    --ab-avatar-face:
       linear-gradient(
         color-mix(in oklab, var(--sk-anodise) 22%, transparent),
         color-mix(in oklab, var(--sk-anodise) 22%, transparent)
       ),
       var(--sk-sheen), var(--sk-metal);
-    box-shadow:
-      inset 0 1px 0 var(--sk-metal-lit),
-      inset 0 -1px 1px oklch(0% 0 0 / 0.18),
-      var(--sk-object);
+    --ab-avatar-depth: inset 0 1px 0 var(--sk-metal-lit), inset 0 -1px 1px oklch(0% 0 0 / 0.18), var(--sk-object);
     /* Engraved: the cut is dark, with a line of light under it. */
-    color: light-dark(oklch(32% 0.02 270), oklch(22% 0.02 278));
-    font-weight: var(--ab-weight-bold);
-    text-shadow: 0 1px 0 var(--sk-metal-lit);
+    --ab-avatar-ink: light-dark(oklch(32% 0.02 270), oklch(22% 0.02 278));
+    --ab-avatar-weight: var(--ab-weight-bold);
+    --ab-avatar-ink-shadow: 0 1px 0 var(--sk-metal-lit);
   }
   /* A picture: the photo inside a thin metal ring. */
   [data-style="skeuo"] .avatar > :where(img, video) {
-    box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.25);
+    --ab-avatar-media-depth: inset 0 0 0 1px oklch(0% 0 0 / 0.25);
   }
   [data-style="skeuo"] .avatar:has(> :is(img, video)) {
-    padding: 2px;
+    --ab-avatar-padding: 2px;
   }
   [data-style="skeuo"] .avatar > svg {
-    filter: drop-shadow(0 1px 0 var(--sk-metal-lit));
+    --ab-avatar-svg-filter: drop-shadow(0 1px 0 var(--sk-metal-lit));
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .avatar {
-      background-image: none;
-      text-shadow: none;
-      box-shadow: none;
+      --ab-avatar-face: none;
+      --ab-avatar-ink-shadow: none;
+      --ab-avatar-depth: none;
     }
   }
 }
