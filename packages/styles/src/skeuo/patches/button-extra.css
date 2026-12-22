@@ -1,0 +1,12 @@
+/* More for buttons, Skeuo: a dashed button is a line stamped on the key, also on the dark plate. The second line
+   of a label is written as it is, under the engraved capitals. */
+
+@layer abgin.design {
+  [data-design="skeuo"] .btn.btn-dash {
+    --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-base-content)) 65%, transparent);
+  }
+  [data-design="skeuo"] .btn-sub {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

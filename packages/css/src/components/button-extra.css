@@ -1,0 +1,134 @@
+/* More for buttons: what goes inside one, and a dashed line. Each part takes the button's colors and grows with its size.
+   <button class="btn btn-fold"><svg …></svg><span class="btn-label">Archive</span></button>
+   <button class="btn"><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
+   <button class="btn">Inbox<span class="btn-count">12</span></button>
+   <button class="btn btn-square" aria-label="Messages, new ones"><svg …></svg><span class="btn-dot"></span></button>
+   <button class="btn" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+   <a class="btn btn-external" href="…" target="_blank">Docs</a>
+   <button class="btn btn-outline btn-dash">Add a column</button> */
+
+@layer abgin.components {
+  /* The label in an element of its own: it can fold away, and it can have a second line. Its lines start on one edge. */
+  .btn-label {
+    display: inline-grid;
+    min-inline-size: 0;
+    text-align: start;
+  }
+  .btn-sub {
+    font-size: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.8);
+    font-weight: var(--ab-weight-normal);
+    opacity: 0.8;
+  }
+  .btn:has(> .btn-label > .btn-sub) {
+    padding-block: var(--ab-gap-tight);
+    line-height: var(--ab-leading-tight);
+  }
+
+  /* Folding: in a narrow container the label goes and the icon stays, in a square button. People who don't see it still
+     hear the label, and @abgin/ui/tooltip shows it on hover and focus. */
+  @container (inline-size < 30rem) {
+    .btn-fold:has(> .btn-label) {
+      position: relative;
+      inline-size: max(var(--ab-btn-height), var(--ab-btn-target));
+      padding-inline: 0;
+    }
+    .btn-fold > .btn-label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* A count: how many there are, quietly, in the label's color. */
+  .btn-count {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 1.6);
+    padding-inline: var(--ab-space);
+    border-radius: var(--ab-radius-pill);
+    background-color: color-mix(in oklab, currentcolor 16%, transparent);
+    font-size: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.8);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--ab-leading-normal);
+    unicode-bidi: plaintext;
+  }
+
+  /* Something new: the dot of an indicator, on the top end corner. Say it in the button's name too. */
+  .btn:has(> .btn-dot) {
+    position: relative;
+  }
+  .btn-dot {
+    --ab-private-btn-dot: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.6);
+
+    position: absolute;
+    inset-block-start: var(--ab-gap-tight);
+    inset-inline-end: var(--ab-gap-tight);
+    inline-size: var(--ab-private-btn-dot);
+    block-size: var(--ab-private-btn-dot);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-btn-dot-color, var(--ab-color-error));
+    box-shadow: 0 0 0 var(--ab-border-width-strong) var(--ab-btn-dot-ring, var(--ab-color-base-100));
+    pointer-events: none;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  @starting-style {
+    .btn-dot {
+      scale: 0;
+    }
+  }
+
+  /* A key that does the same: a quiet key at the end. On a touch screen there is no keyboard to press it on. */
+  .btn-kbd {
+    margin-inline-start: auto;
+    padding-inline: var(--ab-space);
+    border: var(--ab-border-width) solid color-mix(in oklab, currentcolor 30%, transparent);
+    border-radius: var(--ab-radius-indicator);
+    font: var(--ab-weight-normal) calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.8) / var(--ab-leading-normal)
+      var(--ab-font-mono);
+    opacity: 0.75;
+    unicode-bidi: isolate;
+  }
+  @media (pointer: coarse) and (not (any-pointer: fine)) {
+    .btn-kbd {
+      display: none;
+    }
+  }
+
+  /* It opens somewhere else: an arrow out of a box after the label, read out as words. */
+  .btn-external::after {
+    --ab-private-btn-out: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.9);
+
+    content: "" / "opens in a new tab";
+    flex: none;
+    inline-size: var(--ab-private-btn-out);
+    block-size: var(--ab-private-btn-out);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h4v4M13 3 7.5 8.5M11 9.5V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  /* The arrow points to where text goes. */
+  .btn-external:dir(rtl)::after {
+    scale: -1 1;
+  }
+
+  /* A dashed line in the label's color: a place for something yet to come. With btn-outline, btn-soft or btn-ghost. */
+  .btn-dash {
+    --ab-btn-border: var(--ab-btn-text, var(--ab-color-border-strong));
+
+    border-style: dashed;
+  }
+
+  @media (forced-colors: active) {
+    .btn-dot {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+    .btn-external::after {
+      background-color: ButtonText;
+    }
+  }
+}

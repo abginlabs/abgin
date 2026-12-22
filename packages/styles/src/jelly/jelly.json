@@ -6,6 +6,7 @@
   "engine": "engine.ts",
   "patches": {
     "button": "patches/button.css",
+    "button-extra": "patches/button-extra.css",
     "fab": "patches/fab.css",
     "checkbox": "patches/checkbox.css",
     "toggle": "patches/toggle.css",

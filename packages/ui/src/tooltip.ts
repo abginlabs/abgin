@@ -172,7 +172,33 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
         if (tip?.matches(selector) && !forced.has(tip)) return { tip, trigger: el };
       }
     }
-    return null;
+    // A button that shows only an icon: its name, on hover and focus, as people who hear it get it.
+    const button = target.closest<HTMLElement>(named);
+    return button && nameOf(button) ? { tip: nameTip(), trigger: button } : null;
+  };
+  const nameOf = (button: HTMLElement): string | undefined => {
+    const label = button.querySelector<HTMLElement>(`:scope > .${prefix}btn-label`);
+    // A label shows only while it is folded away.
+    if (label) return (label.getClientRects()[0]?.width ?? 0) <= 1 ? label.textContent.trim() : undefined;
+    return button.getAttribute("aria-label")?.trim();
+  };
+  /** Icon-only buttons without a title of their own, and buttons whose label folds away in a narrow container. */
+  const named = `.${prefix}btn:is(.${prefix}btn-square, .${prefix}btn-circle)[aria-label]:not([title], [aria-describedby]), .${prefix}btn-fold:not([title])`;
+  let nameOnly: HTMLElement | null = null;
+  /** One tooltip for every such name, made when first needed. Hidden from assistive technology: it says the name again. */
+  const nameTip = (): HTMLElement => {
+    if (!nameOnly) {
+      const tip = doc.createElement("span");
+      tip.className = `${prefix}tooltip`;
+      tip.popover = "manual";
+      tip.ariaHidden = "true";
+      (root instanceof Document ? doc.body : root).append(tip);
+      scope.onDispose(() => {
+        tip.remove();
+      });
+      nameOnly = tip;
+    }
+    return nameOnly;
   };
 
   function hide(): void {
@@ -191,6 +217,7 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
     hide();
     // Either may have gone while the delay ran.
     if (!tip.isConnected || !trigger.isConnected) return;
+    if (tip === nameOnly) tip.textContent = nameOf(trigger) ?? "";
     const own = scope.child();
     shown = { tip, trigger, scope: own };
     place(tip, trigger, own, prefix);
