@@ -7,7 +7,7 @@ tight, people can collapse it to a slim rail of icons and still reach every page
 **Any screen.** On a phone, the [application shell](shell.md) slides it in from a menu button.
 
 Import `@abgin/css/components/sidebar.css` or `abgin/components/sidebar.css` alongside the tokens and base stylesheet.
-For Glass, also import `@abgin/css/glass/sidebar.css`.
+For Glass, also import `@abgin/styles/glass/sidebar.css`.
 
 ```html
 <nav class="sidebar sidebar-floating" id="app-sidebar" aria-label="Main" data-persist="app-sidebar">
@@ -197,6 +197,6 @@ In Standard, the sidebar is a solid panel in the theme's base color. With `data-
 surface: CSS glass in the `lite` quality and optical glass in `balanced` and `ultra`, over a declared
 [Background](../BACKGROUND.md). Buttons and badges inside it draw no glass of their own, which avoids glass on glass.
 Large glass panels read best with `data-material="frosted"` on the sidebar. For the see-through look of iOS 27, use
-`data-material="vivid"` and import `@abgin/css/glass/vivid.css`: the artwork behind the sidebar shows through, softened,
+`data-material="vivid"` and import `@abgin/styles/glass/vivid.css`: the artwork behind the sidebar shows through, softened,
 and the labels switch to the full text color so they stay as readable as on the other materials. The current item's highlight follows the
 text color, so it adapts to light and dark backdrops along with the labels.

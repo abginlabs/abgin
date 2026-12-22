@@ -24,7 +24,7 @@ npm install @abgin/styles
 Load the style after Abgin's CSS, then set the attribute:
 
 ```css
-@import "@abgin/css/abgin.css";
+@import "@abgin/css/standard.css";
 @import "@abgin/styles/clay.css";
 ```
 

@@ -7,7 +7,7 @@ screen. Pull it up and it fills the screen. Pull it down, tap outside, or press 
 **Any screen.** On a screen wider than `48rem` it becomes a card in the middle, as on iPad.
 
 Import `@abgin/css/components/sheet.css` or `abgin/components/sheet.css` alongside the tokens and base stylesheet.
-For Glass, also import `@abgin/css/glass/sheet.css`. For the drag, mount `@abgin/ui/sheet`.
+For Glass, also import `@abgin/styles/glass/sheet.css`. For the drag, mount `@abgin/ui/sheet`.
 
 ```html
 <button class="btn" type="button" command="show-modal" commandfor="share">Share</button>

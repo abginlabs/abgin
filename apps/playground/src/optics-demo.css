@@ -1,6 +1,6 @@
 /* Layout of the optical demo page only (logical properties only). */
 @import "@abgin/css/components/display-text.css";
-@import "@abgin/css/glass/display-text.css";
+@import "@abgin/styles/glass/display-text.css";
 .status {
   display: inline-block;
   padding-block: 0.25rem;

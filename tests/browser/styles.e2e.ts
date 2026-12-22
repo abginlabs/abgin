@@ -53,7 +53,7 @@ const SURFACES = [
   { role: "well", html: `<input class="input" id="well" value="Sara" aria-label="Name">` },
 ];
 const APPBAR = "/packages/css/dist/components/appbar.css";
-const GLASS_APPBAR = "/packages/css/dist/glass/appbar.css";
+const GLASS_APPBAR = "/packages/styles/dist/glass/appbar.css";
 const url = (name: string): string => `/packages/styles/dist/${name}.css`;
 const markup = (design: string, inner = SURFACES.map((s) => s.html).join("")): string =>
   `<div data-style="${design}" id="region">${inner}<button type="button" class="btn btn-primary" id="button">Save</button></div>`;

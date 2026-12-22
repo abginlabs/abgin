@@ -13,6 +13,7 @@ import {
   type PublishedComponent,
 } from "../scripts/components.ts";
 import { prefixCss } from "../scripts/prefix.ts";
+import { withGlass, type WithGlass } from "./with-glass.ts";
 import { CONTAINER_SLOTS, CONTROL_SLOTS, ITEM_SLOTS, MOTION_SLOTS, PART_SLOTS, PART_TOKENS } from "./contract.ts";
 
 /** A transition through a private motion value that a style may give (the Look Contract), `var(--ab-private-…-motion, …)`:
@@ -108,11 +109,14 @@ const OPTIONAL = [
 ];
 const IMPLEMENTED = [...REQUIRED, ...OPTIONAL].sort();
 
-let out: BuildOutput;
+let out: WithGlass;
+/** Glass's patch of a component, if Glass has one. */
+let glassOf: (c: PublishedComponent) => string | null;
 let components: PublishedComponent[];
 let manifest: ClassManifest;
 beforeAll(() => {
-  out = buildCss();
+  out = withGlass(buildCss());
+  glassOf = (c) => out.glass.patches?.[c.name] ?? null;
   components = (JSON.parse(file("components.json")) as { components: PublishedComponent[] }).components;
   manifest = JSON.parse(file("classes.json")) as ClassManifest;
 });
@@ -161,10 +165,10 @@ describe("the component registry (D-88)", () => {
       // calendar and a tree on the page itself get the opaque fill of a region in glass. Buttons in a field get a fill that shows
       // on it. The looks of a field (field.css) turn the solo ones into slabs of glass.
       if (["calendar", "display-text", "field", "input-group", "knob", "tree"].includes(c.name))
-        expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
-      else if (c.surfaces.length === 0) expect(c.glass, c.name).toBeNull();
+        expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
+      else if (c.surfaces.length === 0) expect(glassOf(c), c.name).toBeNull();
       else {
-        const glass = file(c.glass ?? "");
+        const glass = file(glassOf(c) ?? "");
         for (const s of c.surfaces) {
           const escaped = s.selector.replace(/[.-]/g, "\\$&");
           expect(glass, c.name).toMatch(
@@ -184,7 +188,7 @@ describe("the component registry (D-88)", () => {
   });
 
   it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the buttons in a field, and the groups that get a region", () => {
-    const withGlass = components.filter((c) => c.glass !== null).map((c) => c.name);
+    const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
       "button",
@@ -223,7 +227,7 @@ describe("the component registry (D-88)", () => {
       "tree",
     ]);
     for (const c of components)
-      if (c.surfaces.some((s) => s.role !== "container")) expect(c.glass, c.name).toBe(`glass/${c.name}.css`);
+      if (c.surfaces.some((s) => s.role !== "container")) expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
   });
 
   it("marks children of every material-hosting surface, with or without a prefix", () => {
@@ -576,8 +580,8 @@ describe("component stylesheets", () => {
       ...names(file("glass/base.css"), /@property (--ab-[a-z0-9-]+)/g),
     ]);
     for (const c of components) {
-      if (c.glass === null) continue;
-      const css = file(c.glass);
+      if (glassOf(c) === null) continue;
+      const css = file(glassOf(c) ?? "");
       const own = new Set([...declared(css), ...declared(file(c.css))]);
       expect(
         [...needed(css)].filter((p) => !own.has(p) && !shared.has(p)),
@@ -645,7 +649,7 @@ describe("component stylesheets", () => {
   it("stop their animations and transitions with reduced motion: every duration has the motion scale", () => {
     for (const name of [
       ...IMPLEMENTED.map((n) => `components/${n}.css`),
-      ...components.flatMap((c) => c.glass ?? []),
+      ...components.flatMap((c) => glassOf(c) ?? []),
     ]) {
       const css = file(name);
       for (const [, value = ""] of css.matchAll(/[\s;{]transition:\s*([^;}]+)/g))
@@ -849,14 +853,20 @@ describe("tokens instead of raw values (DESIGN_TOKENS.md)", () => {
   };
 
   it("adds no raw lengths or times to any stylesheet", () => {
-    const src = new URL("../src/", import.meta.url);
-    const files = ["components", "glass", "shared"].flatMap((dir) =>
-      readdirSync(new URL(`${dir}/`, src))
+    // Glass's patches and includes are in @abgin/styles: their numbers are under glass/ and glass/shared/.
+    const dirs: [string, URL][] = [
+      ["components", new URL("../src/components/", import.meta.url)],
+      ["shared", new URL("../src/shared/", import.meta.url)],
+      ["glass", new URL("../../styles/src/glass/patches/", import.meta.url)],
+      ["glass/shared", new URL("../../styles/src/glass/shared/", import.meta.url)],
+    ];
+    const files = dirs.flatMap(([dir, url]) =>
+      readdirSync(url)
         .filter((name) => name.endsWith(".css"))
-        .map((name) => `${dir}/${name}`),
+        .map((name): [string, URL] => [`${dir}/${name}`, new URL(name, url)]),
     );
-    for (const file of files) {
-      const now = count(readFileSync(new URL(file, src), "utf8"));
+    for (const [file, url] of files) {
+      const now = count(readFileSync(url, "utf8"));
       const allowed = baseline[file] ?? 0;
       expect(now, `${file}: use a token instead of a raw value`).toBeLessThanOrEqual(allowed);
       expect(now, `${file}: fewer raw values, well done. Lower its number in raw-values.json`).toBe(allowed);

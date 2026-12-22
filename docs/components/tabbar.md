@@ -8,7 +8,7 @@ as a mini player or a draft in progress, can sit above it.
 **Best on phones.** On wide screens, a [sidebar](sidebar.md) usually serves better.
 
 Import `@abgin/css/components/tabbar.css` or `abgin/components/tabbar.css` alongside the tokens and base stylesheet,
-and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/css/glass/tabbar.css`.
+and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/styles/glass/tabbar.css`.
 
 ```html
 <div class="tabbar-dock tabbar-fixed" data-minimize="scroll">
@@ -164,4 +164,4 @@ the right, and search is on the left.
 In Standard, the bar, the search button, and the accessory are solid rounded surfaces with a soft shadow. With
 `data-style="glass"`, each is its own glass surface, side by side and never stacked, as on iOS. The lens of the
 current tab turns into clear glass with a bright rim while it moves or while you hold it. For the
-see-through look of iOS 27, add `data-material="vivid"` to the dock and import `@abgin/css/glass/vivid.css`.
+see-through look of iOS 27, add `data-material="vivid"` to the dock and import `@abgin/styles/glass/vivid.css`.

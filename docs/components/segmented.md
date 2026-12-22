@@ -7,7 +7,7 @@ content is shown. For moving between pages, use [Tabs](tabs.md) or links instead
 **Any screen.**
 
 Import `@abgin/css/components/segmented.css` or `abgin/components/segmented.css` alongside the tokens and base
-stylesheet. For Glass, also import `@abgin/css/glass/segmented.css`.
+stylesheet. For Glass, also import `@abgin/styles/glass/segmented.css`.
 
 ```html
 <fieldset class="segmented" aria-label="Show templates as">

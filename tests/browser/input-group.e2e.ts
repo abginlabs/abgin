@@ -6,7 +6,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
-const SHEETS = [CSS.all, "/packages/css/dist/components/input-group.css", "/packages/css/dist/glass/input-group.css"];
+const SHEETS = [
+  CSS.all,
+  "/packages/css/dist/components/input-group.css",
+  "/packages/styles/dist/glass/input-group.css",
+];
 const STYLES = ["neumorphism", "clay", "jelly", "skeuo"];
 
 const group = (id: string, inside: string, attributes = ""): string =>

@@ -1,6 +1,6 @@
 # @abgin/css
 
-Design tokens, themes, base styles, component CSS, the CSS Glass material, and build-time manifests. The styles apply
+Design tokens, themes, base styles, component CSS in the Standard style, and build-time manifests. The styles apply
 without JavaScript in static HTML and server-rendered templates.
 
 See the [component reference](../../docs/components/README.md) for bundled and selectable components.
@@ -9,8 +9,7 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 
 | Import | Contents |
 |---|---|
-| `@abgin/css` (`abgin.css`) | The Standard bundle and glass `lite` CSS |
-| `@abgin/css/standard.css` | Tokens, themes, base, 31 required components, and utilities |
+| `@abgin/css` (`standard.css`) | Tokens, themes, base, 31 required components, and utilities |
 | `@abgin/css/layers.css` | The cascade-layer order statement only |
 | `@abgin/css/tokens.css` | System tokens, light and dark themes, direction and motion tokens |
 | `@abgin/css/themes/light.css`, `themes/dark.css` | One theme each |
@@ -19,8 +18,6 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css/background.css` | Optional [decorative scene backgrounds](../../docs/BACKGROUND.md) |
 | `@abgin/css/utilities.css` | `visually-hidden`, `skip-link`, `mirror-rtl`, `responsive` (also part of `standard.css`) |
 | `@abgin/css/components/<name>.css` | One component, including opt-in `code.css` and `kbd.css` |
-| `@abgin/css/glass.css` | Glass `lite` tier: material tokens, nested-surface rules, every component's glass rules |
-| `@abgin/css/glass/base.css`, `glass/<name>.css` | Glass material base, and the glass rules of button, card, checkbox, drawer, dropdown, join, modal, navbar, popover, radio, range, tabs, toast, toggle, toolbar, and tooltip |
 | `@abgin/css/select`, `@abgin/css/classes.json` | Build-time component selection and its class manifest |
 | `@abgin/css/theme` | [Makes a light and dark theme](../../docs/THEMES.md) from a few choices and checks its contrast |
 | `@abgin/css/surfaces.json` | Surface manifest (component selectors and their surface roles) |
@@ -46,8 +43,8 @@ With a static page, serve the built styles from the [standalone distribution](..
 
 ## Only what an application uses
 
-Import by component (`tokens.css`, `base.css`, `components/<name>.css`, and for glass `glass/base.css` and
-`glass/<name>.css`), or let a build script find the components:
+Import by component (`tokens.css`, `base.css`, `components/<name>.css`, and for Glass `@abgin/styles/glass/base.css` and
+`@abgin/styles/glass/<name>.css`), or let a build script find the components:
 
 ```js
 import manifest from "@abgin/css/classes.json" with { type: "json" };
@@ -70,7 +67,7 @@ Import Prose and Background explicitly even when a build script selects componen
 ## Themes, appearance, and direction
 
 - `data-theme="light" | "dark" | "auto"` on any element; `auto` follows `prefers-color-scheme` at any depth.
-- With the glass stylesheet loaded, `data-style="glass"` switches a subtree to the CSS Glass material
+- With `@abgin/styles/glass.css` loaded, `data-style="glass"` switches a subtree to the CSS Glass material
   with a backdrop filter and translucent fill. The built-in themes calculate the fill's legibility floor
   against black and white backdrops. `data-style="standard"` restores Standard at any depth. Controls inside
   a glass bar share its backdrop.

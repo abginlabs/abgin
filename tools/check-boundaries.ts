@@ -58,7 +58,7 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/glass": ["@abgin/core"],
   "@abgin/styles": ["@abgin/core"],
   "@abgin/tailwind": ["@abgin/css"],
-  "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/ui", "@abgin/glass"],
+  "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/styles", "@abgin/ui", "@abgin/glass"],
   "@abgin/create": ["@abgin/css"],
 };
 /** Command line packages: they run in Node.js and may use its built-ins (D-111). Everything else runs in browsers. */

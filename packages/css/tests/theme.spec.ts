@@ -1,13 +1,14 @@
 import { transform } from "lightningcss";
 import { beforeAll, describe, expect, it } from "vitest";
-import { buildCss, type BuildOutput } from "../scripts/build.ts";
+import { buildCss } from "../scripts/build.ts";
+import { withGlass, type WithGlass } from "./with-glass.ts";
 import { contrast, formatHex, formatOklch, oklchToSrgb, parseColor } from "../src/color.ts";
 import { createTheme, deriveTheme, ROLES, themeCss, type TokenData, type Theme } from "../src/theme.ts";
 
-let out: BuildOutput;
+let out: WithGlass;
 let data: TokenData;
 beforeAll(() => {
-  out = buildCss();
+  out = withGlass(buildCss());
   data = JSON.parse(out.files.get("tokens.json") ?? "") as TokenData;
 });
 const file = (name: string): string => {

@@ -59,12 +59,13 @@ The eight distribution packages follow the [release procedure](../RELEASING.md).
 | Package | Contents | Depends on | Side effects | Why a separate package |
 |---|---|---|---|---|
 | `@abgin/core` | Configuration, feature detection, scheduler, lifecycle, shared types and errors | none | none | Shared by `ui` and `glass`, which must not depend on each other |
-| `@abgin/css` | Tokens, themes, base, component CSS, glass `lite` CSS, surface manifest (JSON) | none | CSS files only | Usable with no JavaScript at all (Blade, Django, static HTML) |
+| `@abgin/css` | Tokens, themes, base, component CSS in the Standard style, surface manifest (JSON) | none | CSS files only | Usable with no JavaScript at all (Blade, Django, static HTML) |
 | `@abgin/ui` | Interaction runtime, positioning, per-component behaviors, optional auto-init entry | `@abgin/core` | none on import | Tree-shakeable behaviors for both appearances |
 | `@abgin/glass` | Loader entry (`@abgin/glass/loader`), glass controller and engine modules; backends as lazy entry points | `@abgin/core` | none until started | Heavy, optional, independently loadable |
-| `@abgin/tailwind` | Tailwind v4 plugin | none at run time (its data is generated from `@abgin/css` when it is built); peer: `tailwindcss` | none | Keeps the Tailwind peer dependency out of every other package |
+| `@abgin/styles` | The styles besides Standard (Glass, Neumorphism, Clay, Jelly, Skeuo): a stylesheet each, patches, optional light engines | `@abgin/core` (engines only) | CSS files only | Glass's base is generated from the tokens of `@abgin/css`; its optical engine is `@abgin/glass` |
+| `@abgin/tailwind` | Tailwind v4 plugin | none at run time (its data is generated from `@abgin/css` and `@abgin/styles` when it is built); peer: `tailwindcss` | none | Keeps the Tailwind peer dependency out of every other package |
 | `@abgin/icons` | SVG rendering and icon set adapters | None | None on import | Use an icon set with Abgin or render icons on the server |
-| `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, and Glass at build time | CSS files only | Prebuilt files for use without a build step |
+| `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, Glass, and the Glass CSS of `@abgin/styles` at build time | CSS files only | Prebuilt files for use without a build step |
 | `@abgin/create` | The `npm create @abgin` command and `createApp()`, with three starters built from the example pages (D-111) | `@abgin/css` (for `--color`) | none on import; the command writes files | Runs in Node.js only, never in a browser |
 
 Notes:
@@ -304,7 +305,7 @@ Language packs            standard, glass      Dials: data-theme, data-shape, da
 | Part | What it is | Lives in |
 |---|---|---|
 | Surface contract | The slot tokens of each surface role, and the shared light direction `--ab-light-angle` | `@abgin/css` tokens |
-| Language pack | One CSS file of slot values, scoped to `[data-style="<name>"]`, and a JSON manifest: dial defaults, nesting, an optional engine, optional patches | `@abgin/css` for built-in packs; any package for others |
+| Language pack | One CSS file of slot values, scoped to `[data-style="<name>"]`, and a JSON manifest: dial defaults, nesting, an optional engine, optional patches | `@abgin/styles` for Abgin's own, Glass among them; any package for others |
 | Patch | A small stylesheet for one component in one pack, selected only when both are | Beside its pack |
 | Engine | Optional rendering code a pack names in its manifest, loaded on demand (Glass: the optical engine) | Its own package |
 | Dials | `data-shape` and `data-density`; a pack sets their defaults and the application can override each | `@abgin/css` tokens |
