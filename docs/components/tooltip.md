@@ -36,9 +36,21 @@ import { tooltip } from "@abgin/ui/tooltip";
 tooltip.mount(document);
 ```
 
-Mount once per document. Tooltips appear after 500 ms of hover, immediately when moving between open tooltips, and
-immediately on keyboard focus. Set `data-delay="200"` on one tooltip or use `tooltips(root, scope, { delay, linger })`
-to configure timing for a root. Call `tooltip.unmount(document)` when disposing the document's behavior scope.
+Mount once per document. A tooltip appears as soon as the pointer is on its control, and on keyboard focus. Leaving,
+it stays 120 ms, time enough to move the pointer onto it. Both times can be set:
+
+| For | Opening | Closing |
+|---|---|---|
+| One tooltip | `data-delay="300"` | `data-close-delay="200"` |
+| A page or a part of it, in CSS | `--ab-tooltip-delay: 300ms` | `--ab-tooltip-close-delay: 200ms` |
+| A root, in JavaScript | `tooltips(root, scope, { delay: 300 })` | `tooltips(root, scope, { linger: 200 })` |
+
+The attribute comes first, then the token, then the option. Times are in milliseconds; the tokens also take `0.3s`.
+Once one tooltip is shown, moving to the next control shows its tooltip at once, whatever the delay. Call
+`tooltip.unmount(document)` when disposing the document's behavior scope.
+
+Add `tooltip-open` to keep a tooltip shown beside its control, as many at once as you need. One that is open as the
+page loads is simply there, without its opening motion.
 
 ## Keyboard
 
@@ -59,7 +71,13 @@ Focus stays on the control.
 | `--ab-tooltip-font-size` | `--ab-text-xs` | The size of the text. The size classes set it |
 | `--ab-tooltip-padding-block`, `--ab-tooltip-padding-inline` | `4px`, `8px` | The space inside |
 | `--ab-tooltip-max-size` | `18rem` | The widest it gets |
-| `--ab-tooltip-offset` | `--ab-gap-tight` (6px) | The space between the element and the tooltip |
+| `--ab-tooltip-arrow-size` | `6px` | How far the arrow stands out. Beside its control (start, end) the box keeps corners no rounder than this, so the arrow meets a straight edge |
+| `--ab-tooltip-offset` | the arrow and `--ab-gap-tight` | The space between the element and the tooltip: the tip of the arrow stays `--ab-gap-tight` from it |
+| `--ab-tooltip-delay`, `--ab-tooltip-close-delay` | none, so `0ms` and `120ms` | Time before it shows, and before it hides after the pointer leaves. `data-delay` and `data-close-delay` on one tooltip come first |
+| `--ab-tooltip-grow`, `--ab-tooltip-stretch`, `--ab-tooltip-travel` | `0.96`, `1`, `--ab-gap-tight` | How it opens: the size it starts at, how flat toward its arrow (below 1), and how far from its control. Each style sets its own |
+| `--ab-tooltip-open-duration`, `--ab-tooltip-open-ease` | `--ab-duration-fast`, `--ab-ease-standard` | The time and the curve it opens on. Closing is always quicker |
+| `--ab-tooltip-fade-duration`, `--ab-tooltip-fade-ease` | `--ab-duration-fast`, `--ab-ease-standard` | How it fades in. The fade stays with reduced motion |
+| `--ab-tooltip-blur` | `0px` | How out of focus it starts. Glass blooms out of a blur |
 
 ## Do and don't
 
