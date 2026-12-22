@@ -10,7 +10,8 @@
   folds the label away and the button turns square around its icon. See [the page](docs/components/button-extra.md).
 - `@abgin/ui/tooltip` shows the name of a folded button, and of an icon-only one with an `aria-label`, on hover and focus.
 - `@abgin/ui/button` shows that a button is working, then a tick or a cross, at the button's own size, and a progress
-  fill for an upload. A form with `data-busy-on-submit` is sent once until you say how it went. See
+  fill for an upload, drawn by `button-extra.css`. A form with `data-busy-on-submit` is sent once until you say how
+  it went. See
   [feedback while work runs](docs/components/button.md#feedback-while-work-runs).
 
 ### Tooltip

@@ -173,7 +173,7 @@ test("busy keeps the button's width and shows a spinner in the middle; done and 
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all], FORM, { motion: true });
+  await overlayPage(page, [CSS.all, EXTRA], FORM, { motion: true });
   const before = await rect(page, "#save");
   await ui(page, "ui.busy(save)");
   const save = page.locator("#save");
@@ -215,7 +215,7 @@ test("busy keeps the button's width and shows a spinner in the middle; done and 
 test("busy with a promise shows done when it keeps it, failed when it breaks it, and hands on what it gives", async ({
   page,
 }) => {
-  await overlayPage(page, [CSS.all], FORM);
+  await overlayPage(page, [CSS.all, EXTRA], FORM);
   const save = page.locator("#save");
   expect(await ui(page, "return ui.busy(save, Promise.resolve(7), { hold: 5000 })")).toBe(7);
   await expect(save).toHaveAttribute("data-feedback", "done");
@@ -229,7 +229,7 @@ test("busy with a promise shows done when it keeps it, failed when it breaks it,
 
 for (const dir of ["ltr", "rtl"] as const)
   test(`progress fills from the start, ${dir}, and is busy until it is full`, async ({ page }) => {
-    await overlayPage(page, [CSS.all], `<div dir="${dir}">${FORM}</div>`);
+    await overlayPage(page, [CSS.all, EXTRA], `<div dir="${dir}">${FORM}</div>`);
     const save = page.locator("#save");
     await ui(page, "ui.progress(save, 0.4)");
     await expect(save).toHaveAttribute("aria-busy", "true");
@@ -252,7 +252,7 @@ test("a form with data-busy-on-submit is sent once: a second press waits until t
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all], FORM);
+  await overlayPage(page, [CSS.all, EXTRA], FORM);
   await page.evaluate(async () => {
     window.sent = 0;
     document.getElementById("f")!.addEventListener("submit", (e) => {

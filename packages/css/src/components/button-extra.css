@@ -123,6 +123,94 @@
     border-style: dashed;
   }
 
+  /* Feedback, from @abgin/ui/button, which sets these attributes on a button. Busy, done and failed take the place of
+     the label, which keeps its room, so the button keeps its size; what it says comes back after. The mark is drawn in
+     the label's color. Without this stylesheet a busy button shows the spinner of button.css. */
+  :is([data-feedback]) {
+    position: relative;
+    color: transparent;
+    text-shadow: none;
+  }
+  :is([data-feedback]) > * {
+    visibility: hidden;
+  }
+  :is([data-feedback])::before {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--ab-btn-fg, var(--ab-color-base-content));
+  }
+  /* Done: a tick pops in. Failed: a cross, and the button shakes its head once, as a field with a wrong value does. */
+  :is([data-feedback="done"], [data-feedback="failed"])::before {
+    --ab-private-btn-mark: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.95);
+    --ab-private-btn-stroke: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.14);
+
+    content: "";
+    rotate: 45deg;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* The tick: two edges of a box, turned. */
+  :is([data-feedback="done"])::before {
+    inline-size: calc(var(--ab-private-btn-mark) * 0.4);
+    block-size: calc(var(--ab-private-btn-mark) * 0.8);
+    /* Drawn from its bottom right corner, the same in both directions: a tick is not mirrored. */
+    background:
+      linear-gradient(var(--ab-btn-fg, var(--ab-color-base-content)) 0 0) 100% 100% / var(--ab-private-btn-stroke) 100%
+        no-repeat,
+      linear-gradient(var(--ab-btn-fg, var(--ab-color-base-content)) 0 0) 100% 100% / 100% var(--ab-private-btn-stroke)
+        no-repeat;
+    translate: 0 calc(var(--ab-private-btn-mark) * -0.1);
+  }
+  /* The cross: two bars, turned. */
+  :is([data-feedback="failed"])::before {
+    inline-size: var(--ab-private-btn-mark);
+    block-size: var(--ab-private-btn-mark);
+    background:
+      linear-gradient(var(--ab-btn-fg, var(--ab-color-base-content)) 0 0) center / 100% var(--ab-private-btn-stroke)
+        no-repeat,
+      linear-gradient(var(--ab-btn-fg, var(--ab-color-base-content)) 0 0) center / var(--ab-private-btn-stroke) 100%
+        no-repeat;
+  }
+  :is([data-feedback="failed"]) {
+    animation: ab-btn-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    :is([data-feedback="done"], [data-feedback="failed"])::before {
+      scale: 0;
+    }
+  }
+  @keyframes ab-btn-nudge {
+    35% {
+      translate: calc(var(--ab-space) * -0.75 * var(--ab-motion-scale)) 0;
+    }
+    75% {
+      translate: calc(var(--ab-space) * 0.5 * var(--ab-motion-scale)) 0;
+    }
+  }
+
+  /* Progress: a fill grows from the start under the label, in the label's color. */
+  :is([data-progress]) {
+    position: relative;
+    isolation: isolate;
+    /* The fill keeps inside the button's corners. */
+    overflow: clip;
+  }
+  /* The fill says it is working: no spinner. */
+  [data-progress]::before {
+    display: none;
+  }
+  :is([data-progress])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in oklab, var(--ab-btn-fg, var(--ab-color-base-content)) 22%, transparent);
+    pointer-events: none;
+    scale: var(--ab-btn-progress, 0) 1;
+    transform-origin: calc(50% - 50% * var(--ab-direction-sign)) 50%;
+    transition: scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+
   @media (forced-colors: active) {
     .btn-dot {
       background-color: Highlight;

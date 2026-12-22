@@ -19,6 +19,9 @@ for a button that adds something.
 [Try it in the playground](../../examples/documentation/playground.html?component=button-extra), with its code for
 HTML, React, and Vue.
 
+It also draws the [feedback of a button](button.md#feedback-while-work-runs) while work runs: busy at the button's
+size, a tick when it is done, a cross when it failed, and a progress fill.
+
 Each part takes the button's colors and grows with its size: in a `btn-primary btn-lg` button they are larger and in
 its text color. Import `@abgin/css/components/button-extra.css` next to the button.
 
