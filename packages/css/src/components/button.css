@@ -3,40 +3,40 @@
 
 /* What a part says about itself to a style (docs/LOOK_CONTRACT.md). Not inherited: a badge or a bead inside a button
    is a part of its own, and starts from nothing. */
-@property --ab-lift {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-fill {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-fill-off {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-text {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-vivid {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-on {
-  syntax: "*";
-  inherits: false;
-}
-@property --ab-part-off {
-  syntax: "*";
-  inherits: false;
-}
-
 @layer abgin.components {
+  @property --ab-lift {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-fill {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-fill-off {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-color {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-text {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-vivid {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-on {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --ab-part-off {
+    syntax: "*";
+    inherits: false;
+  }
+
   /* @include state-mix */
 
   .btn {
@@ -412,20 +412,12 @@
   .btn-bead {
     --ab-private-btn-bead: calc(var(--ab-btn-height) - var(--ab-space) * 2);
     /* The bead is a part of its own, with its own fill (a style may draw it with --ab-btn-bead-paint transparent). On
-       a button that is not a solid color, a style may give it another fill and ink (both, with -plain). */
-    --ab-private-bead-bg: color-mix(
+       a button that is not a solid color, a style may give it another fill and ink (with -plain). */
+    --ab-private-bead-bg: var(--ab-btn-bead-bg, color-mix(in oklab, currentcolor 16%, transparent));
+    --ab-part-fill: color-mix(
       in oklab,
-      var(--ab-btn-bead-bg-plain) calc(var(--ab-private-btn-plain) * 100%),
-      var(--ab-btn-bead-bg)
-    );
-    --ab-private-bead-fg: color-mix(
-      in oklab,
-      var(--ab-btn-bead-fg-plain) calc(var(--ab-private-btn-plain) * 100%),
-      var(--ab-btn-bead-fg)
-    );
-    --ab-part-fill: var(
-      --ab-private-bead-bg,
-      var(--ab-btn-bead-bg, color-mix(in oklab, currentcolor 16%, transparent))
+      var(--ab-btn-bead-bg-plain, var(--ab-private-bead-bg)) calc(var(--ab-private-btn-plain) * 100%),
+      var(--ab-private-bead-bg)
     );
 
     display: inline-grid;
@@ -437,7 +429,11 @@
     margin-inline: var(--ab-space) calc(var(--ab-space) * 1.5 - var(--ab-btn-padding));
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-btn-bead-paint, var(--ab-part-fill));
-    color: var(--ab-private-bead-fg, var(--ab-btn-bead-fg, inherit));
+    color: color-mix(
+      in oklab,
+      var(--ab-btn-bead-fg-plain, var(--ab-btn-bead-fg, currentcolor)) calc(var(--ab-private-btn-plain) * 100%),
+      var(--ab-btn-bead-fg, currentcolor)
+    );
     box-shadow: var(--ab-btn-bead-shadow, 0 0 transparent);
     background-image: var(--ab-btn-bead-face, revert-layer);
     text-shadow: var(--ab-btn-bead-ink-shadow, revert-layer);

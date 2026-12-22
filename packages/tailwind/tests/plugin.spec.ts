@@ -144,11 +144,14 @@ describe("@abgin/tailwind", () => {
     const standard = await build(css(), ["btn", "navbar"]);
     expect(standard).not.toContain('data-style="clay"');
     const clay = await build(css("languages: clay;"), ["btn"]);
-    // The region's material is a base style; the button's patch comes with the button, behind the style's gate.
+    // The region's material is a base style. The button is a control: its look is on the control role in the style
+    // (the Look Contract), behind the style's gate.
     expect(clay).toContain("--cl-page");
-    expect(clay).toMatch(/\[data-style="clay"\] \.btn[^{]*:where\(:not\(\[data-style="clay"\] \[data-style\]/);
+    expect(clay).toMatch(
+      /\[data-style="clay"\] :is\(:not\(:not\(\.btn\)\), :not\(:not\(\.checkbox\)\)[^{]*:where\(:not\(\[data-style="clay"\] \[data-style\]/,
+    );
     const prefixed = await build(css(`languages: clay; prefix: "ab-";`), ["ab-btn"]);
-    expect(prefixed).toContain(`[data-ab-style="clay"] .ab-btn`);
+    expect(prefixed).toMatch(/\[data-ab-style="clay"\] :is\(:not\(:not\(\.ab-btn\)\)/);
     expect(prefixed).not.toMatch(/\[data-style=|[^-]\.btn\b/);
     expect(() => styles({ languages: "clay, glass, jelly, neumorphism, skeuo" })).not.toThrow();
     expect(() => styles({ languages: "clay, neon" })).toThrow(/known: glass, clay, jelly, neumorphism, skeuo/);
