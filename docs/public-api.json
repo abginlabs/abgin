@@ -774,6 +774,7 @@
           "defineBehavior"
         ],
         "./button": [
+          "CONFIRM_EVENT",
           "Feedback",
           "FeedbackOptions",
           "busy",
@@ -781,7 +782,8 @@
           "done",
           "failed",
           "idle",
-          "progress"
+          "progress",
+          "say"
         ],
         "./calendar": [
           "CALENDAR_ATTRIBUTE",
@@ -1149,13 +1151,16 @@
       "btn-xs"
     ],
     "button-extra": [
+      "btn-copy",
       "btn-count",
       "btn-dash",
       "btn-dot",
       "btn-external",
       "btn-fold",
+      "btn-hold",
       "btn-kbd",
       "btn-label",
+      "btn-say",
       "btn-split",
       "btn-split-toggle",
       "btn-sub"
@@ -2398,12 +2403,16 @@
     "--ab-btn-fg",
     "--ab-btn-font-size",
     "--ab-btn-height",
+    "--ab-btn-hold",
+    "--ab-btn-hold-h",
+    "--ab-btn-hold-w",
     "--ab-btn-padding",
     "--ab-btn-progress",
     "--ab-btn-radius",
     "--ab-btn-shadow",
     "--ab-btn-target",
     "--ab-btn-text",
+    "--ab-btn-wait",
     "--ab-calendar-chevron",
     "--ab-calendar-color",
     "--ab-calendar-content",

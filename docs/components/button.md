@@ -75,6 +75,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 
 ## Feedback while work runs
 
+
 `@abgin/ui/button` shows that a button is working, and then how it went, in the button's own place: the label makes room
 for a spinner, a tick, or a cross, and the button keeps its size, so nothing around it moves. It only draws: your code
 says when the work starts and how it ended. The look is in the [button extras](button-extra.md) stylesheet,
@@ -113,6 +114,10 @@ button.mount(document);
 
 When the page comes back from the browser's history, busy buttons are themselves again.
 
+The same script runs the [careful actions](button-extra.md#careful-actions): a button you hold to confirm
+(`data-hold`), or press twice (`data-press-twice`). They send `abgin:confirm` (`CONFIRM_EVENT`) when confirmed, and
+`say(button, moment)` sets what a button with `btn-say` shows.
+
 ## How it moves
 
 | Moment | What you see |
@@ -149,6 +154,10 @@ light still change.
 | `--ab-btn-radius` | `--ab-radius-control` | The corners. `btn-pill` and `btn-circle` make it a capsule |
 | `--ab-btn-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
 | `--ab-btn-progress` | 0 | How far the progress fill has got, from 0 to 1. `progress()` sets it |
+| `--ab-btn-hold` | 0 | How full a [hold](button-extra.md#careful-actions) is, from 0 to 1. The script sets it |
+| `--ab-btn-hold-w`, `--ab-btn-hold-h` | 160, 40 | The size of a held button in pixels, without a unit, for the ring that goes out when it is done. The script sets them |
+| `--ab-btn-hold-time` | 1.2s | How long a hold takes, when the button has no time in `data-hold` |
+| `--ab-btn-wait` | 3s | How long the line of a button that asks again runs. The script sets it |
 | `--ab-btn-dot-color`, `--ab-btn-dot-ring` | `--ab-color-error`, `--ab-color-base-100` | The dot of the [button extras](button-extra.md) and the ring around it |
 
 Set them on a class of your own to change some buttons and not others:
