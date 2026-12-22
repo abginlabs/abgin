@@ -45,4 +45,12 @@
       --ab-toggle-border: transparent;
     }
   }
+
+  /* Marks: the bead is pale in light and dark alike, so they are a deep gray when off and the color when on. */
+  [data-design="jelly"] .toggle-icons {
+    --ab-toggle-mark: oklch(48% 0.02 270);
+  }
+  [data-design="jelly"] .toggle-icons:checked {
+    --ab-toggle-mark: color-mix(in oklab, oklch(30% 0.05 270) 35%, var(--ab-toggle-color));
+  }
 }

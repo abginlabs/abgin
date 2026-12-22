@@ -132,6 +132,107 @@
     --ab-private-code-entry-boxes: var(--ab-private-code-entry-8);
   }
 
+  /* Groups, such as 123 456 or ABCD EFGH: with the script the code shows a space between its groups, and a form still
+     gets the characters only. The space has no box; a short dash stands in it. Without the script the boxes stay one
+     row. */
+  .code-entry:where([data-abgin-code-entry][data-groups="3 3"]) {
+    --ab-private-code-entry-length: 7;
+    --ab-private-code-entry-dash: 3;
+    --ab-private-code-entry-boxes:
+      calc(var(--ab-private-code-entry-pitch) * 1 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 1) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 2 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 2) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 3 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 3) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 5 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 5) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 5) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 6 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 6) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 7 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 7) 3px 6px -1px var(--ab-field-cell-cast, transparent);
+  }
+  .code-entry:where([data-abgin-code-entry][data-groups="4 4"]) {
+    --ab-private-code-entry-length: 9;
+    --ab-private-code-entry-dash: 4;
+    --ab-private-code-entry-boxes:
+      calc(var(--ab-private-code-entry-pitch) * 1 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 1) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 1) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 2 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 2) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 2) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 3 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 3) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 3) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 4 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 4) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 4) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 6 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 6) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 6) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 7 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 7) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 7) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 8 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 8) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 8) 3px 6px -1px var(--ab-field-cell-cast, transparent),
+      calc(var(--ab-private-code-entry-pitch) * 9 + var(--ab-private-code-entry-sink) / 2)
+        var(--ab-private-code-entry-sink) var(--ab-private-code-entry-sink) var(--ab-private-code-entry-in)
+        var(--ab-code-entry-bg),
+      calc(var(--ab-private-code-entry-pitch) * 9) 0 0 0 var(--ab-private-code-entry-line),
+      calc(var(--ab-private-code-entry-pitch) * 9) 3px 6px -1px var(--ab-field-cell-cast, transparent);
+  }
+  .code-entry:where([data-abgin-code-entry][data-groups="3 3"], [data-abgin-code-entry][data-groups="4 4"]) {
+    background-image:
+      linear-gradient(var(--ab-color-muted), var(--ab-color-muted)),
+      repeating-linear-gradient(
+        90deg,
+        var(--ab-private-code-entry-under, var(--ab-code-entry-text, var(--ab-field-rule, transparent))) 0
+          var(--ab-code-entry-box),
+        transparent 0 var(--ab-private-code-entry-pitch)
+      );
+    background-position:
+      calc(var(--ab-private-code-entry-pitch) * var(--ab-private-code-entry-dash) + var(--ab-code-entry-box) * 0.3) 50%,
+      0 100%;
+    background-size:
+      calc(var(--ab-code-entry-box) * 0.4) calc(var(--ab-border-width) * 2),
+      100% calc(var(--ab-field-line, 0) * var(--ab-border-width));
+    background-repeat: no-repeat;
+  }
+
   /* The hidden box the others are copied from. */
   .code-entry::before {
     content: "";

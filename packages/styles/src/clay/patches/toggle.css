@@ -34,4 +34,9 @@
       --ab-toggle-border: transparent;
     }
   }
+
+  /* Marks: the white knob shows them in quiet ink when off, in the color when on. */
+  [data-design="clay"] .toggle-icons:not(:checked) {
+    --ab-toggle-mark: var(--ab-color-muted);
+  }
 }

@@ -84,6 +84,27 @@
     --ab-toggle-border: var(--ab-toggle-text);
     --ab-toggle-knob: var(--ab-toggle-content);
   }
+  /* A mark in the knob: a cross when off and a check when on, as the On/Off labels of iOS, in the color of the track when
+     on. --ab-toggle-icon-off and --ab-toggle-icon-on take a character of your own, such as a moon and a sun. The marks are
+     drawn, not read: the label says what the switch does. */
+  .toggle-icons {
+    --ab-toggle-icon-off: "✕";
+    --ab-toggle-icon-on: "✓";
+    /* The mark is cut from the knob in the color behind it: the track when off, the color when on. */
+    --ab-toggle-mark: var(--ab-toggle-bg);
+  }
+  .toggle-icons::before {
+    content: var(--ab-toggle-icon-off) / "";
+    display: grid;
+    place-items: center;
+    color: var(--ab-toggle-mark);
+    font: var(--ab-weight-bold) calc(var(--ab-private-toggle-knob) * 0.6) / 1 var(--ab-font-sans);
+    overflow: hidden;
+  }
+  .toggle-icons:where(:checked)::before {
+    content: var(--ab-toggle-icon-on) / "";
+  }
+
   /* Press: the knob stretches. With reduced motion (--ab-motion-scale is 0) it stays round. */
   .toggle:where(:active:not(:disabled, [aria-disabled="true"])) {
     --ab-private-toggle-grow: var(--ab-motion-scale);

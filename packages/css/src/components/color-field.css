@@ -1,0 +1,170 @@
+/* Color field: a color and its code in one field, as in a design tool. <div class="color-field"> holds an
+   <input class="color-field-swatch" type="color">, which opens the system's color picker and goes to the form, and an
+   <input class="color-field-code"> for the code, such as #0A84FF.
+   <div class="color-field">
+     <input class="color-field-swatch" type="color" name="accent" value="#0a84ff" aria-label="Pick a color">
+     <input class="color-field-code" value="#0A84FF" aria-label="Color code" spellcheck="false" autocomplete="off">
+   </div>
+   @abgin/ui/color-field keeps the two in step, takes a code with or without its #, and of three digits too, and picks the
+   swatch of a .color-well-group of presets in the same field when the color is one of them. A code reads left to right in
+   every language. */
+
+@layer abgin.components {
+  /* @include field-look */
+
+  .color-field {
+    --ab-color-field-color: initial;
+    --ab-color-field-text: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-color-field-ink, 0%),
+      var(--ab-color-field-color)
+    );
+    --ab-private-color-field-tone: var(--ab-color-field-text);
+    --ab-color-field-height: var(--ab-private-height, var(--ab-control-height-md));
+    --ab-color-field-font-size: var(--ab-private-text, var(--ab-control-text-md));
+    --ab-color-field-bg: var(
+      --ab-field-fill,
+      var(--ab-surface-well-fill, color-mix(in oklab, var(--ab-color-base-content) 2.5%, var(--ab-color-base-100)))
+    );
+    --ab-color-field-border: color-mix(
+      in oklab,
+      var(--ab-color-field-text, var(--ab-field-edge, var(--ab-surface-well-edge, var(--ab-color-border-strong))))
+        calc(var(--ab-private-field-share) * 100%),
+      transparent
+    );
+    /* Room for #RRGGBB. */
+    --ab-color-field-code-width: 7.5ch;
+    /* How far the swatch sits from the edge of the field: its corners follow the field's. */
+    --ab-private-color-field-inset: calc(var(--ab-space) * 0.75);
+    --ab-private-color-field-swatch: calc(
+      max(var(--ab-color-field-height), var(--ab-target-min)) - var(--ab-border-width) * 2 -
+        var(--ab-private-color-field-inset) * 2
+    );
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-block-size: max(var(--ab-color-field-height), var(--ab-target-min));
+    padding-inline: var(--ab-private-color-field-inset) calc(var(--ab-space) * 1.5);
+    color: color-mix(
+      in oklab,
+      var(--ab-field-ink-on, var(--ab-color-base-content)) calc(var(--ab-private-field-on) * 100%),
+      var(--ab-color-base-content)
+    );
+    font: var(--ab-weight-medium) var(--ab-color-field-font-size) / var(--ab-leading-tight) var(--ab-font-mono);
+    vertical-align: middle;
+    direction: ltr;
+  }
+
+  /* The swatch: the color, its corners one step inside the field's. */
+  .color-field-swatch {
+    appearance: none;
+    flex: none;
+    inline-size: var(--ab-private-color-field-swatch);
+    block-size: var(--ab-private-color-field-swatch);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: max(
+      var(--ab-radius-indicator),
+      var(--ab-private-field-round) - var(--ab-private-color-field-inset) - var(--ab-border-width)
+    );
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  .color-field-swatch:where(:active:not(:disabled)) {
+    scale: calc(1 - 0.08 * var(--ab-motion-scale));
+  }
+  .color-field-swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border-radius: inherit;
+  }
+  .color-field-swatch::-webkit-color-swatch {
+    border: 0;
+    border-radius: inherit;
+    /* An edge, so white on a white field and black on a black one still show. */
+    box-shadow: inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 15%, transparent);
+  }
+  .color-field-swatch::-moz-color-swatch {
+    border: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 15%, transparent);
+  }
+  .color-field-swatch:where(:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-border-width);
+  }
+
+  .color-field-code {
+    appearance: none;
+    flex: none;
+    inline-size: var(--ab-color-field-code-width);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-transform: uppercase;
+    text-shadow: inherit;
+  }
+  .color-field-code:where(:focus-visible) {
+    outline: none;
+  }
+  .color-field-code::placeholder {
+    color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
+    opacity: 1;
+  }
+
+  /* The field shows the focus of the code as a whole. */
+  .color-field:where(:has(> .color-field-code:focus-visible)) {
+    --ab-private-field-on: 1;
+    --ab-private-field-depth: var(--ab-field-depth-on, var(--ab-surface-well-shadow-on, var(--ab-private-field-rest)));
+
+    outline: var(--ab-focus-width) solid transparent;
+  }
+  @media (hover: hover) {
+    .color-field:where(:hover:not(:has(> :disabled))) {
+      --ab-private-field-hover: 1;
+    }
+  }
+  .color-field:where(:has(> .color-field-code:user-invalid, > .color-field-code[aria-invalid="true"])) {
+    --ab-private-field-wrong: 1;
+    --ab-private-field-accent: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-ink-error),
+      var(--ab-color-error)
+    );
+    --ab-color-field-border: color-mix(
+      in oklab,
+      var(--ab-private-field-accent) calc((1 - var(--ab-field-line, 0)) * 100%),
+      transparent
+    );
+  }
+  .color-field:where(:has(> :disabled)) {
+    opacity: var(--ab-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+  .color-field:where(:has(> :disabled)) > * {
+    cursor: inherit;
+  }
+
+  /* @colors */
+
+  /* @sizes */
+
+  @media (forced-colors: active) {
+    .color-field {
+      outline: var(--ab-border-width) solid CanvasText;
+    }
+    .color-field-swatch {
+      forced-color-adjust: none;
+    }
+  }
+}

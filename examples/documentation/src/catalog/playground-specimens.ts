@@ -261,6 +261,39 @@ ${SCROLL}`,
   <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" />
 </div>`,
     states: { disabled: disabled("input"), invalid: invalid("input") },
+    kinds: {
+      groups: {
+        title: "In groups",
+        about:
+          "A code of two groups, 123 456, as many sign-in messages write it. A pasted code fills every box, and a form gets the digits only.",
+        hint: "Paste 482 913 or 482913: either fills all six boxes.",
+        html: `<label for="code-groups">Enter the code we sent to ••• 4567</label>
+<div class="code-entry" data-groups="3 3">
+  <input id="code-groups" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+</div>`,
+        states: { disabled: disabled("input"), invalid: invalid("input") },
+      },
+    },
+  },
+  "color-field": {
+    layout: "fill",
+    hint: "Pick a color, type or paste a code such as 30d158 or #f80, or choose a preset.",
+    html: `<div class="field">
+  <label class="field-label" for="accent-code">Accent</label>
+  <div class="color-field">
+    <input class="color-field-swatch" type="color" name="accent" value="#0a84ff" aria-label="Pick a color" />
+    <input class="color-field-code" id="accent-code" value="#0A84FF" spellcheck="false" autocomplete="off" />
+  </div>
+  <fieldset class="color-well-group">
+    <legend class="visually-hidden">Presets</legend>
+    <input class="color-well color-well-sm" type="radio" value="#0a84ff" aria-label="Blue" checked />
+    <input class="color-well color-well-sm" type="radio" value="#30d158" aria-label="Green" />
+    <input class="color-well color-well-sm" type="radio" value="#ff9f0a" aria-label="Orange" />
+    <input class="color-well color-well-sm" type="radio" value="#ff375f" aria-label="Pink" />
+    <input class="color-well color-well-sm" type="radio" value="#bf5af2" aria-label="Purple" />
+  </fieldset>
+</div>`,
+    states: { disabled: disabled("input"), invalid: invalid(".color-field-code") },
   },
   "color-well": {
     hint: "The well opens your system's color picker. A color class colors the first swatch; the others bring their own.",
@@ -632,6 +665,31 @@ ${SCROLL}`,
   <span>or click to choose them</span>
 </label>`,
     states: { disabled: disabled("input") },
+    kinds: {
+      progress: {
+        title: "Uploading",
+        layout: "fill",
+        about:
+          "The framework uploads nothing: your app tells each row how far it is with setFileState, and the row shows a bar, a check when it is done, or what went wrong.",
+        html: `<ul class="file-input-list">
+  <li class="file-input-item" data-state="loading">
+    <span class="file-input-thumb">jpg</span>
+    <span class="file-input-name"><span>beach.jpg</span><small>40% · 2.4 MB</small><progress class="file-input-progress" max="1" value="0.4" aria-label="beach.jpg"></progress></span>
+    <button type="button" class="file-input-remove" aria-label="Remove beach.jpg"></button>
+  </li>
+  <li class="file-input-item" data-state="done">
+    <span class="file-input-thumb">pdf</span>
+    <span class="file-input-name"><span>contract.pdf</span><small>812 kB</small></span>
+    <button type="button" class="file-input-remove" aria-label="Remove contract.pdf"></button>
+  </li>
+  <li class="file-input-item" data-state="error">
+    <span class="file-input-thumb">key</span>
+    <span class="file-input-name"><span>slides.key</span><small>The file is larger than 25 MB</small></span>
+    <button type="button" class="file-input-remove" aria-label="Remove slides.key"></button>
+  </li>
+</ul>`,
+      },
+    },
   },
   footer: {
     layout: "page",
@@ -1009,6 +1067,24 @@ ${SCROLL}`,
   <input class="range" type="range" id="volume" min="0" max="100" value="60" />
 </div>`,
     states: { disabled: disabled("input") },
+    kinds: {
+      pair: {
+        title: "From and to",
+        layout: "fill",
+        about:
+          "Two handles on one track for a lowest and a highest value, with the band between them and each value over its handle.",
+        hint: "Drag either handle, or use the arrow keys on it. A press on the track moves the nearer handle.",
+        html: `<div class="field">
+  <span class="field-label" id="price">Price</span>
+  <div class="range-pair" role="group" aria-labelledby="price" data-label="\${value}">
+    <input class="range" type="range" name="from" min="0" max="500" step="10" value="80" aria-label="Lowest price" />
+    <input class="range" type="range" name="to" min="0" max="500" step="10" value="320" aria-label="Highest price" />
+  </div>
+</div>`,
+        options: ["range-xs", "range-sm", "range-md", "range-lg", "range-xl"],
+        states: { disabled: disabled("input") },
+      },
+    },
   },
   rating: {
     hint: "Pick a star. The second row shows a score of 4.5.",
@@ -1231,6 +1307,21 @@ ${SCROLL}`,
   <button type="button" class="stepper-button" tabindex="-1" aria-label="More tickets">+</button>
 </div>`,
     states: { disabled: disabled("input") },
+    kinds: {
+      unit: {
+        title: "With a unit",
+        about:
+          "A unit after the value, such as kg, inside the capsule. Hold a button and it keeps stepping, faster the longer you hold.",
+        hint: "Hold + or −.",
+        html: `<div class="stepper">
+  <button type="button" class="stepper-button" tabindex="-1" aria-label="Less weight">−</button>
+  <input class="stepper-input" type="number" name="weight" value="72.5" min="30" max="200" step="0.5" aria-label="Weight" />
+  <span class="stepper-unit">kg</span>
+  <button type="button" class="stepper-button" tabindex="-1" aria-label="More weight">+</button>
+</div>`,
+        states: { disabled: disabled("input") },
+      },
+    },
   },
   swipe: {
     phone: true,
@@ -1499,6 +1590,27 @@ ${SCROLL}`,
   <span class="field-label">Mail me</span>
 </label>`,
     states: { checked: set("input", "checked"), disabled: disabled("input"), invalid: invalid("input") },
+    kinds: {
+      icons: {
+        title: "With marks",
+        layout: "fill",
+        about:
+          "A cross when off and a check when on, in the knob, or two characters of your own, such as a sun and a moon.",
+        html: `<label class="field-inline">
+  <input class="toggle toggle-icons" type="checkbox" role="switch" switch name="wifi" checked />
+  <span class="field-label">Wi-Fi</span>
+</label>
+<label class="field-inline">
+  <input class="toggle toggle-icons dark-mode" type="checkbox" role="switch" switch name="dark" />
+  <span class="field-label">Dark</span>
+</label>`,
+        css: `.dark-mode {
+  --ab-toggle-icon-off: "☀";
+  --ab-toggle-icon-on: "☾";
+}`,
+        states: { checked: set("input", "checked"), disabled: disabled("input") },
+      },
+    },
   },
   toolbar: {
     html: `<div class="toolbar" role="toolbar" aria-label="Formatting">
