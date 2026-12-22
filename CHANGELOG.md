@@ -21,6 +21,11 @@
   entry and input groups. Each style draws them in its own material. See [the looks](docs/components/field.md#looks).
 - A field lights up from the point where it was touched, its label glides up (into a gap in the edge in
   `field-outline`), and a field left with a wrong value gives one short nudge. With reduced motion only colors fade.
+- The combobox chooses too: around a `<select>` it is a select you can search, with groups, pictures, a second line,
+  and the match marked; around a `<select multiple>` it shows chips, counts what doesn't fit, and has Select all,
+  Clear, and a limit; around an `<input data-tags>` it makes tags. `data-strict` takes only a value from the list, and
+  `data-options="server"` asks your application for options with one event, `abgin:options`. On a phone the options
+  open as a sheet. Without the script each is the browser's own control. See [choosing](docs/components/combobox.md).
 - Breaking: `input-outline`, `input-ghost`, `select-outline`, `select-ghost`, `textarea-outline`, `textarea-ghost`,
   `file-input-outline` and `file-input-ghost` are gone. Use `field-outline` or `field-ghost` on the control instead.
 
