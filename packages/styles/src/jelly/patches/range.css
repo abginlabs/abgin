@@ -41,4 +41,9 @@
       box-shadow: inset 0 0 0 2px CanvasText;
     }
   }
+
+  /* Two handles: the band is as thick as the groove. */
+  [data-design="jelly"] .range-pair {
+    --ab-range-band-size: calc(var(--ab-range-size) * 0.45);
+  }
 }
