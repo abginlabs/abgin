@@ -2297,6 +2297,10 @@
       "values": "milliseconds"
     },
     {
+      "name": "data-close-delay",
+      "values": "milliseconds"
+    },
+    {
       "name": "data-copy-from",
       "values": "literal element ID in the mounted document or shadow root"
     },
@@ -3209,18 +3213,27 @@
     "--ab-toolbar-padding",
     "--ab-toolbar-radius",
     "--ab-toolbar-shadow",
+    "--ab-tooltip-arrow-size",
     "--ab-tooltip-bg",
+    "--ab-tooltip-blur",
     "--ab-tooltip-border",
     "--ab-tooltip-color",
     "--ab-tooltip-content",
+    "--ab-tooltip-fade-duration",
+    "--ab-tooltip-fade-ease",
     "--ab-tooltip-fg",
     "--ab-tooltip-font-size",
+    "--ab-tooltip-grow",
     "--ab-tooltip-max-size",
     "--ab-tooltip-offset",
+    "--ab-tooltip-open-duration",
+    "--ab-tooltip-open-ease",
     "--ab-tooltip-padding-block",
     "--ab-tooltip-padding-inline",
     "--ab-tooltip-radius",
     "--ab-tooltip-shadow",
+    "--ab-tooltip-stretch",
+    "--ab-tooltip-travel",
     "--ab-tree-chevron",
     "--ab-tree-color",
     "--ab-tree-font-size",

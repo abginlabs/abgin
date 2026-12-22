@@ -78,7 +78,10 @@ function place(tip: HTMLElement, trigger: HTMLElement, scope: Scope, prefix: str
   });
   openFrom(tip, trigger);
   const source = "source" in (view?.ToggleEvent.prototype ?? {});
-  anchorTo(tip, trigger, scope, { fallback: ABOVE, implicit: source });
+  // The room for the arrow, as the stylesheet gives it, also where the script places it.
+  const margins = getComputedStyle(tip);
+  const offset = Math.max(parseFloat(margins.marginBlockStart) || 0, parseFloat(margins.marginInlineStart) || 0);
+  anchorTo(tip, trigger, scope, { fallback: ABOVE, implicit: source, ...(offset ? { offset } : {}) });
   /** Points the arrow; returns where both were, to see whether they still move. */
   const aim = (): string => {
     if (scope.disposed || !tip.isConnected || !trigger.isConnected) return "";
@@ -94,7 +97,10 @@ function place(tip: HTMLElement, trigger: HTMLElement, scope: Scope, prefix: str
     const across = where === "top" || where === "bottom";
     const length = across ? b.width : b.height;
     const middle = across ? a.left + a.width / 2 - b.left : a.top + a.height / 2 - b.top;
-    const edge = Math.min(length / 2, parseFloat(getComputedStyle(tip).borderRadius) + 8);
+    // Its point stays clear of the round corners: half the arrow and a corner from each end.
+    const point = getComputedStyle(tip, "::before");
+    const half = parseFloat(across ? point.width : point.height) / 2 || 6;
+    const edge = Math.min(length / 2, parseFloat(getComputedStyle(tip).borderRadius) + half);
     tip.setAttribute(side, where);
     tip.style.setProperty(
       "--ab-private-tooltip-arrow-at",

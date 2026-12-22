@@ -903,7 +903,7 @@ test.describe("tooltip", () => {
   test("hover shows it after a delay, above its control; leaving hides it; it can be hovered itself", async ({
     page,
   }) => {
-    await overlayPage(page, [CSS.all], TIPS);
+    await overlayPage(page, [CSS.all], TIPS.replace('id="tip"', 'id="tip" data-delay="500"'));
     await mountRoot(page, "tooltip");
     await page.mouse.move(5, 5);
     await page.locator("#save").hover();
@@ -913,7 +913,8 @@ test.describe("tooltip", () => {
     const control = await rect(page, "#save");
     const tip = await rect(page, "#tip");
     expect(control.top - tip.bottom).toBeGreaterThan(0);
-    expect(control.top - tip.bottom).toBeLessThan(12);
+    // The arrow stands in between: 6 px of arrow and the tight gap.
+    expect(control.top - tip.bottom).toBeLessThanOrEqual(12.5);
     expect(Math.abs((control.left + control.right) / 2 - (tip.left + tip.right) / 2)).toBeLessThan(1.5);
     await page.mouse.move((tip.left + tip.right) / 2, (tip.top + tip.bottom) / 2, { steps: 4 });
     await page.waitForTimeout(400);
@@ -952,7 +953,7 @@ test.describe("tooltip", () => {
   });
 
   test("the delay is configurable, and the next tooltip needs none", async ({ page }) => {
-    await overlayPage(page, [CSS.all], TIPS.replace('id="tip"', 'id="tip" data-delay="0"'));
+    await overlayPage(page, [CSS.all], TIPS.replace('id="tip2"', 'id="tip2" data-delay="2000"'));
     await mountRoot(page, "tooltip");
     await page.mouse.move(5, 5);
     await page.locator("#save").hover();
