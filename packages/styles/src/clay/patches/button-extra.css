@@ -10,7 +10,8 @@
     --cl-height: 0.3;
   }
 
-  /* Hold to confirm: it comes down and squashes, wider and lower, as it fills; full, it bounces up. */
+  /* Hold to confirm: it comes down and squashes, wider and lower, as it fills; full, it bounces up. The fill is a soft
+     tint of its ink. */
   [data-design="clay"] .btn.btn-hold:is([data-saying="holding"]) {
     --cl-height: calc(1 - 0.8 * var(--ab-private-hold));
     transform: scale(
