@@ -121,6 +121,23 @@ function careful(root: Root, scope: Scope, prefix: string): void {
   const view = doc.defaultView;
   if (!view) return;
   let announcer: Announcer | undefined;
+  let audio: AudioContext | undefined;
+  // With data-hold-sound, the button clicks as it is confirmed, as a key latching down (Skeuo). Off unless asked for.
+  const click = (): void => {
+    const Audio = (view as Window & { AudioContext?: typeof AudioContext }).AudioContext;
+    if (!Audio) return;
+    audio ??= new Audio();
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const level = audio.createGain();
+    tone.type = "square";
+    tone.frequency.value = 1600;
+    level.gain.setValueAtTime(0.12, now);
+    level.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    tone.connect(level).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + 0.05);
+  };
   const find = (target: EventTarget | null): HTMLElement | null =>
     target instanceof view.Element
       ? target.closest<HTMLElement>(`[data-${prefix}hold], [data-${prefix}press-twice]`)
@@ -184,7 +201,7 @@ function careful(root: Root, scope: Scope, prefix: string): void {
     state.frame = view.requestAnimationFrame(step(button, state));
   };
 
-  const press = (button: HTMLElement, x: number | null): void => {
+  const press = (button: HTMLElement): void => {
     const state = stateOf(button);
     if (state.armed || button.getAttribute(`data-${prefix}saying`) === "done") return;
     const box = button.getBoundingClientRect();
@@ -193,7 +210,6 @@ function careful(root: Root, scope: Scope, prefix: string): void {
     const token = style.getPropertyValue("--ab-btn-hold-time").trim();
     state.time = own > 0 ? own : token ? parseFloat(token) * (token.endsWith("ms") ? 1 : 1000) || 1200 : 1200;
     state.still = Number(style.getPropertyValue("--ab-motion-scale") || 1) === 0;
-    button.style.setProperty("--ab-btn-hold-x", String(x === null || !box.width ? 0.5 : (x - box.left) / box.width));
     button.style.setProperty("--ab-btn-hold-w", String(Math.round(box.width)));
     button.style.setProperty("--ab-btn-hold-h", String(Math.round(box.height)));
     state.held = true;
@@ -237,6 +253,7 @@ function careful(root: Root, scope: Scope, prefix: string): void {
     say(button, "done");
     const words = button.querySelector(`[data-${prefix}say="done"]`)?.textContent.trim();
     if (words) (announcer ??= createAnnouncer(scope, doc.body)).announce(words);
+    if (button.hasAttribute(`data-${prefix}hold-sound`)) click();
     // Safari has no vibrate at all.
     if (/Android/i.test(view.navigator.userAgent) && "vibrate" in view.navigator) view.navigator.vibrate(30);
     button.dispatchEvent(new CustomEvent(CONFIRM_EVENT, { bubbles: true }));
@@ -250,7 +267,7 @@ function careful(root: Root, scope: Scope, prefix: string): void {
     const event = e as PointerEvent;
     const button = find(event.target);
     if (!button || !holds(button) || event.button !== 0 || button.matches(":disabled")) return;
-    press(button, event.clientX);
+    press(button);
   });
   for (const type of ["pointerup", "pointercancel", "pointerout"])
     scope.listen(root, type, (e) => {
@@ -266,7 +283,7 @@ function careful(root: Root, scope: Scope, prefix: string): void {
     event.preventDefault();
     if (event.repeat) return;
     if (stateOf(button).armed) activate(button);
-    else press(button, null);
+    else press(button);
   });
   scope.listen(root, "keyup", (e) => {
     const event = e as KeyboardEvent;

@@ -287,25 +287,13 @@
     --ab-private-btn-rise: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.6 * var(--ab-motion-scale));
   }
 
-  /* Hold to confirm, in the button's color: btn-error for what can't be undone. Held, a fill sweeps out from the point
-     you pressed to both ends at once, its two edges bright, and the button gives way under your finger. In glass the
-     fill is light pouring in, the rim brightens, and done is a clear flash. Let go early and
-     it drains back. Full, a ring goes out from the button, a tick draws itself, and the button says it is done. The
-     script sets how full it is (--ab-btn-hold, 0 to 1) and where you pressed (--ab-btn-hold-x, 0 to 1 from the left).
-     Only the clip, the mask, the transform and the opacity change while it fills. */
+  /* Hold to confirm, in the button's color: btn-error for what can't be undone. Held, a fill grows behind its words from
+     the start to the end, as the progress fill does, and the button gives way a little under your finger. Let go early
+     and it drains back. Full, a ring goes out from the button, a tick draws itself, and the button says it is done. The
+     script sets how full it is (--ab-btn-hold, 0 to 1). Only the clip, the transform and the opacity change while it
+     fills. */
   .btn-hold {
     --ab-private-hold: var(--ab-btn-hold, 0);
-    --ab-private-hold-x: var(--ab-btn-hold-x, 0.5);
-    --ab-private-hold-fill: color-mix(
-      in oklab,
-      white calc(var(--ab-private-gw, 0) * 45%),
-      color-mix(in oklab, var(--ab-btn-fg, currentcolor) 26%, transparent)
-    );
-    --ab-private-hold-edge: color-mix(
-      in oklab,
-      white calc(var(--ab-private-gw, 0) * 100%),
-      color-mix(in oklab, var(--ab-btn-fg, currentcolor) 75%, transparent)
-    );
     position: relative;
     isolation: isolate;
     touch-action: none;
@@ -316,66 +304,32 @@
   .btn-hold:is([data-saying="holding"]) {
     transition: none;
   }
-  /* The fill: the whole button, uncovered from the press point outward. */
+  /* The fill: the progress fill's color, uncovered from the start; frosted in glass. */
   .btn-hold::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background-color: var(--ab-private-hold-fill);
+    background-color: color-mix(
+      in oklab,
+      white calc(var(--ab-private-gw, 0) * 30%),
+      color-mix(in oklab, var(--ab-btn-fg, var(--ab-color-base-content)) 22%, transparent)
+    );
     clip-path: inset(
-      0 calc((1 - var(--ab-private-hold-x)) * (1 - var(--ab-private-hold)) * 100%) 0
-        calc(var(--ab-private-hold-x) * (1 - var(--ab-private-hold)) * 100%)
+      0 calc((1 + var(--ab-direction-sign)) * (1 - var(--ab-private-hold)) * 50%) 0
+        calc((1 - var(--ab-direction-sign)) * (1 - var(--ab-private-hold)) * 50%)
     );
     pointer-events: none;
   }
-  /* The two bright edges: one spark where you pressed, which parts in two and runs to both ends. */
-  .btn-hold > .btn-say::before {
-    --ab-private-hold-start: calc(var(--ab-private-hold-x) * (1 - var(--ab-private-hold)) * 100%);
-    --ab-private-hold-end: calc(
-      (var(--ab-private-hold-x) + (1 - var(--ab-private-hold-x)) * var(--ab-private-hold)) * 100%
-    );
-    --ab-private-hold-glow: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.7);
-
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-color: var(--ab-private-hold-edge);
-    mask: linear-gradient(
-      to right,
-      transparent calc(var(--ab-private-hold-start) - var(--ab-private-hold-glow)),
-      #000 var(--ab-private-hold-start),
-      transparent calc(var(--ab-private-hold-start) + var(--ab-private-hold-glow)),
-      transparent calc(var(--ab-private-hold-end) - var(--ab-private-hold-glow)),
-      #000 var(--ab-private-hold-end),
-      transparent calc(var(--ab-private-hold-end) + var(--ab-private-hold-glow))
-    );
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
-  }
-  .btn-hold:is([data-saying="holding"]) > .btn-say::before {
-    opacity: 1;
-  }
-  /* Held, in glass: its rim brightens as it fills. Full: a ring goes out from the button and fades; in glass a clear
-     flash goes with it. */
-  .btn-hold:is([data-saying="holding"], [data-saying="done"])::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  .btn-hold:is([data-saying="holding"])::after {
-    border: calc(var(--ab-border-width) * 1.5) solid color-mix(in oklab, white 85%, transparent);
-    opacity: calc(var(--ab-private-hold) * var(--ab-private-gw, 0));
-  }
+  /* Full: a ring goes out from the button and fades. */
   .btn-hold:is([data-saying="done"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     border: calc(var(--ab-border-width) * 2) solid var(--ab-btn-color, var(--ab-color-error));
-    background-color: color-mix(in oklab, white calc(var(--ab-private-gw, 0) * 60%), transparent);
+    border-radius: inherit;
+    pointer-events: none;
     animation: ab-btn-ring calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard) both;
   }
   @keyframes ab-btn-ring {
