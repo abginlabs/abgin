@@ -180,7 +180,7 @@ scope.listen(find("settings-form"), "change", (event) => {
   const data = new FormData(event.currentTarget as HTMLFormElement);
   const design = data.get("design");
   configure({
-    design: design === "standard" ? "standard" : "glass",
+    style: design === "standard" ? "standard" : "glass",
     quality: design === "lite" ? "lite" : null,
     theme: data.get("theme") as string,
     direction: data.get("direction") as Direction,

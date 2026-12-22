@@ -2,7 +2,7 @@
    leading tile of a row is a small raised key with its symbol in the primary color. A plain list lies flat. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .list {
+  [data-style="neumorphism"] .list {
     --ab-list-leading-bg: var(--nm-bg);
     --ab-list-leading-color: color-mix(
       in oklab,
@@ -10,12 +10,12 @@
       var(--ab-color-primary)
     );
   }
-  [data-design="neumorphism"] .list-leading {
+  [data-style="neumorphism"] .list-leading {
     background-image: var(--nm-sheen);
     box-shadow: var(--nm-raise-xs);
   }
   /* A picture of a person or a thing has a shape of its own: no tile behind it. */
-  [data-design="neumorphism"] .list-leading:has(.avatar) {
+  [data-style="neumorphism"] .list-leading:has(.avatar) {
     background-image: none;
     box-shadow: none;
   }

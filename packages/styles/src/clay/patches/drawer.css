@@ -1,7 +1,7 @@
 /* Drawer, Clay: a big puffy slab with big corners. */
 
 @layer abgin.design {
-  [data-design="clay"] .drawer {
+  [data-style="clay"] .drawer {
     --ab-drawer-radius: calc(var(--ab-radius-container) * 1.1);
   }
 }

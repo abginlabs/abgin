@@ -1,17 +1,17 @@
 /* Progress, Skeuo: a thin groove cut into the plate; the done part is a line of light in its color that glows. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .progress {
+  [data-style="skeuo"] .progress {
     --sk-tone: var(--ab-progress-fill);
     --ab-progress-track: var(--sk-groove);
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .progress::-webkit-progress-value {
+  [data-style="skeuo"] .progress::-webkit-progress-value {
     background-image: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
     box-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 75%, transparent);
     transition: inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  [data-design="skeuo"] .progress::-moz-progress-bar {
+  [data-style="skeuo"] .progress::-moz-progress-bar {
     background-image: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
     box-shadow: 0 0 8px color-mix(in oklab, var(--sk-tone) 75%, transparent);
   }

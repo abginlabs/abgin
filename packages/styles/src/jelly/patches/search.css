@@ -1,7 +1,7 @@
 /* Search field, Jelly: a pill-shaped well set into the panel; the magnifier in the soft ink. */
 
 @layer abgin.design {
-  [data-design="jelly"] .search-icon {
+  [data-style="jelly"] .search-icon {
     color: var(--ab-private-field-muted, var(--jl-soft-ink));
   }
 }

@@ -1,7 +1,7 @@
 /* Hero, Neumorphism: its picture is a slab raised high off the page. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .hero-media {
+  [data-style="neumorphism"] .hero-media {
     box-shadow: var(--nm-raise-lg);
   }
 }

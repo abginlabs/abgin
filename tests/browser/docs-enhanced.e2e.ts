@@ -35,7 +35,7 @@ test("the reference keeps preview styles and state in dark CSS Glass and exposes
   const root = page.locator("html");
   await expect(root).toHaveAttribute("dir", "rtl");
   await expect(root).toHaveAttribute("data-theme", "dark");
-  await expect(root).toHaveAttribute("data-design", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
 
   const navigation = page.getByRole("navigation", { name: "Documentation examples" });
   await expect(navigation).toHaveCSS("backdrop-filter", /blur\(/);

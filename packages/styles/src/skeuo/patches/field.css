@@ -3,7 +3,7 @@
    With the focus the lamp in the edge, or in the track, lights up. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .field-filled {
+  [data-style="skeuo"] .field-filled {
     --ab-field-fill: var(--sk-groove);
     --ab-field-cell: var(--sk-groove);
     --ab-field-cell-sink: 2px;
@@ -18,7 +18,7 @@
     --ab-field-line-lit: 3px;
     --ab-field-glow: 20%;
   }
-  [data-design="skeuo"] .field-underline {
+  [data-style="skeuo"] .field-underline {
     --ab-field-radius: var(--ab-radius-control);
     --ab-field-radius-tall: var(--ab-radius-control);
     --ab-field-rule: var(--ab-color-border-strong);
@@ -27,7 +27,7 @@
     --ab-field-groove: linear-gradient(var(--sk-lo-deep) 0 1.5px, var(--sk-groove) 1.5px 3px, var(--sk-hi) 3px);
     --ab-field-glow: 22%;
   }
-  [data-design="skeuo"] .field-outline {
+  [data-style="skeuo"] .field-outline {
     --ab-field-cell: var(--sk-plate-face);
     --ab-field-cell-edge: var(--sk-edge);
     --ab-field-edge: transparent;
@@ -37,11 +37,11 @@
       inset 0 0 0 3px var(--sk-plate-bottom), inset 0 0 0 4px var(--sk-edge), inset 0 4px 4px 1px var(--sk-lo-deep);
     --ab-field-depth-on: var(--ab-field-depth);
   }
-  [data-design="skeuo"] .field-ghost {
+  [data-style="skeuo"] .field-ghost {
     --ab-field-cell: var(--sk-well);
     --ab-field-depth-on: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .field-solo-filled {
+  [data-style="skeuo"] .field-solo-filled {
     --ab-field-fill: var(--sk-plate-bottom);
     --ab-field-cell: var(--sk-plate-bottom);
     --ab-field-depth: var(--sk-plate-xs);

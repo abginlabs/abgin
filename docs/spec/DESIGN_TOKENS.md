@@ -37,7 +37,7 @@ names gain the class prefix when one is configured
 | Dimension | Attribute | Values | Default | Changes | Never changes |
 |---|---|---|---|---|---|
 | Theme | `data-theme` | `light`, `dark`, `auto`, custom | `auto` | Color, elevation colors, material tint colors | Layout, size, shape, behavior |
-| Design | `data-design` | `standard`, `glass`, or a pack name | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
+| Design | `data-style` | `standard`, `glass`, or a pack name | `standard` | Material rendering (opacity, backdrop filter, edge, highlight) | Color roles, layout, size, behavior |
 | Shape dial | `data-shape` | `square`, `soft`, `regular`, `round` | `regular`, or the design's own | Control, container, and indicator radii | Pills and circles, color, size |
 | Density dial | `data-density` | `compact`, `regular`, `roomy` | `regular`, or the design's own | Control heights and padding, the spacing unit | Text size, radii, color |
 | Direction | `dir` | `ltr`, `rtl`, `auto`; absent means inherited | inherited (document default `ltr`) | Inline orientation, directional glyphs, inline motion sign | Colors, materials, light direction |
@@ -93,14 +93,14 @@ element where any of its inputs can change:
 
 ```css
 @layer abgin.tokens {
-  :root, [data-theme], [data-design], [data-material], [data-transparency] {
+  :root, [data-theme], [data-style], [data-material], [data-transparency] {
     --ab-material-bar-fill: color-mix(in oklch, var(--ab-material-bar-tint)
       calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%), transparent);
   }
 }
 ```
 
-Declaring derived tokens only where they are introduced (for example only on `[data-design="glass"]`)
+Declaring derived tokens only where they are introduced (for example only on `[data-style="glass"]`)
 makes a nested theme override keep the ancestor's resolved fill.
 
 **Verification matrix.** Expected theme of an element (`nested`) inside a parent (`outer`), for a document
@@ -268,7 +268,7 @@ stays a multiple of `--ab-space`.
   list row, or the room for the ring of a chosen tile.
 - The gaps are worked out from `--ab-space` wherever the density is, so `data-density` moves them too.
 - `--ab-gap-scale` (built-in `1`) is the one factor that makes every gap larger or smaller. A style sets it on its
-  `[data-design]` rule, and an application on an element with `data-design`, `data-shape`, or `data-density`. A style
+  `[data-style]` rule, and an application on an element with `data-style`, `data-shape`, or `data-density`. A style
   never gives a gap another name or value.
 
 ## Radius and concentricity
@@ -398,12 +398,12 @@ A pack is one stylesheet and a JSON manifest (`DesignPack` in `@abgin/css/select
 
 ```css
 @layer abgin.design {
-  [data-design="legible"] {
+  [data-style="legible"] {
     --ab-surface-overlay-fill: var(--ab-color-base-100);
     --ab-surface-overlay-edge: var(--ab-color-base-content);
     /* ...every slot in the table above... */
   }
-  :where([data-design]:not([data-design="legible"])) {
+  :where([data-style]:not([data-style="legible"])) {
     --ab-surface-overlay-fill: initial;
     /* ...every slot again, so a Standard or Glass region inside the pack starts clean... */
   }
@@ -571,7 +571,7 @@ Rules:
   reduced transparency, increased contrast, and forced colors override it like any preset. Colors (the tint and
   the label) are theme tokens, not preset tokens: a custom theme keeps its own contrast (D-66).
 - **Override hierarchy.** From lowest to highest precedence: framework defaults (`:root`), the theme, the
-  appearance and material preset (`data-design`, `data-material`; the nearest ancestor wins), subtree
+  appearance and material preset (`data-style`, `data-material`; the nearest ancestor wins), subtree
   configuration (an attribute or tokens on an element inside that preset), and component overrides (an attribute
   or tokens on the surface itself). A preset sets its tokens on its own element, so a token set on an ancestor
   applies until a nearer `data-material` sets it again. Surfaces (`.btn`, `[data-surface]`) redeclare the derived
@@ -646,7 +646,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 | `--ab-drag-stretch` | `<number>`, 0 to 1 | How much a dragged knob or thumb stretches; a design language's motion profile | `0` |
 | `--ab-light-follow` | `none`, `pointer`, `tilt` | What the light of the page (`--ab-light-angle`) follows; read by the engine of a pack. `none` in every style: the app turns it on (STYLES.md, A moving light) | `none` |
 
-A design language can set any of the motion tokens on its `[data-design]` scope: its own springs (the curve, duration,
+A design language can set any of the motion tokens on its `[data-style]` scope: its own springs (the curve, duration,
 response, and damping of a preset, printed by `node tools/spring-curve.ts`) and the four above, its motion profile
 (PACKS.md, Motion).
 
@@ -842,17 +842,17 @@ Two numbers change the feel of a whole page or any part of it without touching c
 | Density | `--ab-density`, `-1`, `0`, or `1` | `data-density`: `compact` -1, `regular` 0, `roomy` 1 | Moves every `--ab-control-height-<size>` by 0.25rem, every `--ab-control-padding-<size>` by 0.125rem, and `--ab-space` by 0.05rem |
 
 ```html
-<html data-design="glass" data-shape="round" data-density="compact">
+<html data-style="glass" data-shape="round" data-density="compact">
 <aside data-density="roomy">…</aside>
 ```
 
 The radius and size tokens are formulas of the two numbers, worked out again on every element that carries
-`data-design`, `data-shape`, or `data-density`, so a nested region follows its own dials. Pills and circles keep
+`data-style`, `data-shape`, or `data-density`, so a nested region follows its own dials. Pills and circles keep
 their shape: many of them carry meaning (a radio mark, a page dot, a slider thumb), so `--ab-radius-pill` is not a
 dial. A pack that wants square capsules sets the component tokens, such as `--ab-segmented-radius`. `configure({ shape, density })` from `@abgin/core/config` writes the attributes, and a theme from
 `@abgin/css/theme` sets the numbers themselves (`roundness`, `density`).
 
-A pack can give the dials a starting point by setting `--ab-roundness` or `--ab-density` on its `[data-design]` rule.
+A pack can give the dials a starting point by setting `--ab-roundness` or `--ab-density` on its `[data-style]` rule.
 The attribute presets live in the `abgin.utilities` layer, after `abgin.design`, so an application's `data-shape` or
 `data-density` always wins over the pack. A component token, such as `--ab-btn-radius`, still wins over both.
 
@@ -902,15 +902,15 @@ Preference handling, in the `abgin.design` layer:
   }
 
   /* Appearance: a numeric switch only (1 = glass). */
-  :root, [data-design="standard"] { --ab-private-glass: 0; }
-  [data-design="glass"] { --ab-private-glass: 1; }
+  :root, [data-style="standard"] { --ab-private-glass: 0; }
+  [data-style="glass"] { --ab-private-glass: 1; }
 
   /* Material presets. */
   :root, [data-material="regular"] { --ab-material-opacity: 0.55; --ab-material-blur: 12px; }
   [data-material="clear"] { --ab-material-opacity: 0.15; --ab-material-blur: 2px; }
 
   /* Derived tokens: redeclared at every boundary. */
-  :root, [data-theme], [data-design], [data-material], [data-transparency] {
+  :root, [data-theme], [data-style], [data-material], [data-transparency] {
     --ab-material-bar-fill: color-mix(in oklch,
       color-mix(in oklch, var(--ab-material-bar-tint)
         calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%), transparent)

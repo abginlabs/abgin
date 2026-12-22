@@ -2,7 +2,7 @@
    color with a ring of light round it. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .calendar {
+  [data-style="skeuo"] .calendar {
     padding: calc(var(--ab-space) * 4);
     /* The rim gives way in a narrow place, down to none, so seven days of full size still fit in a row. */
     padding-inline: clamp(0px, calc((100% - 7 * var(--ab-calendar-day)) / 2), calc(var(--ab-space) * 4));
@@ -11,11 +11,11 @@
     background-image: var(--sk-plate-image);
     box-shadow: var(--sk-plate);
   }
-  [data-design="skeuo"] .calendar-day:where([aria-current="date"]) {
+  [data-style="skeuo"] .calendar-day:where([aria-current="date"]) {
     background-color: var(--sk-well);
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] :where([aria-selected="true"]) > .calendar-day {
+  [data-style="skeuo"] :where([aria-selected="true"]) > .calendar-day {
     background-color: var(--sk-key);
     background-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
     box-shadow:

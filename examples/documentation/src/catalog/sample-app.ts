@@ -679,7 +679,7 @@ function startLoading(): void {
 
 // The look, the theme, the language and the motion, from Settings.
 function applySettings(): void {
-  html.dataset["design"] = settings.design;
+  html.dataset["style"] = settings.design;
   html.dataset["theme"] = settings.theme;
   if (settings.reduceMotion) html.dataset["motion"] = "reduced";
   else delete html.dataset["motion"];

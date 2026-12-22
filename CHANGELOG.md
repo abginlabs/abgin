@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### One switch for styles
+
+- **Breaking:** the attribute that picks a style is `data-style` now, in place of `data-design`
+  (`<html data-style="clay">`), with no old name kept. With a class prefix it is `data-ab-style`. In JavaScript,
+  `configure({ style })` and `resolve().style` take the place of `design`. `data-material` stays as it is: it picks
+  how thick Glass's glass is. This is the first step of [the Look Contract](docs/LOOK_CONTRACT.md).
+
 ### Buttons
 
 - More inside a button, in `button-extra.css`: a second line (`btn-sub`), a count (`btn-count`), a dot for something

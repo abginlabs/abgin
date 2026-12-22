@@ -56,7 +56,7 @@ const APPBAR = "/packages/css/dist/components/appbar.css";
 const GLASS_APPBAR = "/packages/css/dist/glass/appbar.css";
 const url = (name: string): string => `/packages/styles/dist/${name}.css`;
 const markup = (design: string, inner = SURFACES.map((s) => s.html).join("")): string =>
-  `<div data-design="${design}" id="region">${inner}<button type="button" class="btn btn-primary" id="button">Save</button></div>`;
+  `<div data-style="${design}" id="region">${inner}<button type="button" class="btn btn-primary" id="button">Save</button></div>`;
 
 /** One of the common components, and the optional ones the styles change most. */
 const KIT =
@@ -302,7 +302,7 @@ for (const name of styles) {
         await page.evaluate(
           ([html, design, scheme]) => {
             document.documentElement.dataset["theme"] = scheme;
-            document.body.innerHTML = `<div data-design="${design}" style="display: grid; grid-template-columns: repeat(8, 5.5rem); gap: 1rem; padding: 1rem">${html}</div>`;
+            document.body.innerHTML = `<div data-style="${design}" style="display: grid; grid-template-columns: repeat(8, 5.5rem); gap: 1rem; padding: 1rem">${html}</div>`;
           },
           [pieces.join(""), name, theme] as const,
         );
@@ -355,9 +355,9 @@ for (const name of styles) {
     }) => {
       const nav = `<nav class="navbar">Library</nav>`;
       const page_ =
-        `<div id="glass" data-design="glass">${nav}</div><div id="standard">${nav}</div>` +
-        `<div data-design="${name}">${nav}<div id="in-standard" data-design="standard">${nav}</div>` +
-        `<div id="in-glass" data-design="glass">${nav}</div></div>`;
+        `<div id="glass" data-style="glass">${nav}</div><div id="standard">${nav}</div>` +
+        `<div data-style="${name}">${nav}<div id="in-standard" data-style="standard">${nav}</div>` +
+        `<div id="in-glass" data-style="glass">${nav}</div></div>`;
       await open(page, [CSS.all, APPBAR, GLASS_APPBAR], page_);
       const without = { standard: await bar(page, "#standard"), glass: await bar(page, "#glass") };
       await open(page, [CSS.all, APPBAR, GLASS_APPBAR, url(name)], page_);
@@ -379,12 +379,12 @@ for (const name of styles) {
         const alone = await looks(
           page,
           [CSS.all, ...EXTRA],
-          `<div data-theme="${theme}"><div data-design="standard" id="look">${KIT}</div></div>`,
+          `<div data-theme="${theme}"><div data-style="standard" id="look">${KIT}</div></div>`,
         );
         const inside = await looks(
           page,
           [CSS.all, ...EXTRA, url(name)],
-          `<div data-theme="${theme}"><div data-design="${name}"><div data-design="standard" id="look">${KIT}</div></div></div>`,
+          `<div data-theme="${theme}"><div data-style="${name}"><div data-style="standard" id="look">${KIT}</div></div></div>`,
         );
         expect(inside).toEqual(alone);
       });
@@ -394,10 +394,10 @@ for (const name of styles) {
     for (const { title, css, around = "", attribute, system } of THEMED)
       test(`a Standard region inside it keeps a theme of your own, ${title}`, async ({ page }) => {
         if (system) await page.emulateMedia({ colorScheme: system });
-        const inner = `<div data-design="standard" id="look">${KIT}</div>`;
+        const inner = `<div data-style="standard" id="look">${KIT}</div>`;
         const wrap = (design: string): string => `<div ${around}><div ${attribute}${design}>${inner}</div></div>`;
         const alone = await looks(page, [CSS.all, ...EXTRA], wrap(""), css);
-        const inside = await looks(page, [CSS.all, ...EXTRA, url(name)], wrap(` data-design="${name}"`), css);
+        const inside = await looks(page, [CSS.all, ...EXTRA, url(name)], wrap(` data-style="${name}"`), css);
         expect(inside).toEqual(alone);
         // The theme does change what is compared.
         if (!around) expect(alone).not.toEqual(await looks(page, [CSS.all, ...EXTRA], wrap("")));
@@ -413,7 +413,7 @@ for (const prefix of ["", "ab-"])
     await open(
       page,
       prefix ? [CSS.prefixed, "/tests/browser/.generated/jelly.ab.css"] : [CSS.all, url("jelly")],
-      `<div data-${prefix}design="jelly" id="region">
+      `<div data-${prefix}style="jelly" id="region">
         <span class="${prefix}badge" id="badge">1</span><button class="${prefix}btn" id="press">Go</button>
       </div>`,
     );

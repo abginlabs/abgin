@@ -243,7 +243,7 @@ test("the composition fixture passes an accessibility audit in Standard Light an
     await page.locator("html").evaluate(
       (element, [theme, design, direction]) => {
         element.dataset["theme"] = theme;
-        element.dataset["design"] = design;
+        element.dataset["style"] = design;
         element.setAttribute("dir", direction);
       },
       [theme, design, direction] as const,
@@ -303,7 +303,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       ] as const;
       const setPalette = ([theme, design]: (typeof switches)[number][number]) => {
         root.dataset["theme"] = theme;
-        root.dataset["design"] = design;
+        root.dataset["style"] = design;
       };
       const read = (phase: string) => ({
         phase,

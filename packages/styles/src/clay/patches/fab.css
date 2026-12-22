@@ -2,7 +2,7 @@
    The button patch gives it its face and its squash. */
 
 @layer abgin.design {
-  [data-design="clay"] .fab {
+  [data-style="clay"] .fab {
     --ab-fab-shadow:
       calc(6px * var(--cl-sx)) calc(12px + 8px * var(--cl-sy)) 34px -8px
         color-mix(in oklch, var(--ab-btn-bg) 70%, transparent),

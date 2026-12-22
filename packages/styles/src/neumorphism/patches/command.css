@@ -2,17 +2,17 @@
    it, and the row Enter runs is pressed in, in the primary color. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .command-input {
+  [data-style="neumorphism"] .command-input {
     inline-size: calc(100% - var(--ab-command-padding) * 2);
     margin: var(--ab-command-padding) var(--ab-command-padding) 0;
     border-block-end-color: transparent;
     border-radius: var(--ab-radius-pill);
     box-shadow: var(--nm-sink);
   }
-  [data-design="neumorphism"] .command-input:focus {
+  [data-style="neumorphism"] .command-input:focus {
     box-shadow: var(--nm-sink);
   }
-  [data-design="neumorphism"] .command-item[aria-selected="true"] {
+  [data-style="neumorphism"] .command-item[aria-selected="true"] {
     --ab-private-command-item: transparent;
     background-image: var(--nm-dish);
     box-shadow: var(--nm-sink-xs);

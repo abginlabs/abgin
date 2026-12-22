@@ -49,7 +49,7 @@ body {
 }
 
 /* A picture behind the component in Glass, so the glass has something to show. */
-html[data-design="glass"] {
+html[data-style="glass"] {
   background:
     radial-gradient(55% 45% at 15% 10%, oklch(0.86 0.13 70), transparent 70%),
     radial-gradient(50% 50% at 90% 25%, oklch(0.74 0.15 310), transparent 70%),
@@ -58,7 +58,7 @@ html[data-design="glass"] {
   background-attachment: fixed;
 }
 
-html[data-design="glass"][data-theme="dark"] {
+html[data-style="glass"][data-theme="dark"] {
   background:
     radial-gradient(55% 45% at 15% 10%, oklch(0.5 0.13 50), transparent 70%),
     radial-gradient(50% 50% at 90% 25%, oklch(0.42 0.16 300), transparent 70%),

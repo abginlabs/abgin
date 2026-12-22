@@ -141,7 +141,7 @@ The [Prose stylesheet](../PROSE.md) styles scoped article content. The
 
 ## Rules that hold for all of them
 
-- **Markup.** Choose the design with `data-design`, theme with `data-theme`, and direction with `dir` on an ancestor
+- **Markup.** Choose the design with `data-style`, theme with `data-theme`, and direction with `dir` on an ancestor
   or component. Use the same classes in every configuration.
 - **Modifiers.** Pick one supported modifier per family. Supported modifiers compose in any order.
 - **Colors.** The semantic colors are `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, and

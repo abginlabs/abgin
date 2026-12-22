@@ -1,7 +1,7 @@
 /* Carousel, Skeuo: each slide sits in a recess cut into the plate. The arrows are buttons, with the buttons' look. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .carousel-item {
+  [data-style="skeuo"] .carousel-item {
     box-shadow: var(--sk-sink-sm);
   }
 }

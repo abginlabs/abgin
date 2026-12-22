@@ -2,18 +2,18 @@
    Every look is the same dish; the color says what it means. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .badge {
+  [data-style="neumorphism"] .badge {
     --ab-badge-bg: var(--nm-bg);
     --ab-badge-fg: var(--ab-badge-text, var(--ab-color-base-content));
     box-shadow: var(--nm-sink-sm);
     font-weight: var(--ab-weight-bold);
   }
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .badge {
+    [data-style="neumorphism"] .badge {
       --ab-badge-border: transparent;
     }
   }
-  [data-design="neumorphism"] .badge::before {
+  [data-style="neumorphism"] .badge::before {
     content: "";
     flex: none;
     inline-size: 0.45em;

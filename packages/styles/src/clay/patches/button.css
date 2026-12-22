@@ -3,11 +3,11 @@
    Pressed, it comes down to the page and squashes a little (--ab-press-squish), and bounces back when let go. */
 
 @layer abgin.design {
-  [data-design="clay"] .btn:not(.btn-square, .btn-circle) {
+  [data-style="clay"] .btn:not(.btn-square, .btn-circle) {
     --ab-btn-radius: var(--cl-pill);
   }
 
-  [data-design="clay"] .btn:not(.btn-ghost, .btn-link) {
+  [data-style="clay"] .btn:not(.btn-ghost, .btn-link) {
     --ab-private-btn-add: var(--cl-object);
     --ab-btn-border: transparent;
     background-image: var(--cl-face);
@@ -19,7 +19,7 @@
   }
 
   /* Plain and neutral: white clay with dark ink. */
-  [data-design="clay"]
+  [data-style="clay"]
     .btn.btn:not(
       .btn-primary,
       .btn-secondary,
@@ -38,7 +38,7 @@
   }
 
   /* Solid colors: a pill of the color, its top lit, its glow under it. */
-  [data-design="clay"]
+  [data-style="clay"]
     .btn.btn:is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(
       .btn-soft,
       .btn-outline,
@@ -50,32 +50,32 @@
   }
 
   /* Soft: a pastel pill, the label in the color. */
-  [data-design="clay"] .btn.btn-soft {
+  [data-style="clay"] .btn.btn-soft {
     --ab-btn-bg: var(--cl-tint, var(--cl-well));
     --cl-tone: var(--ab-btn-bg);
   }
 
   /* Outline: white clay with a ring and a label of the color. */
-  [data-design="clay"] .btn.btn-outline {
+  [data-style="clay"] .btn.btn-outline {
     --ab-btn-bg: var(--cl-white);
     --ab-btn-border: color-mix(in oklab, var(--ab-btn-text, var(--ab-color-border-strong)) 45%, transparent);
   }
 
   /* Ghost and link have no clay. */
-  [data-design="clay"] :is(.btn-ghost, .btn-link) {
+  [data-style="clay"] :is(.btn-ghost, .btn-link) {
     background-image: none;
   }
 
   /* A hover lifts it a little. */
   @media (hover: hover) {
-    [data-design="clay"] .btn.btn:not(.btn-ghost, .btn-link):hover:not(:disabled, [aria-disabled="true"]) {
+    [data-style="clay"] .btn.btn:not(.btn-ghost, .btn-link):hover:not(:disabled, [aria-disabled="true"]) {
       --cl-height: 1.35;
     }
   }
 
   /* Held down: it comes down to the page and squashes, flatter and wider, from the bottom. Let go, it bounces back on
      the bouncy spring (the transition above); going down is quick. */
-  [data-design="clay"] .btn.btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="clay"] .btn.btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]) {
     --cl-height: calc(1 - 0.7 * var(--ab-press-depth));
     --ab-private-btn-add: var(--cl-object);
     transform: scale(
@@ -89,18 +89,18 @@
   }
 
   /* A pressed toggle rests down, in the pastel of its color. */
-  [data-design="clay"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
+  [data-style="clay"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --cl-height: 0.3;
   }
 
   /* Disabled: almost flat, so it doesn't look pressable. */
-  [data-design="clay"] .btn.btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
+  [data-style="clay"] .btn.btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
     --cl-height: 0.2;
   }
 
   /* Forced colors: the system draws the button. */
   @media (forced-colors: active) {
-    [data-design="clay"] .btn {
+    [data-style="clay"] .btn {
       background-image: none;
     }
   }
@@ -109,7 +109,7 @@
 /* End bead: a white puffy bead with the icon in the button's color, standing on the pill; on a white button it is the
    pastel of the color. It comes down with the button. */
 @layer abgin.design {
-  [data-design="clay"] .btn-bead {
+  [data-style="clay"] .btn-bead {
     --ab-btn-bead-bg: var(--cl-white);
     --ab-btn-bead-fg: var(--ab-btn-text, var(--ab-color-primary));
     --ab-btn-bead-shadow:
@@ -120,26 +120,26 @@
         color-mix(in oklab, var(--ab-btn-color, var(--ab-color-primary)) 18%, transparent);
     background-image: var(--cl-face);
   }
-  [data-design="clay"]
+  [data-style="clay"]
     .btn:not(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error)
     > .btn-bead,
-  [data-design="clay"] .btn:is(.btn-soft, .btn-outline, .btn-ghost, .btn-link) > .btn-bead {
+  [data-style="clay"] .btn:is(.btn-soft, .btn-outline, .btn-ghost, .btn-link) > .btn-bead {
     --ab-btn-bead-bg: color-mix(in oklab, var(--ab-btn-color, var(--ab-color-primary)) 18%, var(--cl-white));
   }
 }
 
 /* Small things give more than big ones: a press squashes a tiny button further than a wide one. */
 @layer abgin.design {
-  [data-design="clay"] .btn-xs {
+  [data-style="clay"] .btn-xs {
     --cl-give: 1.4;
   }
-  [data-design="clay"] .btn-sm {
+  [data-style="clay"] .btn-sm {
     --cl-give: 1.2;
   }
-  [data-design="clay"] .btn-lg {
+  [data-style="clay"] .btn-lg {
     --cl-give: 0.8;
   }
-  [data-design="clay"] :is(.btn-xl, .btn-block) {
+  [data-style="clay"] :is(.btn-xl, .btn-block) {
     --cl-give: 0.6;
   }
 }

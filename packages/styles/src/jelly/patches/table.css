@@ -2,26 +2,26 @@
    tint of the primary color. */
 
 @layer abgin.design {
-  [data-design="jelly"] .table-scroll {
+  [data-style="jelly"] .table-scroll {
     border-radius: calc(var(--ab-radius-container) * 0.8);
   }
-  [data-design="jelly"] .table {
+  [data-style="jelly"] .table {
     background-color: transparent;
   }
-  [data-design="jelly"] .table > thead > tr > * {
+  [data-style="jelly"] .table > thead > tr > * {
     background-color: var(--jl-well);
   }
-  [data-design="jelly"] .table > tbody > tr[aria-selected="true"] > * {
+  [data-style="jelly"] .table > tbody > tr[aria-selected="true"] > * {
     background-color: color-mix(in oklab, var(--ab-color-primary) 12%, var(--jl-slab));
   }
-  [data-design="jelly"] .table > tbody > tr[aria-selected="true"] {
+  [data-style="jelly"] .table > tbody > tr[aria-selected="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));
   }
-  [data-design="jelly"] .table-zebra {
+  [data-style="jelly"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-primary) 4%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="jelly"] .table {
+    [data-style="jelly"] .table {
       --ab-table-border: CanvasText;
     }
   }

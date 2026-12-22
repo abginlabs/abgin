@@ -1,5 +1,5 @@
 /* What the gallery and its frames load: every component, every Glass patch, and the four styles of @abgin/styles.
-   Each language is scoped to its own data-design value, so all of them can be loaded at once. */
+   Each language is scoped to its own data-style value, so all of them can be loaded at once. */
 @import "@abgin/css/abgin.css";
 @import "@abgin/css/components/appbar.css";
 @import "@abgin/css/components/avatar.css";

@@ -1,11 +1,11 @@
 /* Accordion, Neumorphism: one raised slab, its sections parted by fine grooves. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .accordion {
+  [data-style="neumorphism"] .accordion {
     --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
   }
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .accordion-item:not(:first-child) {
+    [data-style="neumorphism"] .accordion-item:not(:first-child) {
       border-block-start-color: transparent;
       box-shadow: var(--nm-groove);
     }

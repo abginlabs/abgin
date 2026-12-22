@@ -27,7 +27,7 @@ const markup = (attributes: string, prefix: string): string => {
       const own = (n: string): string => (/^(row|grid)$/.test(n) ? n : `${prefix}${n}`);
       return `class="${names.split(/\s+/).map(own).join(" ")}"`;
     })
-    .replace(/data-(theme|design|surface)=/g, `data-${prefix}$1=`);
+    .replace(/data-(theme|style|surface)=/g, `data-${prefix}$1=`);
 };
 
 /** The custom properties the page's style sheets set (browsers do not list them alike in computed styles). */
@@ -119,7 +119,7 @@ for (const [design, theme, dir] of CONFIGURATIONS)
     test(`Tailwind output equals @abgin/css: ${design}, ${theme}, ${dir}${prefix ? ", prefix" : ""}`, async ({
       page,
     }) => {
-      const attributes = `data-theme="${theme}" data-design="${design}" dir="${dir}"`;
+      const attributes = `data-theme="${theme}" data-style="${design}" dir="${dir}"`;
       const html = markup(attributes, prefix);
       await open(page, [prefix ? CSS.prefixed : CSS.all], html);
       const custom = await customProperties(page);
@@ -148,7 +148,7 @@ for (const [style, theme, dir, prefix] of STYLE_CONFIGURATIONS)
   test(`Tailwind output equals @abgin/css with @abgin/styles: ${style}, ${theme}, ${dir}${prefix ? ", prefix" : ""}`, async ({
     page,
   }) => {
-    const html = markup(`data-theme="${theme}" data-design="${style}" dir="${dir}"`, prefix);
+    const html = markup(`data-theme="${theme}" data-style="${style}" dir="${dir}"`, prefix);
     const ab = prefix ? ".ab" : "";
     for (const min of ["", ".min"]) {
       const sheets = min
@@ -166,13 +166,13 @@ for (const [style, theme, dir, prefix] of STYLE_CONFIGURATIONS)
 
 // The conditions of the style sheets: preferences, forced colors, and a narrow viewport (container and media queries).
 const CONDITIONS = [
-  { name: "forced colors", attributes: 'data-theme="light" data-design="standard" dir="ltr"', forcedColors: true },
+  { name: "forced colors", attributes: 'data-theme="light" data-style="standard" dir="ltr"', forcedColors: true },
   {
     name: "reduced motion and more contrast",
-    attributes: 'data-theme="dark" data-design="glass" dir="rtl"',
+    attributes: 'data-theme="dark" data-style="glass" dir="rtl"',
     reduced: true,
   },
-  { name: "375 px", attributes: 'data-theme="light" data-design="glass" dir="ltr"', width: 375 },
+  { name: "375 px", attributes: 'data-theme="light" data-style="glass" dir="ltr"', width: 375 },
 ] as const;
 
 for (const condition of CONDITIONS)

@@ -2,10 +2,10 @@
    bouncy spring and stretches with a drag. The chosen label takes the primary color. */
 
 @layer abgin.design {
-  [data-design="clay"] .segmented {
+  [data-style="clay"] .segmented {
     --ab-segmented-inset: 0.3rem;
   }
-  [data-design="clay"] .segmented::before {
+  [data-style="clay"] .segmented::before {
     --cl-height: calc(0.8 - 0.6 * var(--ab-private-segmented-held, 0) * var(--ab-press-depth));
     --cl-tone: var(--ab-segmented-color, var(--cl-white));
     --ab-private-segmented-thumb-edge: var(--cl-object);
@@ -14,7 +14,7 @@
     /* Held, it gives a little; dragged, it stretches with the speed of the drag (engine.ts). */
     scale: calc(var(--cl-held) * var(--pack-stretch-x, 1)) calc(var(--cl-held) * var(--pack-stretch-y, 1));
   }
-  [data-design="clay"]
+  [data-style="clay"]
     .segmented:is(
       .segmented-primary,
       .segmented-secondary,
@@ -27,7 +27,7 @@
     )::before {
     background-image: var(--cl-face-strong);
   }
-  [data-design="clay"]
+  [data-style="clay"]
     .segmented:not(
       .segmented-primary,
       .segmented-secondary,
@@ -50,7 +50,7 @@
 /* The selection slides with a bounce: its leading edge runs on the bouncy spring, a little past the item it goes to,
    and the trailing edge catches up on the snappy one. */
 @layer abgin.design {
-  [data-design="clay"] .segmented::before {
+  [data-style="clay"] .segmented::before {
     transition:
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
       --ab-private-segmented-lead calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
@@ -68,14 +68,14 @@
    go there, and the thumb keeps the rest. */
 @layer abgin.design {
   @supports (anchor-scope: all) and (inline-size: abs(1px)) {
-    [data-design="clay"] .segmented {
+    [data-style="clay"] .segmented {
       transition:
         --ab-private-segmented-lead calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale))
           var(--ab-spring-bouncy),
         --ab-private-segmented-tail calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
           var(--ab-spring-snappy);
     }
-    [data-design="clay"] .segmented::before {
+    [data-style="clay"] .segmented::before {
       transition:
         opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
         --ab-private-segmented-held calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))

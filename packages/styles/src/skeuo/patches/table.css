@@ -2,32 +2,32 @@
    and a chosen row has a line of light down its start. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .table-scroll {
+  [data-style="skeuo"] .table-scroll {
     border-radius: var(--ab-radius-container);
     background-image: var(--sk-plate-image);
   }
-  [data-design="skeuo"] .table {
+  [data-style="skeuo"] .table {
     background-color: transparent;
     background-image: none;
   }
-  [data-design="skeuo"] .table > thead > tr > * {
+  [data-style="skeuo"] .table > thead > tr > * {
     background-color: var(--sk-well);
     font-size: 0.86em;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-shadow: var(--sk-engrave);
   }
-  [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] > * {
+  [data-style="skeuo"] .table > tbody > tr[aria-selected="true"] > * {
     background-color: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-plate-face));
   }
-  [data-design="skeuo"] .table > tbody > tr[aria-selected="true"] {
+  [data-style="skeuo"] .table > tbody > tr[aria-selected="true"] {
     color: color-mix(in oklab, var(--ab-color-base-content) var(--sk-ink-share), var(--ab-color-primary));
   }
-  [data-design="skeuo"] .table-zebra {
+  [data-style="skeuo"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--sk-well) 45%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .table {
+    [data-style="skeuo"] .table {
       --ab-table-border: CanvasText;
     }
   }

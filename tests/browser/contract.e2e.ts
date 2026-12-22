@@ -247,7 +247,7 @@ for (const design of ["standard", "glass"] as const)
           page,
           sheets,
           `<style>*, *::before, *::after { transition: none !important; animation: none !important }</style>
-           <div data-design="${design}" data-theme="${theme}" dir="${dir}" style="padding: 1rem">
+           <div data-style="${design}" data-theme="${theme}" dir="${dir}" style="padding: 1rem">
              <div id="host" style="inline-size: 40rem"></div>
            </div>`,
         );

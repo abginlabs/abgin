@@ -20,7 +20,7 @@
 @layer abgin.design {
   /* The two modes. Each says how much of a piece is opaque at its top, its middle and its bottom, how much of the page
      shows through a clear piece and a panel, and how much the page behind is blurred. */
-  [data-design="jelly"] {
+  [data-style="jelly"] {
     --jl-a-top: 0.86;
     --jl-a-mid: 0.93;
     --jl-a-low: 0.5;
@@ -30,8 +30,8 @@
     --jl-blur: blur(6px) saturate(1.8);
     --jl-panel-blur: blur(18px) saturate(1.5);
   }
-  [data-design="jelly"]:is([data-transparency="reduced"], [data-transparency="reduced"] *),
-  [data-design="jelly"] [data-transparency="reduced"] {
+  [data-style="jelly"]:is([data-transparency="reduced"], [data-transparency="reduced"] *),
+  [data-style="jelly"] [data-transparency="reduced"] {
     --jl-a-top: 1;
     --jl-a-mid: 1;
     --jl-a-low: 1;
@@ -43,7 +43,7 @@
   }
   /* Asked for less transparency, Jelly is opaque everywhere. */
   @media (prefers-reduced-transparency: reduce) {
-    [data-design="jelly"] {
+    [data-style="jelly"] {
       --jl-a-top: 1;
       --jl-a-mid: 1;
       --jl-a-low: 1;
@@ -56,8 +56,8 @@
   }
 
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
-  [data-design="jelly"],
-  [data-design="jelly"] [data-theme] {
+  [data-style="jelly"],
+  [data-style="jelly"] [data-theme] {
     /* The page, the panels on it, the wells set into them (grooves are the small, deeper ones: tracks, empty checks),
        and clear jelly, the color of plain pieces. In dark, panels and clear jelly are denser than in light, so light
        text on them stays readable over a bright page. */
@@ -177,7 +177,7 @@
 
   /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none). --jl-height
      says how strongly it glows on the page: a hover raises it, a press brings it down. */
-  [data-design="jelly"]
+  [data-style="jelly"]
     :where(
       .btn:not(.btn-ghost, .btn-link),
       .fab,
@@ -198,8 +198,8 @@
       .progress,
       .pagination :is(a, button)
     ),
-  [data-design="jelly"] :where(.toggle, .segmented, .tabbar)::before,
-  [data-design="jelly"] :where(.tabs-indicator) {
+  [data-style="jelly"] :where(.toggle, .segmented, .tabbar)::before,
+  [data-style="jelly"] :where(.tabs-indicator) {
     --jl-tone: var(--jl-clear);
     --jl-height: 1;
     --jl-deep: color-mix(in oklab, var(--jl-tone) 70%, oklch(16% 0.07 275));
@@ -246,7 +246,7 @@
     backdrop-filter: var(--jl-blur);
   }
   /* Small things keep a smaller glint. */
-  [data-design="jelly"] :where(.checkbox, .radio, .badge, .range, .progress) {
+  [data-style="jelly"] :where(.checkbox, .radio, .badge, .range, .progress) {
     --jl-glint-in: 0.42em;
     --jl-glint-down: 0.3em;
     --jl-glint: radial-gradient(
@@ -257,7 +257,7 @@
   }
   /* Where the letters fill most of the piece, the shine stays in the top quarter, clear of them, and the lighter end of
      the body starts under them. */
-  [data-design="jelly"] :where(.badge, .tabbar-badge, .chip) {
+  [data-style="jelly"] :where(.badge, .tabbar-badge, .chip) {
     --jl-body: linear-gradient(
       color-mix(in oklab, var(--jl-deep) calc(var(--jl-a-top) * 100%), transparent),
       color-mix(in oklab, var(--jl-tone) calc(var(--jl-a-mid) * 100%), transparent) 30% 78%,
@@ -272,7 +272,7 @@
     );
   }
 
-  [data-design="jelly"] {
+  [data-style="jelly"] {
     /* A chosen row (menus, lists, sidebars): a soft glow of the primary color around its edge. */
     --jl-chosen:
       0 0 0 1.5px color-mix(in oklab, var(--ab-color-primary) 22%, transparent),
@@ -488,8 +488,8 @@
 
   /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. Clear jelly with a little
      of the color in it; in dark, mixed into a quieter base so each color keeps its own hue. */
-  [data-design="jelly"],
-  [data-design="jelly"] :is([data-theme], [data-material]) {
+  [data-style="jelly"],
+  [data-style="jelly"] :is([data-theme], [data-material]) {
     /* The share of ink in each color as text: some, and in dark most of it, so it reads on the deep jelly too. Said
        again where a material starts (data-material on a bar, say): there Glass sets its
        own, and in this style they stay the style's. */
@@ -505,53 +505,53 @@
     --ab-private-ink-neutral: var(--jl-ink-all);
     --jl-tint-base: light-dark(var(--jl-clear), oklch(30% 0.04 278 / var(--jl-clear-a)));
   }
-  [data-design="jelly"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
+  [data-style="jelly"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-primary) 22%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-primary) 30%, var(--jl-tint-base))
     );
   }
-  [data-design="jelly"] [class*="-secondary"] {
+  [data-style="jelly"] [class*="-secondary"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-secondary) 22%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-secondary) 30%, var(--jl-tint-base))
     );
   }
-  [data-design="jelly"] [class*="-accent"] {
+  [data-style="jelly"] [class*="-accent"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-accent) 22%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-accent) 30%, var(--jl-tint-base))
     );
   }
-  [data-design="jelly"] [class*="-info"] {
+  [data-style="jelly"] [class*="-info"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-info) 22%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-info) 30%, var(--jl-tint-base))
     );
   }
-  [data-design="jelly"] [class*="-success"] {
+  [data-style="jelly"] [class*="-success"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-success) 22%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-success) 30%, var(--jl-tint-base))
     );
   }
-  [data-design="jelly"] [class*="-warning"] {
+  [data-style="jelly"] [class*="-warning"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-warning) 32%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-warning) 30%, var(--jl-tint-base))
     );
   }
-  [data-design="jelly"] [class*="-error"] {
+  [data-style="jelly"] [class*="-error"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-error) 22%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-error) 30%, var(--jl-tint-base))
     );
   }
   /* Warning text needs more ink than the other colors. */
-  [data-design="jelly"] [class*="-warning"] {
+  [data-style="jelly"] [class*="-warning"] {
     --jl-ink-share: 60%;
   }
-  [data-design="jelly"] [class*="-neutral"] {
+  [data-style="jelly"] [class*="-neutral"] {
     --jl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-neutral) 10%, var(--jl-clear)),
       color-mix(in oklab, var(--ab-color-neutral) 12%, var(--jl-tint-base))
@@ -559,7 +559,7 @@
   }
 
   /* Big panels carry the faint gloss on top. Weaker than any patch, so a panel that paints its own face keeps it. */
-  [data-design="jelly"]
+  [data-style="jelly"]
     :where(
       .card,
       .stat,

@@ -2,7 +2,7 @@
 // own. Two things would carry the style into it, and the build takes both away:
 //
 //   1. The style's rules. All of them sit in one gate, a rule in :where() that holds them by CSS nesting, and each
-//      one ends its subject with &: [data-design="clay"] .btn& styles a button only where the gate lets it, which is
+//      one ends its subject with &: [data-style="clay"] .btn& styles a button only where the gate lets it, which is
 //      not inside a region of another design within the style, unless the style starts again in there. The gate weighs
 //      nothing, so no rule weighs more than it did, and it is written once a file, not once a rule. Like Glass, it is
 //      exact for two levels of nesting.
@@ -63,8 +63,8 @@ function pseudoElementAt(selector: string): number {
 
 /** The selector of a region of the style, and of a region of any other design inside it. */
 export function regionOf(style: string): { region: string; other: string } {
-  const region = `[data-design="${style}"]`;
-  return { region, other: `${region} [data-design]:not(${region})` };
+  const region = `[data-style="${style}"]`;
+  return { region, other: `${region} [data-style]:not(${region})` };
 }
 
 /** The gate that holds the rules of the style: the elements they may style. */
@@ -157,7 +157,7 @@ export function gate(css: string, style: string): GatedCss {
           problems.push(`a rule outside the region: ${selector}`);
           return part;
         }
-        // The region's own compound: [data-design="clay"], [data-design="clay"][data-theme="dark"], and so on.
+        // The region's own compound: [data-style="clay"], [data-style="clay"][data-theme="dark"], and so on.
         const rest = selector.slice(region.length);
         const compound = rest.slice(0, compoundEnd(rest));
         const after = rest.slice(compound.length).trim();
@@ -238,7 +238,7 @@ export function resetOf(
   const neutrals = block(tokens, ":is(:root, [data-theme])");
   // The dials are worked out again on every region by @abgin/css itself, from --ab-roundness, --ab-density,
   // and --ab-gap-scale.
-  const dials = block(tokens, ":root, [data-design], [data-shape], [data-density]");
+  const dials = block(tokens, ":root, [data-style], [data-shape], [data-density]");
   const { other } = regionOf(style);
   const everywhere: string[] = [];
   const unthemed: string[] = [];

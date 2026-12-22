@@ -1,7 +1,7 @@
 /* Empty state, Jelly: the icon (or a picture) sits on a big jelly tinted tile. */
 
 @layer abgin.design {
-  [data-design="jelly"] .empty-state-icon {
+  [data-style="jelly"] .empty-state-icon {
     box-sizing: content-box;
     padding: calc(var(--ab-empty-state-icon) * 0.3);
     border-radius: calc(var(--ab-empty-state-icon) * 0.45);

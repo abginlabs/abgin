@@ -3,15 +3,15 @@
    lines. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .stat {
+  [data-style="skeuo"] .stat {
     /* The glow of the screen: one bright cyan in both looks, since the glass is dark in both. */
     --sk-lcd: oklch(86% 0.13 200);
   }
-  [data-design="skeuo"] .stat-plain {
+  [data-style="skeuo"] .stat-plain {
     --ab-stat-shadow: none;
     background-image: none;
   }
-  [data-design="skeuo"] .stat > div > dt {
+  [data-style="skeuo"] .stat > div > dt {
     font-size: calc(var(--ab-stat-label-size) * 0.88);
     font-weight: var(--ab-weight-bold);
     letter-spacing: 0.1em;
@@ -19,7 +19,7 @@
     text-shadow: var(--sk-engrave);
   }
   /* The screen. */
-  [data-design="skeuo"] .stat > div > dd:first-of-type {
+  [data-style="skeuo"] .stat > div > dd:first-of-type {
     justify-self: start;
     align-self: start;
     inline-size: fit-content;
@@ -41,11 +41,11 @@
     letter-spacing: 0.02em;
     text-shadow: 0 0 8px color-mix(in oklab, var(--sk-lcd) 60%, transparent);
   }
-  [data-design="skeuo"] .stat > div > dd:first-of-type small {
+  [data-style="skeuo"] .stat > div > dd:first-of-type small {
     color: color-mix(in oklab, var(--sk-lcd) 70%, var(--sk-screen));
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .stat > div > dd:first-of-type {
+    [data-style="skeuo"] .stat > div > dd:first-of-type {
       background: Canvas;
       box-shadow: none;
       color: CanvasText;

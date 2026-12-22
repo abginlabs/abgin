@@ -380,7 +380,7 @@ for (const design of ["standard", "glass", ...STYLES])
       await open(page, sheets, EVERYTHING);
       await page.locator("html").evaluate(
         (el, [d, t]) => {
-          el.setAttribute("data-design", d!);
+          el.setAttribute("data-style", d!);
           el.setAttribute("data-theme", t!);
         },
         [design, theme],

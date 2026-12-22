@@ -12,7 +12,7 @@
     initial-value: 0;
   }
 
-  [data-design="skeuo"] .tile {
+  [data-style="skeuo"] .tile {
     --sk-tone: var(--ab-private-tile-on);
     --sk-pad: var(--sk-key);
     --sk-inner: 0;
@@ -49,7 +49,7 @@
       var(--sk-click);
   }
   /* A colored pad is backlit: its face takes the color's light. */
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .tile:is(
       .tile-primary,
       .tile-secondary,
@@ -63,10 +63,10 @@
     --sk-pad: color-mix(in oklab, var(--ab-tile-color) 18%, var(--sk-key));
     --ab-tile-media-color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--ab-tile-color));
   }
-  [data-design="skeuo"] .tile-soft {
+  [data-style="skeuo"] .tile-soft {
     --sk-pad: var(--sk-tint, var(--sk-key));
   }
-  [data-design="skeuo"] .tile-outline {
+  [data-style="skeuo"] .tile-outline {
     box-shadow:
       inset 0 0 calc(14px * var(--sk-inner))
         color-mix(in oklab, var(--sk-tone) calc(var(--sk-inner) * 70%), transparent),
@@ -74,25 +74,25 @@
       var(--sk-object);
   }
 
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .tile:is(a, button, label):active:not(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0;
     transform: none;
   }
   /* Chosen: lit from inside. It stays down a little, as a latched pad. */
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .tile:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> input:checked)) {
     --sk-inner: 1;
     --sk-lit: 1;
     --sk-height: 0.5;
   }
-  [data-design="skeuo"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
+  [data-style="skeuo"] .tile:is(:disabled, [aria-disabled="true"], :has(> input:disabled)) {
     --sk-height: 0.4;
     --sk-inner: 0;
     --sk-lit: 0;
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .tile {
+    [data-style="skeuo"] .tile {
       background-image: none;
       text-shadow: none;
       translate: none;

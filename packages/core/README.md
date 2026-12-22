@@ -21,7 +21,7 @@ JavaScript, and these functions read and write the same attributes.
 
 | Attribute | Values | Default |
 |---|---|---|
-| `data-design` | `standard`, `glass` | `standard` |
+| `data-style` | `standard`, `glass` | `standard` |
 | `data-theme` | `light`, `dark`, `auto`, or a custom theme name | `auto` |
 | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` |
 | `data-material` | `regular`, `clear`, `frosted`, or a custom preset name | `regular` |
@@ -31,7 +31,7 @@ JavaScript, and these functions read and write the same attributes.
 ```ts
 import { configure, resolve, readPrefix } from "@abgin/core/config";
 
-configure({ theme: "dark", design: "glass" }); // writes data-theme and data-design on <html>
+configure({ theme: "dark", style: "glass" }); // writes data-theme and data-style on <html>
 configure({ theme: null }); // removes data-theme; the root inherits the default again
 
 const config = resolve(element, { prefix: readPrefix() });

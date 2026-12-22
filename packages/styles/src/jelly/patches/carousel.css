@@ -2,10 +2,10 @@
    they may float over a picture. */
 
 @layer abgin.design {
-  [data-design="jelly"] .carousel .btn {
+  [data-style="jelly"] .carousel .btn {
     --jl-clear: var(--jl-slab);
   }
-  [data-design="jelly"] .carousel-item {
+  [data-style="jelly"] .carousel-item {
     box-shadow: var(--jl-still);
   }
 }

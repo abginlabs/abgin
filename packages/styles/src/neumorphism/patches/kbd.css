@@ -1,14 +1,14 @@
 /* Keyboard key, Neumorphism: a little keycap standing on the page, with a shaded lip at the bottom. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .kbd {
+  [data-style="neumorphism"] .kbd {
     background-image: var(--nm-convex);
     box-shadow:
       var(--nm-raise-xs),
       inset 0 -2px 0 var(--nm-lo);
   }
   @media not (forced-colors: active) {
-    [data-design="neumorphism"] .kbd {
+    [data-style="neumorphism"] .kbd {
       border-color: transparent;
     }
   }

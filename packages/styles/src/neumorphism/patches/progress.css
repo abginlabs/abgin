@@ -1,17 +1,17 @@
 /* Progress, Neumorphism: a groove pressed into the page, and what is done glows in its color, lighter at its start. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .progress {
+  [data-style="neumorphism"] .progress {
     --ab-progress-track: var(--nm-bg);
     box-shadow: var(--nm-sink-xs);
   }
-  [data-design="neumorphism"] .progress::-webkit-progress-value {
+  [data-style="neumorphism"] .progress::-webkit-progress-value {
     background-image: linear-gradient(90deg, oklch(100% 0 0 / 0.25), transparent);
     box-shadow:
       inset 0 0 0 1px var(--ab-progress-text),
       0 0 10px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
   }
-  [data-design="neumorphism"] .progress::-moz-progress-bar {
+  [data-style="neumorphism"] .progress::-moz-progress-bar {
     background-image: linear-gradient(90deg, oklch(100% 0 0 / 0.25), transparent);
     box-shadow:
       inset 0 0 0 1px var(--ab-progress-text),

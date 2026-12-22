@@ -1,7 +1,7 @@
 /* Empty state, Clay: the icon (or a picture) sits on a big puffy pastel tile. */
 
 @layer abgin.design {
-  [data-design="clay"] .empty-state-icon {
+  [data-style="clay"] .empty-state-icon {
     box-sizing: content-box;
     padding: calc(var(--ab-empty-state-icon) * 0.3);
     border-radius: calc(var(--ab-empty-state-icon) * 0.45);

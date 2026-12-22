@@ -1,18 +1,18 @@
 /* Color well, Skeuo: a swatch of its color behind glass, set in a thin metal bezel; the chosen one has a ring of light. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .color-well {
+  [data-style="skeuo"] .color-well {
     --ab-private-color-well-edge:
       inset 0 0 0 1px oklch(0% 0 0 / 0.2), inset 0 2px 3px oklch(0% 0 0 / 0.25),
       inset 0 -8px 10px -6px oklch(100% 0 0 / 0.25);
   }
-  [data-design="skeuo"] .color-well:where([type="radio"])::after {
+  [data-style="skeuo"] .color-well:where([type="radio"])::after {
     box-shadow:
       var(--ab-private-color-well-edge),
       0 0 0 2px var(--sk-metal-mid),
       0 0 0 3px var(--sk-edge);
   }
-  [data-design="skeuo"] .color-well:where([type="color"]):not(:focus-visible) {
+  [data-style="skeuo"] .color-well:where([type="color"]):not(:focus-visible) {
     box-shadow:
       0 0 0 2px var(--sk-metal-mid),
       0 0 0 3px var(--sk-edge),

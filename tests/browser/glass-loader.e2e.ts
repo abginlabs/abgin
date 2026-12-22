@@ -18,7 +18,7 @@ for (const [name, markup] of [
   ["standard", '<button type="button" class="btn btn-primary" id="s1">Save changes</button>'],
   [
     "glass lite",
-    '<div data-design="glass" data-quality="lite"><button type="button" class="btn btn-primary" id="s1">Save changes</button></div>',
+    '<div data-style="glass" data-quality="lite"><button type="button" class="btn btn-primary" id="s1">Save changes</button></div>',
   ],
 ] as const) {
   test(`initial ${name} design: the loader stays idle, imports no engine, and creates no context`, async ({ page }) => {
@@ -95,15 +95,15 @@ test("design switching: standard drops layers at once, the engine stops after th
     const surface = document.getElementById("s1")!;
     await h.waitFor(() => loader.controller?.inspect(surface)?.path === "layer");
     const first = loader.controller;
-    region.dataset["design"] = "standard";
+    region.dataset["style"] = "standard";
     await Promise.resolve();
     const atOnce = surface.querySelector("[data-abgin-layer]") !== null;
     // Back to glass within the grace period: the same engine is reused.
     await new Promise((r) => setTimeout(r, 100));
-    region.dataset["design"] = "glass";
+    region.dataset["style"] = "glass";
     await h.waitFor(() => loader.controller?.inspect(surface)?.path === "layer");
     const reused = loader.controller === first;
-    region.dataset["design"] = "standard";
+    region.dataset["style"] = "standard";
     await h.waitFor(() => loader.state === "idle", 3000);
     const stopped = {
       controller: loader.controller,
@@ -111,7 +111,7 @@ test("design switching: standard drops layers at once, the engine stops after th
       layers: document.querySelectorAll("[data-abgin-layer]").length,
       marker: Symbol.for("abgin.glass") in document,
     };
-    region.dataset["design"] = "glass";
+    region.dataset["style"] = "glass";
     await h.waitFor(() => loader.controller?.inspect(surface)?.path === "layer", 3000);
     const restarted = { fresh: loader.controller !== first, color: h.dominant(h.layerPixel(surface)) };
     loader.close();
@@ -143,9 +143,9 @@ test("repeated toggling: no accumulation of engines, layers, observers, or liste
     const surface = document.getElementById("s1")!;
     await h.waitFor(() => loader.controller?.inspect(surface)?.path === "layer");
     for (let i = 0; i < 10; i++) {
-      region.dataset["design"] = "standard";
+      region.dataset["style"] = "standard";
       await h.frame();
-      region.dataset["design"] = "glass";
+      region.dataset["style"] = "glass";
       await h.frame();
     }
     await h.waitFor(() => loader.controller?.inspect(surface)?.path === "layer");
@@ -155,9 +155,9 @@ test("repeated toggling: no accumulation of engines, layers, observers, or liste
       surfaces: loader.controller?.stats().surfaces,
     };
     for (let i = 0; i < 5; i++) {
-      region.dataset["design"] = "standard";
+      region.dataset["style"] = "standard";
       await h.waitFor(() => loader.state === "idle", 3000);
-      region.dataset["design"] = "glass";
+      region.dataset["style"] = "glass";
       await h.waitFor(() => loader.controller?.inspect(surface)?.path === "layer", 3000);
     }
     const cycled = { layers: document.querySelectorAll("[data-abgin-layer]").length, observers: h.counts().observers };

@@ -47,7 +47,7 @@ npm run dev
 
 Open `http://127.0.0.1:4314/`. Select **Open the draft** to navigate to the release notes on the same page.
 The link uses `btn btn-primary`, `style.css` imports `@abgin/css/standard.css`, and the page sets
-`data-design="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
+`data-style="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
 HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the install with `npm ci`.
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
@@ -215,7 +215,7 @@ await app.ready;
 Set theme, direction, and design independently on the root element or a subtree.
 
 ```html
-<html data-theme="auto" dir="rtl" data-design="standard">
+<html data-theme="auto" dir="rtl" data-style="standard">
 <section data-theme="dark">…</section>
 ```
 
@@ -223,10 +223,10 @@ Two dials work the same way. `data-shape` (`square`, `soft`, `regular`, `round`)
 rounder, and `data-density` (`compact`, `regular`, `roomy`) makes controls and gaps smaller or larger:
 
 ```html
-<html data-design="glass" data-shape="round" data-density="compact">
+<html data-style="glass" data-shape="round" data-density="compact">
 ```
 
-`configure({ theme, direction, design, shape, density })` from `@abgin/core/config` writes them. See
+`configure({ theme, direction, style, shape, density })` from `@abgin/core/config` writes them. See
 [Design languages](DESIGN_LANGUAGES.md) for what each language and dial does. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
@@ -238,7 +238,7 @@ text colors, the dark version, and the glass floors, and checks the contrast. Pu
 
 ## 5. Glass
 
-For Glass, keep the markup and add `data-design="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
+For Glass, keep the markup and add `data-style="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
 or add `languages: glass` to the Tailwind plugin's options. CSS Glass works without JavaScript. To opt in to the GPU renderer
 with the standalone bundle, call `start()` with the Glass option.
 

@@ -1,7 +1,7 @@
 /* Search field, Clay: a pill-shaped well pressed into the clay; the magnifier in the soft ink. */
 
 @layer abgin.design {
-  [data-design="clay"] .search-icon {
+  [data-style="clay"] .search-icon {
     color: var(--ab-private-field-muted, var(--cl-soft-ink));
   }
 }

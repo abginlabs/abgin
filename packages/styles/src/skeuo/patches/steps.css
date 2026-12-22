@@ -2,18 +2,18 @@
    are lit in their color; the ones to come are dark. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .steps > li::before {
+  [data-style="skeuo"] .steps > li::before {
     border-color: transparent;
     box-shadow: var(--sk-sink-sm);
   }
-  [data-design="skeuo"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+  [data-style="skeuo"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
     background-image: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.4), transparent 70%);
     box-shadow:
       inset 0 0 0 1px oklch(0% 0 0 / 0.15),
       0 0 10px color-mix(in oklab, var(--ab-steps-color) 60%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="skeuo"] .steps > li::before {
+    [data-style="skeuo"] .steps > li::before {
       border-color: CanvasText;
       background-image: none;
     }

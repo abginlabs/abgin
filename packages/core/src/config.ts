@@ -20,7 +20,7 @@ export type Shape = "square" | "soft" | "regular" | "round";
 /** The density dial (D-113): control heights, padding, and spacing, a step down or up. */
 export type Density = "compact" | "regular" | "roomy";
 
-export type Dimension = "design" | "theme" | "shape" | "density" | "quality" | "material" | "transparency" | "motion";
+export type Dimension = "style" | "theme" | "shape" | "density" | "quality" | "material" | "transparency" | "motion";
 
 export const BUILT_IN_DESIGNS: readonly Design[] = ["standard", "glass"];
 export const SHAPES: readonly Shape[] = ["square", "soft", "regular", "round"];
@@ -32,7 +32,7 @@ export const BUILT_IN_MATERIALS: readonly MaterialName[] = ["regular", "clear", 
 
 /** Values in effect when no element sets an attribute. */
 export const DEFAULTS: Readonly<{
-  design: Design;
+  style: Design;
   theme: ThemeName;
   shape: Shape;
   density: Density;
@@ -40,7 +40,7 @@ export const DEFAULTS: Readonly<{
   material: MaterialName;
   direction: Direction;
 }> = Object.freeze({
-  design: "standard",
+  style: "standard",
   theme: "auto",
   shape: "regular",
   density: "regular",
@@ -85,7 +85,7 @@ export interface ResolveOptions {
 }
 
 export interface ResolvedConfig {
-  design: Design;
+  style: Design;
   /** The nearest `data-theme` value (`auto` when none); see `colorScheme` for the scheme in effect. */
   theme: ThemeName;
   /** `light` or `dark` for built-in themes (`auto` follows the system); `null` for a custom theme. */
@@ -195,7 +195,7 @@ export function resolve(node: ConfigNode, options: ResolveOptions = {}): Resolve
   const colorScheme =
     theme === "light" || theme === "dark" ? theme : theme === "auto" ? (media(MEDIA.dark) ? "dark" : "light") : null;
   return {
-    design: nearest(node, attributeName("design", prefix), isName) ?? DEFAULTS.design,
+    style: nearest(node, attributeName("style", prefix), isName) ?? DEFAULTS.style,
     theme,
     colorScheme,
     shape: nearest(node, attributeName("shape", prefix), isShape) ?? DEFAULTS.shape,
@@ -219,7 +219,7 @@ export interface ConfigTarget {
 
 /** `null` removes the attribute (the element then inherits); omitted dimensions are left unchanged. */
 export interface ConfigureOptions {
-  design?: Design | null;
+  style?: Design | null;
   theme?: ThemeName | null;
   shape?: Shape | null;
   density?: Density | null;
@@ -237,7 +237,7 @@ export interface ConfigureTarget {
 }
 
 const CONFIGURABLE: readonly (keyof ConfigureOptions)[] = [
-  "design",
+  "style",
   "theme",
   "shape",
   "density",

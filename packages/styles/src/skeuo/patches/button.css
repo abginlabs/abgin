@@ -4,12 +4,12 @@
    travels 2px down, its side shrinks to 1px and a shade falls inside, then it clicks back on the firm spring. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .btn:not(.btn-square, .btn-circle) {
+  [data-style="skeuo"] .btn:not(.btn-square, .btn-circle) {
     --ab-btn-radius: var(--sk-pill);
   }
 
   /* Bold capitals, set a little smaller and spaced out, as printed on hardware, on one line. */
-  [data-design="skeuo"] .btn {
+  [data-style="skeuo"] .btn {
     font-size: calc(var(--ab-btn-font-size) * 0.86);
     font-weight: var(--ab-weight-bold);
     letter-spacing: 0.12em;
@@ -17,7 +17,7 @@
     white-space: nowrap;
   }
 
-  [data-design="skeuo"] .btn:not(.btn-ghost, .btn-link) {
+  [data-style="skeuo"] .btn:not(.btn-ghost, .btn-link) {
     --ab-private-btn-add: var(--sk-object);
     --ab-btn-border: transparent;
     --ab-btn-bg: transparent;
@@ -31,7 +31,7 @@
   }
 
   /* Colored: a lit key. The label glows in the color (with enough ink to read), the ring of light runs round it. */
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     .btn.btn:is(
       .btn-primary,
       .btn-secondary,
@@ -50,14 +50,14 @@
   }
 
   /* Soft: the color's light in the face, the label in the color. */
-  [data-design="skeuo"] .btn.btn-soft {
+  [data-style="skeuo"] .btn.btn-soft {
     --ab-btn-fg: var(--ab-btn-text, var(--sk-ink));
     background-image:
       var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-tint, var(--sk-key)), var(--sk-tint, var(--sk-key)));
   }
 
   /* Outline: a line of the color round the key, no glow. */
-  [data-design="skeuo"] .btn.btn-outline {
+  [data-style="skeuo"] .btn.btn-outline {
     --ab-btn-fg: var(--ab-btn-text, var(--sk-ink));
     /* On the dark plate the pale text color made a faint line: there the line is the color itself, at full strength. */
     --ab-btn-border: light-dark(
@@ -67,18 +67,18 @@
   }
 
   /* Ghost and link are printed on the plate: no key. */
-  [data-design="skeuo"] :is(.btn-ghost, .btn-link) {
+  [data-style="skeuo"] :is(.btn-ghost, .btn-link) {
     background-image: none;
     text-shadow: var(--sk-engrave);
   }
 
   /* Held down, and a toggle that is on, rests down. */
-  [data-design="skeuo"] .btn.btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]),
-  [data-design="skeuo"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
+  [data-style="skeuo"] .btn.btn:not(.btn-ghost, .btn-link):active:not(:disabled, [aria-disabled="true"]),
+  [data-style="skeuo"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --sk-height: 0;
   }
   /* A toggle that is on lights up, in its color or primary. */
-  [data-design="skeuo"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
+  [data-style="skeuo"] .btn.btn:not(.btn-ghost, .btn-link)[aria-pressed="true"] {
     --sk-tone: var(--ab-btn-color, var(--ab-color-primary));
     --sk-lit: 1;
     --ab-btn-fg: var(--ab-btn-text, color-mix(in oklab, var(--sk-ink) 40%, var(--ab-color-primary)));
@@ -86,13 +86,13 @@
 
   /* The ring of light is its line. Forced colors keep the base ring, as the light is gone there. */
   @media not (forced-colors: active) {
-    [data-design="skeuo"] .btn:not(.btn-ghost, .btn-link)[aria-pressed="true"]::after {
+    [data-style="skeuo"] .btn:not(.btn-ghost, .btn-link)[aria-pressed="true"]::after {
       display: none;
     }
   }
 
   /* A ghost toggle that is on sits in a slot cut into the plate, its label lit. */
-  [data-design="skeuo"] .btn.btn-ghost[aria-pressed="true"] {
+  [data-style="skeuo"] .btn.btn-ghost[aria-pressed="true"] {
     --ab-private-state-mix: 0%;
     --ab-btn-fg: var(--ab-btn-text, color-mix(in oklab, var(--sk-ink) 40%, var(--ab-color-primary)));
     background-color: var(--sk-well);
@@ -100,7 +100,7 @@
   }
 
   /* Disabled: a dead key, flat and dim, unlit. */
-  [data-design="skeuo"] .btn.btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
+  [data-style="skeuo"] .btn.btn:is(:disabled, [aria-disabled="true"]):not(.btn-ghost, .btn-link) {
     --sk-height: 0.5;
     --sk-lit: 0;
     text-shadow: none;
@@ -108,7 +108,7 @@
 
   /* Forced colors: the system draws the button. */
   @media (forced-colors: active) {
-    [data-design="skeuo"] .btn {
+    [data-style="skeuo"] .btn {
       background-image: none;
       text-shadow: none;
       translate: none;
@@ -119,7 +119,7 @@
 /* End bead: a small round metal key set into the button's cap, with the icon glowing in the button's color. It goes
    down with the button. */
 @layer abgin.design {
-  [data-design="skeuo"] .btn-bead {
+  [data-style="skeuo"] .btn-bead {
     --sk-height: 0.5;
     --sk-tone: var(--ab-btn-color, var(--ab-color-primary));
     --ab-btn-bead-bg: transparent;

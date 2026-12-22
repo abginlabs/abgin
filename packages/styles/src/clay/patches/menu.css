@@ -2,7 +2,7 @@
    its edge. */
 
 @layer abgin.design {
-  [data-design="clay"]
+  [data-style="clay"]
     .menu-item:is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-checked="true"]) {
     --ab-private-item: color-mix(in oklab, var(--ab-menu-color, var(--ab-color-primary)) 14%, var(--cl-slab));
     box-shadow: var(--cl-chosen);
@@ -12,7 +12,7 @@
       var(--ab-menu-color, var(--ab-color-primary))
     );
   }
-  [data-design="clay"]
+  [data-style="clay"]
     .menu-item:is(
       [aria-current]:not([aria-current="false"]),
       [aria-selected="true"],

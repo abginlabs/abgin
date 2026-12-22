@@ -2,7 +2,7 @@
    chosen item is tinted with the primary color, with a soft glow of it. */
 
 @layer abgin.design {
-  [data-design="jelly"] .command-input {
+  [data-style="jelly"] .command-input {
     inline-size: calc(100% - var(--ab-command-padding) * 2);
     margin: var(--ab-command-padding) var(--ab-command-padding) 0;
     border-block-end-color: transparent;
@@ -10,10 +10,10 @@
     background-color: var(--jl-well);
     box-shadow: var(--jl-sink);
   }
-  [data-design="jelly"] .command-input:focus {
+  [data-style="jelly"] .command-input:focus {
     box-shadow: var(--jl-sink);
   }
-  [data-design="jelly"] .command-item[aria-selected="true"] {
+  [data-style="jelly"] .command-item[aria-selected="true"] {
     --ab-private-command-item: color-mix(in oklab, var(--ab-color-primary) 14%, var(--jl-slab));
     box-shadow: var(--jl-chosen);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--ab-color-primary));

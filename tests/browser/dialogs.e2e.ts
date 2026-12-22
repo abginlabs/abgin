@@ -725,7 +725,7 @@ test.describe("action sheet", () => {
         return style.backdropFilter || style.getPropertyValue("-webkit-backdrop-filter");
       });
     await page.evaluate(() => {
-      document.documentElement.setAttribute("data-design", "glass");
+      document.documentElement.setAttribute("data-style", "glass");
     });
     expect(await filter()).not.toBe("none");
     await page.evaluate(() => {

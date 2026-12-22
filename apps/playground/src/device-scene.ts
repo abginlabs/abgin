@@ -3,7 +3,7 @@
 
 const parameters = new URLSearchParams(location.search);
 const root = document.documentElement;
-root.dataset["design"] = parameters.get("design") === "glass" ? "glass" : "standard";
+root.dataset["style"] = parameters.get("design") === "glass" ? "glass" : "standard";
 if (parameters.get("transparency") === "reduced") root.dataset["transparency"] = "reduced";
 
 export interface Scene {

@@ -2,7 +2,7 @@
    button patch gives it its body and its squash. */
 
 @layer abgin.design {
-  [data-design="jelly"] .fab {
+  [data-style="jelly"] .fab {
     --jl-height: 1.6;
     --ab-fab-shadow: 0 0 transparent;
   }

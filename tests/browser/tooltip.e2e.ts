@@ -174,7 +174,7 @@ for (const design of ["standard", "neumorphism", "clay", "jelly", "skeuo"] as co
     await overlayPage(
       page,
       sheets,
-      `<div data-design="${design}">${TIP()}<span class="tooltip tooltip-primary" id="p" popover="manual" role="tooltip">Primary</span></div>`,
+      `<div data-style="${design}">${TIP()}<span class="tooltip tooltip-primary" id="p" popover="manual" role="tooltip">Primary</span></div>`,
       { motion: true },
     );
     await mountRoot(page, "tooltip");
@@ -212,7 +212,7 @@ test("with reduced motion it is just there, in every style", async ({ page }) =>
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const design of ["standard", "jelly", "skeuo"]) {
     const sheets = design === "standard" ? [CSS.all] : [CSS.all, `/packages/styles/dist/${design}.css`];
-    await overlayPage(page, sheets, `<div data-design="${design}">${TIP()}</div>`, { motion: true });
+    await overlayPage(page, sheets, `<div data-style="${design}">${TIP()}</div>`, { motion: true });
     await mountRoot(page, "tooltip");
     await focus(page);
     expect(await isOpen(page, "t"), design).toBe(true);

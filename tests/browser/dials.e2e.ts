@@ -29,7 +29,7 @@ async function measure(
 for (const design of ["standard", "glass"]) {
   test.describe(design, () => {
     test("data-shape scales the radii, from square to twice the built-in ones", async ({ page }) => {
-      await open(page, [CSS.all], `<div data-design="${design}">${PARTS}</div>`);
+      await open(page, [CSS.all], `<div data-style="${design}">${PARTS}</div>`);
       const region = page.locator("body > div");
       const base = await measure(page);
       expect(base.btn).toBe(8);
@@ -49,7 +49,7 @@ for (const design of ["standard", "glass"]) {
     });
 
     test("data-density moves control heights a step down or up", async ({ page }) => {
-      await open(page, [CSS.all], `<div data-design="${design}">${PARTS}</div>`);
+      await open(page, [CSS.all], `<div data-style="${design}">${PARTS}</div>`);
       const region = page.locator("body > div");
       const base = await measure(page);
       expect(base.height).toBe(40);
@@ -86,10 +86,10 @@ test("each region follows its own dials", async ({ page }) => {
 });
 
 test("a design pack may set the dials, and the application's attribute wins", async ({ page }) => {
-  await open(page, [CSS.standard], `<div data-design="puffy" id="pack">${PARTS}</div>`);
+  await open(page, [CSS.standard], `<div data-style="puffy" id="pack">${PARTS}</div>`);
   await page.evaluate(() => {
     const style = document.createElement("style");
-    style.textContent = `@layer abgin.design { [data-design="puffy"] { --ab-roundness: 2; --ab-density: 1; } }`;
+    style.textContent = `@layer abgin.design { [data-style="puffy"] { --ab-roundness: 2; --ab-density: 1; } }`;
     document.head.append(style);
   });
   expect(await measure(page)).toMatchObject({ btn: 16, height: 44 });

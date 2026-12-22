@@ -1,7 +1,7 @@
 /* Drawer, Skeuo: a raised plate with a bevel that slides in from the side, its corners machined like the others. */
 
 @layer abgin.design {
-  [data-design="skeuo"] .drawer {
+  [data-style="skeuo"] .drawer {
     --ab-drawer-radius: var(--ab-radius-container);
   }
 }

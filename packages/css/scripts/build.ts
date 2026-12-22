@@ -296,7 +296,7 @@ ${indent(springs(model.system))}
   }
   /* Dials (D-113): --ab-roundness scales the radii and --ab-density moves spacing, control heights, and padding a step
      at a time. Worked out again wherever a design or a dial can change them, so each region follows its own values. */
-  :root, [data-design], [data-shape], [data-density] {
+  :root, [data-style], [data-shape], [data-density] {
 ${indent(dialDeclarations(model.system))}
   }
   /* Direction (DESIGN_TOKENS.md, direction tokens): explicit values by attribute and inheritance. Only automatic direction
@@ -425,7 +425,7 @@ ${floors.map((suffix) => `    --ab-material-legibility-floor${suffix}: var(--ab-
 
 @layer abgin.design {
   /* Labels in the full text color on glass, muted text and control borders too; semantic text takes its share. */
-  [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-design], [data-transparency]) {
+  [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-style], [data-transparency]) {
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share(MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share(BORDER_STRONG)}, var(--ab-color-base-100));
 ${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: calc(var(--ab-private-ink-${role}-base) + var(--ab-private-${name}-ink-${role}) * var(--ab-private-gw));`).join("\n")}
@@ -539,8 +539,8 @@ ${declarations(model.material, (t) => t.path.startsWith("material.")).replace(/^
 ${themeBlocks(model, glassTextTokens)}
   /* Design switch: a weight and a space toggle (empty = on, initial = off). Any other design, Standard or a pack,
      turns Glass off for its subtree (D-113). */
-  :root, [data-design]:not([data-design="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; }
-  [data-design="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
+  :root, [data-style]:not([data-style="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; }
+  [data-style="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
   /* Material presets (data-material); custom presets set the same properties. */
 ${presets
   .filter((name) => !(NARROW_PRESETS as readonly string[]).includes(name))
@@ -557,16 +557,16 @@ ${presets
   }
   /* Forced colors removes every glass effect. */
   @media (forced-colors: active) {
-    :root, [data-design] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
+    :root, [data-style] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
   }
   /* Without backdrop-filter the tint carries legibility alone. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root, [data-material] { --ab-material-opacity: 0.88; }
   }
-${surfaceTokenRules(":root, [data-theme], [data-design], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
+${surfaceTokenRules(":root, [data-theme], [data-style], [data-material], [data-transparency], ", surfaceBoundaries, largeBoundaries)}
   /* Text that lies on the page itself, over whatever picture is there: a halo in the page's color carries it. On a plain
      page the halo can't be seen. A surface has its own fill, so its text needs none. */
-  :root, [data-theme], [data-design] {
+  :root, [data-theme], [data-style] {
     --ab-private-text-halo: var(--ab-private-if-glass) ${textHalo};
     --ab-text-halo: var(--ab-private-text-halo);
     /* Quiet text can't also be gray there: size and weight keep it quiet. */
@@ -588,7 +588,7 @@ ${surfaceShapeRules(surfaceBoundaries)}
 }
 
 @layer abgin.design {
-${glassTextRules(":root, [data-theme], [data-design], [data-transparency]")}
+${glassTextRules(":root, [data-theme], [data-style], [data-transparency]")}
   /* The engine draws this surface's material itself: a member of a glass group's shared layer, or a morphing
      surface (D-76). The CSS material would double it, so it is hidden through properties that never transition
      (no transition starts, D-61); the focus halo stays. */
@@ -659,8 +659,8 @@ export function glassSlotRules(entries: readonly SurfaceEntry[]): string {
     `color-mix(in oklab, var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-${thickness}-thickness)) * 100%), transparent)`;
   // Only where Glass is the nearest design: a surface inside another pack keeps the slots that pack set, unless a
   // glass region sits between them. (Exact for two levels of nesting; @scope would make it exact for any depth.)
-  const pack = '[data-design]:not([data-design="glass"], [data-design="standard"])';
-  const gate = `:where(:not(${pack}, ${pack} *), ${pack} [data-design="glass"], ${pack} [data-design="glass"] *)`;
+  const pack = '[data-style]:not([data-style="glass"], [data-style="standard"])';
+  const gate = `:where(:not(${pack}, ${pack} *), ${pack} [data-style="glass"], ${pack} [data-style="glass"] *)`;
   const rules: string[] = [];
   const overlays = of("overlay");
   if (overlays)

@@ -2,31 +2,31 @@
    grooves. A selected row is pressed in, in the primary color. */
 
 @layer abgin.design {
-  [data-design="neumorphism"] .table-scroll {
+  [data-style="neumorphism"] .table-scroll {
     border-radius: calc(var(--ab-radius-container) * 0.8);
   }
-  [data-design="neumorphism"] .table {
+  [data-style="neumorphism"] .table {
     --ab-table-border: transparent;
     background-color: transparent;
   }
-  [data-design="neumorphism"] .table > thead {
+  [data-style="neumorphism"] .table > thead {
     box-shadow: var(--nm-sink-xs);
   }
-  [data-design="neumorphism"] .table > tbody > tr + tr {
+  [data-style="neumorphism"] .table > tbody > tr + tr {
     box-shadow: var(--nm-groove);
   }
-  [data-design="neumorphism"] .table > tbody > tr[aria-selected="true"] {
+  [data-style="neumorphism"] .table > tbody > tr[aria-selected="true"] {
     box-shadow: var(--nm-sink-sm);
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-primary), var(--ab-color-primary));
   }
-  [data-design="neumorphism"] .table > tbody > tr[aria-selected="true"] > * {
+  [data-style="neumorphism"] .table > tbody > tr[aria-selected="true"] > * {
     background-color: transparent;
   }
-  [data-design="neumorphism"] .table-zebra {
+  [data-style="neumorphism"] .table-zebra {
     --ab-private-table-zebra: color-mix(in oklab, var(--ab-color-base-content) 3%, transparent);
   }
   @media (forced-colors: active) {
-    [data-design="neumorphism"] .table {
+    [data-style="neumorphism"] .table {
       --ab-table-border: CanvasText;
     }
   }

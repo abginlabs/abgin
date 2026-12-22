@@ -58,7 +58,7 @@ test("root controls change theme, direction, and design through configure()", as
 
   expect(await primary.evaluate((el) => getComputedStyle(el).backdropFilter)).toBe("none");
   await page.getByLabel("glass (CSS lite)").check();
-  await expect(root).toHaveAttribute("data-design", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   expect(await primary.evaluate((el) => getComputedStyle(el).backdropFilter)).toMatch(/blur\(/);
   await expect(page.locator("#resolved")).toContainText(/standard-in-glass\s+design=standard/);
 });

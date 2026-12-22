@@ -15,8 +15,8 @@
 */
 @layer abgin.design {
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
-  [data-design="skeuo"],
-  [data-design="skeuo"] [data-theme] {
+  [data-style="skeuo"],
+  [data-style="skeuo"] [data-theme] {
     /* The chassis (the page), from its top to its bottom; the plates fixed on it; the face of a key. */
     --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(39% 0.026 278));
     --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(29% 0.02 278));
@@ -146,8 +146,8 @@
   /* The share of ink in each color as text, so it reads. On slate the colors are bright, but a key face is not dark:
      there they take a good share of the light ink. Said again where a material starts (data-material on a bar, say):
      there Glass sets its own, and in this style they stay the style's. */
-  [data-design="skeuo"],
-  [data-design="skeuo"] :is([data-theme], [data-material]) {
+  [data-style="skeuo"],
+  [data-style="skeuo"] :is([data-theme], [data-material]) {
     --ab-private-ink-primary: calc(30% + 30% * var(--ab-private-dark));
     --ab-private-ink-secondary: calc(45% + 15% * var(--ab-private-dark));
     --ab-private-ink-accent: calc(20% + 43% * var(--ab-private-dark));
@@ -162,7 +162,7 @@
   /* A key, built on the element from its own color (--sk-tone, the light it shows when it is on). --sk-height is how
      far it stands up: 1 up, 0 all the way down (2px lower, its side down to 1px, a shade inside). --sk-lit lights it:
      the label glows in the tone and a ring of light runs round the cap. */
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     :where(
       .btn:not(.btn-ghost, .btn-link),
       .fab,
@@ -176,8 +176,8 @@
       .btn-bead,
       .pagination :is(a, button)
     ),
-  [data-design="skeuo"] :where(.toggle, .segmented, .tabbar)::before,
-  [data-design="skeuo"] :where(.tabs-indicator) {
+  [data-style="skeuo"] :where(.toggle, .segmented, .tabbar)::before,
+  [data-style="skeuo"] :where(.tabs-indicator) {
     --sk-tone: var(--ab-color-primary);
     --sk-height: 1;
     --sk-lit: 0;
@@ -205,7 +205,7 @@
       color calc(80ms * var(--ab-motion-scale)) linear, text-shadow calc(80ms * var(--ab-motion-scale)) linear;
   }
 
-  [data-design="skeuo"] {
+  [data-style="skeuo"] {
     /* How far a key reaches below its box as it stands: its side, and how far it has sunk. A key inside a field keeps
        this much more room under it, so its side clears the field's line too. */
     --sk-key-depth: 3px;
@@ -415,34 +415,34 @@
 
   /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows. A key face with a little of the
      color's light in it. */
-  [data-design="skeuo"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
+  [data-style="skeuo"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
     --sk-tint: color-mix(in oklab, var(--ab-color-primary) 10%, var(--sk-key));
   }
-  [data-design="skeuo"] [class*="-secondary"] {
+  [data-style="skeuo"] [class*="-secondary"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-secondary) 10%, var(--sk-key));
   }
-  [data-design="skeuo"] [class*="-accent"] {
+  [data-style="skeuo"] [class*="-accent"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-accent) 10%, var(--sk-key));
   }
-  [data-design="skeuo"] [class*="-info"] {
+  [data-style="skeuo"] [class*="-info"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-info) 10%, var(--sk-key));
   }
-  [data-design="skeuo"] [class*="-success"] {
+  [data-style="skeuo"] [class*="-success"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-success) 10%, var(--sk-key));
   }
-  [data-design="skeuo"] [class*="-warning"] {
+  [data-style="skeuo"] [class*="-warning"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-warning) 13%, var(--sk-key));
     --sk-ink-share: 60%;
   }
-  [data-design="skeuo"] [class*="-error"] {
+  [data-style="skeuo"] [class*="-error"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-error) 10%, var(--sk-key));
   }
-  [data-design="skeuo"] [class*="-neutral"] {
+  [data-style="skeuo"] [class*="-neutral"] {
     --sk-tint: color-mix(in oklab, var(--ab-color-neutral) 8%, var(--sk-key));
   }
 
   /* Plates carry the grain and the sheen. Weaker than any patch, so a plate that paints its own face keeps it. */
-  [data-design="skeuo"]
+  [data-style="skeuo"]
     :where(
       .card:not(.card-soft, .card-outline),
       .stat,

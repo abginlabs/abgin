@@ -191,7 +191,7 @@ form?.addEventListener("change", (event) => {
     renderer = input.value;
     start();
   }
-  if (input.name === "design") scenes?.setAttribute("data-design", input.value);
+  if (input.name === "design") scenes?.setAttribute("data-style", input.value);
   if (input.name === "theme") document.documentElement.dataset["theme"] = input.value;
   if (input.name === "direction") configure({ direction: input.value as Direction });
   if (input.name === "motion") configure({ motion: input.value as "auto" | "reduced" });

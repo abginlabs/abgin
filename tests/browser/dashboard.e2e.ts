@@ -28,7 +28,7 @@ for (const [design, theme] of [
     const errors = await open(page);
     await page.evaluate(
       ([a, t]) => {
-        document.documentElement.dataset["design"] = a;
+        document.documentElement.dataset["style"] = a;
         document.documentElement.dataset["theme"] = t;
         document.documentElement.dataset["motion"] = "reduced";
       },

@@ -1,7 +1,7 @@
 /* Carousel, Clay: the slides are puffy slabs. The arrows are buttons, with the buttons' look. */
 
 @layer abgin.design {
-  [data-design="clay"] .carousel-item {
+  [data-style="clay"] .carousel-item {
     box-shadow: var(--cl-puff);
   }
 }

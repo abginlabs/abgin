@@ -2,7 +2,7 @@
    lit at the top, with a glow of the color under it. Held down, it squashes. */
 
 @layer abgin.design {
-  [data-design="clay"] :is(.checkbox, .radio) {
+  [data-style="clay"] :is(.checkbox, .radio) {
     --cl-tone: var(--cl-white);
     --ab-checkbox-bg: var(--cl-groove);
     --ab-radio-bg: var(--cl-groove);
@@ -14,29 +14,29 @@
       scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy),
       box-shadow calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth);
   }
-  [data-design="clay"] .checkbox:is(:checked, :indeterminate),
-  [data-design="clay"] .radio:checked {
+  [data-style="clay"] .checkbox:is(:checked, :indeterminate),
+  [data-style="clay"] .radio:checked {
     background-image: var(--cl-face-strong);
     box-shadow: var(--cl-object);
   }
-  [data-design="clay"] .checkbox:is(:checked, :indeterminate) {
+  [data-style="clay"] .checkbox:is(:checked, :indeterminate) {
     --cl-tone: var(--ab-checkbox-color);
     --ab-checkbox-bg: var(--ab-checkbox-color);
   }
-  [data-design="clay"] .radio:checked {
+  [data-style="clay"] .radio:checked {
     --cl-tone: var(--ab-radio-color);
     --ab-radio-bg: var(--ab-radio-color);
   }
-  [data-design="clay"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
+  [data-style="clay"] :is(.checkbox, .radio):active:not(:disabled, [aria-disabled="true"]) {
     --cl-height: calc(1 - 0.7 * var(--ab-press-depth));
     scale: calc(1 + 0.08 * var(--ab-press-squish) * var(--ab-motion-scale))
       calc(1 - 0.16 * var(--ab-press-squish) * var(--ab-motion-scale));
   }
-  [data-design="clay"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate) {
+  [data-style="clay"] :is(.checkbox, .radio):is(:disabled, [aria-disabled="true"]):is(:checked, :indeterminate) {
     --cl-height: 0.2;
   }
   @media not (forced-colors: active) {
-    [data-design="clay"] :is(.checkbox, .radio):not(:user-invalid, [aria-invalid="true"]) {
+    [data-style="clay"] :is(.checkbox, .radio):not(:user-invalid, [aria-invalid="true"]) {
       --ab-checkbox-border: transparent;
       --ab-radio-border: transparent;
     }
@@ -45,7 +45,7 @@
 
 /* The mark pops in: on the bouncy spring it grows a little past its size and settles. */
 @layer abgin.design {
-  [data-design="clay"] :is(.checkbox, .radio):is(:checked, :indeterminate)::before {
+  [data-style="clay"] :is(.checkbox, .radio):is(:checked, :indeterminate)::before {
     transition: scale calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy);
   }
 }

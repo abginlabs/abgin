@@ -1,7 +1,7 @@
 /* Accordion, Jelly: a still jelly panel; its sections are parted by soft lines. */
 
 @layer abgin.design {
-  [data-design="jelly"] .accordion {
+  [data-style="jelly"] .accordion {
     --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
   }
 }

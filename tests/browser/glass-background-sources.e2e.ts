@@ -15,7 +15,7 @@ declare global {
 async function openScene(page: Page, media: string): Promise<void> {
   await glassPage(
     page,
-    `<section class="background" data-design="glass" style="margin: 24px; width: 320px; min-height: 200px">
+    `<section class="background" data-style="glass" style="margin: 24px; width: 320px; min-height: 200px">
       ${media}
       <div class="background-content" style="padding: 64px">
         <button id="glass" class="btn" type="button">Continue</button>

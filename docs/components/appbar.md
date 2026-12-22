@@ -144,7 +144,7 @@ In right-to-left pages the leading side is on the right. Mirror the back arrow w
 
 ## Standard and glass
 
-In Standard, buttons and groups are soft gray rounds over the content. With `data-design="glass"`, each group and
+In Standard, buttons and groups are soft gray rounds over the content. With `data-style="glass"`, each group and
 each lone button is a glass surface, and buttons in a group share its glass, so there is never glass on glass. The
 scroll edge turns into a progressive blur, so content softens as it slides under the bar. It has no tint or edge of
 its own, because it is where content fades out, not a surface.

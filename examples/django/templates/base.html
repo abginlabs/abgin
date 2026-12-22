@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="en" dir="{{ dir }}" data-theme="{{ theme }}" data-design="{{ design }}">
+<html lang="en" dir="{{ dir }}" data-theme="{{ theme }}" data-style="{{ design }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="{% static 'abgin/css/abgin.css' %}">
     <style>
       /* Something for the glass to show, light or dark like the theme. */
-      :root[data-design="glass"] { --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a) }
-      :root[data-design="glass"][data-theme="dark"] { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
+      :root[data-style="glass"] { --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a) }
+      :root[data-style="glass"][data-theme="dark"] { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
       @media (prefers-color-scheme: dark) {
-        :root[data-design="glass"]:not([data-theme="light"]) { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
+        :root[data-style="glass"]:not([data-theme="light"]) { --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12) }
       }
       body { margin: 0; min-block-size: 100vh; background: var(--example-backdrop, var(--ab-color-base-100)) fixed; color: var(--ab-color-base-content) }
       main { display: grid; gap: var(--ab-gap-group); max-inline-size: 48rem; margin-inline: auto; padding: 1.5rem }

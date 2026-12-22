@@ -5,16 +5,16 @@
    avatar, list, alert and empty-state patches). */
 
 @layer abgin.design {
-  [data-design="clay"] svg:is(.icon, [aria-hidden="true"]) :is([stroke]:not([stroke="none"]), [stroke-width]) {
+  [data-style="clay"] svg:is(.icon, [aria-hidden="true"]) :is([stroke]:not([stroke="none"]), [stroke-width]) {
     stroke-width: 2.4px;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  [data-design="clay"] :is(svg.icon, .icon > svg) {
+  [data-style="clay"] :is(svg.icon, .icon > svg) {
     filter: drop-shadow(0 1px 1px color-mix(in oklch, currentcolor 30%, transparent));
   }
   @media (forced-colors: active) {
-    [data-design="clay"] :is(svg.icon, .icon > svg) {
+    [data-style="clay"] :is(svg.icon, .icon > svg) {
       filter: none;
     }
   }

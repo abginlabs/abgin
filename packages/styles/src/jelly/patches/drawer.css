@@ -1,7 +1,7 @@
 /* Drawer, Jelly: a still jelly panel with big corners. */
 
 @layer abgin.design {
-  [data-design="jelly"] .drawer {
+  [data-style="jelly"] .drawer {
     --ab-drawer-radius: calc(var(--ab-radius-container) * 1.1);
   }
 }

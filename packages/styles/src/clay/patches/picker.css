@@ -1,13 +1,13 @@
 /* Picker, Clay: a big puffy slab; the chosen row sits in a well pressed across it. */
 
 @layer abgin.design {
-  [data-design="clay"] .picker {
+  [data-style="clay"] .picker {
     --ab-picker-band: var(--cl-well);
     border-radius: calc(var(--ab-radius-container) * 1.1);
     background-color: var(--cl-slab);
     box-shadow: var(--cl-puff);
   }
-  [data-design="clay"] .picker::before {
+  [data-style="clay"] .picker::before {
     box-shadow: var(--cl-sink-sm);
   }
 }

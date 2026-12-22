@@ -2,7 +2,7 @@
    in the color; outline a white pebble. */
 
 @layer abgin.design {
-  [data-design="clay"] .badge {
+  [data-style="clay"] .badge {
     border-color: transparent;
     background-image: var(--cl-face-strong);
     box-shadow:
@@ -12,7 +12,7 @@
       inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.12);
   }
   /* Its sheen would be as wide as the words, so it has only the lit edge. */
-  [data-design="clay"] .badge-soft {
+  [data-style="clay"] .badge-soft {
     --ab-badge-bg: var(--cl-tint);
     background-image: linear-gradient(
       var(--cl-face-angle),
@@ -21,7 +21,7 @@
       oklch(0% 0 0 / 0.06)
     );
   }
-  [data-design="clay"] .badge-outline {
+  [data-style="clay"] .badge-outline {
     --ab-badge-bg: var(--cl-white);
     --ab-badge-border: transparent;
   }
