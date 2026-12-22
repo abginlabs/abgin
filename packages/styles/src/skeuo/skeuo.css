@@ -17,18 +17,40 @@
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
   [data-style="skeuo"],
   [data-style="skeuo"] [data-theme] {
-    /* The chassis (the page), from its top to its bottom; the plates fixed on it; the face of a key. */
-    --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(39% 0.026 278));
-    --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(29% 0.02 278));
-    --sk-plate-top: light-dark(oklch(100% 0 0), oklch(41% 0.026 278));
-    --sk-plate-bottom: light-dark(oklch(96% 0.004 265), oklch(35% 0.022 278));
-    --sk-plate-face: light-dark(oklch(98.4% 0.002 265), oklch(38% 0.024 278));
-    --sk-key-top: light-dark(oklch(100% 0 0), oklch(43.5% 0.026 278));
-    --sk-key-bottom: light-dark(oklch(94.2% 0.005 265), oklch(32.5% 0.022 278));
-    --sk-key: light-dark(oklch(97.5% 0.003 265), oklch(38% 0.024 278));
+    /* The chassis (the page), from its top to its bottom; the plates fixed on it; the face of a key. Made from the
+       theme; with Skeuo's own theme the values in the theme block below are exact. */
+    --sk-chassis-top: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), white 30%),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 2%)
+    );
+    --sk-chassis-bottom: light-dark(
+      color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 30%),
+      color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-200) 15%)
+    );
+    --sk-plate-top: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), white 100%),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 4%)
+    );
+    --sk-plate-bottom: var(--ab-color-base-200);
+    --sk-plate-face: var(--ab-color-base-100);
+    --sk-key-top: light-dark(white, color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%));
+    --sk-key-bottom: light-dark(
+      color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 25%),
+      color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 40%)
+    );
+    --sk-key: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-200) 30%),
+      var(--ab-color-base-100)
+    );
     /* Slots cut into a plate: wells hold text, grooves (narrower and deeper) hold a fader, a switch, a value. */
-    --sk-well: light-dark(oklch(93.2% 0.006 265), oklch(23% 0.016 278));
-    --sk-groove: light-dark(oklch(86.4% 0.01 265), oklch(20.5% 0.014 278));
+    --sk-well: light-dark(
+      color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 50%),
+      color-mix(in oklab, var(--ab-color-base-300), black 20%)
+    );
+    --sk-groove: light-dark(
+      color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-content) 6%),
+      color-mix(in oklab, var(--ab-color-base-300), black 30%)
+    );
     /* Machined metal: switch caps, fader caps, knobs, round buttons. Brushed aluminium on white ceramic, a lighter
        gunmetal on slate. Cut lines are engraved into it, each with a line of light beside it. */
     --sk-metal-top: light-dark(oklch(99% 0.002 265), oklch(80% 0.01 275));
@@ -40,16 +62,19 @@
     /* A dark glass screen (stats, meters): near black in both looks, as screens are. */
     --sk-screen: oklch(17% 0.02 255);
     --sk-screen-edge: oklch(30% 0.02 255);
-    --sk-ink: light-dark(oklch(25% 0.015 270), oklch(94% 0.008 275));
-    --sk-soft-ink: light-dark(oklch(42% 0.02 270), oklch(88% 0.012 275));
+    --sk-ink: var(--ab-color-base-content);
+    --sk-soft-ink: var(--ab-color-muted);
 
     /* A lit top edge, a fine dark edge all round, the side of a key, the shadow it drops. */
     --sk-hi: light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.13));
-    --sk-lo: light-dark(oklch(40% 0.03 265 / 0.22), oklch(0% 0 0 / 0.45));
-    --sk-lo-deep: light-dark(oklch(40% 0.03 265 / 0.32), oklch(0% 0 0 / 0.65));
-    --sk-edge: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
-    --sk-side: light-dark(oklch(83% 0.01 265), oklch(22% 0.016 278));
-    --sk-drop: light-dark(oklch(35% 0.03 265 / 0.24), oklch(3% 0.01 278 / 0.6));
+    --sk-lo: light-dark(color-mix(in oklab, var(--ab-color-base-content) 22%, transparent), oklch(0% 0 0 / 0.45));
+    --sk-lo-deep: light-dark(color-mix(in oklab, var(--ab-color-base-content) 32%, transparent), oklch(0% 0 0 / 0.65));
+    --sk-edge: light-dark(color-mix(in oklab, var(--ab-color-muted) 30%, transparent), oklch(5% 0 0 / 0.6));
+    --sk-side: light-dark(
+      color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-content) 7%),
+      color-mix(in oklab, var(--ab-color-base-300), black 22%)
+    );
+    --sk-drop: light-dark(color-mix(in oklab, var(--ab-color-base-content) 24%, transparent), oklch(3% 0 0 / 0.6));
     /* Engraved lettering: a line of light under it on white ceramic, a line of shade on slate. */
     --sk-engrave: 0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(0% 0 0 / 0.55));
     /* A fine matte grain, laid over the chassis and the plates. */
@@ -101,6 +126,41 @@
     /* The face of a plate: the sheen over a top-lit gradient, with the grain. */
     --sk-plate-image: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-plate-top), var(--sk-plate-bottom));
 
+    /* How high raised surfaces look: every component's own shadow comes from these. */
+    --ab-elevation-1: var(--sk-plate-xs);
+    --ab-elevation-2: var(--sk-plate-sm);
+    --ab-elevation-3: var(--sk-plate);
+    --ab-elevation-4: var(--sk-plate-xl);
+
+    /* The page: the chassis, lit from the top, with the grain. */
+    background-color: var(--sk-chassis-bottom);
+    background-image: var(--sk-grain), linear-gradient(var(--sk-chassis-top), var(--sk-chassis-bottom));
+    background-attachment: fixed;
+  }
+
+  /* Skeuo's own colors: its theme. @abgin/styles/themes/skeuo.css gives them as data-theme="skeuo" and "skeuo-dark",
+     for any style. A Skeuo region takes them by itself while its theme is a built-in one (light, dark, auto) or
+     Skeuo's; with any other theme, that theme's colors make the hardware. The --sk- values are the hardware of these
+     colors, exact. */
+  :--theme {
+    --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(39% 0.026 278));
+    --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(29% 0.02 278));
+    --sk-plate-top: light-dark(oklch(100% 0 0), oklch(41% 0.026 278));
+    --sk-plate-bottom: light-dark(oklch(96% 0.004 265), oklch(35% 0.022 278));
+    --sk-plate-face: light-dark(oklch(98.4% 0.002 265), oklch(38% 0.024 278));
+    --sk-key-top: light-dark(oklch(100% 0 0), oklch(43.5% 0.026 278));
+    --sk-key-bottom: light-dark(oklch(94.2% 0.005 265), oklch(32.5% 0.022 278));
+    --sk-key: light-dark(oklch(97.5% 0.003 265), oklch(38% 0.024 278));
+    --sk-well: light-dark(oklch(93.2% 0.006 265), oklch(23% 0.016 278));
+    --sk-groove: light-dark(oklch(86.4% 0.01 265), oklch(20.5% 0.014 278));
+    --sk-ink: light-dark(oklch(25% 0.015 270), oklch(94% 0.008 275));
+    --sk-soft-ink: light-dark(oklch(42% 0.02 270), oklch(88% 0.012 275));
+    --sk-lo: light-dark(oklch(40% 0.03 265 / 0.22), oklch(0% 0 0 / 0.45));
+    --sk-lo-deep: light-dark(oklch(40% 0.03 265 / 0.32), oklch(0% 0 0 / 0.65));
+    --sk-edge: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
+    --sk-side: light-dark(oklch(83% 0.01 265), oklch(22% 0.016 278));
+    --sk-drop: light-dark(oklch(35% 0.03 265 / 0.24), oklch(3% 0.01 278 / 0.6));
+
     /* The colors: lit things glow in them. In the dark look they are bright, as light is on slate; in the light look
        deep enough to read on white. Labels and text mix in the ink by the share below. */
     --ab-color-primary: light-dark(oklch(54% 0.2 258), oklch(78% 0.13 252));
@@ -120,27 +180,24 @@
     --ab-color-neutral: light-dark(oklch(36% 0.02 270), oklch(86% 0.012 275));
     --ab-color-neutral-content: light-dark(oklch(99% 0.005 270), oklch(24% 0.02 275));
     /* The chassis and its plates. */
-    --ab-color-base-100: var(--sk-plate-face);
+    --ab-color-base-100: light-dark(oklch(98.4% 0.002 265), oklch(38% 0.024 278));
     --ab-color-base-200: light-dark(oklch(95.5% 0.004 265), oklch(35% 0.022 278));
     --ab-color-base-300: light-dark(oklch(91% 0.006 265), oklch(28% 0.018 278));
-    --ab-color-base-content: var(--sk-ink);
-    --ab-color-muted: var(--sk-soft-ink);
+    --ab-color-base-content: light-dark(oklch(25% 0.015 270), oklch(94% 0.008 275));
+    --ab-color-muted: light-dark(oklch(42% 0.02 270), oklch(88% 0.012 275));
     --ab-color-border: light-dark(oklch(88% 0.008 265), oklch(30% 0.018 278));
     --ab-color-border-strong: light-dark(oklch(74% 0.012 265), oklch(52% 0.022 278));
-    --ab-color-separator: var(--sk-edge);
+    --ab-color-separator: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
     --ab-connector-color: var(--ab-color-border-strong);
     --ab-color-scrim: light-dark(oklch(40% 0.02 265 / 0.3), oklch(6% 0.01 278 / 0.6));
-
-    /* How high raised surfaces look: every component's own shadow comes from these. */
-    --ab-elevation-1: var(--sk-plate-xs);
-    --ab-elevation-2: var(--sk-plate-sm);
-    --ab-elevation-3: var(--sk-plate);
-    --ab-elevation-4: var(--sk-plate-xl);
-
-    /* The page: the chassis, lit from the top, with the grain. */
-    background-color: var(--sk-chassis-bottom);
-    background-image: var(--sk-grain), linear-gradient(var(--sk-chassis-top), var(--sk-chassis-bottom));
-    background-attachment: fixed;
+    --ab-private-ink-primary: calc(30% + 30% * var(--ab-private-dark));
+    --ab-private-ink-secondary: calc(45% + 15% * var(--ab-private-dark));
+    --ab-private-ink-accent: calc(20% + 43% * var(--ab-private-dark));
+    --ab-private-ink-info: calc(55% + 5% * var(--ab-private-dark));
+    --ab-private-ink-success: calc(45% + 15% * var(--ab-private-dark));
+    --ab-private-ink-warning: calc(70% - 10% * var(--ab-private-dark));
+    --ab-private-ink-error: calc(25% + 38% * var(--ab-private-dark));
+    --ab-private-ink-neutral: 20%;
   }
 
   /* The share of ink in each color as text, so it reads. On slate the colors are bright, but a key face is not dark:
