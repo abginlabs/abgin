@@ -164,6 +164,11 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   are new; a page loads each only when it has one. `css-combobox` 1300 → 2830 B: the chips, the tags, the search inside
   the list and the sheet on a phone. `js-behaviors-all` comes down 37800 → 34700 B, since the parts that load later no
   longer count in it. The owner approved these on 2026-12-22.
+- 2026-12-22, picking a date and a time: the calendar now shows a range as one band, two months side by side, and days
+  you cannot pick, so `js-calendar` 4000 → 4550 B and `css-calendar` 1300 → 1475 B. The date field is new:
+  `js-date-field` 5000 B counts only its entry, since the panel with the calendar, the presets and the list of times
+  loads when it first opens; `css-date-field` 2130 B and `css-glass-date-field` 300 B. `js-behaviors-all` 34700 →
+  36700 B, as it holds the date field too. The owner approved these on 2026-12-22.
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material

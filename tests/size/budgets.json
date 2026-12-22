@@ -173,8 +173,13 @@
     },
     "js-calendar": {
       "what": "One behavior with its runtime: calendar",
-      "budget": 4000,
-      "accepted": 3704
+      "budget": 4550,
+      "accepted": 4438
+    },
+    "js-date-field": {
+      "what": "One behavior with its runtime: date field (its entry; the panel loads when it first opens)",
+      "budget": 5000,
+      "accepted": 4865
     },
     "js-meter": {
       "what": "One behavior with its runtime: meter",
@@ -413,8 +418,13 @@
     },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
-      "budget": 1300,
-      "accepted": 1165
+      "budget": 1475,
+      "accepted": 1437
+    },
+    "css-date-field": {
+      "what": "Optional component CSS: date field (increment)",
+      "budget": 2130,
+      "accepted": 2074
     },
     "css-page-control": {
       "what": "Optional component CSS: page-control (increment)",
@@ -575,6 +585,11 @@
       "what": "Glass rules of one component: calendar (increment)",
       "budget": 350,
       "accepted": 70
+    },
+    "css-glass-date-field": {
+      "what": "Glass rules of one component: date field (increment)",
+      "budget": 300,
+      "accepted": 105
     },
     "css-glass-card": {
       "what": "Glass rules of one component: card (increment)",
@@ -803,8 +818,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 34700,
-      "accepted": 34562
+      "budget": 36700,
+      "accepted": 36355
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
