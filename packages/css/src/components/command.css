@@ -45,7 +45,8 @@
     margin: var(--ab-command-offset) auto auto;
     padding: 0;
     border: var(--ab-border-width) solid var(--ab-command-border);
-    border-radius: var(--ab-command-radius);
+    border-radius: var(--ab-shape-radius, var(--ab-command-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-command-bg);
     box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-command-shadow);
     backdrop-filter: var(--ab-surface-overlay-backdrop,);

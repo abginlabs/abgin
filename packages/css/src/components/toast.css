@@ -68,7 +68,8 @@
     padding-inline: var(--ab-toast-padding-start) var(--ab-toast-padding-end);
     border: var(--ab-border-width) solid var(--ab-toast-border);
     border-inline-start: 4px solid var(--ab-toast-text);
-    border-radius: var(--ab-toast-radius);
+    border-radius: var(--ab-shape-radius, var(--ab-toast-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-toast-bg);
     box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-toast-shadow);
     backdrop-filter: var(--ab-surface-overlay-backdrop,);

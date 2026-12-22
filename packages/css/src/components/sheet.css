@@ -35,7 +35,7 @@
     backdrop-filter: var(--ab-surface-overlay-backdrop,);
     color: var(--ab-color-base-content);
     overscroll-behavior: contain;
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     transition:
       translate calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       block-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),

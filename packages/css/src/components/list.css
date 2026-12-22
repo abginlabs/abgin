@@ -31,7 +31,7 @@
     color: var(--ab-color-base-content);
     font-size: var(--ab-list-font-size);
     list-style: none;
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
   }
   .list > :where(li) {
     margin: 0;
@@ -159,7 +159,7 @@
     background-color: var(--ab-list-leading-bg);
     color: var(--ab-list-leading-color);
     font-size: calc(var(--ab-list-leading-size) * 0.6);
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-image: var(--ab-list-leading-face, revert-layer);
     box-shadow: var(--ab-list-leading-depth, revert-layer);
     filter: var(--ab-list-leading-filter, none);

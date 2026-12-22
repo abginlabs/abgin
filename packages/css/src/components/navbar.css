@@ -27,7 +27,8 @@
     padding-inline: max(calc(var(--ab-space) * 4), env(safe-area-inset-left), env(safe-area-inset-right));
     border: 0 solid var(--ab-navbar-border);
     border-block-end-width: var(--ab-border-width);
-    border-radius: var(--ab-navbar-radius);
+    border-radius: var(--ab-shape-radius, var(--ab-navbar-radius));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-navbar-bg);
     box-shadow: var(--ab-surface-bar-shadow, 0 0 transparent), var(--ab-navbar-shadow);
     backdrop-filter: var(--ab-surface-bar-backdrop,);

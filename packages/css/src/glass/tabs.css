@@ -23,16 +23,14 @@
     );
 
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-bar-filter));
-    box-shadow: var(--ab-tabs-list-depth, var(--ab-private-in-glass, var(--ab-private-control-edge)));
-    border-radius: var(--ab-private-shape-radius, var(--ab-tabs-radius));
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+    --ab-tabs-list-depth: var(--ab-private-in-glass, var(--ab-private-control-edge));
   }
   .tabs-soft > .tabs-list:where([data-surface="container"]) {
     --ab-tabs-bg: color-mix(in oklab, var(--ab-private-tabs-fill) calc((1 - var(--ab-private-gw)) * 100%), transparent);
   }
   /* The engine moves the mark (@abgin/glass/components). */
   .tabs-soft > .tabs-list > .tabs-indicator:where([data-abgin-motion]) {
-    transition: none;
+    --ab-tabs-indicator-motion: none;
   }
   .tabs-soft > .tabs-list > :where(.tab[aria-selected="true"])::before,
   .tabs-soft > .tabs-list > .tabs-indicator {
@@ -47,8 +45,6 @@
     --ab-private-tabs-edge: var(--ab-private-in-glass, var(--ab-private-control-edge), var(--ab-elevation-1));
 
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-control-filter));
-    box-shadow: var(--ab-private-tabs-edge, var(--ab-elevation-1));
-    border-radius: var(--ab-private-shape-radius, var(--ab-radius-control));
-    corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+    --ab-tabs-indicator-depth: var(--ab-private-tabs-edge, var(--ab-elevation-1));
   }
 }

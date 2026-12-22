@@ -7,7 +7,7 @@
   .tabbar,
   .tabbar-search,
   .tabbar-accessory {
-    border-color: var(
+    --ab-surface-bar-edge: var(
       --ab-private-in-glass,
       color-mix(in oklab, var(--ab-color-border) calc((1 - var(--ab-private-gw)) * 100%), transparent)
     );

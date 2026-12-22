@@ -100,17 +100,17 @@
     padding-inline: var(--ab-btn-padding);
     border: var(--ab-border-width) solid var(--ab-btn-border);
     border-radius: var(
-      --ab-btn-radius,
-      var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control)))
+      --ab-shape-radius,
+      var(--ab-btn-radius, var(--ab-private-btn-shape, var(--ab-control-radius, var(--ab-radius-control))))
     );
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     /* Mixed in oklab: in oklch, Chrome gives a pale color the hue of the text even at 0%. */
-    background-color: color-mix(
-      in oklab,
-      var(--ab-btn-fg) var(--ab-private-state-mix),
-      var(--ab-private-btn-paint, var(--ab-btn-bg))
+    background-color: var(
+      --ab-btn-fill,
+      color-mix(in oklab, var(--ab-btn-fg) var(--ab-private-state-mix), var(--ab-private-btn-paint, var(--ab-btn-bg)))
     );
     background-image: var(--ab-btn-face, var(--ab-private-btn-face, revert-layer));
-    box-shadow: var(--ab-private-btn-depth), var(--ab-btn-shadow);
+    box-shadow: var(--ab-btn-depth, var(--ab-private-btn-depth), var(--ab-btn-shadow));
     color: var(--ab-btn-fg);
     font: var(--ab-control-weight, var(--ab-weight-semibold))
       calc(var(--ab-btn-font-size) * var(--ab-control-text-scale, 1)) / var(--ab-leading-tight) var(--ab-font-sans);

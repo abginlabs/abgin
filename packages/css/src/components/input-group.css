@@ -185,6 +185,9 @@
     --ab-private-text: var(--ab-input-font-size, var(--ab-control-text-md));
 
     flex: none;
+  }
+  /* A plain button follows the corner of the field. Without weight, so a component in it keeps its own shape. */
+  :where(.input-group > :is(button, a):not([class*="input-"])) {
     border-radius: calc(var(--ab-private-input-group-edge) - var(--ab-input-group-inset));
   }
   .input-group > :is(button, a):last-child:not([class*="input-"]) {

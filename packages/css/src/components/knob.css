@@ -116,11 +116,19 @@
     border-radius: var(--ab-radius-pill);
     background: var(--ab-knob-cap);
     background-color: var(--ab-knob-input-fill, var(--ab-knob-cap));
+    --ab-knob-input-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-knob-input-motion: var(--ab-knob-input-motion);
+
     background-image: var(--ab-knob-input-face, none);
     box-shadow: var(
       --ab-knob-input-depth,
       var(--ab-knob-cap-shadow),
       inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 12%, transparent)
+    );
+    scale: var(--ab-knob-input-scale, none);
+    transition: var(
+      --ab-private-knob-input-motion,
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
     );
     pointer-events: none;
   }
