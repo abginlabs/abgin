@@ -2,8 +2,12 @@
 
 @layer abgin.design {
   .tooltip {
-    border-radius: var(--ab-private-shape-radius, var(--ab-tooltip-radius));
+    border-radius: var(--ab-private-tooltip-corner, var(--ab-private-shape-radius, var(--ab-tooltip-radius)));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
+  }
+  /* The arrow is the same frosted material as the box. */
+  .tooltip::before {
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
   }
 
   /* The standard tooltip is dark on light pages and light on dark ones; a glass one has the colors of the page. One with

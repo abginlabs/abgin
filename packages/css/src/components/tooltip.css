@@ -173,34 +173,42 @@
 
   /* The arrow is a triangle of the fill, outside the box on the side of the control. Its place is measured in the
      page's own terms (left and top), as the script measures it. */
+  /* It starts inside the line around the box, so the two are one shape with no seam between them, at any zoom. */
   .tooltip::before {
     --ab-private-tooltip-arrow-long: calc(var(--ab-tooltip-arrow-size) * 2);
+    --ab-private-tooltip-arrow-deep: calc(var(--ab-tooltip-arrow-size) + var(--ab-border-width));
 
     position: absolute;
-    inset: calc(100% + var(--ab-border-width)) auto auto var(--ab-private-tooltip-arrow-at, 50%);
+    inset: 100% auto auto var(--ab-private-tooltip-arrow-at, 50%);
     inline-size: var(--ab-private-tooltip-arrow-long);
-    block-size: var(--ab-tooltip-arrow-size);
+    block-size: var(--ab-private-tooltip-arrow-deep);
     translate: -50% 0;
     background-color: var(--ab-tooltip-bg);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     content: "";
   }
   .tooltip:where([data-side="bottom"])::before {
-    inset: auto auto calc(100% + var(--ab-border-width)) var(--ab-private-tooltip-arrow-at, 50%);
+    inset: auto auto 100% var(--ab-private-tooltip-arrow-at, 50%);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
   .tooltip:where([data-side="left"], [data-side="right"])::before {
-    inline-size: var(--ab-tooltip-arrow-size);
+    inline-size: var(--ab-private-tooltip-arrow-deep);
     block-size: var(--ab-private-tooltip-arrow-long);
     translate: 0 -50%;
   }
   .tooltip:where([data-side="left"])::before {
-    inset: var(--ab-private-tooltip-arrow-at, 50%) auto auto calc(100% + var(--ab-border-width));
+    inset: var(--ab-private-tooltip-arrow-at, 50%) auto auto 100%;
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   .tooltip:where([data-side="right"])::before {
-    inset: var(--ab-private-tooltip-arrow-at, 50%) calc(100% + var(--ab-border-width)) auto auto;
+    inset: var(--ab-private-tooltip-arrow-at, 50%) 100% auto auto;
     clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  }
+  /* Beside its control the arrow meets a straight edge: the round ends of a capsule would leave it hanging. */
+  .tooltip:where([data-side="left"], [data-side="right"]) {
+    --ab-private-tooltip-corner: min(var(--ab-tooltip-radius), var(--ab-tooltip-arrow-size));
+
+    border-radius: var(--ab-private-tooltip-corner);
   }
   /* A tooltip that sits in the page where it is (no Popover API, or shown in place) has no control beside it. */
   .tooltip:where(:not([popover]))::before {

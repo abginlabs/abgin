@@ -11,10 +11,30 @@ import { directionOf, physicalSide, type PhysicalSide } from "./direction.ts";
 import { anchorTo, parsePlacement, type Placement } from "./position.ts";
 
 export interface TooltipOptions {
-  /** Time the pointer rests on a control before its tooltip is shown, in milliseconds (default 500). */
+  /**
+   * Time the pointer rests on a control before its tooltip is shown, in milliseconds (default 0: at once). A tooltip's
+   * data-delay, or --ab-tooltip-delay where it is set, comes first.
+   */
   readonly delay?: number;
-  /** Time the pointer may take from the control to the tooltip (default 120). */
+  /**
+   * Time the pointer may take from the control to the tooltip before it hides (default 120). A tooltip's
+   * data-close-delay, or --ab-tooltip-close-delay, comes first.
+   */
   readonly linger?: number;
+}
+
+/** A time from an attribute or a token: `300`, `300ms` or `0.3s`; NaN when there is none. */
+function millis(text: string | null | undefined): number {
+  const value = (text ?? "").trim();
+  return value.endsWith("ms") || !value.endsWith("s") ? Number.parseFloat(value) : Number.parseFloat(value) * 1000;
+}
+/** The time a tooltip asks for: its attribute, else the token where it inherits one, else the default. */
+function timeOf(tip: HTMLElement, attribute: string, token: string, fallback: number): number {
+  for (const each of [tip.getAttribute(attribute), getComputedStyle(tip).getPropertyValue(token)]) {
+    const ms = millis(each);
+    if (Number.isFinite(ms)) return Math.max(0, ms);
+  }
+  return fallback;
 }
 
 /** Shortly after a tooltip was shown, the next one needs no delay. */
@@ -110,7 +130,7 @@ function place(tip: HTMLElement, trigger: HTMLElement, scope: Scope, prefix: str
   }
 }
 
-export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }: TooltipOptions = {}): void {
+export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: TooltipOptions = {}): void {
   const doc = documentOf(root);
   const prefix = readPrefix(doc.documentElement);
   const selector = `.${prefix}tooltip[popover]`;
@@ -182,8 +202,9 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
     observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
   }
   const wait = (tip: HTMLElement): number => {
-    const own = Number.parseFloat(tip.getAttribute(`data-${prefix}delay`) ?? "");
-    return shown || performance.now() - hiddenAt < WARM ? 0 : Number.isFinite(own) ? Math.max(0, own) : delay;
+    return shown || performance.now() - hiddenAt < WARM
+      ? 0
+      : timeOf(tip, `data-${prefix}delay`, "--ab-tooltip-delay", delay);
   };
 
   scope.listen(root, "pointerover", (e) => {
@@ -210,7 +231,7 @@ export function tooltips(root: Root, scope: Scope, { delay = 500, linger = 120 }
     if (!leaving && !(shown && event.target instanceof Node && shown.tip.contains(event.target))) return;
     // Focus keeps it.
     if (shown?.trigger.matches(":focus-visible")) cancel();
-    else if (shown) later(linger, hide);
+    else if (shown) later(timeOf(shown.tip, `data-${prefix}close-delay`, "--ab-tooltip-close-delay", linger), hide);
     else cancel();
   });
   scope.listen(root, "focusin", (event) => {
