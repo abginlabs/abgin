@@ -8,8 +8,8 @@
   strong colored pills with a lighter top and a glow of their color, pastel tints for everything soft, white puffy
   tiles for icons, big corners (squircles where the browser draws them) and a rounded typeface.
 
-  The light comes from --ab-light-angle, as in Neumorphism, so an app can make it follow the mouse. Clay's colors are its own:
-  the pack sets the page, the surfaces and the semantic colors, in light and dark.
+  The light comes from --ab-light-angle, as in Neumorphism, so an app can make it follow the mouse. Clay's colors are a
+  theme of their own (data-theme="clay"), which a Clay region takes by itself; any other theme works with it too.
 
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in clay.json.
 */
@@ -17,21 +17,36 @@
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
   [data-style="clay"],
   [data-style="clay"] [data-theme] {
-    /* The page, the slabs on it (cards, bars, overlays), the wells pressed into it (grooves are the small, deeper ones:
-       tracks, empty checkboxes), and the white clay of plain things. */
-    --cl-page: light-dark(oklch(96.4% 0.016 290), oklch(25% 0.06 290));
-    --cl-slab: light-dark(oklch(99.2% 0.007 290), oklch(31% 0.065 290));
-    --cl-well: light-dark(oklch(93.2% 0.022 290), oklch(20.5% 0.05 290));
-    --cl-groove: light-dark(oklch(89.5% 0.035 290), oklch(19% 0.05 290));
-    --cl-white: light-dark(oklch(99.6% 0.005 290), oklch(37% 0.07 290));
-    --cl-ink: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
-    --cl-soft-ink: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
+    /* The clay, made from the theme: the page, the slabs on it (cards, bars, overlays), the wells pressed into it
+       (grooves are the small, deeper ones: tracks, empty checkboxes), the white clay of plain things, and the ink. With
+       Clay's own theme the values below, in the theme block, are exact. */
+    --cl-page: var(--ab-color-base-100);
+    --cl-well: var(--ab-color-base-200);
+    --cl-ink: var(--ab-color-base-content);
+    --cl-soft-ink: var(--ab-color-muted);
+    --cl-slab: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), white 78%),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
+    );
+    --cl-white: light-dark(
+      color-mix(in oklab, var(--ab-color-base-100), white 89%),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 17%)
+    );
+    --cl-groove: light-dark(
+      color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-content) 5%),
+      color-mix(in oklab, var(--ab-color-base-200), black 10%)
+    );
+    --cl-tint-dark: color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%);
+    --cl-tinted-ink: color-mix(in oklab, var(--ab-color-base-content) 92%, var(--ab-color-primary));
+    --cl-tip-fill: color-mix(in oklab, var(--ab-color-base-content) 92%, var(--ab-color-primary));
+    --cl-tip-ink: var(--ab-color-base-100);
+    --cl-rating-empty: color-mix(in oklab, var(--ab-color-border-strong) 60%, var(--ab-color-base-100));
 
     /* The shadow under things, the rim of light inside the lit edge, the shade inside the far edge. */
-    --cl-drop: light-dark(oklch(50% 0.14 290 / 0.26), oklch(5% 0.03 290 / 0.6));
+    --cl-drop: light-dark(color-mix(in oklab, var(--ab-color-primary) 26%, transparent), oklch(5% 0 0 / 0.6));
     --cl-hi: light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.12));
-    --cl-lo: light-dark(oklch(55% 0.09 290 / 0.14), oklch(0% 0 0 / 0.3));
-    --cl-lo-deep: light-dark(oklch(50% 0.1 290 / 0.22), oklch(0% 0 0 / 0.5));
+    --cl-lo: light-dark(color-mix(in oklab, var(--ab-color-primary) 14%, transparent), oklch(0% 0 0 / 0.3));
+    --cl-lo-deep: light-dark(color-mix(in oklab, var(--ab-color-primary) 22%, transparent), oklch(0% 0 0 / 0.5));
 
     /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
        is one step away from it, the way shadows fall; the face is lit on the side that faces it. */
@@ -90,6 +105,34 @@
       linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.26), oklch(100% 0 0 / 0.02) 36%, oklch(0% 0 0 / 0.08));
 
     /* Clay's own colors: strong ones to fill pills and badges, legible as text on the page too. */
+
+    /* How high raised surfaces look: every component's own shadow comes from these. */
+    --ab-elevation-1: var(--cl-puff-xs);
+    --ab-elevation-2: var(--cl-puff-sm);
+    --ab-elevation-3: var(--cl-puff);
+    --ab-elevation-4: var(--cl-puff-xl);
+  }
+
+  /* Clay's own colors: its theme. @abgin/styles/themes/clay.css gives them as data-theme="clay" and "clay-dark", for
+     any style. A Clay region takes them by itself while its theme is a built-in one (light, dark, auto) or Clay's;
+     with any other theme, that theme's colors make the clay. The --cl- values are the clay of these colors, exact. */
+  :--theme {
+    --cl-page: light-dark(oklch(96.4% 0.016 290), oklch(25% 0.06 290));
+    --cl-slab: light-dark(oklch(99.2% 0.007 290), oklch(31% 0.065 290));
+    --cl-well: light-dark(oklch(93.2% 0.022 290), oklch(20.5% 0.05 290));
+    --cl-groove: light-dark(oklch(89.5% 0.035 290), oklch(19% 0.05 290));
+    --cl-white: light-dark(oklch(99.6% 0.005 290), oklch(37% 0.07 290));
+    --cl-ink: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
+    --cl-soft-ink: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
+    --cl-drop: light-dark(oklch(50% 0.14 290 / 0.26), oklch(5% 0.03 290 / 0.6));
+    --cl-lo: light-dark(oklch(55% 0.09 290 / 0.14), oklch(0% 0 0 / 0.3));
+    --cl-lo-deep: light-dark(oklch(50% 0.1 290 / 0.22), oklch(0% 0 0 / 0.5));
+    --cl-tint-dark: oklch(29% 0.03 290);
+    --cl-tinted-ink: oklch(90% 0.03 290);
+    --cl-tip-fill: light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290));
+    --cl-tip-ink: light-dark(oklch(98% 0.01 290), oklch(22% 0.05 290));
+    --cl-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
+
     --ab-color-primary: light-dark(oklch(50% 0.2 290), oklch(77% 0.14 290));
     --ab-color-primary-content: light-dark(oklch(99% 0.01 290), oklch(20% 0.06 290));
     --ab-color-secondary: light-dark(oklch(53% 0.19 350), oklch(74% 0.14 350));
@@ -110,22 +153,24 @@
        light for text: more than half ink. The shares are below, with the tints. */
 
     /* The page and its surfaces. */
-    --ab-color-base-100: var(--cl-page);
-    --ab-color-base-200: var(--cl-well);
+    --ab-color-base-100: light-dark(oklch(96.4% 0.016 290), oklch(25% 0.06 290));
+    --ab-color-base-200: light-dark(oklch(93.2% 0.022 290), oklch(20.5% 0.05 290));
     --ab-color-base-300: light-dark(oklch(89% 0.03 290), oklch(16% 0.04 290));
-    --ab-color-base-content: var(--cl-ink);
-    --ab-color-muted: var(--cl-soft-ink);
+    --ab-color-base-content: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
+    --ab-color-muted: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
     --ab-color-border: light-dark(oklch(89% 0.03 290), oklch(35% 0.06 290));
     --ab-color-border-strong: light-dark(oklch(80% 0.05 290), oklch(45% 0.07 290));
     --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
     --ab-connector-color: var(--ab-color-border-strong);
     --ab-color-scrim: light-dark(oklch(40% 0.08 290 / 0.28), oklch(5% 0.03 290 / 0.6));
-
-    /* How high raised surfaces look: every component's own shadow comes from these. */
-    --ab-elevation-1: var(--cl-puff-xs);
-    --ab-elevation-2: var(--cl-puff-sm);
-    --ab-elevation-3: var(--cl-puff);
-    --ab-elevation-4: var(--cl-puff-xl);
+    --ab-private-ink-primary: calc(35% + 39% * var(--ab-private-dark));
+    --ab-private-ink-secondary: calc(35% + 39% * var(--ab-private-dark));
+    --ab-private-ink-accent: calc(35% + 39% * var(--ab-private-dark));
+    --ab-private-ink-info: calc(35% + 39% * var(--ab-private-dark));
+    --ab-private-ink-success: calc(35% + 39% * var(--ab-private-dark));
+    --ab-private-ink-warning: max(60%, calc(35% + 39% * var(--ab-private-dark)));
+    --ab-private-ink-error: calc(35% + 39% * var(--ab-private-dark));
+    --ab-private-ink-neutral: calc(35% + 39% * var(--ab-private-dark));
   }
 
   /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is
@@ -145,7 +190,7 @@
     --ab-private-ink-warning: max(60%, var(--cl-ink-all));
     --ab-private-ink-error: var(--cl-ink-all);
     --ab-private-ink-neutral: var(--cl-ink-all);
-    --cl-tint-base: light-dark(var(--cl-white), oklch(29% 0.03 290));
+    --cl-tint-base: light-dark(var(--cl-white), var(--cl-tint-dark));
   }
   [data-style="clay"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
     --cl-tint: light-dark(
@@ -259,7 +304,7 @@
     --ab-container-media-radius: calc(var(--ab-radius-container) * 0.75);
     --ab-color-muted: color-mix(
       in oklab,
-      light-dark(var(--cl-soft-ink), oklch(90% 0.03 290)) calc(var(--ab-part-tinted, 0) * 100%),
+      light-dark(var(--cl-soft-ink), var(--cl-tinted-ink)) calc(var(--ab-part-tinted, 0) * 100%),
       var(--cl-soft-ink)
     );
   }
