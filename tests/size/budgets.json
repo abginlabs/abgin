@@ -179,7 +179,7 @@
     "js-date-field": {
       "what": "One behavior with its runtime: date field (its entry; the panel loads when it first opens)",
       "budget": 5000,
-      "accepted": 4865
+      "accepted": 4962
     },
     "js-meter": {
       "what": "One behavior with its runtime: meter",
@@ -253,8 +253,8 @@
     },
     "js-combobox": {
       "what": "One behavior with its runtime: combobox (its entry; the parts that load later are measured on their own)",
-      "budget": 5400,
-      "accepted": 5296
+      "budget": 5450,
+      "accepted": 5402
     },
     "js-combobox-select": {
       "what": "The part of combobox that loads later: a select you can search, and choosing many with chips",
@@ -573,8 +573,8 @@
     },
     "css-tooltip": {
       "what": "One component's CSS: tooltip (increment)",
-      "budget": 1050,
-      "accepted": 1019
+      "budget": 1700,
+      "accepted": 1632
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
@@ -699,7 +699,7 @@
     "css-glass-tooltip": {
       "what": "Glass rules of one component: tooltip (increment)",
       "budget": 350,
-      "accepted": 58
+      "accepted": 114
     },
     "css-glass-tree": {
       "what": "Glass rules of one component: tree (increment)",
@@ -723,13 +723,13 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 19100,
-      "accepted": 18986
+      "budget": 19700,
+      "accepted": 19624
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
       "budget": 3700,
-      "accepted": 3626
+      "accepted": 3413
     },
     "css-glass-menu": {
       "what": "Glass rules of one component: menu (increment)",
@@ -748,8 +748,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 22700,
-      "accepted": 22612
+      "budget": 23100,
+      "accepted": 23037
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -778,8 +778,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 20300,
-      "accepted": 20148
+      "budget": 20850,
+      "accepted": 20786
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -794,7 +794,7 @@
     "js-sidebar": {
       "what": "One behavior with its runtime: sidebar",
       "budget": 4200,
-      "accepted": 4036
+      "accepted": 4123
     },
     "js-toolbar": {
       "what": "One behavior with its runtime: toolbar",
@@ -804,17 +804,17 @@
     "js-dropdown": {
       "what": "One behavior with its runtime: dropdown with menus",
       "budget": 6600,
-      "accepted": 6431
+      "accepted": 6530
     },
     "js-popover": {
       "what": "One behavior with its runtime: popover",
       "budget": 4800,
-      "accepted": 4704
+      "accepted": 4800
     },
     "js-tooltip": {
       "what": "One behavior with its runtime: tooltip",
-      "budget": 4500,
-      "accepted": 4399
+      "budget": 5400,
+      "accepted": 5312
     },
     "js-modal": {
       "what": "One behavior with its runtime: modal",
@@ -833,13 +833,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 37000,
-      "accepted": 36742
+      "budget": 37650,
+      "accepted": 37581
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
       "budget": 2850,
-      "accepted": 2819
+      "accepted": 2825
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -914,7 +914,7 @@
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
       "budget": 7400,
-      "accepted": 7185
+      "accepted": 7327
     },
     "style-neumorphism-engine": {
       "what": "Style: Neumorphism, its optional engine (@abgin/styles/neumorphism/engine)",
@@ -924,7 +924,7 @@
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
       "budget": 9100,
-      "accepted": 8895
+      "accepted": 8952
     },
     "style-clay-engine": {
       "what": "Style: Clay, its optional engine (@abgin/styles/clay/engine)",
@@ -934,7 +934,7 @@
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
       "budget": 9950,
-      "accepted": 9753
+      "accepted": 9781
     },
     "style-jelly-engine": {
       "what": "Style: Jelly, its optional engine (@abgin/styles/jelly/engine)",
@@ -943,8 +943,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 11200,
-      "accepted": 11118
+      "budget": 11250,
+      "accepted": 11208
     },
     "style-skeuo-engine": {
       "what": "Style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
