@@ -113,9 +113,10 @@
     --ab-elevation-4: var(--cl-puff-xl);
   }
 
-  /* Clay's own colors: its theme. @abgin/styles/themes/clay.css gives them as data-theme="clay" and "clay-dark", for
-     any style. A Clay region takes them by itself while its theme is a built-in one (light, dark, auto) or Clay's;
-     with any other theme, that theme's colors make the clay. The --cl- values are the clay of these colors, exact. */
+  /* Clay's own colors are the clay theme (@abgin/css, tokens/themes/clay.tokens.json and clay-dark): the build
+     puts them here. A Clay region takes them by itself while its theme is a built-in one (light, dark, auto) or
+     Clay's; with any other theme, that theme's colors make the clay. The --cl- values are the clay of
+     these colors, exact. */
   :--theme {
     --cl-page: light-dark(oklch(96.4% 0.016 290), oklch(25% 0.06 290));
     --cl-slab: light-dark(oklch(99.2% 0.007 290), oklch(31% 0.065 290));
@@ -132,45 +133,6 @@
     --cl-tip-fill: light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290));
     --cl-tip-ink: light-dark(oklch(98% 0.01 290), oklch(22% 0.05 290));
     --cl-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
-
-    --ab-color-primary: light-dark(oklch(50% 0.2 290), oklch(77% 0.14 290));
-    --ab-color-primary-content: light-dark(oklch(99% 0.01 290), oklch(20% 0.06 290));
-    --ab-color-secondary: light-dark(oklch(53% 0.19 350), oklch(74% 0.14 350));
-    --ab-color-secondary-content: light-dark(oklch(99% 0.01 350), oklch(20% 0.06 350));
-    --ab-color-accent: light-dark(oklch(48% 0.1 185), oklch(76% 0.12 185));
-    --ab-color-accent-content: light-dark(oklch(99% 0.01 185), oklch(20% 0.05 185));
-    --ab-color-info: light-dark(oklch(49.5% 0.14 245), oklch(75% 0.12 245));
-    --ab-color-info-content: light-dark(oklch(99% 0.01 245), oklch(20% 0.05 245));
-    --ab-color-success: light-dark(oklch(48.5% 0.14 152), oklch(76% 0.15 152));
-    --ab-color-success-content: light-dark(oklch(99% 0.01 152), oklch(20% 0.05 152));
-    --ab-color-warning: light-dark(oklch(82% 0.15 85), oklch(83% 0.14 85));
-    --ab-color-warning-content: light-dark(oklch(26% 0.06 70), oklch(22% 0.05 70));
-    --ab-color-error: light-dark(oklch(52.5% 0.19 22), oklch(73% 0.15 22));
-    --ab-color-error-content: light-dark(oklch(99% 0.01 22), oklch(20% 0.05 22));
-    --ab-color-neutral: light-dark(oklch(36% 0.06 280), oklch(86% 0.03 290));
-    --ab-color-neutral-content: light-dark(oklch(99% 0.01 290), oklch(22% 0.05 290));
-    /* As text, each color takes a third of the ink, so it reads at AA on the page and on its own pastel; warning is too
-       light for text: more than half ink. The shares are below, with the tints. */
-
-    /* The page and its surfaces. */
-    --ab-color-base-100: light-dark(oklch(96.4% 0.016 290), oklch(25% 0.06 290));
-    --ab-color-base-200: light-dark(oklch(93.2% 0.022 290), oklch(20.5% 0.05 290));
-    --ab-color-base-300: light-dark(oklch(89% 0.03 290), oklch(16% 0.04 290));
-    --ab-color-base-content: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
-    --ab-color-muted: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
-    --ab-color-border: light-dark(oklch(89% 0.03 290), oklch(35% 0.06 290));
-    --ab-color-border-strong: light-dark(oklch(80% 0.05 290), oklch(45% 0.07 290));
-    --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
-    --ab-connector-color: var(--ab-color-border-strong);
-    --ab-color-scrim: light-dark(oklch(40% 0.08 290 / 0.28), oklch(5% 0.03 290 / 0.6));
-    --ab-private-ink-primary: calc(35% + 39% * var(--ab-private-dark));
-    --ab-private-ink-secondary: calc(35% + 39% * var(--ab-private-dark));
-    --ab-private-ink-accent: calc(35% + 39% * var(--ab-private-dark));
-    --ab-private-ink-info: calc(35% + 39% * var(--ab-private-dark));
-    --ab-private-ink-success: calc(35% + 39% * var(--ab-private-dark));
-    --ab-private-ink-warning: max(60%, calc(35% + 39% * var(--ab-private-dark)));
-    --ab-private-ink-error: calc(35% + 39% * var(--ab-private-dark));
-    --ab-private-ink-neutral: calc(35% + 39% * var(--ab-private-dark));
   }
 
   /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is

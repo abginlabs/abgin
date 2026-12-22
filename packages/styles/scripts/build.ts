@@ -5,9 +5,9 @@
 //   dist/<style>/base.css         what every region of the style needs: the shared reset and the style's stylesheet
 //   dist/<style>/<component>.css  one patch, for builds that pick components
 //   dist/<style>.css              the whole style in one file: the base and every patch
-//   dist/themes/<style>.css       the style's own colors, where it has them (a :--theme rule in its stylesheet), as
-//                                 a theme for any style: data-theme="<style>" and "<style>-dark"
 //
+// A style made in a color theme of @abgin/css names it in its manifest; the build puts the theme's colors in the
+// style's :--theme rule, so its region takes them while its theme is a built-in one or that one.
 // and dist/styles.json, every style as a pack manifest whose files are full import paths, for `selectCss` and tools.
 // Glass is generated from the tokens of @abgin/css instead (scripts/glass.ts): src/glass holds its patches only.
 // It also copies the optional fonts. TypeScript (the engines) is built by `tsc -b` after this.
@@ -17,7 +17,8 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "lightningcss";
-import { keptName } from "../../css/src/kept.ts";
+import { familiesOf, pairedValues, readThemes } from "../../css/scripts/themes.ts";
+import { readTokenFile } from "../../css/scripts/tokens.ts";
 import { buildGlass } from "./glass.ts";
 import { gate, resetOf } from "./nesting.ts";
 
@@ -29,8 +30,6 @@ const PACKAGE = "@abgin/styles";
 const COMPONENTS = join(ROOT, "..", "css", "src", "components");
 /** The built tokens of @abgin/css: what a region of another design inside a style goes back to. */
 const TOKENS = join(ROOT, "..", "css", "dist", "tokens.css");
-/** The built themes of @abgin/css: a style's theme is one of them with the style's colors over it. */
-const BUILT_THEMES = join(ROOT, "..", "css", "dist", "themes");
 /** The built roles of @abgin/css: which components are controls, overlays, bars (components.json, `surfaces`). */
 const ROLES = join(ROOT, "..", "css", "dist", "roles.json");
 
@@ -39,6 +38,8 @@ interface StyleManifest {
   readonly name: string;
   readonly label: string;
   readonly css: string;
+  /** The color theme of @abgin/css the style is made in, by the name of its light theme. */
+  readonly theme?: string;
   readonly patches?: Readonly<Record<string, string>>;
   readonly engine?: string;
 }
@@ -93,89 +94,43 @@ function roles(name: string, css: string): string {
     return `:--${role}`;
   });
 }
-/** The top-level text of `text` with each light-dark(a, b) turned into the side of `scheme`. */
-function sideOf(text: string, scheme: "light" | "dark"): string {
-  let out = "";
-  let at = 0;
-  for (;;) {
-    const start = text.indexOf("light-dark(", at);
-    if (start < 0) return out + text.slice(at);
-    let depth = 0;
-    let comma = -1;
-    let end = start + "light-dark".length;
-    for (; end < text.length; end++) {
-      const c = text[end];
-      if (c === "(") depth++;
-      else if (c === ")" && --depth === 0) break;
-      else if (c === "," && depth === 1 && comma < 0) comma = end;
-    }
-    const pick = scheme === "light" ? text.slice(start + "light-dark(".length, comma) : text.slice(comma + 1, end);
-    out += text.slice(at, start) + sideOf(pick.trim(), scheme);
-    at = end + 1;
-  }
-}
+/** The color themes of @abgin/css, by the name of their light theme (one DTCG file each, in its tokens/themes). */
+const THEME_DIR = join(ROOT, "..", "css", "tokens", "themes");
+const families = new Map(
+  familiesOf(readThemes(THEME_DIR, readTokenFile(join(THEME_DIR, "..", "reference.tokens.json"))), THEME_DIR).map(
+    (f) => [f.name, f],
+  ),
+);
 
-/** The declarations of the first rule of a built theme file. */
-function builtTheme(scheme: "light" | "dark"): [string, string][] {
-  const css = read(join(BUILT_THEMES, `${scheme}.css`)).replace(/\/\*[\s\S]*?\*\//g, "");
-  const open = css.indexOf("{", css.indexOf("{") + 1);
-  return css
-    .slice(open + 1, css.indexOf("}", open))
-    .split(";")
-    .map((d) => d.trim())
-    .filter(Boolean)
-    .map((d) => [d.slice(0, d.indexOf(":")).trim(), d.slice(d.indexOf(":") + 1).trim()]);
-}
-
-/** A style's own colors: the `:--theme` rule of its stylesheet. In the style it holds where the region's theme is a
-    built-in one or the style's own, so nothing looks different; another theme reaches the style. Out of it comes a
-    theme for any style: the built-in one of each scheme, complete, with the style's colors (its --ab- values) over it,
-    and each of them again under its kept name (kept.ts), for a region of another design inside. */
-function themeOf(style: string, css: string): { css: string; theme: string | null } {
+/** A style's own colors: the theme its manifest names, which the build puts in the `:--theme` rule of its stylesheet,
+    beside the style's own values there. The rule holds where the region's theme is a built-in one or the style's own,
+    so nothing looks different; another theme reaches the style. */
+function themeOf(style: string, css: string, name: string | undefined): string {
   const at = css.indexOf(":--theme {");
-  if (at < 0) return { css, theme: null };
-  const body = css.slice(at + ":--theme {".length, css.indexOf("}", at));
-  const own = ["light", "dark", "auto", style, `${style}-dark`].map((t) => `[data-theme="${t}"]`).join(", ");
+  if (!name) {
+    if (at >= 0) problems.push(`${style}: its stylesheet has a :--theme rule and its manifest names no theme`);
+    return css;
+  }
+  const family = families.get(name);
+  if (!family) {
+    problems.push(`${style}: its theme "${name}" is not a theme of @abgin/css`);
+    return css;
+  }
+  if (at < 0) {
+    problems.push(`${style}: its manifest names a theme and its stylesheet has no :--theme rule to put it in`);
+    return css;
+  }
+  const own = ["light", "dark", "auto", family.light.name, family.dark.name]
+    .map((t) => `[data-theme="${t}"]`)
+    .join(", ");
   const paired =
     `[data-style="${style}"]:where([data-theme]:where(${own}), :not([data-theme]):not(:where([data-theme]:not(${own})) *)),\n  ` +
     `[data-style="${style}"] [data-theme]:where(${own})`;
-  const colors = body
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .split(/;\s*\n/)
-    .map((d) => d.trim())
-    .filter((d) => d.startsWith("--ab-"))
-    .map(
-      (d) =>
-        [
-          d.slice(0, d.indexOf(":")).trim(),
-          d
-            .slice(d.indexOf(":") + 1)
-            .trim()
-            .replace(/;$/, ""),
-        ] as const,
-    );
-  const block = (selector: string, scheme: "light" | "dark"): string => {
-    const values = new Map(builtTheme(scheme));
-    for (const [name, value] of colors) values.set(name, sideOf(value, scheme).replace(/\s+/g, " "));
-    for (const [name, value] of colors) {
-      const kept = keptName(name);
-      if (kept) values.set(kept, sideOf(value, scheme).replace(/\s+/g, " "));
-    }
-    return `  ${selector} {\n${[...values].map(([k, v]) => `    ${k}: ${v};`).join("\n")}\n  }`;
-  };
-  const kept = colors.map(([name]) => keptName(name)).filter((k): k is string => k !== null);
-  const theme = `/* The colors of ${style} as a theme for any style: data-theme="${style}", and "${style}-dark" for dark. A ${style}
-   region takes them by itself; load this file for the theme anywhere else. */
-@layer abgin.tokens {
-  /* Another theme inside drops the second copies (kept.ts). */
-  :where([data-theme]) {
-${kept.map((k) => `    ${k}: initial;`).join("\n")}
-  }
-${block(`[data-theme="${style}"]`, "light")}
-${block(`[data-theme="${style}-dark"]`, "dark")}
-}
-`;
-  return { css: css.slice(0, at) + paired + css.slice(at + ":--theme".length), theme };
+  const close = css.indexOf("\n  }", at);
+  const values = pairedValues(family)
+    .map(([property, value]) => `\n    ${property}: ${value};`)
+    .join("");
+  return css.slice(0, at) + paired + css.slice(at + ":--theme".length, close) + values + css.slice(close);
 }
 
 if (!existsSync(TOKENS)) throw new Error("@abgin/styles: build @abgin/css first (its dist/tokens.css is missing)");
@@ -199,13 +154,7 @@ for (const style of styles) {
   const dir = join(SRC, style);
   const manifest = JSON.parse(read(join(dir, `${style}.json`))) as StyleManifest;
   if (manifest.name !== style) problems.push(`${style}: its manifest is named "${manifest.name}"`);
-  const themed = themeOf(style, read(join(dir, manifest.css)));
-  const source = roles(`${style}/${manifest.css}`, themed.css);
-  if (themed.theme) {
-    mkdirSync(join(DIST, "themes"), { recursive: true });
-    check(`themes/${style}.css`, themed.theme);
-    writeFileSync(join(DIST, "themes", `${style}.css`), themed.theme);
-  }
+  const source = roles(`${style}/${manifest.css}`, themeOf(style, read(join(dir, manifest.css)), manifest.theme));
   inLayer(`${style}/${manifest.css}`, source);
   // Every rule that reaches into the region stays out of a region of another design inside it (nesting.ts).
   const gated = gate(source, style);

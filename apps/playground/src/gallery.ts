@@ -38,6 +38,8 @@ import {
   type ThemeName,
   FIELD_LOOKS,
   fieldLookDial,
+  colorsDial,
+  schemeOf,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 import {
@@ -154,6 +156,7 @@ function controls(): void {
       look.theme,
       "Theme",
     ),
+    `<div class="g-dial">${colorsDial(look.colors, "shown")}</div>`,
     segmented(
       "shape",
       SHAPES.map((s) => [s, capital(s)] as const),
@@ -270,7 +273,7 @@ function cell(c: Component, theme: ThemeName): HTMLElement {
 
 /** Puts a theme column in the page's look, then in the card's own field look, if it has one. */
 function styleColumn(column: HTMLElement): void {
-  applyLook(column, look, column.dataset["theme"] === "dark" ? "dark" : "light");
+  applyLook(column, look, schemeOf(column));
   const own = settingsOf(column.closest(".g-component")?.id ?? "").field;
   if (own) for (const each of FIELD_LOOKS) column.classList.toggle(`field-${each}`, each === own);
 }
@@ -639,6 +642,12 @@ const onChange = (event: Event): void => {
   const input = event.target;
   if (input instanceof HTMLSelectElement && input.name === "field") {
     setField(input.value as Look["field"]);
+    return;
+  }
+  if (input instanceof HTMLSelectElement && input.name === "colors") {
+    look.colors = input.value;
+    keepPlace(restyle);
+    remember();
     return;
   }
   if (!(input instanceof HTMLInputElement)) return;

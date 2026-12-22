@@ -155,9 +155,10 @@
     background-attachment: fixed;
   }
 
-  /* Jelly's own colors: its theme. @abgin/styles/themes/jelly.css gives them as data-theme="jelly" and "jelly-dark",
-     for any style. A Jelly region takes them by itself while its theme is a built-in one (light, dark, auto) or Jelly's;
-     with any other theme, that theme's colors make the jelly. The --jl- values are the jelly of these colors, exact. */
+  /* Jelly's own colors are the jelly theme (@abgin/css, tokens/themes/jelly.tokens.json and jelly-dark): the build
+     puts them here. A Jelly region takes them by itself while its theme is a built-in one (light, dark, auto) or
+     Jelly's; with any other theme, that theme's colors make the jelly. The --jl- values are the jelly of
+     these colors, exact. */
   :--theme {
     --jl-page: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
     --jl-slab-solid: light-dark(oklch(99.6% 0.006 265), oklch(27% 0.05 278));
@@ -180,46 +181,6 @@
     --jl-tint-dark: oklch(30% 0.04 278);
     --jl-tinted-ink: oklch(90% 0.03 290);
     --jl-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
-
-    /* Jelly's colors: deep and saturated, so a white label reads on them in both themes and both modes. */
-    --ab-color-primary: oklch(49.5% 0.2 260);
-    --ab-color-primary-content: oklch(99% 0.01 260);
-    --ab-color-secondary: oklch(53% 0.22 352);
-    --ab-color-secondary-content: oklch(99% 0.01 352);
-    --ab-color-accent: oklch(51% 0.23 300);
-    --ab-color-accent-content: oklch(99% 0.01 300);
-    --ab-color-info: oklch(47% 0.11 225);
-    --ab-color-info-content: oklch(99% 0.01 225);
-    --ab-color-success: oklch(46.5% 0.15 150);
-    --ab-color-success-content: oklch(99% 0.01 150);
-    --ab-color-warning: oklch(80% 0.16 72);
-    --ab-color-warning-content: oklch(26% 0.07 60);
-    --ab-color-error: oklch(52.5% 0.21 25);
-    --ab-color-error-content: oklch(99% 0.01 25);
-    --ab-color-neutral: light-dark(oklch(38% 0.05 272), oklch(86% 0.03 275));
-    --ab-color-neutral-content: light-dark(oklch(99% 0.01 272), oklch(22% 0.05 275));
-    /* As text, each color takes some ink, so it reads at AA on the page and on its own tint; warning is too light for
-       text: more than half ink. The shares are below, with the tints. */
-
-    /* The page and its surfaces. */
-    --ab-color-base-100: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
-    --ab-color-base-200: light-dark(oklch(93.4% 0.022 265), oklch(16.5% 0.04 278));
-    --ab-color-base-300: light-dark(oklch(89% 0.03 265), oklch(13% 0.035 278));
-    --ab-color-base-content: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
-    --ab-color-muted: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
-    --ab-color-border: light-dark(oklch(89% 0.03 265), oklch(34% 0.05 278));
-    --ab-color-border-strong: light-dark(oklch(78% 0.05 265), oklch(46% 0.06 278));
-    --ab-color-separator: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
-    --ab-connector-color: var(--ab-color-border-strong);
-    --ab-color-scrim: light-dark(oklch(35% 0.08 270 / 0.3), oklch(5% 0.03 278 / 0.6));
-    --ab-private-ink-primary: calc(30% + 40% * var(--ab-private-dark));
-    --ab-private-ink-secondary: calc(30% + 40% * var(--ab-private-dark));
-    --ab-private-ink-accent: calc(30% + 40% * var(--ab-private-dark));
-    --ab-private-ink-info: calc(30% + 40% * var(--ab-private-dark));
-    --ab-private-ink-success: calc(30% + 40% * var(--ab-private-dark));
-    --ab-private-ink-warning: max(60%, calc(30% + 40% * var(--ab-private-dark)));
-    --ab-private-ink-error: calc(30% + 40% * var(--ab-private-dark));
-    --ab-private-ink-neutral: calc(30% + 40% * var(--ab-private-dark));
   }
 
   /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none). --jl-height

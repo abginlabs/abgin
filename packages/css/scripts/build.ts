@@ -46,6 +46,7 @@ import {
   type Token,
   type TokenSet,
 } from "./tokens.ts";
+import { familiesOf, familyCss, readThemes, type ThemeFamily } from "./themes.ts";
 
 export const LAYERS = "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;";
 /** Standard-design targets (D-24); the release date is added when a release is cut (Phase 13). */
@@ -71,6 +72,8 @@ export interface TokenModel {
   system: TokenSet;
   material: TokenSet;
   themes: ThemeTokens[];
+  /** The other themes, light with dark (scripts/themes.ts). */
+  families: ThemeFamily[];
 }
 
 function oklch(token: Token): Oklch {
@@ -173,7 +176,8 @@ export function loadTokens(): TokenModel {
       problems.push(`preset ${preset} declares optics ${opticsOf(preset)}; expected ${referenceOptics}`);
   }
   if (problems.length) throw new Error(`Token validation failed:\n- ${problems.join("\n- ")}`);
-  return { system, material, themes };
+  const named = readThemes(join(TOKENS, "themes"), readTokenFile(join(TOKENS, "reference.tokens.json")));
+  return { system, material, themes, families: familiesOf(named, join(TOKENS, "themes")) };
 }
 
 function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true): string {
@@ -806,6 +810,40 @@ export function buildCss(): BuildOutput {
   files.set("tokens.css", file(tokens.all));
   files.set("themes/light.css", file(tokens.light));
   files.set("themes/dark.css", file(tokens.dark));
+  // The other themes, one DTCG file each in tokens/themes, by family: a light one and its dark one (scripts/themes.ts).
+  const [light, dark] = model.themes as [ThemeTokens, ThemeTokens];
+  const themeProblems: string[] = [];
+  for (const family of model.families)
+    files.set(
+      `themes/${family.name}.css`,
+      file(
+        familyCss(
+          family,
+          (scheme) => (scheme === "light" ? themeBody(light, dark, "light") : themeBody(dark, light, "dark")),
+          themeProblems,
+        ),
+        `themes/${family.name}.css`,
+      ),
+    );
+  if (themeProblems.length) throw new Error(`Theme validation failed:\n- ${themeProblems.join("\n- ")}`);
+  files.set(
+    "themes.json",
+    `${JSON.stringify(
+      {
+        version: 1,
+        themes: model.families.map((f) => ({
+          name: f.name,
+          label: f.label,
+          light: f.light.name,
+          dark: f.dark.name,
+          css: `themes/${f.name}.css`,
+          description: f.light.description,
+        })),
+      },
+      null,
+      2,
+    )}\n`,
+  );
   files.set("base.css", file(base));
   files.set("utilities.css", file(utilities));
   for (const name of OPTIONAL_STYLESHEETS) files.set(name, file(readText(join(SRC, name)), name));

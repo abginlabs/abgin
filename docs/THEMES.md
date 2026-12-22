@@ -84,6 +84,35 @@ themeCss(theme, { name: "ocean" });
 
 A named theme declares every token, so it looks the same inside a light or a dark page.
 
+## Ready-made themes
+
+`@abgin/css` comes with ready-made themes, each a light and a dark one: `clay`, `jelly` and `skeuo`, the colors of
+those styles. Load one after Abgin and set its name, or its name with `-dark`:
+
+```css
+@import "@abgin/css/themes/clay.css";
+```
+
+```html
+<section data-theme="clay">…</section>
+<section data-theme="clay-dark">…</section>
+```
+
+`@abgin/css/themes.json` lists them, with their labels and files. A style made in one of them (its manifest names it as
+`"theme"`) wears it by itself where its theme is a built-in one, so a Clay region needs no theme file to look like
+Clay.
+
+Each style's own theme was made for that style. With another style, some pairs still have text below 4.5:1, on small
+colored pieces most of all: the style tests list them (`GAPS` in `tests/browser/styles.e2e.ts`) until they read.
+
+### Add one
+
+A ready-made theme is two small DTCG files in `packages/css/tokens/themes`, `<name>.tokens.json` and
+`<name>-dark.tokens.json`. Each holds the colors (`color`, the same names as the built-in themes) and the text shares
+(`ink`, from 0 to 1), and names the other half under `$extensions["dev.abgin.theme"]`, with its label and scheme.
+The build turns each pair into `themes/<name>.css` and a line of `themes.json`; the gallery's Colors dial and the
+contrast tests of every style find it there by themselves. Nothing else needs to change.
+
 ## A few rules
 
 - **Load the theme last**, after every Abgin stylesheet, the glass ones and `glass/vivid.css` included. It writes into
