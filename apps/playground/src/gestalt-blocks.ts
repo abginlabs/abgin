@@ -317,6 +317,34 @@ const DAYS = `<div class="stack">
   ${box("in-time", "Time, from 9 to 17", `<input id="in-time" class="input-format" type="time" data-format="time" min="09:00" max="17:00" value="09:30" />`, { field: "field-validate", words: 'data-min="We open at 9." data-max="We close at 17."', below: `<p class="field-error"></p>` })}
 </div>`;
 
+/** A field of the dates part: a label, a date field, and what a form would get. */
+const dated = (
+  id: string,
+  label: string,
+  inside: string,
+  has: { box?: string; field?: string; around?: string; to?: string } = {},
+): string =>
+  `<div class="field ${has.field ?? ""}" ${has.around ?? ""}><label class="field-label" for="${id}">${label}</label><div class="date-field" ${has.box ?? ""}>${inside}</div>${has.field ? `<p class="field-error"></p>` : ""}<p class="field-hint">Sent: <output for="${id}" data-demo-sent></output>${has.to ? ` to <output for="${has.to}" data-demo-sent></output>` : ""}</p></div>`;
+const PICKING = `<div class="stack">
+  ${dated("dt-due", "Due date", `<input class="input" type="date" id="dt-due" name="due" value="2026-12-24" />`, { box: 'data-presets="today tomorrow next-week"', around: 'lang="en-US"' })}
+  ${dated("dt-from", "Stay", `<input class="input" type="date" id="dt-from" name="from" value="2026-12-18" aria-label="Arrival" /><input type="date" id="dt-to" name="to" value="2026-12-23" aria-label="Departure" />`, { box: 'data-presets="this-week last-7 last-30 this-month last-month"', around: 'lang="en-US"', to: "dt-to" })}
+  ${dated("dt-meet", "Meeting, every 15 minutes", `<input class="input" type="time" id="dt-meet" name="meet" value="14:30" step="900" min="08:00" max="19:00" />`, { around: 'lang="en-US"' })}
+  ${dated("dt-termin", "Termin, in German", `<input class="input" type="time" id="dt-termin" name="termin" value="09:00" />`, { around: 'lang="de"' })}
+  ${dated("dt-ship", "Delivery, no weekends or holidays", `<input class="input" type="date" id="dt-ship" name="ship" min="2026-12-21" max="2027-02-28" />`, { box: 'data-disabled-days="weekend" data-disabled-dates="2026-12-25 2026-12-26 2027-01-01"', field: "field-validate", around: 'lang="en-US"' })}
+  ${dated("dt-safar", "سفر", `<input class="input" type="date" id="dt-safar" name="from" value="2026-12-20" aria-label="رفت" /><input type="date" id="dt-bazgasht" name="to" value="2026-12-27" aria-label="برگشت" />`, { box: 'data-presets="last-7 this-month" data-last-7="۷ روز گذشته" data-this-month="این ماه" data-clear="پاک کردن" data-days="{count} روز" data-pick-end="حالا روز آخر را انتخاب کنید" data-disabled-days="weekend"', around: 'dir="rtl" lang="fa"', to: "dt-bazgasht" })}
+  ${dated("dt-off", "Disabled", `<input class="input" type="date" id="dt-off" name="off" value="2026-12-21" disabled />`)}
+</div>`;
+const PICKING_SIZES = `<div class="stack">${["xs", "sm", "md", "lg", "xl"]
+  .map((size) =>
+    dated(
+      `dt-${size}`,
+      `Date, ${size}`,
+      `<input class="input input-${size}" type="date" id="dt-${size}" name="day-${size}" value="2026-12-21" />`,
+      { around: 'lang="en-US"' },
+    ),
+  )
+  .join("")}</div>`;
+
 /** A field of the choosing part: a label, a combobox, and what a form would get. */
 const choose = (
   id: string,
@@ -997,6 +1025,8 @@ export const BLOCKS: readonly Block[] = [
       ["Numbers and money", NUMBERS],
       ["Card, phone and patterns", PATTERNS],
       ["Dates and times", DAYS],
+      ["Picking a date: calendar, range, time, days you cannot pick", PICKING],
+      ["Picking a date in every size", PICKING_SIZES],
       ["Choosing: search, many, tags, only the list, from your app", CHOOSING],
       ["Choosing in every size", CHOOSING_SIZES],
       ["The label inside the field", FLOATING],
