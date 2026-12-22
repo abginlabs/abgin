@@ -312,7 +312,7 @@ test.describe("a select of many", () => {
     );
     await mount(page);
     // A zero-width non-joiner between the two letters, so they don't join into a word.
-    await expect(page.locator("#fa .combobox-field .combobox-avatar").first()).toHaveText("م\u200Cر");
+    await expect(page.locator("#fa .combobox-field .combobox-avatar").first()).toHaveText("م\u2009ر");
     await page.locator("#fa .combobox-field").click({ position: { x: 4, y: 4 } });
     await expect(page.locator("#fa .combobox-count")).toHaveText("۲ از ۳");
   });

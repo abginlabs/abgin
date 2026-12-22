@@ -16,8 +16,8 @@ export function fieldFor(control: HTMLElement, prefix: string): HTMLDivElement {
 }
 
 /**
- * Two initials of a name. Letters of a script that joins them (Persian, Arabic) keep apart with a zero-width non-joiner,
- * so م and ر show as two letters and not as one word.
+ * Two initials of a name. Letters of a script that joins them (Persian, Arabic) keep apart with a thin space: a letter
+ * on its own sweeps under the next one, so without the space م and ر would still read as one word.
  */
 export function initialsOf(name: string): string {
   const letters =
@@ -25,7 +25,7 @@ export function initialsOf(name: string): string {
       .match(/(?<!\S)\S/gu)
       ?.slice(0, 2)
       .join("") ?? "";
-  return letters.replace(/(?<=\p{Script=Arabic})(?=\p{Script=Arabic})/gu, "\u200C").toLocaleUpperCase();
+  return letters.replace(/(?<=\p{Script=Arabic})(?=\p{Script=Arabic})/gu, "\u2009").toLocaleUpperCase();
 }
 
 /** A picture for an option: `data-image` (a flag, a logo) or `data-avatar` (a person, round), or initials. */

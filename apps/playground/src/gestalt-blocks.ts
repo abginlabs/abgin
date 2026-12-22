@@ -289,7 +289,8 @@ const ANSWERS = `<div class="stack">
 </div>`;
 
 /** What a form would get, under the field. */
-const sent = (id: string): string => `<p class="field-hint">Sent: <output for="${id}" data-demo-sent></output></p>`;
+const sent = (id: string): string =>
+  `<p class="field-hint" dir="ltr">Sent: <output for="${id}" data-demo-sent></output></p>`;
 
 const NUMBERS = `<div class="stack">
   ${box("in-amount", "Amount", `<span class="input-currency"></span><input id="in-amount" class="input-format" type="number" data-format="money" data-currency="USD" value="1234.5" />`, { below: sent("in-amount") })}
@@ -324,7 +325,7 @@ const dated = (
   inside: string,
   has: { box?: string; field?: string; around?: string; to?: string } = {},
 ): string =>
-  `<div class="field ${has.field ?? ""}" ${has.around ?? ""}><label class="field-label" for="${id}">${label}</label><div class="date-field" ${has.box ?? ""}>${inside}</div>${has.field ? `<p class="field-error"></p>` : ""}<p class="field-hint">Sent: <output for="${id}" data-demo-sent></output>${has.to ? ` to <output for="${has.to}" data-demo-sent></output>` : ""}</p></div>`;
+  `<div class="field ${has.field ?? ""}" ${has.around ?? ""}><label class="field-label" for="${id}">${label}</label><div class="date-field" ${has.box ?? ""}>${inside}</div>${has.field ? `<p class="field-error"></p>` : ""}<p class="field-hint" dir="ltr">Sent: <output for="${id}" data-demo-sent></output>${has.to ? ` to <output for="${has.to}" data-demo-sent></output>` : ""}</p></div>`;
 const PICKING = `<div class="stack">
   ${dated("dt-due", "Due date", `<input class="input" type="date" id="dt-due" name="due" value="2026-12-24" />`, { box: 'data-presets="today tomorrow next-week"', around: 'lang="en-US"' })}
   ${dated("dt-from", "Stay", `<input class="input" type="date" id="dt-from" name="from" value="2026-12-18" aria-label="Arrival" /><input type="date" id="dt-to" name="to" value="2026-12-23" aria-label="Departure" />`, { box: 'data-presets="this-week last-7 last-30 this-month last-month"', around: 'lang="en-US"', to: "dt-to" })}

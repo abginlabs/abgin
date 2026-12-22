@@ -305,15 +305,25 @@
     --ab-private-code-entry-under: var(--ab-code-entry-ring);
   }
 
-  /* The ring around the box where the next character goes, with the script. It glides from box to box. */
+  /* The ring around the box where the next character goes, with the script. It glides from box to box. A look with a line
+     under the field and no ring, such as underline, lights the line under that box instead, with a soft glow over it. */
   .code-entry::after {
     content: "";
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
     inline-size: var(--ab-code-entry-box);
-    border-radius: var(--ab-code-entry-radius);
-    box-shadow: 0 0 0 var(--ab-focus-width) var(--ab-code-entry-ring);
+    border-radius: var(--ab-code-entry-radius) var(--ab-code-entry-radius)
+      calc(var(--ab-code-entry-radius) * var(--ab-field-foot, 1))
+      calc(var(--ab-code-entry-radius) * var(--ab-field-foot, 1));
+    box-shadow:
+      0 0 0 calc(var(--ab-focus-width) * min(1, var(--ab-field-ring, 1))) var(--ab-code-entry-ring),
+      inset 0 calc(var(--ab-field-line, 0) * var(--ab-field-line-lit, var(--ab-focus-width)) * -1) 0 0
+        var(--ab-code-entry-ring),
+      inset 0 calc(var(--ab-field-line, 0) * var(--ab-code-entry-height) * -0.5)
+        calc(var(--ab-field-line, 0) * var(--ab-code-entry-height) * 0.4)
+        calc(var(--ab-field-line, 0) * var(--ab-code-entry-height) * -0.25)
+        color-mix(in oklab, var(--ab-code-entry-ring) var(--ab-field-glow, 12%), transparent);
     opacity: 0;
     translate: calc(
         var(--ab-private-code-entry-pitch) * min(var(--ab-code-entry-at), var(--ab-private-code-entry-length) - 1)

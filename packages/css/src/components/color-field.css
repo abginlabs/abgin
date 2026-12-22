@@ -95,9 +95,21 @@
     border-radius: inherit;
     box-shadow: inset 0 0 0 var(--ab-border-width) color-mix(in oklab, var(--ab-color-base-content) 15%, transparent);
   }
+  /* The field shows the focus as a whole; a focused swatch also takes a ring inside its edge, as a chosen color well
+     does, so you see which part has it. */
   .color-field-swatch:where(:focus-visible) {
-    outline: var(--ab-focus-width) solid var(--ab-focus-color);
-    outline-offset: var(--ab-border-width);
+    outline: none;
+    box-shadow: none;
+  }
+  .color-field-swatch:where(:focus-visible)::-webkit-color-swatch {
+    box-shadow:
+      inset 0 0 0 var(--ab-focus-width) var(--ab-focus-color),
+      inset 0 0 0 calc(var(--ab-focus-width) * 2) var(--ab-color-base-100);
+  }
+  .color-field-swatch:where(:focus-visible)::-moz-color-swatch {
+    box-shadow:
+      inset 0 0 0 var(--ab-focus-width) var(--ab-focus-color),
+      inset 0 0 0 calc(var(--ab-focus-width) * 2) var(--ab-color-base-100);
   }
 
   .color-field-code {
@@ -114,16 +126,18 @@
     text-transform: uppercase;
     text-shadow: inherit;
   }
+  /* Bare, as every control inside a field: the field draws the focus. */
   .color-field-code:where(:focus-visible) {
     outline: none;
+    box-shadow: none;
   }
   .color-field-code::placeholder {
     color: var(--ab-private-field-muted, var(--ab-field-text-quiet, var(--ab-color-muted)));
     opacity: 1;
   }
 
-  /* The field shows the focus of the code as a whole. */
-  .color-field:where(:has(> .color-field-code:focus-visible)) {
+  /* The field shows the focus of either part as a whole. */
+  .color-field:where(:has(> :focus-visible)) {
     --ab-private-field-on: 1;
     --ab-private-field-depth: var(--ab-field-depth-on, var(--ab-surface-well-shadow-on, var(--ab-private-field-rest)));
 
