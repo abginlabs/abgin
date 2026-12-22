@@ -100,6 +100,16 @@ everything under the tree down a little at a time. Reduced motion stops the turn
 | `--ab-tree-indent` | the chevron and the gap | How far the rows of a folder sit in |
 | `--ab-tree-guide` | `--ab-connector-color` | The color of the lines of `tree-lines` |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-tree-depth`, `--ab-tree-face`, `--ab-tree-fill`, `--ab-tree-inset`, `--ab-tree-radius` | Unset | The tree: its shadow, painted face, fill color, inset and corners |
+| `--ab-tree-item-radius` | Unset | The item: its corners |
+
 ## Do and don't
 
 | Do | Don't |

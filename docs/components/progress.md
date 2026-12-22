@@ -46,6 +46,16 @@ With reduced motion the fill jumps to the new value and the stripe stands still,
 | `--ab-progress-size` | `0.5rem` | How thick the bar is. The size classes set it |
 | `--ab-progress-radius` | `--ab-radius-pill` | The corners |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-progress-depth` | Unset | The progress: its shadow |
+| `--ab-progress-value-depth`, `--ab-progress-value-face`, `--ab-progress-value-motion` | Unset | The value: its shadow, painted face and motion |
+
 ## Do and don't
 
 | Do | Don't |

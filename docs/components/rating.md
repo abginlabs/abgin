@@ -69,6 +69,15 @@ With reduced motion the stars still fill, but they don't squeeze.
 | `--ab-rating-shape` | a rounded star | The shape, as an image used as a mask. A heart works too |
 | `--ab-rating-outline` | the star's outline | The outline of an empty star, as an image used as a mask |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-rating-input-filter` | Unset | The input: its filter |
+
 ## Do and don't
 
 | Do | Don't |

@@ -76,6 +76,16 @@ With reduced motion the colors still change, but it doesn't squeeze.
 | `--ab-chip-icon` | `1.15em` | The size of an icon inside |
 | `--ab-chip-target` | `24px`, `44px` for a finger | The height that reacts to a press. It reaches past the capsule without making it look bigger |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-chip-depth`, `--ab-chip-face`, `--ab-chip-ink-shadow`, `--ab-chip-motion`, `--ab-chip-origin`, `--ab-chip-transform`, `--ab-chip-translate`, `--ab-chip-weight` | Unset | The chip: its shadow, painted face, letter shadow, motion, transform origin, transform, shift and font weight |
+| `--ab-chip-soft-depth`, `--ab-chip-soft-face` | Unset | The soft: its shadow and painted face |
+
 ## Do and don't
 
 | Do | Don't |

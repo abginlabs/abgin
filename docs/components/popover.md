@@ -65,6 +65,15 @@ Enter and Space on the button; Tab goes from the button into the panel; Escape c
 | `--ab-popover-max-size` | `20rem` | The widest it gets |
 | `--ab-popover-offset` | `--ab-gap-tight` (6px) | The space between the button and the popover |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-popover-face` | Unset | The popover: its painted face |
+
 ## Do and don't
 
 | Do | Don't |

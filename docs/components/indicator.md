@@ -63,6 +63,16 @@ With reduced motion it appears at once.
 | `--ab-indicator-ring` | `--ab-color-base-100` | The ring around the item that parts it from what it marks. Set it to the color behind, or `transparent` on glass |
 | `--ab-indicator-ring-width` | `--ab-border-width-strong` | How thick that ring is |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-indicator-depth`, `--ab-indicator-edge`, `--ab-indicator-face` | Unset | The indicator: its shadow, outline and painted face |
+| `--ab-indicator-item-depth`, `--ab-indicator-item-face`, `--ab-indicator-item-fill` | Unset | The item: its shadow, painted face and fill color |
+
 ## Do and don't
 
 | Do | Don't |

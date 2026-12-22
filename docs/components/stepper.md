@@ -103,6 +103,17 @@ Changes to `min`, `max`, `step`, `disabled`, and `readonly` are noticed by thems
 
 To step from a script, use `step(input, up)`. It steps like a button would and fires `input`.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-stepper-button-before-display` | Unset | The ::before part of the button: its whether it shows |
+| `--ab-stepper-button-depth`, `--ab-stepper-button-face`, `--ab-stepper-button-fill`, `--ab-stepper-button-ink`, `--ab-stepper-button-motion`, `--ab-stepper-button-origin`, `--ab-stepper-button-scale`, `--ab-stepper-button-translate` | Unset | The button: its shadow, painted face, fill color, letter color, motion, transform origin, scale and shift |
+| `--ab-stepper-focus-motion`, `--ab-stepper-gap` | Unset | The stepper: its motion when focused and gap between items |
+
 ## Do and don't
 
 | Do | Don't |

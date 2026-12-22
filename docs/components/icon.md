@@ -122,6 +122,15 @@ motion, because it tells them that something is still happening.
 
 A spinning icon keeps turning with reduced motion, because it reports that something is busy.
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-icon-filter`, `--ab-icon-stroke-cap`, `--ab-icon-stroke-join`, `--ab-icon-stroke-width` | Unset | The icon: its filter, line ends, line joins and line width |
+
 ## Do and don't
 
 | Do | Don't |

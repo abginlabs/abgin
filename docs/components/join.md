@@ -44,6 +44,16 @@ its own size modifier. Other children, such as a visually hidden label, sit outs
 |---|---|
 | Anything | A group doesn't move. Each button in it presses on its own |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-join-depth`, `--ab-join-fill`, `--ab-join-gap`, `--ab-join-padding`, `--ab-join-radius` | Unset | The join: its shadow, fill color, gap between items, inner space and corners |
+| `--ab-join-item-edge`, `--ab-join-item-radius` | Unset | The item: its outline and corners |
+
 ## Do and don't
 
 | Do | Don't |

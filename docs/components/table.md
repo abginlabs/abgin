@@ -55,6 +55,19 @@ Size modifiers set the row density. Use `table-scroll` to keep a wide table’s 
 | `--ab-table-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
 | `--ab-table-border` | `--ab-color-separator` | The lines between rows |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-table-cell-fill`, `--ab-table-cell-ink-shadow`, `--ab-table-cell-tracking` | Unset | The cell: its fill color, letter shadow and letter spacing |
+| `--ab-table-fill` | Unset | The table: its fill color |
+| `--ab-table-scroll-face`, `--ab-table-scroll-radius` | Unset | The scroll: its painted face and corners |
+| `--ab-table-thead-depth` | Unset | The header row: its shadow |
+| `--ab-table-tr-depth`, `--ab-table-tr-ink` | Unset | The row: its shadow and letter color |
+
 ## Do and don't
 
 | Do | Don't |

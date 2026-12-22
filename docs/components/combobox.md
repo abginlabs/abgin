@@ -299,6 +299,15 @@ fire. A form, a validator, or a framework sees no difference. A select or tags f
 | `--ab-combobox-radius` | `--ab-radius-container` | The corners of the list. |
 | `--ab-combobox-bg`, `--ab-combobox-fg`, `--ab-combobox-border`, `--ab-combobox-shadow` | the menu's | The colors and shadow of the list. |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-combobox-face` | Unset | The combobox: its painted face |
+
 ## Do and don't
 
 | Do | Don't |

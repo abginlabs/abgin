@@ -57,6 +57,15 @@ With reduced motion it stays still. Its shape already says that something is on 
 | `--ab-skeleton-dim` | `0.5` | How far it fades as it pulses |
 | `--ab-skeleton-size` | `--ab-control-height-md` | The size of `skeleton-circle` |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-skeleton-depth` | Unset | The skeleton: its shadow |
+
 ## Do and don't
 
 | Do | Don't |

@@ -54,6 +54,16 @@ With reduced motion the circle doesn't move; the colors still change.
 | `--ab-radio-radius` | `--ab-radius-pill` | The corners. Keep it round: a square reads as a checkbox |
 | `--ab-radio-target` | `24px`, `44px` for a finger | The size that reacts to a press. It reaches past the circle without making it look bigger |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-radio-before-depth`, `--ab-radio-before-face`, `--ab-radio-before-ink`, `--ab-radio-before-motion`, `--ab-radio-before-scale` | Unset | Its ::before part: its shadow, painted face, letter color, motion and scale |
+| `--ab-radio-depth`, `--ab-radio-face`, `--ab-radio-motion`, `--ab-radio-origin`, `--ab-radio-scale`, `--ab-radio-translate` | Unset | The radio: its shadow, painted face, motion, transform origin, scale and shift |
+
 ## Do and don't
 
 | Do | Don't |

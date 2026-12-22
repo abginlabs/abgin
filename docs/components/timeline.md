@@ -77,6 +77,16 @@ event is in the past.
 | `--ab-timeline-gap` | `--ab-gap-group` (16px) | The space between events |
 | `--ab-timeline-font-size` | `--ab-text-md` | The size of the text |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-timeline-icon-depth`, `--ab-timeline-icon-face`, `--ab-timeline-icon-fill` | Unset | The icon: its shadow, painted face and fill color |
+| `--ab-timeline-step-before-depth`, `--ab-timeline-step-before-edge`, `--ab-timeline-step-before-face`, `--ab-timeline-step-before-fill` | Unset | The ::before part of the step: its shadow, outline, painted face and fill color |
+
 ## Do and don't
 
 | Do | Don't |

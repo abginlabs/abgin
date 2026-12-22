@@ -108,6 +108,15 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
 | `--ab-dropdown-offset` | `--ab-gap-tight` (6px) | The space between the button and the menu |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-dropdown-face` | Unset | The dropdown: its painted face |
+
 ## Do and don't
 
 | Do | Don't |

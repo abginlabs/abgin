@@ -81,6 +81,16 @@ With reduced motion the value jumps, and the loading ring holds still.
 | `--ab-meter-thickness` | 14% of the ring | How thick the band of the ring is |
 | `--ab-meter-value` | read from the attributes | How full the ring is, from 0 to 1 |
 
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-meter-circle-depth` | Unset | The circle: its shadow |
+| `--ab-meter-depth` | Unset | The meter: its shadow |
+
 ## Do and don't
 
 | Do | Don't |
