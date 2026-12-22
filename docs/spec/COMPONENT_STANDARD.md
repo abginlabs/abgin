@@ -277,6 +277,16 @@ weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the sa
    that exists.
 5. **Quiet first.** Muted text, plain buttons, and thin lines are the default. Color is for the main action, for what is
    chosen, and for what needs attention.
+6. **Room inside a field.** Whatever stands inside a field keeps the same room from its edges and its line: a button such
+   as Go, the small buttons that clear, show, or copy, the keys of a stepper, the swatch of a color field, chips, and a
+   spinner. The room is `--ab-gap-tight`, or 15% of the field's height in a field too short for it, and it is the same
+   in every look: inside the border in box, filled, outline, and solo, and above the line in underline and ghost. What
+   stands inside takes its height from the field (the field's height less that room twice), so fields of one size are
+   equal in every look, and a button in a field is smaller than a button of the same size on its own. Where it is
+   smaller than a whole target, the room around it is no one else's, so it keeps the room a target needs (WCAG 2.5.8).
+   A style whose keys stand up, such as Skeuo, leaves room for their side too. Fields share the room as
+   `--ab-private-field-inset`, from the field look; `tests/browser/grouping.e2e.ts` measures it in every look and
+   size.
 
 ## 3. Theme and appearance inheritance
 

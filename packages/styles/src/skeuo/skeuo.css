@@ -206,6 +206,9 @@
   }
 
   [data-design="skeuo"] {
+    /* How far a key reaches below its box as it stands: its side, and how far it has sunk. A key inside a field keeps
+       this much more room under it, so its side clears the field's line too. */
+    --sk-key-depth: 3px;
     /* A chosen row (menus, lists, sidebars): a faint edge and glow of light; the line down its start is the component's. */
     --sk-chosen:
       0 0 0 1px color-mix(in oklab, var(--ab-color-primary) 30%, transparent),

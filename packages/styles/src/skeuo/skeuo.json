@@ -19,6 +19,7 @@
     "tooltip": "patches/tooltip.css",
     "field": "patches/field.css",
     "search": "patches/search.css",
+    "input-group": "patches/input-group.css",
     "stepper": "patches/stepper.css",
     "range": "patches/range.css",
     "progress": "patches/progress.css",
