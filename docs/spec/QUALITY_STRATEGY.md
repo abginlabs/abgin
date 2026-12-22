@@ -174,6 +174,13 @@ Raised budgets and why (each set about 2.5% above the size it grew to):
   for `css-stepper`, and chips take their height from the field, 2830 → 2900 B for `css-combobox`. With them
   `css-all` 22600 → 22700 B and `css-glass-lite`, which is counted from it, 3500 → 3700 B. The owner approved these
   on 2026-12-22.
+- 2026-12-22, the rest of the inputs: two handles on one range, marks in a switch, files on their way, codes in
+  groups, and units. `css-range` 900 → 1200 B, `css-file-input` 2650 → 3050 B, `css-code-entry` 1500 → 1700 B. Codes
+  in groups load the typing format only where a code has groups, so `js-code-entry` counts its entry, 1800 → 1950 B.
+  The color field is new: `css-color-field` 1700 B, `css-glass-color-field` 300 B and `js-color-field` 1800 B. With
+  them `css-app-form` 9900 → 10250 B, `js-behaviors-all` 36700 → 37000 B, `js-auto` 2800 → 2850 B, and
+  `style-skeuo` 10975 → 11200 B for the marks in its switches and the room for its keys in a field. The owner approved
+  these on 2026-12-22.
 
 The check itself changed in two places on 2026-12-21. The modules that measure as they start may contain `together`, which
 they share since then. And a style may name `[data-material]` in a selector, since it says its colors again where a material
