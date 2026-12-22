@@ -1,6 +1,12 @@
 /* Checkbox: <input class="checkbox" type="checkbox">. Checked, unchecked, and indeterminate (set by script). */
 
 @layer abgin.components {
+  .checkbox {
+    transform-origin: var(--ab-checkbox-origin, revert-layer);
+  }
+  .checkbox:is(:checked, :indeterminate) {
+    background-image: var(--ab-checkbox-face, revert-layer);
+  }
   /* @include check-control */
 
   .checkbox::before {

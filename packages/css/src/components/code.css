@@ -2,21 +2,24 @@
   .code-inline {
     padding-inline: var(--ab-space);
     border-radius: var(--ab-radius-indicator);
-    background-color: var(--ab-color-base-200);
+    background-color: var(--ab-code-inline-fill, var(--ab-color-base-200));
     color: var(--ab-color-base-content);
     font-family: var(--ab-font-mono);
     overflow-wrap: anywhere;
     unicode-bidi: isolate;
+    box-shadow: var(--ab-code-inline-depth, revert-layer);
   }
 
   .code-block {
     min-inline-size: 0;
     max-inline-size: 100%;
     margin: 0;
-    border: var(--ab-border-width) solid var(--ab-color-border);
+    border: var(--ab-border-width) solid var(--ab-code-block-edge, var(--ab-color-border));
     border-radius: var(--ab-radius-container);
-    background-color: var(--ab-color-base-100);
+    background-color: var(--ab-code-block-fill, var(--ab-color-base-100));
     color: var(--ab-color-base-content);
+    padding: var(--ab-code-block-padding, revert-layer);
+    box-shadow: var(--ab-code-block-depth, revert-layer);
   }
 
   .code-caption {
@@ -26,10 +29,10 @@
     align-items: center;
     gap: var(--ab-gap-related);
     padding: calc(var(--ab-space) * 2) calc(var(--ab-space) * 3);
-    border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
+    border-block-end: var(--ab-border-width) solid var(--ab-code-caption-line, var(--ab-color-separator));
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
-    background-color: var(--ab-color-base-200);
+    background-color: var(--ab-code-caption-fill, var(--ab-color-base-200));
     font-size: var(--ab-text-sm);
     overflow-wrap: anywhere;
   }
@@ -41,11 +44,11 @@
   }
 
   .code-block-terminal {
-    background-color: var(--ab-color-base-200);
+    background-color: var(--ab-code-block-fill, var(--ab-color-base-200));
   }
 
   .code-block-terminal .code-caption {
-    background-color: var(--ab-color-base-300);
+    background-color: var(--ab-code-caption-fill, var(--ab-color-base-300));
   }
 
   .code-scroll {
@@ -57,6 +60,9 @@
     font-size: var(--ab-text-sm);
     white-space: pre;
     overflow-wrap: normal;
+    border-radius: var(--ab-code-scroll-radius, revert-layer);
+    background-color: var(--ab-code-scroll-fill, revert-layer);
+    box-shadow: var(--ab-code-scroll-depth, revert-layer);
   }
 
   .code-scroll > code {
@@ -99,7 +105,7 @@
     --ab-private-code-mark: "*";
 
     border-inline-start-color: currentcolor;
-    background-color: var(--ab-color-base-200);
+    background-color: var(--ab-code-line-highlight-fill, var(--ab-color-base-200));
   }
 
   .code-line-added {
@@ -129,12 +135,12 @@
     .code-caption,
     .code-line {
       color-scheme: light;
-      background-color: Canvas;
+      background-color: var(--ab-code-inline-fill, var(--ab-code-caption-fill, var(--ab-code-block-fill, Canvas)));
       color: CanvasText;
     }
 
     .code-block-terminal .code-caption {
-      background-color: Canvas;
+      background-color: var(--ab-code-caption-fill, Canvas);
     }
 
     .code-scroll,

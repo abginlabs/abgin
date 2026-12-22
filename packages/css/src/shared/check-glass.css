@@ -3,7 +3,7 @@
 .NAME {
   --ab-private-NAME-floor: max(var(--ab-material-legibility-floor-primary), var(--ab-private-floor-primary));
   --ab-NAME-bg: var(--ab-private-in-glass, var(--ab-material-text-fill));
-  box-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+  box-shadow: var(--ab-NAME-depth, var(--ab-private-in-glass, var(--ab-private-control-edge)));
 }
 .NAME:where(:checked, :indeterminate:not([type="radio"], [role="switch"])) {
   --ab-NAME-bg: color-mix(
@@ -17,5 +17,8 @@
 }
 /* @floors */
 .NAME:where(:focus-visible) {
-  box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+  box-shadow: var(
+    --ab-NAME-depth,
+    0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo)
+  );
 }

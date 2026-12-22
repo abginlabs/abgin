@@ -2,6 +2,9 @@
    keys, the selection, and the moving indicator; without it the selected tab and its panel are shown as they are. */
 
 @layer abgin.components {
+  .tab::before {
+    display: var(--ab-tab-before-display, revert-layer);
+  }
   /* @include state-mix */
 
   /* The edges of the moving mark (below). */
@@ -57,13 +60,15 @@
     min-inline-size: 0;
     max-inline-size: 100%;
     margin: 0;
-    padding: 0;
-    border-block-end: var(--ab-border-width) solid var(--ab-color-border);
+    padding: var(--ab-tabs-list-padding, 0);
+    border-block-end: var(--ab-tabs-list-line, var(--ab-border-width) solid var(--ab-color-border));
     border-radius: var(--ab-tabs-radius);
     background-color: var(--ab-tabs-bg);
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+    gap: var(--ab-tabs-list-gap, revert-layer);
+    box-shadow: var(--ab-tabs-list-depth, revert-layer);
   }
   /* Without a track of its own the list wraps instead of scrolling: the glass mark moves over what is behind the tabs. */
   .tabs-list:where([data-surface="container"]) {
@@ -73,10 +78,12 @@
   .tabs-list:where([aria-orientation="vertical"]) {
     flex-direction: column;
     border-block-end: 0;
-    border-inline-end: var(--ab-border-width) solid var(--ab-color-border);
+    border-inline-end: var(--ab-tabs-list-line, var(--ab-border-width) solid var(--ab-color-border));
   }
 
   .tab {
+    --ab-tab-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-tab-motion: var(--ab-tab-motion);
     --ab-private-state-mix: 0%;
 
     position: relative;
@@ -91,24 +98,32 @@
     padding-block: 0;
     padding-inline: var(--ab-tabs-padding);
     border: 0;
-    border-radius: var(--ab-radius-control);
-    background-color: transparent;
-    color: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--ab-private-state-mix),
-      var(--ab-text-bare-muted, var(--ab-color-muted))
+    border-radius: var(--ab-tab-radius, var(--ab-radius-control));
+    background-color: var(--ab-tab-fill, transparent);
+    color: var(
+      --ab-tab-ink,
+      color-mix(
+        in oklab,
+        var(--ab-color-base-content) var(--ab-private-state-mix),
+        var(--ab-text-bare-muted, var(--ab-color-muted))
+      )
     );
     text-shadow: var(--ab-text-halo, none);
     font: var(--ab-weight-medium) var(--ab-tabs-font-size) / var(--ab-leading-tight) var(--ab-font-sans);
     white-space: nowrap;
     cursor: pointer;
-    transition:
+    transition: var(
+      --ab-private-tab-motion,
       --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
+    box-shadow: var(--ab-tab-depth, revert-layer);
+    transform-origin: var(--ab-tab-origin, revert-layer);
+    background-image: var(--ab-tab-face, revert-layer);
   }
   /* A press gives way a little, like a key, and springs back. */
   .tab:where(:active:not(:disabled, [aria-disabled="true"])) {
-    scale: calc(1 - 0.04 * var(--ab-motion-scale));
+    scale: var(--ab-tab-scale, calc(1 - 0.04 * var(--ab-motion-scale)));
   }
   .tab > :where(svg, img) {
     flex: none;
@@ -123,16 +138,19 @@
     }
   }
   .tab:where([aria-selected="true"]) {
-    color: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--ab-private-tabs-ink, var(--ab-private-ink-primary)),
-      var(--ab-tabs-color)
+    color: var(
+      --ab-tab-ink,
+      color-mix(
+        in oklab,
+        var(--ab-color-base-content) var(--ab-private-tabs-ink, var(--ab-private-ink-primary)),
+        var(--ab-tabs-color)
+      )
     );
   }
   /* The list clips: the ring stays inside. */
   .tab:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));
-    box-shadow: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    box-shadow: var(--ab-tab-depth, inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo));
   }
   .tab:where(:disabled, [aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);
@@ -181,6 +199,7 @@
     inset-inline-start: var(--ab-private-tabs-from);
     inline-size: var(--ab-private-tabs-span);
     block-size: var(--ab-private-tab-block-size, 0);
+    display: var(--ab-tabs-indicator-display, revert-layer);
   }
   .tabs-list:where([aria-orientation="vertical"]) > .tabs-indicator {
     --ab-private-tabs-lead-start: var(--ab-private-tab-block, 0px);
@@ -195,7 +214,10 @@
   }
   /* Not for the first position, and not while the list is laid out anew: only when another tab is selected. */
   .tabs-indicator:where([data-moving]) {
-    transition:
+    --ab-tabs-indicator-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-tabs-indicator-motion: var(--ab-tabs-indicator-motion);
+    transition: var(
+      --ab-private-tabs-indicator-motion,
       --ab-private-tabs-lead-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
         var(--ab-spring-snappy),
       --ab-private-tabs-lead-end calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
@@ -203,10 +225,14 @@
         var(--ab-spring-smooth),
       --ab-private-tabs-tail-end calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       inset-block-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      block-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      block-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
   }
   .tabs-list:where([aria-orientation="vertical"]) > .tabs-indicator:where([data-moving]) {
-    transition:
+    --ab-tabs-indicator-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-tabs-indicator-motion: var(--ab-tabs-indicator-motion);
+    transition: var(
+      --ab-private-tabs-indicator-motion,
       --ab-private-tabs-lead-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale))
         var(--ab-spring-snappy),
       --ab-private-tabs-lead-end calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
@@ -214,7 +240,8 @@
         var(--ab-spring-smooth),
       --ab-private-tabs-tail-end calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth),
       inset-inline-start calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
-      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+      inline-size calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
   }
 
   .tabs-panel {
@@ -229,7 +256,7 @@
     --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-space));
 
     align-self: start;
-    padding: var(--ab-space);
+    padding: var(--ab-tabs-list-padding, var(--ab-space));
     border: 0;
   }
   .tabs-soft > .tabs-list > :where(.tab[aria-selected="true"])::before,

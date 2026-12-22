@@ -23,7 +23,7 @@
     );
 
     backdrop-filter: var(--ab-private-in-glass, var(--ab-private-bar-filter));
-    box-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+    box-shadow: var(--ab-tabs-list-depth, var(--ab-private-in-glass, var(--ab-private-control-edge)));
     border-radius: var(--ab-private-shape-radius, var(--ab-tabs-radius));
     corner-shape: superellipse(calc(1 + var(--ab-private-corner-smoothing, 0)));
   }

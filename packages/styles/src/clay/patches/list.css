@@ -11,8 +11,8 @@
     --cl-tile: var(--ab-color-primary);
     --ab-list-leading-bg: color-mix(in oklab, var(--cl-tile) 20%, var(--cl-white));
     --ab-list-leading-color: color-mix(in oklab, var(--cl-ink) var(--cl-ink-share), var(--cl-tile));
-    background-image: var(--cl-face-strong);
-    box-shadow:
+    --ab-list-leading-face: var(--cl-face-strong);
+    --ab-list-leading-depth:
       calc(1.5px * var(--cl-sx)) calc(2px + 2px * var(--cl-sy)) 8px -3px
         color-mix(in oklch, var(--cl-tile) 40%, transparent),
       inset calc(1px * var(--cl-sx)) calc(1.5px * var(--cl-sy)) 1.5px oklch(100% 0 0 / 0.8),
@@ -21,8 +21,8 @@
   }
   /* A picture of a person or a thing has a shape of its own: no tile behind it. */
   [data-style="clay"] .list-leading:has(.avatar) {
-    background-image: none;
-    box-shadow: none;
+    --ab-list-leading-face: none;
+    --ab-list-leading-depth: none;
   }
   [data-style="clay"] .list > li:nth-child(6n + 2) .list-leading {
     --cl-tile: var(--ab-color-info);

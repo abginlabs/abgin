@@ -15,6 +15,7 @@
     text-underline-offset: 0.2em;
     border-radius: var(--ab-radius-indicator);
     cursor: pointer;
+    text-decoration-color: var(--ab-link-line, revert-layer);
   }
   .link:where(:hover, :active):where(:not([aria-disabled="true"])) {
     text-decoration-thickness: max(2px, 0.125em);

@@ -15,15 +15,13 @@
   }
   /* The rope: round ends would need a script; a soft inner shade makes it puffy. */
   [data-style="clay"] .knob[data-abgin-knob]::before {
-    box-shadow:
-      inset 0 2px 3px oklch(100% 0 0 / 0.5),
-      inset 0 -2px 4px oklch(0% 0 0 / 0.08);
+    --ab-knob-before-depth: inset 0 2px 3px oklch(100% 0 0 / 0.5), inset 0 -2px 4px oklch(0% 0 0 / 0.08);
   }
   /* The ball. */
   [data-style="clay"] .knob[data-abgin-knob] .knob-input {
-    background-color: var(--cl-white);
-    background-image: var(--cl-face);
-    box-shadow:
+    --ab-knob-input-fill: var(--cl-white);
+    --ab-knob-input-face: var(--cl-face);
+    --ab-knob-input-depth:
       calc(4px * var(--cl-sx)) calc(6px + 4px * var(--cl-sy)) 16px -4px
         color-mix(in oklch, var(--cl-knob-tone) 40%, transparent),
       inset calc(2px * var(--cl-sx)) calc(3px * var(--cl-sy)) 3px oklch(100% 0 0 / 0.85),
@@ -31,6 +29,6 @@
         color-mix(in oklch, var(--cl-knob-tone) 22%, transparent);
   }
   [data-style="clay"] .knob[data-abgin-knob] .knob-input::-webkit-slider-thumb {
-    border-radius: var(--ab-radius-pill);
+    --ab-knob-thumb-radius: var(--ab-radius-pill);
   }
 }

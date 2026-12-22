@@ -29,11 +29,14 @@
     inline-size: var(--ab-private-avatar-size);
     block-size: var(--ab-private-avatar-size);
     border-radius: var(--ab-avatar-radius, var(--ab-radius-pill));
-    background-image: linear-gradient(
-      var(--ab-private-avatar-tint-top, var(--ab-private-avatar-top)),
-      var(--ab-private-avatar-tint-bottom, var(--ab-private-avatar-bottom))
+    background-image: var(
+      --ab-avatar-face,
+      linear-gradient(
+        var(--ab-private-avatar-tint-top, var(--ab-private-avatar-top)),
+        var(--ab-private-avatar-tint-bottom, var(--ab-private-avatar-bottom))
+      )
     );
-    color: var(--ab-avatar-content, var(--ab-private-avatar-ink));
+    color: var(--ab-avatar-ink, var(--ab-avatar-content, var(--ab-private-avatar-ink)));
     font-family: var(--ab-font-sans);
     /* Initials take two fifths of the circle, as a monogram does on iOS. */
     font-size: calc(var(--ab-private-avatar-size) * 0.4);
@@ -46,6 +49,8 @@
     object-fit: cover;
     vertical-align: middle;
     user-select: none;
+    background-color: var(--ab-avatar-fill, revert-layer);
+    box-shadow: var(--ab-avatar-depth, revert-layer);
   }
   .avatar > :where(img, svg, video) {
     grid-area: 1 / 1;

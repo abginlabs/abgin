@@ -23,6 +23,7 @@
     letter-spacing: var(--ab-display-text-tracking);
     line-height: 1.1;
     overflow-wrap: break-word;
+    text-shadow: var(--ab-display-text-ink-shadow, revert-layer);
   }
 
   /* @colors */

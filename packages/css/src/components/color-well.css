@@ -60,6 +60,7 @@
     vertical-align: middle;
     cursor: pointer;
     transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    box-shadow: var(--ab-color-well-depth, revert-layer);
   }
   /* Press: the well gives a little under your finger and springs back. Reduced motion keeps it still. */
   .color-well:where(:active:not(:disabled, [aria-disabled="true"])) {
@@ -125,7 +126,7 @@
     inset: calc(var(--ab-color-well-ring) + var(--ab-color-well-gap));
     border-radius: inherit;
     background-color: var(--ab-private-color-well-fill);
-    box-shadow: var(--ab-private-color-well-edge);
+    box-shadow: var(--ab-color-well-after-depth, var(--ab-private-color-well-edge));
   }
   .color-well:where([type="radio"]:checked)::before {
     opacity: 1;

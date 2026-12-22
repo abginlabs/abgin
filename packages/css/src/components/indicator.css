@@ -41,7 +41,7 @@
     padding-inline: calc(var(--ab-indicator-size) * 0.25);
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-indicator-color, var(--ab-color-error));
-    box-shadow: 0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring);
+    box-shadow: var(--ab-indicator-item-depth, 0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring));
     color: var(--ab-indicator-content, var(--ab-color-error-content));
     font: var(--ab-weight-semibold) calc(var(--ab-indicator-size) * 0.65) / 1 var(--ab-font-sans);
     font-variant-numeric: tabular-nums;
@@ -51,6 +51,7 @@
     pointer-events: none;
     /* It pops in when it appears, on the snappy spring. Reduced motion shows it at once. */
     transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    background-image: var(--ab-indicator-item-face, revert-layer);
   }
   @starting-style {
     .indicator-item {

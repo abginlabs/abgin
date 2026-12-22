@@ -6,10 +6,10 @@
     min-inline-size: 2ch;
     max-inline-size: 100%;
     padding-inline: var(--ab-space);
-    border: var(--ab-border-width) solid var(--ab-color-border-strong);
+    border: var(--ab-border-width) solid var(--ab-kbd-edge, var(--ab-color-border-strong));
     border-block-end-width: var(--ab-border-width-strong);
     border-radius: var(--ab-radius-indicator);
-    background-color: var(--ab-color-base-200);
+    background-color: var(--ab-kbd-fill, var(--ab-color-base-200));
     color: var(--ab-color-base-content);
     font-family: var(--ab-font-mono);
     font-size: var(--ab-kbd-font-size);
@@ -17,6 +17,8 @@
     overflow-wrap: anywhere;
     text-align: center;
     unicode-bidi: isolate;
+    background-image: var(--ab-kbd-face, revert-layer);
+    box-shadow: var(--ab-kbd-depth, revert-layer);
   }
 
   /* Sizes. md is the plain key, a little smaller than body text. */

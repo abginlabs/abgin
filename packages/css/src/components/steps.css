@@ -51,7 +51,7 @@
     box-sizing: border-box;
     inline-size: var(--ab-steps-marker);
     block-size: var(--ab-steps-marker);
-    border: var(--ab-steps-line) solid var(--ab-color-border-strong);
+    border: var(--ab-steps-line) solid var(--ab-steps-step-before-edge, var(--ab-color-border-strong));
     border-radius: var(--ab-radius-pill);
     background-color: var(--ab-color-base-100);
     color: var(--ab-color-muted);
@@ -65,6 +65,8 @@
       border-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
       color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
       scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    background-image: var(--ab-steps-step-before-face, none);
+    box-shadow: var(--ab-steps-step-before-depth, none);
   }
 
   /* The line to the next step, from the edge of one circle to the edge of the next. */
@@ -88,7 +90,7 @@
     color: var(--ab-color-base-content);
   }
   .steps > li:where(:has(~ li[aria-current="step"]))::before {
-    border-color: var(--ab-steps-color);
+    border-color: var(--ab-steps-step-before-edge, var(--ab-steps-color));
     background-color: var(--ab-steps-color);
     color: transparent;
     mask:
@@ -106,9 +108,12 @@
     font-weight: var(--ab-weight-semibold);
   }
   .steps > li:where([aria-current="step"])::before {
-    border-color: var(--ab-steps-color);
+    border-color: var(--ab-steps-step-before-edge, var(--ab-steps-color));
     background-color: var(--ab-steps-color);
-    box-shadow: 0 0 0 calc(var(--ab-steps-line) * 2) color-mix(in oklab, var(--ab-steps-color) 22%, transparent);
+    box-shadow: var(
+      --ab-steps-step-before-depth,
+      0 0 0 calc(var(--ab-steps-line) * 2) color-mix(in oklab, var(--ab-steps-color) 22%, transparent)
+    );
     color: var(--ab-steps-content);
   }
 

@@ -45,9 +45,14 @@
       calc((var(--ab-page-control-dot) + var(--ab-page-control-gap)) * var(--ab-page-control-max))
     );
     margin-inline: auto;
-    padding-block: calc(var(--ab-space) * 1.5);
+    padding-block: var(--ab-page-control-padding-block, calc(var(--ab-space) * 1.5));
     overflow: hidden;
     scrollbar-width: none;
+    padding-inline: var(--ab-page-control-padding-inline, revert-layer);
+    margin-block: var(--ab-page-control-margin-block, revert-layer);
+    border-radius: var(--ab-page-control-radius, revert-layer);
+    background-color: var(--ab-page-control-fill, revert-layer);
+    box-shadow: var(--ab-page-control-depth, revert-layer);
   }
 
   .page-control-dot {
@@ -62,7 +67,7 @@
   }
   .page-control-dot::before {
     content: "";
-    inline-size: var(--ab-page-control-dot);
+    inline-size: var(--ab-page-control-dot-before-inline-size, var(--ab-page-control-dot));
     block-size: var(--ab-page-control-dot);
     border-radius: var(--ab-radius-pill);
     background-color: currentcolor;

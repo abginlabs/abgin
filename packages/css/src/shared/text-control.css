@@ -117,6 +117,10 @@
     transparent
   );
 }
+/* Pressed, a style can give it a motion of its own (Clay wobbles it); unset, nothing moves. */
+.NAME:where(:active:not(:disabled, :has(:disabled, button:active))) {
+  animation: var(--ab-NAME-press-motion, none calc(0 * var(--ab-duration-fast)));
+}
 /* Left with a wrong text, it shakes its head once. */
 .NAME:where(:user-invalid:not(:focus)) {
   animation: ab-field-nudge calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);

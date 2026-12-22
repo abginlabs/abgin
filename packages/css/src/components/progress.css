@@ -31,21 +31,29 @@
     border-radius: var(--ab-progress-radius, var(--ab-radius-pill));
     background-color: var(--ab-progress-track);
     overflow: hidden;
+    box-shadow: var(--ab-progress-depth, revert-layer);
   }
   .progress::-webkit-progress-bar {
     background-color: transparent;
   }
   /* The line at the end keeps 3:1 against the track for light colors. */
   .progress::-webkit-progress-value {
+    --ab-progress-value-motion: initial; /* a style's motion for it (the Look Contract) */
+    --ab-private-progress-value-motion: var(--ab-progress-value-motion);
     border-radius: inherit;
     background-color: var(--ab-progress-fill);
-    box-shadow: inset 0 0 0 1px var(--ab-progress-text);
-    transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    box-shadow: var(--ab-progress-value-depth, inset 0 0 0 1px var(--ab-progress-text));
+    transition: var(
+      --ab-private-progress-value-motion,
+      inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard)
+    );
+    background-image: var(--ab-progress-value-face, revert-layer);
   }
   .progress::-moz-progress-bar {
     border-radius: inherit;
     background-color: var(--ab-progress-fill);
-    box-shadow: inset 0 0 0 1px var(--ab-progress-text);
+    box-shadow: var(--ab-progress-value-depth, inset 0 0 0 1px var(--ab-progress-text));
+    background-image: var(--ab-progress-value-face, revert-layer);
   }
 
   /* Indeterminate: a stripe that moves along the inline axis, or with reduced motion a still pattern. */
@@ -57,7 +65,7 @@
   }
   .progress:where(:indeterminate)::-moz-progress-bar {
     background-color: transparent;
-    box-shadow: none;
+    box-shadow: var(--ab-progress-value-depth, none);
   }
 
   /* @colors */
