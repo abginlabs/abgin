@@ -169,7 +169,7 @@
     background-attachment: fixed;
   }
 
-  /* Jelly's own colors are the jelly theme (@abgin/css, tokens/themes/jelly.tokens.json and jelly-dark): the build
+  /* Jelly's own colors are the nilufar theme (@abgin/css, tokens/themes/nilufar.tokens.json and nilufar-dark): the build
      puts them here. A Jelly region takes them by itself while its theme is a built-in one (light, dark, auto) or
      Jelly's; with any other theme, that theme's colors make the jelly. The --jl- values are the jelly of
      these colors, exact. */

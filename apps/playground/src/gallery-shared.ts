@@ -165,7 +165,7 @@ export type FieldLook = (typeof FIELD_LOOKS)[number];
 /** The "Colors" dial: one select, since the theme files of @abgin/css can be many. */
 export function colorsDial(current: string, label: "shown" | "hidden"): string {
   const choices: [string, string][] = [
-    ["own", "Built-in"],
+    ["own", "Abgineh"],
     ...THEME_FAMILIES.map((f): [string, string] => [f.name, f.label]),
   ];
   const options = choices

@@ -40,7 +40,7 @@ The manifest:
   "name": "clay",
   "label": "Clay",
   "css": "clay.css",
-  "theme": "clay",
+  "theme": "sadaf",
   "patches": { "button": "patches/button.css", "card": "patches/card.css" },
   "special": {
     "knob": { "why": "The ticks of the dial, on the knob's free ::after.", "properties": ["content", "background"] }

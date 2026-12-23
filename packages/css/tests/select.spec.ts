@@ -297,7 +297,7 @@ describe("output", () => {
     const themed: ClassManifest = {
       ...manifest,
       themes: {
-        clay: { label: "Clay", light: "clay", dark: "clay-dark", css: "themes/clay.css" },
+        sadaf: { label: "Sadaf", light: "sadaf", dark: "sadaf-dark", css: "themes/sadaf.css" },
         ocean: { label: "Ocean", light: "ocean", dark: "ocean-dark", css: "themes/ocean.css" },
       },
     };
@@ -310,17 +310,19 @@ describe("output", () => {
       themes: ["ocean"],
       files: ["tokens.css", "base.css", "components/card.css", "themes/ocean.css"],
     });
-    expect(found(`root.setAttribute("data-theme", "clay"); configure({ style: 'glass', theme: \`ocean\` });`)).toEqual({
-      styles: ["glass"],
-      themes: ["clay", "ocean"],
-      files: ["tokens.css", "base.css", "themes/clay.css", "themes/ocean.css"],
-    });
+    expect(found(`root.setAttribute("data-theme", "sadaf"); configure({ style: 'glass', theme: \`ocean\` });`)).toEqual(
+      {
+        styles: ["glass"],
+        themes: ["sadaf", "ocean"],
+        files: ["tokens.css", "base.css", "themes/sadaf.css", "themes/ocean.css"],
+      },
+    );
     // The built-in themes, a theme no one made, and a style attribute of CSS are no finds.
     expect(found('<p class="card" data-theme="dark" style="color: red" data-style="neon">').themes).toEqual([]);
     expect(found('<p data-theme="sunset">').themes).toEqual([]);
     // Named, they come whatever the sources say; unknown, they are refused.
-    expect(selectCss({ manifest: themed, sources: [text("card")], themes: ["clay"] }).files.at(-1)).toBe(
-      "themes/clay.css",
+    expect(selectCss({ manifest: themed, sources: [text("card")], themes: ["sadaf"] }).files.at(-1)).toBe(
+      "themes/sadaf.css",
     );
     expect(() => selectCss({ manifest: themed, sources: [text("card")], themes: ["sunset"] })).toThrow(RangeError);
   });
@@ -357,7 +359,7 @@ describe("output", () => {
 
   it("lists the ready-made themes of @abgin/css with their files", () => {
     const themes = built().themes ?? {};
-    expect(Object.keys(themes)).toEqual(expect.arrayContaining(["clay", "jelly", "skeuo"]));
+    expect(Object.keys(themes)).toEqual(expect.arrayContaining(["sadaf", "nilufar", "simin"]));
     for (const [name, theme] of Object.entries(themes)) {
       expect(theme).toMatchObject({ light: name, dark: `${name}-dark`, css: `themes/${name}.css` });
       expect(out.files.has(theme.css)).toBe(true);

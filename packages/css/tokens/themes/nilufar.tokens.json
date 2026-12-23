@@ -1,11 +1,12 @@
 {
-  "$description": "Skeuo's colors in the dark: slate plates, and lamps lit bright as light on slate.",
+  "$description": "Nilufar (نیلوفر, water lily), the colors Jelly is made in: deep, saturated sweets on a pale page, so a white label reads on each.",
   "$extensions": {
     "dev.abgin.theme": {
-      "label": "Skeuo",
-      "scheme": "dark",
-      "light": "skeuo",
+      "label": "Nilufar",
+      "scheme": "light",
+      "dark": "nilufar-dark",
       "css": {
+        "--ab-color-separator": "color-mix(in oklch, var(--ab-color-primary) 13%, transparent)",
         "--ab-connector-color": "var(--ab-color-border-strong)"
       }
     }
@@ -15,153 +16,146 @@
     "primary": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.78, 0.13, 252]
+        "components": [0.495, 0.2, 260]
       }
     },
     "primary-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.2, 0.04, 258]
+        "components": [0.99, 0.01, 260]
       }
     },
     "secondary": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.77, 0.16, 55]
+        "components": [0.53, 0.22, 352]
       }
     },
     "secondary-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.22, 0.05, 50]
+        "components": [0.99, 0.01, 352]
       }
     },
     "accent": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.76, 0.14, 296]
+        "components": [0.51, 0.23, 300]
       }
     },
     "accent-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.2, 0.05, 296]
+        "components": [0.99, 0.01, 300]
       }
     },
     "info": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.83, 0.12, 210]
+        "components": [0.47, 0.11, 225]
       }
     },
     "info-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.22, 0.04, 220]
+        "components": [0.99, 0.01, 225]
       }
     },
     "success": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.82, 0.17, 152]
+        "components": [0.465, 0.15, 150]
       }
     },
     "success-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.22, 0.05, 152]
+        "components": [0.99, 0.01, 150]
       }
     },
     "warning": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.84, 0.15, 82]
+        "components": [0.8, 0.16, 72]
       }
     },
     "warning-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.24, 0.05, 70]
+        "components": [0.26, 0.07, 60]
       }
     },
     "error": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.76, 0.15, 22]
+        "components": [0.525, 0.21, 25]
       }
     },
     "error-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.2, 0.05, 25]
+        "components": [0.99, 0.01, 25]
       }
     },
     "neutral": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.86, 0.012, 275]
+        "components": [0.38, 0.05, 272]
       }
     },
     "neutral-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.24, 0.02, 275]
+        "components": [0.99, 0.01, 272]
       }
     },
     "base-100": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.38, 0.024, 278]
+        "components": [0.966, 0.016, 265]
       }
     },
     "base-200": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.35, 0.022, 278]
+        "components": [0.934, 0.022, 265]
       }
     },
     "base-300": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.28, 0.018, 278]
+        "components": [0.89, 0.03, 265]
       }
     },
     "base-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.94, 0.008, 275]
+        "components": [0.24, 0.06, 275]
       }
     },
     "muted": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.88, 0.012, 275]
+        "components": [0.45, 0.05, 275]
       }
     },
     "border": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.3, 0.018, 278]
+        "components": [0.89, 0.03, 265]
       }
     },
     "border-strong": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.52, 0.022, 278]
-      }
-    },
-    "separator": {
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [0.05, 0.01, 278],
-        "alpha": 0.6
+        "components": [0.78, 0.05, 265]
       }
     },
     "scrim": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.06, 0.01, 278],
-        "alpha": 0.6
+        "components": [0.35, 0.08, 270],
+        "alpha": 0.3
       }
     }
   },
@@ -169,28 +163,28 @@
     "$type": "number",
     "$description": "The share of the text color in each color used as text, so it reads on the page and on its own tint.",
     "primary": {
-      "$value": 0.6
+      "$value": 0.3
     },
     "secondary": {
-      "$value": 0.6
+      "$value": 0.3
     },
     "accent": {
-      "$value": 0.63
+      "$value": 0.3
     },
     "info": {
-      "$value": 0.6
+      "$value": 0.3
     },
     "success": {
-      "$value": 0.6
+      "$value": 0.3
     },
     "warning": {
       "$value": 0.6
     },
     "error": {
-      "$value": 0.63
+      "$value": 0.3
     },
     "neutral": {
-      "$value": 0.2
+      "$value": 0.3
     }
   }
 }

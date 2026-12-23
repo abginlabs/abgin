@@ -3,7 +3,7 @@
   "name": "skeuo",
   "label": "Skeuo",
   "css": "skeuo.css",
-  "theme": "skeuo",
+  "theme": "simin",
   "patches": {
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",

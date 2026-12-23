@@ -1139,9 +1139,9 @@ ${SCROLL}`,
     <legend class="field-label">Colors</legend>
     <div class="chip-group">
       <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> The style's own</label>
-      <label class="chip"><input type="radio" name="colors" value="clay" /> <span class="look-switch-swatch"></span> Clay</label>
-      <label class="chip"><input type="radio" name="colors" value="jelly" /> <span class="look-switch-swatch"></span> Jelly</label>
-      <label class="chip"><input type="radio" name="colors" value="skeuo" /> <span class="look-switch-swatch"></span> Skeuo</label>
+      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> Sadaf</label>
+      <label class="chip"><input type="radio" name="colors" value="nilufar" /> <span class="look-switch-swatch"></span> Nilufar</label>
+      <label class="chip"><input type="radio" name="colors" value="simin" /> <span class="look-switch-swatch"></span> Simin</label>
     </div>
   </fieldset>
   <fieldset class="field">

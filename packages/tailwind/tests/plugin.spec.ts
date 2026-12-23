@@ -159,16 +159,16 @@ describe("@abgin/tailwind", () => {
 
   it("adds a ready-made theme of @abgin/css by name, after the tokens it sets", async () => {
     const standard = await build(css(), ["btn"]);
-    expect(standard).not.toContain('data-theme="jelly"');
-    const jelly = await build(css("themes: jelly;"), ["btn"]);
-    expect(jelly).toContain('[data-theme="jelly"]');
-    expect(jelly).toContain('[data-theme="jelly-dark"]');
-    expect(jelly.lastIndexOf('[data-theme="jelly"]')).toBeGreaterThan(jelly.indexOf('[data-theme="dark"]'));
-    const prefixed = await build(css(`themes: jelly; prefix: "ab-";`), ["ab-btn"]);
-    expect(prefixed).toContain('[data-ab-theme="jelly"]');
-    expect(prefixed).not.toContain('[data-theme="jelly"]');
-    expect(() => styles({ themes: "clay, jelly, skeuo" })).not.toThrow();
-    expect(() => styles({ themes: "clay, sunset" })).toThrow(/unknown theme "sunset"/);
+    expect(standard).not.toContain('data-theme="nilufar"');
+    const nilufar = await build(css("themes: nilufar;"), ["btn"]);
+    expect(nilufar).toContain('[data-theme="nilufar"]');
+    expect(nilufar).toContain('[data-theme="nilufar-dark"]');
+    expect(nilufar.lastIndexOf('[data-theme="nilufar"]')).toBeGreaterThan(nilufar.indexOf('[data-theme="dark"]'));
+    const prefixed = await build(css(`themes: nilufar; prefix: "ab-";`), ["ab-btn"]);
+    expect(prefixed).toContain('[data-ab-theme="nilufar"]');
+    expect(prefixed).not.toContain('[data-theme="nilufar"]');
+    expect(() => styles({ themes: "sadaf, nilufar, simin" })).not.toThrow();
+    expect(() => styles({ themes: "sadaf, sunset" })).toThrow(/unknown theme "sunset"/);
   });
 
   it("emits what a behavior creates with the component that uses it", async () => {

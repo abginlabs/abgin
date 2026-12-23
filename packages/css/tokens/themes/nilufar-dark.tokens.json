@@ -1,10 +1,10 @@
 {
-  "$description": "Jelly's colors in the dark: the same deep sweets on a dark violet page.",
+  "$description": "Nilufar (نیلوفر) in the dark: the same deep sweets on a dark violet page.",
   "$extensions": {
     "dev.abgin.theme": {
-      "label": "Jelly",
+      "label": "Nilufar",
       "scheme": "dark",
-      "light": "jelly",
+      "light": "nilufar",
       "css": {
         "--ab-color-separator": "color-mix(in oklch, var(--ab-color-primary) 13%, transparent)",
         "--ab-connector-color": "var(--ab-color-border-strong)"

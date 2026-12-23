@@ -3,7 +3,7 @@
   "name": "jelly",
   "label": "Jelly",
   "css": "jelly.css",
-  "theme": "jelly",
+  "theme": "nilufar",
   "patches": {
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",

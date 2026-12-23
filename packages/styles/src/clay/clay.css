@@ -9,7 +9,7 @@
   tiles for icons, big corners (squircles where the browser draws them) and a rounded typeface.
 
   The light comes from --ab-light-angle, as in Neumorphism, so an app can make it follow the mouse. Clay's colors are a
-  theme of their own (data-theme="clay"), which a Clay region takes by itself; any other theme works with it too.
+  theme of their own (data-theme="sadaf"), which a Clay region takes by itself; any other theme works with it too.
 
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in clay.json.
 */
@@ -118,7 +118,7 @@
     --ab-elevation-4: var(--cl-puff-xl);
   }
 
-  /* Clay's own colors are the clay theme (@abgin/css, tokens/themes/clay.tokens.json and clay-dark): the build
+  /* Clay's own colors are the sadaf theme (@abgin/css, tokens/themes/sadaf.tokens.json and sadaf-dark): the build
      puts them here. A Clay region takes them by itself while its theme is a built-in one (light, dark, auto) or
      Clay's; with any other theme, that theme's colors make the clay. The --cl- values are the clay of
      these colors, exact. */

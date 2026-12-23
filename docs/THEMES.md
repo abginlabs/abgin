@@ -86,16 +86,18 @@ A named theme declares every token, so it looks the same inside a light or a dar
 
 ## Ready-made themes
 
-`@abgin/css` comes with ready-made themes, each a light and a dark one: `clay`, `jelly` and `skeuo`, the colors of
-those styles. Load one after Abgin and set its name, or its name with `-dark`:
+`@abgin/css` comes with ready-made themes, each a light and a dark one: `sadaf`, `nilufar` and `simin`, the colors
+Clay, Jelly and Skeuo are made in. Themes have Persian names of their own, apart from the styles: Sadaf (صدف) is
+mother-of-pearl, Nilufar (نیلوفر) the water lily, Simin (سیمین) silvery, and the built-in light and dark are Abgineh
+(آبگینه). Each one works with every style. Load one after Abgin and set its name, or its name with `-dark`:
 
 ```css
-@import "@abgin/css/themes/clay.css";
+@import "@abgin/css/themes/sadaf.css";
 ```
 
 ```html
-<section data-theme="clay">…</section>
-<section data-theme="clay-dark">…</section>
+<section data-theme="sadaf">…</section>
+<section data-theme="sadaf-dark">…</section>
 ```
 
 `@abgin/css/themes.json` lists them, with their labels and files. `selectCss` adds the ones your pages set; a theme
