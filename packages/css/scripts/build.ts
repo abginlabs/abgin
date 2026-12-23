@@ -3,7 +3,7 @@
 // Usage: node scripts/build.ts (from packages/css). Fails on any token, contrast, gamut, or CSS error.
 
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import browserslist from "browserslist";
 import { browserslistToTargets, transform } from "lightningcss";
@@ -766,14 +766,18 @@ export function classesIn(css: string, filename = "classes.css"): string[] {
 
 /** Every component with its rules expanded, in alphabetical order; no component relies on the order of others. */
 export function readComponents(): { meta: Component; css: string }[] {
-  const dir = join(SRC, "components");
+  // ABGIN_EXTRA_COMPONENTS adds the components of another folder, for the test that a new component gets every style
+  // with no style edit (tests/samples). Unset, only the components of @abgin/css are read.
+  const dirs = [join(SRC, "components"), ...(process.env["ABGIN_EXTRA_COMPONENTS"] ?? "").split(";").filter(Boolean)];
   const shared = (name: string): string => readText(join(SRC, "shared", `${name}.css`));
   // Sorted by name, so code comes before code-entry ("code.json" sorts after "code-entry.json").
-  const nameOf = (file: string): string => file.slice(0, -".json".length);
-  return readdirSync(dir)
+  const nameOf = (file: string): string => basename(file).slice(0, -".json".length);
+  return dirs
+    .flatMap((dir) => readdirSync(dir).map((f) => join(dir, f)))
     .filter((f) => f.endsWith(".json"))
     .sort((a, b) => (nameOf(a) < nameOf(b) ? -1 : 1))
-    .map((file) => {
+    .map((path) => {
+      const [dir, file] = [dirname(path), basename(path)];
       const meta = JSON.parse(readText(join(dir, file))) as Component;
       validate(meta, file);
       const component = { meta, css: expand(readText(join(dir, `${meta.name}.css`)), meta, shared) };

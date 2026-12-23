@@ -21,7 +21,7 @@ import {
   readComponents,
 } from "../../css/scripts/build.ts";
 import { expand } from "../../css/scripts/components.ts";
-import { checkLayers, checkPseudo, checkSpecial, readParts, unusedCases, type Special } from "./special.ts";
+import { checkLayers, checkPseudo, checkSpecial, unusedCases, type Parts, type Special } from "./special.ts";
 
 export interface GlassBuild {
   /** Built files, by their path under dist/. */
@@ -33,7 +33,7 @@ export interface GlassBuild {
 
 const read = (file: string): string => readFileSync(file, "utf8");
 
-export function buildGlass(dir: string, coreShared: string): GlassBuild {
+export function buildGlass(dir: string, coreShared: string, parts: Parts): GlassBuild {
   const problems: string[] = [];
   const model = loadTokens();
   const components = readComponents();
@@ -60,7 +60,6 @@ export function buildGlass(dir: string, coreShared: string): GlassBuild {
   const special = JSON.parse(read(join(dir, "special.json"))) as Record<string, Special>;
   const patched: string[] = [];
   const bundled: string[] = [base];
-  const parts = readParts(join(coreShared, "..", "..", "dist"));
   const layers = new Map<string, Set<"before" | "after">>();
   for (const { meta } of components) {
     const path = join(dir, "patches", `${meta.name}.css`);

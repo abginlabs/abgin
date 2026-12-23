@@ -168,6 +168,12 @@ for a depth, a text shadow for an engraving). Most slots come in a few kinds: pl
 `-soft`, `-outline`, `-neutral`, and the states, such as `--ab-item-chosen-fill` or `--ab-control-lift-on`.
 `grep -o "var(--ab-control-[a-z-]*" packages/css/src/components/button.css` lists the slots a button reads.
 
+A recipe for a control can read what the control says about itself: `--ab-part-fill` and `--ab-part-fill-off` (its
+fill now and when it is off), `--ab-part-color`, `--ab-part-text`, the numbers `--ab-part-vivid`, `--ab-part-on` and
+`--ab-part-off` (0 or 1), and `--ab-lift`, how high it stands now. Read nothing else of a component's.
+`tests/samples` has a sample component and a tiny style that only fills the roles; `tests/browser/samples.e2e.ts`
+builds your style with them and checks that the sample's parts get your values.
+
 **Same job, same look.** Chosen, on, danger, disabled, read-only and new look the same in every component of your
 style, and never by color or by depth alone. Take them from
 [the states table](spec/COMPONENT_STANDARD.md#25-states).

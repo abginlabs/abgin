@@ -5,6 +5,7 @@
 
 import { fileURLToPath } from "node:url";
 import { buildGlass } from "../../styles/scripts/glass.ts";
+import { readParts } from "../../styles/scripts/special.ts";
 import type { BuildOutput } from "../scripts/build.ts";
 import type { DesignPack } from "../src/select.ts";
 
@@ -19,6 +20,7 @@ export function withGlass(out: BuildOutput): WithGlass {
   const built = buildGlass(
     fileURLToPath(new URL("../../styles/src/glass/", import.meta.url)),
     fileURLToPath(new URL("../src/shared/", import.meta.url)),
+    readParts(fileURLToPath(new URL("../dist/", import.meta.url))),
   );
   if (built.problems.length) throw new Error(built.problems.join("\n"));
   const files = new Map([...out.files, ...built.files]);
