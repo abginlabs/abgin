@@ -1,6 +1,7 @@
 # The Look Contract
 
-Status: approved by the owner on 2026-12-22. The move (section 11) is under way.
+Status: approved by the owner on 2026-12-22. Steps 1 to 4 of the move (section 11) are done, and most of the clean-up;
+[section 13](#13-where-the-move-stands) says what is left.
 
 This is the plan for how a look (Standard, Glass, Neumorphism, Clay, Jelly, Skeuo, and any that come later) talks to
 the components. It replaces the two ways we have today, [packs](PACKS.md) and [styles](STYLES.md), with one.
@@ -19,9 +20,9 @@ the components. It replaces the two ways we have today, [packs](PACKS.md) and [s
 - **A page carries only what it uses:** only its components, only its styles, only its behaviors.
 - **Adding a component or a style touches nothing else.**
 
-## 2. Where we are today
+## 2. Where we started
 
-The four styles in `@abgin/styles` reach into the components:
+Before the move, the four styles in `@abgin/styles` reached into the components:
 
 | Style | Patch files | Rules | Declarations | Raw properties |
 |---|---|---|---|---|
@@ -239,3 +240,36 @@ WebKit, and a commit for the owner's eye.
 2. **Each style's own palette becomes a theme** (Clay, Jelly and Skeuo, and Neumorphism if it has one), paired with its
    style by default, so nothing looks different. Any theme can still go on any style.
 3. **In browsers without `@scope`,** a style for the whole page plus one level of nesting is enough.
+4. **The checks that came with Glass's move** (2026-12-22): the no-build package and the docs examples may load CSS
+   from `@abgin/styles`, and Glass keeps its own checks and skips the ones the other styles share.
+5. **The looks that changed on the way** (2026-12-23): swipe buttons stay flat, focused tree, navbar and sidebar items
+   keep a clearer focus halo, a pressed "on" button in a join stays down, and Jelly's warning swipe button matches its
+   other warning buttons.
+6. **Every ready-made theme reads with every style** (2026-12-23): the theme files got deeper where text needed it,
+   and on a dark page lighter than their own, Clay and Jelly make their pieces deeper. Each style in its own colors and
+   in the built-in themes looks as before.
+
+## 13. Where the move stands
+
+Done:
+
+- **Steps 1 to 4.** Every style fills in role slots written on a role (`:--control`), and the build turns each role
+  into its components. Clay, Jelly and Skeuo bring their colors as themes of `@abgin/css`. Glass is a style of
+  `@abgin/styles` like the others.
+- **Far fewer raw properties.** Of the 1,409 properties the styles set on components directly, about 180 are left:
+  Neumorphism 24, Clay 3, Jelly 5, Skeuo 122 (its knobs, meters and engraved keys) and Glass 23.
+- **The clean-up of names and guides.** `data-design` is gone; it stays only in the changelog and old notes. The pack
+  and style guides are one guide, [Write a style](WRITING_A_STYLE.md).
+- **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
+  theme reads with every style.
+
+Left:
+
+- **Patches are still files per component.** Most of them now only set slots, but they are still listed by component in
+  the manifest, not as a short list of special cases with a reason each (rule 6). Folding the slot-only patches into
+  the roles, and naming the rest as special cases, is the next step.
+- **The lint for style files** is the build's checks today (the design layer, the gate, roles that exist); it doesn't
+  yet fail on a raw property outside a listed special case.
+- **One shared motion engine** (section 7, rule 2) is mostly there: the styles share the light, the stretch and the
+  counts, but each still has a small engine of its own that starts them, and Jelly's wobble lives in its own.
+- **A sample component with every role,** to prove a new component needs no style edit (section 10).
