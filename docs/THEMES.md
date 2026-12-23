@@ -104,8 +104,8 @@ option (`selection.unread` lists those places). A style made in one of them (its
 `"theme"`) wears it by itself where its theme is a built-in one, so a Clay region needs no theme file to look like
 Clay.
 
-Each style's own theme was made for that style. With another style, some pairs still have text below 4.5:1, on small
-colored pieces most of all: the style tests list them (`GAPS` in `tests/browser/styles.e2e.ts`) until they read.
+Each style's own theme was made for that style, and it reads with every other style too: the style tests check the
+text of each pair, on every surface and small colored piece, in light and dark.
 
 ### Add one
 
