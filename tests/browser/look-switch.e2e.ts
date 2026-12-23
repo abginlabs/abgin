@@ -14,6 +14,7 @@ const SHEETS = [
   "/packages/css/dist/components/swap.css",
   "/packages/css/dist/themes/sadaf.css",
 ];
+const ZARIN = "/packages/css/dist/themes/zarin.css";
 const CLAY = "/packages/styles/dist/clay.css";
 
 const chip = (name: string, value: string, words: string, swatch = false): string =>
@@ -165,6 +166,19 @@ test.describe("look switcher", () => {
     await page.getByRole("button", { name: "Dark" }).click();
     await expect(page.getByRole("switch", { name: "Same as the device" })).not.toBeChecked();
     expect((await onPage(page)).theme).toBe("light");
+  });
+
+  test("on a device set to dark, light by hand stays light, with a ready-made theme too", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await open(page, [CSS.all, ...SHEETS, ZARIN], SWITCHER);
+    await start(page);
+    await page.getByRole("radio", { name: "Zarin" }).check();
+    await page.getByRole("switch", { name: "Same as the device" }).check();
+    await expect.poll(async () => (await onPage(page)).theme).toBe("zarin-dark");
+    await page.getByRole("button", { name: "Dark" }).click();
+    expect((await onPage(page)).theme).toBe("zarin");
+    await expect(page.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "false");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe("light");
   });
 
   test("inside a region with its own theme it changes only the region, and remembers nothing", async ({ page }) => {

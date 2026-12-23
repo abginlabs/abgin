@@ -290,6 +290,40 @@ test.describe("light and dark switch", () => {
     await expect(page.locator("#switch")).toBeVisible();
   });
 
+  test("on a device set to dark, the sun gives light: a theme file's own name and a ready-made theme", async ({
+    page,
+  }) => {
+    const data = JSON.parse(
+      readFileSync(new URL("../../packages/css/dist/tokens.json", import.meta.url), "utf8"),
+    ) as TokenData;
+    await page.emulateMedia({ colorScheme: "dark" });
+    const scheme = (selector: string): Promise<string> =>
+      page.locator(selector).evaluate((element) => getComputedStyle(element).colorScheme);
+    // A theme file with both modes follows the device by its own name; -light holds light.
+    await open(page, [...SHEETS], `<div data-theme="ocean" id="region">${SWITCH}</div>`);
+    await page.addStyleTag({ content: themeFileCss({ name: "ocean", light: { primary: "#1853c6" } }, data) });
+    await mount(page);
+    const box = page.getByRole("checkbox", { name: "Dark theme" });
+    await expect(box).toBeChecked();
+    expect(await scheme("#region")).toBe("dark");
+    await box.click();
+    expect(await theme(page, "#region")).toBe("ocean-light");
+    expect(await scheme("#region")).toBe("light");
+    // A ready-made theme starts light by its name, whatever the device.
+    await open(
+      page,
+      [...SHEETS, "/packages/css/dist/themes/zarin.css"],
+      `<div data-theme="zarin" id="region">${SWITCH}</div>`,
+    );
+    await mount(page);
+    await expect(box).not.toBeChecked();
+    await box.click();
+    expect(await theme(page, "#region")).toBe("zarin-dark");
+    await box.click();
+    expect(await theme(page, "#region")).toBe("zarin");
+    expect(await scheme("#region")).toBe("light");
+  });
+
   test("sends abgin:theme after it switches", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await open(page, SHEETS, SWITCH);
