@@ -3,6 +3,7 @@
   "$extensions": {
     "dev.abgin.theme": {
       "label": "Sadaf",
+      "native": "صدف",
       "scheme": "light",
       "dark": "sadaf-dark",
       "css": {

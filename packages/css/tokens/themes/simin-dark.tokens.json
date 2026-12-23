@@ -3,6 +3,7 @@
   "$extensions": {
     "dev.abgin.theme": {
       "label": "Simin",
+      "native": "سیمین",
       "scheme": "dark",
       "light": "simin",
       "css": {
