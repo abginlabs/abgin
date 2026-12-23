@@ -32,8 +32,8 @@ const STYLES = [
 ] as const;
 const STYLE_NAMES: readonly string[] = STYLES.map(([name]) => name);
 
-/** The colors each style brings of its own, offered first. */
-const OWN = { name: "own", label: "Default" } as const;
+/** The colors each style brings of its own, the built-in template Abgineh, offered first. */
+const OWN = { name: "own", label: "Abgineh" } as const;
 
 const page = document.getElementById("page") as HTMLElement;
 const form = document.getElementById("choose") as HTMLFormElement;
