@@ -4,7 +4,7 @@
 //   and every style reaches them with the same role values as the components already in those roles;
 // - a new style needs no component edit: the tiny style fills the roles and names no component, and every component in
 //   a role gets its values.
-// Both are built here, from the sources as they are, into tests/browser/.generated/samples, which is not in git.
+// Both are built here, from the sources as they are, into tests/browser/.generated/samples-<worker>, which is not in git.
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -15,8 +15,11 @@ import { open } from "./helpers.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const SAMPLES = join(ROOT, "tests", "samples");
-const OUT = join(import.meta.dirname, ".generated", "samples");
-const URL = "/tests/browser/.generated/samples";
+// One folder for each worker that runs at the same time: browsers run this file side by side, and one build must not
+// remove another's while it is read.
+const SLOT = `samples-${process.env["TEST_PARALLEL_INDEX"] ?? "0"}`;
+const OUT = join(import.meta.dirname, ".generated", SLOT);
+const URL = `/tests/browser/.generated/${SLOT}`;
 const STYLES = ["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"];
 const ROLES = ["container", "bar", "control", "overlay", "item"] as const;
 type Role = (typeof ROLES)[number];
