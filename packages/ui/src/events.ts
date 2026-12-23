@@ -9,6 +9,7 @@
 
 import type { ConfirmDetail } from "./button.ts";
 import type { OptionsDetail } from "./combobox-parts.ts";
+import type { CountdownEndDetail } from "./countdown.ts";
 import type { ColumnsDetail, RowsDetail } from "./data-table-parts.ts";
 import type { ExpandDetail, SelectDetail } from "./data-table.ts";
 import type { ValueDetail } from "./input-format.ts";
@@ -23,6 +24,7 @@ import type { ThemeDetail } from "./theme-switch.ts";
 export type {
   ColumnsDetail,
   ConfirmDetail,
+  CountdownEndDetail,
   ExpandDetail,
   OptionsDetail,
   RefreshDetail,
@@ -43,6 +45,8 @@ export interface AbginEventMap {
   "abgin:columns": CustomEvent<ColumnsDetail>;
   /** A careful action was confirmed: held to the end, or pressed a second time. Sent on the button. */
   "abgin:confirm": CustomEvent<ConfirmDetail>;
+  /** A countdown reached zero, at once if the moment had passed. Sent on the countdown. */
+  "abgin:countdown-end": CustomEvent<CountdownEndDetail>;
   /** A row of a data table opened or closed its details. Sent on the table. */
   "abgin:expand": CustomEvent<ExpandDetail>;
   /** A combobox wants options for what was typed. Sent on the combobox. */

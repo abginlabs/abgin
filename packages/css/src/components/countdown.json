@@ -5,7 +5,7 @@
   "native": "a <div role=\"timer\"> with a part for each unit: its number and its word",
   "optional": true,
   "javascript": "optional",
-  "module": "@abgin/ui/countdown",
+  "module": "countdown",
   "parts": ["unit", "value", "digit", "text", "label"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"]

@@ -51,7 +51,10 @@ export interface Component extends ComponentMeta {
   /** Further classes of the component whose names the catalog fixes (`tab` of the tabs). */
   readonly classes?: readonly string[];
   readonly modifiers?: Modifiers;
-  /** JavaScript the component needs, in both designs, and the module of `@abgin/ui` that has it. */
+  /**
+   * JavaScript the component needs, in both designs, and the module of `@abgin/ui` that has it: `countdown`. A script
+   * that names the styles can't be in `@abgin/ui` (LOOK_CONTRACT.md section 7): its whole name, `@abgin/styles/look`.
+   */
   readonly javascript?: "none" | "optional" | "required";
   readonly module?: string;
   /** Components whose classes its JavaScript writes, so a scan of an application's sources cannot see them. */
@@ -118,6 +121,9 @@ export function validate(meta: Component, file: string): void {
   for (const word of meta.classes ?? []) if (!WORD.test(word)) problem(`invalid class "${word}"`);
   if ((meta.javascript ?? "none") !== "none" && !meta.module) problem("`javascript` without a module");
   if (meta.module && (meta.javascript ?? "none") === "none") problem("a module without `javascript`");
+  if (meta.module?.startsWith("@abgin/ui/")) problem(`write the module as "${meta.module.slice(10)}"`);
+  if (meta.module?.startsWith("@") && !meta.module.startsWith("@abgin/styles/"))
+    problem("a module outside @abgin/ui is one of @abgin/styles");
   for (const [family, words] of Object.entries(VOCABULARY))
     for (const word of meta.modifiers?.[family as "size"] ?? [])
       if (!words.includes(word)) problem(`"${word}" is not in the ${family} vocabulary`);
@@ -264,7 +270,7 @@ export function publish(meta: Component, free: ReadonlyMap<string, readonly Pseu
     surfaces: meta.surfaces,
     roles: meta.roles ?? [],
     javascript: meta.javascript ?? "none",
-    module: meta.module ? `@abgin/ui/${meta.module}` : null,
+    module: meta.module ? (meta.module.startsWith("@") ? meta.module : `@abgin/ui/${meta.module}`) : null,
     requires: meta.requires ?? [],
     css: `components/${meta.name}.css`,
     free: Object.fromEntries(
