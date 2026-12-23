@@ -64,5 +64,43 @@
     "page-control": "patches/page-control.css",
     "tile": "patches/tile.css",
     "knob": "patches/knob.css"
+  },
+  "special": {
+    "badge": {
+      "why": "A status dot before the label, drawn on the badge's free ::before.",
+      "properties": [
+        "background",
+        "block-size",
+        "border-radius",
+        "box-shadow",
+        "content",
+        "flex",
+        "inline-size",
+        "margin-inline-end"
+      ]
+    },
+    "color-well": {
+      "why": "The native color swatch keeps its fill inside its rim: a part of the browser's that reads no slot.",
+      "properties": ["background-clip"]
+    },
+    "knob": {
+      "why": "The dish the dial sits in, drawn on the knob's free ::after.",
+      "properties": [
+        "background-color",
+        "block-size",
+        "border-radius",
+        "box-shadow",
+        "content",
+        "display",
+        "inline-size",
+        "inset-block-start",
+        "inset-inline",
+        "isolation",
+        "margin-inline",
+        "pointer-events",
+        "position",
+        "z-index"
+      ]
+    }
   }
 }

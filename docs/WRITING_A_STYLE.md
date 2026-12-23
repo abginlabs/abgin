@@ -28,7 +28,7 @@ A style in `@abgin/styles` is one folder in `packages/styles/src/`, named after 
 
 | File | What it holds |
 |---|---|
-| `<name>.json` | The manifest: its name, its label, its stylesheet, its theme, its patches |
+| `<name>.json` | The manifest: its name, its label, its stylesheet, its theme, its patches, its special cases |
 | `<name>.css` | The stylesheet: the material, the role slots, the motion, people's settings |
 | `patches/<component>.css` | The slots of one component that looks different in the style; listed in the manifest |
 
@@ -41,11 +41,14 @@ The manifest:
   "label": "Clay",
   "css": "clay.css",
   "theme": "clay",
-  "patches": { "button": "patches/button.css", "card": "patches/card.css" }
+  "patches": { "button": "patches/button.css", "card": "patches/card.css" },
+  "special": {
+    "knob": { "why": "The ticks of the dial, on the knob's free ::after.", "properties": ["content", "background"] }
+  }
 }
 ```
 
-`theme` and `patches` are optional. The build (`packages/styles/scripts/build.ts`) finds every
+`theme`, `patches` and `special` are optional. The build (`packages/styles/scripts/build.ts`) finds every
 folder with a manifest of its own name. It writes `dist/<name>.css` (the whole style), `dist/<name>/base.css` with one
 file for each patch (for builds that pick components), and lists the style in `dist/styles.json`, which `selectCss`,
 the Tailwind plugin, the gallery and the tests read.
@@ -185,7 +188,10 @@ A patch fills in that component's own slots, as a style fills in a role's:
 }
 ```
 
-Keep patches few and small. Set slots, not properties: a property set in a patch wins over the component's own rules
+Keep patches few and small. Set slots, not properties. A real property (`box-shadow`, `text-transform`) is a special
+case: list it in the manifest's `special`, under `base` for the stylesheet or the component's name for a patch, with a
+line that says why. The build fails on a property the list doesn't name, and on one it names that the file no longer
+sets, so the list stays as short as the style. Slots come first, because a property set in a patch wins over the component's own rules
 for its states, and a state can lose its look without anyone seeing it (a chosen table row once lost its fill that
 way). When a patch has to draw on a part's `::before` or `::after`, leave it to the component while the part shows a
 state of its own, as a hold button showing busy, done or failed does. If your style needs a slot that doesn't exist,

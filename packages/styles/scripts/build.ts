@@ -21,6 +21,7 @@ import { familiesOf, pairedValues, readThemes } from "../../css/scripts/themes.t
 import { readTokenFile } from "../../css/scripts/tokens.ts";
 import { buildGlass } from "./glass.ts";
 import { gate, resetOf } from "./nesting.ts";
+import { checkSpecial, unusedCases, type Special } from "./special.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -41,6 +42,8 @@ interface StyleManifest {
   /** The color theme of @abgin/css the style is made in, by the name of its light theme. */
   readonly theme?: string;
   readonly patches?: Readonly<Record<string, string>>;
+  /** The real properties the style sets on components, by file (`base` or a component), each with why (special.ts). */
+  readonly special?: Readonly<Record<string, Special>>;
 }
 
 interface DesignPack {
@@ -153,6 +156,9 @@ for (const style of styles) {
   const dir = join(SRC, style);
   const manifest = JSON.parse(read(join(dir, `${style}.json`))) as StyleManifest;
   if (manifest.name !== style) problems.push(`${style}: its manifest is named "${manifest.name}"`);
+  const special = manifest.special ?? {};
+  problems.push(...checkSpecial(`${style}/${manifest.css}`, "base", read(join(dir, manifest.css)), special));
+  problems.push(...unusedCases(style, special, new Set(["base", ...Object.keys(manifest.patches ?? {})])));
   const source = roles(`${style}/${manifest.css}`, themeOf(style, read(join(dir, manifest.css)), manifest.theme));
   inLayer(`${style}/${manifest.css}`, source);
   // Every rule that reaches into the region stays out of a region of another design inside it (nesting.ts).
@@ -170,6 +176,7 @@ for (const style of styles) {
       problems.push(`${style}: ${file} is missing`);
       continue;
     }
+    problems.push(...checkSpecial(`${style}/${file}`, component, read(path), special));
     const patch = roles(`${style}/${file}`, read(path));
     inLayer(`${style}/${file}`, patch);
     const { css, inherited, problems: found } = gate(patch, style);

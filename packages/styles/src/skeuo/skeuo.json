@@ -66,5 +66,152 @@
     "tree": "patches/tree.css",
     "tile": "patches/tile.css",
     "knob": "patches/knob.css"
+  },
+  "special": {
+    "base": {
+      "why": "The chassis: the grain of the page and the brushed metal of the plates, on the region and on surfaces that have no face slot yet.",
+      "properties": ["background-attachment", "background-color", "background-image"]
+    },
+    "badge": {
+      "why": "A status LED before the label, drawn on the badge's free ::before; a colored badge keeps a clear rim.",
+      "properties": [
+        "background",
+        "background-color",
+        "background-image",
+        "block-size",
+        "border-color",
+        "border-radius",
+        "box-shadow",
+        "content",
+        "display",
+        "inline-size",
+        "margin-inline-end",
+        "vertical-align"
+      ]
+    },
+    "button-extra": {
+      "why": "The LED bar of a hold button with words, drawn on its free ::before and on its label's.",
+      "properties": [
+        "background-color",
+        "border-radius",
+        "clip-path",
+        "content",
+        "inset",
+        "mask",
+        "opacity",
+        "pointer-events",
+        "position",
+        "text-transform",
+        "z-index"
+      ]
+    },
+    "code": {
+      "why": "An engraved caption, in capitals.",
+      "properties": ["text-transform"]
+    },
+    "color-well": {
+      "why": "The native color swatch keeps its fill inside its rim: a part of the browser's that reads no slot.",
+      "properties": ["background-clip"]
+    },
+    "combobox": {
+      "why": "A chip in the field stands on a key's depth.",
+      "properties": ["margin-block-end"]
+    },
+    "file-input": {
+      "why": "The file button's label, engraved in capitals.",
+      "properties": ["text-transform"]
+    },
+    "input-group": {
+      "why": "A button in the group stands on a key's depth.",
+      "properties": ["margin-block-end"]
+    },
+    "knob": {
+      "why": "The ticks of the dial's scale on the knob's free ::after, the cap, and the value on a dark glass screen.",
+      "properties": [
+        "background",
+        "background-color",
+        "background-image",
+        "block-size",
+        "border-radius",
+        "content",
+        "display",
+        "font-family",
+        "inline-size",
+        "inset-block-start",
+        "inset-inline",
+        "margin-inline",
+        "mask",
+        "pointer-events",
+        "position",
+        "text-transform"
+      ]
+    },
+    "meter": {
+      "why": "A bar of LED segments, on the parts of the browser's own meter.",
+      "properties": ["background", "background-image", "block-size", "border-radius", "box-shadow", "mask", "padding"]
+    },
+    "range": {
+      "why": "The fader: its groove, its long cap and the scale beside it, on the parts of the browser's own range.",
+      "properties": [
+        "background-position",
+        "background-repeat",
+        "background-size",
+        "block-size",
+        "border-image",
+        "margin-block-start"
+      ]
+    },
+    "segmented": {
+      "why": "Labels engraved in small capitals.",
+      "properties": ["font-size", "text-transform"]
+    },
+    "stat": {
+      "why": "The value on a dark glass screen in mono figures, and the label in capitals.",
+      "properties": [
+        "align-self",
+        "background",
+        "font-family",
+        "font-size",
+        "justify-self",
+        "max-inline-size",
+        "overflow-wrap",
+        "text-transform",
+        "white-space"
+      ]
+    },
+    "stepper": {
+      "why": "Room under the field for the depth of its keys.",
+      "properties": ["padding-block-end"]
+    },
+    "tabbar": {
+      "why": "An LED beside each item, drawn on its free ::after, and labels in capitals.",
+      "properties": [
+        "background-color",
+        "background-image",
+        "block-size",
+        "border-radius",
+        "box-shadow",
+        "content",
+        "display",
+        "inline-size",
+        "inset-block-start",
+        "inset-inline-start",
+        "position",
+        "text-transform",
+        "transition"
+      ]
+    },
+    "table": {
+      "why": "Header cells engraved in small capitals.",
+      "properties": ["font-size", "text-transform"]
+    },
+    "tabs": {
+      "why": "Tab labels engraved in small capitals.",
+      "properties": ["font-size", "text-transform"]
+    },
+    "toggle": {
+      "why": "The grip lines on the switch's knob.",
+      "properties": ["background-position", "background-repeat", "background-size"]
+    }
   }
 }

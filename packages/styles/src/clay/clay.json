@@ -63,5 +63,11 @@
     "icon": "patches/icon.css",
     "tile": "patches/tile.css",
     "knob": "patches/knob.css"
+  },
+  "special": {
+    "base": {
+      "why": "The sheen on surfaces that have no face slot yet, and squircle corners where the browser has corner-shape.",
+      "properties": ["background-image", "corner-shape"]
+    }
   }
 }

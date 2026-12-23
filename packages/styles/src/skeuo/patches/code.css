@@ -9,7 +9,7 @@
     --ab-code-block-depth: var(--sk-plate);
   }
   [data-style="skeuo"] .code-caption {
-    border-block-end-color: transparent;
+    --ab-code-caption-line: transparent;
     --ab-code-caption-fill: transparent;
     --ab-code-caption-weight: var(--ab-weight-bold);
     --ab-code-caption-tracking: 0.08em;
