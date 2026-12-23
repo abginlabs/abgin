@@ -4,7 +4,7 @@
 
 import themeList from "@abgin/css/themes.json" with { type: "json" };
 import tokenJson from "@abgin/css/tokens.json" with { type: "json" };
-import { formatHex, parseColor, type Oklch, type TokenData } from "@abgin/css/theme";
+import { formatHex, formatOklch, parseColor, toOklch, type Oklch, type TokenData } from "@abgin/css/theme";
 import {
   checkThemeFile,
   DEFAULTS,
@@ -18,7 +18,7 @@ import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawHugeicons } from "./hugeicons.ts";
 import { PREVIEW } from "./looks-preview.ts";
-import { deal, MOODS, settle } from "./theme-shuffle.ts";
+import { deal, fit, MOODS, settle } from "./theme-shuffle.ts";
 
 type Mode = "light" | "dark";
 type Colors = Record<string, string>;
@@ -122,9 +122,22 @@ const rem = (value: string | undefined, fallback: string): number => {
   const n = Number.parseFloat(text);
   return text.endsWith("px") ? n / 16 : n;
 };
+/** Six hex digits, only to tell whether two colors look the same on a screen: never kept or shown. */
 const hexOf = (value: string | undefined): string => {
   const color = value ? parseColor(value) : null;
   return color ? formatHex(color).slice(0, 7).toLowerCase() : "#000000";
+};
+/** A color as the theme keeps it: oklch(). */
+const oklchOf = (value: string | undefined): string => {
+  const color = value ? parseColor(value) : null;
+  return color ? formatOklch(color) : "oklch(0% 0 0)";
+};
+/** A short oklch() for the panel's rows: enough to tell colors apart, the full code is in the picker. */
+const shortOklch = (value: string | undefined): string => {
+  const color = value ? parseColor(value) : null;
+  return color
+    ? `oklch(${String(Math.round(color.l * 100))}% ${color.c.toFixed(2)} ${String(Math.round(color.c < 0.005 ? 0 : color.h))})`
+    : "";
 };
 
 // ---- The ready-made themes' own CSS, for their color bars ----
@@ -138,8 +151,8 @@ document.head.append(own);
 
 // ---- The state: the file, the mode and the style, kept in the address and on the device ----
 
-const builtInPrimary = tokens.themes.light.tokens["--ab-color-primary"] ?? "#2563eb";
-const START: Draft = { name: "my-theme", light: { primary: hexOf(builtInPrimary) } };
+const builtInPrimary = tokens.themes.light.tokens["--ab-color-primary"] ?? "oklch(54.6% 0.215 262.9)";
+const START: Draft = { name: "my-theme", light: { primary: oklchOf(builtInPrimary) } };
 
 function encode(draft: Draft): string {
   const bytes = new TextEncoder().encode(JSON.stringify(draft));
@@ -152,12 +165,22 @@ function decode(text: string): unknown {
   const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
   return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)))) as unknown;
 }
-/** A file read from the address, the device or a file someone opens: a copy that the page may change. */
-function draftOf(input: unknown): Draft | null {
+/**
+ * A file read from the address, the device or a file someone opens: a copy that the page may change. What the page
+ * kept itself before colors were oklch() only (`older`) has its hex colors turned into the same colors in oklch().
+ */
+function draftOf(input: unknown, older = false): Draft | null {
   if (typeof input !== "object" || input === null) return null;
   const copy = structuredClone(input) as Draft & { $schema?: string; version?: number };
   delete copy.$schema;
   delete copy.version;
+  if (older)
+    for (const m of ["light", "dark"] as const) {
+      const given = copy[m];
+      if (given)
+        for (const [key, value] of Object.entries(given))
+          if (typeof value === "string") given[key] = toOklch(value) ?? value;
+    }
   return checkThemeFile(copy).problems.length ? null : copy;
 }
 
@@ -173,12 +196,12 @@ let draft: Draft = ((): Draft => {
   const fromAddress = asked.get("t");
   if (fromAddress)
     try {
-      const d = draftOf(decode(fromAddress));
+      const d = draftOf(decode(fromAddress), true);
       if (d) return d;
     } catch {
       /* A broken link opens what the device keeps. */
     }
-  return draftOf(saved.draft) ?? structuredClone(START);
+  return draftOf(saved.draft, true) ?? structuredClone(START);
 })();
 let style: string = asked.get("style") ?? saved.style ?? "standard";
 if (!STYLES.some(([name]) => name === style)) style = "standard";
@@ -254,7 +277,7 @@ const fontChoice = (group: string, label: string): string => `
 
 const colorRow = (key: string, label: string, help = "", lockable = false): string => `
   <li class="tb-color" data-key="${key}"${help ? ` title="${help}"` : ""}>
-    <input class="color-well tb-well" type="color" id="tb-c-${key}" aria-describedby="tb-c-${key}-state" />
+    <button type="button" class="color-well tb-well" id="tb-c-${key}" aria-expanded="false" aria-controls="tb-pick" aria-describedby="tb-c-${key}-state"></button>
     <label class="tb-color-name" for="tb-c-${key}">${label}</label>
     <span class="tb-color-state" id="tb-c-${key}-state"></span>
     <button type="button" class="btn btn-ghost btn-xs btn-circle tb-reset" data-reset="${key}" aria-label="Work ${label.toLowerCase()} out again" hidden>
@@ -506,15 +529,15 @@ function syncPanel(): void {
   for (const row of body.querySelectorAll<HTMLElement>(".tb-color")) {
     const key = row.dataset["key"] ?? "";
     const value = values?.get(`--ab-color-${key}`);
-    const well = row.querySelector<HTMLInputElement>(".tb-well");
-    if (well && document.activeElement !== well) well.value = hexOf(value);
+    const well = row.querySelector<HTMLElement>(".tb-well");
+    if (well && value) well.style.setProperty("--ab-color-well-color", value);
     const state = mine[key] !== undefined ? "set" : given?.has(key as never) ? "template" : "auto";
     row.dataset["state"] = state;
     const label = row.querySelector(".tb-color-state");
     if (label)
       label.textContent =
         state === "set"
-          ? hexOf(mine[key]).toUpperCase()
+          ? shortOklch(mine[key])
           : state === "template"
             ? `From ${FAMILIES.find((f) => f.name === draft.extends)?.label ?? "the template"}`
             : "Worked out";
@@ -538,6 +561,7 @@ function syncPanel(): void {
   for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="tb-style"]'))
     radio.checked = radio.value === style;
   if (document.activeElement !== nameInput) nameInput.value = draft.name;
+  syncPicker();
 
   const corners = rem(draft.radius?.["box"], DEFAULTS.radius.box);
   setValue("tb-corners", corners, percent(corners));
@@ -635,6 +659,89 @@ document.addEventListener("click", (event) => {
   }, 0);
 });
 
+// ---- The color picker: lightness, strength and hue, in oklch ----
+
+// One picker, opened under the row of the color it changes. Its tracks show the colors each slider gives; a color a
+// screen can't show gets a gentle note and the nearest one it can. A code pasted in, hex or rgb() included, becomes
+// oklch() at once.
+const picker = document.createElement("li");
+picker.className = "tb-pick";
+picker.id = "tb-pick";
+picker.hidden = true;
+picker.innerHTML = `
+  ${range("tb-pick-l", "Lightness", 0, 100, 0.1)}
+  ${range("tb-pick-c", "Strength", 0, 0.37, 0.001)}
+  ${range("tb-pick-h", "Hue", 0, 360, 0.1)}
+  <div class="field">
+    <label class="field-label" for="tb-pick-code">Code</label>
+    <input class="input input-sm tb-pick-code" id="tb-pick-code" dir="ltr" spellcheck="false" autocomplete="off" aria-describedby="tb-pick-code-help" />
+    <p class="field-help tb-dial-help" id="tb-pick-code-help">Paste a color from anywhere, a hex too: it becomes oklch().</p>
+  </div>
+  <p class="tb-pick-note" id="tb-pick-note" role="status" hidden>
+    <span>A screen can't show this color, so it shows the nearest one.</span>
+    <button type="button" class="btn btn-xs btn-outline" id="tb-pick-fit">Use the nearest</button>
+  </p>`;
+let picking: string | null = null;
+
+function openPicker(key: string): void {
+  const row = body.querySelector<HTMLElement>(`.tb-color[data-key="${key}"]`);
+  if (!row) return;
+  closePicker();
+  picking = key;
+  row.after(picker);
+  picker.hidden = false;
+  picker.setAttribute("aria-label", `${row.querySelector(".tb-color-name")?.textContent ?? key} color`);
+  row.querySelector(".tb-well")?.setAttribute("aria-expanded", "true");
+  syncPicker();
+}
+function closePicker(): void {
+  if (picking) body.querySelector(`.tb-color[data-key="${picking}"] .tb-well`)?.setAttribute("aria-expanded", "false");
+  picking = null;
+  picker.hidden = true;
+}
+picker.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !picking) return;
+  event.stopPropagation();
+  const well = body.querySelector<HTMLElement>(`.tb-color[data-key="${picking}"] .tb-well`);
+  closePicker();
+  well?.focus();
+});
+
+function syncPicker(): void {
+  if (!picking) return;
+  const value = theme?.modes[mode]?.values.get(`--ab-color-${picking}`);
+  const given = draft[mode];
+  const shown = given ? given[picking] : undefined;
+  const color = parseColor(shown ?? value ?? "");
+  if (!color) return;
+  const hue = color.c < 0.0005 ? Number(($("tb-pick-h") as HTMLInputElement).value) || 0 : color.h;
+  const l = `${String(round(color.l * 100, 2))}%`;
+  setValue("tb-pick-l", round(color.l * 100, 2), l);
+  setValue("tb-pick-c", round(color.c, 4), String(round(color.c, 3)));
+  setValue("tb-pick-h", round(hue, 1), `${String(Math.round(hue))}°`);
+  const c = String(round(color.c, 4));
+  const h = String(round(hue, 1));
+  const strong = String(Math.max(0.1, color.c));
+  $("tb-pick-l").style.setProperty(
+    "--tb-track",
+    `linear-gradient(to right, oklch(0% ${c} ${h}), oklch(50% ${c} ${h}), oklch(100% ${c} ${h}))`,
+  );
+  $("tb-pick-c").style.setProperty(
+    "--tb-track",
+    `linear-gradient(to right, oklch(${l} 0 ${h}), oklch(${l} 0.37 ${h}))`,
+  );
+  $("tb-pick-h").style.setProperty(
+    "--tb-track",
+    `linear-gradient(to right in oklch longer hue, oklch(${l} ${strong} 0), oklch(${l} ${strong} 0))`,
+  );
+  const code = $("tb-pick-code") as HTMLInputElement;
+  if (document.activeElement !== code) {
+    code.value = shown && /^oklch\(/i.test(shown) ? shown : formatOklch(color);
+    code.removeAttribute("aria-invalid");
+  }
+  $("tb-pick-note").hidden = fit(color).c >= color.c - 0.002;
+}
+
 // ---- Changes ----
 
 /** A change that undo can take back: made, shown, and remembered. */
@@ -718,18 +825,44 @@ body.addEventListener("input", (event) => {
     });
     return;
   }
-  if (input.classList.contains("tb-well")) {
-    const key = input.closest<HTMLElement>(".tb-color")?.dataset["key"] ?? "";
+  if (picking && ["tb-pick-l", "tb-pick-c", "tb-pick-h"].includes(input.id)) {
+    const key = picking;
+    const color = {
+      l: Number(($("tb-pick-l") as HTMLInputElement).value) / 100,
+      c: Number(($("tb-pick-c") as HTMLInputElement).value),
+      h: Number(($("tb-pick-h") as HTMLInputElement).value),
+      alpha: 1,
+    };
     preview(() => {
-      colors()[key] = input.value;
+      colors()[key] = formatOklch(color);
+    });
+    return;
+  }
+  if (picking && input.id === "tb-pick-code") {
+    // A code that is a color shows at once; a pasted hex or rgb() becomes oklch(), and only that is kept.
+    const key = picking;
+    const oklch = toOklch(input.value);
+    if (!oklch) return;
+    input.removeAttribute("aria-invalid");
+    preview(() => {
+      colors()[key] = oklch;
     });
   }
 });
 body.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
-  if (DIALS[input.id] || input.classList.contains("tb-well")) {
+  if (DIALS[input.id] || ["tb-pick-l", "tb-pick-c", "tb-pick-h"].includes(input.id)) {
     remember();
     render();
+    return;
+  }
+  if (input.id === "tb-pick-code") {
+    if (toOklch(input.value)) {
+      const given = draft[mode];
+      if (given && picking) input.value = given[picking] ?? input.value;
+      remember();
+      render();
+    } else input.setAttribute("aria-invalid", "true");
     return;
   }
   if (input.name.startsWith("tb-font-")) {
@@ -746,7 +879,7 @@ body.addEventListener("change", (event) => {
       if (input.value) draft.extends = input.value;
       else {
         delete draft.extends;
-        draft.light = { primary: hexOf(builtInPrimary) };
+        draft.light = { primary: oklchOf(builtInPrimary) };
       }
     });
   } else if (input.name === "tb-modes") {
@@ -781,6 +914,22 @@ body.addEventListener("click", (event) => {
     change(() => {
       Reflect.deleteProperty(colors(), key);
     });
+    return;
+  }
+  const well = target.closest<HTMLElement>(".tb-well");
+  if (well) {
+    const key = well.closest<HTMLElement>(".tb-color")?.dataset["key"] ?? "";
+    if (picking === key) closePicker();
+    else openPicker(key);
+    return;
+  }
+  if (target.closest("#tb-pick-fit") && picking) {
+    const key = picking;
+    const color = parseColor(colors()[key] ?? theme?.modes[mode]?.values.get(`--ab-color-${key}`) ?? "");
+    if (color)
+      change(() => {
+        colors()[key] = formatOklch(fit(color));
+      });
     return;
   }
   const lock = target.closest<HTMLElement>("[data-lock]");
@@ -895,7 +1044,7 @@ $("tb-fix").addEventListener("click", () => {
   const values = theme?.modes[mode]?.values;
   change(() => {
     const mine = colors();
-    for (const key of moved()) mine[key] = hexOf(values?.get(`--ab-color-${key}`));
+    for (const key of moved()) mine[key] = oklchOf(values?.get(`--ab-color-${key}`));
   });
 });
 
@@ -943,7 +1092,8 @@ stage.addEventListener(
     row.classList.remove("tb-flash");
     row.getBoundingClientRect();
     row.classList.add("tb-flash");
-    row.querySelector<HTMLInputElement>(".tb-well")?.focus({ preventScroll: true });
+    openPicker(key ?? "");
+    row.querySelector<HTMLElement>(".tb-well")?.focus({ preventScroll: true });
   },
   { capture: true },
 );

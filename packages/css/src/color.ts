@@ -175,8 +175,8 @@ export function formatHex(color: Oklch): string {
 }
 
 /**
- * A CSS color as OKLCH: `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb()`, or `oklch()`, the forms a theme is written in.
- * Returns null for anything else.
+ * A CSS color as OKLCH: `oklch()`, the one form Abgin writes, or `#rgb`, `#rrggbb`, `#rrggbbaa` and `rgb()`, the forms
+ * a brand color often comes in, to turn into it. Returns null for anything else.
  */
 export function parseColor(text: string): Oklch | null {
   const value = text.trim().toLowerCase();
@@ -199,4 +199,35 @@ export function parseColor(text: string): Oklch | null {
   const alpha = parts[3] === undefined ? 1 : number(parts[3], 1);
   if (fn[1] === "oklch") return { l: number(parts[0], 1), c: number(parts[1], 0.4), h: number(parts[2], 1), alpha };
   return srgbToOklch([number(parts[0], 255) / 255, number(parts[1], 255) / 255, number(parts[2], 255) / 255], alpha);
+}
+
+/** Whether a text is written as `oklch()`, the one form Abgin keeps a color in. */
+export const isOklch = (text: string): boolean => /^oklch\(/i.test(text.trim()) && parseColor(text) !== null;
+
+/**
+ * A hex or `rgb()` color, such as a brand color, as `oklch()`: the same color, with enough digits that every pixel
+ * stays the same. An `oklch()` color comes back as it is; anything else gives null.
+ */
+export function toOklch(text: string): string | null {
+  if (isOklch(text)) return text.trim();
+  const color = parseColor(text);
+  if (!color) return null;
+  const alpha = color.alpha < 1 ? ` / ${String(round(color.alpha, 3))}` : "";
+  const hue = color.c < 0.00002 ? 0 : round(color.h, 2);
+  return `oklch(${String(round(color.l * 100, 3))}% ${String(round(color.c, 5))} ${String(hue)}${alpha})`;
+}
+
+/**
+ * Why a value is not an `oklch()` color, in words, or null when it is one. A hex or `rgb()` color gets the same color
+ * in `oklch()`, ready to paste.
+ */
+export function oklchProblem(value: unknown): string | null {
+  if (typeof value === "string" && isOklch(value)) return null;
+  const shown = typeof value === "string" ? `"${value}"` : JSON.stringify(value) ?? String(value);
+  if (typeof value === "string") {
+    const same = toOklch(value);
+    if (same)
+      return `${shown} is ${value.trim().startsWith("#") ? "a hex color" : "an rgb() color"}: Abgin keeps colors as oklch(). The same color is "${same}", ready to paste`;
+  }
+  return `${shown} is not a color: write it as oklch(), such as "oklch(62% 0.19 255)"`;
 }
