@@ -2,12 +2,88 @@
 
 This standard defines the public class grammar, configuration attributes, and behavior shared by Abgin components.
 For markup and integration examples, use the [component reference](../components/README.md).
-See [design tokens](DESIGN_TOKENS.md) for CSS customization.
+See [design tokens](DESIGN_TOKENS.md) for CSS customization. Its partner for styles is
+[writing a style](../WRITING_A_STYLE.md), and both follow [the Look Contract](../LOOK_CONTRACT.md).
+
+## Adding or changing a component
+
+A component is written once and gets all six styles (Standard, Glass, Neumorphism, Clay, Jelly, Skeuo) by itself. It
+never knows which style is on. The steps, in order; *(checked)* marks what a test or a lint fails on, the rest is for
+the review.
+
+### Adding one
+
+1. **Native HTML first.** Start from the element that already does the job: `<button>`, `<input>`, `<dialog>`,
+   `<details>`, `popover`. Add ARIA only where HTML has nothing (section 1). State is a native attribute or an ARIA
+   one, never a class (section 2.5).
+2. **Two files in `packages/css/src/components/`:** `<name>.json`, what it is, and `<name>.css`, how it looks, in
+   `@layer abgin.components`.
+3. **Pick a role for each part** in the JSON: `container`, `bar`, `control`, `item`, `overlay` or `text`
+   (section 4). The role is how every style reaches it. *(checked: `components.json` and `roles.json` must agree with
+   the stylesheets; `tests/browser/samples.e2e.ts` proves a part with a role gets every style)*
+4. **Read the slots, never name a style.** Each part reads its own slot, then its role's slot, then Standard's token:
+   `var(--ab-control-depth, var(--ab-surface-control-shadow, 0 0 transparent))`. A control also tells the style about
+   itself through `--ab-part-fill`, `--ab-part-color`, `--ab-part-on` and the rest, and its height through `--ab-lift`
+   ([the Look Contract](../LOOK_CONTRACT.md), section 3). No `[data-style]`, no style's name, no `!important`.
+   *(checked: the component tests reject glass, `!important` and physical directions in a component's CSS;
+   `tools/check-boundaries.ts` rejects a behavior that reads the style)*
+5. **Shared tokens for everything else.** Space is one of the five named gaps, `--ab-gap-tight` to `--ab-gap-page`;
+   radius, color, type and motion come from their tokens. *(checked: `abgin/named-gap` in Stylelint, and "no raw lengths
+   or times", "every time and curve from the motion tokens" in the component tests)*
+6. **Colors and sizes.** The eight colors and the five sizes, or a reason in `exceptions` that is repeated in
+   section 2.8. *(checked)* Text keeps 4.5:1 on every base color and its soft fill. *(checked)*
+7. **Grouping and emphasis.** The [Gestalt rules](#211-grouping-and-emphasis): named gaps, groups twice as far apart as
+   their insides, one filled button an area, what sits in a field keeps `--ab-private-field-inset` from its edge. Add
+   the component to `apps/playground/src/gestalt-blocks.ts` next to those that do the same job, and look at
+   `gestalt.html` with `?focal=1`. *(checked in part: `tests/browser/grouping.e2e.ts`)*
+8. **Keyboard, right to left, reduced motion.** Every action works from the keyboard with a visible focus. Logical
+   properties only, so it mirrors with `dir="rtl"` (section 8). Every animation and transition is scaled by
+   `--ab-motion-scale`, so reduced motion stops it (section 5.1). *(checked: Stylelint bans physical properties; the
+   component tests check the motion scale; axe runs on the reference pages)*
+9. **Behavior, if it needs any,** goes in `@abgin/ui`, reads ARIA and native state, and fires events from the typed
+   list in `@abgin/ui/events` (section 5). *(checked: the event list matches every event fired, both ways)*
+10. **Docs, gallery, tests, size.** A page in `docs/components/<name>.md` with every class, a table of its public
+    tokens, do and don't pairs, and how it moves *(checked)*; markup in
+    `examples/documentation/src/catalog/playground-specimens.ts` *(checked)*; a browser test of its behavior; and a size
+    limit in `tests/size/budgets.json`, which the owner sets *(checked: a size with no limit fails)*.
+
+A small real one, the test-only sample in `tests/samples/components`, shows steps 3 and 4:
+
+```json
+{ "name": "sample", "base": "sample", "surfaces": [{ "selector": ".sample-action", "role": "control" }] }
+```
+
+```css
+@layer abgin.components {
+  .sample-action {
+    padding: var(--ab-gap-tight) var(--ab-gap-group);
+    border-radius: var(--ab-control-radius, var(--ab-radius-control));
+    background-color: var(--ab-control-fill, var(--ab-surface-control-fill, var(--ab-color-neutral)));
+    background-image: var(--ab-control-face, none);
+    box-shadow: var(--ab-control-depth, var(--ab-surface-control-shadow, 0 0 transparent));
+  }
+}
+```
+
+No style names `.sample-action`, yet it is a jelly piece in Jelly and a key in Skeuo.
+
+### Changing one
+
+- **For the whole system,** change a shared token ([design tokens](DESIGN_TOKENS.md)), not one component.
+- **For one component in every style,** change its own files in `packages/css/src/components/`.
+- **For one style's own look,** change that style, in `packages/styles/src/<style>/`: its role rules first, a patch
+  for that component only when the roles can't say it ([writing a style](../WRITING_A_STYLE.md)).
+- **A real property a style sets on a component** (`box-shadow`, `text-transform`) is a special case. It goes on the
+  style's list with a reason. *(checked: the styles build fails on one that is not listed, and on a drawing on a part's
+  pseudo-element that `components.json` doesn't leave free)*
+- **Ask the owner first** for a change you can see, and for a higher size limit. Lowering one is fine. *(the size
+  check fails over a limit; only the owner raises one)*
+- **Never loosen a rule, a check or a test** to make a change pass ([AGENTS.md](../../AGENTS.md)).
 
 ## 1. Principles
 
-1. **Classes describe what a component is, not how it renders.** The same markup renders in the
-   standard and glass appearances.
+1. **Classes describe what a component is, not how it renders.** The same markup renders in every
+   style: Standard, Glass, and the styles of `@abgin/styles`.
 2. **Native HTML first.** Use `<button>`, `<input>`, `<select>`, `<dialog>`, `<details>`, `popover`,
    and ARIA only where native semantics are insufficient. No custom elements where standard HTML
    works.
@@ -141,7 +217,7 @@ grouping check page of the playground (`gestalt.html#similarity`) shows all of t
 | Attribute | Values | Scope |
 |---|---|---|
 | `data-theme` | `light`, `dark`, `auto`, or a custom name | Element and descendants |
-| `data-style` | `standard`, `glass`, or the name of a loaded pack | Element and descendants |
+| `data-style` | `standard`, `glass`, `neumorphism`, `clay`, `jelly`, `skeuo`, or the name of a loaded style | Element and descendants |
 | `data-shape` | `square`, `soft`, `regular`, `round` | Element and descendants: scales the radii |
 | `data-density` | `compact`, `regular`, `roomy` | Element and descendants: control heights, padding, and spacing |
 | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | Element and descendants (glass only) |
@@ -319,17 +395,20 @@ weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the sa
 
 ## 4. Surface roles
 
-Each component is assigned a role. Roles decide material treatment in both appearances.
+Each part of a component is assigned a role. A style draws its material on the roles, so every part in a role gets it,
+a new one too ([the Look Contract](../LOOK_CONTRACT.md)). The table shows Standard and Glass; each style of
+`@abgin/styles` has its own material for each role. Besides these material roles there is `item`, a row you can
+choose in a menu, a bar, a tree or a list, which takes the chosen look of the style.
 
 | Role | Components | Standard appearance | Glass appearance |
 |---|---|---|---|
-| `bar` | navbar, toolbar, tab bar, footer bar | Opaque surface with elevation 2 | Glass (regular material); forms a glass group |
+| `bar` | navbar, toolbar, tab bar, segmented control, search, stepper, sidebar | Opaque surface with elevation 2 | Glass (regular material); forms a glass group |
 | `overlay` | dropdown menu, popover, tooltip, modal box, drawer, toast | Opaque surface with elevation 3 or 4 | Glass, thicker material |
-| `control` | button, toggle, segmented control, slider knob | Solid fills | Glass, tinted by the semantic color modifier. A control placed on another glass surface (for example, a button in a glass navbar) draws no material of its own, only its tint or label |
+| `control` | button, checkbox, radio, toggle, range, the tabs' indicator | Solid fills | Glass, tinted by the semantic color modifier. A control placed on another glass surface (for example, a button in a glass navbar) draws no material of its own, only its tint or label |
 | `container` | card, table, list, input field background | Opaque surface | Standard material by default (content layer), per the reference guidance against glass in the content layer |
 | `text` | display text | Solid text | Glass letters. The Optical engine draws them in the shape of their own letters, never as a box; they get none of the box rules below and mark no children (D-112) |
 
-The role list and its selectors are published as `@abgin/css/surfaces.json`. `data-surface` gives a custom
+The role list and its selectors are published as `@abgin/css/surfaces.json`; the styles build reads them from `roles.json`. `data-surface` gives a custom
 element a role, or overrides the default role of a component.
 
 Core components (D-90)
@@ -481,7 +560,8 @@ any role can use any preset.
 ## 5. Behavior independent of appearance
 
 - Keyboard handling, focus management, ARIA state, and dismissal are implemented once, in HTML
-  semantics or `@abgin/ui`, and never in the glass engine.
+  semantics or `@abgin/ui`, and never in the glass engine or a style. No behavior reads which style is on
+  (`tools/check-boundaries.ts`).
 - The glass engine reads layout and state (for example `aria-expanded`) but never writes ARIA or focus.
 - Appearance changes never change element size, layout, or focus order. Glass effects are painted in a
   layer that does not affect layout.
@@ -817,7 +897,8 @@ The following are public API, versioned with semantic versioning:
 1. Class names: base classes, modifiers, and parts.
 2. Configuration attributes and their values (section 2.6).
 3. System and component custom properties (`--ab-*`).
-4. JavaScript exports of `@abgin/core`, `@abgin/ui`, and `@abgin/glass`, and the `abgin:select` event of tabs.
+4. JavaScript exports of `@abgin/core`, `@abgin/ui`, `@abgin/glass`, and `@abgin/styles/engine`, and the events listed in
+   `@abgin/ui/events`.
 5. The surface manifest format, `classes.json`, and `components.json`.
 
 Internal custom properties use the `--ab-private-` prefix and may change in any release.

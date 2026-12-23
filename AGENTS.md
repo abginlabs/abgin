@@ -9,6 +9,11 @@ Abgin is moving to one contract between the components and the styles: a compone
 only fills them in. Read [the Look Contract](docs/LOOK_CONTRACT.md) before you add a component or a style, or change
 how one looks. The owner approved it; until the move is done, parts of the code still work the old way.
 
+## Adding or changing a component
+
+Follow [adding or changing a component](docs/spec/COMPONENT_STANDARD.md#adding-or-changing-a-component), the steps in
+order and which of them a check enforces. For a style, follow [writing a style](docs/WRITING_A_STYLE.md).
+
 ## Grouping and emphasis rules (Gestalt)
 
 People must see at a glance what belongs together and what matters first. Every component, style, starter, and example
