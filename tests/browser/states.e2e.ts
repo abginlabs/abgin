@@ -17,7 +17,9 @@ const styles = Object.keys(
   ).designs,
 );
 const LOOKS = [...new Set(["standard", "glass", ...styles])];
-const OWN = ["sidebar", "tree", "chip", "tile"].map((name) => `/packages/css/dist/components/${name}.css`);
+const OWN = ["sidebar", "tree", "chip", "tile", "button-extra"].map(
+  (name) => `/packages/css/dist/components/${name}.css`,
+);
 const sheets = (look: string): string[] => [
   CSS.all,
   ...OWN,
@@ -287,4 +289,57 @@ for (const look of LOOKS)
         });
       }
       expect(missing).toEqual([]);
+    });
+
+/** What draws a button's mark for busy, done and failed. */
+const MARK = [
+  "content",
+  "display",
+  "position",
+  "inline-size",
+  "block-size",
+  "background-color",
+  "background-image",
+  "clip-path",
+  "mask-image",
+  "opacity",
+  "visibility",
+  "z-index",
+  "rotate",
+  "border-top-color",
+  "border-top-width",
+  "animation-name",
+] as const;
+
+// Hold to confirm, then busy, done or failed on the same button: the normal flow of a delete button. Its mark takes the
+// place of the hold fill, full or empty, and is drawn as on any button of its color.
+for (const look of LOOKS)
+  for (const theme of ["light", "dark"])
+    test(`${look}, ${theme}: a hold button shows busy, done and failed as any button does`, async ({ page }) => {
+      await open(page, sheets(look));
+      const wrong = await page.evaluate(
+        ([look, theme, mark]) => {
+          document.documentElement.setAttribute("data-style", look);
+          document.documentElement.setAttribute("data-theme", theme);
+          const out: string[] = [];
+          for (const feedback of ["busy", "done", "failed"])
+            for (const level of ["0", "1"]) {
+              const busy = feedback === "busy" ? ' aria-busy="true"' : "";
+              document.body.innerHTML = `<div style="padding: 24px; display: flex; gap: 12px">
+                <button type="button" class="btn btn-error btn-hold" data-hold data-feedback="${feedback}"${busy}
+                  style="--ab-btn-hold: ${level}"><span class="btn-say"><span data-say>Hold to delete</span></span></button>
+                <button type="button" class="btn btn-error" data-feedback="${feedback}"${busy}><span>Delete</span></button></div>`;
+              const [hold, plain] = [...document.querySelectorAll("button")].map((b) =>
+                getComputedStyle(b, "::before"),
+              );
+              for (const property of mark) {
+                const [h, p] = [hold!.getPropertyValue(property), plain!.getPropertyValue(property)];
+                if (h !== p) out.push(`${feedback} at ${level}: ${property} is ${h}, not ${p}`);
+              }
+            }
+          return out;
+        },
+        [look, theme, MARK] as const,
+      );
+      expect(wrong).toEqual([]);
     });

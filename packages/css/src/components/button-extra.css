@@ -305,8 +305,9 @@
   .btn-hold:is([data-saying="holding"]) {
     transition: none;
   }
-  /* The fill: the progress fill's color, uncovered from the start; frosted in glass. */
-  .btn-hold::before {
+  /* The fill: the progress fill's color, uncovered from the start; frosted in glass. While the button shows busy, done
+     or failed, its mark takes the place of the fill, as on any button. */
+  .btn-hold:not([data-feedback])::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -400,7 +401,7 @@
     }
   }
   /* An icon-only hold button has no words to fill behind: a ring around it fills instead, from the top, clockwise. */
-  .btn-hold:not(:has(> .btn-say))::before {
+  .btn-hold:not(:has(> .btn-say), [data-feedback])::before {
     inset: calc(var(--ab-gap-tight) * -1);
     z-index: 0;
     border: calc(var(--ab-border-width) * 3) solid var(--ab-btn-color, var(--ab-color-error));
