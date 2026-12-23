@@ -96,3 +96,30 @@ test("start({ glass }) loads the glass chunk; the engine only where a glass surf
     window.app.stop();
   });
 });
+
+test("start() starts a look switcher on the page, from a chunk of its own, and stop() lets go of it", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await overlayPage(
+    page,
+    [CSS.all, "/packages/css/dist/components/look-switch.css"],
+    `<form class="look-switch" aria-label="Look"><fieldset class="field"><legend class="field-label">Light or dark</legend>
+      <button type="button" class="btn btn-circle" aria-pressed="false" aria-label="Dark" data-look="dark">D</button>
+    </fieldset></form>`,
+  );
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.evaluate(async (url) => {
+    window.abgin = (await import(url)) as Window["abgin"];
+    window.app = window.abgin.start();
+    await window.app.ready;
+  }, MODULE);
+  const dark = page.getByRole("button", { name: "Dark" });
+  await expect.poll(async () => dark.click().then(() => page.locator("html").getAttribute("data-theme"))).toBe("dark");
+  await page.evaluate(() => {
+    window.app.stop();
+  });
+  await dark.click();
+  expect(await page.locator("html").getAttribute("data-theme")).toBe("dark");
+  expect(errors).toEqual([]);
+});

@@ -4,6 +4,7 @@
 // no other package.
 
 import packageManifest from "../package.json" with { type: "json" };
+import { readPrefix } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 
@@ -90,6 +91,23 @@ export function start(options: StartOptions = {}): Abgin {
       console.error("Abgin:", error);
     });
   const auto = autoInit(scope, root, { onError: report });
+  // The look switchers on the page (@abgin/styles/look), loaded the first time one is there.
+  const page = (root.ownerDocument ?? (root)).documentElement;
+  const looks = root.querySelectorAll<HTMLFormElement>(`form.${readPrefix(page)}look-switch`);
+  if (looks.length)
+    void scope
+      .settle(import("@abgin/styles/look"))
+      .then(({ startLook }) => {
+        for (const form of looks) {
+          const look = startLook(form);
+          scope.onDispose(() => {
+            look.stop();
+          });
+        }
+      })
+      .catch((error: unknown) => {
+        if (!scope.disposed) report(error);
+      });
   const glass = options.glass;
   if (glass) {
     const settings: GlassStartOptions = glass === true ? {} : glass;
