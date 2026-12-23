@@ -49,6 +49,26 @@
   choice on the page before its first frame.
 - The playground draws its icons with the free Hugeicons set, through `@abgin/icons`.
 
+### Eight new parts
+
+- A look switcher (`look-switch.css`, `@abgin/styles/look`): visitors choose the style, the colors, and light, dark,
+  or the device's setting. It offers only what the page loaded, remembers the choice, and sends `abgin:look`.
+  `restoreLook()` puts the remembered look on the page before it is drawn. See [the page](docs/components/look-switch.md).
+- A chat (`chat.css`): a conversation in bubbles, with who wrote what, the time, and someone typing. See
+  [the page](docs/components/chat.md).
+- Filter chips: `chip-filter` keeps a row of radio button chips on one line, scrolling sideways, with a check on the
+  chosen one, and `chip-reset` takes the row back. No script. See [the page](docs/components/chip.md#a-row-of-filters).
+- A speed dial: a floating button with `popovertarget` opens a `fab-dial` of a few `fab-action` buttons above it,
+  and its `fab-icon` turns a plus into a cross. No script. See [the page](docs/components/fab.md#a-speed-dial).
+- A status dot (`status.css`): online, away, busy, or offline, by shape as well as color, alone or on a picture. See
+  [the page](docs/components/status.md).
+- A countdown (`countdown.css`, `@abgin/ui/countdown`): the time left until a moment, its digits rolling, the
+  numbers read in words, and `abgin:countdown-end` at zero. See [the page](docs/components/countdown.md).
+- A mega menu: a `navbar-mega` item opens a wide panel of pages in groups under the bar. No script. See
+  [the page](docs/components/navbar.md#a-mega-menu).
+- Image shapes (`cutout.css`): a picture cut to a circle, a squircle, a flower, an arch, and more. See
+  [the page](docs/components/cutout.md).
+
 ### Tooltip
 
 - A tooltip has an arrow that is part of its box and points at the middle of its control, on any side:
