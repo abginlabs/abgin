@@ -1210,15 +1210,14 @@ ${SCROLL}`,
         about:
           "For a big site: an item opens a wide panel of the site's pages in groups. On a phone it is a plain list.",
         height: 520,
-        hint: "Open Product. Pick phone: open the menu, and Product opens as a list in place.",
+        hint: "Open Product; Escape or a tap outside closes it. On a phone, open the menu: Product opens over it as a list.",
         html: `<nav class="navbar" aria-label="Main">
   <a class="navbar-brand" href="#">Abgin</a>
   <button type="button" class="btn btn-ghost navbar-toggle" popovertarget="mega-links">Menu</button>
   <ul class="navbar-items" id="mega-links" popover>
     <li>
-      <details class="navbar-mega" name="mega-menu">
-        <summary class="navbar-link">Product</summary>
-        <div class="navbar-mega-panel">
+      <button type="button" class="navbar-link navbar-mega" popovertarget="mega-product">Product</button>
+        <div class="navbar-mega-panel" popover id="mega-product">
           <section class="navbar-mega-group" aria-labelledby="mega-build">
             <h2 class="navbar-mega-title" id="mega-build">Build</h2>
             <ul class="navbar-mega-list">
@@ -1244,7 +1243,6 @@ ${SCROLL}`,
             </ul>
           </section>
         </div>
-      </details>
     </li>
     <li><a class="navbar-link" href="#">Pricing</a></li>
     <li><a class="navbar-link" href="#">Blog</a></li>

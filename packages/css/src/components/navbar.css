@@ -1,17 +1,16 @@
 /* Navbar: <nav class="navbar" aria-label="Main"> with .navbar-brand, a .navbar-items list of .navbar-link, and .navbar-end.
    In a narrow bar a list with the popover attribute becomes a menu that .navbar-toggle opens; no script.
-   - A mega menu, for a big site: an item that is a <details class="navbar-mega"> opens a wide panel under the bar, with
-     the site's pages in groups. Give the items one name, so one opens at a time. On a phone, in the opened menu, it
-     is a plain list that opens in place.
-       <li><details class="navbar-mega" name="main-menu">
-         <summary class="navbar-link">Products</summary>
-         <div class="navbar-mega-panel">
+   - A mega menu, for a big site: an item that is a button with navbar-mega opens a wide panel under the bar, with the
+     site's pages in groups. The panel is a popover, so the browser opens and closes it: one at a time, and Escape or a
+     tap outside closes it, with no script. In a narrow bar it opens over the opened menu, as a plain list.
+       <li><button type="button" class="navbar-link navbar-mega" popovertarget="products">Products</button>
+         <div class="navbar-mega-panel" popover id="products">
            <section class="navbar-mega-group" aria-labelledby="build">
              <h2 class="navbar-mega-title" id="build">Build</h2>
              <ul class="navbar-mega-list"><li><a class="navbar-mega-link" href="…">Components
                <span class="navbar-mega-note">Eighty parts, ready to use</span></a></li> …</ul>
            </section> …
-         </div></details></li> */
+         </div></li> */
 
 @layer abgin.components {
   .navbar {
@@ -46,11 +45,6 @@
     backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-color-base-content);
     font-size: var(--ab-private-text, var(--ab-control-text-md));
-  }
-
-  /* A bar with a mega menu holds its panel. */
-  .navbar:where(:has(.navbar-mega)) {
-    position: relative;
   }
 
   .navbar-brand {
@@ -141,16 +135,16 @@
   }
 
   /* A mega menu: the item opens a wide panel under the whole bar, its groups side by side. */
-  .navbar-mega > summary {
+  .navbar-mega {
     gap: var(--ab-gap-tight);
-    list-style: none;
+    margin: 0;
+    border: 0;
+    font: inherit;
+    font-weight: var(--ab-weight-medium);
     cursor: pointer;
   }
-  .navbar-mega > summary::-webkit-details-marker {
-    display: none;
-  }
   /* A chevron that turns over while the panel is open. */
-  .navbar-mega > summary::before {
+  .navbar-mega::before {
     --ab-private-navbar-chevron: 0.7em;
 
     content: "";
@@ -166,19 +160,26 @@
       transform calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard)
     );
   }
-  .navbar-mega[open] > summary {
+  .navbar-mega:where(:has(+ .navbar-mega-panel:popover-open)) {
     --ab-private-navbar-link: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
   }
-  .navbar-mega[open] > summary::before {
+  .navbar-mega:where(:has(+ .navbar-mega-panel:popover-open))::before {
     transform: rotate(180deg);
   }
-  .navbar-mega-panel {
+  /* The panel, under the bar: as wide as the bar where the browser knows where it is (below), else as the screen. */
+  .navbar-mega-panel:where(:popover-open) {
     --ab-private-navbar-panel-min: 11rem;
 
-    position: absolute;
-    inset-block-start: calc(100% + var(--ab-gap-related));
-    inset-inline: 0;
-    z-index: 20;
+    position: fixed;
+    inset: auto;
+    inset-block-start: calc(var(--ab-navbar-height, 4rem) + var(--ab-gap-related));
+    inset-inline: var(--ab-gap-group);
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: calc(100dvb - var(--ab-space) * 4);
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(var(--ab-private-navbar-panel-min), 1fr));
     gap: var(--ab-gap-section);
@@ -290,23 +291,21 @@
     .navbar-items:where(:not([popover])) .navbar-link {
       inline-size: auto;
     }
-    /* A mega menu is a plain list that opens in place: its groups one under the other, without a panel or the notes. */
-    .navbar-mega > summary {
+    /* A mega menu opens over the opened menu, where it is, as a plain list: its groups one under the other, without
+       the notes. Escape goes back to the menu. */
+    .navbar-mega {
       justify-content: space-between;
     }
-    .navbar-mega-panel {
-      position: static;
+    .navbar-mega::before {
+      transform: rotate(calc(-90deg * var(--ab-direction-sign, 1)));
+    }
+    .navbar-mega-panel:where(:popover-open) {
+      inset-block-start: calc(var(--ab-space) * 2);
+      inset-inline: calc(var(--ab-space) * 2);
       display: flex;
       flex-direction: column;
       gap: var(--ab-gap-group);
-      padding: var(--ab-gap-related) 0;
-      padding-inline-start: var(--ab-gap-group);
-      border: 0;
-      border-radius: 0;
-      background: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      animation: none;
+      padding: calc(var(--ab-space) * 4);
     }
     .navbar-mega-note {
       display: none;
@@ -322,6 +321,21 @@
       position-anchor: --ab-navbar;
       inset-block-start: calc(anchor(end, 0px) + var(--ab-space) * 2);
       max-block-size: calc(100dvb - anchor-size(block, 4rem) - var(--ab-space) * 4);
+    }
+    /* A mega menu's panel lines up with the bar, under it. */
+    .navbar-mega-panel:where(:popover-open) {
+      position-anchor: --ab-navbar;
+      inset-block-start: calc(anchor(end, 0px) + var(--ab-gap-related));
+      inset-inline-start: anchor(start, var(--ab-gap-group));
+      inset-inline-end: anchor(end, var(--ab-gap-group));
+      max-block-size: calc(100dvb - anchor-size(block, 4rem) - var(--ab-space) * 4);
+    }
+    /* In a narrow bar, where the opened menu is. */
+    @container ab-navbar (inline-size < 40rem) {
+      .navbar-mega-panel:where(:popover-open) {
+        inset-block-start: calc(anchor(end, 0px) + var(--ab-space) * 2);
+        inset-inline: calc(var(--ab-space) * 2);
+      }
     }
   }
 
