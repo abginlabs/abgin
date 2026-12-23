@@ -1,0 +1,20 @@
+/* Swap, Clay: dough. The old piece squashes flat onto the bottom, and the new one pops up out of it, wider at first,
+   and springs to its shape. */
+
+@layer abgin.design {
+  [data-style="clay"] .swap {
+    --ab-swap-out: scale(1.5, 0.05);
+    --ab-swap-in: scale(1.5, 0.05);
+    --ab-swap-origin: 50% 85%;
+    --ab-swap-theme-out: translateY(80%) scale(1.4, 0.1);
+    --ab-swap-theme-in: translateY(80%) scale(1.4, 0.1);
+    --ab-swap-motion:
+      transform calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard), visibility var(--ab-private-swap-fade) linear;
+    --ab-swap-enter-motion:
+      transform calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy)
+        calc(var(--ab-duration-fast) * var(--ab-motion-scale)),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard) calc(var(--ab-duration-fast) * var(--ab-motion-scale)),
+      visibility var(--ab-private-swap-fade) linear;
+  }
+}

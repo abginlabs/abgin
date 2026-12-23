@@ -1,0 +1,28 @@
+/* Swap, Skeuo: a mechanical tile. The pieces sit on a small drum that rolls over: the old one tips away over the top
+   edge as the new one comes up from below, on the snappy spring, and the lamp of the new one lights up at the end, in
+   the control's tone. A day and night swap rolls the same way, the sun going down behind the drum. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .swap {
+    --ab-swap-out: perspective(3em) translateY(-30%) rotateX(85deg);
+    --ab-swap-in: perspective(3em) translateY(30%) rotateX(-85deg);
+    --ab-swap-theme-out: perspective(3em) translateY(30%) rotateX(-85deg);
+    --ab-swap-theme-in: perspective(3em) translateY(-30%) rotateX(85deg);
+    --ab-swap-blur: drop-shadow(0 0 0 transparent);
+    /* The lamp: bright on the dark chassis, a faint halo of its tone on the light one. */
+    --ab-swap-glow: drop-shadow(
+      0 0 0.2em
+        light-dark(color-mix(in oklab, var(--sk-glow, currentcolor) 35%, transparent), var(--sk-glow, currentcolor))
+    );
+    --ab-swap-motion:
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard),
+      filter var(--ab-private-swap-fade) var(--ab-ease-standard), visibility var(--ab-private-swap-fade) linear;
+    --ab-swap-enter-motion:
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard),
+      filter var(--ab-private-swap-fade) var(--ab-ease-standard)
+        calc(var(--ab-spring-snappy-duration) * 0.6 * var(--ab-motion-scale)),
+      visibility var(--ab-private-swap-fade) linear;
+  }
+}
