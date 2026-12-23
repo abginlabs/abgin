@@ -88,8 +88,8 @@ export interface SelectOptions {
    */
   readonly designs?: Readonly<Record<string, DesignPack>>;
   /**
-   * The ready-made themes to add, by name (`clay`, for `clay` and `clay-dark`). `[]` adds none. Default: those the
-   * sources name as a theme (`data-theme="clay-dark"`, `theme: "clay"`). The built-in light and dark are always in.
+   * The ready-made themes to add, by name (`sadaf`, for `sadaf` and `sadaf-dark`). `[]` adds none. Default: those the
+   * sources name as a theme (`data-theme="sadaf-dark"`, `theme: "sadaf"`). The built-in light and dark are always in.
    */
   readonly themes?: readonly string[];
   /** The class prefix of the application, if it uses one (`ab-`). */

@@ -3,9 +3,9 @@
 // family, a light one and its dark one, published together as themes/<light name>.css and listed in themes.json, which
 // the gallery, the checks and `selectCss` read: a new file is a new theme everywhere, with nothing else to change.
 //
-//   tokens/themes/clay.tokens.json        "$extensions": { "dev.abgin.theme": { "label": "Clay", "scheme": "light",
-//                                            "dark": "clay-dark" } }, and the colors and ink shares it sets
-//   tokens/themes/clay-dark.tokens.json   the same with "scheme": "dark" and "light": "clay"
+//   tokens/themes/sadaf.tokens.json        "$extensions": { "dev.abgin.theme": { "label": "Sadaf", "scheme": "light",
+//                                            "dark": "sadaf-dark" } }, and the colors and ink shares it sets
+//   tokens/themes/sadaf-dark.tokens.json   the same with "scheme": "dark" and "light": "sadaf"
 //
 // A style can pair with a family (its manifest names it): in the style's region the family's colors take the place of
 // the built-in themes', so the style looks as it was made. Any other theme still reaches the style.

@@ -240,7 +240,7 @@ test.describe("light and dark switch", () => {
     await open(
       page,
       SHEETS,
-      `<div data-theme="clay" id="region">${SWITCH}</div>
+      `<div data-theme="sadaf" id="region">${SWITCH}</div>
        <button type="button" class="btn" id="page" data-theme-switch aria-pressed="false" aria-label="Dark page">x</button>`,
     );
     await page.locator("html").evaluate((root) => {
@@ -248,11 +248,11 @@ test.describe("light and dark switch", () => {
     });
     await mount(page);
     await page.getByRole("checkbox", { name: "Dark theme" }).click();
-    expect(await theme(page, "#region")).toBe("clay-dark");
+    expect(await theme(page, "#region")).toBe("sadaf-dark");
     expect(await theme(page)).toBe("light");
     expect(await page.evaluate(() => localStorage.getItem("abgin-theme"))).toBeNull();
     await page.getByRole("checkbox", { name: "Dark theme" }).click();
-    expect(await theme(page, "#region")).toBe("clay");
+    expect(await theme(page, "#region")).toBe("sadaf");
 
     await page.getByRole("button", { name: "Dark page" }).click();
     expect(await theme(page)).toBe("dark");
@@ -288,8 +288,8 @@ test.describe("light and dark switch", () => {
     expect(snippet).toBeDefined();
     for (const [start, saved, expected] of [
       ["auto", "dark", "dark"],
-      ["clay", "dark", "clay-dark"],
-      ["clay-dark", "light", "clay"],
+      ["sadaf", "dark", "sadaf-dark"],
+      ["sadaf-dark", "light", "sadaf"],
       ["dark", "nothing", "dark"],
     ] as const) {
       await page.route("**/no-flash.html", (route) =>
