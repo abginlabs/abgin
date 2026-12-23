@@ -1,0 +1,87 @@
+/* The app screen of looks-preview.ts, which the looks page and the theme builder show: a small booking app, laid out to
+   fit the width it is given, with a picture drawn from the theme's own colors. */
+
+.l-app {
+  display: grid;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-group);
+}
+.l-app-bar {
+  border-radius: var(--ab-radius-container);
+}
+.l-app-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ab-gap-group);
+  align-items: start;
+}
+@container (min-width: 40rem) {
+  .l-app-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "place book"
+      "near near";
+  }
+  .l-place {
+    grid-area: place;
+  }
+  .l-book {
+    grid-area: book;
+  }
+  .l-near {
+    grid-area: near;
+  }
+  /* Beside the booking card the picture is a little wider, so the two cards end close together. */
+  .l-app-grid .l-picture {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+.l-picture {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  /* The picture is drawn in the template's colors, as dusk in dark. */
+  --l-sky-top: color-mix(in oklab, var(--ab-color-primary) 32%, var(--ab-color-base-100));
+  --l-sky-low: color-mix(in oklab, var(--ab-color-accent) 16%, var(--ab-color-base-100));
+  /* At night the sun is a bright moon, so the picture keeps a point to look at. */
+  --l-sun: light-dark(
+    color-mix(in oklab, var(--ab-color-secondary) 45%, var(--ab-color-base-100)),
+    color-mix(in oklab, var(--ab-color-secondary) 80%, var(--ab-color-base-100))
+  );
+  --l-far: color-mix(in oklab, var(--ab-color-secondary) 40%, var(--ab-color-base-200));
+  --l-water: color-mix(in oklab, var(--ab-color-primary) 45%, var(--ab-color-base-100));
+  /* The cabin, the trees and the near shore stay the darkest things in the picture, at night too. */
+  --l-town: light-dark(
+    color-mix(in oklab, var(--ab-color-base-content) 75%, var(--ab-color-primary)),
+    color-mix(in oklab, var(--ab-color-base-300) 70%, var(--ab-color-primary))
+  );
+  --l-near: light-dark(
+    color-mix(in oklab, var(--ab-color-primary) 70%, var(--ab-color-base-content)),
+    color-mix(in oklab, var(--ab-color-primary) 35%, var(--ab-color-base-100))
+  );
+}
+.l-picture-art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.l-place-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.l-app .card-title,
+.l-place p {
+  margin: 0;
+}
+.l-book-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+  align-items: end;
+}
+.l-breakfast {
+  min-block-size: var(--ab-control-height-md);
+}

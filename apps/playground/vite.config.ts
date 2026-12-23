@@ -35,6 +35,7 @@ export default defineConfig({
         "gallery-frame": resolve(import.meta.dirname, "gallery-frame.html"),
         gestalt: resolve(import.meta.dirname, "gestalt.html"),
         looks: resolve(import.meta.dirname, "looks.html"),
+        theme: resolve(import.meta.dirname, "theme.html"),
       },
     },
   },

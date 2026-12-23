@@ -1,0 +1,907 @@
+// The theme builder: make a theme file by changing what you see. The whole page wears the theme being made, in one
+// mode at a time and in the style chosen; @abgin/css/theme-file writes its CSS as it changes, through the same engine
+// a build uses, so what the page shows is what the file makes. The theme stays in the address and on the device.
+
+import themeList from "@abgin/css/themes.json" with { type: "json" };
+import tokenJson from "@abgin/css/tokens.json" with { type: "json" };
+import { formatHex, parseColor, type TokenData } from "@abgin/css/theme";
+import {
+  checkThemeFile,
+  DEFAULTS,
+  resolveThemeFile,
+  themeFileCss,
+  type ResolvedTheme,
+  type ThemeFile,
+} from "@abgin/css/theme-file";
+import { createScope } from "@abgin/core/lifecycle";
+import { autoInit } from "@abgin/ui/auto";
+import { mountClipboard } from "@abgin/ui/clipboard";
+import { drawHugeicons } from "./hugeicons.ts";
+import { PREVIEW } from "./looks-preview.ts";
+
+type Mode = "light" | "dark";
+type Colors = Record<string, string>;
+/** The theme file while it is made: the same keys as a ThemeFile, which the page changes in place. */
+interface Draft {
+  name: string;
+  label?: string;
+  native?: string;
+  description?: string;
+  extends?: string;
+  light?: Colors | false;
+  dark?: Colors | false;
+  radius?: Record<string, string>;
+  size?: Record<string, string>;
+  border?: Record<string, string>;
+  depth?: number;
+  noise?: number;
+  font?: Record<string, string>;
+  motion?: { speed?: number };
+  glass?: { opacity?: number; blur?: string; saturation?: number };
+}
+
+const tokens = tokenJson as unknown as TokenData;
+interface Family {
+  readonly name: string;
+  readonly label: string;
+  readonly css: string;
+}
+const FAMILIES: readonly Family[] = (themeList as { themes: Family[] }).themes;
+const READY_FILES = import.meta.glob<ThemeFile>("../../../packages/css/dist/themes/*.theme.json", {
+  import: "default",
+  eager: true,
+});
+const READY: Record<string, ThemeFile> = Object.fromEntries(
+  Object.entries(READY_FILES).map(([path, file]) => [/([\w-]+)\.theme\.json$/.exec(path)?.[1] ?? "", file]),
+);
+const THEME_CSS = import.meta.glob<string>("../../../packages/css/dist/themes/*.css", {
+  query: "?inline",
+  import: "default",
+  eager: true,
+});
+
+const STYLES = [
+  ["standard", "Standard"],
+  ["glass", "Glass"],
+  ["neumorphism", "Neumorphism"],
+  ["clay", "Clay"],
+  ["jelly", "Jelly"],
+  ["skeuo", "Skeuo"],
+] as const;
+
+/** The colors, in the words of the page: the main four first, then the rest under "All colors". */
+const MAIN = [
+  ["primary", "Main", "Buttons, links, and what is chosen"],
+  ["secondary", "Second", "A second color for quieter accents"],
+  ["accent", "Accent", "Highlights and small touches"],
+  ["base-100", "Page", "The page and its cards"],
+] as const;
+const MORE = [
+  ["neutral", "Neutral"],
+  ["info", "Info"],
+  ["success", "Success"],
+  ["warning", "Warning"],
+  ["error", "Error"],
+  ["base-200", "Region"],
+  ["base-300", "Well"],
+  ["base-content", "Text"],
+  ["muted", "Quiet text"],
+  ["border", "Border"],
+  ["border-strong", "Strong border"],
+  ["scrim", "Dim layer"],
+  ["primary-content", "Text on main"],
+  ["secondary-content", "Text on second"],
+  ["accent-content", "Text on accent"],
+  ["neutral-content", "Text on neutral"],
+  ["info-content", "Text on info"],
+  ["success-content", "Text on success"],
+  ["warning-content", "Text on warning"],
+  ["error-content", "Text on error"],
+] as const;
+const LABEL: Record<string, string> = Object.fromEntries([...MAIN, ...MORE].map(([key, label]) => [key, label]));
+const FONT_NAMES = [
+  ["", "Default"],
+  ["system", "System"],
+  ["rounded", "Rounded"],
+  ["serif", "Serif"],
+  ["mono", "Mono"],
+] as const;
+
+const STORE = "abgin-theme-builder";
+const page = document.getElementById("page") as HTMLElement;
+const body = document.getElementById("tb-panel-body") as HTMLElement;
+const stage = document.getElementById("tb-stage") as HTMLElement;
+const nameInput = document.getElementById("tb-name") as HTMLInputElement;
+const $ = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
+const escape = (text: string): string =>
+  text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
+const round = (value: number, places = 3): number => Number(value.toFixed(places));
+const rem = (value: string | undefined, fallback: string): number => {
+  const text = value ?? fallback;
+  const n = Number.parseFloat(text);
+  return text.endsWith("px") ? n / 16 : n;
+};
+const hexOf = (value: string | undefined): string => {
+  const color = value ? parseColor(value) : null;
+  return color ? formatHex(color).slice(0, 7).toLowerCase() : "#000000";
+};
+
+// ---- The ready-made themes' own CSS, for their color bars ----
+
+const ready = document.createElement("style");
+ready.textContent = FAMILIES.map((f) => THEME_CSS[`../../../packages/css/dist/${f.css}`] ?? "").join("\n");
+document.head.append(ready);
+const own = document.createElement("style");
+own.dataset["abginTheme"] = "builder";
+document.head.append(own);
+
+// ---- The state: the file, the mode and the style, kept in the address and on the device ----
+
+const builtInPrimary = tokens.themes.light.tokens["--ab-color-primary"] ?? "#2563eb";
+const START: Draft = { name: "my-theme", light: { primary: hexOf(builtInPrimary) } };
+
+function encode(draft: Draft): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(draft));
+  return btoa(String.fromCharCode(...bytes))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+}
+function decode(text: string): unknown {
+  const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)))) as unknown;
+}
+/** A file read from the address, the device or a file someone opens: a copy that the page may change. */
+function draftOf(input: unknown): Draft | null {
+  if (typeof input !== "object" || input === null) return null;
+  const copy = structuredClone(input) as Draft & { $schema?: string; version?: number };
+  delete copy.$schema;
+  delete copy.version;
+  return checkThemeFile(copy).problems.length ? null : copy;
+}
+
+const asked = new URLSearchParams(location.search);
+const saved = ((): { draft?: unknown; style?: string; mode?: string } => {
+  try {
+    return JSON.parse(localStorage.getItem(STORE) ?? "{}") as { draft?: unknown; style?: string; mode?: string };
+  } catch {
+    return {};
+  }
+})();
+let draft: Draft = ((): Draft => {
+  const fromAddress = asked.get("t");
+  if (fromAddress)
+    try {
+      const d = draftOf(decode(fromAddress));
+      if (d) return d;
+    } catch {
+      /* A broken link opens what the device keeps. */
+    }
+  return draftOf(saved.draft) ?? structuredClone(START);
+})();
+let style: string = asked.get("style") ?? saved.style ?? "standard";
+if (!STYLES.some(([name]) => name === style)) style = "standard";
+let mode: Mode =
+  (asked.get("mode") ?? saved.mode) === "dark" ||
+  (!asked.get("mode") && !saved.mode && matchMedia("(prefers-color-scheme: dark)").matches)
+    ? "dark"
+    : "light";
+
+/** The modes the file has: both, or only one. */
+const modes = (): Mode[] => (["light", "dark"] as const).filter((m) => draft[m] !== false);
+/** The colors the file gives the mode shown, made if it gives none yet. */
+function colors(): Colors {
+  const current = draft[mode];
+  if (current) return current;
+  const made: Colors = {};
+  draft[mode] = made;
+  return made;
+}
+/** Empty groups go, so the file says only what it changes. */
+function tidy(d: Draft): Draft {
+  const out = structuredClone(d) as unknown as Record<string, unknown>;
+  for (const [key, value] of Object.entries(out)) {
+    if (value === undefined || value === "") Reflect.deleteProperty(out, key);
+    else if (typeof value === "object" && value !== null && !Object.keys(value).length)
+      Reflect.deleteProperty(out, key);
+  }
+  return out as unknown as Draft;
+}
+
+// ---- Undo and redo ----
+
+const past: string[] = [];
+const future: string[] = [];
+let last = JSON.stringify(tidy(draft));
+function remember(): void {
+  const now = JSON.stringify(tidy(draft));
+  if (now === last) return;
+  past.push(last);
+  if (past.length > 100) past.shift();
+  future.length = 0;
+  last = now;
+}
+function travel(from: string[], to: string[]): void {
+  const state = from.pop();
+  if (state === undefined) return;
+  to.push(last);
+  last = state;
+  draft = JSON.parse(state) as Draft;
+  if (!modes().includes(mode)) mode = modes()[0] ?? "light";
+  render();
+}
+
+// ---- The page: the panel, the preview and the style picker ----
+
+const range = (id: string, label: string, min: number, max: number, step: number, help = ""): string => `
+  <div class="field tb-dial">
+    <div class="tb-dial-head">
+      <label class="field-label" for="${id}">${label}</label>
+      <output class="tb-dial-value" for="${id}" id="${id}-value"></output>
+    </div>
+    <input class="range range-sm" type="range" id="${id}" min="${String(min)}" max="${String(max)}" step="${String(step)}"${help ? ` aria-describedby="${id}-help"` : ""} />
+    ${help ? `<p class="field-help tb-dial-help" id="${id}-help">${help}</p>` : ""}
+  </div>`;
+
+const fontChoice = (group: string, label: string): string => `
+  <div class="field tb-font">
+    <label class="field-label" for="tb-font-${group}">${label}</label>
+    <select class="select select-sm" id="tb-font-${group}" name="tb-font-${group}">${FONT_NAMES.map(
+      ([value, text]) => `<option value="${value}">${text}</option>`,
+    ).join("")}</select>
+  </div>`;
+
+const colorRow = (key: string, label: string, help = "", lockable = false): string => `
+  <li class="tb-color" data-key="${key}"${help ? ` title="${help}"` : ""}>
+    <input class="color-well tb-well" type="color" id="tb-c-${key}" aria-describedby="tb-c-${key}-state" />
+    <label class="tb-color-name" for="tb-c-${key}">${label}</label>
+    <span class="tb-color-state" id="tb-c-${key}-state"></span>
+    <button type="button" class="btn btn-ghost btn-xs btn-circle tb-reset" data-reset="${key}" aria-label="Work ${label.toLowerCase()} out again" hidden>
+      <span data-icon="arrow-turn-backward" aria-hidden="true"></span>
+    </button>
+    ${
+      lockable
+        ? `<button type="button" class="btn btn-ghost btn-xs btn-circle tb-lock swap" data-lock="${key}" aria-pressed="false" aria-label="Keep ${label.toLowerCase()} when shuffling">
+      <span data-icon="square-unlock-02" aria-hidden="true"></span><span data-icon="square-lock-02" aria-hidden="true"></span>
+    </button>`
+        : ""
+    }
+  </li>`;
+
+body.innerHTML = `
+  <section class="tb-section" data-tab="start" aria-labelledby="tb-h-start">
+    <h2 class="tb-heading" id="tb-h-start">Start from</h2>
+    <ul class="list list-xs tb-starts" id="tb-starts"></ul>
+    <button type="button" class="btn btn-sm btn-ghost tb-open" id="tb-open">
+      <span data-icon="file-import" aria-hidden="true"></span>Open a theme file
+    </button>
+    <input type="file" id="tb-file" accept=".json,application/json" hidden />
+  </section>
+
+  <section class="tb-section" data-tab="colors" aria-labelledby="tb-h-colors">
+    <h2 class="tb-heading" id="tb-h-colors">Colors <span class="tb-heading-note" id="tb-colors-mode"></span></h2>
+    <ul class="tb-colors">${MAIN.map(([key, label, help]) => colorRow(key, label, help, true)).join("")}</ul>
+    <details class="tb-more" id="tb-all">
+      <summary class="tb-more-summary">All colors</summary>
+      <ul class="tb-colors">${MORE.map(([key, label]) => colorRow(key, label)).join("")}</ul>
+    </details>
+    <fieldset class="tb-modes">
+      <legend class="field-label">Light, dark or both</legend>
+      <div class="segmented segmented-block segmented-sm">
+        <label class="segmented-item"><input type="radio" name="tb-modes" value="both" />Both</label>
+        <label class="segmented-item"><input type="radio" name="tb-modes" value="light" />Light only</label>
+        <label class="segmented-item"><input type="radio" name="tb-modes" value="dark" />Dark only</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="tb-section" data-tab="shape" aria-labelledby="tb-h-shape">
+    <h2 class="tb-heading" id="tb-h-shape">Shape</h2>
+    ${range("tb-corners", "Corners", 0, 2, 0.05)}
+    ${range("tb-size", "Size", 0.8, 1.4, 0.04)}
+    ${range("tb-lines", "Lines", 1, 4, 1)}
+    ${range("tb-depth", "Depth", 0, 2, 0.1)}
+  </section>
+
+  <section class="tb-section" data-tab="more" aria-labelledby="tb-h-feel">
+    <h2 class="tb-heading" id="tb-h-feel">Feel</h2>
+    ${fontChoice("text", "Font")}
+    ${fontChoice("title", "Titles")}
+    ${range("tb-speed", "Speed", 0.8, 2, 0.1)}
+    ${range("tb-glass", "Glass", 0.2, 0.95, 0.05, "How much of the glass you can't see through")}
+    <details class="tb-more" id="tb-fine">
+      <summary class="tb-more-summary">Fine-tune</summary>
+      <div class="tb-fine">
+        ${range("tb-noise", "Grain", 0, 1, 0.05, "Colors aim higher with it, so text still reads")}
+        ${range("tb-r-box", "Corners of cards", 0, 3, 0.125)}
+        ${range("tb-r-control", "Corners of controls", 0, 2, 0.0625)}
+        ${range("tb-r-small", "Corners of small marks", 0, 1, 0.0625)}
+        ${range("tb-s-control", "Size of controls", 0.2, 0.35, 0.01)}
+        ${range("tb-s-small", "Size of checks and dots", 0.2, 0.35, 0.01)}
+        ${range("tb-s-space", "Space between things", 0.2, 0.35, 0.01)}
+        ${range("tb-strong", "Strong lines", 1, 6, 1)}
+        ${range("tb-blur", "Glass blur", 0, 40, 1)}
+        ${range("tb-saturation", "Glass color", 1, 2.5, 0.1)}
+        ${fontChoice("code", "Code")}
+        <div class="field">
+          <label class="field-label" for="tb-label">Name people see</label>
+          <input class="input input-sm" id="tb-label" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="tb-native">Name in its own language</label>
+          <input class="input input-sm" id="tb-native" autocomplete="off" dir="auto" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="tb-description">Description</label>
+          <input class="input input-sm" id="tb-description" autocomplete="off" />
+        </div>
+      </div>
+    </details>
+  </section>`;
+
+// The templates: Abgineh, the built-in one, and every ready-made theme, as a thin bar of its colors and its name.
+const startItem = (value: string, label: string, theme: string): string =>
+  `<li><label class="list-item tb-start">
+  <span class="list-content"><span class="tb-bar" data-theme="${theme}" aria-hidden="true">${[
+    "primary",
+    "secondary",
+    "accent",
+    "base-300",
+  ]
+    .map((c) => `<i style="--tb-bar: var(--ab-color-${c})"></i>`)
+    .join("")}</span><span class="list-title">${escape(label)}</span></span>
+  <input class="list-check" type="radio" name="tb-start" value="${value}" />
+</label></li>`;
+$("tb-starts").innerHTML = [
+  startItem("", "Abgineh", "light"),
+  ...FAMILIES.map((f) => startItem(f.name, f.label, `${f.name}-light`)),
+].join("");
+
+$("tb-styles").innerHTML = STYLES.map(
+  ([name, label]) =>
+    `<label class="segmented-item"><input type="radio" name="tb-style" value="${name}" />${label}</label>`,
+).join("");
+
+// The screen: the booking app of the looks page, and a card of messages and states, so every color shows on
+// something. Each piece says which color it shows, for "touch a piece to change it".
+stage.innerHTML = `${PREVIEW}
+<div class="tb-kit">
+  <section class="card" aria-labelledby="tb-kit-title" data-edit="base-100">
+    <div class="card-body">
+      <div class="tb-kit-head">
+        <h3 class="card-title" id="tb-kit-title" data-edit="base-content">Trip status</h3>
+        <span class="badge badge-soft badge-secondary" data-edit="secondary">Shared</span>
+      </div>
+      <div class="tb-kit-alerts">
+        <p class="alert alert-soft alert-info alert-sm" data-edit="info">Check-in opens at 3 pm.</p>
+        <p class="alert alert-soft alert-success alert-sm" data-edit="success">Your room is paid.</p>
+        <p class="alert alert-soft alert-warning alert-sm" data-edit="warning">Two rooms left this weekend.</p>
+        <p class="alert alert-soft alert-error alert-sm" data-edit="error">The boat is booked on Sunday.</p>
+      </div>
+      <div class="tb-kit-row">
+        <label class="tb-kit-label" for="tb-kit-progress">Packing</label>
+        <progress class="progress progress-secondary" id="tb-kit-progress" value="60" max="100" data-edit="secondary">60%</progress>
+      </div>
+      <div class="tb-kit-row">
+        <label class="tb-kit-label" for="tb-kit-range">Budget</label>
+        <input class="range range-sm range-accent" type="range" id="tb-kit-range" value="40" data-edit="accent" />
+      </div>
+      <div class="tb-kit-tags">
+        <span class="badge badge-accent" data-edit="accent">Lake view</span>
+        <span class="badge badge-neutral" data-edit="neutral">Pets OK</span>
+        <span class="badge badge-outline" data-edit="border">Quiet</span>
+      </div>
+      <p class="tb-kit-note" data-edit="muted">Prices include taxes and fees.</p>
+    </div>
+  </section>
+</div>`;
+const PIECES: readonly (readonly [string, string])[] = [
+  [".btn-primary, .badge-primary, .toggle", "primary"],
+  [".avatar", "neutral"],
+  [".input, .stepper", "border"],
+  [".list-subtitle, .card-body > p", "muted"],
+  [".card-title, .list-title", "base-content"],
+  [".navbar, .card", "base-100"],
+];
+for (const [selector, key] of PIECES)
+  for (const piece of stage.querySelectorAll<HTMLElement>(selector)) piece.dataset["edit"] ??= key;
+stage.dataset["edit"] = "base-200";
+
+// ---- Showing the theme ----
+
+let theme: ResolvedTheme | null = null;
+let shownName = draft.name;
+const READY_THEMES = READY;
+
+/** What the theme's text-color rules moved, in the mode shown: the colors the file gives that don't read as given. */
+function moved(): string[] {
+  const values = theme?.modes[mode]?.values;
+  const given = draft[mode];
+  if (!values || !given) return [];
+  return Object.entries(given)
+    .filter(([key, value]) => {
+      const now = values.get(`--ab-color-${key}`);
+      return now !== undefined && parseColor(value) && hexOf(value) !== hexOf(now);
+    })
+    .map(([key]) => key);
+}
+
+function readLine(problems: readonly string[]): void {
+  const text = $("tb-read-text");
+  const icon = $("tb-read-icon");
+  const fix = $("tb-fix") as HTMLButtonElement;
+  const changed = problems.length ? [] : moved();
+  const line = $("tb-read");
+  if (problems.length) {
+    line.dataset["state"] = "problem";
+    text.textContent =
+      problems.length > 1 ? `${problems[0] ?? ""} (and ${String(problems.length - 1)} more)` : (problems[0] ?? "");
+  } else if (changed.length) {
+    line.dataset["state"] = "moved";
+    const names = changed.map((key) => LABEL[key] ?? key);
+    text.textContent = `${names.join(", ")} ${changed.length > 1 ? "move" : "moves"} a little, so ${changed.length > 1 ? "their" : "its"} text reads at ${draft.noise ? "4.5:1 under the grain" : "4.5:1"}.`;
+  } else {
+    line.dataset["state"] = "good";
+    text.textContent = draft.noise
+      ? "Every text reads at 4.5:1 or more, under the grain too."
+      : "Every text reads at 4.5:1 or more.";
+  }
+  icon.innerHTML = `<span data-icon="${line.dataset["state"] === "good" ? "checkmark-circle-02" : "alert-02"}"></span>`;
+  drawHugeicons(icon);
+  fix.hidden = !changed.length;
+}
+
+function render(): void {
+  const file = tidy(draft);
+  const { problems } = checkThemeFile(file);
+  const words = problems.map((p) => (p.path ? `${p.path}: ${p.message}` : p.message));
+  if (!problems.length) {
+    try {
+      const asFile = file as unknown as ThemeFile;
+      theme = resolveThemeFile(asFile, tokens, { themes: READY_THEMES });
+      own.textContent = themeFileCss(asFile, tokens, { themes: READY_THEMES });
+      shownName = file.name;
+    } catch (error) {
+      words.push((error as Error).message);
+    }
+  }
+  nameInput.setAttribute("aria-invalid", String(problems.some((p) => p.path === "name")));
+  page.dataset["theme"] = `${shownName}-${mode}`;
+  page.dataset["style"] = style;
+  document.documentElement.style.colorScheme = mode;
+  readLine([...words, ...(theme?.problems ?? [])]);
+  syncPanel();
+  syncUse(file);
+  // The address and the device keep it.
+  const q = new URLSearchParams({ t: encode(file) });
+  if (style !== "standard") q.set("style", style);
+  q.set("mode", mode);
+  history.replaceState(null, "", `?${q.toString()}`);
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ draft: file, style, mode }));
+  } catch {
+    /* A private window keeps it in the address only. */
+  }
+  ($("tb-undo") as HTMLButtonElement).disabled = !past.length;
+  ($("tb-redo") as HTMLButtonElement).disabled = !future.length;
+}
+
+const setValue = (id: string, value: number, shown: string): void => {
+  const input = $(id) as HTMLInputElement;
+  if (document.activeElement !== input) input.value = String(value);
+  $(`${id}-value`).textContent = shown;
+};
+const percent = (value: number): string => `${String(Math.round(value * 100))}%`;
+
+function syncPanel(): void {
+  const values = theme?.modes[mode]?.values;
+  const given = theme?.given[mode];
+  const mine = draft[mode] || {};
+  for (const row of body.querySelectorAll<HTMLElement>(".tb-color")) {
+    const key = row.dataset["key"] ?? "";
+    const value = values?.get(`--ab-color-${key}`);
+    const well = row.querySelector<HTMLInputElement>(".tb-well");
+    if (well && document.activeElement !== well) well.value = hexOf(value);
+    const state = mine[key] !== undefined ? "set" : given?.has(key as never) ? "template" : "auto";
+    row.dataset["state"] = state;
+    const label = row.querySelector(".tb-color-state");
+    if (label)
+      label.textContent =
+        state === "set"
+          ? hexOf(mine[key]).toUpperCase()
+          : state === "template"
+            ? `From ${FAMILIES.find((f) => f.name === draft.extends)?.label ?? "the template"}`
+            : "Worked out";
+    const reset = row.querySelector<HTMLElement>(".tb-reset");
+    if (reset) reset.hidden = state !== "set";
+  }
+  $("tb-colors-mode").textContent = mode === "dark" ? "in dark" : "in light";
+  const both = modes().length === 2;
+  const onlyOne = draft.light === false ? "dark" : draft.dark === false ? "light" : "both";
+  for (const radio of body.querySelectorAll<HTMLInputElement>('input[name="tb-modes"]'))
+    radio.checked = radio.value === onlyOne;
+  const switcher = $("tb-mode") as HTMLButtonElement;
+  switcher.disabled = !both;
+  switcher.setAttribute("aria-pressed", String(mode === "dark"));
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="tb-start"]'))
+    radio.checked = radio.value === (draft.extends ?? "");
+  for (const bar of document.querySelectorAll<HTMLElement>(".tb-bar")) {
+    const value = bar.closest(".tb-start")?.querySelector("input")?.value ?? "";
+    bar.dataset["theme"] = value ? `${value}-${mode}` : mode;
+  }
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="tb-style"]'))
+    radio.checked = radio.value === style;
+  if (document.activeElement !== nameInput) nameInput.value = draft.name;
+
+  const corners = rem(draft.radius?.["box"], DEFAULTS.radius.box);
+  setValue("tb-corners", corners, percent(corners));
+  const size = rem(draft.size?.["control"], DEFAULTS.size.control) / 0.25;
+  setValue("tb-size", size, percent(size));
+  const lines = rem(draft.border?.["width"], DEFAULTS.border.width) * 16;
+  setValue("tb-lines", lines, `${String(round(lines))} px`);
+  const depth = draft.depth ?? DEFAULTS.depth;
+  setValue("tb-depth", depth, depth === 0 ? "Flat" : percent(depth));
+  const speed = draft.motion?.speed ?? DEFAULTS.motion.speed;
+  setValue("tb-speed", speed, speed === 1 ? "As built" : speed > 1 ? "Quicker" : "Calmer");
+  const glass = draft.glass?.opacity ?? DEFAULTS.glass.opacity;
+  setValue("tb-glass", glass, percent(glass));
+  const noise = draft.noise ?? 0;
+  setValue("tb-noise", noise, noise ? percent(noise) : "None");
+  for (const [id, group, key] of [
+    ["tb-r-box", "radius", "box"],
+    ["tb-r-control", "radius", "control"],
+    ["tb-r-small", "radius", "small"],
+    ["tb-s-control", "size", "control"],
+    ["tb-s-small", "size", "small"],
+    ["tb-s-space", "size", "space"],
+  ] as const) {
+    const fallback = (DEFAULTS[group] as Record<string, string>)[key] ?? "0";
+    const value = rem(draft[group]?.[key], fallback);
+    setValue(id, value, `${String(round(value, 4))} rem`);
+  }
+  const strong = rem(draft.border?.["strong"], DEFAULTS.border.strong) * 16;
+  setValue("tb-strong", strong, `${String(round(strong))} px`);
+  const blur = Number.parseFloat(draft.glass?.blur ?? DEFAULTS.glass.blur);
+  setValue("tb-blur", blur, `${String(blur)} px`);
+  const saturation = draft.glass?.saturation ?? DEFAULTS.glass.saturation;
+  setValue("tb-saturation", saturation, percent(saturation));
+  for (const group of ["text", "title", "code"] as const)
+    ($(`tb-font-${group}`) as HTMLSelectElement).value = draft.font?.[group] ?? "";
+  for (const key of ["label", "native", "description"] as const) {
+    const input = $(`tb-${key}`) as HTMLInputElement;
+    if (document.activeElement !== input) input.value = draft[key] ?? "";
+  }
+}
+
+// ---- "Use this theme": the CSS, the file, and the browser call, each to copy or download ----
+
+function syncUse(file: Draft): void {
+  const name = file.name;
+  const json = JSON.stringify({ $schema: "./node_modules/@abgin/css/dist/theme.schema.json", ...file }, null, 2);
+  const js = `import { applyTheme } from "@abgin/css/theme-file";
+import tokens from "@abgin/css/tokens.json" with { type: "json" };${
+    file.extends
+      ? `\nimport ${camel(file.extends)} from "@abgin/css/themes/${file.extends}.theme.json" with { type: "json" };`
+      : ""
+  }
+
+applyTheme(${JSON.stringify(file, null, 2)}, tokens${file.extends ? `, { themes: { ${camel(file.extends)} } }` : ""});
+document.documentElement.dataset.theme = "${name}";`;
+  $("tb-use-line").innerHTML =
+    `Load <code class="code-inline" dir="ltr">${escape(name)}.css</code> after the Abgin stylesheets, then turn it on with <code class="code-inline" dir="ltr">&lt;html data-theme="${escape(name)}"&gt;</code>`;
+  $("tb-use-note").textContent =
+    `The name alone follows the device; ${name}-light and ${name}-dark always show one mode.`;
+  fill("css", own.textContent, `${name}.css`, "text/css", "CSS");
+  fill("json", json, `${name}.theme.json`, "application/json", "JSON");
+  fill("js", js, `${name}.js`, "text/javascript", "JavaScript");
+}
+const camel = (name: string): string => name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
+const downloads = new Map<string, { text: string; file: string; type: string }>();
+function fill(kind: string, text: string, file: string, type: string, label: string): void {
+  downloads.set(kind, { text, file, type });
+  const pane = $(`tb-pane-${kind}`);
+  if (!pane.firstElementChild)
+    pane.innerHTML = `<figure class="code-block tb-code">
+    <figcaption class="code-caption"><span id="tb-file-${kind}"></span> <span class="code-label" dir="ltr">${label}</span></figcaption>
+    <pre class="code-scroll" dir="ltr"><code id="tb-code-${kind}"></code></pre>
+  </figure>
+  <div class="tb-code-actions">
+    <button type="button" class="btn btn-sm btn-outline btn-copy" data-copy-from="tb-code-${kind}">
+      <span data-icon="copy-01" aria-hidden="true"></span><span class="btn-say"><span>Copy</span><span data-say="done" aria-hidden="true">Copied</span></span>
+    </button>
+    <button type="button" class="btn btn-sm btn-ghost" data-download="${kind}">
+      <span data-icon="download-04" aria-hidden="true"></span>Download
+    </button>
+  </div>`;
+  $(`tb-file-${kind}`).textContent = file;
+  $(`tb-code-${kind}`).textContent = text;
+}
+document.addEventListener("click", (event) => {
+  const button = (event.target as Element).closest<HTMLElement>("[data-download]");
+  const what = button ? downloads.get(button.dataset["download"] ?? "") : undefined;
+  if (!what) return;
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([what.text], { type: what.type }));
+  link.download = what.file;
+  link.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(link.href);
+  }, 0);
+});
+
+// ---- Changes ----
+
+/** A change that undo can take back: made, shown, and remembered. */
+function change(work: () => void): void {
+  work();
+  remember();
+  render();
+}
+/** A change while a slider moves: shown at once, remembered when it lets go. */
+let frame = 0;
+function preview(work: () => void): void {
+  work();
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(render);
+}
+const group = (key: "radius" | "size" | "border" | "font"): Record<string, string> => (draft[key] ??= {});
+
+const DIALS: Record<string, (value: number) => void> = {
+  "tb-corners": (r) => {
+    draft.radius = {
+      small: `${String(round(0.25 * r, 4))}rem`,
+      control: `${String(round(0.5 * r, 4))}rem`,
+      box: `${String(round(r, 4))}rem`,
+    };
+  },
+  "tb-size": (s) => {
+    const unit = `${String(round(0.25 * s, 4))}rem`;
+    draft.size = { small: unit, control: unit, space: unit };
+  },
+  "tb-lines": (px) => {
+    group("border")["width"] = `${String(px)}px`;
+  },
+  "tb-depth": (v) => {
+    draft.depth = v;
+  },
+  "tb-speed": (v) => {
+    draft.motion = { speed: v };
+  },
+  "tb-glass": (v) => {
+    draft.glass = { ...draft.glass, opacity: v };
+  },
+  "tb-noise": (v) => {
+    if (v) draft.noise = v;
+    else delete draft.noise;
+  },
+  "tb-r-box": (v) => {
+    group("radius")["box"] = `${String(v)}rem`;
+  },
+  "tb-r-control": (v) => {
+    group("radius")["control"] = `${String(v)}rem`;
+  },
+  "tb-r-small": (v) => {
+    group("radius")["small"] = `${String(v)}rem`;
+  },
+  "tb-s-control": (v) => {
+    group("size")["control"] = `${String(v)}rem`;
+  },
+  "tb-s-small": (v) => {
+    group("size")["small"] = `${String(v)}rem`;
+  },
+  "tb-s-space": (v) => {
+    group("size")["space"] = `${String(v)}rem`;
+  },
+  "tb-strong": (px) => {
+    group("border")["strong"] = `${String(px)}px`;
+  },
+  "tb-blur": (px) => {
+    draft.glass = { ...draft.glass, blur: `${String(px)}px` };
+  },
+  "tb-saturation": (v) => {
+    draft.glass = { ...draft.glass, saturation: v };
+  },
+};
+
+body.addEventListener("input", (event) => {
+  const input = event.target as HTMLInputElement;
+  const dial = DIALS[input.id];
+  if (dial) {
+    preview(() => {
+      dial(Number(input.value));
+    });
+    return;
+  }
+  if (input.classList.contains("tb-well")) {
+    const key = input.closest<HTMLElement>(".tb-color")?.dataset["key"] ?? "";
+    preview(() => {
+      colors()[key] = input.value;
+    });
+  }
+});
+body.addEventListener("change", (event) => {
+  const input = event.target as HTMLInputElement;
+  if (DIALS[input.id] || input.classList.contains("tb-well")) {
+    remember();
+    render();
+    return;
+  }
+  if (input.name.startsWith("tb-font-")) {
+    const key = input.name.slice("tb-font-".length);
+    change(() => {
+      if (input.value) group("font")[key] = input.value;
+      else Reflect.deleteProperty(group("font"), key);
+    });
+  } else if (input.name === "tb-start") {
+    change(() => {
+      // A new start: its colors, with what you set of the shape and the feel kept.
+      delete draft.light;
+      delete draft.dark;
+      if (input.value) draft.extends = input.value;
+      else {
+        delete draft.extends;
+        draft.light = { primary: hexOf(builtInPrimary) };
+      }
+    });
+  } else if (input.name === "tb-modes") {
+    change(() => {
+      if (input.value === "both") {
+        if (draft.light === false) delete draft.light;
+        if (draft.dark === false) delete draft.dark;
+      } else {
+        const other = input.value === "light" ? "dark" : "light";
+        if (draft[input.value as Mode] === false) Reflect.deleteProperty(draft, input.value);
+        // The one mode keeps the colors given for it, or takes the ones of the mode that goes.
+        if (!draft[input.value as Mode] && draft[other]) draft[input.value as Mode] = draft[other];
+        draft[other] = false;
+        mode = input.value as Mode;
+      }
+    });
+  } else if (["tb-label", "tb-native", "tb-description"].includes(input.id)) {
+    const key = input.id.slice(3) as "label" | "native" | "description";
+    change(() => {
+      if (input.value.trim()) draft[key] = input.value.trim();
+      else Reflect.deleteProperty(draft, key);
+    });
+  } else if (input.id === "tb-file") {
+    void open(input);
+  }
+});
+body.addEventListener("click", (event) => {
+  const target = event.target as Element;
+  const reset = target.closest<HTMLElement>("[data-reset]");
+  if (reset) {
+    const key = reset.dataset["reset"] ?? "";
+    change(() => {
+      Reflect.deleteProperty(colors(), key);
+    });
+    return;
+  }
+  const lock = target.closest<HTMLElement>("[data-lock]");
+  if (lock) lock.setAttribute("aria-pressed", String(lock.getAttribute("aria-pressed") !== "true"));
+  if (target.closest("#tb-open")) $("tb-file").click();
+});
+
+nameInput.addEventListener("input", () => {
+  preview(() => {
+    draft.name = nameInput.value.trim();
+  });
+});
+nameInput.addEventListener("change", () => {
+  remember();
+  render();
+});
+
+$("tb-undo").addEventListener("click", () => {
+  travel(past, future);
+});
+$("tb-redo").addEventListener("click", () => {
+  travel(future, past);
+});
+document.addEventListener("keydown", (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
+  if ((event.target as Element).closest("input:not([type=range]):not([type=color]):not([type=radio]), textarea"))
+    return;
+  event.preventDefault();
+  if (event.shiftKey) travel(future, past);
+  else travel(past, future);
+});
+
+// The sun and the moon: the whole page in the other mode.
+$("tb-mode").addEventListener("click", () => {
+  mode = mode === "dark" ? "light" : "dark";
+  render();
+});
+$("tb-styles").addEventListener("change", (event) => {
+  style = (event.target as HTMLInputElement).value;
+  render();
+});
+
+// Shuffle: a new set of colors that go together, around one hue; the colors you lock stay.
+$("tb-shuffle").addEventListener("click", () => {
+  const locked = new Set(
+    [...body.querySelectorAll<HTMLElement>('[data-lock][aria-pressed="true"]')].map((b) => b.dataset["lock"]),
+  );
+  const hue = Math.random() * 360;
+  const pick = (l: number, c: number, h: number): string =>
+    hexOf(`oklch(${String(l)} ${String(c)} ${String(((h % 360) + 360) % 360)})`);
+  const dark = mode === "dark";
+  const next: Record<string, string> = {
+    primary: pick(dark ? 0.74 : 0.55 + Math.random() * 0.1, 0.14 + Math.random() * 0.06, hue),
+    secondary: pick(dark ? 0.78 : 0.6, 0.1 + Math.random() * 0.06, hue + 150 + Math.random() * 60),
+    accent: pick(dark ? 0.8 : 0.7, 0.12 + Math.random() * 0.05, hue + 40 + Math.random() * 40),
+    "base-100": pick(
+      dark ? 0.2 + Math.random() * 0.04 : 0.975 + Math.random() * 0.02,
+      0.004 + Math.random() * 0.012,
+      hue,
+    ),
+  };
+  change(() => {
+    const mine = colors();
+    for (const [key, value] of Object.entries(next)) if (!locked.has(key)) mine[key] = value;
+  });
+});
+
+// "Fix it": the colors the rules moved are written as they read, so the file says what the page shows.
+$("tb-fix").addEventListener("click", () => {
+  const values = theme?.modes[mode]?.values;
+  change(() => {
+    const mine = colors();
+    for (const key of moved()) mine[key] = hexOf(values?.get(`--ab-color-${key}`));
+  });
+});
+
+// "Open a theme file": checked as a build checks it; what is wrong shows in the readability line.
+async function open(input: HTMLInputElement): Promise<void> {
+  const chosen = input.files?.[0];
+  input.value = "";
+  if (!chosen) return;
+  let data: unknown;
+  try {
+    data = JSON.parse(await chosen.text()) as unknown;
+  } catch {
+    readLine([`${chosen.name} is not JSON.`]);
+    return;
+  }
+  const opened = draftOf(data);
+  if (!opened) {
+    const { problems } = checkThemeFile(data);
+    readLine(problems.map((p) => `${chosen.name}: ${p.path ? `${p.path}: ` : ""}${p.message}`));
+    return;
+  }
+  change(() => {
+    draft = opened;
+    if (!modes().includes(mode)) mode = modes()[0] ?? "light";
+  });
+}
+
+// Touch a piece of the screen: its color opens in the panel.
+stage.addEventListener(
+  "click",
+  (event) => {
+    const piece = (event.target as Element).closest<HTMLElement>("[data-edit]");
+    const key = piece?.dataset["edit"];
+    const row = key ? body.querySelector<HTMLElement>(`.tb-color[data-key="${key}"]`) : null;
+    if (!row) return;
+    event.preventDefault();
+    const tab = document.querySelector<HTMLInputElement>('input[name="tb-tab"][value="colors"]');
+    if (tab) tab.checked = true;
+    const all = row.closest("details");
+    if (all) all.open = true;
+    row.scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+    row.classList.remove("tb-flash");
+    row.getBoundingClientRect();
+    row.classList.add("tb-flash");
+    row.querySelector<HTMLInputElement>(".tb-well")?.focus({ preventScroll: true });
+  },
+  { capture: true },
+);
+
+render();
+drawHugeicons(document);
+const scope = createScope();
+mountClipboard(document, scope);
+void autoInit(scope);

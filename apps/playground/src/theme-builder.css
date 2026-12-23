@@ -1,0 +1,462 @@
+/* The theme builder. Everything on it is an Abgin component or reads Abgin's tokens, so the whole page wears the theme
+   being made. This file lays it out: a quiet bar at the top with the name and the few things you do to the whole theme,
+   the screen that shows it, and one calm panel of choices beside it. On a phone the panel is a sheet at the bottom with
+   four tabs, and the screen stays in view above it. */
+@import "./gallery-styles.css";
+@import "./looks-preview.css";
+
+body {
+  margin: 0;
+}
+
+.tb-page {
+  --tb-panel: 20rem;
+  --tb-top: calc(var(--ab-control-height-md) + var(--ab-gap-group) * 2);
+  /* Glass needs something behind it: the theme's own three colors, blurred into the page. */
+  --tb-aurora:
+    radial-gradient(at 12% 8%, color-mix(in oklab, var(--ab-color-primary) 55%, transparent), transparent 55%),
+    radial-gradient(at 88% 18%, color-mix(in oklab, var(--ab-color-secondary) 45%, transparent), transparent 50%),
+    radial-gradient(at 55% 95%, color-mix(in oklab, var(--ab-color-accent) 45%, transparent), transparent 55%),
+    var(--ab-color-base-200);
+  min-block-size: 100dvh;
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-theme-font-text, var(--ab-font-sans));
+}
+.tb-page[data-style="glass"] {
+  background: var(--tb-aurora);
+  background-attachment: fixed;
+}
+
+/* ---- The bar at the top: the name, the tools, and the one main action ---- */
+
+.tb-top {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  box-sizing: border-box;
+  min-block-size: var(--tb-top);
+  padding: var(--ab-gap-group) var(--ab-gap-page);
+  border-block-end: var(--ab-border-width, 1px) solid var(--ab-color-separator);
+  background: var(--ab-color-base-100);
+}
+.tb-page[data-style="glass"] .tb-top {
+  background: transparent;
+  backdrop-filter: blur(1.25rem);
+}
+.tb-name {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  max-inline-size: 20rem;
+}
+/* The name reads as the page's title, and is a field you can type in. */
+.tb-name-input {
+  font-family: var(--ab-theme-font-title, inherit);
+  font-size: var(--ab-text-lg);
+  font-weight: var(--ab-weight-semibold);
+}
+.tb-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+  margin-inline-start: auto;
+}
+
+/* ---- The screen and the panel ---- */
+
+.tb-main {
+  display: grid;
+  grid-template-columns: var(--tb-panel) minmax(0, 1fr);
+  grid-template-areas: "panel show";
+  align-items: start;
+}
+.tb-panel {
+  grid-area: panel;
+  position: sticky;
+  inset-block-start: var(--tb-top);
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - var(--tb-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--ab-gap-group) var(--ab-gap-group) var(--ab-gap-page);
+  background: var(--ab-surface-region-fill, var(--ab-color-region));
+}
+.tb-page[data-style="glass"] .tb-panel {
+  background: transparent;
+}
+.tb-panel-body {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.tb-show {
+  grid-area: show;
+  display: grid;
+  gap: var(--ab-gap-related);
+  min-inline-size: 0;
+  padding: var(--ab-gap-group) var(--ab-gap-page) var(--ab-gap-page);
+}
+/* The styles in one row, which scrolls sideways where it doesn't fit. */
+.tb-show-head {
+  display: flex;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tb-styles {
+  flex: none;
+  margin-inline: auto;
+}
+
+/* ---- A group of choices: its heading close to what it names ---- */
+
+.tb-section {
+  display: grid;
+  gap: var(--ab-gap-group);
+  min-inline-size: 0;
+}
+.tb-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ab-gap-related);
+  margin: 0 0 calc(var(--ab-gap-related) - var(--ab-gap-group));
+  font-size: var(--ab-text-md);
+  font-weight: var(--ab-weight-semibold);
+}
+.tb-heading-note {
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-regular);
+}
+.tb-starts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tb-starts .list-item {
+  padding-block: var(--ab-gap-tight);
+}
+.tb-starts .list-content {
+  gap: var(--ab-gap-tight);
+}
+.tb-starts .list-item:has(> :checked) .list-title {
+  font-weight: var(--ab-weight-semibold);
+}
+/* A template's colors as one thin bar, in the mode shown. */
+.tb-bar {
+  display: flex;
+  overflow: hidden;
+  block-size: 0.5rem;
+  border-radius: var(--ab-radius-indicator);
+}
+.tb-bar > i {
+  flex: 1;
+  background: var(--tb-bar);
+}
+.tb-open {
+  justify-self: start;
+}
+
+/* A color: its well, its name, and how it is set. A color the theme works out has a dashed ring and says so; one you
+   set has a plain one, says its code, and can go back. */
+.tb-colors {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tb-color {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  border-radius: var(--ab-radius-control);
+}
+.tb-color-name {
+  display: grid;
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+  cursor: pointer;
+}
+.tb-reset[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+.tb-color-state {
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.tb-color[data-state="set"] .tb-color-state {
+  color: var(--ab-color-base-content);
+}
+/* A color you set says its code in the text color; one the theme works out says so, quietly. */
+.tb-color[data-state="set"] .tb-color-name {
+  font-weight: var(--ab-weight-semibold);
+}
+.tb-lock[aria-pressed="true"] {
+  color: var(--ab-color-primary);
+}
+/* The color a touch on the screen opened: its row lights for a moment. */
+.tb-flash {
+  animation: tb-flash 900ms var(--ab-ease-standard);
+}
+@keyframes tb-flash {
+  from {
+    background: color-mix(in oklab, var(--ab-color-primary) 22%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.tb-more {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.tb-more-summary {
+  cursor: pointer;
+  color: var(--ab-color-primary);
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+}
+.tb-more[open] > .tb-more-summary {
+  margin-block-end: var(--ab-gap-related);
+}
+.tb-fine {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+.tb-modes {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tb-dial {
+  gap: var(--ab-gap-tight);
+}
+.tb-dial-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.tb-dial-value {
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.tb-dial-help {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-xs);
+}
+
+/* ---- Above the screen: whether every text reads ---- */
+
+.tb-read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-related);
+  min-block-size: var(--ab-control-height-sm);
+  margin: 0;
+  font-size: var(--ab-text-sm);
+  text-align: center;
+}
+.tb-read-icon {
+  display: inline-flex;
+  color: var(--ab-color-success);
+}
+.tb-read:not([data-state="good"]) .tb-read-icon {
+  color: var(--ab-color-warning);
+}
+.tb-stage {
+  border-radius: var(--ab-radius-container);
+  background: var(--ab-surface-region-fill, var(--ab-color-region));
+  container-type: inline-size;
+}
+.tb-page[data-style="glass"] .tb-stage {
+  background: transparent;
+}
+.tb-hint {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-xs);
+  text-align: center;
+}
+/* Every piece says which color it shows: the one under the pointer is outlined, and a touch opens it. */
+.tb-stage [data-edit] {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .tb-stage [data-edit]:hover:not(:has([data-edit]:hover)) {
+    outline: 2px dashed color-mix(in oklab, var(--ab-color-focus) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* The card of messages and states, under the app. */
+.tb-kit {
+  padding: 0 var(--ab-gap-group) var(--ab-gap-group);
+}
+.tb-kit .card-body {
+  gap: var(--ab-gap-group);
+}
+.tb-kit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.tb-kit .card-title,
+.tb-kit-note {
+  margin: 0;
+}
+.tb-kit-alerts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ab-gap-related);
+}
+.tb-kit-alerts .alert {
+  margin: 0;
+}
+.tb-kit-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+.tb-kit-label {
+  font-size: var(--ab-text-sm);
+}
+.tb-kit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-tight);
+}
+.tb-kit-note {
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+}
+
+/* ---- "Use this theme" ---- */
+
+.tb-use-box {
+  inline-size: min(44rem, 100%);
+  max-inline-size: min(44rem, 100%);
+}
+.tb-use-line {
+  margin: 0;
+}
+.tb-use-note {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+}
+.tb-use-tabs .tabs-panel {
+  display: grid;
+  gap: var(--ab-gap-related);
+  padding-block-start: var(--ab-gap-related);
+}
+.tb-use-tabs .tabs-panel[hidden] {
+  display: none;
+}
+.tb-code {
+  margin: 0;
+}
+.tb-code .code-scroll {
+  max-block-size: 18rem;
+}
+.tb-code-actions {
+  display: flex;
+  gap: var(--ab-gap-related);
+}
+
+/* The tabs of the panel belong to the phone; on a wider screen every group is in view. */
+.tb-tabs {
+  display: none;
+}
+
+/* ---- A phone: the screen above, the panel a sheet at the bottom with four tabs ---- */
+
+@media (max-width: 47.99rem) {
+  .tb-page {
+    --tb-sheet: min(46dvh, 26rem);
+  }
+  .tb-top {
+    gap: var(--ab-gap-related);
+    padding-inline: var(--ab-gap-group);
+  }
+  .tb-wide {
+    display: none;
+  }
+  .tb-name {
+    flex: 1 1 0;
+    min-inline-size: 4.5rem;
+  }
+  .tb-tools {
+    gap: 0;
+  }
+  .tb-tools .btn {
+    --ab-btn-height: var(--ab-control-height-sm);
+  }
+  .tb-use-open {
+    flex: none;
+    white-space: nowrap;
+  }
+  .tb-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "show";
+  }
+  .tb-show {
+    padding: var(--ab-gap-related) var(--ab-gap-group) calc(var(--tb-sheet) + var(--ab-gap-group));
+  }
+  .tb-panel {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--ab-gap-group);
+    max-block-size: var(--tb-sheet);
+    block-size: var(--tb-sheet);
+    padding: var(--ab-gap-related) var(--ab-gap-group) calc(var(--ab-gap-group) + env(safe-area-inset-bottom));
+    overflow: hidden;
+    border-start-start-radius: var(--ab-radius-container);
+    border-start-end-radius: var(--ab-radius-container);
+    border-block-start: var(--ab-border-width, 1px) solid var(--ab-surface-overlay-edge, var(--ab-color-border));
+    background: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+    box-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-3));
+    backdrop-filter: var(--ab-surface-overlay-backdrop, none);
+  }
+  .tb-page[data-style="glass"] .tb-panel {
+    background: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+  }
+  .tb-tabs {
+    display: flex;
+  }
+  .tb-panel-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tb-panel:has([value="start"]:checked) .tb-section:not([data-tab="start"]),
+  .tb-panel:has([value="colors"]:checked) .tb-section:not([data-tab="colors"]),
+  .tb-panel:has([value="shape"]:checked) .tb-section:not([data-tab="shape"]),
+  .tb-panel:has([value="more"]:checked) .tb-section:not([data-tab="more"]) {
+    display: none;
+  }
+  /* The tab names the group already. */
+  .tb-heading {
+    display: none;
+  }
+  .tb-hint {
+    display: none;
+  }
+}
