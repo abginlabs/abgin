@@ -610,18 +610,19 @@
      of the color in it; in dark, mixed into a quieter base so each color keeps its own hue. */
   [data-style="jelly"],
   [data-style="jelly"] :is([data-theme], [data-material]) {
-    /* The share of ink in each color as text: some, and in dark most of it, so it reads on the deep jelly too. Said
+    /* The share of ink in each color as text: some, and in dark most of it, so it reads on the deep jelly too. A
+       theme with a bright color (Sabzeh's lime, say) asks more for it, and gets it. Said
        again where a material starts (data-material on a bar, say): there Glass sets its
        own, and in this style they stay the style's. */
     --jl-ink-all: calc(30% + 40% * var(--ab-private-dark));
     --jl-ink-share: var(--jl-ink-all);
-    --ab-private-ink-primary: var(--jl-ink-all);
-    --ab-private-ink-secondary: var(--jl-ink-all);
-    --ab-private-ink-accent: var(--jl-ink-all);
-    --ab-private-ink-info: var(--jl-ink-all);
-    --ab-private-ink-success: var(--jl-ink-all);
+    --ab-private-ink-primary: max(var(--jl-ink-all), var(--ab-private-theme-ink-primary, 0%));
+    --ab-private-ink-secondary: max(var(--jl-ink-all), var(--ab-private-theme-ink-secondary, 0%));
+    --ab-private-ink-accent: max(var(--jl-ink-all), var(--ab-private-theme-ink-accent, 0%));
+    --ab-private-ink-info: max(var(--jl-ink-all), var(--ab-private-theme-ink-info, 0%));
+    --ab-private-ink-success: max(var(--jl-ink-all), var(--ab-private-theme-ink-success, 0%));
     --ab-private-ink-warning: max(60%, var(--jl-ink-all));
-    --ab-private-ink-error: var(--jl-ink-all);
+    --ab-private-ink-error: max(var(--jl-ink-all), var(--ab-private-theme-ink-error, 0%));
     --ab-private-ink-neutral: var(--jl-ink-all);
     --jl-tint-base: light-dark(var(--jl-clear), oklch(from var(--jl-tint-dark) l c h / var(--jl-clear-a)));
   }

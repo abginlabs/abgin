@@ -144,18 +144,19 @@
      mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
   [data-style="clay"],
   [data-style="clay"] :is([data-theme], [data-material]) {
-    /* The share of ink in each color as text: a third, and in dark three quarters, so it reads on the lit clay too.
+    /* The share of ink in each color as text: a third, and in dark three quarters, so it reads on the lit clay too. A
+       theme with a bright color (Sabzeh's lime, say) asks more for it, and gets it.
        Said again where a material starts (data-material on a bar, say): there Glass sets its
        own, and in this style they stay the style's. */
     --cl-ink-all: calc(35% + 39% * var(--ab-private-dark));
     --cl-ink-share: var(--cl-ink-all);
-    --ab-private-ink-primary: var(--cl-ink-all);
-    --ab-private-ink-secondary: var(--cl-ink-all);
-    --ab-private-ink-accent: var(--cl-ink-all);
-    --ab-private-ink-info: var(--cl-ink-all);
-    --ab-private-ink-success: var(--cl-ink-all);
+    --ab-private-ink-primary: max(var(--cl-ink-all), var(--ab-private-theme-ink-primary, 0%));
+    --ab-private-ink-secondary: max(var(--cl-ink-all), var(--ab-private-theme-ink-secondary, 0%));
+    --ab-private-ink-accent: max(var(--cl-ink-all), var(--ab-private-theme-ink-accent, 0%));
+    --ab-private-ink-info: max(var(--cl-ink-all), var(--ab-private-theme-ink-info, 0%));
+    --ab-private-ink-success: max(var(--cl-ink-all), var(--ab-private-theme-ink-success, 0%));
     --ab-private-ink-warning: max(60%, var(--cl-ink-all));
-    --ab-private-ink-error: var(--cl-ink-all);
+    --ab-private-ink-error: max(var(--cl-ink-all), var(--ab-private-theme-ink-error, 0%));
     --ab-private-ink-neutral: var(--cl-ink-all);
     --cl-tint-base: light-dark(var(--cl-white), var(--cl-tint-dark));
   }

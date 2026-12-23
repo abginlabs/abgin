@@ -5,7 +5,9 @@
     --cl-tile: var(--ab-avatar-color, var(--ab-color-primary));
     --ab-avatar-fill: color-mix(in oklab, var(--cl-tile) 20%, var(--cl-white));
     --ab-avatar-face: var(--cl-face-strong);
-    --ab-avatar-ink: color-mix(in oklab, var(--cl-ink) var(--cl-ink-share), var(--cl-tile));
+    /* The letters take at least the share of ink the color's words take, so a bright color reads too. */
+    --cl-tile-ink: var(--ab-private-ink-primary);
+    --ab-avatar-ink: color-mix(in oklab, var(--cl-ink) max(var(--cl-ink-share), var(--cl-tile-ink)), var(--cl-tile));
     --ab-avatar-depth:
       calc(2px * var(--cl-sx)) calc(3px + 3px * var(--cl-sy)) 10px -3px
         color-mix(in oklch, var(--cl-tile) 35%, transparent),
@@ -35,6 +37,7 @@
       [class*="-error"]
     ):nth-child(5n + 2) {
     --cl-tile: var(--ab-color-success);
+    --cl-tile-ink: var(--ab-private-ink-success);
   }
   [data-style="clay"]
     .avatar-group:not(
@@ -58,6 +61,7 @@
       [class*="-error"]
     ):nth-child(5n + 3) {
     --cl-tile: var(--ab-color-secondary);
+    --cl-tile-ink: var(--ab-private-ink-secondary);
   }
   [data-style="clay"]
     .avatar-group:not(
@@ -81,6 +85,7 @@
       [class*="-error"]
     ):nth-child(5n + 4) {
     --cl-tile: var(--ab-color-info);
+    --cl-tile-ink: var(--ab-private-ink-info);
   }
   [data-style="clay"]
     .avatar-group:not(
@@ -104,5 +109,20 @@
       [class*="-error"]
     ):nth-child(5n) {
     --cl-tile: var(--ab-color-warning);
+  }
+  [data-style="clay"] .avatar-secondary {
+    --cl-tile-ink: var(--ab-private-ink-secondary);
+  }
+  [data-style="clay"] .avatar-accent {
+    --cl-tile-ink: var(--ab-private-ink-accent);
+  }
+  [data-style="clay"] .avatar-info {
+    --cl-tile-ink: var(--ab-private-ink-info);
+  }
+  [data-style="clay"] .avatar-success {
+    --cl-tile-ink: var(--ab-private-ink-success);
+  }
+  [data-style="clay"] .avatar-error {
+    --cl-tile-ink: var(--ab-private-ink-error);
   }
 }

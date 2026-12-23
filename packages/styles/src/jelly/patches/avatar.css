@@ -9,7 +9,13 @@
     --jl-tone-drop: color-mix(in oklab, var(--jl-tile) 40%, transparent);
     --ab-avatar-fill: transparent;
     --ab-avatar-face: var(--jl-face);
-    --ab-avatar-ink: color-mix(in oklab, var(--ab-color-base-content) var(--jl-ink-share), var(--jl-tile));
+    /* The letters take at least the share of ink the color's words take, so a bright color reads too. */
+    --jl-tile-ink: var(--ab-private-ink-primary);
+    --ab-avatar-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) max(var(--jl-ink-share), var(--jl-tile-ink)),
+      var(--jl-tile)
+    );
     --ab-avatar-depth: var(--jl-object);
   }
   /* A group with no color: each one its own color, like a bag of jelly sweets. */
@@ -35,6 +41,7 @@
       [class*="-error"]
     ):nth-child(5n + 2) {
     --jl-tile: var(--ab-color-success);
+    --jl-tile-ink: var(--ab-private-ink-success);
   }
   [data-style="jelly"]
     .avatar-group:not(
@@ -58,6 +65,7 @@
       [class*="-error"]
     ):nth-child(5n + 3) {
     --jl-tile: var(--ab-color-secondary);
+    --jl-tile-ink: var(--ab-private-ink-secondary);
   }
   [data-style="jelly"]
     .avatar-group:not(
@@ -81,6 +89,7 @@
       [class*="-error"]
     ):nth-child(5n + 4) {
     --jl-tile: var(--ab-color-info);
+    --jl-tile-ink: var(--ab-private-ink-info);
   }
   [data-style="jelly"]
     .avatar-group:not(
@@ -104,5 +113,20 @@
       [class*="-error"]
     ):nth-child(5n) {
     --jl-tile: var(--ab-color-warning);
+  }
+  [data-style="jelly"] .avatar-secondary {
+    --jl-tile-ink: var(--ab-private-ink-secondary);
+  }
+  [data-style="jelly"] .avatar-accent {
+    --jl-tile-ink: var(--ab-private-ink-accent);
+  }
+  [data-style="jelly"] .avatar-info {
+    --jl-tile-ink: var(--ab-private-ink-info);
+  }
+  [data-style="jelly"] .avatar-success {
+    --jl-tile-ink: var(--ab-private-ink-success);
+  }
+  [data-style="jelly"] .avatar-error {
+    --jl-tile-ink: var(--ab-private-ink-error);
   }
 }
