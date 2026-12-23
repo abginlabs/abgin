@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Make a theme · Abgin playground</title>
+    <link rel="stylesheet" href="./src/theme-builder.css" />
+    <script type="module" src="./src/theme-builder.ts"></script>
+  </head>
+  <body>
+    <!-- The whole page wears the theme being made, in the style and the mode chosen: one mode at a time. Everything on
+         it is an Abgin component; theme-builder.ts writes the theme's CSS with @abgin/css/theme-file as you change it. -->
+    <div class="tb-page" id="page" data-style="standard">
+      <header class="tb-top">
+        <div class="tb-name field">
+          <label class="visually-hidden" for="tb-name">Theme name</label>
+          <input
+            class="input tb-name-input"
+            id="tb-name"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="tb-name-help"
+          />
+          <span class="visually-hidden" id="tb-name-help"
+            >Lowercase letters, digits and dashes. It is what data-theme says.</span
+          >
+        </div>
+        <div class="tb-tools" role="toolbar" aria-label="Theme">
+          <button type="button" class="btn btn-ghost btn-circle" id="tb-undo" aria-label="Undo" disabled>
+            <span data-icon="undo-02" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-circle" id="tb-redo" aria-label="Redo" disabled>
+            <span data-icon="redo-02" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="tb-shuffle">
+            <span data-icon="shuffle" aria-hidden="true"></span><span class="tb-wide">Shuffle</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-circle" id="tb-mode" aria-pressed="false" aria-label="Dark">
+            <span class="swap swap-theme" aria-hidden="true"
+              ><span data-icon="sun-03"></span><span data-icon="moon-02"></span
+            ></span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary tb-use-open" command="show-modal" commandfor="tb-use">
+          Use<span class="tb-wide"> this theme</span>
+        </button>
+      </header>
+
+      <main class="tb-main">
+        <section class="tb-show" aria-labelledby="tb-show-title">
+          <h1 class="visually-hidden" id="tb-show-title">Make a theme</h1>
+          <div class="tb-show-head">
+            <fieldset class="segmented tb-styles" id="tb-styles" aria-label="See it in"></fieldset>
+          </div>
+          <p class="tb-read" id="tb-read" role="status">
+            <span class="tb-read-icon" id="tb-read-icon" aria-hidden="true"></span>
+            <span class="tb-read-text" id="tb-read-text"></span>
+            <button type="button" class="btn btn-sm btn-outline" id="tb-fix" hidden>Fix it</button>
+          </p>
+          <div class="tb-stage" id="tb-stage"></div>
+          <p class="tb-hint">Touch a piece of the screen to change its color.</p>
+        </section>
+
+        <aside class="tb-panel" id="tb-panel" aria-label="Your theme">
+          <fieldset class="segmented segmented-block tb-tabs" id="tb-tabs" aria-label="Show">
+            <label class="segmented-item"><input type="radio" name="tb-tab" value="start" />Start</label>
+            <label class="segmented-item"><input type="radio" name="tb-tab" value="colors" checked />Colors</label>
+            <label class="segmented-item"><input type="radio" name="tb-tab" value="shape" />Shape</label>
+            <label class="segmented-item"><input type="radio" name="tb-tab" value="more" />More</label>
+          </fieldset>
+          <div class="tb-panel-body" id="tb-panel-body"></div>
+        </aside>
+      </main>
+
+      <dialog class="modal" id="tb-use" aria-labelledby="tb-use-title" closedby="any">
+        <div class="modal-box tb-use-box">
+          <h2 class="modal-title" id="tb-use-title">Use this theme</h2>
+          <p class="tb-use-line" id="tb-use-line"></p>
+          <p class="tb-use-note" id="tb-use-note"></p>
+          <div class="tabs tb-use-tabs">
+            <div class="tabs-list" role="tablist" aria-label="Get it as">
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="tb-tab-css"
+                aria-controls="tb-pane-css"
+                aria-selected="true"
+              >
+                CSS
+              </button>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="tb-tab-json"
+                aria-controls="tb-pane-json"
+                aria-selected="false"
+              >
+                Theme file
+              </button>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="tb-tab-js"
+                aria-controls="tb-pane-js"
+                aria-selected="false"
+              >
+                Browser
+              </button>
+            </div>
+            <div class="tabs-panel" role="tabpanel" id="tb-pane-css" aria-labelledby="tb-tab-css"></div>
+            <div class="tabs-panel" role="tabpanel" id="tb-pane-json" aria-labelledby="tb-tab-json" hidden></div>
+            <div class="tabs-panel" role="tabpanel" id="tb-pane-js" aria-labelledby="tb-tab-js" hidden></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" command="close" commandfor="tb-use">Close</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </body>
+</html>
