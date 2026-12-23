@@ -145,7 +145,12 @@ const CHOSEN_ROWS = `<div class="stack">
 const HERE = `<div class="stack">
   <nav class="navbar" aria-label="Site"><ul class="navbar-items">
     <li><a class="navbar-link" href="#blocks" aria-current="page">Docs</a></li>
-    <li><a class="navbar-link" href="#blocks">Blog</a></li></ul></nav>
+    <li><a class="navbar-link" href="#blocks">Blog</a></li>
+    <li><button type="button" class="navbar-link navbar-mega" popovertarget="here-mega">Guides</button>
+      <div class="navbar-mega-panel" popover id="here-mega"><section class="navbar-mega-group" aria-labelledby="here-mega-start">
+        <h2 class="navbar-mega-title" id="here-mega-start">Start</h2><ul class="navbar-mega-list">
+          <li><a class="navbar-mega-link" href="#blocks">Install <span class="navbar-mega-note">Two lines</span></a></li>
+          <li><a class="navbar-mega-link" href="#blocks">Themes</a></li></ul></section></div></li></ul></nav>
   <div class="tabs"><div class="tabs-list" role="tablist" aria-label="Account">
     <button type="button" class="tab" role="tab" aria-selected="true">Profile</button>
     <button type="button" class="tab" role="tab" aria-selected="false">Security</button>

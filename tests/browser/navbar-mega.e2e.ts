@@ -1,5 +1,5 @@
-// Mega menu (docs/components/navbar.md, "A mega menu"): an item of the bar opens a wide panel under the whole bar, with
-// the site's pages in groups side by side. The panel is a popover, so the browser opens and closes it: one at a time,
+// Mega menu (docs/components/navbar-mega.md, its own navbar-mega.css): an item of the bar opens a wide panel under the
+// whole bar, with the site's pages in groups side by side. The panel is a popover, so the browser opens and closes it: one at a time,
 // with Escape and a tap outside. In a narrow bar it opens over the opened list, as one column. The words stay readable
 // in every style.
 
@@ -7,7 +7,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
 
-const NAVBAR = "/packages/css/dist/components/navbar.css";
+/** The bar, and the mega menu's own stylesheet. */
+const SHEETS = ["/packages/css/dist/components/navbar.css", "/packages/css/dist/components/navbar-mega.css"];
 const group = (id: string, title: string, links: readonly (readonly [string, string?])[]): string =>
   `<section class="navbar-mega-group" aria-labelledby="${id}"><h2 class="navbar-mega-title" id="${id}">${title}</h2>
     <ul class="navbar-mega-list">${links
@@ -57,7 +58,7 @@ test.describe("mega menu", () => {
 
   test("opens a panel under the whole bar, its groups side by side", async ({ page }) => {
     const errors = pageErrors(page);
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     await expect(page.locator("#products")).toBeHidden();
     await openPanel(page);
     const bar = await box(page, ".navbar");
@@ -75,7 +76,7 @@ test.describe("mega menu", () => {
   });
 
   test("it stays under a bar that is not at the top of the page", async ({ page }) => {
-    await open(page, [CSS.all, NAVBAR], `<div style="block-size: 120px"></div>${BAR()}`);
+    await open(page, [CSS.all, ...SHEETS], `<div style="block-size: 120px"></div>${BAR()}`);
     await openPanel(page);
     const bar = await box(page, ".navbar");
     const panel = await box(page, "#products");
@@ -87,7 +88,7 @@ test.describe("mega menu", () => {
     page,
     browserName,
   }) => {
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     await openPanel(page);
     // Safari doesn't focus a button you click, and gives the focus back only to a button that had it: there it opens
     // from the keyboard.
@@ -107,7 +108,7 @@ test.describe("mega menu", () => {
 
   test("the chevron turns over while the panel is open", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     const turn = (): Promise<number> =>
       page.locator("#products-button").evaluate((b) => {
         const m = new DOMMatrix(getComputedStyle(b, "::before").transform);
@@ -122,7 +123,7 @@ test.describe("mega menu", () => {
     page,
     browserName,
   }) => {
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     await page.locator("#products-button").focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#products")).toBeVisible();
@@ -150,7 +151,7 @@ test.describe("mega menu", () => {
   });
 
   test("a screen reader hears the button expanded, and each group by its title", async ({ page, browserName }) => {
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     expect(
       await page.locator("#products-button").evaluate((b) => (b as HTMLButtonElement).popoverTargetElement?.id),
     ).toBe("products");
@@ -174,7 +175,7 @@ test.describe("mega menu", () => {
   });
 
   test("from right to left the groups start on the right", async ({ page }) => {
-    await open(page, [CSS.all, NAVBAR], BAR('dir="rtl"'));
+    await open(page, [CSS.all, ...SHEETS], BAR('dir="rtl"'));
     await openPanel(page);
     const [first, second] = await page
       .locator("#products .navbar-mega-group")
@@ -187,7 +188,7 @@ test.describe("mega menu", () => {
   });
 
   test("it fades in and drops into place, and with reduced motion opens at once", async ({ page }) => {
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     const motion = async (): Promise<number> => {
       await page.locator("#products-button").click();
       const found = await page
@@ -204,7 +205,7 @@ test.describe("mega menu", () => {
   for (const style of STYLES)
     for (const theme of THEMES)
       test(`the titles, the links and their notes stay readable, ${style}, ${theme}`, async ({ page }) => {
-        await inStyle(page, style, theme, [NAVBAR], BAR());
+        await inStyle(page, style, theme, SHEETS, BAR());
         await openPanel(page);
         const contrast = await wordContrast(
           page,
@@ -218,7 +219,7 @@ test.describe("mega menu in a narrow bar", () => {
   test.use({ viewport: { width: 390, height: 760 } });
 
   test("it opens over the opened list, as one column", async ({ page }) => {
-    await open(page, [CSS.all, NAVBAR], BAR());
+    await open(page, [CSS.all, ...SHEETS], BAR());
     await page.getByRole("button", { name: "Menu" }).click();
     await expect(page.locator("#links")).toBeVisible();
     await openPanel(page);
