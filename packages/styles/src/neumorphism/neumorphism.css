@@ -31,13 +31,15 @@
       oklch(from var(--ab-color-base-300) calc(l - 0.015) c h)
     );
     /* The lit side and the shaded side of everything. */
+    /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0.4 so soft plastic never goes flat. */
+    --nm-strength: clamp(0.4, var(--ab-theme-depth, 1), 2);
     --nm-hi: light-dark(
-      oklch(100% 0 0 / 0.92),
-      oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / 0.7)
+      oklch(100% 0 0 / calc(0.92 * var(--nm-strength))),
+      oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / calc(0.7 * var(--nm-strength)))
     );
     --nm-lo: light-dark(
-      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / 0.62),
-      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / 0.9)
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.62 * var(--nm-strength))),
+      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / calc(0.9 * var(--nm-strength)))
     );
     /* A raised face is lighter at the top left; a dish is darker there. */
     --nm-top: light-dark(
