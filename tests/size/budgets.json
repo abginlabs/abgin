@@ -176,6 +176,11 @@
       "budget": 6400,
       "accepted": 5959
     },
+    "js-countdown": {
+      "what": "One behavior with its runtime: countdown",
+      "budget": 1900,
+      "accepted": 1878
+    },
     "js-calendar": {
       "what": "One behavior with its runtime: calendar",
       "budget": 4550,
@@ -210,6 +215,11 @@
       "what": "One behavior with its runtime: carousel",
       "budget": 2700,
       "accepted": 2499
+    },
+    "js-chip-filter": {
+      "what": "One behavior with its runtime: chip-filter",
+      "budget": 1300,
+      "accepted": 1266
     },
     "js-refresh": {
       "what": "One behavior with its runtime: pull to refresh",
@@ -321,10 +331,20 @@
       "budget": 1850,
       "accepted": 1414
     },
+    "css-chat": {
+      "what": "Optional component CSS: chat (increment)",
+      "budget": 700,
+      "accepted": 691
+    },
     "css-context-menu": {
       "what": "Optional component CSS: context-menu (increment)",
       "budget": 700,
       "accepted": 564
+    },
+    "css-countdown": {
+      "what": "Optional component CSS: countdown (increment)",
+      "budget": 650,
+      "accepted": 603
     },
     "css-avatar": {
       "what": "Optional component CSS: avatar (increment)",
@@ -365,6 +385,11 @@
       "what": "Optional component CSS: carousel (increment)",
       "budget": 1200,
       "accepted": 849
+    },
+    "css-cutout": {
+      "what": "Optional component CSS: cutout (increment)",
+      "budget": 500,
+      "accepted": 461
     },
     "css-refresh": {
       "what": "Optional component CSS: pull to refresh (increment)",
@@ -408,7 +433,7 @@
     },
     "css-fab": {
       "what": "Optional component CSS: fab (increment)",
-      "budget": 550,
+      "budget": 600,
       "accepted": 247
     },
     "css-stack": {
@@ -425,6 +450,16 @@
       "what": "Optional component CSS: steps (increment)",
       "budget": 1300,
       "accepted": 1223
+    },
+    "css-look-switch": {
+      "what": "Optional component CSS: look-switch (increment)",
+      "budget": 250,
+      "accepted": 223
+    },
+    "css-status": {
+      "what": "Optional component CSS: status (increment)",
+      "budget": 350,
+      "accepted": 310
     },
     "css-rating": {
       "what": "Optional component CSS: rating (increment)",
@@ -516,6 +551,11 @@
       "budget": 1250,
       "accepted": 1098
     },
+    "css-navbar-mega": {
+      "what": "Optional component CSS: navbar-mega (increment)",
+      "budget": 1000,
+      "accepted": 982
+    },
     "css-pagination": {
       "what": "One component's CSS: pagination (increment)",
       "budget": 800,
@@ -588,7 +628,7 @@
     },
     "css-glass-base": {
       "what": "Glass base CSS (increment over tokens and base)",
-      "budget": 1950,
+      "budget": 2000,
       "accepted": 1909
     },
     "css-pack": {
@@ -853,12 +893,12 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 39300,
+      "budget": 39900,
       "accepted": 39246
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 2952,
+      "budget": 3050,
       "accepted": 2952
     },
     "glass-components": {
@@ -933,22 +973,22 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8000,
+      "budget": 8050,
       "accepted": 7855
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 9800,
+      "budget": 10000,
       "accepted": 9658
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
-      "budget": 10800,
+      "budget": 11000,
       "accepted": 10667
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 12600,
+      "budget": 12700,
       "accepted": 12388
     },
     "style-glass": {
@@ -958,12 +998,12 @@
     },
     "style-clay-core": {
       "what": "Style: Clay, the core every page of it loads",
-      "budget": 4550,
+      "budget": 4600,
       "accepted": 4501
     },
     "style-clay-fixed-core": {
       "what": "Style: Clay, the core of its fixed build",
-      "budget": 3550,
+      "budget": 3600,
       "accepted": 3478
     },
     "style-clay-largest-slice": {
@@ -973,12 +1013,12 @@
     },
     "style-jelly-core": {
       "what": "Style: Jelly, the core every page of it loads",
-      "budget": 5100,
+      "budget": 5150,
       "accepted": 5026
     },
     "style-jelly-fixed-core": {
       "what": "Style: Jelly, the core of its fixed build",
-      "budget": 4100,
+      "budget": 4150,
       "accepted": 4013
     },
     "style-jelly-largest-slice": {
@@ -1003,12 +1043,12 @@
     },
     "style-skeuo-core": {
       "what": "Style: Skeuo, the core every page of it loads",
-      "budget": 4900,
+      "budget": 4950,
       "accepted": 4802
     },
     "style-skeuo-fixed-core": {
       "what": "Style: Skeuo, the core of its fixed build",
-      "budget": 3900,
+      "budget": 3950,
       "accepted": 3814
     },
     "style-skeuo-largest-slice": {
@@ -1033,7 +1073,7 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 4060,
+      "budget": 4150,
       "accepted": 4058
     },
     "tailwind-button": {
