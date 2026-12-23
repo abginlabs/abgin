@@ -102,6 +102,12 @@
       color-mix(in oklab, var(--ab-color-base-content) 38%, var(--nm-bg)),
       color-mix(in oklab, var(--ab-color-base-content) 33%, var(--nm-bg))
     );
+    /* Its text is the page's text, as the built-in themes have it. A theme whose neutral is dark gives it light text of
+       its own, which would not read on this one: with a theme other than the built-in ones, the theme's text color. */
+    --ab-color-neutral-content: var(
+      --ab-private-theme-color-base-content,
+      var(--ab-private-theme-color-neutral-content, light-dark(oklch(25% 0.014 255), oklch(95% 0.006 255)))
+    );
     /* A line inside a group is a fine groove; one that joins things is a wider one, a little toward the ink. */
     --ab-color-separator: color-mix(in oklch, var(--nm-lo) 80%, transparent);
     --ab-connector-color: color-mix(in oklab, var(--ab-color-base-content) 20%, var(--nm-bg));

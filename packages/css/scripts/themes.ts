@@ -12,7 +12,9 @@
 
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { contrast, fitGamut, formatOklch, mixOklab, oklchToSrgb, parseColor, type Oklch } from "../src/color.ts";
 import { keptName } from "../src/kept.ts";
+import { deriveTheme, ROLES, type ThemeColors, type ThemeRules } from "../src/theme.ts";
 import { cssName, cssValue, readTokenFile, resolveTokens } from "./tokens.ts";
 
 /** The extension a theme file carries, under `$extensions["dev.abgin.theme"]`. */
@@ -131,6 +133,7 @@ export function familyCss(
   family: ThemeFamily,
   builtIn: (scheme: "light" | "dark") => string,
   problems: string[],
+  rules?: ThemeRules,
 ): string {
   const block = (theme: NamedTheme): string => {
     const values = new Map(declarationsOf(builtIn(theme.scheme)));
@@ -138,9 +141,10 @@ export function familyCss(
     for (const [name] of theme.values)
       if (!known.has(name)) problems.push(`tokens/themes/${theme.name}.tokens.json: ${name} is no value of a theme`);
     for (const [name, value] of theme.values) values.set(name, value);
-    for (const [name, value] of theme.values) {
+    if (rules) readable(values, rules);
+    for (const [name] of theme.values) {
       const kept = keptName(name);
-      if (kept) values.set(kept, value);
+      if (kept) values.set(kept, values.get(name) ?? "");
     }
     return `  [data-theme="${theme.name}"] {\n${[...values].map(([k, v]) => `    ${k}: ${v};`).join("\n")}\n  }`;
   };
@@ -158,6 +162,54 @@ ${block(family.light)}
 ${block(family.dark)}
 }
 `;
+}
+
+/**
+ * A theme as its own file: readable with any style. A style made in the theme keeps the values of the file as they are
+ * (pairedValues), tuned for it; this file can be worn by any style, so each color whose text doesn't reach 4.5:1 on it
+ * moves away from its text until it does, as the theme maker does it, and each share of the text color in a color used
+ * as text is at least the one the theme maker derives (src/theme.ts). Nothing gets lighter than the file says.
+ */
+const WHITE: Oklch = { l: 1, c: 0, h: 0, alpha: 1 };
+const BLACK: Oklch = { l: 0, c: 0, h: 0, alpha: 1 };
+/** How much light or shade a style puts on a colored piece, at most. */
+const SHADE = 0.2;
+
+function readable(values: Map<string, string>, rules: ThemeRules): void {
+  const color = (name: string): Oklch => {
+    const parsed = parseColor(values.get(name) ?? "");
+    if (!parsed) throw new Error(`a theme's ${name} is no color: ${values.get(name) ?? "unset"}`);
+    return parsed;
+  };
+  const rgb = (c: Oklch): readonly [number, number, number] => oklchToSrgb(c).rgb;
+  for (const role of ROLES) {
+    const text = color(`--ab-color-${role}-content`);
+    let fill = color(`--ab-color-${role}`);
+    // A style lights a colored piece at the top and shades it at the bottom (Standard's avatar is a fifth lighter at the
+    // top): the text keeps 4.5:1 on the side that comes nearer to it.
+    const lit = (f: Oklch): Oklch => mixOklab(text.l > f.l ? WHITE : BLACK, f, SHADE);
+    const reads = (f: Oklch): boolean => contrast(rgb(text), rgb(lit(f))) >= 4.5;
+    if (reads(fill)) continue;
+    const step = text.l > fill.l ? -0.005 : 0.005;
+    for (let i = 0; i < 200 && !reads(fill); i++) fill = fitGamut({ ...fill, l: fill.l + step });
+    values.set(`--ab-color-${role}`, formatOklch(fill));
+  }
+  const colors = Object.fromEntries([
+    ...["base-100", "base-200", "base-300", "base-content", ...ROLES.flatMap((r) => [r, `${r}-content`])].map((n) => [
+      n,
+      color(`--ab-color-${n}`),
+    ]),
+    ["tint", color("--ab-material-tint")],
+    ["focus", color("--ab-color-focus")],
+    ["halo", color("--ab-focus-halo")],
+  ]) as ThemeColors;
+  const derived = deriveTheme(colors, rules);
+  for (const role of ROLES) {
+    const name = `--ab-private-ink-${role}`;
+    const share = /^([\d.]+)%$/.exec(values.get(name) ?? "")?.[1];
+    const wanted = Math.round(derived.ink[role] * 100);
+    if (share === undefined || Number(share) < wanted) values.set(name, `${String(wanted)}%`);
+  }
 }
 
 /** Values a theme may set that the built-in themes derive in rules of their own (the lines and the muted text). */
