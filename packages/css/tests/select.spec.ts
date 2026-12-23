@@ -232,6 +232,38 @@ describe("output", () => {
     ]);
   });
 
+  it("bakes one style in place of Standard with `fixed`, and changes nothing without it", () => {
+    const clay = {
+      version: 1 as const,
+      name: "clay",
+      label: "Clay",
+      css: "@abgin/styles/clay/base.css",
+      patches: { card: "@abgin/styles/clay/card.css" },
+      fixed: { css: "@abgin/styles/clay/fixed/base.css", patches: { card: "@abgin/styles/clay/fixed/card.css" } },
+    };
+    const sources = [text('<div class="card"><button class="btn">')];
+    const options = { manifest, sources, designs: { clay } };
+    expect(selectCss({ ...options, fixed: "clay" }).files).toEqual([
+      "tokens.css",
+      "base.css",
+      "components/button.css",
+      "components/card.css",
+      "@abgin/styles/clay/fixed/base.css",
+      "@abgin/styles/clay/fixed/card.css",
+    ]);
+    expect(selectCss({ ...options, fixed: "clay", languages: ["clay"] }).styles).toEqual(["clay"]);
+    expect(selectCss({ ...options, languages: ["clay"] }).files).toEqual([
+      "tokens.css",
+      "base.css",
+      "components/button.css",
+      "components/card.css",
+      "@abgin/styles/clay/base.css",
+      "@abgin/styles/clay/card.css",
+    ]);
+    expect(() => selectCss({ ...options, fixed: "clay", languages: ["glass"] })).toThrow(/has no other style/);
+    expect(() => selectCss({ ...options, fixed: "glass" })).toThrow(/"glass" has no fixed build/);
+  });
+
   it("adds the packs of another package, whose files are full import paths", () => {
     const designs = {
       clay: {

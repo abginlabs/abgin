@@ -274,6 +274,11 @@ Done:
 - **One typed list of events** (section 7, rule 6): `@abgin/ui/events` names the 12 `abgin:*` events with their detail
   types, and adds them to `addEventListener` for TypeScript. It is types only. A unit test checks it against what the
   behaviors send, both ways.
+- **A fixed build** (section 6): `selectCss({ fixed: "clay" })` bakes one style in on the page, from
+  `@abgin/styles/<style>/fixed/`. It is 10 to 13% smaller for the whole style and about 20% for its base, and draws what
+  the switchable build draws (`tests/browser/fixed.e2e.ts`, Clay and Skeuo). Without the option the output is the same,
+  byte for byte. The Tailwind plugin and the `abgin` bundle don't offer it yet. Nesting stays the exact two levels:
+  `@scope` would add 13 to 17% to each style, since older browsers would still need the gated rules.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 

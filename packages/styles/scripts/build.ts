@@ -5,6 +5,8 @@
 //   dist/<style>/base.css         what every region of the style needs: the shared reset and the style's stylesheet
 //   dist/<style>/<component>.css  one patch, for builds that pick components
 //   dist/<style>.css              the whole style in one file: the base and every patch
+//   dist/<style>/fixed/…          the same files for an app that never switches (LOOK_CONTRACT.md section 6): the style
+//                                 baked in on :root, with no gate and nothing to take back for a region inside
 //
 // A style made in a color theme of @abgin/css names it in its manifest; the build puts the theme's colors in the
 // style's :--theme rule, so its region takes them while its theme is a built-in one or that one.
@@ -53,7 +55,12 @@ interface DesignPack {
   readonly css: string;
   readonly patches: Record<string, string>;
   readonly engine?: string;
+  readonly fixed?: { readonly css: string; readonly patches: Record<string, string> };
 }
+
+/** A style baked in for an app that never switches: its region is the page itself. `:root` weighs what
+    `[data-style="…"]` weighs, so every rule wins and loses as it does in the switchable build. */
+const fixedOf = (css: string, style: string): string => css.replaceAll(`[data-style="${style}"]`, ":root");
 
 const problems: string[] = [];
 const read = (file: string): string => readFileSync(file, "utf8");
@@ -80,6 +87,10 @@ const components = new Set(
     .map((f) => f.slice(0, -".json".length)),
 );
 const clean = read(join(SRC, "shared", "clean.css"));
+// A fixed style has no region of another style inside it to clean: it keeps only the page's one light.
+const light = /@property --ab-light-angle \{[^}]*\}/.exec(clean)?.[0];
+if (!light) throw new Error("shared/clean.css: @property --ab-light-angle is missing");
+const fixedClean = `@layer abgin.design {\n  ${light}\n}`;
 if (!existsSync(ROLES)) throw new Error("@abgin/styles: build @abgin/css first (its dist/roles.json is missing)");
 
 /** A style writes its values for a role, `:--control`, and never names a component (docs/LOOK_CONTRACT.md, section
@@ -166,8 +177,9 @@ for (const style of styles) {
   const passed = new Set(gated.inherited);
   problems.push(...gated.problems.map((p) => `${style}/${manifest.css}: ${p}`));
 
-  mkdirSync(join(DIST, style), { recursive: true });
+  mkdirSync(join(DIST, style, "fixed"), { recursive: true });
   const patches: Record<string, string> = {};
+  const fixedPatches: Record<string, string> = {};
   const patchCss: string[] = [];
   for (const [component, file] of Object.entries(manifest.patches ?? {})) {
     if (!components.has(component)) problems.push(`${style}: "${component}" is not a component of @abgin/css`);
@@ -185,6 +197,10 @@ for (const style of styles) {
     check(`${style}/${file}`, css);
     writeFileSync(join(DIST, style, `${component}.css`), css);
     patches[component] = `${PACKAGE}/${style}/${component}.css`;
+    const fixed = fixedOf(patch, style);
+    check(`${style}/fixed/${component}.css`, fixed);
+    writeFileSync(join(DIST, style, "fixed", `${component}.css`), fixed);
+    fixedPatches[component] = `${PACKAGE}/${style}/fixed/${component}.css`;
     patchCss.push(css);
   }
   // A region of another design inside the style takes the values of Standard again, for what the style passes down.
@@ -193,6 +209,9 @@ for (const style of styles) {
   const baseCss = `${clean.trim()}\n\n${gated.css.trim()}\n${reset.css ? `\n${reset.css}` : ""}`;
   check(`${style}/base.css`, baseCss);
   writeFileSync(join(DIST, style, "base.css"), baseCss);
+  const fixedBase = `${fixedClean}\n\n${fixedOf(source, style).trim()}\n`;
+  check(`${style}/fixed/base.css`, fixedBase);
+  writeFileSync(join(DIST, style, "fixed", "base.css"), fixedBase);
   const whole = [baseCss, ...patchCss];
   // A patch file nobody lists would never ship.
   const listed = new Set(Object.values(manifest.patches ?? {}).map((f) => f.replace(/^\.\//, "")));
@@ -209,6 +228,7 @@ for (const style of styles) {
     css: `${PACKAGE}/${style}/base.css`,
     patches,
     engine: `${PACKAGE}/engine`,
+    fixed: { css: `${PACKAGE}/${style}/fixed/base.css`, patches: fixedPatches },
   };
 }
 

@@ -51,6 +51,19 @@ build can stop or warn until they are named.
 
 You can load several styles at once. Each one only touches its own `data-style` region.
 
+### One style for the whole app
+
+An app that never switches can bake its style in with `fixed`. The style then sits on the page in place of Standard,
+so the page needs no `data-style`, and its files are smaller: about a tenth for the whole style and a fifth for its base,
+because no rule has to stay out of a region of another style. In exchange, a region of another style inside the page
+doesn't work. Glass has no fixed build.
+
+```js
+const selection = selectCss({ manifest, sources, designs: styles.designs, fixed: "clay" });
+```
+
+The files are in `@abgin/styles/<style>/fixed/`, and `styles.json` lists them under `fixed`.
+
 ## Your colors in a style
 
 Neumorphism takes the colors of your theme, and works out its light and shadow from the page color.
