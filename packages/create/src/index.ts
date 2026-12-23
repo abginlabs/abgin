@@ -102,7 +102,9 @@ export function themeFor(color: string, style = "standard"): string {
   const look = styleOf(style);
   const oklch = toOklch(color);
   if (!oklch)
-    throw new Error(`"${color}" is not a color Abgin can read. Use oklch(), such as "oklch(62% 0.19 255)", or a hex color.`);
+    throw new Error(
+      `"${color}" is not a color Abgin can read. Use oklch(), such as "oklch(62% 0.19 255)", or a hex color.`,
+    );
   return themeCss(createTheme({ primary: oklch }, tokens)) + brandInStyle(look, oklch, tokens);
 }
 

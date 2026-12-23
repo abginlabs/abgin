@@ -223,7 +223,8 @@ export function toOklch(text: string): string | null {
  */
 export function oklchProblem(value: unknown): string | null {
   if (typeof value === "string" && isOklch(value)) return null;
-  const shown = typeof value === "string" ? `"${value}"` : JSON.stringify(value) ?? String(value);
+  const shown =
+    typeof value === "string" ? `"${value}"` : ((JSON.stringify(value) as string | undefined) ?? String(value));
   if (typeof value === "string") {
     const same = toOklch(value);
     if (same)
