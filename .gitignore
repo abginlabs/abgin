@@ -26,6 +26,8 @@ dist/
 *.tsbuildinfo
 .vite/
 /artifacts/verification/
+# Pictures of node tools/compare-looks.ts, which never go into git
+/artifacts/looks/
 /test-results/
 /playwright-report/
 /tests/size/.build/
