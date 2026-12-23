@@ -56,7 +56,10 @@ export interface ClassManifest {
   readonly utilities: readonly string[];
 }
 
-/** A ready-made theme: `data-theme` takes `light` or `dark`, and `css` holds both, relative to @abgin/css. */
+/**
+ * A ready-made theme: `data-theme` takes its name, which follows the device, or `light` or `dark`, which hold a mode;
+ * `css` holds all three, relative to @abgin/css.
+ */
 export interface ThemeEntry {
   readonly label: string;
   readonly light: string;
@@ -88,7 +91,7 @@ export interface SelectOptions {
    */
   readonly designs?: Readonly<Record<string, DesignPack>>;
   /**
-   * The ready-made themes to add, by name (`sadaf`, for `sadaf` and `sadaf-dark`). `[]` adds none. Default: those the
+   * The ready-made themes to add, by name (`sadaf`, for `sadaf`, `sadaf-light` and `sadaf-dark`). `[]` adds none. Default: those the
    * sources name as a theme (`data-theme="sadaf-dark"`, `theme: "sadaf"`). The built-in light and dark are always in.
    */
   readonly themes?: readonly string[];
@@ -246,7 +249,8 @@ export function selectCss(options: SelectOptions): Selection {
   const themes =
     options.themes ??
     Object.keys(known).filter(
-      (name) => named.theme.has(known[name]?.light ?? "") || named.theme.has(known[name]?.dark ?? ""),
+      (name) =>
+        named.theme.has(name) || named.theme.has(known[name]?.light ?? "") || named.theme.has(known[name]?.dark ?? ""),
     );
   for (const name of themes)
     if (!Object.hasOwn(known, name))

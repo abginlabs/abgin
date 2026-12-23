@@ -5,7 +5,6 @@
   "native": "کویر",
   "description": "Kavir (کویر, the desert): copper and burnt orange on a sand page. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(52.02% 0.1237 45.81)",
     "primary-content": "oklch(99% 0.005 45.8)",

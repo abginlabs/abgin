@@ -10,9 +10,10 @@ describe("the light and dark theme of a family", () => {
       expect(themePair(theme), String(theme)).toEqual(["light", "dark"]);
   });
 
-  it("is the family and its -dark for a theme of its own", () => {
-    expect(themePair("sadaf")).toEqual(["sadaf", "sadaf-dark"]);
-    expect(themePair("sadaf-dark")).toEqual(["sadaf", "sadaf-dark"]);
-    expect(themePair("brand-night")).toEqual(["brand-night", "brand-night-dark"]);
+  it("is the family's -light and -dark for a theme of its own, whose name follows the device", () => {
+    expect(themePair("sadaf")).toEqual(["sadaf-light", "sadaf-dark"]);
+    expect(themePair("sadaf-dark")).toEqual(["sadaf-light", "sadaf-dark"]);
+    expect(themePair("sadaf-light")).toEqual(["sadaf-light", "sadaf-dark"]);
+    expect(themePair("brand-night")).toEqual(["brand-night-light", "brand-night-dark"]);
   });
 });

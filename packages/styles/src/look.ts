@@ -35,18 +35,21 @@ export const LOOK_STORAGE_KEY = "abgin-look";
 /** The styles a switcher can offer; a page offers those it has loaded. */
 export const LOOK_STYLES: readonly string[] = ["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"];
 
-/** The theme for a choice of colors and light or dark: `dark`, `auto`, `sadaf-dark`. */
-export function themeOf(colors: string, mode: Look["mode"], systemDark: boolean): string {
+/**
+ * The theme for a choice of colors and light or dark: `dark`, `auto`, `sadaf-dark`, `sadaf` (which follows the
+ * device, as `auto` does).
+ */
+export function themeOf(colors: string, mode: Look["mode"]): string {
   if (colors === "own" || colors === "") return mode === "system" ? "auto" : mode;
-  const dark = mode === "dark" || (mode === "system" && systemDark);
-  return dark ? `${colors}-dark` : colors;
+  return mode === "system" ? colors : `${colors}-${mode}`;
 }
 
 /** The look a theme stands for: its family of colors, and light or dark. */
 function lookOf(theme: string): Pick<Look, "colors" | "mode"> {
   if (theme === "auto") return { colors: "own", mode: "system" };
   if (theme === "light" || theme === "dark") return { colors: "own", mode: theme };
-  return theme.endsWith("-dark") ? { colors: theme.slice(0, -5), mode: "dark" } : { colors: theme, mode: "light" };
+  const mode = /-(light|dark)$/.exec(theme)?.[1] as "light" | "dark" | undefined;
+  return mode ? { colors: theme.slice(0, -mode.length - 1), mode } : { colors: theme, mode: "system" };
 }
 
 /**
@@ -130,10 +133,9 @@ function writeSaved(look: Look): void {
 export function restoreLook(root: HTMLElement = document.documentElement): void {
   const saved = readSaved();
   if (!saved) return;
-  const systemDark = root.ownerDocument.defaultView?.matchMedia("(prefers-color-scheme: dark)").matches ?? false;
   const prefix = readPrefix(root);
   if (saved.style) configure({ style: saved.style }, { root, prefix });
-  if (saved.colors && saved.mode) configure({ theme: themeOf(saved.colors, saved.mode, systemDark) }, { root, prefix });
+  if (saved.colors && saved.mode) configure({ theme: themeOf(saved.colors, saved.mode) }, { root, prefix });
 }
 
 /** A switcher at work; `stop()` lets go of it. */
@@ -197,7 +199,7 @@ export function startLook(form: HTMLFormElement): LookSwitch {
   };
   const apply = (next: Look, remember: boolean): void => {
     look = next;
-    configure({ style: look.style, theme: themeOf(look.colors, look.mode, system.matches) }, { root: region, prefix });
+    configure({ style: look.style, theme: themeOf(look.colors, look.mode) }, { root: region, prefix });
     if (page && remember) writeSaved(look);
     show();
     form.dispatchEvent(new CustomEvent<Look>("abgin:look", { bubbles: true, detail: look }));

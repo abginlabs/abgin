@@ -23,11 +23,14 @@ export interface ThemeDetail {
 /** Where a switch of the page keeps the choice: `light` or `dark`. */
 export const THEME_STORAGE_KEY = "abgin-theme";
 
-/** The light and the dark theme of the family a theme belongs to. */
+/**
+ * The light and the dark theme of the family a theme belongs to: a family's name follows the device, and
+ * `<name>-light` and `<name>-dark` hold a mode.
+ */
 export function themePair(theme: string | null): readonly [light: string, dark: string] {
   if (!theme || theme === "auto" || theme === "light" || theme === "dark") return ["light", "dark"];
-  const family = theme.endsWith("-dark") ? theme.slice(0, -"-dark".length) : theme;
-  return [family, `${family}-dark`];
+  const family = theme.replace(/-(light|dark)$/, "");
+  return [`${family}-light`, `${family}-dark`];
 }
 
 /**
@@ -68,11 +71,14 @@ export const themeSwitch: Behavior = /* @__PURE__ */ defineBehavior({
     // A theme with one mode has nothing to switch: the switch hides while it is on, with the label it sits in.
     const control = checkbox?.closest("label") ?? element;
     const hidden = control.hidden;
+    // What the region shows: a name that holds a mode says it; another (auto, a family's own name) follows the device,
+    // or what its theme file starts in, which its CSS says.
     const isDark = (): boolean => {
-      const style = view.getComputedStyle(region);
-      if (style.getPropertyValue("--ab-private-theme-dark").trim()) return style.colorScheme === "dark";
       const theme = region.getAttribute(name) ?? "auto";
-      return theme === "auto" ? system.matches : theme === "dark" || theme.endsWith("-dark");
+      const held = /(?:^|-)(light|dark)$/.exec(theme)?.[1];
+      if (held) return held === "dark";
+      const scheme = view.getComputedStyle(region).colorScheme;
+      return scheme === "dark" || scheme === "light" ? scheme === "dark" : system.matches;
     };
     const sync = (): void => {
       control.hidden = hidden || pairOf(region, name).includes("none");

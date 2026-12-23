@@ -652,8 +652,15 @@ export function themeCss(theme: Theme, options: ThemeCssOptions = {}): string {
   const light = lines(theme.light);
   const dark = lines(theme.dark);
   const schemes = (light: readonly string[], dark: readonly string[]): string[] => {
+    // A name follows the device, as auto does; <name>-light and <name>-dark hold a mode.
     if (name)
-      return [...rule(`[data-theme="${name}"]`, light, "  "), ...rule(`[data-theme="${name}-dark"]`, dark, "  ")];
+      return [
+        ...rule(`[data-theme="${name}"], [data-theme="${name}-light"]`, light, "  "),
+        ...rule(`[data-theme="${name}-dark"]`, dark, "  "),
+        "  @media (prefers-color-scheme: dark) {",
+        ...rule(`[data-theme="${name}"]`, dark, "    "),
+        "  }",
+      ];
     const auto = rule(':root:not([data-theme]), [data-theme="auto"]', dark, "    ");
     return [
       ...rule(':root, [data-theme="light"], [data-theme="auto"]', light, "  "),

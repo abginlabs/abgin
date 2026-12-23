@@ -5,7 +5,6 @@
   "native": "سبزه",
   "description": "Sabzeh (سبزه, the new green of Nowruz): fresh lime and leaf greens on a pale green page. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(53.04% 0.1429 132.44)",
     "primary-content": "oklch(99% 0.01 132.5)",

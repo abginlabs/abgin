@@ -5,7 +5,6 @@
   "native": "ارغوان",
   "description": "Arghavan (ارغوان, Judas tree blossom): vivid magenta pink with mint and peach.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(74.5% 0.197 345)",
     "primary-content": "oklch(15% 0.06 340)",

@@ -5,7 +5,6 @@
   "native": "زمرد",
   "description": "Zomorrod (زمرد, emerald): deep emerald greens on a pale mint page. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(53.11% 0.0951 162.04)",
     "primary-content": "oklch(99% 0.01 161.9)",
