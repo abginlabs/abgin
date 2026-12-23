@@ -29,6 +29,7 @@
     "./layers.css": "./dist/layers.css",
     "./tokens.css": "./dist/tokens.css",
     "./themes/*.css": "./dist/themes/*.css",
+    "./themes/*.theme.json": "./themes/*.theme.json",
     "./base.css": "./dist/base.css",
     "./prose.css": "./dist/prose.css",
     "./background.css": "./dist/background.css",
@@ -58,6 +59,7 @@
     "dist",
     "src",
     "theme.schema.json",
+    "themes",
     "README.md",
     "LICENSE"
   ],

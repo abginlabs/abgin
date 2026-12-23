@@ -96,9 +96,9 @@ check (below) tries every theme file with every style.
 
 ### Your own colors, as a theme
 
-A style with a palette of its own ships it as an ordinary theme of `@abgin/css`, in
-`packages/css/tokens/themes/<name>.tokens.json` and `<name>-dark.tokens.json`, which also works with every other style
-([Themes](THEMES.md)). Name it in the manifest (`"theme": "puffy"`) and add a `:--theme` rule to your stylesheet:
+A style with a palette of its own ships it as an ordinary theme of `@abgin/css`, one theme file in
+`packages/css/themes/<name>.theme.json`, which also works with every other style ([Themes](THEMES.md)). The colors your
+style wears go under `styles.<your style>` in that file; the file's own colors are what every other style wears. Name it in the manifest (`"theme": "puffy"`) and add a `:--theme` rule to your stylesheet:
 
 ```css
 :--theme {

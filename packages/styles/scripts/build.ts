@@ -19,8 +19,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "lightningcss";
-import { familiesOf, pairedValues, readThemes } from "../../css/scripts/themes.ts";
-import { readTokenFile } from "../../css/scripts/tokens.ts";
+import { pairedValues, readFamilies } from "../../css/scripts/themes.ts";
 import { buildGlass } from "./glass.ts";
 import { gate, resetOf } from "./nesting.ts";
 import { checkLayers, checkPseudo, checkSpecial, readParts, unusedCases, type Special } from "./special.ts";
@@ -111,13 +110,8 @@ function roles(name: string, css: string): string {
     return `:--${role}`;
   });
 }
-/** The color themes of @abgin/css, by the name of their light theme (one DTCG file each, in its tokens/themes). */
-const THEME_DIR = join(ROOT, "..", "css", "tokens", "themes");
-const families = new Map(
-  familiesOf(readThemes(THEME_DIR, readTokenFile(join(THEME_DIR, "..", "reference.tokens.json"))), THEME_DIR).map(
-    (f) => [f.name, f],
-  ),
-);
+/** The color themes of @abgin/css, by the name of their light theme (one theme file each, in its themes/). */
+const families = new Map(readFamilies(join(ROOT, "..", "css", "themes")).map((f) => [f.name, f]));
 
 /** A style's own colors: the theme its manifest names, which the build puts in the `:--theme` rule of its stylesheet,
     beside the style's own values there. The rule holds where the region's theme is a built-in one or the style's own,
