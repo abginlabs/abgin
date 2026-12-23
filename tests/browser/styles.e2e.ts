@@ -286,8 +286,10 @@ const bar = (page: Page, selector: string): Promise<string> =>
  */
 const GAPS = new Set<string>([]);
 
-// Every theme file with every style and with Standard: the text on each surface and on the small colored pieces.
-for (const name of ["standard", ...styles])
+// Every theme file with every style, with Standard, and with Glass's CSS material: the text on each surface and on the
+// small colored pieces. Glass's other tests use the built-in themes; glass-material.e2e.ts reads its buttons over
+// pictures in every theme file too.
+for (const name of ["standard", ...styles, "glass"])
   test.describe(`style ${name} in the theme files`, () => {
     const own = name === "standard" ? [] : [url(name)];
     for (const theme of NAMED_THEMES) {
