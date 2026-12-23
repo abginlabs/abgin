@@ -376,6 +376,50 @@ ${SCROLL}`,
 <span class="code-line">pnpm dev</span></code></pre>
 </figure>`,
   },
+  chat: {
+    hint: "Messages from one person sit close as one shape; your own are on the other side, in the main color. The Persian conversation shows the sides following the text direction.",
+    height: 640,
+    html: `<ol class="chat" aria-label="Messages with Sara">
+  <li class="chat-group">
+    <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Sara Ahmadi">SA</span>
+    <div class="chat-stack">
+      <p class="chat-meta"><span class="chat-name">Sara</span> <time class="chat-time" datetime="09:41">09:41</time></p>
+      <p class="chat-bubble">Hi! Are we still on for lunch?</p>
+      <p class="chat-bubble">The new place by the river.</p>
+    </div>
+  </li>
+  <li class="chat-group chat-mine">
+    <div class="chat-stack">
+      <p class="chat-meta"><time class="chat-time" datetime="09:43">09:43</time></p>
+      <p class="chat-bubble">Yes, one o'clock.</p>
+      <p class="chat-bubble">I'll book a table by the window.</p>
+    </div>
+  </li>
+  <li class="chat-group">
+    <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Sara Ahmadi">SA</span>
+    <div class="chat-stack">
+      <span class="chat-typing" role="status" aria-label="Sara is typing"><i></i><i></i><i></i></span>
+    </div>
+  </li>
+</ol>
+<ol class="chat" dir="rtl" lang="fa" aria-label="پیام‌ها با آرش">
+  <li class="chat-group">
+    <span class="avatar avatar-sm avatar-accent chat-avatar" role="img" aria-label="آرش کریمی">آ</span>
+    <div class="chat-stack">
+      <p class="chat-meta"><span class="chat-name">آرش</span> <time class="chat-time" datetime="10:05">۱۰:۰۵</time></p>
+      <p class="chat-bubble">سلام، فایل‌ها رسید؟</p>
+    </div>
+  </li>
+  <li class="chat-group chat-mine">
+    <div class="chat-stack">
+      <p class="chat-bubble">بله، ممنون!</p>
+    </div>
+  </li>
+</ol>`,
+    css: `.chat + .chat {
+  margin-block-start: var(--ab-gap-section);
+}`,
+  },
   "code-entry": {
     hint: "Type, delete, or paste a code. The ring moves to the box the next digit goes in.",
     html: `<label for="code">Enter the code we sent to ••• 4567</label>

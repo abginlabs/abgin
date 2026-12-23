@@ -1,0 +1,161 @@
+/* Chat: a conversation, as message bubbles. An <ol class="chat">; each <li class="chat-group"> is a run of messages
+   from one person, with their picture, their name and the time, and a bubble for each message. Your own runs take
+   chat-mine: they sit on the other side and take the main color.
+     <ol class="chat" aria-label="Messages with Sara">
+       <li class="chat-group">
+         <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Sara">SA</span>
+         <div class="chat-stack">
+           <p class="chat-meta"><span class="chat-name">Sara</span> <time class="chat-time">09:41</time></p>
+           <p class="chat-bubble">Hi!</p>
+           <p class="chat-bubble">Lunch at one?</p>
+         </div>
+       </li>
+       <li class="chat-group chat-mine">…</li>
+     </ol>
+   - The sides follow the text direction: the others start where a line starts, your own end where it ends.
+   - Bubbles of one run sit close and round off as one shape; runs sit further apart (the Gestalt rules).
+   - chat-typing is a bubble of three dots for "is typing", with role="status" and a name such as "Sara is typing". */
+
+@layer abgin.components {
+  .chat {
+    --ab-chat-bubble-fill: initial;
+    --ab-chat-bubble-edge: initial;
+    --ab-chat-bubble-depth: initial;
+    --ab-chat-mine-fill: initial;
+    --ab-chat-mine-ink: initial;
+    --ab-chat-radius: var(--ab-radius-container);
+    /* The corner where two bubbles of one run meet, and where a run points at its speaker. */
+    --ab-chat-join: var(--ab-radius-indicator);
+    --ab-chat-width: min(32rem, 80%);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-gap-group);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chat-group {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--ab-gap-related);
+    min-inline-size: 0;
+  }
+  .chat-mine {
+    flex-direction: row-reverse;
+  }
+  .chat-avatar {
+    flex: none;
+  }
+
+  .chat-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ab-gap-tight);
+    min-inline-size: 0;
+    max-inline-size: var(--ab-chat-width);
+  }
+  .chat-mine .chat-stack {
+    align-items: flex-end;
+  }
+
+  .chat-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ab-gap-tight);
+    margin: 0;
+    padding-inline: var(--ab-gap-related);
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font-size: var(--ab-text-sm);
+  }
+  .chat-name {
+    color: var(--ab-color-base-content);
+    font-weight: var(--ab-weight-medium);
+  }
+  .chat-time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chat-bubble {
+    margin: 0;
+    padding: var(--ab-gap-related) var(--ab-gap-group);
+    border: var(--ab-border-width) solid var(--ab-chat-bubble-edge, var(--ab-surface-container-edge, transparent));
+    border-radius: var(--ab-chat-radius);
+    background-color: var(--ab-chat-bubble-fill, var(--ab-surface-container-fill, var(--ab-color-base-200)));
+    box-shadow: var(--ab-chat-bubble-depth, var(--ab-surface-container-shadow, none));
+    color: var(--ab-color-base-content);
+    overflow-wrap: anywhere;
+  }
+  .chat-mine .chat-bubble {
+    border-color: transparent;
+    background-color: var(--ab-chat-mine-fill, var(--ab-color-primary));
+    color: var(--ab-chat-mine-ink, var(--ab-color-primary-content));
+  }
+
+  /* One run reads as one shape: where two bubbles meet, and where the run points at its speaker, the corner is small. */
+  .chat-group:not(.chat-mine) .chat-bubble:where(:not(:nth-child(1 of .chat-bubble, .chat-typing))) {
+    border-start-start-radius: var(--ab-chat-join);
+  }
+  .chat-group:not(.chat-mine) :where(.chat-bubble, .chat-typing) {
+    border-end-start-radius: var(--ab-chat-join);
+  }
+  .chat-mine .chat-bubble:where(:not(:nth-child(1 of .chat-bubble))) {
+    border-start-end-radius: var(--ab-chat-join);
+  }
+  .chat-mine .chat-bubble {
+    border-end-end-radius: var(--ab-chat-join);
+  }
+  .chat-group:not(.chat-mine) .chat-bubble:where(:not(:nth-last-child(1 of .chat-bubble, .chat-typing))) {
+    border-end-start-radius: var(--ab-chat-join);
+  }
+
+  /* Is typing: three dots that rise one after another. With reduced motion they stay still. */
+  .chat-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-related) var(--ab-gap-group);
+    border-radius: var(--ab-chat-radius);
+    background-color: var(--ab-chat-bubble-fill, var(--ab-surface-container-fill, var(--ab-color-base-200)));
+    box-shadow: var(--ab-chat-bubble-depth, var(--ab-surface-container-shadow, none));
+  }
+  .chat-typing > * {
+    --ab-private-chat-dot: 0.4em;
+
+    inline-size: var(--ab-private-chat-dot);
+    block-size: var(--ab-private-chat-dot);
+    border-radius: var(--ab-radius-pill);
+    background-color: currentcolor;
+    opacity: 0.55;
+    animation: ab-chat-typing calc(var(--ab-duration-slow) * 4 * var(--ab-motion-scale)) var(--ab-ease-standard)
+      infinite;
+  }
+  .chat-typing > :nth-child(2) {
+    animation-delay: calc(var(--ab-duration-slow) * 0.5 * var(--ab-motion-scale));
+  }
+  .chat-typing > :nth-child(3) {
+    animation-delay: calc(var(--ab-duration-slow) * var(--ab-motion-scale));
+  }
+  @keyframes ab-chat-typing {
+    0%,
+    60%,
+    100% {
+      translate: 0 0;
+      opacity: 0.55;
+    }
+    30% {
+      translate: 0 -40%;
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .chat-bubble,
+    .chat-typing {
+      border: var(--ab-border-width) solid CanvasText;
+    }
+  }
+}
