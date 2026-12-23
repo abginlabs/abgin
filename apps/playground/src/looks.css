@@ -1,6 +1,10 @@
 /* The looks page. Everything on it is an Abgin component or reads Abgin's tokens, so the whole page wears the look being
-   chosen. This file lays the page out and draws only the pictures: the soft light behind Glass and the trip picture,
-   both made of the template's own colors. */
+   chosen. This file lays the page out and draws only the pictures: the soft light behind Glass and the picture of the
+   app, both made of the template's own colors.
+
+   One calm page with one thing to look at, the app screen. The style cards run in one row above; the color bars stand
+   in a quiet list beside the screen. On a phone both become short strips that scroll sideways, and the screen comes
+   right after them, so every tap shows what it did without scrolling. */
 @import "./gallery-styles.css";
 
 body {
@@ -36,193 +40,208 @@ body {
   }
 }
 
-.l-brand-word {
-  color: var(--ab-color-muted);
-  font-weight: var(--ab-weight-regular);
-}
-
-/* ---- The two columns: the choices, and the screen that wears them ---- */
+/* ---- The page: a title, the styles, then the colors beside the screen ---- */
 
 .l-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ab-gap-section);
-  /* A phone keeps its width for the cards: two in a row. */
+  box-sizing: border-box;
+  max-inline-size: 90rem;
+  margin-inline: auto;
   padding: var(--ab-gap-group) var(--ab-gap-group) var(--ab-gap-page);
 }
-.l-side {
-  gap: var(--ab-gap-section);
-  align-content: start;
+/* The form only holds the choices together for the look switcher; its parts sit in the page's grid. */
+.l-choose {
+  display: contents;
 }
 
-/* On a phone the screen comes first and stays in view, smaller, while the choices scroll under it. */
-.l-stage {
-  --l-stage-zoom: 0.62;
-  order: -1;
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
-  max-block-size: 46dvh;
-  overflow: auto;
-  border-radius: var(--ab-radius-container);
-  background: var(--ab-color-base-200);
-  container-type: inline-size;
-  overscroll-behavior: contain;
-}
-.l-page[data-style="glass"] .l-stage {
-  background: transparent;
-}
-.l-stage > .l-app {
-  zoom: var(--l-stage-zoom);
-}
-
-@media (min-width: 64rem) {
-  .l-layout {
-    grid-template-columns: minmax(22rem, 27rem) minmax(0, 1fr);
-    align-items: start;
-    padding-inline: var(--ab-gap-page);
-  }
-  .l-stage {
-    --l-stage-zoom: 1;
-    order: 0;
-    inset-block-start: var(--ab-gap-group);
-    max-block-size: calc(100dvh - var(--ab-gap-group) * 2);
-  }
-}
-
-/* ---- The words ---- */
-
-.l-intro {
-  display: grid;
-  gap: var(--ab-gap-related);
+.l-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
 }
 .l-title {
   margin: 0;
   font-size: var(--ab-text-2xl);
   font-weight: var(--ab-weight-bold);
   line-height: var(--ab-leading-tight);
-  text-wrap: balance;
-}
-.l-lede,
-.l-hint {
-  margin: 0;
-  color: var(--ab-color-muted);
-  line-height: var(--ab-leading-normal);
-}
-.l-hint {
-  font-size: var(--ab-text-sm);
 }
 
-.l-now {
-  display: grid;
-  gap: var(--ab-gap-group);
-}
-.l-now-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--ab-gap-tight) var(--ab-gap-related);
-  margin: 0;
-  font-size: var(--ab-text-xl);
-  font-weight: var(--ab-weight-semibold);
-  line-height: var(--ab-leading-tight);
-}
-.l-now-with,
-.l-now-native {
-  color: var(--ab-color-muted);
-  font-weight: var(--ab-weight-regular);
-}
-.l-mode {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ab-gap-related);
-}
-.l-code input {
-  font-family: var(--ab-font-mono);
-  font-size: var(--ab-text-sm);
-}
-
-/* A group of choices: its name, a line on what it means, and the cards. */
+/* A group of choices: its name, close to the cards it names. */
 .l-group {
-  display: grid;
-  gap: var(--ab-gap-related);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 .l-heading {
+  margin-block-end: var(--ab-gap-related);
   padding: 0;
-  font-size: var(--ab-text-lg);
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
   font-weight: var(--ab-weight-semibold);
 }
-.l-styles,
-.l-colors {
+
+/* ---- The style cards: a name and a button, in the look that is chosen ---- */
+
+.l-styles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--ab-gap-related);
-  /* The cards keep room for their ring when chosen. */
-  padding-block: var(--ab-gap-tight);
+  /* Room for the ring of the chosen card. */
+  padding: var(--ab-gap-tight);
+  margin: calc(var(--ab-gap-tight) * -1);
 }
-.l-find {
-  margin-block-start: var(--ab-gap-tight);
+.l-style-tile {
+  --ab-tile-size: 100%;
+  --ab-tile-gap: var(--ab-gap-related);
+  --ab-tile-padding: var(--ab-gap-group) var(--ab-gap-related);
+  min-block-size: 0;
 }
-.l-none {
-  margin: 0;
-  color: var(--ab-color-muted);
+.l-style-name {
+  font-size: var(--ab-text-md);
 }
-.l-out {
+.l-select,
+.l-selected {
+  pointer-events: none;
+}
+.l-selected,
+.l-style-tile:has(> input:checked) .l-select {
   display: none;
 }
-
-/* ---- The cards: a style card wears its style, a template card shows its colors ---- */
-
-.l-style-tile,
-.l-color-tile {
-  --ab-tile-size: 100%;
-  --ab-tile-gap: var(--ab-gap-tight);
-  --ab-tile-padding: var(--ab-gap-related);
-  justify-content: start;
+.l-style-tile:has(> input:checked) .l-selected {
+  display: inline-flex;
 }
-.l-sample {
+
+/* ---- The color list: a thin bar of each template's colors and its name, in two columns ---- */
+
+.l-colors {
+  /* Space parts the rows: no lines between them. */
+  --ab-list-separator: transparent;
+  --ab-list-padding: var(--ab-gap-related);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  padding: var(--ab-gap-tight);
+}
+.l-colors .list-content {
+  gap: var(--ab-gap-tight);
+}
+.l-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--ab-radius-pill);
+  /* A hairline over the colors keeps a pale page tone on a pale page. */
+  outline: var(--ab-border-width) solid var(--ab-color-border);
+  outline-offset: calc(var(--ab-border-width) * -1);
+}
+.l-bar > i {
+  background: var(--l-bar);
+}
+.l-colors .list-item {
+  border-radius: var(--ab-radius-control);
+}
+/* The chosen one says so three ways: the check at its end, its name in a heavier weight, and the list's own light tint
+   of a row under the pointer, kept. */
+.l-colors .list-item:has(> :checked) {
+  background-color: color-mix(in oklab, var(--ab-list-pressed) 50%, transparent);
+}
+.l-colors .list-item:has(> :checked) .list-title {
+  font-weight: var(--ab-weight-semibold);
+}
+
+/* ---- The screen, the choice in words, and the code ---- */
+
+.l-show {
+  display: grid;
+  gap: var(--ab-gap-related);
+  align-content: start;
+  min-inline-size: 0;
+}
+.l-stage {
+  border-radius: var(--ab-radius-container);
+  background: var(--ab-surface-region-fill, var(--ab-color-region));
+  container-type: inline-size;
+}
+.l-page[data-style="glass"] .l-stage {
+  background: transparent;
+}
+.l-now {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--ab-gap-tight);
-  box-sizing: border-box;
-  inline-size: 100%;
-  margin-block-end: var(--ab-gap-tight);
-  padding: var(--ab-gap-related) var(--ab-gap-tight);
-  border-radius: var(--ab-radius-control);
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+  padding-inline: var(--ab-gap-tight);
 }
-.l-style-tile[data-style="glass"] .l-sample {
-  background: var(--l-aurora);
-}
-.l-tile-line {
+.l-now-line {
+  margin: 0;
   color: var(--ab-color-muted);
-  font-size: var(--ab-text-xs);
-  font-weight: var(--ab-weight-regular);
+  font-size: var(--ab-text-sm);
 }
 
-.l-swatches {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: var(--ab-control-height-sm);
-  margin-block-end: var(--ab-gap-tight);
-  overflow: hidden;
-  border: var(--ab-border-width) solid var(--ab-color-border);
-  border-radius: var(--ab-radius-control);
+/* A wide screen: the styles in one row, the colors beside the screen, which stays in view. */
+@media (min-width: 64rem) {
+  .l-layout {
+    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      "style style"
+      "colors show";
+    align-items: start;
+    padding-inline: var(--ab-gap-page);
+  }
+  .l-head {
+    grid-area: head;
+  }
+  .l-style-group {
+    grid-area: style;
+  }
+  .l-color-group {
+    grid-area: colors;
+  }
+  .l-show {
+    grid-area: show;
+    position: sticky;
+    inset-block-start: var(--ab-gap-group);
+  }
 }
-.l-swatches > i {
-  background: var(--l-swatch);
-}
-.l-native {
-  color: var(--ab-color-muted);
-  font-weight: var(--ab-weight-regular);
+
+/* A phone: the styles and the colors are strips that scroll sideways, and the screen follows at once. */
+@media (max-width: 47.99rem) {
+  .l-layout {
+    gap: var(--ab-gap-group);
+  }
+  .l-styles,
+  .l-colors {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--ab-gap-group);
+  }
+  /* The cards run to the edges of the screen, and the first lines up with the title. */
+  .l-styles {
+    margin-inline: calc(var(--ab-gap-group) * -1);
+    padding-inline: var(--ab-gap-group);
+  }
+  .l-styles > *,
+  .l-colors > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .l-style-tile {
+    --ab-tile-size: 8.5rem;
+    --ab-tile-padding: var(--ab-gap-related);
+  }
+  .l-color-item {
+    inline-size: 7.5rem;
+  }
 }
 
 /* ---- The app screen ---- */
@@ -235,50 +254,48 @@ body {
 .l-app-bar {
   border-radius: var(--ab-radius-container);
 }
-.l-app-search {
-  flex: 1 1 12rem;
-  max-inline-size: 22rem;
-}
 .l-app-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ab-gap-group);
   align-items: start;
 }
-@container (min-width: 44rem) {
+@container (min-width: 40rem) {
   .l-app-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-areas:
-      "trip plan"
-      "stats stats"
-      "days guide";
+      "place book"
+      "near near";
   }
-  .l-trip {
-    grid-area: trip;
+  .l-place {
+    grid-area: place;
   }
-  .l-stats {
-    grid-area: stats;
+  .l-book {
+    grid-area: book;
   }
-  .l-plan {
-    grid-area: plan;
+  .l-near {
+    grid-area: near;
   }
-  .l-days {
-    grid-area: days;
-  }
-  .l-guide {
-    grid-area: guide;
+  /* Beside the booking card the picture is a little wider, so the two cards end close together. */
+  .l-app-grid .l-picture {
+    aspect-ratio: 5 / 2;
   }
 }
 
 .l-picture {
-  aspect-ratio: 5 / 2;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   /* The picture is drawn in the template's colors, as dusk in dark. */
   --l-sky-top: color-mix(in oklab, var(--ab-color-primary) 32%, var(--ab-color-base-100));
   --l-sky-low: color-mix(in oklab, var(--ab-color-accent) 16%, var(--ab-color-base-100));
-  --l-sun: color-mix(in oklab, var(--ab-color-secondary) 35%, var(--ab-color-base-100));
-  --l-far: color-mix(in oklab, var(--ab-color-secondary) 45%, var(--ab-color-base-200));
-  /* The town and the near dune stay the darkest things in the picture, at night too. */
+  /* At night the sun is a bright moon, so the picture keeps a point to look at. */
+  --l-sun: light-dark(
+    color-mix(in oklab, var(--ab-color-secondary) 45%, var(--ab-color-base-100)),
+    color-mix(in oklab, var(--ab-color-secondary) 80%, var(--ab-color-base-100))
+  );
+  --l-far: color-mix(in oklab, var(--ab-color-secondary) 40%, var(--ab-color-base-200));
+  --l-water: color-mix(in oklab, var(--ab-color-primary) 45%, var(--ab-color-base-100));
+  /* The cabin, the trees and the near shore stay the darkest things in the picture, at night too. */
   --l-town: light-dark(
     color-mix(in oklab, var(--ab-color-base-content) 75%, var(--ab-color-primary)),
     color-mix(in oklab, var(--ab-color-base-300) 70%, var(--ab-color-primary))
@@ -293,37 +310,23 @@ body {
   inline-size: 100%;
   block-size: 100%;
 }
-.l-trip-head {
+.l-place-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--ab-gap-related);
 }
-.l-trip-head .card-title,
-.l-trip p,
-.l-plan .card-title,
-.l-days .card-title,
-.l-guide .card-title {
+.l-app .card-title,
+.l-place p {
   margin: 0;
 }
-.l-trip-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ab-gap-related);
-  color: var(--ab-color-muted);
-  font-size: var(--ab-text-sm);
-}
-.l-plan-row {
+.l-book-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--ab-gap-related) var(--ab-gap-group);
   align-items: end;
 }
-.l-flexible {
+.l-breakfast {
   min-block-size: var(--ab-control-height-md);
-}
-.l-guide .chat {
-  margin: 0;
 }
