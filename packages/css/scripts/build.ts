@@ -680,12 +680,15 @@ export function glassSlotRules(entries: readonly SurfaceEntry[]): string {
     --ab-private-glass-fill: ${glassFill("overlay")};
   }`);
   // A control without a patch of its own (a new one) gets the glass of a control from the surface slots too; a control
-  // that draws its own glass, the button, sets its own slots, which come first.
+  // that draws its own glass, the button, sets its own slots, which come first. Inside a glass surface a control draws
+  // no material (no glass on glass): no fill and no backdrop, and its shadow is an empty one rather than nothing, since
+  // components read it inside a list of shadows, where nothing would drop the whole list, the focus halo too.
   const controls = of("control");
   if (controls)
     rules.push(`  :where(${controls})${gate} {
+    --ab-private-control-nested: var(--ab-private-in-glass) 0 0 transparent;
     --ab-surface-control-fill: var(--ab-private-in-glass, var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-control-fill));
-    --ab-surface-control-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+    --ab-surface-control-shadow: var(--ab-private-control-nested, var(--ab-private-control-edge));
     --ab-surface-control-backdrop: var(--ab-private-in-glass, var(--ab-private-control-filter));
   }`);
   const bars = of("bar");
