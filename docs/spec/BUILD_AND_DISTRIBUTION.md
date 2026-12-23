@@ -197,6 +197,11 @@ Contract:
   `themes/<name>.css`, last, after every stylesheet whose tokens it sets. The default is the themes the sources set
   (`data-theme="clay-dark"`, `theme: "clay"`), and `themes: []` adds none. The built-in light and dark are always in.
   An unknown name throws. `selection.themes` lists the themes added.
+- **Styles and themes the scan can't see:** a page that sets a style or a theme from a value, such as
+  `data-style="{{ $style }}"` in Blade, `:data-theme="mode"` in Vue, a setting people pick, or a variable passed to
+  `configure()` or `setAttribute()`, gets no style or theme from the scan. Name every value it can take in
+  `languages` and `themes`, or the build leaves it out. `selection.unread` lists each such place with its file, so a
+  build script can stop or warn until they are named.
 - **Prefix:** `prefix: "ab-"` accepts prefixed names only. The prefixed stylesheets themselves are a build-time transform
   (section 5).
 

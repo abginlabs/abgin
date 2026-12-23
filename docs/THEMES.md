@@ -98,7 +98,9 @@ those styles. Load one after Abgin and set its name, or its name with `-dark`:
 <section data-theme="clay-dark">…</section>
 ```
 
-`@abgin/css/themes.json` lists them, with their labels and files. A style made in one of them (its manifest names it as
+`@abgin/css/themes.json` lists them, with their labels and files. `selectCss` adds the ones your pages set; a theme
+set from a value it can't read, such as `data-theme="{{ $theme }}"` or a setting people pick, goes in its `themes`
+option (`selection.unread` lists those places). A style made in one of them (its manifest names it as
 `"theme"`) wears it by itself where its theme is a built-in one, so a Clay region needs no theme file to look like
 Clay.
 
