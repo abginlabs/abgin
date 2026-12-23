@@ -6,7 +6,7 @@ A theme is one small JSON file. Give it a name and one color, and Abgin works ou
 {
   "$schema": "./node_modules/@abgin/css/dist/theme.schema.json",
   "name": "ocean",
-  "light": { "primary": "#0a84ff" }
+  "light": { "primary": "oklch(62% 0.21 255)" }
 }
 ```
 
@@ -33,12 +33,12 @@ A fuller file sets more colors and the dials every style follows:
   "name": "ocean",
   "label": "Ocean",
   "light": {
-    "base-100": "#f7fbff",
-    "primary": "#0a84ff",
-    "secondary": "#5e5ce6",
-    "accent": "#30b0c7"
+    "base-100": "oklch(98.6% 0.007 248)",
+    "primary": "oklch(62% 0.21 255)",
+    "secondary": "oklch(56% 0.2 278)",
+    "accent": "oklch(70% 0.11 213)"
   },
-  "dark": { "base-100": "#0b1622" },
+  "dark": { "base-100": "oklch(20% 0.03 252)" },
   "radius": { "control": "0.75rem", "box": "1.25rem" },
   "border": { "width": "1px" },
   "depth": 1.2,
@@ -101,7 +101,7 @@ A wrong file says what is wrong, where, and what is allowed, and changes nothing
 
 ```text
 ocean.theme.json has 2 problems:
-- light.primary: "blu" is not a color: use hex (#0a84ff), rgb() or oklch()
+- light.primary: "blu" is not a color: write it as oklch(), such as "oklch(62% 0.19 255)"
 - depth: 5 is out of range: a number from 0 to 2, from flat to deep
 ```
 
@@ -147,7 +147,11 @@ value or is worked out from what you give.
 
 ### Colors
 
-Each mode can hold any of these, written as hex (`#0a84ff`, 3, 4, 6, or 8 digits), `rgb()`, or `oklch()`:
+Abgin keeps every color as `oklch()`, with an optional alpha such as `oklch(62% 0.19 255 / 0.5)`. Have a brand color in
+hex? `npx -p @abgin/create abgin-theme --oklch "#0a84ff"` gives the same color in `oklch()`, and in code `toOklch` from
+`@abgin/css/theme` does the same; a file with a hex color says what to write instead.
+
+Each mode can hold any of these:
 
 | Colors | What they are |
 |---|---|
@@ -197,7 +201,7 @@ Neumorphism and Clay never go fully flat. How finely Glass is drawn is not part 
 
 ```json
 "styles": {
-  "clay": { "light": { "primary": "#7b5cd6" }, "radius": { "box": "1.5rem" } },
+  "clay": { "light": { "primary": "oklch(57% 0.18 291)" }, "radius": { "box": "1.5rem" } },
   "glass": { "glass": { "blur": "20px" } }
 }
 ```
@@ -274,7 +278,7 @@ colors are what every other style wears (Sadaf, Nilufar, and Simin do this).
 import { createTheme, themeCss } from "@abgin/css/theme";
 import tokens from "@abgin/css/tokens.json" with { type: "json" };
 
-const theme = createTheme({ primary: "#0a84ff", grays: "warm", roundness: 1.5 }, tokens);
+const theme = createTheme({ primary: "oklch(62% 0.21 255)", grays: "warm", roundness: 1.5 }, tokens);
 if (theme.problems.length) throw new Error(theme.problems.join("\n"));
 const css = themeCss(theme, { name: "ocean" });
 ```

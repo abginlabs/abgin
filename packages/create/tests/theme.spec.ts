@@ -19,7 +19,10 @@ describe("a theme file in Node", () => {
   it("builds a theme file from its path, and says what is wrong in one", () => {
     const dir = mkdtempSync(join(tmpdir(), "abgin-theme-"));
     const good = join(dir, "brand.theme.json");
-    writeFileSync(good, JSON.stringify({ name: "brand", extends: "zarin", light: { accent: "#2a9d8f" } }));
+    writeFileSync(
+      good,
+      JSON.stringify({ name: "brand", extends: "zarin", light: { accent: "oklch(63.042% 0.10131 183.03)" } }),
+    );
     expect(buildTheme(good)).toMatch(/^\/\* brand: data-theme="brand", "brand-light" and "brand-dark"/);
     const bad = join(dir, "bad.theme.json");
     writeFileSync(bad, JSON.stringify({ name: "Brand", light: { primary: "blu" } }));
@@ -36,7 +39,7 @@ describe("a theme file in Node", () => {
   it("is a command", () => {
     const dir = mkdtempSync(join(tmpdir(), "abgin-theme-"));
     const file = join(dir, "brand.theme.json");
-    writeFileSync(file, JSON.stringify({ name: "brand", light: { primary: "#1853c6" } }));
+    writeFileSync(file, JSON.stringify({ name: "brand", light: { primary: "oklch(48.046% 0.18931 261.92)" } }));
     const run = (...args: string[]) => spawnSync(process.execPath, [BIN, ...args], { encoding: "utf8" });
     expect(run(file, "--check").stdout).toContain("good");
     expect(run(file, "-o", join(dir, "brand.css")).status).toBe(0);
