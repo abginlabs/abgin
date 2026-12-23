@@ -10,6 +10,7 @@
 //   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`), or by
 //                                one of its pseudo-elements (`segmented::before`)
 
+import type { Pseudo } from "./pseudo.ts";
 import { validateComponent, type ComponentMeta } from "./surfaces.ts";
 
 export const SEMANTIC_ROLES = [
@@ -233,9 +234,14 @@ export interface PublishedComponent {
   readonly module: string | null;
   readonly requires: readonly string[];
   readonly css: string;
+  /**
+   * The pseudo-elements each part leaves free for a style (docs/LOOK_CONTRACT.md, section 4, rule 2), for the parts
+   * that draw with one of their own: `"tab": ["after"]`. A part that isn't listed leaves both free.
+   */
+  readonly free: Readonly<Record<string, readonly Pseudo[]>>;
 }
 
-export function publish(meta: Component): PublishedComponent {
+export function publish(meta: Component, free: ReadonlyMap<string, readonly Pseudo[]> = new Map()): PublishedComponent {
   const m = meta.modifiers ?? {};
   return {
     name: meta.name,
@@ -261,5 +267,10 @@ export function publish(meta: Component): PublishedComponent {
     module: meta.module ? `@abgin/ui/${meta.module}` : null,
     requires: meta.requires ?? [],
     css: `components/${meta.name}.css`,
+    free: Object.fromEntries(
+      classesOf(meta)
+        .sort()
+        .flatMap((c) => (free.has(c) ? [[c, free.get(c)!]] : [])),
+    ),
   };
 }

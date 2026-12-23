@@ -47,6 +47,7 @@ import {
   type TokenSet,
 } from "./tokens.ts";
 import { familiesOf, familyCss, readThemes, type ThemeFamily } from "./themes.ts";
+import { freeOf, pseudoUse } from "./pseudo.ts";
 
 export const LAYERS = "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;";
 /** Standard-design targets (D-24); the release date is added when a release is cut (Phase 13). */
@@ -879,9 +880,13 @@ export function buildCss(): BuildOutput {
     utilities: classesIn(utilities),
   };
   files.set("classes.json", `${JSON.stringify(classes, null, 2)}\n`);
+  // What each part draws with of its own, wherever the rule is: `.join .btn::after` is the button's.
+  const owned = new Set(components.flatMap((c) => classesOf(c.meta)));
+  const used = pseudoUse(components.map((c) => c.css).join("\n"), owned);
+  const free = freeOf(used);
   files.set(
     "components.json",
-    `${JSON.stringify({ version: 1, components: components.map((c) => publish(c.meta)) }, null, 2)}\n`,
+    `${JSON.stringify({ version: 1, components: components.map((c) => publish(c.meta, free)) }, null, 2)}\n`,
   );
   files.set(
     "tokens.json",

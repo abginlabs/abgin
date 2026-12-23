@@ -145,7 +145,7 @@ such as Clay or Skeuo sets them to draw its own.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-tabbar-badge-depth`, `--ab-tabbar-badge-face`, `--ab-tabbar-badge-fill` | Unset | The badge: its shadow, painted face and fill color |
-| `--ab-tabbar-before-face`, `--ab-tabbar-before-fill`, `--ab-tabbar-before-motion`, `--ab-tabbar-before-translate` | Unset | Its ::before part: its painted face, fill color, motion and shift |
+| `--ab-tabbar-before-depth`, `--ab-tabbar-before-face`, `--ab-tabbar-before-fill`, `--ab-tabbar-before-motion`, `--ab-tabbar-before-translate` | Unset | Its ::before part, the lens: its shadow, painted face, fill color, motion and shift |
 | `--ab-tabbar-item-ink-shadow`, `--ab-tabbar-item-scale` | Unset | The item: its letter shadow and scale |
 | `--ab-tabbar-label-tracking` | Unset | The label: its letter spacing |
 | `--ab-tabbar-search-face`, `--ab-tabbar-search-scale` | Unset | The search: its painted face and scale |

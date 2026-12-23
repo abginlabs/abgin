@@ -1,7 +1,8 @@
 {
   "appbar": {
     "why": "The blurred band that fades out behind the app bar, on its ::before.",
-    "properties": ["backdrop-filter", "background", "mask-image"]
+    "properties": ["backdrop-filter", "background", "mask-image"],
+    "own": ["appbar::before"]
   },
   "button": {
     "why": "The blur behind a glass control.",
@@ -24,23 +25,27 @@
     "properties": ["backdrop-filter"]
   },
   "tabbar": {
-    "why": "The lens that follows the current item.",
-    "properties": ["background-color", "box-shadow", "scale"]
+    "why": "The lens that follows the current item, the bar's ::before.",
+    "properties": ["background-color", "box-shadow", "scale"],
+    "own": ["tabbar::before"]
   },
   "tabs": {
-    "why": "The blur behind soft tabs and their indicator.",
-    "properties": ["backdrop-filter"]
+    "why": "The blur behind soft tabs and their indicator, a tab's ::before.",
+    "properties": ["backdrop-filter"],
+    "own": ["tab::before"]
   },
   "toggle": {
-    "why": "The blur behind a switch, and the lens under its knob while it is pressed.",
-    "properties": ["backdrop-filter"]
+    "why": "The blur behind a switch, and the lens under its knob, its ::before, while it is pressed.",
+    "properties": ["backdrop-filter"],
+    "own": ["toggle::before"]
   },
   "toolbar": {
     "why": "No blur on a toolbar that sits in a container.",
     "properties": ["backdrop-filter"]
   },
   "tooltip": {
-    "why": "The blur behind a tooltip's bubble.",
-    "properties": ["backdrop-filter"]
+    "why": "The blur behind a tooltip's bubble and its arrow, the ::before.",
+    "properties": ["backdrop-filter"],
+    "own": ["tooltip::before"]
   }
 }
