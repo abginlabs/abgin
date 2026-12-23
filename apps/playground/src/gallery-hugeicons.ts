@@ -83,10 +83,10 @@ export const HUGEICON_CARDS: Readonly<Record<string, Pick<Specimen, "html" | "cs
   <fieldset class="field" data-look="colors">
     <legend class="field-label">Colors</legend>
     <div class="chip-group">
-      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> The style's own</label>
-      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> Sadaf</label>
-      <label class="chip"><input type="radio" name="colors" value="nilufar" /> <span class="look-switch-swatch"></span> Nilufar</label>
-      <label class="chip"><input type="radio" name="colors" value="simin" /> <span class="look-switch-swatch"></span> Simin</label>
+      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> <span>The style's own</span></label>
+      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> <span>Sadaf</span></label>
+      <label class="chip"><input type="radio" name="colors" value="nilufar" /> <span class="look-switch-swatch"></span> <span>Nilufar</span></label>
+      <label class="chip"><input type="radio" name="colors" value="simin" /> <span class="look-switch-swatch"></span> <span>Simin</span></label>
     </div>
   </fieldset>
   <fieldset class="field">

@@ -11,8 +11,8 @@ twice, and a copy button that says it copied.
 <button type="button" class="btn btn-primary">
   <span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span>
 </button>
-<button type="button" class="btn">Inbox<span class="btn-count">12</span></button>
-<button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+<button type="button" class="btn"><span>Inbox</span><span class="btn-count">12</span></button>
+<button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K"><span>Search</span><kbd class="btn-kbd">Ctrl K</kbd></button>
 <a class="btn btn-ghost btn-external" href="https://example.com/docs" target="_blank">Read the docs</a>
 <button type="button" class="btn btn-outline btn-dash">Add a column</button>
 ```

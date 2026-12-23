@@ -79,7 +79,10 @@ Each Gestalt principle, and the rule that keeps it. The check page `gestalt.html
     `--ab-private-field-inset`; don't let anything sit on a field's line. See
     [room inside a field](docs/spec/COMPONENT_STANDARD.md#211-grouping-and-emphasis).
 11. **Keep it balanced.** What is centered is truly centered, from right to left too. Two actions side by side have
-    the same height and the same space around them.
+    the same height and the same space around them. Center what the eye sees, not the box: a label of one line is
+    trimmed to its capitals and its baseline (`shared/label-line.css`), and text next to an icon, a count or a key is in
+    a `<span>` of its own. Measure the painted letters at a real screen scale, not an emulated one. See
+    [centered by the letters](docs/spec/COMPONENT_STANDARD.md#211-grouping-and-emphasis).
 12. **Add new things to the grouping check page.** A new component gets a place in
     `apps/playground/src/gestalt-blocks.ts`, next to the ones that do the same job. A new style goes into `DESIGNS` in
     `apps/playground/src/gallery-shared.ts`, so the page shows it.

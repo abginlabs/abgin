@@ -171,6 +171,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* Centered by its letters (shared/label-line.css), with the room given back, so the ellipsis cuts no tails. */
+  @supports (text-box: trim-both cap alphabetic) {
+    .combobox-chip-text {
+      padding-block: calc((1lh - 1cap) / 2);
+      text-box: trim-both cap alphabetic;
+    }
+  }
   .combobox-chip > .combobox-picture {
     --ab-private-combobox-initials: 0.6em;
   }

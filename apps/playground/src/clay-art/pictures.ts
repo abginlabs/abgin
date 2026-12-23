@@ -33,6 +33,13 @@ export function dress(root: DocumentFragment | Element): void {
     // A count such as +2 and an avatar that already has a picture keep theirs.
     if (avatar.matches("img") || avatar.querySelector("img, svg, video") || avatar.textContent.trim().startsWith("+"))
       continue;
+    // The initials, which show while the picture loads, keep their own element, so they stay centered by their letters.
+    for (const node of [...avatar.childNodes])
+      if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) {
+        const initials = document.createElement("span");
+        node.replaceWith(initials);
+        initials.append(node);
+      }
     avatar.append(picture(AVATARS[n++ % AVATARS.length] ?? "planet"));
   }
   for (const card of root.querySelectorAll(".card:not(.carousel-item)")) {

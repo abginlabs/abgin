@@ -100,7 +100,8 @@
     min-inline-size: var(--ab-btn-target);
     max-inline-size: 100%;
     margin: 0;
-    padding-block: calc(var(--ab-space) / 2);
+    --ab-private-label-room: calc(var(--ab-space) / 2); /* shared/label-line.css adds to it */
+    padding-block: var(--ab-private-label-room);
     padding-inline: var(--ab-btn-padding);
     border: var(--ab-border-width) solid var(--ab-btn-border);
     border-radius: var(
@@ -268,7 +269,12 @@
 
   /* Busy: a spinner before the label; in icon-only buttons it takes the place of the icon. */
   .btn:where([aria-busy="true"]) {
+    --ab-private-label-flow: inline-flex; /* the spinner stands before the label */
+
     cursor: progress;
+  }
+  .btn-block:where([aria-busy="true"]) {
+    --ab-private-label-flow: flex;
   }
   .btn:where([aria-busy="true"])::before {
     content: "";
@@ -311,6 +317,8 @@
     padding-inline: 0;
   }
   .btn-block {
+    --ab-private-label-flow: block;
+
     display: flex;
     inline-size: 100%;
   }
@@ -498,4 +506,7 @@
       opacity: 1;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line btn */
 }

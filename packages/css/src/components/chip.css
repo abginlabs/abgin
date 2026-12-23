@@ -230,6 +230,8 @@
     scrollbar-width: none;
   }
   .chip-filter > .chip {
+    --ab-private-label-flow: inline-flex; /* the check stands before the words */
+
     scroll-snap-align: start;
   }
   /* The chosen chip shows a check before its words, so the choice is not told by color alone. It grows in. */
@@ -255,6 +257,8 @@
   /* Reset: a quiet chip with a cross, at the end of the row. It shows only once the row differs from how it started:
      a chip is on that wasn't, or one that was is off. Hidden, it keeps its room, so the row never jumps. */
   .chip-reset {
+    --ab-private-label-flow: inline-flex; /* the cross stands before the words */
+
     --ab-chip-fill: transparent;
     --ab-chip-border: var(--ab-color-border);
 
@@ -363,4 +367,7 @@
       forced-color-adjust: none;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line chip */
 }

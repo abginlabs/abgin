@@ -45,7 +45,6 @@ import {
   schemeOf,
   loadThemes,
 } from "./gallery-shared.ts";
-import { centerAsked, centerSwitch, watchCenter } from "./center-preview.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 import {
   barOf,
@@ -70,7 +69,6 @@ const CATEGORIES: readonly (readonly [string, string])[] = [
 
 const look = lookFrom(location.search);
 const focal = focalAsked();
-const center = centerAsked();
 const root = document.documentElement;
 const find = (id: string): HTMLElement => {
   const element = document.getElementById(id);
@@ -123,7 +121,6 @@ function address(): string {
   const params = new URLSearchParams(searchOf(look));
   for (const [key, value] of Object.entries(shown)) if (value) params.set(key, value);
   if (focal) params.set("focal", "1");
-  if (!center) params.set("center", "off");
   const search = params.toString();
   return `./gallery.html${search ? `?${search}` : ""}${location.hash}`;
 }
@@ -198,7 +195,7 @@ function controls(): void {
     `<button type="button" class="btn btn-sm g-dial" id="tilt" hidden>Tilt light</button>`,
   ].join("");
   const chip = (value: string, label: string): string =>
-    `<label class="chip chip-sm"><input type="radio" name="category" value="${value}"${value === shown.category ? " checked" : ""} />${label} <span class="badge badge-sm" data-count="${value}"></span></label>`;
+    `<label class="chip chip-sm"><input type="radio" name="category" value="${value}"${value === shown.category ? " checked" : ""} /><span>${label}</span> <span class="badge badge-sm" data-count="${value}"></span></label>`;
   find("filters").innerHTML =
     `<fieldset class="chip-group g-categories"><legend class="visually-hidden">Category</legend>${chip("", "All")}${CATEGORIES.map(([key, label]) => chip(key, label)).join("")}</fieldset>` +
     `<span class="chip chip-sm chip-soft chip-primary" id="only" hidden><span id="only-name"></span><button type="button" class="chip-remove" aria-label="Show every component"></button></span>`;
@@ -238,7 +235,7 @@ let count = 0;
 function frameAddress(frame: HTMLIFrameElement): string {
   const theme = frame.dataset["theme"] === "dark" ? "dark" : "light";
   const extra = JSON.parse(frame.dataset["extra"] ?? "{}") as Record<string, string>;
-  return `./gallery-frame.html${searchOf({ ...look, theme }, { ...extra, ...(focal ? { focal: "1" } : {}), ...(center ? {} : { center: "off" }) })}`;
+  return `./gallery-frame.html${searchOf({ ...look, theme }, focal ? { ...extra, focal: "1" } : extra)}`;
 }
 
 function cell(c: Component, theme: ThemeName): HTMLElement {
@@ -938,9 +935,6 @@ void startEngine(look.design);
 // The forms are for show.
 const scope = createScope();
 if (focal) watchFocal(gallery);
-// The preview of labels centered by their letters (center-preview.ts), with its Before / After switch.
-if (center) watchCenter(document.body);
-centerSwitch();
 scope.listen(sections, "submit", (event) => {
   event.preventDefault();
 });

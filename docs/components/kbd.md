@@ -44,6 +44,7 @@ such as Clay or Skeuo sets them to draw its own.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-kbd-depth`, `--ab-kbd-edge`, `--ab-kbd-face`, `--ab-kbd-fill`, `--ab-kbd-ink-shadow` | Unset | The kbd: its shadow, outline, painted face, fill color and letter shadow |
+| `--ab-kbd-face-offset` | `0px` | How far the middle of the face the style draws is below the middle of the key; the letters stand there. Standard's face is inside the borders, so it needs none |
 
 ## Do and don't
 

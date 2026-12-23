@@ -282,4 +282,7 @@
       color: GrayText;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line calendar-day */
 }
