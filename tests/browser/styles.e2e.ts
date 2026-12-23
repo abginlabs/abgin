@@ -286,21 +286,10 @@ const bar = (page: Page, selector: string): Promise<string> =>
  * checked all the same and must still fail: a pair that comes to read leaves this list. Nothing is added to it.
  */
 const GAPS = new Set([
-  "standard clay pieces",
-  "standard skeuo pieces",
-  "clay skeuo pieces",
   "clay skeuo-dark pieces",
-  "jelly clay pieces",
   "jelly clay-dark surfaces",
-  "jelly skeuo pieces",
   "jelly skeuo-dark surfaces",
   "jelly skeuo-dark pieces",
-  "neumorphism clay pieces",
-  "neumorphism clay-dark pieces",
-  "neumorphism jelly pieces",
-  "neumorphism jelly-dark pieces",
-  "neumorphism skeuo pieces",
-  "neumorphism skeuo-dark pieces",
   "skeuo jelly-dark pieces",
 ]);
 

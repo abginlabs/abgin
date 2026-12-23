@@ -74,6 +74,8 @@ export interface TokenModel {
   themes: ThemeTokens[];
   /** The other themes, light with dark (scripts/themes.ts). */
   families: ThemeFamily[];
+  /** What the themes are checked and derived with (src/theme.ts). */
+  rules: ThemeRules;
 }
 
 function oklch(token: Token): Oklch {
@@ -177,7 +179,7 @@ export function loadTokens(): TokenModel {
   }
   if (problems.length) throw new Error(`Token validation failed:\n- ${problems.join("\n- ")}`);
   const named = readThemes(join(TOKENS, "themes"), readTokenFile(join(TOKENS, "reference.tokens.json")));
-  return { system, material, themes, families: familiesOf(named, join(TOKENS, "themes")) };
+  return { system, material, themes, families: familiesOf(named, join(TOKENS, "themes")), rules };
 }
 
 function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true): string {
@@ -821,6 +823,7 @@ export function buildCss(): BuildOutput {
           family,
           (scheme) => (scheme === "light" ? themeBody(light, dark, "light") : themeBody(dark, light, "dark")),
           themeProblems,
+          model.rules,
         ),
         `themes/${family.name}.css`,
       ),
