@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -68,6 +69,7 @@ describe("the theme file and its schema", () => {
         "font",
         "motion",
         "glass",
+        "field",
       ].sort(),
     );
     expect(Object.keys(SCHEMA.$defs["mode"]?.properties ?? {}).sort()).toEqual(
@@ -384,6 +386,42 @@ describe("a theme from a file", () => {
     expect(out).toMatch(/@media not \(forced-colors: active\) \{\s*:root\[data-theme="dials-light"\]::after/);
     // Another theme inside drops all of it.
     expect(block(out, ":where([data-theme])").get("--ab-theme-radius-control")).toBe("initial");
+  });
+
+  it("picks the look of the fields: the values a field-* class gives, and each style's own material", () => {
+    const out = css({
+      name: "line",
+      light: { primary: "oklch(55% 0.2 262)" },
+      field: "underline",
+      styles: { neumorphism: { field: "filled" } },
+    });
+    const scope = block(out, '[data-theme="line-light"], [data-theme="line-dark"], [data-theme="line"]');
+    expect(scope.get("--ab-field-line")).toBe("1");
+    expect(scope.get("--ab-field-fill")).toBe("transparent");
+    const clay = [...out.matchAll(/\[data-style="clay"\][^{]*\{([^}]*)\}/g)].map((m) => m[1]).join("");
+    expect(clay).toContain("--ab-field-groove: linear-gradient(var(--ab-field-rule) 0 1.5px, var(--cl-groove) 3px");
+    // Neumorphism wears a look of its own: the whole of it, from the block every look starts from.
+    const neu = [...out.matchAll(/\[data-style="neumorphism"\][^{]*\{([^}]*)\}/g)].map((m) => m[1]).join("");
+    expect(neu).toContain("--ab-field-fill: var(--nm-bottom);");
+    expect(neu).toContain("--ab-field-share: 0;");
+    // Another theme inside starts from the box again.
+    expect(block(out, ":where([data-theme])").get("--ab-field-line")).toBe("initial");
+    // Left out, or box, it writes nothing about fields.
+    const plain = { name: "plain", light: { primary: "oklch(55% 0.2 262)" } };
+    expect(css(plain)).not.toContain("--ab-field-");
+    expect(css({ ...plain, field: "box" })).toBe(css(plain));
+    expect(problemsOf({ name: "a", light: { primary: "oklch(55% 0.2 262)" }, field: "round" })).toEqual([
+      'field: "round" is not a look of the fields: box, filled, outline, underline, ghost, solo, solo-filled, solo-inverted',
+    ]);
+    expect(
+      problemsOf({ name: "a", light: { primary: "oklch(55% 0.2 262)" }, styles: { glass: { field: "line" } } })[0],
+    ).toMatch(/^styles\.glass\.field: "line" is not a look of the fields/);
+  });
+
+  it("keeps the looks of the fields as the stylesheets of field.css and the styles say", () => {
+    expect(() =>
+      execFileSync(process.execPath, ["tools/field-looks.ts"], { cwd: join(import.meta.dirname, "../../..") }),
+    ).not.toThrow();
   });
 
   it("dresses one style differently, and leaves out a style that carries the theme itself", () => {

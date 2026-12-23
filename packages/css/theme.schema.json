@@ -102,6 +102,9 @@
     "glass": {
       "$ref": "#/$defs/glass"
     },
+    "field": {
+      "$ref": "#/$defs/field"
+    },
     "styles": {
       "type": "object",
       "additionalProperties": false,
@@ -458,6 +461,11 @@
         }
       }
     },
+    "field": {
+      "type": "string",
+      "enum": ["box", "filled", "outline", "underline", "ghost", "solo", "solo-filled", "solo-inverted"],
+      "description": "The look of every form field in the theme, as the field-* classes give it, in each style's own material. A look set on a field, a fieldset or a form wins. Built in: box."
+    },
     "styleOverrides": {
       "type": "object",
       "additionalProperties": false,
@@ -492,6 +500,9 @@
         },
         "glass": {
           "$ref": "#/$defs/glass"
+        },
+        "field": {
+          "$ref": "#/$defs/field"
         }
       }
     }

@@ -15,6 +15,7 @@ import {
   parseColor,
   type Oklch,
 } from "./color.ts";
+import { FIELD_LOOK_BASE, FIELD_LOOK_SLOTS, FIELD_LOOK_STYLES, FIELD_LOOKS, type FieldLook } from "./field-looks.ts";
 import { keptName } from "./kept.ts";
 import {
   changedRoles,
@@ -81,7 +82,11 @@ export interface ThemeDials {
   readonly font?: { readonly text?: string; readonly title?: string; readonly code?: string };
   readonly motion?: { readonly speed?: number };
   readonly glass?: { readonly opacity?: number; readonly blur?: string; readonly saturation?: number };
+  /** The look of every form field in the theme, as the field-* classes give it: box when left out. */
+  readonly field?: FieldLook;
 }
+
+export { FIELD_LOOKS, type FieldLook };
 
 export interface StyleOverrides extends ThemeDials {
   readonly light?: ModeColors;
@@ -148,7 +153,7 @@ export interface ThemeProblem {
 
 const NAME = /^[a-z][a-z0-9-]*$/;
 const RESERVED = new Set(["light", "dark", "auto"]);
-const DIALS = ["radius", "size", "border", "depth", "noise", "font", "motion", "glass"] as const;
+const DIALS = ["radius", "size", "border", "depth", "noise", "font", "motion", "glass", "field"] as const;
 const TOP = new Set([
   "$schema",
   "name",
@@ -190,7 +195,10 @@ export function checkThemeFile(input: unknown): { file: ThemeFile | null; proble
   const problems: ThemeProblem[] = [];
   const add = (path: string, message: string): void => void problems.push({ path, message });
   if (!isObject(input)) {
-    add("", 'a theme file is one JSON object, such as { "name": "ocean", "light": { "primary": "oklch(62% 0.19 255)" } }');
+    add(
+      "",
+      'a theme file is one JSON object, such as { "name": "ocean", "light": { "primary": "oklch(62% 0.19 255)" } }',
+    );
     return { file: null, problems };
   }
   for (const key of Object.keys(input))
@@ -350,6 +358,9 @@ function checkDials(
         `${quote(value)} is not a font: system, rounded, serif, mono, or a font list such as "Inter, sans-serif"`,
       );
   });
+  const field = input["field"];
+  if (field !== undefined && !(FIELD_LOOKS as readonly unknown[]).includes(field))
+    add(`${prefix}field`, `${quote(field)} is not a look of the fields: ${list(FIELD_LOOKS)}`);
   group("motion", ["speed"], (path, _key, value) => {
     range(path, value, LIMITS.speed, ", from calm to quick");
   });
@@ -718,10 +729,18 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
   ];
   const dials = dialValues(flat);
   const all = [...selectors.light, ...selectors.dark, ...selectors.auto].filter((s) => !s.startsWith(":root"));
+  const scope = flat.default ? [":root", ...all] : all;
+  /** A region of one style in the theme, or the theme in it. */
+  const within = (style: StyleName, list: readonly string[]): string[] =>
+    list.flatMap((s) => {
+      const at = `[data-style="${style}"]`;
+      return s.startsWith(":root") ? [`${s}${at}`, `${s} ${at}`] : [`${at}${s}`, `${at} ${s}`, `${s} ${at}`];
+    });
+  const fields = fieldRules(flat, options, scope, within, rule);
   const out: string[] = [
     ...rule(
       [":where([data-theme])"],
-      [...resets, ...dials.map(([key]) => key)].map((key) => [key, "initial"]),
+      [...resets, ...dials.map(([key]) => key), ...fields.keys].map((key) => [key, "initial"]),
     ),
   ];
   // As the built-in themes: what follows the system first, so a mode the page names wins over it.
@@ -729,8 +748,7 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
   for (const mode of MODES) out.push(...rule(selectors[mode], blocks[mode] ?? []));
   if (selectors.auto.length && blocks.light && blocks.dark)
     out.push("  @media (prefers-color-scheme: dark) {", ...rule(selectors.auto, blocks.dark, "    "), "  }");
-  const scope = flat.default ? [":root", ...all] : all;
-  out.push(...rule(scope, dials));
+  out.push(...rule(scope, dials), ...fields.rules);
   const speed = flat.motion?.speed;
   if (speed !== undefined && speed !== 1)
     out.push(
@@ -776,32 +794,28 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
   // What one style wears in place of the theme's own: on a region of that style in the theme, or the theme in it.
   for (const [style, overrides] of Object.entries(flat.styles ?? {}) as [StyleName, StyleOverrides][]) {
     if (options.skipStyles?.includes(style)) continue;
-    const within = (list: readonly string[]): string[] =>
-      list.flatMap((s) => {
-        const at = `[data-style="${style}"]`;
-        return s.startsWith(":root") ? [`${s}${at}`, `${s} ${at}`] : [`${at}${s}`, `${at} ${s}`, `${s} ${at}`];
-      });
+    const inStyle = (list: readonly string[]): string[] => within(style, list);
     for (const mode of MODES) {
       const scheme = theme.styles[style]?.[mode];
       const base = theme.modes[mode];
       if (!scheme || !base) continue;
       const declarations = declarationsOf(scheme, base);
-      out.push(...rule(within(selectors[mode]), declarations));
+      out.push(...rule(inStyle(selectors[mode]), declarations));
       // What follows the system wears this mode's colors only while the system is in it.
       if (selectors.auto.length && blocks.light && blocks.dark)
         out.push(
           `  @media ${mode === "dark" ? "" : "not "}(prefers-color-scheme: dark) {`,
-          ...rule(within(selectors.auto), declarations, "    "),
+          ...rule(inStyle(selectors.auto), declarations, "    "),
           "  }",
         );
     }
     const own = dialValues(overrides);
-    if (own.length) out.push(...rule(within(scope), own));
+    if (own.length) out.push(...rule(inStyle(scope), own));
     const ownGlass = glassValues(overrides);
     if (ownGlass.length)
       out.push(
         "  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {",
-        ...rule(within(scope), ownGlass, "    "),
+        ...rule(inStyle(scope), ownGlass, "    "),
         "  }",
       );
     const ownSpeed = overrides.motion?.speed;
@@ -809,7 +823,7 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
       out.push(
         "  @media (prefers-reduced-motion: no-preference) {",
         ...rule(
-          within(scope).map((s) => `${s}:not([data-motion="reduced"], [data-motion="reduced"] *)`),
+          inStyle(scope).map((s) => `${s}:not([data-motion="reduced"], [data-motion="reduced"] *)`),
           [["--ab-motion-scale", number(1 / ownSpeed)]],
           "    ",
         ),
@@ -825,6 +839,47 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
 ${out.join("\n")}
 }
 `;
+}
+
+/** Slots as the data of field-looks.ts writes them, as declarations. */
+function slotsOf(text: string | undefined): [string, string][] {
+  if (!text) return [];
+  return text.split(";").map((part) => {
+    const at = part.indexOf(":");
+    const key = part.slice(0, at);
+    return [key.startsWith("--") ? key : `--ab-field-${key}`, part.slice(at + 1)];
+  });
+}
+
+/**
+ * The look of the fields: the theme writes on its own element the values a field-* class writes on a form, and each
+ * style's own material for that look in a region of that style, so every field in it follows from the CSS alone. A look
+ * set on a field, a fieldset or a form is closer, and wins. Box, the look a field has without one, writes nothing.
+ */
+function fieldRules(
+  file: ThemeFile,
+  options: ThemeFileCssOptions,
+  scope: readonly string[],
+  within: (style: StyleName, list: readonly string[]) => string[],
+  rule: (selector: readonly string[], entries: readonly (readonly [string, string])[]) => string[],
+): { rules: string[]; keys: string[] } {
+  const look = file.field ?? "box";
+  const lookOf = (style: StyleName): FieldLook =>
+    (options.skipStyles?.includes(style) ? undefined : file.styles?.[style]?.field) ?? look;
+  const own = (style: StyleName, of: FieldLook): [string, string][] => slotsOf(FIELD_LOOK_STYLES[style]?.[of]);
+  const whole = (of: FieldLook): [string, string][] => [
+    ...new Map([...slotsOf(FIELD_LOOK_BASE), ...slotsOf(FIELD_LOOK_SLOTS[of])]),
+  ];
+  const rules: string[] = [];
+  if (look !== "box") rules.push(...rule(scope, whole(look)));
+  for (const style of STYLES) {
+    const of = lookOf(style);
+    if (of === look) {
+      if (look !== "box") rules.push(...rule(within(style, scope), own(style, look)));
+    } else rules.push(...rule(within(style, scope), [...new Map([...whole(of), ...own(style, of)])]));
+  }
+  const keys = rules.length ? [...new Set(rules.flatMap((line) => /^\s*(--[\w-]+):/.exec(line)?.[1] ?? []))] : [];
+  return { rules, keys };
 }
 
 /** The modes a theme file has, for a page or a switch. */

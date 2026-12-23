@@ -4,6 +4,9 @@
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import type { TokenData } from "../../packages/css/src/theme.ts";
+import { themeFileCss, type ThemeFile } from "../../packages/css/src/theme-file.ts";
 import { CSS, open } from "./helpers.ts";
 
 const SHEETS = [
@@ -253,3 +256,89 @@ for (const name of ["gallery", "gestalt"])
       expect(new Set(await classes())).toEqual(new Set(look === "box" ? [] : [`field-${look}`]));
     }
   });
+
+// A theme file can pick the look (THEMES.md, "field"): from its CSS alone every field in the theme takes the look a
+// field-* class on the form would give, in every style and mode, with the style's own material. A look set on a form
+// inside still wins, a style can wear a look of its own, and a theme that leaves it out changes nothing.
+const TOKENS = JSON.parse(
+  readFileSync(new URL("../../packages/css/dist/tokens.json", import.meta.url), "utf8"),
+) as TokenData;
+const CONTROLS = `
+  <div class="field"><label class="field-label" for="c-name">Name</label><input class="input" id="c-name" value="Mina" /></div>
+  <div class="field"><label class="field-label" for="c-city">City</label><select class="select" id="c-city"><option>Shiraz</option></select></div>
+  <div class="field"><label class="field-label" for="c-note">Note</label><textarea class="textarea" id="c-note"></textarea></div>
+  <div class="input input-group"><input aria-label="Find" /><button type="button" class="btn">Go</button></div>
+  <div class="search"><input class="search-input" type="search" aria-label="Search" /></div>
+  <div class="stepper"><button type="button" class="stepper-button" aria-label="Less">−</button><input class="stepper-input" type="number" value="2" aria-label="Count" /><button type="button" class="stepper-button" aria-label="More">+</button></div>
+  <div class="field"><label class="field-label" for="c-bad">Email</label><input class="input" id="c-bad" aria-invalid="true" value="mina@" /></div>`;
+const PARTS = "#c-name, #c-city, #c-note, .input-group, .search, .stepper, #c-bad";
+const themed = (field?: string, styles?: Record<string, { field: string }>): string =>
+  themeFileCss(
+    {
+      name: "t",
+      light: { primary: "oklch(55% 0.2 262)" },
+      ...(field ? { field } : {}),
+      ...(styles ? { styles } : {}),
+    } as ThemeFile,
+    TOKENS,
+  );
+
+for (const design of ["standard", "glass", ...STYLES])
+  test(`a theme's field look draws every field as the class does, in ${design}, light and dark`, async ({ page }) => {
+    await open(page, SHEETS, `<main>${CONTROLS}</main>${STILL}`);
+    await designs(page, design, "t");
+    const theme = await page.addStyleTag({ content: themed() });
+    const look = async (): Promise<string[]> => drawn(page, PARTS);
+    for (const mode of ["t-light", "t-dark"]) {
+      await page.locator("html").evaluate((el, t) => {
+        el.setAttribute("data-theme", t);
+      }, mode);
+      await page.locator("main").evaluate((el) => {
+        el.setAttribute("class", "field-box");
+      });
+      const box = await look();
+      await page.locator("main").evaluate((el) => {
+        el.removeAttribute("class");
+      });
+      for (const field of LOOKS) {
+        // The class on the form, with a theme that leaves the look out.
+        await theme.evaluate((el, css) => (el.textContent = css), themed());
+        await page.locator("main").evaluate((el, f) => {
+          el.setAttribute("class", `field-${f}`);
+        }, field);
+        const byClass = await look();
+        // The theme alone.
+        await page.locator("main").evaluate((el) => {
+          el.removeAttribute("class");
+        });
+        await theme.evaluate((el, css) => (el.textContent = css), themed(field));
+        expect(await look(), `${design} ${mode} ${field}`).toEqual(byClass);
+        // A look on the form still wins over the theme's.
+        await page.locator("main").evaluate((el) => {
+          el.setAttribute("class", "field-box");
+        });
+        expect(await look(), `${design} ${mode} ${field}: a form's look wins`).toEqual(box);
+        await page.locator("main").evaluate((el) => {
+          el.removeAttribute("class");
+        });
+      }
+      // A style can wear a look of its own; the others keep the theme's.
+      await theme.evaluate(
+        (el, [css]) => (el.textContent = css!),
+        [themed("underline", { [design]: { field: "filled" } })],
+      );
+      await page.locator("main").evaluate((el) => {
+        el.setAttribute("class", "field-filled");
+      });
+      const filled = await look();
+      await page.locator("main").evaluate((el) => {
+        el.removeAttribute("class");
+      });
+      expect(await look(), `${design} ${mode}: its own look`).toEqual(filled);
+    }
+  });
+
+test("a theme with no field look writes nothing about fields", () => {
+  expect(themed()).not.toContain("--ab-field-");
+  expect(themed("box")).toBe(themed());
+});
