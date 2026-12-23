@@ -172,7 +172,7 @@
 
     position: fixed;
     inset: auto;
-    inset-block-start: calc(var(--ab-navbar-height, 4rem) + var(--ab-gap-related));
+    inset-block-start: calc(var(--ab-navbar-height) + var(--ab-gap-related));
     inset-inline: var(--ab-gap-group);
     inline-size: auto;
     block-size: auto;
@@ -324,16 +324,20 @@
     }
     /* A mega menu's panel lines up with the bar, under it. */
     .navbar-mega-panel:where(:popover-open) {
+      /* The bottom of the bar and its height, for the panel and for its place in a narrow bar. */
+      --ab-private-navbar-below: anchor(end, 0px);
+      --ab-private-navbar-tall: anchor-size(block, var(--ab-navbar-height));
+
       position-anchor: --ab-navbar;
-      inset-block-start: calc(anchor(end, 0px) + var(--ab-gap-related));
+      inset-block-start: calc(var(--ab-private-navbar-below) + var(--ab-gap-related));
       inset-inline-start: anchor(start, var(--ab-gap-group));
       inset-inline-end: anchor(end, var(--ab-gap-group));
-      max-block-size: calc(100dvb - anchor-size(block, 4rem) - var(--ab-space) * 4);
+      max-block-size: calc(100dvb - var(--ab-private-navbar-tall) - var(--ab-space) * 4);
     }
     /* In a narrow bar, where the opened menu is. */
     @container ab-navbar (inline-size < 40rem) {
       .navbar-mega-panel:where(:popover-open) {
-        inset-block-start: calc(anchor(end, 0px) + var(--ab-space) * 2);
+        inset-block-start: calc(var(--ab-private-navbar-below) + var(--ab-space) * 2);
         inset-inline: calc(var(--ab-space) * 2);
       }
     }
