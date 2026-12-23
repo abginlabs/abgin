@@ -766,7 +766,11 @@ ${nestedSurfaceCss(material, false)}
 ${glassSlotRules(material)}`;
 }
 
-/** Lightning CSS pass for the release targets; warnings fail the build. */
+/**
+ * Lightning CSS pass for the release targets; warnings fail the build. What it writes keeps every color as oklch()
+ * (AGENTS.md, "Colors are oklch()"): Lightning CSS writes `transparent` as a hex of four zeros, which goes back to the
+ * keyword, and any other color that is not oklch() fails the build.
+ */
 export function lower(code: string, filename: string, minify = false): string {
   const result = transform({
     filename,
@@ -776,7 +780,30 @@ export function lower(code: string, filename: string, minify = false): string {
     errorRecovery: false,
   });
   if (result.warnings.length) throw new Error(`${filename}: ${result.warnings.map((w) => w.message).join("; ")}`);
-  return result.code.toString();
+  const css = result.code.toString().replace(/#0000(?![\da-f])/gi, "transparent");
+  onlyOklch(css, filename);
+  return css;
+}
+
+/** Fails on a color in built CSS that is not oklch(): a hex, rgb(), hsl(), hwb() or a named color. Keywords such as
+    `transparent` and `currentColor` stay. */
+export function onlyOklch(css: string, filename: string): void {
+  const found = new Set<string>();
+  transform({
+    filename,
+    code: Buffer.from(css),
+    errorRecovery: false,
+    visitor: {
+      Color(color) {
+        // A system color, such as Field, is a keyword: it stays.
+        if (typeof color !== "object") return;
+        const c = color as { type: string; r?: number; g?: number; b?: number; alpha?: number };
+        if (c.type === "rgb" && c.r === 0 && c.g === 0 && c.b === 0 && c.alpha === 0) return;
+        if (["rgb", "hsl", "hwb"].includes(c.type)) found.add(JSON.stringify(color));
+      },
+    },
+  });
+  if (found.size) throw new Error(`${filename}: every color is oklch(), and these are not: ${[...found].join(", ")}`);
 }
 
 /** The classes a stylesheet defines, in alphabetical order. */
