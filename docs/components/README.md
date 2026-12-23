@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 49 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 54 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
