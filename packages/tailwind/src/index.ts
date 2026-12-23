@@ -23,12 +23,11 @@ export interface AbginTailwindOptions {
    */
   readonly themes?: readonly string[] | string;
   /**
-   * Theme files of your own to add (`@abgin/css/theme.schema.json`), as a list or a comma-separated string of paths,
-   * relative to where the build runs: `theme-file: "./brand.theme.json"` adds `data-theme="brand"`.
+   * Theme files of your own to add (`@abgin/css/theme.schema.json`), one or a list, as JSON: `{ themeFile: brand }`
+   * after `import brand from "./brand.theme.json" with { type: "json" }` adds `data-theme="brand"`. Options written in
+   * CSS can't hold one: put the plugin in a file of your own and load that (THEMES.md).
    */
-  readonly "theme-file"?: readonly string[] | string;
-  /** The same as `theme-file`, for options written in JavaScript. */
-  readonly themeFile?: readonly string[] | string;
+  readonly themeFile?: object | readonly object[];
   /** A class prefix, as `@abgin/css` applies it (`ab-` -> `.ab-btn`, `[data-ab-theme]`). Default: none. */
   readonly prefix?: string;
 }
@@ -147,8 +146,8 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     base.push(...theme.base);
   }
   // A theme file of your own comes last, so it wins over a ready-made one.
-  const files = options["theme-file"] ?? options.themeFile ?? [];
-  base.push(...themeFileStyles((typeof files === "string" ? files.split(/\s*,\s*/) : [...files]).filter(Boolean)));
+  const files = options.themeFile ?? [];
+  base.push(...themeFileStyles(Array.isArray(files) ? files : [files]));
   return prefixed({ base, components: rules(entries) }, prefix);
 }
 

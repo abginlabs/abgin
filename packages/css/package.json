@@ -23,16 +23,13 @@
   "sideEffects": [
     "*.css"
   ],
-  "bin": {
-    "abgin-theme": "./bin/abgin-theme.js"
-  },
   "exports": {
     ".": "./dist/standard.css",
     "./standard.css": "./dist/standard.css",
     "./layers.css": "./dist/layers.css",
     "./tokens.css": "./dist/tokens.css",
     "./themes/*.css": "./dist/themes/*.css",
-    "./themes/*.theme.json": "./themes/*.theme.json",
+    "./themes/*.theme.json": "./dist/themes/*.theme.json",
     "./base.css": "./dist/base.css",
     "./prose.css": "./dist/prose.css",
     "./background.css": "./dist/background.css",
@@ -50,11 +47,7 @@
       "types": "./dist/theme-file.d.ts",
       "default": "./dist/theme-file.js"
     },
-    "./theme-build": {
-      "types": "./dist/theme-build.d.ts",
-      "default": "./dist/theme-build.js"
-    },
-    "./theme.schema.json": "./theme.schema.json",
+    "./theme.schema.json": "./dist/theme.schema.json",
     "./classes.json": "./dist/classes.json",
     "./components.json": "./dist/components.json",
     "./surfaces.json": "./dist/surfaces.json",
@@ -65,9 +58,6 @@
   "files": [
     "dist",
     "src",
-    "theme.schema.json",
-    "themes",
-    "bin",
     "README.md",
     "LICENSE"
   ],

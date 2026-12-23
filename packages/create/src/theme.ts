@@ -1,23 +1,19 @@
-// `@abgin/css/theme-build`: a theme file as CSS, in Node, for a build or a script. The ready-made themes of @abgin/css
-// are there to extend, and the tokens are its own. The `abgin-theme` command (bin/abgin-theme.js) runs this.
-//
-//   import { buildTheme } from "@abgin/css/theme-build";
-//   writeFileSync("brand.css", buildTheme("brand.theme.json"));
-
-/// <reference types="node" />
+// `@abgin/create/theme`: a theme file as CSS, in Node, for a build or a script. The ready-made themes of @abgin/css are
+// there to extend, and the tokens are those of the @abgin/css installed. The `abgin-theme` command runs this. In a
+// script: `writeFileSync("brand.css", buildTheme("brand.theme.json"))`.
 
 import { readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import type { TokenData } from "./theme.ts";
-import { ThemeFileError, themeFromFile, type ThemeFile, type ThemeFileCssOptions } from "./theme-file.ts";
+import type { TokenData } from "@abgin/css/theme";
+import { ThemeFileError, themeFromFile, type ThemeFile, type ThemeFileCssOptions } from "@abgin/css/theme-file";
 
-/** The package's own folder, from src (in the repository) or from dist (installed). */
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+/** The built files of the @abgin/css installed. */
+const CSS = join(dirname(createRequire(import.meta.url).resolve("@abgin/css/package.json")), "dist");
 
 /** The ready-made themes of @abgin/css, by name, as theme files. */
 export function readyThemes(): Record<string, ThemeFile> {
-  const dir = join(ROOT, "themes");
+  const dir = join(CSS, "themes");
   return Object.fromEntries(
     readdirSync(dir)
       .filter((name) => name.endsWith(".theme.json"))
@@ -30,7 +26,7 @@ export function readyThemes(): Record<string, ThemeFile> {
 
 /** The tokens and rules of @abgin/css (`@abgin/css/tokens.json`). */
 export function tokenData(): TokenData {
-  return JSON.parse(readFileSync(join(ROOT, "dist", "tokens.json"), "utf8")) as TokenData;
+  return JSON.parse(readFileSync(join(CSS, "tokens.json"), "utf8")) as TokenData;
 }
 
 /**

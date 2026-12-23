@@ -5,6 +5,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { selectComponents, styles } from "../src/index.ts";
 import { build } from "./compile.ts";
@@ -161,18 +162,30 @@ describe("@abgin/tailwind", () => {
   });
 
   it("adds a theme file of your own, after the ready-made themes, and says what is wrong in one", async () => {
+    // As THEMES.md shows it: a plugin file of your own that imports the theme file, loaded with @plugin.
     const dir = mkdtempSync(join(tmpdir(), "abgin-tailwind-"));
-    const file = join(dir, "brand.theme.json").replaceAll("\\", "/");
-    writeFileSync(file, JSON.stringify({ name: "brand", extends: "zarin", radius: { box: "1.5rem" } }));
-    const out = await build(css(`themes: zarin; theme-file: "${file}"; prefix: "ab-";`), ["ab-btn"]);
+    const brand = { name: "brand", extends: "zarin", radius: { box: "1.5rem" } };
+    writeFileSync(join(dir, "brand.theme.json"), JSON.stringify(brand));
+    const plugin = join(dir, "abgin.mjs");
+    writeFileSync(
+      plugin,
+      `import abgin from ${JSON.stringify(pathToFileURL(join(import.meta.dirname, "..", "dist", "index.js")).href)};
+import brand from "./brand.theme.json" with { type: "json" };
+export default abgin({ themes: "zarin", themeFile: brand, prefix: "ab-" });`,
+    );
+    const out = await build(
+      css().replace('@plugin "@abgin/tailwind"', `@plugin ${JSON.stringify(plugin.replaceAll("\\", "/"))}`),
+      ["ab-btn"],
+    );
     expect(out).toContain('[data-ab-theme="brand-dark"]');
     expect(out).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*(@layer [^{]+\{\s*)*\[data-ab-theme="brand"\]/);
     expect(out).toContain("--ab-theme-radius-box: 1.5rem;");
     expect(out.lastIndexOf('[data-ab-theme="brand"]')).toBeGreaterThan(out.lastIndexOf('[data-ab-theme="zarin"]'));
-    expect(styles({ themeFile: [file] }).base.length).toBe(styles({}).base.length + 1);
-    writeFileSync(file, JSON.stringify({ name: "brand", depth: 9, extends: "zarin" }));
-    expect(() => styles({ "theme-file": file })).toThrow(
-      /@abgin\/tailwind: .*brand\.theme\.json has 1 problem:\n- depth: 9/,
+    expect(styles({ themeFile: [brand, { name: "two", light: { primary: "#1853c6" } }] }).base.length).toBe(
+      styles({}).base.length + 2,
+    );
+    expect(() => styles({ themeFile: { name: "brand", depth: 9, extends: "zarin" } })).toThrow(
+      /@abgin\/tailwind: the theme file "brand" has 1 problem:\n- depth: 9/,
     );
   });
 

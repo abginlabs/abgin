@@ -4,7 +4,7 @@ A theme is one small JSON file. Give it a name and one color, and Abgin works ou
 
 ```json
 {
-  "$schema": "https://abgin.dev/schemas/theme.schema.json",
+  "$schema": "./node_modules/@abgin/css/dist/theme.schema.json",
   "name": "ocean",
   "light": { "primary": "#0a84ff" }
 }
@@ -13,7 +13,7 @@ A theme is one small JSON file. Give it a name and one color, and Abgin works ou
 Turn it into CSS, load that after the Abgin stylesheets, and set the name where it should show:
 
 ```sh
-npx abgin-theme ocean.theme.json -o ocean.css
+npx -p @abgin/create abgin-theme ocean.theme.json -o ocean.css
 ```
 
 ```html
@@ -29,7 +29,7 @@ A fuller file sets more colors and the dials every style follows:
 
 ```json
 {
-  "$schema": "https://abgin.dev/schemas/theme.schema.json",
+  "$schema": "./node_modules/@abgin/css/dist/theme.schema.json",
   "name": "ocean",
   "label": "Ocean",
   "light": {
@@ -54,14 +54,17 @@ Your editor checks the file as you type when it names the schema (`$schema`). Th
 
 | Where | How |
 |---|---|
-| A command | `npx abgin-theme ocean.theme.json -o ocean.css`. `--check` only checks the file |
-| A build script | `buildTheme("ocean.theme.json")` from `@abgin/css/theme-build` returns the CSS |
-| Tailwind | `@plugin "@abgin/tailwind" { theme-file: "./ocean.theme.json"; }` |
+| A command | `npx -p @abgin/create abgin-theme ocean.theme.json -o ocean.css`. `--check` only checks the file |
+| A build script | `buildTheme("ocean.theme.json")` from `@abgin/create/theme` returns the CSS |
+| Tailwind | `abgin({ themeFile: ocean })` in a plugin file of your own, loaded with `@plugin` |
 | A browser | `applyTheme(file, tokens)` from `@abgin/css/theme-file` puts it on the page |
+
+The command and the build call come with `@abgin/create`, the one Abgin package that runs in Node; `@abgin/css` and
+`@abgin/tailwind` read no files, so they work in a browser too.
 
 ```js
 // A build script
-import { buildTheme } from "@abgin/css/theme-build";
+import { buildTheme } from "@abgin/create/theme";
 import { writeFileSync } from "node:fs";
 writeFileSync("ocean.css", buildTheme("ocean.theme.json"));
 ```
@@ -73,6 +76,23 @@ import tokens from "@abgin/css/tokens.json" with { type: "json" };
 applyTheme(await (await fetch("/ocean.theme.json")).json(), tokens);
 document.documentElement.dataset.theme = "ocean";
 ```
+
+In the browser, a theme that `extends` a ready-made one needs it: pass it as `{ themes: { zarin } }`, from
+`@abgin/css/themes/zarin.theme.json`.
+
+```js
+// abgin.js, a plugin file of your own, next to your CSS
+import abgin from "@abgin/tailwind";
+import ocean from "./ocean.theme.json" with { type: "json" };
+export default abgin({ themeFile: ocean });
+```
+
+```css
+@plugin "./abgin.js";
+```
+
+The plugin takes any of its other options there too, such as `themes: "zarin"` or `prefix: "ab-"`, and a list of theme
+files.
 
 A wrong file says what is wrong, where, and what is allowed, and changes nothing:
 

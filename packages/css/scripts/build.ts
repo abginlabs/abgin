@@ -931,6 +931,10 @@ export function buildCss(): BuildOutput {
     "components.json",
     `${JSON.stringify({ version: 1, components: components.map((c) => publish(c.meta, free)) }, null, 2)}\n`,
   );
+  // The theme file's schema and the ready-made theme files, as they are: what a theme file may extend or start from.
+  files.set("theme.schema.json", readFileSync(join(ROOT, "theme.schema.json"), "utf8"));
+  for (const name of readdirSync(join(ROOT, "themes")).filter((n) => n.endsWith(".theme.json")))
+    files.set(`themes/${name}`, readFileSync(join(ROOT, "themes", name), "utf8"));
   files.set(
     "tokens.json",
     `${JSON.stringify(
