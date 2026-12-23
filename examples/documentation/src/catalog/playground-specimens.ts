@@ -993,6 +993,41 @@ ${SCROLL}`,
     css: `[aria-label="Mixer"] { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: start; }`,
     states: { disabled: disabled("input") },
   },
+  "look-switch": {
+    hint: "Choose a style, colors, and light or dark: this side of the card changes. With the switch on, it follows the device. Only the styles and colors the page has are offered.",
+    height: 360,
+    html: `<form class="look-switch" data-look-switch aria-label="Look">
+  <fieldset class="field" data-look="style">
+    <legend class="field-label">Style</legend>
+    <div class="chip-group">
+      <label class="chip"><input type="radio" name="style" value="standard" /> Standard</label>
+      <label class="chip"><input type="radio" name="style" value="glass" /> Glass</label>
+      <label class="chip"><input type="radio" name="style" value="neumorphism" /> Neumorphism</label>
+      <label class="chip"><input type="radio" name="style" value="clay" /> Clay</label>
+      <label class="chip"><input type="radio" name="style" value="jelly" /> Jelly</label>
+      <label class="chip"><input type="radio" name="style" value="skeuo" /> Skeuo</label>
+    </div>
+  </fieldset>
+  <fieldset class="field" data-look="colors">
+    <legend class="field-label">Colors</legend>
+    <div class="chip-group">
+      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> The style's own</label>
+      <label class="chip"><input type="radio" name="colors" value="clay" /> <span class="look-switch-swatch"></span> Clay</label>
+      <label class="chip"><input type="radio" name="colors" value="jelly" /> <span class="look-switch-swatch"></span> Jelly</label>
+      <label class="chip"><input type="radio" name="colors" value="skeuo" /> <span class="look-switch-swatch"></span> Skeuo</label>
+    </div>
+  </fieldset>
+  <fieldset class="field">
+    <legend class="field-label">Light or dark</legend>
+    <div class="look-switch-mode">
+      <button type="button" class="btn btn-circle btn-ghost" aria-pressed="false" aria-label="Dark" data-look="dark">
+        <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span></span>
+      </button>
+      <label class="field-inline"><input class="toggle" type="checkbox" role="switch" switch data-look="system" /><span class="field-label">Same as the device</span></label>
+    </div>
+  </fieldset>
+</form>`,
+  },
   link: {
     html: `<p>Read the <a class="link" href="#">terms</a> before you sign.</p>`,
     states: {

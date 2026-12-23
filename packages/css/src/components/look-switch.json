@@ -1,0 +1,14 @@
+{
+  "name": "look-switch",
+  "base": "look-switch",
+  "category": "navigation",
+  "native": "a <form> of fieldsets: radio buttons for the style and the colors, and a button and a switch for light and dark",
+  "optional": true,
+  "parts": ["swatch", "mode"],
+  "modifiers": {},
+  "exceptions": {
+    "color": "It shows the colors a visitor can choose, each in its own dot; its controls take their own colors.",
+    "size": "Its chips, its button and its switch take their own sizes."
+  },
+  "surfaces": []
+}

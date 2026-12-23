@@ -10,6 +10,7 @@
 
 import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
+import { startLook } from "@abgin/styles/look";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
@@ -41,6 +42,7 @@ import {
   fieldLookDial,
   colorsDial,
   schemeOf,
+  loadThemes,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 import {
@@ -936,6 +938,18 @@ scope.listen(sections, "submit", (event) => {
 });
 // Copy buttons copy, and say so.
 mountClipboard(document, scope);
+// A look switcher changes its side of the card. It offers the color families, so the page has them.
+const looks = new WeakSet<HTMLFormElement>();
+const startLooks = (): void => {
+  const forms = [...sections.querySelectorAll<HTMLFormElement>("form.look-switch")].filter((f) => !looks.has(f));
+  if (forms.length) loadThemes(document);
+  for (const form of forms) {
+    looks.add(form);
+    startLook(form);
+  }
+};
+startLooks();
+new MutationObserver(startLooks).observe(sections, { childList: true, subtree: true });
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
   // The address may name a component: go there once the page is drawn.
