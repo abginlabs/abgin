@@ -330,8 +330,9 @@
 
       position-anchor: --ab-navbar;
       inset-block-start: calc(var(--ab-private-navbar-below) + var(--ab-gap-related));
-      inset-inline-start: anchor(start, var(--ab-gap-group));
-      inset-inline-end: anchor(end, var(--ab-gap-group));
+      /* self-: the panel's own direction, so a right-to-left bar in a left-to-right page lines up too. */
+      inset-inline-start: anchor(self-start, var(--ab-gap-group));
+      inset-inline-end: anchor(self-end, var(--ab-gap-group));
       max-block-size: calc(100dvb - var(--ab-private-navbar-tall) - var(--ab-space) * 4);
     }
     /* In a narrow bar, where the opened menu is. */
