@@ -173,4 +173,20 @@
     --ab-swap-out: var(--ab-swap-theme-out, translateY(110%) rotate(calc(90deg * var(--ab-direction-sign))));
     --ab-swap-in: var(--ab-swap-theme-in, translateY(110%) rotate(calc(-45deg * var(--ab-direction-sign))));
   }
+
+  /* Something that passes over the swap once, coming and going in a fade, for a style that draws one on its free
+     ::after as the swap turns on, such as a band of light. The swap itself runs it on nothing. */
+  @keyframes ab-swap-pass {
+    from {
+      opacity: 0;
+      translate: -70% 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 70% 0;
+    }
+  }
 }
