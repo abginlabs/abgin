@@ -2,6 +2,9 @@
 // prefix, the component selection, glass, the cascade layers, and explicit inclusion with `@source inline()`. That the
 // output draws what @abgin/css draws is tested in the browsers (tests/browser/tailwind.e2e.ts).
 
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { selectComponents, styles } from "../src/index.ts";
 import { build } from "./compile.ts";
@@ -155,6 +158,22 @@ describe("@abgin/tailwind", () => {
     expect(prefixed).not.toMatch(/\[data-style=|[^-]\.btn\b/);
     expect(() => styles({ languages: "clay, glass, jelly, neumorphism, skeuo" })).not.toThrow();
     expect(() => styles({ languages: "clay, neon" })).toThrow(/known: glass, clay, jelly, neumorphism, skeuo/);
+  });
+
+  it("adds a theme file of your own, after the ready-made themes, and says what is wrong in one", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "abgin-tailwind-"));
+    const file = join(dir, "brand.theme.json").replaceAll("\\", "/");
+    writeFileSync(file, JSON.stringify({ name: "brand", extends: "zarin", radius: { box: "1.5rem" } }));
+    const out = await build(css(`themes: zarin; theme-file: "${file}"; prefix: "ab-";`), ["ab-btn"]);
+    expect(out).toContain('[data-ab-theme="brand-dark"]');
+    expect(out).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*(@layer [^{]+\{\s*)*\[data-ab-theme="brand"\]/);
+    expect(out).toContain("--ab-theme-radius-box: 1.5rem;");
+    expect(out.lastIndexOf('[data-ab-theme="brand"]')).toBeGreaterThan(out.lastIndexOf('[data-ab-theme="zarin"]'));
+    expect(styles({ themeFile: [file] }).base.length).toBe(styles({}).base.length + 1);
+    writeFileSync(file, JSON.stringify({ name: "brand", depth: 9, extends: "zarin" }));
+    expect(() => styles({ "theme-file": file })).toThrow(
+      /@abgin\/tailwind: .*brand\.theme\.json has 1 problem:\n- depth: 9/,
+    );
   });
 
   it("adds a ready-made theme of @abgin/css by name, after the tokens it sets", async () => {
