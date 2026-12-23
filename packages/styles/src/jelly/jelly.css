@@ -197,31 +197,27 @@
     --jl-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
   }
 
-  /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none). --jl-height
-     says how strongly it glows on the page: a hover raises it, a press brings it down. */
+  /* A piece of jelly, built on the element from its own color (--jl-tone; clear jelly when it has none): every control,
+     a new one too, and the other things you press. --jl-height says how strongly it glows on the page: a hover raises
+     it, a press brings it down. */
   [data-style="jelly"]
     :where(
-      .btn:not(.btn-ghost, .btn-link),
+      :--control:not(.btn-ghost, .btn-link),
       .fab,
       .chip,
       .tile,
-      .checkbox,
-      .radio,
       .tab,
       .badge,
       .avatar,
       .stepper-button,
       .btn-bead,
-      .toggle,
       .tabbar-badge,
       .indicator-item,
-      .range,
       .knob-input,
       .progress,
       .pagination :is(a, button)
     ),
-  [data-style="jelly"] :where(.toggle, .segmented, .tabbar)::before,
-  [data-style="jelly"] :where(.tabs-indicator) {
+  [data-style="jelly"] :where(.toggle, .segmented, .tabbar)::before {
     /* A control's own fill and height, from the Look Contract; a disabled one casts no glow. */
     --jl-tone: var(--ab-part-fill, var(--jl-clear));
     --jl-height: var(--ab-lift, 1);
@@ -682,22 +678,18 @@
     );
   }
 
-  /* Big panels carry the faint gloss on top. Weaker than any patch, so a panel that paints its own face keeps it. */
+  /* Big panels carry the faint gloss on top: every container and overlay, a new one too. Fields, alerts and the small
+     floating overlays keep their own look, as do bars but the navbar and the toolbar. Weaker than any patch, so a panel
+     that paints its own face keeps it. */
   [data-style="jelly"]
     :where(
-      .card,
-      .stat,
-      .modal-box,
-      .sheet,
-      .drawer,
-      .toast,
-      .list,
-      .menu,
+      :--container:not(.input, .select, .textarea, .alert),
+      :--overlay:not(.dropdown-menu, .popover, .tooltip),
       .navbar,
       .toolbar,
-      .command,
-      .accordion,
-      .table
+      .stat,
+      .list,
+      .menu
     ) {
     background-image: var(--jl-sheen-wide);
   }

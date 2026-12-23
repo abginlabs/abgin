@@ -174,6 +174,10 @@ fill now and when it is off), `--ab-part-color`, `--ab-part-text`, the numbers `
 `tests/samples` has a sample component and a tiny style that only fills the roles; `tests/browser/samples.e2e.ts`
 builds your style with them and checks that the sample's parts get your values.
 
+Write what your material draws on the role, never on a list of components: `:--control`, not `.btn, .checkbox`. An
+existing component that should look different from the rest of its role goes in a `:not()` of that rule, with a
+comment that says why; a new component then gets your material with no edit.
+
 **Same job, same look.** Chosen, on, danger, disabled, read-only and new look the same in every component of your
 style, and never by color or by depth alone. Take them from
 [the states table](spec/COMPONENT_STANDARD.md#25-states).

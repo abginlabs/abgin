@@ -298,12 +298,19 @@ Done:
   checks both. A control tells the style about itself as the button does: `--ab-part-fill`, `--ab-part-fill-off`,
   `--ab-part-color`, `--ab-part-text`, `--ab-part-vivid`, `--ab-part-on`, `--ab-part-off`, and how high it stands,
   `--ab-lift`, from the `--ab-control-lift` slots.
+- **A new component gets the whole material of its role.** The styles work out what used to sit on lists of components
+  written by hand on the roles instead: the press, puff, jelly and key of every control, the sheen, plate and squircle
+  corners of every container, overlay and bar. Glass gives a control without a patch its glass from the control
+  surface slots (`--ab-surface-control-fill`, `-shadow`, `-backdrop`), as it does for bars and overlays. An existing
+  component that looked different from its role keeps its look, named in a `:not()` of the role's rule (fields,
+  alerts and small floating overlays in Clay and Jelly, for example); a computed-style diff of every component in the
+  gallery and on the test sheets, in all five styles, light and dark, showed no change. The sample test checks each
+  role, its slots and what the style draws on it, against a component already in that role. No style fills the text
+  role yet, so the sample has no text part.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 
 Left:
 
-- **The depth of a new control.** The sample shows that a new control gets the fill of every style but not the face,
-  the depth or the travel of Neumorphism, Clay, Jelly and Skeuo, which work them out on a list of components written by
-  hand, nor Glass's, which draws each control in a patch. Moving those lists to `:--control` closes it; the test lists
-  each of the five as a gap and fails once one is closed, so the list stays true.
+- **Size limits.** The move made 35 sizes larger than their limits, Glass's whole style has no limit yet, and the core
+  and largest slice of each style (section 6) have none. They wait for the maintainer, who sets every limit.

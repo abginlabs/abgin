@@ -119,13 +119,13 @@
     --ab-elevation-4: var(--nm-raise-lg);
   }
 
-  /* Things you press. Their shadow and their face are built from --nm-depth, so a press sinks in smoothly instead of
+  /* Things you press, every control and a new one too. Their shadow and their face are built from --nm-depth, so a press sinks in smoothly instead of
      jumping from raised to pressed. Always four shadows in the same order: two outside (shade away from the light,
      light toward it), which grow with the height, and two inside, which grow with the depth; the ones not in use
      shrink to nothing. A patch sets how high (--nm-lift) and how deep (--nm-dip) its thing goes and the depth of each
      state, and can give the shadows other colors (--nm-press-lo, --nm-press-hi, --nm-dip-lo, --nm-dip-hi). Built on
      the element itself, because the depth is its own. */
-  [data-style="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)),
+  [data-style="neumorphism"] :is(:--control, .chip, .tab, .tile, .pagination :is(a, button)),
   [data-style="neumorphism"] :is(.toggle, .segmented)::before {
     --nm-lift: 4px;
     /* A solid colored control, a jewel, sinks a little deeper. */
@@ -166,7 +166,7 @@
     --nm-depth-move: --nm-depth calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
       var(--nm-depth-delay);
   }
-  [data-style="neumorphism"] :is(.btn, .checkbox, .radio, .chip, .tab, .tile, .pagination :is(a, button)):active {
+  [data-style="neumorphism"] :is(:--control, .chip, .tab, .tile, .pagination :is(a, button)):active {
     --nm-depth-delay: 0s;
   }
 

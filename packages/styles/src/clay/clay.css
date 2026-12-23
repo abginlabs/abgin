@@ -212,30 +212,25 @@
     );
   }
 
-  /* Big slabs carry the wide sheen. Weaker than any patch, so a slab that paints its own face keeps it. */
+  /* Big slabs carry the wide sheen: every container and overlay, a new one too. Fields, alerts and the small floating
+     overlays keep their own look, as do bars but the navbar and the toolbar. Weaker than any patch, so a slab that
+     paints its own face keeps it. */
   [data-style="clay"]
     :where(
-      .card,
-      .stat,
-      .modal-box,
-      .sheet,
-      .drawer,
-      .toast,
-      .list,
-      .menu,
+      :--container:not(.input, .select, .textarea, .alert),
+      :--overlay:not(.dropdown-menu, .popover, .tooltip),
       .navbar,
       .toolbar,
-      .command,
-      .accordion,
-      .table
+      .stat,
+      .list,
+      .menu
     ) {
     background-image: var(--cl-sheen-wide);
   }
 
-  /* Things you press: a puff built on the element, from its own color (--cl-tone), so the shadow under a violet pill is
+  /* Things you press, every control and a new one too: a puff built on the element, from its own color (--cl-tone), so the shadow under a violet pill is
      violet. --cl-height says how high it floats; a press brings it down, a hover lifts it a little. */
-  [data-style="clay"]
-    :is(.btn:not(.btn-ghost, .btn-link), .chip, .tile, .checkbox, .radio, .tab, .pagination :is(a, button)),
+  [data-style="clay"] :is(:--control:not(.btn-ghost, .btn-link), .chip, .tile, .tab, .pagination :is(a, button)),
   [data-style="clay"] :is(.toggle, .segmented)::before {
     /* A control's own fill and height, from the Look Contract: a toggle that is on keeps the tone of its off fill. */
     --cl-tone: var(--ab-part-fill-off, var(--cl-white));
@@ -560,30 +555,22 @@
     --ab-surface-field-cell-cast: var(--cl-drop);
   }
 
-  /* Squircle corners where the browser draws them: smoother than round, as clay is. Pills and round things stay round. */
+  /* Squircle corners where the browser draws them: smoother than round, as clay is, on every container, overlay and
+     bar, a new one too. Pills and round things stay round, and a few keep the round corners they had. */
   @supports (corner-shape: squircle) {
     [data-style="clay"]
       :is(
+        :--container:not(.input, .select, .accordion),
+        :--overlay:not(.dropdown-menu, .popover, .tooltip),
+        :--bar:not(.tabs-list, .segmented),
         .btn-square,
-        .card,
         .tile,
-        .alert,
-        .textarea,
         .menu,
-        .modal-box,
-        .sheet,
-        .drawer,
-        .toast,
-        .navbar,
-        .tabbar,
-        .toolbar,
         .list,
-        .table,
         .stat,
         .kbd,
         .avatar:not(.avatar-circle),
-        .list-leading,
-        .command
+        .list-leading
       ) {
       corner-shape: squircle;
     }

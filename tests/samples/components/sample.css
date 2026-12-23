@@ -7,11 +7,13 @@
     display: grid;
     gap: var(--ab-gap-related);
     padding: var(--ab-gap-group);
-    border: var(--ab-border-width) solid
-      var(--ab-container-edge-color, var(--ab-surface-container-edge, var(--ab-color-border)));
-    border-radius: var(--ab-radius-container);
-    background-color: var(--ab-container-fill-color, var(--ab-surface-container-fill, var(--ab-color-base-100)));
+    border: var(--ab-border-width) solid var(--ab-surface-container-edge, var(--ab-color-border));
+    border-radius: var(--ab-shape-radius, var(--ab-radius-container));
+    corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
+    background-color: var(--ab-surface-container-fill, var(--ab-color-base-100));
+    background-image: var(--ab-container-face, revert-layer);
     box-shadow: var(--ab-surface-container-shadow, 0 0 transparent);
+    backdrop-filter: var(--ab-surface-container-backdrop,);
     color: var(--ab-color-base-content);
   }
 
@@ -46,6 +48,7 @@
     background-color: var(--ab-private-sample-fill);
     background-image: var(--ab-control-face, none);
     box-shadow: var(--ab-control-depth, var(--ab-surface-control-shadow, 0 0 transparent));
+    backdrop-filter: var(--ab-surface-control-backdrop,);
     color: var(--ab-control-ink, var(--ab-color-neutral-content));
     font: inherit;
   }
