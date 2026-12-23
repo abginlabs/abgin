@@ -94,7 +94,7 @@ test.describe("status dot", () => {
     const [left = 0, right = 0] = await bite();
     expect(left).toBeLessThan(right);
     await page.locator("p").evaluate((p) => {
-      p.dir = "rtl";
+      p.setAttribute("dir", "rtl");
     });
     const [rtlLeft = 0, rtlRight = 0] = await bite();
     expect(rtlRight).toBeLessThan(rtlLeft);
