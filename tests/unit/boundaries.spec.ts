@@ -120,4 +120,21 @@ describe("tools/check-boundaries.ts", () => {
     const missing = workspace(core, { name: "@abgin/core", src });
     expect(checkBoundaries(missing).violations.join("\n")).toMatch(/"imports" field of @abgin\/core does not declare/);
   });
+
+  it("rejects a behavior that reads the style, and lets it read the class prefix", () => {
+    const ui = (src: string): Pkg => ({ name: "@abgin/ui", dependencies: { "@abgin/core": "workspace:*" }, src });
+    const core: Pkg = { name: "@abgin/core", exports: { ".": "./dist/index.js", "./config": "./dist/config.js" } };
+    const reads = [
+      'export const s = (el: Element) => el.closest("[data-style]");\n',
+      "export const s = (el: HTMLElement) => el.dataset.material;\n",
+      "export const s = (el: Element, p: string) => el.getAttribute(`data-${p}design`);\n",
+      'export const jelly = (name: string) => name === "jelly";\n',
+      'import { resolve } from "@abgin/core/config";\nexport const s = resolve;\n',
+    ];
+    for (const src of reads)
+      expect(checkBoundaries(workspace(core, ui(src))).violations.join("\n"), src).toMatch(/a behavior (reads|takes)/);
+    const fine =
+      'import { readPrefix } from "@abgin/core/config";\n// in glass it turns into a lens\nexport const p = readPrefix;\n';
+    expect(checkBoundaries(workspace(core, ui(fine))).violations).toEqual([]);
+  });
 });
