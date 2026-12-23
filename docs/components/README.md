@@ -116,6 +116,7 @@ is `@abgin/css/components.json`.
 | [Input group](input-group.md) | `input-group`, with `input` | `@abgin/css/components/input-group.css`, `@abgin/styles/glass/input-group.css`, `@abgin/ui/input-group` for the buttons and the counter, and `@abgin/ui/input-rules` for password rules |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Look switcher](look-switch.md) | `look-switch` | `@abgin/css/components/look-switch.css`, with [chips](chip.md) and a [swap](swap.md), and `@abgin/styles/look` to switch |
 | [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |
 | [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
 | [Pull to refresh](refresh.md) | `refresh` | `@abgin/css/components/refresh.css`, and `@abgin/ui/refresh` for the pull |
