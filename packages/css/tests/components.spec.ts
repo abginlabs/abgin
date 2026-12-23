@@ -296,14 +296,17 @@ describe("the component registry (D-88)", () => {
 
   it("says which components need JavaScript, as the standard does, and which module has it", () => {
     const standard = readFileSync(new URL("../../../docs/spec/COMPONENT_STANDARD.md", import.meta.url), "utf8");
-    const exportsOf = (pkg: string): string[] =>
-      Object.keys(
-        (
-          JSON.parse(readFileSync(new URL(`../../${pkg}/package.json`, import.meta.url), "utf8")) as {
-            exports: Record<string, unknown>;
-          }
-        ).exports,
-      );
+    const ui = JSON.parse(readFileSync(new URL("../../ui/package.json", import.meta.url), "utf8")) as {
+      exports: Record<string, unknown>;
+    };
+    // The one script outside @abgin/ui: the look switcher's names the styles, which no behavior of @abgin/ui may know
+    // (LOOK_CONTRACT.md section 7), so it is in @abgin/styles. Any other component's script is in @abgin/ui.
+    const OUTSIDE_UI: Readonly<Record<string, readonly [module: string, entry: string, script: string]>> = {
+      "look-switch": ["@abgin/styles/look", "./look", "startLook"],
+    };
+    const styles = JSON.parse(readFileSync(new URL("../../styles/package.json", import.meta.url), "utf8")) as {
+      exports: Record<string, { default?: string }>;
+    };
     const tick = "`";
     for (const c of components) {
       const cell = standard
@@ -318,9 +321,18 @@ describe("the component registry (D-88)", () => {
       const expected = cell === "None" ? "none" : /^Required(?! for)/.test(cell ?? "") ? "required" : "optional";
       expect(c.javascript, c.name).toBe(expected);
       expect(c.module === null, c.name).toBe(expected === "none");
-      // A script of @abgin/ui, or one that names the styles and so is in @abgin/styles, such as the look switcher's.
-      const [, pkg = "", entry = ""] = /^@abgin\/(ui|styles)\/(.+)$/.exec(c.module ?? "") ?? [];
-      if (c.module !== null) expect(exportsOf(pkg), c.name).toContain(`./${entry}`);
+      const outside = OUTSIDE_UI[c.name];
+      if (c.module === null) expect(outside, c.name).toBeUndefined();
+      else if (!outside) expect(Object.keys(ui.exports), c.name).toContain(c.module.replace("@abgin/ui/", "./"));
+      else {
+        const [module, entry, script] = outside;
+        expect(c.module, c.name).toBe(module);
+        // The module is published, and its file really exports the script.
+        const file = styles.exports[entry]?.default;
+        expect(file, c.name).toBeDefined();
+        const code = readFileSync(new URL(`../../styles/${file ?? ""}`, import.meta.url), "utf8");
+        expect(code, c.name).toMatch(new RegExp(String.raw`export (?:async )?function ${script}\b`));
+      }
     }
   });
 
