@@ -64,7 +64,9 @@
   :where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: var(--ab-focus-offset);
-    box-shadow: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    /* The halo alone, for a component that draws a depth of its own and keeps the halo besides it. */
+    --ab-private-focus-halo: 0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo);
+    box-shadow: var(--ab-private-focus-halo);
     animation: ab-focus-in calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 
