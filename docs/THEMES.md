@@ -50,6 +50,17 @@ A fuller file sets more colors and the dials every style follows:
 Your editor checks the file as you type when it names the schema (`$schema`). The schema ships as
 `@abgin/css/theme.schema.json`.
 
+### Simple and Advanced
+
+The theme builder in the playground gives a theme file two ways, and both make the same theme, word for word in CSS:
+
+- **Simple** holds only what you changed. A setting that is the default isn't written, and a theme you started from a
+  ready-made one names it in `extends`, with only what you changed. The colors you didn't set stay worked out.
+- **Advanced** holds every option, ready to edit: every dial, and every color of each mode with its text color and its
+  ink, as Abgin works them out. Where a style keeps its own font or line, it says `"style"`. Its colors count as set.
+
+Open either one in the builder again and you get the theme back.
+
 ## Four ways to turn it on
 
 | Where | How |
@@ -161,7 +172,7 @@ Each mode can hold any of these:
 | `info`, `success`, `warning`, `error` | The colors of messages |
 | `<color>-content` | Text and icons on that color, such as `primary-content` |
 | `muted`, `border`, `border-strong`, `scrim` | Quiet text, the line around a group, the edge of a control, the dim layer behind a dialog |
-| `separator`, `connector` | Optional: the line between things of a group, and the line that joins steps. A color, or another color of the theme with how much of it shows, such as `"primary 13%"` |
+| `separator`, `connector` | Optional: the line between things of a group, and the line that joins steps. A color, another color of the theme with how much of it shows, such as `"primary 13%"`, or `"style"`, the style's own, as when it is left out |
 | `ink` | Optional: how much of the text color each color takes when it is text on the page, from 0 to 1, such as `{ "primary": 0.35 }` |
 
 `base-200` and `base-300` come from `base-100`, text colors come from their color, and the grays take the hue of your
@@ -184,7 +195,7 @@ corners by its own roundness and keeps a floor of its own.
 | `border.strong` | `1px` to `6px` | `2px` | Strong lines |
 | `depth` | `0` to `2` | `1` | How strong shadows are: `0` flat, `2` deep |
 | `noise` | `0` to `1` | `0` | A fine grain over the whole page: its background, cards, and buttons. With a grain, the colors aim higher by what it takes from small text (up to 7%), so text still reads at 4.5:1 |
-| `font.text`, `font.title`, `font.code` | `system`, `rounded`, `serif`, `mono`, or a font list | the style's own | The fonts of text, of titles and headings, and of code and keys |
+| `font.text`, `font.title`, `font.code` | `system`, `rounded`, `serif`, `mono`, `style`, or a font list | `style`: the style's own | The fonts of text, of titles and headings, and of code and keys |
 | `motion.speed` | `0.8` to `2` | `1` | How fast things move. Reduced motion still turns motion off |
 | `glass.opacity` | `0.2` to `0.95` | `0.55` | How much of the glass is opaque |
 | `glass.blur` | `0px` to `40px` | `12px` | How much the page behind the glass is blurred |

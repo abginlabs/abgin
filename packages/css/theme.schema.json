@@ -274,11 +274,11 @@
         },
         "separator": {
           "type": "string",
-          "description": "The line between things of one group. An oklch() color, or another color of the theme with how much of it shows, such as \"primary 13%\"."
+          "description": "The line between things of one group. An oklch() color, another color of the theme with how much of it shows, such as \"primary 13%\", or \"style\" for the style's own."
         },
         "connector": {
           "type": "string",
-          "description": "The line that joins steps. An oklch() color, or another color of the theme with how much of it shows, such as \"primary 13%\"."
+          "description": "The line that joins steps. An oklch() color, another color of the theme with how much of it shows, such as \"primary 13%\", or \"style\" for the style's own."
         },
         "ink": {
           "type": "object",
@@ -405,22 +405,22 @@
     "font": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Fonts: system, rounded, serif, mono, or a font list. Left out, each style keeps its own.",
+      "description": "Fonts: system, rounded, serif, mono, or a font list. Left out or \"style\", each style keeps its own.",
       "properties": {
         "text": {
           "type": "string",
           "description": "Text.",
-          "examples": ["system", "rounded", "serif", "mono", "Inter, sans-serif"]
+          "examples": ["system", "rounded", "serif", "mono", "style", "Inter, sans-serif"]
         },
         "title": {
           "type": "string",
           "description": "Titles and headings.",
-          "examples": ["system", "rounded", "serif", "mono", "Inter, sans-serif"]
+          "examples": ["system", "rounded", "serif", "mono", "style", "Inter, sans-serif"]
         },
         "code": {
           "type": "string",
           "description": "Code and keys.",
-          "examples": ["system", "rounded", "serif", "mono", "Inter, sans-serif"]
+          "examples": ["system", "rounded", "serif", "mono", "style", "Inter, sans-serif"]
         }
       }
     },
