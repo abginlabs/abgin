@@ -89,15 +89,18 @@ function loaded(
       has.add(style);
   }
   const plain = colors(light);
+  const dot = (element: Element): readonly [string, string] => {
+    const css = getComputedStyle(element);
+    return [css.getPropertyValue("--ab-color-primary").trim(), css.getPropertyValue("--ab-color-base-100").trim()];
+  };
   const dots = new Map<string, readonly [string, string]>();
   for (const [family, element] of colored) {
-    if (colors(element) === plain) continue;
-    has.add(family);
-    const css = getComputedStyle(element);
-    dots.set(family, [
-      css.getPropertyValue("--ab-color-primary").trim(),
-      css.getPropertyValue("--ab-color-base-100").trim(),
-    ]);
+    // The colors each style brings are those of its light theme, whatever family the page shows now.
+    if (family === "own") dots.set(family, dot(light));
+    else if (colors(element) !== plain) {
+      has.add(family);
+      dots.set(family, dot(element));
+    }
   }
   probe.remove();
   return { has, dots };
