@@ -22,6 +22,17 @@ number sits on a tile with its word under it, and its digits roll as they change
 </div>
 ```
 
+`autoInit()` starts every countdown on the page, also one that comes in later:
+
+```ts
+import { createScope } from "@abgin/core/lifecycle";
+import { autoInit } from "@abgin/ui/auto";
+
+autoInit(createScope());
+```
+
+Or start it yourself:
+
 ```ts
 import { countdown } from "@abgin/ui/countdown";
 
@@ -34,7 +45,7 @@ English and one in Persian.
 ## Classes
 
 Element: a `<div role="timer">` with a part for each unit, its number and its word. JavaScript:
-`@abgin/ui/countdown`, which you start yourself, as above. `autoInit()` doesn't start it yet.
+`@abgin/ui/countdown`, which `autoInit()` starts by itself, or you start yourself, as above.
 
 | Class | Meaning |
 |---|---|
