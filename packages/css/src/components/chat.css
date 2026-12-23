@@ -34,6 +34,8 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    /* The order of your own bubbles (below) stays inside the chat. */
+    isolation: isolate;
   }
 
   .chat-group {
@@ -90,6 +92,7 @@
     overflow-wrap: anywhere;
   }
   .chat-mine .chat-bubble {
+    position: relative;
     border-color: transparent;
     background-color: var(--ab-chat-mine-fill, var(--ab-color-primary));
     color: var(--ab-chat-mine-ink, var(--ab-color-primary-content));
@@ -110,6 +113,21 @@
   }
   .chat-group:not(.chat-mine) .chat-bubble:where(:not(:nth-last-child(1 of .chat-bubble, .chat-typing))) {
     border-end-start-radius: var(--ab-chat-join);
+  }
+
+  /* In your own run each bubble lies over the shadow of the one after it. A style's soft light around a bubble would
+     otherwise fall over the words of the one before it, white on the main color. */
+  .chat-mine .chat-bubble:nth-last-child(2 of .chat-bubble) {
+    z-index: 1;
+  }
+  .chat-mine .chat-bubble:nth-last-child(3 of .chat-bubble) {
+    z-index: 2;
+  }
+  .chat-mine .chat-bubble:nth-last-child(4 of .chat-bubble) {
+    z-index: 3;
+  }
+  .chat-mine .chat-bubble:nth-last-child(n + 5 of .chat-bubble) {
+    z-index: 4;
   }
 
   /* Is typing: three dots that rise one after another. With reduced motion they stay still. */
