@@ -216,7 +216,10 @@ needed, the engine (24.0 kB), the WebGL 2 backend (11.5 kB), its motion (6.0 kB)
 - **For behaviors:** no behavior reads a style, the shared engine never runs with reduced motion, and the event list matches
   the events the behaviors send.
 - **Screenshots of the gallery** in every style, light and dark, compared before and after each step of the move. The
-  move must not change any look unless we choose to.
+  move must not change any look unless we choose to. `node tools/compare-looks.ts <commit>` does it by hand: it builds
+  that commit beside the repository and this checkout as it is, takes a picture of every component of the gallery in
+  each style, light and dark, on both, and lists every picture that differs, with the changed pixels marked. It is not
+  part of the tests, and its pictures stay out of git, in `artifacts/looks/`.
 - **The Gestalt rules in [AGENTS.md](../AGENTS.md) stay as they are.**
 
 ## 11. The move, step by step
@@ -287,6 +290,7 @@ Done:
   draws on a part with both, or on the component's own pseudo-element without naming it in `own` of a special case.
   Thirteen do, all of them special cases already: the cap of a dial, the grip lines of a switch, the blur behind a
   thumb.
+- **The gallery compared by hand with any commit** (section 10): `node tools/compare-looks.ts <commit>`.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 
