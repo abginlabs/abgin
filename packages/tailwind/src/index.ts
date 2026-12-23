@@ -16,6 +16,11 @@ export interface AbginTailwindOptions {
    * `jelly`, `neumorphism`, `skeuo`. Default: none, so the plugin builds Standard only.
    */
   readonly languages?: readonly string[] | string;
+  /**
+   * Ready-made themes of @abgin/css to add, as a list or a comma-separated string: `clay` adds `data-theme="clay"`
+   * and `"clay-dark"`. Default: none; the built-in light and dark are always in.
+   */
+  readonly themes?: readonly string[] | string;
   /** A class prefix, as `@abgin/css` applies it (`ab-` -> `.ab-btn`, `[data-ab-theme]`). Default: none. */
   readonly prefix?: string;
 }
@@ -125,13 +130,21 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
     }
   }
   entries.push(...data.utilities);
+  // A theme comes after everything that sets tokens, so its values win.
+  const { themes = [] } = options;
+  for (const name of new Set((typeof themes === "string" ? themes.split(/[\s,]+/) : [...themes]).filter(Boolean))) {
+    const theme = data.themes[name];
+    if (!theme)
+      throw new Error(`@abgin/tailwind: unknown theme "${name}" (known: ${Object.keys(data.themes).join(", ")})`);
+    base.push(...theme.base);
+  }
   return prefixed({ base, components: rules(entries) }, prefix);
 }
 
 const colors = Object.fromEntries(data.colors.map((name) => [name, `var(--ab-color-${name})`]));
 
 /**
- * `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass, clay; prefix: "ab-"; }`.
+ * `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass, clay; themes: jelly; prefix: "ab-"; }`.
  */
 const abgin: ReturnType<typeof plugin.withOptions<AbginTailwindOptions>> = plugin.withOptions<AbginTailwindOptions>(
   (options) => (api) => {

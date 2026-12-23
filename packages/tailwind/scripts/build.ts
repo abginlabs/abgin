@@ -363,6 +363,13 @@ const data = {
     ]),
   ),
   utilities: compact(utilities),
+  // The ready-made themes of @abgin/css (themes.json), as base styles: each light and dark one in the tokens layer.
+  themes: Object.fromEntries(
+    (JSON.parse(read("themes.json")) as { themes: { name: string; label: string; css: string }[] }).themes.map((t) => [
+      t.name,
+      { label: t.label, base: globalStyles(parseCss(read(t.css))) },
+    ]),
+  ),
   styles: Object.fromEntries(
     styles.map((style) => [
       style.name,
@@ -418,6 +425,8 @@ export interface Data {
   glassGlobal: Entry[];
   components: Record<string, ComponentData>;
   utilities: Entry[];
+  /** The ready-made themes of @abgin/css, by name. */
+  themes: Record<string, { label: string; base: CssObject[] }>;
   /** The styles of @abgin/styles (preview), by name. */
   styles: Record<string, StyleData>;
 }

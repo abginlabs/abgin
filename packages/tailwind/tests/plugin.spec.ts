@@ -157,6 +157,20 @@ describe("@abgin/tailwind", () => {
     expect(() => styles({ languages: "clay, neon" })).toThrow(/known: glass, clay, jelly, neumorphism, skeuo/);
   });
 
+  it("adds a ready-made theme of @abgin/css by name, after the tokens it sets", async () => {
+    const standard = await build(css(), ["btn"]);
+    expect(standard).not.toContain('data-theme="jelly"');
+    const jelly = await build(css("themes: jelly;"), ["btn"]);
+    expect(jelly).toContain('[data-theme="jelly"]');
+    expect(jelly).toContain('[data-theme="jelly-dark"]');
+    expect(jelly.lastIndexOf('[data-theme="jelly"]')).toBeGreaterThan(jelly.indexOf('[data-theme="dark"]'));
+    const prefixed = await build(css(`themes: jelly; prefix: "ab-";`), ["ab-btn"]);
+    expect(prefixed).toContain('[data-ab-theme="jelly"]');
+    expect(prefixed).not.toContain('[data-theme="jelly"]');
+    expect(() => styles({ themes: "clay, jelly, skeuo" })).not.toThrow();
+    expect(() => styles({ themes: "clay, sunset" })).toThrow(/unknown theme "sunset"/);
+  });
+
   it("emits what a behavior creates with the component that uses it", async () => {
     const out = await build(css(), ["tabs", "tabs-list", "tab"]);
     expect(out).toContain(".tabs-indicator");
