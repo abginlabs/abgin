@@ -16,7 +16,7 @@ sit in one place, so the button never changes size.
 ```
 
 [Try it in the playground](../../examples/documentation/playground.html?component=swap), with a sun and moon switch, a
-menu, play and pause, sound, a heart, and words.
+menu, and words. The gallery of the development playground has play and pause, sound, and a heart too.
 
 ## Classes
 

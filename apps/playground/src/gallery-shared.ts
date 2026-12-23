@@ -6,6 +6,7 @@ import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape 
 import registry from "@abgin/css/components.json" with { type: "json" };
 import themeList from "@abgin/css/themes.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import { HUGEICON_CARDS } from "./gallery-hugeicons.ts";
 import { drawHugeicons } from "./hugeicons.ts";
 import {
   SPECIMENS,
@@ -82,7 +83,9 @@ export const components = (registry.components as readonly Component[])
     c,
     ...Object.keys(SPECIMENS[c.name]?.kinds ?? {}).map((kind) => ({ ...c, name: `${c.name}-${kind}`, of: c.name })),
   ]);
-export const specimenOf = (c: Component): Specimen => (KINDS.get(c.name) ?? SPECIMENS[c.name]) as Specimen;
+/** A card's markup: the docs playground's, or the gallery's own where it draws Hugeicons. */
+export const specimenOf = (c: Component): Specimen =>
+  (KINDS.get(c.name) ?? { ...SPECIMENS[c.name], ...HUGEICON_CARDS[c.name] }) as Specimen;
 /** What a kind of a component is, in a sentence. */
 export const kindAbout = (name: string): string | undefined => KINDS.get(name)?.about;
 /** Bars, shells and phone screens lay out a whole page: each gets a frame of its own. */

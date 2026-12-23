@@ -684,16 +684,16 @@ ${SCROLL}`,
   },
   cutout: {
     hint: "The same picture in each shape. It keeps the width you give it; the shape sets its height.",
-    html: `<ul class="cutout-row" aria-label="Shapes">
-  <li><img class="cutout cutout-circle" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Circle</span></li>
-  <li><img class="cutout cutout-squircle" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Squircle</span></li>
-  <li><img class="cutout cutout-hexagon" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Hexagon</span></li>
-  <li><img class="cutout cutout-diamond" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Diamond</span></li>
-  <li><img class="cutout cutout-flower" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Flower</span></li>
-  <li><img class="cutout cutout-blob" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Blob</span></li>
-  <li><img class="cutout cutout-arch" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Arch</span></li>
+    html: `<ul aria-label="Shapes">
+  <li><span class="cutout cutout-circle" role="img" aria-label="A sunset over hills"></span><span>Circle</span></li>
+  <li><span class="cutout cutout-squircle" role="img" aria-label="A sunset over hills"></span><span>Squircle</span></li>
+  <li><span class="cutout cutout-hexagon" role="img" aria-label="A sunset over hills"></span><span>Hexagon</span></li>
+  <li><span class="cutout cutout-diamond" role="img" aria-label="A sunset over hills"></span><span>Diamond</span></li>
+  <li><span class="cutout cutout-flower" role="img" aria-label="A sunset over hills"></span><span>Flower</span></li>
+  <li><span class="cutout cutout-blob" role="img" aria-label="A sunset over hills"></span><span>Blob</span></li>
+  <li><span class="cutout cutout-arch" role="img" aria-label="A sunset over hills"></span><span>Arch</span></li>
 </ul>`,
-    css: `.cutout-row {
+    css: `[aria-label="Shapes"] {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -703,11 +703,16 @@ ${SCROLL}`,
   padding: 0;
   list-style: none;
 }
-.cutout-row li {
+[aria-label="Shapes"] li {
   display: grid;
   justify-items: center;
   gap: var(--ab-gap-related);
   font-size: var(--ab-text-sm);
+}
+/* The picture of each shape, set as a background: the shape takes any element with a picture. */
+[aria-label="Shapes"] .cutout {
+  inline-size: 5.5rem;
+  background: url("${CUTOUT_PICTURE}") center / cover;
 }`,
   },
   countdown: {
@@ -865,18 +870,18 @@ ${SCROLL}`,
     layout: "page",
     height: 360,
     hint: "It floats in the bottom corner. Press it: three more actions rise out of it, and the plus turns into a cross. Pick start for the other corner.",
-    html: `<ul class="list" aria-label="Notes">
+    html: `<ul class="list" aria-label="Plans">
   <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
   <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
   <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
 </ul>
-<button type="button" class="btn btn-primary btn-circle btn-xl fab" popovertarget="new-note" aria-label="New note">
-  <span class="fab-icon" data-icon="plus-sign" aria-hidden="true"></span>
+<button type="button" class="btn btn-primary btn-circle btn-xl fab" popovertarget="new-item" aria-label="New">
+  <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
 </button>
-<div class="fab-dial" popover id="new-note" role="group" aria-label="New note">
-  <button type="button" class="btn fab-action"><span data-icon="note-edit" aria-hidden="true"></span> Text</button>
-  <button type="button" class="btn fab-action"><span data-icon="camera-01" aria-hidden="true"></span> Photo</button>
-  <button type="button" class="btn fab-action"><span data-icon="mic-01" aria-hidden="true"></span> Voice</button>
+<div class="fab-dial" popover id="new-item" role="group" aria-label="New">
+  <button type="button" class="btn fab-action"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
+  <button type="button" class="btn fab-action"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
+  <button type="button" class="btn fab-action"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
 </div>`,
     states: { disabled: disabled(".fab") },
   },
@@ -1148,7 +1153,7 @@ ${SCROLL}`,
     <legend class="field-label">Light or dark</legend>
     <div class="look-switch-mode">
       <button type="button" class="btn btn-circle btn-ghost" aria-pressed="false" aria-label="Dark" data-look="dark">
-        <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span></span>
+        <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun"></span><span data-icon="moon"></span></span>
       </button>
       <label class="field-inline"><input class="toggle" type="checkbox" role="switch" switch data-look="system" /><span class="field-label">Same as the device</span></label>
     </div>
@@ -1623,7 +1628,7 @@ ${SCROLL}`,
   },
   status: {
     hint: "Each status has its own shape as well as its color: a full dot, a bar, a crescent, and a ring. Beside a word, and on the edge of an avatar.",
-    html: `<div class="status-avatars" role="group" aria-label="Team">
+    html: `<div role="group" aria-label="Team">
   <span class="indicator indicator-circle indicator-bottom">
     <span class="avatar" role="img" aria-label="Sara Ahmadi, online">SA</span>
     <span class="indicator-item status status-online" aria-hidden="true"></span>
@@ -1642,17 +1647,17 @@ ${SCROLL}`,
   </span>
 </div>
 
-<ul class="status-list" aria-label="Team">
-  <li>Sara Ahmadi <span class="status-word"><span class="status status-online" aria-hidden="true"></span> Online</span></li>
-  <li>Arash Karimi <span class="status-word"><span class="status status-busy" aria-hidden="true"></span> Busy</span></li>
-  <li>Mina Rahimi <span class="status-word"><span class="status status-away" aria-hidden="true"></span> Away</span></li>
-  <li>Nima Jafari <span class="status-word"><span class="status status-offline" aria-hidden="true"></span> Offline</span></li>
+<ul aria-label="Team">
+  <li>Sara Ahmadi <span><span class="status status-online" aria-hidden="true"></span> Online</span></li>
+  <li>Arash Karimi <span><span class="status status-busy" aria-hidden="true"></span> Busy</span></li>
+  <li>Mina Rahimi <span><span class="status status-away" aria-hidden="true"></span> Away</span></li>
+  <li>Nima Jafari <span><span class="status status-offline" aria-hidden="true"></span> Offline</span></li>
 </ul>`,
-    css: `.status-avatars {
+    css: `div[aria-label="Team"] {
   display: flex;
   gap: var(--ab-gap-group);
 }
-.status-list {
+ul[aria-label="Team"] {
   display: grid;
   text-shadow: var(--ab-text-halo, none);
   gap: var(--ab-gap-related);
@@ -1660,13 +1665,13 @@ ${SCROLL}`,
   padding: 0;
   list-style: none;
 }
-.status-list li {
+ul[aria-label="Team"] li {
   display: flex;
   justify-content: space-between;
   gap: var(--ab-gap-group);
   min-inline-size: 14rem;
 }
-.status-word {
+ul[aria-label="Team"] li > span {
   color: var(--ab-text-bare-muted, var(--ab-color-muted));
 }`,
   },
@@ -1703,16 +1708,16 @@ ${SCROLL}`,
     },
   },
   swap: {
-    hint: "Press each one, twice quickly too. The sun and the moon switch the theme of this side; the menu opens and closes; the others are checkboxes.",
+    hint: "Press each one, twice quickly too. The sun and the moon switch the theme of this side; the menu opens and closes; Follow is a checkbox.",
     height: 280,
-    html: `<div class="swap-row" role="group" aria-label="Swaps">
+    html: `<div role="group" aria-label="Swaps">
   <label class="btn btn-circle btn-ghost">
     <input type="checkbox" data-theme-switch aria-label="Dark theme" />
-    <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span></span>
+    <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun"></span><span data-icon="moon"></span></span>
   </label>
   <div class="dropdown">
     <button type="button" class="btn btn-circle btn-ghost" popovertarget="swap-menu" aria-haspopup="menu" aria-label="Menu">
-      <span class="swap" aria-hidden="true"><span data-icon="menu-01"></span><span data-icon="cancel-01"></span></span>
+      <span class="swap" aria-hidden="true"><span data-icon="menu"></span><span data-icon="close"></span></span>
     </button>
     <div class="dropdown-menu" popover id="swap-menu" role="menu" aria-label="Menu">
       <ul class="menu" role="none">
@@ -1721,32 +1726,16 @@ ${SCROLL}`,
       </ul>
     </div>
   </div>
-  <label class="btn btn-circle btn-ghost">
-    <input type="checkbox" aria-label="Play" />
-    <span class="swap" aria-hidden="true"><span data-icon="play"></span><span data-icon="pause"></span></span>
-  </label>
-  <label class="btn btn-circle btn-ghost">
-    <input type="checkbox" aria-label="Sound" checked />
-    <span class="swap" aria-hidden="true"><span data-icon="volume-mute-02"></span><span data-icon="volume-high"></span></span>
-  </label>
-  <label class="btn btn-circle btn-ghost">
-    <input type="checkbox" aria-label="Like" />
-    <span class="swap" aria-hidden="true"><span data-icon="favourite"></span><span class="swap-like" data-icon="favourite"></span></span>
-  </label>
   <label class="btn btn-primary">
     <input type="checkbox" aria-label="Follow" />
     <span class="swap" aria-hidden="true"><span>Follow</span><span>Following</span></span>
   </label>
 </div>`,
-    css: `.swap-row {
+    css: `[aria-label="Swaps"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ab-gap-related);
-}
-/* The free set draws outlines: the heart that is on is filled in. */
-.swap-like path {
-  fill: currentcolor;
 }`,
   },
   swipe: {
