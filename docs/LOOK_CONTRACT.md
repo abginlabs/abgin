@@ -291,8 +291,9 @@ Done:
   byte for byte. The Tailwind plugin and the `abgin` bundle don't offer it yet. Nesting stays the exact two levels:
   `@scope` would add 13 to 17% to each style, since older browsers would still need the gated rules.
 - **Each style measured in parts** (section 6): `tools/size.ts` reports every style's core, the core of its fixed
-  build, and each slice, in `artifacts/verification/size-report.md`. They have no limits of their own yet; the proposed
-  ones wait for the owner.
+  build, and each slice, in `artifacts/verification/size-report.md`. The core, the fixed core and the largest slice
+  each have a limit of their own in `tests/size/budgets.json` (`style-<name>-core`, `-fixed-core`,
+  `-largest-slice`).
 - **One free pseudo-element per part** (section 4, rule 2): `components.json` lists, under `free`, what each part that
   draws with a pseudo-element of its own leaves free, read from the components' CSS. The style lint fails when a style
   draws on a part with both, or on the component's own pseudo-element without naming it in `own` of a special case.
@@ -317,8 +318,7 @@ Done:
   role yet, so the sample has no text part.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
+- **Size limits,** set by the maintainer after one full build: the 35 sizes the move made larger, Glass's whole style,
+  and the core, fixed core and largest slice of each style.
 
-Left:
-
-- **Size limits.** The move made 35 sizes larger than their limits, Glass's whole style has no limit yet, and the core
-  and largest slice of each style (section 6) have none. They wait for the maintainer, who sets every limit.
+Nothing of the move is left.
