@@ -23,7 +23,7 @@ import { familiesOf, pairedValues, readThemes } from "../../css/scripts/themes.t
 import { readTokenFile } from "../../css/scripts/tokens.ts";
 import { buildGlass } from "./glass.ts";
 import { gate, resetOf } from "./nesting.ts";
-import { checkSpecial, unusedCases, type Special } from "./special.ts";
+import { checkLayers, checkPseudo, checkSpecial, readParts, unusedCases, type Special } from "./special.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -163,6 +163,8 @@ clear(DIST);
 mkdirSync(DIST, { recursive: true });
 
 const designs: Record<string, DesignPack> = {};
+/** Every class of the components, and which pseudo-elements each part leaves free (components.json). */
+const parts = readParts(join(ROOT, "..", "css", "dist"));
 for (const style of styles) {
   const dir = join(SRC, style);
   const manifest = JSON.parse(read(join(dir, `${style}.json`))) as StyleManifest;
@@ -172,6 +174,8 @@ for (const style of styles) {
   problems.push(...unusedCases(style, special, new Set(["base", ...Object.keys(manifest.patches ?? {})])));
   const source = roles(`${style}/${manifest.css}`, themeOf(style, read(join(dir, manifest.css)), manifest.theme));
   inLayer(`${style}/${manifest.css}`, source);
+  const layers = new Map<string, Set<"before" | "after">>();
+  problems.push(...checkPseudo(`${style}/${manifest.css}`, "base", source, parts, special, layers));
   // Every rule that reaches into the region stays out of a region of another design inside it (nesting.ts).
   const gated = gate(source, style);
   const passed = new Set(gated.inherited);
@@ -191,6 +195,7 @@ for (const style of styles) {
     problems.push(...checkSpecial(`${style}/${file}`, component, read(path), special));
     const patch = roles(`${style}/${file}`, read(path));
     inLayer(`${style}/${file}`, patch);
+    problems.push(...checkPseudo(`${style}/${file}`, component, patch, parts, special, layers));
     const { css, inherited, problems: found } = gate(patch, style);
     problems.push(...found.map((p) => `${style}/${file}: ${p}`));
     for (const name of inherited) passed.add(name);
@@ -203,6 +208,7 @@ for (const style of styles) {
     fixedPatches[component] = `${PACKAGE}/${style}/fixed/${component}.css`;
     patchCss.push(css);
   }
+  problems.push(...checkLayers(style, layers));
   // A region of another design inside the style takes the values of Standard again, for what the style passes down.
   const reset = resetOf(style, passed, tokens);
   problems.push(...reset.problems);

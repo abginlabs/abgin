@@ -191,7 +191,15 @@ A patch fills in that component's own slots, as a style fills in a role's:
 Keep patches few and small. Set slots, not properties. A real property (`box-shadow`, `text-transform`) is a special
 case: list it in the manifest's `special`, under `base` for the stylesheet or the component's name for a patch, with a
 line that says why. The build fails on a property the list doesn't name, and on one it names that the file no longer
-sets, so the list stays as short as the style. Slots come first, because a property set in a patch wins over the component's own rules
+sets, so the list stays as short as the style.
+
+Each part leaves one pseudo-element free for a style, or both when it draws with neither: `components.json` says which
+under `free`, for every part that draws with one of its own (`"tab": ["after"]`). Draw on a free one, and on at most
+one per part. Setting a slot on the component's own pseudo-element is fine; drawing on it (a real property) is a special
+case that names it in `own` (`"own": ["knob::before"]`). The build fails on a drawing on the component's own
+pseudo-element that `own` doesn't name, on an `own` the file no longer draws on, and on a part a style draws on with both.
+
+Slots come first, because a property set in a patch wins over the component's own rules
 for its states, and a state can lose its look without anyone seeing it (a chosen table row once lost its fill that
 way). When a patch has to draw on a part's `::before` or `::after`, leave it to the component while the part shows a
 state of its own, as a hold button showing busy, done or failed does. If your style needs a slot that doesn't exist,
