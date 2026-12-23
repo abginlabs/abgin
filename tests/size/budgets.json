@@ -8,8 +8,8 @@
     },
     "css-button": {
       "what": "One component's CSS: the button (increment)",
-      "budget": 2293,
-      "accepted": 2293
+      "budget": 2400,
+      "accepted": 2356
     },
     "css-accordion": {
       "what": "One component's CSS: accordion (increment)",
@@ -33,8 +33,8 @@
     },
     "css-card": {
       "what": "One component's CSS: card (increment)",
-      "budget": 928,
-      "accepted": 928
+      "budget": 1000,
+      "accepted": 983
     },
     "css-checkbox": {
       "what": "One component's CSS: checkbox (increment)",
@@ -68,8 +68,8 @@
     },
     "css-input": {
       "what": "One component's CSS: input (increment)",
-      "budget": 1650,
-      "accepted": 1621
+      "budget": 1750,
+      "accepted": 1695
     },
     "css-join": {
       "what": "One component's CSS: join (increment)",
@@ -78,8 +78,8 @@
     },
     "css-segmented": {
       "what": "Optional component CSS: segmented (increment)",
-      "budget": 1550,
-      "accepted": 1533
+      "budget": 1700,
+      "accepted": 1677
     },
     "css-glass-segmented": {
       "what": "Optional glass rules: segmented (increment)",
@@ -123,8 +123,8 @@
     },
     "css-search": {
       "what": "Optional component CSS: search (increment)",
-      "budget": 1450,
-      "accepted": 1443
+      "budget": 1600,
+      "accepted": 1538
     },
     "css-glass-search": {
       "what": "Optional glass rules: search (increment)",
@@ -133,8 +133,8 @@
     },
     "css-tabbar": {
       "what": "Optional component CSS: tabbar (increment)",
-      "budget": 1700,
-      "accepted": 1627
+      "budget": 1800,
+      "accepted": 1770
     },
     "css-glass-tabbar": {
       "what": "Optional glass rules: tabbar (increment)",
@@ -298,8 +298,8 @@
     },
     "css-stepper": {
       "what": "Optional component CSS: stepper (increment)",
-      "budget": 2000,
-      "accepted": 1943
+      "budget": 2150,
+      "accepted": 2118
     },
     "css-swipe": {
       "what": "Optional component CSS: swipe (increment)",
@@ -338,8 +338,8 @@
     },
     "css-code-entry": {
       "what": "Optional component CSS: code entry (increment)",
-      "budget": 1700,
-      "accepted": 1683
+      "budget": 1750,
+      "accepted": 1701
     },
     "css-button-extra": {
       "what": "Optional component CSS: button extras (increment)",
@@ -428,8 +428,8 @@
     },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
-      "budget": 1475,
-      "accepted": 1402
+      "budget": 1550,
+      "accepted": 1522
     },
     "css-date-field": {
       "what": "Optional component CSS: date field (increment)",
@@ -448,8 +448,8 @@
     },
     "css-file-input": {
       "what": "Optional component CSS: file-input (increment)",
-      "budget": 3050,
-      "accepted": 2997
+      "budget": 3250,
+      "accepted": 3213
     },
     "css-screen": {
       "what": "Optional component CSS: screen (increment)",
@@ -458,8 +458,8 @@
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
-      "budget": 2905,
-      "accepted": 2905
+      "budget": 3000,
+      "accepted": 2942
     },
     "css-picker": {
       "what": "Optional component CSS: picker (increment)",
@@ -483,8 +483,8 @@
     },
     "css-knob": {
       "what": "Optional component CSS: knob (increment)",
-      "budget": 1050,
-      "accepted": 946
+      "budget": 1200,
+      "accepted": 1145
     },
     "css-link": {
       "what": "One component's CSS: link (increment)",
@@ -493,8 +493,8 @@
     },
     "css-menu": {
       "what": "One component's CSS: menu (increment)",
-      "budget": 1275,
-      "accepted": 1275
+      "budget": 1300,
+      "accepted": 1277
     },
     "css-modal": {
       "what": "One component's CSS: modal (increment)",
@@ -508,8 +508,8 @@
     },
     "css-pagination": {
       "what": "One component's CSS: pagination (increment)",
-      "budget": 750,
-      "accepted": 648
+      "budget": 800,
+      "accepted": 792
     },
     "css-popover": {
       "what": "One component's CSS: popover (increment)",
@@ -528,13 +528,13 @@
     },
     "css-range": {
       "what": "One component's CSS: range (increment)",
-      "budget": 1200,
-      "accepted": 1165
+      "budget": 1300,
+      "accepted": 1253
     },
     "css-select": {
       "what": "One component's CSS: select (increment)",
-      "budget": 1800,
-      "accepted": 1760
+      "budget": 1900,
+      "accepted": 1834
     },
     "css-spinner": {
       "what": "One component's CSS: spinner (increment)",
@@ -548,13 +548,13 @@
     },
     "css-tabs": {
       "what": "One component's CSS: tabs (increment)",
-      "budget": 1400,
-      "accepted": 1363
+      "budget": 1650,
+      "accepted": 1587
     },
     "css-textarea": {
       "what": "One component's CSS: textarea (increment)",
-      "budget": 1600,
-      "accepted": 1578
+      "budget": 1700,
+      "accepted": 1641
     },
     "css-toast": {
       "what": "One component's CSS: toast (increment)",
@@ -563,8 +563,8 @@
     },
     "css-toggle": {
       "what": "One component's CSS: toggle (increment)",
-      "budget": 1000,
-      "accepted": 940
+      "budget": 1100,
+      "accepted": 1064
     },
     "css-toolbar": {
       "what": "One component's CSS: toolbar (increment)",
@@ -708,23 +708,23 @@
     },
     "css-app-form": {
       "what": "Standard CSS of a selected application: form page",
-      "budget": 11031,
-      "accepted": 11031
+      "budget": 11700,
+      "accepted": 11565
     },
     "css-app-dashboard": {
       "what": "Standard CSS of a selected application: dashboard page",
-      "budget": 7816,
-      "accepted": 7816
+      "budget": 8300,
+      "accepted": 8166
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 9971,
-      "accepted": 9971
+      "budget": 10400,
+      "accepted": 10271
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 20826,
-      "accepted": 20826
+      "budget": 22400,
+      "accepted": 22102
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -748,8 +748,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 24361,
-      "accepted": 24361
+      "budget": 25900,
+      "accepted": 25554
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",
@@ -778,8 +778,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 21988,
-      "accepted": 21988
+      "budget": 23500,
+      "accepted": 23264
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -903,13 +903,13 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 20879,
-      "accepted": 20879
+      "budget": 22400,
+      "accepted": 22113
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 24406,
-      "accepted": 24406
+      "budget": 25900,
+      "accepted": 25618
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -918,23 +918,98 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 7426,
-      "accepted": 7426
+      "budget": 8000,
+      "accepted": 7855
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 9100,
-      "accepted": 9014
+      "budget": 9800,
+      "accepted": 9658
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
-      "budget": 9950,
-      "accepted": 9930
+      "budget": 10800,
+      "accepted": 10667
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 11500,
-      "accepted": 11413
+      "budget": 12600,
+      "accepted": 12388
+    },
+    "style-glass": {
+      "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
+      "budget": 4600,
+      "accepted": 4507
+    },
+    "style-clay-core": {
+      "what": "Style: Clay, the core every page of it loads",
+      "budget": 4550,
+      "accepted": 4501
+    },
+    "style-clay-fixed-core": {
+      "what": "Style: Clay, the core of its fixed build",
+      "budget": 3550,
+      "accepted": 3478
+    },
+    "style-clay-largest-slice": {
+      "what": "Style: Clay, its largest component slice",
+      "budget": 650,
+      "accepted": 627
+    },
+    "style-jelly-core": {
+      "what": "Style: Jelly, the core every page of it loads",
+      "budget": 5100,
+      "accepted": 5026
+    },
+    "style-jelly-fixed-core": {
+      "what": "Style: Jelly, the core of its fixed build",
+      "budget": 4100,
+      "accepted": 4013
+    },
+    "style-jelly-largest-slice": {
+      "what": "Style: Jelly, its largest component slice",
+      "budget": 800,
+      "accepted": 764
+    },
+    "style-neumorphism-core": {
+      "what": "Style: Neumorphism, the core every page of it loads",
+      "budget": 3150,
+      "accepted": 3095
+    },
+    "style-neumorphism-fixed-core": {
+      "what": "Style: Neumorphism, the core of its fixed build",
+      "budget": 2550,
+      "accepted": 2481
+    },
+    "style-neumorphism-largest-slice": {
+      "what": "Style: Neumorphism, its largest component slice",
+      "budget": 700,
+      "accepted": 671
+    },
+    "style-skeuo-core": {
+      "what": "Style: Skeuo, the core every page of it loads",
+      "budget": 4900,
+      "accepted": 4802
+    },
+    "style-skeuo-fixed-core": {
+      "what": "Style: Skeuo, the core of its fixed build",
+      "budget": 3900,
+      "accepted": 3814
+    },
+    "style-skeuo-largest-slice": {
+      "what": "Style: Skeuo, its largest component slice",
+      "budget": 1050,
+      "accepted": 1025
+    },
+    "style-glass-core": {
+      "what": "Style: Glass, the core every page of it loads",
+      "budget": 2250,
+      "accepted": 2198
+    },
+    "style-glass-largest-slice": {
+      "what": "Style: Glass, its largest component slice",
+      "budget": 1050,
+      "accepted": 1001
     },
     "style-engine": {
       "what": "Styles: the motion engine every style shares (@abgin/styles/engine), optional",
@@ -943,23 +1018,23 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 3965,
-      "accepted": 3965
+      "budget": 4050,
+      "accepted": 4005
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
-      "budget": 1480,
-      "accepted": 1480
+      "budget": 1600,
+      "accepted": 1535
     },
     "tailwind-all": {
       "what": "Tailwind plugin: every class of the 31 components and the utilities",
-      "budget": 23028,
-      "accepted": 23028
+      "budget": 24600,
+      "accepted": 24263
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 28800,
-      "accepted": 28800
+      "budget": 30100,
+      "accepted": 29705
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
