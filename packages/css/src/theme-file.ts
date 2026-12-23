@@ -611,9 +611,12 @@ function glassValues(dials: ThemeDials): [string, string][] {
   return out;
 }
 
-/** A tile of fine grain, gray, as Skeuo's. */
+/**
+ * A tile of fine grain in two tones: dark specks and light ones, each as opaque as the noise is far from its middle, so
+ * it shows on white, on black and on every color between, and moves the average of a color little.
+ */
 const GRAIN =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3CfeFuncA type='table' tableValues='1 0 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E\")";
 
 const ALPHA = /\/\s*([\d.]+)\)/g;
 
@@ -723,8 +726,9 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
       ),
       "  }",
     );
-  // Noise: a fine grain over the whole page, in every style, at most as strong as a sheet of paper's. It lets the
-  // pointer through, and goes where the system shows its own colors.
+  // Noise: a fine grain over the whole page, on its background, its surfaces and its controls alike, in every style. At
+  // its strongest it moves the contrast of small text by a few percent (THEMES.md). It lets the pointer through, and
+  // goes where the system shows its own colors.
   if (flat.noise)
     out.push(
       "  @media not (forced-colors: active) {",
@@ -739,8 +743,7 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
           ["z-index", "2147483647"],
           ["pointer-events", "none"],
           ["background-image", GRAIN],
-          ["opacity", number(flat.noise * 0.35)],
-          ["mix-blend-mode", "overlay"],
+          ["opacity", number(flat.noise * 0.12)],
         ],
         "    ",
       ),
