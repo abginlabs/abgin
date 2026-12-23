@@ -1,0 +1,102 @@
+/* A preview, in the playground only: one-line labels centered by their letters, not by the font's line box.
+   Turned on with ?center=on in the gallery (the Before / After switch at the bottom). Without it nothing here applies.
+
+   Why: a font keeps room above its capitals and below its baseline, and the two are not the same. Segoe UI, the
+   system font on Windows, keeps more above, so a label centered by its line box sits low (1px at 14px, 2.4px at 20px);
+   Nunito keeps more below, so it sits high. `text-box: trim-both cap alphabetic` cuts the box to the capitals and the
+   baseline, so centering the box centers the letters. Tails (g, y) and Persian or Arabic letters still paint outside
+   it: only the box is trimmed. */
+
+/* 1. A control that holds only its text needs no flex: as a block it can be trimmed itself, with no markup change.
+   The checkbox or radio that covers a chip or a segment is out of the flow, so it does not count. Controls whose
+   pseudo-elements sit in the flow (a spinner, a check, an arrow) stay flex, and so do the parts with an icon, a
+   count or any other element. Every selector here is wrapped in :where(), so the rules below override this one. */
+:where(
+  [data-center="on"]
+    :is(
+      .btn,
+      .chip,
+      .tab,
+      .segmented-item,
+      .pagination li > :is(a, button, span),
+      .avatar,
+      .calendar-day,
+      .menu-item
+    ):not(:has(> :not(input[type="checkbox"], input[type="radio"]))):not(
+      [aria-busy="true"],
+      .btn-external,
+      .btn-copy,
+      .btn-hold,
+      .chip-reset,
+      .chip-remove,
+      .chip-filter > .chip,
+      [role="menuitemcheckbox"],
+      [role="menuitemradio"],
+      [aria-haspopup="menu"],
+      [popovertarget],
+      summary
+    )
+) {
+  display: inline-block;
+  align-content: center;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+}
+/* The ones that were a flex row of their own width stay as wide as their row. */
+:where([data-center="on"] :is(.btn-block, .menu-item):not(:has(> :not(input[type="checkbox"], input[type="radio"])))) {
+  display: block;
+}
+:where([data-center="on"]) :where(.menu-item, .tabs-list[aria-orientation="vertical"] > .tab) {
+  text-align: start;
+}
+
+/* 2. Parts that already were blocks. A badge keeps its height by its minimum; a key and a tooltip get their height
+   from the text, so the room the trim takes is given back, the same above and below: the same height, centered on
+   the letters. */
+:where([data-center="on"]) :where(.badge, .kbd, .tooltip) {
+  align-content: center;
+  text-box: trim-both cap alphabetic;
+}
+:where([data-center="on"]) :where(.kbd) {
+  padding-block: calc((1lh - 1cap) / 2);
+}
+:where([data-center="on"]) :where(.tooltip) {
+  padding-block: calc(var(--ab-tooltip-padding-block) + (1lh - 1cap) / 2);
+}
+
+/* 3. A part with an icon, a count or another element next to its text stays flex; there the text needs its own
+   element to be trimmed: a span (or .btn-label). It gives the trimmed room back as padding, so the span stays as tall
+   as its line and a label that cuts long text with an ellipsis does not cut tails or accents. */
+:where([data-center="on"])
+  :where(.btn, .chip, .tab, .segmented-item, .pagination li > :is(a, button), .menu-item)
+  > :where(span:not([class]), .btn-label):not(:has(> *)) {
+  padding-block: calc((1lh - 1cap) / 2);
+  text-box: trim-both cap alphabetic;
+}
+
+/* 4. An icon at the edge looks farther in than text with the same padding: its box is its whole height, while the
+   letters have room above the capitals. It gets the padding less half the room of the line, so the space outside the
+   icon comes nearer the space above and below it. The padding follows the density dial, so this does too. Only
+   where the icon is clearly at an edge: with text alone next to it the icon is the first and the last element. */
+:where([data-center="on"]) :where(.btn:not(.btn-circle, .btn-square)):has(> svg:first-child:not(:last-child)) {
+  padding-inline-start: calc(var(--ab-btn-padding) - (1lh - 1em) / 2);
+}
+:where([data-center="on"]) :where(.btn:not(.btn-circle, .btn-square)):has(> svg:last-child:not(:first-child)) {
+  padding-inline-end: calc(var(--ab-btn-padding) - (1lh - 1em) / 2);
+}
+
+/* The switch itself. */
+.center-switch {
+  position: fixed;
+  inset-block-end: var(--ab-gap-section);
+  inset-inline-end: var(--ab-gap-section);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  padding: var(--ab-gap-tight) var(--ab-gap-related);
+  border-radius: var(--ab-radius-container);
+  background-color: var(--ab-color-base-100);
+  box-shadow: var(--ab-elevation-2);
+  font-size: var(--ab-text-sm);
+}

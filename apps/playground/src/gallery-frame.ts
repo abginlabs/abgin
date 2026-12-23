@@ -3,6 +3,7 @@
 
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { centerAsked, watchCenter } from "./center-preview.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 import { applyLook, components, loadEngine, lookFrom, markup, specimenCss } from "./gallery-shared.ts";
 
@@ -19,6 +20,7 @@ document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
 stage.append(markup(component, { state: query.get("state") ?? "", open: query.has("open") }));
 
 if (focalAsked()) watchFocal(stage, "#stage");
+if (centerAsked()) watchCenter(stage);
 
 const scope = createScope();
 scope.listen(stage, "submit", (event) => {
