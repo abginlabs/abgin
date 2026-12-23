@@ -357,14 +357,35 @@ ${SCROLL}`,
     },
   },
   chip: {
+    hint: "The row of places is a filter: pick one, and Reset takes it back to All. On a narrow screen it scrolls sideways.",
     html: `<fieldset class="chip-group">
   <legend class="visually-hidden">Show</legend>
   <label class="chip"><input type="checkbox" name="show" value="unread" checked /> Unread</label>
   <label class="chip"><input type="checkbox" name="show" value="flagged" /> Flagged</label>
 </fieldset>
 
+<form>
+  <fieldset class="chip-filter">
+    <legend class="visually-hidden">Places</legend>
+    <label class="chip"><input type="radio" name="place" value="all" checked /> All</label>
+    <label class="chip"><input type="radio" name="place" value="food" /> Food</label>
+    <label class="chip"><input type="radio" name="place" value="coffee" /> Coffee</label>
+    <label class="chip"><input type="radio" name="place" value="parks" /> Parks</label>
+    <label class="chip"><input type="radio" name="place" value="museums" /> Museums</label>
+    <button type="reset" class="chip chip-reset">Reset</button>
+  </fieldset>
+</form>
+
 <span class="chip">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>`,
     states: { disabled: both(disabled("input"), disabled("button")) },
+    // A filter row takes the width it is given, and scrolls inside it.
+    css: `form:has(> .chip-filter) {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.chip-filter {
+  justify-content: safe center;
+}`,
   },
   code: {
     layout: "fill",

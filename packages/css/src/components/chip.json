@@ -4,13 +4,15 @@
   "category": "actions",
   "native": "<label> around a checkbox or radio button, <button aria-pressed>, or a <span> with a remove button",
   "optional": true,
-  "parts": ["remove", "group"],
+  "parts": ["remove", "group", "filter", "reset"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
     "variant": ["soft", "outline"]
   },
-  "defaults": { "color": "primary" },
+  "defaults": {
+    "color": "primary"
+  },
   "color": ["content", "ink"],
   "surfaces": []
 }
