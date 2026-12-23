@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
 const DIST = "/packages/css/dist";
-const SHEETS = [CSS.all, `${DIST}/components/combobox.css`, `${DIST}/glass/combobox.css`];
+const SHEETS = [CSS.all, `${DIST}/components/combobox.css`, `/packages/styles/dist/glass/combobox.css`];
 
 const CITIES = `
   <option value="Tehran">Capital</option>
