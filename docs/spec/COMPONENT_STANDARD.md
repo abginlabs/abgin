@@ -298,6 +298,7 @@ fail when a component has neither the classes nor a reason.
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
+| swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
 | swipe | The actions are buttons, and each takes its own color, such as btn-error for Delete. | A swipe row is as tall as the row inside it. |
 | shell | The shell is the layout of the page, not a control, so it has neither colors nor sizes. | The shell is the layout of the page, not a control, so it has neither colors nor sizes. |
 | tabbar | Yes | The tab bar has one height, as on iOS. |
@@ -929,6 +930,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Button | `btn` | `<button>`, `<a>` | Optional (busy, done, failed and progress while work runs, one send per form, and actions you hold or press twice to confirm) | control | color, size, variant, shape, layout | Required |
 | Button extras | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash`, `btn-split`, `btn-split-toggle`, `btn-say`, `btn-hold`, `btn-copy` | Elements inside a `<button>` or `<a>` with `btn` | None | none | none | Implemented optional |
 | Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
+| Swap | `swap`, `swap-theme` | two pieces in a `<button>` with `aria-pressed` or `aria-expanded`, or beside a checkbox in a `<label>` | Optional (the light and dark switch: follows the system until you choose, remembers the choice) | none | none | Implemented optional |
 | Tile | `tile`, `tile-media`, `tile-label`, `tile-group` | `<a>` or `<button>` holding a picture and a label, or a `<label>` around a radio button or checkbox | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
 | Floating action button | `fab`, `fab-start` | `<button>` or `<a>`, with `btn` | None | none; the button is the control | none | Implemented optional |
