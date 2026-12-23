@@ -248,43 +248,29 @@ test("themes: auto follows the color scheme for every preset", async ({ page }) 
   }
 });
 
-test("CSS material: rendered label contrast of every preset, theme, and semantic color over white, black, stripes, and a bright gradient", async ({
-  page,
-}) => {
-  const backdrops: Record<string, string> = {
-    white: "#fff",
-    black: "#000",
-    stripes: "repeating-linear-gradient(90deg, #000 0 3px, #fff 3px 6px)",
-    bright: "linear-gradient(135deg, rgb(255, 230, 120), rgb(120, 220, 255), rgb(255, 160, 200))",
-  };
-  // Buttons without text: the label color is the computed `color`, and every interior pixel is material.
-  await open(
-    page,
-    [CSS.all],
-    `<style>${BRAND}</style><div id="shot" style="display: flex; gap: 8px; padding: 8px; width: fit-content">${(
-      ["light", "dark"] as const
-    )
-      .map(
-        (scheme) =>
-          `<div class="backdrop" data-theme="${scheme}" data-style="glass" style="padding: 12px; display: grid; grid-template-columns: repeat(3, 120px); gap: 12px">${PRESETS.map(
-            (p) =>
-              VARIANTS.map(
-                (v) =>
-                  `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${scheme}-${p}-${v || "neutral"}" style="width: 120px; height: 48px" aria-label="Save"></button>`,
-              ).join(""),
-          ).join("")}</div>`,
-      )
-      .join("")}</div>`,
-  );
+/** Backdrops a glass button's label must read over: plain white and black, fine stripes, and a bright picture. */
+const BACKDROPS: Record<string, string> = {
+  white: "#fff",
+  black: "#000",
+  stripes: "repeating-linear-gradient(90deg, #000 0 3px, #fff 3px 6px)",
+  bright: "linear-gradient(135deg, rgb(255, 230, 120), rgb(120, 220, 255), rgb(255, 160, 200))",
+};
+
+/**
+ * Puts each backdrop behind every `.backdrop` inside `#shot`, takes a picture, and reads the contrast of each
+ * button's label color with every pixel inside it. `probe` names a frosted button whose stripes show whether the
+ * picture holds the backdrop filter at all.
+ */
+async function labelContrast(page: Page, probe: string) {
   const results: Record<string, { min: number; samples: number; below: number }> = {};
   let capture: { stripes: number; underFrosted: number } | null = null;
-  for (const [name, background] of Object.entries(backdrops)) {
+  for (const [name, background] of Object.entries(BACKDROPS)) {
     await page.evaluate((background) => {
       for (const el of document.querySelectorAll<HTMLElement>(".backdrop")) el.style.background = background;
     }, background);
     const png = (await page.locator("#shot").screenshot({ animations: "disabled" })).toString("base64");
     const measured = await page.evaluate(
-      async ({ png, name }) => {
+      async ({ png, name, probe }) => {
         const img = new Image();
         img.src = `data:image/png;base64,${png}`;
         await img.decode();
@@ -331,7 +317,7 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
             }
           }
           out[`${name}/${el.id}`] = { min: Math.round(min * 100) / 100, samples, below };
-          if (el.id === "light-frosted-neutral") underFrosted = deviation(values);
+          if (el.id === probe) underFrosted = deviation(values);
         }
         // The backdrop itself, between the two groups: raw stripes for comparison.
         const raw: number[] = [];
@@ -344,11 +330,37 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
           raw.push(lum((Math.round((first.top - origin.top + 40) * scale) * img.width + x) * 4));
         return { out, underFrosted, stripes: deviation(raw) };
       },
-      { png, name },
+      { png, name, probe },
     );
     Object.assign(results, measured.out);
     if (name === "stripes") capture = { stripes: measured.stripes, underFrosted: measured.underFrosted };
   }
+  return { results, capture };
+}
+
+test("CSS material: rendered label contrast of every preset, theme, and semantic color over white, black, stripes, and a bright gradient", async ({
+  page,
+}) => {
+  // Buttons without text: the label color is the computed `color`, and every interior pixel is material.
+  await open(
+    page,
+    [CSS.all],
+    `<style>${BRAND}</style><div id="shot" style="display: flex; gap: 8px; padding: 8px; width: fit-content">${(
+      ["light", "dark"] as const
+    )
+      .map(
+        (scheme) =>
+          `<div class="backdrop" data-theme="${scheme}" data-style="glass" style="padding: 12px; display: grid; grid-template-columns: repeat(3, 120px); gap: 12px">${PRESETS.map(
+            (p) =>
+              VARIANTS.map(
+                (v) =>
+                  `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${scheme}-${p}-${v || "neutral"}" style="width: 120px; height: 48px" aria-label="Save"></button>`,
+              ).join(""),
+          ).join("")}</div>`,
+      )
+      .join("")}</div>`,
+  );
+  const { results, capture } = await labelContrast(page, "light-frosted-neutral");
   test.info().annotations.push({ type: "css-material-contrast", description: JSON.stringify({ capture, results }) });
   // The measurement needs screenshots that include the backdrop-filter output. Firefox headless element
   // screenshots do not (the stripes under a frosted button stay unblurred), so there the result is Not run.
@@ -361,6 +373,46 @@ test("CSS material: rendered label contrast of every preset, theme, and semantic
     expect(r.samples, id).toBeGreaterThan(1000);
     expect(r.below, `${id} min ${r.min}`).toBe(0);
   }
+});
+
+/** The theme files of @abgin/css, light and dark, each with the stylesheet it comes in. */
+const NAMED_THEMES = (
+  JSON.parse(readFileSync(new URL("../../packages/css/dist/themes.json", import.meta.url), "utf8")) as {
+    themes: { light: string; dark: string; css: string }[];
+  }
+).themes.flatMap((f) => [f.light, f.dark].map((name) => ({ name, css: `/packages/css/dist/${f.css}` })));
+/** The colors a theme file sets for itself, beside the neutral button. */
+const THEME_VARIANTS = ["", "btn-primary", "btn-secondary", "btn-accent", "btn-warning"] as const;
+
+test("CSS material in the theme files: every preset and color keeps its label at 4.5:1 over white, black, stripes, and a bright gradient", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await open(
+    page,
+    [CSS.all, ...new Set(NAMED_THEMES.map((theme) => theme.css))],
+    `<div id="shot" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; width: 1500px">${NAMED_THEMES.map(
+      ({ name }) =>
+        `<div class="backdrop" data-theme="${name}" data-style="glass" style="padding: 10px; display: grid; grid-template-columns: repeat(5, 76px); gap: 8px">${BUILT_IN.map(
+          (p) =>
+            THEME_VARIANTS.map(
+              (v) =>
+                `<button type="button" class="btn${v ? ` ${v}` : ""}" data-material="${p}" id="${name}-${p}-${v || "neutral"}" style="width: 76px; height: 40px" aria-label="Save"></button>`,
+            ).join(""),
+        ).join("")}</div>`,
+    ).join("")}</div>`,
+  );
+  const { results, capture } = await labelContrast(page, `${NAMED_THEMES[0]!.name}-frosted-neutral`);
+  test.info().annotations.push({ type: "css-material-contrast", description: JSON.stringify({ capture, results }) });
+  test.skip(
+    capture === null || capture.underFrosted > 0.25 * capture.stripes,
+    `screenshots omit backdrop-filter here (stripes ${capture?.stripes.toFixed(3)}, under frosted ${capture?.underFrosted.toFixed(3)})`,
+  );
+  expect(Object.keys(results)).toHaveLength(4 * NAMED_THEMES.length * BUILT_IN.length * THEME_VARIANTS.length);
+  const low = Object.entries(results)
+    .filter(([, r]) => r.below > 0 || r.samples <= 300)
+    .map(([id, r]) => `${id} min ${String(r.min)}`);
+  expect(low).toEqual([]);
 });
 
 /** Two 520 x 300 stages (light and dark), each with an image source and 12 glass buttons: 4 presets x 3 colors. */
