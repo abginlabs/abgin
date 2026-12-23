@@ -5,7 +5,6 @@
   "native": "خزر",
   "description": "Khazar (خزر, the Caspian Sea): sea blues, from deep water to a pale sky. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(55.56% 0.0987 227.38)",
     "primary-content": "oklch(99% 0.006 227.4)",

@@ -5,7 +5,6 @@
   "native": "زعفران",
   "description": "Zaferan (زعفران, saffron): saffron orange with cinnamon and pistachio on a cream page.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(76% 0.165 55)",
     "primary-content": "oklch(20% 0.05 55)",

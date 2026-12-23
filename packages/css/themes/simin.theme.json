@@ -5,7 +5,6 @@
   "native": "سیمین",
   "description": "Simin (سیمین, silvery): white plates with blue and orange lamps. Skeuo is made in it.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(45% 0.1668 258)",
     "primary-content": "oklch(99% 0.01 258)",

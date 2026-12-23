@@ -1,6 +1,6 @@
 // The color themes besides the built-in light and dark ones: one theme file each in themes/ (<name>.theme.json, the
 // format of theme.schema.json and src/theme-file.ts), found by their names. A theme sets the colors of both its modes:
-// <name> is its light one, <name>-dark its dark one, published together as themes/<name>.css and listed in themes.json,
+// <name> follows the device, <name>-light and <name>-dark hold a mode; published as themes/<name>.css and listed in themes.json,
 // which the gallery, the checks and `selectCss` read: a new file is a new theme everywhere, with nothing else to change.
 // The files ship too, for a theme file that starts from one (`"extends": "sadaf"`).
 //
@@ -49,8 +49,8 @@ export function readFamilies(dir: string): ThemeFamily[] {
     const { file, problems } = checkThemeFile(JSON.parse(readFileSync(join(dir, name), "utf8")));
     if (!file) throw new Error(`${where}:\n- ${problems.map((p) => `${p.path}: ${p.message}`).join("\n- ")}`);
     if (`${file.name}.theme.json` !== name) throw new Error(`${where}: its name is "${file.name}"`);
-    if (!file.label || !file.light || !file.dark || (file.scheme ?? "light") !== "light")
-      throw new Error(`${where}: a ready-made theme has a label, both modes, and starts light`);
+    if (!file.label || !file.light || !file.dark || (file.scheme ?? "auto") !== "auto")
+      throw new Error(`${where}: a ready-made theme has a label and both modes, and its name follows the device`);
     // The one style the theme is made in, if any: its colors are the theme's own, the file's are the others'.
     const made = Object.entries(file.styles ?? {}).filter(([, o]) => o.light ?? o.dark);
     if (made.length > 1) throw new Error(`${where}: a ready-made theme is made in one style at most`);
@@ -73,7 +73,7 @@ export function readFamilies(dir: string): ThemeFamily[] {
       for (const key of Object.keys(style ?? {}))
         if (!(key in colors)) throw new Error(`${where}: styles: ${key} is a color the theme doesn't set`);
       return {
-        name: scheme === "light" ? file.name : `${file.name}-dark`,
+        name: `${file.name}-${scheme}`,
         label: file.label ?? file.name,
         ...(file.native ? { native: file.native } : {}),
         scheme,
@@ -116,7 +116,7 @@ export function familyCss(
   problems: string[],
   rules?: ThemeRules,
 ): string {
-  const block = (theme: NamedTheme): string => {
+  const valuesOf = (theme: NamedTheme): Map<string, string> => {
     const values = new Map(declarationsOf(builtIn(theme.scheme)));
     const known = new Set([...values.keys(), ...EXTRA]);
     for (const [name] of theme.values)
@@ -127,16 +127,33 @@ export function familyCss(
       const kept = keptName(name);
       if (kept) values.set(kept, values.get(name) ?? "");
     }
-    return `  [data-theme="${theme.name}"] {\n${[...values].map(([k, v]) => `    ${k}: ${v};`).join("\n")}\n  }`;
+    return values;
   };
+  const block = (selector: string, values: Iterable<[string, string]>, indent = "  "): string =>
+    `${indent}${selector} {\n${[...values].map(([k, v]) => `${indent}  ${k}: ${v};`).join("\n")}\n${indent}}`;
   const kept = [...new Set([...family.light.values, ...family.dark.values].map(([name]) => keptName(name)))].filter(
     (k): k is string => k !== null,
   );
-  const [light, dark] = [block(family.light), block(family.dark)];
+  const [lightValues, darkValues] = [valuesOf(family.light), valuesOf(family.dark)];
+  const at = (name: string): string => `[data-theme="${name}"]`;
+  // The name follows the device: light, and in a dark one only what its dark mode says differently (and nothing of
+  // what only the light mode says).
+  const light = block(`${at(family.name)}, ${at(family.light.name)}`, lightValues);
+  const dark = block(at(family.dark.name), darkValues);
+  const followed = block(
+    at(family.name),
+    [
+      ...[...darkValues].filter(([name, value]) => lightValues.get(name) !== value),
+      ...[...lightValues.keys()]
+        .filter((name) => !darkValues.has(name))
+        .map((name): [string, string] => [name, "initial"]),
+    ],
+    "    ",
+  );
   // A color with less room for light and shade says so (readable); another theme inside has all of it again.
   const shading = [...new Set(`${light}${dark}`.match(/--ab-private-shading-[a-z]+/g) ?? [])];
-  return `/* ${family.label}: data-theme="${family.light.name}", and "${family.dark.name}" for dark. Generated from
-   themes/${family.name}.theme.json. */
+  return `/* ${family.label}: data-theme="${family.name}" follows the device, "${family.light.name}" and "${family.dark.name}" hold
+   a mode. Generated from themes/${family.name}.theme.json. */
 @layer abgin.tokens {
   /* Another theme inside drops the second copies (kept.ts). */
   :where([data-theme]) {
@@ -144,6 +161,9 @@ ${[...kept, ...shading].map((k) => `    ${k}: initial;`).join("\n")}
   }
 ${light}
 ${dark}
+  @media (prefers-color-scheme: dark) {
+${followed}
+  }
 }
 `;
 }

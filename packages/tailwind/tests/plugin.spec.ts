@@ -163,6 +163,9 @@ describe("@abgin/tailwind", () => {
     const nilufar = await build(css("themes: nilufar;"), ["btn"]);
     expect(nilufar).toContain('[data-theme="nilufar"]');
     expect(nilufar).toContain('[data-theme="nilufar-dark"]');
+    // Its name follows the device; -light and -dark hold a mode.
+    expect(nilufar).toContain('[data-theme="nilufar-light"]');
+    expect(nilufar).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*(@layer [^{]+\{\s*)*\[data-theme="nilufar"\]/);
     expect(nilufar.lastIndexOf('[data-theme="nilufar"]')).toBeGreaterThan(nilufar.indexOf('[data-theme="dark"]'));
     const prefixed = await build(css(`themes: nilufar; prefix: "ab-";`), ["ab-btn"]);
     expect(prefixed).toContain('[data-ab-theme="nilufar"]');

@@ -147,7 +147,7 @@ test.describe("look switcher", () => {
       const { restoreLook } = await import("@abgin/styles/look");
       restoreLook();
     });
-    expect(await onPage(page)).toEqual({ style: "glass", theme: "sadaf" });
+    expect(await onPage(page)).toEqual({ style: "glass", theme: "sadaf-light" });
   });
 
   test("follows the device while the switch is on, also when the device changes", async ({ page }) => {
@@ -155,10 +155,12 @@ test.describe("look switcher", () => {
     await start(page);
     await page.getByRole("radio", { name: "Sadaf" }).check();
     await page.getByRole("switch", { name: "Same as the device" }).check();
+    // A family's own name follows the device by itself, as auto does.
     expect((await onPage(page)).theme).toBe("sadaf");
     await page.emulateMedia({ colorScheme: "dark" });
-    await expect.poll(async () => (await onPage(page)).theme).toBe("sadaf-dark");
     await expect(page.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+    expect((await onPage(page)).theme).toBe("sadaf");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe("dark");
     // The colors each style brings follow the device by themselves.
     await page.getByRole("radio", { name: "Abgineh" }).check();
     expect((await onPage(page)).theme).toBe("auto");
@@ -174,9 +176,10 @@ test.describe("look switcher", () => {
     await start(page);
     await page.getByRole("radio", { name: "Zarin" }).check();
     await page.getByRole("switch", { name: "Same as the device" }).check();
-    await expect.poll(async () => (await onPage(page)).theme).toBe("zarin-dark");
-    await page.getByRole("button", { name: "Dark" }).click();
     expect((await onPage(page)).theme).toBe("zarin");
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe("dark");
+    await page.getByRole("button", { name: "Dark" }).click();
+    expect((await onPage(page)).theme).toBe("zarin-light");
     await expect(page.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "false");
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe("light");
   });

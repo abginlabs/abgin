@@ -131,7 +131,7 @@ function themeOf(style: string, css: string, name: string | undefined): string {
     problems.push(`${style}: its manifest names a theme and its stylesheet has no :--theme rule to put it in`);
     return css;
   }
-  const own = ["light", "dark", "auto", family.light.name, family.dark.name]
+  const own = ["light", "dark", "auto", family.name, family.light.name, family.dark.name]
     .map((t) => `[data-theme="${t}"]`)
     .join(", ");
   const paired =

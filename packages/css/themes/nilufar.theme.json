@@ -5,7 +5,6 @@
   "native": "نیلوفر",
   "description": "Nilufar (نیلوفر, water lily): cobalt, magenta and purple on pale blue. Jelly is made in it.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(45.5% 0.1859 260)",
     "primary-content": "oklch(99% 0.01 260)",

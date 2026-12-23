@@ -5,7 +5,6 @@
   "native": "یلدا",
   "description": "Yalda (یلدا, the longest night): night indigo, pomegranate and candle gold.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(33% 0.13 278)",
     "primary-content": "oklch(99% 0.005 278)",

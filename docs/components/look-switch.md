@@ -74,7 +74,9 @@ The script finds each part by its `data-look`, so the names of the radio buttons
 - **It changes the page at once.** It sets `data-style` and `data-theme` on the page, such as `data-theme="sadaf-dark"`.
   The form sends nothing.
 - **It remembers the choice** in `localStorage` under `abgin-look`, and takes it again on the next visit.
-- **It follows the device** while the switch is on, also when the device changes between light and dark.
+- **It follows the device** while the switch is on, also when the device changes between light and dark: then
+  `data-theme` is the family's own name, such as `sadaf`, which follows the device by itself. Light or dark by hand is
+  `sadaf-light` or `sadaf-dark`, which hold their mode.
 - **One part of the page.** A switcher inside an element with its own `data-theme` changes only that element, and
   doesn't remember it.
 - **It tells you.** After each change it sends `abgin:look` from the form, with `style`, `colors`, and `mode` (`light`,

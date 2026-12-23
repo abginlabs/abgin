@@ -254,7 +254,7 @@ test.describe("light and dark switch", () => {
     expect(await theme(page)).toBe("light");
     expect(await page.evaluate(() => localStorage.getItem("abgin-theme"))).toBeNull();
     await page.getByRole("checkbox", { name: "Dark theme" }).click();
-    expect(await theme(page, "#region")).toBe("sadaf");
+    expect(await theme(page, "#region")).toBe("sadaf-light");
 
     await page.getByRole("button", { name: "Dark page" }).click();
     expect(await theme(page)).toBe("dark");
@@ -309,19 +309,20 @@ test.describe("light and dark switch", () => {
     await box.click();
     expect(await theme(page, "#region")).toBe("ocean-light");
     expect(await scheme("#region")).toBe("light");
-    // A ready-made theme starts light by its name, whatever the device.
+    // A ready-made theme too: its name follows the device, -light holds light.
     await open(
       page,
       [...SHEETS, "/packages/css/dist/themes/zarin.css"],
       `<div data-theme="zarin" id="region">${SWITCH}</div>`,
     );
     await mount(page);
-    await expect(box).not.toBeChecked();
+    await expect(box).toBeChecked();
+    expect(await scheme("#region")).toBe("dark");
+    await box.click();
+    expect(await theme(page, "#region")).toBe("zarin-light");
+    expect(await scheme("#region")).toBe("light");
     await box.click();
     expect(await theme(page, "#region")).toBe("zarin-dark");
-    await box.click();
-    expect(await theme(page, "#region")).toBe("zarin");
-    expect(await scheme("#region")).toBe("light");
   });
 
   test("sends abgin:theme after it switches", async ({ page }) => {
@@ -354,7 +355,7 @@ test.describe("light and dark switch", () => {
     for (const [start, saved, expected] of [
       ["auto", "dark", "dark"],
       ["sadaf", "dark", "sadaf-dark"],
-      ["sadaf-dark", "light", "sadaf"],
+      ["sadaf-dark", "light", "sadaf-light"],
       ["dark", "nothing", "dark"],
     ] as const) {
       await page.route("**/no-flash.html", (route) =>

@@ -242,17 +242,12 @@ export function searchOf(look: Look, extra: Readonly<Record<string, string>> = {
 export function applyLook(root: HTMLElement, look: Look, theme: ThemeName | "auto"): void {
   const family = THEME_FAMILIES.find((f) => f.name === look.colors);
   if (family) loadThemes(root.ownerDocument);
-  const scheme =
-    theme === "auto"
-      ? root.ownerDocument.defaultView?.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
-      : theme;
   root.dataset["scheme"] = theme;
   configure(
     {
       style: look.design,
-      theme: family ? family[scheme] : theme,
+      // A family's own name follows the system, as auto does.
+      theme: family ? (theme === "auto" ? family.name : family[theme]) : theme,
       shape: look.shape,
       density: look.density,
       direction: look.dir,

@@ -5,7 +5,6 @@
   "native": "پسته",
   "description": "Pesteh (پسته, pistachio): soft pistachio green with sand and a mauve skin on a pale page.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(74% 0.1 128)",
     "primary-content": "oklch(20% 0.03 140)",
