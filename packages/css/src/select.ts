@@ -8,7 +8,8 @@
 //
 // Styles and themes are found the same way, by the values a page gives them: `data-style="clay"`, `data-theme="ocean"`,
 // `style: "clay"` in `configure()`, or `setAttribute("data-theme", "ocean")`. Only those reach the selection; a name
-// that comes from elsewhere at run time goes in `languages` or `themes`.
+// that comes from elsewhere at run time goes in `languages` or `themes`; `unread` lists the places that set one from a
+// value the scan can't read, so none is left out without a word.
 
 /**
  * A design language pack (D-113): one stylesheet scoped to `[data-style="<name>"]`, and patches for the few components
@@ -111,6 +112,11 @@ export interface Selection {
   readonly dynamic: readonly Finding[];
   /** Tokens that look like a class of a component and are none (`btn-primry`). */
   readonly unknown: readonly Finding[];
+  /**
+   * Places that set a style or a theme from a value the scan can't read (`data-style="{{ $style }}"`,
+   * `configure({ theme: choice })`): name the styles and themes those can take in `languages` and `themes`.
+   */
+  readonly unread: readonly Finding[];
 }
 
 /**
@@ -118,6 +124,19 @@ export interface Selection {
  * `theme = 'ocean'`, and `setAttribute("data-theme", "ocean")`.
  */
 const SETTING = /\b(?:data-(?:[a-z][a-z0-9]*-)?)?(style|theme)["'`]?\s*[=:,]\s*\{?\s*["'`]([a-z][a-z0-9-]*)["'`]/g;
+
+/**
+ * A style or a theme set from a value that is no plain name: an attribute whose value is a template expression or a
+ * binding (`data-style="{{ $style }}"`, `:data-theme="mode"`, `data-style={style}`), or a script that passes a
+ * variable (`setAttribute("data-theme", mode)`, `dataset.style = choice`, `configure({ style: choice })`).
+ */
+const UNREAD = [
+  /(?:[:@]|v-bind:)data-(?:[a-z][a-z0-9]*-)?(?:style|theme)\s*=\s*["'][^"']*["']/g,
+  /\bdata-(?:[a-z][a-z0-9]*-)?(?:style|theme)\s*=\s*(?:\{(?!\s*["'`][a-z][a-z0-9-]*["'`]\s*\})[^}]*\}|["'][^"']*(?:\{\{|\{!!|<\?|\$\{|\{%|@\{|\{)[^"']*["'])/g,
+  /\bsetAttribute\(\s*["'`]data-(?:[a-z][a-z0-9]*-)?(?:style|theme)["'`]\s*,(?!\s*["'`][a-z][a-z0-9-]*["'`])\s*[^)]*\)/g,
+  /\bdataset(?:\.|\[["'`])(?:style|theme)(?:["'`]\])?\s*=(?!=)(?!\s*["'`][a-z][a-z0-9-]*["'`])\s*[^;\n]*/g,
+  /\bconfigure\(\s*\{[^}]*?\b(?:style|theme)\s*:(?!\s*["'`][a-z][a-z0-9-]*["'`])\s*[^,}\s]+/g,
+];
 
 /** Names a class can have: a run of letters, digits, hyphens, and underscores that starts like an identifier. */
 const TOKEN = /-?[_a-zA-Z][\w-]*/g;
@@ -156,6 +175,7 @@ export function selectCss(options: SelectOptions): Selection {
   const dynamic = new Map<string, Finding>();
   const unknown = new Map<string, Finding>();
   const utilities = new Set<string>();
+  const unread = new Map<string, Finding>();
 
   const use = (token: string, source: string | null): boolean => {
     const component = index.byClass.get(token);
@@ -191,6 +211,8 @@ export function selectCss(options: SelectOptions): Selection {
       else if (token.startsWith(prefix)) use(token.slice(prefix.length), name);
     }
     for (const [, kind, value] of text.matchAll(SETTING)) named[kind as "style" | "theme"].add(value ?? "");
+    for (const pattern of UNREAD)
+      for (const [token] of text.matchAll(pattern)) unread.set(`${name}\u0000${token}`, { token, source: name });
   }
 
   // A set grows while it is iterated, so requirements of requirements are followed.
@@ -232,6 +254,7 @@ export function selectCss(options: SelectOptions): Selection {
     classes: [...classes].sort(),
     dynamic: [...dynamic.values()],
     unknown: [...unknown.values()],
+    unread: [...unread.values()],
   };
 }
 

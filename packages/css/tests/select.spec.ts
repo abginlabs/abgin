@@ -293,6 +293,36 @@ describe("output", () => {
     expect(() => selectCss({ manifest: themed, sources: [text("card")], themes: ["sunset"] })).toThrow(RangeError);
   });
 
+  it("reports where a style or a theme is set from a value it can't read, and only there", () => {
+    const unread = (markup: string) =>
+      selectCss({ manifest, sources: [text(markup, "page")] }).unread.map((f) => f.token);
+    expect(unread('<main data-style="{{ $style }}" data-theme="{{ $theme }}">')).toEqual([
+      'data-style="{{ $style }}"',
+      'data-theme="{{ $theme }}"',
+    ]);
+    expect(unread('<div :data-style="choice"></div><div data-ab-theme={mode}></div>')).toEqual([
+      ':data-style="choice"',
+      "data-ab-theme={mode}",
+    ]);
+    expect(
+      unread(
+        'root.setAttribute("data-theme", mode); root.dataset.style = picked; configure({ density: "compact", theme: saved });',
+      ),
+    ).toEqual([
+      'setAttribute("data-theme", mode)',
+      "dataset.style = picked",
+      'configure({ density: "compact", theme: saved',
+    ]);
+    // Plain names are read; a style attribute of CSS is none of these.
+    expect(
+      unread(
+        '<div data-style="clay" data-theme={"jelly"} style="color: red"></div> setAttribute("data-theme", "ocean"); dataset.theme = "dark"; configure({ style: "glass" }); if (el.dataset.style === x) {}',
+      ),
+    ).toEqual([]);
+    const found = selectCss({ manifest, sources: [text('<p data-theme="<?= $t ?>">', "page.php")] }).unread;
+    expect(found).toEqual([{ token: 'data-theme="<?= $t ?>"', source: "page.php" }]);
+  });
+
   it("lists the ready-made themes of @abgin/css with their files", () => {
     const themes = built().themes ?? {};
     expect(Object.keys(themes)).toEqual(expect.arrayContaining(["clay", "jelly", "skeuo"]));
