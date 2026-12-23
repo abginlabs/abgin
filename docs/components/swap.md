@@ -97,7 +97,8 @@ the same way as the checkbox.
   theme the system asks for, and the switch shows it too. When the system changes, the switch follows.
 - **It remembers the choice.** Once you press it, the page keeps the choice in `localStorage` under `abgin-theme`, as
   `light` or `dark`, and takes it again on the next visit.
-- **It keeps the family.** On a page with `data-theme="sadaf"`, dark is `sadaf-dark`, and back is `sadaf`.
+- **It keeps the family.** On a page with `data-theme="sadaf"`, which follows the system as `auto` does, dark is
+  `sadaf-dark` and light is `sadaf-light`: each holds its mode whatever the system says.
 - **One part of the page.** A switch inside an element with its own `data-theme` switches only that element, and
   doesn't remember it.
 - **It tells you.** After it switches, it sends `abgin:theme` from the button, with `theme`, `scheme` (`light` or
@@ -115,8 +116,8 @@ small script in the `<head>`, before the stylesheets, and the page is dark from 
     var root = document.documentElement;
     var theme = root.getAttribute("data-theme") || "auto";
     if (choice === "light" || choice === "dark") {
-      var family = /^(auto|light|dark)$/.test(theme) ? "" : theme.replace(/-dark$/, "");
-      root.setAttribute("data-theme", family ? (choice === "dark" ? family + "-dark" : family) : choice);
+      var family = /^(auto|light|dark)$/.test(theme) ? "" : theme.replace(/-(light|dark)$/, "");
+      root.setAttribute("data-theme", family ? family + "-" + choice : choice);
     }
   } catch (error) {}
 </script>

@@ -5,7 +5,6 @@
   "native": "بنفشه",
   "description": "Banafsheh (بنفشه, violet): violet and lavender on a pale lilac page. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(46.8% 0.169 304.2)",
     "primary-content": "oklch(99% 0.006 304.2)",

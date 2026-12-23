@@ -5,7 +5,6 @@
   "native": "گلنار",
   "description": "Golnar (گلنار, pomegranate blossom): pomegranate red and coral on a blush page. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(48.65% 0.1547 21.52)",
     "primary-content": "oklch(99% 0.005 21.5)",

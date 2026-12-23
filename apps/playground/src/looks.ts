@@ -122,7 +122,6 @@ configure(
     theme: themeOf(
       askedColors === "own" || FAMILIES.some((f) => f.name === askedColors) ? askedColors : "own",
       askedMode,
-      system.matches,
     ),
     ...(direction ? { direction } : {}),
   },
@@ -162,7 +161,7 @@ function show(look: Look): void {
     const f = FAMILIES.find((each) => each.name === value);
     strip.dataset["theme"] = f ? (dark ? f.dark : f.light) : dark ? "dark" : "light";
   }
-  const theme = themeOf(look.colors, look.mode, system.matches);
+  const theme = themeOf(look.colors, look.mode);
   (document.getElementById("code") as HTMLElement).textContent = `data-style="${look.style}" data-theme="${theme}"`;
   const q = new URLSearchParams();
   if (look.style !== "standard") q.set("style", look.style);
@@ -178,14 +177,6 @@ const switcher = startLook(form);
 form.addEventListener("abgin:look", (event) => {
   show((event as CustomEvent<Look>).detail);
 });
-// A named template that follows the device: the attributes can't say it, so the hidden switch is turned on once here.
-if (askedMode === "system" && askedColors !== "own") {
-  const follow = form.querySelector<HTMLInputElement>('input[data-look="system"]');
-  if (follow && !follow.checked) {
-    follow.checked = true;
-    follow.dispatchEvent(new Event("change", { bubbles: true }));
-  }
-}
 show(switcher.look());
 // On a phone the choices are strips that scroll sideways: the chosen ones start in view, without moving the page.
 for (const strip of [stylesBox, colorsBox]) {

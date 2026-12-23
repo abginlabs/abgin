@@ -5,7 +5,6 @@
   "native": "زرین",
   "description": "Zarin (زرین, golden): gold and honey on a cream page. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(57.97% 0.1069 63.53)",
     "primary-content": "oklch(99% 0.006 63.5)",

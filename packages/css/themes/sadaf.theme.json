@@ -5,7 +5,6 @@
   "native": "صدف",
   "description": "Sadaf (صدف, mother-of-pearl): soft lilac with pink and teal. Clay is made in it.",
   "version": 1,
-  "scheme": "light",
   "light": {
     "primary": "oklch(46.5% 0.2 290)",
     "primary-content": "oklch(99% 0.01 290)",

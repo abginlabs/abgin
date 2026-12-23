@@ -297,8 +297,8 @@ describe("output", () => {
     const themed: ClassManifest = {
       ...manifest,
       themes: {
-        sadaf: { label: "Sadaf", light: "sadaf", dark: "sadaf-dark", css: "themes/sadaf.css" },
-        ocean: { label: "Ocean", light: "ocean", dark: "ocean-dark", css: "themes/ocean.css" },
+        sadaf: { label: "Sadaf", light: "sadaf-light", dark: "sadaf-dark", css: "themes/sadaf.css" },
+        ocean: { label: "Ocean", light: "ocean-light", dark: "ocean-dark", css: "themes/ocean.css" },
       },
     };
     const found = (markup: string) => {
@@ -361,7 +361,7 @@ describe("output", () => {
     const themes = built().themes ?? {};
     expect(Object.keys(themes)).toEqual(expect.arrayContaining(["sadaf", "nilufar", "simin"]));
     for (const [name, theme] of Object.entries(themes)) {
-      expect(theme).toMatchObject({ light: name, dark: `${name}-dark`, css: `themes/${name}.css` });
+      expect(theme).toMatchObject({ light: `${name}-light`, dark: `${name}-dark`, css: `themes/${name}.css` });
       expect(out.files.has(theme.css)).toBe(true);
     }
   });

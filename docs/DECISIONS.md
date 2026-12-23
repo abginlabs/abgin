@@ -1604,7 +1604,8 @@ Deviations from D-33 and their reasons:
   72% lightness are lifted to it, as the built-in dark colors are. The text on a color is the light or dark one that
   reads. The focus ring takes the primary hue at 9:1 against its halo.
 - **Output:** without a name the CSS takes the place of the built-in themes and lists only what differs from them; with
-  a name it is a complete pair of themes (`<name>`, `<name>-dark`). The theme builder page in the examples shows the
+  a name it is a complete pair of themes: `<name>` follows the device, `<name>-light` and `<name>-dark` hold a mode
+  (changed 2026-12-23, as the ready-made themes and theme files do). The theme builder page in the examples shows the
   kit live and reports every check.
 - **Part of the Phase 2 plan** (step 2, the theme builder) the maintainer agreed to.
 

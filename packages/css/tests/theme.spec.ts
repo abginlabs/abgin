@@ -118,7 +118,11 @@ describe("theme maker (@abgin/css/theme)", () => {
     expect(block(css, ':root:not([data-theme]), [data-theme="auto"]')).toEqual(block(css, DARK));
     // A named theme says everything a built-in one does, and how much light and shade the color it changes still takes
     // (readable.ts), as a ready-made theme does.
-    const named = block(themeCss(theme, { name: "brand" }), '[data-theme="brand"]');
+    // Its name follows the device, and -light and -dark hold a mode.
+    const brand = themeCss(theme, { name: "brand" });
+    const named = block(brand, '[data-theme="brand"], [data-theme="brand-light"]');
+    expect(block(brand, '[data-theme="brand"]')).toEqual(block(brand, '[data-theme="brand-dark"]'));
+    expect(brand).toContain('  @media (prefers-color-scheme: dark) {\n    [data-theme="brand"] {');
     const shading = [...named.keys()].filter((key) => key.startsWith("--ab-private-shading-"));
     expect(shading).toEqual(["--ab-private-shading-primary"]);
     expect([...named.keys()].filter((key) => !shading.includes(key)).sort()).toEqual([...builtIn(LIGHT).keys()].sort());
@@ -142,7 +146,10 @@ describe("theme maker (@abgin/css/theme)", () => {
     );
     expect(css).toContain(`${COPY}roundness: 1.5;`);
     // A named theme can sit inside any other, so it writes them all.
-    const named = block(after(themeCss(createTheme({}, data), { name: "brand" })), '[data-theme="brand"]');
+    const named = block(
+      after(themeCss(createTheme({}, data), { name: "brand" })),
+      '[data-theme="brand"], [data-theme="brand-light"]',
+    );
     expect(named.get(`${COPY}color-base-100`)).toBe(theme.light.tokens["--ab-color-base-100"]);
     expect(named.has(`${COPY}elevation-4`)).toBe(true);
   });
