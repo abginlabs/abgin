@@ -19,6 +19,7 @@ import {
   type Rgb,
 } from "./color.ts";
 import { keptName } from "./kept.ts";
+import { readable } from "./readable.ts";
 
 /** Reading and writing colors, for the fields of a theme editor. */
 export { formatHex, formatOklch, parseColor, type Oklch } from "./color.ts";
@@ -327,10 +328,13 @@ export interface TokenData {
 
 export interface ThemeScheme {
   readonly scheme: "light" | "dark";
-  /** Every theme token, by CSS name, in the order of the built-in themes. */
+  /** Every theme token, by CSS name, in the order of the built-in themes, as asked for. */
   readonly tokens: Readonly<Record<string, string>>;
+  /** The colors the theme gets: those of `tokens` after the rule that keeps every text readable in any style. */
   readonly colors: ThemeColors;
   readonly derived: DerivedTheme;
+  /** Every declaration of the scheme's block but color-scheme: the tokens as they come out, and what is derived. */
+  readonly values: ReadonlyMap<string, string>;
 }
 
 export interface Theme {
@@ -443,7 +447,8 @@ function regray(value: string, hue: number, chroma: number): string {
   });
 }
 
-function rulesOf(data: TokenData): ThemeRules {
+/** The contrast rules of a theme, from `@abgin/css/tokens.json`. */
+export function themeRules(data: TokenData): ThemeRules {
   const num = (record: Readonly<Record<string, string>>, key: string): number => {
     const value = record[key];
     if (value === undefined) throw new Error(`tokens.json has no ${key}`);
@@ -497,8 +502,36 @@ function scheme(choices: Required<ThemeChoices>, data: TokenData, name: "light" 
     const fill = parseColor(tokens["--ab-color-primary"] ?? "") ?? primary;
     tokens["--ab-color-focus"] = formatOklch(focusFor(fill, halo, name));
   }
-  const colors = colorsOf(tokens);
-  return { scheme: name, tokens, colors, derived: deriveTheme(colors, rulesOf(data)) };
+  return resolveScheme(name, tokens, themeRules(data));
+}
+
+/**
+ * A scheme's block from its tokens, through the same rule the ready-made themes go through (readable.ts): a color stays
+ * as asked while its text reads on it in any style, and what is derived from the colors follows.
+ */
+export function resolveScheme(
+  name: "light" | "dark",
+  tokens: Readonly<Record<string, string>>,
+  rules: ThemeRules,
+): ThemeScheme {
+  const split = (line: string): [string, string] => {
+    const colon = line.indexOf(": ");
+    return [line.slice(0, colon), line.slice(colon + 2, -1)];
+  };
+  const asked = deriveTheme(colorsOf(tokens), rules);
+  const values = new Map<string, string>([
+    ["--ab-private-dark", name === "dark" ? "1" : "0"],
+    ...Object.entries(tokens),
+    ...[...derivedDeclarations(asked), ...glassDeclarations(asked)].map(split),
+  ]);
+  readable(values, rules, name);
+  const colors = colorsOf(Object.fromEntries(values));
+  const derived = deriveTheme(colors, rules);
+  for (const line of Object.keys(derived.narrow).flatMap((preset) => narrowDeclarations(derived, preset))) {
+    const [key, value] = split(line);
+    values.set(key, value);
+  }
+  return { scheme: name, tokens, colors, derived, values };
 }
 
 /** One step of the density dial in rem (D-113): `--ab-density: -1` is compact, `1` is roomy. */
@@ -586,20 +619,7 @@ export interface ThemeCssOptions {
 
 /** Every declaration of a theme block: the color scheme, the tokens, and what is derived from them. */
 function declarationsOf(s: ThemeScheme): [string, string][] {
-  const split = (line: string): [string, string] => {
-    const colon = line.indexOf(": ");
-    return [line.slice(0, colon), line.slice(colon + 2, -1)];
-  };
-  return [
-    ["color-scheme", s.scheme],
-    ["--ab-private-dark", s.scheme === "dark" ? "1" : "0"],
-    ...Object.entries(s.tokens),
-    ...[
-      ...derivedDeclarations(s.derived),
-      ...glassDeclarations(s.derived),
-      ...Object.keys(s.derived.narrow).flatMap((preset) => narrowDeclarations(s.derived, preset)),
-    ].map(split),
-  ];
+  return [["color-scheme", s.scheme], ...s.values];
 }
 
 /** The theme as CSS to load after the Abgin stylesheets. */
@@ -626,7 +646,19 @@ export function themeCss(theme: Theme, options: ThemeCssOptions = {}): string {
       ...(auto.length ? ["  @media (prefers-color-scheme: dark) {", ...auto, "  }"] : []),
     ];
   };
-  const out = schemes(light, dark);
+  // A color with less room for light and shade says so (readable.ts); a theme inside, whose colors have all of it, drops
+  // the value. :where() weighs nothing, so the theme's own blocks still win.
+  const shading = [...new Set([...light, ...dark].map((line) => line.slice(0, line.indexOf(":"))))].filter((key) =>
+    key.startsWith("--ab-private-shading-"),
+  );
+  const out = [
+    ...rule(
+      ":where([data-theme])",
+      shading.map((key) => `${key}: initial;`),
+      "  ",
+    ),
+    ...schemes(light, dark),
+  ];
   // The second copy of what the styles change. A token that differs in one scheme only is written in both: the copy is
   // inherited, so a light one would reach a dark region inside. For the same reason any other theme inside drops it.
   const tokensOf = {
