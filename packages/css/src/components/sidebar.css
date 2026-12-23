@@ -177,6 +177,10 @@
     box-shadow: var(--ab-item-chosen-depth, none);
     text-shadow: var(--ab-item-chosen-ink-shadow, none);
   }
+  /* Focused, it keeps the halo every focused thing has, besides its own depth. */
+  .sidebar-item:where([aria-current]:not([aria-current="false"])):where(:focus-visible) {
+    box-shadow: var(--ab-private-focus-halo), var(--ab-item-chosen-depth, 0 0 #0000);
+  }
   .sidebar-item:where([aria-current]:not([aria-current="false"]))::before {
     content: "";
     position: absolute;
