@@ -362,14 +362,14 @@ const pair = (
 ): string =>
   `<div class="field" ${has.around ?? ""}><span class="field-label" id="${id}">${label}</span><div class="range-pair ${has.cls ?? ""}" role="group" aria-labelledby="${id}" ${has.data ?? ""}><input class="range" type="range" name="${id}-from" min="0" max="${has.max ?? 500}" step="${has.step ?? 10}" value="${from}" aria-label="From" /><input class="range" type="range" name="${id}-to" min="0" max="${has.max ?? 500}" step="${has.step ?? 10}" value="${to}" aria-label="To" /></div></div>`;
 const presets = (name: string, chosen: string): string =>
-  `<fieldset class="color-well-group"><legend class="visually-hidden">Presets</legend>${["#0a84ff", "#30d158", "#ff9f0a", "#ff375f", "#bf5af2", "#1c1c1e"].map((code) => `<input class="color-well color-well-sm" type="radio" name="${name}" value="${code}" aria-label="${code}"${code === chosen ? " checked" : ""} />`).join("")}</fieldset>`;
+  `<fieldset class="color-well-group"><legend class="visually-hidden">Presets</legend>${["oklch(62.425% 0.20558 255.49)", "oklch(75.555% 0.20825 146.98)", "oklch(78.237% 0.17106 67.22)", "oklch(65.772% 0.2317 16.02)", "oklch(65.605% 0.22741 312.42)", "oklch(22.728% 0.00382 286.09)"].map((code) => `<input class="color-well color-well-sm" type="radio" name="${name}" value="${code}" aria-label="${code}"${code === chosen ? " checked" : ""} />`).join("")}</fieldset>`;
 const colored = (
   id: string,
   label: string,
   code: string,
   has: { cls?: string; around?: string; presets?: boolean } = {},
 ): string =>
-  `<div class="field" ${has.around ?? ""}><label class="field-label" for="${id}-code">${label}</label><div class="color-field ${has.cls ?? ""}"><input class="color-field-swatch" type="color" name="${id}" value="${code.toLowerCase()}" aria-label="Pick a color" /><input class="color-field-code" id="${id}-code" value="${code}" spellcheck="false" autocomplete="off" /></div>${has.presets ? presets(`${id}-preset`, code.toLowerCase()) : ""}</div>`;
+  `<div class="field" ${has.around ?? ""}><label class="field-label" for="${id}-code">${label}</label><div class="color-field ${has.cls ?? ""}"><input class="color-field-swatch" type="color" name="${id}" aria-label="Pick a color" /><input class="color-field-code" id="${id}-code" value="${code}" spellcheck="false" autocomplete="off" /></div>${has.presets ? presets(`${id}-preset`, code.toLowerCase()) : ""}</div>`;
 const marked = (label: string, attributes: string, style = ""): string =>
   `<label class="field-inline"><input class="toggle toggle-icons" type="checkbox" role="switch" switch ${attributes} ${style ? `style="${style}"` : ""} /><span class="field-label">${label}</span></label>`;
 const unit = (
@@ -391,8 +391,8 @@ const FINISHING = `<div class="stack">
     ${marked("Dark", "", "--ab-toggle-icon-off: '☀'; --ab-toggle-icon-on: '☾'")}
     ${marked("Locked", "checked disabled")}
   </div>
-  ${colored("cf-accent", "Accent", "#0A84FF", { presets: true })}
-  ${colored("cf-rang", "رنگ", "#FF375F", { around: 'dir="rtl" lang="fa"', presets: true })}
+  ${colored("cf-accent", "Accent", "oklch(62.425% 0.20558 255.49)", { presets: true })}
+  ${colored("cf-rang", "رنگ", "oklch(65.772% 0.2317 16.02)", { around: 'dir="rtl" lang="fa"', presets: true })}
   <ul class="file-input-list" lang="en-US">
     ${file("beach.jpg", "jpg", "loading", "40% · 2.4 MB", 0.4)}
     ${file("contract.pdf", "pdf", "done", "812 kB")}
@@ -483,7 +483,7 @@ const LOOKS_CONTROLS = `<div class="s-look-row">
   ${said(`lk-te-${look}`, "Message", `<textarea class="textarea" id="lk-te-${look}" rows="2" placeholder="What should we know?"></textarea>`)}
   ${said(`lk-qu-${look}`, "Search", `<div class="search"><span class="search-icon" data-icon="search"></span><input class="search-input" id="lk-qu-${look}" type="search" placeholder="Orders" /></div>`)}
   ${said(`lk-st-${look}`, "Tickets", `<div class="stepper"><button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer">−</button><input class="stepper-input" id="lk-st-${look}" type="number" value="2" min="1" max="10" /><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div>`)}
-  ${said(`lk-cf-${look}`, "Color", `<div class="color-field"><input class="color-field-swatch" type="color" value="#30d158" aria-label="Pick a color" /><input class="color-field-code" id="lk-cf-${look}" value="#30D158" spellcheck="false" autocomplete="off" /></div>`)}
+  ${said(`lk-cf-${look}`, "Color", `<div class="color-field"><input class="color-field-swatch" type="color" aria-label="Pick a color" /><input class="color-field-code" id="lk-cf-${look}" value="oklch(75.555% 0.20825 146.98)" spellcheck="false" autocomplete="off" /></div>`)}
   ${said(`lk-cd-${look}`, "Code", `<div class="code-entry"><input id="lk-cd-${look}" type="text" inputmode="numeric" maxlength="4" value="48" /></div>`)}</div>`;
 const LOOKS_STATES = `<div class="s-look-row">
   <div class="field"><div class="input input-group"><label class="input-float"><span>Full name</span><input autocomplete="off" placeholder=" " /></label></div></div>

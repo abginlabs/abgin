@@ -10,6 +10,9 @@ iOS. The same class on radio buttons makes swatches, a few ready colors to choos
 <input class="color-well" type="color" value="#0a84ff" aria-label="Highlight color" />
 ```
 
+The well is the browser's color input, which takes and gives its `value` only as `#rrggbb`: the one place Abgin
+writes a hex. Everywhere else, a color is `oklch()`; a [color field](color-field.md) shows the code that way.
+
 Swatches are radio buttons in a `<fieldset>`. A color class, or `--ab-color-well-color`, gives each its color:
 
 ```html
@@ -17,7 +20,7 @@ Swatches are radio buttons in a `<fieldset>`. A color class, or `--ab-color-well
   <legend>Tag color</legend>
   <input class="color-well color-well-primary" type="radio" name="tag" value="blue" aria-label="Blue" checked />
   <input class="color-well color-well-success" type="radio" name="tag" value="green" aria-label="Green" />
-  <input class="color-well" type="radio" name="tag" value="rose" aria-label="Rose" style="--ab-color-well-color: #e5484d" />
+  <input class="color-well" type="radio" name="tag" value="rose" aria-label="Rose" style="--ab-color-well-color: oklch(62.557% 0.19334 23.03)" />
   <input class="color-well" type="color" value="#bf5af2" aria-label="Any color" />
 </fieldset>
 ```
@@ -85,7 +88,7 @@ such as Clay or Skeuo sets them to draw its own.
 |---|---|
 | Name each swatch for people, such as `aria-label="Rose"`. | Leave a swatch without a name: a screen reader only says "radio button". |
 | Show a few swatches, and a well for any other color. | Show dozens of swatches; that is what the picker is for. |
-| Show the color as text too, such as `#0a84ff`, where people need the exact value. | Rely on the well alone to tell two close colors apart. |
+| Show the color as text too, such as `oklch(62.425% 0.20558 255.49)`, where people need the exact value. | Rely on the well alone to tell two close colors apart. |
 
 ## Accessibility
 
