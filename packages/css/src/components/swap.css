@@ -1,0 +1,176 @@
+/* Swap: two pieces in one place, and one turns into the other when the control they sit in changes. A menu icon that
+   becomes a close icon, play that becomes pause, a sun that becomes a moon, "Follow" that becomes "Following".
+   - The first piece shows at rest, the second when the control is on. Pieces are any element: an icon, a word.
+   - No script for the look: it reads the state its control already has. Inside a <button> with aria-pressed or
+     aria-expanded (a menu button sets that by itself), the <summary> of an open <details>, or beside a checkbox in a
+     <label>:
+       <button type="button" class="btn btn-circle" aria-expanded="false" aria-label="Menu">
+         <span class="swap" aria-hidden="true"><svg>…menu…</svg><svg>…close…</svg></span>
+       </button>
+       <label class="btn btn-circle"><input type="checkbox" aria-label="Sound" checked />
+         <span class="swap" aria-hidden="true"><svg>…muted…</svg><svg>…sound…</svg></span></label>
+   - The name stays on the control, so it never changes under a screen reader; the hidden piece is hidden from it too.
+   - Both pieces share one cell, so the control never jumps.
+   - .swap-theme is for a sun and a moon, or any day and night pair: the first sets below the edge, turning, while the
+     second rises into its place. It is the look of the light and dark switch (@abgin/ui/theme-switch).
+   How a piece leaves and comes is the style's: Standard turns it away and fades it. Reduced motion keeps a short fade. */
+
+@layer abgin.components {
+  .swap {
+    /* A style's motion for it (the Look Contract): the pose a piece leaves to and the one it comes from, a filter while
+       it is away, the light of the second piece once it is there, the point it turns on, and the two transitions. */
+    --ab-swap-out: initial;
+    --ab-swap-in: initial;
+    --ab-swap-blur: initial;
+    --ab-swap-glow: initial;
+    --ab-swap-origin: initial;
+    --ab-swap-motion: initial;
+    --ab-swap-enter-motion: initial;
+    /* How long a piece takes to leave and to come, and the curve and the wait of the one that comes. */
+    --ab-private-swap-leave-turn: var(--ab-duration-normal);
+    --ab-private-swap-enter-turn: var(--ab-duration-normal);
+    --ab-private-swap-enter-ease: var(--ab-ease-standard);
+    --ab-private-swap-enter-wait: 0s;
+    --ab-private-swap-icon: var(--ab-icon-size, 1.25em);
+    /* The fade a style's own motion can take: never shorter than the one reduced motion keeps. */
+    --ab-private-swap-fade: calc(
+      var(--ab-duration-reduced) + (var(--ab-duration-normal) - var(--ab-duration-reduced)) * var(--ab-motion-scale)
+    );
+
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    vertical-align: middle;
+  }
+  label.swap {
+    cursor: pointer;
+  }
+
+  /* One cell for both, so the control keeps its size whichever shows. A piece that leaves takes the style's leaving
+     motion; the one that comes, its coming motion. Their fade is never shorter than the one reduced motion keeps. */
+  .swap > :not(input) {
+    --ab-private-swap-motion: var(--ab-swap-motion);
+    --ab-private-swap-turn: var(--ab-private-swap-leave-turn);
+    --ab-private-swap-ease: var(--ab-ease-standard);
+    --ab-private-swap-wait: 0s;
+
+    grid-area: 1 / 1;
+    transform-origin: var(--ab-swap-origin, center);
+    transition: var(
+      --ab-private-swap-motion,
+      transform calc(var(--ab-private-swap-turn) * var(--ab-motion-scale)) var(--ab-private-swap-ease)
+        calc(var(--ab-private-swap-wait) * var(--ab-motion-scale)),
+      opacity
+        calc(
+          var(--ab-duration-reduced) + (var(--ab-duration-normal) - var(--ab-duration-reduced)) * var(--ab-motion-scale)
+        )
+        var(--ab-ease-standard) calc(var(--ab-private-swap-wait) * var(--ab-motion-scale)),
+      filter
+        calc(
+          var(--ab-duration-reduced) + (var(--ab-duration-normal) - var(--ab-duration-reduced)) * var(--ab-motion-scale)
+        )
+        var(--ab-ease-standard) calc(var(--ab-private-swap-wait) * var(--ab-motion-scale)),
+      visibility
+        calc(
+          var(--ab-duration-reduced) + (var(--ab-duration-normal) - var(--ab-duration-reduced)) * var(--ab-motion-scale)
+        )
+        linear calc(var(--ab-private-swap-wait) * var(--ab-motion-scale))
+    );
+  }
+  .swap > svg:not([width]) {
+    inline-size: var(--ab-private-swap-icon);
+    block-size: var(--ab-private-swap-icon);
+  }
+
+  /* At rest: the first piece shows; the second waits where it will come from. */
+  .swap > :nth-child(1 of :not(input)) {
+    --ab-private-swap-motion: var(--ab-swap-enter-motion);
+    --ab-private-swap-turn: var(--ab-private-swap-enter-turn);
+    --ab-private-swap-ease: var(--ab-private-swap-enter-ease);
+    --ab-private-swap-wait: var(--ab-private-swap-enter-wait);
+  }
+  .swap > :nth-child(2 of :not(input)) {
+    visibility: hidden;
+    opacity: 0;
+    transform: var(--ab-swap-in, rotate(calc(-90deg * var(--ab-direction-sign))) scale(0.5));
+    filter: var(--ab-swap-blur, none);
+  }
+
+  /* On: the control is pressed, open or checked. The swap reads its control, or is the control. */
+  .swap:is(
+      :is([aria-pressed="true"], [aria-expanded="true"], :has(> input:checked)) > *,
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      :has(> input:checked),
+      [open] > summary > *
+    )
+    > :nth-child(1 of :not(input)) {
+    --ab-private-swap-motion: var(--ab-swap-motion);
+    --ab-private-swap-turn: var(--ab-private-swap-leave-turn);
+    --ab-private-swap-ease: var(--ab-ease-standard);
+    --ab-private-swap-wait: 0s;
+
+    visibility: hidden;
+    opacity: 0;
+    transform: var(--ab-swap-out, rotate(calc(90deg * var(--ab-direction-sign))) scale(0.5));
+    filter: var(--ab-swap-blur, none);
+  }
+  .swap:is(
+      :is([aria-pressed="true"], [aria-expanded="true"], :has(> input:checked)) > *,
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      :has(> input:checked),
+      [open] > summary > *
+    )
+    > :nth-child(2 of :not(input)) {
+    --ab-private-swap-motion: var(--ab-swap-enter-motion);
+    --ab-private-swap-turn: var(--ab-private-swap-enter-turn);
+    --ab-private-swap-ease: var(--ab-private-swap-enter-ease);
+    --ab-private-swap-wait: var(--ab-private-swap-enter-wait);
+
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    filter: var(--ab-swap-glow, none);
+  }
+
+  /* A checkbox beside the swap, or in it, covers the control: it takes the clicks and the focus, and stays unseen. */
+  :where(.swap, :has(> .swap)):has(> input[type="checkbox"]) {
+    position: relative;
+  }
+  :where(.swap, :has(> .swap)) > input:where([type="checkbox"]) {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    border-radius: inherit;
+    opacity: 0;
+    cursor: inherit;
+  }
+  :where(.swap, :has(> .swap)):has(> input[type="checkbox"]:focus-visible) {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: var(--ab-focus-offset);
+  }
+
+  /* Sun and moon: the first piece sets, turning, and the second rises; both go below an edge just under the swap,
+     so they set and rise rather than fade in the air. */
+  .swap-theme {
+    --ab-swap-theme-out: initial;
+    --ab-swap-theme-in: initial;
+    /* Slower than a plain swap, so the setting and the rising are seen: the second rises once the first is going. */
+    --ab-private-swap-leave-turn: var(--ab-duration-slow);
+    --ab-private-swap-enter-turn: calc(var(--ab-duration-slow) * 1.5);
+    --ab-private-swap-enter-ease: var(--ab-ease-emphasized);
+    --ab-private-swap-enter-wait: var(--ab-duration-fast);
+    --ab-private-swap-edge: 0.2em;
+
+    overflow: clip;
+    overflow-clip-margin: content-box var(--ab-private-swap-edge);
+  }
+  .swap-theme > :not(input) {
+    --ab-swap-out: var(--ab-swap-theme-out, translateY(110%) rotate(calc(90deg * var(--ab-direction-sign))));
+    --ab-swap-in: var(--ab-swap-theme-in, translateY(110%) rotate(calc(-45deg * var(--ab-direction-sign))));
+  }
+}
