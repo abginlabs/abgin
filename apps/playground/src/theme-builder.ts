@@ -10,6 +10,7 @@ import {
   DEFAULTS,
   resolveThemeFile,
   themeFileCss,
+  type FieldLook,
   type ResolvedTheme,
   type ThemeFile,
 } from "@abgin/css/theme-file";
@@ -39,6 +40,7 @@ interface Draft {
   font?: Record<string, string>;
   motion?: { speed?: number };
   glass?: { opacity?: number; blur?: string; saturation?: number };
+  field?: FieldLook;
 }
 
 const tokens = tokenJson as unknown as TokenData;
@@ -100,6 +102,17 @@ const MORE = [
   ["error-content", "Text on error"],
 ] as const;
 const LABEL: Record<string, string> = Object.fromEntries([...MAIN, ...MORE].map(([key, label]) => [key, label]));
+/** The looks of the fields, by their short names. */
+const FIELD_LOOKS: readonly (readonly [FieldLook, string])[] = [
+  ["box", "Box"],
+  ["filled", "Filled"],
+  ["outline", "Outline"],
+  ["underline", "Underline"],
+  ["ghost", "Ghost"],
+  ["solo", "Solo"],
+  ["solo-filled", "Solo filled"],
+  ["solo-inverted", "Inverted"],
+];
 const FONT_NAMES = [
   ["", "Default"],
   ["system", "System"],
@@ -330,6 +343,16 @@ body.innerHTML = `
     ${range("tb-size", "Size", 0.8, 1.4, 0.04)}
     ${range("tb-lines", "Lines", 1, 4, 1)}
     ${range("tb-depth", "Depth", 0, 2, 0.1)}
+    <fieldset class="tb-looks" id="tb-looks">
+      <legend class="field-label">Fields</legend>
+      <div class="tb-looks-grid">${FIELD_LOOKS.map(
+        ([look, label]) => `<label class="tb-look">
+          <input class="tb-look-radio" type="radio" name="tb-field" value="${look}" />
+          <span class="tb-look-field" inert><input class="input input-sm field-${look}" value="Aa" tabindex="-1" aria-hidden="true" /></span>
+          <span class="tb-look-name">${label}</span>
+        </label>`,
+      ).join("")}</div>
+    </fieldset>
   </section>
 
   <section class="tb-section" data-tab="more" aria-labelledby="tb-h-feel">
@@ -423,11 +446,33 @@ stage.innerHTML = `${PREVIEW}
       <p class="tb-kit-note" data-edit="muted">Prices include taxes and fees.</p>
     </div>
   </section>
+  <section class="card tb-kit-form" aria-labelledby="tb-form-title" data-edit="base-100">
+    <div class="card-body">
+      <h3 class="card-title" id="tb-form-title" data-edit="base-content">Your details</h3>
+      <div class="field">
+        <label class="field-label" for="tb-form-name">Full name</label>
+        <input class="input" id="tb-form-name" placeholder="As on your ID" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="tb-form-email">Email</label>
+        <input class="input" id="tb-form-email" type="email" value="jamie@example.com" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="tb-form-room">Room</label>
+        <select class="select" id="tb-form-room"><option>Lake view, two beds</option><option>Garden view</option></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="tb-form-phone">Phone</label>
+        <input class="input" id="tb-form-phone" type="tel" value="555 01" aria-invalid="true" aria-describedby="tb-form-phone-error" autocomplete="off" />
+        <p class="field-error" id="tb-form-phone-error">Add the rest of the number.</p>
+      </div>
+    </div>
+  </section>
 </div>`;
 const PIECES: readonly (readonly [string, string])[] = [
   [".btn-primary, .badge-primary, .toggle", "primary"],
   [".avatar", "neutral"],
-  [".input, .stepper", "border"],
+  [".input, .stepper, .select", "field"],
   [".list-subtitle, .card-body > p", "muted"],
   [".card-title, .list-title", "base-content"],
   [".navbar, .card", "base-100"],
@@ -595,6 +640,8 @@ function syncPanel(): void {
   setValue("tb-blur", blur, `${String(blur)} px`);
   const saturation = draft.glass?.saturation ?? DEFAULTS.glass.saturation;
   setValue("tb-saturation", saturation, percent(saturation));
+  for (const radio of body.querySelectorAll<HTMLInputElement>('input[name="tb-field"]'))
+    radio.checked = radio.value === (draft.field ?? "box");
   for (const group of ["text", "title", "code"] as const)
     ($(`tb-font-${group}`) as HTMLSelectElement).value = draft.font?.[group] ?? "";
   for (const key of ["label", "native", "description"] as const) {
@@ -871,6 +918,11 @@ body.addEventListener("change", (event) => {
       if (input.value) group("font")[key] = input.value;
       else Reflect.deleteProperty(group("font"), key);
     });
+  } else if (input.name === "tb-field") {
+    change(() => {
+      if (input.value === "box") delete draft.field;
+      else draft.field = input.value as FieldLook;
+    });
   } else if (input.name === "tb-start") {
     change(() => {
       // A new start: its colors, with what you set of the shape and the feel kept.
@@ -1010,6 +1062,8 @@ function shuffle(): void {
     next.radius = dealt.shape.radius;
     next.border = { ...next.border, ...dealt.shape.border };
     next.depth = dealt.shape.depth;
+    if (dealt.shape.field === "box") delete next.field;
+    else next.field = dealt.shape.field;
   }
   if (UNTYPED.has(next.name)) next.name = dealt.mood.id;
   const colorsOf = { light: next.light || undefined, dark: next.dark || undefined };
@@ -1078,6 +1132,22 @@ stage.addEventListener(
   (event) => {
     const piece = (event.target as Element).closest<HTMLElement>("[data-edit]");
     const key = piece?.dataset["edit"];
+    // A field opens the look of the fields, in Shape.
+    if (key === "field") {
+      event.preventDefault();
+      const shape = document.querySelector<HTMLInputElement>('input[name="tb-tab"][value="shape"]');
+      if (shape) shape.checked = true;
+      const looks = $("tb-looks");
+      looks.scrollIntoView({
+        block: "nearest",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+      looks.classList.remove("tb-flash");
+      looks.getBoundingClientRect();
+      looks.classList.add("tb-flash");
+      body.querySelector<HTMLInputElement>('input[name="tb-field"]:checked')?.focus({ preventScroll: true });
+      return;
+    }
     const row = key ? body.querySelector<HTMLElement>(`.tb-color[data-key="${key}"]`) : null;
     if (!row) return;
     event.preventDefault();
