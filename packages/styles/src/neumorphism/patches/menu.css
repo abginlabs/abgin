@@ -1,1 +1,8 @@
-/* Menu, Neumorphism: its look is on the roles and the values of neumorphism.css. */
+/* Menu, Neumorphism: its look is on the roles and the values of neumorphism.css. A separator in it catches light on its far side,
+   so it reads as a fine groove, as one in a panel does, even when the menu stands on the page. */
+
+@layer abgin.design {
+  [data-style="neumorphism"] .menu {
+    --ab-separator-light: var(--nm-hi);
+  }
+}

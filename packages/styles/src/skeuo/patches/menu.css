@@ -1,1 +1,8 @@
-/* Menu, Skeuo: its look is on the roles and the values of skeuo.css. */
+/* Menu, Skeuo: its look is on the roles and the values of skeuo.css. A separator in it catches light on its far side,
+   so it reads as a fine groove, as one in a panel does, even when the menu stands on the page. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .menu {
+    --ab-separator-light: var(--sk-hi);
+  }
+}
