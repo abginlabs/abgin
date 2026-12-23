@@ -102,6 +102,8 @@
   }
 
   .footer-title {
+
+    font-family: var(--ab-theme-font-title, inherit);
     margin: 0 0 var(--ab-gap-related);
     color: var(--ab-footer-strong);
     font-size: inherit;

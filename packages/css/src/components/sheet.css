@@ -134,6 +134,7 @@
     justify-self: end;
   }
   .sheet-title {
+    font-family: var(--ab-theme-font-title, inherit);
     grid-column: 2;
     margin: 0;
     overflow: hidden;

@@ -60,6 +60,7 @@
     filter: var(--ab-empty-state-icon-filter, none);
   }
   .empty-state-title {
+    font-family: var(--ab-theme-font-title, inherit);
     --ab-private-empty-state-tracking: calc(var(--ab-type-title-2-tracking) * 1em);
 
     color: var(--ab-color-base-content);

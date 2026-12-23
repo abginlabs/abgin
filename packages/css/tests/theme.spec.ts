@@ -116,8 +116,12 @@ describe("theme maker (@abgin/css/theme)", () => {
     // The dark block of a system in dark mode says the same as [data-theme="dark"].
     const css = themeCss(theme);
     expect(block(css, ':root:not([data-theme]), [data-theme="auto"]')).toEqual(block(css, DARK));
+    // A named theme says everything a built-in one does, and how much light and shade the color it changes still takes
+    // (readable.ts), as a ready-made theme does.
     const named = block(themeCss(theme, { name: "brand" }), '[data-theme="brand"]');
-    expect([...named.keys()].sort()).toEqual([...builtIn(LIGHT).keys()].sort());
+    const shading = [...named.keys()].filter((key) => key.startsWith("--ab-private-shading-"));
+    expect(shading).toEqual(["--ab-private-shading-primary"]);
+    expect([...named.keys()].filter((key) => !shading.includes(key)).sort()).toEqual([...builtIn(LIGHT).keys()].sort());
   });
 
   it("writes what a style changes a second time, in both schemes, and drops it where another theme starts", () => {

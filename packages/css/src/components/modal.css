@@ -89,6 +89,7 @@
     margin-block: 0;
   }
   .modal-title {
+    font-family: var(--ab-theme-font-title, inherit);
     margin: 0;
     font-size: var(--ab-text-lg);
     font-weight: var(--ab-weight-semibold);

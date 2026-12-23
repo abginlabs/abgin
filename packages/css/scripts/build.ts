@@ -248,13 +248,34 @@ const CONNECTOR = 0.28;
  */
 const GAPS = { tight: 1.5, related: 2, group: 4, section: 8, page: 16 } as const;
 
+/**
+ * What a theme file sets for each dial (src/theme-file.ts): the radius of each group of things and the units of their
+ * sizes, as they are in Standard. A style scales a radius by its own roundness and keeps a floor of its own under it
+ * (--ab-style-radius-floor, a share of the built-in radius), so no theme makes Clay square.
+ */
+const THEME_RADIUS: Readonly<Record<string, string>> = {
+  "radius.indicator": "--ab-theme-radius-small",
+  "radius.control": "--ab-theme-radius-control",
+  "radius.container": "--ab-theme-radius-box",
+};
+const SIZE_UNIT = 0.25;
+
 /** The dial tokens as formulas of --ab-roundness and --ab-density, with one step as the theme maker takes it (D-110). */
 function dialDeclarations(set: TokenSet): string {
   return [...set.values()]
     .filter((t) => isDial(t.path))
     .map((t) => {
       const value = cssValue(t);
+      const theme = THEME_RADIUS[t.path];
+      if (theme)
+        return `  ${cssName(t.path)}: calc(max(var(${theme}, ${value}), ${value} * var(--ab-style-radius-floor, 0)) * var(--ab-roundness, 1));`;
       if (t.path.startsWith("radius.")) return `  ${cssName(t.path)}: calc(${value} * var(--ab-roundness, 1));`;
+      if (t.path === "space")
+        return `  ${cssName(t.path)}: calc(var(--ab-theme-space, ${value}) + var(--ab-density, 0) * ${String(DENSITY_STEP.space)}rem);`;
+      if (t.path.startsWith("control.height.")) {
+        const units = (t.value as { value: number }).value / SIZE_UNIT;
+        return `  ${cssName(t.path)}: calc(var(--ab-theme-size-control, ${String(SIZE_UNIT)}rem) * ${String(units)} + var(--ab-density, 0) * ${String(DENSITY_STEP.height)}rem);`;
+      }
       const step =
         t.path === "space"
           ? DENSITY_STEP.space
@@ -303,7 +324,7 @@ ${indent(springs(model.system))}
   }
   /* Dials (D-113): --ab-roundness scales the radii and --ab-density moves spacing, control heights, and padding a step
      at a time. Worked out again wherever a design or a dial can change them, so each region follows its own values. */
-  :root, [data-style], [data-shape], [data-density] {
+  :root, [data-theme], [data-style], [data-shape], [data-density] {
 ${indent(dialDeclarations(model.system))}
   }
   /* Direction (DESIGN_TOKENS.md, direction tokens): explicit values by attribute and inheritance. Only automatic direction
