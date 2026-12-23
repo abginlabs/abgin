@@ -1,0 +1,46 @@
+{
+  "appbar": {
+    "why": "The blurred band that fades out behind the app bar, on its ::before.",
+    "properties": ["backdrop-filter", "background", "mask-image"]
+  },
+  "button": {
+    "why": "The blur behind a glass control.",
+    "properties": ["backdrop-filter"]
+  },
+  "card": {
+    "why": "The blur behind a card set as glass with data-surface.",
+    "properties": ["backdrop-filter"]
+  },
+  "display-text": {
+    "why": "Letters cut from the glass, where the browser can clip a background to text.",
+    "properties": ["backdrop-filter", "background-image", "color", "mix-blend-mode"]
+  },
+  "knob": {
+    "why": "The lens that magnifies under the dial's thumb while it is pressed.",
+    "properties": ["backdrop-filter"]
+  },
+  "range": {
+    "why": "The lens that magnifies under the thumb while it is pressed.",
+    "properties": ["backdrop-filter"]
+  },
+  "tabbar": {
+    "why": "The lens that follows the current item.",
+    "properties": ["background-color", "box-shadow", "scale"]
+  },
+  "tabs": {
+    "why": "The blur behind soft tabs and their indicator.",
+    "properties": ["backdrop-filter"]
+  },
+  "toggle": {
+    "why": "The blur behind a switch, and the lens under its knob while it is pressed.",
+    "properties": ["backdrop-filter"]
+  },
+  "toolbar": {
+    "why": "No blur on a toolbar that sits in a container.",
+    "properties": ["backdrop-filter"]
+  },
+  "tooltip": {
+    "why": "The blur behind a tooltip's bubble.",
+    "properties": ["backdrop-filter"]
+  }
+}

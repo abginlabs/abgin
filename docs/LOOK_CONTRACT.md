@@ -260,6 +260,12 @@ Done:
   Neumorphism 24, Clay 3, Jelly 5, Skeuo 122 (its knobs, meters and engraved keys) and Glass 23.
 - **The clean-up of names and guides.** `data-design` is gone; it stays only in the changelog and old notes. The pack
   and style guides are one guide, [Write a style](WRITING_A_STYLE.md).
+- **Special cases are listed, and the build checks them** (rule 6). Each style's manifest (`special`, and
+  `src/glass/special.json` for Glass) lists by file the real properties it still sets on components, with why: 33
+  cases in all, mostly drawings on a part's free pseudo-element (a status dot, an LED, the ticks of a dial), the parts
+  of the browser's own meter, range and color swatch, Skeuo's engraved capitals, and Glass's blur. The build fails on a
+  property the list doesn't name. Patches that only set slots stay files per component, so a page loads only the
+  slices of the components it uses.
 - **One motion engine** (section 7, rule 2): `@abgin/styles/engine` plays what each style asks in its CSS
   (`--ab-drag-reach`, `--ab-press-wobble`, `--ab-count-bounce`, `--ab-count-jiggle`); no style ships a script.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
@@ -267,9 +273,4 @@ Done:
 
 Left:
 
-- **Patches are still files per component.** Most of them now only set slots, but they are still listed by component in
-  the manifest, not as a short list of special cases with a reason each (rule 6). Folding the slot-only patches into
-  the roles, and naming the rest as special cases, is the next step.
-- **The lint for style files** is the build's checks today (the design layer, the gate, roles that exist); it doesn't
-  yet fail on a raw property outside a listed special case.
 - **A sample component with every role,** to prove a new component needs no style edit (section 10).

@@ -8,7 +8,7 @@
     --ab-tabs-radius: calc(var(--ab-radius-control) + var(--ab-gap-tight));
     --ab-tabs-list-gap: var(--ab-gap-tight);
     --ab-tabs-list-padding: var(--ab-gap-tight);
-    border: 0;
+    --ab-tabs-list-line: 0;
     --ab-tabs-list-depth: var(--sk-sink);
   }
   [data-style="skeuo"] .tabs-list:not([aria-orientation="vertical"]) {

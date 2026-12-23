@@ -62,5 +62,19 @@
     "tree": "patches/tree.css",
     "tile": "patches/tile.css",
     "knob": "patches/knob.css"
+  },
+  "special": {
+    "base": {
+      "why": "The colored light on the page behind the jelly, the blur that lets the page show through the pieces, and the sheen on surfaces that have no face slot yet.",
+      "properties": ["backdrop-filter", "background-attachment", "background-image"]
+    },
+    "color-well": {
+      "why": "The native color swatch keeps its fill inside its rim: a part of the browser's that reads no slot.",
+      "properties": ["background-clip"]
+    },
+    "knob": {
+      "why": "The glassy ring of the dial, on the knob's ::before.",
+      "properties": ["background"]
+    }
   }
 }
