@@ -5,12 +5,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import tokens from "../../packages/css/dist/tokens.json" with { type: "json" };
-import { createTheme, themeCss, type ThemeChoices, type TokenData } from "../../packages/css/src/theme.ts";
+import { createTheme, themeCss, toOklch, type ThemeChoices, type TokenData } from "../../packages/css/src/theme.ts";
 import { pageErrors } from "./helpers.ts";
 
 const PAGE = "/tests/browser/.generated/theme-builder.html";
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const data = tokens as unknown as TokenData;
+/** A hex color as the oklch() the builder keeps: a theme takes no other form. */
+const oklch = (hex: string): string => toOklch(hex) ?? hex;
 
 async function open(page: Page, query = ""): Promise<string[]> {
   const errors = pageErrors(page);
@@ -38,8 +40,9 @@ async function violations(page: Page, include: string): Promise<string[]> {
 
 test("a color you type reaches both previews, and every contrast check passes", async ({ page }) => {
   const errors = await open(page);
+  // A hex people paste counts, as the same color in oklch().
   await page.locator("#primary").fill("#ff9500");
-  const theme = createTheme({ primary: "#ff9500" }, data);
+  const theme = createTheme({ primary: oklch("#ff9500") }, data);
   await expect
     .poll(() => token(page, '.pane[data-theme="light"]', "--ab-color-primary"))
     .toBe(short(theme.light.tokens["--ab-color-primary"]));
@@ -47,7 +50,7 @@ test("a color you type reaches both previews, and every contrast check passes", 
     short(theme.dark.tokens["--ab-color-primary"]),
   );
   await expect(page.locator("#summary")).toHaveText(/^All \d+ contrast checks pass, in light and in dark\.$/);
-  await expect(page).toHaveURL(/\?primary=%23ff9500$/);
+  expect(new URL(page.url()).searchParams.get("primary")).toBe(oklch("#ff9500"));
   // The well next to the field shows the color too, and Built-in brings the built-in one back.
   await expect(page.locator("#primary-picker")).toHaveValue("#ff9500");
   await page.locator('[data-role="primary"] [data-reset]').click();
@@ -121,7 +124,7 @@ test("corners, density, glass, and motion change the tokens of the whole page", 
 });
 
 test("the code is what @abgin/css/theme writes for the same choices, as CSS or as JavaScript", async ({ page }) => {
-  const choices: ThemeChoices = { primary: "#0a84ff", grays: "neutral", density: "roomy" };
+  const choices: ThemeChoices = { primary: oklch("#0a84ff"), grays: "neutral", density: "roomy" };
   await open(page, "?primary=%230a84ff&grays=neutral&density=roomy");
   const code = page.locator("#theme-code");
   await expect(code).toHaveText(themeCss(createTheme(choices, data)), { useInnerText: true });
@@ -130,7 +133,7 @@ test("the code is what @abgin/css/theme writes for the same choices, as CSS or a
   await expect(page.locator("#name-hint")).toContainText('data-theme="ocean-dark"');
   await expect(code).toHaveText(themeCss(createTheme(choices, data), { name: "ocean" }), { useInnerText: true });
   await press(page, "format", "js");
-  await expect(code).toContainText('primary: "#0a84ff"');
+  await expect(code).toContainText(`primary: "${oklch("#0a84ff")}"`);
   await expect(code).toContainText('const css = themeCss(theme, { name: "ocean" });');
 });
 
@@ -141,6 +144,6 @@ test("Copy puts the theme on the clipboard", async ({ page, context, browserName
   await page.getByRole("button", { name: "Copy" }).click();
   await expect(page.locator("#copied")).toHaveText("Copied.");
   expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n")).toBe(
-    themeCss(createTheme({ primary: "#ff2d55" }, data)),
+    themeCss(createTheme({ primary: oklch("#ff2d55") }, data)),
   );
 });
