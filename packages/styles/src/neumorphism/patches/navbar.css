@@ -1,1 +1,13 @@
-/* Navbar, Neumorphism: its look is on the roles and the values of neumorphism.css. */
+/* Navbar, Neumorphism: its look is on the roles and the values of neumorphism.css. The current link is pressed in
+   with no fill of its own, so a hover or a press still washes it, as it does every other link. */
+
+@layer abgin.design {
+  @media (hover: hover) {
+    [data-style="neumorphism"] .navbar-link:where(:hover) {
+      --ab-bar-item-chosen-fill: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  [data-style="neumorphism"] .navbar-link:where(:active) {
+    --ab-bar-item-chosen-fill: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
+  }
+}
