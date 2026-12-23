@@ -48,10 +48,24 @@
     --cl-rating-empty: color-mix(in oklab, var(--ab-color-border-strong) 60%, var(--ab-color-base-100));
 
     /* The shadow under things, the rim of light inside the lit edge, the shade inside the far edge. */
-    --cl-drop: light-dark(color-mix(in oklab, var(--ab-color-primary) 26%, transparent), oklch(5% 0 0 / 0.6));
-    --cl-hi: light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.12));
-    --cl-lo: light-dark(color-mix(in oklab, var(--ab-color-primary) 14%, transparent), oklch(0% 0 0 / 0.3));
-    --cl-lo-deep: light-dark(color-mix(in oklab, var(--ab-color-primary) 22%, transparent), oklch(0% 0 0 / 0.5));
+    /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0.4 so clay keeps its puff. */
+    --cl-strength: clamp(0.4, var(--ab-theme-depth, 1), 2);
+    --cl-drop: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) calc(26% * var(--cl-strength)), transparent),
+      oklch(5% 0 0 / calc(0.6 * var(--cl-strength)))
+    );
+    --cl-hi: light-dark(
+      oklch(100% 0 0 / calc(0.95 * var(--cl-strength))),
+      oklch(100% 0 0 / calc(0.12 * var(--cl-strength)))
+    );
+    --cl-lo: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) calc(14% * var(--cl-strength)), transparent),
+      oklch(0% 0 0 / calc(0.3 * var(--cl-strength)))
+    );
+    --cl-lo-deep: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) calc(22% * var(--cl-strength)), transparent),
+      oklch(0% 0 0 / calc(0.5 * var(--cl-strength)))
+    );
 
     /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
        is one step away from it, the way shadows fall; the face is lit on the side that faces it. */
@@ -146,9 +160,18 @@
     --cl-white: light-dark(oklch(99.6% 0.005 290), oklch(37% 0.07 290));
     --cl-ink: light-dark(oklch(25% 0.06 275), oklch(95% 0.02 290));
     --cl-soft-ink: light-dark(oklch(46% 0.05 280), oklch(83% 0.035 290));
-    --cl-drop: light-dark(oklch(50% 0.14 290 / 0.26), oklch(5% 0.03 290 / 0.6));
-    --cl-lo: light-dark(oklch(55% 0.09 290 / 0.14), oklch(0% 0 0 / 0.3));
-    --cl-lo-deep: light-dark(oklch(50% 0.1 290 / 0.22), oklch(0% 0 0 / 0.5));
+    --cl-drop: light-dark(
+      oklch(50% 0.14 290 / calc(0.26 * var(--cl-strength))),
+      oklch(5% 0.03 290 / calc(0.6 * var(--cl-strength)))
+    );
+    --cl-lo: light-dark(
+      oklch(55% 0.09 290 / calc(0.14 * var(--cl-strength))),
+      oklch(0% 0 0 / calc(0.3 * var(--cl-strength)))
+    );
+    --cl-lo-deep: light-dark(
+      oklch(50% 0.1 290 / calc(0.22 * var(--cl-strength))),
+      oklch(0% 0 0 / calc(0.5 * var(--cl-strength)))
+    );
     --cl-tint-dark: oklch(29% 0.03 290);
     --cl-tinted-ink: oklch(90% 0.03 290);
     --cl-tip-fill: light-dark(oklch(30% 0.07 285), oklch(90% 0.03 290));

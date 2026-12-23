@@ -102,10 +102,24 @@
     --jl-rating-empty: color-mix(in oklab, var(--ab-color-border-strong) 60%, var(--ab-color-base-100));
 
     /* The shadow under panels, the wet light on their rims, a soft shade, a deeper one for wells. */
-    --jl-drop: light-dark(color-mix(in oklab, var(--ab-color-primary) 20%, transparent), oklch(3% 0 0 / 0.6));
-    --jl-hi: light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.14));
-    --jl-lo: light-dark(color-mix(in oklab, var(--ab-color-primary) 12%, transparent), oklch(0% 0 0 / 0.3));
-    --jl-lo-deep: light-dark(color-mix(in oklab, var(--ab-color-primary) 24%, transparent), oklch(0% 0 0 / 0.55));
+    /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0 so its rims stay. */
+    --jl-strength: clamp(0, var(--ab-theme-depth, 1), 2);
+    --jl-drop: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) calc(20% * var(--jl-strength)), transparent),
+      oklch(3% 0 0 / calc(0.6 * var(--jl-strength)))
+    );
+    --jl-hi: light-dark(
+      oklch(100% 0 0 / calc(0.9 * var(--jl-strength))),
+      oklch(100% 0 0 / calc(0.14 * var(--jl-strength)))
+    );
+    --jl-lo: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) calc(12% * var(--jl-strength)), transparent),
+      oklch(0% 0 0 / calc(0.3 * var(--jl-strength)))
+    );
+    --jl-lo-deep: light-dark(
+      color-mix(in oklab, var(--ab-color-primary) calc(24% * var(--jl-strength)), transparent),
+      oklch(0% 0 0 / calc(0.55 * var(--jl-strength)))
+    );
     --jl-rim: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.1));
 
     /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
@@ -189,9 +203,18 @@
     );
     --jl-ink: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));
     --jl-soft-ink: light-dark(oklch(45% 0.05 275), oklch(82% 0.035 280));
-    --jl-drop: light-dark(oklch(45% 0.12 270 / 0.2), oklch(3% 0.02 278 / 0.6));
-    --jl-lo: light-dark(oklch(50% 0.1 270 / 0.12), oklch(0% 0 0 / 0.3));
-    --jl-lo-deep: light-dark(oklch(45% 0.1 270 / 0.24), oklch(0% 0 0 / 0.55));
+    --jl-drop: light-dark(
+      oklch(45% 0.12 270 / calc(0.2 * var(--jl-strength))),
+      oklch(3% 0.02 278 / calc(0.6 * var(--jl-strength)))
+    );
+    --jl-lo: light-dark(
+      oklch(50% 0.1 270 / calc(0.12 * var(--jl-strength))),
+      oklch(0% 0 0 / calc(0.3 * var(--jl-strength)))
+    );
+    --jl-lo-deep: light-dark(
+      oklch(45% 0.1 270 / calc(0.24 * var(--jl-strength))),
+      oklch(0% 0 0 / calc(0.55 * var(--jl-strength)))
+    );
     --jl-tint-dark: oklch(30% 0.04 278);
     --jl-tinted-ink: oklch(90% 0.03 290);
     --jl-rating-empty: light-dark(oklch(86% 0.04 290), oklch(42% 0.06 290));
