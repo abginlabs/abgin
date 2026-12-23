@@ -92,7 +92,7 @@ export function start(options: StartOptions = {}): Abgin {
     });
   const auto = autoInit(scope, root, { onError: report });
   // The look switchers on the page (@abgin/styles/look), loaded the first time one is there.
-  const page = (root.ownerDocument ?? (root)).documentElement;
+  const page = (root.ownerDocument ?? root).documentElement;
   const looks = root.querySelectorAll<HTMLFormElement>(`form.${readPrefix(page)}look-switch`);
   if (looks.length)
     void scope
