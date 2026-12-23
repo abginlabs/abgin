@@ -1,55 +1,183 @@
 # Make your own theme
 
-Abgin comes with a light and a dark theme. To make it look like your brand, pick your colors and a few other things,
-and let Abgin work out the rest: the text color on your buttons, a dark version of each color, and how much glass a
-label needs to stay readable. Every color is checked for contrast the way the built-in themes are, so whatever you
-pick, text stays readable in light, in dark, and on glass.
+A theme is one small JSON file. Give it a name and one color, and Abgin works out the rest so that every text reads.
 
-## The quick way: the theme builder
+```json
+{
+  "$schema": "https://abgin.dev/schemas/theme.schema.json",
+  "name": "ocean",
+  "light": { "primary": "#0a84ff" }
+}
+```
 
-Open the theme builder (`examples/documentation/theme-builder.html` in the repository). Pick a primary color and, if
-you like, a secondary and an accent; choose the grays, corners, density, glass, and motion. Both previews, light and
-dark, change as you go, in Standard and in Glass. Then copy the CSS, save it as `theme.css`, and load it after the
-Abgin stylesheets:
+Turn it into CSS, load that after the Abgin stylesheets, and set the name where it should show:
+
+```sh
+npx abgin-theme ocean.theme.json -o ocean.css
+```
 
 ```html
 <link rel="stylesheet" href="./abgin/css/abgin.css" />
-<link rel="stylesheet" href="./theme.css" />
+<link rel="stylesheet" href="./ocean.css" />
+<html data-theme="ocean">
 ```
 
-The address of the builder keeps your choices (`?primary=%230a84ff&grays=warm`), so you can send a link to the theme
-to someone else.
+The same file works in all six styles: Standard, Glass, Neumorphism, Clay, Jelly, and Skeuo. You don't need a script
+or any other setting.
 
-## In your build
+A fuller file sets more colors and the dials every style follows:
 
-The builder runs `@abgin/css/theme`, and so can your build. It needs the tokens of the Abgin version you install, which
-come with the package:
+```json
+{
+  "$schema": "https://abgin.dev/schemas/theme.schema.json",
+  "name": "ocean",
+  "label": "Ocean",
+  "light": {
+    "base-100": "#f7fbff",
+    "primary": "#0a84ff",
+    "secondary": "#5e5ce6",
+    "accent": "#30b0c7"
+  },
+  "dark": { "base-100": "#0b1622" },
+  "radius": { "control": "0.75rem", "box": "1.25rem" },
+  "border": { "width": "1px" },
+  "depth": 1.2,
+  "font": { "title": "serif" },
+  "styles": { "clay": { "radius": { "box": "1.5rem" } } }
+}
+```
+
+Your editor checks the file as you type when it names the schema (`$schema`). The schema ships as
+`@abgin/css/theme.schema.json`.
+
+## Four ways to turn it on
+
+| Where | How |
+|---|---|
+| A command | `npx abgin-theme ocean.theme.json -o ocean.css`. `--check` only checks the file |
+| A build script | `buildTheme("ocean.theme.json")` from `@abgin/css/theme-build` returns the CSS |
+| Tailwind | `@plugin "@abgin/tailwind" { theme-file: "./ocean.theme.json"; }` |
+| A browser | `applyTheme(file, tokens)` from `@abgin/css/theme-file` puts it on the page |
 
 ```js
-import { createTheme, themeCss } from "@abgin/css/theme";
-import tokens from "@abgin/css/tokens.json" with { type: "json" };
+// A build script
+import { buildTheme } from "@abgin/css/theme-build";
 import { writeFileSync } from "node:fs";
-
-const theme = createTheme({ primary: "#0a84ff", grays: "warm", roundness: 1.5 }, tokens);
-if (theme.problems.length) throw new Error(theme.problems.join("\n"));
-writeFileSync("theme.css", themeCss(theme));
+writeFileSync("ocean.css", buildTheme("ocean.theme.json"));
 ```
 
-Making the theme in your build means it follows any change to the built-in themes when you update Abgin.
+```js
+// A browser, for a theme people pick or make on the page
+import { applyTheme } from "@abgin/css/theme-file";
+import tokens from "@abgin/css/tokens.json" with { type: "json" };
+applyTheme(await (await fetch("/ocean.theme.json")).json(), tokens);
+document.documentElement.dataset.theme = "ocean";
+```
 
-## What you can pick
+A wrong file says what is wrong, where, and what is allowed, and changes nothing:
 
-| Choice | Values | What it changes |
+```text
+ocean.theme.json has 2 problems:
+- light.primary: "blu" is not a color: use hex (#0a84ff), rgb() or oklch()
+- depth: 5 is out of range: a number from 0 to 2, from flat to deep
+```
+
+Making the CSS in your build means it follows any change to the built-in themes when you update Abgin.
+
+## Light, dark, or both
+
+A theme has three names:
+
+| `data-theme` | Shows |
+|---|---|
+| `ocean` | Light or dark, as the device asks, as `auto` does |
+| `ocean-light` | Always light |
+| `ocean-dark` | Always dark |
+
+The light and dark switch (`@abgin/ui/theme-switch`) and the look switcher keep the theme. Pressing the sun sets
+`ocean-light`, so the page stays light on a device set to dark.
+
+- **`scheme`** sets what the bare name shows: `auto` (the default with both modes), `light`, or `dark`.
+- **One mode only.** Set the other mode to `false`, as in `"dark": false`. All three names then show the one mode,
+  only its CSS is written, and the light and dark switch hides itself while the theme is on.
+- **A mode you leave out is worked out from the other.** Give only `light`, and the dark mode takes the same colors,
+  lifted for a dark page.
+- **`"default": true`** makes the theme the page's theme without any `data-theme`, in place of the built-in light
+  and dark. `light`, `dark`, and `auto` then show its modes.
+
+## What a theme file holds
+
+Only `name` is needed, and then `extends`, `light.primary`, or `dark.primary`. Anything you leave out keeps the built-in
+value or is worked out from what you give.
+
+| Key | Value | What it is |
 |---|---|---|
-| `primary` | a color: `#0a84ff`, `rgb(10 132 255)`, or `oklch(62% 0.2 255)` | Buttons, links, selection, and the focus ring |
-| `secondary`, `accent` | a color | The `secondary` and `accent` colors of every component |
-| `grays` | `cool` (built-in), `neutral`, `warm`, `brand` | The tint of the page, the grays, the borders, and the shadows. `brand` takes the hue of your primary |
-| `roundness` | `0` (square) to `2`, built-in `1` | Every corner: controls, containers, and small marks |
-| `density` | `compact`, `regular` (built-in), `roomy` | The height and padding of controls, and the spacing unit |
-| `glass` | `clear`, `regular` (built-in), `frosted` | How see-through the Glass material is. A `data-material` attribute still picks another one for part of a page |
-| `motion` | `relaxed`, `regular` (built-in), `quick` | How fast things move. Reduced motion still turns motion off |
+| `name` | `a`–`z`, `0`–`9`, `-` | What `data-theme` says. `light`, `dark`, `auto`, and names that end in `-light` or `-dark` are taken |
+| `label` | text | The name people see. Optional |
+| `extends` | a ready-made theme, such as `"zarin"` | Start from it; the file changes only what it gives |
+| `scheme` | `auto`, `light`, `dark` | What the bare name shows |
+| `default` | `true`, `false` | The page's theme in place of the built-in ones |
+| `light`, `dark` | colors, or `false` | The colors of each mode, or `false` for a theme without that mode |
+| `version` | `1` | The version of the format. Optional |
+| `native` | text | The name in its own language and script, such as `صدف`. Optional |
+| `description` | text | What the theme is, in a sentence, for a page that lists themes. Optional |
 
-Anything you leave out stays as the built-in themes have it.
+### Colors
+
+Each mode can hold any of these, written as hex (`#0a84ff`, 3, 4, 6, or 8 digits), `rgb()`, or `oklch()`:
+
+| Colors | What they are |
+|---|---|
+| `base-100`, `base-200`, `base-300` | The page, a region set back from it, and the deepest region, such as a field's well |
+| `base-content` | Text on the page |
+| `primary`, `secondary`, `accent`, `neutral` | The colors of buttons, links, chosen things, and plain bars |
+| `info`, `success`, `warning`, `error` | The colors of messages |
+| `<color>-content` | Text and icons on that color, such as `primary-content` |
+| `muted`, `border`, `border-strong`, `scrim` | Quiet text, the line around a group, the edge of a control, the dim layer behind a dialog |
+| `separator`, `connector` | Optional: the line between things of a group, and the line that joins steps. A color, or another color of the theme with how much of it shows, such as `"primary 13%"` |
+| `ink` | Optional: how much of the text color each color takes when it is text on the page, from 0 to 1, such as `{ "primary": 0.35 }` |
+
+`base-200` and `base-300` come from `base-100`, text colors come from their color, and the grays take the hue of your
+page.
+
+### Dials
+
+The dials are the same for both modes, and every style follows them. Each style keeps its own character: it scales
+corners by its own roundness and keeps a floor of its own.
+
+| Key | Value | Built in | What it changes |
+|---|---|---|---|
+| `radius.small` | `0` to `1rem` | `0.25rem` | Badges, checkboxes, keys |
+| `radius.control` | `0` to `2rem` | `0.5rem` | Buttons and fields |
+| `radius.box` | `0` to `3rem` | `1rem` | Cards, dialogs, menus |
+| `size.small` | `0.2rem` to `0.35rem` | `0.25rem` | The unit of checkboxes, radios, toggles, and dots |
+| `size.control` | `0.2rem` to `0.35rem` | `0.25rem` | The unit of buttons and fields. A regular button is 10 units tall |
+| `size.space` | `0.2rem` to `0.35rem` | `0.25rem` | The unit of the space between things |
+| `border.width` | `1px` to `4px` | `1px` | Lines around fields and groups |
+| `border.strong` | `1px` to `6px` | `2px` | Strong lines |
+| `depth` | `0` to `2` | `1` | How strong shadows are: `0` flat, `2` deep |
+| `noise` | `0` to `1` | `0` | A fine grain over the page |
+| `font.text`, `font.title`, `font.code` | `system`, `rounded`, `serif`, `mono`, or a font list | the style's own | The fonts of text, of titles and headings, and of code and keys |
+| `motion.speed` | `0.8` to `2` | `1` | How fast things move. Reduced motion still turns motion off |
+| `glass.opacity` | `0.2` to `0.95` | `0.55` | How much of the glass is opaque |
+| `glass.blur` | `0px` to `40px` | `12px` | How much the page behind the glass is blurred |
+| `glass.saturation` | `1` to `2.5` | `1.8` | How much the colors behind the glass are lifted |
+
+Lengths take `rem`, `px`, or `0`. The floors keep each style itself: Clay and Jelly never go fully square, and
+Neumorphism and Clay never go fully flat. How finely Glass is drawn is not part of a theme: the page sets it with
+`data-quality`.
+
+### One style differently
+
+`styles` holds what one style wears in place of the theme's own values: `standard`, `glass`, `neumorphism`, `clay`,
+`jelly`, or `skeuo`, each with `light`, `dark`, and any of the dials.
+
+```json
+"styles": {
+  "clay": { "light": { "primary": "#7b5cd6" }, "radius": { "box": "1.5rem" } },
+  "glass": { "glass": { "blur": "20px" } }
+}
+```
 
 ## What it does with your colors
 
@@ -63,39 +191,28 @@ Anything you leave out stays as the built-in themes have it.
   and on glass. The more your color needs, the more it gets; on a white page, a yellow link turns olive.
 - **Glass gets its own floors.** The fill behind labels on glass is as opaque as your colors need, in every material,
   `vivid` included.
+- **Light and shade.** The styles light colored pieces a little at the top. On a color close to 4.5:1 that light would
+  make the words harder to read, so a theme writes how much of it each color still reads with
+  (`--ab-private-shading-<color>`), and every style lights the piece only that much.
 
-`theme.problems` lists anything that fails, and `theme.hints` anything that passes but may not look as you meant, such
-as a primary so close to the page color that solid buttons barely show. The builder shows both, with every check and
-its ratio.
-
-## A theme of its own
-
-By default a theme takes the place of the built-in light and dark themes, and `data-theme="auto"` follows the system.
-To keep the built-in themes and add yours next to them, give it a name:
-
-```js
-themeCss(theme, { name: "ocean" });
-```
-
-```html
-<section data-theme="ocean">…</section>
-<section data-theme="ocean-dark">…</section>
-```
-
-A named theme declares every token, so it looks the same inside a light or a dark page.
+Only the colors you set are moved; the ones you leave out stay exactly as the built-in themes have them.
 
 ## Ready-made themes
 
-`@abgin/css` comes with ready-made themes, each a light and a dark one: `sadaf`, `nilufar` and `simin`, the colors
-Clay, Jelly and Skeuo are made in. Themes have Persian names of their own, apart from the styles: Sadaf (صدف) is
-mother-of-pearl, Nilufar (نیلوفر) the water lily, Simin (سیمین) silvery, and the built-in light and dark are Abgineh
-(آبگینه). Ten more come from palettes of six colors each: `zomorrod` (زمرد, emerald), `golnar` (گلنار,
+`@abgin/css` comes with 19 ready-made themes, each a theme file you can read, use, or start from:
+`@abgin/css/themes/<name>.theme.json`, built as `@abgin/css/themes/<name>.css`.
+
+Themes have Persian names of their own, apart from the styles. The built-in light and dark are Abgineh (آبگینه).
+`sadaf` (صدف, mother-of-pearl), `nilufar` (نیلوفر, the water lily), and `simin` (سیمین, silvery) are the colors Clay,
+Jelly, and Skeuo are made in. Ten come from palettes of six colors each: `zomorrod` (زمرد, emerald), `golnar` (گلنار,
 pomegranate blossom), `khazar` (خزر, the Caspian), `lajevard` (لاجورد, lapis), `zarin` (زرین, golden), `golab` (گلاب,
-rosewater), `sabzeh` (سبزه, the new green of Nowruz), `firuzeh` (فیروزه, turquoise), `banafsheh` (بنفشه, violet) and
+rosewater), `sabzeh` (سبزه, the new green of Nowruz), `firuzeh` (فیروزه, turquoise), `banafsheh` (بنفشه, violet), and
 `kavir` (کویر, the desert). Six more cover common needs: `mahtab` (مهتاب, moonlight), near pure white with a soft
-aqua; `abnus` (آبنوس, ebony), black, white and warm gray; `zaferan` (زعفران, saffron); `pesteh` (پسته, pistachio);
+aqua; `abnus` (آبنوس, ebony), black, white, and warm gray; `zaferan` (زعفران, saffron); `pesteh` (پسته, pistachio);
 `arghavan` (ارغوان, the Judas tree blossom), a vivid magenta pink; and `yalda` (یلدا, the longest night), indigo,
-pomegranate and candle gold. Each one works with every style. Load one after Abgin and set its name, or its name with `-dark`:
+pomegranate, and candle gold.
+
+Load one after Abgin, and set its name:
 
 ```css
 @import "@abgin/css/themes/sadaf.css";
@@ -106,36 +223,52 @@ pomegranate and candle gold. Each one works with every style. Load one after Abg
 <section data-theme="sadaf-dark">…</section>
 ```
 
+Or start your own from one: `{ "name": "my-sadaf", "extends": "sadaf", "radius": { "box": "1.5rem" } }`.
+
 `@abgin/css/themes.json` lists them, with their labels and files. `selectCss` adds the ones your pages set; a theme
 set from a value it can't read, such as `data-theme="{{ $theme }}"` or a setting people pick, goes in its `themes`
-option (`selection.unread` lists those places). A style made in one of them (its manifest names it as
-`"theme"`) wears it by itself where its theme is a built-in one, so a Clay region needs no theme file to look like
-Clay.
+option (`selection.unread` lists those places). A style made in one of them wears it by itself where its theme is a
+built-in one, so a Clay region needs no theme file to look like Clay. Each style's own theme reads with every other
+style too: the style tests check the text of each pair, on every surface and small colored piece, in light and dark.
 
-Each style's own theme was made for that style, and it reads with every other style too: the style tests check the
-text of each pair, on every surface and small colored piece, in light and dark.
-
-A theme file keeps each color exactly as it is written while the words on it read at 4.5:1 on the plain color, as a
-screen shows it (in steps of 1/255, two of them nearer the words, as a browser's gradients land). A color that doesn't
-reach that moves away from its words by the least that does. Khazar's and Zarin's light primaries move a little this
-way; Zomorrod, Golnar, Golab, Sabzeh, Firuzeh and Kavir keep the very colors of their palettes.
-
-The styles light and shade colored pieces: a button, a badge or an avatar is a little lighter at the top. On a color
-close to 4.5:1 that light would make the words harder to read, so the build works out how much of it each color still
-reads with, from 0 to 1, and writes it in the theme as `--ab-private-shading-<color>` (only where it is less than 1).
-The piece passes it to the style as `--ab-part-shading`, and every style lights the piece only that much: such a
-button looks a little flatter, and its words still read. A theme set inside another starts again with all of it.
+A ready-made theme keeps each color exactly as it is written while the words on it read at 4.5:1 on the plain color,
+as a screen shows it. A color that doesn't reach that moves away from its words by the least that does. Khazar's and
+Zarin's light primaries move a little this way; Zomorrod, Golnar, Golab, Sabzeh, Firuzeh, and Kavir keep the very
+colors of their palettes.
 
 ### Add one
 
-A ready-made theme is two small DTCG files in `packages/css/tokens/themes`, `<name>.tokens.json` and
-`<name>-dark.tokens.json`. Each holds the colors (`color`, the same names as the built-in themes) and the text shares
-(`ink`, from 0 to 1), and names the other half under `$extensions["dev.abgin.theme"]`, with its label and scheme, and
-if you like `native`, its name in its own script (`"native": "صدف"`), which `themes.json` passes on. A theme a style
-is made in can also give, under `others`, the colors other styles wear in its place, when the file's own are tuned for
-its style alone (Sadaf, Nilufar and Simin do).
-The build turns each pair into `themes/<name>.css` and a line of `themes.json`; the gallery's Colors dial and the
-contrast tests of every style find it there by themselves. Nothing else needs to change.
+Add `packages/css/themes/<name>.theme.json`, with a `label` and both modes, and build. The build turns it into
+`themes/<name>.css` and a line of `themes.json`; the gallery's Colors dial and the contrast tests of every style find it
+there by themselves. A theme a style is made in puts that style's own colors under `styles.<style>`; the file's own
+colors are what every other style wears (Sadaf, Nilufar, and Simin do this).
+
+## The theme maker in JavaScript
+
+`@abgin/css/theme` makes a theme from a few choices in code, without a file:
+
+```js
+import { createTheme, themeCss } from "@abgin/css/theme";
+import tokens from "@abgin/css/tokens.json" with { type: "json" };
+
+const theme = createTheme({ primary: "#0a84ff", grays: "warm", roundness: 1.5 }, tokens);
+if (theme.problems.length) throw new Error(theme.problems.join("\n"));
+const css = themeCss(theme, { name: "ocean" });
+```
+
+| Choice | Values | What it changes |
+|---|---|---|
+| `primary` | a color | Buttons, links, selection, and the focus ring |
+| `secondary`, `accent` | a color | The `secondary` and `accent` colors of every component |
+| `grays` | `cool` (built-in), `neutral`, `warm`, `brand` | The tint of the page, the grays, the borders, and the shadows |
+| `roundness` | `0` to `2`, built-in `1` | Every corner |
+| `density` | `compact`, `regular`, `roomy` | The height and padding of controls, and the spacing unit |
+| `glass` | `clear`, `regular`, `frosted` | How see-through the Glass material is |
+| `motion` | `relaxed`, `regular`, `quick` | How fast things move |
+
+Without a name the CSS takes the place of the built-in themes; with one it has the three names a theme file has.
+`theme.problems` lists anything that fails, and `theme.hints` anything that passes but may not look as you meant. The
+older theme builder (`examples/documentation/theme-builder.html`) shows it live.
 
 ## A few rules
 
@@ -143,6 +276,6 @@ contrast tests of every style find it there by themselves. Nothing else needs to
   the same `abgin.tokens` layer, and the later rule wins.
 - **Change colors through the theme, not by hand.** A color token set in your own CSS keeps the floors and text shares
   worked out for the built-in color, and those can be wrong for yours. Setting `--ab-color-primary` on one part of a
-  page is fine for a quick test, but make the theme for anything people will see.
-- **Reduced motion and reduced transparency still win.** The motion choice only applies where people allow motion, and
-  the glass choice only where the browser can blur.
+  page is fine for a quick test, but make a theme for anything people will see.
+- **Reduced motion and reduced transparency still win.** The speed only applies where people allow motion, and the
+  glass dials only where the browser can blur.
