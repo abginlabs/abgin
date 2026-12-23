@@ -370,16 +370,22 @@ function glassTextTokens(theme: ThemeTokens): string {
 }
 
 /**
+ * The share of the text color in a role's words, off glass: the theme's own (its kept copy, so a theme file such as
+ * Nilufar keeps its shares where the glass stylesheet is loaded), else the built-in theme's.
+ */
+const inkBase = (role: string): string => `var(--ab-private-theme-ink-${role}, var(--ab-private-ink-${role}-base))`;
+
+/**
  * Text tokens on glass: redeclared where the theme, the design, or the transparency can change. Every share is read
  * from the theme, so a theme made with @abgin/css/theme gets its own.
  */
 function glassTextRules(boundaries: string): string {
-  const value = (name: string): string =>
-    `calc(var(--ab-private-${name}-base) + var(--ab-private-${name}-glass) * var(--ab-private-gw))`;
+  const value = (role: string): string =>
+    `calc(${inkBase(role)} + var(--ab-private-ink-${role}-glass) * var(--ab-private-gw))`;
   const share = (name: string, standard: number): string =>
     `calc(${String(Math.round(standard * 100))}% + var(--ab-private-${name}-glass) * var(--ab-private-gw))`;
   return `  ${boundaries} {
-${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: ${value(`ink-${role}`)};`).join("\n")}
+${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: ${value(role)};`).join("\n")}
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share("muted", MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share("border", BORDER_STRONG)}, var(--ab-color-base-100));
   }`;
@@ -435,7 +441,7 @@ ${floors.map((suffix) => `    --ab-material-legibility-floor${suffix}: var(--ab-
   [data-material="${name}"], [data-material="${name}"] :is([data-theme], [data-style], [data-transparency]) {
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share(MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share(BORDER_STRONG)}, var(--ab-color-base-100));
-${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: calc(var(--ab-private-ink-${role}-base) + var(--ab-private-${name}-ink-${role}) * var(--ab-private-gw));`).join("\n")}
+${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: calc(${inkBase(role)} + var(--ab-private-${name}-ink-${role}) * var(--ab-private-gw));`).join("\n")}
   }
 }
 `;
