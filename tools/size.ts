@@ -246,7 +246,8 @@ for (const name of styleNames) {
 }
 /**
  * Each style in its parts (LOOK_CONTRACT.md section 6): the core every page of it loads, the core of its fixed build, and
- * one slice per component, which a page loads only with that component. Reported, with no budget of their own yet.
+ * one slice per component, which a page loads only with that component. The core, the fixed core and the largest slice
+ * each have a budget (`style-<name>-core`, `-fixed-core`, `-largest-slice`).
  */
 interface StyleParts {
   readonly name: string;
@@ -626,6 +627,13 @@ const measured: Record<string, number> = {
   "dist-abgin-css": distributed(/^css\/abgin\.css$/)?.brotli ?? 0,
   "dist-background-css": distributed(/^css\/background\.css$/)?.brotli ?? 0,
   ...Object.fromEntries(styleSizes.map((st) => [`style-${st.name}`, st.css.brotli])),
+  ...Object.fromEntries(
+    styleParts.flatMap((s): [string, number][] => [
+      [`style-${s.name}-core`, s.core],
+      ...(s.fixedCore === null ? [] : [[`style-${s.name}-fixed-core`, s.fixedCore] as [string, number]]),
+      ...(s.largestSlice ? [[`style-${s.name}-largest-slice`, s.largestSlice.brotli] as [string, number]] : []),
+    ]),
+  ),
   "style-engine": styleEngine,
   "tailwind-base": tailwindSizes.base.brotli,
   "tailwind-button": tailwindSizes.button.brotli - tailwindSizes.base.brotli,
@@ -713,7 +721,7 @@ ${applicationSizes
   .join("\n")}
 
 Styles in parts: the core every page of a style loads, the core of its fixed build, and its slices, one per component
-that needs one (Brotli). No budget of their own yet.
+that needs one (Brotli). The core, the fixed core and the largest slice have budgets of their own.
 
 | Style | Core | Fixed core | Slices | Largest slice | All slices |
 |---|---|---|---|---|---|
