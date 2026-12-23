@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open } from "./helpers.ts";
 
 const DIST = "/packages/css/dist";
-const SHEETS = [CSS.all, `${DIST}/components/display-text.css`, `${DIST}/glass/display-text.css`];
+const SHEETS = [CSS.all, `${DIST}/components/display-text.css`, `/packages/styles/dist/glass/display-text.css`];
 
 const scene = (design: string, cls = "display-text display-text-xl", attributes = ""): string => `
   <div id="scene" data-style="${design}" ${attributes}
