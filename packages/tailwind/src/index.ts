@@ -6,6 +6,7 @@
 
 import plugin from "tailwindcss/plugin";
 import data, { type CssObject, type Entry } from "#data";
+import { themeFileStyles } from "./theme-file.ts";
 
 export interface AbginTailwindOptions {
   /** Components to include, by name (`button`, `modal`), as a list or a comma-separated string. Default: all. */
@@ -21,6 +22,13 @@ export interface AbginTailwindOptions {
    * and `"sadaf-dark"`. Default: none; the built-in light and dark are always in.
    */
   readonly themes?: readonly string[] | string;
+  /**
+   * Theme files of your own to add (`@abgin/css/theme.schema.json`), as a list or a comma-separated string of paths,
+   * relative to where the build runs: `theme-file: "./brand.theme.json"` adds `data-theme="brand"`.
+   */
+  readonly "theme-file"?: readonly string[] | string;
+  /** The same as `theme-file`, for options written in JavaScript. */
+  readonly themeFile?: readonly string[] | string;
   /** A class prefix, as `@abgin/css` applies it (`ab-` -> `.ab-btn`, `[data-ab-theme]`). Default: none. */
   readonly prefix?: string;
 }
@@ -138,6 +146,9 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
       throw new Error(`@abgin/tailwind: unknown theme "${name}" (known: ${Object.keys(data.themes).join(", ")})`);
     base.push(...theme.base);
   }
+  // A theme file of your own comes last, so it wins over a ready-made one.
+  const files = options["theme-file"] ?? options.themeFile ?? [];
+  base.push(...themeFileStyles((typeof files === "string" ? files.split(/\s*,\s*/) : [...files]).filter(Boolean)));
   return prefixed({ base, components: rules(entries) }, prefix);
 }
 
