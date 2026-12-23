@@ -1,0 +1,59 @@
+/* The event page. Everything you see comes from Abgin components and tokens; this file only lays out the pictures and
+   the speakers, and paints the pictures of the place. */
+
+.meetup-pictures,
+.meetup-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meetup-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--ab-gap-group);
+}
+
+.meetup-pictures .cutout {
+  inline-size: 7rem;
+}
+
+/* The pictures of the place, drawn with gradients so the example needs no files. */
+.meetup-hall {
+  background:
+    radial-gradient(circle at 70% 30%, #ffe2a8 0 8%, transparent 8.5%), linear-gradient(transparent 62%, #2b2445 62%),
+    linear-gradient(#3b4e8c, #c77d8e 60%, #f6c27a);
+}
+
+.meetup-garden {
+  background:
+    radial-gradient(60% 40% at 30% 100%, #2f6b3a 60%, transparent 61%),
+    radial-gradient(55% 45% at 85% 100%, #4c8a4f 60%, transparent 61%), linear-gradient(#bfe3f2, #e9f5d8);
+}
+
+.meetup-river {
+  background:
+    radial-gradient(circle at 25% 28%, #f4f1d0 0 7%, transparent 7.5%),
+    linear-gradient(transparent 55%, #1d3557 55% 70%, #24477a 70%), linear-gradient(#0f1a33, #2a3a6b);
+}
+
+.meetup-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--ab-gap-group);
+}
+
+.meetup-people > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+
+.meetup-person {
+  display: grid;
+}
+
+.meetup-person small {
+  color: var(--ab-color-muted);
+}
