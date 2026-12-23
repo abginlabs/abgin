@@ -650,6 +650,23 @@ test.describe("focus and targets", () => {
     }
   });
 
+  test("a button in a glass card keeps the halo of its focus ring", async ({ page }) => {
+    // The buttons of a card on the data sheet, in Glass. A control's shadow slot can be empty there (no glass on glass);
+    // it must still be a shadow, or the list it stands in, the halo of the focus ring with it, is dropped.
+    await open(page, [CSS.all], all(`data-theme="light" data-style="glass"`, ["data"]));
+    const buttons = page.locator(".card-actions button.btn");
+    expect(await buttons.count()).toBeGreaterThan(2);
+    for (const button of await buttons.all()) {
+      await button.focus();
+      await expect(button).toBeFocused();
+      const { name, shadow } = await button.evaluate((el) => ({
+        name: el.getAttribute("class") ?? "",
+        shadow: el.matches(":focus-visible") ? getComputedStyle(el).boxShadow : "",
+      }));
+      expect(shadow, name).toMatch(/0px 0px 0px [1-9]/);
+    }
+  });
+
   test("the focused item of a group is above its neighbors", async ({ page }) => {
     await open(
       page,
