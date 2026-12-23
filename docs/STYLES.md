@@ -195,5 +195,7 @@ inside (`--cl-`, `--jl-`, `--nm-` and `--sk-`) are its own business: read or set
 - A Standard region inside a style keeps a theme of your own when `@abgin/css/theme` or the theme builder made it.
   Under a theme written by hand it takes the colors of the built-in themes, unless it names your theme too
   (`data-theme="brand"`).
-- Nesting is exact to the depth Glass handles: a style, Standard inside it, and the same style again inside that.
-  Standard once more inside all of those may still pick up the style.
+- Nesting works two levels deep in every browser: a style, a region of another style (Standard too) inside it, and
+  the first style again inside that. A fourth region inside all of those may still pick up a style around it. Going
+  deeper would take an `@scope` copy of every style, 13 to 17% larger
+  ([the Look Contract](LOOK_CONTRACT.md#5-switching-styles)).

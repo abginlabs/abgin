@@ -41,6 +41,10 @@ player inside a Standard page gets the material:
 </html>
 ```
 
+This works two levels deep in every browser: a region of another language inside the page's, and the page's language
+again inside that region. Deeper than that, a region may pick up a language around it
+([why](LOOK_CONTRACT.md#5-switching-styles)).
+
 Colors don't change with the language. They come from the theme (`data-theme`), so your brand colors, light and dark,
 and contrast checks are the same in every language.
 

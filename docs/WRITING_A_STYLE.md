@@ -308,8 +308,9 @@ style, or ask.
 
 ## What a style can't do yet
 
-- Nesting is exact to the depth `@scope`-less browsers allow: a style, another inside it, and the first again inside
-  that.
+- Nesting works two levels deep in every browser: a region of another style inside yours, and yours again inside
+  that. Deeper, a region may pick up an outer style. Going deeper would take an `@scope` copy of every style, 13 to
+  17% larger ([the Look Contract](LOOK_CONTRACT.md#5-switching-styles)).
 - The corner shape (`corner-shape`) is not a dial yet; few browsers have it.
 - Some components still read properties a style sets in its patches rather than slots. They move to slots one by one
   ([the Look Contract](LOOK_CONTRACT.md#11-the-move-step-by-step)).

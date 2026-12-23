@@ -129,9 +129,17 @@ a component selector by hand, and a new component joins its role on its own.
 - **Standard is just the default values.** No attribute means Standard.
 - **Glass becomes a style like the others.** Its WebGL engine stays an optional extra, the way Clay's and Jelly's motion
   scripts are.
-- **A style inside another style** (a Jelly card on a Skeuo page) uses `@scope`, so the nearest style wins at any
-  depth. `@scope` is in every current major browser, but it is newer than our support line. In an older browser a
-  style works for the whole page and one level of nesting, and the docs say so. That is enough.
+- **A style inside another style** (a Jelly card on a Skeuo page) works two levels deep, in every browser we support:
+  a region of another style inside the page's style, and the page's style again inside that region. Each style's
+  rules sit in one gate (`packages/styles/scripts/nesting.ts`) that stops at a region of another style, and the
+  tokens a style sets on its region go back to Standard's in there. Deeper than that, a region may pick up an outer
+  style.
+- **Why not deeper:** `@scope` would make the nearest style win at any depth, but it is newer than our support line,
+  so the gate has to stay for older browsers and an `@scope` copy would come on top of it. Measured (minified,
+  Brotli), each style would grow by 13 to 17%: Neumorphism 7846 → 9145 B (+16.6%), Clay 9678 → 11091 B (+14.6%),
+  Jelly 10662 → 12113 B (+13.6%), Skeuo 12393 → 14029 B (+13.2%). Two levels cover a style inside a page and a page
+  inside an app, so we don't pay that for every page. We can look again once `@scope` is inside the support line and
+  the gate can go.
 
 ## 6. Builds
 
