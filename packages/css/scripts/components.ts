@@ -9,6 +9,8 @@
 //   /* @include name */   src/shared/name.css, with NAME replaced by the component's base class
 //   /* @include name class */   the same, with CLASS replaced by a class of the component (`.dropdown-menu`), or by
 //                                one of its pseudo-elements (`segmented::before`)
+//   /* @include name {selector} */   the same, with .CLASS replaced by a whole selector, for a part that has no class of
+//                                    its own (`{.pagination li > a}`)
 
 import type { Pseudo } from "./pseudo.ts";
 import { validateComponent, type ComponentMeta } from "./surfaces.ts";
@@ -210,14 +212,15 @@ function floors(meta: Component): string {
 
 /** Replaces the markers of a component stylesheet; `shared` reads a file of src/shared. */
 export function expand(css: string, meta: Component, shared: (name: string) => string): string {
-  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+(?:::[a-z-]+)?))?) \*\//g;
+  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+(?:::[a-z-]+)?|\{[^}]+\}))?) \*\//g;
   return css.replace(marker, (_, kind: string, name?: string, cls?: string) => {
     if (kind === "colors") return colors(meta, css);
     if (kind === "sizes") return sizes(meta);
     if (kind === "floors") return floors(meta);
+    const selector = cls?.startsWith("{") ? cls.slice(1, -1).trim() : undefined;
     const text = shared(name ?? "")
       .replaceAll("NAME", meta.base)
-      .replaceAll("CLASS", cls ?? meta.base);
+      .replaceAll(selector === undefined ? "CLASS" : ".CLASS", selector ?? cls ?? meta.base);
     return expand(text, meta, shared);
   });
 }

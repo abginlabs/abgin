@@ -58,6 +58,7 @@
     box-shadow: var(--ab-avatar-depth, revert-layer);
     text-shadow: var(--ab-avatar-ink-shadow, revert-layer);
     padding: var(--ab-avatar-padding, revert-layer);
+    --ab-private-label-room: var(--ab-avatar-padding, 0px); /* shared/label-line.css adds to it */
   }
   .avatar > :where(img, svg, video) {
     grid-area: 1 / 1;
@@ -130,4 +131,7 @@
   .avatar > svg {
     filter: var(--ab-avatar-svg-filter, none);
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line avatar */
 }

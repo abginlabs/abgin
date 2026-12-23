@@ -21,10 +21,12 @@
     min-block-size: var(--ab-badge-height);
     min-inline-size: var(--ab-badge-height);
     max-inline-size: 100%;
-    padding-block: max(
+    /* shared/label-line.css adds to it */
+    --ab-private-label-room: max(
       0px,
       calc((var(--ab-badge-height) - var(--ab-leading-tight) * var(--ab-badge-font-size)) / 2 - var(--ab-border-width))
     );
+    padding-block: var(--ab-private-label-room);
     padding-inline: var(--ab-badge-padding);
     border: var(--ab-border-width) solid var(--ab-badge-border);
     border-radius: var(--ab-badge-radius, var(--ab-radius-pill));
@@ -97,4 +99,7 @@
       border-color: CanvasText;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line badge */
 }

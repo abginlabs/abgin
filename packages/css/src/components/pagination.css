@@ -123,4 +123,7 @@
       opacity: 1;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line {.pagination > :where(ul, ol) > :where(li) > :where(a, button, span)} */
 }

@@ -20,9 +20,14 @@ A button can hold an icon, text, or both. Put the icon before the text, or after
 ```html
 <button type="button" class="btn btn-circle" aria-label="Add"><svg aria-hidden="true" viewBox="0 0 24 24">...</svg></button>
 <button type="button" class="btn">Save</button>
-<button type="button" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24">...</svg>New file</button>
-<button type="button" class="btn">Next<svg class="mirror-rtl" aria-hidden="true" viewBox="0 0 24 24">...</svg></button>
+<button type="button" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24">...</svg><span>New file</span></button>
+<button type="button" class="btn"><span>Next</span><svg class="mirror-rtl" aria-hidden="true" viewBox="0 0 24 24">...</svg></button>
 ```
+
+A label of one line is centered by its letters, not by the room its font keeps above and below them, so it never sits
+low (AGENTS.md rule 11). A button with only text needs nothing for that. Next to an icon, a count or a key, put the text
+in a `<span>` of its own, as above: the span is trimmed to the capitals and the baseline. Without it the button looks as
+it always did, a little low in some fonts. In a browser without `text-box`, every button keeps that look.
 
 An SVG without a `width` of its own is drawn at icon size, 1.25 times the text, or `--ab-icon-size`. The `icon` class
 from the [icon](icon.md) stylesheet sizes it too, and so does a `width` you give it. While the button is busy, the
@@ -34,7 +39,7 @@ look; design languages give it their own material (a raised bead in Neumorphism,
 button is busy, the bead makes way for the spinner.
 
 ```html
-<a class="btn btn-primary" href="/lesson/3">Continue lesson<span class="btn-bead" aria-hidden="true"><svg class="mirror-rtl" viewBox="0 0 24 24">...</svg></span></a>
+<a class="btn btn-primary" href="/lesson/3"><span>Continue lesson</span><span class="btn-bead" aria-hidden="true"><svg class="mirror-rtl" viewBox="0 0 24 24">...</svg></span></a>
 ```
 
 The [release card example](../../examples/documentation/reading.html#button) has a working navigation link styled as a primary button and a disabled Publish button.

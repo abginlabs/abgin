@@ -613,8 +613,8 @@ const LOOK_SWITCH = `<form class="look-switch" aria-label="Look">
   <fieldset class="field">
     <legend class="field-label">Colors</legend>
     <div class="chip-group">
-      <label class="chip"><input type="radio" name="g-look-colors" checked /> <span class="look-switch-swatch"></span> Abgineh</label>
-      <label class="chip"><input type="radio" name="g-look-colors" /> <span class="look-switch-swatch" style="--ab-look-switch-main: oklch(55% 0.15 250); --ab-look-switch-page: oklch(97% 0.01 250)"></span> Sadaf</label>
+      <label class="chip"><input type="radio" name="g-look-colors" checked /> <span class="look-switch-swatch"></span> <span>Abgineh</span></label>
+      <label class="chip"><input type="radio" name="g-look-colors" /> <span class="look-switch-swatch" style="--ab-look-switch-main: oklch(55% 0.15 250); --ab-look-switch-page: oklch(97% 0.01 250)"></span> <span>Sadaf</span></label>
     </div>
   </fieldset>
   <fieldset class="field">

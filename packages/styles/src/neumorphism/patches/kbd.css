@@ -2,6 +2,9 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .kbd {
+    --ab-kbd-face-offset: calc(
+      (var(--ab-border-width-strong) - var(--ab-border-width)) / 2 - 1px
+    ); /* the face ends above the lip drawn inside the key */
     --ab-kbd-face: var(--nm-convex);
     --ab-kbd-depth: var(--nm-raise-xs), inset 0 -2px 0 var(--nm-lo);
   }
