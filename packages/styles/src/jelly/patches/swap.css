@@ -1,0 +1,19 @@
+/* Swap, Jelly: the old piece spreads flat and wide as it goes; the new one comes in tall and thin, stretches past its
+   shape, wobbles, and settles, on the bouncy spring. */
+
+@layer abgin.design {
+  [data-style="jelly"] .swap {
+    --ab-swap-out: scale(1.6, 0.3);
+    --ab-swap-in: scale(0.35, 1.6);
+    --ab-swap-origin: 50% 70%;
+    --ab-swap-theme-out: translateY(90%) scale(1.5, 0.4);
+    --ab-swap-theme-in: translateY(90%) scale(0.5, 1.5);
+    --ab-swap-motion:
+      transform calc(var(--ab-spring-snappy-duration) * 0.5 * var(--ab-motion-scale)) var(--ab-ease-standard),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard), visibility var(--ab-private-swap-fade) linear;
+    --ab-swap-enter-motion:
+      transform calc(var(--ab-spring-bouncy-duration) * var(--ab-motion-scale)) var(--ab-spring-bouncy)
+        calc(var(--ab-duration-fast) * 0.5 * var(--ab-motion-scale)),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard), visibility var(--ab-private-swap-fade) linear;
+  }
+}
