@@ -14,9 +14,10 @@ import { CONFIG_ATTRIBUTES } from "../../css/scripts/prefix.ts";
 import { gateOf, unnest } from "../../styles/scripts/nesting.ts";
 import {
   cascadeLevels,
-  conflicts,
+  canMeet,
   parseCss,
   parseSelector,
+  propertyGroup,
   specificity,
   splitList,
   subject,
@@ -257,33 +258,77 @@ for (const meta of components) {
     for (const name of names) exclusive.set(`${meta.base}-${name}`, `${meta.name}:${family}`);
 }
 
-// Global glass rules that no component rule can conflict with are base styles, in a layer after the tokens; the others
-// are registered under the base class of every glass component the plugin includes, one copy each.
-const componentRules = [...standard.flatMap((c) => c.rules), ...glass.flatMap((c) => c.rules), ...utilities];
-const glassAnchored = glassGlobal.filter((e) => conflicts(e, componentRules, exclusive));
-for (let grown = true; grown;) {
-  // A rule that conflicts with an anchored one must stay in the same layer as it.
-  const more = glassGlobal.filter((e) => !glassAnchored.includes(e) && conflicts(e, glassAnchored, exclusive));
-  glassAnchored.push(...more);
-  grown = more.length > 0;
-}
-glassAnchored.sort((a, b) => a.order - b.order);
-const glassDesign = glassGlobal.filter((e) => !glassAnchored.includes(e));
-
-// The same split for each style: its global rules that a component rule, or one of its own patches, can conflict with
-// are registered under the components it patches; the rest are base styles.
-
-const styles = styleSheets.map((sheet) => {
-  const own = sheet.patches.flatMap(([, rules]) => rules);
-  const anchored = sheet.global.filter((e) => conflicts(e, [...componentRules, ...own], exclusive));
+/**
+ * Splits global rules by what a component rule can conflict with, property by property: the declarations of a property
+ * that a rule of `against` can set on the same element are registered under the base class of every component the
+ * plugin includes (one copy each), as is a property of the same kind that such a declaration can meet; the rest of the
+ * rule is a base style, written once. A property's winner is decided for each property alone, so a rule split in two
+ * styles what it styled whole.
+ */
+function splitGlobal(
+  global: readonly Entry[],
+  against: readonly Rule[],
+): Map<Entry, { anchored?: Entry; design?: Entry }> {
+  const groupsOf = (e: Rule): Set<string> => new Set(e.properties.map(propertyGroup));
+  const touches = (group: string, other: Rule): boolean =>
+    group === "all" || other.properties.some((p) => p === "all" || propertyGroup(p) === group);
+  const held = new Map<Entry, Set<string>>(global.map((e) => [e, new Set<string>()]));
+  for (const e of global)
+    for (const group of groupsOf(e))
+      if (against.some((o) => touches(group, o) && canMeet(e.subject, o.subject, exclusive))) held.get(e)?.add(group);
+  // A property that can meet an anchored one of its kind must stay in the same layer as it.
   for (let grown = true; grown;) {
-    const more = sheet.global.filter((e) => !anchored.includes(e) && conflicts(e, anchored, exclusive));
-    anchored.push(...more);
-    grown = more.length > 0;
+    grown = false;
+    for (const e of global)
+      for (const group of groupsOf(e)) {
+        if (held.get(e)?.has(group)) continue;
+        const meets = global.some(
+          (f) =>
+            f !== e &&
+            [...(held.get(f) ?? [])].some((g) => g === group || g === "all" || group === "all") &&
+            canMeet(e.subject, f.subject, exclusive),
+        );
+        if (meets) {
+          held.get(e)?.add(group);
+          grown = true;
+        }
+      }
   }
-  anchored.sort((a, b) => a.order - b.order);
-  return { ...sheet, anchored, design: sheet.global.filter((e) => !anchored.includes(e)) };
-});
+  const part = (e: Entry, keep: (property: string) => boolean): Entry => {
+    const declarations = e.declarations.filter(([p]) => keep(p));
+    return { ...e, declarations, properties: declarations.map(([p]) => p) };
+  };
+  const parts = new Map<Entry, { anchored?: Entry; design?: Entry }>();
+  for (const e of global) {
+    const groups = held.get(e) ?? new Set<string>();
+    const isHeld = (p: string): boolean => groups.has("all") || groups.has(propertyGroup(p));
+    const inAnchor = part(e, isHeld);
+    const inBase = part(e, (p) => !isHeld(p));
+    parts.set(e, {
+      ...(inAnchor.declarations.length ? { anchored: inAnchor } : {}),
+      ...(inBase.declarations.length ? { design: inBase } : {}),
+    });
+  }
+  return parts;
+}
+
+// The global rules of Glass and of every style, split together, against the component rules and the styles' patches:
+// a page can hold several styles, and a rule of one (`:where([data-style])`) can meet the region of another. What no
+// component rule can conflict with is a base style, in a layer after the tokens.
+const componentRules = [...standard.flatMap((c) => c.rules), ...glass.flatMap((c) => c.rules), ...utilities];
+const split = splitGlobal(
+  [...glassGlobal, ...styleSheets.flatMap((sheet) => sheet.global)],
+  [...componentRules, ...styleSheets.flatMap((sheet) => sheet.patches.flatMap(([, rules]) => rules))],
+);
+const anchoredOf = (list: readonly Entry[]): Entry[] => list.flatMap((e) => split.get(e)?.anchored ?? []);
+const designOf = (list: readonly Entry[]): Entry[] => list.flatMap((e) => split.get(e)?.design ?? []);
+const glassAnchored = anchoredOf(glassGlobal);
+const glassDesign = designOf(glassGlobal);
+const styles = styleSheets.map((sheet) => ({
+  ...sheet,
+  anchored: anchoredOf(sheet.global),
+  design: designOf(sheet.global),
+}));
 
 const all: Entry[] = [
   ...standard.flatMap((c) => c.rules),
