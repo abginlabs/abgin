@@ -424,7 +424,8 @@ const BEHAVIORS: Record<string, readonly string[]> = {
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }
 ).components
-  .filter((c) => c.module && c.name !== "menu")
+  // Only the scripts of @abgin/ui: the look switcher's is in @abgin/styles, and measured with it.
+  .filter((c) => c.module?.startsWith("@abgin/ui/") && c.name !== "menu")
   // By its module: the swap's script is the light and dark switch.
   .map((c) => (c.module ?? "").replace("@abgin/ui/", ""));
 interface BehaviorSize {
