@@ -20,6 +20,8 @@ import { cssName, cssValue, readTokenFile, resolveTokens } from "./tokens.ts";
 /** The extension a theme file carries, under `$extensions["dev.abgin.theme"]`. */
 interface ThemeExtension {
   readonly label: string;
+  /** The name in its own language and script, such as صدف for Sadaf, for a page that shows both. */
+  readonly native?: string;
   readonly scheme: "light" | "dark";
   /** The dark theme of a light one. */
   readonly dark?: string;
@@ -33,6 +35,7 @@ export interface NamedTheme {
   /** The value of `data-theme`. */
   readonly name: string;
   readonly label: string;
+  readonly native?: string;
   readonly scheme: "light" | "dark";
   readonly description: string;
   /** What it sets, as custom properties, in the order of the file. */
@@ -77,6 +80,7 @@ export function readThemes(dir: string, reference: Record<string, unknown>): Nam
     themes.push({
       name,
       label: extension.label,
+      ...(extension.native ? { native: extension.native } : {}),
       scheme: extension.scheme,
       description: typeof tree["$description"] === "string" ? tree["$description"] : "",
       values,

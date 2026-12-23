@@ -89,7 +89,10 @@ A named theme declares every token, so it looks the same inside a light or a dar
 `@abgin/css` comes with ready-made themes, each a light and a dark one: `sadaf`, `nilufar` and `simin`, the colors
 Clay, Jelly and Skeuo are made in. Themes have Persian names of their own, apart from the styles: Sadaf (صدف) is
 mother-of-pearl, Nilufar (نیلوفر) the water lily, Simin (سیمین) silvery, and the built-in light and dark are Abgineh
-(آبگینه). Each one works with every style. Load one after Abgin and set its name, or its name with `-dark`:
+(آبگینه). Ten more come from palettes of six colors each: `zomorrod` (زمرد, emerald), `golnar` (گلنار,
+pomegranate blossom), `khazar` (خزر, the Caspian), `lajevard` (لاجورد, lapis), `zarin` (زرین, golden), `golab` (گلاب,
+rosewater), `sabzeh` (سبزه, the new green of Nowruz), `firuzeh` (فیروزه, turquoise), `banafsheh` (بنفشه, violet) and
+`kavir` (کویر, the desert). Each one works with every style. Load one after Abgin and set its name, or its name with `-dark`:
 
 ```css
 @import "@abgin/css/themes/sadaf.css";
@@ -113,7 +116,8 @@ text of each pair, on every surface and small colored piece, in light and dark.
 
 A ready-made theme is two small DTCG files in `packages/css/tokens/themes`, `<name>.tokens.json` and
 `<name>-dark.tokens.json`. Each holds the colors (`color`, the same names as the built-in themes) and the text shares
-(`ink`, from 0 to 1), and names the other half under `$extensions["dev.abgin.theme"]`, with its label and scheme.
+(`ink`, from 0 to 1), and names the other half under `$extensions["dev.abgin.theme"]`, with its label and scheme, and
+if you like `native`, its name in its own script (`"native": "صدف"`), which `themes.json` passes on.
 The build turns each pair into `themes/<name>.css` and a line of `themes.json`; the gallery's Colors dial and the
 contrast tests of every style find it there by themselves. Nothing else needs to change.
 

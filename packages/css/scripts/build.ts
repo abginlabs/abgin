@@ -854,6 +854,7 @@ export function buildCss(): BuildOutput {
         themes: model.families.map((f) => ({
           name: f.name,
           label: f.label,
+          ...(f.light.native ? { native: f.light.native } : {}),
           light: f.light.name,
           dark: f.dark.name,
           css: `themes/${f.name}.css`,
