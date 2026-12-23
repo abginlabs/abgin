@@ -1,9 +1,10 @@
 /* Floating action button, Jelly: the biggest piece of jelly on the page, with a wide glow of its color under it. The
-   button patch gives it its body and its squash. */
+   button patch gives it its body and its squash. Its height is its rest lift, so a hover, a press and disabled still
+   move it as they move every button. */
 
 @layer abgin.design {
   [data-style="jelly"] .fab {
-    --jl-height: 1.6;
+    --ab-control-lift: 1.6;
     --ab-fab-shadow: 0 0 transparent;
   }
 }
