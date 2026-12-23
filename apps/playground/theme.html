@@ -32,7 +32,7 @@
           <button type="button" class="btn btn-ghost btn-circle" id="tb-redo" aria-label="Redo" disabled>
             <span data-icon="redo-02" aria-hidden="true"></span>
           </button>
-          <button type="button" class="btn btn-ghost" id="tb-shuffle">
+          <button type="button" class="btn btn-ghost" id="tb-shuffle" title="Shuffle (S)" aria-keyshortcuts="S">
             <span data-icon="shuffle" aria-hidden="true"></span><span class="tb-wide">Shuffle</span>
           </button>
           <button type="button" class="btn btn-ghost btn-circle" id="tb-mode" aria-pressed="false" aria-label="Dark">
@@ -58,6 +58,7 @@
             <button type="button" class="btn btn-sm btn-outline" id="tb-fix" hidden>Fix it</button>
           </p>
           <div class="tb-stage" id="tb-stage"></div>
+          <p class="visually-hidden" id="tb-dealt" aria-live="polite"></p>
           <p class="tb-hint">Touch a piece of the screen to change its color.</p>
         </section>
 
