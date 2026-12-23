@@ -29,6 +29,11 @@ interface ThemeExtension {
   readonly light?: string;
   /** Values no token type can say, such as a mix of two of the theme's colors, by their custom property. */
   readonly css?: Readonly<Record<string, string>>;
+  /**
+   * Colors other styles wear in place of the theme's own, by their name, such as `"primary"`: for a theme a style is
+   * made in, whose own colors are tuned for that style's light and shade. Only the theme file has them.
+   */
+  readonly others?: Readonly<Record<string, string>>;
 }
 
 export interface NamedTheme {
@@ -40,6 +45,8 @@ export interface NamedTheme {
   readonly description: string;
   /** What it sets, as custom properties, in the order of the file. */
   readonly values: readonly (readonly [string, string])[];
+  /** The colors other styles wear in place of some of `values` (ThemeExtension.others), as custom properties. */
+  readonly others: readonly (readonly [string, string])[];
 }
 
 export interface ThemeFamily {
@@ -77,6 +84,12 @@ export function readThemes(dir: string, reference: Record<string, unknown>): Nam
       } else values.push([cssName(token.path), cssValue(token)]);
     }
     for (const [property, value] of Object.entries(extension.css ?? {})) values.push([property, value]);
+    const others = Object.entries(extension.others ?? {}).map(([color, value]): [string, string] => {
+      const property = `--ab-color-${color}`;
+      if (!values.some(([name]) => name === property))
+        throw new Error(`tokens/themes/${file}: "others" names ${color}, a color the theme doesn't set`);
+      return [property, value];
+    });
     themes.push({
       name,
       label: extension.label,
@@ -84,6 +97,7 @@ export function readThemes(dir: string, reference: Record<string, unknown>): Nam
       scheme: extension.scheme,
       description: typeof tree["$description"] === "string" ? tree["$description"] : "",
       values,
+      others,
     });
     const other = extension.scheme === "light" ? extension.dark : extension.light;
     if (!other) throw new Error(`tokens/themes/${file}: a ${extension.scheme} theme names its other one`);
@@ -144,7 +158,7 @@ export function familyCss(
     const known = new Set([...values.keys(), ...EXTRA]);
     for (const [name] of theme.values)
       if (!known.has(name)) problems.push(`tokens/themes/${theme.name}.tokens.json: ${name} is no value of a theme`);
-    for (const [name, value] of theme.values) values.set(name, value);
+    for (const [name, value] of [...theme.values, ...theme.others]) values.set(name, value);
     if (rules) readable(values, rules, theme.scheme);
     for (const [name] of theme.values) {
       const kept = keptName(name);
@@ -155,15 +169,18 @@ export function familyCss(
   const kept = [...new Set([...family.light.values, ...family.dark.values].map(([name]) => keptName(name)))].filter(
     (k): k is string => k !== null,
   );
+  const [light, dark] = [block(family.light), block(family.dark)];
+  // A color with less room for light and shade says so (readable); another theme inside has all of it again.
+  const shading = [...new Set(`${light}${dark}`.match(/--ab-private-shading-[a-z]+/g) ?? [])];
   return `/* ${family.label}: data-theme="${family.light.name}", and "${family.dark.name}" for dark. Generated from
    tokens/themes/${family.light.name}.tokens.json and ${family.dark.name}.tokens.json. */
 @layer abgin.tokens {
   /* Another theme inside drops the second copies (kept.ts). */
   :where([data-theme]) {
-${kept.map((k) => `    ${k}: initial;`).join("\n")}
+${[...kept, ...shading].map((k) => `    ${k}: initial;`).join("\n")}
   }
-${block(family.light)}
-${block(family.dark)}
+${light}
+${dark}
 }
 `;
 }
@@ -194,6 +211,11 @@ function readable(values: Map<string, string>, rules: ThemeRules, scheme: "light
     return parsed;
   };
   const rgb = (c: Oklch): readonly [number, number, number] => oklchToSrgb(c).rgb;
+  /** As a screen shows it: the color as the file writes it, in steps of 1/255. */
+  const shown = (c: Oklch): readonly [number, number, number] => {
+    const [r, g, b] = rgb(parseColor(formatOklch(c)) ?? c);
+    return [r, g, b].map((v) => Math.round(v * 255) / 255) as [number, number, number];
+  };
   // A style may raise its slabs a little above a dark page (Clay mixes in 8% of the text) and wash them with SOFT of a
   // color: the text keeps 4.5:1 there. If it doesn't, the page's grays go deeper, all three alike, by DEEPER at most: a
   // page that would need more keeps its color, and the styles deepen their own pieces on it (a lighter dark page).
@@ -222,14 +244,28 @@ function readable(values: Map<string, string>, rules: ThemeRules, scheme: "light
   for (const role of ROLES) {
     const text = color(`--ab-color-${role}-content`);
     let fill = color(`--ab-color-${role}`);
+    // The color stays as the theme says while its text reads on it flat, as a screen shows it: in steps of 1/255, and
+    // two steps nearer to the text, as a browser's gradients and blurred shades land. Else it moves away from its text
+    // by the least that does.
+    const toward = text.l > fill.l ? WHITE : BLACK;
+    const reads = (f: Oklch): boolean => {
+      const step = toward === WHITE ? 2 / 255 : -2 / 255;
+      const dithered = shown(f).map((v) => Math.min(1, Math.max(0, v + step))) as [number, number, number];
+      return contrast(shown(text), dithered) >= 4.5;
+    };
+    if (!reads(fill)) {
+      const step = toward === WHITE ? -0.0025 : 0.0025;
+      for (let i = 0; i < 400 && !reads(fill); i++) fill = fitGamut({ ...fill, l: fill.l + step });
+      values.set(`--ab-color-${role}`, formatOklch(fill));
+    }
     // A style lights a colored piece at the top and shades it at the bottom (Standard's avatar is a fifth lighter at the
-    // top): the text keeps 4.5:1 on the side that comes nearer to it.
-    const lit = (f: Oklch): Oklch => mixOklab(text.l > f.l ? WHITE : BLACK, f, SHADE);
-    const reads = (f: Oklch): boolean => contrast(rgb(text), rgb(lit(f))) >= 4.5;
-    if (reads(fill)) continue;
-    const step = text.l > fill.l ? -0.005 : 0.005;
-    for (let i = 0; i < 200 && !reads(fill); i++) fill = fitGamut({ ...fill, l: fill.l + step });
-    values.set(`--ab-color-${role}`, formatOklch(fill));
+    // top), up to SHADE toward its text on the side that comes nearer to it. A color with less room than that says how
+    // much of it the text still reads with, from 0 to 1, and the styles light and shade it only that much
+    // (--ab-part-shading). A color that reads with all of it, worked out exactly, keeps all of it.
+    let room = SHADE;
+    if (contrast(rgb(text), rgb(mixOklab(toward, fill, SHADE))) < 4.5)
+      while (room > 0 && !reads(mixOklab(toward, fill, room))) room = Math.max(0, room - 0.0025);
+    if (room < SHADE) values.set(`--ab-private-shading-${role}`, String(Math.floor((room / SHADE) * 100) / 100));
   }
   const colors = Object.fromEntries([
     ...["base-100", "base-200", "base-300", "base-content", ...ROLES.flatMap((r) => [r, `${r}-content`])].map((n) => [
@@ -241,6 +277,14 @@ function readable(values: Map<string, string>, rules: ThemeRules, scheme: "light
     ["halo", color("--ab-focus-halo")],
   ]) as ThemeColors;
   const derived = deriveTheme(colors, rules);
+  // Glass lets the page through a colored piece, which lights it too: a color with less room gets the floor its own
+  // colors need, as a theme the maker builds does. A floor only rises.
+  for (const role of ROLES) {
+    if (!values.has(`--ab-private-shading-${role}`)) continue;
+    for (const name of [`--ab-private-floor-${role}`, `--ab-material-legibility-floor-${role}`])
+      if (Number(values.get(name) ?? 0) < derived.floors.roles[role])
+        values.set(name, String(derived.floors.roles[role]));
+  }
   for (const role of ROLES) {
     const name = `--ab-private-ink-${role}`;
     const share = /^([\d.]+)%$/.exec(values.get(name) ?? "")?.[1];

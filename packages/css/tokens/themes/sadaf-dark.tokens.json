@@ -6,6 +6,10 @@
       "native": "صدف",
       "scheme": "dark",
       "light": "sadaf",
+      "others": {
+        "secondary": "oklch(76% 0.14 350)",
+        "error": "oklch(76% 0.1431 22)"
+      },
       "css": {
         "--ab-color-separator": "color-mix(in oklch, var(--ab-color-primary) 13%, transparent)",
         "--ab-connector-color": "var(--ab-color-border-strong)"

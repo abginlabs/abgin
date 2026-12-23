@@ -115,12 +115,25 @@ Clay.
 Each style's own theme was made for that style, and it reads with every other style too: the style tests check the
 text of each pair, on every surface and small colored piece, in light and dark.
 
+A theme file keeps each color exactly as it is written while the words on it read at 4.5:1 on the plain color, as a
+screen shows it (in steps of 1/255, two of them nearer the words, as a browser's gradients land). A color that doesn't
+reach that moves away from its words by the least that does. Khazar's and Zarin's light primaries move a little this
+way; Zomorrod, Golnar, Golab, Sabzeh, Firuzeh and Kavir keep the very colors of their palettes.
+
+The styles light and shade colored pieces: a button, a badge or an avatar is a little lighter at the top. On a color
+close to 4.5:1 that light would make the words harder to read, so the build works out how much of it each color still
+reads with, from 0 to 1, and writes it in the theme as `--ab-private-shading-<color>` (only where it is less than 1).
+The piece passes it to the style as `--ab-part-shading`, and every style lights the piece only that much: such a
+button looks a little flatter, and its words still read. A theme set inside another starts again with all of it.
+
 ### Add one
 
 A ready-made theme is two small DTCG files in `packages/css/tokens/themes`, `<name>.tokens.json` and
 `<name>-dark.tokens.json`. Each holds the colors (`color`, the same names as the built-in themes) and the text shares
 (`ink`, from 0 to 1), and names the other half under `$extensions["dev.abgin.theme"]`, with its label and scheme, and
-if you like `native`, its name in its own script (`"native": "صدف"`), which `themes.json` passes on.
+if you like `native`, its name in its own script (`"native": "صدف"`), which `themes.json` passes on. A theme a style
+is made in can also give, under `others`, the colors other styles wear in its place, when the file's own are tuned for
+its style alone (Sadaf, Nilufar and Simin do).
 The build turns each pair into `themes/<name>.css` and a line of `themes.json`; the gallery's Colors dial and the
 contrast tests of every style find it there by themselves. Nothing else needs to change.
 

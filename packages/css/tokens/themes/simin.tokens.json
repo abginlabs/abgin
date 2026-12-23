@@ -6,6 +6,15 @@
       "native": "سیمین",
       "scheme": "light",
       "dark": "simin-dark",
+      "others": {
+        "primary": "oklch(45% 0.1668 258)",
+        "secondary": "oklch(46% 0.1317 45)",
+        "accent": "oklch(47% 0.23 296)",
+        "info": "oklch(44.5% 0.0811 220)",
+        "success": "oklch(43.5% 0.1145 152)",
+        "warning": "oklch(79.5% 0.16 75)",
+        "error": "oklch(47% 0.1906 25)"
+      },
       "css": {
         "--ab-connector-color": "var(--ab-color-border-strong)"
       }

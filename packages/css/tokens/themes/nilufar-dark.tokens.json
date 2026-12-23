@@ -6,6 +6,13 @@
       "native": "نیلوفر",
       "scheme": "dark",
       "light": "nilufar",
+      "others": {
+        "primary": "oklch(45.5% 0.1859 260)",
+        "secondary": "oklch(47% 0.1949 352)",
+        "info": "oklch(44.5% 0.0844 225)",
+        "success": "oklch(43.5% 0.1199 150)",
+        "error": "oklch(47% 0.1906 25)"
+      },
       "css": {
         "--ab-color-separator": "color-mix(in oklch, var(--ab-color-primary) 13%, transparent)",
         "--ab-connector-color": "var(--ab-color-border-strong)"
