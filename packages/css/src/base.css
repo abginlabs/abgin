@@ -31,13 +31,19 @@
   :where(:root) {
     background-color: var(--ab-color-base-100);
     color: var(--ab-color-base-content);
-    font-family: var(--ab-font-sans);
+    font-family: var(--ab-theme-font-text, var(--ab-font-sans));
     line-height: var(--ab-leading-normal);
     overflow-wrap: break-word; /* a word longer than its line breaks instead of overflowing (reflow) */
     text-size-adjust: 100%;
     /* No grey box on tap on phones: it is a plain rectangle that ignores the shape of what was tapped. Every control
        shows its own press instead (:active), in the shape and the style it has; keyboard focus keeps its ring. */
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Headings take the theme's title font when it names one (theme-file.ts); otherwise they keep the text's own. Each
+     component's title does the same in its own stylesheet. */
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--ab-theme-font-title, inherit);
   }
 
   /* A theme region resolves its own content color (theme tokens are redeclared on the element), and so does a region of

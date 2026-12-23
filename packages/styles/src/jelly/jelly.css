@@ -404,6 +404,8 @@
       0 2px 12px -3px color-mix(in oklab, var(--ab-color-primary) 40%, transparent);
     /* The dials' starting point: jelly is round. data-shape and data-density win. */
     --ab-roundness: 1.9;
+    /* A theme may make corners smaller, down to half the built-in ones: jelly never goes square (theme-file.ts). */
+    --ab-style-radius-floor: 0.5;
     /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
     --jl-pill: calc(var(--ab-radius-control) * 3);
     /* The motion profile (PACKS.md, Motion). Jelly is loose: a press squashes it a lot, and let go it springs up past

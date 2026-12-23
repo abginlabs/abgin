@@ -196,6 +196,7 @@
     min-inline-size: 0;
   }
   .list-title {
+    font-family: var(--ab-theme-font-title, inherit);
     overflow: hidden;
     text-overflow: ellipsis;
   }

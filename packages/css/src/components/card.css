@@ -108,6 +108,7 @@
     margin-block: 0;
   }
   .card-title {
+    font-family: var(--ab-theme-font-title, inherit);
     margin: 0;
     font-size: var(--ab-card-title-size);
     font-weight: var(--ab-weight-semibold);

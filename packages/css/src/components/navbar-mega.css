@@ -87,6 +87,7 @@
     min-inline-size: 0;
   }
   .navbar-mega-title {
+    font-family: var(--ab-theme-font-title, inherit);
     margin: 0;
     padding-inline: var(--ab-gap-related);
     color: var(--ab-color-muted);

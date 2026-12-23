@@ -180,9 +180,9 @@ export function formatHex(color: Oklch): string {
  */
 export function parseColor(text: string): Oklch | null {
   const value = text.trim().toLowerCase();
-  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(value)?.[1];
+  const hex = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(value)?.[1];
   if (hex) {
-    const full = hex.length === 3 ? hex.replace(/./g, "$&$&") : hex;
+    const full = hex.length <= 4 ? hex.replace(/./g, "$&$&") : hex;
     const channel = (i: number): number => Number.parseInt(full.slice(i * 2, i * 2 + 2), 16) / 255;
     return srgbToOklch([channel(0), channel(1), channel(2)], full.length === 8 ? channel(3) : 1);
   }

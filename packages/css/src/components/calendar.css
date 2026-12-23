@@ -54,6 +54,7 @@
     padding-inline-start: calc(var(--ab-space) * 3);
   }
   .calendar-title {
+    font-family: var(--ab-theme-font-title, inherit);
     font-size: var(--ab-type-headline-size);
     font-weight: var(--ab-weight-semibold);
     line-height: var(--ab-type-headline-leading);

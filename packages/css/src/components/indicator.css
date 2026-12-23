@@ -11,7 +11,7 @@
     --ab-indicator-color: initial;
     --ab-indicator-content: initial;
     /* How tall a count is; a dot is half as big. */
-    --ab-indicator-size: 1.25rem;
+    --ab-indicator-size: calc(var(--ab-theme-size-small, 0.25rem) * 5);
     --ab-indicator-dot: calc(var(--ab-indicator-size) / 2);
     /* How far in from the corner the middle of the item sits: none on a square, onto the edge on a circle. */
     --ab-indicator-inset: 0%;
@@ -83,19 +83,19 @@
   /* @colors */
 
   .indicator-xs {
-    --ab-indicator-size: 0.875rem;
+    --ab-indicator-size: calc(var(--ab-theme-size-small, 0.25rem) * 3.5);
   }
   .indicator-sm {
-    --ab-indicator-size: 1rem;
+    --ab-indicator-size: calc(var(--ab-theme-size-small, 0.25rem) * 4);
   }
   .indicator-md {
-    --ab-indicator-size: 1.25rem;
+    --ab-indicator-size: calc(var(--ab-theme-size-small, 0.25rem) * 5);
   }
   .indicator-lg {
-    --ab-indicator-size: 1.5rem;
+    --ab-indicator-size: calc(var(--ab-theme-size-small, 0.25rem) * 6);
   }
   .indicator-xl {
-    --ab-indicator-size: 1.75rem;
+    --ab-indicator-size: calc(var(--ab-theme-size-small, 0.25rem) * 7);
   }
 
   @media (forced-colors: active) {
