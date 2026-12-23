@@ -18,6 +18,7 @@
       "@abgin/glass/*": ["./packages/glass/src/*.ts"],
       "@abgin/styles/light": ["./packages/styles/src/shared/light.ts"],
       "@abgin/styles/engine": ["./packages/styles/src/engine.ts"],
+      "@abgin/styles/look": ["./packages/styles/src/look.ts"],
       // Browser tests only: internal modules of the built package (not package exports).
       "glass-internal/*": ["./packages/glass/src/*.ts"],
       "glass-harness": ["./tests/browser/fixtures/glass-harness.d.ts"]
