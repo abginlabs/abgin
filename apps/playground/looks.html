@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Looks · Abgin playground</title>
+    <link rel="stylesheet" href="./src/looks.css" />
+    <script type="module" src="./src/looks.ts"></script>
+  </head>
+  <body>
+    <!-- The whole page is one region that wears the look being chosen; the choices are a look switcher
+         (@abgin/styles/look), so this page keeps no logic of its own for styles and colors. -->
+    <div class="l-page" id="page" data-style="standard" data-theme="auto">
+      <a class="skip-link" href="#choose">Skip to the choices</a>
+      <header class="navbar l-bar">
+        <a class="navbar-brand" href="./looks.html">Abgin <span class="l-brand-word">Looks</span></a>
+        <div class="navbar-end">
+          <a class="btn btn-sm btn-ghost" href="./gallery.html" id="to-gallery">Gallery</a>
+        </div>
+      </header>
+
+      <main class="l-layout">
+        <form class="look-switch l-side" id="choose" data-look-switch aria-label="Choose a look">
+          <div class="l-intro">
+            <h1 class="l-title">Pick a style, then its colors.</h1>
+            <p class="l-lede">
+              Six styles and <span id="count-all">all the</span> color templates, in light and dark. The screen beside
+              you changes the moment you choose.
+            </p>
+          </div>
+
+          <section class="l-now" aria-labelledby="now-title">
+            <h2 class="visually-hidden" id="now-title">Your look</h2>
+            <p class="l-now-line" aria-live="polite">
+              <span class="l-now-style" id="now-style">Standard</span>
+              <span class="l-now-with">with</span>
+              <span class="l-now-colors" id="now-colors">Abgineh</span>
+              <span class="l-now-native" lang="fa" id="now-native">آبگینه</span>
+            </p>
+            <div class="l-mode">
+              <button
+                type="button"
+                class="btn btn-circle btn-ghost"
+                aria-pressed="false"
+                aria-label="Dark"
+                data-look="dark"
+              >
+                <span class="swap swap-theme" aria-hidden="true"
+                  ><span data-icon="sun-03"></span><span data-icon="moon-02"></span
+                ></span>
+              </button>
+              <label class="field-inline"
+                ><input class="toggle" type="checkbox" role="switch" switch data-look="system" /><span
+                  class="field-label"
+                  >Same as the device</span
+                ></label
+              >
+            </div>
+            <div class="field l-code">
+              <label class="field-label" for="code">For your html tag</label>
+              <div class="input input-group">
+                <input
+                  id="code"
+                  name="code"
+                  dir="ltr"
+                  readonly
+                  value='data-style="standard" data-theme="auto"'
+                  spellcheck="false"
+                />
+                <button type="button" class="input-copy" aria-label="Copy"></button>
+              </div>
+            </div>
+          </section>
+
+          <fieldset class="l-group" data-look="style">
+            <legend class="l-heading">Style</legend>
+            <p class="l-hint">How things feel: depth, shine and motion.</p>
+            <div class="l-styles" id="styles"></div>
+          </fieldset>
+
+          <fieldset class="l-group" data-look="colors">
+            <legend class="l-heading">Colors</legend>
+            <p class="l-hint">Each template is a light and a dark set, and works with every style.</p>
+            <div class="input input-group l-find">
+              <span data-icon="search-01" aria-hidden="true"></span>
+              <input
+                type="search"
+                id="find"
+                placeholder="Find a template"
+                aria-label="Find a color template"
+                autocomplete="off"
+              />
+            </div>
+            <p class="l-none" id="none" hidden>No template has that name.</p>
+            <div class="l-colors" id="colors"></div>
+          </fieldset>
+        </form>
+
+        <section class="l-stage" id="stage" aria-label="Preview"></section>
+      </main>
+    </div>
+  </body>
+</html>
