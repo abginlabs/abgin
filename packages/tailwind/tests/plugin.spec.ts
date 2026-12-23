@@ -181,9 +181,9 @@ export default abgin({ themes: "zarin", themeFile: brand, prefix: "ab-" });`,
     expect(out).toMatch(/@media \(prefers-color-scheme: dark\) \{\s*(@layer [^{]+\{\s*)*\[data-ab-theme="brand"\]/);
     expect(out).toContain("--ab-theme-radius-box: 1.5rem;");
     expect(out.lastIndexOf('[data-ab-theme="brand"]')).toBeGreaterThan(out.lastIndexOf('[data-ab-theme="zarin"]'));
-    expect(styles({ themeFile: [brand, { name: "two", light: { primary: "#1853c6" } }] }).base.length).toBe(
-      styles({}).base.length + 2,
-    );
+    expect(
+      styles({ themeFile: [brand, { name: "two", light: { primary: "oklch(48.046% 0.18931 261.92)" } }] }).base.length,
+    ).toBe(styles({}).base.length + 2);
     expect(() => styles({ themeFile: { name: "brand", depth: 9, extends: "zarin" } })).toThrow(
       /@abgin\/tailwind: the theme file "brand" has 1 problem:\n- depth: 9/,
     );

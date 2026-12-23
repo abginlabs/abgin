@@ -470,20 +470,20 @@ ${SCROLL}`,
   },
   "color-field": {
     layout: "fill",
-    hint: "Pick a color, type or paste a code such as 30d158 or #f80, or choose a preset.",
+    hint: "Pick a color, type or paste a code in oklch(), or a hex from anywhere, or choose a preset.",
     html: `<div class="field">
   <label class="field-label" for="accent-code">Accent</label>
   <div class="color-field">
-    <input class="color-field-swatch" type="color" name="accent" value="#0a84ff" aria-label="Pick a color" />
-    <input class="color-field-code" id="accent-code" value="#0A84FF" spellcheck="false" autocomplete="off" />
+    <input class="color-field-swatch" type="color" name="accent" aria-label="Pick a color" />
+    <input class="color-field-code" id="accent-code" value="oklch(62.425% 0.20558 255.49)" spellcheck="false" autocomplete="off" />
   </div>
   <fieldset class="color-well-group">
     <legend class="visually-hidden">Presets</legend>
-    <input class="color-well color-well-sm" type="radio" value="#0a84ff" aria-label="Blue" checked />
-    <input class="color-well color-well-sm" type="radio" value="#30d158" aria-label="Green" />
-    <input class="color-well color-well-sm" type="radio" value="#ff9f0a" aria-label="Orange" />
-    <input class="color-well color-well-sm" type="radio" value="#ff375f" aria-label="Pink" />
-    <input class="color-well color-well-sm" type="radio" value="#bf5af2" aria-label="Purple" />
+    <input class="color-well color-well-sm" type="radio" value="oklch(62.425% 0.20558 255.49)" aria-label="Blue" checked />
+    <input class="color-well color-well-sm" type="radio" value="oklch(75.555% 0.20825 146.98)" aria-label="Green" />
+    <input class="color-well color-well-sm" type="radio" value="oklch(78.237% 0.17106 67.22)" aria-label="Orange" />
+    <input class="color-well color-well-sm" type="radio" value="oklch(65.772% 0.2317 16.02)" aria-label="Pink" />
+    <input class="color-well color-well-sm" type="radio" value="oklch(65.605% 0.22741 312.42)" aria-label="Purple" />
   </fieldset>
 </div>`,
     states: { disabled: disabled("input"), invalid: invalid(".color-field-code") },
@@ -1004,10 +1004,10 @@ ${SCROLL}`,
   aspect-ratio: 4 / 3;
   border-radius: var(--ab-hero-radius);
   background:
-    radial-gradient(120% 45% at 20% 100%, #2b2445 60%, transparent 61%),
-    radial-gradient(110% 55% at 85% 100%, #4f3f6e 60%, transparent 61%),
-    radial-gradient(circle at 68% 56%, #ffe2a8 0 9%, transparent 9.5%),
-    linear-gradient(#3b4e8c, #c77d8e 60%, #f6c27a);
+    radial-gradient(120% 45% at 20% 100%, oklch(28.533% 0.0595 291.94) 60%, transparent 61%),
+    radial-gradient(110% 55% at 85% 100%, oklch(40.601% 0.0788 298.52) 60%, transparent 61%),
+    radial-gradient(circle at 68% 56%, oklch(92.318% 0.08055 84.32) 0 9%, transparent 9.5%),
+    linear-gradient(oklch(44.008% 0.10469 268.97), oklch(67.207% 0.09399 4.99) 60%, oklch(84.525% 0.10765 74.49));
 }`,
     html: `<section class="hero" aria-labelledby="hero-title">
   <div class="hero-content">

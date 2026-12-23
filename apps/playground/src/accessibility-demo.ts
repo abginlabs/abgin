@@ -121,7 +121,7 @@ async function photo(hue: number): Promise<string> {
   gradient.addColorStop(1, `oklch(45% 0.13 ${String((hue + 110) % 360)})`);
   x.fillStyle = gradient;
   x.fillRect(0, 0, 1200, 400);
-  x.fillStyle = "rgb(255 255 255 / 0.5)";
+  x.fillStyle = "oklch(100% 0 0 / 0.5)";
   for (let i = 0; i < 1200; i += 40) x.fillRect(i, 0, 4, 400);
   return new Promise((done) => {
     canvas.toBlob((blob) => {

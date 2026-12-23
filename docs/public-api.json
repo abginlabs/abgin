@@ -345,13 +345,16 @@
           "formatHex",
           "formatOklch",
           "glassDeclarations",
+          "isOklch",
           "lightContent",
           "narrowDeclarations",
+          "oklchProblem",
           "parseColor",
           "regray",
           "resolveScheme",
           "themeCss",
-          "themeRules"
+          "themeRules",
+          "toOklch"
         ],
         "./theme-file": [
           "ApplyThemeOptions",

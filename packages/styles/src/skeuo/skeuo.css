@@ -26,7 +26,7 @@
        engraved letters still read on it. */
     --sk-anodise-dark: 19%;
     --sk-chassis-top: light-dark(
-      color-mix(in oklab, var(--ab-color-base-100), white 30%),
+      color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 30%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 2%)
     );
     --sk-chassis-bottom: light-dark(
@@ -34,12 +34,15 @@
       color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-200) 15%)
     );
     --sk-plate-top: light-dark(
-      color-mix(in oklab, var(--ab-color-base-100), white 100%),
+      color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 100%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 4%)
     );
     --sk-plate-bottom: var(--ab-color-base-200);
     --sk-plate-face: var(--ab-color-base-100);
-    --sk-key-top: light-dark(white, color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%));
+    --sk-key-top: light-dark(
+      oklch(100% 0 0),
+      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
+    );
     --sk-key-bottom: light-dark(
       color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 25%),
       color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 40%)
@@ -51,11 +54,11 @@
     /* Slots cut into a plate: wells hold text, grooves (narrower and deeper) hold a fader, a switch, a value. */
     --sk-well: light-dark(
       color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 50%),
-      color-mix(in oklab, var(--ab-color-base-300), black 20%)
+      color-mix(in oklab, var(--ab-color-base-300), oklch(0% 0 0) 20%)
     );
     --sk-groove: light-dark(
       color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-content) 6%),
-      color-mix(in oklab, var(--ab-color-base-300), black 30%)
+      color-mix(in oklab, var(--ab-color-base-300), oklch(0% 0 0) 30%)
     );
     /* Machined metal: switch caps, fader caps, knobs, round buttons. Brushed aluminium on white ceramic, a lighter
        gunmetal on slate. Cut lines are engraved into it, each with a line of light beside it. */
@@ -78,7 +81,7 @@
     --sk-edge: light-dark(color-mix(in oklab, var(--ab-color-muted) 30%, transparent), oklch(5% 0 0 / 0.6));
     --sk-side: light-dark(
       color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-content) 7%),
-      color-mix(in oklab, var(--ab-color-base-300), black 22%)
+      color-mix(in oklab, var(--ab-color-base-300), oklch(0% 0 0) 22%)
     );
     /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0 so its bevels stay. */
     --sk-strength: clamp(0, var(--ab-theme-depth, 1), 2);

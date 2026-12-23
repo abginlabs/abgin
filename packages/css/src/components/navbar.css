@@ -112,7 +112,8 @@
   }
   /* Focused, it keeps the halo every focused thing has, besides its own depth. */
   .navbar-link:where([aria-current]:not([aria-current="false"])):where(:focus-visible) {
-    box-shadow: var(--ab-private-focus-halo), var(--ab-bar-item-chosen-depth, var(--ab-item-chosen-depth, 0 0 #0000));
+    box-shadow:
+      var(--ab-private-focus-halo), var(--ab-bar-item-chosen-depth, var(--ab-item-chosen-depth, 0 0 transparent));
   }
   .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
     content: "";

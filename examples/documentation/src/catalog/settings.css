@@ -41,7 +41,7 @@
   --settings-profile: oklch(0.55 0.2 270);
   --settings-profile-fill: linear-gradient(
     160deg,
-    color-mix(in oklab, var(--settings-profile) 60%, white),
+    color-mix(in oklab, var(--settings-profile) 60%, oklch(100% 0 0)),
     var(--settings-profile)
   );
 }
@@ -50,7 +50,7 @@
   --ab-list-leading-size: 3.75rem;
   --ab-list-leading-radius: 50%;
   --ab-list-leading-bg: var(--settings-profile-fill);
-  --ab-list-leading-color: white;
+  --ab-list-leading-color: oklch(100% 0 0);
 
   background: var(--ab-list-leading-bg);
   font-size: 1.375rem;
@@ -86,7 +86,7 @@
   block-size: 5.5rem;
   border-radius: 50%;
   background: var(--settings-profile-fill);
-  color: white;
+  color: oklch(100% 0 0);
   font-size: 2rem;
   font-weight: 600;
 }

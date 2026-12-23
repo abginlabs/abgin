@@ -99,7 +99,7 @@
     mask: radial-gradient(
       farthest-side,
       transparent calc(100% - var(--ab-knob-arc) - var(--ab-border-width) / 2),
-      #000 calc(100% - var(--ab-knob-arc))
+      oklch(0% 0 0) calc(100% - var(--ab-knob-arc))
     );
     pointer-events: none;
   }

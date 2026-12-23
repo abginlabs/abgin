@@ -200,8 +200,8 @@
     .picker-wheel {
       mask-image: linear-gradient(
         transparent calc(50% - var(--ab-picker-row) * var(--ab-picker-rows) / 2),
-        #000 calc(50% - var(--ab-picker-row) * 1.5),
-        #000 calc(50% + var(--ab-picker-row) * 1.5),
+        oklch(0% 0 0) calc(50% - var(--ab-picker-row) * 1.5),
+        oklch(0% 0 0) calc(50% + var(--ab-picker-row) * 1.5),
         transparent calc(50% + var(--ab-picker-row) * var(--ab-picker-rows) / 2)
       );
     }
