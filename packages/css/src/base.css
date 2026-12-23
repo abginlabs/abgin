@@ -1,6 +1,21 @@
 /* Base styles (ARCHITECTURE.md section 2): minimal reset, typography defaults, focus indicator.
    Selectors use :where() so application CSS overrides them without specificity contests. */
 
+/* What a part tells its own label (shared/label-line.css), registered once for every part: not inherited, so a chip
+   in a menu row starts from nothing. */
+@property --ab-private-label-flow {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-private-label-align {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-private-label-room {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer abgin.reset {
   :where(*, *::before, *::after) {
     box-sizing: border-box;
