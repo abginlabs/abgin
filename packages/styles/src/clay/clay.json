@@ -50,6 +50,7 @@
     "file-input": "patches/file-input.css",
     "hero": "patches/hero.css",
     "indicator": "patches/indicator.css",
+    "status": "patches/status.css",
     "join": "patches/join.css",
     "link": "patches/link.css",
     "page-control": "patches/page-control.css",

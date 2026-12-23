@@ -1,0 +1,10 @@
+/* Status, Skeuo: beside a word, the dot is a small LED of its color, lit and glowing; what is cut out of it is the
+   plate. On an avatar it is the indicator's LED. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .status:not(.indicator-item) {
+    --ab-status-hole: var(--sk-plate-face, var(--ab-color-base-100));
+    --ab-status-face: radial-gradient(70% 45% at 50% 12%, oklch(100% 0 0 / 0.35), transparent);
+    --ab-status-depth: 0 0 6px color-mix(in oklab, var(--ab-private-status) 70%, transparent);
+  }
+}

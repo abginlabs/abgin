@@ -1,0 +1,84 @@
+/* Status: whether someone is online, busy, away, or offline, as a small dot. Each status has its own color and its own
+   shape, so it reads without color too: online is a full dot, busy a dot with a bar, away a crescent, offline a ring.
+   - Beside the word, which says it: <span class="status status-busy" aria-hidden="true"></span> Busy
+   - Alone, it says it itself: <span class="status status-away" role="img" aria-label="Away"></span>
+   - On an avatar, as the dot of an indicator, which puts it on the edge of the picture and rings it:
+       <span class="indicator indicator-circle indicator-bottom">
+         <img class="avatar" src="…" alt="Sara Ahmadi, online" />
+         <span class="indicator-item status status-online" aria-hidden="true"></span></span>
+   The parts that are cut out take the color of what the dot sits on. */
+
+@layer abgin.components {
+  .status {
+    --ab-status-color: initial;
+    --ab-status-face: initial;
+    --ab-status-depth: initial;
+    /* What shows through the cut-out parts: the ring of an indicator, or the page. */
+    --ab-status-hole: var(--ab-indicator-ring, var(--ab-color-base-100));
+    --ab-private-status-size: 0.625em;
+    --ab-private-status: var(--ab-status-color, var(--ab-color-success));
+    /* In an indicator, the dot is the indicator's own, in the status color. */
+    --ab-indicator-color: var(--ab-private-status);
+    /* and a little bigger than a plain dot, so its shape shows. */
+    --ab-indicator-dot: calc(var(--ab-indicator-size, 1.25rem) * 0.7);
+
+    overflow: hidden;
+  }
+  .status:where(:not(.indicator-item)) {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ab-private-status-size);
+    block-size: var(--ab-private-status-size);
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-private-status);
+    background-image: var(--ab-status-face, none);
+    box-shadow: var(--ab-status-depth, none);
+    vertical-align: 0.05em;
+  }
+  .status::after {
+    content: "";
+    position: absolute;
+    border-radius: var(--ab-radius-pill);
+    background-color: var(--ab-status-hole);
+  }
+  .status:where(.status-online)::after {
+    content: none;
+  }
+
+  /* Busy: a bar across the dot. */
+  .status-busy {
+    --ab-private-status: var(--ab-status-color, var(--ab-color-error));
+  }
+  .status-busy::after {
+    inset-block: 40%;
+    inset-inline: 22%;
+  }
+
+  /* Away: a crescent, the dot with a bite out of its top start. */
+  .status-away {
+    --ab-private-status: var(--ab-status-color, var(--ab-color-warning));
+  }
+  .status-away::after {
+    inset-block: -18% 38%;
+    inset-inline: -18% 38%;
+  }
+
+  /* Offline: a ring, the dot with its middle cut out, in a quiet gray. */
+  .status-offline {
+    --ab-private-status: var(--ab-status-color, color-mix(in oklab, var(--ab-color-base-content) 45%, transparent));
+  }
+  .status-offline::after {
+    inset: 26%;
+  }
+
+  @media (forced-colors: active) {
+    .status {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    .status::after {
+      background-color: Canvas;
+    }
+  }
+}

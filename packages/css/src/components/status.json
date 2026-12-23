@@ -1,0 +1,15 @@
+{
+  "name": "status",
+  "base": "status",
+  "category": "feedback",
+  "native": "a <span>: role=\"img\" with aria-label when it stands alone, aria-hidden=\"true\" beside a word that says it",
+  "optional": true,
+  "modifiers": {
+    "own": ["online", "busy", "away", "offline"]
+  },
+  "exceptions": {
+    "color": "Each status has its own color and its own shape: online, busy, away, and offline are told apart without color too.",
+    "size": "It takes the size of the text around it, or of the indicator it sits in."
+  },
+  "surfaces": []
+}

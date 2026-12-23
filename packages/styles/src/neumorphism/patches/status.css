@@ -1,0 +1,9 @@
+/* Status, Neumorphism: beside a word, the dot is a small glossy jewel of its color. On an avatar it is the indicator's
+   jewel. */
+
+@layer abgin.design {
+  [data-style="neumorphism"] .status:not(.indicator-item) {
+    --ab-status-face: var(--nm-jewel);
+    --ab-status-depth: calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 3px var(--nm-lo);
+  }
+}
