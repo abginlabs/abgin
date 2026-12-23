@@ -5,13 +5,12 @@
   [data-style="skeuo"] .avatar {
     --sk-height: 0.6;
     --sk-anodise: var(--ab-avatar-color, transparent);
+    --sk-anodise-tint: light-dark(
+      color-mix(in oklab, var(--sk-anodise) 22%, transparent),
+      color-mix(in oklab, var(--sk-anodise) var(--sk-anodise-dark), transparent)
+    );
     --ab-avatar-fill: var(--sk-metal-mid);
-    --ab-avatar-face:
-      linear-gradient(
-        color-mix(in oklab, var(--sk-anodise) 22%, transparent),
-        color-mix(in oklab, var(--sk-anodise) 22%, transparent)
-      ),
-      var(--sk-sheen), var(--sk-metal);
+    --ab-avatar-face: linear-gradient(var(--sk-anodise-tint), var(--sk-anodise-tint)), var(--sk-sheen), var(--sk-metal);
     --ab-avatar-depth: inset 0 1px 0 var(--sk-metal-lit), inset 0 -1px 1px oklch(0% 0 0 / 0.18), var(--sk-object);
     /* Engraved: the cut is dark, with a line of light under it. */
     --ab-avatar-ink: var(--sk-cut-ink);

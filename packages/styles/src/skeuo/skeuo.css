@@ -22,6 +22,9 @@
     /* What is engraved into metal (the letters of an avatar): cut deeper with a theme that isn't Skeuo's, whose colors
        can anodise the metal darker. */
     --sk-cut-ink: light-dark(oklch(32% 0.02 270), oklch(10% 0.02 278));
+    /* How much a color anodises metal (an avatar) in the dark: a little less with a theme that isn't Skeuo's, so its
+       engraved letters still read on it. */
+    --sk-anodise-dark: 19%;
     --sk-chassis-top: light-dark(
       color-mix(in oklab, var(--ab-color-base-100), white 30%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 2%)
@@ -147,6 +150,7 @@
      these colors, exact. */
   :--theme {
     --sk-cut-ink: light-dark(oklch(32% 0.02 270), oklch(22% 0.02 278));
+    --sk-anodise-dark: 22%;
     --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(39% 0.026 278));
     --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(29% 0.02 278));
     --sk-plate-top: light-dark(oklch(100% 0 0), oklch(41% 0.026 278));
