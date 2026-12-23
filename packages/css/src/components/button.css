@@ -36,6 +36,10 @@
     syntax: "*";
     inherits: false;
   }
+  @property --ab-part-shading {
+    syntax: "*";
+    inherits: false;
+  }
 
   /* @include state-mix */
 

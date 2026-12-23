@@ -18,8 +18,13 @@
     --ab-private-avatar-top: color-mix(in oklab, var(--ab-color-base-content) 10%, var(--ab-color-base-100));
     --ab-private-avatar-bottom: color-mix(in oklab, var(--ab-color-base-content) 22%, var(--ab-color-base-100));
     --ab-private-avatar-ink: color-mix(in oklab, var(--ab-color-base-content) 72%, var(--ab-color-base-100));
-    /* A color tints the circle, lighter at the top. Without one these are invalid, and the gray stays. */
-    --ab-private-avatar-tint-top: color-mix(in oklab, var(--ab-avatar-color) 82%, white);
+    /* A color tints the circle, lighter at the top, as far as its text still reads (--ab-part-shading, from the theme).
+       Without one these are invalid, and the gray stays. */
+    --ab-private-avatar-tint-top: color-mix(
+      in oklab,
+      var(--ab-avatar-color),
+      white calc(18% * var(--ab-part-shading, 1))
+    );
     --ab-private-avatar-tint-bottom: var(--ab-avatar-color);
 
     display: inline-grid;

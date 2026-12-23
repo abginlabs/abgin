@@ -155,10 +155,12 @@
       color-mix(in oklab, var(--nm-gloss) var(--nm-tilt), var(--nm-shade)),
       color-mix(in oklab, var(--nm-shade) var(--nm-tilt), var(--nm-gloss))
     );
+    /* A jewel takes only as much light as its words still read with (--ab-part-shading, from the theme). */
+    --nm-lit: var(--ab-part-shading, 1);
     --nm-jewel-face: linear-gradient(
       var(--nm-face-angle),
-      color-mix(in oklab, oklch(100% 0 0 / 0.16) var(--nm-tilt), oklch(0% 0 0 / 0.18)),
-      color-mix(in oklab, oklch(0% 0 0 / 0.1) var(--nm-tilt), oklch(100% 0 0 / 0.04))
+      color-mix(in oklab, oklch(100% 0 0 / calc(0.16 * var(--nm-lit))) var(--nm-tilt), oklch(0% 0 0 / 0.18)),
+      color-mix(in oklab, oklch(0% 0 0 / 0.1) var(--nm-tilt), oklch(100% 0 0 / calc(0.04 * var(--nm-lit))))
     );
     /* Down on the calm spring at once; back up a moment later, so even a quick tap shows the dip. Reduced motion
        (--ab-motion-scale is 0) changes the depth at once. Patches add this to the element's own transitions. */
@@ -239,7 +241,11 @@
   [data-style="neumorphism"] :--control {
     --nm-depth: var(--ab-lift, 1);
     --nm-dip-lo: color-mix(in oklab, oklch(0% 0 0 / 0.35) calc(var(--ab-part-vivid, 0) * 100%), var(--nm-lo));
-    --nm-dip-hi: color-mix(in oklab, oklch(100% 0 0 / 0.22) calc(var(--ab-part-vivid, 0) * 100%), var(--nm-hi));
+    --nm-dip-hi: color-mix(
+      in oklab,
+      oklch(100% 0 0 / calc(0.22 * var(--nm-lit))) calc(var(--ab-part-vivid, 0) * 100%),
+      var(--nm-hi)
+    );
     --ab-control-fill: var(--nm-bg);
     --ab-control-fill-on: var(--nm-bg);
     --ab-control-ink: var(--ab-color-base-content);
@@ -256,7 +262,8 @@
     --ab-control-glow-color:
       0 calc(8px * var(--nm-up)) calc(18px * var(--nm-up)) -6px
         color-mix(in oklch, var(--ab-part-fill) calc(min(var(--nm-up) * 2, 1) * 70%), transparent),
-      inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px oklch(100% 0 0 / calc(0.45 * var(--nm-up)));
+      inset calc(1px * var(--nm-sx)) calc(1px * var(--nm-sy)) 1px
+        oklch(100% 0 0 / calc(0.45 * var(--nm-up) * var(--nm-lit)));
     --ab-control-depth: var(--nm-press);
     --ab-control-lift-outline: -0.7;
     --ab-control-lift-press: calc(-1 * var(--ab-press-depth));

@@ -10,7 +10,12 @@
       var(--ab-color-base-content) var(--ab-private-ink-primary),
       var(--ab-color-primary)
     );
-    --ab-private-avatar-tint-top: color-mix(in oklch, var(--ab-avatar-color), white 16%);
+    /* As light at the top as its letters still read with (--ab-part-shading, from the theme). */
+    --ab-private-avatar-tint-top: color-mix(
+      in oklch,
+      var(--ab-avatar-color),
+      white calc(16% * var(--ab-part-shading, 1))
+    );
     --ab-private-avatar-tint-bottom: color-mix(in oklch, var(--ab-avatar-color), black 10%);
     --ab-avatar-face: linear-gradient(
       var(--nm-face-angle),

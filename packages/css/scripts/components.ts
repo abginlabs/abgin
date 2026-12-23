@@ -60,10 +60,11 @@ export interface Component extends ComponentMeta {
   /** Components whose classes its JavaScript writes, so a scan of an application's sources cannot see them. */
   readonly requires?: readonly string[];
   /**
-   * What a semantic color sets besides `--ab-<base>-color`: `content` (`--ab-<base>-content`, the color on it) and `ink`
-   * (how much of the text color is mixed into the color so it is legible as text).
+   * What a semantic color sets besides `--ab-<base>-color`: `content` (`--ab-<base>-content`, the color on it), `ink`
+   * (how much of the text color is mixed into the color so it is legible as text), and `shading` (`--ab-part-shading`,
+   * how much of the light and shade a style puts on a colored piece its text still reads with, from the theme).
    */
-  readonly color?: readonly ("content" | "ink")[];
+  readonly color?: readonly ("content" | "ink" | "shading")[];
   /** Component tokens a size sets from the control scale: `height`, `padding`, `font-size`. */
   readonly scale?: readonly ("height" | "padding" | "font-size")[];
   /**
@@ -182,6 +183,7 @@ function colors(meta: Component, css: string): string {
       `  --ab-${base}-color: var(--ab-color-${role});\n` +
       (meta.color?.includes("content") ? `  --ab-${base}-content: var(--ab-color-${role}-content);\n` : "") +
       (meta.color?.includes("ink") ? `  --ab-private-${base}-ink: var(--ab-private-ink-${role});\n` : "") +
+      (meta.color?.includes("shading") ? `  --ab-part-shading: var(--ab-private-shading-${role}, 1);\n` : "") +
       (role === "neutral" && css.includes(`var(${vivid}`) ? `  ${vivid}: var(--ab-${base}-text);\n` : "") +
       "}",
   ).join("\n");
