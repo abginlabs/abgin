@@ -123,7 +123,7 @@ function address(): string {
   const params = new URLSearchParams(searchOf(look));
   for (const [key, value] of Object.entries(shown)) if (value) params.set(key, value);
   if (focal) params.set("focal", "1");
-  if (center) params.set("center", "on");
+  if (!center) params.set("center", "off");
   const search = params.toString();
   return `./gallery.html${search ? `?${search}` : ""}${location.hash}`;
 }
@@ -238,7 +238,7 @@ let count = 0;
 function frameAddress(frame: HTMLIFrameElement): string {
   const theme = frame.dataset["theme"] === "dark" ? "dark" : "light";
   const extra = JSON.parse(frame.dataset["extra"] ?? "{}") as Record<string, string>;
-  return `./gallery-frame.html${searchOf({ ...look, theme }, { ...extra, ...(focal ? { focal: "1" } : {}), ...(center ? { center: "on" } : {}) })}`;
+  return `./gallery-frame.html${searchOf({ ...look, theme }, { ...extra, ...(focal ? { focal: "1" } : {}), ...(center ? {} : { center: "off" }) })}`;
 }
 
 function cell(c: Component, theme: ThemeName): HTMLElement {
@@ -939,7 +939,7 @@ void startEngine(look.design);
 const scope = createScope();
 if (focal) watchFocal(gallery);
 // The preview of labels centered by their letters (center-preview.ts), with its Before / After switch.
-if (center) watchCenter(gallery);
+if (center) watchCenter(document.body);
 centerSwitch();
 scope.listen(sections, "submit", (event) => {
   event.preventDefault();
