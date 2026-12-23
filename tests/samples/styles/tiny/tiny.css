@@ -1,0 +1,34 @@
+/*
+  Tiny: a style that exists only for a test (tests/browser/samples.e2e.ts). It is in no package and no gallery. It fills
+  the surface slots on its region and the slots of each role, and names no component, so it needs no component edit:
+  the build turns each role into the list of the components that have it. Its colors come from the theme, mixed.
+*/
+@layer abgin.design {
+  [data-style="tiny"] {
+    --ab-surface-container-fill: color-mix(in oklab, var(--ab-color-base-100) 80%, var(--ab-color-primary));
+    --ab-surface-container-edge: var(--ab-color-primary);
+    --ab-surface-container-shadow: 0 0 0 2px var(--ab-color-primary);
+    --ab-surface-bar-fill: color-mix(in oklab, var(--ab-color-base-100) 70%, var(--ab-color-secondary));
+    --ab-surface-bar-edge: var(--ab-color-secondary);
+    --ab-surface-bar-shadow: 0 0 0 2px var(--ab-color-secondary);
+    --ab-surface-overlay-fill: color-mix(in oklab, var(--ab-color-base-100) 70%, var(--ab-color-accent));
+    --ab-surface-overlay-edge: var(--ab-color-accent);
+    --ab-surface-overlay-shadow: 0 0 0 2px var(--ab-color-accent);
+    --ab-surface-control-fill: color-mix(in oklab, var(--ab-color-base-200) 60%, var(--ab-color-info));
+    --ab-surface-control-shadow: 0 0 0 2px var(--ab-color-info);
+  }
+
+  [data-style="tiny"] :--control {
+    --ab-control-face: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08));
+    --ab-control-radius: 0;
+  }
+
+  [data-style="tiny"] :--container {
+    --ab-container-edge-color: var(--ab-color-primary);
+  }
+
+  [data-style="tiny"] :--item {
+    --ab-item-chosen-fill: color-mix(in oklab, var(--ab-color-base-100) 60%, var(--ab-color-success));
+    --ab-item-chosen-depth: inset 0 0 0 2px var(--ab-color-success);
+  }
+}

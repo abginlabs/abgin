@@ -27,14 +27,17 @@ import { checkLayers, checkPseudo, checkSpecial, readParts, unusedCases, type Sp
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
-const DIST = join(ROOT, "dist");
+// For the tests of a sample component and a sample style (tests/samples), and only for them: ABGIN_CSS_DIST is a build
+// of @abgin/css to read, ABGIN_STYLES_DIST where to write, and ABGIN_EXTRA_STYLES a folder of more styles. Unset, the
+// build reads and writes the folders of the packages.
+const CSS_DIST = process.env["ABGIN_CSS_DIST"] ?? join(ROOT, "..", "css", "dist");
+const DIST = process.env["ABGIN_STYLES_DIST"] ?? join(ROOT, "dist");
+const EXTRA = process.env["ABGIN_EXTRA_STYLES"];
 const PACKAGE = "@abgin/styles";
-/** The components of @abgin/css, by the name of their manifest. */
-const COMPONENTS = join(ROOT, "..", "css", "src", "components");
 /** The built tokens of @abgin/css: what a region of another design inside a style goes back to. */
-const TOKENS = join(ROOT, "..", "css", "dist", "tokens.css");
+const TOKENS = join(CSS_DIST, "tokens.css");
 /** The built roles of @abgin/css: which components are controls, overlays, bars (components.json, `surfaces`). */
-const ROLES = join(ROOT, "..", "css", "dist", "roles.json");
+const ROLES = join(CSS_DIST, "roles.json");
 
 interface StyleManifest {
   readonly version: 1;
@@ -81,10 +84,11 @@ function inLayer(name: string, css: string): void {
     problems.push(`${name}: everything goes in @layer abgin.design`);
 }
 
+/** The components of @abgin/css, by name. */
 const components = new Set(
-  readdirSync(COMPONENTS)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => f.slice(0, -".json".length)),
+  (JSON.parse(read(join(CSS_DIST, "components.json"))) as { components: { name: string }[] }).components.map(
+    (c) => c.name,
+  ),
 );
 const clean = read(join(SRC, "shared", "clean.css"));
 // A fixed style has no region of another style inside it to clean: it keeps only the page's one light.
@@ -148,7 +152,15 @@ function themeOf(style: string, css: string, name: string | undefined): string {
 
 if (!existsSync(TOKENS)) throw new Error("@abgin/styles: build @abgin/css first (its dist/tokens.css is missing)");
 const tokens = read(TOKENS);
-const styles = readdirSync(SRC).filter((dir) => existsSync(join(SRC, dir, `${dir}.json`)));
+/** Each style by the folder that holds it. */
+const folders = new Map(
+  [SRC, ...(EXTRA ? [EXTRA] : [])].flatMap((root) =>
+    readdirSync(root)
+      .filter((dir) => existsSync(join(root, dir, `${dir}.json`)))
+      .map((dir): [string, string] => [dir, join(root, dir)]),
+  ),
+);
+const styles = [...folders.keys()];
 
 // What this script wrote last time goes; what tsc wrote stays, so `tsc -b` can tell it is up to date.
 function clear(dir: string): void {
@@ -164,9 +176,9 @@ mkdirSync(DIST, { recursive: true });
 
 const designs: Record<string, DesignPack> = {};
 /** Every class of the components, and which pseudo-elements each part leaves free (components.json). */
-const parts = readParts(join(ROOT, "..", "css", "dist"));
+const parts = readParts(CSS_DIST);
 for (const style of styles) {
-  const dir = join(SRC, style);
+  const dir = folders.get(style)!;
   const manifest = JSON.parse(read(join(dir, `${style}.json`))) as StyleManifest;
   if (manifest.name !== style) problems.push(`${style}: its manifest is named "${manifest.name}"`);
   const special = manifest.special ?? {};
@@ -240,7 +252,7 @@ for (const style of styles) {
 
 // Glass: its base comes from the token model, and its rules are gated by its own weight instead of a scope.
 if (existsSync(join(SRC, "glass", "patches"))) {
-  const glass = buildGlass(join(SRC, "glass"), join(ROOT, "..", "css", "src", "shared"));
+  const glass = buildGlass(join(SRC, "glass"), join(ROOT, "..", "css", "src", "shared"), parts);
   problems.push(...glass.problems);
   for (const [name, css] of glass.files) {
     mkdirSync(dirname(join(DIST, name)), { recursive: true });

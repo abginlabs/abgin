@@ -291,9 +291,19 @@ Done:
   Thirteen do, all of them special cases already: the cap of a dial, the grip lines of a switch, the blur behind a
   thumb.
 - **The gallery compared by hand with any commit** (section 10): `node tools/compare-looks.ts <commit>`.
+- **A sample component and a sample style, for the tests only** (`tests/samples`, section 10). The sample component
+  has a part of each role, says so in its metadata, and is built beside the others; every style reaches its container,
+  bar, item and overlay as it reaches the components already there. The tiny style fills the roles and names no
+  component, and every component in a role gets its values, with no patch. `tests/browser/samples.e2e.ts` builds and
+  checks both. A control tells the style about itself as the button does: `--ab-part-fill`, `--ab-part-fill-off`,
+  `--ab-part-color`, `--ab-part-text`, `--ab-part-vivid`, `--ab-part-on`, `--ab-part-off`, and how high it stands,
+  `--ab-lift`, from the `--ab-control-lift` slots.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 
 Left:
 
-- **A sample component with every role,** to prove a new component needs no style edit (section 10).
+- **The depth of a new control.** The sample shows that a new control gets the fill of every style but not the face,
+  the depth or the travel of Neumorphism, Clay, Jelly and Skeuo, which work them out on a list of components written by
+  hand, nor Glass's, which draws each control in a patch. Moving those lists to `:--control` closes it; the test lists
+  each of the five as a gap and fails once one is closed, so the list stays true.

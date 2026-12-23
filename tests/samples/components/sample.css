@@ -1,0 +1,81 @@
+/* Sample: a component that exists only for a test (tests/browser/samples.e2e.ts). It is in no package and no gallery.
+   Each of its parts says which role it has (sample.json) and reads that role's slots, then Standard's token, as
+   docs/LOOK_CONTRACT.md section 3 says. No style names it, and the test shows that every style reaches it. */
+
+@layer abgin.components {
+  .sample {
+    display: grid;
+    gap: var(--ab-gap-related);
+    padding: var(--ab-gap-group);
+    border: var(--ab-border-width) solid
+      var(--ab-container-edge-color, var(--ab-surface-container-edge, var(--ab-color-border)));
+    border-radius: var(--ab-radius-container);
+    background-color: var(--ab-container-fill-color, var(--ab-surface-container-fill, var(--ab-color-base-100)));
+    box-shadow: var(--ab-surface-container-shadow, 0 0 transparent);
+    color: var(--ab-color-base-content);
+  }
+
+  .sample-bar {
+    display: flex;
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-tight);
+    border: var(--ab-border-width) solid var(--ab-surface-bar-edge, var(--ab-color-border));
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-surface-bar-fill, var(--ab-color-base-100));
+    box-shadow: var(--ab-surface-bar-shadow, 0 0 transparent);
+    backdrop-filter: var(--ab-surface-bar-backdrop,);
+  }
+
+  /* A control tells the style about itself, as the button does: its fill now and when it is off, its color, its text
+     color, and three numbers, 0 or 1 (a solid color, on, off), and how high it stands in each state. A style's recipes
+     for the control role are worked out from them. */
+  .sample-action {
+    --ab-private-sample-fill: var(--ab-control-fill, var(--ab-surface-control-fill, var(--ab-color-neutral)));
+    --ab-part-fill: var(--ab-private-sample-fill);
+    --ab-part-fill-off: var(--ab-private-sample-fill);
+    --ab-part-color: var(--ab-color-neutral);
+    --ab-part-text: var(--ab-color-neutral-content);
+    --ab-part-vivid: 0;
+    --ab-part-on: 0;
+    --ab-part-off: 0;
+    --ab-lift: var(--ab-control-lift, 1);
+
+    padding: var(--ab-gap-tight) var(--ab-gap-group);
+    border: 0;
+    border-radius: var(--ab-control-radius, var(--ab-radius-control));
+    background-color: var(--ab-private-sample-fill);
+    background-image: var(--ab-control-face, none);
+    box-shadow: var(--ab-control-depth, var(--ab-surface-control-shadow, 0 0 transparent));
+    color: var(--ab-control-ink, var(--ab-color-neutral-content));
+    font: inherit;
+  }
+
+  .sample-action:hover {
+    --ab-lift: var(--ab-control-lift-hover, var(--ab-control-lift, 1));
+  }
+
+  .sample-action:active {
+    --ab-lift: var(--ab-control-lift-press, var(--ab-control-lift, 1));
+  }
+
+  .sample-row {
+    padding: var(--ab-gap-tight);
+    border-radius: var(--ab-radius-control);
+  }
+
+  .sample-row[aria-current] {
+    background-color: var(--ab-item-chosen-fill, var(--ab-color-base-200));
+    background-image: var(--ab-item-chosen-face, none);
+    box-shadow: var(--ab-item-chosen-depth, none);
+    color: var(--ab-item-chosen-ink, inherit);
+  }
+
+  .sample-pop {
+    padding: var(--ab-gap-related);
+    border: var(--ab-border-width) solid var(--ab-surface-overlay-edge, var(--ab-color-border));
+    border-radius: var(--ab-radius-container);
+    background-color: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+    box-shadow: var(--ab-surface-overlay-shadow, var(--ab-elevation-2));
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
+  }
+}
