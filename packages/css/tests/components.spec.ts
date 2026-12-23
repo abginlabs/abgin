@@ -592,7 +592,8 @@ describe("component stylesheets", () => {
 
   it("are free of glass, of !important, and of physical directions", () => {
     const withStateMix = new Set(["button", "tabs"]);
-    // Every field lights up from the point it was touched (shared/field-look.css): the light is a number that moves. The
+    // Every field lights up from the point it was touched (shared/field-look.css): the light is a number, and so are its
+    // states (focus, hover, an error), which move instead of its colors, so a change of theme changes them at once. The
     // group opens the gap in its edge and draws its check mark the same way, and runs a light along the line while it works.
     const withFieldLight = new Set(["color-field", "file-input", "input", "search", "select", "stepper", "textarea"]);
     // A sliding selection animates its two edges and its press (shared/slide.css).
@@ -607,7 +608,9 @@ describe("component stylesheets", () => {
       expect(names(css, /@property\s+(--[\w-]+)\s*\{/g), name).toEqual(
         new Set([
           ...(withStateMix.has(name) ? ["--ab-private-state-mix"] : []),
-          ...(withFieldLight.has(name) ? ["--ab-private-field-light"] : []),
+          ...(withFieldLight.has(name)
+            ? ["on", "hover", "wrong", "light"].map((state) => `--ab-private-field-${state}`)
+            : []),
           ...(name === "input-group"
             ? ["--ab-private-field-run", "--ab-private-input-drawn", "--ab-private-field-gap"]
             : []),
