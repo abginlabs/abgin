@@ -26,10 +26,34 @@ Element: a `<button>`, or an `<a>` for a link, with the `btn` class. JavaScript:
 |---|---|
 | `fab` | Floats the button in the bottom corner on the end side: bottom right, or bottom left in a right-to-left page |
 | `fab-start` | The bottom corner on the start side instead |
+| `fab-icon` | The icon of a button that opens a speed dial. It turns a plus into a cross while the dial is open |
+| `fab-dial` | A speed dial: a popover of a few more actions, in a column above the button |
+| `fab-action` | One action in a speed dial: a button with its icon and its words, which floats on its own |
 
 Everything else comes from the [button](button.md): `btn-primary` and the other colors, `btn-lg` or `btn-xl` for its
 size, and `btn-circle` for a round button with an icon. Leave `btn-circle` out for a capsule with a short label, such
 as "Compose".
+
+## A speed dial
+
+When the main action comes in a few kinds, such as a new photo, note, or file, the button can open them. Give the button
+`popovertarget` and put a `fab-dial` popover right after it, with a `fab-action` button for each kind:
+
+```html
+<button type="button" class="btn btn-primary btn-circle btn-xl fab" popovertarget="create" aria-label="Create">
+  <span class="fab-icon" aria-hidden="true"><span class="icon" data-icon="plus"></span></span>
+</button>
+<div class="fab-dial" popover id="create" role="group" aria-label="Create">
+  <button type="button" class="btn fab-action"><span class="icon" data-icon="camera" aria-hidden="true"></span> Photo</button>
+  <button type="button" class="btn fab-action"><span class="icon" data-icon="note" aria-hidden="true"></span> Note</button>
+  <button type="button" class="btn fab-action"><span class="icon" data-icon="file" aria-hidden="true"></span> File</button>
+</div>
+```
+
+The browser opens and closes it: the button, Escape, and a tap outside all close it. No script. The actions sit in a
+column above the button, lined up on its outer edge, the first one nearest. They have no panel behind them: each one
+floats, with the look of a button in every style. Keep it to two to five actions; for more, open a
+[sheet](sheet.md).
 
 ## Where it sits
 
@@ -47,8 +71,10 @@ the button and a gap, 88 px for an `xl` button.
 | It appears | It pops in from half its size on the button's spring, when it is added or loses `hidden` |
 | Press | It squeezes a little and springs back, like every button |
 | Keyboard focus | The focus ring takes the place of its shadow |
+| A speed dial opens | The actions rise out of the button one after another, the nearest first, and the plus turns into a cross; all within 320 ms |
+| A speed dial closes | The actions are gone at once, and the cross turns back |
 
-With reduced motion it appears at once, and nothing squeezes.
+With reduced motion it appears at once, nothing squeezes, and a speed dial opens at once, its icon turned.
 
 ## Customize it
 
@@ -57,6 +83,9 @@ With reduced motion it appears at once, and nothing squeezes.
 | `--ab-fab-margin` | 20 px, or the side safe area | The space between the button and the side of the screen |
 | `--ab-fab-bottom` | 20 px, or the bottom safe area; above a fixed tab bar | The space between the button and the bottom of the screen |
 | `--ab-fab-shadow` | `--ab-elevation-3` | The shadow that lifts the button off the page |
+| `--ab-fab-dial-size` | `--ab-control-height-xl`, 56 px | The size of the button that opens a dial, so the dial sits right above it. Set it for a `btn-lg` button |
+| `--ab-fab-action-shadow` | `--ab-elevation-2` | The shadow that lifts each action of a dial |
+| `--ab-fab-motion` | Unset: a fade and a rise on the `snappy` spring | How the actions come and the icon turns, a style slot of the [Look Contract](../LOOK_CONTRACT.md) |
 
 ## Do and don't
 
@@ -73,10 +102,14 @@ With reduced motion it appears at once, and nothing squeezes.
 - An icon-only button needs a name: `aria-label="New note"`.
 - Its target is at least 44 px, from the button sizes. `btn-lg` and `btn-xl` are 48 and 56 px.
 - If it opens a menu or a dialog, use `command` and `commandfor`, or `aria-expanded` with a menu, as for any button.
+- A speed dial: the button says "Create, collapsed" and "expanded" by itself, from `popovertarget`. Give the dial
+  `role="group"` and a name. Tab goes from the button into the actions, and Escape closes the dial and puts the focus
+  back on the button. Each action has its words, so it needs no `aria-label`.
 
 ## Direction
 
-Right to left, `fab` sits in the bottom left corner and `fab-start` in the bottom right.
+Right to left, `fab` sits in the bottom left corner and `fab-start` in the bottom right. A speed dial lines up on the
+same outer edge, and the plus turns the other way.
 
 ## Standard and glass
 

@@ -95,10 +95,11 @@
   }
   .fab-action {
     box-shadow: var(--ab-fab-action-shadow, var(--ab-elevation-2));
+    /* One curve for the group, short enough that the last of five is done within --ab-duration-slow. */
     transition: var(
       --ab-private-fab-motion,
       opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+      transform calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized)
     );
     transition-delay: calc(var(--ab-private-fab-step, 0) * var(--ab-motion-stagger) * var(--ab-motion-scale));
   }
