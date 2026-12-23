@@ -1,0 +1,9 @@
+/* Status, Jelly: beside a word, the dot is a small drop of jelly of its color. On an avatar it is the indicator's drop. */
+
+@layer abgin.design {
+  [data-style="jelly"] .status:not(.indicator-item) {
+    --jl-height: 0.4;
+    --ab-status-face: var(--jl-shine), var(--jl-pool);
+    --ab-status-depth: 0 calc(1px + 1px * var(--jl-sy)) 3px -1px var(--jl-drop);
+  }
+}
