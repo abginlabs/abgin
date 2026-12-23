@@ -9,6 +9,7 @@ import {
   checkThemeFile,
   DEFAULTS,
   resolveThemeFile,
+  STYLE_OWN,
   themeFileCss,
   type FieldLook,
   type ResolvedTheme,
@@ -19,6 +20,7 @@ import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawHugeicons } from "./hugeicons.ts";
 import { PREVIEW } from "./looks-preview.ts";
+import { fileOf, type FileKind } from "./theme-export.ts";
 import { deal, fit, MOODS, settle } from "./theme-shuffle.ts";
 
 type Mode = "light" | "dark";
@@ -194,7 +196,17 @@ function draftOf(input: unknown, older = false): Draft | null {
         for (const [key, value] of Object.entries(given))
           if (typeof value === "string") given[key] = toOklch(value) ?? value;
     }
-  return checkThemeFile(copy).problems.length ? null : copy;
+  if (checkThemeFile(copy).problems.length) return null;
+  // "style" is how a file with every option says the style keeps its own: the builder leaves it out, as it means.
+  for (const [part, value] of Object.entries(copy.font ?? {}))
+    if (value === STYLE_OWN) Reflect.deleteProperty(copy.font ?? {}, part);
+  if (copy.font && !Object.keys(copy.font).length) delete copy.font;
+  for (const m of ["light", "dark"] as const) {
+    const given = copy[m];
+    if (given)
+      for (const key of ["separator", "connector"]) if (given[key] === STYLE_OWN) Reflect.deleteProperty(given, key);
+  }
+  return copy;
 }
 
 const asked = new URLSearchParams(location.search);
@@ -652,8 +664,64 @@ function syncPanel(): void {
 
 // ---- "Use this theme": the CSS, the file, and the browser call, each to copy or download ----
 
-function syncUse(file: Draft): void {
-  const name = file.name;
+// Simple, only what you changed, or Advanced, every option ready to edit (theme-export.ts): both make the same theme.
+// The device keeps the choice.
+const KIND_STORE = "abgin-theme-builder-file";
+const KIND_LINE: Record<FileKind, string> = {
+  simple: "Only what you changed",
+  advanced: "Every option, ready to edit",
+};
+let kind: FileKind = ((): FileKind => {
+  try {
+    return localStorage.getItem(KIND_STORE) === "advanced" ? "advanced" : "simple";
+  } catch {
+    return "simple";
+  }
+})();
+/** The CSS of both files is the same text: the choice says nothing on the CSS tab. */
+let sameCss = true;
+function syncKind(): void {
+  for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="tb-use-kind"]'))
+    radio.checked = radio.value === kind;
+  $("tb-use-kind-line").textContent = KIND_LINE[kind];
+  const onCss = $("tb-tab-css").getAttribute("aria-selected") === "true";
+  $("tb-use-kind").hidden = onCss && sameCss;
+}
+$("tb-use-kind").addEventListener("change", (event) => {
+  kind = (event.target as HTMLInputElement).value === "advanced" ? "advanced" : "simple";
+  try {
+    localStorage.setItem(KIND_STORE, kind);
+  } catch {
+    /* A private window forgets it. */
+  }
+  syncUse(tidy(draft));
+});
+document.querySelector(".tb-use-tabs .tabs-list")?.addEventListener("click", () => {
+  queueMicrotask(syncKind);
+});
+
+function syncUse(draftFile: Draft): void {
+  const name = draftFile.name;
+  const asFile = draftFile as unknown as ThemeFile;
+  let file = draftFile;
+  let css = own.textContent;
+  try {
+    const both = {
+      simple: fileOf("simple", asFile, tokens, READY_THEMES),
+      advanced: fileOf("advanced", asFile, tokens, READY_THEMES),
+    };
+    const sheets = {
+      simple: themeFileCss(both.simple, tokens, { themes: READY_THEMES }),
+      advanced: themeFileCss(both.advanced, tokens, { themes: READY_THEMES }),
+    };
+    file = both[kind] as unknown as Draft;
+    css = sheets[kind];
+    sameCss = sheets.simple === sheets.advanced;
+  } catch {
+    /* A theme with a problem gives the file as it is; the readability line says what is wrong. */
+    sameCss = true;
+  }
+  syncKind();
   const json = JSON.stringify({ $schema: "./node_modules/@abgin/css/dist/theme.schema.json", ...file }, null, 2);
   const js = `import { applyTheme } from "@abgin/css/theme-file";
 import tokens from "@abgin/css/tokens.json" with { type: "json" };${
@@ -668,7 +736,7 @@ document.documentElement.dataset.theme = "${name}";`;
     `Load <code class="code-inline" dir="ltr">${escape(name)}.css</code> after the Abgin stylesheets, then turn it on with <code class="code-inline" dir="ltr">&lt;html data-theme="${escape(name)}"&gt;</code>`;
   $("tb-use-note").textContent =
     `The name alone follows the device; ${name}-light and ${name}-dark always show one mode.`;
-  fill("css", own.textContent, `${name}.css`, "text/css", "CSS");
+  fill("css", css, `${name}.css`, "text/css", "CSS");
   fill("json", json, `${name}.theme.json`, "application/json", "JSON");
   fill("js", js, `${name}.js`, "text/javascript", "JavaScript");
 }
