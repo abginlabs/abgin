@@ -1,0 +1,101 @@
+{
+  "$schema": "../theme.schema.json",
+  "name": "sadaf",
+  "label": "Sadaf",
+  "native": "صدف",
+  "description": "Sadaf (صدف, mother-of-pearl): soft lilac with pink and teal. Clay is made in it.",
+  "version": 1,
+  "scheme": "light",
+  "light": {
+    "primary": "oklch(46.5% 0.2 290)",
+    "primary-content": "oklch(99% 0.01 290)",
+    "secondary": "oklch(47% 0.19 350)",
+    "secondary-content": "oklch(99% 0.01 350)",
+    "accent": "oklch(44% 0.0776 185)",
+    "accent-content": "oklch(99% 0.01 185)",
+    "info": "oklch(44.5% 0.1121 245)",
+    "info-content": "oklch(99% 0.01 245)",
+    "success": "oklch(43.5% 0.1145 152)",
+    "success-content": "oklch(99% 0.01 152)",
+    "warning": "oklch(82% 0.15 85)",
+    "warning-content": "oklch(26% 0.06 70)",
+    "error": "oklch(47% 0.1894 22)",
+    "error-content": "oklch(99% 0.01 22)",
+    "neutral": "oklch(36% 0.06 280)",
+    "neutral-content": "oklch(99% 0.01 290)",
+    "base-100": "oklch(96.4% 0.016 290)",
+    "base-200": "oklch(93.2% 0.022 290)",
+    "base-300": "oklch(89% 0.03 290)",
+    "base-content": "oklch(25% 0.06 275)",
+    "muted": "oklch(46% 0.05 280)",
+    "border": "oklch(89% 0.03 290)",
+    "border-strong": "oklch(80% 0.05 290)",
+    "scrim": "oklch(40% 0.08 290 / 0.28)",
+    "ink": {
+      "primary": 0.35,
+      "secondary": 0.35,
+      "accent": 0.35,
+      "info": 0.35,
+      "success": 0.35,
+      "warning": 0.6,
+      "error": 0.35,
+      "neutral": 0.35
+    },
+    "separator": "primary 13%",
+    "connector": "border-strong"
+  },
+  "dark": {
+    "primary": "oklch(77% 0.14 290)",
+    "primary-content": "oklch(20% 0.06 290)",
+    "secondary": "oklch(76% 0.14 350)",
+    "secondary-content": "oklch(20% 0.06 350)",
+    "accent": "oklch(76% 0.12 185)",
+    "accent-content": "oklch(20% 0.05 185)",
+    "info": "oklch(75% 0.12 245)",
+    "info-content": "oklch(20% 0.05 245)",
+    "success": "oklch(76% 0.15 152)",
+    "success-content": "oklch(20% 0.05 152)",
+    "warning": "oklch(83% 0.14 85)",
+    "warning-content": "oklch(22% 0.05 70)",
+    "error": "oklch(76% 0.1431 22)",
+    "error-content": "oklch(20% 0.05 22)",
+    "neutral": "oklch(86% 0.03 290)",
+    "neutral-content": "oklch(22% 0.05 290)",
+    "base-100": "oklch(25% 0.06 290)",
+    "base-200": "oklch(20.5% 0.05 290)",
+    "base-300": "oklch(16% 0.04 290)",
+    "base-content": "oklch(95% 0.02 290)",
+    "muted": "oklch(83% 0.035 290)",
+    "border": "oklch(35% 0.06 290)",
+    "border-strong": "oklch(45% 0.07 290)",
+    "scrim": "oklch(5% 0.03 290 / 0.6)",
+    "ink": {
+      "primary": 0.74,
+      "secondary": 0.74,
+      "accent": 0.74,
+      "info": 0.74,
+      "success": 0.74,
+      "warning": 0.74,
+      "error": 0.74,
+      "neutral": 0.74
+    },
+    "separator": "primary 13%",
+    "connector": "border-strong"
+  },
+  "styles": {
+    "clay": {
+      "light": {
+        "primary": "oklch(50% 0.2 290)",
+        "secondary": "oklch(53% 0.19 350)",
+        "accent": "oklch(48% 0.1 185)",
+        "info": "oklch(49.5% 0.14 245)",
+        "success": "oklch(48.5% 0.14 152)",
+        "error": "oklch(52.5% 0.19 22)"
+      },
+      "dark": {
+        "secondary": "oklch(74% 0.14 350)",
+        "error": "oklch(73% 0.15 22)"
+      }
+    }
+  }
+}

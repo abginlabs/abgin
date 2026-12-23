@@ -31,6 +31,14 @@
       "minLength": 1,
       "description": "The name people see."
     },
+    "native": {
+      "type": "string",
+      "description": "The name in its own language and script, such as صدف for Sadaf."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the theme is, in a sentence, for a page that lists themes."
+    },
     "version": {
       "const": 1,
       "description": "The version of this format."
