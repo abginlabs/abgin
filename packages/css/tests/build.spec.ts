@@ -54,8 +54,8 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
   it("keeps glass out of the standard stylesheets", () => {
     for (const name of ["standard.css", "tokens.css", "base.css", "utilities.css", "components/button.css"]) {
       const code = file(name);
-      // Registered here: a few private numbers that move, and the part tokens of the Look Contract.
-      const registered = String.raw`--ab-private-(?:state-mix|field-light|tabs-(?:lead|tail)-(?:start|end))|${PART_TOKENS.join("|")}`;
+      // Registered here: a few private numbers that move (a field's states too), and the part tokens of the Look Contract.
+      const registered = String.raw`--ab-private-(?:state-mix|field-(?:on|hover|wrong|light)|tabs-(?:lead|tail)-(?:start|end))|${PART_TOKENS.join("|")}`;
       expect(code, name).not.toMatch(
         new RegExp(
           String.raw`backdrop-filter(?!:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\))|--ab-private-glass|--ab-private-in-glass|data-material|@property(?!\s+(?:${registered})\s*\{)`,
