@@ -189,6 +189,10 @@ corners by its own roundness and keeps a floor of its own.
 | `glass.opacity` | `0.2` to `0.95` | `0.55` | How much of the glass is opaque |
 | `glass.blur` | `0px` to `40px` | `12px` | How much the page behind the glass is blurred |
 | `glass.saturation` | `1` to `2.5` | `1.8` | How much the colors behind the glass are lifted |
+| `field` | `box`, `filled`, `outline`, `underline`, `ghost`, `solo`, `solo-filled`, `solo-inverted` | `box` | The look of every form field in the theme, as the [field looks](components/field.md#looks) give it, in each style's own material |
+
+The field look needs no class and no script: the theme's CSS gives every field in it the look. A look set on a field, a
+fieldset, or a form is closer, and wins.
 
 Lengths take `rem`, `px`, or `0`. The floors keep each style itself: Clay and Jelly never go fully square, and
 Neumorphism and Clay never go fully flat. How finely Glass is drawn is not part of a theme: the page sets it with
@@ -202,7 +206,7 @@ Neumorphism and Clay never go fully flat. How finely Glass is drawn is not part 
 ```json
 "styles": {
   "clay": { "light": { "primary": "oklch(57% 0.18 291)" }, "radius": { "box": "1.5rem" } },
-  "glass": { "glass": { "blur": "20px" } }
+  "glass": { "glass": { "blur": "20px" }, "field": "underline" }
 }
 ```
 
