@@ -17,13 +17,13 @@
     "primary": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.475, 0.2, 348]
+        "components": [0.745, 0.197, 345]
       }
     },
     "primary-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.99, 0.006, 348]
+        "components": [0.15, 0.06, 340]
       }
     },
     "secondary": {
@@ -35,7 +35,7 @@
     "secondary-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.2, 0.06, 340]
+        "components": [0.15, 0.06, 340]
       }
     },
     "accent": {
@@ -47,7 +47,7 @@
     "accent-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.2, 0.06, 340]
+        "components": [0.15, 0.06, 340]
       }
     },
     "info": {
@@ -164,7 +164,7 @@
     "$type": "number",
     "$description": "The share of the text color in each color used as text, so it reads on the page and on its own tint.",
     "primary": {
-      "$value": 0.35
+      "$value": 0.5
     },
     "secondary": {
       "$value": 0.35
