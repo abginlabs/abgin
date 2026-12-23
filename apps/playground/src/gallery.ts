@@ -340,6 +340,7 @@ function card(c: Component): HTMLElement {
   if (needsFrame(specimenOf(c)) || specimenOf(c).layout === "page") {
     article.classList.add("g-wide");
     article.dataset["wide"] = "always";
+    if (specimenOf(c).stack) article.classList.add("g-stacked");
   }
   article.id = c.name;
   article.dataset["category"] = c.category;

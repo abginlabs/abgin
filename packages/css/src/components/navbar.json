@@ -3,7 +3,20 @@
   "base": "navbar",
   "category": "navigation",
   "native": "<nav>, <header>",
-  "parts": ["brand", "items", "link", "end", "toggle"],
+  "parts": [
+    "brand",
+    "items",
+    "link",
+    "end",
+    "toggle",
+    "mega",
+    "mega-panel",
+    "mega-group",
+    "mega-title",
+    "mega-list",
+    "mega-link",
+    "mega-note"
+  ],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["floating", "sticky"]
@@ -11,6 +24,16 @@
   "exceptions": {
     "color": "Bars take their colors from the theme and the material, so every screen matches."
   },
-  "surfaces": [{ "selector": ".navbar", "role": "bar" }],
-  "roles": [{ "selector": ".navbar-link", "role": "item" }]
+  "surfaces": [
+    {
+      "selector": ".navbar",
+      "role": "bar"
+    }
+  ],
+  "roles": [
+    {
+      "selector": ".navbar-link",
+      "role": "item"
+    }
+  ]
 }
