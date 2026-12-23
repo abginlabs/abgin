@@ -1404,3 +1404,25 @@ test("material comparison page (apps/playground/material.html): every preset ren
   await expect(diagnostics).toContainText(/image\/regular\/neutral\s+not registered/);
   expect(errors).toEqual([]);
 });
+
+test("loading the glass stylesheet leaves a theme file's own word colors alone outside glass", async ({ page }) => {
+  const themes = (
+    JSON.parse(readFileSync(new URL("../../packages/css/dist/themes.json", import.meta.url), "utf8")) as {
+      themes: { light: string; dark: string; css: string }[];
+    }
+  ).themes;
+  const words = `<span class="badge badge-soft badge-secondary">A</span><span class="badge badge-soft badge-success">B</span><a class="link link-accent" href="#x">C</a>`;
+  const colors = async (sheets: string[]): Promise<string[]> => {
+    await open(
+      page,
+      [...sheets, ...new Set(themes.map((t) => `/packages/css/dist/${t.css}`))],
+      themes
+        .flatMap((t) => [t.light, t.dark])
+        .map((name) => `<div data-theme="${name}"><div data-style="standard">${words}</div></div>`)
+        .join(""),
+    );
+    return page.evaluate(() => [...document.querySelectorAll(".badge, .link")].map((el) => getComputedStyle(el).color));
+  };
+  const without = await colors([CSS.standard]);
+  expect(await colors([CSS.all])).toEqual(without);
+});
