@@ -4,7 +4,7 @@
 
 import themeList from "@abgin/css/themes.json" with { type: "json" };
 import tokenJson from "@abgin/css/tokens.json" with { type: "json" };
-import { formatHex, parseColor, type TokenData } from "@abgin/css/theme";
+import { formatHex, parseColor, type Oklch, type TokenData } from "@abgin/css/theme";
 import {
   checkThemeFile,
   DEFAULTS,
@@ -18,6 +18,7 @@ import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawHugeicons } from "./hugeicons.ts";
 import { PREVIEW } from "./looks-preview.ts";
+import { deal, MOODS, settle } from "./theme-shuffle.ts";
 
 type Mode = "light" | "dark";
 type Colors = Record<string, string>;
@@ -296,7 +297,12 @@ body.innerHTML = `
   </section>
 
   <section class="tb-section" data-tab="shape" aria-labelledby="tb-h-shape">
-    <h2 class="tb-heading" id="tb-h-shape">Shape</h2>
+    <div class="tb-heading-row">
+      <h2 class="tb-heading" id="tb-h-shape">Shape</h2>
+      <button type="button" class="btn btn-ghost btn-xs btn-circle tb-lock swap" data-lock="shape" aria-pressed="false" aria-label="Keep the shape when shuffling">
+        <span data-icon="square-unlock-02" aria-hidden="true"></span><span data-icon="square-lock-02" aria-hidden="true"></span>
+      </button>
+    </div>
     ${range("tb-corners", "Corners", 0, 2, 0.05)}
     ${range("tb-size", "Size", 0.8, 1.4, 0.04)}
     ${range("tb-lines", "Lines", 1, 4, 1)}
@@ -817,29 +823,71 @@ $("tb-styles").addEventListener("change", (event) => {
   render();
 });
 
-// Shuffle: a new set of colors that go together, around one hue; the colors you lock stay.
-$("tb-shuffle").addEventListener("click", () => {
+// Shuffle: a new theme dealt from a mood, the page, the colors and the shape together (see theme-shuffle.ts). What
+// is locked stays; the name stays if someone typed it. It is settled against the engine first, so it reads at 4.5:1
+// as dealt, and it comes in as one short move of the whole page.
+const STATUS = Object.fromEntries(
+  (["light", "dark"] as const).map((m) => [
+    m,
+    ["info", "success", "warning", "error"].flatMap((key) => {
+      const color = parseColor(tokens.themes[m].tokens[`--ab-color-${key}`] ?? "");
+      return color ? [color] : [];
+    }),
+  ]),
+) as Record<Mode, Oklch[]>;
+const UNTYPED = new Set([START.name, ...MOODS.map((m) => m.id), ...Object.keys(READY)]);
+let lastDeal: { mood: string; hue: number } | undefined;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+function shuffle(): void {
   const locked = new Set(
-    [...body.querySelectorAll<HTMLElement>('[data-lock][aria-pressed="true"]')].map((b) => b.dataset["lock"]),
+    [...body.querySelectorAll<HTMLElement>('[data-lock][aria-pressed="true"]')].map((b) => b.dataset["lock"] ?? ""),
   );
-  const hue = Math.random() * 360;
-  const pick = (l: number, c: number, h: number): string =>
-    hexOf(`oklch(${String(l)} ${String(c)} ${String(((h % 360) + 360) % 360)})`);
-  const dark = mode === "dark";
-  const next: Record<string, string> = {
-    primary: pick(dark ? 0.74 : 0.55 + Math.random() * 0.1, 0.14 + Math.random() * 0.06, hue),
-    secondary: pick(dark ? 0.78 : 0.6, 0.1 + Math.random() * 0.06, hue + 150 + Math.random() * 60),
-    accent: pick(dark ? 0.8 : 0.7, 0.12 + Math.random() * 0.05, hue + 40 + Math.random() * 40),
-    "base-100": pick(
-      dark ? 0.2 + Math.random() * 0.04 : 0.975 + Math.random() * 0.02,
-      0.004 + Math.random() * 0.012,
-      hue,
-    ),
-  };
-  change(() => {
-    const mine = colors();
-    for (const [key, value] of Object.entries(next)) if (!locked.has(key)) mine[key] = value;
+  const current = { light: draft.light || undefined, dark: draft.dark || undefined };
+  const dealt = deal({
+    modes: modes(),
+    shown: mode,
+    current,
+    locked,
+    status: STATUS,
+    ...(lastDeal ? { last: lastDeal } : {}),
   });
+  lastDeal = { mood: dealt.mood.id, hue: dealt.hue };
+  const next = structuredClone(draft);
+  // A new card: the theme it started from and the colors it set go; Undo brings them back.
+  delete next.extends;
+  for (const m of modes()) next[m] = { ...dealt.colors[m] };
+  if (dealt.shape) {
+    next.radius = dealt.shape.radius;
+    next.border = { ...next.border, ...dealt.shape.border };
+    next.depth = dealt.shape.depth;
+  }
+  if (UNTYPED.has(next.name)) next.name = dealt.mood.id;
+  const colorsOf = { light: next.light || undefined, dark: next.dark || undefined };
+  settle(colorsOf, () => resolveThemeFile(tidy(next), tokens, { themes: READY_THEMES }));
+  const swap = (): void => {
+    change(() => {
+      draft = next;
+    });
+  };
+  if (still.matches || !("startViewTransition" in document)) swap();
+  else document.startViewTransition(swap);
+  $("tb-dealt").textContent = `Shuffled: ${dealt.mood.label}`;
+}
+$("tb-shuffle").addEventListener("click", shuffle);
+// The key S shuffles too, when nobody is typing.
+document.addEventListener("keydown", (event) => {
+  if (event.key.toLowerCase() !== "s" || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  const target = event.target as Element;
+  if (
+    target.closest(
+      "input:not([type=range]):not([type=color]):not([type=radio]):not([type=checkbox]), textarea, select, [contenteditable]",
+    )
+  )
+    return;
+  if (document.querySelector("dialog[open]")) return;
+  event.preventDefault();
+  shuffle();
 });
 
 // "Fix it": the colors the rules moved are written as they read, so the file says what the page shows.

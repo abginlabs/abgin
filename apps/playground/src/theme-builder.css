@@ -125,6 +125,19 @@ body {
   font-size: var(--ab-text-md);
   font-weight: var(--ab-weight-semibold);
 }
+/* A heading with a lock at the end of its line. */
+.tb-heading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  margin: 0 0 calc(var(--ab-gap-related) - var(--ab-gap-group));
+}
+.tb-heading-row .tb-heading {
+  margin: 0;
+}
+.tb-heading-row .tb-lock {
+  margin-inline-start: auto;
+}
 .tb-heading-note {
   color: var(--ab-color-muted);
   font-size: var(--ab-text-sm);
@@ -459,4 +472,12 @@ body {
   .tb-hint {
     display: none;
   }
+}
+
+/* A shuffle comes in as one short move of the whole page: one fade, done well within 320 ms. With reduced motion the
+   page changes at once (the script skips the transition). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--ab-duration-normal);
+  animation-timing-function: var(--ab-ease-standard);
 }
