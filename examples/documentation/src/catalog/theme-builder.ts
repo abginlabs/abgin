@@ -2,15 +2,17 @@
 // dark theme with @abgin/css/theme, loads it, and shows the kit in both. Every color is checked for contrast the way the
 // built-in themes are, and the theme can be copied as CSS or as the few lines of JavaScript that make it.
 //
-// The choices live in the address, such as `?primary=%230a84ff&grays=warm&roundness=1.5`, so a link opens the same theme.
+// The choices live in the address, such as `?primary=oklch(62%25%200.21%20255)&grays=warm`, so a link opens the same theme.
 
 import { createScope } from "@abgin/core/lifecycle";
 import {
   createTheme,
   DEFAULT_CHOICES,
   formatHex,
+  formatOklch,
   parseColor,
   themeCss,
+  toOklch,
   type ContrastCheck,
   type Theme,
   type ThemeChoices,
@@ -48,8 +50,10 @@ const setRadio = (name: string, value: string): void => {
   const input = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
   if (input) input.checked = true;
 };
-const builtIn = (role: Picked): string =>
-  formatHex(parseColor(data.themes.light.tokens[`--ab-color-${role}`] ?? "") ?? { l: 0.5, c: 0, h: 0, alpha: 1 });
+const builtInColor = (role: Picked) =>
+  parseColor(data.themes.light.tokens[`--ab-color-${role}`] ?? "") ?? { l: 0.5, c: 0, h: 0, alpha: 1 };
+/** The built-in color of a role, as the field shows it: oklch(). */
+const builtIn = (role: Picked): string => formatOklch(builtInColor(role));
 
 // ---- The kit, once in light and once in dark ----
 
@@ -80,8 +84,10 @@ function read(): { choices: Choices; invalid: Picked[] } {
   const colors = Object.fromEntries(
     PICKED.map((role) => {
       const value = $<HTMLInputElement>(`#${role}`).value.trim();
-      if (value && !parseColor(value)) invalid.push(role);
-      return [role, value && parseColor(value) ? value : ""];
+      // A hex or rgb() typed or pasted in counts, as the same color in oklch(): the one form a theme takes.
+      const oklch = value ? toOklch(value) : null;
+      if (value && !oklch) invalid.push(role);
+      return [role, oklch ?? ""];
     }),
   ) as Record<Picked, string>;
   return {
@@ -101,7 +107,7 @@ function read(): { choices: Choices; invalid: Picked[] } {
 function restore(params: URLSearchParams): void {
   for (const role of PICKED) {
     const value = params.get(role) ?? "";
-    $<HTMLInputElement>(`#${role}`).value = value && parseColor(value) ? value : "";
+    $<HTMLInputElement>(`#${role}`).value = (value && toOklch(value)) || "";
   }
   for (const [name, values] of Object.entries(OPTIONS)) {
     const value = params.get(name);
@@ -161,11 +167,12 @@ function report(theme: Theme, choices: Choices): void {
   for (const role of PICKED) {
     if (!choices[role]) continue;
     const picked = formatHex(parseColor(choices[role])!);
-    const light = formatHex(theme.light.colors[role]);
-    const dark = formatHex(theme.dark.colors[role]);
-    if (light !== picked)
+    const light = formatOklch(theme.light.colors[role]);
+    const dark = formatOklch(theme.dark.colors[role]);
+    if (formatHex(theme.light.colors[role]) !== picked)
       note(`${COLOR_TITLES[role]} is a little deeper in light (${light}), so its button text reads.`);
-    if (dark !== picked) note(`${COLOR_TITLES[role]} is lighter in dark (${dark}), so it stands out on the dark page.`);
+    if (formatHex(theme.dark.colors[role]) !== picked)
+      note(`${COLOR_TITLES[role]} is lighter in dark (${dark}), so it stands out on the dark page.`);
   }
 
   const rows = $<HTMLTableSectionElement>("#color-rows");
@@ -177,7 +184,7 @@ function report(theme: Theme, choices: Choices): void {
     th.textContent = COLOR_TITLES[role];
     row.append(th);
     for (const s of [theme.light, theme.dark]) {
-      const fill = formatHex(s.colors[role]);
+      const fill = formatOklch(s.colors[role]);
       cell(row, swatch(fill), fill);
     }
   }
@@ -230,9 +237,10 @@ function update(): void {
     const field = $<HTMLInputElement>(`#${role}`);
     field.setAttribute("aria-invalid", String(invalid.includes(role)));
     const row = field.closest<HTMLElement>(".color-row")!;
-    $<HTMLInputElement>(`#${role}-picker`).value = choices[role]
-      ? formatHex(parseColor(choices[role])!)
-      : builtIn(role);
+    // The browser's color well takes its value only as #rrggbb.
+    $<HTMLInputElement>(`#${role}-picker`).value = formatHex(
+      (choices[role] ? parseColor(choices[role]) : null) ?? builtInColor(role),
+    );
     $<HTMLButtonElement>("[data-reset]", row).hidden = !field.value;
     field.placeholder = builtIn(role);
   }
@@ -256,7 +264,8 @@ restore(new URLSearchParams(location.search));
 form.addEventListener("input", (event) => {
   const target = event.target as HTMLInputElement;
   // The color well writes into the text field next to it.
-  if (target.type === "color") $<HTMLInputElement>(`#${target.id.replace(/-picker$/, "")}`).value = target.value;
+  if (target.type === "color")
+    $<HTMLInputElement>(`#${target.id.replace(/-picker$/, "")}`).value = toOklch(target.value) ?? "";
   update();
 });
 form.addEventListener("click", (event) => {
