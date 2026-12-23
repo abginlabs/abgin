@@ -11,7 +11,7 @@ const SHEETS = [
   CSS.all,
   `${DIST}/components/list.css`,
   `${DIST}/components/context-menu.css`,
-  `${DIST}/glass/context-menu.css`,
+  `/packages/styles/dist/glass/context-menu.css`,
 ];
 
 const MENU = `

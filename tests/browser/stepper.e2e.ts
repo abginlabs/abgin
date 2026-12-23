@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
 const DIST = "/packages/css/dist";
-const SHEETS = [CSS.all, `${DIST}/components/stepper.css`, `${DIST}/glass/stepper.css`];
+const SHEETS = [CSS.all, `${DIST}/components/stepper.css`, `/packages/styles/dist/glass/stepper.css`];
 
 const markup = (input = 'value="2" min="1" max="5"', root = ""): string => `
   <div style="padding: 3rem" ${root}>

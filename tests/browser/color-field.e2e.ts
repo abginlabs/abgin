@@ -11,7 +11,7 @@ const DIST = "/packages/css/dist";
 const SHEETS = [
   CSS.all,
   `${DIST}/components/color-field.css`,
-  `${DIST}/glass/color-field.css`,
+  `/packages/styles/dist/glass/color-field.css`,
   `${DIST}/components/color-well.css`,
 ];
 

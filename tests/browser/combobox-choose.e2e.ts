@@ -11,7 +11,7 @@ const SHEETS = [
   CSS.all,
   `${DIST}/components/chip.css`,
   `${DIST}/components/combobox.css`,
-  `${DIST}/glass/combobox.css`,
+  `/packages/styles/dist/glass/combobox.css`,
 ];
 
 const SELECT = `

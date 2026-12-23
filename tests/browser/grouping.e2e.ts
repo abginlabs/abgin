@@ -19,15 +19,15 @@ const styles = Object.keys(
 );
 /** Glass is in the list of styles too, since it moved into @abgin/styles: each look once. */
 const LOOKS = [...new Set(["standard", "glass", ...styles])];
-/** Components that come as stylesheets of their own, not in abgin.css. */
+/** Components that come as stylesheets of their own, not in abgin.css, with their Glass, which is in @abgin/styles. */
 const OPTIONAL = ["hero", "list", "sidebar", "stack", "steps", "timeline", "toolbar", "tree"].flatMap((name) =>
-  [`components/${name}.css`, `glass/${name}.css`].filter((file) =>
-    existsSync(join(ROOT, "packages", "css", "dist", file)),
+  [`packages/css/dist/components/${name}.css`, `packages/styles/dist/glass/${name}.css`].filter((file) =>
+    existsSync(join(ROOT, file)),
   ),
 );
 const sheets = (look: string): string[] => [
   CSS.all,
-  ...OPTIONAL.map((file) => `/packages/css/dist/${file}`),
+  ...OPTIONAL.map((file) => `/${file}`),
   ...(styles.includes(look) ? [`/packages/styles/dist/${look}.css`] : []),
 ];
 /** Opens the markup with the look on the whole page. The look comes first, so nothing fades from another one. */

@@ -12,7 +12,7 @@ const SHEETS = [
   CSS.all,
   `${DIST}/components/calendar.css`,
   `${DIST}/components/date-field.css`,
-  `${DIST}/glass/date-field.css`,
+  `/packages/styles/dist/glass/date-field.css`,
 ];
 
 const DATE = `

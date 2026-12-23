@@ -81,9 +81,9 @@ test("in glass the range thumb turns into a lens while you drag it; standard kee
 const DIST = "/packages/css/dist";
 const SELECTION = [
   `${DIST}/components/segmented.css`,
-  `${DIST}/glass/segmented.css`,
+  `/packages/styles/dist/glass/segmented.css`,
   `${DIST}/components/tabbar.css`,
-  `${DIST}/glass/tabbar.css`,
+  `/packages/styles/dist/glass/tabbar.css`,
 ];
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>';
 const selection = (design: string, still = true): string => `
