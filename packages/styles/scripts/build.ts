@@ -1,6 +1,6 @@
 // Build of @abgin/styles. Each folder of src/ that holds a manifest of its own name (src/clay/clay.json) is a style.
-// The manifest has the format of a design pack (D-113): the style's stylesheet, its patches by component, and its
-// engine. This script checks each style against @abgin/css and writes, for each one:
+// The manifest has the format of a design pack (D-113): the style's stylesheet and its patches by component. Every
+// style shares one motion engine, @abgin/styles/engine, which reads the values of the style from its CSS. This script checks each style against @abgin/css and writes, for each one:
 //
 //   dist/<style>/base.css         what every region of the style needs: the shared reset and the style's stylesheet
 //   dist/<style>/<component>.css  one patch, for builds that pick components
@@ -10,7 +10,7 @@
 // style's :--theme rule, so its region takes them while its theme is a built-in one or that one.
 // and dist/styles.json, every style as a pack manifest whose files are full import paths, for `selectCss` and tools.
 // Glass is generated from the tokens of @abgin/css instead (scripts/glass.ts): src/glass holds its patches only.
-// It also copies the optional fonts. TypeScript (the engines) is built by `tsc -b` after this.
+// It also copies the optional fonts. TypeScript (the engine) is built by `tsc -b` after this.
 // Usage: node scripts/build.ts
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -41,7 +41,6 @@ interface StyleManifest {
   /** The color theme of @abgin/css the style is made in, by the name of its light theme. */
   readonly theme?: string;
   readonly patches?: Readonly<Record<string, string>>;
-  readonly engine?: string;
 }
 
 interface DesignPack {
@@ -202,7 +201,7 @@ for (const style of styles) {
     label: manifest.label,
     css: `${PACKAGE}/${style}/base.css`,
     patches,
-    ...(manifest.engine ? { engine: `${PACKAGE}/${style}/engine` } : {}),
+    engine: `${PACKAGE}/engine`,
   };
 }
 

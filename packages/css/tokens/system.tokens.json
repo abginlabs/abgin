@@ -233,7 +233,7 @@
   },
   "press": {
     "$type": "number",
-    "$description": "How a design language answers a press (PACKS.md, Motion). Standard has none: 0 leaves the components as they are.",
+    "$description": "How a design language answers a press (WRITING_A_STYLE.md, section 6). Standard has none: 0 leaves the components as they are.",
     "depth": {
       "$value": 0,
       "$description": "How far a pressed control sinks into the page, from 0 (not at all) to 1 (all the way)."
@@ -241,14 +241,34 @@
     "squish": {
       "$value": 0,
       "$description": "How much a pressed control gives under the finger, from 0 (stiff) to 1 (soft)."
+    },
+    "wobble": {
+      "$value": 0,
+      "$description": "How much a piece wobbles when it is let go, and a switch's bead squishes as it lands, from 0 to 1. The motion engine plays it."
     }
   },
   "drag": {
     "$type": "number",
-    "$description": "How a design language answers a drag (PACKS.md, Motion). Standard has none.",
+    "$description": "How a design language answers a drag (WRITING_A_STYLE.md, section 6). Standard has none.",
     "stretch": {
       "$value": 0,
       "$description": "How much a dragged knob or thumb stretches as it moves, from 0 (not at all) to 1."
+    },
+    "reach": {
+      "$value": 0.5,
+      "$description": "The most a knob stretches at a stretch of 1, as a share of its length: 0.5 is half again as long."
+    }
+  },
+  "count": {
+    "$type": "number",
+    "$description": "How a badge moves when its count changes (WRITING_A_STYLE.md, section 6). The motion engine plays it; Standard keeps it still.",
+    "bounce": {
+      "$value": 0,
+      "$description": "A bounce: it grows past its size and settles, from 0 to 1."
+    },
+    "jiggle": {
+      "$value": 0,
+      "$description": "A jiggle: it swells, rocks from side to side and settles, from 0 to 1."
     }
   }
 }

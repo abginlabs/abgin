@@ -496,6 +496,8 @@
     --ab-press-depth: 0.6;
     --ab-press-squish: 0.6;
     --ab-drag-stretch: 0.5;
+    --ab-drag-reach: 0.4;
+    --ab-count-bounce: 1;
     --ab-light-follow: none;
 
     /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */

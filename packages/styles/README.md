@@ -39,11 +39,11 @@ see [Styles](https://github.com/abginlabs/abgin/blob/main/docs/STYLES.md#with-ta
 
 ## Motion
 
-Each style has an optional script. It adds the motion CSS can't do alone, such as Clay's stretch when you drag a knob,
-and it can move the light. The CSS works without it.
+The styles share one optional script, the engine. It adds the motion CSS can't do alone, such as Clay's stretch when
+you drag a knob, as each style asks in its CSS, and it can move the light. The CSS works without it.
 
 ```js
-import { start } from "@abgin/styles/clay/engine";
+import { start } from "@abgin/styles/engine";
 
 start(document.documentElement);
 ```

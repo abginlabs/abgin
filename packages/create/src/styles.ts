@@ -150,7 +150,7 @@ export function restyle(files: Readonly<Record<string, string>>, style: Style): 
     edit(
       "src/main.ts",
       'import "./style.css";\n\n',
-      `import "./style.css";\n\nimport { start as startStyle } from "@abgin/styles/${style.name}/engine";\n`,
+      'import "./style.css";\n\nimport { start as startStyle } from "@abgin/styles/engine";\n',
     );
     out["src/main.ts"] =
       `${out["src/main.ts"] ?? ""}\n// ${style.title} moves in its own way: ${style.moves}.\n// The look works without this line too.\n` +

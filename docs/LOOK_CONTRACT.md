@@ -260,6 +260,8 @@ Done:
   Neumorphism 24, Clay 3, Jelly 5, Skeuo 122 (its knobs, meters and engraved keys) and Glass 23.
 - **The clean-up of names and guides.** `data-design` is gone; it stays only in the changelog and old notes. The pack
   and style guides are one guide, [Write a style](WRITING_A_STYLE.md).
+- **One motion engine** (section 7, rule 2): `@abgin/styles/engine` plays what each style asks in its CSS
+  (`--ab-drag-reach`, `--ab-press-wobble`, `--ab-count-bounce`, `--ab-count-jiggle`); no style ships a script.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 
@@ -270,6 +272,4 @@ Left:
   the roles, and naming the rest as special cases, is the next step.
 - **The lint for style files** is the build's checks today (the design layer, the gate, roles that exist); it doesn't
   yet fail on a raw property outside a listed special case.
-- **One shared motion engine** (section 7, rule 2) is mostly there: the styles share the light, the stretch and the
-  counts, but each still has a small engine of its own that starts them, and Jelly's wobble lives in its own.
 - **A sample component with every role,** to prove a new component needs no style edit (section 10).

@@ -4,7 +4,6 @@
   "label": "Clay",
   "css": "clay.css",
   "theme": "clay",
-  "engine": "engine.ts",
   "patches": {
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",

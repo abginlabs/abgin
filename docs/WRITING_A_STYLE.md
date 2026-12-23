@@ -28,10 +28,9 @@ A style in `@abgin/styles` is one folder in `packages/styles/src/`, named after 
 
 | File | What it holds |
 |---|---|
-| `<name>.json` | The manifest: its name, its label, its stylesheet, its theme, its patches, its engine |
+| `<name>.json` | The manifest: its name, its label, its stylesheet, its theme, its patches |
 | `<name>.css` | The stylesheet: the material, the role slots, the motion, people's settings |
 | `patches/<component>.css` | The slots of one component that looks different in the style; listed in the manifest |
-| `engine.ts` | Optional: the motion CSS can't do alone. The CSS must work without it |
 
 The manifest:
 
@@ -42,12 +41,11 @@ The manifest:
   "label": "Clay",
   "css": "clay.css",
   "theme": "clay",
-  "engine": "engine.ts",
   "patches": { "button": "patches/button.css", "card": "patches/card.css" }
 }
 ```
 
-`theme` and `engine` are optional, and so are `patches`. The build (`packages/styles/scripts/build.ts`) finds every
+`theme` and `patches` are optional. The build (`packages/styles/scripts/build.ts`) finds every
 folder with a manifest of its own name. It writes `dist/<name>.css` (the whole style), `dist/<name>/base.css` with one
 file for each patch (for builds that pick components), and lists the style in `dist/styles.json`, which `selectCss`,
 the Tailwind plugin, the gallery and the tests read.
@@ -207,6 +205,10 @@ Set the motion profile on your region:
   --ab-press-depth: 1;
   --ab-press-squish: 0;
   --ab-drag-stretch: 0;
+  --ab-drag-reach: 0.5;
+  --ab-press-wobble: 0;
+  --ab-count-bounce: 0;
+  --ab-count-jiggle: 0;
   --ab-light-follow: none;
 }
 ```
@@ -216,12 +218,16 @@ Set the motion profile on your region:
   snappy` prints all four from the same spring the scripts use.
 - **`--ab-press-depth`, `--ab-press-squish` and `--ab-drag-stretch`,** 0 to 1: how far a pressed control sinks, how
   much it gives under the finger, how much a dragged knob stretches.
+- **`--ab-drag-reach`, `--ab-press-wobble`, `--ab-count-bounce` and `--ab-count-jiggle`:** what the engine plays: how
+  far a knob stretches at most, a wobble after a quick tap (and a switch's bead that squishes as it lands), and a badge
+  that bounces or jiggles when its count changes. 0 plays nothing.
 - **`--ab-light-follow`:** what the one light of the page follows. Leave it `none`; the app turns it on with
   [the engine](STYLES.md#a-moving-light). Draw your shadows from `--ab-light-angle` with `sin()` and `cos()`.
 - **Groups move as one:** one direction, one curve, `--ab-motion-stagger` apart, done within 320 ms.
 
-An engine (`engine.ts`) does what CSS can't: a knob that stretches as you drag it, a wobble after a tap, the moving
-light. It is optional, and a page without it must look finished.
+A style ships no script. The one engine of the styles, `@abgin/styles/engine`, reads these values where each piece is
+and plays what CSS can't: the stretch, the wobble, the count, the moving light. It is optional, and a page without it
+must look finished. If your style needs a motion it can't play, add a value for it to the engine, with 0 for Standard.
 
 ## 7. Nesting
 
