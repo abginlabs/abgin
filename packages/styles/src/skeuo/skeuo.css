@@ -80,7 +80,12 @@
       color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-content) 7%),
       color-mix(in oklab, var(--ab-color-base-300), black 22%)
     );
-    --sk-drop: light-dark(color-mix(in oklab, var(--ab-color-base-content) 24%, transparent), oklch(3% 0 0 / 0.6));
+    /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0 so its bevels stay. */
+    --sk-strength: clamp(0, var(--ab-theme-depth, 1), 2);
+    --sk-drop: light-dark(
+      color-mix(in oklab, var(--ab-color-base-content) calc(24% * var(--sk-strength)), transparent),
+      oklch(3% 0 0 / calc(0.6 * var(--sk-strength)))
+    );
     /* Engraved lettering: a line of light under it on white ceramic, a line of shade on slate. */
     --sk-engrave: 0 1px 0 light-dark(oklch(100% 0 0 / 0.9), oklch(0% 0 0 / 0.55));
     /* A fine matte grain, laid over the chassis and the plates. */
@@ -167,7 +172,10 @@
     --sk-lo-deep: light-dark(oklch(40% 0.03 265 / 0.32), oklch(0% 0 0 / 0.65));
     --sk-edge: light-dark(oklch(55% 0.02 265 / 0.3), oklch(5% 0.01 278 / 0.6));
     --sk-side: light-dark(oklch(83% 0.01 265), oklch(22% 0.016 278));
-    --sk-drop: light-dark(oklch(35% 0.03 265 / 0.24), oklch(3% 0.01 278 / 0.6));
+    --sk-drop: light-dark(
+      oklch(35% 0.03 265 / calc(0.24 * var(--sk-strength))),
+      oklch(3% 0.01 278 / calc(0.6 * var(--sk-strength)))
+    );
   }
 
   /* The share of ink in each color as text, so it reads. On slate the colors are bright, but a key face is not dark:
