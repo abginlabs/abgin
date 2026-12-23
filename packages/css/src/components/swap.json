@@ -10,5 +10,7 @@
     "color": "It takes the color of the control it sits in.",
     "size": "It takes the size of the control it sits in: its icons are an icon's size, its words the control's text."
   },
+  "javascript": "optional",
+  "module": "theme-switch",
   "surfaces": []
 }
