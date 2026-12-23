@@ -109,6 +109,10 @@ const ORDERS = (
   )
   .join("");
 
+/** A small picture, a sunset over hills, drawn in SVG so the gallery needs no file. */
+const CUTOUT_PICTURE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6b26b'/%3E%3Cstop offset='.6' stop-color='%23f9d9a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23s)'/%3E%3Ccircle cx='78' cy='46' r='16' fill='%23fff4d6'/%3E%3Cpath d='M0 82 34 56l26 20 22-14 38 26v32H0Z' fill='%23557a8c'/%3E%3Cpath d='M0 96l30-14 30 10 28-12 32 14v26H0Z' fill='%232f4f5f'/%3E%3C/svg%3E";
+
 export const SPECIMENS: Readonly<Record<string, Specimen>> = {
   accordion: {
     layout: "fill",
@@ -677,6 +681,34 @@ ${SCROLL}`,
     <li role="none"><button type="button" class="menu-item" role="menuitem">Delete</button></li>
   </ul>
 </div>`,
+  },
+  cutout: {
+    hint: "The same picture in each shape. It keeps the width you give it; the shape sets its height.",
+    html: `<ul class="cutout-row" aria-label="Shapes">
+  <li><img class="cutout cutout-circle" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Circle</span></li>
+  <li><img class="cutout cutout-squircle" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Squircle</span></li>
+  <li><img class="cutout cutout-hexagon" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Hexagon</span></li>
+  <li><img class="cutout cutout-diamond" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Diamond</span></li>
+  <li><img class="cutout cutout-flower" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Flower</span></li>
+  <li><img class="cutout cutout-blob" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Blob</span></li>
+  <li><img class="cutout cutout-arch" src="${CUTOUT_PICTURE}" alt="A sunset over hills" width="88" /><span>Arch</span></li>
+</ul>`,
+    css: `.cutout-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: var(--ab-gap-section) var(--ab-gap-group);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cutout-row li {
+  display: grid;
+  justify-items: center;
+  gap: var(--ab-gap-related);
+  font-size: var(--ab-text-sm);
+}`,
   },
   countdown: {
     hint: "The digits roll as they change. The Persian one counts in Persian digits, with the units from right to left.",
