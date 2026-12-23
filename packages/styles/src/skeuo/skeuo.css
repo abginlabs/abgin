@@ -171,17 +171,21 @@
   }
 
   /* The share of ink in each color as text, so it reads. On slate the colors are bright, but a key face is not dark:
-     there they take a good share of the light ink. Said again where a material starts (data-material on a bar, say):
+     there they take a good share of the light ink. A theme with a bright color (Sabzeh's lime, say) asks more for it,
+     and gets it. Said again where a material starts (data-material on a bar, say):
      there Glass sets its own, and in this style they stay the style's. */
   [data-style="skeuo"],
   [data-style="skeuo"] :is([data-theme], [data-material]) {
-    --ab-private-ink-primary: calc(30% + 30% * var(--ab-private-dark));
-    --ab-private-ink-secondary: calc(45% + 15% * var(--ab-private-dark));
-    --ab-private-ink-accent: calc(20% + 43% * var(--ab-private-dark));
-    --ab-private-ink-info: calc(55% + 5% * var(--ab-private-dark));
-    --ab-private-ink-success: calc(45% + 15% * var(--ab-private-dark));
+    --ab-private-ink-primary: max(calc(30% + 30% * var(--ab-private-dark)), var(--ab-private-theme-ink-primary, 0%));
+    --ab-private-ink-secondary: max(
+      calc(45% + 15% * var(--ab-private-dark)),
+      var(--ab-private-theme-ink-secondary, 0%)
+    );
+    --ab-private-ink-accent: max(calc(20% + 43% * var(--ab-private-dark)), var(--ab-private-theme-ink-accent, 0%));
+    --ab-private-ink-info: max(calc(55% + 5% * var(--ab-private-dark)), var(--ab-private-theme-ink-info, 0%));
+    --ab-private-ink-success: max(calc(45% + 15% * var(--ab-private-dark)), var(--ab-private-theme-ink-success, 0%));
     --ab-private-ink-warning: calc(70% - 10% * var(--ab-private-dark));
-    --ab-private-ink-error: calc(25% + 38% * var(--ab-private-dark));
+    --ab-private-ink-error: max(calc(25% + 38% * var(--ab-private-dark)), var(--ab-private-theme-ink-error, 0%));
     --ab-private-ink-neutral: 20%;
     --sk-ink-share: calc(40% + 5% * var(--ab-private-dark));
   }
