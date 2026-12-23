@@ -92,7 +92,10 @@ mother-of-pearl, Nilufar (نیلوفر) the water lily, Simin (سیمین) silve
 (آبگینه). Ten more come from palettes of six colors each: `zomorrod` (زمرد, emerald), `golnar` (گلنار,
 pomegranate blossom), `khazar` (خزر, the Caspian), `lajevard` (لاجورد, lapis), `zarin` (زرین, golden), `golab` (گلاب,
 rosewater), `sabzeh` (سبزه, the new green of Nowruz), `firuzeh` (فیروزه, turquoise), `banafsheh` (بنفشه, violet) and
-`kavir` (کویر, the desert). Each one works with every style. Load one after Abgin and set its name, or its name with `-dark`:
+`kavir` (کویر, the desert). Six more cover common needs: `mahtab` (مهتاب, moonlight), near pure white with a soft
+aqua; `abnus` (آبنوس, ebony), black, white and warm gray; `zaferan` (زعفران, saffron); `pesteh` (پسته, pistachio);
+`arghavan` (ارغوان, the Judas tree blossom), a vivid magenta pink; and `yalda` (یلدا, the longest night), indigo,
+pomegranate and candle gold. Each one works with every style. Load one after Abgin and set its name, or its name with `-dark`:
 
 ```css
 @import "@abgin/css/themes/sadaf.css";
