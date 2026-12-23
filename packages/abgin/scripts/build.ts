@@ -144,7 +144,7 @@ const bundled = new Set(chunks.flatMap((c) => c.modules));
 for (const component of registry.components) {
   for (const file of [component.css, glassPatches[component.name]?.replace(/^@abgin\/styles\//, "")])
     if (file && !existsSync(join(DIST, "css", file))) throw new Error(`css/${file} of ${component.name} is missing`);
-  const module = component.module?.replace(/^@abgin\/ui\//, "@abgin/ui/dist/");
+  const module = component.module?.replace(/^@abgin\/(ui|styles)\//, "@abgin/$1/dist/");
   if (module && !bundled.has(`${module}.js`)) throw new Error(`${component.module ?? ""} is in no chunk`);
 }
 const declared = (css: string): Set<string> => new Set([...css.matchAll(/(--ab-[\w-]+)\s*:/g)].map((m) => m[1] ?? ""));
