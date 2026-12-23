@@ -205,16 +205,16 @@
         <div class="field">
           <label for="label-code" class="field-label">Label color</label>
           <div class="color-field" id="color-field">
+            <input class="color-field-swatch" type="color" name="label-color" aria-label="Pick a color" />
             <input
-              class="color-field-swatch"
-              type="color"
-              name="label-color"
-              value="#30d158"
-              aria-label="Pick a color"
+              class="color-field-code"
+              id="label-code"
+              value="oklch(75.555% 0.20825 146.98)"
+              spellcheck="false"
+              autocomplete="off"
             />
-            <input class="color-field-code" id="label-code" value="#30D158" spellcheck="false" autocomplete="off" />
           </div>
-          <p class="field-hint">The review gets a label in this color. Type or paste a code, such as #f80.</p>
+          <p class="field-hint">The review gets a label in this color. Type or paste a code in oklch(), or a hex.</p>
         </div>
         <div class="field">
           <p class="field-label" id="time-title">Review time</p>
