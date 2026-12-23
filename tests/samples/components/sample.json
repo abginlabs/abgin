@@ -1,0 +1,18 @@
+{
+  "name": "sample",
+  "base": "sample",
+  "category": "layout",
+  "native": "<section>",
+  "parts": ["bar", "action", "row", "pop"],
+  "exceptions": {
+    "color": "A test component: it takes its colors from the roles of its parts.",
+    "size": "A test component: it has one size."
+  },
+  "surfaces": [
+    { "selector": ".sample", "role": "container" },
+    { "selector": ".sample-bar", "role": "bar" },
+    { "selector": ".sample-action", "role": "control" },
+    { "selector": ".sample-pop", "role": "overlay" }
+  ],
+  "roles": [{ "selector": ".sample-row", "role": "item" }]
+}
