@@ -70,7 +70,7 @@ export default defineConfig({
     {
       // Playwright's WebKit is the engine of Safari, not Safari itself (RENDERING_STRATEGY.md section 12). It runs the
       // component contract, the disabled states, how the controls move, the glass letters of display text, the presses
-      // of the stepper, the sideways scroll of swipe actions, the long press of the context menu, the wheels of the
+      // of the stepper, the sideways scroll of swipe actions, the pieces of a swap and the light and dark switch, the long press of the context menu, the wheels of the
       // picker, the days of the calendar, the dots of the page control, the circles of avatars, the bars of skeletons,
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
       // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a
@@ -126,6 +126,7 @@ export default defineConfig({
         "steps.e2e.ts",
         "styles.e2e.ts",
         "surface-slots.e2e.ts",
+        "swap.e2e.ts",
         "swipe.e2e.ts",
         "theme-builder.e2e.ts",
         "timeline.e2e.ts",
