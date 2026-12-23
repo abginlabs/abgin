@@ -78,6 +78,7 @@ describe("SSR-safe imports", () => {
       "@abgin/create",
       "@abgin/css/select",
       "@abgin/css/theme",
+      "@abgin/css/theme-build",
       "@abgin/css/theme-file",
       "@abgin/glass",
       "@abgin/glass/components",

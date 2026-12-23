@@ -1,4 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss } from "../scripts/build.ts";
@@ -275,6 +277,7 @@ describe("a theme from a file", () => {
     const theme = resolveThemeFile({ name: "warmer", extends: "warm", light: { accent: "#2a9d8f" } }, data, { themes });
     expect([...(theme.given.light ?? [])].sort()).toEqual(["accent", "base-100", "primary"]);
     expect(theme.file.radius?.box).toBe("2rem");
+    expect(theme.file.label).toBeUndefined();
     expect(() => resolveThemeFile({ name: "a", extends: "nope" }, data, { themes })).toThrow(
       /"nope" is not a theme here/,
     );
@@ -394,5 +397,38 @@ describe("the ready-made themes", () => {
     expect(themeFileCss({ name: "my-sadaf", extends: "sadaf" }, data, { themes, skipStyles: ["clay"] })).not.toContain(
       '[data-style="clay"]',
     );
+  });
+});
+
+describe("the ways in", () => {
+  it("builds a theme file from its path, and says what is wrong in one", async () => {
+    const { buildTheme, ThemeFileError } = await import("../src/theme-build.ts");
+    const dir = mkdtempSync(join(tmpdir(), "abgin-theme-"));
+    const good = join(dir, "brand.theme.json");
+    writeFileSync(good, JSON.stringify({ name: "brand", extends: "zarin", light: { accent: "#2a9d8f" } }));
+    expect(buildTheme(good)).toMatch(/^\/\* brand: data-theme="brand", "brand-light" and "brand-dark"/);
+    const bad = join(dir, "bad.theme.json");
+    writeFileSync(bad, JSON.stringify({ name: "Brand", light: { primary: "blu" } }));
+    expect(() => buildTheme(bad)).toThrow(ThemeFileError);
+    expect(() => buildTheme(bad)).toThrow(
+      /bad\.theme\.json has 2 problems:\n- name: .*\n- light\.primary: "blu" is not a color/,
+    );
+    writeFileSync(bad, "{ name: ");
+    expect(() => buildTheme(bad)).toThrow(/is not JSON/);
+    expect(() => buildTheme({ name: "a", extends: "nope" })).toThrow(/extends: "nope" is not a theme here/);
+  });
+
+  it("is a command", () => {
+    const dir = mkdtempSync(join(tmpdir(), "abgin-theme-"));
+    const file = join(dir, "brand.theme.json");
+    writeFileSync(file, JSON.stringify({ name: "brand", light: { primary: "#1853c6" } }));
+    const bin = join(import.meta.dirname, "..", "bin", "abgin-theme.js");
+    const run = (...args: string[]) => spawnSync(process.execPath, [bin, ...args], { encoding: "utf8" });
+    expect(run(file, "--check").stdout).toContain("good");
+    expect(run(file, "-o", join(dir, "brand.css")).status).toBe(0);
+    expect(readFileSync(join(dir, "brand.css"), "utf8")).toContain('[data-theme="brand-dark"]');
+    writeFileSync(file, JSON.stringify({ name: "brand", depth: 9, extends: "zarin" }));
+    const failed = run(file);
+    expect([failed.status, failed.stderr]).toEqual([1, expect.stringContaining("depth: 9 is out of range")]);
   });
 });

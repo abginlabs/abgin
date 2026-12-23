@@ -23,6 +23,9 @@
   "sideEffects": [
     "*.css"
   ],
+  "bin": {
+    "abgin-theme": "./bin/abgin-theme.js"
+  },
   "exports": {
     ".": "./dist/standard.css",
     "./standard.css": "./dist/standard.css",
@@ -47,6 +50,10 @@
       "types": "./dist/theme-file.d.ts",
       "default": "./dist/theme-file.js"
     },
+    "./theme-build": {
+      "types": "./dist/theme-build.d.ts",
+      "default": "./dist/theme-build.js"
+    },
     "./theme.schema.json": "./theme.schema.json",
     "./classes.json": "./dist/classes.json",
     "./components.json": "./dist/components.json",
@@ -60,6 +67,7 @@
     "src",
     "theme.schema.json",
     "themes",
+    "bin",
     "README.md",
     "LICENSE"
   ],
