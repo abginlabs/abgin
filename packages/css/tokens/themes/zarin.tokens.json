@@ -29,25 +29,25 @@
     "secondary": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.366, 0.075, 56.6]
+        "components": [0.779, 0.115, 81]
       }
     },
     "secondary-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.99, 0.006, 56.6]
+        "components": [0.24, 0.046, 64.5]
       }
     },
     "accent": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.459, 0.115, 45]
+        "components": [0.889, 0.073, 83.1]
       }
     },
     "accent-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.99, 0.005, 45]
+        "components": [0.24, 0.046, 64.5]
       }
     },
     "info": {
