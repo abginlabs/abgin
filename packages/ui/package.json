@@ -112,6 +112,10 @@
       "types": "./dist/sidebar.d.ts",
       "default": "./dist/sidebar.js"
     },
+    "./theme-switch": {
+      "types": "./dist/theme-switch.d.ts",
+      "default": "./dist/theme-switch.js"
+    },
     "./sheet": {
       "types": "./dist/sheet.d.ts",
       "default": "./dist/sheet.js"

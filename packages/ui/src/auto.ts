@@ -38,6 +38,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   swipe: ["swipe", async () => (await import("./swipe.ts")).swipe],
   tabbar: ["tabbar-dock", async () => (await import("./tabbar.ts")).tabbar],
   tabs: ["tabs", async () => (await import("./tabs.ts")).tabs],
+  "theme-switch": ["[data-theme-switch]", async () => (await import("./theme-switch.ts")).themeSwitch],
   toggle: ["toggle", async () => (await import("./toggle.ts")).toggle],
   toolbar: ["toolbar", async () => (await import("./toolbar.ts")).toolbar],
   tree: ["tree", async () => (await import("./tree.ts")).tree],
@@ -170,7 +171,10 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["class", ...["busy-on-submit", "hold", "press-twice"].map((name) => `data-${prefix}${name}`)],
+    attributeFilter: [
+      "class",
+      ...["busy-on-submit", "hold", "press-twice", "theme-switch"].map((name) => `data-${prefix}${name}`),
+    ],
   });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.
   scope.listen(root, "touchstart", () => undefined, { passive: true });
