@@ -19,6 +19,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transform } from "lightningcss";
+import { onlyOklch } from "../../css/scripts/build.ts";
 import { pairedValues, readFamilies } from "../../css/scripts/themes.ts";
 import { buildGlass } from "./glass.ts";
 import { gate, resetOf } from "./nesting.ts";
@@ -67,10 +68,12 @@ const fixedOf = (css: string, style: string): string => css.replaceAll(`[data-st
 const problems: string[] = [];
 const read = (file: string): string => readFileSync(file, "utf8");
 
-/** Fails on CSS the browser would drop: a syntax error anywhere loses a rule without a word. */
+/** Fails on CSS the browser would drop: a syntax error anywhere loses a rule without a word. And on a color that is
+    not oklch() (AGENTS.md). */
 function check(name: string, css: string): void {
   try {
     transform({ filename: name, code: Buffer.from(css), errorRecovery: false });
+    onlyOklch(css, name);
   } catch (error) {
     problems.push(`${name}: ${(error as Error).message}`);
   }

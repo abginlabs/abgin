@@ -19,7 +19,8 @@ order and which of them a check enforces. For a style, follow [writing a style](
 Every color Abgin writes, keeps, makes, shows or exports is `oklch()`, in code, tokens, styles, theme files, the
 playground, docs and examples: no hex, `rgb()`, `hsl()` or named colors. Keywords such as `transparent` and
 `currentColor` stay; the few places that can't take `oklch()` are listed, with why, in `tools/oklch-exceptions.json`,
-and the lint refuses any other.
+and the lint refuses any other. Colors Abgin works out, such as a theme's, are made in oklch() too, and the build checks
+the CSS it writes: a color there that is not `oklch()` fails it.
 
 ## Grouping and emphasis rules (Gestalt)
 
