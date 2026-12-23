@@ -9,6 +9,6 @@
     "variant": ["soft", "outline"]
   },
   "defaults": { "color": "neutral" },
-  "color": ["content", "ink"],
+  "color": ["content", "ink", "shading"],
   "surfaces": []
 }

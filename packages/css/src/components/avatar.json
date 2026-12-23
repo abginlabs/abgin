@@ -11,6 +11,6 @@
     "shape": ["square"]
   },
   "defaults": { "color": "none" },
-  "color": ["content"],
+  "color": ["content", "shading"],
   "surfaces": []
 }

@@ -306,7 +306,9 @@ Done:
   component, and every component in a role gets its values, with no patch. `tests/browser/samples.e2e.ts` builds and
   checks both. A control tells the style about itself as the button does: `--ab-part-fill`, `--ab-part-fill-off`,
   `--ab-part-color`, `--ab-part-text`, `--ab-part-vivid`, `--ab-part-on`, `--ab-part-off`, and how high it stands,
-  `--ab-lift`, from the `--ab-control-lift` slots.
+  `--ab-lift`, from the `--ab-control-lift` slots. A colored button, badge or avatar also says how much of a style's
+  light its words still read with, `--ab-part-shading` (1, all of it, unless the theme's color leaves less room: see
+  [the themes](THEMES.md)); every style lights such a piece only that much.
 - **A new component gets the whole material of its role.** The styles work out what used to sit on lists of components
   written by hand on the roles instead: the press, puff, jelly and key of every control, the sheen, plate and squircle
   corners of every container, overlay and bar. Glass gives a control without a patch its glass from the control

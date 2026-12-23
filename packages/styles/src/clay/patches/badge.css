@@ -1,4 +1,4 @@
-/* Badge, Clay: a round puffy pebble of its color, lit at the top, with white letters; soft is the pastel with letters
+/* Badge, Clay: a round puffy pebble of its color, lit at the top as far as its letters read (--cl-lit), with white letters; soft is the pastel with letters
    in the color; outline a white pebble. */
 
 @layer abgin.design {
@@ -8,7 +8,7 @@
     --ab-badge-depth:
       calc(1px * var(--cl-sx)) calc(1.5px + 1.5px * var(--cl-sy)) 6px -2px
         color-mix(in oklch, var(--ab-badge-bg) 75%, transparent),
-      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / 0.55),
+      inset calc(1px * var(--cl-sx)) calc(1px * var(--cl-sy)) 1px oklch(100% 0 0 / calc(0.55 * var(--cl-lit))),
       inset calc(-1.5px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px oklch(0% 0 0 / 0.12);
   }
   /* Its sheen would be as wide as the words, so it has only the lit edge. */

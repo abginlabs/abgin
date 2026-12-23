@@ -16,7 +16,7 @@
   "defaults": {
     "color": "neutral"
   },
-  "color": ["content", "ink"],
+  "color": ["content", "ink", "shading"],
   "scale": ["height", "padding", "font-size"],
   "surfaces": [
     {
