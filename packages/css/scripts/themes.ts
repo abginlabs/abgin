@@ -141,7 +141,7 @@ export function familyCss(
     for (const [name] of theme.values)
       if (!known.has(name)) problems.push(`tokens/themes/${theme.name}.tokens.json: ${name} is no value of a theme`);
     for (const [name, value] of theme.values) values.set(name, value);
-    if (rules) readable(values, rules);
+    if (rules) readable(values, rules, theme.scheme);
     for (const [name] of theme.values) {
       const kept = keptName(name);
       if (kept) values.set(kept, values.get(name) ?? "");
@@ -174,14 +174,47 @@ const WHITE: Oklch = { l: 1, c: 0, h: 0, alpha: 1 };
 const BLACK: Oklch = { l: 0, c: 0, h: 0, alpha: 1 };
 /** How much light or shade a style puts on a colored piece, at most. */
 const SHADE = 0.2;
+/** How much of its color a style puts in the wash of a soft piece, at most. */
+const SOFT = 0.3;
+/** How much of the text color a style mixes into a raised slab on a dark page, at most. */
+const SLAB = 0.08;
+/** How much shine a style puts on the top of a soft piece, at most. */
+const SHINE = SHADE / 2;
+/** How much deeper a dark theme's page may go to keep its words readable, at most. */
+const DEEPER = 0.02;
 
-function readable(values: Map<string, string>, rules: ThemeRules): void {
+function readable(values: Map<string, string>, rules: ThemeRules, scheme: "light" | "dark"): void {
   const color = (name: string): Oklch => {
     const parsed = parseColor(values.get(name) ?? "");
     if (!parsed) throw new Error(`a theme's ${name} is no color: ${values.get(name) ?? "unset"}`);
     return parsed;
   };
   const rgb = (c: Oklch): readonly [number, number, number] => oklchToSrgb(c).rgb;
+  // A style may raise its slabs a little above a dark page (Clay mixes in 8% of the text) and wash them with SOFT of a
+  // color: the text keeps 4.5:1 there. If it doesn't, the page's grays go deeper, all three alike, by DEEPER at most: a
+  // page that would need more keeps its color, and the styles deepen their own pieces on it (a lighter dark page).
+  if (scheme === "dark") {
+    const bases = ["base-100", "base-200", "base-300"].map((n) => `--ab-color-${n}`);
+    const content = color("--ab-color-base-content");
+    const share = (role: string): number =>
+      Number(/^([\d.]+)%$/.exec(values.get(`--ab-private-ink-${role}`) ?? "")?.[1] ?? 100) / 100;
+    // The text of a soft piece, and its wash with the shine a style puts on its top.
+    const holds = (): boolean => {
+      const slab = mixOklab(content, color("--ab-color-base-100"), SLAB);
+      return ROLES.every((role) => {
+        const ink = mixOklab(content, color(`--ab-color-${role}`), share(role));
+        const wash = mixOklab(color(`--ab-color-${role}`), slab, SOFT);
+        return [slab, wash, mixOklab(WHITE, wash, SHINE)].every((fill) => contrast(rgb(ink), rgb(fill)) >= 4.5);
+      });
+    };
+    const before = bases.map((name) => values.get(name) ?? "");
+    for (let i = 0; i < DEEPER / 0.005 && !holds(); i++)
+      for (const name of bases) {
+        const c = color(name);
+        values.set(name, formatOklch(fitGamut({ ...c, l: Math.max(0, c.l - 0.005) })));
+      }
+    if (!holds()) bases.forEach((name, i) => values.set(name, before[i]!));
+  }
   for (const role of ROLES) {
     const text = color(`--ab-color-${role}-content`);
     let fill = color(`--ab-color-${role}`);

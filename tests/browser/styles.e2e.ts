@@ -282,16 +282,9 @@ const bar = (page: Page, selector: string): Promise<string> =>
 
 /**
  * The pairs of a style and a theme file whose text is still below 4.5:1, as "<style> <theme> pieces" or "surfaces".
- * Each style's own theme was made for that style; with another style some of its text shares are too light. They are
- * checked all the same and must still fail: a pair that comes to read leaves this list. Nothing is added to it.
+ * Every pair reads now, so the list is empty. They are checked all the same, and nothing is added to it.
  */
-const GAPS = new Set([
-  "clay skeuo-dark pieces",
-  "jelly clay-dark surfaces",
-  "jelly skeuo-dark surfaces",
-  "jelly skeuo-dark pieces",
-  "skeuo jelly-dark pieces",
-]);
+const GAPS = new Set<string>([]);
 
 // Every theme file with every style and with Standard: the text on each surface and on the small colored pieces.
 for (const name of ["standard", ...styles])

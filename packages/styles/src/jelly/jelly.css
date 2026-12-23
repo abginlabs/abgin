@@ -63,19 +63,30 @@
        text on them stays readable over a bright page. Made from the theme; with Jelly's own theme the values in the
        theme block below are exact. */
     --jl-page: var(--ab-color-base-100);
+    /* On a dark page lighter than Jelly's own, a panel, a well and clear jelly are deeper than the page, by more the lighter the page is, so light
+       words keep 4.5:1 on it over anything that shows through. The page itself keeps the theme's color. */
     --jl-slab-solid: light-dark(
       color-mix(in oklab, var(--ab-color-base-100), white 88%),
-      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
+      oklch(
+        from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
+          calc(l - max(0, l - 0.32) * 2.2) c h
+      )
     );
     --jl-slab: light-dark(
       oklch(from var(--jl-slab-solid) l c h / var(--jl-panel-a)),
       oklch(from var(--jl-slab-solid) l c h / calc(var(--jl-panel-a) * 0.7 + 0.3))
     );
-    --jl-well: oklch(from var(--ab-color-base-200) l c h / var(--jl-panel-a));
+    --jl-well: light-dark(
+      oklch(from var(--ab-color-base-200) l c h / var(--jl-panel-a)),
+      oklch(from var(--ab-color-base-200) calc(l - max(0, l - 0.25) * 2.2) c h / var(--jl-panel-a))
+    );
     --jl-groove: color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300));
     --jl-clear-solid: light-dark(
       color-mix(in oklab, var(--ab-color-base-100), white 70%),
-      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 20%)
+      oklch(
+        from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 20%)
+          calc(l - max(0, l - 0.32) * 2.2) c h
+      )
     );
     --jl-clear: light-dark(
       oklch(from var(--jl-clear-solid) l c h / var(--jl-clear-a)),
@@ -83,7 +94,10 @@
     );
     --jl-ink: var(--ab-color-base-content);
     --jl-soft-ink: var(--ab-color-muted);
-    --jl-tint-dark: color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%);
+    --jl-tint-dark: oklch(
+      from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%)
+        calc(l - max(0, l - 0.32) * 2.2) c h
+    );
     --jl-tinted-ink: color-mix(in oklab, var(--ab-color-base-content) 92%, var(--ab-color-primary));
     --jl-rating-empty: color-mix(in oklab, var(--ab-color-border-strong) 60%, var(--ab-color-base-100));
 
