@@ -107,8 +107,9 @@ const mark = (p: Page, id: string) =>
     return { width: Number.parseFloat(style.width), scale: style.scale, shadow: style.boxShadow };
   }, id);
 
-/** A rim is drawn: the lens edge has a color you can see. */
-const rimmed = (shadow: string): boolean => !/^oklch\(0 0 none \/ 0\)/.test(shadow) && shadow !== "none";
+/** A rim is drawn: the lens edge has a color you can see. A color with no alpha is none, however the browser writes
+    its hue (Chrome now writes oklch(0 0 0 / 0) where it wrote oklch(0 0 none / 0)). */
+const rimmed = (shadow: string): boolean => !/^oklch\([^/)]* \/ 0\)/.test(shadow) && shadow !== "none";
 
 for (const design of ["standard", "glass"] as const)
   test(`the selection stretches toward the segment you pick and settles on it (${design})`, async ({ page: p }) => {
