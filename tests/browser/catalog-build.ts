@@ -21,6 +21,7 @@ export async function buildCatalogPage(root: string, out: string, name: string):
           if (json) return join(root, "packages", "css", "dist", json[1]!);
           const script = /^@abgin\/css\/(select|theme)$/.exec(id);
           if (script) return join(root, "packages", "css", "dist", `${script[1]!}.js`);
+          if (id === "@abgin/styles/look") return join(root, "packages", "styles", "dist", "look.js");
           const match = /^@abgin\/(core|ui)\/(.+)$/.exec(id);
           return match ? join(root, "packages", match[1]!, "dist", `${match[2]!}.js`) : null;
         },
