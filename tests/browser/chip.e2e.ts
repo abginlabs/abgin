@@ -100,6 +100,54 @@ test("a finger gets a 44 px target, though the capsule stays 32 px", async ({ br
   await context.close();
 });
 
+test("a finger gets a 44 px target on the remove button, which never reaches the next chip", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 600 } });
+  const page = await context.newPage();
+  await open(
+    page,
+    SHEETS,
+    `<div class="chip-group" style="padding: 40px">
+       <span class="chip">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>
+       <span class="chip">Arash<button type="button" class="chip-remove" aria-label="Remove Arash"></button></span></div>`,
+  );
+  const remove = page.getByRole("button", { name: "Remove Mina Rahimi" });
+  const box = await remove.boundingBox();
+  if (!box) throw new Error("not drawn");
+  expect(box.height).toBeCloseTo(32, 0);
+  // A finger anywhere in the 44 px square that ends at the button's end lands on the button.
+  const missed = await remove.evaluate((button) => {
+    const r = button.getBoundingClientRect();
+    const cy = r.y + r.height / 2;
+    const misses: string[] = [];
+    for (let x = r.right - 43.5; x < r.right; x += 2)
+      for (let y = cy - 21.5; y <= cy + 21.5; y += 2) {
+        const hit = document.elementFromPoint(x, y);
+        if (hit !== button) misses.push(`${Math.round(x - r.right)},${Math.round(y - cy)}`);
+      }
+    return misses;
+  });
+  expect(missed).toEqual([]);
+  // Past its chip's end the next chip begins: the target stops there.
+  const beyond = await remove.evaluate((button) => {
+    const r = button.getBoundingClientRect();
+    return document.elementFromPoint(r.right + 1, r.y + r.height / 2) === button;
+  });
+  expect(beyond).toBe(false);
+  await context.close();
+});
+
+test("with a mouse, the remove button's target is the button itself", async ({ page }) => {
+  await open(
+    page,
+    SHEETS,
+    `<span class="chip" style="margin: 40px">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>`,
+  );
+  const reach = await page
+    .getByRole("button", { name: "Remove Mina Rahimi" })
+    .evaluate((element) => getComputedStyle(element, "::before").inset);
+  expect(reach).toBe("0px");
+});
+
 test("sizes grow from xs to xl, and an avatar at the start fits inside", async ({ page }) => {
   await open(
     page,
