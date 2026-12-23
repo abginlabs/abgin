@@ -109,6 +109,7 @@ is `@abgin/css/components.json`.
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
 | [Footer](footer.md) | `footer` | `@abgin/css/components/footer.css` |
 | [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
+| [Image shapes](cutout.md) | `cutout` | `@abgin/css/components/cutout.css` |
 | [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Indicator](indicator.md) | `indicator` | `@abgin/css/components/indicator.css` |
 | [Input group](input-group.md) | `input-group`, with `input` | `@abgin/css/components/input-group.css`, `@abgin/styles/glass/input-group.css`, `@abgin/ui/input-group` for the buttons and the counter, and `@abgin/ui/input-rules` for password rules |
@@ -125,6 +126,7 @@ is `@abgin/css/components.json`.
 | [Skeleton](skeleton.md) | `skeleton` | `@abgin/css/components/skeleton.css` |
 | [Stack](stack.md) | `stack` | `@abgin/css/components/stack.css` |
 | [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
+| [Status dot](status.md) | `status` | `@abgin/css/components/status.css`, with an [indicator](indicator.md) on a picture |
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/styles/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swap](swap.md) | `swap`, `swap-theme` | `@abgin/css/components/swap.css`, `@abgin/styles/glass/swap.css` for the light that crosses it, and `@abgin/ui/theme-switch` for the light and dark switch |
