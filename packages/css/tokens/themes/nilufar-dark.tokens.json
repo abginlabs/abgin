@@ -41,7 +41,7 @@
     "accent": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.51, 0.23, 300]
+        "components": [0.47, 0.23, 300]
       }
     },
     "accent-content": {
