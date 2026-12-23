@@ -87,27 +87,11 @@
     --cl-sink-sm:
       inset calc(2px * var(--cl-sx)) calc(2px * var(--cl-sy)) 5px var(--cl-lo-deep),
       inset calc(-1px * var(--cl-sx)) calc(-2px * var(--cl-sy)) 3px var(--cl-hi);
-    /* The sheen: a soft, blurred spot of light on the side of a puffy thing that faces the light, as on a polished
-       ball of clay. It moves with the light. Small things carry it in their face; big slabs a wider, fainter one. */
-    --cl-shine: light-dark(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0.12));
-    --cl-sheen: radial-gradient(
-      58% 44% at calc(50% - 26% * var(--cl-sx)) calc(50% - 62% * var(--cl-sy)),
-      var(--cl-shine),
-      oklch(100% 0 0 / 0) 72%
-    );
     --cl-sheen-wide: radial-gradient(
       75% 60% at calc(50% - 32% * var(--cl-sx)) calc(50% - 42% * var(--cl-sy)),
       light-dark(oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.06)),
       oklch(100% 0 0 / 0) 75%
     );
-    /* The face of a puffy thing: the sheen, then lighter toward the light, a touch deeper away from it, over any
-       color. */
-    --cl-face:
-      var(--cl-sheen),
-      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.22), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.05));
-    --cl-face-strong:
-      var(--cl-sheen),
-      linear-gradient(var(--cl-face-angle), oklch(100% 0 0 / 0.26), oklch(100% 0 0 / 0.02) 36%, oklch(0% 0 0 / 0.08));
 
     /* Clay's own colors: strong ones to fill pills and badges, legible as text on the page too. */
 
@@ -116,6 +100,38 @@
     --ab-elevation-2: var(--cl-puff-sm);
     --ab-elevation-3: var(--cl-puff);
     --ab-elevation-4: var(--cl-puff-xl);
+  }
+  /* The sheen: a soft, blurred spot of light on the side of a puffy thing that faces the light, as on a polished ball
+     of clay. It moves with the light. Small things carry it in their face; big slabs a wider, fainter one. The face of
+     a puffy thing: the sheen, then lighter toward the light, a touch deeper away from it, over any color. Worked out
+     again on a colored piece, which takes only as much light as its words still read with (--ab-part-shading, from the
+     theme; 1, all of it, but for a few exact colors). */
+  [data-style="clay"],
+  [data-style="clay"] [data-theme],
+  [data-style="clay"] :is(.btn, .badge, .avatar) {
+    --cl-lit: var(--ab-part-shading, 1);
+    --cl-shine: light-dark(oklch(100% 0 0 / calc(0.45 * var(--cl-lit))), oklch(100% 0 0 / calc(0.12 * var(--cl-lit))));
+    --cl-sheen: radial-gradient(
+      58% 44% at calc(50% - 26% * var(--cl-sx)) calc(50% - 62% * var(--cl-sy)),
+      var(--cl-shine),
+      oklch(100% 0 0 / 0) 72%
+    );
+    --cl-face:
+      var(--cl-sheen),
+      linear-gradient(
+        var(--cl-face-angle),
+        oklch(100% 0 0 / calc(0.22 * var(--cl-lit))),
+        oklch(100% 0 0 / 0) 55%,
+        oklch(0% 0 0 / 0.05)
+      );
+    --cl-face-strong:
+      var(--cl-sheen),
+      linear-gradient(
+        var(--cl-face-angle),
+        oklch(100% 0 0 / calc(0.26 * var(--cl-lit))),
+        oklch(100% 0 0 / calc(0.02 * var(--cl-lit))) 36%,
+        oklch(0% 0 0 / 0.08)
+      );
   }
 
   /* Clay's own colors are the sadaf theme (@abgin/css, tokens/themes/sadaf.tokens.json and sadaf-dark): the build

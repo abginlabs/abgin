@@ -221,8 +221,15 @@
     /* A control's own fill and height, from the Look Contract; a disabled one casts no glow. */
     --jl-tone: var(--ab-part-fill, var(--jl-clear));
     --jl-height: var(--ab-lift, 1);
+    /* How much of its light a piece takes: all of it, but where a theme's exact color leaves its words less room
+       (--ab-part-shading). */
+    --jl-lit: var(--ab-part-shading, 1);
+    /* How opaque it is: the page showing through lights it too, so a piece with less light lets less of it through. */
+    --jl-o-top: calc(1 - (1 - var(--jl-a-top)) * var(--jl-lit));
+    --jl-o-mid: calc(1 - (1 - var(--jl-a-mid)) * var(--jl-lit));
+    --jl-o-low: calc(1 - (1 - var(--jl-a-low)) * var(--jl-lit));
     --jl-deep: color-mix(in oklab, var(--jl-tone) 70%, oklch(16% 0.07 275));
-    --jl-lite: color-mix(in oklab, var(--jl-tone) 55%, oklch(99% 0.03 230));
+    --jl-lite: color-mix(in oklab, var(--jl-tone), oklch(99% 0.03 230) calc(45% * var(--jl-lit)));
     /* The glow: the tone, a little toward a cool shade, so clear jelly casts a soft shadow too. */
     --jl-tone-drop: color-mix(
       in oklab,
@@ -230,20 +237,20 @@
       transparent
     );
     --jl-tone-lo: color-mix(in oklab, var(--jl-deep) 40%, transparent);
-    --jl-tone-hi: oklch(100% 0 0 / 0.32);
+    --jl-tone-hi: oklch(100% 0 0 / calc(0.32 * var(--jl-lit)));
     --jl-tone-touch: color-mix(in oklab, var(--jl-deep) 45%, transparent);
     --jl-tone-pool: color-mix(in oklab, var(--jl-lite) 90%, transparent);
     /* The body: deeper at the top, its color in the middle where the label is, lighter and thinner at the bottom. */
     --jl-body: linear-gradient(
-      color-mix(in oklab, var(--jl-deep) calc(var(--jl-a-top) * 100%), transparent),
-      color-mix(in oklab, var(--jl-tone) calc(var(--jl-a-mid) * 100%), transparent) 38% 60%,
-      color-mix(in oklab, var(--jl-lite) calc(var(--jl-a-low) * 100%), transparent)
+      color-mix(in oklab, var(--jl-deep) calc(var(--jl-o-top) * 100%), transparent),
+      color-mix(in oklab, var(--jl-tone) calc(var(--jl-o-mid) * 100%), transparent) 38% 60%,
+      color-mix(in oklab, var(--jl-lite) calc(var(--jl-o-low) * 100%), transparent)
     );
     /* The wet shine across the top and the sharp glint in it, toward the light; the light pooled at the bottom. */
     --jl-shine: radial-gradient(
       46% 40% at calc(50% - 10% * var(--jl-sx)) 0%,
-      oklch(100% 0 0 / 0.82),
-      oklch(100% 0 0 / 0.12) 78%,
+      oklch(100% 0 0 / calc(0.82 * var(--jl-lit))),
+      oklch(100% 0 0 / calc(0.12 * var(--jl-lit))) 78%,
       oklch(100% 0 0 / 0) 84%
     );
     /* The glint sits near the corner that faces the light, a little in from the edge, clear of the label. */
@@ -251,7 +258,7 @@
     --jl-glint-y: calc(50% - (50% - var(--jl-glint-down, 0.45em)) * clamp(-1, var(--jl-sy) * 1.414, 1));
     --jl-glint: radial-gradient(
       0.3em 0.16em at var(--jl-glint-x) var(--jl-glint-y),
-      oklch(100% 0 0 / 0.95) 45%,
+      oklch(100% 0 0 / calc(0.95 * var(--jl-lit))) 45%,
       oklch(100% 0 0 / 0) 100%
     );
     --jl-pool: radial-gradient(70% 55% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
@@ -278,7 +285,7 @@
     --jl-glint-down: 0.3em;
     --jl-glint: radial-gradient(
       0.18em 0.1em at var(--jl-glint-x) var(--jl-glint-y),
-      oklch(100% 0 0 / 0.9) 45%,
+      oklch(100% 0 0 / calc(0.9 * var(--jl-lit))) 45%,
       oklch(100% 0 0 / 0) 100%
     );
   }
@@ -286,15 +293,15 @@
      the body starts under them. */
   [data-style="jelly"] :where(.badge, .tabbar-badge, .chip) {
     --jl-body: linear-gradient(
-      color-mix(in oklab, var(--jl-deep) calc(var(--jl-a-top) * 100%), transparent),
-      color-mix(in oklab, var(--jl-tone) calc(var(--jl-a-mid) * 100%), transparent) 30% 78%,
-      color-mix(in oklab, var(--jl-lite) calc(var(--jl-a-low) * 100%), transparent)
+      color-mix(in oklab, var(--jl-deep) calc(var(--jl-o-top) * 100%), transparent),
+      color-mix(in oklab, var(--jl-tone) calc(var(--jl-o-mid) * 100%), transparent) 30% 78%,
+      color-mix(in oklab, var(--jl-lite) calc(var(--jl-o-low) * 100%), transparent)
     );
     --jl-pool: radial-gradient(70% 30% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
     --jl-shine: radial-gradient(
       46% 26% at calc(50% - 10% * var(--jl-sx)) 0%,
-      oklch(100% 0 0 / 0.7),
-      oklch(100% 0 0 / 0.1) 78%,
+      oklch(100% 0 0 / calc(0.7 * var(--jl-lit))),
+      oklch(100% 0 0 / calc(0.1 * var(--jl-lit))) 78%,
       oklch(100% 0 0 / 0) 84%
     );
   }

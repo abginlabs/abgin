@@ -90,6 +90,7 @@ export const PART_TOKENS: readonly string[] = [
   "--ab-part-vivid",
   "--ab-part-on",
   "--ab-part-off",
+  "--ab-part-shading",
 ];
 
 /** The slots that hold a whole transition. A component falls back to Standard's, so a style's value is checked where the
