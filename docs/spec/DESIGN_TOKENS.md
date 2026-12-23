@@ -648,7 +648,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 
 A design language can set any of the motion tokens on its `[data-style]` scope: its own springs (the curve, duration,
 response, and damping of a preset, printed by `node tools/spring-curve.ts`) and the four above, its motion profile
-(PACKS.md, Motion).
+(WRITING_A_STYLE.md, section 6).
 
 Spring presets are `snappy` (response 0.3s, damping 0.86), `smooth` (0.45s, 1.0), and `bouncy`
 (0.5s, 0.7). Mass is normalized to 1. The generator samples the analytic step response of a damped

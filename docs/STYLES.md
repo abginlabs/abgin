@@ -45,6 +45,10 @@ const selection = selectCss({ manifest, sources, designs: styles.designs, langua
 writeFileSync("abgin-selected.css", importCss(selection));
 ```
 
+`selectCss` adds the styles your pages set. A style set from a value it can't read (`data-style="{{ $style }}"`, a
+setting people pick) is left out unless you name it in `languages`; `selection.unread` lists those places, so your
+build can stop or warn until they are named.
+
 You can load several styles at once. Each one only touches its own `data-style` region.
 
 ## Your colors in a style
