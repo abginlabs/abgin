@@ -1,6 +1,6 @@
 // The light and dark switch: a button with aria-pressed, or a checkbox, that carries data-theme-switch. Pressed means
 // dark. It switches the theme of the region it sits in (the nearest element with data-theme), or of the page, and
-// keeps each family of themes: light and dark, clay and clay-dark. A page that hasn't been switched follows the
+// keeps each family of themes: light and dark, sadaf and sadaf-dark. A page that hasn't been switched follows the
 // system (data-theme="auto"); a switch of the page remembers the choice. The look is a swap in the control
 // (swap.css), which reads aria-pressed or the checkbox; this only sets the theme and keeps every switch in step.
 //
@@ -13,7 +13,7 @@ import { defineBehavior, type Behavior } from "./behavior.ts";
 
 /** Detail of the `abgin:theme` event, sent on the switch after it changed the theme of its region. */
 export interface ThemeDetail {
-  /** The theme now set, such as `dark` or `clay-dark`. */
+  /** The theme now set, such as `dark` or `sadaf-dark`. */
   readonly theme: string;
   readonly scheme: "light" | "dark";
   /** The element whose `data-theme` changed: the page or a region. */

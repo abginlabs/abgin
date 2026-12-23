@@ -17,8 +17,8 @@ export interface AbginTailwindOptions {
    */
   readonly languages?: readonly string[] | string;
   /**
-   * Ready-made themes of @abgin/css to add, as a list or a comma-separated string: `clay` adds `data-theme="clay"`
-   * and `"clay-dark"`. Default: none; the built-in light and dark are always in.
+   * Ready-made themes of @abgin/css to add, as a list or a comma-separated string: `sadaf` adds `data-theme="sadaf"`
+   * and `"sadaf-dark"`. Default: none; the built-in light and dark are always in.
    */
   readonly themes?: readonly string[] | string;
   /** A class prefix, as `@abgin/css` applies it (`ab-` -> `.ab-btn`, `[data-ab-theme]`). Default: none. */
@@ -144,7 +144,7 @@ export function styles(options: AbginTailwindOptions = {}): Styles {
 const colors = Object.fromEntries(data.colors.map((name) => [name, `var(--ab-color-${name})`]));
 
 /**
- * `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass, clay; themes: jelly; prefix: "ab-"; }`.
+ * `@plugin "@abgin/tailwind";`, or with options: `@plugin "@abgin/tailwind" { languages: glass, clay; themes: nilufar; prefix: "ab-"; }`.
  */
 const abgin: ReturnType<typeof plugin.withOptions<AbginTailwindOptions>> = plugin.withOptions<AbginTailwindOptions>(
   (options) => (api) => {

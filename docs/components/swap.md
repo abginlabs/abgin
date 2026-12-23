@@ -97,7 +97,7 @@ the same way as the checkbox.
   theme the system asks for, and the switch shows it too. When the system changes, the switch follows.
 - **It remembers the choice.** Once you press it, the page keeps the choice in `localStorage` under `abgin-theme`, as
   `light` or `dark`, and takes it again on the next visit.
-- **It keeps the family.** On a page with `data-theme="clay"`, dark is `clay-dark`, and back is `clay`.
+- **It keeps the family.** On a page with `data-theme="sadaf"`, dark is `sadaf-dark`, and back is `sadaf`.
 - **One part of the page.** A switch inside an element with its own `data-theme` switches only that element, and
   doesn't remember it.
 - **It tells you.** After it switches, it sends `abgin:theme` from the button, with `theme`, `scheme` (`light` or

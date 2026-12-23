@@ -11,8 +11,8 @@ describe("the light and dark theme of a family", () => {
   });
 
   it("is the family and its -dark for a theme of its own", () => {
-    expect(themePair("clay")).toEqual(["clay", "clay-dark"]);
-    expect(themePair("clay-dark")).toEqual(["clay", "clay-dark"]);
+    expect(themePair("sadaf")).toEqual(["sadaf", "sadaf-dark"]);
+    expect(themePair("sadaf-dark")).toEqual(["sadaf", "sadaf-dark"]);
     expect(themePair("brand-night")).toEqual(["brand-night", "brand-night-dark"]);
   });
 });

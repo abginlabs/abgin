@@ -22,7 +22,7 @@
 
 import { configure, readPrefix, resolve } from "@abgin/core/config";
 
-/** What a visitor chose. `colors` is `own`, the colors each style brings, or a family of themes such as `clay`. */
+/** What a visitor chose. `colors` is `own`, the colors each style brings, or a family of themes such as `sadaf`. */
 export interface Look {
   readonly style: string;
   readonly colors: string;
@@ -35,7 +35,7 @@ export const LOOK_STORAGE_KEY = "abgin-look";
 /** The styles a switcher can offer; a page offers those it has loaded. */
 export const LOOK_STYLES: readonly string[] = ["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"];
 
-/** The theme for a choice of colors and light or dark: `dark`, `auto`, `clay-dark`. */
+/** The theme for a choice of colors and light or dark: `dark`, `auto`, `sadaf-dark`. */
 export function themeOf(colors: string, mode: Look["mode"], systemDark: boolean): string {
   if (colors === "own" || colors === "") return mode === "system" ? "auto" : mode;
   const dark = mode === "dark" || (mode === "system" && systemDark);

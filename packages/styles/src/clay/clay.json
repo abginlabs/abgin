@@ -3,7 +3,7 @@
   "name": "clay",
   "label": "Clay",
   "css": "clay.css",
-  "theme": "clay",
+  "theme": "sadaf",
   "patches": {
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",
