@@ -76,6 +76,19 @@
       <dialog class="modal" id="tb-use" aria-labelledby="tb-use-title" closedby="any">
         <div class="modal-box tb-use-box">
           <h2 class="modal-title" id="tb-use-title">Use this theme</h2>
+          <div class="tb-use-kind" id="tb-use-kind">
+            <fieldset
+              class="segmented segmented-sm"
+              aria-label="How much the file says"
+              aria-describedby="tb-use-kind-line"
+            >
+              <label class="segmented-item"
+                ><input type="radio" name="tb-use-kind" value="simple" checked />Simple</label
+              >
+              <label class="segmented-item"><input type="radio" name="tb-use-kind" value="advanced" />Advanced</label>
+            </fieldset>
+            <p class="tb-use-kind-line" id="tb-use-kind-line">Only what you changed</p>
+          </div>
           <p class="tb-use-line" id="tb-use-line"></p>
           <p class="tb-use-note" id="tb-use-note"></p>
           <div class="tabs tb-use-tabs">

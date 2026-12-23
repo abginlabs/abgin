@@ -143,6 +143,12 @@ export const FONTS: Readonly<Record<"system" | "rounded" | "serif" | "mono", str
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 };
 
+/**
+ * A font or a line that the style keeps as its own: what the file says when it leaves the choice to the style, as a
+ * file with every option written out does. Clay and Jelly keep Nunito, and Neumorphism its own separator.
+ */
+export const STYLE_OWN = "style";
+
 // ---- Checking a file ----
 
 /** One thing wrong with a file: where, and what is wrong and what is allowed, in words. */
@@ -288,12 +294,13 @@ function checkColors(colors: unknown, path: string, add: (path: string, message:
       continue;
     }
     if ((LINE_KEYS as readonly string[]).includes(key)) {
+      if (value === STYLE_OWN) continue;
       if (typeof value !== "string" || (!isOklch(value) && !LINE_REFERENCE.test(value.trim())))
         add(
           at,
           parseColor(String(value))
             ? (oklchProblem(value) ?? "")
-            : `${quote(value)} is not a line: an oklch() color, or another color of the theme with how much of it shows, such as "primary 13%"`,
+            : `${quote(value)} is not a line: an oklch() color, another color of the theme with how much of it shows, such as "primary 13%", or "style" for the style's own`,
         );
       continue;
     }
@@ -352,10 +359,10 @@ function checkDials(
   if (input["noise"] !== undefined)
     range(`${prefix}noise`, input["noise"], LIMITS.noise, ", from none to a coarse grain");
   group("font", ["text", "title", "code"], (path, _key, value) => {
-    if (typeof value !== "string" || !(value in FONTS || FONT_LIST.test(value)))
+    if (typeof value !== "string" || !(value in FONTS || value === STYLE_OWN || FONT_LIST.test(value)))
       add(
         path,
-        `${quote(value)} is not a font: system, rounded, serif, mono, or a font list such as "Inter, sans-serif"`,
+        `${quote(value)} is not a font: system, rounded, serif, mono, style (the style's own), or a font list such as "Inter, sans-serif"`,
       );
   });
   const field = input["field"];
@@ -493,17 +500,20 @@ function modeValues(
       const other = { ...builtIn(`--ab-color-base-content`), l: mode === "light" ? 0.95 : 0.23, h: page.h };
       asked["base-content"] = ratio(usual, page) >= 7 ? usual : other;
     }
-    // The grays follow the page's hue, with as much color as it has.
+    // The grays follow the page's hue, with as much color as it has; the built-in page keeps the built-in grays, so a
+    // file that writes every color out makes the same theme as one that leaves them to the engine.
     const was = builtIn("--ab-color-base-100");
-    const chroma = was.c > 0 ? Math.min(6, page.c / was.c) : 0;
-    for (const key of GRAY_TOKENS) {
-      const value = tokens[key];
-      if (value !== undefined) tokens[key] = regray(value, page.h, chroma);
+    if (formatOklch(page) !== formatOklch(was)) {
+      const chroma = was.c > 0 ? Math.min(6, page.c / was.c) : 0;
+      for (const key of GRAY_TOKENS) {
+        const value = tokens[key];
+        if (value !== undefined) tokens[key] = regray(value, page.h, chroma);
+      }
+      tokens["--ab-material-tint"] = formatOklch(
+        fitGamut({ ...page, l: Math.min(0.995, page.l + (mode === "light" ? 0.005 : 0.06)), c: page.c * 0.75 }),
+      );
+      tokens["--ab-material-fill-opaque"] = formatOklch(asked["base-200"]);
     }
-    tokens["--ab-material-tint"] = formatOklch(
-      fitGamut({ ...page, l: Math.min(0.995, page.l + (mode === "light" ? 0.005 : 0.06)), c: page.c * 0.75 }),
-    );
-    tokens["--ab-material-fill-opaque"] = formatOklch(asked["base-200"]);
     asked.border ??= mixOklab(asked["base-content"], page, mode === "light" ? 0.18 : 0.23);
   }
   for (const role of ROLES) {
@@ -511,7 +521,7 @@ function modeValues(
     if (fill) asked[`${role}-content`] ??= contentFor(fill, mode);
   }
   const primary = asked.primary;
-  if (primary) {
+  if (primary && formatOklch(primary) !== formatOklch(builtIn("--ab-color-primary"))) {
     const halo = builtIn("--ab-focus-halo");
     tokens["--ab-color-focus"] = formatOklch(focusFor(primary, halo, mode));
   }
@@ -523,7 +533,7 @@ function modeValues(
   }
   for (const key of LINE_KEYS) {
     const value = own?.[key];
-    if (value === undefined) continue;
+    if (value === undefined || value === STYLE_OWN) continue;
     given.add(key);
     extra[key === "connector" ? "--ab-connector-color" : "--ab-color-separator"] = lineValue(value);
   }
@@ -619,7 +629,7 @@ function dialValues(dials: ThemeDials): [string, string][] {
   if (dials.noise !== undefined) out.push(["--ab-theme-noise", number(dials.noise)]);
   for (const part of ["text", "title", "code"] as const) {
     const font = dials.font?.[part];
-    if (font !== undefined)
+    if (font !== undefined && font !== STYLE_OWN)
       out.push([`--ab-theme-font-${part}`, font in FONTS ? FONTS[font as keyof typeof FONTS] : font]);
   }
   return out;
@@ -634,6 +644,12 @@ function glassValues(dials: ThemeDials): [string, string][] {
   if (dials.glass?.saturation !== undefined) out.push(["--ab-material-saturation", number(dials.glass.saturation)]);
   return out;
 }
+
+/** The dials as built in, as dialValues and glassValues write them. */
+const BUILT_IN_DIALS: Readonly<Record<string, string>> = Object.fromEntries([
+  ...dialValues(DEFAULTS),
+  ...glassValues(DEFAULTS),
+]);
 
 /** The share of small text's contrast the grain takes at noise 1, measured: 6.7% on a light page, 4.7% on a dark one. */
 const GRAIN_TAKES = 0.07;
@@ -727,7 +743,9 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
         .filter((key) => key.startsWith("--ab-private-shading-") || key.startsWith("--ab-private-theme-")),
     ),
   ];
-  const dials = dialValues(flat);
+  // The theme's own dials leave out what is built in anyway, so a file that writes every dial out makes the same CSS
+  // as one that leaves them; a style's own keep every value, to undo the theme's.
+  const dials = dialValues(flat).filter(([key, value]) => BUILT_IN_DIALS[key] !== value);
   const all = [...selectors.light, ...selectors.dark, ...selectors.auto].filter((s) => !s.startsWith(":root"));
   const scope = flat.default ? [":root", ...all] : all;
   /** A region of one style in the theme, or the theme in it. */
@@ -783,7 +801,7 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
       ),
       "  }",
     );
-  const glass = glassValues(flat);
+  const glass = glassValues(flat).filter(([key, value]) => BUILT_IN_DIALS[key] !== value);
   if (glass.length)
     out.push(
       "  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {",
