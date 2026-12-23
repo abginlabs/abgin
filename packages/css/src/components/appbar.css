@@ -93,7 +93,6 @@
   }
 
   .appbar-large-title {
-
     font-family: var(--ab-theme-font-title, inherit);
     margin: var(--ab-gap-tight) 0 var(--ab-gap-related);
     font-size: 2.125rem;
