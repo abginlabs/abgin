@@ -169,6 +169,12 @@
   :where(.btn).btn-link:where(:hover, :active) {
     --ab-btn-fill: transparent;
   }
+  /* A plain button is pale glass in light and dark glass in dark, whatever the theme's neutral is: its label is the
+     page's text color, not the neutral's own text color, which a theme with a deep neutral makes white. Off (and so
+     left to the theme) in a region of another style inside a glass one, and in forced colors. */
+  :where([data-style="glass"]) .btn {
+    --ab-control-ink: var(--ab-private-if-glass) var(--ab-color-base-content);
+  }
 
   @media (forced-colors: active) {
     .btn {
