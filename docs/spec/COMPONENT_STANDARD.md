@@ -266,11 +266,14 @@ fail when a component has neither the classes nor a reason.
 | breadcrumbs | Breadcrumbs are a quiet trail, so they use the theme's link and text colors. | Yes |
 | button-extra | They are parts of a button and take its colors, such as btn-primary. | They are parts of a button and grow with its size, such as btn-lg. |
 | calendar | Yes | A calendar has one size, as on iOS; --ab-calendar-day changes the size of a day. |
+| chat | Your own messages take the main color, the others the color of the surface, so it is always clear who said what. | A message is as big as its words, in the text size of the page. |
 | carousel | The items are yours and keep their own colors; the buttons take the page's colors. | An item is as wide as --ab-carousel-size says, and as tall as what is in it. |
 | code | Code uses the colors of its syntax theme. | Code follows the font size of the text around it. |
 | combobox | The field takes the colors of an input, such as input-primary, and the list those of a menu. | The field takes the sizes of an input, such as input-sm. The list has one size, like a menu. |
 | command | An overlay has no semantic color of its own. The row that Enter runs is marked in gray, as in a menu. | It has one size, like Spotlight. --ab-command-size sets its width and --ab-command-font-size its text. |
 | context-menu | An overlay has no semantic color of its own. Its content carries the color. | A context menu has one size, as on iOS: its items take the size of a menu. |
+| countdown | The numbers take the colors of the surface they sit on. | Yes |
+| cutout | A picture keeps its own colors. | It keeps the width you give the picture; the shape sets its height. |
 | data-table | Yes | The table inside has the sizes, from table-xs to table-xl. |
 | date-field | The field takes the colors of an input, such as input-primary, and the calendar its own. | The field takes the sizes of an input, such as input-sm. The panel has one size, like a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
@@ -286,6 +289,7 @@ fail when a component has neither the classes nor a reason.
 | kbd | A key should look like a key wherever it appears. | Yes |
 | link | Yes | A link takes the size of the text it sits in. |
 | list | Rows take the colors of the surface. Put color on what is inside a row, such as an icon or a badge. | Yes |
+| look-switch | It shows the colors a visitor can choose, each in its own dot; its controls take their own colors. | Its chips, its button and its switch take their own sizes. |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
 | page-control | Yes | A page control has one size, as on iOS; --ab-page-control-dot changes the size of a dot. |
@@ -296,6 +300,7 @@ fail when a component has neither the classes nor a reason.
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
+| status | Each status has its own color and its own shape: online, busy, away, and offline are told apart without color too. | It takes the size of the text around it, or of the indicator it sits in. |
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
@@ -929,11 +934,11 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 |---|---|---|---|---|---|---|
 | Button | `btn` | `<button>`, `<a>` | Optional (busy, done, failed and progress while work runs, one send per form, and actions you hold or press twice to confirm) | control | color, size, variant, shape, layout | Required |
 | Button extras | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash`, `btn-split`, `btn-split-toggle`, `btn-say`, `btn-hold`, `btn-copy` | Elements inside a `<button>` or `<a>` with `btn` | None | none | none | Implemented optional |
-| Chip | `chip`, `chip-remove`, `chip-group` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button | None | none | color, size, variant | Implemented optional |
+| Chip | `chip`, `chip-remove`, `chip-group`, `chip-filter`, `chip-reset` | `<label>` around a checkbox or radio button, `<button aria-pressed>`, or a `<span>` with a remove button; a `<fieldset>` of checkbox chips for filters | None | none | color, size, variant | Implemented optional |
 | Swap | `swap`, `swap-theme` | two pieces in a `<button>` with `aria-pressed` or `aria-expanded`, or beside a checkbox in a `<label>` | Optional (the light and dark switch: follows the system until you choose, remembers the choice) | none | none | Implemented optional |
 | Tile | `tile`, `tile-media`, `tile-label`, `tile-group` | `<a>` or `<button>` holding a picture and a label, or a `<label>` around a radio button or checkbox | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
-| Floating action button | `fab`, `fab-start` | `<button>` or `<a>`, with `btn` | None | none; the button is the control | none | Implemented optional |
+| Floating action button | `fab`, `fab-start`, `fab-icon`, `fab-dial`, `fab-action` | `<button>` or `<a>`, with `btn`; a speed dial is a `<button aria-expanded>` and a `<menu>` of buttons | None | none; the button is the control | none | Implemented optional |
 | Link | `link` | `<a>` | None | none | color | Required |
 | Segmented control | `segmented`, `segmented-item` | radio inputs in a `<fieldset>` | None | bar | color, size, layout | Implemented optional |
 
@@ -973,13 +978,16 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
+| Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-typing` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
 | Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
 | Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |
 | Code | `code-block`, `code-inline`, `code-caption`, `code-label`, `code-scroll`, `code-block-terminal`, `code-block-numbered`, `code-line`, `code-line-highlight`, `code-line-added`, `code-line-removed` | `<code>`, `<pre>`, `<figure>` | None | none | none | Implemented optional |
 | Keyboard key | `kbd`, `kbd-group`, `kbd-sm`, `kbd-lg` | `<kbd>` | None | none | size | Implemented optional |
+| Image shape | `cutout`, `cutout-circle`, `cutout-squircle`, `cutout-hexagon`, `cutout-diamond`, `cutout-arch`, `cutout-flower`, `cutout-blob` | `<img>`, `<video>`, `<canvas>`, or `<svg>`: the picture itself | None | none | shape | Implemented optional |
 | Icon | `icon`, `icon-mask`, `icon-flip`, `icon-spin` | `<svg>`, `<img>`, `<i>`, `<span>` | None | none | color, size | Implemented optional |
 | Display text | `display-text` | any text element, such as `<time>` or `<h1>` | None | none; glass letters | color, size | Implemented optional |
 | Statistic | `stat`, `stat-plain` | `<dl>`, with a `<div>` around the `<dt>` and `<dd>` of each figure | None | container | size | Implemented optional |
+| Countdown | `countdown`, `countdown-unit`, `countdown-value`, `countdown-digit`, `countdown-text`, `countdown-label` | `<div role="timer">` with a part for each unit: its number and its word | Optional (counts down every second, rolls the digits, says the numbers to a screen reader) | none | size | Implemented optional |
 | Timeline | `timeline`, `timeline-icon` | `<ol>`, with a `<time>` in each item and `aria-current="time"` on now | None | none | color, size | Implemented optional |
 | Carousel | `carousel`, `carousel-track`, `carousel-item`, `carousel-previous`, `carousel-next`, `carousel-center` | `<section>` around a row of items that scrolls sideways, with `<button>`s for previous and next | Optional (shows the previous and next buttons and makes them go a page at a time) | control (buttons) | none | Implemented optional |
 | Tree view | `tree`, `tree-item`, `tree-lines` | `<ul>` of `<li>`s: a folder is a `<details>` with a `<summary>`, a file a link or a button | Optional (one Tab stop, the arrow keys of a file list, typing a name) | none | color, size | Implemented optional |
@@ -988,7 +996,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
+| Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky`, `navbar-mega`, `navbar-mega-panel`, `navbar-mega-group`, `navbar-mega-title`, `navbar-mega-list`, `navbar-mega-link`, `navbar-mega-note` | `<nav>`; a mega menu is a `<details>` with a panel of link groups | None | bar; glass group | size | Required |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |
@@ -1000,6 +1008,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Sidebar navigation | `sidebar`, `sidebar-item`, `sidebar-collapsed`, `sidebar-floating` | `<nav>`, `<aside>` | Optional | bar | color, size | Implemented optional |
 | Page control | `page-control`, `page-control-dot` | `<nav>` of links to the pages of a row that scrolls sideways | Optional (lights the dot of the page on show, glides to a page, arrow keys) | none | color | Implemented optional |
 | Screen | `screen`, `screen-back`, `screen-zoom` | a `<section>` with an id for each screen of an app, opened by links to `#its-id` | Optional (slides between screens, swipe back from the edge, a card that grows into its screen, history and scroll) | none | none | Implemented optional |
+| Look switcher | `look-switch`, `look-switch-swatch`, `look-switch-mode` | a `<form>` of fieldsets: radio buttons for the style and the colors, and a button and a switch for light and dark | Required (puts the style and the colors on the page, remembers them; in `@abgin/styles/look`) | none | none | Implemented optional |
 
 ### Feedback
 
@@ -1012,6 +1021,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
+| Status dot | `status`, `status-online`, `status-busy`, `status-away`, `status-offline` | a `<span>`: `role="img"` with `aria-label` alone, `aria-hidden="true"` beside a word that says it | None | none | none | Implemented optional |
 | Meter | `meter`, `meter-circle` | `<meter>`, or `<progress>` for the ring of a task under way | Optional (the value of the ring, where the browser can't read it in CSS) | none | color, size, shape | Implemented optional |
 | Pull to refresh | `refresh`, `refresh-indicator` | a `<div>` around the content at the top of something that scrolls, with `aria-busy="true"` while it updates | Optional (follows the finger, starts the update, and sends `abgin:refresh`) | none | none | Implemented optional |
 

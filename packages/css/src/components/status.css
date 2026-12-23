@@ -16,6 +16,8 @@
     /* What shows through the cut-out parts: the ring of an indicator, or the page. */
     --ab-status-hole: var(--ab-indicator-ring, var(--ab-color-base-100));
     --ab-private-status-size: 0.625em;
+    /* It sits on the middle of the small letters beside it. */
+    --ab-private-status-lift: 0.05em;
     --ab-private-status: var(--ab-status-color, var(--ab-color-success));
     /* In an indicator, the dot is the indicator's own, in the status color. */
     --ab-indicator-color: var(--ab-private-status);
@@ -24,7 +26,8 @@
 
     overflow: hidden;
   }
-  .status:where(:not(.indicator-item)) {
+  /* A dot of its own. With no weight, so the item of an indicator, which draws the dot there, wins every line of it. */
+  :where(.status) {
     position: relative;
     display: inline-block;
     flex: none;
@@ -34,7 +37,7 @@
     background-color: var(--ab-private-status);
     background-image: var(--ab-status-face, none);
     box-shadow: var(--ab-status-depth, none);
-    vertical-align: 0.05em;
+    vertical-align: var(--ab-private-status-lift);
   }
   .status::after {
     content: "";

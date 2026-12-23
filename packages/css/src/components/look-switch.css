@@ -47,7 +47,7 @@
     gap: var(--ab-gap-related);
   }
   /* The switch keeps its words beside it, in the room the button leaves. */
-  .look-switch-mode > .field-inline {
+  .look-switch-mode > label {
     flex: 1 1 auto;
   }
 }
