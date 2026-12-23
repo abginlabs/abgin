@@ -44,19 +44,6 @@
       :has(> input:checked),
       [open] > summary > *
     )::after {
-    animation: ab-glass-swap-light calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);
-  }
-  @keyframes ab-glass-swap-light {
-    from {
-      opacity: 0;
-      translate: -70% 0;
-    }
-    40% {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-      translate: 70% 0;
-    }
+    animation: ab-swap-pass calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
 }
