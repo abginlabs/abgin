@@ -292,6 +292,9 @@ importers:
       '@abgin/glass':
         specifier: workspace:*
         version: link:../../packages/glass
+      '@abgin/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@abgin/styles':
         specifier: workspace:*
         version: link:../../packages/styles
