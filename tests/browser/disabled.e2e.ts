@@ -133,6 +133,14 @@ const CASES: Case[] = [
     off: 'aria-disabled="true"',
   },
   {
+    // A choice of the look switcher is a chip in a fieldset; it fades as a chip does.
+    component: "look-switch",
+    html: `<form class="look-switch"><fieldset><legend>Style</legend>
+      <label class="chip"><input type="radio" name="style" checked> Standard</label>
+      <label class="chip" id="p"><input type="radio" name="style" {off}> Glass</label></fieldset></form>`,
+    off: "disabled",
+  },
+  {
     component: "segmented",
     html: `<fieldset class="segmented"><legend class="visually-hidden">View</legend>
       <label class="segmented-item"><input type="radio" name="s" checked>Day</label>
@@ -311,10 +319,13 @@ const CONTENT: Record<string, string> = {
   badge: "content",
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
+  chat: "content; a conversation of bubbles, with nothing to press",
   carousel: "a row of your own items; at either end the script turns off the button that can go no further",
   code: "content; its copy button is a button",
   combobox: "a wrapper; its field is an input, which has its own disabled look and then shows no list",
   "context-menu": "a container; its items are menu items",
+  countdown: "content; it shows the time left and has nothing to press",
+  cutout: "content; a picture cut to a shape",
   divider: "content",
   "data-table": "content; its buttons, fields, and checkboxes have their own",
   "display-text": "content; large text, not a control",
@@ -332,9 +343,12 @@ const CONTENT: Record<string, string> = {
   fab: "it is a button, and a disabled one takes the look of a disabled button",
   stack: "layout; it only places what is inside it, and each thing keeps its own disabled look",
   stat: "content; it shows figures and has nothing to press",
+  status: "content; a dot that says whether someone is online",
+  swap: "pieces inside a control, which has its own disabled look; a disabled control can't change, so the swap stays",
   timeline: "content; it shows events in order and has nothing to press",
   modal: "a container; its controls are buttons",
   navbar: "site navigation: hide a page you can't open instead of showing it disabled",
+  "navbar-mega": "site navigation, as in the navbar: hide a group of pages people can't open",
   "page-control": "dots for the pages of a row: leave out a page you can't open",
   popover: "a container",
   progress: "content",

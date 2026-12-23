@@ -72,6 +72,9 @@ function markup(c: Published, cls: string): string {
     case "stack":
       // Two things one under the other: the space between them shows in the height.
       return `<div class="${cls}"><span>x</span><span>y</span></div>`;
+    case "countdown":
+      // One tile with its digit, as the docs write it: the size shows in the digit and the tile around it.
+      return `<div class="${cls}" role="timer" aria-label="x"><span class="countdown-unit"><span class="countdown-value probe"><span class="countdown-digit" style="--ab-countdown-digit: 5"></span><span class="countdown-text">5</span></span><span class="countdown-label">days</span></span></div>`;
     case "stat":
       return `<dl class="${cls}"><div><dt>x</dt><dd>1</dd></div></dl>`;
     case "timeline":
