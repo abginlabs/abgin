@@ -282,6 +282,11 @@ Done:
 - **Each style measured in parts** (section 6): `tools/size.ts` reports every style's core, the core of its fixed
   build, and each slice, in `artifacts/verification/size-report.md`. They have no limits of their own yet; the proposed
   ones wait for the owner.
+- **One free pseudo-element per part** (section 4, rule 2): `components.json` lists, under `free`, what each part that
+  draws with a pseudo-element of its own leaves free, read from the components' CSS. The style lint fails when a style
+  draws on a part with both, or on the component's own pseudo-element without naming it in `own` of a special case.
+  Thirteen do, all of them special cases already: the cap of a dial, the grip lines of a switch, the blur behind a
+  thumb.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 

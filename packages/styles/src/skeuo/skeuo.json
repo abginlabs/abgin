@@ -90,7 +90,7 @@
       ]
     },
     "button-extra": {
-      "why": "The LED bar of a hold button with words, drawn on its free ::before and on its label's.",
+      "why": "The LED bar of a hold button with words, drawn on its ::before, which the component fills as it is held, and on its label's.",
       "properties": [
         "background-color",
         "border-radius",
@@ -103,7 +103,8 @@
         "position",
         "text-transform",
         "z-index"
-      ]
+      ],
+      "own": ["btn-hold::before"]
     },
     "code": {
       "why": "An engraved caption, in capitals.",
@@ -126,7 +127,7 @@
       "properties": ["margin-block-end"]
     },
     "knob": {
-      "why": "The ticks of the dial's scale on the knob's free ::after, the cap, and the value on a dark glass screen.",
+      "why": "The ticks of the dial's scale on the knob's free ::after, the cap on its ::before, and the value on a dark glass screen.",
       "properties": [
         "background",
         "background-color",
@@ -144,7 +145,8 @@
         "pointer-events",
         "position",
         "text-transform"
-      ]
+      ],
+      "own": ["knob::before"]
     },
     "meter": {
       "why": "A bar of LED segments, on the parts of the browser's own meter.",
@@ -210,8 +212,9 @@
       "properties": ["font-size", "text-transform"]
     },
     "toggle": {
-      "why": "The grip lines on the switch's knob.",
-      "properties": ["background-position", "background-repeat", "background-size"]
+      "why": "The grip lines on the switch's knob, its ::before, and on the knob of a switch with icons.",
+      "properties": ["background-position", "background-repeat", "background-size"],
+      "own": ["toggle::before", "toggle-icons::before"]
     }
   }
 }

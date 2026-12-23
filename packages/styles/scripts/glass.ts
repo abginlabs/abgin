@@ -21,7 +21,7 @@ import {
   readComponents,
 } from "../../css/scripts/build.ts";
 import { expand } from "../../css/scripts/components.ts";
-import { checkSpecial, unusedCases, type Special } from "./special.ts";
+import { checkLayers, checkPseudo, checkSpecial, readParts, unusedCases, type Special } from "./special.ts";
 
 export interface GlassBuild {
   /** Built files, by their path under dist/. */
@@ -60,17 +60,21 @@ export function buildGlass(dir: string, coreShared: string): GlassBuild {
   const special = JSON.parse(read(join(dir, "special.json"))) as Record<string, Special>;
   const patched: string[] = [];
   const bundled: string[] = [base];
+  const parts = readParts(join(coreShared, "..", "..", "dist"));
+  const layers = new Map<string, Set<"before" | "after">>();
   for (const { meta } of components) {
     const path = join(dir, "patches", `${meta.name}.css`);
     if (!existsSync(path)) continue;
     problems.push(...checkSpecial(`glass/patches/${meta.name}.css`, meta.name, read(path), special));
     const css = expand(read(path), meta, shared);
+    problems.push(...checkPseudo(`glass/patches/${meta.name}.css`, meta.name, css, parts, special, layers));
     const body = meta.optional ? `${optionalSurfaceCss(meta.surfaces)}\n${css}` : css;
     files.set(`glass/${meta.name}.css`, file(body, `glass/${meta.name}.css`));
     patched.push(meta.name);
     if (!meta.optional) bundled.push(css);
   }
   problems.push(...unusedCases("glass", special, new Set(patched)));
+  problems.push(...checkLayers("glass", layers));
   files.set("glass.css", file(bundled.join("\n"), "glass.css"));
   return { files, patched, problems };
 }

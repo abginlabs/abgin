@@ -65,8 +65,9 @@
   },
   "special": {
     "base": {
-      "why": "The colored light on the page behind the jelly, the blur that lets the page show through the pieces, and the sheen on surfaces that have no face slot yet.",
-      "properties": ["backdrop-filter", "background-attachment", "background-image"]
+      "why": "The colored light on the page behind the jelly, the blur that lets the page show through the pieces, and the sheen on surfaces that have no face slot yet. The blur also sits on the thumbs of the switch, the segmented control and the tab bar, their ::before.",
+      "properties": ["backdrop-filter", "background-attachment", "background-image"],
+      "own": ["segmented::before", "tabbar::before", "toggle::before"]
     },
     "color-well": {
       "why": "The native color swatch keeps its fill inside its rim: a part of the browser's that reads no slot.",
@@ -74,7 +75,8 @@
     },
     "knob": {
       "why": "The glassy ring of the dial, on the knob's ::before.",
-      "properties": ["background"]
+      "properties": ["background"],
+      "own": ["knob::before"]
     }
   }
 }
