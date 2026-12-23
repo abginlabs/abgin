@@ -54,7 +54,6 @@
   }
 
   .hero-title {
-
     font-family: var(--ab-theme-font-title, inherit);
     margin: 0;
     font-size: var(--ab-hero-title-size);

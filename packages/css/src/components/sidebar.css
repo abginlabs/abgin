@@ -213,7 +213,6 @@
   }
 
   .sidebar-title {
-
     font-family: var(--ab-theme-font-title, inherit);
     /* Near its own items, far from the ones above. The gap of the sidebar adds to both sides. */
     margin-block: var(--ab-gap-group) 0;
