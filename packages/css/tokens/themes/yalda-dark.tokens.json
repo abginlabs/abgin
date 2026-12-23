@@ -1,0 +1,191 @@
+{
+  "$description": "Yalda (یلدا) in the dark: the same colors on a dark page.",
+  "$extensions": {
+    "dev.abgin.theme": {
+      "label": "Yalda",
+      "native": "یلدا",
+      "scheme": "dark",
+      "light": "yalda",
+      "css": {
+        "--ab-color-separator": "color-mix(in oklch, var(--ab-color-primary) 13%, transparent)",
+        "--ab-connector-color": "var(--ab-color-border-strong)"
+      }
+    }
+  },
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.75, 0.13, 280]
+      }
+    },
+    "primary-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.2, 0.045, 280]
+      }
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.76, 0.146, 12]
+      }
+    },
+    "secondary-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.2, 0.045, 12]
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.84, 0.14, 85]
+      }
+    },
+    "accent-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.2, 0.042, 85]
+      }
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.76, 0.11, 240]
+      }
+    },
+    "info-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.18, 0.03, 240]
+      }
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.76, 0.14, 150]
+      }
+    },
+    "success-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.18, 0.03, 150]
+      }
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.8, 0.137, 58]
+      }
+    },
+    "warning-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.18, 0.03, 58]
+      }
+    },
+    "error": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.75, 0.15, 35]
+      }
+    },
+    "error-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.18, 0.03, 35]
+      }
+    },
+    "neutral": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.86, 0.03, 278]
+      }
+    },
+    "neutral-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.2, 0.045, 278]
+      }
+    },
+    "base-100": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.18, 0.05, 278]
+      }
+    },
+    "base-200": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.15, 0.045, 278]
+      }
+    },
+    "base-300": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.12, 0.04, 278]
+      }
+    },
+    "base-content": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.95, 0.02, 85]
+      }
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.8, 0.035, 85]
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.28, 0.06, 278]
+      }
+    },
+    "border-strong": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.38, 0.07, 278]
+      }
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.05, 0.03, 278],
+        "alpha": 0.6
+      }
+    }
+  },
+  "ink": {
+    "$type": "number",
+    "$description": "The share of the text color in each color used as text, so it reads on the page and on its own tint.",
+    "primary": {
+      "$value": 0.8
+    },
+    "secondary": {
+      "$value": 0.8
+    },
+    "accent": {
+      "$value": 0.8
+    },
+    "info": {
+      "$value": 0.8
+    },
+    "success": {
+      "$value": 0.8
+    },
+    "warning": {
+      "$value": 0.8
+    },
+    "error": {
+      "$value": 0.8
+    },
+    "neutral": {
+      "$value": 0.8
+    }
+  }
+}
