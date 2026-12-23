@@ -640,17 +640,23 @@ curves, and springs.
 Most people will meet Abgin on a phone, so every component follows these rules:
 
 1. **Big enough to hit.** A control's target is at least `--ab-target-min` (24 px), and `--ab-target-coarse` (44 px) on a
-   touch screen, even when the control looks smaller. Fields, checkboxes, radios, the segmented control, the sidebar, and
-   the navbar do this today.
-2. **Clear of the notch and the home indicator.** Bars, sheets, drawers, and toasts add `env(safe-area-inset-*)` to their
+   touch screen, even when the control looks smaller. Fields, checkboxes, radios, chips and the remove button of a chip,
+   the segmented control, the sidebar, and the navbar do this today. Check it by hit testing, not by the box: on a touch
+   screen every point of a 44 px square over the control lands on it (`chip.e2e.ts` does this for the remove button).
+   A round control may lose the corners of that square, as a 44 px circle does.
+2. **Targets don't overlap.** Where the targets of two controls that do different things would cross, the one painted
+   last takes the tap, so the other is smaller than it looks. Keep them 8 px apart on a touch screen, or stop a
+   control's target where its neighbour begins, as the remove button of a chip stops at the chip's end. Choices of one
+   group may touch: the stars of a rating, a row of swatches, the chips of one row, the rows of a menu, a list or a tree.
+3. **Clear of the notch and the home indicator.** Bars, sheets, drawers, and toasts add `env(safe-area-inset-*)` to their
    padding or offsets. The page needs `viewport-fit=cover` in its viewport meta tag for the insets to apply.
-3. **Press feedback comes from the component,** not from the browser's gray tap highlight, a rectangle that ignores the
+4. **Press feedback comes from the component,** not from the browser's gray tap highlight, a rectangle that ignores the
    control's shape. The base styles turn the highlight off for the whole page (`-webkit-tap-highlight-color:
    transparent` on the root), so every control shows its own press state, and that state works on iPhone, where
    `:active` alone is not reliable.
-4. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
-5. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
-6. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
+5. **No double-tap zoom on controls people tap quickly,** such as a stepper's buttons: they use `touch-action: manipulation`.
+6. **Full-height surfaces use `dvh`, not `vh`,** so the browser's address bar never covers them.
+7. **Dragging is a shortcut, never the only way.** A sheet you can pull down also closes with a button and the Escape key,
    and the actions of a row you can swipe are buttons that Tab and screen readers reach without swiping.
 
 ## 6. JavaScript requirements in the standard appearance
