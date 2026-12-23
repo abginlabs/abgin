@@ -198,6 +198,10 @@ test("every token of the component is listed, and a value you type changes it", 
   const errors = await open(page, "component=chip");
   const rows = page.locator("#token-rows tr");
   await expect(rows.locator("th")).toHaveText([
+    "--ab-chip-face",
+    "--ab-chip-soft-face",
+    "--ab-chip-soft-depth",
+    "--ab-chip-motion",
     "--ab-chip-color",
     "--ab-chip-content",
     "--ab-chip-fill",
@@ -208,6 +212,12 @@ test("every token of the component is listed, and a value you type changes it", 
     "--ab-chip-target",
     "--ab-chip-icon",
     "--ab-chip-radius",
+    "--ab-chip-origin",
+    "--ab-chip-depth",
+    "--ab-chip-weight",
+    "--ab-chip-ink-shadow",
+    "--ab-chip-translate",
+    "--ab-chip-transform",
   ]);
   // A token without a value of its own shows the value it falls back to.
   await expect(rows.filter({ hasText: "--ab-chip-radius" }).locator("td").first()).toHaveText("var(--ab-radius-pill)");
