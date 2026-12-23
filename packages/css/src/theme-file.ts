@@ -390,6 +390,10 @@ export function flatten(
     styles[style] = { ...(styles[style] ?? {}), ...overrides };
   out["styles"] = Object.keys(styles).length ? styles : undefined;
   delete out["extends"];
+  // What names and tells the theme is its own: a theme made from Zarin isn't called Zarin.
+  if (file.label === undefined) delete out["label"];
+  if (file.native === undefined) delete out["native"];
+  if (file.description === undefined) delete out["description"];
   if (under.default && file.default === undefined) out["default"] = false;
   return out as unknown as ThemeFile;
 }
@@ -807,4 +811,57 @@ ${out.join("\n")}
 /** The modes a theme file has, for a page or a switch. */
 export function modesOf(file: ThemeFile): Mode[] {
   return MODES.filter((mode) => file[mode] !== false);
+}
+
+// ---- Ways in: one call from a file, and one in a browser ----
+
+/** A theme file that can't be used, with every problem in it. */
+export class ThemeFileError extends Error {
+  readonly problems: readonly ThemeProblem[];
+  constructor(problems: readonly ThemeProblem[], where = "the theme file") {
+    super(
+      `${where} has ${String(problems.length)} problem${problems.length === 1 ? "" : "s"}:\n${problems
+        .map((p) => `- ${p.path || "(the file)"}: ${p.message}`)
+        .join("\n")}`,
+    );
+    this.name = "ThemeFileError";
+    this.problems = problems;
+  }
+}
+
+/**
+ * The CSS of a theme file, checked first: anything wrong throws a ThemeFileError that says what, where, and what is
+ * allowed. `input` is the file's JSON, parsed.
+ */
+export function themeFromFile(input: unknown, data: TokenData, options: ThemeFileCssOptions = {}): string {
+  const { file, problems } = checkThemeFile(input);
+  if (!file) throw new ThemeFileError(problems);
+  try {
+    return themeFileCss(file, data, options);
+  } catch (error) {
+    // A theme it extends that isn't there, or that goes in a circle.
+    throw new ThemeFileError([{ path: "extends", message: (error as Error).message }]);
+  }
+}
+
+export interface ApplyThemeOptions extends ThemeFileCssOptions {
+  /** The document to put it in. Default: the page's. */
+  readonly document?: Document;
+}
+
+/**
+ * Puts a theme file on the page, in a browser: its CSS in a `<style data-abgin-theme="<name>">` at the end of the head,
+ * after the Abgin stylesheets, in place of one of the same name. Set `data-theme="<name>"` where it should show, or
+ * make it the default. `data` is `@abgin/css/tokens.json`. Returns the style element.
+ */
+export function applyTheme(input: unknown, data: TokenData, options: ApplyThemeOptions = {}): HTMLStyleElement {
+  const css = themeFromFile(input, data, options);
+  const doc = options.document ?? document;
+  const name = (input as ThemeFile).name;
+  const style =
+    doc.head.querySelector<HTMLStyleElement>(`style[data-abgin-theme="${name}"]`) ?? doc.createElement("style");
+  style.dataset["abginTheme"] = name;
+  style.textContent = css;
+  doc.head.append(style);
+  return style;
 }
