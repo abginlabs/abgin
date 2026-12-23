@@ -192,6 +192,10 @@
       "types": "./dist/tabbar.d.ts",
       "default": "./dist/tabbar.js"
     },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "default": "./dist/events.js"
+    },
     "./tabs": {
       "types": "./dist/tabs.d.ts",
       "default": "./dist/tabs.js"
