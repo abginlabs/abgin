@@ -63,7 +63,8 @@
     "toolbar": "patches/toolbar.css",
     "page-control": "patches/page-control.css",
     "tile": "patches/tile.css",
-    "knob": "patches/knob.css"
+    "knob": "patches/knob.css",
+    "swap": "patches/swap.css"
   },
   "special": {
     "badge": {

@@ -24,6 +24,20 @@
     "why": "The lens that magnifies under the thumb while it is pressed.",
     "properties": ["backdrop-filter"]
   },
+  "swap": {
+    "why": "A band of light that slides across the swap as it turns on, on its free ::after.",
+    "properties": [
+      "animation",
+      "background",
+      "border-radius",
+      "content",
+      "inset",
+      "opacity",
+      "pointer-events",
+      "position"
+    ],
+    "own": ["swap::after"]
+  },
   "tabbar": {
     "why": "The lens that follows the current item, the bar's ::before.",
     "properties": ["background-color", "box-shadow", "scale"],

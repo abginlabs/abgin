@@ -1,0 +1,22 @@
+/* Swap, Neumorphism: soft plastic. The old piece sinks into the surface, getting smaller and softer, and only then
+   does the new one rise out of it on the calm spring. */
+
+@layer abgin.design {
+  [data-style="neumorphism"] .swap {
+    --ab-swap-out: scale(0.2);
+    --ab-swap-in: scale(0.2);
+    --ab-swap-blur: blur(0.08em);
+    --ab-swap-motion:
+      transform calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard),
+      filter calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      visibility var(--ab-private-swap-fade) linear;
+    --ab-swap-enter-motion:
+      transform calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
+        calc(var(--ab-duration-fast) * var(--ab-motion-scale)),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard) calc(var(--ab-duration-fast) * var(--ab-motion-scale)),
+      filter calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale)) var(--ab-spring-smooth)
+        calc(var(--ab-duration-fast) * var(--ab-motion-scale)),
+      visibility var(--ab-private-swap-fade) linear;
+  }
+}

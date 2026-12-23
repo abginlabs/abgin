@@ -62,7 +62,8 @@
     "tree": "patches/tree.css",
     "icon": "patches/icon.css",
     "tile": "patches/tile.css",
-    "knob": "patches/knob.css"
+    "knob": "patches/knob.css",
+    "swap": "patches/swap.css"
   },
   "special": {
     "base": {

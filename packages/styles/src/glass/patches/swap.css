@@ -1,0 +1,62 @@
+/* Swap, glass: the old piece melts out of focus, growing a little as it goes, and the new one comes into focus from
+   smaller, while a band of light passes over the swap. A day and night swap keeps its setting and rising, through the
+   same focus. With reduced transparency or motion, no light passes; with reduced motion a short fade is left. */
+
+@layer abgin.design {
+  .swap {
+    --ab-swap-out: var(--ab-private-if-glass) scale(1.4);
+    --ab-swap-in: var(--ab-private-if-glass) scale(0.6);
+    --ab-swap-blur: var(--ab-private-if-glass) blur(0.25em);
+    --ab-swap-motion:
+      var(--ab-private-if-glass) transform calc(var(--ab-duration-slow) * var(--ab-motion-scale))
+        var(--ab-ease-standard),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard),
+      filter calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      visibility var(--ab-private-swap-fade) linear;
+    --ab-swap-enter-motion:
+      var(--ab-private-if-glass) transform calc(var(--ab-duration-slow) * var(--ab-motion-scale))
+        var(--ab-ease-emphasized),
+      opacity var(--ab-private-swap-fade) var(--ab-ease-standard),
+      filter calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      visibility var(--ab-private-swap-fade) linear;
+  }
+
+  /* The light: a soft band that slides across the swap as it turns on, coming and going in a fade, so only the
+     passing shows. It moves, it is not painted again. */
+  .swap:not(.swap-theme)::after {
+    content: var(--ab-private-if-glass) var(--ab-private-if-transparent) "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      color-mix(in oklab, white 45%, transparent) 50%,
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+  .swap:not(.swap-theme):is(
+      :is([aria-pressed="true"], [aria-expanded="true"], :has(> input:checked)) > *,
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      :has(> input:checked),
+      [open] > summary > *
+    )::after {
+    animation: ab-glass-swap-light calc(var(--ab-duration-slow) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @keyframes ab-glass-swap-light {
+    from {
+      opacity: 0;
+      translate: -70% 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 70% 0;
+    }
+  }
+}
