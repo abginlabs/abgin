@@ -2,8 +2,7 @@
    scrolls instead of the page. Density is the size. */
 
 @layer abgin.components {
-  .table > thead > tr > *,
-  .table > tbody > tr[aria-selected="true"] > * {
+  .table > thead > tr > * {
     background-color: var(--ab-table-cell-fill, revert-layer);
   }
   .table > tbody > tr[aria-selected="true"] {
@@ -83,10 +82,10 @@
 
   /* A selected row: a line at its start besides the fill. */
   .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(th, td) {
-    background-color: color-mix(
-      in oklab,
-      var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%),
-      var(--ab-color-base-100)
+    /* A style's fill for it, or the soft primary. Not revert-layer: that would drop this rule's own fill too. */
+    background-color: var(
+      --ab-table-cell-fill,
+      color-mix(in oklab, var(--ab-color-primary) calc(var(--ab-state-soft-mix) * 100%), var(--ab-color-base-100))
     );
   }
   .table > :where(tbody) > :where(tr[aria-selected="true"]) > :where(:first-child) {
