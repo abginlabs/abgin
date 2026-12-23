@@ -6,7 +6,11 @@
    - Value: <span class="chip">Mina Rahimi <button class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>.
      An empty chip-remove draws a cross.
    Off, a chip is a soft gray capsule; on, it fills with its color, primary unless a color class says otherwise.
-   .chip-group lines chips up and wraps them. */
+   .chip-group lines chips up and wraps them.
+   - A row of filters where you pick one: .chip-filter, on a <fieldset> (with a <legend>) of radio button chips, in a
+     <form>. The row keeps to one line and scrolls sideways when it runs out of room, and the chosen chip shows a check
+     besides its color. A <button type="reset" class="chip chip-reset"> at the end takes the row back to the chip it
+     started with; it shows only once the choice has changed. No script: the form resets it. */
 
 @layer abgin.components {
   .chip,
@@ -206,6 +210,78 @@
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  /* A row of filters where you pick one: one line, which scrolls sideways when it runs out of room. The room above and
+     below keeps a focus ring whole, and the scroll stops at each chip. */
+  .chip-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--ab-gap-related);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--ab-gap-tight);
+    border: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--ab-gap-tight);
+    scrollbar-width: none;
+  }
+  .chip-filter > .chip {
+    scroll-snap-align: start;
+  }
+  /* The chosen chip shows a check before its words, so the choice is not told by color alone. It grows in. */
+  .chip-filter > .chip:has(> input:checked)::after {
+    --ab-private-chip-check: 0.9em;
+
+    content: "";
+    order: -1;
+    flex: none;
+    inline-size: var(--ab-private-chip-check);
+    block-size: var(--ab-private-chip-check);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.75 2.75L10 3.25' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    animation: ab-chip-check calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  @keyframes ab-chip-check {
+    from {
+      scale: 0;
+    }
+  }
+
+  /* Reset: a quiet chip with a cross, at the end of the row. It shows only once the row differs from how it started:
+     a chip is on that wasn't, or one that was is off. Hidden, it keeps its room, so the row never jumps. */
+  .chip-reset {
+    --ab-chip-fill: transparent;
+    --ab-chip-border: var(--ab-color-border);
+
+    transition: var(
+      --ab-private-chip-motion,
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      visibility calc(var(--ab-duration-fast) * var(--ab-motion-scale)) linear,
+      transform calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy)
+    );
+  }
+  .chip-reset::after {
+    --ab-private-chip-cross: 0.7em;
+
+    content: "";
+    order: -1;
+    flex: none;
+    inline-size: var(--ab-private-chip-cross);
+    block-size: var(--ab-private-chip-cross);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  :where(.chip-filter, .chip-group):not(:has(input:checked:not(:default), input:default:not(:checked))) > .chip-reset {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(calc(1 - 0.2 * var(--ab-motion-scale)));
   }
 
   /* @colors */
