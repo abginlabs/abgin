@@ -1,0 +1,42 @@
+{
+  "exceptions": [
+    {
+      "path": "*",
+      "line": "type=\"color\"",
+      "why": "The browser's color input takes and gives its value only as #rrggbb; Abgin shows the code beside it in oklch()."
+    },
+    {
+      "path": "apps/playground/src/clay-art/",
+      "why": "Image files drawn with gradients and filters: an SVG gradient blends oklch() stops in another space than hex ones, so the drawings would change."
+    },
+    {
+      "path": "packages/create/shared/public/favicon.svg",
+      "why": "An image file with a gradient: an SVG gradient blends oklch() stops in another space than hex ones, so the icon would change."
+    },
+    {
+      "path": "docs/THEMES.md",
+      "line": "--oklch",
+      "why": "Shows a hex brand color being turned into oklch()."
+    },
+    {
+      "path": "packages/css/theme.schema.json",
+      "line": "--oklch",
+      "why": "Tells people how to turn a hex brand color into oklch()."
+    },
+    {
+      "path": "packages/create/src/theme-cli.ts",
+      "line": "--oklch|give a hex such as",
+      "why": "The command that turns a hex or rgb() color into oklch(), and its message."
+    },
+    {
+      "path": "docs/components/color-field.md",
+      "line": "they bring from|elsewhere, such as",
+      "why": "Shows the codes people may paste from elsewhere, which the field writes as oklch()."
+    },
+    {
+      "path": "packages/ui/src/color-field.ts",
+      "line": "all count",
+      "why": "Shows the codes people may paste from elsewhere, which the field writes as oklch()."
+    }
+  ]
+}

@@ -14,6 +14,13 @@ how one looks. The owner approved it; until the move is done, parts of the code 
 Follow [adding or changing a component](docs/spec/COMPONENT_STANDARD.md#adding-or-changing-a-component), the steps in
 order and which of them a check enforces. For a style, follow [writing a style](docs/WRITING_A_STYLE.md).
 
+## Colors are oklch()
+
+Every color Abgin writes, keeps, makes, shows or exports is `oklch()`, in code, tokens, styles, theme files, the
+playground, docs and examples: no hex, `rgb()`, `hsl()` or named colors. Keywords such as `transparent` and
+`currentColor` stay; the few places that can't take `oklch()` are listed, with why, in `tools/oklch-exceptions.json`,
+and the lint refuses any other.
+
 ## Grouping and emphasis rules (Gestalt)
 
 People must see at a glance what belongs together and what matters first. Every component, style, starter, and example
