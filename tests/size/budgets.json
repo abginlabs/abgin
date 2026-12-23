@@ -166,6 +166,11 @@
       "budget": 2900,
       "accepted": 2847
     },
+    "js-theme-switch": {
+      "what": "One behavior with its runtime: the light and dark switch",
+      "budget": 1850,
+      "accepted": 1773
+    },
     "js-context-menu": {
       "what": "One behavior with its runtime: context-menu",
       "budget": 6400,
@@ -305,6 +310,11 @@
       "what": "Optional component CSS: swipe (increment)",
       "budget": 500,
       "accepted": 332
+    },
+    "css-swap": {
+      "what": "Optional component CSS: swap (increment)",
+      "budget": 750,
+      "accepted": 681
     },
     "css-chip": {
       "what": "Optional component CSS: chip (increment)",
@@ -681,6 +691,11 @@
       "budget": 300,
       "accepted": 128
     },
+    "css-glass-swap": {
+      "what": "Optional glass rules: swap (increment)",
+      "budget": 250,
+      "accepted": 176
+    },
     "css-glass-combobox": {
       "what": "Optional glass rules: combobox (increment)",
       "budget": 300,
@@ -838,8 +853,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 39000,
-      "accepted": 38912
+      "budget": 39300,
+      "accepted": 39246
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -893,8 +908,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 3808,
-      "accepted": 3808
+      "budget": 3830,
+      "accepted": 3827
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -1018,8 +1033,8 @@
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",
-      "budget": 4050,
-      "accepted": 4005
+      "budget": 4060,
+      "accepted": 4058
     },
     "tailwind-button": {
       "what": "Tailwind plugin: btn and btn-primary (increment)",
