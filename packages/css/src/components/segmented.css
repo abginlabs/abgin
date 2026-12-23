@@ -301,4 +301,7 @@
       opacity: 1;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line segmented-item */
 }

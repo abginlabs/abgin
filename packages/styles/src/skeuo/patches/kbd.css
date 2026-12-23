@@ -2,6 +2,9 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .kbd {
+    --ab-kbd-face-offset: calc(
+      (var(--ab-border-width-strong) - var(--ab-border-width)) / 2
+    ); /* no edge: the face is the whole key, whose bottom edge is thicker */
     --ab-kbd-fill: var(--sk-key);
     --ab-kbd-face: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
     --ab-kbd-depth:

@@ -114,6 +114,7 @@ export default defineConfig({
         "indicator.e2e.ts",
         "input-format.e2e.ts",
         "input-group.e2e.ts",
+        "label-center.e2e.ts",
         "landing.e2e.ts",
         "look-switch.e2e.ts",
         "meter.e2e.ts",

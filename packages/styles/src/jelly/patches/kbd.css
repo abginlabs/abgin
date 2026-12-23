@@ -2,6 +2,9 @@
 
 @layer abgin.design {
   [data-style="jelly"] .kbd {
+    --ab-kbd-face-offset: calc(
+      (var(--ab-border-width-strong) - var(--ab-border-width)) / 2
+    ); /* no edge: the face is the whole key, whose bottom edge is thicker */
     --ab-kbd-fill: var(--jl-clear);
     --ab-kbd-face: var(--jl-face);
     --ab-kbd-depth: var(--jl-still-xs);

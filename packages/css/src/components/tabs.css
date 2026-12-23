@@ -133,6 +133,8 @@
     flex: none;
   }
   .tabs-list:where([aria-orientation="vertical"]) > .tab {
+    --ab-private-label-align: start;
+
     justify-content: start;
     white-space: normal;
   }
@@ -307,4 +309,7 @@
       opacity: 1;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line tab */
 }

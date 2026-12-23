@@ -3149,6 +3149,7 @@
     "--ab-kbd-depth",
     "--ab-kbd-edge",
     "--ab-kbd-face",
+    "--ab-kbd-face-offset",
     "--ab-kbd-fill",
     "--ab-kbd-font-size",
     "--ab-kbd-ink-shadow",

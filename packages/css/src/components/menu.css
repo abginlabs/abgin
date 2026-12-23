@@ -60,6 +60,8 @@
   }
 
   .menu-item {
+    --ab-private-label-flow: block;
+    --ab-private-label-align: start;
     --ab-private-item: transparent;
     --ab-private-menu-halo: inset 0 0 0 calc(var(--ab-focus-width) + 2px) var(--ab-focus-halo);
     --ab-private-menu-mark: 0.75em;
@@ -71,7 +73,8 @@
     min-inline-size: 0;
     min-block-size: max(calc(var(--ab-menu-height) * 0.85), var(--ab-target-min));
     margin: 0;
-    padding-block: calc(var(--ab-space) * 0.5);
+    --ab-private-label-room: calc(var(--ab-space) * 0.5); /* shared/label-line.css adds to it */
+    padding-block: var(--ab-private-label-room);
     padding-inline: calc(var(--ab-menu-padding) * 0.75);
     border: 0;
     border-radius: max(var(--ab-radius-indicator), calc(var(--ab-radius-container) - var(--ab-menu-inset)));
@@ -138,6 +141,12 @@
 
   /* The color of the current page or choice. */
   /* @colors */
+
+  /* Rows whose mark stands in their flow keep their flex. */
+  .menu-item:where([role="menuitemcheckbox"], [role="menuitemradio"], [aria-haspopup="menu"], [popovertarget]),
+  .menu :where(li > details > summary.menu-item:first-of-type) {
+    --ab-private-label-flow: flex;
+  }
 
   /* Choices of an application menu: room for the mark, and the mark itself. */
   .menu-item:where([role="menuitemcheckbox"], [role="menuitemradio"])::before {
@@ -218,4 +227,7 @@
       opacity: 1;
     }
   }
+
+  /* Its label, centered by its letters (shared/label-line.css). */
+  /* @include label-line menu-item */
 }

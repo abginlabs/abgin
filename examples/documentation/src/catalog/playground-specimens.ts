@@ -177,7 +177,7 @@ ${SCROLL}`,
   },
   button: {
     // One button, so every state and option shows on it; its end bead holds the arrow.
-    html: `<button type="button" class="btn btn-primary">Continue<span class="btn-bead" aria-hidden="true"><span data-icon="chevron-forward" class="icon-flip"></span></span></button>`,
+    html: `<button type="button" class="btn btn-primary"><span>Continue</span><span class="btn-bead" aria-hidden="true"><span data-icon="chevron-forward" class="icon-flip"></span></span></button>`,
     states: {
       disabled: disabled(".btn"),
       unavailable: set(".btn", "aria-disabled", "true"),
@@ -191,13 +191,13 @@ ${SCROLL}`,
     html: `<div class="stack">
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-primary"><span class="icon" data-icon="share"></span><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
-    <button type="button" class="btn btn-soft">Inbox<span class="btn-count">12</span></button>
-    <button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+    <button type="button" class="btn btn-soft"><span>Inbox</span><span class="btn-count">12</span></button>
+    <button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K"><span>Search</span><kbd class="btn-kbd">Ctrl K</kbd></button>
   </div>
   <div class="stack stack-horizontal">
     <a class="btn btn-ghost btn-external" href="https://example.com" target="_blank">Read the docs</a>
-    <button type="button" class="btn btn-outline btn-dash"><span class="icon" data-icon="plus"></span>Add a column</button>
-    <button type="button" class="btn btn-soft btn-primary btn-dash"><span class="icon" data-icon="plus"></span>New board</button>
+    <button type="button" class="btn btn-outline btn-dash"><span class="icon" data-icon="plus"></span><span>Add a column</span></button>
+    <button type="button" class="btn btn-soft btn-primary btn-dash"><span class="icon" data-icon="plus"></span><span>New board</span></button>
   </div>
   <div class="stack stack-horizontal">
     <div class="dropdown">
@@ -258,7 +258,7 @@ ${SCROLL}`,
   </div>
   <div class="stack stack-horizontal" role="group" aria-label="Feedback">
     <button type="button" class="btn btn-primary">Save changes</button>
-    <button type="button" class="btn"><span class="icon" data-icon="share"></span>Send</button>
+    <button type="button" class="btn"><span class="icon" data-icon="share"></span><span>Send</span></button>
     <button type="button" class="btn btn-soft btn-primary">Upload photos</button>
   </div>
   <div class="toolbar" role="toolbar" aria-label="Wide bar">
@@ -382,7 +382,7 @@ ${SCROLL}`,
   </fieldset>
 </form>
 
-<span class="chip">Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>`,
+<span class="chip"><span>Mina Rahimi</span><button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button></span>`,
     states: { disabled: both(disabled("input"), disabled("button")) },
     // A filter row takes the width it is given, and scrolls inside it.
     css: `form:has(> .chip-filter) {
@@ -640,7 +640,7 @@ ${SCROLL}`,
     height: 460,
     hint: "Press the button, or Ctrl+K (⌘K on a Mac), and type. Up and Down pick a row, Enter runs it.",
     html: `<button type="button" class="btn" command="show-modal" commandfor="commands">
-  Search <kbd class="kbd kbd-sm">Ctrl K</kbd>
+  <span>Search</span> <kbd class="kbd kbd-sm">Ctrl K</kbd>
 </button>
 
 <dialog class="command" id="commands" aria-label="Commands" closedby="any">
@@ -1143,10 +1143,10 @@ ${SCROLL}`,
   <fieldset class="field" data-look="colors">
     <legend class="field-label">Colors</legend>
     <div class="chip-group">
-      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> The style's own</label>
-      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> Sadaf</label>
-      <label class="chip"><input type="radio" name="colors" value="nilufar" /> <span class="look-switch-swatch"></span> Nilufar</label>
-      <label class="chip"><input type="radio" name="colors" value="simin" /> <span class="look-switch-swatch"></span> Simin</label>
+      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> <span>The style's own</span></label>
+      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> <span>Sadaf</span></label>
+      <label class="chip"><input type="radio" name="colors" value="nilufar" /> <span class="look-switch-swatch"></span> <span>Nilufar</span></label>
+      <label class="chip"><input type="radio" name="colors" value="simin" /> <span class="look-switch-swatch"></span> <span>Simin</span></label>
     </div>
   </fieldset>
   <fieldset class="field">

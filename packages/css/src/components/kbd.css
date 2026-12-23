@@ -50,4 +50,19 @@
       border-color: CanvasText;
     }
   }
+
+  /* One line of text, centered by its letters (shared/label-line.css). A key's height comes from its text, so the room
+     the trim takes is given back, the same above and below. The letters stand in the middle of the face the style draws:
+     in Standard the thicker bottom edge is the key's lip, so the face ends above it; a style that draws its key another
+     way says how far the middle of its face is below the middle of the box (--ab-kbd-face-offset). */
+  @supports (text-box: trim-both cap alphabetic) {
+    .kbd:where(:not(:has(> *))) {
+      --ab-private-kbd-shift: var(--ab-kbd-face-offset, 0px);
+
+      align-content: center;
+      padding-block: calc((1lh - 1cap) / 2 + var(--ab-private-kbd-shift))
+        calc((1lh - 1cap) / 2 - var(--ab-private-kbd-shift));
+      text-box: trim-both cap alphabetic;
+    }
+  }
 }

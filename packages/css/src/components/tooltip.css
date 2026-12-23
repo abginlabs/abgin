@@ -28,6 +28,14 @@
     font-size: var(--ab-tooltip-font-size);
     text-wrap: pretty;
   }
+  /* Its text centered by its letters (shared/label-line.css): trimmed to the capitals of its first line and the
+     baseline of its last, with the room given back, so it keeps its height. */
+  @supports (text-box: trim-both cap alphabetic) {
+    .tooltip:where(:not(:has(> :not(.visually-hidden)))) {
+      padding-block: calc(var(--ab-tooltip-padding-block) + (1lh - 1cap) / 2);
+      text-box: trim-both cap alphabetic;
+    }
+  }
 
   /* @colors */
 

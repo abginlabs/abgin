@@ -18,8 +18,8 @@ colors, and light, dark, or the setting of their device. It changes the page at 
   <fieldset class="field" data-look="colors">
     <legend class="field-label">Colors</legend>
     <div class="chip-group">
-      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> Abgineh</label>
-      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> Sadaf</label>
+      <label class="chip"><input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> <span>Abgineh</span></label>
+      <label class="chip"><input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> <span>Sadaf</span></label>
     </div>
   </fieldset>
   <fieldset class="field">

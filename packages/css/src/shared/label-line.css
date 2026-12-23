@@ -1,0 +1,43 @@
+/* A label centered by its letters (AGENTS.md rule 11; COMPONENT_STANDARD.md, centered by the letters). A font keeps
+   room above its capitals and below its baseline, and the two are seldom the same, so a label centered by its line box
+   sits low or high. Trimmed to the capitals of its first line and the baseline of its last, the box is the letters,
+   and centering the box centers them. Only the box is trimmed: tails, accents and Persian letters still paint outside
+   it. The room the trim takes is given back as padding, the same above and below, so the part keeps its size and a
+   label that wraps keeps the room it had around it.
+
+   A part that holds only its text becomes a block container, which can be trimmed; a flex or grid box can't. A part
+   whose own marks stand in its flow (a spinner, a check, an arrow) keeps its own display through
+   --ab-private-label-flow, and one that is a whole row wide takes block there. A part with block padding of its own
+   says how much in --ab-private-label-room, and the room is added to it. A part with an icon or another element next
+   to its text keeps its flex; there the text in a span of its own is trimmed, and without that span the part looks as
+   it always did. A browser without text-box keeps every part as it is. */
+
+/* What a part tells its own label: not inherited, so a chip in a menu row starts from nothing. */
+@property --ab-private-label-flow {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-private-label-align {
+  syntax: "*";
+  inherits: false;
+}
+@property --ab-private-label-room {
+  syntax: "*";
+  inherits: false;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .CLASS:where(
+    :not(:empty, :has(> :not(input[type="checkbox"], input[type="radio"], b, i, strong, em, .visually-hidden)))
+  ) {
+    display: var(--ab-private-label-flow, inline-block);
+    align-content: center;
+    padding-block: calc(var(--ab-private-label-room, 0px) + (1lh - 1cap) / 2);
+    text-align: var(--ab-private-label-align, center);
+    text-box: trim-both cap alphabetic;
+  }
+  .CLASS > :where(span:not([class])):where(:not(:has(> :not(b, i, strong, em, .visually-hidden)))) {
+    padding-block: calc((1lh - 1cap) / 2);
+    text-box: trim-both cap alphabetic;
+  }
+}

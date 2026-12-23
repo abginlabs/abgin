@@ -376,6 +376,18 @@ weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the sa
    A style whose keys stand up, such as Skeuo, leaves room for their side too. Fields share the room as
    `--ab-private-field-inset`, from the field look; `tests/browser/grouping.e2e.ts` measures it in every look and
    size.
+7. **Centered by the letters.** A label of one line in a button, chip, tab, segment, page number, avatar, day, menu
+   row, badge, key, or tooltip stands in the middle of its part as the eye sees it: as much room above its capitals as
+   below its baseline. A font keeps more room above its letters than below, so a box centered by its line box shows the
+   text low, by a screen pixel or two. The part includes `/* @include label-line <class> */`
+   (`packages/css/src/shared/label-line.css`), which trims the label with `text-box: trim-both cap alphabetic` and
+   gives back the room it takes, so no part changes its size. Only a block container can be trimmed: a part that holds
+   only text becomes one; a part with an icon, a count, or a key next to its text keeps its flex, and its text goes in a
+   `<span>` of its own, which is trimmed. A part whose own mark stands in its flow (a spinner, a check, an arrow) keeps
+   its display through `--ab-private-label-flow`. A key centers its letters on the face its style draws, and a style
+   whose face sits lower or higher than the box says by how much in `--ab-kbd-face-offset`. Text of more lines, and
+   every part in a browser without `text-box`, keep the look they had. `tests/browser/label-center.e2e.ts` measures
+   the painted letters at a real 2× scale.
 
 ## 3. Theme and appearance inheritance
 
