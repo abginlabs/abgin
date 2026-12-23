@@ -162,10 +162,13 @@
     block-size: var(--ab-icon-size, var(--ab-chip-icon));
   }
 
-  /* The remove button of a value, at the end. Its target is the height of the chip. */
+  /* The remove button of a value, at the end, as tall as the chip; its target reaches further (below). */
   .chip-remove {
     --ab-private-chip-cross: 0.75em;
+    /* How far its target reaches past the button, so a finger gets the size the rules ask (--ab-chip-target). */
+    --ab-private-chip-remove-reach: min(0px, var(--ab-chip-height) - var(--ab-chip-target));
 
+    position: relative;
     display: inline-grid;
     flex: none;
     place-items: center;
@@ -195,6 +198,14 @@
     background-color: currentcolor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
       center / contain no-repeat;
+  }
+  /* The target, as big as the rules ask, without making the cross bigger: it reaches into the chip's own words and
+     above and below the capsule, never past the chip's end, where the next chip may stand. */
+  .chip-remove::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--ab-private-chip-remove-reach) / 2);
+    inset-inline: var(--ab-private-chip-remove-reach) 0;
   }
   .chip-remove:where(:focus-visible) {
     outline-offset: calc(-1 * var(--ab-focus-width));
