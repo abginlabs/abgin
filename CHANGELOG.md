@@ -63,7 +63,7 @@
 - A status dot (`status.css`): online, away, busy, or offline, by shape as well as color, alone or on a picture. See
   [the page](docs/components/status.md).
 - A countdown (`countdown.css`, `@abgin/ui/countdown`): the time left until a moment, its digits rolling, the
-  numbers read in words, and `abgin:countdown-end` at zero. See [the page](docs/components/countdown.md).
+  numbers read in words, and `abgin:countdown-end` at zero; `autoInit()` starts it. See [the page](docs/components/countdown.md).
 - A mega menu: a `navbar-mega` item opens a wide panel of pages in groups under the bar, from `navbar-mega.css`, so a
   plain bar doesn't carry it. No script. See
   [the page](docs/components/navbar-mega.md).

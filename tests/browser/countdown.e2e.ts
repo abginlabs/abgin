@@ -69,6 +69,27 @@ test.describe("countdown", () => {
     expect(errors).toEqual([]);
   });
 
+  test("starts by itself with autoInit, also when it comes into the page later", async ({ page }) => {
+    const errors = pageErrors(page);
+    await open(page, [CSS.all, ...SHEETS], CLOCK(LATER));
+    await page.evaluate(async () => {
+      const { autoInit } = await import("@abgin/ui/auto");
+      const { createScope } = await import("@abgin/core/lifecycle");
+      await autoInit(createScope()).ready;
+    });
+    await expect.poll(async () => (await shown(page))["seconds"]?.words).toBe("42");
+    // A second countdown that a page adds later starts too.
+    await page.evaluate((to) => {
+      const late = document.getElementById("clock")!.cloneNode(true) as HTMLElement;
+      late.id = "late";
+      for (const box of late.querySelectorAll(".countdown-value")) box.replaceChildren();
+      late.dataset["countdownTo"] = to;
+      document.body.append(late);
+    }, LATER);
+    await expect.poll(() => page.locator("#late .countdown-text").count()).toBe(4);
+    expect(errors).toEqual([]);
+  });
+
   test("a unit left out is carried by the next bigger one, and a long number gets another wheel", async ({ page }) => {
     const far = new Date(NOW.getTime() + 123 * 86_400_000).toISOString();
     await open(page, [CSS.all, ...SHEETS], CLOCK(LATER, "", ["hours", "minutes", "seconds"]));
