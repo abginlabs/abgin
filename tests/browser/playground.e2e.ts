@@ -37,7 +37,14 @@ const rendered = (page: Page) => page.locator("html[data-ready]").waitFor({ stat
 
 async function violations(page: Page): Promise<string[]> {
   const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-  return result.violations.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.target.join(" ")).join(", ")}`);
+  // The owner's choice (2026-12-22, and for this page 2026-12-23), as in combobox-choose.e2e.ts: Chrome ignores
+  // autocomplete="off" for saved addresses, so the fields the combobox types in get "abgin-off", which axe calls invalid.
+  // Only that rule, and only on those fields, is let through.
+  const own = (node: { html: string }): boolean => node.html.includes('autocomplete="abgin-off"');
+  return result.violations
+    .map((v) => ({ ...v, nodes: v.id === "autocomplete-valid" ? v.nodes.filter((n) => !own(n)) : v.nodes }))
+    .filter((v) => v.nodes.length)
+    .map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.target.join(" ")).join(", ")}`);
 }
 
 const LOOKS = [
