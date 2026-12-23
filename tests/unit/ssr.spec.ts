@@ -106,6 +106,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/direction",
       "@abgin/ui/drawer",
       "@abgin/ui/dropdown",
+      "@abgin/ui/events",
       "@abgin/ui/field",
       "@abgin/ui/file-input",
       "@abgin/ui/focus",

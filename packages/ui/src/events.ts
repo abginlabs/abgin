@@ -1,0 +1,69 @@
+// Every event the behaviors send (docs/LOOK_CONTRACT.md, section 7, rule 6), in one typed list. Each one bubbles, and its
+// detail is the type named here. For TypeScript, import the list once and `addEventListener` knows each event:
+//
+//   import type {} from "@abgin/ui/events";
+//   table.addEventListener("abgin:rows", (event) => event.detail.sort);
+//
+// It is types only: nothing of it reaches a page. A unit test (packages/ui/tests/events.spec.ts) checks it against what
+// the behaviors send, both ways, so a new event can't be missed.
+
+import type { ConfirmDetail } from "./button.ts";
+import type { OptionsDetail } from "./combobox-parts.ts";
+import type { ColumnsDetail, RowsDetail } from "./data-table-parts.ts";
+import type { ExpandDetail, SelectDetail } from "./data-table.ts";
+import type { ValueDetail } from "./input-format.ts";
+import type { RefreshDetail } from "./refresh.ts";
+import type { ScreenDetail } from "./screen.ts";
+import type { SheetDetail } from "./sheet.ts";
+import type { SidebarToggleDetail } from "./sidebar.ts";
+import type { TabbarDetail } from "./tabbar.ts";
+import type { TabSelectDetail } from "./tabs.ts";
+
+export type {
+  ColumnsDetail,
+  ConfirmDetail,
+  ExpandDetail,
+  OptionsDetail,
+  RefreshDetail,
+  RowsDetail,
+  ScreenDetail,
+  SelectDetail,
+  SheetDetail,
+  SidebarToggleDetail,
+  TabbarDetail,
+  TabSelectDetail,
+  ValueDetail,
+};
+
+/** The events of Abgin's behaviors, by name. */
+export interface AbginEventMap {
+  /** A data table's columns were hidden, shown or resized. Sent on the table. */
+  "abgin:columns": CustomEvent<ColumnsDetail>;
+  /** A careful action was confirmed: held to the end, or pressed a second time. Sent on the button. */
+  "abgin:confirm": CustomEvent<ConfirmDetail>;
+  /** A row of a data table opened or closed its details. Sent on the table. */
+  "abgin:expand": CustomEvent<ExpandDetail>;
+  /** A combobox wants options for what was typed. Sent on the combobox. */
+  "abgin:options": CustomEvent<OptionsDetail>;
+  /** A pull to refresh asks for new content. Sent on the refresh region. */
+  "abgin:refresh": CustomEvent<RefreshDetail>;
+  /** A data table was sorted, searched, filtered or paged; cancel it to load the rows yourself. Sent on the table. */
+  "abgin:rows": CustomEvent<RowsDetail>;
+  /** A screen opens, before it moves in. Sent on the screen. */
+  "abgin:screen": CustomEvent<ScreenDetail>;
+  /** A tab was chosen (on the tabs), or the chosen rows of a data table changed (on the table). */
+  "abgin:select": CustomEvent<TabSelectDetail | SelectDetail>;
+  /** A drag changed a sheet's height. Sent on the sheet. */
+  "abgin:sheet": CustomEvent<SheetDetail>;
+  /** A sidebar collapsed or expanded. Sent on the sidebar. */
+  "abgin:sidebar": CustomEvent<SidebarToggleDetail>;
+  /** A tab bar's dock minimized or expanded. Sent on the dock. */
+  "abgin:tabbar": CustomEvent<TabbarDetail>;
+  /** A formatted field has a new value. Sent on the field. */
+  "abgin:value": CustomEvent<ValueDetail>;
+}
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- adds the events to every element's own map
+  interface HTMLElementEventMap extends AbginEventMap {}
+}

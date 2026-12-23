@@ -85,6 +85,8 @@ export function progress(button: HTMLElement, fraction: number | null): void {
 
 /** The event a careful action sends when it is confirmed: held to the end, or pressed a second time. */
 export const CONFIRM_EVENT = "abgin:confirm";
+/** The detail of `abgin:confirm`: none. */
+export type ConfirmDetail = null;
 
 /** How long a first press waits for the second, in milliseconds. */
 const WAIT = 3000;
@@ -256,7 +258,7 @@ function careful(root: Root, scope: Scope, prefix: string): void {
     if (button.hasAttribute(`data-${prefix}hold-sound`)) click();
     // Safari has no vibrate at all.
     if (/Android/i.test(view.navigator.userAgent) && "vibrate" in view.navigator) view.navigator.vibrate(30);
-    button.dispatchEvent(new CustomEvent(CONFIRM_EVENT, { bubbles: true }));
+    button.dispatchEvent(new CustomEvent<ConfirmDetail>(CONFIRM_EVENT, { bubbles: true }));
     setTimeout(() => {
       if (button.getAttribute(`data-${prefix}saying`) === "done") say(button, null);
       run(button, state);

@@ -600,6 +600,10 @@
           "types": "./dist/dropdown.d.ts",
           "default": "./dist/dropdown.js"
         },
+        "./events": {
+          "types": "./dist/events.d.ts",
+          "default": "./dist/events.js"
+        },
         "./field": {
           "types": "./dist/field.d.ts",
           "default": "./dist/field.js"
@@ -743,6 +747,7 @@
         ],
         "./button": [
           "CONFIRM_EVENT",
+          "ConfirmDetail",
           "Feedback",
           "FeedbackOptions",
           "busy",
@@ -827,6 +832,22 @@
         ],
         "./dropdown": [
           "dropdown"
+        ],
+        "./events": [
+          "AbginEventMap",
+          "ColumnsDetail",
+          "ConfirmDetail",
+          "ExpandDetail",
+          "OptionsDetail",
+          "RefreshDetail",
+          "RowsDetail",
+          "ScreenDetail",
+          "SelectDetail",
+          "SheetDetail",
+          "SidebarToggleDetail",
+          "TabSelectDetail",
+          "TabbarDetail",
+          "ValueDetail"
         ],
         "./field": [
           "field"

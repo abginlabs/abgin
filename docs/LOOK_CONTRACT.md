@@ -271,6 +271,9 @@ Done:
 - **No behavior knows the style** (section 7, rule 1): the boundary check (`tools/check-boundaries.ts`) fails when
   code in `@abgin/ui` or `@abgin/core` reads `data-style`, `data-design` or `data-material`, names a style, or takes
   anything but the class prefix from `@abgin/core/config`. Core's own `config.ts` is the one exception.
+- **One typed list of events** (section 7, rule 6): `@abgin/ui/events` names the 12 `abgin:*` events with their detail
+  types, and adds them to `addEventListener` for TypeScript. It is types only. A unit test checks it against what the
+  behaviors send, both ways.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 
