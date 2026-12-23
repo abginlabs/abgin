@@ -45,6 +45,7 @@
 @import "@abgin/css/components/knob.css";
 @import "@abgin/css/components/stat.css";
 @import "@abgin/css/components/stepper.css";
+@import "@abgin/css/components/swap.css";
 @import "@abgin/css/components/swipe.css";
 @import "@abgin/css/components/tile.css";
 @import "@abgin/css/components/timeline.css";
@@ -66,6 +67,7 @@
 @import "@abgin/styles/glass/tree.css";
 @import "@abgin/styles/glass/input-group.css";
 @import "@abgin/styles/glass/knob.css";
+@import "@abgin/styles/glass/swap.css";
 @import "@abgin/styles/neumorphism.css";
 @import "@abgin/styles/fonts/nunito.css";
 @import "@abgin/styles/clay.css";

@@ -13,6 +13,7 @@ import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import { drawHugeicons } from "./hugeicons.ts";
 import { enableTilt, type LightFollow, type LightState } from "@abgin/styles/light";
 import {
   applyLook,
@@ -919,6 +920,7 @@ applyLook(root, look, pageTheme());
 showDesign();
 controls();
 place();
+drawHugeicons(document);
 drawIcons(document);
 const own = new CSSStyleSheet();
 own.replaceSync(specimenCss());

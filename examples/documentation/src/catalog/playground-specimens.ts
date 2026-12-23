@@ -1445,6 +1445,53 @@ ${SCROLL}`,
       },
     },
   },
+  swap: {
+    hint: "Press each one, twice quickly too. The sun and the moon switch the theme of this side; the menu opens and closes; the others are checkboxes.",
+    height: 280,
+    html: `<div class="swap-row" role="group" aria-label="Swaps">
+  <label class="btn btn-circle btn-ghost">
+    <input type="checkbox" data-theme-switch aria-label="Dark theme" />
+    <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span></span>
+  </label>
+  <div class="dropdown">
+    <button type="button" class="btn btn-circle btn-ghost" popovertarget="swap-menu" aria-haspopup="menu" aria-label="Menu">
+      <span class="swap" aria-hidden="true"><span data-icon="menu-01"></span><span data-icon="cancel-01"></span></span>
+    </button>
+    <div class="dropdown-menu" popover id="swap-menu" role="menu" aria-label="Menu">
+      <ul class="menu" role="none">
+        <li role="none"><button type="button" class="menu-item" role="menuitem">Profile</button></li>
+        <li role="none"><button type="button" class="menu-item" role="menuitem">Settings</button></li>
+      </ul>
+    </div>
+  </div>
+  <label class="btn btn-circle btn-ghost">
+    <input type="checkbox" aria-label="Play" />
+    <span class="swap" aria-hidden="true"><span data-icon="play"></span><span data-icon="pause"></span></span>
+  </label>
+  <label class="btn btn-circle btn-ghost">
+    <input type="checkbox" aria-label="Sound" checked />
+    <span class="swap" aria-hidden="true"><span data-icon="volume-mute-02"></span><span data-icon="volume-high"></span></span>
+  </label>
+  <label class="btn btn-circle btn-ghost">
+    <input type="checkbox" aria-label="Like" />
+    <span class="swap" aria-hidden="true"><span data-icon="favourite"></span><span class="swap-like" data-icon="favourite"></span></span>
+  </label>
+  <label class="btn btn-primary">
+    <input type="checkbox" aria-label="Follow" />
+    <span class="swap" aria-hidden="true"><span>Follow</span><span>Following</span></span>
+  </label>
+</div>`,
+    css: `.swap-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+/* The free set draws outlines: the heart that is on is filled in. */
+.swap-like path {
+  fill: currentcolor;
+}`,
+  },
   swipe: {
     phone: true,
     layout: "fill",

@@ -6,6 +6,7 @@ import { configure, DENSITIES, SHAPES, type Density, type Direction, type Shape 
 import registry from "@abgin/css/components.json" with { type: "json" };
 import themeList from "@abgin/css/themes.json" with { type: "json" };
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import { drawHugeicons } from "./hugeicons.ts";
 import {
   SPECIMENS,
   type Kind,
@@ -312,13 +313,15 @@ export const placedAt = (c: Component): readonly [string, string] | undefined =>
 
 /** Whether the component has a panel that opens: a popover or a dialog. The menus in a table's rows are not its own. */
 export const opens = (c: Component): boolean =>
-  c.base !== "data-table" && /\spopover[\s=>]|<dialog[\s>]/.test(specimenOf(c).html);
+  // A data table's row menus, and a swap's menu, which shows its icon turn as it opens: closed until you open them.
+  c.base !== "data-table" && c.base !== "swap" && /\spopover[\s=>]|<dialog[\s>]/.test(specimenOf(c).html);
 
 /** The component's markup with what is chosen: on every element that carries its base class, as the docs do. */
 export function markup(c: Component, choice: Choice): DocumentFragment {
   const template = document.createElement("template");
   const s = specimenOf(c);
   template.innerHTML = s.html;
+  drawHugeicons(template.content);
   drawIcons(template.content);
   const root = template.content;
   const m = c.modifiers;
