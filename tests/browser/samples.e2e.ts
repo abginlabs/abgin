@@ -61,12 +61,17 @@ const PART: Record<Role, string> = {
   item: "sample-row",
 };
 
-/** The slots a style sets on a role: what its rules for the role, where the build put the sample's part, declare. */
-const slotsOf = (css: string, role: Role): string[] => [
+/**
+ * What a style says for a role, where the build put the sample's part: the slots its rules for the role declare
+ * (`--ab-control-depth`), or, with `drawn`, the real properties they set (Clay's sheen, Jelly's blur).
+ */
+const slotsOf = (css: string, role: Role, drawn = false): string[] => [
   ...new Set(
     [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)]
       .filter(([, head = ""]) => new RegExp(`\\.${PART[role]}(?![\\w-])`).test(head))
-      .flatMap(([, , body = ""]) => [...body.matchAll(/(--ab-[\w-]+)\s*:/g)].map((m) => m[1]!)),
+      .flatMap(([, , body = ""]) =>
+        [...body.matchAll(drawn ? /(?:^|;)\s*([a-z][\w-]*)\s*:/g : /(--ab-[\w-]+)\s*:/g)].map((m) => m[1]!),
+      ),
   ),
 ];
 
@@ -102,33 +107,6 @@ const COMPONENT_OF: Record<Role, string> = {
   item: "menu",
 };
 
-/**
- * Where a new component doesn't get a style yet, and why (docs/LOOK_CONTRACT.md, section 13). The test fails when one
- * is closed, so it leaves this list.
- */
-const GAPS = new Map([
-  [
-    "glass control",
-    "Glass draws each of its controls with a patch of its own (the button, the tabs' indicator) and sets no control slots, so a new control keeps Standard's look in Glass until it gets one.",
-  ],
-  [
-    "neumorphism control",
-    "Neumorphism works out the depth and the face of things you press on a list of components written by hand (.btn, .checkbox, .radio, .chip, .tab, .tile, the pagination's links), not on the control role, so a new control gets the fill and not the depth.",
-  ],
-  [
-    "clay control",
-    "Clay works out the puff of things you press on a list of components written by hand (.btn, .chip, .tile, .checkbox, .radio, .tab, the pagination's links), not on the control role, so a new control gets the fill and not the depth.",
-  ],
-  [
-    "jelly control",
-    "Jelly works out the body, face and depth of its pieces on a list of components written by hand, not on the control role, so a new control gets the fill and not the face or the depth.",
-  ],
-  [
-    "skeuo control",
-    "Skeuo works out the face, depth and travel of its keys on a list of components written by hand, not on the control role, so a new control gets the fill and not the face or the depth.",
-  ],
-]);
-
 for (const theme of ["light", "dark"])
   test(`a new component gets every style with no style edit, ${theme}`, async ({ page }) => {
     const css = (style: string): string[] => [
@@ -159,7 +137,6 @@ for (const theme of ["light", "dark"])
           // The style has no patch for it.
         }
         const slots = slotsOf(text, role).filter((n) => !patch.includes(`${n}:`));
-        if (!slots.length) continue;
         const sample = await read(page, `#${role}`, slots);
         const reference = await read(page, `#ref-${role}`, slots);
         // A value is worked out on the part itself, from what the part says of itself (its fill, its color, on or off),
@@ -170,6 +147,13 @@ for (const theme of ["light", "dark"])
             `${style} ${role}`,
             `its ${role} slots don't reach it as they reach .${COMPONENT_OF[role]}: ${unset.join(", ")}`,
           );
+        // What the style draws on the role itself, the sample has as the component already in the role has it.
+        const drawn = slotsOf(text, role, true).filter((n) => !new RegExp(`(^|[;{\\s])${n}\\s*:`).test(patch));
+        const ours = await read(page, `#${role}`, drawn);
+        const theirs = await read(page, `#ref-${role}`, drawn);
+        const unlike = drawn.filter((n) => ours[n] !== theirs[n]);
+        if (unlike.length)
+          missed.set(`${style} ${role} drawn`, `it draws ${unlike.join(", ")} unlike .${COMPONENT_OF[role]}`);
         // And the style shows on the sample wherever it shows on the component already in the role. (Glass leaves
         // containers as they are in Standard: the content layer is opaque.)
         const changed = (id: string): Promise<boolean> =>
@@ -178,9 +162,8 @@ for (const theme of ["light", "dark"])
           missed.set(`${style} ${role}`, `its ${role} keeps Standard's look`);
       }
     }
-    // Every style reaches every part, except where the list of gaps says, and the list holds no gap that is closed.
-    expect(Object.fromEntries(missed)).toEqual(Object.fromEntries([...missed].filter(([key]) => GAPS.has(key))));
-    expect([...GAPS.keys()].filter((key) => !missed.has(key))).toEqual([]);
+    // Every style reaches every part of the sample, in every role.
+    expect(Object.fromEntries(missed)).toEqual({});
   });
 
 test("a new style needs no component edit: every component in a role gets the tiny style's values", async ({

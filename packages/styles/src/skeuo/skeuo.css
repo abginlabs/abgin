@@ -182,25 +182,23 @@
     --sk-ink-share: calc(40% + 5% * var(--ab-private-dark));
   }
 
-  /* A key, built on the element from its own color (--sk-tone, the light it shows when it is on). --sk-height is how
+  /* A key, built on the element from its own color (--sk-tone, the light it shows when it is on): every control, a new
+     one too, and the other things you press. --sk-height is how
      far it stands up: 1 up, 0 all the way down (2px lower, its side down to 1px, a shade inside). --sk-lit lights it:
      the label glows in the tone and a ring of light runs round the cap. */
   [data-style="skeuo"]
     :where(
-      .btn:not(.btn-ghost, .btn-link),
+      :--control:not(.btn-ghost, .btn-link),
       .fab,
       .chip,
       .tile,
-      .checkbox,
-      .radio,
       .tab,
       .avatar,
       .stepper-button,
       .btn-bead,
       .pagination :is(a, button)
     ),
-  [data-style="skeuo"] :where(.toggle, .segmented, .tabbar)::before,
-  [data-style="skeuo"] :where(.tabs-indicator) {
+  [data-style="skeuo"] :where(.toggle, .segmented, .tabbar)::before {
     /* A control's own color, height and light, from the Look Contract: a solid colored one is lit, and so is a toggle
        that is on, unless it is disabled. */
     --sk-tone: var(--ab-part-color, var(--ab-color-primary));
@@ -598,26 +596,10 @@
     --sk-tint: color-mix(in oklab, var(--ab-color-neutral) 8%, var(--sk-key));
   }
 
-  /* Plates carry the grain and the sheen. Weaker than any patch, so a plate that paints its own face keeps it. A card
-     takes its face from the container slots (above). */
-  [data-style="skeuo"]
-    :where(
-      .stat,
-      .modal-box,
-      .sheet,
-      .drawer,
-      .toast,
-      .list,
-      .menu,
-      .navbar,
-      .toolbar,
-      .command,
-      .accordion,
-      .table,
-      .popover,
-      .dropdown-menu,
-      .context-menu
-    ) {
+  /* Plates carry the grain and the sheen: every overlay, a new one too, and the accordion, the table, the navbar and
+     the toolbar. Weaker than any patch, so a plate that paints its own face keeps it. A container, a new one too, takes
+     its face from the container slots (above), as a card does; tooltips keep their own. */
+  [data-style="skeuo"] :where(:--overlay:not(.tooltip), .accordion, .table, .navbar, .toolbar, .stat, .list, .menu) {
     background-image: var(--sk-plate-image);
   }
   /* A table's plate is its scroll box: the table itself lies on it bare. */

@@ -679,6 +679,15 @@ export function glassSlotRules(entries: readonly SurfaceEntry[]): string {
     --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-private-glass-fill: ${glassFill("overlay")};
   }`);
+  // A control without a patch of its own (a new one) gets the glass of a control from the surface slots too; a control
+  // that draws its own glass, the button, sets its own slots, which come first.
+  const controls = of("control");
+  if (controls)
+    rules.push(`  :where(${controls})${gate} {
+    --ab-surface-control-fill: var(--ab-private-in-glass, var(--ab-private-if-glass) var(--ab-private-if-transparent) var(--ab-material-control-fill));
+    --ab-surface-control-shadow: var(--ab-private-in-glass, var(--ab-private-control-edge));
+    --ab-surface-control-backdrop: var(--ab-private-in-glass, var(--ab-private-control-filter));
+  }`);
   const bars = of("bar");
   if (bars)
     rules.push(`  :where(${bars})${gate} {
