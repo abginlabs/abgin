@@ -42,7 +42,7 @@ The [component reference](docs/components/README.md) covers markup, modifiers, a
 To use your brand colors, [make your own theme](docs/THEMES.md) with the theme builder or `@abgin/css/theme`.
 [How Abgin groups things](docs/GROUPING.md) helps you lay out a page: space, surfaces, and one main action.
 [Design languages](docs/DESIGN_LANGUAGES.md) explains how one attribute switches the look between Standard and Glass,
-and [Write a design language](docs/PACKS.md) shows how to make your own.
+and [Write a style](docs/WRITING_A_STYLE.md) shows how to make your own.
 The [examples](examples/README.md) include HTML, Vite, Tailwind, Blade, Livewire, Django, React, and Vue.
 
 ## Requirements

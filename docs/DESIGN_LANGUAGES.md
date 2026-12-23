@@ -106,5 +106,5 @@ Whatever the language, these stay the same, so you can switch without checking y
 
 ## Make your own
 
-A language is one stylesheet that fills in a short list of tokens. [Write a design language](PACKS.md) walks through
+A language is one stylesheet that fills in a short list of tokens. [Write a style](WRITING_A_STYLE.md) walks through
 it.
