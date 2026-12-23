@@ -76,7 +76,7 @@ function place(tip: HTMLElement, trigger: HTMLElement, scope: Scope, prefix: str
     if (view && frame) view.cancelAnimationFrame(frame);
     if (tip.isConnected && tip.matches(":popover-open")) tip.hidePopover();
   });
-  openFrom(tip, trigger);
+  openFrom(tip, trigger, scope);
   const source = "source" in (view?.ToggleEvent.prototype ?? {});
   // The room for the arrow, as the stylesheet gives it, also where the script places it.
   const margins = getComputedStyle(tip);
