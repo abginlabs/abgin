@@ -520,19 +520,19 @@ export function resolveThemeFile(file: ThemeFile, data: TokenData, options: Reso
     mode: Mode,
     f: { light?: ModeColors | false; dark?: ModeColors | false },
   ): ModeColors | undefined => (f[mode] === false ? undefined : f[mode]);
+  // A grain over the page takes up to GRAIN_TAKES of the contrast of small text at noise 1 (measured on light and dark
+  // pages): with one, text aims higher by just that, every color included, so it still reads at 4.5:1 under the grain.
+  const noise = flat.noise ?? 0;
+  const target = 4.5 / (1 - GRAIN_TAKES * noise);
+  const roles = (values: { tokens: Record<string, string> }, mode: Mode): Role[] =>
+    noise ? [...ROLES] : changedRoles(values.tokens, data.themes[mode].tokens);
   const modes: Partial<Record<Mode, ThemeScheme>> = {};
   const given: Partial<Record<Mode, ReadonlySet<ColorKey | LineKey>>> = {};
   for (const mode of MODES) {
     if (flat[mode] === false) continue;
     const other = mode === "light" ? "dark" : "light";
     const values = modeValues(mode, colorsOf(mode, flat), colorsOf(other, flat), data);
-    modes[mode] = resolveScheme(
-      mode,
-      values.tokens,
-      rules,
-      values.extra,
-      changedRoles(values.tokens, data.themes[mode].tokens),
-    );
+    modes[mode] = resolveScheme(mode, values.tokens, rules, values.extra, roles(values, mode), target);
     given[mode] = values.given;
   }
   const styles: ResolvedTheme["styles"] = {};
@@ -549,7 +549,8 @@ export function resolveThemeFile(file: ThemeFile, data: TokenData, options: Reso
         values.tokens,
         rules,
         values.extra,
-        changedRoles(values.tokens, data.themes[mode].tokens),
+        roles(values, mode),
+        target,
       );
     }
   }
@@ -610,6 +611,9 @@ function glassValues(dials: ThemeDials): [string, string][] {
   if (dials.glass?.saturation !== undefined) out.push(["--ab-material-saturation", number(dials.glass.saturation)]);
   return out;
 }
+
+/** The share of small text's contrast the grain takes at noise 1, measured: 6.7% on a light page, 4.7% on a dark one. */
+const GRAIN_TAKES = 0.07;
 
 /**
  * A tile of fine grain in two tones: dark specks and light ones, each as opaque as the noise is far from its middle, so

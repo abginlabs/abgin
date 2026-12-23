@@ -189,6 +189,23 @@ describe("a theme from a file", () => {
     expect(theme.problems).toEqual([]);
   });
 
+  it("aims higher with a grain, by what the grain takes, and only then", () => {
+    const at = (noise: number) => resolveThemeFile({ name: "g", light: { primary: "#1e70d4" }, noise }, data);
+    const ratio = (theme: ReturnType<typeof at>, mode: "light" | "dark", role: string): number => {
+      const values = theme.modes[mode]?.values;
+      return read(values?.get(`--ab-color-${role}`) ?? "", values?.get(`--ab-color-${role}-content`) ?? "");
+    };
+    // At noise 0 the primary stays as given, a little under 4.84:1.
+    expect(at(0).modes.light?.values.get("--ab-color-primary")).toBe(exact("#1e70d4"));
+    expect(ratio(at(0), "light", "primary")).toBeLessThan(4.84);
+    for (const mode of ["light", "dark"] as const)
+      for (const role of ROLES) {
+        // Every color, the built-in ones too, keeps 4.5:1 after the grain takes its 7% at noise 1, and 3.5% at 0.5.
+        expect(ratio(at(1), mode, role) * (1 - 0.07), `${mode} ${role}`).toBeGreaterThanOrEqual(4.5);
+        expect(ratio(at(0.5), mode, role) * (1 - 0.035), `${mode} ${role}`).toBeGreaterThanOrEqual(4.5);
+      }
+  });
+
   it("makes readable themes from hard colors", () => {
     for (const primary of ["#ffd60a", "#ffffff", "#001f5b", "#ff0000", "#34c759"]) {
       const theme = resolveThemeFile({ name: "t", light: { primary, "base-100": "#fbf7ee" } }, data);

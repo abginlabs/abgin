@@ -33,6 +33,8 @@ export function readable(
   rules: ThemeRules,
   scheme: "light" | "dark",
   roles: readonly Role[] = ROLES,
+  /** The contrast text keeps: 4.5:1, or more where a grain over the page takes some of it (THEMES.md). */
+  target = 4.5,
 ): void {
   if (!roles.length) return;
   const color = (name: string): Oklch => {
@@ -60,7 +62,7 @@ export function readable(
       return ROLES.every((role) => {
         const ink = mixOklab(content, color(`--ab-color-${role}`), share(role));
         const wash = mixOklab(color(`--ab-color-${role}`), slab, SOFT);
-        return [slab, wash, mixOklab(WHITE, wash, SHINE)].every((fill) => contrast(rgb(ink), rgb(fill)) >= 4.5);
+        return [slab, wash, mixOklab(WHITE, wash, SHINE)].every((fill) => contrast(rgb(ink), rgb(fill)) >= target);
       });
     };
     const before = bases.map((name) => values.get(name) ?? "");
@@ -81,7 +83,7 @@ export function readable(
     const reads = (f: Oklch): boolean => {
       const step = toward === WHITE ? 2 / 255 : -2 / 255;
       const dithered = shown(f).map((v) => Math.min(1, Math.max(0, v + step))) as [number, number, number];
-      return contrast(shown(text), dithered) >= 4.5;
+      return contrast(shown(text), dithered) >= target;
     };
     if (!reads(fill)) {
       const step = toward === WHITE ? -0.0025 : 0.0025;
@@ -93,7 +95,7 @@ export function readable(
     // much of it the text still reads with, from 0 to 1, and the styles light and shade it only that much
     // (--ab-part-shading). A color that reads with all of it, worked out exactly, keeps all of it.
     let room = SHADE;
-    if (contrast(rgb(text), rgb(mixOklab(toward, fill, SHADE))) < 4.5)
+    if (contrast(rgb(text), rgb(mixOklab(toward, fill, SHADE))) < target)
       while (room > 0 && !reads(mixOklab(toward, fill, room))) room = Math.max(0, room - 0.0025);
     if (room < SHADE) values.set(`--ab-private-shading-${role}`, String(Math.floor((room / SHADE) * 100) / 100));
   }

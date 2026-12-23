@@ -527,6 +527,8 @@ export function resolveScheme(
   extra: Readonly<Record<string, string>> = {},
   /** The colors the theme sets; the others stay as built in. */
   roles: readonly Role[] = ROLES,
+  /** The contrast text keeps on its color (readable.ts). */
+  target = 4.5,
 ): ThemeScheme {
   const split = (line: string): [string, string] => {
     const colon = line.indexOf(": ");
@@ -539,7 +541,7 @@ export function resolveScheme(
     ...[...derivedDeclarations(asked), ...glassDeclarations(asked)].map(split),
     ...Object.entries(extra),
   ]);
-  readable(values, rules, name, roles);
+  readable(values, rules, name, roles, target);
   const colors = colorsOf(Object.fromEntries(values));
   const derived = deriveTheme(colors, rules);
   for (const line of Object.keys(derived.narrow).flatMap((preset) => narrowDeclarations(derived, preset))) {
