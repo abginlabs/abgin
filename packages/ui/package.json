@@ -68,6 +68,10 @@
       "types": "./dist/context-menu.d.ts",
       "default": "./dist/context-menu.js"
     },
+    "./countdown": {
+      "types": "./dist/countdown.d.ts",
+      "default": "./dist/countdown.js"
+    },
     "./dropdown": {
       "types": "./dist/dropdown.d.ts",
       "default": "./dist/dropdown.js"

@@ -1,0 +1,127 @@
+/* Countdown: the time left until a moment, in days, hours, minutes, and seconds, each on a tile with its word below.
+   The digits roll as they change, the new one coming down into place like a counter's wheel.
+     <div class="countdown" role="timer" aria-label="The sale ends in" data-countdown-to="2027-01-01T00:00:00Z">
+       <span class="countdown-unit" data-unit="days">
+         <span class="countdown-value"><span class="countdown-digit" style="--ab-countdown-digit: 0"></span>…
+           <span class="countdown-text">0</span></span>
+         <span class="countdown-label">days</span>
+       </span> …
+     </div>
+   - A digit is a wheel of the ten digits; --ab-countdown-digit, from 0 to 9, turns it. @abgin/ui/countdown sets it
+     every second, adds the digits a number needs, and writes the number in words for a screen reader (countdown-text,
+     which is not shown). Without the script, the numbers stay as the page wrote them.
+   - In Persian the wheels carry Persian digits, in Arabic Arabic ones (by the lang of the page or the countdown). A
+     number reads from left to right in every language; the units follow the direction of the page.
+   - With reduced motion a digit changes in place. */
+
+@layer abgin.components {
+  .countdown {
+    --ab-countdown-fill: initial;
+    --ab-countdown-edge: initial;
+    --ab-countdown-depth: initial;
+    --ab-countdown-size: var(--ab-text-2xl);
+    --ab-countdown-motion: initial;
+    --ab-private-countdown-motion: var(--ab-countdown-motion);
+    /* The height of one digit on its wheel. */
+    --ab-private-countdown-line: 1.15em;
+    /* A tile is wide enough for two digits and for the word under it, so the tiles of a row match. */
+    --ab-private-countdown-tile: 2.4em;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    /* Units stand apart twice as far as a tile from its word. */
+    gap: var(--ab-gap-related);
+  }
+
+  .countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    min-inline-size: 0;
+  }
+
+  /* The number on its tile. It reads from left to right in every language. */
+  .countdown-value {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--ab-private-countdown-tile);
+    padding: var(--ab-gap-related) var(--ab-gap-related);
+    border: var(--ab-border-width) solid
+      var(--ab-countdown-edge, var(--ab-surface-container-edge, var(--ab-color-border)));
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-countdown-fill, var(--ab-surface-container-fill, var(--ab-color-base-100)));
+    box-shadow: var(--ab-countdown-depth, var(--ab-surface-container-shadow, none));
+    color: var(--ab-color-base-content);
+    font: var(--ab-weight-semibold) var(--ab-countdown-size) / var(--ab-private-countdown-line) var(--ab-font-sans);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+  }
+
+  /* A digit: a window one digit tall onto its wheel. */
+  .countdown-digit {
+    display: inline-block;
+    block-size: var(--ab-private-countdown-line);
+    overflow: hidden;
+  }
+  .countdown-digit::before {
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+    display: block;
+    text-align: center;
+    white-space: pre;
+    transform: translateY(calc(var(--ab-countdown-digit, 0) * -1 * var(--ab-private-countdown-line)));
+    transition: var(
+      --ab-private-countdown-motion,
+      transform calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized)
+    );
+  }
+  .countdown-digit:lang(fa)::before {
+    content: "۰\A ۱\A ۲\A ۳\A ۴\A ۵\A ۶\A ۷\A ۸\A ۹";
+  }
+  .countdown-digit:lang(ar)::before {
+    content: "٠\A ١\A ٢\A ٣\A ٤\A ٥\A ٦\A ٧\A ٨\A ٩";
+  }
+
+  /* The number in words, for a screen reader only. */
+  .countdown-text {
+    --ab-private-countdown-hidden: 1px;
+
+    position: absolute;
+    inline-size: var(--ab-private-countdown-hidden);
+    block-size: var(--ab-private-countdown-hidden);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .countdown-label {
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font-size: var(--ab-text-sm);
+    text-shadow: var(--ab-text-halo, none);
+  }
+
+  .countdown-xs {
+    --ab-countdown-size: var(--ab-text-md);
+  }
+  .countdown-sm {
+    --ab-countdown-size: var(--ab-text-xl);
+  }
+  .countdown-md {
+    --ab-countdown-size: var(--ab-text-2xl);
+  }
+  .countdown-lg {
+    --ab-countdown-size: calc(var(--ab-text-2xl) * 1.5);
+  }
+  .countdown-xl {
+    --ab-countdown-size: calc(var(--ab-text-2xl) * 2);
+  }
+
+  @media (forced-colors: active) {
+    .countdown-value {
+      border-color: CanvasText;
+    }
+  }
+}
