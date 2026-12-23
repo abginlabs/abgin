@@ -17,7 +17,8 @@ const styles = Object.keys(
     }
   ).designs,
 );
-const LOOKS = ["standard", "glass", ...styles];
+/** Glass is in the list of styles too, since it moved into @abgin/styles: each look once. */
+const LOOKS = [...new Set(["standard", "glass", ...styles])];
 /** Components that come as stylesheets of their own, not in abgin.css. */
 const OPTIONAL = ["hero", "list", "sidebar", "stack", "steps", "timeline", "toolbar", "tree"].flatMap((name) =>
   [`components/${name}.css`, `glass/${name}.css`].filter((file) =>
