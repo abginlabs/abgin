@@ -46,7 +46,9 @@ const shown = (page: Page): Promise<Record<string, Shown>> =>
 
 test.describe("countdown", () => {
   test.beforeEach(async ({ page }) => {
-    await page.clock.install({ time: NOW });
+    // The clock stands still at NOW and moves only when a test says so: a busy machine doesn't take a second away.
+    await page.clock.install({ time: NOW.getTime() - 60_000 });
+    await page.clock.pauseAt(NOW);
   });
 
   test("shows the time left on the wheels and in words, and counts every second", async ({ page }) => {
@@ -59,7 +61,8 @@ test.describe("countdown", () => {
       minutes: { wheels: "17", words: "17" },
       seconds: { wheels: "42", words: "42" },
     });
-    await page.clock.runFor(1000);
+    // The script looks again just past each second (20 ms), so a second and a little more.
+    await page.clock.runFor(1050);
     expect((await shown(page))["seconds"]).toEqual({ wheels: "41", words: "41" });
     await page.clock.runFor(42_000);
     expect((await shown(page))["minutes"]).toEqual({ wheels: "16", words: "16" });

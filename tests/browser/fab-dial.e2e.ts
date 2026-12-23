@@ -53,10 +53,16 @@ test.describe("speed dial", () => {
     expect(errors).toEqual([]);
   });
 
-  test("Escape and a tap outside close it, and the button gets the focus back", async ({ page }) => {
+  test("Escape and a tap outside close it, and the button gets the focus back", async ({ page, browserName }) => {
     await open(page, [CSS.all, FAB], DIAL());
     await settle(page);
-    await openDial(page);
+    // Safari doesn't focus a button you click, and gives the focus back only to a button that had it: there it opens
+    // from the keyboard.
+    if (browserName === "webkit") {
+      await page.locator("#fab").focus();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#create")).toBeVisible();
+    } else await openDial(page);
     await page.keyboard.press("Escape");
     await expect(page.locator("#create")).toBeHidden();
     await expect(page.locator("#fab")).toBeFocused();
