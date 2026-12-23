@@ -58,8 +58,22 @@
   align-content: center;
   text-box: trim-both cap alphabetic;
 }
+/* A key's thicker bottom edge is its lip in Standard, so the letters are centered above it. Where a style draws the key
+   with no edge, or with a lip of its own, the face is somewhere else, and the style says how far its middle is below
+   the middle of the box (--ab-kbd-face-offset, a slot: the values below are what each style would set). */
 :where([data-center="on"]) :where(.kbd) {
-  padding-block: calc((1lh - 1cap) / 2);
+  --ab-private-kbd-shift: var(--ab-kbd-face-offset, 0px);
+
+  padding-block: calc((1lh - 1cap) / 2 + var(--ab-private-kbd-shift))
+    calc((1lh - 1cap) / 2 - var(--ab-private-kbd-shift));
+}
+/* No edge: the face is the whole box, whose bottom edge is thicker. */
+:where(:is([data-style="clay"], [data-style="jelly"], [data-style="skeuo"]) .kbd) {
+  --ab-kbd-face-offset: calc((var(--ab-border-width-strong) - var(--ab-border-width)) / 2);
+}
+/* A lip inside the box, 2px at the bottom (neumorphism/patches/kbd.css): the face ends above it. */
+:where([data-style="neumorphism"] .kbd) {
+  --ab-kbd-face-offset: calc((var(--ab-border-width-strong) - var(--ab-border-width)) / 2 - 1px);
 }
 :where([data-center="on"]) :where(.tooltip) {
   padding-block: calc(var(--ab-tooltip-padding-block) + (1lh - 1cap) / 2);
@@ -119,4 +133,12 @@
   background-color: var(--ab-color-base-100);
   box-shadow: var(--ab-elevation-2);
   font-size: var(--ab-text-sm);
+}
+/* On a narrow screen a floating panel would cover what has focus: there it sits at the end of the page. */
+@media (width < 48rem) {
+  .center-switch {
+    position: static;
+    inline-size: fit-content;
+    margin: var(--ab-gap-section);
+  }
 }
