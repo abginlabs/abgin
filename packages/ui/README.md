@@ -18,6 +18,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/modal`, `@abgin/ui/drawer` | Invoker command and `closedby` compatibility, with focus return after dismissal | the document, once |
 | `@abgin/ui/sheet` | Drag a sheet up to full height and down to close, `setExpanded(sheet)`, and `abgin:sheet` events, with the compatibility of the modal | the document, once |
 | `@abgin/ui/toast` | `createToaster(scope, options)` | created |
+| `@abgin/ui/theme-switch` | The light and dark switch: follows the system until you choose, remembers the choice, `restoreTheme()` for no flash on load, and `abgin:theme` events | a button or checkbox with `data-theme-switch` |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 
 ```ts

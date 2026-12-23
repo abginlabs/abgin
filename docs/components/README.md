@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 43 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 49 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -126,6 +126,7 @@ is `@abgin/css/components.json`.
 | [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/styles/glass/stepper.css`, and `@abgin/ui/stepper` |
+| [Swap](swap.md) | `swap`, `swap-theme` | `@abgin/css/components/swap.css`, `@abgin/styles/glass/swap.css` for the light that crosses it, and `@abgin/ui/theme-switch` for the light and dark switch |
 | [Swipe actions](swipe.md) | `swipe` | `@abgin/css/components/swipe.css`, and `@abgin/ui/swipe` for a mouse drag |
 | [Command palette](command.md) | `command` | `@abgin/css/components/command.css`, `@abgin/styles/glass/command.css`, and `@abgin/ui/command` to search |
 | [Tile](tile.md) | `tile`, `tile-group` | `@abgin/css/components/tile.css` |

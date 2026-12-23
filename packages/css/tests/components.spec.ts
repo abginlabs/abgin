@@ -101,6 +101,7 @@ const OPTIONAL = [
   "stat",
   "stepper",
   "steps",
+  "swap",
   "swipe",
   "tabbar",
   "tile",
@@ -163,8 +164,9 @@ describe("the component registry (D-88)", () => {
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
       // Display text is no surface, but its letters turn into glass; nor is a knob, but its cap turns into a lens. A
       // calendar and a tree on the page itself get the opaque fill of a region in glass. Buttons in a field get a fill that shows
-      // on it. The looks of a field (field.css) turn the solo ones into slabs of glass.
-      if (["calendar", "display-text", "field", "input-group", "knob", "tree"].includes(c.name))
+      // on it. The looks of a field (field.css) turn the solo ones into slabs of glass. A swap is no surface either, but
+      // in glass a band of light crosses it as it turns on.
+      if (["calendar", "display-text", "field", "input-group", "knob", "swap", "tree"].includes(c.name))
         expect(glassOf(c), c.name).toBe(`glass/${c.name}.css`);
       else if (c.surfaces.length === 0) expect(glassOf(c), c.name).toBeNull();
       else {
@@ -187,7 +189,7 @@ describe("the component registry (D-88)", () => {
     for (const c of components) expect(manifest.components[c.name]?.classes, c.name).toEqual(classes(c));
   });
 
-  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the buttons in a field, and the groups that get a region", () => {
+  it("gives a glass file to surfaces only, to the group whose corners glass rules reset, to display text, the knob, the swap's light, the buttons in a field, and the groups that get a region", () => {
     const withGlass = components.filter((c) => glassOf(c) !== null).map((c) => c.name);
     expect(withGlass).toEqual([
       "appbar",
@@ -218,6 +220,7 @@ describe("the component registry (D-88)", () => {
       "sheet",
       "sidebar",
       "stepper",
+      "swap",
       "tabbar",
       "tabs",
       "toast",

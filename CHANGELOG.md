@@ -34,6 +34,21 @@
   carousel's glass file. A component keeps a look of its own only for what is not a button by role, such as a day, a
   tab or a menu item.
 
+### Swap and the light and dark switch
+
+- A swap (`swap.css`): two pieces in one place, such as a menu icon and a close icon, play and pause, or "Follow" and
+  "Following", and one turns into the other when the button they sit in changes. It reads `aria-pressed`,
+  `aria-expanded` or a checkbox, needs no script, and keeps the button's name and size. Any icon set works. Each style
+  moves it its own way: Standard turns the pieces, Glass brings them in and out of focus with a band of light, Clay
+  and Jelly squash and spring them, Neumorphism sinks and raises them, and Skeuo rolls them on a drum and lights a
+  lamp. See [the page](docs/components/swap.md).
+- `swap-theme` sets a sun below the edge while a moon rises, for the light and dark switch.
+- `@abgin/ui/theme-switch`: a button or a checkbox with `data-theme-switch` switches between the light and the dark
+  theme of its family (`clay` and `clay-dark`), of the page or of one region. It follows the system until you choose,
+  remembers the choice, and sends `abgin:theme`. `restoreTheme()`, or the short script on the swap page, puts the
+  choice on the page before its first frame.
+- The playground draws its icons with the free Hugeicons set, through `@abgin/icons`.
+
 ### Tooltip
 
 - A tooltip has an arrow that is part of its box and points at the middle of its control, on any side:
