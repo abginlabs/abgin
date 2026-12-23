@@ -29,13 +29,13 @@
     "secondary": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.318, 0.054, 170]
+        "components": [0.742, 0.109, 164.8]
       }
     },
     "secondary-content": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.99, 0.01, 170]
+        "components": [0.21, 0.032, 169.8]
       }
     },
     "accent": {
