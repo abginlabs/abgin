@@ -1,0 +1,17 @@
+{
+  "name": "countdown",
+  "base": "countdown",
+  "category": "data",
+  "native": "a <div role=\"timer\"> with a part for each unit: its number and its word",
+  "optional": true,
+  "javascript": "optional",
+  "module": "@abgin/ui/countdown",
+  "parts": ["unit", "value", "digit", "text", "label"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"]
+  },
+  "exceptions": {
+    "color": "The numbers take the colors of the surface they sit on."
+  },
+  "surfaces": []
+}

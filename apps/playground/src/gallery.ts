@@ -12,6 +12,7 @@ import { DENSITIES, SHAPES } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { startLook } from "@abgin/styles/look";
 import { autoInit } from "@abgin/ui/auto";
+import { countdown } from "@abgin/ui/countdown";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
 import { drawHugeicons } from "./hugeicons.ts";
@@ -948,8 +949,20 @@ const startLooks = (): void => {
     startLook(form);
   }
 };
-startLooks();
-new MutationObserver(startLooks).observe(sections, { childList: true, subtree: true });
+// A countdown counts to two days, five hours and a quarter from when the page opened.
+const countdownEnd = new Date(Date.now() + ((2 * 24 + 5) * 3600 + 17 * 60 + 42) * 1000).toISOString();
+const startCountdowns = (): void => {
+  for (const clock of sections.querySelectorAll<HTMLElement>(".countdown[data-countdown-to]")) {
+    if (!clock.dataset["countdownTo"]) clock.dataset["countdownTo"] = countdownEnd;
+    countdown.mount(clock);
+  }
+};
+const startScripts = (): void => {
+  startLooks();
+  startCountdowns();
+};
+startScripts();
+new MutationObserver(startScripts).observe(sections, { childList: true, subtree: true });
 void autoInit(scope).ready.then(() => {
   root.dataset["ready"] = "true";
   // The address may name a component: go there once the page is drawn.
