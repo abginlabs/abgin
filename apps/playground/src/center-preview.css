@@ -1,5 +1,6 @@
 /* A preview, in the playground only: one-line labels centered by their letters, not by the font's line box.
-   Turned on with ?center=on in the gallery (the Before / After switch at the bottom). Without it nothing here applies.
+   The gallery opens with it on; ?center=off (the Before / After switch at the bottom) shows the labels as today.
+   Without the gallery's mark on the root nothing here applies.
 
    Why: a font keeps room above its capitals and below its baseline, and the two are not the same. Segoe UI, the
    system font on Windows, keeps more above, so a label centered by its line box sits low (1px at 14px, 2.4px at 20px);
@@ -22,7 +23,7 @@
       .avatar,
       .calendar-day,
       .menu-item
-    ):not(:has(> :not(input[type="checkbox"], input[type="radio"]))):not(
+    ):not(:has(> :not(input[type="checkbox"], input[type="radio"], b, i, strong, em))):not(
       [aria-busy="true"],
       .btn-external,
       .btn-copy,
@@ -66,30 +67,49 @@
 
 /* 3. A part with an icon, a count or another element next to its text stays flex; there the text needs its own
    element to be trimmed: a span (or .btn-label). It gives the trimmed room back as padding, so the span stays as tall
-   as its line and a label that cuts long text with an ellipsis does not cut tails or accents. */
-:where([data-center="on"])
-  :where(.btn, .chip, .tab, .segmented-item, .pagination li > :is(a, button), .menu-item)
-  > :where(span:not([class]), .btn-label):not(:has(> *)) {
+   as its line and a label that cuts long text with an ellipsis does not cut tails or accents. The words of a careful
+   button (.btn-say) and of a swap are stacked in one place, so each of them is trimmed alike. Text hidden for screen readers sits out
+   of the flow and does not count. */
+:where(
+  [data-center="on"]
+    :is(.btn, .chip, .tab, .segmented-item, .pagination li > :is(a, button), .menu-item, .avatar)
+    > :is(span:not([class]), .btn-label, .combobox-chip-text):not(:has(> :not(.visually-hidden))),
+  [data-center="on"] .btn-say > :not(:has(> :not(.visually-hidden))),
+  [data-center="on"] .btn .swap > span:not(:has(> *))
+) {
   padding-block: calc((1lh - 1cap) / 2);
   text-box: trim-both cap alphabetic;
+}
+/* A label is a grid so it can take a second line; a grid can't be trimmed, so one with a single line is a block. */
+:where([data-center="on"] .btn > .btn-label:not(:has(> :not(.visually-hidden)))) {
+  display: block;
 }
 
 /* 4. An icon at the edge looks farther in than text with the same padding: its box is its whole height, while the
    letters have room above the capitals. It gets the padding less half the room of the line, so the space outside the
    icon comes nearer the space above and below it. The padding follows the density dial, so this does too. Only
-   where the icon is clearly at an edge: with text alone next to it the icon is the first and the last element. */
-:where([data-center="on"]) :where(.btn:not(.btn-circle, .btn-square)):has(> svg:first-child:not(:last-child)) {
+   where the icon is clearly at an edge: with text alone next to it the icon is the first and the last element. A
+   button that folds to its icon in a narrow place takes this only while it is wide, with the fold's own query. */
+:where([data-center="on"] .btn:not(.btn-circle, .btn-square, .btn-fold):has(> svg:first-child:not(:last-child))) {
   padding-inline-start: calc(var(--ab-btn-padding) - (1lh - 1em) / 2);
 }
-:where([data-center="on"]) :where(.btn:not(.btn-circle, .btn-square)):has(> svg:last-child:not(:first-child)) {
+:where([data-center="on"] .btn:not(.btn-circle, .btn-square, .btn-fold):has(> svg:last-child:not(:first-child))) {
   padding-inline-end: calc(var(--ab-btn-padding) - (1lh - 1em) / 2);
+}
+@container (inline-size >= 30rem) {
+  :where([data-center="on"] .btn-fold:not(.btn-circle, .btn-square):has(> svg:first-child:not(:last-child))) {
+    padding-inline-start: calc(var(--ab-btn-padding) - (1lh - 1em) / 2);
+  }
+  :where([data-center="on"] .btn-fold:not(.btn-circle, .btn-square):has(> svg:last-child:not(:first-child))) {
+    padding-inline-end: calc(var(--ab-btn-padding) - (1lh - 1em) / 2);
+  }
 }
 
 /* The switch itself. */
 .center-switch {
   position: fixed;
   inset-block-end: var(--ab-gap-section);
-  inset-inline-end: var(--ab-gap-section);
+  inset-inline-start: var(--ab-gap-section);
   z-index: 2000;
   display: flex;
   align-items: center;
