@@ -71,6 +71,11 @@ shows only once the choice has changed, and it needs no script: the form resets 
 
 A reset chip works in a `chip-group` of checkboxes too.
 
+The browser brings the chip you move to with the arrow keys into view. Safari leaves one that is already partly in view
+where it is, so its end can stay cut off. `@abgin/ui/chip-filter`, which `autoInit` starts by itself, brings the whole
+chosen chip into view, in the row only: smoothly, or at once with reduced motion, and from right to left too. The row
+works without it.
+
 A picture or an [avatar](avatar.md) at the start of a chip shrinks to fit and hugs the round end. An
 [icon](icon.md) takes the size of the text.
 

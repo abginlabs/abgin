@@ -94,7 +94,7 @@ is `@abgin/css/components.json`.
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
 | [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons, which are [buttons](button.md) |
 | [Chat](chat.md) | `chat` | `@abgin/css/components/chat.css`, with [avatars](avatar.md) for the pictures |
-| [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css` |
+| [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css`, and `@abgin/ui/chip-filter` for a row of filters |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
 | [Combobox](combobox.md) | `combobox` | `@abgin/css/components/combobox.css`, `@abgin/styles/glass/combobox.css`, and `@abgin/ui/combobox` for a list in the look of the page |
 | [Code entry](code-entry.md) | `code-entry` | `@abgin/css/components/code-entry.css`, and `@abgin/ui/code-entry` to ring the box the next digit goes in |
