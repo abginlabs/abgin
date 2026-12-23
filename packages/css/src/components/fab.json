@@ -4,6 +4,7 @@
   "category": "actions",
   "native": "<button> or <a>, with the btn class",
   "optional": true,
+  "parts": ["icon", "dial", "action"],
   "modifiers": {
     "own": ["start"]
   },

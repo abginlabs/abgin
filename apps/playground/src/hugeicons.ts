@@ -4,12 +4,16 @@
 
 import { createIconSet, hugeicons } from "@abgin/icons";
 import {
+  Camera01Icon,
   Cancel01Icon,
   FavouriteIcon,
   Menu01Icon,
+  Mic01Icon,
   Moon02Icon,
+  NoteEditIcon,
   PauseIcon,
   PlayIcon,
+  PlusSignIcon,
   Sun03Icon,
   VolumeHighIcon,
   VolumeMute02Icon,
@@ -17,12 +21,16 @@ import {
 
 const set = createIconSet({
   icons: {
+    Camera01Icon,
     Cancel01Icon,
     FavouriteIcon,
     Menu01Icon,
+    Mic01Icon,
     Moon02Icon,
+    NoteEditIcon,
     PauseIcon,
     PlayIcon,
+    PlusSignIcon,
     Sun03Icon,
     VolumeHighIcon,
     VolumeMute02Icon,
