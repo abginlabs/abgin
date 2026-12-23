@@ -59,7 +59,18 @@ test.describe("documentation with JavaScript disabled", () => {
     for (const selector of [".code-block", ".kbd-group", ".menu-item", ".table-scroll", ".prose", ".background"]) {
       expect(css).toContain(selector);
     }
-    expect(css).not.toMatch(/backdrop-filter|--ab-optics-|\.(?:drawer|tabs-list|tooltip)\b/);
+    expect(css).not.toMatch(/--ab-optics-|\.(?:drawer|tabs-list|tooltip)\b/);
+    // The only blur in the stylesheet is a read of a surface's blur slot, with nothing to fall back to.
+    for (const [declaration] of css.matchAll(/backdrop-filter:[^;}]*/g))
+      expect(declaration).toMatch(/^backdrop-filter:\s*var\(--ab-surface-[a-z]+-backdrop,\s*\)$/);
+    // No glass: nothing on the page blurs what is behind it. A card reads the blur slot of the Look Contract, which is
+    // empty in Standard, so the property is in the stylesheet; what it draws is checked, on every element.
+    const blurred = await page.evaluate(() =>
+      [...document.querySelectorAll("*")]
+        .filter((el) => getComputedStyle(el).backdropFilter !== "none")
+        .map((el) => `${el.localName}.${el.className}: ${getComputedStyle(el).backdropFilter}`),
+    );
+    expect(blurred).toEqual([]);
     expect(requested.map(({ type }) => type)).toEqual(["document", "stylesheet"]);
     expect(requested.every(({ origin }) => origin === new URL(page.url()).origin)).toBe(true);
     await expect(page.locator("canvas, [data-abgin-layer], button")).toHaveCount(0);
