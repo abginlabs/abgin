@@ -21,7 +21,8 @@
   }
 
   /* Hold to confirm: the fill is a bar of LED segments behind the words, lit one by one from the start while the key
-     goes down; full, it latches down with its lamp on. The unlit segments show while it is held. */
+     goes down; full, it latches down with its lamp on. The unlit segments show while it is held. Busy, done and
+     failed show their mark in place of the bar, as on any button. */
   [data-style="skeuo"] .btn.btn-hold {
     --sk-leds: 8;
     --ab-btn-transform: none;
@@ -35,7 +36,7 @@
     --sk-height: 0;
     --sk-lit: 1;
   }
-  [data-style="skeuo"] .btn-hold:has(> .btn-say)::before {
+  [data-style="skeuo"] .btn-hold:has(> .btn-say):not([data-feedback])::before {
     inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
     --ab-btn-hold-before-radius: calc(var(--ab-space) * 0.5);
     mask: repeating-linear-gradient(
@@ -54,7 +55,7 @@
     );
   }
   /* Lit, in steps: whole segments only. */
-  [data-style="skeuo"] .btn-hold:has(> .btn-say)::before {
+  [data-style="skeuo"] .btn-hold:has(> .btn-say):not([data-feedback])::before {
     --sk-on: calc((1 - round(down, var(--ab-private-hold) * var(--sk-leds), 1) / var(--sk-leds)) * 100%);
 
     background-color: color-mix(
