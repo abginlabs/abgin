@@ -16,6 +16,10 @@ export default {
     "property-disallowed-list": physical,
     "declaration-property-value-disallowed-list": { "text-align": ["left", "right"], float: ["left", "right"] },
     "color-no-invalid-hex": true,
+    // Every color is oklch() (AGENTS.md); keywords such as transparent and currentColor stay.
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb"],
     "declaration-block-no-duplicate-properties": [true, { ignore: ["consecutive-duplicates-with-different-values"] }],
     "property-no-unknown": [true, { ignoreProperties: ["text-size-adjust"] }],
     // A style names a role, :--control, which the styles build turns into the components that have it.
