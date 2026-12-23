@@ -1,0 +1,18 @@
+// The light and dark switch (src/theme-switch.ts): the light and the dark theme of a family. The switch itself, the
+// system setting, the memory and the event are tested in a browser, in tests/browser/swap.e2e.ts.
+
+import { describe, expect, it } from "vitest";
+import { themePair } from "../src/theme-switch.ts";
+
+describe("the light and dark theme of a family", () => {
+  it("is light and dark for the built-in themes, for auto, and for a page with none", () => {
+    for (const theme of [null, "auto", "light", "dark"])
+      expect(themePair(theme), String(theme)).toEqual(["light", "dark"]);
+  });
+
+  it("is the family and its -dark for a theme of its own", () => {
+    expect(themePair("clay")).toEqual(["clay", "clay-dark"]);
+    expect(themePair("clay-dark")).toEqual(["clay", "clay-dark"]);
+    expect(themePair("brand-night")).toEqual(["brand-night", "brand-night-dark"]);
+  });
+});
