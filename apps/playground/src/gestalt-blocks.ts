@@ -565,6 +565,93 @@ const POINTED = `<div class="toolbar" role="toolbar" aria-label="Page">
 </div>
 <span class="tooltip tooltip-open" role="tooltip" popover="manual" id="tip-bell" data-placement="inline-end center">Three new since this morning</span>`;
 
+/** A conversation: the messages of one person sit close as one shape, and the runs stand apart. Your own are on the
+    other side, in the main color, and not only by their color. */
+const CHAT = `<ol class="chat" aria-label="Messages with Sara">
+  <li class="chat-group">
+    <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Sara Ahmadi">SA</span>
+    <div class="chat-stack">
+      <p class="chat-meta"><span class="chat-name">Sara</span> <time class="chat-time" datetime="09:41">09:41</time></p>
+      <p class="chat-bubble">Are we still on for lunch?</p>
+      <p class="chat-bubble">The new place by the river.</p>
+    </div>
+  </li>
+  <li class="chat-group chat-mine">
+    <div class="chat-stack">
+      <p class="chat-meta"><time class="chat-time" datetime="09:43">09:43</time></p>
+      <p class="chat-bubble">Yes, one o'clock.</p>
+      <p class="chat-bubble">I'll book a table.</p>
+    </div>
+  </li>
+</ol>`;
+
+/** A countdown as the page writes it before its script runs: each number on its wheels, and in words. Each number
+    sits close to its word; the units stand apart. */
+const wheels = (value: number): string =>
+  Array.from(
+    String(value).padStart(2, "0"),
+    (digit) => `<span class="countdown-digit" style="--ab-countdown-digit: ${digit}" aria-hidden="true"></span>`,
+  ).join("");
+const tile = (value: number, word: string): string =>
+  `<span class="countdown-unit"><span class="countdown-value">${wheels(value)}<span class="countdown-text">${String(value)}</span></span>
+    <span class="countdown-label">${word}</span></span>`;
+const COUNTDOWN = `<div class="countdown" role="timer" aria-label="The sale ends in">
+  ${tile(2, "days")}${tile(5, "hours")}${tile(17, "minutes")}${tile(42, "seconds")}
+</div>`;
+
+/** A look switcher: three choices, each a group with its title, the groups apart. */
+const LOOK_SWITCH = `<form class="look-switch" aria-label="Look">
+  <fieldset class="field">
+    <legend class="field-label">Style</legend>
+    <div class="chip-group">${options("chip", "radio", "g-look-style", ["Standard", "Glass", "Clay"])}</div>
+  </fieldset>
+  <fieldset class="field">
+    <legend class="field-label">Colors</legend>
+    <div class="chip-group">
+      <label class="chip"><input type="radio" name="g-look-colors" checked /> <span class="look-switch-swatch"></span> Abgineh</label>
+      <label class="chip"><input type="radio" name="g-look-colors" /> <span class="look-switch-swatch" style="--ab-look-switch-main: oklch(55% 0.15 250); --ab-look-switch-page: oklch(97% 0.01 250)"></span> Sadaf</label>
+    </div>
+  </fieldset>
+  <fieldset class="field">
+    <legend class="field-label">Light or dark</legend>
+    <div class="look-switch-mode">
+      <button type="button" class="btn btn-circle btn-ghost" aria-pressed="false" aria-label="Dark">
+        <span class="swap swap-theme" aria-hidden="true">${icon("sun-03")}${icon("moon-02")}</span></button>
+      <label class="field-inline"><input class="toggle" type="checkbox" role="switch" switch /><span class="field-label">Same as the device</span></label>
+    </div>
+  </fieldset>
+</form>`;
+
+/** Who is online: each status has its own shape as well as its color, beside its word and on an avatar. */
+const status = (name: string, initials: string, kind: string, word: string): string =>
+  `<span class="indicator indicator-circle indicator-bottom">
+    <span class="avatar" role="img" aria-label="${name}, ${word.toLowerCase()}">${initials}</span>
+    <span class="indicator-item status status-${kind}" aria-hidden="true"></span></span>`;
+const STATUSES = `<div class="stack">
+  <div class="stack stack-horizontal" role="group" aria-label="Team">
+    ${status("Sara Ahmadi", "SA", "online", "Online")}${status("Arash Karimi", "AK", "busy", "Busy")}
+    ${status("Mina Rahimi", "MR", "away", "Away")}${status("Nima Jafari", "NJ", "offline", "Offline")}
+  </div>
+  <div class="stack stack-horizontal">${["Online", "Busy", "Away", "Offline"]
+    .map((word) => `<span><span class="status status-${word.toLowerCase()}" aria-hidden="true"></span> ${word}</span>`)
+    .join("")}</div>
+</div>`;
+
+/** A row of filters: the chosen one has a check as well as its color, and the reset shows once the row has changed. */
+const FILTER_ROW = `<form><fieldset class="chip-filter"><legend class="visually-hidden">Show</legend>
+  <label class="chip"><input type="radio" name="g-filter" checked /> All</label>
+  <label class="chip"><input type="radio" name="g-filter" /> Unread</label>
+  <label class="chip"><input type="radio" name="g-filter" /> Starred</label>
+  <button type="reset" class="chip chip-reset">Clear</button>
+</fieldset></form>`;
+
+/** The same picture cut to shapes: the edge of the picture is the shape, with no frame around it. */
+const PICTURE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23f6b26b'/%3E%3Ccircle cx='78' cy='46' r='16' fill='%23fff4d6'/%3E%3Cpath d='M0 82 34 56l26 20 22-14 38 26v32H0Z' fill='%23557a8c'/%3E%3C/svg%3E";
+const CUTOUTS = `<div class="stack stack-horizontal">${["circle", "squircle", "flower", "arch"]
+  .map((shape) => `<img class="cutout cutout-${shape}" src="${PICTURE}" alt="Hills at sunset, ${shape}" width="64" />`)
+  .join("")}</div>`;
+
 const AVATARS = `<div class="avatar-group" role="group" aria-label="Reviewers">
   <span class="avatar avatar-primary" role="img" aria-label="Arash Karimi">AK</span>
   <span class="avatar avatar-accent" role="img" aria-label="Sara Ahmadi">SA</span>
@@ -910,6 +997,9 @@ export const BLOCKS: readonly Block[] = [
       ["Groups in a toolbar", GROUPED_TOOLBAR],
       ["Groups in a sidebar", SIDEBAR],
       ["Choices, and the way out", ACTIONS],
+      ["A conversation", CHAT],
+      ["A countdown: each number with its word", COUNTDOWN],
+      ["Three choices of a look", LOOK_SWITCH],
     ],
   },
   {
@@ -919,6 +1009,7 @@ export const BLOCKS: readonly Block[] = [
     look: "Everything chosen says so in one way, and “on” can't be read as “off”. Danger looks like danger in every component. You can tell a field to read from one that is off.",
     parts: [
       ["Chosen", CHOSEN],
+      ["A row of filters", FILTER_ROW],
       ["On and off", ON_OFF],
       ["A chosen row or day", CHOSEN_ROWS],
       ["Where you are", HERE],
@@ -926,6 +1017,7 @@ export const BLOCKS: readonly Block[] = [
       ["To type in, to read, and off", CLOSED],
       ["Disabled", DISABLED],
       ["New", UNREAD],
+      ["Who is online", STATUSES],
     ],
   },
   {
@@ -1016,6 +1108,7 @@ export const BLOCKS: readonly Block[] = [
         `<div class="stack">${FOLDED(false)}${FOLDED(true)}</div>`,
       ],
       ["A card with a message in it", STORAGE],
+      ["Pictures cut to a shape, with no frame", CUTOUTS],
       [
         "Questions",
         accordion(
