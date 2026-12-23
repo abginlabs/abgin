@@ -274,21 +274,19 @@ export function watchOverlays(root: Root, scope: Scope, watch: OverlayWatch): vo
  * popover, it opens right after, unless `scope` was disposed by then.
  */
 export function openFrom(overlay: HTMLElement, source: HTMLElement, scope?: Scope): void {
-  if (overlay.matches(":popover-open")) return;
+  // Browsers without the option ignore it; they find the control by `popovertarget`.
+  const show = (): void => {
+    if (!scope?.disposed && overlay.isConnected && source.isConnected && !overlay.matches(":popover-open"))
+      overlay.showPopover({ source });
+  };
   try {
-    // Browsers without the option ignore it; they find the control by `popovertarget`.
-    overlay.showPopover({ source });
+    show();
   } catch (error) {
     // Asked while the browser shows another popover: showing a menu closes an open one and gives focus back to what
     // opened it, and that focus can ask for a tooltip. It opens once the other one is open: in a task of its own, since
     // the browser is still inside that showing when it runs the scripts that the focus called.
-    const view = overlay.ownerDocument.defaultView;
-    if (!(error instanceof DOMException && error.name === "InvalidStateError") || !overlay.isConnected || !view)
-      throw error;
-    view.setTimeout(() => {
-      if (!scope?.disposed && overlay.isConnected && source.isConnected && !overlay.matches(":popover-open"))
-        overlay.showPopover({ source });
-    }, 0);
+    if ((error as DOMException).name !== "InvalidStateError") throw error;
+    setTimeout(show);
   }
 }
 
