@@ -1,0 +1,14 @@
+{
+  "name": "swap",
+  "base": "swap",
+  "category": "actions",
+  "native": "two pieces in a <button> with aria-pressed or aria-expanded, or beside a checkbox in a <label>",
+  "optional": true,
+  "parts": ["theme"],
+  "modifiers": {},
+  "exceptions": {
+    "color": "It takes the color of the control it sits in.",
+    "size": "It takes the size of the control it sits in: its icons are an icon's size, its words the control's text."
+  },
+  "surfaces": []
+}
