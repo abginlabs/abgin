@@ -1,7 +1,7 @@
 // Every event the behaviors send (docs/LOOK_CONTRACT.md, section 7, rule 6), in one typed list. Each one bubbles, and its
-// detail is the type named here. For TypeScript, import the list once and `addEventListener` knows each event:
+// detail is the type named here. For TypeScript, add one empty type import of the module "@abgin/ui/events" to your
+// code, and `addEventListener` knows each event:
 //
-//   import type {} from "@abgin/ui/events";
 //   table.addEventListener("abgin:rows", (event) => event.detail.sort);
 //
 // It is types only: nothing of it reaches a page. A unit test (packages/ui/tests/events.spec.ts) checks it against what

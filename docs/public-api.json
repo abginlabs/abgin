@@ -2236,7 +2236,7 @@
     },
     {
       "name": "data-style",
-      "values": "`standard`, `glass`, or the name of a loaded pack"
+      "values": "`standard`, `glass`, `neumorphism`, `clay`, `jelly`, `skeuo`, or the name of a loaded style"
     },
     {
       "name": "data-shape",
@@ -3481,6 +3481,8 @@
     "--ab-surface-container-edge",
     "--ab-surface-container-fill",
     "--ab-surface-container-shadow",
+    "--ab-surface-control-backdrop",
+    "--ab-surface-control-fill",
     "--ab-surface-control-shadow",
     "--ab-surface-control-shadow-pressed",
     "--ab-surface-field-backdrop",
