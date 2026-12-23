@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss } from "../scripts/build.ts";
@@ -51,6 +51,8 @@ describe("the theme file and its schema", () => {
         "$schema",
         "name",
         "label",
+        "native",
+        "description",
         "version",
         "default",
         "extends",
@@ -356,6 +358,41 @@ describe("the styles keep their own floors", () => {
     const tokens = buildCss().files.get("tokens.css") ?? "";
     expect(tokens).toContain(
       "--ab-radius-control: calc(max(var(--ab-theme-radius-control, .5rem), .5rem * var(--ab-style-radius-floor, 0)) * var(--ab-roundness, 1));",
+    );
+  });
+});
+
+describe("the ready-made themes", () => {
+  const dir = join(import.meta.dirname, "..", "themes");
+  const files = readdirSync(dir).filter((name) => name.endsWith(".theme.json"));
+
+  it("are theme files the checker takes, each with both modes complete", () => {
+    expect(files.length).toBe(19);
+    for (const name of files) {
+      const { file, problems } = checkThemeFile(JSON.parse(readFileSync(join(dir, name), "utf8")));
+      expect(problems, name).toEqual([]);
+      for (const mode of ["light", "dark"] as const) {
+        const colors = file?.[mode];
+        expect(
+          Object.keys(colors || {}).filter((key) => (COLOR_KEYS as readonly string[]).includes(key)).length,
+          `${name} ${mode}`,
+        ).toBe(24);
+      }
+    }
+  });
+
+  it("are a start for a theme of your own", () => {
+    const themes = Object.fromEntries(
+      files.map((name) => [
+        name.slice(0, -".theme.json".length),
+        JSON.parse(readFileSync(join(dir, name), "utf8")) as ThemeFile,
+      ]),
+    );
+    const theme = resolveThemeFile({ name: "my-sadaf", extends: "sadaf", radius: { box: "1.5rem" } }, data, { themes });
+    expect(theme.problems).toEqual([]);
+    expect(theme.styles.clay?.light?.values.get("--ab-color-primary")).toBeDefined();
+    expect(themeFileCss({ name: "my-sadaf", extends: "sadaf" }, data, { themes, skipStyles: ["clay"] })).not.toContain(
+      '[data-style="clay"]',
     );
   });
 });

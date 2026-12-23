@@ -82,6 +82,10 @@ export interface ThemeFile extends ThemeDials {
   readonly $schema?: string;
   readonly name: string;
   readonly label?: string;
+  /** The name in its own language and script, such as صدف for Sadaf, for a page that shows both. */
+  readonly native?: string;
+  /** What the theme is, in a sentence, for a page that lists themes. */
+  readonly description?: string;
   readonly version?: 1;
   /** The page's theme without data-theme: it takes the place of the built-in light and dark themes. */
   readonly default?: boolean;
@@ -139,6 +143,8 @@ const TOP = new Set([
   "$schema",
   "name",
   "label",
+  "native",
+  "description",
   "version",
   "default",
   "extends",
@@ -194,6 +200,8 @@ export function checkThemeFile(input: unknown): { file: ThemeFile | null; proble
     );
   if (input["label"] !== undefined && (typeof input["label"] !== "string" || !input["label"].trim()))
     add("label", 'is the name people see, as text, such as "Ocean"');
+  for (const key of ["native", "description"])
+    if (input[key] !== undefined && typeof input[key] !== "string") add(key, "is text");
   if (input["version"] !== undefined && input["version"] !== 1)
     add("version", `${quote(input["version"])} is not a version: 1 is the only one`);
   if (input["default"] !== undefined && typeof input["default"] !== "boolean") add("default", "is true or false");
@@ -405,14 +413,12 @@ function across(color: Oklch, to: Mode): Oklch {
   return fitGamut({ ...color, l: color.l >= 0.8 ? color.l : Math.min(color.l, 0.5) });
 }
 
-function lineValue(value: string): string {
+/** A line's color as CSS: another color of the theme, with how much of it shows (`primary 13%`), or a color as given. */
+export function lineValue(value: string): string {
   const reference = LINE_REFERENCE.exec(value.trim());
-  if (reference?.[1]) {
-    const token = `var(--ab-color-${reference[1]})`;
-    return reference[2] ? `color-mix(in oklch, ${token} ${reference[2]}%, transparent)` : token;
-  }
-  const color = parseColor(value);
-  return color ? formatOklch(color) : value;
+  if (!reference?.[1]) return value.trim();
+  const token = `var(--ab-color-${reference[1]})`;
+  return reference[2] ? `color-mix(in oklch, ${token} ${reference[2]}%, transparent)` : token;
 }
 
 /** The tokens and other values of one mode: the built-in theme with what the file asks for, and what follows from it. */

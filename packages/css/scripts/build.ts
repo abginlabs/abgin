@@ -46,7 +46,7 @@ import {
   type Token,
   type TokenSet,
 } from "./tokens.ts";
-import { familiesOf, familyCss, readThemes, type ThemeFamily } from "./themes.ts";
+import { familyCss, readFamilies, type ThemeFamily } from "./themes.ts";
 import { freeOf, pseudoUse } from "./pseudo.ts";
 
 export const LAYERS = "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;";
@@ -179,8 +179,7 @@ export function loadTokens(): TokenModel {
       problems.push(`preset ${preset} declares optics ${opticsOf(preset)}; expected ${referenceOptics}`);
   }
   if (problems.length) throw new Error(`Token validation failed:\n- ${problems.join("\n- ")}`);
-  const named = readThemes(join(TOKENS, "themes"), readTokenFile(join(TOKENS, "reference.tokens.json")));
-  return { system, material, themes, families: familiesOf(named, join(TOKENS, "themes")), rules };
+  return { system, material, themes, families: readFamilies(join(ROOT, "themes")), rules };
 }
 
 function declarations(set: TokenSet, filter: (t: Token) => boolean = () => true): string {
@@ -856,7 +855,7 @@ export function buildCss(): BuildOutput {
   files.set("tokens.css", file(tokens.all));
   files.set("themes/light.css", file(tokens.light));
   files.set("themes/dark.css", file(tokens.dark));
-  // The other themes, one DTCG file each in tokens/themes, by family: a light one and its dark one (scripts/themes.ts).
+  // The other themes, one theme file each in themes/, as a family: a light one and its dark one (scripts/themes.ts).
   const [light, dark] = model.themes as [ThemeTokens, ThemeTokens];
   const themeProblems: string[] = [];
   for (const family of model.families)

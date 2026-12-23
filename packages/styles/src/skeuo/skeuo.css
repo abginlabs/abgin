@@ -149,7 +149,7 @@
     background-attachment: fixed;
   }
 
-  /* Skeuo's own colors are the simin theme (@abgin/css, tokens/themes/simin.tokens.json and simin-dark): the build
+  /* Skeuo's own colors are the simin theme (@abgin/css, themes/simin.theme.json, its styles.skeuo): the build
      puts them here. A Skeuo region takes them by itself while its theme is a built-in one (light, dark, auto) or
      Skeuo's; with any other theme, that theme's colors make the hardware. The --sk- values are the hardware of
      these colors, exact. */

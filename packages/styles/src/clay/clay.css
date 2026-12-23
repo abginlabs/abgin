@@ -148,7 +148,7 @@
       );
   }
 
-  /* Clay's own colors are the sadaf theme (@abgin/css, tokens/themes/sadaf.tokens.json and sadaf-dark): the build
+  /* Clay's own colors are the sadaf theme (@abgin/css, themes/sadaf.theme.json, its styles.clay): the build
      puts them here. A Clay region takes them by itself while its theme is a built-in one (light, dark, auto) or
      Clay's; with any other theme, that theme's colors make the clay. The --cl- values are the clay of
      these colors, exact. */
