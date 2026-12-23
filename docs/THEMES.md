@@ -176,7 +176,7 @@ corners by its own roundness and keeps a floor of its own.
 | `border.width` | `1px` to `4px` | `1px` | Lines around fields and groups |
 | `border.strong` | `1px` to `6px` | `2px` | Strong lines |
 | `depth` | `0` to `2` | `1` | How strong shadows are: `0` flat, `2` deep |
-| `noise` | `0` to `1` | `0` | A fine grain over the page |
+| `noise` | `0` to `1` | `0` | A fine grain over the whole page: its background, cards, and buttons. At `1` small text loses about 7% of its contrast |
 | `font.text`, `font.title`, `font.code` | `system`, `rounded`, `serif`, `mono`, or a font list | the style's own | The fonts of text, of titles and headings, and of code and keys |
 | `motion.speed` | `0.8` to `2` | `1` | How fast things move. Reduced motion still turns motion off |
 | `glass.opacity` | `0.2` to `0.95` | `0.55` | How much of the glass is opaque |
