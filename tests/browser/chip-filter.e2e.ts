@@ -29,6 +29,19 @@ const check = (page: Page, name: string) =>
       return { size: parseFloat(after.inlineSize), before: after.order === "-1", words: words.left };
     });
 const reset = (page: Page) => page.locator(".chip-reset");
+/** Starts the script that keeps the chosen chip in view (@abgin/ui/chip-filter), as autoInit does. */
+const follow = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    const { chipFilter } = await import("@abgin/ui/chip-filter");
+    for (const row of document.querySelectorAll<HTMLElement>(".chip-filter")) chipFilter.mount(row);
+  });
+/** Whether the whole chip lies inside the row, to a pixel. */
+const inView = (page: Page, name: string): Promise<boolean> =>
+  page.locator(".chip", { hasText: name }).evaluate((chip) => {
+    const row = chip.parentElement!.getBoundingClientRect();
+    const box = chip.getBoundingClientRect();
+    return box.left >= row.left - 1 && box.right <= row.right + 1;
+  });
 
 test.describe("filter chips", () => {
   test("the row keeps to one line and scrolls sideways when it runs out of room", async ({ page }) => {
@@ -96,21 +109,34 @@ test.describe("filter chips", () => {
 
   test("by keyboard: the arrows move the choice and the row follows; Tab reaches the reset chip", async ({ page }) => {
     await open(page, [CSS.all, CHIP], `<div style="inline-size: 260px">${ROW()}</div>`);
+    await follow(page);
     await page.getByRole("radio", { name: "All" }).focus();
     for (let i = 0; i < KINDS.length - 1; i++) await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("radio", { name: "Places" })).toBeChecked();
-    // The chosen chip is in view.
-    const [row, chip] = await Promise.all([
-      page.locator("#row").boundingBox(),
-      page.locator(".chip", { hasText: "Places" }).boundingBox(),
-    ]);
-    expect(chip!.x + chip!.width).toBeLessThanOrEqual(row!.x + row!.width + 1);
+    // The whole chosen chip is in view, its check grown in.
+    await expect.poll(() => inView(page, "Places")).toBe(true);
     // The reset chip has grown in once the choice changed.
     await expect(reset(page)).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Clear" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("radio", { name: "All" })).toBeChecked();
+  });
+
+  test("from right to left, and at once with reduced motion, the whole chosen chip comes into view", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, [CSS.all, CHIP], `<div style="inline-size: 260px">${ROW('dir="rtl"')}</div>`);
+    await follow(page);
+    await page.getByRole("radio", { name: "All" }).focus();
+    for (let i = 0; i < KINDS.length - 1; i++) {
+      // Down is the next chip in every direction and every browser.
+      await page.keyboard.press("ArrowDown");
+      await expect(page.getByRole("radio", { name: KINDS[i + 1]! })).toBeChecked();
+      // No smooth scroll to wait for: each chosen chip is whole at once.
+      expect(await inView(page, KINDS[i + 1]!)).toBe(true);
+    }
   });
 
   test("a screen reader hears the group by its legend; a hidden reset chip is not there", async ({ page }) => {

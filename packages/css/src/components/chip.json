@@ -14,5 +14,7 @@
     "color": "primary"
   },
   "color": ["content", "ink"],
+  "javascript": "optional",
+  "module": "chip-filter",
   "surfaces": []
 }
