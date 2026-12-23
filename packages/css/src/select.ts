@@ -5,6 +5,10 @@
 // a comment or a string is never missed. The unit is the component: its stylesheet holds its modifiers, so modifiers may
 // be assembled at runtime (`btn-${color}`). What scanning cannot see (names from a database, a CMS, or files that are not
 // passed) must be named in `include`; `checkMarkup()` finds what was missed in rendered pages.
+//
+// Styles and themes are found the same way, by the values a page gives them: `data-style="clay"`, `data-theme="ocean"`,
+// `style: "clay"` in `configure()`, or `setAttribute("data-theme", "ocean")`. Only those reach the selection; a name
+// that comes from elsewhere at run time goes in `languages` or `themes`.
 
 /**
  * A design language pack (D-113): one stylesheet scoped to `[data-style="<name>"]`, and patches for the few components
@@ -40,8 +44,18 @@ export interface ClassManifest {
   >;
   /** The design packs of `@abgin/css`, by name, with paths relative to the package. */
   readonly designs: Readonly<Record<string, DesignPack>>;
+  /** The ready-made themes of `@abgin/css` (`themes.json`), by name, each a light and a dark one. */
+  readonly themes?: Readonly<Record<string, ThemeEntry>>;
   /** Classes of `utilities.css`. */
   readonly utilities: readonly string[];
+}
+
+/** A ready-made theme: `data-theme` takes `light` or `dark`, and `css` holds both, relative to @abgin/css. */
+export interface ThemeEntry {
+  readonly label: string;
+  readonly light: string;
+  readonly dark: string;
+  readonly css: string;
 }
 
 export interface SourceText {
@@ -58,15 +72,20 @@ export interface SelectOptions {
   readonly include?: readonly string[];
   /**
    * The design packs to add, by name, with their patches for the selected components. Standard needs no pack, so `[]`
-   * builds Standard only. Default: every pack of `designs`.
+   * builds Standard only. Default: the packs the sources name as a style (`data-style="clay"`, `style: "clay"`).
    */
   readonly languages?: readonly string[];
   /**
    * Packs from other packages, by name, such as the styles of `@abgin/styles`, Glass among them (the `designs` of its
-   * `styles.json`). Their files are full import paths. `languages` can name them; without `languages`, every pack is
-   * added.
+   * `styles.json`). Their files are full import paths. `languages` can name them; without `languages`, those the
+   * sources name are added.
    */
   readonly designs?: Readonly<Record<string, DesignPack>>;
+  /**
+   * The ready-made themes to add, by name (`clay`, for `clay` and `clay-dark`). `[]` adds none. Default: those the
+   * sources name as a theme (`data-theme="clay-dark"`, `theme: "clay"`). The built-in light and dark are always in.
+   */
+  readonly themes?: readonly string[];
   /** The class prefix of the application, if it uses one (`ab-`). */
   readonly prefix?: string;
 }
@@ -80,6 +99,10 @@ export interface Selection {
   /** Selected components, in the order of the manifest. */
   readonly components: readonly string[];
   readonly utilities: boolean;
+  /** The design packs added, by name. */
+  readonly styles: readonly string[];
+  /** The ready-made themes added, by name. */
+  readonly themes: readonly string[];
   /** Entry points to import, in cascade order: of `@abgin/css` relative to it, of another package in full. */
   readonly files: readonly string[];
   /** Classes found, without the prefix. */
@@ -89,6 +112,12 @@ export interface Selection {
   /** Tokens that look like a class of a component and are none (`btn-primry`). */
   readonly unknown: readonly Finding[];
 }
+
+/**
+ * A value given to a style or a theme: `data-style="clay"` (with any prefix, `data-ab-style`), `style: "clay"` or
+ * `theme = 'ocean'`, and `setAttribute("data-theme", "ocean")`.
+ */
+const SETTING = /\b(?:data-(?:[a-z][a-z0-9]*-)?)?(style|theme)["'`]?\s*[=:,]\s*\{?\s*["'`]([a-z][a-z0-9-]*)["'`]/g;
 
 /** Names a class can have: a run of letters, digits, hyphens, and underscores that starts like an identifier. */
 const TOKEN = /-?[_a-zA-Z][\w-]*/g;
@@ -155,22 +184,35 @@ export function selectCss(options: SelectOptions): Selection {
     else if (!use(prefix && entry.startsWith(prefix) ? entry.slice(prefix.length) : entry, null))
       throw new RangeError(`"${entry}" is neither a component nor a class of @abgin/css.`);
   }
-  for (const { name, text } of options.sources)
+  const named = { style: new Set<string>(), theme: new Set<string>() };
+  for (const { name, text } of options.sources) {
     for (const [token] of text.matchAll(TOKEN)) {
       if (!prefix) use(token, name);
       else if (token.startsWith(prefix)) use(token.slice(prefix.length), name);
     }
+    for (const [, kind, value] of text.matchAll(SETTING)) named[kind as "style" | "theme"].add(value ?? "");
+  }
 
   // A set grows while it is iterated, so requirements of requirements are followed.
   for (const name of selected) for (const other of manifest.components[name]?.requires ?? []) selected.add(other);
   const components = Object.keys(manifest.components).filter((name) => selected.has(name));
   const designs = { ...manifest.designs, ...options.designs };
-  const packs = (options.languages ?? Object.keys(designs)).map((name) => {
+  const styles = options.languages ?? Object.keys(designs).filter((name) => named.style.has(name));
+  const packs = styles.map((name) => {
     const pack = Object.hasOwn(designs, name) ? designs[name] : undefined;
     if (!pack || name === "standard")
       throw new RangeError(`"${name}" is not a design pack (known: ${Object.keys(designs).join(", ")}).`);
     return pack;
   });
+  const known = manifest.themes ?? {};
+  const themes =
+    options.themes ??
+    Object.keys(known).filter(
+      (name) => named.theme.has(known[name]?.light ?? "") || named.theme.has(known[name]?.dark ?? ""),
+    );
+  for (const name of themes)
+    if (!Object.hasOwn(known, name))
+      throw new RangeError(`"${name}" is not a ready-made theme (known: ${Object.keys(known).join(", ")}).`);
   return {
     components,
     utilities: utilities.size > 0,
@@ -182,7 +224,11 @@ export function selectCss(options: SelectOptions): Selection {
         ? packs.flatMap((pack) => [pack.css, ...components.flatMap((name) => pack.patches?.[name] ?? [])])
         : []),
       ...(utilities.size > 0 ? ["utilities.css"] : []),
+      // A theme comes last: it sets the tokens the stylesheets before it read.
+      ...themes.map((name) => known[name]?.css ?? ""),
     ],
+    styles: [...styles],
+    themes: [...themes],
     classes: [...classes].sort(),
     dynamic: [...dynamic.values()],
     unknown: [...unknown.values()],

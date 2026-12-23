@@ -867,6 +867,12 @@ export function buildCss(): BuildOutput {
       ]),
     ),
     designs: {},
+    themes: Object.fromEntries(
+      model.families.map((f) => [
+        f.name,
+        { label: f.label, light: f.light.name, dark: f.dark.name, css: `themes/${f.name}.css` },
+      ]),
+    ),
     utilities: classesIn(utilities),
   };
   files.set("classes.json", `${JSON.stringify(classes, null, 2)}\n`);

@@ -72,8 +72,9 @@ Standard needs nothing extra. Every other language is one more stylesheet, plus 
 that really look different in it.
 
 - With the full stylesheets, `@abgin/css/standard.css` holds Standard, and `@abgin/styles/glass.css` adds Glass.
-- With `@abgin/css/select`, give it the styles of `@abgin/styles` and name the ones you use. Leave `languages` out to
-  get every one you gave, or pass an empty list for Standard only:
+- With `@abgin/css/select`, give it the styles of `@abgin/styles`. It adds the ones your pages set
+  (`data-style="glass"`); name the ones a page picks at run time in `languages`, or pass an empty list for Standard
+  only:
 
   ```js
   import { selectCss, importCss } from "@abgin/css/select";

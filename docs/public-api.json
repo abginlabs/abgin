@@ -290,6 +290,7 @@
           "SelectOptions",
           "Selection",
           "SourceText",
+          "ThemeEntry",
           "checkMarkup",
           "importCss",
           "selectCss"

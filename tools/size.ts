@@ -316,7 +316,7 @@ for (const [name, markup] of Object.entries(APPLICATIONS)) {
   const standard = await generated(`app-${name}`, importCss(selection));
   const withGlass = await generated(
     `app-${name}-glass`,
-    importCss(selectCss({ manifest: classes, sources, designs: { glass: glassPack } })),
+    importCss(selectCss({ manifest: classes, sources, designs: { glass: glassPack }, languages: ["glass"] })),
   );
   for (const missing of checkMarkup({ manifest: classes, css: standard.code, markup: sources }))
     componentViolations.push(`${name}: .${missing.token} is used and not defined`);

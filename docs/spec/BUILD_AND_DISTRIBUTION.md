@@ -132,7 +132,8 @@ Not reliable automatically, and requires a safelist:
 layer (in Abgin's own layers inside it), the color tokens as Tailwind colors, and every component, glass, and utility rule as a
 Tailwind component, so Tailwind emits a rule only for a class it finds and every variant applies (`md:btn-lg`). Options:
 `components` (a selection, with what each requires), `languages` (design packs to add, such as `glass`, or a style of
-@abgin/styles, such as `clay`; default none), and `prefix` (section 5). Its data is generated from the built @abgin/css
+@abgin/styles, such as `clay`; default none), `themes` (ready-made themes of @abgin/css to add, such as `jelly`;
+default none), and `prefix` (section 5). Its data is generated from the built @abgin/css
 and @abgin/styles when the package is built, so it has no run-time dependency but `tailwindcss`, a peer.
 
 - **Cascade.** Component rules are inside `@layer abgin` within Tailwind's `utilities` layer, so Tailwind's utilities
@@ -189,7 +190,13 @@ Contract:
   captured after they were added.
 - **Design packs (D-113):** `languages` names the packs to add; each brings its stylesheet and its patches for the
   selected components. The packs come from `designs`, such as the `designs` of `@abgin/styles/styles.json`, Glass
-  among them. The default is every pack given, and `languages: []` builds Standard only. An unknown name throws.
+  among them. The default is the packs the sources set as a style (`data-style="clay"`, `style: "clay"` in
+  `configure()`), and `languages: []` builds Standard only. A style chosen at run time from elsewhere, such as a
+  setting people pick, is named in `languages`. An unknown name throws. `selection.styles` lists the packs added.
+- **Themes:** `themes` names the ready-made themes of @abgin/css to add (`classes.json` lists them); each brings
+  `themes/<name>.css`, last, after every stylesheet whose tokens it sets. The default is the themes the sources set
+  (`data-theme="clay-dark"`, `theme: "clay"`), and `themes: []` adds none. The built-in light and dark are always in.
+  An unknown name throws. `selection.themes` lists the themes added.
 - **Prefix:** `prefix: "ab-"` accepts prefixed names only. The prefixed stylesheets themselves are a build-time transform
   (section 5).
 

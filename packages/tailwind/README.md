@@ -40,6 +40,7 @@ Tailwind emits Code and Kbd styles when it finds their classes. Include `code` a
 @plugin "@abgin/tailwind" {
   components: button, modal, tabs; /* default: all; what a component requires is added (toast adds button) */
   languages: glass;                /* design packs to add, by name: glass; default: none */
+  themes: jelly;                   /* ready-made themes of @abgin/css to add, by name; default: none */
   prefix: "ab-";                   /* .ab-btn and [data-ab-theme]; default: none */
 }
 ```
