@@ -268,6 +268,9 @@ Done:
   slices of the components it uses.
 - **One motion engine** (section 7, rule 2): `@abgin/styles/engine` plays what each style asks in its CSS
   (`--ab-drag-reach`, `--ab-press-wobble`, `--ab-count-bounce`, `--ab-count-jiggle`); no style ships a script.
+- **No behavior knows the style** (section 7, rule 1): the boundary check (`tools/check-boundaries.ts`) fails when
+  code in `@abgin/ui` or `@abgin/core` reads `data-style`, `data-design` or `data-material`, names a style, or takes
+  anything but the class prefix from `@abgin/core/config`. Core's own `config.ts` is the one exception.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 

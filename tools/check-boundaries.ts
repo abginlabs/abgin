@@ -3,7 +3,10 @@
 // an undeclared package, an import of a non-exported (internal) path, a Node.js built-in in browser code (only the
 // command line package @abgin/create may use them), a framework dependency, or an export that points outside the build
 // output. A bundling package (`@abgin/abgin`, D-100) declares the Abgin packages its build output contains as
-// devDependencies and must not depend on them at run time.
+// devDependencies and must not depend on them at run time. A behavior never knows the style (LOOK_CONTRACT.md section
+// 7, rule 1): code in @abgin/ui and @abgin/core reads no data-style, data-design or data-material, names no style, and
+// takes from @abgin/core/config only what has nothing to do with the style. configure() and resolve() in core's own
+// config.ts are the one place that reads them, for the page to set.
 // Usage: node tools/check-boundaries.ts (writes artifacts/verification/package-graph.json)
 
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -66,6 +69,19 @@ export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create"]);
 /** Packages whose build output contains the Abgin packages they import (D-100). */
 export const BUNDLES: ReadonlySet<string> = new Set(["@abgin/abgin"]);
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
+/** The packages of behaviors, which show state with native attributes and ARIA and never read the style. */
+const BEHAVIOR_PACKAGES: ReadonlySet<string> = new Set(["@abgin/ui", "@abgin/core"]);
+/** The one file of them that reads the style: the page's configuration. */
+const CONFIG_FILE = "src/config.ts";
+/** What a behavior must not read: the attributes that pick a style, and the names of the styles. */
+const STYLE_READS: readonly RegExp[] = [
+  /data-(?:\$\{[^}]*\}|[a-z][a-z0-9]*-)?(?:style|design|material)\b/,
+  /dataset\s*(?:\.|\[\s*["'`])(?:style|design|material)\b/,
+  /\battributeName\(\s*["'`](?:style|material)["'`]/,
+  /["'`](?:standard|glass|neumorphism|clay|jelly|skeuo)["'`]/,
+];
+/** What a behavior may take from @abgin/core/config. */
+const CONFIG_FOR_BEHAVIORS: ReadonlySet<string> = new Set(["readPrefix", "assertPrefix"]);
 const FRAMEWORKS = /^(react|react-dom|vue|@vue\/.*|svelte|@angular\/.*|preact|solid-js|laravel-.*|livewire|htmx\.org)$/;
 const IMPORT =
   /(?:^|[\s;}])(?:import|export)\s+(?:type\s+)?(?:[^'"`;]*?\sfrom\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g;
@@ -142,6 +158,22 @@ export function checkBoundaries(root: string): BoundaryReport {
     if (manifest.sideEffects === undefined) violations.push(`${name}: sideEffects is not declared`);
     for (const file of sourceFiles(join(dir, "src"))) {
       const where = relative(root, file).replaceAll("\\", "/");
+      if (BEHAVIOR_PACKAGES.has(name) && relative(dir, file).replaceAll("\\", "/") !== CONFIG_FILE) {
+        const code = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "");
+        for (const pattern of STYLE_READS)
+          if (pattern.test(code)) violations.push(`${where}: a behavior reads the style (${pattern.source})`);
+        for (const imported of code.matchAll(
+          /import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*["'`]@abgin\/core\/config["'`]/g,
+        ))
+          for (const binding of imported[1]!.split(",")) {
+            const id = binding
+              .trim()
+              .replace(/^type\s+/, "")
+              .split(/\s+as\s+/)[0]!;
+            if (id && !CONFIG_FOR_BEHAVIORS.has(id) && !/^[A-Z]/.test(id))
+              violations.push(`${where}: a behavior takes ${id} from @abgin/core/config, which reads the style`);
+          }
+      }
       for (const match of readFileSync(file, "utf8").matchAll(IMPORT)) {
         const specifier = match[1] ?? match[2] ?? "";
         if (specifier.startsWith(".")) continue;
