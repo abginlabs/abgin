@@ -676,6 +676,29 @@ ${SCROLL}`,
   </ul>
 </div>`,
   },
+  countdown: {
+    hint: "The digits roll as they change. The Persian one counts in Persian digits, with the units from right to left.",
+    html: `<div class="countdown" role="timer" aria-label="The sale ends in" data-countdown-to="">
+    <span class="countdown-unit" data-unit="days"><span class="countdown-value"></span><span class="countdown-label">days</span></span>
+    <span class="countdown-unit" data-unit="hours"><span class="countdown-value"></span><span class="countdown-label">hours</span></span>
+    <span class="countdown-unit" data-unit="minutes"><span class="countdown-value"></span><span class="countdown-label">minutes</span></span>
+    <span class="countdown-unit" data-unit="seconds"><span class="countdown-value"></span><span class="countdown-label">seconds</span></span>
+</div>
+
+<div class="countdown countdown-sm" role="timer" dir="rtl" lang="fa" aria-label="تا پایان حراج" data-countdown-to="">
+    <span class="countdown-unit" data-unit="days"><span class="countdown-value"></span><span class="countdown-label">روز</span></span>
+    <span class="countdown-unit" data-unit="hours"><span class="countdown-value"></span><span class="countdown-label">ساعت</span></span>
+    <span class="countdown-unit" data-unit="minutes"><span class="countdown-value"></span><span class="countdown-label">دقیقه</span></span>
+    <span class="countdown-unit" data-unit="seconds"><span class="countdown-value"></span><span class="countdown-label">ثانیه</span></span>
+</div>`,
+    // One row of units: a card too narrow for it grows wide.
+    css: `.countdown {
+  flex-wrap: nowrap;
+}
+.countdown + .countdown {
+  margin-block-start: var(--ab-gap-section);
+}`,
+  },
   "date-field": {
     layout: "fill",
     height: 560,
