@@ -186,7 +186,7 @@ body {
 /* A wide screen: the styles in one row, the colors beside the screen, which stays in view. */
 @media (min-width: 64rem) {
   .l-layout {
-    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+    grid-template-columns: minmax(20rem, 23rem) minmax(0, 1fr);
     grid-template-areas:
       "head head"
       "style style"
@@ -202,6 +202,10 @@ body {
   }
   .l-color-group {
     grid-area: colors;
+  }
+  /* Three to a row: all twenty templates in view at once, beside the screen, on a laptop too. */
+  .l-colors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .l-show {
     grid-area: show;
@@ -240,7 +244,8 @@ body {
     --ab-tile-padding: var(--ab-gap-related);
   }
   .l-color-item {
-    inline-size: 7.5rem;
+    /* Three and a bit in view: the one cut at the edge says there are more. */
+    inline-size: 6.75rem;
   }
 }
 
