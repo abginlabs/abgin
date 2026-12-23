@@ -90,7 +90,10 @@ async function scaled(browser: Browser, browserName: string): Promise<{ page: Pa
       baseURL: use.baseURL,
     } as unknown as BrowserContextOptions;
     const context = await real.newContext(options);
-    return { page: await context.newPage(), close: () => real.close() };
+    // A new window of its own loads its first blank page; the test's page comes after it, so nothing cuts it short.
+    const page = await context.newPage();
+    await page.waitForLoadState();
+    return { page, close: () => real.close() };
   }
   const context: BrowserContext = await browser.newContext({
     viewport: { width: 1200, height: 900 },
