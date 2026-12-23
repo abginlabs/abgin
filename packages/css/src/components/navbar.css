@@ -1,5 +1,17 @@
 /* Navbar: <nav class="navbar" aria-label="Main"> with .navbar-brand, a .navbar-items list of .navbar-link, and .navbar-end.
-   In a narrow bar a list with the popover attribute becomes a menu that .navbar-toggle opens; no script. */
+   In a narrow bar a list with the popover attribute becomes a menu that .navbar-toggle opens; no script.
+   - A mega menu, for a big site: an item that is a <details class="navbar-mega"> opens a wide panel under the bar, with
+     the site's pages in groups. Give the items one name, so one opens at a time. On a phone, in the opened menu, it
+     is a plain list that opens in place.
+       <li><details class="navbar-mega" name="main-menu">
+         <summary class="navbar-link">Products</summary>
+         <div class="navbar-mega-panel">
+           <section class="navbar-mega-group" aria-labelledby="build">
+             <h2 class="navbar-mega-title" id="build">Build</h2>
+             <ul class="navbar-mega-list"><li><a class="navbar-mega-link" href="…">Components
+               <span class="navbar-mega-note">Eighty parts, ready to use</span></a></li> …</ul>
+           </section> …
+         </div></details></li> */
 
 @layer abgin.components {
   .navbar {
@@ -34,6 +46,11 @@
     backdrop-filter: var(--ab-surface-bar-backdrop,);
     color: var(--ab-color-base-content);
     font-size: var(--ab-private-text, var(--ab-control-text-md));
+  }
+
+  /* A bar with a mega menu holds its panel. */
+  .navbar:where(:has(.navbar-mega)) {
+    position: relative;
   }
 
   .navbar-brand {
@@ -123,6 +140,110 @@
     display: var(--ab-bar-item-mark, block);
   }
 
+  /* A mega menu: the item opens a wide panel under the whole bar, its groups side by side. */
+  .navbar-mega > summary {
+    gap: var(--ab-gap-tight);
+    list-style: none;
+    cursor: pointer;
+  }
+  .navbar-mega > summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A chevron that turns over while the panel is open. */
+  .navbar-mega > summary::before {
+    --ab-private-navbar-chevron: 0.7em;
+
+    content: "";
+    order: 1;
+    inline-size: var(--ab-private-navbar-chevron);
+    block-size: var(--ab-private-navbar-chevron);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    opacity: 0.7;
+    transition: var(
+      --ab-private-navbar-motion,
+      transform calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard)
+    );
+  }
+  .navbar-mega[open] > summary {
+    --ab-private-navbar-link: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+  }
+  .navbar-mega[open] > summary::before {
+    transform: rotate(180deg);
+  }
+  .navbar-mega-panel {
+    --ab-private-navbar-panel-min: 11rem;
+
+    position: absolute;
+    inset-block-start: calc(100% + var(--ab-gap-related));
+    inset-inline: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--ab-private-navbar-panel-min), 1fr));
+    gap: var(--ab-gap-section);
+    padding: var(--ab-gap-section);
+    border: var(--ab-border-width) solid var(--ab-surface-overlay-edge, var(--ab-color-border));
+    border-radius: var(--ab-radius-container);
+    background-color: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-elevation-3);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
+    color: var(--ab-color-base-content);
+    font-size: var(--ab-text-sm);
+    animation: ab-navbar-mega calc(var(--ab-duration-fast) * 1.5 * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  @keyframes ab-navbar-mega {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--ab-gap-related)));
+    }
+  }
+  .navbar-mega-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-gap-related);
+    min-inline-size: 0;
+  }
+  .navbar-mega-title {
+    margin: 0;
+    padding-inline: var(--ab-gap-related);
+    color: var(--ab-color-muted);
+    font-size: inherit;
+    font-weight: var(--ab-weight-semibold);
+  }
+  .navbar-mega-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-gap-tight);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .navbar-mega-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-gap-tight);
+    padding: var(--ab-gap-related);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-private-navbar-link, transparent);
+    color: inherit;
+    font-weight: var(--ab-weight-medium);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .navbar-mega-link:where(:hover) {
+      --ab-private-navbar-link: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
+    }
+  }
+  .navbar-mega-link:where([aria-current]:not([aria-current="false"])) {
+    color: var(--ab-navbar-current);
+    font-weight: var(--ab-weight-bold);
+  }
+  .navbar-mega-note {
+    color: var(--ab-color-muted);
+    font-weight: var(--ab-weight-regular);
+  }
+
   /* A list that can be opened is part of the bar while there is room for it. */
   .navbar-items:where([popover]) {
     position: static;
@@ -168,6 +289,27 @@
     }
     .navbar-items:where(:not([popover])) .navbar-link {
       inline-size: auto;
+    }
+    /* A mega menu is a plain list that opens in place: its groups one under the other, without a panel or the notes. */
+    .navbar-mega > summary {
+      justify-content: space-between;
+    }
+    .navbar-mega-panel {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      gap: var(--ab-gap-group);
+      padding: var(--ab-gap-related) 0;
+      padding-inline-start: var(--ab-gap-group);
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      animation: none;
+    }
+    .navbar-mega-note {
+      display: none;
     }
   }
   /* Below the bar, where the browser knows where that is. */

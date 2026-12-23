@@ -18,6 +18,8 @@ export interface Specimen {
   readonly layout?: "center" | "fill" | "page";
   /** Start on a screen as wide as a phone. */
   readonly phone?: boolean;
+  /** Show the themes one under the other, each as wide as the card: for a page that needs a wide screen. */
+  readonly stack?: boolean;
   /** The layout and extra classes offered as options. By default, all that the component has. */
   readonly options?: readonly string[];
   /** The height of the frame in pixels: the least height, or the height of a `page`. */
@@ -1200,6 +1202,59 @@ ${SCROLL}`,
     <button type="button" class="btn btn-primary">Sign up</button>
   </div>
 </nav>`,
+    kinds: {
+      mega: {
+        title: "Mega menu",
+        layout: "page",
+        stack: true,
+        about:
+          "For a big site: an item opens a wide panel of the site's pages in groups. On a phone it is a plain list.",
+        height: 520,
+        hint: "Open Product. Pick phone: open the menu, and Product opens as a list in place.",
+        html: `<nav class="navbar" aria-label="Main">
+  <a class="navbar-brand" href="#">Abgin</a>
+  <button type="button" class="btn btn-ghost navbar-toggle" popovertarget="mega-links">Menu</button>
+  <ul class="navbar-items" id="mega-links" popover>
+    <li>
+      <details class="navbar-mega" name="mega-menu">
+        <summary class="navbar-link">Product</summary>
+        <div class="navbar-mega-panel">
+          <section class="navbar-mega-group" aria-labelledby="mega-build">
+            <h2 class="navbar-mega-title" id="mega-build">Build</h2>
+            <ul class="navbar-mega-list">
+              <li><a class="navbar-mega-link" href="#">Components <span class="navbar-mega-note">Eighty parts, ready to use</span></a></li>
+              <li><a class="navbar-mega-link" href="#">Styles <span class="navbar-mega-note">Six looks, light and dark</span></a></li>
+              <li><a class="navbar-mega-link" href="#">Icons <span class="navbar-mega-note">Any icon set you like</span></a></li>
+            </ul>
+          </section>
+          <section class="navbar-mega-group" aria-labelledby="mega-learn">
+            <h2 class="navbar-mega-title" id="mega-learn">Learn</h2>
+            <ul class="navbar-mega-list">
+              <li><a class="navbar-mega-link" href="#">Guides <span class="navbar-mega-note">From a first page to a big app</span></a></li>
+              <li><a class="navbar-mega-link" href="#">Examples <span class="navbar-mega-note">Pages to copy and change</span></a></li>
+              <li><a class="navbar-mega-link" href="#">Accessibility <span class="navbar-mega-note">How every part reads aloud</span></a></li>
+            </ul>
+          </section>
+          <section class="navbar-mega-group" aria-labelledby="mega-company">
+            <h2 class="navbar-mega-title" id="mega-company">Company</h2>
+            <ul class="navbar-mega-list">
+              <li><a class="navbar-mega-link" href="#">About <span class="navbar-mega-note">Who makes Abgin</span></a></li>
+              <li><a class="navbar-mega-link" href="#">Careers <span class="navbar-mega-note">Work with us</span></a></li>
+              <li><a class="navbar-mega-link" href="#">Contact <span class="navbar-mega-note">Write to the team</span></a></li>
+            </ul>
+          </section>
+        </div>
+      </details>
+    </li>
+    <li><a class="navbar-link" href="#">Pricing</a></li>
+    <li><a class="navbar-link" href="#">Blog</a></li>
+  </ul>
+  <div class="navbar-end">
+    <button type="button" class="btn btn-primary">Sign up</button>
+  </div>
+</nav>`,
+      },
+    },
   },
   refresh: {
     phone: true,
