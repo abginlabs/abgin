@@ -17,6 +17,7 @@
     "@abgin/ui": "workspace:*"
   },
   "devDependencies": {
+    "@hugeicons/core-free-icons": "4.5.1",
     "vite": "catalog:"
   }
 }
