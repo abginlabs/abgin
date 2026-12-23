@@ -56,7 +56,7 @@ Your editor checks the file as you type when it names the schema (`$schema`). Th
 |---|---|
 | A command | `npx -p @abgin/create abgin-theme ocean.theme.json -o ocean.css`. `--check` only checks the file |
 | A build script | `buildTheme("ocean.theme.json")` from `@abgin/create/theme` returns the CSS |
-| Tailwind | `abgin({ themeFile: ocean })` in a plugin file of your own, loaded with `@plugin` |
+| Tailwind | `@import "./ocean.css";` after `@plugin "@abgin/tailwind";`, the CSS the command made |
 | A browser | `applyTheme(file, tokens)` from `@abgin/css/theme-file` puts it on the page |
 
 The command and the build call come with `@abgin/create`, the one Abgin package that runs in Node; `@abgin/css` and
@@ -80,8 +80,11 @@ document.documentElement.dataset.theme = "ocean";
 In the browser, a theme that `extends` a ready-made one needs it: pass it as `{ themes: { zarin } }`, from
 `@abgin/css/themes/zarin.theme.json`.
 
+In Tailwind with a class prefix, or to build from the JSON without the command, give the plugin the theme file in a
+plugin file of your own:
+
 ```js
-// abgin.js, a plugin file of your own, next to your CSS
+// abgin.js, next to your CSS
 import abgin from "@abgin/tailwind";
 import ocean from "./ocean.theme.json" with { type: "json" };
 export default abgin({ themeFile: ocean });
@@ -92,7 +95,7 @@ export default abgin({ themeFile: ocean });
 ```
 
 The plugin takes any of its other options there too, such as `themes: "zarin"` or `prefix: "ab-"`, and a list of theme
-files.
+files; it puts the prefix in the theme's attributes too.
 
 A wrong file says what is wrong, where, and what is allowed, and changes nothing:
 
