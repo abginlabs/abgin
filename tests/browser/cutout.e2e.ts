@@ -33,7 +33,7 @@ async function colors(page: Page, id: string, points: readonly (readonly [number
       canvas.height = image.height;
       const paint = canvas.getContext("2d")!;
       paint.drawImage(image, 0, 0);
-      return at.map(([x, y]) => {
+      return at.map(([x = 0, y = 0]) => {
         const [r, g, b] = paint.getImageData(x, y, 1, 1).data;
         return r! > 200 && g! > 100 && g! < 160 && b! < 60
           ? "picture"

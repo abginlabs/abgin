@@ -419,6 +419,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],
   "theme-switch": ["theme-switch", "behavior"],
+  countdown: ["countdown", "behavior"],
   button: ["button", "behavior", "overlay", "announce", "live-region"],
 };
 const COMPONENTS_WITH_JS = (
