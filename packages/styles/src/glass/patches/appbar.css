@@ -15,6 +15,6 @@
     );
     -webkit-backdrop-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(var(--ab-appbar-blur));
     backdrop-filter: var(--ab-private-if-glass) var(--ab-private-if-transparent) blur(var(--ab-appbar-blur));
-    mask-image: linear-gradient(to bottom, black 55%, transparent);
+    mask-image: linear-gradient(to bottom, oklch(0% 0 0) 55%, transparent);
   }
 }

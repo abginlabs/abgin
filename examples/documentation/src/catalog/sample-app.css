@@ -45,8 +45,8 @@
   padding: 1.25rem 1.5rem;
   overflow: hidden;
   border-radius: var(--fern-hero-radius);
-  color: white;
-  --ab-display-text-color: white;
+  color: oklch(100% 0 0);
+  --ab-display-text-color: oklch(100% 0 0);
 }
 
 .fern-hero-text {
@@ -77,12 +77,12 @@
     linear-gradient(160deg, oklch(0.6 0.14 var(--fern-hue)), oklch(0.36 0.1 calc(var(--fern-hue) + 30)) 85%);
   background-position: center;
   background-size: cover;
-  color: white;
+  color: oklch(100% 0 0);
 }
 
 .fern-card[data-photo],
 .fern-hero-plant[data-photo] {
-  background-image: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 70%), var(--fern-photo);
+  background-image: linear-gradient(to top, oklch(0% 0 0 / 0.65), transparent 70%), var(--fern-photo);
 }
 
 .fern-hero-plant {
@@ -117,8 +117,8 @@
 }
 
 .fern-card .badge {
-  --ab-badge-bg: rgb(0 0 0 / 0.5);
-  --ab-badge-fg: white;
+  --ab-badge-bg: oklch(0% 0 0 / 0.5);
+  --ab-badge-fg: oklch(100% 0 0);
 
   align-self: start;
   margin-block-start: var(--ab-gap-related);

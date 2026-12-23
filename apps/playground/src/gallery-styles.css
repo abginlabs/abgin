@@ -106,8 +106,8 @@
 /* A picture behind the components, for the languages that let the page show through. */
 .picture {
   background:
-    radial-gradient(circle at 78% 22%, rgb(255 255 255 / 0.45) 0 7rem, transparent 7.1rem),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 4px, transparent 4px 48px),
+    radial-gradient(circle at 78% 22%, oklch(100% 0 0 / 0.45) 0 7rem, transparent 7.1rem),
+    repeating-linear-gradient(90deg, oklch(100% 0 0 / 0.35) 0 4px, transparent 4px 48px),
     linear-gradient(120deg, oklch(82% 0.11 70), oklch(62% 0.14 250) 50%, oklch(45% 0.13 330));
   background-attachment: fixed;
 }

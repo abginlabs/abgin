@@ -70,7 +70,11 @@
     --ab-private-btn-glow: var(--ab-private-if-glass) var(--ab-private-if-transparent)
       radial-gradient(
         closest-side,
-        color-mix(in oklab, white calc(var(--ab-private-btn-press) * 4 * var(--ab-private-btn-lift)), transparent),
+        color-mix(
+          in oklab,
+          oklch(100% 0 0) calc(var(--ab-private-btn-press) * 4 * var(--ab-private-btn-lift)),
+          transparent
+        ),
         transparent
       );
 

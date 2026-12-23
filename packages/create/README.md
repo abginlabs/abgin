@@ -43,14 +43,14 @@ To change the look later, change `data-style` on the `<html>` tag and the lines 
 ## Options
 
 ```sh
-npm create @abgin@latest my-shop -- --template dashboard --style clay --color "#c2410c"
+npm create @abgin@latest my-shop -- --template dashboard --style clay --color "oklch(55% 0.17 38)"
 ```
 
 | Option | What it does |
 | --- | --- |
 | `--template <name>` | Picks the starter without asking: `app`, `dashboard`, or `landing`. |
 | `--style <name>` | Picks the look without asking: `standard`, `glass`, `neumorphism`, `clay`, `jelly`, or `skeuo`. |
-| `--color <color>` | Makes `src/theme.css` from your brand color, such as `#0a84ff` or `oklch(0.6 0.2 250)`. Buttons, links, focus rings, and charts follow it, in light and dark. |
+| `--color <color>` | Makes `src/theme.css` from your brand color, such as `oklch(62% 0.21 255)`; a hex you paste becomes the same color in `oklch()`. Buttons, links, focus rings, and charts follow it, in light and dark. |
 | `--force` | Writes into a folder that already has files. Files with the same names are replaced. |
 | `--help`, `--version` | Shows the help or the version. |
 
@@ -83,7 +83,7 @@ import { createApp, starters, styles } from "@abgin/create";
 
 starters(); // [{ name: "app", title: "Phone app", ... }, ...]
 styles(); // [{ name: "standard", title: "Standard", ... }, ...]
-const app = createApp({ directory: "my-shop", template: "dashboard", style: "clay", color: "#c2410c" });
+const app = createApp({ directory: "my-shop", template: "dashboard", style: "clay", color: "oklch(55% 0.17 38)" });
 app.files; // [".gitignore", "public/favicon.svg", ..., "package.json"]
 ```
 

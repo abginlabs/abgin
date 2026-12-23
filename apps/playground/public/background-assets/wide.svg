@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
-  <path fill="#dde9ef" d="M0 0h480v240H0z"/>
-  <path fill="#1b526d" d="M0 0h120v240H0z"/>
-  <path fill="#568c91" d="M120 0h120v240H120z"/>
-  <path fill="#c5844f" d="M240 0h120v240H240z"/>
-  <path fill="#8c4957" d="M360 0h120v240H360z"/>
-  <path fill="none" stroke="#fff" stroke-opacity=".42" d="M60 0v240m60-240v240m60-240v240m60-240v240m60-240v240m60-240v240m60-240v240M0 60h480M0 120h480M0 180h480"/>
-  <circle cx="348" cy="84" r="22" fill="#f7e0a0"/>
+  <path fill="oklch(92.676% 0.01522 228.97)" d="M0 0h480v240H0z"/>
+  <path fill="oklch(41.571% 0.07211 233.85)" d="M0 0h120v240H0z"/>
+  <path fill="oklch(60.443% 0.05775 203.27)" d="M120 0h120v240H120z"/>
+  <path fill="oklch(66.872% 0.10588 58.76)" d="M240 0h120v240H240z"/>
+  <path fill="oklch(49.119% 0.09165 7.71)" d="M360 0h120v240H360z"/>
+  <path fill="none" stroke="oklch(100% 0 0)" stroke-opacity=".42" d="M60 0v240m60-240v240m60-240v240m60-240v240m60-240v240m60-240v240m60-240v240M0 60h480M0 120h480M0 180h480"/>
+  <circle cx="348" cy="84" r="22" fill="oklch(91.077% 0.08519 90.57)"/>
 </svg>

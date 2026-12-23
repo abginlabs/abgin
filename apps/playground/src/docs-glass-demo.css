@@ -55,9 +55,9 @@
 }
 
 #image-guide:has(#add-tint:checked) {
-  --ab-background-tint: rgb(34 58 100 / 45%);
+  --ab-background-tint: oklch(35.164% 0.07944 260.85 / 0.45);
 }
 
 #image-guide:has(#add-scrim:checked) {
-  --ab-background-scrim: linear-gradient(to bottom, transparent, rgb(27 36 58 / 65%));
+  --ab-background-scrim: linear-gradient(to bottom, transparent, oklch(26.321% 0.04343 266.5 / 0.65));
 }

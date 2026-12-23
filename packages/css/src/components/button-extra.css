@@ -315,7 +315,7 @@
     border-radius: var(--ab-btn-hold-before-radius, inherit);
     background-color: color-mix(
       in oklab,
-      white calc(var(--ab-private-gw, 0) * 30%),
+      oklch(100% 0 0) calc(var(--ab-private-gw, 0) * 30%),
       color-mix(in oklab, var(--ab-btn-fg, var(--ab-color-base-content)) 22%, transparent)
     );
     clip-path: inset(
@@ -408,7 +408,7 @@
     background: none;
     background-image: var(--ab-btn-hold-before-face, none);
     clip-path: none;
-    mask: conic-gradient(#000 calc(var(--ab-private-hold) * 360deg), transparent 0);
+    mask: conic-gradient(oklch(0% 0 0) calc(var(--ab-private-hold) * 360deg), transparent 0);
   }
 
   /* Press twice, and the second press of a hold button: the first one asks again, and a line along its foot runs out

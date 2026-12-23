@@ -125,7 +125,7 @@
   .menu-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-checked="true"]):where(
       :focus-visible
     ) {
-    box-shadow: var(--ab-private-menu-halo), var(--ab-item-chosen-depth, 0 0 #0000);
+    box-shadow: var(--ab-private-menu-halo), var(--ab-item-chosen-depth, 0 0 transparent);
   }
   .menu-item:where([aria-current]:not([aria-current="false"]), [aria-selected="true"])::before {
     content: "";

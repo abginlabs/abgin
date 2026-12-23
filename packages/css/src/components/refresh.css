@@ -68,14 +68,18 @@
     mask: var(--ab-private-refresh-spokes) center / contain no-repeat;
     mask:
       var(--ab-private-refresh-spokes) center / contain no-repeat,
-      conic-gradient(from -22.5deg, #000 calc(round(down, var(--ab-refresh-progress) * 8, 1) * 45deg), transparent 0);
+      conic-gradient(
+        from -22.5deg,
+        oklch(0% 0 0) calc(round(down, var(--ab-refresh-progress) * 8, 1) * 45deg),
+        transparent 0
+      );
     mask-composite: intersect;
   }
   /* Updating, they turn, each a little fainter than the one before it, as on iOS. */
   .refresh:where([aria-busy="true"]) > .refresh-indicator::before {
     mask:
       var(--ab-private-refresh-spokes) center / contain no-repeat,
-      conic-gradient(from 22.5deg, rgb(0 0 0 / 0.25), #000);
+      conic-gradient(from 22.5deg, oklch(0% 0 0 / 0.25), oklch(0% 0 0));
     mask-composite: intersect;
     animation: ab-spin var(--ab-duration-loop) linear infinite;
   }

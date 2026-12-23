@@ -10,7 +10,7 @@
     --sk-seg-gap: 2px;
     --sk-segments: repeating-linear-gradient(
       calc(90deg * var(--ab-direction-sign)),
-      #000 0 calc(var(--sk-seg) - var(--sk-seg-gap)),
+      oklch(0% 0 0) 0 calc(var(--sk-seg) - var(--sk-seg-gap)),
       transparent calc(var(--sk-seg) - var(--sk-seg-gap)) var(--sk-seg)
     );
     --ab-meter-track: var(--sk-screen);

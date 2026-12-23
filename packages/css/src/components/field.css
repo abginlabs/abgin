@@ -176,7 +176,7 @@
     --ab-field-muted-on: initial;
     --ab-field-edge: var(--ab-surface-well-edge, var(--ab-color-border-strong));
     --ab-field-share: var(--ab-surface-well-share, 1);
-    --ab-field-depth: var(--ab-surface-well-shadow, 0 0 #0000);
+    --ab-field-depth: var(--ab-surface-well-shadow, 0 0 transparent);
     --ab-field-depth-on: var(--ab-surface-well-shadow-on, var(--ab-field-depth));
     --ab-field-radius: var(--ab-surface-well-radius, var(--ab-radius-control));
     --ab-field-radius-tall: var(--ab-surface-well-radius-tall, var(--ab-radius-control));
@@ -203,8 +203,8 @@
     --ab-field-cell-edge: transparent;
     --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
     --ab-field-share: 0;
-    --ab-field-depth: 0 0 #0000;
-    --ab-field-depth-on: 0 0 #0000;
+    --ab-field-depth: 0 0 transparent;
+    --ab-field-depth-on: 0 0 transparent;
     --ab-field-foot: 0;
     --ab-field-ring: 0;
     --ab-field-halo: 0;
@@ -218,8 +218,8 @@
     --ab-field-cell-edge: var(--ab-color-border-strong);
     --ab-field-edge: var(--ab-color-border-strong);
     --ab-field-share: 1;
-    --ab-field-depth: 0 0 #0000;
-    --ab-field-depth-on: 0 0 #0000;
+    --ab-field-depth: 0 0 transparent;
+    --ab-field-depth-on: 0 0 transparent;
     --ab-field-ring: 1;
     --ab-field-notch: 1;
   }
@@ -229,8 +229,8 @@
     --ab-field-cell-sink: 0px;
     --ab-field-cell-edge: transparent;
     --ab-field-share: 0;
-    --ab-field-depth: 0 0 #0000;
-    --ab-field-depth-on: 0 0 #0000;
+    --ab-field-depth: 0 0 transparent;
+    --ab-field-depth-on: 0 0 transparent;
     --ab-field-foot: 0;
     --ab-field-ring: 0;
     --ab-field-halo: 0;
@@ -247,7 +247,7 @@
     --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
     --ab-field-fill-on: var(--ab-surface-well-fill, var(--ab-color-base-100));
     --ab-field-share: 0;
-    --ab-field-depth: 0 0 #0000;
+    --ab-field-depth: 0 0 transparent;
     --ab-field-text-halo: var(--ab-text-halo, none);
     --ab-field-text-quiet: var(--ab-text-bare-muted, var(--ab-color-muted));
   }
@@ -256,7 +256,7 @@
   .field-solo-inverted {
     --ab-field-fill: var(--ab-surface-container-fill, var(--ab-color-base-100));
     --ab-field-edge: var(--ab-surface-container-edge, var(--ab-color-border));
-    --ab-field-depth: var(--ab-surface-field-raised, 0 0 #0000);
+    --ab-field-depth: var(--ab-surface-field-raised, 0 0 transparent);
     --ab-field-depth-on: var(
       --ab-surface-field-lifted,
       0 6px 16px -6px light-dark(oklch(20% 0.02 255 / 0.3), oklch(0% 0 0 / 0.7))
@@ -270,7 +270,7 @@
     --ab-field-fill-hover: color-mix(in oklab, var(--ab-color-base-content) 4%, var(--ab-color-base-100));
     --ab-field-fill-on: var(--ab-surface-container-fill, var(--ab-color-base-100));
     --ab-field-share: 0;
-    --ab-field-depth: 0 0 #0000;
+    --ab-field-depth: 0 0 transparent;
   }
   .field-solo-inverted {
     --ab-field-fill-on: var(--ab-color-base-content);

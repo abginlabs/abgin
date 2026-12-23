@@ -30,14 +30,20 @@ test("applyTheme puts a theme file on the page, and its dials and colors reach t
       return { radius: style.borderTopLeftRadius, background: style.backgroundColor, border: style.borderTopWidth };
     });
   const before = await look();
-  expect(await apply(page, { name: "brand", light: { primary: "#c2185b" }, radius: { control: "0" } })).toBe("applied");
+  expect(
+    await apply(page, { name: "brand", light: { primary: "oklch(53.13% 0.20153 5.62)" }, radius: { control: "0" } }),
+  ).toBe("applied");
   const after = await look();
   expect(after.radius).toBe("0px");
   expect(after.background).not.toBe(before.background);
   // The same name again takes the place of the first.
-  expect(await apply(page, { name: "brand", light: { primary: "#1853c6" }, radius: { control: "1rem" } })).toBe(
-    "applied",
-  );
+  expect(
+    await apply(page, {
+      name: "brand",
+      light: { primary: "oklch(48.046% 0.18931 261.92)" },
+      radius: { control: "1rem" },
+    }),
+  ).toBe("applied");
   expect(await page.locator("style[data-abgin-theme]").count()).toBe(1);
   expect((await look()).radius).toBe("16px");
   // A wrong file changes nothing and says why.

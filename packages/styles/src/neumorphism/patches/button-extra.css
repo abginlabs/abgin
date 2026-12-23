@@ -14,7 +14,7 @@
      a channel sunk into it. */
   [data-style="neumorphism"] .btn-hold::before {
     --ab-btn-hold-before-depth: inset 0 calc(var(--ab-space) * 0.25) calc(var(--ab-space) * 0.75)
-      color-mix(in oklab, black 22%, transparent);
+      color-mix(in oklab, oklch(0% 0 0) 22%, transparent);
   }
   [data-style="neumorphism"] .btn.btn-hold:is([data-saying="holding"]) {
     --nm-depth: calc(1 - 2 * var(--ab-private-hold));
