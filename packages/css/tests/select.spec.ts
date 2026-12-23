@@ -32,7 +32,9 @@ const manifest: ClassManifest = {
   designs: { glass: glass("button", "card", "toggle") },
   utilities: ["visually-hidden", "skip-link"],
 };
-const select = (sources: SourceText[], include: string[] = []) => selectCss({ manifest, sources, include });
+/** With Glass, as a page that sets it would get it: the sources of these tests don't set a style. */
+const select = (sources: SourceText[], include: string[] = []) =>
+  selectCss({ manifest, sources, include, languages: ["glass"] });
 
 let out: WithGlass;
 beforeAll(() => {
@@ -212,9 +214,14 @@ describe("output", () => {
         clay: { version: 1, name: "clay", label: "Clay", css: "clay.css", patches: { card: "clay/card.css" } },
       },
     };
-    const files = (languages?: string[]) =>
-      selectCss({ manifest: two, sources: [text("btn card")], ...(languages ? { languages } : {}) }).files;
-    expect(files()).toEqual(
+    const files = (languages?: string[], markup = "btn card") =>
+      selectCss({ manifest: two, sources: [text(markup)], ...(languages ? { languages } : {}) }).files;
+    // Without `languages`, the packs the sources name as a style, and only those.
+    expect(files().filter((f) => !f.startsWith("components/"))).toEqual(["tokens.css", "base.css"]);
+    expect(
+      files(undefined, '<main data-style="glass"><button class="btn"></button><div class="card" data-style="clay">'),
+    ).toEqual(expect.arrayContaining(["glass/base.css", "glass/button.css", "clay.css", "clay/card.css"]));
+    expect(files(["glass", "clay"])).toEqual(
       expect.arrayContaining(["glass/base.css", "glass/button.css", "clay.css", "clay/card.css"]),
     );
     expect(files(["clay"]).filter((f) => !f.startsWith("components/"))).toEqual([
@@ -244,10 +251,55 @@ describe("output", () => {
     ]);
     expect(importCss(s)).toContain(`@import "@abgin/styles/clay/card.css";\n`);
     expect(importCss(s)).toContain(`@import "@abgin/css/base.css";\n`);
-    // Without `languages`, they come with the built-in ones.
-    expect(selectCss({ manifest, sources: [text("card")], designs }).files).toEqual(
-      expect.arrayContaining(["glass/base.css", "@abgin/styles/clay/base.css"]),
+    // Without `languages`, they come with the built-in ones when the sources name them.
+    expect(
+      selectCss({
+        manifest,
+        sources: [text('configure({ style: "clay" }); <div data-ab-style="glass" class="card">')],
+        designs,
+      }).files,
+    ).toEqual(expect.arrayContaining(["glass/base.css", "@abgin/styles/clay/base.css"]));
+  });
+
+  it("finds the styles and the themes a page sets, in markup and in scripts", () => {
+    const themed: ClassManifest = {
+      ...manifest,
+      themes: {
+        clay: { label: "Clay", light: "clay", dark: "clay-dark", css: "themes/clay.css" },
+        ocean: { label: "Ocean", light: "ocean", dark: "ocean-dark", css: "themes/ocean.css" },
+      },
+    };
+    const found = (markup: string) => {
+      const s = selectCss({ manifest: themed, sources: [text(markup)] });
+      return { styles: s.styles, themes: s.themes, files: s.files };
+    };
+    expect(found('<div class="card" data-theme="ocean-dark">')).toEqual({
+      styles: [],
+      themes: ["ocean"],
+      files: ["tokens.css", "base.css", "components/card.css", "themes/ocean.css"],
+    });
+    expect(found(`root.setAttribute("data-theme", "clay"); configure({ style: 'glass', theme: \`ocean\` });`)).toEqual({
+      styles: ["glass"],
+      themes: ["clay", "ocean"],
+      files: ["tokens.css", "base.css", "themes/clay.css", "themes/ocean.css"],
+    });
+    // The built-in themes, a theme no one made, and a style attribute of CSS are no finds.
+    expect(found('<p class="card" data-theme="dark" style="color: red" data-style="neon">').themes).toEqual([]);
+    expect(found('<p data-theme="sunset">').themes).toEqual([]);
+    // Named, they come whatever the sources say; unknown, they are refused.
+    expect(selectCss({ manifest: themed, sources: [text("card")], themes: ["clay"] }).files.at(-1)).toBe(
+      "themes/clay.css",
     );
+    expect(() => selectCss({ manifest: themed, sources: [text("card")], themes: ["sunset"] })).toThrow(RangeError);
+  });
+
+  it("lists the ready-made themes of @abgin/css with their files", () => {
+    const themes = built().themes ?? {};
+    expect(Object.keys(themes)).toEqual(expect.arrayContaining(["clay", "jelly", "skeuo"]));
+    for (const [name, theme] of Object.entries(themes)) {
+      expect(theme).toMatchObject({ light: name, dark: `${name}-dark`, css: `themes/${name}.css` });
+      expect(out.files.has(theme.css)).toBe(true);
+    }
   });
 
   it("refuses a pack it does not know, and Standard, which needs none", () => {
@@ -319,7 +371,12 @@ describe("the real stylesheets", () => {
   });
 
   it("a selection defines every class of its components and no class of others", async () => {
-    const s = selectCss({ manifest: built(), sources: [text('<button class="btn">')], designs: { glass: out.glass } });
+    const s = selectCss({
+      manifest: built(),
+      sources: [text('<button class="btn">')],
+      designs: { glass: out.glass },
+      languages: ["glass"],
+    });
     const { code } = await bundleAsync({
       filename: "entry.css",
       resolver: {
