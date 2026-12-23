@@ -735,6 +735,80 @@ test.describe("action sheet", () => {
   });
 });
 
+const MEDIUM = `
+  <button type="button" class="btn" command="show-modal" commandfor="m2" id="open">Share</button>
+  <dialog class="sheet sheet-medium" id="m2" aria-labelledby="m2-title" closedby="any">
+    <span class="sheet-grabber" aria-hidden="true"></span>
+    <div class="sheet-header">
+      <div><button class="btn btn-soft btn-circle" type="button" command="close" commandfor="m2" id="close" aria-label="Close">x</button></div>
+      <h2 id="m2-title" class="sheet-title">Share</h2>
+    </div>
+    <div class="sheet-body"><button type="button" class="btn" id="copy">Copy link</button></div>
+  </dialog>`;
+
+test.describe("medium sheet", () => {
+  test("grows to full height and back without a drag: the grabber is a button for keys, a tap and screen readers", async ({
+    page,
+  }) => {
+    const errors = pageErrors(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await overlayPage(page, SHEET_CSS, MEDIUM);
+    await page.evaluate(async () => {
+      const { sheet } = await import("@abgin/ui/sheet");
+      sheet.mount(document);
+    });
+    const grabber = page.locator(".sheet-grabber");
+    const height = async (): Promise<number> => (await rect(page, "#m2")).bottom - (await rect(page, "#m2")).top;
+
+    await page.locator("#open").focus();
+    await page.keyboard.press("Enter");
+    // The browser puts the first focus where it would without the button.
+    expect(await active(page)).toBe("close");
+    const toggle = page.getByRole("button", { name: "Full height" });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    const half = await height();
+
+    await page.keyboard.press("Shift+Tab");
+    await expect(toggle).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#m2")).toHaveClass(/sheet-expanded/);
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(height).toBeGreaterThan(half + 100);
+    await page.keyboard.press(" ");
+    await expect(page.locator("#m2")).not.toHaveClass(/sheet-expanded/);
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(await isOpen(page, "m2")).toBe(true);
+
+    // A tap: the target reaches past the thin bar, as big as the rules ask.
+    const target = await grabber.evaluate((g) => Number.parseFloat(getComputedStyle(g, "::before").height));
+    expect(target).toBeGreaterThanOrEqual(24);
+    await grabber.click();
+    await expect(page.locator("#m2")).toHaveClass(/sheet-expanded/);
+
+    // Closed and opened again, it starts at half height and the first focus lands where it did.
+    await page.keyboard.press("Escape");
+    expect(await isOpen(page, "m2")).toBe(false);
+    await page.locator("#open").focus();
+    await page.keyboard.press("Enter");
+    expect(await active(page)).toBe("close");
+    await expect(page.locator("#m2")).not.toHaveClass(/sheet-expanded/);
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(errors).toEqual([]);
+  });
+
+  test("a sheet that is not medium keeps its grabber out of the way", async ({ page }) => {
+    await overlayPage(page, SHEET_CSS, MEDIUM.replace("sheet sheet-medium", "sheet"));
+    await page.evaluate(async () => {
+      const { sheet } = await import("@abgin/ui/sheet");
+      sheet.mount(document);
+    });
+    await page.locator("#open").click();
+    await page.locator("#copy").focus();
+    await expect(page.locator(".sheet-grabber")).toHaveAttribute("aria-hidden", "true");
+    await expect(page.locator(".sheet-grabber")).not.toHaveAttribute("tabindex");
+  });
+});
+
 test("Escape closes the modal on top, also when a dialog shown in place opened after it", async ({ page }) => {
   // Chrome sends Escape to the dialog that opened last, even a non-modal one that sits inert behind the modal; it kept
   // the key and the modal stayed open. With the script, the modal gets it.

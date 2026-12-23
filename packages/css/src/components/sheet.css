@@ -112,6 +112,15 @@
     touch-action: none;
     cursor: grab;
   }
+  /* As a button (@abgin/ui/sheet, on a medium sheet), a tap anywhere in a target of the size the rules ask counts. */
+  .sheet-grabber:where([role="button"]) {
+    position: relative;
+  }
+  .sheet-grabber:where([role="button"])::before {
+    content: "";
+    position: absolute;
+    inset: calc((100% - var(--ab-target-min)) / 2);
+  }
 
   .sheet-header {
     display: grid;

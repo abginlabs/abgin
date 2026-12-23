@@ -57,6 +57,12 @@ Mount it once for the whole page. A pull up of a medium sheet expands it, a pull
 past a quarter of its height, or a quick flick, closes it. Closing by drag sends a `cancel` event first, as Escape
 does, so a sheet with unsaved changes can stay open.
 
+Dragging is never the only way. On a medium sheet the grabber becomes a toggle button named "Full height": a tap on
+it, or Enter or Space once it has focus, expands the sheet and brings it back, and screen readers read it as pressed
+or not. It joins the tab order after the sheet has its first focus, so that focus lands where the browser puts it, and
+Shift+Tab from the first control reaches it. Give the grabber an `aria-label` of your own for another language. Its
+target is `--ab-target-min` tall, though the bar stays thin.
+
 To change the height from your own code, call `setExpanded(sheet, true)`. Each change fires an `abgin:sheet` event
 with `event.detail.expanded`.
 
