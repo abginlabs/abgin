@@ -114,7 +114,7 @@ const THEME_CSS = import.meta.glob<string>("../../../packages/css/dist/themes/*.
 });
 
 /** Puts the stylesheet of every theme family in a document, once: after Abgin's, as an app loads a theme. */
-function loadThemes(doc: Document): void {
+export function loadThemes(doc: Document): void {
   if (doc.getElementById("g-themes-css")) return;
   const style = doc.createElement("style");
   style.id = "g-themes-css";

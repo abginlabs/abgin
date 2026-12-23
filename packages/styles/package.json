@@ -36,6 +36,10 @@
       "types": "./dist/engine.d.ts",
       "default": "./dist/engine.js"
     },
+    "./look": {
+      "types": "./dist/look.d.ts",
+      "default": "./dist/look.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

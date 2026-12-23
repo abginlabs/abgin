@@ -1,0 +1,53 @@
+/* Look switcher: visitors choose the style, the colors, and light, dark or the device's setting. A <form> of
+   fieldsets, each a field with its legend: chips for the style and the colors, and the sun and moon swap beside a
+   switch for the device's setting. @abgin/styles/look puts the choice on the page, shows only the styles and colors
+   the page has, and remembers it.
+   - .look-switch-swatch is a dot of colors in a chip of colors: the main color on the page color, so two families with
+     one main color still differ. The script gives each its family's colors; without it a dot shows the colors around.
+   - .look-switch-mode holds the sun and moon button and the switch, in one row. */
+
+@layer abgin.components {
+  .look-switch {
+    display: grid;
+    gap: var(--ab-gap-group);
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .look-switch > fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* A dot of a family's colors: its main color, ringed by its page color, and a hairline that keeps it on any page. */
+  .look-switch-swatch {
+    --ab-look-switch-main: initial;
+    --ab-look-switch-page: initial;
+    --ab-private-swatch: 1.1em;
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ab-private-swatch);
+    block-size: var(--ab-private-swatch);
+    border-radius: var(--ab-radius-pill);
+    background: radial-gradient(
+      circle,
+      var(--ab-look-switch-main, var(--ab-color-primary)) 0 45%,
+      var(--ab-look-switch-page, var(--ab-color-base-100)) 47%
+    );
+    box-shadow: 0 0 0 var(--ab-border-width) var(--ab-color-border);
+    vertical-align: middle;
+  }
+
+  .look-switch-mode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ab-gap-related);
+  }
+  /* The switch keeps its words beside it, in the room the button leaves. */
+  .look-switch-mode > .field-inline {
+    flex: 1 1 auto;
+  }
+}
