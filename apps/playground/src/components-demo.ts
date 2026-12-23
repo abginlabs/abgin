@@ -272,7 +272,7 @@ async function photo(): Promise<string> {
   gradient.addColorStop(1, "oklch(45% 0.13 330)");
   x.fillStyle = gradient;
   x.fillRect(0, 0, 1200, 600);
-  x.fillStyle = "rgb(255 255 255 / 0.4)";
+  x.fillStyle = "oklch(100% 0 0 / 0.4)";
   for (let i = 0; i < 1200; i += 48) x.fillRect(i, 0, 4, 600);
   x.beginPath();
   x.arc(880, 200, 130, 0, Math.PI * 2);

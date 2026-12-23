@@ -23,7 +23,7 @@
     --ab-private-avatar-tint-top: color-mix(
       in oklab,
       var(--ab-avatar-color),
-      white calc(18% * var(--ab-part-shading, 1))
+      oklch(100% 0 0) calc(18% * var(--ab-part-shading, 1))
     );
     --ab-private-avatar-tint-bottom: var(--ab-avatar-color);
 
@@ -110,7 +110,7 @@
     mask-image: radial-gradient(
       circle at var(--ab-private-avatar-before) 50%,
       transparent var(--ab-private-avatar-cut),
-      black calc(var(--ab-private-avatar-cut) + var(--ab-private-avatar-edge))
+      oklch(0% 0 0) calc(var(--ab-private-avatar-cut) + var(--ab-private-avatar-edge))
     );
   }
   /* Initials move into the part that shows, so no letter is cut. A picture stays centered. */

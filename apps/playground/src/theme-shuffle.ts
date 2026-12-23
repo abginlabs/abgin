@@ -418,7 +418,7 @@ export function deal(input: DealInput): Dealt {
 /** Six hex digits, only to compare two colors the way a screen shows them; never kept or shown. */
 export const hexOf = (value: string | undefined): string => {
   const color = value ? parseColor(value) : null;
-  return color ? formatHex(color).slice(0, 7).toLowerCase() : "#000000";
+  return color ? formatHex(color).slice(0, 7).toLowerCase() : "";
 };
 
 /** What settle needs from the engine: each mode's worked-out values. */

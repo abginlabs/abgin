@@ -663,7 +663,7 @@ function surfaceTokenRules(roots: string, surfaces: string, large: string): stri
     --ab-private-gw: calc(var(--ab-private-glass) * var(--ab-private-transparent));
     --ab-material-control-fill: ${fill("--ab-material-control-thickness", "--ab-color-neutral")};
     --ab-private-control-filter: ${filter("--ab-material-control-thickness")};
-    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, white calc(var(--ab-material-edge-strength) * 100%), transparent);
+    --ab-private-control-edge: var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 0 0 var(--ab-material-edge-width) color-mix(in oklch, oklch(100% 0 none) calc(var(--ab-material-edge-strength) * 100%), transparent);
   }
   /* Bars and overlays, apart: a control on a page full of them would compute four more tokens it does not use. */
   ${roots}${large} {

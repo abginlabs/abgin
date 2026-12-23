@@ -179,7 +179,7 @@
   }
   /* Focused, it keeps the halo every focused thing has, besides its own depth. */
   .sidebar-item:where([aria-current]:not([aria-current="false"])):where(:focus-visible) {
-    box-shadow: var(--ab-private-focus-halo), var(--ab-item-chosen-depth, 0 0 #0000);
+    box-shadow: var(--ab-private-focus-halo), var(--ab-item-chosen-depth, 0 0 transparent);
   }
   .sidebar-item:where([aria-current]:not([aria-current="false"]))::before {
     content: "";

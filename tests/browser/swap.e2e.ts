@@ -266,8 +266,8 @@ test.describe("light and dark switch", () => {
       readFileSync(new URL("../../packages/css/dist/tokens.json", import.meta.url), "utf8"),
     ) as TokenData;
     const css = [
-      themeFileCss({ name: "ocean", light: { primary: "#1853c6" } }, data),
-      themeFileCss({ name: "paper", dark: false, light: { primary: "#222222" } }, data),
+      themeFileCss({ name: "ocean", light: { primary: "oklch(48.046% 0.18931 261.92)" } }, data),
+      themeFileCss({ name: "paper", dark: false, light: { primary: "oklch(25.196% 0 0)" } }, data),
     ].join("\n");
     await page.emulateMedia({ colorScheme: "light" });
     await open(page, SHEETS, `<div data-theme="ocean" id="region">${SWITCH}</div>`);
@@ -301,7 +301,9 @@ test.describe("light and dark switch", () => {
       page.locator(selector).evaluate((element) => getComputedStyle(element).colorScheme);
     // A theme file with both modes follows the device by its own name; -light holds light.
     await open(page, [...SHEETS], `<div data-theme="ocean" id="region">${SWITCH}</div>`);
-    await page.addStyleTag({ content: themeFileCss({ name: "ocean", light: { primary: "#1853c6" } }, data) });
+    await page.addStyleTag({
+      content: themeFileCss({ name: "ocean", light: { primary: "oklch(48.046% 0.18931 261.92)" } }, data),
+    });
     await mount(page);
     const box = page.getByRole("checkbox", { name: "Dark theme" });
     await expect(box).toBeChecked();

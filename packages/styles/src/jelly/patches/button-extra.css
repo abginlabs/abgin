@@ -21,7 +21,7 @@
     --ab-control-motion-press: none;
   }
   [data-style="jelly"] .btn-hold::before {
-    --ab-btn-hold-before-face: linear-gradient(color-mix(in oklab, white 30%, transparent), transparent 60%);
+    --ab-btn-hold-before-face: linear-gradient(color-mix(in oklab, oklch(100% 0 0) 30%, transparent), transparent 60%);
   }
   [data-style="jelly"] .btn.btn-hold:is([data-saying="done"]) {
     --ab-private-held-1: calc(1 + 0.08 * var(--ab-motion-scale)) calc(1 - 0.08 * var(--ab-motion-scale));

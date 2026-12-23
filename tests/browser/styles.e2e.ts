@@ -114,7 +114,13 @@ async function looks(page: Page, css: readonly string[], html: string, theme = "
 
 /** A theme of someone's own, made with @abgin/css/theme: it changes every color, the shadows and the corners. */
 const OWN = createTheme(
-  { primary: "#c2410c", secondary: "#0f766e", accent: "#be185d", grays: "warm", roundness: 1.5 },
+  {
+    primary: "oklch(55.343% 0.17386 38.4)",
+    secondary: "oklch(51.094% 0.08606 186.39)",
+    accent: "oklch(52.459% 0.19895 3.96)",
+    grays: "warm",
+    roundness: 1.5,
+  },
   JSON.parse(readFileSync(join(ROOT, "packages", "css", "dist", "tokens.json"), "utf8")) as TokenData,
 );
 /** Where that theme applies: in place of the built-in themes, by name, or by the system; and a built-in one inside. */

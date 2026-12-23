@@ -53,7 +53,7 @@ async function photo(width: number, height: number, hue: number): Promise<string
   g.addColorStop(1, `oklch(48% 0.14 ${(hue + 120) % 360})`);
   x.fillStyle = g;
   x.fillRect(0, 0, width, height);
-  x.fillStyle = "rgb(255 255 255 / 0.55)";
+  x.fillStyle = "oklch(100% 0 0 / 0.55)";
   for (let i = 0; i < width; i += 36) x.fillRect(i, 0, 3, height);
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {

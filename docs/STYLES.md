@@ -76,13 +76,13 @@ their material. Your theme's colors don't reach into them, so put a brand color 
   [data-style="clay"],
   [data-style="clay"] [data-theme] {
     --ab-color-primary: light-dark(oklch(48% 0.16 40), oklch(77% 0.13 45));
-    --ab-color-primary-content: light-dark(white, oklch(20% 0.05 40));
+    --ab-color-primary-content: light-dark(oklch(100% 0 0), oklch(20% 0.05 40));
   }
 }
 ```
 
 `-content` is the color of the letters on it; keep the two at 4.5:1. Jelly uses one deep color for light and dark, with white
-letters, so give it one value without `light-dark()`. `npm create @abgin@latest my-app -- --style clay --color "#c2410c"`
+letters, so give it one value without `light-dark()`. `npm create @abgin@latest my-app -- --style clay --color "oklch(55% 0.17 38)"`
 writes these lines for you, from
 one color. It makes the color a little deeper where white letters need it, as the style's own colors are.
 

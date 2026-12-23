@@ -46,17 +46,22 @@ async function pattern(width: number, height: number): Promise<string> {
   const canvas = Object.assign(document.createElement("canvas"), { width, height });
   const x = canvas.getContext("2d");
   if (!x) return "";
-  x.fillStyle = "#f5f3ee";
+  x.fillStyle = "oklch(96.431% 0.00698 88.64)";
   x.fillRect(0, 0, width, height);
-  x.fillStyle = "#1d3557";
+  x.fillStyle = "oklch(32.764% 0.0678 257.27)";
   for (let i = 0; i < width; i += 20) x.fillRect(i, 0, 2, height);
   for (let j = 0; j < height; j += 20) x.fillRect(0, j, width, 2);
-  const bands = ["#e63946", "#f4a261", "#2a9d8f", "#457b9d"];
+  const bands = [
+    "oklch(61.222% 0.20817 22.24)",
+    "oklch(78.057% 0.12689 57.86)",
+    "oklch(63.042% 0.10131 183.03)",
+    "oklch(55.981% 0.07814 237.98)",
+  ];
   bands.forEach((color, i) => {
     x.fillStyle = color;
     x.fillRect(0, height * 0.55 + i * 18, width, 14);
   });
-  x.fillStyle = "#111";
+  x.fillStyle = "oklch(17.764% 0 0)";
   x.font = "bold 30px sans-serif";
   x.fillText("Refraction over declared sources", 24, height * 0.45);
   return new Promise((resolve) => {
@@ -73,11 +78,11 @@ function startVideo(video: HTMLVideoElement): void {
   let frame = 0;
   const paint = (): void => {
     frame++;
-    x.fillStyle = "#0b132b";
+    x.fillStyle = "oklch(19.439% 0.04983 267.74)";
     x.fillRect(0, 0, 480, 240);
-    x.fillStyle = "#5bc0be";
+    x.fillStyle = "oklch(74.736% 0.09422 193.58)";
     for (let i = -40; i < 480; i += 40) x.fillRect(i + ((frame * 2) % 40), 0, 12, 240);
-    x.fillStyle = "#fff";
+    x.fillStyle = "oklch(100% 0 0)";
     x.font = "bold 28px sans-serif";
     x.fillText(`Frame ${frame}`, 24, 140);
   };
@@ -96,7 +101,7 @@ function drawCanvas(canvas: HTMLCanvasElement): void {
   g.addColorStop(1, `oklch(45% 0.15 ${(hue + 150) % 360})`);
   x.fillStyle = g;
   x.fillRect(0, 0, canvas.width, canvas.height);
-  x.fillStyle = "rgb(255 255 255 / 0.85)";
+  x.fillStyle = "oklch(100% 0 0 / 0.85)";
   for (let i = 0; i < 12; i++) x.fillRect(30 + i * 38, 40, 4, 160);
   // Drawing cannot be observed: the page tells the engine after every draw.
   loader?.controller?.invalidateSource(canvas);

@@ -86,7 +86,7 @@ body {
 }
 
 #tint-scene {
-  --ab-background-tint: rgb(21 58 87 / 54%);
+  --ab-background-tint: oklch(33.701% 0.06622 245.35 / 0.54);
 }
 
 #scrim-scene {
@@ -154,7 +154,7 @@ body {
 }
 
 #glass-tint {
-  --ab-background-tint: rgb(21 58 87 / 54%);
+  --ab-background-tint: oklch(33.701% 0.06622 245.35 / 0.54);
 }
 
 #glass-scrim {

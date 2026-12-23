@@ -125,7 +125,7 @@ const rem = (value: string | undefined, fallback: string): number => {
 /** Six hex digits, only to tell whether two colors look the same on a screen: never kept or shown. */
 const hexOf = (value: string | undefined): string => {
   const color = value ? parseColor(value) : null;
-  return color ? formatHex(color).slice(0, 7).toLowerCase() : "#000000";
+  return color ? formatHex(color).slice(0, 7).toLowerCase() : "";
 };
 /** A color as the theme keeps it: oklch(). */
 const oklchOf = (value: string | undefined): string => {

@@ -12,7 +12,7 @@
   .display-text {
     /* Empty while the letters are glass, invalid otherwise: every glass value below falls back to the solid text. */
     --ab-private-display-text-on: var(--ab-private-if-glass) var(--ab-private-if-transparent);
-    --ab-private-display-text-tint: var(--ab-display-text-color, white);
+    --ab-private-display-text-tint: var(--ab-display-text-color, oklch(100% 0 0));
 
     color: var(--ab-display-text-ink, var(--ab-private-display-text-ink, var(--ab-display-text-color, currentcolor)));
     -webkit-text-stroke: var(--ab-private-display-text-on) var(--ab-display-text-rim-width) var(--ab-display-text-rim);
@@ -32,7 +32,7 @@
         );
       -webkit-backdrop-filter: var(--ab-private-display-text-filter, none);
       backdrop-filter: var(--ab-private-display-text-filter, none);
-      -webkit-mask-image: var(--ab-private-display-text-on) linear-gradient(#000, #000);
+      -webkit-mask-image: var(--ab-private-display-text-on) linear-gradient(oklch(0% 0 0), oklch(0% 0 0));
       -webkit-mask-clip: text;
 
       /* Over a declared source the Optical engine draws the letters as glass that bends the picture at their edges

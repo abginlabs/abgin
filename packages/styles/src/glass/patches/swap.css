@@ -31,7 +31,7 @@
     background: linear-gradient(
       115deg,
       transparent 30%,
-      color-mix(in oklab, white 45%, transparent) 50%,
+      color-mix(in oklab, oklch(100% 0 0) 45%, transparent) 50%,
       transparent 70%
     );
     opacity: 0;

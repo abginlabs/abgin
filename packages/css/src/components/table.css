@@ -42,7 +42,7 @@
   .table-scroll:where(:focus-visible) {
     box-shadow:
       0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) * 2) var(--ab-focus-halo),
-      var(--ab-surface-region-shadow, 0 0 #0000);
+      var(--ab-surface-region-shadow, 0 0 transparent);
   }
   .table > :where(caption) {
     padding-block: var(--ab-table-padding-block);

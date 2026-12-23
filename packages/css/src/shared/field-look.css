@@ -31,7 +31,7 @@
   --ab-private-field-hover: 0;
   --ab-private-field-wrong: 0;
   --ab-private-field-accent: var(--ab-private-NAME-tone, var(--ab-focus-color));
-  --ab-private-field-rest: var(--ab-field-depth, var(--ab-NAME-shadow, var(--ab-surface-well-shadow, 0 0 #0000)));
+  --ab-private-field-rest: var(--ab-field-depth, var(--ab-NAME-shadow, var(--ab-surface-well-shadow, 0 0 transparent)));
   --ab-private-field-depth: var(--ab-private-field-rest);
   --ab-private-field-share: var(--ab-field-share, var(--ab-surface-well-share, 1));
   /* 1: a ring grows out from the edge; 0.5: only the edge takes the color; 0: neither, the line shows it. */

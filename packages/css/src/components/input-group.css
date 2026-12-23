@@ -377,7 +377,7 @@
     --ab-private-field-on: 1;
     --ab-private-field-depth: var(
       --ab-field-depth-on,
-      var(--ab-surface-well-shadow-on, var(--ab-private-field-rest, 0 0 #0000))
+      var(--ab-surface-well-shadow-on, var(--ab-private-field-rest, 0 0 transparent))
     );
     /* Quiet text gets a little stronger over the light. */
     --ab-private-field-muted: var(
@@ -398,7 +398,7 @@
     --ab-private-field-hover: 0;
     --ab-input-bg: var(--ab-color-base-200);
     --ab-input-border: var(--ab-input-text, color-mix(in oklab, var(--ab-color-muted), var(--ab-color-border-strong)));
-    --ab-private-field-depth: 0 0 #0000;
+    --ab-private-field-depth: 0 0 transparent;
 
     border-style: dashed;
   }
@@ -408,7 +408,7 @@
     --ab-field-line: 0;
     --ab-surface-field-backdrop: initial;
     --ab-private-field-hover: 0;
-    --ab-private-field-depth: 0 0 #0000;
+    --ab-private-field-depth: 0 0 transparent;
     --ab-private-field-rim: var(--ab-color-border);
 
     cursor: not-allowed;
@@ -714,7 +714,7 @@
     inline-size: 1em;
     block-size: 1em;
     background-color: currentcolor;
-    mask: radial-gradient(closest-side, #000 95%, transparent) center / 0.375em 0.375em no-repeat;
+    mask: radial-gradient(closest-side, oklch(0% 0 0) 95%, transparent) center / 0.375em 0.375em no-repeat;
     content: "";
   }
   .input-rules > li[data-met] {

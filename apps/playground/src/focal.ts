@@ -16,7 +16,7 @@ export function watchFocal(root: HTMLElement, screen = ""): void {
   sheet.replaceSync(`
     [data-main-actions] { outline: 3px dashed oklch(60% 0.28 340) !important; outline-offset: 4px !important; }
     #focal-note { position: fixed; inset-block-end: 1rem; inset-inline-start: 1rem; z-index: 2000; margin: 0; padding: 0.5rem 0.75rem;
-      border-radius: 0.5rem; background: oklch(45% 0.22 340); color: white; font: 600 0.875rem/1.4 system-ui, sans-serif; }`);
+      border-radius: 0.5rem; background: oklch(45% 0.22 340); color: oklch(100% 0 0); font: 600 0.875rem/1.4 system-ui, sans-serif; }`);
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
   const note = document.createElement("p");
   note.id = "focal-note";

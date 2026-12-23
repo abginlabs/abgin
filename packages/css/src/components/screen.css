@@ -15,7 +15,7 @@
 
   .screen {
     --ab-screen-background: var(--ab-color-base-100);
-    --ab-screen-shadow: 0 0 2rem rgb(0 0 0 / 0.18);
+    --ab-screen-shadow: 0 0 2rem oklch(0% 0 0 / 0.18);
     --ab-screen-parallax: 30%;
     --ab-screen-dim: 0.88;
 

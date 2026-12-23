@@ -70,7 +70,7 @@ the baseline. CI installs the workspace lockfile frozen and runs the unit and br
 ```css
 [data-theme="brand"] {
   --ab-color-primary: oklch(55% 0.2 300);
-  --ab-color-primary-content: white;
+  --ab-color-primary-content: oklch(100% 0 0);
 }
 ```
 

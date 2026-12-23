@@ -35,7 +35,7 @@
     --ab-tile-fg: var(--ab-tile-content, var(--ab-color-base-content));
     --ab-tile-media-color: var(--ab-tile-content, var(--ab-color-primary));
     --ab-tile-border: var(--ab-tile-color, var(--ab-surface-container-edge, var(--ab-color-border)));
-    --ab-tile-shadow: 0 0 #0000;
+    --ab-tile-shadow: 0 0 transparent;
     --ab-tile-radius: var(--ab-radius-container);
     --ab-private-state-mix: 0%;
 
@@ -128,14 +128,14 @@
     --ab-tile-fg: var(--ab-color-base-content);
     --ab-tile-media-color: var(--ab-private-tile-text, var(--ab-color-primary));
     --ab-tile-border: transparent;
-    --ab-tile-shadow: 0 0 #0000;
+    --ab-tile-shadow: 0 0 transparent;
   }
   .tile-outline {
     --ab-tile-bg: transparent;
     --ab-tile-fg: var(--ab-color-base-content);
     --ab-tile-media-color: var(--ab-private-tile-text, var(--ab-color-primary));
     --ab-tile-border: var(--ab-private-tile-text, var(--ab-color-border-strong));
-    --ab-tile-shadow: 0 0 #0000;
+    --ab-tile-shadow: 0 0 transparent;
     box-shadow: var(--ab-tile-outline-depth, revert-layer);
   }
 

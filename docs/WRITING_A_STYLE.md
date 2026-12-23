@@ -79,7 +79,7 @@ A style shifts the theme's colors; it never brings hues of its own. Mix, deepen 
 [data-style="puffy"],
 [data-style="puffy"] [data-theme] {
   --pf-slab: light-dark(
-    color-mix(in oklab, var(--ab-color-base-100), white 78%),
+    color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 78%),
     color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
   );
 }

@@ -25,18 +25,18 @@
     --cl-ink: var(--ab-color-base-content);
     --cl-soft-ink: var(--ab-color-muted);
     --cl-slab: light-dark(
-      color-mix(in oklab, var(--ab-color-base-100), white 78%),
+      color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 78%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
     );
     /* On a dark page lighter than Clay's own, the white clay and the clay under a pastel stay as deep as they are on
        a deep page, so light words keep 4.5:1 on them. The page itself keeps the theme's color. */
     --cl-white: light-dark(
-      color-mix(in oklab, var(--ab-color-base-100), white 89%),
+      color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 89%),
       oklch(from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 17%) min(l, 0.36) c h)
     );
     --cl-groove: light-dark(
       color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-content) 5%),
-      color-mix(in oklab, var(--ab-color-base-200), black 10%)
+      color-mix(in oklab, var(--ab-color-base-200), oklch(0% 0 0) 10%)
     );
     --cl-tint-dark: oklch(
       from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%)

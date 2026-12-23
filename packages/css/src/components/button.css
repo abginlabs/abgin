@@ -55,7 +55,7 @@
     --ab-btn-bg: var(--ab-control-fill-color, var(--ab-btn-color, var(--ab-control-fill, var(--ab-color-neutral))));
     --ab-btn-fg: var(--ab-btn-content, var(--ab-control-ink, var(--ab-color-neutral-content)));
     --ab-btn-border: transparent;
-    --ab-btn-shadow: var(--ab-private-btn-halo, 0 0 #0000);
+    --ab-btn-shadow: var(--ab-private-btn-halo, 0 0 transparent);
     --ab-btn-height: var(--ab-private-height, var(--ab-control-height-md));
     --ab-btn-padding: var(--ab-private-padding, var(--ab-control-padding-md));
     --ab-btn-font-size: var(--ab-private-text, var(--ab-control-text-md));

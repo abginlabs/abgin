@@ -115,7 +115,7 @@ share of the text color in colored text), and checks the contrast as the build c
 import { createTheme, themeCss } from "@abgin/css/theme";
 import tokens from "@abgin/css/tokens.json" with { type: "json" };
 
-const css = themeCss(createTheme({ primary: "#0a84ff", grays: "warm" }, tokens));
+const css = themeCss(createTheme({ primary: "oklch(62% 0.21 255)", grays: "warm" }, tokens));
 ```
 
 Load the CSS after the Abgin stylesheets. A color token you set by hand keeps the floors of the color it replaces, so

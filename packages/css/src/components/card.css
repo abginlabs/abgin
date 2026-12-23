@@ -25,7 +25,7 @@
     --ab-private-card-fill: var(--ab-surface-container-fill, var(--ab-color-base-100));
     --ab-card-bg: var(--ab-private-card-fill);
     --ab-card-border: var(--ab-private-card-tinted, var(--ab-surface-container-edge, var(--ab-color-border)));
-    --ab-card-shadow: 0 0 #0000;
+    --ab-card-shadow: 0 0 transparent;
     --ab-radius-outer: var(--ab-card-radius);
     /* The container slots of the Look Contract (docs/LOOK_CONTRACT.md): a style fills them in, and each one unset is
        Standard. The look of the card (plain, soft, outline) picks its face and its depth. */
@@ -65,7 +65,7 @@
   .card-neutral {
     --ab-card-bg: var(--ab-container-fill-color, var(--ab-private-card-fill));
     --ab-card-border: var(--ab-container-edge-color, var(--ab-private-card-tinted));
-    --ab-card-shadow: var(--ab-container-glow-color, 0 0 #0000);
+    --ab-card-shadow: var(--ab-container-glow-color, 0 0 transparent);
     --ab-part-vivid: 1;
     --ab-part-tinted: 1;
   }
@@ -140,7 +140,7 @@
     --ab-private-card-fill: var(--ab-container-fill-outline, transparent);
     --ab-card-bg: var(--ab-private-card-fill);
     --ab-card-border: var(--ab-container-edge-outline, var(--ab-private-card-line, var(--ab-color-border-strong)));
-    --ab-card-shadow: var(--ab-container-ring-outline, 0 0 #0000);
+    --ab-card-shadow: var(--ab-container-ring-outline, 0 0 transparent);
     --ab-private-card-face: var(--ab-container-face-outline, var(--ab-container-face));
     --ab-private-card-depth: var(--ab-container-depth-outline, var(--ab-surface-container-shadow, 0 0 transparent));
   }

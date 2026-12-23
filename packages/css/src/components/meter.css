@@ -137,7 +137,7 @@
     mask: radial-gradient(
       closest-side,
       transparent calc(var(--ab-private-meter-hole) - var(--ab-private-meter-soft)),
-      #000 var(--ab-private-meter-hole)
+      oklch(0% 0 0) var(--ab-private-meter-hole)
     );
     transition: --ab-meter-value calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
     box-shadow: var(--ab-meter-circle-depth, revert-layer);

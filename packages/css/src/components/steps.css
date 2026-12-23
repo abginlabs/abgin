@@ -95,7 +95,7 @@
     color: transparent;
     mask:
       var(--ab-steps-check) center / 62% no-repeat,
-      linear-gradient(#000 0 0);
+      linear-gradient(oklch(0% 0 0) 0 0);
     mask-composite: exclude;
   }
   .steps > li:where(:has(~ li[aria-current="step"]))::after {

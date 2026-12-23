@@ -17,7 +17,7 @@ npm run dev
 
 The command asks which starter you want: a phone app (Fern), a dashboard, or a landing page. Then it asks for the look:
 Standard, Glass, Neumorphism, Clay, Jelly, or Skeuo. Each app is a complete Vite project that works in light and dark, and
-on a phone. Add `-- --color "#0a84ff"` to start with
+on a phone. Add `-- --color "oklch(62% 0.21 255)"` to start with
 your own brand color. The [@abgin/create guide](../packages/create/README.md) lists every option and what each file
 of a new app holds.
 

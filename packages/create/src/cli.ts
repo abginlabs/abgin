@@ -24,7 +24,7 @@ Options:
 
 Examples:
   npm create @abgin@latest my-app
-  npm create @abgin@latest my-shop -- --template dashboard --style clay --color "#c2410c"
+  npm create @abgin@latest my-shop -- --template dashboard --style clay --color "oklch(55% 0.17 38)"
 `;
 
 /** The commands of the package manager that ran this, from the user agent it sets. */

@@ -12,14 +12,29 @@
     <style>
       /* Something for the glass to show, light or dark like the theme. */
       :root[data-style="glass"] {
-        --example-backdrop: linear-gradient(135deg, #bfdbfe, #fbcfe8 55%, #fde68a);
+        --example-backdrop: linear-gradient(
+          135deg,
+          oklch(88.234% 0.05706 254.13),
+          oklch(89.941% 0.05887 343.23) 55%,
+          oklch(92.428% 0.11513 95.75)
+        );
       }
       :root[data-style="glass"][data-theme="dark"] {
-        --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
+        --example-backdrop: linear-gradient(
+          135deg,
+          oklch(37.906% 0.13776 265.52),
+          oklch(38.074% 0.16608 304.99) 55%,
+          oklch(40.839% 0.11647 38.17)
+        );
       }
       @media (prefers-color-scheme: dark) {
         :root[data-style="glass"]:not([data-theme="light"]) {
-          --example-backdrop: linear-gradient(135deg, #1e3a8a, #581c87 55%, #7c2d12);
+          --example-backdrop: linear-gradient(
+            135deg,
+            oklch(37.906% 0.13776 265.52),
+            oklch(38.074% 0.16608 304.99) 55%,
+            oklch(40.839% 0.11647 38.17)
+          );
         }
       }
       body {

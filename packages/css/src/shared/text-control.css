@@ -80,7 +80,7 @@
   --ab-surface-field-backdrop: initial;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-border: var(--ab-NAME-text, color-mix(in oklab, var(--ab-color-muted), var(--ab-color-border-strong)));
-  --ab-private-field-depth: 0 0 #0000;
+  --ab-private-field-depth: 0 0 transparent;
 
   border-style: dashed;
 }
@@ -92,7 +92,7 @@
 .NAME:where(:disabled, [aria-disabled="true"]) {
   --ab-field-line: 0;
   --ab-surface-field-backdrop: initial;
-  --ab-private-field-depth: 0 0 #0000;
+  --ab-private-field-depth: 0 0 transparent;
   --ab-NAME-bg: var(--ab-color-base-200);
   --ab-NAME-fg: var(--ab-color-muted);
 

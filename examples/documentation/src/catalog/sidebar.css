@@ -20,7 +20,7 @@
 
 .sidebar-example-content {
   padding: 1rem 2rem 2rem;
-  color: white;
+  color: oklch(100% 0 0);
 }
 
 .sidebar-example-outline {
@@ -28,5 +28,5 @@
   flex-direction: column;
   gap: var(--ab-gap-related);
   padding: 2rem 1rem;
-  color: white;
+  color: oklch(100% 0 0);
 }

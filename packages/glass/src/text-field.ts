@@ -379,7 +379,7 @@ export function textField(glyphs: Glyphs, pixelWidth: number, pixelHeight: numbe
   context.canvas.height = height;
   context.setTransform(width / glyphs.width, 0, 0, height / glyphs.height, 0, 0);
   context.clearRect(0, 0, glyphs.width, glyphs.height);
-  context.fillStyle = "#fff";
+  context.fillStyle = "oklch(100% 0 0)";
   context.textBaseline = "alphabetic";
   const spacing = "letterSpacing" in context;
   for (const run of glyphs.runs) {

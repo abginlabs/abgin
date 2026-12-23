@@ -73,11 +73,12 @@ const buttons = [...region.querySelectorAll<HTMLElement>(".btn")];
 function paint(x: CanvasRenderingContext2D | null, t: number): void {
   if (!x) return;
   const g = x.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  g.addColorStop(0, `hsl(${String((200 + t / 20) % 360)} 60% 70%)`);
-  g.addColorStop(1, `hsl(${String((330 + t / 20) % 360)} 60% 35%)`);
+  // Two hues that turn around the wheel as time goes by, a light one and a deep one.
+  g.addColorStop(0, `oklch(79% 0.08 ${String((230 + t / 20) % 360)})`);
+  g.addColorStop(1, `oklch(42% 0.12 ${String((350 + t / 20) % 360)})`);
   x.fillStyle = g;
   x.fillRect(0, 0, WIDTH, HEIGHT);
-  x.fillStyle = "rgb(255 255 255 / 0.5)";
+  x.fillStyle = "oklch(100% 0 0 / 0.5)";
   for (let i = (t / 10) % 40; i < WIDTH; i += 40) x.fillRect(i, 0, 5, HEIGHT);
 }
 

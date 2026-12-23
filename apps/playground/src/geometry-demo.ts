@@ -54,9 +54,9 @@ async function photo(width: number, height: number, hue: number): Promise<string
   g.addColorStop(1, `oklch(45% 0.14 ${(hue + 140) % 360})`);
   x.fillStyle = g;
   x.fillRect(0, 0, width, height);
-  x.fillStyle = "rgb(255 255 255 / 0.7)";
+  x.fillStyle = "oklch(100% 0 0 / 0.7)";
   for (let i = 0; i < width; i += 28) x.fillRect(i, 0, 4, height);
-  x.fillStyle = "#111";
+  x.fillStyle = "oklch(17.764% 0 0)";
   x.font = "bold 30px sans-serif";
   x.fillText("Geometry over a declared source", 24, height * 0.82);
   return new Promise((resolve) => {

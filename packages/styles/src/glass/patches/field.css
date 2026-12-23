@@ -17,14 +17,14 @@
     );
     --ab-private-field-slab-rim:
       var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0
-        color-mix(in oklab, white calc(var(--ab-material-edge-strength) * 100%), transparent),
+        color-mix(in oklab, oklch(100% 0 0) calc(var(--ab-material-edge-strength) * 100%), transparent),
       inset 0 0 0 var(--ab-material-edge-width)
-        color-mix(in oklab, white calc(var(--ab-material-edge-strength) * 100%), transparent),
+        color-mix(in oklab, oklch(100% 0 0) calc(var(--ab-material-edge-strength) * 100%), transparent),
       0 6px 18px -8px oklch(0% 0 0 / 0.4);
     --ab-private-field-slab-rim-on:
-      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0 white,
-      inset 0 0 0 1px color-mix(in oklab, white 70%, transparent), 0 12px 28px -10px oklch(0% 0 0 / 0.5);
-    --ab-field-depth: var(--ab-private-field-slab-rim, var(--ab-surface-field-raised, 0 0 #0000));
+      var(--ab-private-if-glass) var(--ab-private-if-transparent) inset 0 1px 0 oklch(100% 0 0),
+      inset 0 0 0 1px color-mix(in oklab, oklch(100% 0 0) 70%, transparent), 0 12px 28px -10px oklch(0% 0 0 / 0.5);
+    --ab-field-depth: var(--ab-private-field-slab-rim, var(--ab-surface-field-raised, 0 0 transparent));
     --ab-field-depth-on: var(
       --ab-private-field-slab-rim-on,
       var(--ab-surface-field-lifted, 0 6px 16px -6px light-dark(oklch(20% 0.02 255 / 0.3), oklch(0% 0 0 / 0.7)))
@@ -69,7 +69,7 @@
     --ab-field-fill: var(--ab-private-field-slab);
   }
   .field-solo-filled {
-    --ab-field-depth: 0 0 #0000;
+    --ab-field-depth: 0 0 transparent;
     --ab-field-fill-on: var(--ab-private-field-slab);
   }
 }

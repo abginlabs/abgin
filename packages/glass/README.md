@@ -71,7 +71,7 @@ element is re-registered, and a layer removed by a morph is put back once per pa
 <img data-backdrop-source src="hero.jpg" alt="" />
 <video data-backdrop-source src="clip.webm" muted playsinline></video>
 <canvas data-backdrop-source width="800" height="400"></canvas>
-<div data-backdrop-source style="background: rgb(30 110 150)"></div>
+<div data-backdrop-source style="background: oklch(51.035% 0.09728 235.68)"></div>
 ```
 
 | Source | Support | Content changes |

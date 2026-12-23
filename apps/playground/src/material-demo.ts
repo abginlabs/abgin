@@ -168,10 +168,10 @@ async function photo(width: number, height: number): Promise<string> {
   for (let i = 0; i <= width; i += 20) x.lineTo(i, height * (0.72 + 0.12 * Math.sin(i / 70)));
   x.lineTo(width, height);
   x.fill();
-  x.fillStyle = "#111";
+  x.fillStyle = "oklch(17.764% 0 0)";
   x.font = "bold 34px sans-serif";
   x.fillText("Material over a declared image source", 24, height * 0.5);
-  x.fillStyle = "#000";
+  x.fillStyle = "oklch(0% 0 0)";
   for (let i = 0; i < width; i += 6) x.fillRect(i, height * 0.08, 3, height * 0.08);
   return blobUrl(canvas);
 }

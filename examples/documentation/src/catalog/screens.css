@@ -39,7 +39,7 @@
   min-block-size: 11rem;
   flex-direction: column;
   justify-content: end;
-  color: white;
+  color: oklch(100% 0 0);
   text-decoration: none;
 }
 

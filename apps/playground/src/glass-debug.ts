@@ -22,7 +22,7 @@ function bands(left: string, right: string): Promise<string> {
   gradient.addColorStop(1, right);
   context.fillStyle = gradient;
   context.fillRect(0, 0, 800, 400);
-  context.fillStyle = "rgb(255 255 255 / 0.6)";
+  context.fillStyle = "oklch(100% 0 0 / 0.6)";
   for (let x = 0; x < 800; x += 40) context.fillRect(x, 0, 4, 400);
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {
