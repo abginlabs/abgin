@@ -91,6 +91,7 @@
     opacity: 0;
     pointer-events: none;
     background-image: var(--ab-tabbar-before-face, revert-layer);
+    box-shadow: var(--ab-tabbar-before-depth, none);
   }
   .tabbar:where(:has(> .tabbar-item[aria-current]:not([aria-current="false"])))::before {
     opacity: 1;
