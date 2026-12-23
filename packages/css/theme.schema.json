@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://abgin.dev/schemas/theme.schema.json",
+  "title": "Abgin theme",
+  "description": "One Abgin theme: its colors in light and dark, and the dials every style follows. Anything left out keeps the built-in value or is worked out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Where this schema is, so an editor can help."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "not": {
+        "anyOf": [
+          {
+            "enum": ["light", "dark", "auto"]
+          },
+          {
+            "pattern": "-(light|dark)$"
+          }
+        ]
+      },
+      "description": "What data-theme says: lowercase letters, digits and -. Its modes are <name>-light and <name>-dark."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name people see."
+    },
+    "version": {
+      "const": 1,
+      "description": "The version of this format."
+    },
+    "default": {
+      "type": "boolean",
+      "description": "true: the page's theme without data-theme, in place of the built-in light and dark."
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "A ready-made theme to start from, such as \"zarin\"; this file changes only what it gives."
+    },
+    "scheme": {
+      "enum": ["auto", "light", "dark"],
+      "description": "The mode data-theme=\"<name>\" shows: auto follows the system, as the built-in themes do. Left out: auto with both modes, the one mode otherwise. A switch can still change it."
+    },
+    "light": {
+      "description": "The light mode: its colors, or false for a theme with no light mode. Left out, it is worked out from the other mode.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/mode"
+        },
+        {
+          "const": false
+        }
+      ]
+    },
+    "dark": {
+      "description": "The dark mode: its colors, or false for a theme with no dark mode. Left out, it is worked out from the other mode.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/mode"
+        },
+        {
+          "const": false
+        }
+      ]
+    },
+    "radius": {
+      "$ref": "#/$defs/radius"
+    },
+    "size": {
+      "$ref": "#/$defs/size"
+    },
+    "border": {
+      "$ref": "#/$defs/border"
+    },
+    "depth": {
+      "$ref": "#/$defs/depth"
+    },
+    "noise": {
+      "$ref": "#/$defs/noise"
+    },
+    "font": {
+      "$ref": "#/$defs/font"
+    },
+    "motion": {
+      "$ref": "#/$defs/motion"
+    },
+    "glass": {
+      "$ref": "#/$defs/glass"
+    },
+    "styles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What one style wears in place of the theme's own values.",
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/styleOverrides"
+        },
+        "glass": {
+          "$ref": "#/$defs/styleOverrides"
+        },
+        "neumorphism": {
+          "$ref": "#/$defs/styleOverrides"
+        },
+        "clay": {
+          "$ref": "#/$defs/styleOverrides"
+        },
+        "jelly": {
+          "$ref": "#/$defs/styleOverrides"
+        },
+        "skeuo": {
+          "$ref": "#/$defs/styleOverrides"
+        }
+      }
+    }
+  },
+  "not": {
+    "required": ["light", "dark"],
+    "properties": {
+      "light": {
+        "const": false
+      },
+      "dark": {
+        "const": false
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": ["extends"]
+    },
+    {
+      "required": ["light"],
+      "properties": {
+        "light": {
+          "type": "object",
+          "required": ["primary"]
+        }
+      }
+    },
+    {
+      "required": ["dark"],
+      "properties": {
+        "dark": {
+          "type": "object",
+          "required": ["primary"]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "color": {
+      "type": "string",
+      "anyOf": [
+        {
+          "pattern": "^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+        },
+        {
+          "pattern": "^(rgba?|oklch)\\(.*\\)$"
+        }
+      ],
+      "description": "hex (#0a84ff, 3, 4, 6 or 8 digits), rgb() or oklch()"
+    },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The colors of this mode. Whatever is left out is worked out so it reads.",
+      "properties": {
+        "base-100": {
+          "$ref": "#/$defs/color",
+          "description": "The page."
+        },
+        "base-200": {
+          "$ref": "#/$defs/color",
+          "description": "A region set back from the page, such as a sidebar. Worked out from base-100 when left out."
+        },
+        "base-300": {
+          "$ref": "#/$defs/color",
+          "description": "The deepest region, such as a field's well. Worked out from base-100 when left out."
+        },
+        "base-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text on the page. Worked out from base-100 when left out."
+        },
+        "primary": {
+          "$ref": "#/$defs/color",
+          "description": "The main color: main buttons, links, what is chosen, the focus ring."
+        },
+        "primary-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on primary. Worked out so it reads when left out."
+        },
+        "secondary": {
+          "$ref": "#/$defs/color",
+          "description": "A second color that goes with the main one."
+        },
+        "secondary-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on secondary. Worked out so it reads when left out."
+        },
+        "accent": {
+          "$ref": "#/$defs/color",
+          "description": "A color that stands out, used sparingly."
+        },
+        "accent-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on accent. Worked out so it reads when left out."
+        },
+        "neutral": {
+          "$ref": "#/$defs/color",
+          "description": "A quiet dark or light color for plain buttons and bars."
+        },
+        "neutral-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on neutral. Worked out so it reads when left out."
+        },
+        "info": {
+          "$ref": "#/$defs/color",
+          "description": "Information."
+        },
+        "info-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on info. Worked out so it reads when left out."
+        },
+        "success": {
+          "$ref": "#/$defs/color",
+          "description": "Something went well."
+        },
+        "success-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on success. Worked out so it reads when left out."
+        },
+        "warning": {
+          "$ref": "#/$defs/color",
+          "description": "Something needs care."
+        },
+        "warning-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on warning. Worked out so it reads when left out."
+        },
+        "error": {
+          "$ref": "#/$defs/color",
+          "description": "Something went wrong."
+        },
+        "error-content": {
+          "$ref": "#/$defs/color",
+          "description": "Text and icons on error. Worked out so it reads when left out."
+        },
+        "muted": {
+          "$ref": "#/$defs/color",
+          "description": "Quiet text, such as hints."
+        },
+        "border": {
+          "$ref": "#/$defs/color",
+          "description": "The line around a group: fields, cards."
+        },
+        "border-strong": {
+          "$ref": "#/$defs/color",
+          "description": "A stronger line: the edge of a control."
+        },
+        "scrim": {
+          "$ref": "#/$defs/color",
+          "description": "The dim layer behind a dialog; may be see-through."
+        },
+        "separator": {
+          "type": "string",
+          "description": "The line between things of one group. A color, or another color of the theme with how much of it shows, such as \"primary 13%\"."
+        },
+        "connector": {
+          "type": "string",
+          "description": "The line that joins steps. A color, or another color of the theme with how much of it shows, such as \"primary 13%\"."
+        },
+        "ink": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How much of the text color each color takes when it is text on the page, from 0 to 1. Left out, it is worked out; a share too small to read is raised.",
+          "properties": {
+            "primary": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "secondary": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "accent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "neutral": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "info": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "success": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "warning": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "error": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How round corners are, before each style adds its own roundness.",
+      "properties": {
+        "small": {
+          "type": "string",
+          "description": "Badges, checkboxes, keys. Built in: 0.25rem. From 0rem to 1rem; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        },
+        "control": {
+          "type": "string",
+          "description": "Buttons and fields. Built in: 0.5rem. From 0rem to 2rem; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        },
+        "box": {
+          "type": "string",
+          "description": "Cards, dialogs, menus. Built in: 1rem. From 0rem to 3rem; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        }
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The units things are measured in. A regular button is 10 control units tall.",
+      "properties": {
+        "small": {
+          "type": "string",
+          "description": "The unit of checkboxes, radios, toggles and dots. Built in: 0.25rem. From 0.2rem to 0.35rem; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        },
+        "control": {
+          "type": "string",
+          "description": "The unit of buttons and fields. Built in: 0.25rem. From 0.2rem to 0.35rem; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        },
+        "space": {
+          "type": "string",
+          "description": "The unit of the space between things. Built in: 0.25rem. From 0.2rem to 0.35rem; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        }
+      }
+    },
+    "border": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How thick lines are.",
+      "properties": {
+        "width": {
+          "type": "string",
+          "description": "Lines around fields and groups. Built in: 1px. From 1px to 4px; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        },
+        "strong": {
+          "type": "string",
+          "description": "Strong lines. Built in: 2px. From 1px to 6px; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        }
+      }
+    },
+    "depth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "How strong shadows are: 0 flat, 1 as built in, 2 deep. Each style keeps a floor of its own."
+    },
+    "noise": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A fine grain over the page: 0 none, 1 coarse."
+    },
+    "font": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Fonts: system, rounded, serif, mono, or a font list. Left out, each style keeps its own.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Text.",
+          "examples": ["system", "rounded", "serif", "mono", "Inter, sans-serif"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Titles and headings.",
+          "examples": ["system", "rounded", "serif", "mono", "Inter, sans-serif"]
+        },
+        "code": {
+          "type": "string",
+          "description": "Code and keys.",
+          "examples": ["system", "rounded", "serif", "mono", "Inter, sans-serif"]
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How things move. Reduced motion still turns it off.",
+      "properties": {
+        "speed": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 2,
+          "description": "0.8 calm, 1 as built in, 2 quick."
+        }
+      }
+    },
+    "glass": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The glass material, where glass can blur.",
+      "properties": {
+        "opacity": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.95,
+          "description": "How much of the glass is opaque. Built in: 0.55. Text keeps its contrast whatever this is."
+        },
+        "blur": {
+          "type": "string",
+          "description": "How much the page behind is blurred. Built in: 12px. From 0px to 40px; rem or px.",
+          "pattern": "^(\\d*\\.?\\d+(rem|px)|0)$"
+        },
+        "saturation": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2.5,
+          "description": "How much the colors behind are lifted. Built in: 1.8."
+        }
+      }
+    },
+    "styleOverrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What this style wears in place of the theme's own values.",
+      "properties": {
+        "light": {
+          "$ref": "#/$defs/mode"
+        },
+        "dark": {
+          "$ref": "#/$defs/mode"
+        },
+        "radius": {
+          "$ref": "#/$defs/radius"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "border": {
+          "$ref": "#/$defs/border"
+        },
+        "depth": {
+          "$ref": "#/$defs/depth"
+        },
+        "noise": {
+          "$ref": "#/$defs/noise"
+        },
+        "font": {
+          "$ref": "#/$defs/font"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "glass": {
+          "$ref": "#/$defs/glass"
+        }
+      }
+    }
+  }
+}
