@@ -112,9 +112,26 @@ async function shoot(browser: Browser, side: keyof typeof PORTS): Promise<void> 
         const { style, theme, c } = shot;
         const url = `http://127.0.0.1:${String(PORTS[side])}/apps/playground/dist/gallery.html?design=${style}&theme=${theme}&only=${c}`;
         await page.goto(url, { waitUntil: "networkidle" });
+        // A style with a motion engine loads it after the page: the gallery shows its light switch once it runs, and
+        // the engine sets its light. Wait for it, or the picture shows the page half done. Standard and Glass have none.
+        if (style !== "standard" && style !== "glass")
+          await page
+            .waitForFunction(
+              () => {
+                const dial = document.querySelector('[name="light"]')?.closest("label");
+                return !dial || !(dial as HTMLElement).hidden;
+              },
+              undefined,
+              { timeout: 10_000 },
+            )
+            .catch(() => undefined);
         await page.evaluate(async () => {
           await document.fonts.ready;
           if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+          // A full-page picture starts at the top: the sticky header is where it is with nothing scrolled.
+          history.scrollRestoration = "manual";
+          scrollTo(0, 0);
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
         });
         await page.mouse.move(0, 0);
         await page.addStyleTag({ content: "#to-top { display: none !important }" });
