@@ -3,20 +3,7 @@
   "base": "navbar",
   "category": "navigation",
   "native": "<nav>, <header>",
-  "parts": [
-    "brand",
-    "items",
-    "link",
-    "end",
-    "toggle",
-    "mega",
-    "mega-panel",
-    "mega-group",
-    "mega-title",
-    "mega-list",
-    "mega-link",
-    "mega-note"
-  ],
+  "parts": ["brand", "items", "link", "end", "toggle"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["floating", "sticky"]

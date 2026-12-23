@@ -1234,16 +1234,13 @@ ${SCROLL}`,
     <button type="button" class="btn btn-primary">Sign up</button>
   </div>
 </nav>`,
-    kinds: {
-      mega: {
-        title: "Mega menu",
-        layout: "page",
-        stack: true,
-        about:
-          "For a big site: an item opens a wide panel of the site's pages in groups. On a phone it is a plain list.",
-        height: 520,
-        hint: "Open Product; Escape or a tap outside closes it. On a phone, open the menu: Product opens over it as a list.",
-        html: `<nav class="navbar" aria-label="Main">
+  },
+  "navbar-mega": {
+    layout: "page",
+    stack: true,
+    height: 520,
+    hint: "Open Product; Escape or a tap outside closes it. On a phone, open the menu: Product opens over it as a list.",
+    html: `<nav class="navbar" aria-label="Main">
   <a class="navbar-brand" href="#">Abgin</a>
   <button type="button" class="btn btn-ghost navbar-toggle" popovertarget="mega-links">Menu</button>
   <ul class="navbar-items" id="mega-links" popover>
@@ -1283,8 +1280,6 @@ ${SCROLL}`,
     <button type="button" class="btn btn-primary">Sign up</button>
   </div>
 </nav>`,
-      },
-    },
   },
   refresh: {
     phone: true,
