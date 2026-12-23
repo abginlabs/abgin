@@ -2,7 +2,24 @@
    field-* classes of field.css pick a look for one field or a whole form by filling the --ab-field-* slots, which are
    inherited; without them each component keeps the values it gives here. Every state is a number, 0 or 1:
    --ab-private-field-on has the focus, -hover is under the pointer, -wrong is invalid. On focus a light spreads in the field, and along its
-   bottom line, from the point where it was touched (--ab-field-x, set by @abgin/ui/field; the middle without it). */
+   bottom line, from the point where it was touched (--ab-field-x, set by @abgin/ui/field; the middle without it).
+   The states move, not the colors: a change of theme or style changes every color at once, so text never crosses its
+   field on the way and stays readable, while focus, hover and an error still fade in. */
+@property --ab-private-field-on {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --ab-private-field-hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --ab-private-field-wrong {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 @property --ab-private-field-light {
   syntax: "<number>";
   inherits: false;
@@ -111,9 +128,7 @@
   /* Where the text stands on the page itself (a look with no fill), it reads as every bare text of the style does. */
   text-shadow: var(--ab-field-text-halo, none);
   transition:
-    border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
-    background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
-    color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
-    box-shadow calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
-    --ab-private-field-light calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    --ab-private-field-hover calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    --ab-private-field-on calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+    --ab-private-field-wrong calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
 }
