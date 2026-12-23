@@ -42,6 +42,11 @@
       "types": "./dist/theme.d.ts",
       "default": "./dist/theme.js"
     },
+    "./theme-file": {
+      "types": "./dist/theme-file.d.ts",
+      "default": "./dist/theme-file.js"
+    },
+    "./theme.schema.json": "./theme.schema.json",
     "./classes.json": "./dist/classes.json",
     "./components.json": "./dist/components.json",
     "./surfaces.json": "./dist/surfaces.json",
@@ -52,6 +57,7 @@
   "files": [
     "dist",
     "src",
+    "theme.schema.json",
     "README.md",
     "LICENSE"
   ],

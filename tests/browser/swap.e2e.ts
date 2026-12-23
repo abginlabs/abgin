@@ -4,6 +4,8 @@
 
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { themeFileCss } from "../../packages/css/src/theme-file.ts";
+import type { TokenData } from "../../packages/css/src/theme.ts";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
 const SHEETS = [CSS.all, "/packages/css/dist/components/swap.css", "/packages/styles/dist/glass/swap.css"];
@@ -257,6 +259,35 @@ test.describe("light and dark switch", () => {
     await page.getByRole("button", { name: "Dark page" }).click();
     expect(await theme(page)).toBe("dark");
     await expect(page.getByRole("button", { name: "Dark page", pressed: true })).toBeVisible();
+  });
+
+  test("switches the modes a theme file names, and hides for a theme with one mode", async ({ page }) => {
+    const data = JSON.parse(
+      readFileSync(new URL("../../packages/css/dist/tokens.json", import.meta.url), "utf8"),
+    ) as TokenData;
+    const css = [
+      themeFileCss({ name: "ocean", light: { primary: "#1853c6" } }, data),
+      themeFileCss({ name: "paper", dark: false, light: { primary: "#222222" } }, data),
+    ].join("\n");
+    await page.emulateMedia({ colorScheme: "light" });
+    await open(page, SHEETS, `<div data-theme="ocean" id="region">${SWITCH}</div>`);
+    await page.addStyleTag({ content: css });
+    await mount(page);
+    const box = page.getByRole("checkbox", { name: "Dark theme" });
+    await expect(box).not.toBeChecked();
+    await box.click();
+    expect(await theme(page, "#region")).toBe("ocean-dark");
+    await box.click();
+    expect(await theme(page, "#region")).toBe("ocean-light");
+
+    await page.locator("#region").evaluate((region) => {
+      region.setAttribute("data-theme", "paper");
+    });
+    await expect(page.locator("#switch")).toBeHidden();
+    await page.locator("#region").evaluate((region) => {
+      region.setAttribute("data-theme", "ocean");
+    });
+    await expect(page.locator("#switch")).toBeVisible();
   });
 
   test("sends abgin:theme after it switches", async ({ page }) => {
