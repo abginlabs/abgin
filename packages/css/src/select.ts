@@ -28,6 +28,11 @@ export interface DesignPack {
   readonly patches?: Readonly<Record<string, string>>;
   /** A package with rendering code the pack can load, such as `@abgin/glass` for Glass. */
   readonly engine?: string;
+  /**
+   * The same pack baked in for an app that never switches (LOOK_CONTRACT.md section 6): its values sit on `:root` in
+   * place of Standard's, with nothing to keep it to a region. See `fixed` in {@link SelectOptions}.
+   */
+  readonly fixed?: { readonly css: string; readonly patches?: Readonly<Record<string, string>> };
 }
 
 export interface ClassManifest {
@@ -89,6 +94,12 @@ export interface SelectOptions {
   readonly themes?: readonly string[];
   /** The class prefix of the application, if it uses one (`ab-`). */
   readonly prefix?: string;
+  /**
+   * One style baked in place of Standard, for an app that never switches (`"clay"`). It is smaller: the page is the
+   * style's region, so no rule needs to stay out of a region of another style. The page then needs no `data-style`,
+   * and a region of another style inside it doesn't work. `languages` may name only this style.
+   */
+  readonly fixed?: string;
 }
 
 export interface Finding {
@@ -219,12 +230,17 @@ export function selectCss(options: SelectOptions): Selection {
   for (const name of selected) for (const other of manifest.components[name]?.requires ?? []) selected.add(other);
   const components = Object.keys(manifest.components).filter((name) => selected.has(name));
   const designs = { ...manifest.designs, ...options.designs };
-  const styles = options.languages ?? Object.keys(designs).filter((name) => named.style.has(name));
+  const { fixed } = options;
+  const styles = fixed ? [fixed] : (options.languages ?? Object.keys(designs).filter((name) => named.style.has(name)));
+  if (fixed && options.languages?.some((name) => name !== fixed))
+    throw new RangeError(`A build with "${fixed}" fixed has no other style: ${options.languages.join(", ")}.`);
   const packs = styles.map((name) => {
     const pack = Object.hasOwn(designs, name) ? designs[name] : undefined;
     if (!pack || name === "standard")
       throw new RangeError(`"${name}" is not a design pack (known: ${Object.keys(designs).join(", ")}).`);
-    return pack;
+    if (!fixed) return pack;
+    if (!pack.fixed) throw new RangeError(`"${name}" has no fixed build.`);
+    return { ...pack, css: pack.fixed.css, patches: pack.fixed.patches };
   });
   const known = manifest.themes ?? {};
   const themes =

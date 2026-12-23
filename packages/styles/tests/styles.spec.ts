@@ -23,6 +23,7 @@ interface Pack {
   readonly css: string;
   readonly patches: Readonly<Record<string, string>>;
   readonly engine?: string;
+  readonly fixed?: { readonly css: string; readonly patches: Readonly<Record<string, string>> };
 }
 const designs = (JSON.parse(readFileSync(join(DIST, "styles.json"), "utf8")) as { designs: Record<string, Pack> })
   .designs;
@@ -143,6 +144,29 @@ for (const [name, pack] of Object.entries(designs).filter(([name]) => !GENERATED
         const { code } = transform({ filename: path, code: readFileSync(file(path)), include: Features.Nesting });
         expect(code.toString(), path).not.toContain(":scope");
       }
+    });
+
+    it("has a fixed build: the same rules on the page, with no region and no gate, and smaller", () => {
+      const fixed = pack.fixed!;
+      expect(fixed.css).toBe(`@abgin/styles/${name}/fixed/base.css`);
+      expect(Object.keys(fixed.patches)).toEqual(Object.keys(pack.patches));
+      const size = (paths: string[]): number =>
+        brotliCompressSync(
+          transform({
+            filename: "all.css",
+            code: Buffer.from(paths.map((p) => readFileSync(file(p), "utf8")).join("\n")),
+            minify: true,
+          }).code,
+        ).length;
+      for (const path of [fixed.css, ...Object.values(fixed.patches)]) {
+        const css = readFileSync(file(path), "utf8");
+        expect(css, path).not.toContain("data-style");
+        const { code } = transform({ filename: path, code: Buffer.from(css), include: Features.Nesting });
+        expect(code.toString(), path).not.toContain(":scope");
+      }
+      expect(size([fixed.css, ...Object.values(fixed.patches)])).toBeLessThan(
+        size([pack.css, ...Object.values(pack.patches)]),
+      );
     });
 
     it("reads back only what a theme of your own keeps a copy of", () => {
