@@ -418,13 +418,15 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "color-field": ["color-field", "behavior"],
   screen: ["screen", "behavior", "direction"],
   swipe: ["swipe", "behavior"],
+  "theme-switch": ["theme-switch", "behavior"],
   button: ["button", "behavior", "overlay", "announce", "live-region"],
 };
 const COMPONENTS_WITH_JS = (
   published("components.json") as { components: { name: string; module: string | null }[] }
 ).components
   .filter((c) => c.module && c.name !== "menu")
-  .map((c) => c.name);
+  // By its module: the swap's script is the light and dark switch.
+  .map((c) => (c.module ?? "").replace("@abgin/ui/", ""));
 interface BehaviorSize {
   name: string;
   chunks: Chunk[];
