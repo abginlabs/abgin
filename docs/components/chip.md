@@ -35,6 +35,8 @@ JavaScript: none.
 | `chip-outline` | Off is a thin line instead of the gray; on is a line in the color |
 | `chip-remove` | The remove button at the end of a value. Leave it empty and it draws a cross |
 | `chip-group` | A row of chips that wraps. Use it on a `<fieldset>` or a `<div>` |
+| `chip-filter` | A row of radio button chips where you pick one. It keeps to one line and scrolls sideways, and the chosen chip shows a check. Use it on a `<fieldset>` in a `<form>` |
+| `chip-reset` | A quiet chip with a cross at the end of a `chip-filter` or `chip-group`, on a `<button type="reset">`. It shows only once the choice has changed |
 
 ## Three kinds
 
@@ -47,6 +49,28 @@ JavaScript: none.
 A `<button class="chip" aria-pressed="false">` is a filter too, for a page where a script applies it right away. Set
 `aria-pressed="true"` when it is on. `aria-selected="true"` turns a chip on in a listbox or a grid.
 
+### A row of filters
+
+For one choice among many, such as the kind of a search result, put radio button chips in a `chip-filter`. The row
+keeps to one line and scrolls sideways when it runs out of room, as on a phone, and the chosen chip shows a check
+besides its color. A reset chip at the end takes the row back to the chip that was chosen when the page opened. It
+shows only once the choice has changed, and it needs no script: the form resets it.
+
+```html
+<form>
+  <fieldset class="chip-filter">
+    <legend class="visually-hidden">Show</legend>
+    <label class="chip"><input type="radio" name="kind" value="all" checked /> All</label>
+    <label class="chip"><input type="radio" name="kind" value="photos" /> Photos</label>
+    <label class="chip"><input type="radio" name="kind" value="videos" /> Videos</label>
+    <label class="chip"><input type="radio" name="kind" value="files" /> Files</label>
+    <button type="reset" class="chip chip-reset">Clear</button>
+  </fieldset>
+</form>
+```
+
+A reset chip works in a `chip-group` of checkboxes too.
+
 A picture or an [avatar](avatar.md) at the start of a chip shrinks to fit and hugs the round end. An
 [icon](icon.md) takes the size of the text.
 
@@ -58,8 +82,10 @@ A picture or an [avatar](avatar.md) at the start of a chip shrinks to fit and hu
 | Press | It squeezes to 96% and springs back (`snappy` spring) |
 | On and off | The fill and text color fade, fast |
 | Keyboard focus | The focus ring fades in around the capsule |
+| A filter is chosen | Its check grows in (`snappy` spring) |
+| The choice changes | The reset chip grows in at the end of the row; it shrinks away when the row is back as it was |
 
-With reduced motion the colors still change, but it doesn't squeeze.
+With reduced motion the colors still change, but it doesn't squeeze, and the check and the reset chip only appear.
 
 ## Customize it
 
@@ -102,13 +128,16 @@ such as Clay or Skeuo sets them to draw its own.
   focus to the next remove button, or to the group when it was the last one, so the keyboard doesn't lose its place.
   Say what happened in a `role="status"` message.
 - A list of values reads best as a list: `role="list"` on the group and `role="listitem"` on each chip.
-- On is not shown by color alone: the gray turns into a solid fill. In forced colors an on chip is the highlight color,
+- In a `chip-filter`, the arrow keys move the choice along the row, and the row scrolls to keep the chosen chip in
+  view. The reset button is the next Tab stop. Name it for what it does, such as "Clear" or "Show all".
+- On is not shown by color alone: the gray turns into a solid fill, and in a `chip-filter` a check. In forced colors an on chip is the highlight color,
   and every chip has a border.
 - The capsule is 32 px tall, but it reacts to a press 44 px tall on a touch screen, and 24 px with a mouse.
 
 ## Direction
 
-Right to left, chips start on the right, a picture sits at the right end, and the remove button at the left end.
+Right to left, chips start on the right, a picture sits at the right end, and the remove button at the left end. A
+`chip-filter` scrolls from the right, and its check sits at the right end of the chosen chip.
 
 ## Standard and glass
 
