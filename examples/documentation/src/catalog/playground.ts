@@ -321,7 +321,16 @@ function setup(): string {
     parts.push(`Load <code>@abgin/css/${c.css}</code> next to <code>abgin.css</code>.`);
     if (c.glass) parts.push(`For Glass, add <code>@abgin/css/${c.glass}</code> too.`);
   }
+  // A script autoInit() doesn't load: the look switcher's names the styles, so it is in @abgin/styles; the countdown's
+  // waits for the owner to decide whether autoInit() should take it on.
+  const byHand = c.module !== null && (!c.module.startsWith("@abgin/ui/") || c.module === "@abgin/ui/countdown");
   if (c.javascript === "none") parts.push("It needs no JavaScript.");
+  else if (byHand)
+    parts.push(
+      c.javascript === "required"
+        ? `It needs JavaScript from <code>${c.module ?? ""}</code>, which you start yourself.`
+        : `It works without JavaScript. The rest is in <code>${c.module ?? ""}</code>, which you start yourself.`,
+    );
   else if (c.javascript === "required")
     parts.push(
       `It needs JavaScript: <code>autoInit()</code> from <code>@abgin/ui/auto</code> loads <code>${c.module ?? ""}</code> when the page has one.`,

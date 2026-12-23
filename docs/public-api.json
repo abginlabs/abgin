@@ -482,6 +482,10 @@
           "types": "./dist/shared/light.d.ts",
           "default": "./dist/shared/light.js"
         },
+        "./look": {
+          "types": "./dist/look.d.ts",
+          "default": "./dist/look.js"
+        },
         "./package.json": "./package.json",
         "./styles.json": "./dist/styles.json"
       },
@@ -502,6 +506,15 @@
           "createLight",
           "enableTilt",
           "startLight"
+        ],
+        "./look": [
+          "LOOK_STORAGE_KEY",
+          "LOOK_STYLES",
+          "Look",
+          "LookSwitch",
+          "restoreLook",
+          "startLook",
+          "themeOf"
         ]
       }
     },
@@ -579,6 +592,10 @@
         "./context-menu": {
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
+        },
+        "./countdown": {
+          "types": "./dist/countdown.d.ts",
+          "default": "./dist/countdown.js"
         },
         "./data-table": {
           "types": "./dist/data-table.d.ts",
@@ -803,6 +820,12 @@
           "contextMenu",
           "openContextMenu"
         ],
+        "./countdown": [
+          "CountdownEndDetail",
+          "CountdownUnit",
+          "countdown",
+          "splitTime"
+        ],
         "./data-table": [
           "COLUMNS_EVENT",
           "ColumnsDetail",
@@ -841,6 +864,7 @@
           "AbginEventMap",
           "ColumnsDetail",
           "ConfirmDetail",
+          "CountdownEndDetail",
           "ExpandDetail",
           "OptionsDetail",
           "RefreshDetail",
@@ -1214,6 +1238,18 @@
       "carousel-previous",
       "carousel-track"
     ],
+    "chat": [
+      "chat",
+      "chat-avatar",
+      "chat-bubble",
+      "chat-group",
+      "chat-meta",
+      "chat-mine",
+      "chat-name",
+      "chat-stack",
+      "chat-time",
+      "chat-typing"
+    ],
     "checkbox": [
       "checkbox",
       "checkbox-accent",
@@ -1234,6 +1270,7 @@
       "chip",
       "chip-accent",
       "chip-error",
+      "chip-filter",
       "chip-group",
       "chip-info",
       "chip-lg",
@@ -1242,6 +1279,7 @@
       "chip-outline",
       "chip-primary",
       "chip-remove",
+      "chip-reset",
       "chip-secondary",
       "chip-sm",
       "chip-soft",
@@ -1355,6 +1393,29 @@
     "context-menu": [
       "context-menu"
     ],
+    "countdown": [
+      "countdown",
+      "countdown-digit",
+      "countdown-label",
+      "countdown-lg",
+      "countdown-md",
+      "countdown-sm",
+      "countdown-text",
+      "countdown-unit",
+      "countdown-value",
+      "countdown-xl",
+      "countdown-xs"
+    ],
+    "cutout": [
+      "cutout",
+      "cutout-arch",
+      "cutout-blob",
+      "cutout-circle",
+      "cutout-diamond",
+      "cutout-flower",
+      "cutout-hexagon",
+      "cutout-squircle"
+    ],
     "data-table": [
       "data-table",
       "data-table-accent",
@@ -1464,6 +1525,9 @@
     ],
     "fab": [
       "fab",
+      "fab-action",
+      "fab-dial",
+      "fab-icon",
       "fab-start"
     ],
     "field": [
@@ -1680,6 +1744,11 @@
       "list-xl",
       "list-xs"
     ],
+    "look-switch": [
+      "look-switch",
+      "look-switch-mode",
+      "look-switch-swatch"
+    ],
     "menu": [
       "menu",
       "menu-accent",
@@ -1735,6 +1804,13 @@
       "navbar-lg",
       "navbar-link",
       "navbar-md",
+      "navbar-mega",
+      "navbar-mega-group",
+      "navbar-mega-link",
+      "navbar-mega-list",
+      "navbar-mega-note",
+      "navbar-mega-panel",
+      "navbar-mega-title",
       "navbar-sm",
       "navbar-sticky",
       "navbar-toggle",
@@ -1995,6 +2071,13 @@
       "stat-sm",
       "stat-xl",
       "stat-xs"
+    ],
+    "status": [
+      "status",
+      "status-away",
+      "status-busy",
+      "status-offline",
+      "status-online"
     ],
     "stepper": [
       "stepper",
@@ -2500,6 +2583,14 @@
     "--ab-carousel-radius",
     "--ab-carousel-shadow",
     "--ab-carousel-size",
+    "--ab-chat-bubble-depth",
+    "--ab-chat-bubble-edge",
+    "--ab-chat-bubble-fill",
+    "--ab-chat-join",
+    "--ab-chat-mine-fill",
+    "--ab-chat-mine-ink",
+    "--ab-chat-radius",
+    "--ab-chat-width",
     "--ab-checkbox-before-depth",
     "--ab-checkbox-before-face",
     "--ab-checkbox-before-ink",
@@ -2727,6 +2818,12 @@
     "--ab-control-wrap",
     "--ab-count-bounce",
     "--ab-count-jiggle",
+    "--ab-countdown-depth",
+    "--ab-countdown-digit",
+    "--ab-countdown-edge",
+    "--ab-countdown-fill",
+    "--ab-countdown-motion",
+    "--ab-countdown-size",
     "--ab-data-table-cell-depth",
     "--ab-data-table-cell-fill",
     "--ab-data-table-color",
@@ -2799,8 +2896,11 @@
     "--ab-empty-state-icon-radius",
     "--ab-empty-state-max",
     "--ab-empty-state-min",
+    "--ab-fab-action-shadow",
     "--ab-fab-bottom",
+    "--ab-fab-dial-size",
     "--ab-fab-margin",
+    "--ab-fab-motion",
     "--ab-fab-shadow",
     "--ab-field-cell",
     "--ab-field-cell-cast",
@@ -3039,6 +3139,8 @@
     "--ab-list-row-height",
     "--ab-list-row-padding",
     "--ab-list-separator",
+    "--ab-look-switch-main",
+    "--ab-look-switch-page",
     "--ab-material-adaptivity",
     "--ab-material-bar-fill",
     "--ab-material-bar-thickness",
@@ -3458,6 +3560,10 @@
     "--ab-state-disabled-opacity",
     "--ab-state-hover-mix",
     "--ab-state-soft-mix",
+    "--ab-status-color",
+    "--ab-status-depth",
+    "--ab-status-face",
+    "--ab-status-hole",
     "--ab-stepper-bg",
     "--ab-stepper-border",
     "--ab-stepper-button-before-display",

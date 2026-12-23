@@ -25,6 +25,11 @@ const UNITS = [
 
 export type CountdownUnit = (typeof UNITS)[number][0];
 
+/** What `abgin:countdown-end` tells: the moment it counted to. */
+export interface CountdownEndDetail {
+  readonly to: Date;
+}
+
 /** The time left, split over the units shown; the biggest one takes what the missing bigger ones would have. */
 export function splitTime(seconds: number, shown: readonly CountdownUnit[]): Partial<Record<CountdownUnit, number>> {
   let rest = Math.max(0, Math.floor(seconds));
@@ -86,7 +91,9 @@ export const countdown: Behavior = /* @__PURE__ */ defineBehavior({
       for (const [unit, box] of units) show(box, parts[unit] ?? 0);
       if (left === 0) {
         element.dataset["ended"] = "";
-        element.dispatchEvent(new CustomEvent("abgin:countdown-end", { bubbles: true }));
+        element.dispatchEvent(
+          new CustomEvent<CountdownEndDetail>("abgin:countdown-end", { bubbles: true, detail: { to: new Date(end) } }),
+        );
         return;
       }
       // The next whole second, so the seconds change together with the clock.

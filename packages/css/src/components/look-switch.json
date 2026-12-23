@@ -10,5 +10,7 @@
     "color": "It shows the colors a visitor can choose, each in its own dot; its controls take their own colors.",
     "size": "Its chips, its button and its switch take their own sizes."
   },
+  "javascript": "required",
+  "module": "@abgin/styles/look",
   "surfaces": []
 }

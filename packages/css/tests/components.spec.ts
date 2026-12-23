@@ -291,9 +291,14 @@ describe("the component registry (D-88)", () => {
 
   it("says which components need JavaScript, as the standard does, and which module has it", () => {
     const standard = readFileSync(new URL("../../../docs/spec/COMPONENT_STANDARD.md", import.meta.url), "utf8");
-    const ui = JSON.parse(readFileSync(new URL("../../ui/package.json", import.meta.url), "utf8")) as {
-      exports: Record<string, unknown>;
-    };
+    const exportsOf = (pkg: string): string[] =>
+      Object.keys(
+        (
+          JSON.parse(readFileSync(new URL(`../../${pkg}/package.json`, import.meta.url), "utf8")) as {
+            exports: Record<string, unknown>;
+          }
+        ).exports,
+      );
     const tick = "`";
     for (const c of components) {
       const cell = standard
@@ -308,7 +313,9 @@ describe("the component registry (D-88)", () => {
       const expected = cell === "None" ? "none" : /^Required(?! for)/.test(cell ?? "") ? "required" : "optional";
       expect(c.javascript, c.name).toBe(expected);
       expect(c.module === null, c.name).toBe(expected === "none");
-      if (c.module !== null) expect(Object.keys(ui.exports), c.name).toContain(c.module.replace("@abgin/ui/", "./"));
+      // A script of @abgin/ui, or one that names the styles and so is in @abgin/styles, such as the look switcher's.
+      const [, pkg = "", entry = ""] = /^@abgin\/(ui|styles)\/(.+)$/.exec(c.module ?? "") ?? [];
+      if (c.module !== null) expect(exportsOf(pkg), c.name).toContain(`./${entry}`);
     }
   });
 
