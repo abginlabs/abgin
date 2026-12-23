@@ -113,19 +113,19 @@
     "base-100": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.99, 0.002, 230]
+        "components": [0.99, 0, 230]
       }
     },
     "base-200": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.975, 0.003, 230]
+        "components": [0.975, 0, 230]
       }
     },
     "base-300": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.955, 0.005, 230]
+        "components": [0.958, 0, 230]
       }
     },
     "base-content": {
@@ -137,19 +137,19 @@
     "muted": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.5, 0.03, 275]
+        "components": [0.5, 0.02, 275]
       }
     },
     "border": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.905, 0.013, 230]
+        "components": [0.908, 0.006, 230]
       }
     },
     "border-strong": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.785, 0.022, 230]
+        "components": [0.788, 0.015, 230]
       }
     },
     "scrim": {
