@@ -5,6 +5,7 @@
 // what it deals against the engine, so the readability line never asks for a fix after a shuffle.
 
 import { formatHex, formatOklch, parseColor, type Oklch } from "@abgin/css/theme";
+import type { FieldLook } from "@abgin/css/theme-file";
 
 export type Mode = "light" | "dark";
 type Range = readonly [number, number];
@@ -27,7 +28,16 @@ export interface Mood {
   readonly page: Readonly<Record<Mode, Page>>;
   /** How light and how strong each color is in each mode; what a mood leaves out comes from INK. */
   readonly ink?: Partial<Record<Mode, Partial<Record<"lead" | "support" | "surprise", Ink>>>>;
-  readonly shape: { readonly corners: Range; readonly lines: readonly number[]; readonly depth: Range };
+  /**
+   * The shape: corners, lines and depth, and the looks of the fields it deals from, the likelier ones named more
+   * often. Most moods keep to box, filled and outline.
+   */
+  readonly shape: {
+    readonly corners: Range;
+    readonly lines: readonly number[];
+    readonly depth: Range;
+    readonly fields: readonly FieldLook[];
+  };
 }
 
 const INK: Record<Mode, Record<"lead" | "support" | "surprise", Ink>> = {
@@ -54,7 +64,7 @@ export const MOODS: readonly Mood[] = [
       dark: { l: [0.17, 0.19], c: [0.004, 0.01], turn: [0, 0] },
     },
     ink: { light: { lead: { l: [0.45, 0.55], c: [0.18, 0.23] } } },
-    shape: { corners: [0.5, 0.9], lines: [1], depth: [0.6, 1] },
+    shape: { corners: [0.5, 0.9], lines: [1], depth: [0.6, 1], fields: ["box", "box", "outline", "filled"] },
   },
   {
     id: "warm-paper",
@@ -69,7 +79,7 @@ export const MOODS: readonly Mood[] = [
       dark: { l: [0.21, 0.24], c: [0.018, 0.028], h: [50, 70] },
     },
     ink: { light: { lead: { l: [0.46, 0.54], c: [0.13, 0.17] }, support: { l: [0.46, 0.54], c: [0.06, 0.09] } } },
-    shape: { corners: [0.25, 0.5], lines: [1], depth: [0.4, 0.7] },
+    shape: { corners: [0.25, 0.5], lines: [1], depth: [0.4, 0.7], fields: ["box", "filled", "filled", "underline"] },
   },
   {
     id: "cool-mist",
@@ -80,7 +90,7 @@ export const MOODS: readonly Mood[] = [
       light: { l: [0.955, 0.972], c: [0.014, 0.024], h: [215, 235] },
       dark: { l: [0.2, 0.23], c: [0.03, 0.045], h: [250, 262] },
     },
-    shape: { corners: [0.8, 1.2], lines: [1], depth: [0.6, 0.9] },
+    shape: { corners: [0.8, 1.2], lines: [1], depth: [0.6, 0.9], fields: ["filled", "filled", "box", "outline"] },
   },
   {
     id: "pastel",
@@ -93,7 +103,7 @@ export const MOODS: readonly Mood[] = [
     ink: {
       light: { lead: { l: [0.42, 0.5], c: [0.13, 0.17] }, surprise: { l: [0.56, 0.64], c: [0.12, 0.16] } },
     },
-    shape: { corners: [1.2, 1.8], lines: [1], depth: [0.8, 1.2] },
+    shape: { corners: [1.2, 1.8], lines: [1], depth: [0.8, 1.2], fields: ["filled", "filled", "box", "solo-filled"] },
   },
   {
     id: "sunny",
@@ -108,7 +118,7 @@ export const MOODS: readonly Mood[] = [
       dark: { l: [0.21, 0.24], c: [0.02, 0.03], h: [60, 80] },
     },
     ink: { light: { lead: { l: [0.52, 0.58], c: [0.13, 0.17] }, surprise: { l: [0.66, 0.72], c: [0.12, 0.15] } } },
-    shape: { corners: [1, 1.5], lines: [1], depth: [0.7, 1.1] },
+    shape: { corners: [1, 1.5], lines: [1], depth: [0.7, 1.1], fields: ["box", "filled", "outline", "solo"] },
   },
   {
     id: "quiet-gray",
@@ -130,7 +140,7 @@ export const MOODS: readonly Mood[] = [
         surprise: { l: [0.74, 0.82], c: [0.16, 0.2] },
       },
     },
-    shape: { corners: [0.15, 0.45], lines: [1], depth: [0.3, 0.6] },
+    shape: { corners: [0.15, 0.45], lines: [1], depth: [0.3, 0.6], fields: ["box", "box", "outline", "underline"] },
   },
   {
     id: "forest",
@@ -145,7 +155,7 @@ export const MOODS: readonly Mood[] = [
       dark: { l: [0.2, 0.23], c: [0.025, 0.04], h: [150, 165] },
     },
     ink: { light: { lead: { l: [0.46, 0.54], c: [0.11, 0.15] } } },
-    shape: { corners: [0.4, 0.8], lines: [1], depth: [0.5, 0.9] },
+    shape: { corners: [0.4, 0.8], lines: [1], depth: [0.5, 0.9], fields: ["box", "filled", "outline"] },
   },
   {
     id: "wine",
@@ -157,7 +167,7 @@ export const MOODS: readonly Mood[] = [
       dark: { l: [0.19, 0.22], c: [0.035, 0.05], h: [350, 362] },
     },
     ink: { light: { lead: { l: [0.42, 0.5], c: [0.15, 0.19] } } },
-    shape: { corners: [0.3, 0.7], lines: [1], depth: [0.6, 1] },
+    shape: { corners: [0.3, 0.7], lines: [1], depth: [0.6, 1], fields: ["box", "outline", "underline"] },
   },
   {
     id: "ink-blue",
@@ -168,7 +178,12 @@ export const MOODS: readonly Mood[] = [
       light: { l: [0.972, 0.986], c: [0.008, 0.016], h: [250, 268] },
       dark: { l: [0.18, 0.21], c: [0.035, 0.05], h: [258, 270] },
     },
-    shape: { corners: [0.3, 0.7], lines: [1, 2], depth: [0.5, 0.9] },
+    shape: {
+      corners: [0.3, 0.7],
+      lines: [1, 2],
+      depth: [0.5, 0.9],
+      fields: ["outline", "outline", "box", "underline"],
+    },
   },
   {
     id: "lavender-dusk",
@@ -179,7 +194,7 @@ export const MOODS: readonly Mood[] = [
       light: { l: [0.955, 0.97], c: [0.02, 0.034], h: [292, 310] },
       dark: { l: [0.2, 0.23], c: [0.035, 0.05], h: [292, 305] },
     },
-    shape: { corners: [0.9, 1.4], lines: [1], depth: [0.7, 1.1] },
+    shape: { corners: [0.9, 1.4], lines: [1], depth: [0.7, 1.1], fields: ["filled", "box", "solo-filled"] },
   },
   {
     id: "sand-and-sea",
@@ -190,7 +205,7 @@ export const MOODS: readonly Mood[] = [
       light: { l: [0.955, 0.97], c: [0.022, 0.034], h: [75, 88] },
       dark: { l: [0.2, 0.23], c: [0.025, 0.04], h: [215, 230] },
     },
-    shape: { corners: [0.7, 1.1], lines: [1], depth: [0.5, 0.9] },
+    shape: { corners: [0.7, 1.1], lines: [1], depth: [0.5, 0.9], fields: ["filled", "box", "outline"] },
   },
   {
     id: "coffee",
@@ -205,7 +220,7 @@ export const MOODS: readonly Mood[] = [
       dark: { l: [0.2, 0.23], c: [0.02, 0.032], h: [50, 65] },
     },
     ink: { light: { lead: { l: [0.44, 0.52], c: [0.09, 0.13] }, support: { l: [0.46, 0.54], c: [0.06, 0.09] } } },
-    shape: { corners: [0.4, 0.8], lines: [1], depth: [0.6, 1] },
+    shape: { corners: [0.4, 0.8], lines: [1], depth: [0.6, 1], fields: ["box", "filled", "underline"] },
   },
   {
     id: "bold-night",
@@ -219,7 +234,12 @@ export const MOODS: readonly Mood[] = [
       light: { lead: { l: [0.5, 0.58], c: [0.22, 0.27] }, surprise: { l: [0.68, 0.76], c: [0.16, 0.2] } },
       dark: { lead: { l: [0.7, 0.76], c: [0.17, 0.22] }, surprise: { l: [0.8, 0.86], c: [0.14, 0.18] } },
     },
-    shape: { corners: [0.2, 0.6], lines: [2], depth: [1.1, 1.5] },
+    shape: {
+      corners: [0.2, 0.6],
+      lines: [2],
+      depth: [1.1, 1.5],
+      fields: ["outline", "box", "filled", "solo-inverted"],
+    },
   },
 ];
 
@@ -267,7 +287,12 @@ export interface Dealt {
   readonly mood: Mood;
   readonly hue: number;
   readonly colors: Partial<Record<Mode, DealtColors>>;
-  readonly shape?: { radius: Record<string, string>; border: Record<string, string>; depth: number };
+  readonly shape?: {
+    radius: Record<string, string>;
+    border: Record<string, string>;
+    depth: number;
+    field: FieldLook;
+  };
 }
 export interface DealInput {
   /** The modes the theme has. */
@@ -404,6 +429,7 @@ export function deal(input: DealInput): Dealt {
             },
             border: { width: `${String(one(mood.shape.lines))}px` },
             depth: Math.round(pick(mood.shape.depth) * 10) / 10,
+            field: one(mood.shape.fields),
           };
         })();
     const dealt: Dealt = { mood, hue, colors, ...(shape ? { shape } : {}) };
