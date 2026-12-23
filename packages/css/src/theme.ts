@@ -383,7 +383,7 @@ const COLOR_NAMES: Readonly<Record<ColorName, string>> = {
 };
 
 /** Theme tokens that are grays: they take the hue of `grays`. Shadows and the scrim are grays too. */
-const GRAY_TOKENS = [
+export const GRAY_TOKENS: readonly string[] = [
   "--ab-color-base-100",
   "--ab-color-base-200",
   "--ab-color-base-300",
@@ -402,8 +402,8 @@ const GRAY_TOKENS = [
 const GRAY_HUES: Readonly<Record<Exclude<Grays, "brand">, number | null>> = { cool: null, neutral: null, warm: 70 };
 
 /** Light and dark text for a solid color, as the built-in themes use them. */
-const lightContent = (hue: number): Oklch => ({ l: 0.985, c: 0.008, h: hue, alpha: 1 });
-const darkContent = (hue: number, scheme: "light" | "dark"): Oklch => ({
+export const lightContent = (hue: number): Oklch => ({ l: 0.985, c: 0.008, h: hue, alpha: 1 });
+export const darkContent = (hue: number, scheme: "light" | "dark"): Oklch => ({
   l: scheme === "light" ? 0.22 : 0.17,
   c: 0.03,
   h: hue,
@@ -430,7 +430,7 @@ function solid(picked: Oklch, scheme: "light" | "dark"): { fill: Oklch; content:
 }
 
 /** The focus ring in the brand's hue: dark in light, light in dark, and 9:1 against its halo. */
-function focusFor(primary: Oklch, halo: Oklch, scheme: "light" | "dark"): Oklch {
+export function focusFor(primary: Oklch, halo: Oklch, scheme: "light" | "dark"): Oklch {
   let focus = fitGamut({ l: scheme === "light" ? 0.4 : 0.78, c: Math.min(primary.c, 0.185), h: primary.h, alpha: 1 });
   for (let step = 0; step < 100 && contrast(toRgb(focus), toRgb(halo)) < 9; step++)
     focus = fitGamut({ ...focus, l: focus.l + (scheme === "light" ? -0.005 : 0.005) });
@@ -440,7 +440,7 @@ function focusFor(primary: Oklch, halo: Oklch, scheme: "light" | "dark"): Oklch 
 const OKLCH_IN_TEXT = /oklch\(([\d.]+)% ([\d.]+) ([\d.]+)( \/ [\d.]+)?\)/g;
 
 /** Moves the hue of every oklch() color in a value; `chroma` scales its chroma. */
-function regray(value: string, hue: number, chroma: number): string {
+export function regray(value: string, hue: number, chroma: number): string {
   return value.replace(OKLCH_IN_TEXT, (_, l: string, c: string, _h: string, alpha = "") => {
     const scaled = Number((Number(c) * chroma).toFixed(4));
     return `oklch(${l}% ${String(scaled)} ${String(Number(hue.toFixed(2)))}${alpha})`;
@@ -502,7 +502,17 @@ function scheme(choices: Required<ThemeChoices>, data: TokenData, name: "light" 
     const fill = parseColor(tokens["--ab-color-primary"] ?? "") ?? primary;
     tokens["--ab-color-focus"] = formatOklch(focusFor(fill, halo, name));
   }
-  return resolveScheme(name, tokens, themeRules(data));
+  return resolveScheme(name, tokens, themeRules(data), {}, changedRoles(tokens, data.themes[name].tokens));
+}
+
+/** The colors whose fill or text differs from the built-in theme's. */
+export function changedRoles(
+  tokens: Readonly<Record<string, string>>,
+  builtIn: Readonly<Record<string, string>>,
+): Role[] {
+  return ROLES.filter((role) =>
+    [`--ab-color-${role}`, `--ab-color-${role}-content`].some((key) => tokens[key] !== builtIn[key]),
+  );
 }
 
 /**
@@ -513,6 +523,10 @@ export function resolveScheme(
   name: "light" | "dark",
   tokens: Readonly<Record<string, string>>,
   rules: ThemeRules,
+  /** Values the theme sets beside its tokens, such as the shares of the text color it asks for (`--ab-private-ink-*`). */
+  extra: Readonly<Record<string, string>> = {},
+  /** The colors the theme sets; the others stay as built in. */
+  roles: readonly Role[] = ROLES,
 ): ThemeScheme {
   const split = (line: string): [string, string] => {
     const colon = line.indexOf(": ");
@@ -523,8 +537,9 @@ export function resolveScheme(
     ["--ab-private-dark", name === "dark" ? "1" : "0"],
     ...Object.entries(tokens),
     ...[...derivedDeclarations(asked), ...glassDeclarations(asked)].map(split),
+    ...Object.entries(extra),
   ]);
-  readable(values, rules, name);
+  readable(values, rules, name, roles);
   const colors = colorsOf(Object.fromEntries(values));
   const derived = deriveTheme(colors, rules);
   for (const line of Object.keys(derived.narrow).flatMap((preset) => narrowDeclarations(derived, preset))) {

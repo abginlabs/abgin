@@ -74,6 +74,9 @@
     font-weight: var(--ab-weight-semibold);
     line-height: var(--ab-leading-normal);
   }
+  .data-table-title {
+    font-family: var(--ab-theme-font-title, inherit);
+  }
   .data-table-count {
     font-variant-numeric: tabular-nums;
   }

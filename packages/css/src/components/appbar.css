@@ -55,6 +55,7 @@
     justify-content: end;
   }
   .appbar-title {
+    font-family: var(--ab-theme-font-title, inherit);
     grid-column: 2;
     margin: 0;
     overflow: hidden;
@@ -92,6 +93,8 @@
   }
 
   .appbar-large-title {
+
+    font-family: var(--ab-theme-font-title, inherit);
     margin: var(--ab-gap-tight) 0 var(--ab-gap-related);
     font-size: 2.125rem;
     font-weight: var(--ab-weight-bold);

@@ -362,6 +362,8 @@
       0 2px 12px -3px color-mix(in oklch, var(--ab-color-primary) 40%, transparent);
     /* The dials' starting point: clay is round. data-shape and data-density win. */
     --ab-roundness: 1.8;
+    /* A theme may make corners smaller, down to half the built-in ones: clay never goes square (theme-file.ts). */
+    --ab-style-radius-floor: 0.5;
     /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
     --cl-pill: calc(var(--ab-radius-control) * 3);
     /* The motion profile (PACKS.md, Motion). Clay is soft and springy: a press squashes it (wider and flatter) and it
@@ -596,7 +598,9 @@
   /* Cards and slabs: squircles look less round than circles of the same radius, so they get a bigger one. */
   @supports (corner-shape: squircle) {
     [data-style="clay"] {
-      --ab-radius-container: calc(1.35rem * var(--ab-roundness, 1));
+      --ab-radius-container: calc(
+        max(var(--ab-theme-radius-box, 1rem), 1rem * var(--ab-style-radius-floor, 0)) * 1.35 * var(--ab-roundness, 1)
+      );
     }
   }
 }

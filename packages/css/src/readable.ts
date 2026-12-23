@@ -3,7 +3,7 @@
 // theme reads the same wherever it comes from.
 
 import { contrast, fitGamut, formatOklch, mixOklab, oklchToSrgb, parseColor, type Oklch } from "./color.ts";
-import { deriveTheme, ROLES, type ThemeColors, type ThemeRules } from "./theme.ts";
+import { deriveTheme, ROLES, type Role, type ThemeColors, type ThemeRules } from "./theme.ts";
 
 /**
  * A theme as its own file: readable with any style. A style made in the theme keeps the values of the file as they are
@@ -24,7 +24,17 @@ const SHINE = SHADE / 2;
 /** How much deeper a dark theme's page may go to keep its words readable, at most. */
 const DEEPER = 0.02;
 
-export function readable(values: Map<string, string>, rules: ThemeRules, scheme: "light" | "dark"): void {
+/**
+ * `roles` are the colors the theme sets: only they move, lose shading, or take more of the text color. A color the
+ * theme leaves as built in stays exactly as it is in the built-in theme.
+ */
+export function readable(
+  values: Map<string, string>,
+  rules: ThemeRules,
+  scheme: "light" | "dark",
+  roles: readonly Role[] = ROLES,
+): void {
+  if (!roles.length) return;
   const color = (name: string): Oklch => {
     const parsed = parseColor(values.get(name) ?? "");
     if (!parsed) throw new Error(`a theme's ${name} is no color: ${values.get(name) ?? "unset"}`);
@@ -61,7 +71,7 @@ export function readable(values: Map<string, string>, rules: ThemeRules, scheme:
       }
     if (!holds()) bases.forEach((name, i) => values.set(name, before[i] ?? ""));
   }
-  for (const role of ROLES) {
+  for (const role of roles) {
     const text = color(`--ab-color-${role}-content`);
     let fill = color(`--ab-color-${role}`);
     // The color stays as the theme says while its text reads on it flat, as a screen shows it: in steps of 1/255, and
@@ -99,13 +109,13 @@ export function readable(values: Map<string, string>, rules: ThemeRules, scheme:
   const derived = deriveTheme(colors, rules);
   // Glass lets the page through a colored piece, which lights it too: a color with less room gets the floor its own
   // colors need, as a theme the maker builds does. A floor only rises.
-  for (const role of ROLES) {
+  for (const role of roles) {
     if (!values.has(`--ab-private-shading-${role}`)) continue;
     for (const name of [`--ab-private-floor-${role}`, `--ab-material-legibility-floor-${role}`])
       if (Number(values.get(name) ?? 0) < derived.floors.roles[role])
         values.set(name, String(derived.floors.roles[role]));
   }
-  for (const role of ROLES) {
+  for (const role of roles) {
     const name = `--ab-private-ink-${role}`;
     const share = /^([\d.]+)%$/.exec(values.get(name) ?? "")?.[1];
     const wanted = Math.round(derived.ink[role] * 100);

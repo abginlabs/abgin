@@ -10,7 +10,10 @@
     var(--ab-color-base-content) var(--ab-private-NAME-ink, var(--ab-private-ink-primary)),
     var(--ab-NAME-color)
   );
-  --ab-NAME-size: max(0.875rem, calc(var(--ab-private-height, var(--ab-control-height-md)) / 2));
+  --ab-NAME-size: max(
+    calc(var(--ab-theme-size-small, 0.25rem) * 3.5),
+    calc(var(--ab-private-height, var(--ab-control-height-md)) / 2)
+  );
   --ab-NAME-bg: var(--ab-color-base-100);
   --ab-NAME-border: var(--ab-color-border-strong);
   --ab-NAME-target: var(--ab-target-min);
@@ -101,19 +104,19 @@
 /* @colors */
 
 .NAME-xs {
-  --ab-NAME-size: 0.875rem;
+  --ab-NAME-size: calc(var(--ab-theme-size-small, 0.25rem) * 3.5);
 }
 .NAME-sm {
-  --ab-NAME-size: 1rem;
+  --ab-NAME-size: calc(var(--ab-theme-size-small, 0.25rem) * 4);
 }
 .NAME-md {
-  --ab-NAME-size: 1.25rem;
+  --ab-NAME-size: calc(var(--ab-theme-size-small, 0.25rem) * 5);
 }
 .NAME-lg {
-  --ab-NAME-size: 1.5rem;
+  --ab-NAME-size: calc(var(--ab-theme-size-small, 0.25rem) * 6);
 }
 .NAME-xl {
-  --ab-NAME-size: 1.75rem;
+  --ab-NAME-size: calc(var(--ab-theme-size-small, 0.25rem) * 7);
 }
 
 @media (pointer: coarse) {
