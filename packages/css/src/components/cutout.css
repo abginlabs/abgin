@@ -1,0 +1,51 @@
+/* Cutout: a picture cut to a shape, such as a circle, a squircle, or a hexagon. It goes on the picture itself:
+   <img class="cutout cutout-hexagon" src="…" alt="…" />. The picture fills its shape (object-fit: cover), keeps its
+   width, and takes the height the shape needs. Any <img>, <video>, <canvas>, or <svg> works, and so does an element
+   with a background picture.
+   - circle, squircle (the rounded square of app icons), hexagon, diamond, flower, and blob are as tall as they are wide;
+     arch is a doorway, round at the top, three wide to four tall.
+   - The shapes are the same from right to left; the arch keeps its round side up.
+   A picture is content, so every style shows it as it is: no shadow or face of its own. */
+
+@layer abgin.components {
+  .cutout {
+    --ab-private-cutout-clip: none;
+    --ab-private-cutout-mask: none;
+
+    display: block;
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+    block-size: auto;
+    object-fit: cover;
+    clip-path: var(--ab-private-cutout-clip);
+    mask: var(--ab-private-cutout-mask) center / 100% 100% no-repeat;
+  }
+  .cutout-circle {
+    border-radius: var(--ab-radius-pill);
+  }
+  .cutout-squircle {
+    --ab-private-cutout-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C10 0 0 10 0 50s10 50 50 50 50-10 50-50S90 0 50 0Z'/%3E%3C/svg%3E");
+  }
+  .cutout-hexagon {
+    --ab-private-cutout-clip: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+  }
+  .cutout-diamond {
+    --ab-private-cutout-clip: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+  .cutout-flower {
+    --ab-private-cutout-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='81.0' cy='50.0' r='18'/%3E%3Ccircle cx='71.9' cy='71.9' r='18'/%3E%3Ccircle cx='50.0' cy='81.0' r='18'/%3E%3Ccircle cx='28.1' cy='71.9' r='18'/%3E%3Ccircle cx='19.0' cy='50.0' r='18'/%3E%3Ccircle cx='28.1' cy='28.1' r='18'/%3E%3Ccircle cx='50.0' cy='19.0' r='18'/%3E%3Ccircle cx='71.9' cy='28.1' r='18'/%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3C/svg%3E");
+  }
+  .cutout-blob {
+    --ab-private-cutout-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M48 2C69 1 92 14 97 36c5 21-5 44-24 55C55 101 29 101 13 86-2 72-3 47 7 28 17 10 30 3 48 2Z'/%3E%3C/svg%3E");
+  }
+  /* A doorway: round at the top, a small corner at the foot. */
+  .cutout-arch {
+    --ab-private-cutout-top: 50% 37.5%;
+
+    aspect-ratio: 3 / 4;
+    border-start-start-radius: var(--ab-private-cutout-top);
+    border-start-end-radius: var(--ab-private-cutout-top);
+    border-end-start-radius: var(--ab-radius-control);
+    border-end-end-radius: var(--ab-radius-control);
+  }
+}

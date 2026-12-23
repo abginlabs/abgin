@@ -1,0 +1,16 @@
+{
+  "name": "cutout",
+  "base": "cutout",
+  "category": "data",
+  "native": "<img>, <video>, <canvas>, or <svg>: the picture itself",
+  "optional": true,
+  "modifiers": {
+    "shape": ["circle"],
+    "own": ["squircle", "hexagon", "diamond", "arch", "flower", "blob"]
+  },
+  "exceptions": {
+    "color": "A picture keeps its own colors.",
+    "size": "It keeps the width you give the picture; the shape sets its height."
+  },
+  "surfaces": []
+}
