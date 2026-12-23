@@ -1,13 +1,13 @@
 /* Color field: a color and its code in one field, as in a design tool. <div class="color-field"> holds an
    <input class="color-field-swatch" type="color">, which opens the system's color picker and goes to the form, and an
-   <input class="color-field-code"> for the code, such as #0A84FF.
+   <input class="color-field-code"> for the code, in oklch(), such as oklch(62.425% 0.20558 255.49).
    <div class="color-field">
-     <input class="color-field-swatch" type="color" name="accent" value="#0a84ff" aria-label="Pick a color">
-     <input class="color-field-code" value="#0A84FF" aria-label="Color code" spellcheck="false" autocomplete="off">
+     <input class="color-field-swatch" type="color" name="accent" aria-label="Pick a color">
+     <input class="color-field-code" value="oklch(62.425% 0.20558 255.49)" aria-label="Color code" spellcheck="false" autocomplete="off">
    </div>
-   @abgin/ui/color-field keeps the two in step, takes a code with or without its #, and of three digits too, and picks the
-   swatch of a .color-well-group of presets in the same field when the color is one of them. A code reads left to right in
-   every language. */
+   @abgin/ui/color-field keeps the two in step: the swatch starts from the code, a hex or rgb() typed in becomes oklch(),
+   and it picks the swatch of a .color-well-group of presets in the same field when the color is one of them. A code
+   reads left to right in every language. */
 
 @layer abgin.components {
   /* @include field-look */
@@ -34,8 +34,8 @@
         calc(var(--ab-private-field-share) * 100%),
       transparent
     );
-    /* Room for #RRGGBB. */
-    --ab-color-field-code-width: 7.5ch;
+    /* Room for a code such as oklch(62.425% 0.20558 255.49). */
+    --ab-color-field-code-width: 29ch;
     /* How far the swatch sits from the edge of the field: its corners follow the field's. */
     --ab-private-color-field-inset: var(--ab-private-field-inset);
     --ab-private-color-field-swatch: calc(

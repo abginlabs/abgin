@@ -1,7 +1,7 @@
 // Color field (docs/components/color-field.md): a `<div class="color-field">` with an `<input type="color">`, which goes
-// to the form, and a text input for its code. @abgin/ui/color-field keeps the two in step: the picker writes the code, a
-// code people type or paste moves the picker once it is whole, and a code that is no color is marked only when they
-// leave it. Presets are color wells in the same field.
+// to the form, and a text input for its code. @abgin/ui/color-field keeps the two in step: the picker writes the code in
+// oklch(), a code people type or paste moves the picker once it is whole (a hex or rgb() becomes oklch() when they
+// leave), and a code that is no color is marked only when they leave it. Presets are color wells in the same field.
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
@@ -15,6 +15,8 @@ const SHEETS = [
   `${DIST}/components/color-well.css`,
 ];
 
+const BLUE = "oklch(62.425% 0.20558 255.49)";
+const GREEN = "oklch(75.555% 0.20825 146.98)";
 const FIELD = (look = "", size = ""): string => `
   <div class="field ${look}">
     <label class="field-label" for="code">Accent</label>
@@ -24,8 +26,8 @@ const FIELD = (look = "", size = ""): string => `
     </div>
     <fieldset class="color-well-group" id="presets">
       <legend class="visually-hidden">Presets</legend>
-      <input class="color-well color-well-sm" type="radio" value="#0a84ff" aria-label="Blue" />
-      <input class="color-well color-well-sm" type="radio" value="#30d158" aria-label="Green" id="green" />
+      <input class="color-well color-well-sm" type="radio" value="oklch(62.425% 0.20558 255.49)" aria-label="Blue" />
+      <input class="color-well color-well-sm" type="radio" value="oklch(75.555% 0.20825 146.98)" aria-label="Green" id="green" />
     </fieldset>
   </div>`;
 const FORM = (body = FIELD()): string =>
@@ -43,14 +45,14 @@ const start = async (page: Page, body = FORM()): Promise<string[]> => {
 const swatch = (page: Page): Promise<string> => page.locator("#swatch").inputValue();
 const code = (page: Page): Promise<string> => page.locator("#code").inputValue();
 
-test("the code shows the color of the picker, in capitals, and follows it", async ({ page }) => {
+test("the code shows the color of the picker in oklch(), and follows it", async ({ page }) => {
   const errors = await start(page);
-  expect(await code(page)).toBe("#0A84FF");
+  expect(await code(page)).toBe(BLUE);
   await page.locator("#swatch").evaluate((input: HTMLInputElement) => {
     input.value = "#ff375f";
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  expect(await code(page)).toBe("#FF375F");
+  expect(await code(page)).toBe("oklch(65.772% 0.2317 16.02)");
   expect(errors).toEqual([]);
 });
 
@@ -63,8 +65,24 @@ test("a code typed moves the picker once it is whole, and is written out when pe
   expect(await swatch(page)).toBe("#ff8800");
   // While people type, the code stays as they wrote it.
   expect(await code(page)).toBe("#f80");
+  // Leaving the field writes a hex as the same color in oklch().
   await page.keyboard.press("Tab");
-  expect(await code(page)).toBe("#FF8800");
+  expect(await code(page)).toBe("oklch(74.42% 0.18117 56.46)");
+});
+
+test("an oklch() code moves the picker and stays as typed; an rgb() one becomes oklch()", async ({ page }) => {
+  await start(page);
+  await page.locator("#code").fill("oklch(70% 0.15 160)");
+  expect(await swatch(page)).toBe("#23ba7d");
+  await page.keyboard.press("Tab");
+  expect(await code(page)).toBe("oklch(70% 0.15 160)");
+  await expect(page.locator("#code")).not.toHaveAttribute("aria-invalid", /./);
+  await page.locator("#code").fill("rgb(10 132 255)");
+  expect(await swatch(page)).toBe("#0a84ff");
+  await page.keyboard.press("Tab");
+  expect(await code(page)).toBe(BLUE);
+  // A code from the theme maker gives back the very same pixels.
+  await expect(page.locator("#presets input").first()).toBeChecked();
 });
 
 test("a pasted code counts with or without its #, in any case", async ({ page }) => {
@@ -94,7 +112,7 @@ test("a code that is no color is marked only once people leave it; left empty it
   await page.locator("#code").fill("");
   await page.keyboard.press("Tab");
   await expect(page.locator("#code")).not.toHaveAttribute("aria-invalid", /./);
-  expect(await code(page)).toBe("#0A84FF");
+  expect(await code(page)).toBe(BLUE);
 });
 
 test("a preset sets the color, and a color that is a preset picks it", async ({ page }) => {
@@ -102,13 +120,11 @@ test("a preset sets the color, and a color that is a preset picks it", async ({ 
   await expect(page.locator("#presets input").first()).toBeChecked();
   await page.locator("#green").check();
   expect(await swatch(page)).toBe("#30d158");
-  expect(await code(page)).toBe("#30D158");
+  expect(await code(page)).toBe(GREEN);
   await page.locator("#code").fill("#0a84ff");
   await expect(page.locator("#presets input").first()).toBeChecked();
   // The script paints each preset in its own value.
-  expect(await page.locator("#green").evaluate((el) => el.style.getPropertyValue("--ab-color-well-color"))).toBe(
-    "#30d158",
-  );
+  expect(await page.locator("#green").evaluate((el) => el.style.getPropertyValue("--ab-color-well-color"))).toBe(GREEN);
 });
 
 test("the form gets the picker's value, and nothing from the code", async ({ page }) => {

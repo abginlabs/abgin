@@ -1,11 +1,12 @@
 /* Color well: a round button that shows a color and opens the system's color picker, as on iOS.
    <input class="color-well" type="color" value="#0a84ff" aria-label="Highlight color">
+   (The browser's color input takes its value only as #rrggbb: the one place Abgin writes a hex.)
    A rainbow ring says "tap to pick any color", and the color you picked fills the middle. The same class on radio
    buttons makes swatches, a few colors to choose from; a color class or --ab-color-well-color gives each its color:
    <fieldset class="color-well-group">
      <legend>Tag color</legend>
      <input class="color-well color-well-primary" type="radio" name="tag" value="primary" aria-label="Blue" checked>
-     <input class="color-well" type="radio" name="tag" value="rose" aria-label="Rose" style="--ab-color-well-color: #e5484d">
+     <input class="color-well" type="radio" name="tag" value="rose" aria-label="Rose" style="--ab-color-well-color: oklch(62.557% 0.19334 23.03)">
    </fieldset>
    The chosen swatch gets a ring in its own color. Both draw the ring and the color inside the same circle, so a row of
    swatches and a well end to end line up. */
@@ -36,10 +37,10 @@
     /* Keeps the color and the ring, and cuts the gap between them, with soft edges. */
     --ab-private-color-well-cut: radial-gradient(
       closest-side,
-      #000 calc(100% - var(--ab-color-well-ring) - var(--ab-color-well-gap) - 1px),
-      #0000 calc(100% - var(--ab-color-well-ring) - var(--ab-color-well-gap)),
-      #0000 calc(100% - var(--ab-color-well-ring) - 0.5px),
-      #000 calc(100% - var(--ab-color-well-ring) + 0.5px)
+      oklch(0% 0 0) calc(100% - var(--ab-color-well-ring) - var(--ab-color-well-gap) - 1px),
+      transparent calc(100% - var(--ab-color-well-ring) - var(--ab-color-well-gap)),
+      transparent calc(100% - var(--ab-color-well-ring) - 0.5px),
+      oklch(0% 0 0) calc(100% - var(--ab-color-well-ring) + 0.5px)
     );
 
     appearance: none;
