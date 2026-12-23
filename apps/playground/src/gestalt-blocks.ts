@@ -547,6 +547,17 @@ const TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Formatting">
   <button type="button" class="btn btn-ghost">Undo</button>
 </div>`;
 
+/** Swaps in a toolbar: each button shows one of two icons, with no box around it, and on looks the same as in a
+    toolbar of words: the icon changes, the button keeps its size. */
+const swap = (first: string, second: string, cls = "swap"): string =>
+  `<span class="${cls}" aria-hidden="true">${icon(first)}${icon(second)}</span>`;
+const SWAPS = `<div class="toolbar" role="toolbar" aria-label="Player">
+  <button type="button" class="btn btn-ghost btn-circle" aria-pressed="true" aria-label="Play">${swap("play", "pause")}</button>
+  <button type="button" class="btn btn-ghost btn-circle" aria-pressed="false" aria-label="Sound">${swap("volume-high", "volume-mute-02")}</button>
+  <div role="separator" aria-orientation="vertical"></div>
+  <button type="button" class="btn btn-ghost btn-circle" data-theme-switch aria-pressed="false" aria-label="Dark theme">${swap("sun-03", "moon-02", "swap swap-theme")}</button>
+</div>`;
+
 /** A tooltip shown for good, its arrow pointing at the button it describes. */
 const POINTED = `<div class="toolbar" role="toolbar" aria-label="Page">
   <button type="button" class="btn btn-ghost btn-square" aria-label="Search" aria-describedby="tip-search">${icon("search")}</button>
@@ -965,9 +976,10 @@ export const BLOCKS: readonly Block[] = [
     id: "closure",
     name: "Closure",
     idea: "The eye finishes a shape that is only hinted at.",
-    look: "The toolbar reads as buttons without any borders. The circles read whole where they overlap.",
+    look: "The toolbars read as buttons without any borders, and a swap shows one icon at a time in the same place. The circles read whole where they overlap.",
     parts: [
       ["Ghost buttons in a toolbar", TOOLBAR],
+      ["Swaps in a toolbar", SWAPS],
       ["Circles that overlap", AVATARS],
     ],
   },
