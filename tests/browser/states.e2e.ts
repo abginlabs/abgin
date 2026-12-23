@@ -1,0 +1,290 @@
+// Every state shows, in every style (COMPONENT_STANDARD.md section 2.5, "Same job, same look"): a thing in a state and
+// the same thing without it, side by side, must differ in at least two ways, and every part the state covers (each
+// cell of a chosen row, say) must show it. This catches a state that quietly loses its look, as the chosen table row
+// once lost its wash: the line at its start was all that was left.
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { CSS, open } from "./helpers.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const styles = Object.keys(
+  (
+    JSON.parse(readFileSync(join(ROOT, "packages", "styles", "dist", "styles.json"), "utf8")) as {
+      designs: Record<string, unknown>;
+    }
+  ).designs,
+);
+const LOOKS = [...new Set(["standard", "glass", ...styles])];
+const OWN = ["sidebar", "tree", "chip", "tile"].map((name) => `/packages/css/dist/components/${name}.css`);
+const sheets = (look: string): string[] => [
+  CSS.all,
+  ...OWN,
+  ...(look !== "standard" && look !== "glass" ? [`/packages/styles/dist/${look}.css`] : []),
+];
+
+/** What a cue is: the property families a state can show itself with. A ring (a shadow that is only spread) counts as a
+    line, not as depth. */
+const CUES: Readonly<Record<string, readonly string[]>> = {
+  fill: ["background-color", "background-image"],
+  depth: ["box-shadow", "filter"],
+  line: [
+    "border-top-color",
+    "border-right-color",
+    "border-bottom-color",
+    "border-left-color",
+    "border-top-width",
+    "border-left-width",
+    "border-top-style",
+    "outline-style",
+    "outline-color",
+  ],
+  ink: ["color", "text-shadow", "font-weight", "-webkit-text-fill-color"],
+  place: ["translate", "transform", "scale", "inset-inline-start", "inset-block-start"],
+  fade: ["opacity"],
+};
+
+interface Case {
+  readonly name: string;
+  readonly html: string;
+  /** The thing in the state, and the same thing without it. */
+  readonly on: string;
+  readonly off: string;
+  /** Parts that must each show the state (relative to on and off, in order); the thing itself if left out. */
+  readonly each?: string;
+  /** Ways it must differ in; 2 if left out. */
+  readonly ways?: number;
+}
+
+const ITEMS = (kind: string, attribute: string): string =>
+  `<li><a class="${kind}" href="#a" ${attribute} id="on">Chosen</a></li><li><a class="${kind}" href="#b" id="off">Plain</a></li>`;
+const CASES: readonly Case[] = [
+  {
+    name: "a chosen table row",
+    html: `<div class="table-scroll" role="region" aria-label="Rows" tabindex="0"><table class="table"><tbody>
+      <tr aria-selected="true" id="on"><td>1042</td><th scope="row">Ada</th><td>$24</td></tr>
+      <tr aria-selected="false" id="off"><td>1043</td><th scope="row">Lin</th><td>$8</td></tr></tbody></table></div>`,
+    on: "#on",
+    off: "#off",
+    each: ":scope > *",
+  },
+  {
+    name: "a chosen option of a menu",
+    html: `<ul class="menu" role="listbox" aria-label="Sort"><li class="menu-item" role="option" aria-selected="true" id="on">Newest</li>
+      <li class="menu-item" role="option" aria-selected="false" id="off">Oldest</li></ul>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "the current link of a menu",
+    html: `<nav aria-label="Section"><ul class="menu">${ITEMS("menu-item", `aria-current="page"`)}</ul></nav>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "the current link of a navbar",
+    html: `<nav class="navbar" aria-label="Site"><ul class="navbar-items">${ITEMS("navbar-link", `aria-current="page"`)}</ul></nav>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "the current item of a sidebar",
+    html: `<nav class="sidebar sidebar-floating" aria-label="Library"><ul class="sidebar-menu">${ITEMS("sidebar-item", `aria-current="page"`)}</ul></nav>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "the current file of a tree",
+    html: `<ul class="tree" aria-label="Files"><li><button type="button" class="tree-item" aria-current="true" id="on">card.ts</button></li>
+      <li><button type="button" class="tree-item" id="off">main.ts</button></li></ul>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "the current page of a pagination",
+    html: `<nav class="pagination" aria-label="Pages"><ul><li><a href="#a" aria-current="page" id="on">1</a></li>
+      <li><a href="#b" id="off">2</a></li></ul></nav>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a chosen tab",
+    html: `<div class="tabs"><div class="tabs-list" role="tablist" aria-label="Account">
+      <button type="button" class="tab" role="tab" aria-selected="true" id="on">Profile</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" id="off">Security</button></div></div>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a pressed button",
+    html: `<div class="row"><button type="button" class="btn" aria-pressed="true" id="on">Bold</button>
+      <button type="button" class="btn" aria-pressed="false" id="off">Bold</button></div>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a checked checkbox",
+    html: `<input type="checkbox" class="checkbox" checked aria-label="On" id="on"><input type="checkbox" class="checkbox" aria-label="Off" id="off">`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a mixed checkbox",
+    html: `<input type="checkbox" class="checkbox" aria-label="Some" id="on"><input type="checkbox" class="checkbox" aria-label="None" id="off">`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a checked radio",
+    html: `<input type="radio" class="radio" name="r" checked aria-label="On" id="on"><input type="radio" class="radio" name="r" aria-label="Off" id="off">`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a toggle that is on",
+    html: `<input type="checkbox" role="switch" switch class="toggle" checked aria-label="On" id="on">
+      <input type="checkbox" role="switch" switch class="toggle" aria-label="Off" id="off">`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a chosen chip",
+    html: `<div class="chip-group"><label class="chip"><input type="checkbox" checked id="on">Chosen</label>
+      <label class="chip"><input type="checkbox" id="off">Plain</label></div>`,
+    on: "label:has(#on)",
+    off: "label:has(#off)",
+  },
+  {
+    name: "a chosen tile",
+    html: `<fieldset class="tile-group"><legend class="visually-hidden">Level</legend>
+      <label class="tile" id="on"><input type="radio" name="t" checked><span class="tile-label">Easy</span></label>
+      <label class="tile" id="off"><input type="radio" name="t"><span class="tile-label">Hard</span></label></fieldset>`,
+    on: "#on",
+    off: "#off",
+  },
+  {
+    name: "a disabled button",
+    html: `<div class="row"><button type="button" class="btn btn-primary" disabled id="on">Save</button>
+      <button type="button" class="btn btn-primary" id="off">Save</button></div>`,
+    on: "#on",
+    off: "#off",
+    ways: 1,
+  },
+  {
+    name: "a read-only field",
+    html: `<input class="input" readonly value="Ada" aria-label="Name" id="on"><input class="input" value="Ada" aria-label="Name" id="off">`,
+    on: "#on",
+    off: "#off",
+    ways: 1,
+  },
+  {
+    name: "an invalid field",
+    html: `<input class="input" aria-invalid="true" value="Ada" aria-label="Name" id="on"><input class="input" value="Ada" aria-label="Name" id="off">`,
+    on: "#on",
+    off: "#off",
+    ways: 1,
+  },
+  {
+    name: "a busy button",
+    html: `<div class="row"><button type="button" class="btn btn-primary" aria-busy="true" id="on">Save</button>
+      <button type="button" class="btn btn-primary" id="off">Save</button></div>`,
+    on: "#on",
+    off: "#off",
+    ways: 1,
+  },
+  {
+    name: "an open accordion item",
+    html: `<div class="accordion"><details class="accordion-item" open id="on"><summary>Shipping</summary><p>Two days.</p></details>
+      <details class="accordion-item" id="off"><summary>Returns</summary><p>Thirty days.</p></details></div>`,
+    on: "#on > summary",
+    off: "#off > summary",
+    ways: 1,
+  },
+];
+
+/** The ways two parts differ in, by cue; a part's ::before and ::after count as its line or mark. */
+async function ways(page: Page, on: string, off: string, each: string | undefined): Promise<string[][]> {
+  return page.evaluate(
+    ([on, off, each, cues]) => {
+      const a = document.querySelector(on);
+      const b = document.querySelector(off);
+      if (!a || !b) throw new Error(`missing ${on} or ${off}`);
+      const parts = (el: Element): Element[] => (each ? [...el.querySelectorAll(each)] : [el]);
+      const [pa, pb] = [parts(a), parts(b)];
+      /** The layers of a shadow list: rings, and the rest that can be seen. */
+      const layers = (shadow: string): { rings: string; depth: string } => {
+        const all = shadow === "none" ? [] : shadow.split(/,(?![^(]*\))/).map((layer) => layer.trim());
+        const seen = all.filter((layer) => !/^(rgba\(0, 0, 0, 0\)|transparent)\b/.test(layer));
+        const ring = (layer: string): boolean => / 0px 0px 0px [1-9][\d.]*px( inset)?$/.test(layer);
+        return { rings: seen.filter(ring).join(), depth: seen.filter((layer) => !ring(layer)).join() };
+      };
+      const compare = (
+        cx: CSSStyleDeclaration,
+        cy: CSSStyleDeclaration,
+        found: Set<string>,
+        inPseudo: boolean,
+      ): void => {
+        for (const [cue, properties] of Object.entries(cues))
+          for (const property of properties) {
+            const [vx, vy] = [cx.getPropertyValue(property), cy.getPropertyValue(property)];
+            if (vx === vy) continue;
+            if (property === "box-shadow") {
+              const [lx, ly] = [layers(vx), layers(vy)];
+              if (lx.rings !== ly.rings) found.add("line");
+              if (lx.depth !== ly.depth) found.add(inPseudo ? "line" : "depth");
+            } else found.add(inPseudo && cue !== "fade" ? "line" : cue);
+          }
+      };
+      return pa.map((x, i) => {
+        const y = pb[i];
+        if (!y) return ["(no part to compare)"];
+        const found = new Set<string>();
+        for (const pseudo of [null, "::before", "::after"]) {
+          const [cx, cy] = [getComputedStyle(x, pseudo), getComputedStyle(y, pseudo)];
+          if (pseudo && cx.content !== cy.content) found.add("line");
+          compare(cx, cy, found, pseudo !== null);
+        }
+        // What is inside counts for the thing (a checkbox's mark, a tile's label).
+        const inner = (el: Element): Element[] => [...el.querySelectorAll("*")];
+        const [ix, iy] = [inner(x), inner(y)];
+        ix.forEach((child, j) => {
+          const other = iy[j];
+          if (other) compare(getComputedStyle(child), getComputedStyle(other), found, false);
+        });
+        return [...found].sort();
+      });
+    },
+    [on, off, each, CUES] as const,
+  );
+}
+
+test.use({ reducedMotion: "reduce" });
+
+for (const look of LOOKS)
+  for (const theme of ["light", "dark"])
+    test(`${look}, ${theme}: every state shows in its own ways`, async ({ page }) => {
+      await open(page, sheets(look));
+      await page.evaluate(
+        ([look, theme]) => {
+          document.documentElement.setAttribute("data-style", look);
+          document.documentElement.setAttribute("data-theme", theme);
+        },
+        [look, theme] as const,
+      );
+      const missing: string[] = [];
+      for (const c of CASES) {
+        await page.evaluate((html) => {
+          document.body.innerHTML = `<div style="padding: 24px; display: grid; gap: 12px; justify-items: start">${html}</div>`;
+          const mixed = document.querySelector<HTMLInputElement>("input.checkbox#on");
+          if (mixed && mixed.getAttribute("aria-label") === "Some") mixed.indeterminate = true;
+        }, c.html);
+        const found = await ways(page, c.on, c.off, c.each);
+        const all = new Set(found.flat());
+        if (all.size < (c.ways ?? 2)) missing.push(`${c.name}: shows in ${[...all].join(", ") || "no way"}`);
+        found.forEach((part, i) => {
+          if (!part.length) missing.push(`${c.name}: part ${String(i + 1)} does not show it`);
+        });
+      }
+      expect(missing).toEqual([]);
+    });
