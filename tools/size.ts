@@ -244,6 +244,37 @@ for (const name of styleNames) {
   const css = (await generated(`style-${name}`, readFileSync(join(STYLES, `${name}.css`), "utf8"))).sizes;
   styleSizes.push({ name, css });
 }
+/**
+ * Each style in its parts (LOOK_CONTRACT.md section 6): the core every page of it loads, the core of its fixed build, and
+ * one slice per component, which a page loads only with that component. Reported, with no budget of their own yet.
+ */
+interface StyleParts {
+  readonly name: string;
+  readonly core: number;
+  readonly fixedCore: number | null;
+  readonly slices: Readonly<Record<string, number>>;
+  readonly largestSlice: { readonly component: string; readonly brotli: number } | null;
+}
+const stylePacks = (
+  JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as { designs: Record<string, DesignPack> }
+).designs;
+const styleFile = (path: string): string => readFileSync(join(STYLES, path.replace(/^@abgin\/styles\//, "")), "utf8");
+const styleParts: StyleParts[] = [];
+for (const [name, design] of Object.entries(stylePacks)) {
+  const brotli = async (id: string, path: string): Promise<number> =>
+    (await generated(`style-${name}-${id}`, styleFile(path))).sizes.brotli;
+  const slices: Record<string, number> = {};
+  for (const [component, path] of Object.entries(design.patches ?? {}))
+    slices[component] = await brotli(`slice-${component}`, path);
+  const largest = Object.entries(slices).sort((a, b) => b[1] - a[1])[0];
+  styleParts.push({
+    name,
+    core: await brotli("core", design.css),
+    fixedCore: design.fixed ? await brotli("fixed-core", design.fixed.css) : null,
+    slices,
+    largestSlice: largest ? { component: largest[0], brotli: largest[1] } : null,
+  });
+}
 const styleEngine = await (async (): Promise<number> => {
   const engineFile = join(STYLES, "engine.js");
   const entry = join(BUILD, "generated", "style-engine.js");
@@ -622,6 +653,7 @@ const report = {
   behaviors: behaviorSizes,
   applications: applicationSizes,
   distribution: { standalone: standalone.files, tailwind: tailwindSizes },
+  styles: styleParts,
   measures: measured,
   budgets,
   standardOnlyFixtures: results.filter((r) => !GLASS_FIXTURES.has(r.name)).map((r) => r.name),
@@ -677,6 +709,18 @@ ${applicationSizes
   .map(
     (a) =>
       `| ${a.name} | ${a.components.join(", ")} | ${kb(a.standard.brotli)} | ${kb(a.glass.brotli)} | ${kb(cssBrotli("standard-css"))} | ${kb(cssBrotli("glass-lite"))} |`,
+  )
+  .join("\n")}
+
+Styles in parts: the core every page of a style loads, the core of its fixed build, and its slices, one per component
+that needs one (Brotli). No budget of their own yet.
+
+| Style | Core | Fixed core | Slices | Largest slice | All slices |
+|---|---|---|---|---|---|
+${styleParts
+  .map(
+    (s) =>
+      `| ${s.name} | ${kb(s.core)} | ${s.fixedCore === null ? "-" : kb(s.fixedCore)} | ${String(Object.keys(s.slices).length)} | ${s.largestSlice ? `${s.largestSlice.component} ${kb(s.largestSlice.brotli)}` : "-"} | ${kb(Object.values(s.slices).reduce((x, y) => x + y, 0))} |`,
   )
   .join("\n")}
 

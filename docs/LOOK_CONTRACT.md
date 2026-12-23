@@ -279,6 +279,9 @@ Done:
   the switchable build draws (`tests/browser/fixed.e2e.ts`, Clay and Skeuo). Without the option the output is the same,
   byte for byte. The Tailwind plugin and the `abgin` bundle don't offer it yet. Nesting stays the exact two levels:
   `@scope` would add 13 to 17% to each style, since older browsers would still need the gated rules.
+- **Each style measured in parts** (section 6): `tools/size.ts` reports every style's core, the core of its fixed
+  build, and each slice, in `artifacts/verification/size-report.md`. They have no limits of their own yet; the proposed
+  ones wait for the owner.
 - **Every state shows in its own ways in every style,** checked by `tests/browser/states.e2e.ts`, and every ready-made
   theme reads with every style.
 
