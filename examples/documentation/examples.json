@@ -484,6 +484,41 @@
           "interaction": "static"
         }
       }
+    },
+    {
+      "id": "meetup",
+      "page": "meetup.html",
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/meetup.css", "src/catalog/meetup.ts"],
+      "components": {
+        "chat": {
+          "anchor": "questions",
+          "interaction": "static"
+        },
+        "countdown": {
+          "anchor": "countdown",
+          "interaction": "enhanced"
+        },
+        "cutout": {
+          "anchor": "place",
+          "interaction": "static"
+        },
+        "look-switch": {
+          "anchor": "look",
+          "interaction": "enhanced"
+        },
+        "navbar-mega": {
+          "anchor": "program",
+          "interaction": "native"
+        },
+        "status": {
+          "anchor": "people",
+          "interaction": "static"
+        },
+        "swap": {
+          "anchor": "remind",
+          "interaction": "native"
+        }
+      }
     }
   ]
 }
