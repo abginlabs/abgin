@@ -28,15 +28,20 @@
       color-mix(in oklab, var(--ab-color-base-100), white 78%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
     );
+    /* On a dark page lighter than Clay's own, the white clay and the clay under a pastel stay as deep as they are on
+       a deep page, so light words keep 4.5:1 on them. The page itself keeps the theme's color. */
     --cl-white: light-dark(
       color-mix(in oklab, var(--ab-color-base-100), white 89%),
-      color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 17%)
+      oklch(from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 17%) min(l, 0.36) c h)
     );
     --cl-groove: light-dark(
       color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-content) 5%),
       color-mix(in oklab, var(--ab-color-base-200), black 10%)
     );
-    --cl-tint-dark: color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%);
+    --cl-tint-dark: oklch(
+      from color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 6%)
+        calc(l - max(0, l - 0.3) * 2.2) c h
+    );
     --cl-tinted-ink: color-mix(in oklab, var(--ab-color-base-content) 92%, var(--ab-color-primary));
     --cl-tip-fill: color-mix(in oklab, var(--ab-color-base-content) 92%, var(--ab-color-primary));
     --cl-tip-ink: var(--ab-color-base-100);

@@ -19,6 +19,9 @@
   [data-style="skeuo"] [data-theme] {
     /* The chassis (the page), from its top to its bottom; the plates fixed on it; the face of a key. Made from the
        theme; with Skeuo's own theme the values in the theme block below are exact. */
+    /* What is engraved into metal (the letters of an avatar): cut deeper with a theme that isn't Skeuo's, whose colors
+       can anodise the metal darker. */
+    --sk-cut-ink: light-dark(oklch(32% 0.02 270), oklch(10% 0.02 278));
     --sk-chassis-top: light-dark(
       color-mix(in oklab, var(--ab-color-base-100), white 30%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 2%)
@@ -143,6 +146,7 @@
      Skeuo's; with any other theme, that theme's colors make the hardware. The --sk- values are the hardware of
      these colors, exact. */
   :--theme {
+    --sk-cut-ink: light-dark(oklch(32% 0.02 270), oklch(22% 0.02 278));
     --sk-chassis-top: light-dark(oklch(98.8% 0.002 265), oklch(39% 0.026 278));
     --sk-chassis-bottom: light-dark(oklch(92.6% 0.005 265), oklch(29% 0.02 278));
     --sk-plate-top: light-dark(oklch(100% 0 0), oklch(41% 0.026 278));
