@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss } from "../scripts/build.ts";
-import { contrast, formatOklch, oklchToSrgb, parseColor } from "../src/color.ts";
+import { contrast, formatHex, formatOklch, oklchToSrgb, parseColor, toOklch } from "../src/color.ts";
 import {
   checkThemeFile,
   COLOR_KEYS,
@@ -97,31 +97,54 @@ describe("the theme file and its schema", () => {
   });
 
   it("takes a file with a name and one color", () => {
-    expect(problemsOf({ name: "ocean", light: { primary: "#0a84ff" } })).toEqual([]);
+    expect(problemsOf({ name: "ocean", light: { primary: "oklch(62.425% 0.20558 255.49)" } })).toEqual([]);
     expect(problemsOf({ name: "ocean", extends: "zarin" })).toEqual([]);
     expect(problemsOf({ name: "ocean", dark: { primary: "oklch(70% 0.15 250)" }, light: false })).toEqual([]);
-    for (const color of ["#0af", "#0af8", "#00aaff", "#00aaff80", "rgb(0 170 255)", "rgba(0, 170, 255, 0.5)"])
+    for (const color of ["oklch(62% 0.19 255)", "oklch(0.62 0.19 255)", "OKLCH(62% 0.19 255 / 0.5)"])
       expect(problemsOf({ name: "ocean", light: { primary: color } }), color).toEqual([]);
+  });
+
+  it("keeps colors as oklch(), and gives a hex or rgb() color back as the same color in oklch()", () => {
+    expect(problemsOf({ name: "ocean", light: { primary: "#0a84ff" } })).toEqual([
+      'light.primary: "#0a84ff" is a hex color: Abgin keeps colors as oklch(). The same color is "oklch(62.425% 0.20558 255.49)", ready to paste',
+    ]);
+    expect(problemsOf({ name: "ocean", light: { primary: "rgb(10 132 255 / 0.5)" } })).toEqual([
+      'light.primary: "rgb(10 132 255 / 0.5)" is an rgb() color: Abgin keeps colors as oklch(). The same color is "oklch(62.425% 0.20558 255.49 / 0.5)", ready to paste',
+    ]);
+    expect(problemsOf({ name: "ocean", light: { primary: "oklch(62% 0.19 255)", separator: "#ccc" } })[0]).toMatch(
+      /^light\.separator: "#ccc" is a hex color: .*"oklch\(/,
+    );
+    // The same color: every pixel comes back as it was.
+    const same: Record<string, string> = {
+      "#0af": "#00aaff",
+      "#00aaff": "#00aaff",
+      "#1853c6": "#1853c6",
+      "#04d0e7": "#04d0e7",
+      "#ffffff": "#ffffff",
+      "#000000": "#000000",
+    };
+    for (const [hex, back] of Object.entries(same))
+      expect(formatHex(parseColor(toOklch(hex) ?? "") ?? { l: 0, c: 0, h: 0, alpha: 1 }), hex).toBe(back);
   });
 
   it("says what is wrong, where, and what is allowed", () => {
     expect(problemsOf("ocean")[0]).toMatch(/^: a theme file is one JSON object/);
-    expect(problemsOf({ light: { primary: "#000" } })).toContain(
+    expect(problemsOf({ light: { primary: "oklch(0% 0 0)" } })).toContain(
       'name: is missing: lowercase letters, digits and -, starting with a letter, such as "ocean"',
     );
-    expect(problemsOf({ name: "dark", light: { primary: "#000" } })[0]).toMatch(/^name: "dark" is taken/);
-    expect(problemsOf({ name: "a-dark", light: { primary: "#000" } })[0]).toMatch(/^name: "a-dark" is taken/);
+    expect(problemsOf({ name: "dark", light: { primary: "oklch(0% 0 0)" } })[0]).toMatch(/^name: "dark" is taken/);
+    expect(problemsOf({ name: "a-dark", light: { primary: "oklch(0% 0 0)" } })[0]).toMatch(/^name: "a-dark" is taken/);
     expect(problemsOf({ name: "a", light: { primary: "blu" } })).toEqual([
-      'light.primary: "blu" is not a color: use hex (#0a84ff), rgb() or oklch()',
+      'light.primary: "blu" is not a color: write it as oklch(), such as "oklch(62% 0.19 255)"',
     ]);
-    expect(problemsOf({ name: "a", light: { primary: "#000", page: "#fff" } })[0]).toMatch(
+    expect(problemsOf({ name: "a", light: { primary: "oklch(0% 0 0)", page: "oklch(100% 0 0)" } })[0]).toMatch(
       /^light\.page: is not a color of a theme: base-100, /,
     );
-    expect(problemsOf({ name: "a", light: { primary: "#000", ink: { primary: 2 } } })).toEqual([
+    expect(problemsOf({ name: "a", light: { primary: "oklch(0% 0 0)", ink: { primary: 2 } } })).toEqual([
       "light.ink.primary: 2 is not a share: a number from 0 to 1",
     ]);
-    expect(problemsOf({ name: "a", light: { primary: "#000", separator: "nope 13%" } })[0]).toMatch(
-      /^light\.separator: "nope 13%" is not a color: .* such as "primary 13%"/,
+    expect(problemsOf({ name: "a", light: { primary: "oklch(0% 0 0)", separator: "nope 13%" } })[0]).toMatch(
+      /^light\.separator: "nope 13%" is not a line: .* such as "primary 13%"/,
     );
     expect(problemsOf({ name: "a", light: {} })).toEqual([
       "light: needs a primary color, or the file names a theme it extends: a theme starts from one of the two",
@@ -132,7 +155,7 @@ describe("the theme file and its schema", () => {
     expect(problemsOf({ name: "a", extends: "zarin", dark: false, scheme: "auto" })).toEqual([
       "scheme: is auto, which needs both modes; this theme has one",
     ]);
-    expect(problemsOf({ name: "a", extends: "zarin", colour: "#fff" })[0]).toMatch(
+    expect(problemsOf({ name: "a", extends: "zarin", colour: "oklch(100% 0 0)" })[0]).toMatch(
       /^colour: is not a key of a theme file; the keys are name, label/,
     );
   });
@@ -155,7 +178,7 @@ describe("the theme file and its schema", () => {
     expect(at({ glass: { blur: "80px" } })).toEqual(['glass.blur: "80px" is out of range: from 0px to 40px']);
     expect(at({ font: { text: "rounded", title: "Fraunces, serif", code: "mono" } })).toEqual([]);
     expect(at({ font: { text: "a;b" } })[0]).toMatch(/^font\.text: "a;b" is not a font/);
-    expect(at({ styles: { clay: { depth: 0.2, light: { primary: "#c00" } } } })).toEqual([]);
+    expect(at({ styles: { clay: { depth: 0.2, light: { primary: "oklch(53.076% 0.2178 29.23)" } } } })).toEqual([]);
     expect(at({ styles: { paper: {} } })).toEqual([
       "styles.paper: is not a style: standard, glass, neumorphism, clay, jelly, skeuo",
     ]);
@@ -175,9 +198,9 @@ describe("a theme from a file", () => {
   };
 
   it("keeps an exact color where its text reads, and works out the rest", () => {
-    const theme = resolveThemeFile({ name: "ocean", light: { primary: "#1853c6" } }, data);
+    const theme = resolveThemeFile({ name: "ocean", light: { primary: "oklch(48.046% 0.18931 261.92)" } }, data);
     const light = theme.modes.light;
-    expect(light?.values.get("--ab-color-primary")).toBe(exact("#1853c6"));
+    expect(light?.values.get("--ab-color-primary")).toBe(exact("oklch(48.046% 0.18931 261.92)"));
     expect(
       read(light?.values.get("--ab-color-primary") ?? "", light?.values.get("--ab-color-primary-content") ?? ""),
     ).toBeGreaterThanOrEqual(4.5);
@@ -190,13 +213,14 @@ describe("a theme from a file", () => {
   });
 
   it("aims higher with a grain, by what the grain takes, and only then", () => {
-    const at = (noise: number) => resolveThemeFile({ name: "g", light: { primary: "#1e70d4" }, noise }, data);
+    const at = (noise: number) =>
+      resolveThemeFile({ name: "g", light: { primary: "oklch(55.358% 0.17179 256.36)" }, noise }, data);
     const ratio = (theme: ReturnType<typeof at>, mode: "light" | "dark", role: string): number => {
       const values = theme.modes[mode]?.values;
       return read(values?.get(`--ab-color-${role}`) ?? "", values?.get(`--ab-color-${role}-content`) ?? "");
     };
     // At noise 0 the primary stays as given, a little under 4.84:1.
-    expect(at(0).modes.light?.values.get("--ab-color-primary")).toBe(exact("#1e70d4"));
+    expect(at(0).modes.light?.values.get("--ab-color-primary")).toBe(exact("oklch(55.358% 0.17179 256.36)"));
     expect(ratio(at(0), "light", "primary")).toBeLessThan(4.84);
     for (const mode of ["light", "dark"] as const)
       for (const role of ROLES) {
@@ -207,8 +231,17 @@ describe("a theme from a file", () => {
   });
 
   it("makes readable themes from hard colors", () => {
-    for (const primary of ["#ffd60a", "#ffffff", "#001f5b", "#ff0000", "#34c759"]) {
-      const theme = resolveThemeFile({ name: "t", light: { primary, "base-100": "#fbf7ee" } }, data);
+    for (const primary of [
+      "oklch(88.491% 0.18051 94.78)",
+      "oklch(100% 0 0)",
+      "oklch(26.489% 0.11384 260.91)",
+      "oklch(62.796% 0.25768 29.23)",
+      "oklch(73.032% 0.19438 147.44)",
+    ]) {
+      const theme = resolveThemeFile(
+        { name: "t", light: { primary, "base-100": "oklch(97.676% 0.01264 86.83)" } },
+        data,
+      );
       expect(theme.problems, primary).toEqual([]);
       for (const mode of ["light", "dark"] as const) {
         const values = theme.modes[mode]?.values;
@@ -229,7 +262,10 @@ describe("a theme from a file", () => {
     const light = block(plain, '[data-theme="plain-light"]');
     for (const [key, value] of Object.entries(data.themes.light.tokens)) expect(light.get(key), key).toBe(value);
     expect([...light.keys()].filter((key) => key.startsWith("--ab-private-shading-"))).toEqual([]);
-    const one = block(css({ name: "one", light: { primary: "#1853c6" } }), '[data-theme="one-light"]');
+    const one = block(
+      css({ name: "one", light: { primary: "oklch(48.046% 0.18931 261.92)" } }),
+      '[data-theme="one-light"]',
+    );
     for (const role of ROLES.filter((r) => r !== "primary"))
       expect(one.get(`--ab-color-${role}`), role).toBe(data.themes.light.tokens[`--ab-color-${role}`]);
     expect(plain).not.toMatch(/--ab-theme-|--ab-border-width|--ab-motion-scale|::after/);
@@ -237,18 +273,18 @@ describe("a theme from a file", () => {
 
   it("names its modes, and a one-mode theme writes only that mode", () => {
     // Both modes: the name follows the system, as the built-in themes do, unless the file names a mode.
-    const both = css({ name: "ocean", light: { primary: "#1853c6" } });
+    const both = css({ name: "ocean", light: { primary: "oklch(48.046% 0.18931 261.92)" } });
     expect(block(both, '[data-theme="ocean"]').get("color-scheme")).toBe("light");
     expect(both).toContain(
       '  @media (prefers-color-scheme: dark) {\n    [data-theme="ocean"] {\n      color-scheme: dark;',
     );
     expect(block(both, '[data-theme="ocean-dark"]').get("color-scheme")).toBe("dark");
     expect(block(both, '[data-theme="ocean-dark"]').get("--ab-private-theme-light")).toBe("ocean-light");
-    const light = css({ name: "ocean", scheme: "light", light: { primary: "#1853c6" } });
+    const light = css({ name: "ocean", scheme: "light", light: { primary: "oklch(48.046% 0.18931 261.92)" } });
     expect(block(light, '[data-theme="ocean-light"], [data-theme="ocean"]').get("color-scheme")).toBe("light");
     expect(light).not.toContain("@media (prefers-color-scheme: dark)");
     expect(block(light, '[data-theme="ocean-dark"]').get("--ab-private-theme-light")).toBe("ocean");
-    const paper = css({ name: "paper", dark: false, light: { primary: "#222222" } });
+    const paper = css({ name: "paper", dark: false, light: { primary: "oklch(25.196% 0 0)" } });
     expect(paper).not.toContain("color-scheme: dark");
     const only = block(paper, '[data-theme="paper-light"], [data-theme="paper-dark"], [data-theme="paper"]');
     expect([
@@ -257,7 +293,7 @@ describe("a theme from a file", () => {
       only.get("--ab-private-theme-dark"),
     ]).toEqual(["light", "paper", "none"]);
     expect(modesOf({ name: "paper", dark: false })).toEqual(["light"]);
-    const night = css({ name: "night", light: false, dark: { primary: "#7aa2ff" } });
+    const night = css({ name: "night", light: false, dark: { primary: "oklch(72.315% 0.1429 265.38)" } });
     expect(night).not.toContain("color-scheme: light");
     expect(
       block(night, '[data-theme="night-light"], [data-theme="night-dark"], [data-theme="night"]').get(
@@ -267,17 +303,22 @@ describe("a theme from a file", () => {
   });
 
   it("follows the system for scheme auto, and takes the place of the built-in themes as the default", () => {
-    const auto = css({ name: "brand", scheme: "auto", light: { primary: "#c2185b" } });
+    const auto = css({ name: "brand", scheme: "auto", light: { primary: "oklch(53.13% 0.20153 5.62)" } });
     expect(auto).toContain('  @media (prefers-color-scheme: dark) {\n    [data-theme="brand"] {');
     // As the default it takes the built-in names too: a page with no theme, and "auto", follow the system.
-    const def = css({ name: "brand", default: true, light: { primary: "#c2185b" } });
+    const def = css({ name: "brand", default: true, light: { primary: "oklch(53.13% 0.20153 5.62)" } });
     expect(def).toContain(
       '  @media (prefers-color-scheme: dark) {\n    [data-theme="brand"], :root:not([data-theme]), [data-theme="auto"] {',
     );
     expect(block(def, '[data-theme="brand-light"], [data-theme="light"]').get("color-scheme")).toBe("light");
     expect(block(def, '[data-theme="brand-dark"], [data-theme="dark"]').get("color-scheme")).toBe("dark");
     // A default that starts light keeps "auto" following the system.
-    const light = css({ name: "brand", default: true, scheme: "light", light: { primary: "#c2185b" } });
+    const light = css({
+      name: "brand",
+      default: true,
+      scheme: "light",
+      light: { primary: "oklch(53.13% 0.20153 5.62)" },
+    });
     expect(light).toContain('  @media (prefers-color-scheme: dark) {\n    [data-theme="auto"] {');
   });
 
@@ -285,11 +326,15 @@ describe("a theme from a file", () => {
     const themes = {
       warm: {
         name: "warm",
-        light: { primary: "#b5651d", "base-100": "#fff8ef" },
+        light: { primary: "oklch(58.718% 0.13029 56.77)", "base-100": "oklch(98.209% 0.01407 74.43)" },
         radius: { box: "2rem" },
       } as ThemeFile,
     };
-    const theme = resolveThemeFile({ name: "warmer", extends: "warm", light: { accent: "#2a9d8f" } }, data, { themes });
+    const theme = resolveThemeFile(
+      { name: "warmer", extends: "warm", light: { accent: "oklch(63.042% 0.10131 183.03)" } },
+      data,
+      { themes },
+    );
     expect([...(theme.given.light ?? [])].sort()).toEqual(["accent", "base-100", "primary"]);
     expect(theme.file.radius?.box).toBe("2rem");
     expect(theme.file.label).toBeUndefined();
@@ -303,7 +348,7 @@ describe("a theme from a file", () => {
   it("writes its dials once for both modes", () => {
     const out = css({
       name: "dials",
-      light: { primary: "#1853c6" },
+      light: { primary: "oklch(48.046% 0.18931 261.92)" },
       radius: { small: "2px", control: "0.75rem", box: "1.5rem" },
       size: { small: "0.3rem", control: "0.275rem", space: "0.3rem" },
       border: { width: "2px", strong: "3px" },
@@ -344,20 +389,20 @@ describe("a theme from a file", () => {
   it("dresses one style differently, and leaves out a style that carries the theme itself", () => {
     const file = {
       name: "duo",
-      light: { primary: "#1853c6" },
-      styles: { clay: { light: { primary: "#5a3ec8" }, radius: { box: "2rem" } } },
+      light: { primary: "oklch(48.046% 0.18931 261.92)" },
+      styles: { clay: { light: { primary: "oklch(48.155% 0.20193 285.26)" }, radius: { box: "2rem" } } },
     };
     const out = css(file);
     const clay = block(
       out,
       '[data-style="clay"][data-theme="duo-light"], [data-style="clay"] [data-theme="duo-light"], [data-theme="duo-light"] [data-style="clay"]',
     );
-    expect(clay.get("--ab-color-primary")).toBe(exact("#5a3ec8"));
+    expect(clay.get("--ab-color-primary")).toBe(exact("oklch(48.155% 0.20193 285.26)"));
     expect(clay.has("--ab-color-secondary")).toBe(false);
     // The theme's own name follows the system: Clay's light colors only while the system is light.
     expect(out).toContain(
       '  @media not (prefers-color-scheme: dark) {\n    [data-style="clay"][data-theme="duo"], [data-style="clay"] [data-theme="duo"], [data-theme="duo"] [data-style="clay"] {\n      --ab-color-primary: ' +
-        exact("#5a3ec8"),
+        exact("oklch(48.155% 0.20193 285.26)"),
     );
     expect(out).toContain('  @media (prefers-color-scheme: dark) {\n    [data-style="clay"][data-theme="duo"]');
     expect(out).toContain("--ab-theme-radius-box: 2rem;");

@@ -17,7 +17,7 @@ Usage:
 Options:
   --template <name>   The starter: app (a phone app), dashboard, or landing. Default: app
   --style <name>      The look: standard, glass, neumorphism, clay, jelly, or skeuo. Default: standard
-  --color <color>     Your brand color, such as "#0a84ff" or "oklch(0.6 0.2 250)"
+  --color <color>     Your brand color, such as "oklch(62% 0.19 255)"; a hex color becomes oklch()
   --force             Write into a folder that is not empty
   -h, --help          Show this help
   -v, --version       Show the version

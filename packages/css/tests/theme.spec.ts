@@ -44,17 +44,17 @@ const DARK = '[data-theme="dark"]';
 
 /** Colors people pick for a brand, the hard ones included: very light, very dark, gray, and out of gamut. */
 const PICKS = [
-  "#0a84ff",
-  "#ffd60a",
-  "#5ac8fa",
-  "#001f5b",
-  "#ff0000",
-  "#808080",
-  "#34c759",
-  "#af52de",
-  "#ff9500",
-  "#ffffff",
-  "#000000",
+  "oklch(62.425% 0.20558 255.49)",
+  "oklch(88.491% 0.18051 94.78)",
+  "oklch(78.862% 0.12245 230.83)",
+  "oklch(26.489% 0.11384 260.91)",
+  "oklch(62.796% 0.25768 29.23)",
+  "oklch(59.987% 0 0)",
+  "oklch(73.032% 0.19438 147.44)",
+  "oklch(61.489% 0.21292 312.41)",
+  "oklch(76.524% 0.17521 62.57)",
+  "oklch(100% 0 0)",
+  "oklch(0% 0 0)",
   "oklch(70% 0.3 140)",
 ];
 
@@ -108,7 +108,7 @@ describe("theme maker (@abgin/css/theme)", () => {
     expect(themeCss(createTheme({}, data))).toBe(
       "/* An Abgin theme with nothing changed yet: it looks like the built-in themes. */\n",
     );
-    const theme = createTheme({ primary: "#34c759" }, data);
+    const theme = createTheme({ primary: "oklch(73.032% 0.19438 147.44)" }, data);
     const light = block(themeCss(theme), LIGHT);
     expect(light.get("--ab-color-primary")).toBe(theme.light.tokens["--ab-color-primary"]);
     expect(light.has("--ab-color-base-100")).toBe(false);
@@ -131,7 +131,7 @@ describe("theme maker (@abgin/css/theme)", () => {
   it("writes what a style changes a second time, in both schemes, and drops it where another theme starts", () => {
     const COPY = "--ab-private-theme-";
     const after = (css: string): string => css.slice(css.indexOf("The same values again"));
-    const theme = createTheme({ primary: "#0a84ff", roundness: 1.5 }, data);
+    const theme = createTheme({ primary: "oklch(62.425% 0.20558 255.49)", roundness: 1.5 }, data);
     const css = themeCss(theme);
     // Only what the theme changes. The share of the text color differs in light only, and dark says its own as well.
     const light = block(after(css), LIGHT);
@@ -172,21 +172,21 @@ describe("theme maker (@abgin/css/theme)", () => {
   });
 
   it("keeps the picked color in light, as long as its text can read on it", () => {
-    const theme = createTheme({ primary: "#ffd60a" }, data);
+    const theme = createTheme({ primary: "oklch(88.491% 0.18051 94.78)" }, data);
     expect(formatHex(theme.light.colors.primary)).toBe("#ffd60a");
     // Dark text on yellow, as on iOS.
     expect(theme.light.colors["primary-content"].l).toBeLessThan(0.5);
     // Pure red can't hold white text at 4.5:1, so it darkens just enough.
-    const red = createTheme({ primary: "#ff0000" }, data).light.colors.primary;
+    const red = createTheme({ primary: "oklch(62.796% 0.25768 29.23)" }, data).light.colors.primary;
     expect(red.l).toBeLessThan(parseColor("#ff0000")!.l);
     expect(red.l).toBeGreaterThan(0.5);
   });
 
   it("says when a picked color is too close to the page to stand out", () => {
-    expect(createTheme({ primary: "#ffffff" }, data).hints).toEqual([
+    expect(createTheme({ primary: "oklch(100% 0 0)" }, data).hints).toEqual([
       expect.stringMatching(/^light: primary is close to the page color .*stand out\.$/),
     ]);
-    expect(createTheme({ primary: "#0a84ff" }, data).hints).toEqual([]);
+    expect(createTheme({ primary: "oklch(62.425% 0.20558 255.49)" }, data).hints).toEqual([]);
   });
 
   it("moves the grays to the chosen hue and keeps their lightness", () => {
@@ -194,7 +194,7 @@ describe("theme maker (@abgin/css/theme)", () => {
     const cool = base(createTheme({}, data))!;
     const warm = base(createTheme({ grays: "warm" }, data))!;
     const neutral = base(createTheme({ grays: "neutral" }, data))!;
-    const brand = base(createTheme({ primary: "#af52de", grays: "brand" }, data))!;
+    const brand = base(createTheme({ primary: "oklch(61.489% 0.21292 312.41)", grays: "brand" }, data))!;
     expect(warm.l).toBe(cool.l);
     expect(warm.h).toBe(70);
     expect(neutral.c).toBe(0);
@@ -212,7 +212,9 @@ describe("theme maker (@abgin/css/theme)", () => {
   });
 
   it("writes CSS that parses, keeps reduced motion and missing blur in charge, and can name the theme", () => {
-    const css = themeCss(createTheme({ primary: "#34c759", glass: "clear", motion: "quick" }, data));
+    const css = themeCss(
+      createTheme({ primary: "oklch(73.032% 0.19438 147.44)", glass: "clear", motion: "quick" }, data),
+    );
     const { warnings } = transform({ filename: "theme.css", code: Buffer.from(css), errorRecovery: false });
     expect(warnings).toEqual([]);
     expect(css).toMatch(/^\/\*[^*]+\*\/\n@layer abgin\.tokens \{/);
@@ -224,7 +226,7 @@ describe("theme maker (@abgin/css/theme)", () => {
     );
     expect(themeCss(createTheme({}, data))).not.toContain("--ab-motion-scale");
 
-    const named = themeCss(createTheme({ primary: "#34c759" }, data), { name: 'my "brand"' });
+    const named = themeCss(createTheme({ primary: "oklch(73.032% 0.19438 147.44)" }, data), { name: 'my "brand"' });
     expect(named).toContain('[data-theme="mybrand"] {');
     expect(named).toContain('[data-theme="mybrand-dark"] {\n    color-scheme: dark;');
     expect(named).not.toContain(":root, [data-theme");

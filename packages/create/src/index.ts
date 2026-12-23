@@ -5,7 +5,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createTheme, themeCss } from "@abgin/css/theme";
+import { createTheme, themeCss, toOklch } from "@abgin/css/theme";
 import tokens from "@abgin/css/tokens.json" with { type: "json" };
 import { brandInStyle, restyle, STYLES, type StyleInfo } from "./styles.ts";
 
@@ -34,7 +34,10 @@ export interface CreateOptions {
   readonly style?: string;
   /** The package name in package.json. Default: made from the folder's name. */
   readonly name?: string;
-  /** A brand color, such as `#0a84ff` or `oklch(0.6 0.2 250)`, for src/theme.css. Default: the built-in themes. */
+  /**
+   * A brand color for src/theme.css, such as `oklch(62% 0.19 255)`. A hex or `rgb()` color is turned into the same
+   * color in `oklch()` at once; the theme keeps only that. Default: the built-in themes.
+   */
   readonly color?: string;
   /** Write into a folder that is not empty. Files with the same names are replaced. Default: false. */
   readonly overwrite?: boolean;
@@ -97,11 +100,10 @@ function styleOf(name: string): (typeof STYLES)[number] {
  */
 export function themeFor(color: string, style = "standard"): string {
   const look = styleOf(style);
-  try {
-    return themeCss(createTheme({ primary: color }, tokens)) + brandInStyle(look, color, tokens);
-  } catch {
-    throw new Error(`"${color}" is not a color Abgin can read. Use a hex color like #0a84ff, rgb(), or oklch().`);
-  }
+  const oklch = toOklch(color);
+  if (!oklch)
+    throw new Error(`"${color}" is not a color Abgin can read. Use oklch(), such as "oklch(62% 0.19 255)", or a hex color.`);
+  return themeCss(createTheme({ primary: oklch }, tokens)) + brandInStyle(look, oklch, tokens);
 }
 
 export function createApp(options: CreateOptions): CreateResult {

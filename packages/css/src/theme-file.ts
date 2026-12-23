@@ -4,7 +4,17 @@
 // every style. No dependencies and no file access: pass the file, `@abgin/css/tokens.json`, and the ready-made theme
 // files a theme may start from.
 
-import { contrast, fitGamut, formatOklch, mixOklab, oklchToSrgb, parseColor, type Oklch } from "./color.ts";
+import {
+  contrast,
+  fitGamut,
+  formatOklch,
+  isOklch,
+  mixOklab,
+  oklchProblem,
+  oklchToSrgb,
+  parseColor,
+  type Oklch,
+} from "./color.ts";
 import { keptName } from "./kept.ts";
 import {
   changedRoles,
@@ -180,7 +190,7 @@ export function checkThemeFile(input: unknown): { file: ThemeFile | null; proble
   const problems: ThemeProblem[] = [];
   const add = (path: string, message: string): void => void problems.push({ path, message });
   if (!isObject(input)) {
-    add("", 'a theme file is one JSON object, such as { "name": "ocean", "light": { "primary": "#0a84ff" } }');
+    add("", 'a theme file is one JSON object, such as { "name": "ocean", "light": { "primary": "oklch(62% 0.19 255)" } }');
     return { file: null, problems };
   }
   for (const key of Object.keys(input))
@@ -253,7 +263,7 @@ export function checkThemeFile(input: unknown): { file: ThemeFile | null; proble
 
 function checkColors(colors: unknown, path: string, add: (path: string, message: string) => void): void {
   if (!isObject(colors)) {
-    add(path, 'is an object of colors, such as { "primary": "#0a84ff" }, or false for no such mode');
+    add(path, 'is an object of colors, such as { "primary": "oklch(62% 0.19 255)" }, or false for no such mode');
     return;
   }
   for (const [key, value] of Object.entries(colors)) {
@@ -270,10 +280,12 @@ function checkColors(colors: unknown, path: string, add: (path: string, message:
       continue;
     }
     if ((LINE_KEYS as readonly string[]).includes(key)) {
-      if (typeof value !== "string" || (!parseColor(value) && !LINE_REFERENCE.test(value.trim())))
+      if (typeof value !== "string" || (!isOklch(value) && !LINE_REFERENCE.test(value.trim())))
         add(
           at,
-          `${quote(value)} is not a color: use hex, rgb() or oklch(), or another color of the theme with how much of it shows, such as "primary 13%"`,
+          parseColor(String(value))
+            ? (oklchProblem(value) ?? "")
+            : `${quote(value)} is not a line: an oklch() color, or another color of the theme with how much of it shows, such as "primary 13%"`,
         );
       continue;
     }
@@ -281,8 +293,8 @@ function checkColors(colors: unknown, path: string, add: (path: string, message:
       add(at, `is not a color of a theme: ${list([...COLOR_KEYS, ...LINE_KEYS, "ink"])}`);
       continue;
     }
-    if (typeof value !== "string" || !parseColor(value))
-      add(at, `${quote(value)} is not a color: use hex (#0a84ff), rgb() or oklch()`);
+    const problem = oklchProblem(value);
+    if (problem) add(at, problem);
   }
 }
 
