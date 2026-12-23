@@ -1659,6 +1659,7 @@ ${SCROLL}`,
 }
 .status-list {
   display: grid;
+  text-shadow: var(--ab-text-halo, none);
   gap: var(--ab-gap-related);
   margin: 0;
   padding: 0;
@@ -1671,7 +1672,7 @@ ${SCROLL}`,
   min-inline-size: 14rem;
 }
 .status-word {
-  color: var(--ab-color-muted);
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
 }`,
   },
   steps: {
