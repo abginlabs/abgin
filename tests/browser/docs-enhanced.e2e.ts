@@ -43,6 +43,8 @@ test("the reference keeps preview styles and state in dark CSS Glass and exposes
   await expect(page.locator("kbd").first()).toHaveText("Tab");
   await expect(page.locator(".kbd-group")).toHaveCSS("direction", "ltr");
 
+  // The colors move to the dark theme for a moment; the copy outside starts there. Compared once they arrived.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
   const differences = await page.locator("#preview > .prose-exclude").evaluate((preview) => {
     const comparison = preview.cloneNode(true) as HTMLElement;
     for (const element of comparison.querySelectorAll("[id]")) element.removeAttribute("id");
