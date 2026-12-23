@@ -921,40 +921,25 @@
       "budget": 7426,
       "accepted": 7426
     },
-    "style-neumorphism-engine": {
-      "what": "Style: Neumorphism, its optional engine (@abgin/styles/neumorphism/engine)",
-      "budget": 2150,
-      "accepted": 1690
-    },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
       "budget": 9100,
       "accepted": 9014
-    },
-    "style-clay-engine": {
-      "what": "Style: Clay, its optional engine (@abgin/styles/clay/engine)",
-      "budget": 3250,
-      "accepted": 2903
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
       "budget": 9950,
       "accepted": 9930
     },
-    "style-jelly-engine": {
-      "what": "Style: Jelly, its optional engine (@abgin/styles/jelly/engine)",
-      "budget": 3700,
-      "accepted": 3344
-    },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
       "budget": 11500,
       "accepted": 11413
     },
-    "style-skeuo-engine": {
-      "what": "Style: Skeuo, its optional engine (@abgin/styles/skeuo/engine)",
-      "budget": 2150,
-      "accepted": 1690
+    "style-engine": {
+      "what": "Styles: the motion engine every style shares (@abgin/styles/engine), optional",
+      "budget": 3700,
+      "accepted": 3344
     },
     "tailwind-base": {
       "what": "Tailwind plugin: tokens, themes, and base styles (no component class used)",

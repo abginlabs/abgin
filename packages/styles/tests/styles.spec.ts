@@ -113,13 +113,15 @@ for (const [name, pack] of Object.entries(designs).filter(([name]) => !GENERATED
   describe(`style ${name}`, () => {
     const whole = readFileSync(join(DIST, `${name}.css`), "utf8");
 
-    it("has every file its manifest names, and an engine only where it says so", () => {
+    it("has every file its manifest names, and the one engine every style shares, with no engine of its own", () => {
       expect(existsSync(file(pack.css)), pack.css).toBe(true);
       for (const [component, path] of Object.entries(pack.patches)) {
         expect(path, component).toBe(`@abgin/styles/${name}/${component}.css`);
         expect(existsSync(file(path)), path).toBe(true);
       }
-      expect(existsSync(join(DIST, name, "engine.js"))).toBe(pack.engine !== undefined);
+      expect(pack.engine).toBe("@abgin/styles/engine");
+      expect(existsSync(join(DIST, "engine.js"))).toBe(true);
+      expect(existsSync(join(DIST, name, "engine.js"))).toBe(false);
     });
 
     it("keeps everything in the design layer and inside its own region", () => {

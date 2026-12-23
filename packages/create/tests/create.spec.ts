@@ -130,7 +130,7 @@ describe("the styles", () => {
         const main = read(dir, "src", "main.ts");
         const { dependencies } = JSON.parse(read(dir, "package.json")) as { dependencies: Record<string, string> };
         const sheet = `import "@abgin/styles/${style}.css";`;
-        const engine = `import { start as startStyle } from "@abgin/styles/${style}/engine";`;
+        const engine = `import { start as startStyle } from "@abgin/styles/engine";`;
         const wired = extra.includes(style);
         // Glass's stylesheet is in every starter, with Standard's.
         expect(main.includes(sheet)).toBe(wired || style === "glass");
@@ -147,7 +147,7 @@ describe("the styles", () => {
           expect(main.lastIndexOf('import "@abgin/css')).toBeLessThan(main.indexOf(sheet));
           expect(main.indexOf(sheet)).toBeLessThan(main.indexOf('import "./theme.css"'));
           expect(existsSync(join(STYLES_PACKAGE, "dist", `${style}.css`))).toBe(true);
-          expect(existsSync(join(STYLES_PACKAGE, "dist", style, "engine.js"))).toBe(true);
+          expect(existsSync(join(STYLES_PACKAGE, "dist", "engine.js"))).toBe(true);
         }
         // Nothing still speaks of Glass in another style.
         if (style !== "glass")

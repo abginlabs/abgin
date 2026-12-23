@@ -234,27 +234,25 @@ const bareGlass = (await generated("empty-glass", imports("tokens.css", "base.cs
 const pack = (
   await generated("pack-legible", readFileSync(join(ROOT, "tests", "packs", "legible", "legible.css"), "utf8"))
 ).sizes;
-/** The styles of @abgin/styles : each whole style in one file, and its optional engine. */
+/** The styles of @abgin/styles: each whole style in one file, and the optional motion engine they share. */
 const STYLES = join(ROOT, "packages", "styles", "dist");
 const styleNames = Object.keys(
   (JSON.parse(readFileSync(join(STYLES, "styles.json"), "utf8")) as { designs: Record<string, unknown> }).designs,
 );
-const styleSizes: { name: string; css: Sizes; engine: number }[] = [];
+const styleSizes: { name: string; css: Sizes }[] = [];
 for (const name of styleNames) {
   const css = (await generated(`style-${name}`, readFileSync(join(STYLES, `${name}.css`), "utf8"))).sizes;
-  const engineFile = join(STYLES, name, "engine.js");
-  let engine = 0;
-  if (existsSync(engineFile)) {
-    const dir = join(BUILD, "generated");
-    const entry = join(dir, `style-${name}-engine.js`);
-    writeFileSync(
-      entry,
-      `import { start } from ${JSON.stringify(engineFile.replaceAll("\\", "/"))};\nglobalThis.app = start;\n`,
-    );
-    engine = (await buildJs(`generated-style-${name}-engine`, entry)).reduce((a, c) => a + c.brotli, 0);
-  }
-  styleSizes.push({ name, css, engine });
+  styleSizes.push({ name, css });
 }
+const styleEngine = await (async (): Promise<number> => {
+  const engineFile = join(STYLES, "engine.js");
+  const entry = join(BUILD, "generated", "style-engine.js");
+  writeFileSync(
+    entry,
+    `import { start } from ${JSON.stringify(engineFile.replaceAll("\\", "/"))};\nglobalThis.app = start;\n`,
+  );
+  return (await buildJs("generated-style-engine", entry)).reduce((a, c) => a + c.brotli, 0);
+})();
 const minus = (a: Sizes, b: Sizes): Sizes => ({
   min: a.min - b.min,
   gzip: a.gzip - b.gzip,
@@ -596,12 +594,8 @@ const measured: Record<string, number> = {
   "dist-standard-css": distributed(/^css\/standard\.css$/)?.brotli ?? 0,
   "dist-abgin-css": distributed(/^css\/abgin\.css$/)?.brotli ?? 0,
   "dist-background-css": distributed(/^css\/background\.css$/)?.brotli ?? 0,
-  ...Object.fromEntries(
-    styleSizes.flatMap((st) => [
-      [`style-${st.name}`, st.css.brotli],
-      [`style-${st.name}-engine`, st.engine],
-    ]),
-  ),
+  ...Object.fromEntries(styleSizes.map((st) => [`style-${st.name}`, st.css.brotli])),
+  "style-engine": styleEngine,
   "tailwind-base": tailwindSizes.base.brotli,
   "tailwind-button": tailwindSizes.button.brotli - tailwindSizes.base.brotli,
   "tailwind-all": tailwindSizes.all.brotli,

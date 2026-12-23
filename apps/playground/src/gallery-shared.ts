@@ -47,16 +47,17 @@ export interface PackEngine {
     region: HTMLElement,
     options?: { readonly follow?: LightFollow; readonly onLight?: (light: LightState) => void },
   ): { readonly profile: LightFollow; readonly light: Light };
-  /** Motion of the style's own that needs no light (Clay's stretch): started in a document, such as a frame's. */
+  /** Motion that needs no light (a knob's stretch): started in a document, such as a frame's. */
   watch?(doc: Document): void;
 }
 
-/** The engines of the styles of @abgin/styles, loaded when the gallery first shows the style. */
+/** The motion engine of @abgin/styles, one for every style, loaded when the gallery first shows one of them. */
+const engine = (): Promise<PackEngine> => import("@abgin/styles/engine");
 const ENGINES: Partial<Record<DesignName, () => Promise<PackEngine>>> = {
-  neumorphism: () => import("@abgin/styles/neumorphism/engine"),
-  clay: () => import("@abgin/styles/clay/engine"),
-  jelly: () => import("@abgin/styles/jelly/engine"),
-  skeuo: () => import("@abgin/styles/skeuo/engine"),
+  neumorphism: engine,
+  clay: engine,
+  jelly: engine,
+  skeuo: engine,
 };
 
 /** The engine of a style, if it has one: Standard and Glass have none. */
