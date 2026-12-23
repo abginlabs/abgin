@@ -361,7 +361,6 @@
     --ab-well-gap: var(--ab-gap-tight);
   }
   [data-style="jelly"] :--control {
-    --jl-give: var(--ab-press-give, 1);
     --ab-control-radius: var(--jl-pill);
     --ab-control-paint: transparent;
     --ab-control-fill: var(--jl-clear);
@@ -548,6 +547,8 @@
     --ab-press-depth: 0.7;
     --ab-press-squish: 0.85;
     --ab-drag-stretch: 0.8;
+    --ab-press-wobble: 1;
+    --ab-count-jiggle: 1;
     --ab-light-follow: none;
 
     /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */

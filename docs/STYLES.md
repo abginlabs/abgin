@@ -75,17 +75,19 @@ one color. It makes the color a little deeper where white letters need it, as th
 
 ## The engine
 
-Each style has a small optional script, its engine. In Clay and Jelly it adds the motion CSS can't do alone: a toggle's
-knob that stretches as you drag it, a badge that bounces when its count changes, a piece of jelly that wobbles after a
-quick tap. In every style it can move the light. The CSS works without it.
+The styles share one small optional script, the engine. It adds the motion CSS can't do alone, as each style asks in
+its CSS: in Clay and Jelly a toggle's knob that stretches as you drag it and a badge that bounces or jiggles when its
+count changes, and in Jelly a piece that wobbles after a quick tap. In every style it can move the light. The CSS
+works without it.
 
 ```js
-import { start } from "@abgin/styles/clay/engine";
+import { start } from "@abgin/styles/engine";
 
 const engine = start(document.documentElement);
 ```
 
-Pass the element that has `data-style`. Reduced motion stops all of it, and nothing runs while nothing moves.
+One start serves every style on the page, and every region of one. Reduced motion stops all of it, and nothing runs
+while nothing moves.
 
 ### A moving light
 
@@ -148,7 +150,7 @@ tests compare every computed property of every component, in development and pro
 
 The styles take the class prefix like the rest of Abgin. With the Tailwind plugin's `prefix: "ab-"`, the style's rules
 are written for `.ab-btn` and `data-ab-style="clay"`. Without Tailwind, the prefix transform of `@abgin/css`
-(BUILD_AND_DISTRIBUTION.md section 5) works on a style's files as it does on Abgin's own. The engines read the prefix
+(BUILD_AND_DISTRIBUTION.md section 5) works on a style's files as it does on Abgin's own. The engine reads the prefix
 from the CSS (`--ab-prefix`), as the behaviors do, so they need no option.
 
 ## What every style keeps
@@ -170,7 +172,7 @@ These names are settled. If one has to change, the changelog says so and says wh
 - the names of the styles, as `data-style` values;
 - the files: `@abgin/styles/<style>.css`, `@abgin/styles/<style>/base.css`, one file for each component, the font, and
   the format of `styles.json`;
-- the engines: `start()` and what it gives back.
+- the engine, `@abgin/styles/engine`: `start()` and what it gives back.
 
 The look itself may still get better in small ways, such as a shadow or the depth of a color. The tokens a style uses
 inside (`--cl-`, `--jl-`, `--nm-` and `--sk-`) are its own business: read or set the `--ab-` tokens instead.

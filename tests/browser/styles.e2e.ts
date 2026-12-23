@@ -462,29 +462,48 @@ for (const name of styles) {
 // with the prefixed CSS (the Tailwind plugin's prefix, or the prefix transform), a count still jiggles and a piece
 // pressed from the keyboard still wobbles.
 for (const prefix of ["", "ab-"])
-  test(`the Jelly engine moves its pieces${prefix ? ", with a class prefix" : ""}`, async ({ page }) => {
+  test(`the engine moves the pieces as each style says${prefix ? ", with a class prefix" : ""}`, async ({ page }) => {
+    const a = prefix ? "data-ab-style" : "data-style";
+    const c = (name: string): string => prefix + name;
     await open(
       page,
-      prefix ? [CSS.prefixed, "/tests/browser/.generated/jelly.ab.css"] : [CSS.all, url("jelly")],
-      `<div data-${prefix}style="jelly" id="region">
-        <span class="${prefix}badge" id="badge">1</span><button class="${prefix}btn" id="press">Go</button>
-      </div>`,
+      prefix
+        ? [CSS.prefixed, "/tests/browser/.generated/jelly.ab.css", "/tests/browser/.generated/clay.ab.css"]
+        : [CSS.all, url("jelly"), url("clay")],
+      // Jelly jiggles and wobbles, Clay bounces and doesn't wobble, and a Standard region inside Jelly keeps still.
+      `<div ${a}="jelly"><span class="${c("badge")}" id="jelly-badge">1</span><button class="${c("btn")}" id="jelly-press">Go</button>
+        <div ${a}="standard"><span class="${c("badge")}" id="standard-badge">1</span><button class="${c("btn")}" id="standard-press">Go</button></div>
+      </div>
+      <div ${a}="clay"><span class="${c("badge")}" id="clay-badge">1</span><button class="${c("btn")}" id="clay-press">Go</button></div>`,
     );
     const moved = await page.evaluate(async () => {
-      const { start } = await import("@abgin/styles/jelly/engine");
+      const { start } = await import("@abgin/styles/engine");
       const byId = (id: string): HTMLElement => document.getElementById(id) as HTMLElement;
-      start(byId("region"));
-      byId("badge").textContent = "2";
+      start();
+      for (const s of ["jelly", "standard", "clay"]) byId(`${s}-badge`).textContent = "2";
       await new Promise((resolve) => setTimeout(resolve, 50));
       // A click with no pointer behind it comes from the keyboard.
-      byId("press").click();
+      for (const s of ["jelly", "standard", "clay"]) byId(`${s}-press`).click();
       const ids = (id: string): string[] =>
         byId(id)
           .getAnimations()
+          .filter((a) => a.id)
           .map((a) => a.id);
-      return { badge: ids("badge"), press: ids("press") };
+      return Object.fromEntries(
+        ["jelly", "standard", "clay"].flatMap((s) => [
+          [`${s} badge`, ids(`${s}-badge`)],
+          [`${s} press`, ids(`${s}-press`)],
+        ]),
+      );
     });
-    expect(moved).toEqual({ badge: ["jl-count"], press: ["jl-wobble"] });
+    expect(moved).toEqual({
+      "jelly badge": ["ab-count"],
+      "jelly press": ["ab-wobble"],
+      "standard badge": [],
+      "standard press": [],
+      "clay badge": ["ab-count"],
+      "clay press": [],
+    });
   });
 
 // The light of the page is still until an app asks: moving it restyles every element, which made big pages slow.
@@ -492,12 +511,12 @@ const ANGLE = "--ab-light-angle";
 for (const name of ["neumorphism", "clay", "jelly", "skeuo"])
   test(`the light of ${name} keeps still until the page asks it to move`, async ({ page }) => {
     await open(page, [CSS.all, url(name)], markup(name));
-    const started = await page.evaluate(async (style) => {
-      const { start } = (await import(`@abgin/styles/${style}/engine`)) as typeof import("@abgin/styles/jelly/engine");
+    const started = await page.evaluate(async () => {
+      const { start } = await import("@abgin/styles/engine");
       const engine = start(document.getElementById("region") as HTMLElement);
       Object.assign(globalThis, { engine });
       return { profile: engine.profile, following: engine.light.following };
-    }, name);
+    });
     expect(started).toEqual({ profile: "none", following: "none" });
     await page.mouse.move(900, 40);
     await page.mouse.move(1100, 60);
@@ -505,7 +524,7 @@ for (const name of ["neumorphism", "clay", "jelly", "skeuo"])
     expect(await page.evaluate(() => document.documentElement.getAttribute("style"))).toBeNull();
     // Asked, it turns toward the mouse at the top right, and writes nothing but its angle.
     await page.evaluate(() => {
-      (globalThis as unknown as { engine: import("@abgin/styles/jelly/engine").Engine }).engine.light.follow("pointer");
+      (globalThis as unknown as { engine: import("@abgin/styles/engine").Engine }).engine.light.follow("pointer");
     });
     await page.mouse.move(1270, 10);
     const angle = (): Promise<number> =>
@@ -514,7 +533,7 @@ for (const name of ["neumorphism", "clay", "jelly", "skeuo"])
     expect(await page.evaluate(() => [...document.documentElement.style])).toEqual([ANGLE]);
     // And back to the top left when it is told to keep still again.
     await page.evaluate(() => {
-      (globalThis as unknown as { engine: import("@abgin/styles/jelly/engine").Engine }).engine.light.follow("none");
+      (globalThis as unknown as { engine: import("@abgin/styles/engine").Engine }).engine.light.follow("none");
     });
     await expect.poll(angle).toBe(-45);
   });

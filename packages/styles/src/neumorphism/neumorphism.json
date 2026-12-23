@@ -3,7 +3,6 @@
   "name": "neumorphism",
   "label": "Neumorphism",
   "css": "neumorphism.css",
-  "engine": "engine.ts",
   "patches": {
     "button": "patches/button.css",
     "button-extra": "patches/button-extra.css",

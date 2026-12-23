@@ -1,16 +1,11 @@
-// What the soft styles share for a knob you drag: the toggle's bead, the range's thumb, the segmented control's
+// A knob you drag: the toggle's bead, the range's thumb, the segmented control's
 // thumb and the sheet's grabber stretch along the drag with its speed, and spring back round when it slows or you let
 // go. The engine writes the stretch to --pack-stretch-x and --pack-stretch-y on the knob; the pack's stylesheet scales
-// the knob by them. How much is the profile's --ab-drag-stretch; reduced motion keeps every knob round. Nothing runs
-// while nothing is dragged.
+// the knob by them. How much is the profile's --ab-drag-stretch, as far as --ab-drag-reach; with Standard's 0 nothing
+// stretches. Reduced motion keeps every knob round. Nothing runs while nothing is dragged.
 
 import { animate, createSpring, motionScale, readSpring, velocityOf, type PointerSample } from "@abgin/core/motion";
-import { inStyle, prefixOf, withPrefix } from "./dom.ts";
-
-export interface StretchOptions {
-  /** The most a knob stretches at --ab-drag-stretch 1, as a share of its length: 0.4 is two fifths longer. */
-  readonly most: number;
-}
+import { prefixOf, withPrefix } from "./dom.ts";
 
 /** The knobs that stretch, and the way each one moves. */
 const KNOBS = ".toggle, .range, .segmented, .sheet-grabber";
@@ -20,9 +15,12 @@ const along = (knob: Element, prefix: string): "x" | "y" =>
 const FULL_SPEED = 1200;
 
 /** Stretches `knob` while the pointer `id` drags it. */
-function follow(knob: HTMLElement, id: number, most: number, prefix: string): void {
+function follow(knob: HTMLElement, id: number, prefix: string): void {
   const doc = knob.ownerDocument;
-  const amount = Number.parseFloat(getComputedStyle(knob).getPropertyValue("--ab-drag-stretch")) || 0;
+  const style = getComputedStyle(knob);
+  const amount = Number.parseFloat(style.getPropertyValue("--ab-drag-stretch")) || 0;
+  /** The most it stretches at --ab-drag-stretch 1, as a share of its length: 0.4 is two fifths longer. */
+  const most = Number.parseFloat(style.getPropertyValue("--ab-drag-reach")) || 0;
   const scale = motionScale(knob);
   if (!(amount > 0) || !(scale > 0)) return;
   const axis = along(knob, prefix);
@@ -78,16 +76,15 @@ function follow(knob: HTMLElement, id: number, most: number, prefix: string): vo
   doc.addEventListener("pointercancel", end, true);
 }
 
-/** Watches the drags of a document's knobs wherever the language `design` is in force: a region of another style
-    inside it keeps its own knobs. */
-export function watchDrags(doc: Document, design: string, options: StretchOptions): void {
+/** Watches the drags of a document's knobs: each stretches as the style where it is says. */
+export function watchDrags(doc: Document): void {
   const prefix = prefixOf(doc);
   const knobs = withPrefix(KNOBS, prefix);
   doc.addEventListener(
     "pointerdown",
     (event) => {
       const knob = event.target instanceof Element ? event.target.closest<HTMLElement>(knobs) : null;
-      if (knob && inStyle(knob, design, prefix)) follow(knob, event.pointerId, options.most, prefix);
+      if (knob) follow(knob, event.pointerId, prefix);
     },
     true,
   );

@@ -1,10 +1,4 @@
-// Small things the engines share: where a language is in force, starting once, playing a motion once. Development
-// only, until the packs ship.
-
-/** Whether `design` is the style in force where `element` is: the nearest data-style wins, so a region of another
-    style inside it keeps its own. With a class prefix the attribute is data-<prefix>design. */
-export const inStyle = (element: Element, design: string, prefix = ""): boolean =>
-  element.closest(`[data-${prefix}style]`)?.getAttribute(`data-${prefix}style`) === design;
+// Small things the motion engine uses: the class prefix, starting once, playing a motion once.
 
 /** The class prefix the document's Abgin CSS declares (--ab-prefix), read as @abgin/core reads it (readPrefix). */
 export function prefixOf(doc: Document): string {

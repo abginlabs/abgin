@@ -32,21 +32,9 @@
       "types": "./dist/shared/light.d.ts",
       "default": "./dist/shared/light.js"
     },
-    "./clay/engine": {
-      "types": "./dist/clay/engine.d.ts",
-      "default": "./dist/clay/engine.js"
-    },
-    "./jelly/engine": {
-      "types": "./dist/jelly/engine.d.ts",
-      "default": "./dist/jelly/engine.js"
-    },
-    "./neumorphism/engine": {
-      "types": "./dist/neumorphism/engine.d.ts",
-      "default": "./dist/neumorphism/engine.js"
-    },
-    "./skeuo/engine": {
-      "types": "./dist/skeuo/engine.d.ts",
-      "default": "./dist/skeuo/engine.js"
+    "./engine": {
+      "types": "./dist/engine.d.ts",
+      "default": "./dist/engine.js"
     },
     "./package.json": "./package.json"
   },
