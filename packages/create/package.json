@@ -21,15 +21,21 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "./dist/cli.js"
+    "./dist/cli.js",
+    "./dist/theme-cli.js"
   ],
   "bin": {
-    "create-abgin": "./dist/cli.js"
+    "create-abgin": "./dist/cli.js",
+    "abgin-theme": "./dist/theme-cli.js"
   },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
     },
     "./package.json": "./package.json"
   },
