@@ -1,7 +1,7 @@
 /*
   Frosty, the second test pack for the design language contract (D-113): Legible with a see-through, blurred bar, so
   the conformance test (tests/browser/design-packs.e2e.ts) also covers a pack that has to answer reduced transparency
-  and forced colors. It is the example in docs/PACKS.md, step 5. It is not shipped.
+  and forced colors. It is the example in docs/WRITING_A_STYLE.md, section 8. It is not shipped.
 */
 @layer abgin.design {
   [data-style="frosty"] {
