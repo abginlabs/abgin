@@ -18,6 +18,7 @@ import type { SheetDetail } from "./sheet.ts";
 import type { SidebarToggleDetail } from "./sidebar.ts";
 import type { TabbarDetail } from "./tabbar.ts";
 import type { TabSelectDetail } from "./tabs.ts";
+import type { ThemeDetail } from "./theme-switch.ts";
 
 export type {
   ColumnsDetail,
@@ -32,6 +33,7 @@ export type {
   SidebarToggleDetail,
   TabbarDetail,
   TabSelectDetail,
+  ThemeDetail,
   ValueDetail,
 };
 
@@ -59,6 +61,8 @@ export interface AbginEventMap {
   "abgin:sidebar": CustomEvent<SidebarToggleDetail>;
   /** A tab bar's dock minimized or expanded. Sent on the dock. */
   "abgin:tabbar": CustomEvent<TabbarDetail>;
+  /** A light and dark switch changed the theme of its region. Sent on the switch. */
+  "abgin:theme": CustomEvent<ThemeDetail>;
   /** A formatted field has a new value. Sent on the field. */
   "abgin:value": CustomEvent<ValueDetail>;
 }

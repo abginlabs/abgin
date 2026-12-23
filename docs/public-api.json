@@ -705,6 +705,10 @@
           "types": "./dist/tabs.d.ts",
           "default": "./dist/tabs.js"
         },
+        "./theme-switch": {
+          "types": "./dist/theme-switch.d.ts",
+          "default": "./dist/theme-switch.js"
+        },
         "./toast": {
           "types": "./dist/toast.d.ts",
           "default": "./dist/toast.js"
@@ -847,6 +851,7 @@
           "SidebarToggleDetail",
           "TabSelectDetail",
           "TabbarDetail",
+          "ThemeDetail",
           "ValueDetail"
         ],
         "./field": [
@@ -1002,6 +1007,13 @@
           "TabSelectDetail",
           "select",
           "tabs"
+        ],
+        "./theme-switch": [
+          "THEME_STORAGE_KEY",
+          "ThemeDetail",
+          "restoreTheme",
+          "themePair",
+          "themeSwitch"
         ],
         "./toast": [
           "Toast",
@@ -2019,6 +2031,10 @@
       "steps-warning",
       "steps-xl",
       "steps-xs"
+    ],
+    "swap": [
+      "swap",
+      "swap-theme"
     ],
     "swipe": [
       "swipe",
@@ -3511,6 +3527,15 @@
     "--ab-surface-well-shadow",
     "--ab-surface-well-shadow-on",
     "--ab-surface-well-share",
+    "--ab-swap-blur",
+    "--ab-swap-enter-motion",
+    "--ab-swap-glow",
+    "--ab-swap-in",
+    "--ab-swap-motion",
+    "--ab-swap-origin",
+    "--ab-swap-out",
+    "--ab-swap-theme-in",
+    "--ab-swap-theme-out",
     "--ab-swipe-action-size",
     "--ab-swipe-gap",
     "--ab-swipe-padding",
