@@ -109,6 +109,10 @@
     color: var(--ab-bar-item-chosen-ink, var(--ab-item-chosen-ink, var(--ab-navbar-current)));
     text-shadow: var(--ab-bar-item-chosen-ink-shadow, var(--ab-item-chosen-ink-shadow, none));
   }
+  /* Focused, it keeps the halo every focused thing has, besides its own depth. */
+  .navbar-link:where([aria-current]:not([aria-current="false"])):where(:focus-visible) {
+    box-shadow: var(--ab-private-focus-halo), var(--ab-bar-item-chosen-depth, var(--ab-item-chosen-depth, 0 0 #0000));
+  }
   .navbar-link:where([aria-current]:not([aria-current="false"]))::after {
     content: "";
     position: absolute;
