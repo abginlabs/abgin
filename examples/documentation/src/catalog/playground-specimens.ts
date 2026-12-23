@@ -1518,6 +1518,54 @@ ${SCROLL}`,
   </div>
 </dl>`,
   },
+  status: {
+    hint: "Each status has its own shape as well as its color: a full dot, a bar, a crescent, and a ring. Beside a word, and on the edge of an avatar.",
+    html: `<div class="status-avatars" role="group" aria-label="Team">
+  <span class="indicator indicator-circle indicator-bottom">
+    <span class="avatar" role="img" aria-label="Sara Ahmadi, online">SA</span>
+    <span class="indicator-item status status-online" aria-hidden="true"></span>
+  </span>
+  <span class="indicator indicator-circle indicator-bottom">
+    <span class="avatar" role="img" aria-label="Arash Karimi, busy">AK</span>
+    <span class="indicator-item status status-busy" aria-hidden="true"></span>
+  </span>
+  <span class="indicator indicator-circle indicator-bottom">
+    <span class="avatar" role="img" aria-label="Mina Rahimi, away">MR</span>
+    <span class="indicator-item status status-away" aria-hidden="true"></span>
+  </span>
+  <span class="indicator indicator-circle indicator-bottom">
+    <span class="avatar" role="img" aria-label="Nima Jafari, offline">NJ</span>
+    <span class="indicator-item status status-offline" aria-hidden="true"></span>
+  </span>
+</div>
+
+<ul class="status-list" aria-label="Team">
+  <li>Sara Ahmadi <span class="status-word"><span class="status status-online" aria-hidden="true"></span> Online</span></li>
+  <li>Arash Karimi <span class="status-word"><span class="status status-busy" aria-hidden="true"></span> Busy</span></li>
+  <li>Mina Rahimi <span class="status-word"><span class="status status-away" aria-hidden="true"></span> Away</span></li>
+  <li>Nima Jafari <span class="status-word"><span class="status status-offline" aria-hidden="true"></span> Offline</span></li>
+</ul>`,
+    css: `.status-avatars {
+  display: flex;
+  gap: var(--ab-gap-group);
+}
+.status-list {
+  display: grid;
+  gap: var(--ab-gap-related);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.status-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+  min-inline-size: 14rem;
+}
+.status-word {
+  color: var(--ab-color-muted);
+}`,
+  },
   steps: {
     layout: "fill",
     html: `<ol class="steps" aria-label="Checkout">

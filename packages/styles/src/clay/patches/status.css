@@ -1,0 +1,9 @@
+/* Status, Clay: beside a word, the dot is a small puffy pebble of its color, lit at the top. On an avatar it is the
+   indicator's pebble. */
+
+@layer abgin.design {
+  [data-style="clay"] .status:not(.indicator-item) {
+    --ab-status-face: var(--cl-face-strong);
+    --ab-status-depth: calc(1px * var(--cl-sx)) calc(1px + 1px * var(--cl-sy)) 3px -1px var(--cl-drop);
+  }
+}

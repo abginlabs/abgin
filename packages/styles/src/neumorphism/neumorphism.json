@@ -46,6 +46,7 @@
     "display-text": "patches/display-text.css",
     "empty-state": "patches/empty-state.css",
     "indicator": "patches/indicator.css",
+    "status": "patches/status.css",
     "carousel": "patches/carousel.css",
     "swipe": "patches/swipe.css",
     "hero": "patches/hero.css",
