@@ -10,6 +10,7 @@ import { autoInit } from "@abgin/ui/auto";
 import { VALUE_EVENT, type ValueDetail } from "@abgin/ui/input-format";
 import { createToaster } from "@abgin/ui/toast";
 import { drawIcons } from "../../../examples/documentation/src/catalog/icons.ts";
+import { drawHugeicons } from "./hugeicons.ts";
 import {
   answerOptions,
   applyLook,
@@ -94,6 +95,7 @@ function column(block: Block, theme: ThemeName): HTMLElement {
     label.textContent = caption;
     const template = document.createElement("template");
     template.innerHTML = `<div class="s-body">${html}</div>`;
+    drawHugeicons(template.content);
     drawIcons(template.content);
     uniquify(template.content, `s${String(count++)}`);
     part.append(label, template.content);
