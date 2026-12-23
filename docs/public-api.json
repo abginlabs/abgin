@@ -237,7 +237,11 @@
           "types": "./dist/index.d.ts",
           "default": "./dist/index.js"
         },
-        "./package.json": "./package.json"
+        "./package.json": "./package.json",
+        "./theme": {
+          "types": "./dist/theme.d.ts",
+          "default": "./dist/theme.js"
+        }
       },
       "declarations": {
         ".": [
@@ -250,6 +254,12 @@
           "starters",
           "styles",
           "themeFor"
+        ],
+        "./theme": [
+          "ThemeFileError",
+          "buildTheme",
+          "readyThemes",
+          "tokenData"
         ]
       }
     },
@@ -275,8 +285,14 @@
           "types": "./dist/theme.d.ts",
           "default": "./dist/theme.js"
         },
+        "./theme-file": {
+          "types": "./dist/theme-file.d.ts",
+          "default": "./dist/theme-file.js"
+        },
+        "./theme.schema.json": "./dist/theme.schema.json",
         "./themes.json": "./dist/themes.json",
         "./themes/*.css": "./dist/themes/*.css",
+        "./themes/*.theme.json": "./dist/themes/*.theme.json",
         "./tokens.css": "./dist/tokens.css",
         "./tokens.json": "./dist/tokens.json",
         "./utilities.css": "./dist/utilities.css"
@@ -304,6 +320,7 @@
           "Density",
           "DerivedTheme",
           "Floors",
+          "GRAY_TOKENS",
           "GlassPreset",
           "Grays",
           "INKED_ROLES",
@@ -319,15 +336,54 @@
           "ThemeRules",
           "ThemeScheme",
           "TokenData",
+          "changedRoles",
           "createTheme",
+          "darkContent",
           "deriveTheme",
           "derivedDeclarations",
+          "focusFor",
           "formatHex",
           "formatOklch",
           "glassDeclarations",
+          "lightContent",
           "narrowDeclarations",
           "parseColor",
-          "themeCss"
+          "regray",
+          "resolveScheme",
+          "themeCss",
+          "themeRules"
+        ],
+        "./theme-file": [
+          "ApplyThemeOptions",
+          "COLOR_KEYS",
+          "ColorKey",
+          "DEFAULTS",
+          "FONTS",
+          "LIMITS",
+          "LINE_KEYS",
+          "LineKey",
+          "MODES",
+          "Mode",
+          "ModeColors",
+          "ResolveOptions",
+          "ResolvedTheme",
+          "STYLES",
+          "StyleName",
+          "StyleOverrides",
+          "ThemeDials",
+          "ThemeFile",
+          "ThemeFileCssOptions",
+          "ThemeFileError",
+          "ThemeProblem",
+          "applyTheme",
+          "checkThemeFile",
+          "flatten",
+          "lineValue",
+          "modesOf",
+          "remOf",
+          "resolveThemeFile",
+          "themeFileCss",
+          "themeFromFile"
         ]
       }
     },
@@ -569,6 +625,10 @@
           "types": "./dist/carousel.d.ts",
           "default": "./dist/carousel.js"
         },
+        "./chip-filter": {
+          "types": "./dist/chip-filter.d.ts",
+          "default": "./dist/chip-filter.js"
+        },
         "./clipboard": {
           "types": "./dist/clipboard.d.ts",
           "default": "./dist/clipboard.js"
@@ -788,6 +848,9 @@
           "Track",
           "carousel",
           "pageTo"
+        ],
+        "./chip-filter": [
+          "chipFilter"
         ],
         "./clipboard": [
           "ClipboardOptions",
@@ -1804,18 +1867,20 @@
       "navbar-lg",
       "navbar-link",
       "navbar-md",
+      "navbar-sm",
+      "navbar-sticky",
+      "navbar-toggle",
+      "navbar-xl",
+      "navbar-xs"
+    ],
+    "navbar-mega": [
       "navbar-mega",
       "navbar-mega-group",
       "navbar-mega-link",
       "navbar-mega-list",
       "navbar-mega-note",
       "navbar-mega-panel",
-      "navbar-mega-title",
-      "navbar-sm",
-      "navbar-sticky",
-      "navbar-toggle",
-      "navbar-xl",
-      "navbar-xs"
+      "navbar-mega-title"
     ],
     "page-control": [
       "page-control",
@@ -3319,6 +3384,7 @@
     "--ab-part-fill-off",
     "--ab-part-off",
     "--ab-part-on",
+    "--ab-part-shading",
     "--ab-part-text",
     "--ab-part-tinted",
     "--ab-part-vivid",
@@ -3595,6 +3661,7 @@
     "--ab-steps-step-before-edge",
     "--ab-steps-step-before-face",
     "--ab-steps-track",
+    "--ab-style-radius-floor",
     "--ab-surface-bar-backdrop",
     "--ab-surface-bar-edge",
     "--ab-surface-bar-fill",
@@ -3740,6 +3807,15 @@
     "--ab-textarea-shadow",
     "--ab-textarea-target",
     "--ab-textarea-text",
+    "--ab-theme-font-code",
+    "--ab-theme-font-text",
+    "--ab-theme-font-title",
+    "--ab-theme-radius-box",
+    "--ab-theme-radius-control",
+    "--ab-theme-radius-small",
+    "--ab-theme-size-control",
+    "--ab-theme-size-small",
+    "--ab-theme-space",
     "--ab-tile-bg",
     "--ab-tile-border",
     "--ab-tile-color",

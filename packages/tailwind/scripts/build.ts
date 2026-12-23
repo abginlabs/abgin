@@ -34,7 +34,7 @@ const CSS = join(dirname(createRequire(import.meta.url).resolve("@abgin/css/pack
 /** The styles of @abgin/styles (preview), which the plugin adds by name, like Glass. */
 const STYLES = join(dirname(createRequire(import.meta.url).resolve("@abgin/styles/package.json")), "dist");
 /** The ready-made theme files of @abgin/css, which a theme file may extend. */
-const THEME_FILES = join(CSS, "..", "themes");
+const THEME_FILES = join(CSS, "themes");
 
 /** Stands for the prefix in the data; the plugin replaces it (`""` without a prefix). */
 export const PREFIX = "abginprefix0-";
