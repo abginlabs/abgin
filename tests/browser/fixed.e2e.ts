@@ -40,7 +40,9 @@ for (const style of ["clay", "skeuo"])
       const html = markup(`${theme ? `data-theme="${theme}" ` : ""}dir="${dir}"`);
 
       await open(page, [CSS.standard, `/packages/styles/dist/${style}.css`], html);
-      await page.evaluate((name) => { document.documentElement.setAttribute("data-style", name); }, style);
+      await page.evaluate((name) => {
+        document.documentElement.setAttribute("data-style", name);
+      }, style);
       const custom = await customProperties(page);
       const expected = await computed(page, SHEET, "", custom);
       expect(expected.length).toBeGreaterThan(1000);
