@@ -1,0 +1,20 @@
+{
+  "name": "navbar-mega",
+  "base": "navbar-mega",
+  "category": "navigation",
+  "native": "A <button popovertarget> in an item of a navbar, and the <div popover> after it with a <section> for each group of links",
+  "optional": true,
+  "classes": [
+    "navbar-mega-panel",
+    "navbar-mega-group",
+    "navbar-mega-title",
+    "navbar-mega-list",
+    "navbar-mega-link",
+    "navbar-mega-note"
+  ],
+  "exceptions": {
+    "color": "Bars take their colors from the theme and the material, so every screen matches.",
+    "size": "It is an item of the bar and takes the bar's size."
+  },
+  "surfaces": []
+}

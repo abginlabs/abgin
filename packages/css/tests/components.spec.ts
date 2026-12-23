@@ -90,6 +90,7 @@ const OPTIONAL = [
   "list",
   "look-switch",
   "meter",
+  "navbar-mega",
   "page-control",
   "picker",
   "rating",

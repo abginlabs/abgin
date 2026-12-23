@@ -1,6 +1,6 @@
 # Components
 
-Abgin includes 31 required components and 54 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 55 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -117,6 +117,7 @@ is `@abgin/css/components.json`.
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
 | [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
 | [Look switcher](look-switch.md) | `look-switch` | `@abgin/css/components/look-switch.css`, with [chips](chip.md) and a [swap](swap.md), and `@abgin/styles/look` to switch |
+| [Mega menu](navbar-mega.md) | `navbar-mega` | `@abgin/css/components/navbar-mega.css`, in a [navbar](navbar.md) |
 | [Meter](meter.md) | `meter` | `@abgin/css/components/meter.css`, and `@abgin/ui/meter` for the ring in Firefox and Safari |
 | [Page control](page-control.md) | `page-control` | `@abgin/css/components/page-control.css`, and `@abgin/ui/page-control` to light the dot of the page on show |
 | [Pull to refresh](refresh.md) | `refresh` | `@abgin/css/components/refresh.css`, and `@abgin/ui/refresh` for the pull |

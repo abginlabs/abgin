@@ -38,60 +38,13 @@ Element: `<nav>`, `<header>`. JavaScript: none.
 | `navbar-xs`, `navbar-sm`, `navbar-md`, `navbar-lg`, `navbar-xl` | Size; `md` is the default |
 | `navbar-floating` | Distance to the edges, rounded corners, a border |
 | `navbar-sticky` | Stays at the top while its container scrolls |
-| `navbar-mega` | An item of the bar that opens a mega menu: a `<button>` with `navbar-link` and `popovertarget`. A chevron turns while it is open |
-| `navbar-mega-panel` | The wide panel of a mega menu, a popover right after its button, under the whole bar |
-| `navbar-mega-group` | One group of pages in the panel, a `<section>` named by its title. The groups sit side by side |
-| `navbar-mega-title` | The title of a group, a heading |
-| `navbar-mega-list` | The list of links of a group |
-| `navbar-mega-link` | A page in a group: its name, and a note under it |
-| `navbar-mega-note` | A short line under a link that says what the page is |
 
 Children wrap when there is no room. `navbar-end` is pushed to the end; everything else keeps its order.
 
 ## A mega menu
 
-A big site can show its pages in groups, in a wide panel that opens under the bar. Make the item a button with
-`navbar-mega` and put a `navbar-mega-panel` popover right after it:
-
-```html
-<nav class="navbar" aria-label="Main">
-  <a class="navbar-brand" href="/">Abgin</a>
-  <ul class="navbar-items">
-    <li>
-      <button type="button" class="navbar-link navbar-mega" popovertarget="products">Products</button>
-      <div class="navbar-mega-panel" popover id="products">
-        <section class="navbar-mega-group" aria-labelledby="build">
-          <h2 class="navbar-mega-title" id="build">Build</h2>
-          <ul class="navbar-mega-list">
-            <li>
-              <a class="navbar-mega-link" href="/components">
-                Components <span class="navbar-mega-note">Parts ready to use</span>
-              </a>
-            </li>
-            <li>
-              <a class="navbar-mega-link" href="/styles">
-                Styles <span class="navbar-mega-note">Six looks for one page</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-        <section class="navbar-mega-group" aria-labelledby="learn">
-          <h2 class="navbar-mega-title" id="learn">Learn</h2>
-          <ul class="navbar-mega-list">
-            <li><a class="navbar-mega-link" href="/docs">Documentation</a></li>
-          </ul>
-        </section>
-      </div>
-    </li>
-    <li><a class="navbar-link" href="/pricing">Pricing</a></li>
-  </ul>
-</nav>
-```
-
-The browser opens and closes it, one panel at a time; Escape and a tap outside close it, with no script. The panel is
-as wide as the bar, a gap below it, and its groups sit side by side, as many as fit. In a narrow bar it opens over the
-opened list, as one column. Where the browser can't place it by the bar, it opens under the top of the screen, as wide
-as the screen less a gap.
+A big site can show its pages in groups, in a wide panel that opens under the bar: see the [mega menu](navbar-mega.md),
+a stylesheet of its own, so a plain bar doesn't carry it.
 
 ## How it moves
 
@@ -100,11 +53,8 @@ as the screen less a gap.
 | Hover a link | It tints |
 | Press a link | It tints a little more |
 | Keyboard focus | A focus ring fades in |
-| A mega menu opens | The panel fades in and drops a little into place; the chevron turns over |
-| A mega menu closes | The panel is gone at once, and the chevron turns back |
 
-The bar itself stays where it is. On narrow screens the list that opens from the button shows at once. With reduced
-motion a mega menu opens at once.
+The bar itself stays where it is. On narrow screens the list that opens from the button shows at once.
 
 ## Responsive
 
@@ -142,21 +92,16 @@ reserve space for it in your layout.
 - Give the `<nav>` a distinct name with `aria-label`. A page-level `<header>` can surround it as the banner.
 - Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight besides the color.
 - Use a native list of links for site navigation. `role="menubar"` is reserved for application commands.
-- A mega menu's button says "Products, collapsed" and "expanded" by itself, from `popovertarget`. Name each group by
-  its title with `aria-labelledby`, so a screen reader says the group before its links. Use the heading level that
-  fits the page. The current page in the panel takes `aria-current="page"` too.
 - Links have a minimum height of 24 px, which increases to 44 px for coarse pointers. Add a skip link before the bar at
   the page level.
 
 ## Keyboard
 
-Tab and Shift+Tab, Enter; Escape closes the opened list and returns focus to its button. In a mega menu, Tab goes from
-its button into the panel, through the groups in order, and on to the next item of the bar.
+Tab and Shift+Tab, Enter; Escape closes the opened list and returns focus to its button.
 
 ## Direction
 
 Brand, links, and actions follow the inline axis of the bar. The opened list spans the viewport in both directions.
-The groups of a mega menu start on the right from right to left.
 
 ## Standard and glass
 

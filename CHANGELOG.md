@@ -64,8 +64,9 @@
   [the page](docs/components/status.md).
 - A countdown (`countdown.css`, `@abgin/ui/countdown`): the time left until a moment, its digits rolling, the
   numbers read in words, and `abgin:countdown-end` at zero. See [the page](docs/components/countdown.md).
-- A mega menu: a `navbar-mega` item opens a wide panel of pages in groups under the bar. No script. See
-  [the page](docs/components/navbar.md#a-mega-menu).
+- A mega menu: a `navbar-mega` item opens a wide panel of pages in groups under the bar, from `navbar-mega.css`, so a
+  plain bar doesn't carry it. No script. See
+  [the page](docs/components/navbar-mega.md).
 - Image shapes (`cutout.css`): a picture cut to a circle, a squircle, a flower, an arch, and more. See
   [the page](docs/components/cutout.md).
 

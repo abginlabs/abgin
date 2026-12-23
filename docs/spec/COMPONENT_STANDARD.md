@@ -292,6 +292,7 @@ fail when a component has neither the classes nor a reason.
 | look-switch | It shows the colors a visitor can choose, each in its own dot; its controls take their own colors. | Its chips, its button and its switch take their own sizes. |
 | modal | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | navbar | Bars take their colors from the theme and the material, so every screen matches. | Yes |
+| navbar-mega | Bars take their colors from the theme and the material, so every screen matches. | It is an item of the bar and takes the bar's size. |
 | page-control | Yes | A page control has one size, as on iOS; --ab-page-control-dot changes the size of a dot. |
 | refresh | The spinner is gray, as on iOS, so it never competes with the content; --ab-refresh-color changes it. | The spinner has one size, as on iOS; --ab-refresh-size and --ab-refresh-height change it. |
 | picker | The value sits on a gray band and the text keeps the color around it, as on iOS. | A picker has one size, as on iOS; --ab-picker-row and --ab-picker-text change it. |
@@ -996,7 +997,8 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
 |---|---|---|---|---|---|---|
-| Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky`, `navbar-mega`, `navbar-mega-panel`, `navbar-mega-group`, `navbar-mega-title`, `navbar-mega-list`, `navbar-mega-link`, `navbar-mega-note` | `<nav>`; a mega menu is a `<details>` with a panel of link groups | None | bar; glass group | size | Required |
+| Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
+| Mega menu | `navbar-mega`, `navbar-mega-panel`, `navbar-mega-group`, `navbar-mega-title`, `navbar-mega-list`, `navbar-mega-link`, `navbar-mega-note` | A `<button popovertarget>` in an item of a navbar, and a popover panel after it with a `<section>` for each group of links | None | none | none | Implemented optional |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |
