@@ -31,6 +31,17 @@ export function themePair(theme: string | null): readonly [light: string, dark: 
 }
 
 /**
+ * The light and the dark theme of a region as its theme names them: a theme made from a theme file says so in CSS
+ * (`--ab-private-theme-light`, `--ab-private-theme-dark`, `none` for a mode it doesn't have). Otherwise by name.
+ */
+function pairOf(region: HTMLElement, attribute: string): readonly [light: string, dark: string] {
+  const style = region.ownerDocument.defaultView?.getComputedStyle(region);
+  const light = style?.getPropertyValue("--ab-private-theme-light").trim();
+  const dark = style?.getPropertyValue("--ab-private-theme-dark").trim();
+  return light && dark ? [light, dark] : themePair(region.getAttribute(attribute));
+}
+
+/**
  * Puts the remembered choice on the page. Call it as early as you can, before the page is drawn, so a dark page never
  * flashes light: in a small script in the head, or on the server from a cookie of your own.
  */
@@ -38,7 +49,8 @@ export function restoreTheme(root: HTMLElement = document.documentElement): void
   const saved = readChoice();
   if (saved !== "light" && saved !== "dark") return;
   const name = `data-${readPrefix(root)}theme`;
-  root.setAttribute(name, themePair(root.getAttribute(name))[saved === "dark" ? 1 : 0]);
+  const theme = pairOf(root, name)[saved === "dark" ? 1 : 0];
+  if (theme !== "none") root.setAttribute(name, theme);
 }
 
 export const themeSwitch: Behavior = /* @__PURE__ */ defineBehavior({
@@ -53,16 +65,23 @@ export const themeSwitch: Behavior = /* @__PURE__ */ defineBehavior({
     const system = view.matchMedia("(prefers-color-scheme: dark)");
     const checkbox = element instanceof view.HTMLInputElement ? element : null;
 
+    // A theme with one mode has nothing to switch: the switch hides while it is on, with the label it sits in.
+    const control = checkbox?.closest("label") ?? element;
+    const hidden = control.hidden;
     const isDark = (): boolean => {
+      const style = view.getComputedStyle(region);
+      if (style.getPropertyValue("--ab-private-theme-dark").trim()) return style.colorScheme === "dark";
       const theme = region.getAttribute(name) ?? "auto";
       return theme === "auto" ? system.matches : theme === "dark" || theme.endsWith("-dark");
     };
     const sync = (): void => {
+      control.hidden = hidden || pairOf(region, name).includes("none");
       if (checkbox) checkbox.checked = isDark();
       else element.setAttribute("aria-pressed", String(isDark()));
     };
     const choose = (dark: boolean): void => {
-      const theme = themePair(region.getAttribute(name))[dark ? 1 : 0];
+      const theme = pairOf(region, name)[dark ? 1 : 0];
+      if (theme === "none") return;
       region.setAttribute(name, theme);
       if (page) writeChoice(dark ? "dark" : "light");
       sync();
