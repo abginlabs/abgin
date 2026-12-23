@@ -45,6 +45,7 @@ import {
   schemeOf,
   loadThemes,
 } from "./gallery-shared.ts";
+import { centerAsked, centerSwitch, watchCenter } from "./center-preview.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
 import {
   barOf,
@@ -69,6 +70,7 @@ const CATEGORIES: readonly (readonly [string, string])[] = [
 
 const look = lookFrom(location.search);
 const focal = focalAsked();
+const center = centerAsked();
 const root = document.documentElement;
 const find = (id: string): HTMLElement => {
   const element = document.getElementById(id);
@@ -121,6 +123,7 @@ function address(): string {
   const params = new URLSearchParams(searchOf(look));
   for (const [key, value] of Object.entries(shown)) if (value) params.set(key, value);
   if (focal) params.set("focal", "1");
+  if (center) params.set("center", "on");
   const search = params.toString();
   return `./gallery.html${search ? `?${search}` : ""}${location.hash}`;
 }
@@ -235,7 +238,7 @@ let count = 0;
 function frameAddress(frame: HTMLIFrameElement): string {
   const theme = frame.dataset["theme"] === "dark" ? "dark" : "light";
   const extra = JSON.parse(frame.dataset["extra"] ?? "{}") as Record<string, string>;
-  return `./gallery-frame.html${searchOf({ ...look, theme }, focal ? { ...extra, focal: "1" } : extra)}`;
+  return `./gallery-frame.html${searchOf({ ...look, theme }, { ...extra, ...(focal ? { focal: "1" } : {}), ...(center ? { center: "on" } : {}) })}`;
 }
 
 function cell(c: Component, theme: ThemeName): HTMLElement {
@@ -935,6 +938,9 @@ void startEngine(look.design);
 // The forms are for show.
 const scope = createScope();
 if (focal) watchFocal(gallery);
+// The preview of labels centered by their letters (center-preview.ts), with its Before / After switch.
+if (center) watchCenter(gallery);
+centerSwitch();
 scope.listen(sections, "submit", (event) => {
   event.preventDefault();
 });
