@@ -14,6 +14,7 @@
     "input-copy",
     "input-count",
     "input-rules",
+    "input-strength",
     "input-format",
     "input-currency",
     "input-brand"
@@ -25,5 +26,6 @@
   },
   "javascript": "optional",
   "module": "input-group",
+  "requires": ["progress"],
   "surfaces": []
 }

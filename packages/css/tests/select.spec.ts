@@ -435,6 +435,7 @@ describe("the real stylesheets", () => {
         command: ["kbd"],
         field: ["input", "join"],
         "file-input": ["btn", "progress"],
+        "input-group": ["progress"],
         join: ["btn", "btn-outline"],
         "look-switch": ["segmented"],
         menu: ["dropdown-menu"],

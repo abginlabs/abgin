@@ -142,7 +142,9 @@ see that the field is empty. An example in the placeholder shows once the field 
 ```
 
 `@abgin/ui/input-rules` looks for the input in the same `field`. Each rule is a regular expression of yours, and gets its
-check once the text matches. The bar fills up with them. It only shows: put the same rules in the `pattern` and
+check once the text matches. A [progress](progress.md) over them, which the script writes, fills up in the color of
+danger, warning or success; name it with `data-strength` on the list ("Strength" without it). It says how many rules
+are met when someone goes to it, not on every letter. It only shows: put the same rules in the `pattern` and
 `minlength` of the input, and check again on your server.
 
 ## Typing with a format
@@ -247,6 +249,7 @@ Element: a `<div>` around an `<input>`, `<textarea>` or `<select>`. JavaScript: 
 | `input-copy` | A button that copies the text |
 | `input-count` | How much is written |
 | `input-rules` | A list of what a password needs |
+| `input-strength` | The [progress](progress.md) over the rules, written by `@abgin/ui/input-rules` |
 | `input-format` | A control that `@abgin/ui/input-format` writes while you type: numbers, money, dates, phones and cards. See [Typing with a format](#typing-with-a-format) |
 | `input-currency` | The currency symbol the script finds out |
 | `input-brand` | The brand of a card number, which the script finds out |
@@ -273,6 +276,7 @@ What a screen reader hears is English. For another language, set the words on th
 | `data-failed` | Couldn't copy. Press Ctrl+C or Command+C. |
 | `data-left` | {left} characters left |
 | `data-done`, on `input-rules` | Done |
+| `data-strength`, on `input-rules` | Strength |
 
 The numbers of the counter follow the nearest `lang`, so a page in Persian shows ۱۹ / ۱۲۰.
 
