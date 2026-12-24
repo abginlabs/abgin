@@ -11,7 +11,7 @@ export default {
   // An exception says why it is one, and goes when it is no longer needed.
   reportDescriptionlessDisables: true,
   reportNeedlessDisables: true,
-  plugins: ["./tools/stylelint-named-gap.js"],
+  plugins: ["./tools/stylelint-named-gap.js", "./tools/stylelint-inner-corner.js"],
   rules: {
     "property-disallowed-list": physical,
     "declaration-property-value-disallowed-list": { "text-align": ["left", "right"], float: ["left", "right"] },
@@ -36,7 +36,7 @@ export default {
     {
       // What we ship, and the pages people start from. The playground's own pages are not held to it.
       files: ["packages/*/src/**/*.css", "examples/documentation/src/catalog/**/*.css"],
-      rules: { "abgin/named-gap": true },
+      rules: { "abgin/named-gap": true, "abgin/inner-corner": true },
     },
   ],
 };

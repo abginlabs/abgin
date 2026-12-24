@@ -188,7 +188,12 @@
   }
   /* A plain button follows the corner of the field. Without weight, so a component in it keeps its own shape. */
   :where(.input-group > :is(button, a):not([class*="input-"])) {
-    border-radius: calc(var(--ab-private-input-group-edge) - var(--ab-input-group-inset));
+    --ab-private-input-group-inner-radius: max(
+      0px,
+      calc(var(--ab-private-input-group-edge) - var(--ab-input-group-inset))
+    );
+
+    border-radius: var(--ab-private-input-group-inner-radius);
   }
   .input-group > :is(button, a):last-child:not([class*="input-"]) {
     margin-inline-end: calc(var(--ab-input-group-inset) - var(--ab-private-input-group-pad));

@@ -19,7 +19,7 @@
     --nm-depth: 0;
     --nm-lift: 2px;
     --nm-dip: 2px;
-    --ab-tab-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
+    --ab-tab-radius: max(0px, calc(var(--ab-tabs-radius) - var(--ab-gap-tight)));
     --ab-tab-depth: var(--nm-press);
     --ab-tab-motion:
       --ab-private-state-mix calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),

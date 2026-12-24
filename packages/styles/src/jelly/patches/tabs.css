@@ -15,7 +15,7 @@
   }
   [data-style="jelly"] .tab {
     --jl-height: 0;
-    --ab-tab-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
+    --ab-tab-radius: max(0px, calc(var(--ab-tabs-radius) - var(--ab-gap-tight)));
     --ab-tab-depth: var(--jl-object);
     --ab-tab-origin: 50% 100%;
     --ab-tab-motion:

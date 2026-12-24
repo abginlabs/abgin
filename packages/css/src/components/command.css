@@ -206,7 +206,12 @@
     padding-block: calc(var(--ab-space) * 1.5);
     padding-inline: calc(var(--ab-private-command-start) - var(--ab-command-padding));
     border: 0;
-    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-command-radius) - var(--ab-command-padding)));
+    --ab-private-command-inner-radius: max(
+      var(--ab-radius-indicator),
+      calc(var(--ab-command-radius) - var(--ab-command-padding))
+    );
+
+    border-radius: var(--ab-private-command-inner-radius);
     background-color: var(--ab-private-command-item);
     color: inherit;
     font: inherit;
