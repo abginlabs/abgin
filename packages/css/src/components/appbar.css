@@ -55,13 +55,13 @@
     justify-content: end;
   }
   .appbar-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: 1.3;
+
     grid-column: 2;
     margin: 0;
     overflow: hidden;
     font-size: 1.0625rem;
-    font-weight: var(--ab-weight-semibold);
-    line-height: 1.3;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -93,13 +93,15 @@
   }
 
   .appbar-large-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-bold);
+    --ab-private-title-leading: 1.2;
+    --ab-private-title-tracking: -0.01em;
+
     margin: var(--ab-gap-tight) 0 var(--ab-gap-related);
     font-size: 2.125rem;
-    font-weight: var(--ab-weight-bold);
-    letter-spacing: -0.01em;
-    line-height: 1.2;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title {.appbar-title, .appbar-large-title} */
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     .appbar::before {
