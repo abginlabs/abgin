@@ -4,6 +4,7 @@
 
 import { configure } from "@abgin/core/config";
 import { startLook, themeOf, type Look } from "@abgin/styles/look";
+import { calendar } from "@abgin/ui/calendar";
 import { drawHugeicons } from "./hugeicons.ts";
 
 const STYLES = [
@@ -87,6 +88,8 @@ configure(
 );
 
 drawHugeicons(document);
+// The calendar draws its month with its script, as an application mounts it.
+for (const element of document.querySelectorAll<HTMLElement>(".ty-comps .calendar")) calendar.mount(element);
 
 // ---- The numbers each sample draws: what the browser computed, so they follow the style and the fonts.
 

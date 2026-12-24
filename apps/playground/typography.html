@@ -51,6 +51,198 @@
           <div class="ty-chars" id="chars"></div>
         </section>
 
+        <!-- Titles inside components, in the style chosen above -->
+        <section class="ty-section" aria-labelledby="ty-comp-title">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-comp-title">Titles inside components</h2>
+            <p class="type-subheadline type-muted">
+              The titles of the components take the type of the style too: its title font after a theme's own, and its
+              weight, letter spacing and line height. Each keeps its size. Buttons, tabs, menu items, labels and data
+              keep theirs.
+            </p>
+          </div>
+          <div class="ty-comps">
+            <section class="ty-comp-group" aria-labelledby="ty-comp-overlays">
+              <h3 class="type-headline" id="ty-comp-overlays">Dialogs and sheets</h3>
+              <div class="ty-comp-row">
+                <div class="ty-comp-cell">
+                  <dialog class="modal g-open" open aria-labelledby="ty-dialog-title">
+                    <form class="modal-box" method="dialog">
+                      <h4 class="modal-title" id="ty-dialog-title">Leave the trip early?</h4>
+                      <p>Your cabin stays booked until Sunday.</p>
+                      <div class="modal-actions">
+                        <button class="btn btn-ghost" type="button">Stay</button>
+                        <button class="btn btn-primary" type="button">Leave</button>
+                      </div>
+                    </form>
+                  </dialog>
+                </div>
+                <div class="ty-comp-cell">
+                  <dialog class="modal modal-alert g-open" open aria-labelledby="ty-alert-title">
+                    <form class="modal-box" method="dialog">
+                      <h4 class="modal-title" id="ty-alert-title">Delete the photos?</h4>
+                      <p>They are gone from every device.</p>
+                      <div class="modal-actions">
+                        <button class="btn btn-soft btn-error" type="button">Delete</button>
+                        <button class="btn btn-ghost" type="button">Cancel</button>
+                      </div>
+                    </form>
+                  </dialog>
+                </div>
+                <div class="ty-comp-cell">
+                  <dialog class="sheet g-open" open aria-labelledby="ty-sheet-title">
+                    <span class="sheet-grabber" aria-hidden="true"></span>
+                    <div class="sheet-header">
+                      <div>
+                        <button class="btn btn-soft btn-circle" type="button" aria-label="Close">
+                          <span class="icon" data-icon="cancel-01"></span>
+                        </button>
+                      </div>
+                      <h4 class="sheet-title" id="ty-sheet-title">Share the trip</h4>
+                    </div>
+                    <div class="sheet-body"><p>Anyone with the link can see the plan.</p></div>
+                  </dialog>
+                </div>
+              </div>
+            </section>
+
+            <section class="ty-comp-group" aria-labelledby="ty-comp-screens">
+              <h3 class="type-headline" id="ty-comp-screens">Cards and screens</h3>
+              <div class="ty-comp-row">
+                <div class="ty-comp-stack">
+                  <div>
+                    <header class="appbar ty-appbar">
+                      <div class="appbar-leading"></div>
+                      <h4 class="appbar-title">Trips</h4>
+                      <div class="appbar-trailing">
+                        <button class="btn btn-ghost btn-circle" type="button" aria-label="New trip">
+                          <span class="icon" data-icon="plus-sign"></span>
+                        </button>
+                      </div>
+                    </header>
+                  </div>
+                  <h4 class="appbar-large-title">Trips</h4>
+                </div>
+                <article class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Lakeside cabin</h4>
+                    <p>Three nights by the water, for two.</p>
+                  </div>
+                </article>
+                <div class="empty-state">
+                  <span class="empty-state-icon" data-icon="mountain"></span>
+                  <h4 class="empty-state-title">No trips yet</h4>
+                  <p>Plan one, and it shows up here.</p>
+                </div>
+              </div>
+              <section class="hero hero-sm ty-hero" aria-labelledby="ty-hero-title">
+                <div class="hero-content">
+                  <h4 class="hero-title" id="ty-hero-title">Go somewhere new</h4>
+                </div>
+              </section>
+            </section>
+
+            <section class="ty-comp-group" aria-labelledby="ty-comp-data">
+              <h3 class="type-headline" id="ty-comp-data">Calendar, tables and updates</h3>
+              <div class="ty-comp-row">
+                <div class="calendar">
+                  <input type="date" name="ty-day" value="2027-09-14" aria-label="Day of the trip" />
+                </div>
+                <section class="data-table" aria-labelledby="ty-table-title">
+                  <header class="data-table-bar">
+                    <h4 class="data-table-title" id="ty-table-title">Bookings</h4>
+                    <div class="data-table-actions"><button type="button" class="btn btn-soft btn-sm">New</button></div>
+                  </header>
+                  <div class="table-scroll" tabindex="0" aria-label="Bookings">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Place</th>
+                          <th scope="col">Nights</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Lakeside cabin</td>
+                          <td>3</td>
+                        </tr>
+                        <tr>
+                          <td>Mountain hut</td>
+                          <td>2</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <div class="ty-comp-stack">
+                  <ol class="timeline">
+                    <li>
+                      <time datetime="2027-05-22T09:00">9:00</time><strong>Boarding opens</strong>
+                      <p>Gate 4.</p>
+                    </li>
+                    <li aria-current="time">
+                      <time datetime="2027-05-22T10:00">10:00</time><strong>Ferry leaves</strong>
+                    </li>
+                  </ol>
+                  <div class="toast toast-success" role="status">
+                    <div class="toast-body">
+                      <strong>Trip saved</strong>
+                      <p>Find it under Later.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="ty-comp-group" aria-labelledby="ty-comp-groups">
+              <h3 class="type-headline" id="ty-comp-groups">Group headings</h3>
+              <div class="ty-comp-row">
+                <nav class="sidebar ty-sidebar" aria-label="Places">
+                  <h4 class="sidebar-title">Places</h4>
+                  <ul class="sidebar-menu">
+                    <li>
+                      <a class="sidebar-item" href="#ty-comp-groups" aria-current="page"
+                        ><span class="sidebar-label">Lisbon</span></a
+                      >
+                    </li>
+                    <li>
+                      <a class="sidebar-item" href="#ty-comp-groups"><span class="sidebar-label">Porto</span></a>
+                    </li>
+                  </ul>
+                </nav>
+                <div class="ty-comp-cell">
+                  <dialog class="command g-open" open aria-label="Search trips">
+                    <div class="command-list">
+                      <section class="command-group" aria-labelledby="ty-command-recent">
+                        <h4 id="ty-command-recent">Recent searches</h4>
+                        <ul>
+                          <li>
+                            <button type="button" class="command-item">Night ferry <small>May 22</small></button>
+                          </li>
+                          <li>
+                            <button type="button" class="command-item">Mountain hut <small>Jun 14</small></button>
+                          </li>
+                        </ul>
+                      </section>
+                    </div>
+                  </dialog>
+                </div>
+                <footer class="footer ty-footer">
+                  <nav class="footer-nav" aria-label="More">
+                    <div>
+                      <h4 class="footer-title">Trips</h4>
+                      <ul>
+                        <li><a href="#ty-comp-groups">Plan one</a></li>
+                        <li><a href="#ty-comp-groups">Saved</a></li>
+                      </ul>
+                    </div>
+                  </nav>
+                </footer>
+              </div>
+            </section>
+          </div>
+        </section>
+
         <!-- A real article -->
         <section class="ty-section" aria-labelledby="ty-article-head">
           <div class="ty-section-head">
@@ -103,7 +295,7 @@
               The same classes on a screen: a large title, a number that matters, a list, and one action.
             </p>
           </div>
-          <div class="ty-phone">
+          <section class="ty-phone screen screen-grouped" aria-label="Trips">
             <div class="ty-screen">
               <header class="ty-screen-head">
                 <h3 class="type-large-title">Trips</h3>
@@ -152,7 +344,7 @@
               <button type="button" class="btn btn-primary btn-block">Plan a trip</button>
               <p class="type-caption-2 type-muted ty-center">Synced a minute ago</p>
             </div>
-          </div>
+          </section>
         </section>
 
         <!-- The classes, one by one -->
