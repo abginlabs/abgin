@@ -223,7 +223,8 @@
     `--ab-tabbar-badge-*` are gone; the indicator's own tokens size and color it.
   - The dot on a button is an indicator: `<span class="indicator-item btn-dot"></span>`. `--ab-btn-dot-color` and
     `--ab-btn-dot-ring` are gone.
-  - The key on a button is a key cap: `<kbd class="kbd btn-kbd">`, and a key in a command row is a `<kbd class="kbd">`.
+  - The key on a button is a key cap: `<kbd class="kbd btn-kbd">`, and a key in a command row is a
+    `<kbd class="kbd command-kbd">`.
   - `@abgin/ui/combobox` writes the picture of an option as an `avatar` (`combobox-picture`); the `combobox-avatar`
     part is gone.
   - `@abgin/ui/file-input` writes the upload bar as a `progress` and the remove button as a `btn`;
@@ -234,7 +235,8 @@
     `--ab-private-input-group-part` is gone.
 - The marks that have no element of their own are drawn once, in `packages/css/src/shared`: the busy ring, the
   chevron that turns, the check, the cross, the clear mark, the magnifier and the grabber of a sheet. Each part keeps
-  its size; the chevrons share one stroke, and the checks one drawing. A busy button can hold any spinner kind.
+  its size; the chevrons share one stroke, and the checks one drawing. A busy button can hold any spinner kind, as
+  `<span class="spinner spinner-dots btn-spinner">`, which it sizes to its text.
 - `node tools/check-drawings.ts`, part of the lint, refuses a mark drawn by hand in a component or a style. The few that
   belong to their part are listed, each with the reason, in `tools/drawing-exceptions.json`.
 - A small select or combobox keeps the tight gap between its text and its arrow.
