@@ -1216,8 +1216,12 @@
     ],
     "breadcrumbs": [
       "breadcrumbs",
+      "breadcrumbs-dot",
+      "breadcrumbs-end",
       "breadcrumbs-lg",
       "breadcrumbs-md",
+      "breadcrumbs-separator",
+      "breadcrumbs-slash",
       "breadcrumbs-sm",
       "breadcrumbs-xl",
       "breadcrumbs-xs"
@@ -2588,6 +2592,7 @@
     "--ab-border-width-strong",
     "--ab-breadcrumbs-font-size",
     "--ab-breadcrumbs-gap",
+    "--ab-breadcrumbs-separator",
     "--ab-breakpoint-2xl",
     "--ab-breakpoint-lg",
     "--ab-breakpoint-md",
