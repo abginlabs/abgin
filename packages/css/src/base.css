@@ -20,7 +20,8 @@
    capitals sit in the middle of the line, as much room above them as below the baseline. The ascent less the capital
    height equals the descent, and the two add up to the line Segoe UI has (2210 + 514 of 2048), so a field is as tall as
    before. Only where Segoe UI is installed, which is Windows: local() asks the system and nothing is downloaded, and
-   elsewhere the face does not exist and the field keeps the sans font. */
+   elsewhere the face does not exist and the field keeps the sans font. A Mac names its own font first (-apple-system),
+   so Segoe UI that came with Office never takes its place; Windows does not know that name and goes on to this face. */
 @font-face {
   font-family: "Abgin Field";
   src: local("Segoe UI");

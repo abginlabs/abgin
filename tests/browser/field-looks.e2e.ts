@@ -343,9 +343,9 @@ test("a theme with no field look writes nothing about fields", () => {
   expect(themed("box")).toBe(themed());
 });
 
-// The text typed in a field (--ab-font-field): Segoe UI with its capitals in the middle of the line, where Windows has
-// it, from the system and never downloaded; a style with a font of its own, and a page that sets the field's font,
-// keep theirs.
+// The text typed in a field: the page's own font (--ab-field-font) first, then the theme's text font, then the style's,
+// then Segoe UI with its capitals in the middle of the line where Windows has it, from the system and never downloaded.
+// A Mac's own font comes before that face.
 test("a field types in Segoe UI with its capitals in the middle, from the system, and a font of its own wins", async ({
   page,
 }) => {
@@ -359,13 +359,18 @@ test("a field types in Segoe UI with its capitals in the middle, from the system
     `<div class="input input-group"><input id="a" value="Hello"></div> <input class="input" id="b" value="Hello">
      <select class="select" id="c"><option>Hello</option></select> <textarea class="textarea" id="d">Hello</textarea>
      <div data-style="clay"><input class="input" id="e" value="Hello"></div>
-     <div style="--ab-font-field: Georgia, serif"><input class="input" id="f" value="Hello"></div>`,
+     <div style="--ab-field-font: Georgia, serif"><input class="input" id="f" value="Hello"></div>
+     <div style="--ab-theme-font-text: Georgia, serif"><input class="input" id="g" value="Hello"></div>
+     <div data-style="clay" style="--ab-theme-font-text: Georgia, serif"><input class="input" id="h" value="Hello"></div>
+     <div style="--ab-theme-font-text: Georgia, serif; --ab-field-font: Arial"><input class="input" id="i" value="Hello"></div>`,
   );
   await page.addStyleTag({ url: "/packages/styles/dist/clay.css" });
   const family = (id: string) => page.locator(`#${id}`).evaluate((el) => getComputedStyle(el).fontFamily);
-  for (const id of ["a", "b", "c", "d"]) expect(await family(id), id).toMatch(/^"?Abgin Field"?, system-ui/);
+  for (const id of ["a", "b", "c", "d"])
+    expect(await family(id), id).toMatch(/^-apple-system, "?Abgin Field"?, system-ui/);
   expect(await family("e")).toMatch(/^"?Abgin Nunito"?, Nunito/);
-  expect(await family("f")).toBe("Georgia, serif");
+  for (const id of ["f", "g", "h"]) expect(await family(id), id).toBe("Georgia, serif");
+  expect(await family("i")).toBe("Arial");
 
   // Where Segoe UI is installed the face is there, and its capitals have as much room above as the baseline has below.
   const face = await page.evaluate(async () => {
