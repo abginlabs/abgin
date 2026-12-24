@@ -4,7 +4,7 @@
 // in every style.
 
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, pointsTo } from "./helpers.ts";
 import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
 
 /** The bar, and the mega menu's own stylesheet. */
@@ -109,14 +109,11 @@ test.describe("mega menu", () => {
   test("the chevron turns over while the panel is open", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, [CSS.all, ...SHEETS], BAR());
-    const turn = (): Promise<number> =>
-      page.locator("#products-button").evaluate((b) => {
-        const m = new DOMMatrix(getComputedStyle(b, "::before").transform);
-        return Math.round(Math.abs((Math.atan2(m.b, m.a) * 180) / Math.PI));
-      });
-    expect(await turn()).toBe(0);
+    // Where it points on the screen: down (90) while closed, up (270) while open.
+    const turn = (): Promise<number> => pointsTo(page.locator("#products-button"));
+    expect(await turn()).toBe(90);
     await openPanel(page);
-    expect(await turn()).toBe(180);
+    expect(await turn()).toBe(270);
   });
 
   test("by keyboard: Enter opens it, Tab goes through the groups in order, then on along the bar", async ({

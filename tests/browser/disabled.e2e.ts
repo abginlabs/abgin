@@ -362,6 +362,9 @@ const CONTENT: Record<string, string> = {
   table: "content",
   toast: "content; its actions are buttons",
   "button-extra": "parts inside a button, which has its own",
+  "fab-openings": "other ways a speed dial opens; its buttons are buttons, which have their own",
+  "spinner-kinds": "other shapes of a spinner, which is content",
+  "status-motion": "how a status dot moves, which is content",
   toolbar: "groups buttons, which have their own",
   tooltip: "content",
 };

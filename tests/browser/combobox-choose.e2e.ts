@@ -9,6 +9,8 @@ import { CSS, open, pageErrors } from "./helpers.ts";
 const DIST = "/packages/css/dist";
 const SHEETS = [
   CSS.all,
+  // The picture of a person is an avatar (combobox.json, requires).
+  `${DIST}/components/avatar.css`,
   `${DIST}/components/chip.css`,
   `${DIST}/components/combobox.css`,
   `/packages/styles/dist/glass/combobox.css`,

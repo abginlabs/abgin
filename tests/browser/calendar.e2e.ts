@@ -3,7 +3,7 @@
 // Enter, moves with the keys, and keeps in step with the input.
 
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, pointsTo } from "./helpers.ts";
 
 const SHEETS = [CSS.all, "/packages/css/dist/components/calendar.css"];
 
@@ -227,10 +227,8 @@ test.describe("with @abgin/ui/calendar", () => {
     await expect(page.locator("#cal .calendar-day").first()).toHaveAttribute("data-date", "2026-11-22");
     await expect(page.locator("#cal .calendar-day")).toHaveCount(30);
     // The arrow back points right, and the one on points left; ArrowLeft moves on a day.
-    const turned = await arrows(page).evaluateAll((buttons) =>
-      buttons.map((button) => getComputedStyle(button, "::before").scale),
-    );
-    expect(turned).toEqual(["-1 1", "1"]);
+    // Where each points on the screen: 0 is right, 180 left.
+    expect([await pointsTo(arrows(page).first()), await pointsTo(arrows(page).last())]).toEqual([0, 180]);
     await day(page, "2026-12-14").focus();
     await page.keyboard.press("ArrowLeft");
     await expect(day(page, "2026-12-15")).toBeFocused();
