@@ -1,6 +1,7 @@
 /* Meter: how much of something there is, such as storage, a battery, or a score, on a bar or a ring.
    - A bar: <meter class="meter" value="0.6" aria-label="Storage">. With low, high, and optimum, the browser sorts the
-     value into a good, a fair, or a poor region, and the bar turns amber in the fair one and red in the poor one.
+     value into a good, a fair, or a poor region, and the bar turns amber with stripes in the fair one and red with
+     closer stripes in the poor one, so the color is never the only sign.
    - A ring: add meter-circle, on a <meter>, or on a <progress> for a task under way, like the ring of a download on
      iPhone. A <progress> without a value spins.
    The ring needs the value as a number in CSS. Chromium reads it from the attributes; @abgin/ui/meter passes it on in
@@ -44,6 +45,19 @@
       var(--ab-color-base-content) var(--ab-private-ink-error),
       var(--ab-meter-poor)
     );
+    /* Not by color alone: the fair part has stripes, the poor part stripes twice as close, a share of the page's text
+       over the color, so they show on amber and on red, in light and in dark, and in forced colors too. */
+    --ab-private-meter-mark: color-mix(in oklab, var(--ab-color-base-content) 30%, transparent);
+    /* Diagonal stripes in a square tile, which every browser repeats the same way; the tile is smaller in the poor part. */
+    --ab-private-meter-stripes: linear-gradient(
+      45deg,
+      var(--ab-private-meter-mark) 25%,
+      transparent 25% 50%,
+      var(--ab-private-meter-mark) 50% 75%,
+      transparent 75%
+    );
+    --ab-private-meter-fair-marks: var(--ab-private-meter-stripes) 0 0 / 0.5rem 0.5rem;
+    --ab-private-meter-poor-marks: var(--ab-private-meter-stripes) 0 0 / 0.25rem 0.25rem;
 
     appearance: none;
     display: block;
@@ -81,11 +95,11 @@
     transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
   .meter::-webkit-meter-suboptimum-value {
-    background: var(--ab-meter-fair);
+    background: var(--ab-private-meter-fair-marks), var(--ab-meter-fair);
     box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-fair-edge);
   }
   .meter::-webkit-meter-even-less-good-value {
-    background: var(--ab-meter-poor);
+    background: var(--ab-private-meter-poor-marks), var(--ab-meter-poor);
     box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-poor-edge);
   }
   .meter::-moz-meter-bar {
@@ -94,11 +108,11 @@
     box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-edge);
   }
   .meter:-moz-meter-sub-optimum::-moz-meter-bar {
-    background: var(--ab-meter-fair);
+    background: var(--ab-private-meter-fair-marks), var(--ab-meter-fair);
     box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-fair-edge);
   }
   .meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-    background: var(--ab-meter-poor);
+    background: var(--ab-private-meter-poor-marks), var(--ab-meter-poor);
     box-shadow: inset 0 0 0 var(--ab-border-width) var(--ab-private-meter-poor-edge);
   }
 
@@ -207,6 +221,18 @@
     .meter::-moz-meter-bar {
       background: Highlight;
       box-shadow: none;
+    }
+    /* All three parts are one system color here, so the stripes alone tell them apart. */
+    .meter {
+      --ab-private-meter-mark: Canvas;
+    }
+    .meter::-webkit-meter-suboptimum-value,
+    .meter:-moz-meter-sub-optimum::-moz-meter-bar {
+      background: var(--ab-private-meter-fair-marks), Highlight;
+    }
+    .meter::-webkit-meter-even-less-good-value,
+    .meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+      background: var(--ab-private-meter-poor-marks), Highlight;
     }
     .meter-circle {
       border: 0;
