@@ -8,8 +8,8 @@ This release renames a few things. The [upgrade table](#upgrading) lists each on
 
 ## What's new
 
-- **Six styles, one switch.** Standard, Glass, Neumorphism, Clay, Jelly and Skeuo are all in `@abgin/styles` now, and
-  none of them is a preview. Pick one with `data-style="clay"`. A style fills named slots that the components read
+- **Six styles, one switch.** Standard comes with `@abgin/css`; Glass, Neumorphism, Clay, Jelly and Skeuo are in
+  `@abgin/styles` now, and none of them is a preview. Pick one with `data-style="clay"`. A style fills named slots that the components read
   ([the Look Contract](LOOK_CONTRACT.md)), so every component, new ones too, takes the style's material.
 - **Themes in one file.** A theme is a small JSON file: a name and one color is enough, and Abgin works out the rest so
   every text reads. It can also set the other colors, the corners, the depth, the fonts and the look of the fields.
