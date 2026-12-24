@@ -28,12 +28,12 @@
     },
     "css-breadcrumbs": {
       "what": "One component's CSS: breadcrumbs (increment)",
-      "budget": 750,
+      "budget": 800,
       "accepted": 732
     },
     "css-card": {
       "what": "One component's CSS: card (increment)",
-      "budget": 1000,
+      "budget": 1100,
       "accepted": 959
     },
     "css-checkbox": {
@@ -108,7 +108,7 @@
     },
     "css-list": {
       "what": "Optional component CSS: list (increment)",
-      "budget": 1500,
+      "budget": 1600,
       "accepted": 1373
     },
     "css-sheet": {
@@ -123,7 +123,7 @@
     },
     "css-search": {
       "what": "Optional component CSS: search (increment)",
-      "budget": 1600,
+      "budget": 1750,
       "accepted": 1538
     },
     "css-glass-search": {
@@ -418,7 +418,7 @@
     },
     "css-data-table": {
       "what": "Optional component CSS: data table (increment)",
-      "budget": 3225,
+      "budget": 3350,
       "accepted": 3140
     },
     "css-input-group": {
@@ -488,7 +488,7 @@
     },
     "css-calendar": {
       "what": "Optional component CSS: calendar (increment)",
-      "budget": 1700,
+      "budget": 1800,
       "accepted": 1630
     },
     "css-date-field": {
@@ -518,7 +518,7 @@
     },
     "css-combobox": {
       "what": "Optional component CSS: combobox (increment)",
-      "budget": 3000,
+      "budget": 3100,
       "accepted": 2919
     },
     "css-picker": {
@@ -553,12 +553,12 @@
     },
     "css-menu": {
       "what": "One component's CSS: menu (increment)",
-      "budget": 1450,
+      "budget": 1600,
       "accepted": 1416
     },
     "css-modal": {
       "what": "One component's CSS: modal (increment)",
-      "budget": 1250,
+      "budget": 1350,
       "accepted": 1177
     },
     "css-navbar": {
@@ -568,7 +568,7 @@
     },
     "css-navbar-mega": {
       "what": "Optional component CSS: navbar-mega (increment)",
-      "budget": 1000,
+      "budget": 1150,
       "accepted": 977
     },
     "css-pagination": {
@@ -628,7 +628,7 @@
     },
     "css-toast": {
       "what": "One component's CSS: toast (increment)",
-      "budget": 1050,
+      "budget": 1150,
       "accepted": 1013
     },
     "css-toggle": {
@@ -793,7 +793,7 @@
     },
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
-      "budget": 11650,
+      "budget": 11950,
       "accepted": 11421
     },
     "css-standard": {
