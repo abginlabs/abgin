@@ -100,6 +100,11 @@ export interface DerivedTheme {
 const ceil2 = (n: number): number => Math.ceil(n * 100 - 1e-9) / 100;
 const toRgb = (c: Oklch): Rgb => oklchToSrgb(c).rgb;
 const BASES = ["base-100", "base-200", "base-300"] as const;
+/**
+ * How far toward black the inner shade of a dish reaches under a word, on a light page: Neumorphism's badge is a dish
+ * pressed into the page, its word in its color, and Firefox and Safari blur that shade a little further in than Chrome.
+ */
+const SHADED_DISH = 0.02;
 
 /** The legibility floors and text shares a theme needs, and whether its colors pass the contrast checks. */
 export function deriveTheme(colors: ThemeColors, rules: ThemeRules): DerivedTheme {
@@ -149,8 +154,10 @@ export function deriveTheme(colors: ThemeColors, rules: ThemeRules): DerivedThem
     problems.push(`no share of the text color makes ${label} legible`);
     return 1;
   };
+  const lightPage = content.l < base.l;
   const ink = perRole((role) => {
     const fills = BASES.map((p) => toRgb(colors[p]));
+    if (lightPage) fills.push(toRgb(mixOklab({ l: 0, c: 0, h: 0, alpha: 1 }, colors["base-300"], SHADED_DISH)));
     // Neutral has no hue of its own: its text is the text color.
     return smallest(`${role} text`, role === "neutral" ? 1 : 0, (share) => {
       const text = inkColor(role, share);
