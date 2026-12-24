@@ -261,8 +261,10 @@ text colors, the dark version, and the glass floors, and checks the contrast. Pu
 
 ## 5. Glass
 
-For Glass, keep the markup and add `data-style="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
-or add `languages: glass` to the Tailwind plugin's options. CSS Glass works without JavaScript. To opt in to the GPU renderer
+For Glass, keep the markup and add `data-style="glass"`. With the standalone bundle, use `abgin.css`, or load
+`glass.css` after `standard.css`. From npm, Glass is a style of `@abgin/styles`: import `@abgin/styles/glass.css`
+after `@abgin/css/standard.css`. With Tailwind, add `languages: glass` to the plugin's options. The other styles,
+Neumorphism, Clay, Jelly and Skeuo, load the same way ([styles](STYLES.md)). CSS Glass works without JavaScript. To opt in to the GPU renderer
 with the standalone bundle, call `start()` with the Glass option.
 
 ```js
