@@ -196,6 +196,20 @@
 - With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
 - Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
 
+### Text classes and the type of each style
+
+- An optional stylesheet, `@abgin/css/type.css` ([Text classes](docs/TYPE.md)), gives the eleven named text styles a
+  class each, from `type-large-title` to `type-caption-2`, with `type-lead`, `type-muted` and `type-label`. Put
+  `type-headings` on a part of the page and its `h1` to `h6` take the styles; it works with `prose` in either
+  order. The full package exports it as `@abgin/abgin/type.css`, and the Tailwind plugin adds each class you use.
+- Each style sets its own type, through `--ab-style-type-*` settings
+  ([the type of each style](docs/spec/DESIGN_TOKENS.md#the-type-of-each-style)): Glass's running text is a step heavier
+  over its moving background, Neumorphism's titles are lighter with more room, Clay's and Jelly's titles are heavier,
+  and Skeuo's titles are in the system's serif, with small-capital labels. A theme's own font still wins.
+- The empty state's title and the alert dialog's title follow the style's title weight and line height. In
+  Neumorphism they are a few pixels taller, in Jelly a few pixels shorter.
+- Text in Arabic script has no letter spacing in the text classes, in any style.
+
 ### The light keeps still
 
 - **Breaking:** the light of the page no longer moves by itself. In Neumorphism, Clay, Jelly and Skeuo it followed the

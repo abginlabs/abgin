@@ -62,6 +62,7 @@ Rules:
 | `@abgin/css/themes/<name>.css` | One theme each, for selective loading |
 | `@abgin/css/base.css` | Reset, typography defaults, focus styles |
 | `@abgin/css/prose.css` | Explicit opt-in for scoped article typography |
+| `@abgin/css/type.css` | Explicit opt-in for the text classes of the named text styles |
 | `@abgin/css/background.css` | Explicit opt-in for decorative scene backgrounds |
 | `@abgin/css/utilities.css` | Accessibility and layout utilities |
 | `@abgin/css/components/<name>.css` | One component (for example `button.css`) |

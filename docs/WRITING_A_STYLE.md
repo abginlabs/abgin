@@ -111,6 +111,22 @@ The build puts the theme's colors in that rule. It holds where the region's them
 and the values made from any theme above it. Then a change for other themes leaves your own colors as they are: check
 that with pictures of the style in its own colors and in the built-in themes, before and after.
 
+### Your type
+
+Set the weight, letter spacing, and line height of titles and running text, and a title font if your material has one,
+with the eight `--ab-style-type-*` settings on your region
+([the type of each style](spec/DESIGN_TOKENS.md#the-type-of-each-style)). Don't change the `--ab-type-*` tokens
+themselves: the settings are taken back by a region of another style inside yours, and a theme's own font still wins
+over your title font. Pick a font a person already has, or one Abgin ships: a style downloads none. Keep every text at
+11 px at least, and check the lighter weights for contrast on your surfaces.
+
+```css
+[data-style="puffy"] {
+  --ab-style-type-title-weight-shift: 100;
+  --ab-style-type-title-tracking-shift: -0.004;
+}
+```
+
 ## 3. Fill in the surface slots
 
 Six surface roles, each with a few slots, named `--ab-surface-<role>-<slot>`:

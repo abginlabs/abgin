@@ -140,6 +140,7 @@ export default defineConfig({
         "swap.e2e.ts",
         "swipe.e2e.ts",
         "timeline.e2e.ts",
+        "type.e2e.ts",
         "toggle.e2e.ts",
         "tooltip.e2e.ts",
         "tree.e2e.ts",

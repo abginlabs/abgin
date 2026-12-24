@@ -244,6 +244,37 @@ headline, and a footnote should look the same everywhere. Each style has four to
 Body text on iOS is 17 points, so `body` is 1.0625 rem, a step above `--ab-text-md`. Because the sizes are in `rem`, a
 larger text setting in the browser or the system makes every style larger, and layouts should still work at 200%.
 
+The optional [text classes](../TYPE.md) (`@abgin/css/type.css`) give each style a class, `type-title-1` and so on, and
+`type-headings` gives the headings of a part of the page the styles.
+
+### The type of each style
+
+Each style sets its type to suit its material through eight settings. They are off without a style, so Standard draws
+the tokens as they are. The text classes, the empty state's title, and the alert dialog's title read them; a region of
+another style inside a style takes them back. Set one on a region of a style to change it there.
+
+| Setting | What it changes | Without one |
+|---|---|---|
+| `--ab-style-type-title-font` | The font of titles, after the theme's title and text fonts | the page's font |
+| `--ab-style-type-title-weight-shift` | Added to the weight of every title, Large title to Headline | `0` |
+| `--ab-style-type-title-tracking-shift` | Added to the letter spacing of titles, in `em` | `0` |
+| `--ab-style-type-title-leading-scale` | Multiplies the line height of titles | `1` |
+| `--ab-style-type-body-weight-shift` | Added to the weight of running text, Body to Caption 2 and the lead | `0` |
+| `--ab-style-type-body-leading-scale` | Multiplies the line height of running text | `1` |
+| `--ab-style-type-label-caps` | `font-variant-caps` of `type-label` | `normal` |
+| `--ab-style-type-label-tracking` | Letter spacing of `type-label`, in `em` | `0.01` |
+
+| Style | Titles | Running text | Why |
+|---|---|---|---|
+| Standard | the tokens | the tokens | Modeled on the system's own text styles |
+| Glass | letter spacing +0.006 em | medium (+100) | Letters over a blurred, moving background lose their thin parts |
+| Neumorphism | semibold (−100), +0.008 em, line height × 1.06 | line height × 1.08 | Soft surfaces with little contrast: heavy titles fight them |
+| Clay | extra bold (+100), −0.004 em, Nunito | medium (+100), Nunito | Nunito at regular looks thin beside the round, thick pieces |
+| Jelly | black (+200), −0.01 em, line height × 0.95, Nunito | medium (+100), Nunito | Bouncy and glossy: tight, heavy candy letters |
+| Skeuo | the system's serif, semibold (−100), +0.012 em | line height × 1.04 | Printed and engraved; labels are small capitals spaced 0.06 em |
+
+Weights stay between 100 and 900. Text in Arabic script has no letter spacing in any style.
+
 ## Spacing
 
 - `--ab-space` is the base unit (`0.25rem`). Component sizes use multiples such as `calc(var(--ab-space) * 3)`.

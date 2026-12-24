@@ -16,6 +16,7 @@ The copied `css/` directory contains the minified stylesheets from `@abgin/css`.
 | `css/abgin.css` | The same with the glass appearance (CSS only) | about 17 KB |
 | `css/components/<name>.css`, `css/glass/<name>.css` | One component; `tokens.css` and `base.css` first | |
 | `css/prose.css` | Optional scoped article typography | |
+| `css/type.css` | Optional text classes for the named text styles | |
 | `css/background.css` | Optional decorative scene backgrounds | |
 
 ```html
@@ -26,9 +27,9 @@ The CSS styles native elements such as popovers and dialogs. Use the
 [component examples](../../docs/components/README.md) for the markup and add the module for keyboard
 behaviors, compatibility helpers, and toasts.
 
-Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, or `css/background.css` to opt in to
-those styles. The package exports the same files as `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`,
-`@abgin/abgin/prose.css`, and `@abgin/abgin/background.css`.
+Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, `css/type.css`, or `css/background.css` to
+opt in to those styles. The package exports the same files as `@abgin/abgin/components/code.css`,
+`@abgin/abgin/components/kbd.css`, `@abgin/abgin/prose.css`, `@abgin/abgin/type.css`, and `@abgin/abgin/background.css`.
 
 ## The module
 
