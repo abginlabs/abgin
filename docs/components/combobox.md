@@ -254,7 +254,7 @@ optional, `@abgin/ui/combobox`. A select or tags also need the [chip](chip.md) a
 | `combobox-native` | The select or input the script stands in for, still in the form. |
 | `combobox-panel`, `combobox-head`, `combobox-search`, `combobox-scroll` | The panel of a select, its search box, and the part that scrolls. |
 | `combobox-group`, `combobox-header`, `combobox-text` | A group of options with its header, and the words of an option. |
-| `combobox-picture`, `combobox-avatar` | The picture of an option, round for a person. |
+| `combobox-picture` | Sizes the picture of an option, an [avatar](avatar.md) the script writes: square for `data-image`, round for `data-avatar`. |
 | `combobox-match` | What matches the search. |
 | `combobox-empty`, `combobox-loading`, `combobox-load` | No matches, waiting for your application, and the row that asks for more. |
 | `combobox-foot`, `combobox-count` | Under the options of a select of many: how many, and the actions for all. |

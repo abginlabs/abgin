@@ -340,31 +340,14 @@
   .combobox-option small {
     font-weight: var(--ab-weight-regular);
   }
-  .combobox-picture {
+  /* The picture of an option is an avatar (avatar.css), which the script writes: <span class="avatar avatar-square
+     combobox-picture"> for a flag or a logo, round without avatar-square for a person, with a picture or initials. The
+     combobox only sizes it to the text of the option and sizes its initials; the avatar draws it, in every style. */
+  .avatar.combobox-picture {
     --ab-private-combobox-initials: 0.72em;
-    --ab-private-combobox-picture: 2.4em;
+    --ab-avatar-size: 2.4em;
 
-    display: inline-grid;
-    flex: none;
-    place-items: center;
-    inline-size: var(--ab-private-combobox-picture);
-    block-size: var(--ab-private-combobox-picture);
-    overflow: hidden;
-    border-radius: var(--ab-radius-indicator);
     font-size: max(var(--ab-text-min), var(--ab-private-combobox-initials));
-    font-weight: var(--ab-weight-semibold);
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .combobox-picture > img {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-  .combobox-avatar {
-    border-radius: var(--ab-radius-pill);
-    background-color: color-mix(in oklab, var(--ab-color-primary) 16%, transparent);
-    color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-primary));
   }
   /* What matches the search. */
   .combobox-match {
