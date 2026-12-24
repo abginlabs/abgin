@@ -58,6 +58,26 @@
           <button type="button" class="btn btn-sm btn-soft" popovertarget="move-pad" id="move-button">
             <span data-icon="move-01"></span><span>Move</span>
           </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-ghost btn-square"
+            id="undo"
+            aria-label="Undo"
+            title="Undo"
+            disabled
+          >
+            <span data-icon="undo-02"></span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-ghost btn-square"
+            id="redo"
+            aria-label="Redo"
+            title="Redo"
+            disabled
+          >
+            <span data-icon="redo-02"></span>
+          </button>
           <button type="button" class="btn btn-sm btn-ghost" id="reset">
             <span data-icon="arrow-turn-backward"></span><span>Reset</span>
           </button>
@@ -113,7 +133,8 @@
       </div>
 
       <p class="mv-help">
-        Drag to move, pull an edge to resize, right-click or hold for more. Arrow keys and Move work without dragging.
+        Drag to move or into a folder, double-click a folder to open it, pull an edge to resize, right-click or hold for
+        more.
       </p>
 
       <div
@@ -123,6 +144,7 @@
         aria-label="Desk"
         data-move-overlap="overlap"
         data-move-snap="none"
+        data-move-accepts="*"
         data-move-menu-object="menu-object"
         data-move-menu-group="menu-group"
         data-move-menu-area="menu-area"
