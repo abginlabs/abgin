@@ -19,76 +19,45 @@
             its type. A proposal to review: nothing here changes Abgin yet.
           </p>
         </div>
-        <form class="look-switch ty-controls" id="look" data-look-switch aria-label="See it in">
-          <fieldset class="segmented ty-styles" data-look="style" aria-label="Style">
-            <label class="segmented-item"><input type="radio" name="style" value="standard" />Standard</label>
-            <label class="segmented-item"><input type="radio" name="style" value="glass" />Glass</label>
-            <label class="segmented-item"><input type="radio" name="style" value="neumorphism" />Neumorphism</label>
-            <label class="segmented-item"><input type="radio" name="style" value="clay" />Clay</label>
-            <label class="segmented-item"><input type="radio" name="style" value="jelly" />Jelly</label>
-            <label class="segmented-item"><input type="radio" name="style" value="skeuo" />Skeuo</label>
-          </fieldset>
-          <div class="ty-control-row">
-            <fieldset class="segmented ty-character" id="character" aria-label="Type of each style">
-              <label class="segmented-item"><input type="radio" name="character" value="before" checked />Before</label>
-              <label class="segmented-item"><input type="radio" name="character" value="after" />After</label>
-            </fieldset>
-            <button type="button" class="btn btn-circle btn-ghost" aria-label="Theme: System" data-look="dark">
-              <span class="swap swap-theme" aria-hidden="true"
-                ><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span
-              ></span>
-            </button>
-          </div>
-        </form>
       </header>
+      <form class="look-switch ty-controls" id="look" data-look-switch aria-label="See it in">
+        <fieldset class="segmented segmented-sm ty-styles" data-look="style" aria-label="Style">
+          <label class="segmented-item"><input type="radio" name="style" value="standard" />Standard</label>
+          <label class="segmented-item"><input type="radio" name="style" value="glass" />Glass</label>
+          <label class="segmented-item"><input type="radio" name="style" value="neumorphism" />Neumorphism</label>
+          <label class="segmented-item"><input type="radio" name="style" value="clay" />Clay</label>
+          <label class="segmented-item"><input type="radio" name="style" value="jelly" />Jelly</label>
+          <label class="segmented-item"><input type="radio" name="style" value="skeuo" />Skeuo</label>
+        </fieldset>
+        <div class="ty-control-row">
+          <fieldset class="segmented segmented-sm ty-character" id="character" aria-label="Type of each style">
+            <label class="segmented-item"><input type="radio" name="character" value="before" checked />Before</label>
+            <label class="segmented-item"><input type="radio" name="character" value="after" />After</label>
+          </fieldset>
+          <button type="button" class="btn btn-sm btn-circle btn-ghost" aria-label="Theme: System" data-look="dark">
+            <span class="swap swap-theme" aria-hidden="true"
+              ><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span
+            ></span>
+          </button>
+        </div>
+      </form>
 
       <main class="ty-main">
-        <!-- 1. The classes -->
-        <section class="ty-section" aria-labelledby="ty-styles-title">
+        <!-- The choice to make first: the type of each style -->
+        <section class="ty-section" aria-labelledby="ty-char-title">
           <div class="ty-section-head">
-            <h2 class="type-title-2" id="ty-styles-title">Text styles</h2>
+            <h2 class="type-title-2" id="ty-char-title">The type of each style</h2>
             <p class="type-subheadline type-muted">
-              One class for each named style, made of the tokens that exist today. The numbers are what this page draws
-              now, in the style you chose.
+              Today the six differ only in font: Clay and Jelly set their text in Nunito, the others in the system's
+              own. They all share the same weights, spacing and line heights. Switch to After to see a proposal: a title
+              weight, letter spacing and line height that suit each material, with the fonts Abgin ships or the system
+              has. No font is downloaded.
             </p>
           </div>
-          <ol class="ty-specimens" id="specimens"></ol>
+          <div class="ty-chars" id="chars"></div>
         </section>
 
-        <section class="ty-section" aria-labelledby="ty-headings-title">
-          <div class="ty-section-head">
-            <h2 class="type-title-2" id="ty-headings-title">Headings, when you ask for them</h2>
-            <p class="type-subheadline type-muted">
-              Abgin leaves headings as the browser draws them. Put <code class="code-inline">type-headings</code> on a
-              part of the page, and the headings in it take the text styles: h1 is Title 1, h2 is Title 2, h3 is Title
-              3, h4 is Headline, h5 and h6 are Subheadline and Footnote in semibold.
-            </p>
-          </div>
-          <div class="ty-compare">
-            <div class="ty-compare-side">
-              <p class="type-label">Without the class</p>
-              <div class="ty-headings-sample">
-                <h3>Heading three</h3>
-                <h4>Heading four</h4>
-                <h5>Heading five</h5>
-                <p class="type-caption-1 type-muted">
-                  The browser draws h6 at 10.7 px, under the 11 px floor, so it is left out here.
-                </p>
-              </div>
-            </div>
-            <div class="ty-compare-side">
-              <p class="type-label">With type-headings</p>
-              <div class="ty-headings-sample type-headings">
-                <h3>Heading three</h3>
-                <h4>Heading four</h4>
-                <h5>Heading five</h5>
-                <h6>Heading six</h6>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 2. A real article -->
+        <!-- A real article -->
         <section class="ty-section" aria-labelledby="ty-article-head">
           <div class="ty-section-head">
             <h2 class="type-title-2" id="ty-article-head">An article</h2>
@@ -132,7 +101,7 @@
           </article>
         </section>
 
-        <!-- 2. A real app screen -->
+        <!-- A real app screen -->
         <section class="ty-section" aria-labelledby="ty-app-head">
           <div class="ty-section-head">
             <h2 class="type-title-2" id="ty-app-head">An app screen</h2>
@@ -192,16 +161,49 @@
           </div>
         </section>
 
-        <!-- 3. The character of each style -->
-        <section class="ty-section" aria-labelledby="ty-char-title">
+        <!-- The classes, one by one -->
+        <section class="ty-section" aria-labelledby="ty-styles-title">
           <div class="ty-section-head">
-            <h2 class="type-title-2" id="ty-char-title">The type of each style</h2>
+            <h2 class="type-title-2" id="ty-styles-title">Text styles</h2>
             <p class="type-subheadline type-muted">
-              Today all six set type the same way. Switch to After to see a proposal: a title weight, letter spacing and
-              line height that suit each material, with the fonts Abgin ships or the system has. No font is downloaded.
+              One class for each named style, made of the tokens that exist today. The numbers are what this page draws
+              now, in the style you chose.
             </p>
           </div>
-          <div class="ty-chars" id="chars"></div>
+          <ol class="ty-specimens" id="specimens"></ol>
+        </section>
+
+        <section class="ty-section" aria-labelledby="ty-headings-title">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-headings-title">Headings, when you ask for them</h2>
+            <p class="type-subheadline type-muted">
+              Abgin leaves headings as the browser draws them. Put <code class="code-inline">type-headings</code> on a
+              part of the page, and the headings in it take the text styles: h1 is Title 1, h2 is Title 2, h3 is Title
+              3, h4 is Headline, h5 and h6 are Subheadline and Footnote in semibold.
+            </p>
+          </div>
+          <div class="ty-compare">
+            <div class="ty-compare-side">
+              <p class="type-label">Without the class</p>
+              <div class="ty-headings-sample">
+                <h3>Heading three</h3>
+                <h4>Heading four</h4>
+                <h5>Heading five</h5>
+                <p class="type-caption-1 type-muted">
+                  The browser draws h6 at 10.7 px, under the 11 px floor, so it is left out here.
+                </p>
+              </div>
+            </div>
+            <div class="ty-compare-side">
+              <p class="type-label">With type-headings</p>
+              <div class="ty-headings-sample type-headings">
+                <h3>Heading three</h3>
+                <h4>Heading four</h4>
+                <h5>Heading five</h5>
+                <h6>Heading six</h6>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
