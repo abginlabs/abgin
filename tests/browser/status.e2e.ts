@@ -151,3 +151,135 @@ test.describe("status dot", () => {
       }
     });
 });
+
+const MOTION = "/packages/css/dist/components/status-motion.css";
+
+test.describe("status label, colors, sizes and motions", () => {
+  test("a label holds the dot and its words, the dot on the middle of the first line's letters", async ({ page }) => {
+    await open(
+      page,
+      SHEETS,
+      `<p style="font-size: 16px">
+        <span class="status-label" id="one"><span class="status status-busy" aria-hidden="true"></span><span class="status-title">In a meeting</span><span class="status-note">Until 15:00</span></span>
+        <span class="status-label status-pill" id="pill"><span class="status status-online" aria-hidden="true"></span><span class="status-title">Online</span></span>
+        <button type="button" class="status-label status-pill" id="button"><span class="status status-online" aria-hidden="true"></span><span class="status-title">Online</span></button>
+      </p>`,
+    );
+    const label = await page.locator("#one").evaluate((el) => {
+      const dot = el.querySelector(".status")!.getBoundingClientRect();
+      const title = el.querySelector(".status-title")!.getBoundingClientRect();
+      const note = el.querySelector(".status-note")!.getBoundingClientRect();
+      return {
+        middle: Math.abs(dot.top + dot.height / 2 - (title.top + title.height / 2)),
+        noteUnder: note.top >= title.bottom,
+        lined: Math.abs(note.left - title.left),
+        quieter:
+          getComputedStyle(el.querySelector(".status-note")!).color !==
+          getComputedStyle(el.querySelector(".status-title")!).color,
+      };
+    });
+    // Next to letters trimmed to their capitals, the dot stands on their middle.
+    expect(label.middle).toBeLessThanOrEqual(1);
+    expect(label.noteUnder).toBe(true);
+    expect(label.lined).toBeLessThanOrEqual(0.5);
+    expect(label.quieter).toBe(true);
+    // A pill is a soft capsule; as a button it is big enough to hit and its name is its words.
+    const pill = await page.locator("#pill").evaluate((el) => ({
+      fill: getComputedStyle(el).backgroundColor,
+      radius: getComputedStyle(el).borderTopLeftRadius,
+    }));
+    expect(pill.fill).not.toBe("rgba(0, 0, 0, 0)");
+    expect(Number.parseFloat(pill.radius)).toBeGreaterThan(100);
+    expect((await page.locator("#button").boundingBox())?.height).toBeGreaterThanOrEqual(24);
+    await expect(page.getByRole("button", { name: "Online" })).toHaveCount(1);
+  });
+
+  test("the colors give a full dot each, and the sizes grow with the text around it", async ({ page }) => {
+    const COLORS = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error"];
+    const SIZES = ["xs", "sm", "md", "lg", "xl"];
+    await open(
+      page,
+      SHEETS,
+      `<p style="font-size: 16px">${COLORS.map((c) => `<span class="status status-${c}" id="${c}" aria-hidden="true"></span>`).join(" ")}
+       ${SIZES.map((size) => `<span class="status status-${size}" id="size-${size}" aria-hidden="true"></span>`).join(" ")}
+       <span class="status" id="plain" aria-hidden="true"></span></p>`,
+    );
+    const colors = await Promise.all(COLORS.map((c) => shape(page, c)));
+    expect(new Set(colors.map((c) => c.fill)).size).toBe(COLORS.length);
+    // Full: nothing is cut out of them.
+    const cuts = await Promise.all(
+      COLORS.map((c) => page.locator(`#${c}`).evaluate((el) => getComputedStyle(el, "::after").width)),
+    );
+    expect(cuts.every((w) => w === "0px" || w === "auto")).toBe(true);
+    // success is the default.
+    expect((await shape(page, "plain")).fill).toBe(colors[COLORS.indexOf("success")]?.fill);
+    const sizes = await Promise.all(SIZES.map((size) => shape(page, `size-${size}`)));
+    const widths = sizes.map((s) => s.width);
+    expect([...widths].sort((a, b) => a - b)).toEqual(widths);
+    expect(new Set(widths).size).toBe(SIZES.length);
+    expect(sizes[2]?.width).toBe((await shape(page, "plain")).width);
+  });
+
+  test("with @abgin/ui/status a dot whose status changes rings once; a new size does not", async ({ page }) => {
+    await open(page, SHEETS, `<span class="status status-online" id="dot" aria-hidden="true"></span>`);
+    await page.evaluate(async () => {
+      const { status } = await import("@abgin/ui/status");
+      status.mount(document);
+    });
+    const dot = page.locator("#dot");
+    await dot.evaluate((el) => {
+      el.classList.replace("status-online", "status-busy");
+    });
+    await expect(dot).toHaveAttribute("data-abgin-status", "changed");
+    // The ring goes out once, and the mark is gone after it.
+    await expect(dot).not.toHaveAttribute("data-abgin-status", "changed", { timeout: 2000 });
+    await dot.evaluate((el) => {
+      el.classList.add("status-lg");
+    });
+    await page.waitForTimeout(50);
+    expect(await dot.getAttribute("data-abgin-status")).toBeNull();
+  });
+
+  for (const motion of ["no-preference", "reduce"] as const)
+    test(`each motion moves only transform and opacity, and with ${motion} motion`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      const KINDS_OF_MOTION = ["ping", "pulse", "bounce", "blink", "live"];
+      await open(
+        page,
+        [...SHEETS, MOTION],
+        `<p style="font-size: 16px">${KINDS_OF_MOTION.map((m) => `<span class="status status-online status-${m}" id="${m}" aria-hidden="true"></span>`).join(" ")}</p>`,
+      );
+      // What each motion draws at the start of its loop and two fifths of the way through it.
+      const moving = await page.evaluate(
+        (kinds) =>
+          kinds.map((kind) => {
+            const animations = document.getElementById(kind)!.getAnimations({ subtree: true });
+            const properties = new Set<string>();
+            const at = (share: number): string =>
+              animations
+                .map((animation) => {
+                  const effect = animation.effect as KeyframeEffect;
+                  animation.pause();
+                  animation.currentTime = Number(effect.getComputedTiming().duration) * share;
+                  const s = getComputedStyle(effect.target!, effect.pseudoElement);
+                  return [s.opacity, s.scale, s.translate, s.transform].join(" ");
+                })
+                .join(" | ");
+            for (const animation of animations)
+              for (const frame of (animation.effect as KeyframeEffect).getKeyframes())
+                for (const key of Object.keys(frame))
+                  if (!["offset", "easing", "composite", "computedOffset"].includes(key)) properties.add(key);
+            return { kind, count: animations.length, start: at(0), later: at(0.4), properties: [...properties] };
+          }),
+        KINDS_OF_MOTION,
+      );
+      for (const m of moving) {
+        expect(m.count, m.kind).toBeGreaterThan(0);
+        for (const property of m.properties)
+          expect(["opacity", "scale", "transform", "translate"], `${m.kind} ${property}`).toContain(property);
+        // With reduced motion each stands still in a look of its own; with motion it moves.
+        if (motion === "reduce") expect(m.later, m.kind).toBe(m.start);
+        else expect(m.later, m.kind).not.toBe(m.start);
+      }
+    });
+});
