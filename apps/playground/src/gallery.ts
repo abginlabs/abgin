@@ -482,7 +482,9 @@ function filter(announce = true): void {
       matching.set(c.category, (matching.get(c.category) ?? 0) + 1);
     }
     const show =
-      matches && (!shown.category || c.category === shown.category) && (!shown.only || c.name === shown.only);
+      matches &&
+      (!shown.category || c.category === shown.category) &&
+      (!shown.only || c.name === shown.only || c.of === shown.only);
     article.hidden = !show;
     if (show) visible += 1;
     const alone = article.querySelector<HTMLElement>("[data-only]");

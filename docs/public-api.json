@@ -1579,6 +1579,7 @@
     "drawer": [
       "drawer",
       "drawer-block-end",
+      "drawer-block-start",
       "drawer-end",
       "drawer-lg",
       "drawer-md",
