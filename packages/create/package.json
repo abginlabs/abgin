@@ -25,6 +25,7 @@
     "./dist/theme-cli.js"
   ],
   "bin": {
+    "create": "./dist/cli.js",
     "create-abgin": "./dist/cli.js",
     "abgin-theme": "./dist/theme-cli.js"
   },
