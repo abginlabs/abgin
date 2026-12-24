@@ -34,17 +34,15 @@
        pink, never a white that turns it gray. */
     /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0.4 so soft plastic never goes flat. */
     --nm-strength: clamp(0.4, var(--ab-theme-depth, 1), 2);
-    /* The light: the page color four fifths of the way to white, keeping three quarters of its color. It is less
-       bright than white, so the shade is a little deeper, to keep the edge between them as strong as it was. */
+    /* The light: the page color nearly three quarters of the way to white, with more of its color than the page, so
+       on a pink page the lit side is a light pink and never reads as white. It is less bright than white, so the shade
+       is a little deeper, to keep the edge between them as strong as it was. */
     --nm-hi: light-dark(
-      oklch(
-        from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h /
-          calc(0.95 * var(--nm-strength))
-      ),
+      oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.72) calc(c * 1.7) h / var(--nm-strength)),
       oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / calc(0.7 * var(--nm-strength)))
     );
     --nm-lo: light-dark(
-      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.73 * var(--nm-strength))),
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.75 * var(--nm-strength))),
       oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / calc(0.9 * var(--nm-strength)))
     );
     /* The shade inside a dish stays as it was: words sit close to it there, as in a badge, and must still read. */
@@ -95,7 +93,8 @@
     /* A fine groove cut into the page: a line of shade with a line of light under it. */
     --nm-groove: inset 0 1px 0 var(--nm-lo), inset 0 2px 0 var(--nm-hi);
     /* The two sides of a face, as see-through layers: the lit one and the shaded one, in the colors of the lit and the
-       shaded side, as strong as the white and the black they once were. */
+       shaded side, as strong as the white and the black they once were. The gloss is paler than the light around
+       things: words sit on it, as on a soft button, and keep 4.5:1. */
     --nm-gloss: light-dark(
       oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h / 0.6),
       oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / 0.44)
