@@ -16,6 +16,36 @@
   inherits: false;
 }
 
+/* The font of the text typed in a field (--ab-font-field): Segoe UI as it is, with its ascent and descent set so the
+   capitals sit in the middle of the line, as much room above them as below the baseline. The ascent less the capital
+   height equals the descent, and the two add up to the line Segoe UI has (2210 + 514 of 2048), so a field is as tall as
+   before. Only where Segoe UI is installed, which is Windows: local() asks the system and nothing is downloaded, and
+   elsewhere the face does not exist and the field keeps the sans font. */
+@font-face {
+  font-family: "Abgin Field";
+  src: local("Segoe UI");
+  font-weight: 400;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Abgin Field";
+  src: local("Segoe UI Semibold");
+  font-weight: 600;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Abgin Field";
+  src: local("Segoe UI Bold");
+  font-weight: 700;
+  ascent-override: 101.5%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+}
+
 @layer abgin.reset {
   :where(*, *::before, *::after) {
     box-sizing: border-box;

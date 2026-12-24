@@ -540,6 +540,8 @@
     /* A rounded typeface: Nunito when the page loads it, then the system's rounded one, then the system's. */
     --ab-font-sans:
       "Abgin Nunito", Nunito, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* A field types in the same rounded font, not the default's Segoe UI. */
+    --ab-font-field: var(--ab-font-sans);
 
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
        (shadow and backdrop only). Big puffy slabs, floating high by their own elevation; nothing shows through. */
