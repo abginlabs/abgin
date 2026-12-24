@@ -1,0 +1,138 @@
+/* Abgin Move, windows (./window.ts). A window is a card of the page's style: these rules only lay out its bar and its
+   content, mark the active one, and draw the dock and the preview of a half. Nothing here copies another system's
+   windows: the buttons are the style's own ghost buttons. */
+
+.move-area > [data-move-window] {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 16rem;
+  min-block-size: 10rem;
+  max-inline-size: none;
+  cursor: default;
+}
+
+.move-window-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  padding-block: var(--ab-gap-tight);
+  padding-inline: var(--ab-gap-group) var(--ab-gap-tight);
+  border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
+  /* The line of the active window follows the round top corners. */
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  color: var(--ab-color-muted);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.move-window-bar:has(> .move-window-buttons:first-child) {
+  padding-inline: var(--ab-gap-tight) var(--ab-gap-group);
+}
+.move-window-icon {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+.move-window-title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ab-color-base-content);
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.move-window-buttons {
+  display: flex;
+  flex: none;
+  gap: var(--ab-gap-tight);
+}
+.move-window-bar:has(> .move-window-buttons:first-child) .move-window-buttons {
+  order: -1;
+}
+/* Maximize turns to restore while the window fills the area. */
+.move-window-glyph-restore,
+[data-move-zone="max"] .move-window-glyph-max {
+  display: none;
+}
+[data-move-zone="max"] .move-window-glyph-restore {
+  display: inline-block;
+}
+
+/* The content scrolls, inside the window's round corners; the window itself doesn't clip, so its grips stay in reach. */
+.move-window-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* The active window: a line of the main color along the top of its bar, and its title at full strength. The others
+   keep their bars quiet, with a lighter title, so the difference isn't told by color alone. */
+.move-area > [data-move-window][data-move-active] > .move-window-bar {
+  box-shadow: inset 0 calc(var(--ab-border-width) * 2) 0 var(--ab-color-primary);
+}
+.move-area > [data-move-window]:not([data-move-active]) .move-window-title {
+  font-weight: var(--ab-weight-regular);
+  opacity: 0.7;
+}
+.move-area > [data-move-window]:not([data-move-active]) .move-window-icon {
+  opacity: 0.7;
+}
+
+.move-area > [data-move-window][data-move-minimized] {
+  display: none;
+}
+
+/* Taking a half or the whole area, or leaving it: the size glides with the place. */
+.move-area > [data-move-window][data-move-zoning] {
+  transition:
+    inline-size calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard),
+    block-size calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard);
+}
+
+/* Where a window will land when it is let go at an edge or a corner. */
+.move-area > .move-zone {
+  position: absolute;
+  inset-block-start: var(--ab-move-y, 0);
+  inset-inline-start: var(--ab-move-x, 0);
+  box-sizing: border-box;
+  border: calc(var(--ab-border-width) * 2) solid var(--ab-color-primary);
+  background: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
+  pointer-events: none;
+}
+
+/* The dock: the style's own toolbar, at the bottom of the area, over everything in it. */
+.move-area > .move-dock {
+  position: absolute;
+  z-index: 300001;
+  inset-block-end: var(--ab-gap-related);
+  inset-inline: 0;
+  flex-wrap: nowrap;
+  max-inline-size: calc(100% - var(--ab-gap-group) * 2);
+  margin-inline: auto;
+  overflow-x: auto;
+}
+.move-dock-button {
+  flex: none;
+  max-inline-size: 12rem;
+}
+.move-dock-button > svg {
+  flex: none;
+}
+.move-dock-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A minimized window: its button fades and its words lean, and a screen reader hears "Minimized". */
+.move-dock-minimized {
+  font-style: italic;
+  opacity: 0.65;
+}
