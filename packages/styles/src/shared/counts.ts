@@ -4,7 +4,7 @@
 import { prefixOf, withPrefix } from "./dom.ts";
 
 /** Badges whose count moves when it changes. */
-const COUNTS = ".badge, .tabbar-badge, .indicator-item";
+const COUNTS = ".badge, .indicator-item";
 
 /** Watches a document for counts that change in badges, and hands each to `move`. */
 export function watchCounts(doc: Document, move: (badge: HTMLElement) => void): void {

@@ -1,6 +1,6 @@
 /* Tab bar, Skeuo: a plate floating over the page (the bar slot). The current tab is a raised key on it, with a small LED
    at its side that lights in the color; the key slides over on the firm spring, with no stretch. The search button is
-   a round key; the badge is a red LED with its count. */
+   a round key; the badge is the indicator's own. */
 
 @layer abgin.design {
   @media not (forced-colors: active) {
@@ -61,11 +61,6 @@
   [data-style="skeuo"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--sk-sink-sm);
     --ab-tabbar-search-scale: none;
-  }
-  [data-style="skeuo"] .tabbar-badge {
-    --ab-tabbar-badge-face: radial-gradient(circle at 50% 0%, oklch(100% 0 0 / 0.3), transparent 35%);
-    --ab-tabbar-badge-depth:
-      0 0 0 2px var(--sk-plate-face), 0 0 8px color-mix(in oklab, var(--ab-color-error) 70%, transparent);
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .tabbar-item::after {
