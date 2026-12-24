@@ -108,8 +108,10 @@
     overflow: hidden;
   }
   .modal-body {
-    /* Room for a focus ring at the top and the bottom of what scrolls, taken back outside, so nothing moves. */
-    --ab-private-modal-ring: calc(var(--ab-focus-offset) + var(--ab-focus-width));
+    /* The body reaches up to the title and down to the actions, over the gaps between them, so a shadow or a focus
+       ring at the top or the bottom of what it holds has room to show before it is cut. Its padding gives the room
+       back, so nothing moves. */
+    --ab-private-modal-ring: calc(var(--ab-focus-offset) + var(--ab-focus-width) + var(--ab-gap-group));
 
     display: flex;
     flex: 1 1 auto;
@@ -120,6 +122,14 @@
     padding: var(--ab-private-modal-ring) var(--ab-modal-padding);
     overflow: auto;
     overscroll-behavior: contain;
+    /* What passes the title or the actions, a shadow or a line that scrolls, fades out over the gap instead of ending
+       on a hard edge. */
+    mask-image: linear-gradient(
+      transparent,
+      oklch(0% 0 0) var(--ab-gap-group),
+      oklch(0% 0 0) calc(100% - var(--ab-gap-group)),
+      transparent
+    );
   }
   /* A body that scrolls takes focus, so keys can scroll it: its ring is drawn inside, where the box doesn't cut it. */
   .modal-body:where(:focus-visible) {
@@ -195,11 +205,16 @@
   }
 
   /* The page behind does not scroll while a modal is open. Nothing has to be undone: the rule ends with the modal, however
-     it goes. `--ab-scroll-gutter` keeps the width of a page that had a scrollbar (@abgin/ui/modal sets it to auto for a page
-     that has none). */
+     it goes. `--ab-scroll-gutter` keeps the width of a page that had a scrollbar. The room it keeps is outside what the
+     backdrop can cover, so @abgin/ui/modal keeps it as padding instead, on the side the scrollbar was: the backdrop then
+     covers the whole window, and nothing moves. */
   :root:has(.modal:modal) {
     overflow: hidden;
     scrollbar-gutter: var(--ab-scroll-gutter, stable);
+    padding-inline: var(--ab-private-scroll-room-left, 0) var(--ab-private-scroll-room-right, 0);
+  }
+  :root:dir(rtl):has(.modal:modal) {
+    padding-inline: var(--ab-private-scroll-room-right, 0) var(--ab-private-scroll-room-left, 0);
   }
 
   @media (prefers-contrast: more) {
