@@ -43,7 +43,7 @@ const CUES: Readonly<Record<string, readonly string[]>> = {
     "outline-color",
   ],
   ink: ["color", "text-shadow", "font-weight", "-webkit-text-fill-color"],
-  place: ["translate", "transform", "scale", "inset-inline-start", "inset-block-start"],
+  place: ["translate", "transform", "rotate", "scale", "inset-inline-start", "inset-block-start"],
   fade: ["opacity"],
 };
 

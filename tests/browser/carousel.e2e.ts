@@ -3,7 +3,7 @@
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, pointsTo } from "./helpers.ts";
 
 const SHEETS = [CSS.all, "/packages/css/dist/components/carousel.css"];
 
@@ -214,10 +214,9 @@ test("right to left, the row runs left, the previous button sits at the right, a
   const previous = (await page.locator("#previous").boundingBox())!;
   const next = (await page.locator("#next").boundingBox())!;
   expect(previous.x).toBeGreaterThan(next.x);
-  const turn = (id: string): Promise<string> =>
-    page.locator(`#${id}`).evaluate((button) => getComputedStyle(button, "::before").scale);
-  expect(await turn("previous")).toBe("1");
-  expect(await turn("next")).toBe("-1 1");
+  // Where each chevron points on the screen: the one back to the right, the one on to the left.
+  expect(await pointsTo(page.locator("#previous"))).toBe(0);
+  expect(await pointsTo(page.locator("#next"))).toBe(180);
   await page.locator("#next").click();
   await expect.poll(() => scrolled(page)).toBe(-616);
   await expect(page.locator("#previous")).toHaveAttribute("aria-disabled", "false");

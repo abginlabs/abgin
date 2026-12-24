@@ -9,6 +9,8 @@ import { CSS, pageErrors } from "./helpers.ts";
 import { mountRoot, overlayPage, rect } from "./overlay-helpers.ts";
 
 const EXTRA = "/packages/css/dist/components/button-extra.css";
+// What the parts are drawn by (button-extra.json, requires): the dot is an indicator, the key a kbd.
+const NEEDS = ["/packages/css/dist/components/indicator.css", "/packages/css/dist/components/kbd.css"];
 
 declare global {
   interface Window {
@@ -52,7 +54,7 @@ test("the parts sit in the button: a second line, a count, a dot on the corner, 
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all, EXTRA], PARTS);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], PARTS);
   // Two lines start on one edge, and the second is smaller and lighter.
   const lines = await page.evaluate(() => {
     const label = document.querySelector("#two .btn-label")!;
@@ -100,7 +102,7 @@ test("the parts sit in the button: a second line, a count, a dot on the corner, 
 });
 
 test("the dot sits on the top left corner right to left, and the new-tab arrow turns", async ({ page }) => {
-  await overlayPage(page, [CSS.all, EXTRA], `<div dir="rtl">${PARTS}</div>`);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], `<div dir="rtl">${PARTS}</div>`);
   const button = await rect(page, "#dot");
   const dot = await rect(page, "#dot .btn-dot");
   expect(dot.left - button.left).toBeGreaterThan(0);
@@ -110,7 +112,7 @@ test("the dot sits on the top left corner right to left, and the new-tab arrow t
 });
 
 test("a link to a new tab says so, and the dot and the key hint keep the button's name", async ({ page }) => {
-  await overlayPage(page, [CSS.all, EXTRA], PARTS);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], PARTS);
   await expect(page.getByRole("link", { name: /Read the docs.*opens in a new tab/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Messages, new ones" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Search/ })).toHaveAttribute("aria-keyshortcuts", "Control+K");
@@ -120,7 +122,7 @@ test("a key hint goes on a touch screen", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   const page = await context.newPage();
   // A phone with no mouse: WebKit and Chromium report a coarse pointer for it; Firefox has no such phone.
-  await overlayPage(page, [CSS.all, EXTRA], PARTS);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], PARTS);
   const coarse = await page.evaluate(() => matchMedia("(pointer: coarse) and (not (any-pointer: fine))").matches);
   test.skip(!coarse, "This browser has no phone to be");
   await expect(page.locator("#kbd .btn-kbd")).toBeHidden();
@@ -131,7 +133,7 @@ test("in a narrow bar the label folds away, the button turns square, and its nam
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all, EXTRA], BAR("40rem"));
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], BAR("40rem"));
   await mountRoot(page, "tooltip");
   const wide = await rect(page, "#fold");
   expect(wide.right - wide.left).toBeGreaterThan(wide.bottom - wide.top + 20);
@@ -162,7 +164,7 @@ test("in a narrow bar the label folds away, the button turns square, and its nam
 });
 
 test("a label with room shows no tooltip", async ({ page }) => {
-  await overlayPage(page, [CSS.all, EXTRA], BAR("40rem"));
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], BAR("40rem"));
   await mountRoot(page, "tooltip");
   await page.hover("#fold");
   await page.waitForTimeout(300);
@@ -173,7 +175,7 @@ test("busy keeps the button's width and shows a spinner in the middle; done and 
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all, EXTRA], FORM, { motion: true });
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], FORM, { motion: true });
   const before = await rect(page, "#save");
   await ui(page, "ui.busy(save)");
   const save = page.locator("#save");
@@ -215,7 +217,7 @@ test("busy keeps the button's width and shows a spinner in the middle; done and 
 test("busy with a promise shows done when it keeps it, failed when it breaks it, and hands on what it gives", async ({
   page,
 }) => {
-  await overlayPage(page, [CSS.all, EXTRA], FORM);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], FORM);
   const save = page.locator("#save");
   expect(await ui(page, "return ui.busy(save, Promise.resolve(7), { hold: 5000 })")).toBe(7);
   await expect(save).toHaveAttribute("data-feedback", "done");
@@ -229,7 +231,7 @@ test("busy with a promise shows done when it keeps it, failed when it breaks it,
 
 for (const dir of ["ltr", "rtl"] as const)
   test(`progress fills from the start, ${dir}, and is busy until it is full`, async ({ page }) => {
-    await overlayPage(page, [CSS.all, EXTRA], `<div dir="${dir}">${FORM}</div>`);
+    await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], `<div dir="${dir}">${FORM}</div>`);
     const save = page.locator("#save");
     await ui(page, "ui.progress(save, 0.4)");
     await expect(save).toHaveAttribute("aria-busy", "true");
@@ -252,7 +254,7 @@ test("a form with data-busy-on-submit is sent once: a second press waits until t
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all, EXTRA], FORM);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], FORM);
   await page.evaluate(async () => {
     window.sent = 0;
     document.getElementById("f")!.addEventListener("submit", (e) => {
@@ -285,7 +287,7 @@ test("a form with data-busy-on-submit is sent once: a second press waits until t
 
 test("with reduced motion the tick and the cross are just there, and nothing shakes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await overlayPage(page, [CSS.all, EXTRA], FORM + PARTS, { motion: true });
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], FORM + PARTS, { motion: true });
   await ui(page, "ui.failed(save, { hold: 5000 })");
   const moves = await page.evaluate(() => {
     const save = document.getElementById("save")!;
@@ -299,7 +301,7 @@ test("with reduced motion the tick and the cross are just there, and nothing sha
 });
 
 test("the parts and the feedback pass the automated accessibility checks", async ({ page }) => {
-  await overlayPage(page, [CSS.all, EXTRA], `<main>${PARTS}${BAR("12rem")}${FORM}</main>`);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], `<main>${PARTS}${BAR("12rem")}${FORM}</main>`);
   await ui(page, "ui.busy(save)");
   const results = await new AxeBuilder({ page }).include("main").analyze();
   expect(results.violations).toEqual([]);
@@ -343,7 +345,7 @@ test("a split button: one action and a narrow arrow, of one height, that opens i
   page,
 }) => {
   const errors = pageErrors(page);
-  await overlayPage(page, [CSS.all, EXTRA], SPLIT);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], SPLIT);
   await mountRoot(page, "dropdown");
   const main = await box(page, "#main");
   const more = await box(page, "#more");
@@ -367,7 +369,7 @@ test("a split button: one action and a narrow arrow, of one height, that opens i
 });
 
 test("without the script, the open menu itself turns the arrow over", async ({ page }) => {
-  await overlayPage(page, [CSS.all, EXTRA], SPLIT);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], SPLIT);
   await page.locator("#ways").evaluate((e: HTMLElement) => {
     e.showPopover();
   });
@@ -401,7 +403,7 @@ declare global {
 
 /** The page with the careful actions, the button script mounted, and every abgin:confirm counted. */
 async function careful(page: Page, dir: "ltr" | "rtl" = "ltr", motion = false): Promise<void> {
-  await overlayPage(page, [CSS.all, EXTRA], `<main dir="${dir}">${CAREFUL}</main>`, { motion });
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], `<main dir="${dir}">${CAREFUL}</main>`, { motion });
   await page.evaluate(async () => {
     window.confirmed = [];
     document.addEventListener("abgin:confirm", (e) => window.confirmed.push((e.target as HTMLElement).id));
@@ -543,7 +545,7 @@ test("a copy button shows a tick and Copied for a moment, or a shake when it can
 });
 
 test("the auto loader loads the button script for hold and press-twice buttons", async ({ page }) => {
-  await overlayPage(page, [CSS.all, EXTRA], `<main>${CAREFUL}</main>`);
+  await overlayPage(page, [CSS.all, ...NEEDS, EXTRA], `<main>${CAREFUL}</main>`);
   await page.evaluate(async () => {
     const { autoInit } = await import("@abgin/ui/auto");
     const { createScope } = await import("@abgin/core/lifecycle");

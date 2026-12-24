@@ -105,7 +105,8 @@ test("documentation backgrounds fall back and recover without disturbing the adj
     const option = page.getByRole("checkbox", { name });
     await option.check();
     const decorated = await paint();
-    if (name === "Add tint") expect(decorated.tint).toBe("rgba(34, 58, 100, 0.45)");
+    // The tint is written in oklch() (docs-glass-demo.css), and the browser gives it back so.
+    if (name === "Add tint") expect(decorated.tint).toBe("oklch(0.35164 0.07944 260.85 / 0.45)");
     else expect(decorated.scrim).toContain("linear-gradient(");
     expect(await control.boundingBox()).toEqual(initialBox);
     await expect

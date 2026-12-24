@@ -320,12 +320,18 @@ test("native disclosures keep application-menu and accordion indicators independ
   const submenu = page.locator("#submenu");
   const before = await marker(submenu);
   const choices = () =>
-    page
-      .locator("#checkbox, #radio")
-      .evaluateAll((elements) => elements.map((element) => getComputedStyle(element, "::before").clipPath));
+    page.locator("#checkbox, #radio").evaluateAll((elements) =>
+      elements.map((element) => {
+        const style = getComputedStyle(element, "::before");
+        return { mask: style.maskImage, clip: style.clipPath };
+      }),
+    );
+  // The check is the shared check (shared/check.css), a picture in a mask; the dot of a radio is a circle.
   const marks = await choices();
-  expect(marks[0]).toContain("polygon(");
-  expect(marks[1]).toContain("circle(");
+  expect(marks[0]?.mask).toContain("url(");
+  expect(marks[0]?.clip).toBe("none");
+  expect(marks[1]?.clip).toContain("circle(");
+  expect(marks[1]?.mask).toBe("none");
   await page.locator("#accessibility-summary").click();
   await expect(page.locator("#accessibility-group")).toHaveJSProperty("open", true);
   expect(await marker(submenu)).toEqual(before);
