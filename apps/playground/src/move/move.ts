@@ -22,9 +22,13 @@
 // data-move-by="left|right|up|down" and data-move-for="<area id>" move the picked objects with single clicks or taps.
 // After each move the area sends abgin:move with the names and places of the objects that moved.
 //
+// Areas may sit inside objects of other areas, as an open folder on a desk does; each keeps its own objects and rules,
+// and the outer one leaves what happens inside the inner one alone.
+//
 // This is the part every page needs. The others load on their own and mount on the same area: ./resize.ts (pulling
-// sides and corners), ./snap.ts (snapping to edges and steps), ./menu.ts (right click and long press) and ./arrange.ts
-// (front, back, lock, align, space, tidy). They reach the area through moveAreaOf().
+// sides and corners), ./snap.ts (snapping to edges and steps), ./menu.ts (right click and long press), ./arrange.ts
+// (front, back, lock, align, space, tidy), ./drop.ts (objects into objects and into other areas), ./layout.ts (saving and
+// loading where everything is) and ./history.ts (undo and redo). They reach the area through moveAreaOf().
 //
 // This lives in the playground while it is tried; it is written to become packages/move later.
 
@@ -45,6 +49,13 @@ import { clampGroup, moved, nearestFree, overlapArea, push, slide, type Bounds, 
 
 /** Sent by the area after a move ends, with the objects that moved. */
 export const MOVE_EVENT = "abgin:move";
+/** Sent by the area after objects changed in another way: their layer, or whether they are locked. */
+export const CHANGE_EVENT = "abgin:move-change";
+
+export interface ChangeDetail {
+  readonly what: "layer" | "lock";
+  readonly objects: readonly string[];
+}
 
 export type Overlap = "overlap" | "block" | "settle" | "push" | "swap";
 export type MovedBy = "pointer" | "keyboard" | "button" | "area" | "menu";
@@ -116,11 +127,74 @@ export interface Snapped {
   readonly guides: readonly Guide[];
 }
 
+/** A drag, as the other modules see it. */
+export interface Drag {
+  readonly id: number;
+  readonly area: MoveArea;
+  /** The objects that move, the one under the pointer first. */
+  readonly group: readonly MoveItem[];
+  /** The pointer, in the window. */
+  readonly clientX: number;
+  readonly clientY: number;
+  /** The pointer, in the area's own coordinates. */
+  readonly x: number;
+  readonly y: number;
+  /** Ctrl or Alt is held: the objects are copied, not moved, where that means something. */
+  readonly copy: boolean;
+  /** Where another object stood when the drag began here (Push moves them while it goes on). */
+  startOf(item: MoveItem): Box;
+  /** Where an object of the group stood before the drag, and in which area. */
+  homeOf(item: MoveItem): { readonly area: HTMLElement; readonly x: number; readonly y: number };
+  /** The area the drag came from, when it came from another one. */
+  readonly origin: HTMLElement | null;
+}
+
+/** What a drag is over that is not a free place: an object or an area that takes it, or one that doesn't. */
+export interface Target {
+  readonly el: HTMLElement;
+  readonly accepted: boolean;
+}
+
+/** What ./drop.ts tells the area each frame of a drag: go into another area, or what the pointer is over. */
+export type Aim = { readonly into: MoveArea } | { readonly target: Target } | null;
+
+/** What ./drop.ts does when a drag is let go over a target. */
+export type Dropped = "taken" | "back";
+
 /** What the other modules may hook into. */
 export interface MoveHooks {
   snap: Snapper | null;
   /** A finger held an object, or the empty area, and let go without moving: true if a menu opened for it. */
   held: ((item: MoveItem | null, at: { readonly x: number; readonly y: number }) => boolean) | null;
+  /** Each frame of a drag, before the rule: another area to go into, or a target the pointer is over. */
+  aim: ((drag: Drag) => Aim) | null;
+  /** A drag let go over a target: "taken" leaves the objects to it, "back" sends them back. */
+  drop: ((drag: Drag, target: Target) => Dropped) | null;
+  /** A drag from another area let go here, after the rule placed it: false sends the objects back. */
+  arrive: ((drag: Drag) => boolean) | null;
+  /** A drag ended, however: signs can go. */
+  ended: ((drag: Drag) => void) | null;
+}
+
+/** A drag that comes from another area, with the pointer still down. */
+export interface Incoming {
+  readonly id: number;
+  readonly kind: PointerKind;
+  readonly els: readonly HTMLElement[];
+  /** Where the pointer held each object, from its inline-start and top edges. */
+  readonly grab: ReadonlyMap<HTMLElement, readonly [number, number]>;
+  readonly clientX: number;
+  readonly clientY: number;
+  readonly copy: boolean;
+  readonly free: boolean;
+  readonly samples: PointerSample[];
+  readonly origin: Origin;
+}
+
+/** The area a drag began in, and where its objects stood there. */
+export interface Origin {
+  readonly area: HTMLElement;
+  readonly places: ReadonlyMap<HTMLElement, readonly [number, number]>;
 }
 
 export interface Room {
@@ -161,6 +235,23 @@ export interface MoveArea {
   announce(text: string): void;
   /** Keeps the area from moving objects by itself, while another module changes one; call the result to let go. */
   pause(): () => void;
+  /** A point in the window, in the area's own coordinates. */
+  toLocal(clientX: number, clientY: number): readonly [number, number];
+  /**
+   * Brings an element into this area from wherever it is, from where it shows now when it shows, and sends it to a place
+   * with a glide. Sends no event.
+   */
+  take(el: HTMLElement, x: number, y: number): MoveItem | null;
+  /** Lets an object go without taking it away: another area has it now. */
+  forget(el: HTMLElement): void;
+  /** Puts an object on a layer, as saved. */
+  layer(item: MoveItem, z: number): void;
+  /** Shows where an object will land, or that it has no place (`room` false); null hides it. */
+  outline(item: MoveItem, box: Box | null, room?: boolean): void;
+  /** Tells the page an object's layer or lock changed. */
+  changed(what: ChangeDetail["what"], items: readonly MoveItem[]): void;
+  /** Takes over a drag that comes from another area. */
+  receive(incoming: Incoming): void;
 }
 
 interface Session {
@@ -194,6 +285,16 @@ interface Session {
   /** The picks before a box began, and the box. */
   before: Set<MoveItem>;
   box: HTMLElement | null;
+  /** Ctrl or Alt held: copy. */
+  copy: boolean;
+  /** Where the pointer held each object, so it holds them there in another area too. */
+  grab: Map<HTMLElement, readonly [number, number]>;
+  /** The area the drag began in, when it is now in another one. */
+  origin: Origin | null;
+  /** Where the objects stood before the drag, when that differs from where it began here: it came back home. */
+  home: Map<MoveItem, readonly [number, number]> | null;
+  /** What the pointer is over that isn't a free place. */
+  target: Target | null;
 }
 
 const RULES: readonly Overlap[] = ["overlap", "block", "settle", "push", "swap"];
@@ -208,11 +309,26 @@ export function nameList(items: readonly MoveItem[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-const areas = new WeakMap<HTMLElement, MoveArea>();
+const areas = new Map<HTMLElement, MoveArea>();
 
 /** The area an element was mounted on, for the other modules and for pages. */
-export function moveAreaOf(el: HTMLElement): MoveArea | null {
-  return areas.get(el) ?? null;
+export function moveAreaOf(el: Element | null): MoveArea | null {
+  return el instanceof HTMLElement ? (areas.get(el) ?? null) : null;
+}
+
+/** Every area mounted now. */
+export function moveAreas(): readonly MoveArea[] {
+  return [...areas.values()];
+}
+
+/** The area a node is in: the nearest mounted area around it, or the node itself when it is one. */
+export function areaAround(node: Node | null): HTMLElement | null {
+  let el: Element | null = node instanceof Element ? node : (node?.parentElement ?? null);
+  while (el) {
+    if (el instanceof HTMLElement && areas.has(el)) return el;
+    el = el.parentElement;
+  }
+  return null;
 }
 
 /** Mount it on each .move-area; one mount serves the whole area. */
@@ -229,7 +345,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   const picked = new Set<MoveItem>();
   const sessions = new Map<number, Session>();
   const announcer = createAnnouncer(scope);
-  const hooks: MoveHooks = { snap: null, held: null };
+  const hooks: MoveHooks = { snap: null, held: null, aim: null, drop: null, arrive: null, ended: null };
   let layer = 0;
   let low = 0;
   let paused = 0;
@@ -339,8 +455,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   // ---- Objects: found among the area's children, now and later.
 
-  function adopt(el: HTMLElement): void {
-    const [x, y] = placeOf(el);
+  function adopt(el: HTMLElement, at?: readonly [number, number]): MoveItem {
+    const [x, y] = at ?? placeOf(el);
     const item: MoveItem = {
       el,
       name: el.dataset["move"] || `object-${items.size + 1}`,
@@ -363,6 +479,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     setLayer(item);
     write(item);
     sizes.observe(el);
+    return item;
   }
 
   function release(item: MoveItem): void {
@@ -382,6 +499,14 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     }
     for (const item of [...items.values()]) if (!present.has(item.el)) release(item);
     for (const el of present) if (!items.has(el)) adopt(el);
+  }
+
+  /** A point in the window, in the area's own coordinates: from its inline start, and from its top. */
+  function toLocal(cx: number, cy: number): readonly [number, number] {
+    const a = area.getBoundingClientRect();
+    const borderEnd = a.width - area.clientWidth - area.clientLeft;
+    const x = sign === 1 ? cx - a.left - area.clientLeft : a.right - borderEnd - cx;
+    return [x, cy - a.top - area.clientTop];
   }
 
   // ---- The room changes: objects that no longer fit come inside, nearest free place first, and go back to where they
@@ -621,6 +746,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     session.othersFrom = session.others.map(restOf);
     session.offset = [0, 0];
     session.state = "dragging";
+    const [px, py] = toLocal(session.startX, session.startY);
+    session.grab = new Map(group.map((g) => [g.el, [px - g.x, py - g.y] as const]));
     for (const g of group) {
       g.sx.set(g.x);
       g.sy.set(g.y);
@@ -637,18 +764,57 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     return [(session.lastX - session.startX) * sign, session.lastY - session.startY];
   }
 
+  /** Where an object of a drag stood before it, here or in the area it came from. */
+  function homeOf(session: Session, item: MoveItem): { area: HTMLElement; x: number; y: number } {
+    const place = session.origin?.places.get(item.el);
+    if (session.origin && place) return { area: session.origin.area, x: place[0], y: place[1] };
+    const [x, y] = session.home?.get(item) ?? session.from.get(item) ?? [item.x, item.y];
+    return { area, x, y };
+  }
+
+  function dragOf(session: Session): Drag {
+    const [x, y] = toLocal(session.lastX, session.lastY);
+    return {
+      id: session.id,
+      area: self,
+      group: session.group,
+      clientX: session.lastX,
+      clientY: session.lastY,
+      x,
+      y,
+      copy: session.copy,
+      startOf: (item) => {
+        const index = session.others.indexOf(item);
+        return (rule() === "push" ? session.othersFrom[index] : undefined) ?? restOf(item);
+      },
+      homeOf: (item) => homeOf(session, item),
+      origin: session.origin?.area ?? null,
+    };
+  }
+
   /** Objects another drag holds can't be pushed. */
   function heldElsewhere(session: Session, item: MoveItem): boolean {
     return [...sessions.values()].some((s) => s !== session && s.state === "dragging" && s.from.has(item));
   }
 
   function follow(session: Session): void {
+    const aimed = hooks.aim?.(dragOf(session)) ?? null;
+    if (aimed && "into" in aimed && aimed.into !== self) {
+      handOver(session, aimed.into);
+      return;
+    }
+    session.target = aimed && "target" in aimed ? aimed.target : null;
     let [dx, dy] = asked(session);
     const start = session.group.map((g) => {
       const [x, y] = session.from.get(g) ?? [g.x, g.y];
       return boxOf(g, x, y);
     });
     const mode = rule();
+    if (session.target) {
+      // Over a target the rule rests: the objects follow the pointer onto it, and neighbors a push moved go back.
+      followFree(session, start, dx, dy);
+      return;
+    }
     const walls = session.others.map(
       (i, index) => (mode === "push" ? session.othersFrom[index] : undefined) ?? boxOf(i),
     );
@@ -707,6 +873,176 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       );
       showGhosts(session);
     } else hideGhosts(session.group);
+  }
+
+  function followFree(session: Session, start: readonly Box[], dx: number, dy: number): void {
+    const [ox, oy] = clampGroup(start, bounds, dx, dy);
+    // Block starts again from where the drag began, along its walls, once the pointer leaves the target.
+    session.offset = [0, 0];
+    session.group.forEach((g, index) => {
+      const b = start[index];
+      if (!b) return;
+      g.x = b.x + ox;
+      g.y = b.y + oy;
+      g.sx.set(g.x);
+      g.sy.set(g.y);
+      write(g);
+    });
+    if (rule() === "push") {
+      session.others.forEach((other, index) => {
+        const was = session.othersFrom[index];
+        if (was && !isLocked(other) && !heldElsewhere(session, other)) aim(other, was.x, was.y);
+      });
+    }
+    if (session.swap) unmarkSwap(session.swap);
+    session.swap = null;
+    session.room = null;
+    hideGhosts(session.group);
+    hooks.snap?.hide();
+  }
+
+  // ---- From one area to another: the drag goes on in the other area, the pointer holding each object where it held it.
+
+  function handOver(session: Session, dest: MoveArea): void {
+    if (rule() === "push") {
+      session.others.forEach((other, index) => {
+        const was = session.othersFrom[index];
+        if (was) aim(other, was.x, was.y);
+      });
+    }
+    const drag = dragOf(session);
+    clearTimeout(session.timer);
+    hideGhosts(session.group);
+    if (session.swap) unmarkSwap(session.swap);
+    hooks.snap?.hide();
+    hooks.ended?.(drag);
+    sessions.delete(session.id);
+    if (![...sessions.values()].some((s) => s.state === "dragging")) area.removeAttribute("data-move-dragging");
+    const origin: Origin = session.origin ?? {
+      area,
+      places: new Map(session.group.map((g) => [g.el, homeOf(session, g)] as const).map(([el, h]) => [el, [h.x, h.y]])),
+    };
+    const els = session.group.map((g) => g.el);
+    for (const g of session.group) release(g);
+    dest.receive({
+      id: session.id,
+      kind: session.kind,
+      els,
+      grab: session.grab,
+      clientX: session.lastX,
+      clientY: session.lastY,
+      copy: session.copy,
+      free: session.free,
+      samples: session.samples,
+      origin,
+    });
+  }
+
+  function receive(incoming: Incoming): void {
+    measureArea();
+    const [px, py] = toLocal(incoming.clientX, incoming.clientY);
+    const group: MoveItem[] = [];
+    for (const el of incoming.els) {
+      moveAreaOf(areaAround(el.parentElement))?.forget(el);
+      const [gx, gy] = incoming.grab.get(el) ?? [0, 0];
+      const x = px - gx;
+      const y = py - gy;
+      el.style.setProperty("--ab-move-x", `${x}px`);
+      el.style.setProperty("--ab-move-y", `${y}px`);
+      area.append(el);
+      const item = items.get(el) ?? adopt(el, [x, y]);
+      item.lift.set(1);
+      el.setAttribute("data-move-lifted", "");
+      write(item);
+      group.push(item);
+    }
+    measureSizes();
+    setPicked(group);
+    const home = incoming.origin.area === area;
+    const lead = group[0] ?? null;
+    const session: Session = {
+      id: incoming.id,
+      kind: incoming.kind,
+      item: lead,
+      canDrag: true,
+      hold: false,
+      additive: false,
+      state: "dragging",
+      startX: incoming.clientX,
+      startY: incoming.clientY,
+      lastX: incoming.clientX,
+      lastY: incoming.clientY,
+      free: incoming.free,
+      samples: incoming.samples,
+      timer: undefined,
+      group,
+      from: new Map(group.map((g) => [g, [g.x, g.y] as const])),
+      others: [...items.values()].filter((i) => !group.includes(i)),
+      othersFrom: [],
+      offset: [0, 0],
+      room: null,
+      swap: null,
+      before: new Set(),
+      box: null,
+      copy: incoming.copy,
+      grab: new Map(incoming.grab),
+      origin: home ? null : incoming.origin,
+      home: home
+        ? new Map(
+            group.flatMap((g) => {
+              const place = incoming.origin.places.get(g.el);
+              return place ? [[g, place] as const] : [];
+            }),
+          )
+        : null,
+      target: null,
+    };
+    session.othersFrom = session.others.map(restOf);
+    sessions.set(session.id, session);
+    raise(group);
+    area.setAttribute("data-move-dragging", "");
+    // The pointer stays with the objects: the element under it moved, so it is held again here.
+    try {
+      lead?.el.setPointerCapture(incoming.id);
+    } catch {
+      // The pointer may have been let go in the meantime; its pointerup ends the drag.
+    }
+    run();
+  }
+
+  /** Sends objects of a drag back to the area it came from, to where they stood. */
+  function goHome(session: Session): void {
+    const origin = session.origin;
+    const back = origin ? moveAreaOf(origin.area) : null;
+    for (const g of session.group) {
+      const place = origin?.places.get(g.el);
+      if (back && place) back.take(g.el, place[0], place[1]);
+    }
+  }
+
+  function take(el: HTMLElement, x: number, y: number): MoveItem | null {
+    if (items.has(el)) {
+      const item = items.get(el) ?? null;
+      if (item) glide(item, x, y);
+      return item;
+    }
+    measureArea();
+    let from: readonly [number, number] = [x, y];
+    if (el.isConnected) {
+      const r = el.getBoundingClientRect();
+      const [lx, ly] = toLocal(sign === 1 ? r.left : r.right, r.top);
+      from = [lx, ly];
+    }
+    moveAreaOf(areaAround(el.parentElement))?.forget(el);
+    el.removeAttribute("data-move-picked");
+    el.removeAttribute("data-move-lifted");
+    el.style.setProperty("--ab-move-x", `${from[0]}px`);
+    el.style.setProperty("--ab-move-y", `${from[1]}px`);
+    area.append(el);
+    const item = adopt(el, from);
+    raise([item]);
+    glide(item, x, y);
+    return item;
   }
 
   /** In the swap rule: the object of about the same size that the dragged one covers most, if it covers enough. */
@@ -792,6 +1128,13 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   }
 
   function drop(session: Session): void {
+    const drag = dragOf(session);
+    if (session.target) {
+      const result = hooks.drop?.(drag, session.target) ?? "back";
+      if (result === "taken") end(session);
+      else putBack(session);
+      return;
+    }
     const now = performance.now();
     const [vx, vy] = velocityOf(session.samples, now);
     const velocity = [vx * sign, vy] as const;
@@ -843,17 +1186,26 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       }
     }
     end(session);
-    const changed = session.group.filter((g) => {
-      const from = session.from.get(g);
-      return from && (Math.abs(from[0] - g.wantX) > 0.5 || Math.abs(from[1] - g.wantY) > 0.5);
-    });
+    if (session.origin && !(hooks.arrive?.(drag) ?? true)) {
+      goHome(session);
+      return;
+    }
+    const changed = session.origin
+      ? session.group
+      : session.group.filter((g) => {
+          const from = homeOf(session, g);
+          return Math.abs(from.x - g.wantX) > 0.5 || Math.abs(from.y - g.wantY) > 0.5;
+        });
     if (changed.length || also.length) send([...changed, ...also], "pointer");
   }
 
   function putBack(session: Session): void {
-    for (const g of session.group) {
-      const from = session.from.get(g);
-      if (from) glide(g, from[0], from[1]);
+    if (session.origin) goHome(session);
+    else {
+      for (const g of session.group) {
+        const from = homeOf(session, g);
+        glide(g, from.x, from.y);
+      }
     }
     // Pushed neighbors go back too.
     session.others.forEach((other, index) => {
@@ -865,6 +1217,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   function end(session: Session): void {
     clearTimeout(session.timer);
+    if (session.state === "dragging") hooks.ended?.(dragOf(session));
     session.box?.remove();
     hideGhosts(session.group);
     if (session.swap) unmarkSwap(session.swap);
@@ -927,6 +1280,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       if (el instanceof HTMLElement) {
         const item = items.get(el);
         if (item) return item;
+        // Inside an area of its own: its objects are not ours.
+        if (areas.has(el)) return null;
       }
       el = el.parentElement;
     }
@@ -958,6 +1313,13 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const kind: PointerKind = e.pointerType === "touch" || e.pointerType === "pen" ? e.pointerType : "mouse";
     const target = e.target instanceof Element ? e.target : null;
     if (target?.closest(NOT_MINE)) return;
+    const inner = areaAround(target);
+    if (inner && inner !== area) {
+      // An area inside one of ours has its own objects; the object that holds it comes to the front.
+      const holder = [...items.values()].find((i) => i.el.contains(inner));
+      if (holder) raise([holder]);
+      return;
+    }
     const item = itemOf(target);
     if (item) {
       raise([item]);
@@ -992,6 +1354,11 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       swap: null,
       before: new Set(picked),
       box: null,
+      copy: e.ctrlKey || e.altKey,
+      grab: new Map(),
+      origin: null,
+      home: null,
+      target: null,
     };
     sessions.set(e.pointerId, session);
     if (session.hold) {
@@ -1021,6 +1388,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     session.lastX = e.clientX;
     session.lastY = e.clientY;
     session.free = e.ctrlKey || e.metaKey;
+    session.copy = e.ctrlKey || e.altKey;
     session.samples.push({ t: e.timeStamp, x: e.clientX, y: e.clientY });
     if (session.samples.length > 20) session.samples.shift();
     if (session.state !== "pending" && session.state !== "ready") return;
@@ -1063,7 +1431,11 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   };
   scope.listen(area, "pointercancel", cancel);
   scope.listen(area, "lostpointercapture", (event) => {
-    if (sessions.get((event as PointerEvent).pointerId)?.state === "dragging") cancel(event);
+    const id = (event as PointerEvent).pointerId;
+    const session = sessions.get(id);
+    // An object that came from another area is held again here: the capture it lost on the way is not an end.
+    if (session?.state !== "dragging" || session.item?.el.hasPointerCapture(id)) return;
+    cancel(event);
   });
 
   // While a finger drags or draws a box, the page doesn't scroll and no long-press menu opens.
@@ -1100,7 +1472,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const e = event as KeyboardEvent;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "a") {
       const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest(OWN_CLICKS)) return;
+      if (target?.closest(OWN_CLICKS) || areaAround(target) !== area) return;
       e.preventDefault();
       setPicked(items.values());
       announcer.announce(`All ${items.size} objects picked.`);
@@ -1137,8 +1509,22 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     }
   });
 
+  // Ctrl, Cmd or Alt pressed or let go while the pointer rests: snapping and copying follow.
+  const modifiers = (event: Event): void => {
+    const e = event as KeyboardEvent;
+    for (const session of sessions.values()) {
+      if (session.state !== "dragging") continue;
+      session.free = e.ctrlKey || e.metaKey;
+      session.copy = e.ctrlKey || e.altKey;
+      // Alt alone would move the focus to the browser's menu.
+      if (e.key === "Alt") e.preventDefault();
+    }
+  };
+  scope.listen(area.ownerDocument, "keyup", modifiers);
+
   scope.listen(area.ownerDocument, "keydown", (event) => {
     const e = event as KeyboardEvent;
+    modifiers(event);
     if (e.key !== "Escape" || e.defaultPrevented) return;
     if (sessions.size) {
       e.preventDefault();
@@ -1198,7 +1584,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   sync();
 
-  return {
+  const self: MoveArea = {
     el: area,
     hooks,
     items: () => [...items.values()],
@@ -1235,5 +1621,41 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
         paused--;
       };
     },
+    toLocal: (cx, cy) => {
+      measureArea();
+      return toLocal(cx, cy);
+    },
+    take,
+    forget: (el) => {
+      const item = items.get(el);
+      if (!item) return;
+      for (const session of [...sessions.values()]) if (session.group.includes(item)) end(session);
+      release(item);
+    },
+    layer: (item, z) => {
+      item.z = z;
+      layer = Math.max(layer, z);
+      low = Math.min(low, z);
+      setLayer(item);
+    },
+    outline: (item, box, room = true) => {
+      if (!box) {
+        hideGhosts([item]);
+        return;
+      }
+      const ghost = ghostOf(item);
+      ghost.toggleAttribute("data-move-no-room", !room);
+      ghost.style.setProperty("--ab-move-x", `${box.x}px`);
+      ghost.style.setProperty("--ab-move-y", `${box.y}px`);
+      ghost.style.inlineSize = `${box.w}px`;
+      ghost.style.blockSize = `${box.h}px`;
+      ghost.style.borderRadius = getComputedStyle(item.el).borderRadius;
+    },
+    changed: (what, changedItems) => {
+      const detail: ChangeDetail = { what, objects: changedItems.map((i) => i.name) };
+      area.dispatchEvent(new CustomEvent<ChangeDetail>(CHANGE_EVENT, { bubbles: true, detail }));
+    },
+    receive,
   };
+  return self;
 }

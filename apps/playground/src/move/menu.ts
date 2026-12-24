@@ -14,7 +14,7 @@
 
 import { contextMenu, openContextMenu } from "@abgin/ui/context-menu";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
-import { moveArea, moveAreaOf, type MoveArea, type MoveItem } from "./move.ts";
+import { areaAround, moveArea, moveAreaOf, type MoveArea, type MoveItem } from "./move.ts";
 
 /** Sent before a menu opens. */
 export const MENU_OPEN_EVENT = "abgin:move-menu-open";
@@ -42,6 +42,15 @@ const KEYS = 1000;
 /** Fields keep the browser's own menu, with Copy and Paste. */
 const OWN_MENU = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
 
+/** The menu open now, for whichever area opened it: areas inside areas share the page's menus. */
+let current: {
+  area: HTMLElement;
+  kind: MenuKind;
+  objects: HTMLElement[];
+  menu: HTMLElement;
+  from: HTMLElement;
+} | null = null;
+
 /** Mount it on a .move-area, beside moveArea; it mounts moveArea and the context menu if they aren't mounted yet. */
 export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
   name: "move-menu",
@@ -52,7 +61,6 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
     const found = moveAreaOf(area);
     if (!found) return;
     const ctrl: MoveArea = found;
-    let current: { kind: MenuKind; objects: HTMLElement[]; menu: HTMLElement; from: HTMLElement } | null = null;
     let keyed = -Infinity;
 
     const menuFor = (kind: MenuKind): HTMLElement | null => {
@@ -83,7 +91,7 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
       const opened = openContextMenu(from, at);
       if (had === null) from.removeAttribute("data-context-menu");
       else from.setAttribute("data-context-menu", had);
-      if (opened) current = { kind, objects: elements, menu, from };
+      if (opened) current = { area, kind, objects: elements, menu, from };
       return opened;
     }
 
@@ -101,7 +109,8 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
     scope.listen(area, "contextmenu", (event) => {
       const e = event as MouseEvent;
       const target = e.target instanceof Element ? e.target : null;
-      if (target?.closest(OWN_MENU)) return;
+      // An area inside this one opens its own.
+      if (target?.closest(OWN_MENU) || areaAround(target) !== area) return;
       e.preventDefault();
       // The keyboard and the long press open their menus themselves.
       if (e.timeStamp - keyed < KEYS) return;
@@ -144,7 +153,7 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
     });
 
     scope.listen(doc, "click", (event) => {
-      if (!current) return;
+      if (current?.area !== area) return;
       const choice = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-move-action]") : null;
       if (!choice || !current.menu.contains(choice)) return;
       const { kind, objects, menu, from } = current;
