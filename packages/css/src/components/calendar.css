@@ -58,11 +58,13 @@
     padding-inline-start: calc(var(--ab-space) * 3);
   }
   .calendar-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-type-headline-leading);
+
     font-size: var(--ab-type-headline-size);
-    font-weight: var(--ab-weight-semibold);
-    line-height: var(--ab-type-headline-leading);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title calendar-title */
   .calendar-header > :where(:not(.calendar-title)) {
     display: flex;
   }

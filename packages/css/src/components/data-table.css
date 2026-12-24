@@ -75,8 +75,11 @@
     line-height: var(--ab-leading-normal);
   }
   .data-table-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title data-table-title */
   .data-table-count {
     font-variant-numeric: tabular-nums;
   }

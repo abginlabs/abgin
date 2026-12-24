@@ -123,11 +123,14 @@
     font-variant-numeric: tabular-nums;
   }
   .timeline > li > :where(strong, h2, h3, h4, h5, h6) {
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
+
     color: var(--ab-color-base-content);
     font-size: inherit;
-    font-weight: var(--ab-weight-semibold);
-    line-height: inherit;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title {.timeline > li > :where(strong, h2, h3, h4, h5, h6)} */
   .timeline > li > p {
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
   }
