@@ -138,7 +138,7 @@
     --cl-sheen: radial-gradient(
       58% 44% at calc(50% - 26% * var(--cl-sx)) calc(50% - 62% * var(--cl-sy)),
       var(--cl-shine),
-      oklch(100% 0 0 / 0) 72%
+      oklch(100% 0 0 / 0) var(--cl-sheen-end, 72%)
     );
     --cl-face:
       var(--cl-sheen),
@@ -156,6 +156,12 @@
         oklch(100% 0 0 / calc(0.02 * var(--cl-lit))) 36%,
         oklch(0% 0 0 / 0.08)
       );
+  }
+
+  /* On a colored piece the words sit just under the sheen: it fades out a little sooner (60% in place of 72%), so it stays above the letters
+     however a browser draws its edge (Firefox and Safari draw it about 2 px lower than Chrome). */
+  [data-style="clay"] :is(.btn, .badge, .avatar) {
+    --cl-sheen-end: 60%;
   }
 
   /* Clay's own colors are the sadaf theme (@abgin/css, themes/sadaf.theme.json, its styles.clay): the build
