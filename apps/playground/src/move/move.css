@@ -201,17 +201,22 @@
   display: none;
 }
 
-/* The lines a snap lines objects up on: thin, in the main color. */
+/* The lines a snap lines objects up on: in the main color, with a thin edge of the page's own surface on each side, so
+   they show on glass, on a dark page and over the objects. */
 .move-guide {
   z-index: 300001;
   background: var(--ab-color-primary);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ab-color-base-100) 85%, transparent);
   pointer-events: none;
 }
+/* Centered on the line it shows. */
 .move-guide[data-axis="x"] {
-  inline-size: var(--ab-border-width);
+  inline-size: calc(var(--ab-border-width) * 2);
+  margin-inline-start: calc(var(--ab-border-width) * -1);
 }
 .move-guide[data-axis="y"] {
-  block-size: var(--ab-border-width);
+  block-size: calc(var(--ab-border-width) * 2);
+  margin-block-start: calc(var(--ab-border-width) * -1);
 }
 
 /* The box that picks several. */
@@ -221,6 +226,60 @@
   border-radius: var(--ab-radius-control);
   background: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
   pointer-events: none;
+}
+
+/* A target the pointer is over. One that takes what is dragged lights up as a chosen object does, with the ring of the
+   main color, and grows a little toward it; one that doesn't gets a dashed line in the error color and a "no" badge, and
+   fades, so the answer isn't told by color alone. */
+[data-move-target="yes"] {
+  outline: calc(var(--ab-border-width) * 2) solid var(--ab-color-primary);
+  outline-offset: var(--ab-focus-offset);
+}
+.move-area > [data-move][data-move-target="yes"] {
+  scale: 1.06;
+  transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard);
+}
+[data-move-target="no"] {
+  outline: calc(var(--ab-border-width) * 2) dashed var(--ab-color-error);
+  outline-offset: var(--ab-focus-offset);
+}
+.move-area > [data-move][data-move-target="no"] {
+  opacity: 0.7;
+}
+.move-area[data-move-target="no"] {
+  outline-offset: calc(var(--ab-border-width) * -2);
+}
+/* The badges of a drag, on the object held: + when it is copied, × when the target doesn't take it, at the top end
+   corner. */
+.move-badge {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(var(--ab-gap-related) * -1);
+  inset-inline-end: calc(var(--ab-gap-related) * -1);
+  pointer-events: none;
+}
+/* Over a target, what is dragged lets it show through. */
+.move-area > [data-move][data-move-over] {
+  opacity: 0.72;
+}
+/* Resting on a folder: a tint fills it from the bottom, and when it is full the folder opens. With reduced motion the
+   tint is there at once. */
+.move-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--ab-color-primary) 22%, transparent);
+  pointer-events: none;
+  animation: move-fill var(--ab-private-move-open, 600ms) linear forwards;
+}
+@keyframes move-fill {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 /* Measures --ab-move-gap for the script. */
@@ -234,7 +293,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .move-area > [data-move],
-  .move-area > [data-move][data-move-swap] {
+  .move-area > [data-move][data-move-swap],
+  .move-area > [data-move][data-move-target="yes"] {
     scale: none;
+  }
+  .move-fill {
+    animation: none;
   }
 }
