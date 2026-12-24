@@ -8,15 +8,14 @@
     <script type="module" src="./src/typography.ts"></script>
   </head>
   <body>
-    <!-- A review page, not a part of Abgin yet: the text classes and the character of each style below live in this
-         page's own stylesheet (src/typography.css), so nothing else in the playground changes. -->
+    <!-- The text classes of @abgin/css/type.css and the type of each style, as they ship. -->
     <div class="ty-page" id="page" data-style="standard" data-theme="auto">
       <header class="ty-head">
         <div class="ty-intro">
           <h1 class="type-large-title">Typography</h1>
           <p class="type-callout type-muted">
-            The eleven text styles as classes, an article and an app screen made with them, and how each style could set
-            its type. A proposal to review: nothing here changes Abgin yet.
+            How each style sets its type, an article and an app screen made with the text classes of
+            <code class="code-inline">@abgin/css/type.css</code>, and the eleven text styles one by one.
           </p>
         </div>
       </header>
@@ -30,10 +29,6 @@
           <label class="segmented-item"><input type="radio" name="style" value="skeuo" />Skeuo</label>
         </fieldset>
         <div class="ty-control-row">
-          <fieldset class="segmented segmented-sm ty-character" id="character" aria-label="Type of each style">
-            <label class="segmented-item"><input type="radio" name="character" value="before" checked />Before</label>
-            <label class="segmented-item"><input type="radio" name="character" value="after" />After</label>
-          </fieldset>
           <button type="button" class="btn btn-sm btn-circle btn-ghost" aria-label="Theme: System" data-look="dark">
             <span class="swap swap-theme" aria-hidden="true"
               ><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span
@@ -48,10 +43,9 @@
           <div class="ty-section-head">
             <h2 class="type-title-2" id="ty-char-title">The type of each style</h2>
             <p class="type-subheadline type-muted">
-              Today the six differ only in font: Clay and Jelly set their text in Nunito, the others in the system's
-              own. They all share the same weights, spacing and line heights. Switch to After to see a proposal: a title
-              weight, letter spacing and line height that suit each material, with the fonts Abgin ships or the system
-              has. No font is downloaded.
+              Each style sets its type to suit its material: the weight, letter spacing and line height of titles and
+              running text, and a font of its own where it has one. Clay and Jelly set their text in Nunito, which Abgin
+              ships, and Skeuo its titles in the system's serif; a theme's own font still wins. No font is downloaded.
             </p>
           </div>
           <div class="ty-chars" id="chars"></div>
