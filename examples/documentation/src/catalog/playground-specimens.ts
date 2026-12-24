@@ -708,7 +708,7 @@ ${SCROLL}`,
     <section class="command-group" aria-labelledby="actions-title">
       <h2 id="actions-title">Actions</h2>
       <ul>
-        <li><button type="button" class="command-item">New note <kbd class="kbd">N</kbd></button></li>
+        <li><button type="button" class="command-item">New note <kbd class="kbd command-kbd">N</kbd></button></li>
         <li><button type="button" class="command-item" data-keywords="theme night">Switch to dark mode</button></li>
         <li><button type="button" class="command-item" disabled>Share with family <small>Family plan</small></button></li>
       </ul>
@@ -2004,8 +2004,8 @@ ${SCROLL}`,
   <span class="stack stack-horizontal"><span class="spinner" aria-hidden="true"></span><span class="spinner spinner-dots" aria-hidden="true"></span><span class="spinner spinner-bars" aria-hidden="true"></span><span class="spinner spinner-pulse" aria-hidden="true"></span><span class="spinner spinner-orbit" aria-hidden="true"></span><span class="spinner spinner-morph" aria-hidden="true"></span></span>
   <span class="stack stack-horizontal"><span class="spinner spinner-primary" aria-hidden="true"></span><span class="spinner spinner-dots spinner-primary" aria-hidden="true"></span><span class="spinner spinner-bars spinner-primary" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-primary" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-primary" aria-hidden="true"></span><span class="spinner spinner-morph spinner-primary" aria-hidden="true"></span></span>
   <span class="stack stack-horizontal">
-    <button type="button" class="btn btn-primary"><span class="spinner spinner-dots" aria-hidden="true"></span><span>Sending</span></button>
-    <button type="button" class="btn"><span class="spinner spinner-orbit spinner-sm" aria-hidden="true"></span><span>Saving</span></button>
+    <button type="button" class="btn btn-primary"><span class="spinner spinner-dots btn-spinner" aria-hidden="true"></span><span>Sending</span></button>
+    <button type="button" class="btn"><span class="spinner spinner-orbit btn-spinner" aria-hidden="true"></span><span>Saving</span></button>
   </span>
 </div>`,
     kinds: {

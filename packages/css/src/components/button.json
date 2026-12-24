@@ -5,7 +5,7 @@
   "native": "<button>, <a>",
   "javascript": "optional",
   "module": "button",
-  "parts": ["bead"],
+  "parts": ["bead", "spinner"],
   "modifiers": {
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
