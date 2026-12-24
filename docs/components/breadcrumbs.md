@@ -33,6 +33,27 @@ Element: `<nav> with <ol>`. JavaScript: none.
 
 A [dropdown](dropdown.md) may stand in for the middle of a long path: put its button into an `<li>`.
 
+### Icons and separators
+
+An icon before the words reads as one with them, a little taller than the letters. Put the words in a `<span>` of
+their own. An icon alone names its link with `aria-label`, and the link keeps a square target.
+
+```html
+<li><a href="/"><svg class="icon" aria-hidden="true">…</svg><span>Home</span></a></li>
+<li><a href="/" aria-label="Home"><svg class="icon" aria-hidden="true">…</svg></a></li>
+```
+
+`breadcrumbs-slash` and `breadcrumbs-dot` draw another separator, and `--ab-breadcrumbs-separator` takes any SVG as a
+`url()`, drawn in the color of the text. To use an icon of your own set, put it at the start of each item after the
+first; it takes the place of the drawn one and is never read:
+
+```html
+<li>
+  <span class="breadcrumbs-separator" aria-hidden="true"><svg class="icon">…</svg></span>
+  <a href="/docs">Documentation</a>
+</li>
+```
+
 ## How it moves
 
 | Moment | What you see |
