@@ -262,9 +262,44 @@ body {
   font-weight: var(--ab-weight-semibold);
 }
 
-/* Icons like a desktop's. */
+/* Icons like a desktop's, wide enough for a file's name. */
 .mv-icon {
-  inline-size: 6rem;
+  inline-size: 6.5rem;
+}
+
+/* An open folder: a card with a title bar to move it by and a button to close it, over an area of its own. */
+.mv-panel {
+  display: flex;
+  flex-direction: column;
+  inline-size: 25rem;
+  min-inline-size: 16rem;
+  max-inline-size: 40rem;
+  min-block-size: 16rem;
+  max-block-size: 32rem;
+}
+.mv-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  padding-block: var(--ab-gap-tight);
+  padding-inline: var(--ab-gap-group) var(--ab-gap-tight);
+  border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
+  color: var(--ab-color-muted);
+}
+.mv-panel-title {
+  flex: 1;
+  margin: 0;
+  color: var(--ab-color-base-content);
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-semibold);
+}
+.mv-panel-area {
+  --ab-move-gap: var(--ab-gap-related);
+  flex: 1 1 auto;
+  min-block-size: 9rem;
+  padding: var(--ab-gap-related);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 /* On a phone the area is taller than wide, and the objects a little narrower. */
@@ -280,6 +315,14 @@ body {
     inline-size: 14rem;
   }
   .mv-icon {
-    inline-size: 5rem;
+    inline-size: 5.5rem;
   }
+  .mv-panel {
+    inline-size: 18rem;
+  }
+}
+
+/* In a folder's panel the icons keep the width of a file's name, also on a phone. */
+.mv-panel .mv-icon {
+  inline-size: 6.5rem;
 }
