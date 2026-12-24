@@ -31,6 +31,14 @@ This release renames a few things. The [upgrade table](#upgrading) lists each on
 - **Components inside components.** A tab bar badge is an indicator, a key in a command row is a key, the password
   strength bar is a progress. The marks with no element of their own, such as the chevron, the check and the busy ring,
   are drawn once and shared.
+- **Text styles.** `@abgin/css/type.css` gives the named text styles a class each, from `type-large-title` to
+  `type-caption-2`, with `type-lead`, `type-muted` and `type-label`. Put `type-headings` on a part of the page and
+  its `h1` to `h6` take them ([text classes](TYPE.md)).
+- **Each style has its own type.** Neumorphism's titles are lighter, Clay's and Jelly's heavier, and Skeuo's are in the
+  system's serif. The titles inside components, in dialogs, cards, app bars, toasts and more, follow the style too. A
+  theme's own font still wins.
+- **Grouped screens.** `screen-grouped` lays a screen out as grouped lists and cards on a tinted ground, as a phone's
+  settings do.
 - **Easier to read and to reach.** No text is under 11 px, controls are big enough to tap, and labels are centered by
   their letters, so they sit in the middle in any font.
 - **Faster pages.** A page with every component opens in 4 seconds instead of 28, and the light of the styles no longer
@@ -92,9 +100,8 @@ Then run your build, interaction and visual tests again.
 
 ## Known limits
 
-- In Firefox and WebKit on Linux, a font that doesn't say how tall its capitals are, such as DejaVu Sans, can leave a
-  large label one pixel off center. Abgin centers labels by the font's own capital height and can't measure the letters
-  itself.
+- On Linux, Firefox and WebKit draw letters on whole pixels of the screen, so a large label can sit one screen pixel
+  above or below its middle. CSS can't move it closer.
 - Firefox can't keep a closing menu or popover on top of the page, so there it disappears at once instead of shrinking.
 - A number field shows Latin digits in a Persian page; that is the browser's choice.
 - The browser tests run in Chromium, Firefox and Playwright's WebKit. They are not a check in a real Safari or on a
