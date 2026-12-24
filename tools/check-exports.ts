@@ -1,12 +1,14 @@
 // Export verification (QUALITY_STRATEGY.md "Type safety"; ARCHITECTURE.md section 9.3). For every package:
 // packs it with pnpm (as a publish would, resolving workspace ranges), checks that every export target is in
 // the tarball, runs publint on the tarball, and runs @arethetypeswrong/cli (ESM-only profile, D-25) on packages
-// that ship JavaScript. Requires a build. Usage: pnpm run check:exports
+// that ship JavaScript. Then it runs the commands of @abgin/create from the tarballs as npm runs them (below). Requires a
+// build. Usage: pnpm run check:exports
 // Writes artifacts/verification/exports.json and retains the inspected tarballs alongside it.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, posix, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { publint } from "publint";
@@ -157,6 +159,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 const failures: string[] = [];
 const report: Record<string, unknown>[] = [];
+const tarballs = new Map<string, string>();
 
 for (const { directory, name } of releasePackages) {
   const pkgDir = join(ROOT, "packages", directory);
@@ -166,6 +169,7 @@ for (const { directory, name } of releasePackages) {
   const tarball = pack(pkgDir);
   const { bytes, files, sha256, integrity } = readPackageTarball(tarball);
   const manifest = JSON.parse(files.get("package.json")!.toString("utf8")) as Manifest;
+  tarballs.set(manifest.name, tarball);
   if (manifest.name !== workspaceManifest.name || manifest.version !== workspaceManifest.version)
     failures.push(`${workspaceManifest.name}: packed name or version differs from the workspace manifest`);
   if (
@@ -273,6 +277,59 @@ for (const { directory, name } of releasePackages) {
     `${manifest.name}: ${files.size} files packed, ${Object.keys(manifest.exports).length} exports, ${maps.count} maps, publint ${messages.length ? messages.map((m) => m.type).join(", ") : "clean"}${hasJs ? ", types checked" : ""}`,
   );
 }
+
+/**
+ * `npm create @abgin` runs `npm exec @abgin/create`: npm takes the package's only command, or else the one named like
+ * the package without its scope, `create`; with two others and no `create` it stops ("could not determine executable to
+ * run"), as 0.4.0 did. Here npm installs the packed @abgin/create and @abgin/css into a folder outside the workspace,
+ * without the network, and runs the package as `npm create` does, and the theme command by its name.
+ */
+function checkCommands(): void {
+  const create = tarballs.get("@abgin/create");
+  const css = tarballs.get("@abgin/css");
+  if (!create || !css) return;
+  const dir = mkdtempSync(join(tmpdir(), "abgin-create-"));
+  // Without the npm_ settings pnpm passes to the scripts it runs, so npm acts as it does for a person.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^npm_/i.test(key)));
+  const npm = (args: string[]): string =>
+    execFileSync(
+      "npm",
+      args.map((arg) => JSON.stringify(arg)),
+      {
+        cwd: dir,
+        encoding: "utf8",
+        env,
+        shell: true,
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+  try {
+    writeFileSync(join(dir, "package.json"), `${JSON.stringify({ name: "commands", private: true })}\n`);
+    npm(["install", "--offline", "--no-audit", "--no-fund", "--loglevel=error", css, create]);
+    const runs: [string, string[], string][] = [
+      ["npm create @abgin", ["exec", "--no", "--", "@abgin/create", "--help"], "Make a new Abgin app."],
+      [
+        "abgin-theme",
+        ["exec", "--no", "--package", "@abgin/create", "--", "abgin-theme", "--help"],
+        "Turn an Abgin theme file into CSS",
+      ],
+    ];
+    for (const [what, args, expected] of runs) {
+      let output: string;
+      try {
+        output = npm(args);
+      } catch (error) {
+        const { stdout = "", stderr = "" } = error as { stdout?: string; stderr?: string };
+        output = `${stdout}${stderr}`;
+      }
+      if (output.includes(expected)) console.log(`@abgin/create: ${what} runs from the tarball`);
+      else failures.push(`@abgin/create: ${what} does not run from the tarball:\n${output.trim()}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+checkCommands();
 
 const reportPath = join(REPORT_DIR, "exports.json");
 writeFileSync(reportPath, `${JSON.stringify({ schema: "abgin-exports/2", packages: report, failures }, null, 2)}\n`);
