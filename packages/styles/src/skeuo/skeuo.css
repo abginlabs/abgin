@@ -33,14 +33,16 @@
       color-mix(in oklab, var(--ab-color-base-200), var(--ab-color-base-300) 30%),
       color-mix(in oklab, var(--ab-color-base-300), var(--ab-color-base-200) 15%)
     );
+    /* The top of a plate and of a key keeps a little of the page's color, a third of its second step, and stays lighter
+       than below: glazed ceramic catching the light, not cold gray on a warm page. */
     --sk-plate-top: light-dark(
-      color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 100%),
+      color-mix(in oklab, var(--ab-color-base-200) 30%, oklch(100% 0 0)),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 4%)
     );
     --sk-plate-bottom: var(--ab-color-base-200);
     --sk-plate-face: var(--ab-color-base-100);
     --sk-key-top: light-dark(
-      oklch(100% 0 0),
+      color-mix(in oklab, var(--ab-color-base-200) 30%, oklch(100% 0 0)),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 8%)
     );
     --sk-key-bottom: light-dark(
@@ -74,8 +76,12 @@
     --sk-ink: var(--ab-color-base-content);
     --sk-soft-ink: var(--ab-color-muted);
 
-    /* A lit top edge, a fine dark edge all round, the side of a key, the shadow it drops. */
-    --sk-hi: light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.13));
+    /* A lit top edge, a fine dark edge all round, the side of a key, the shadow it drops. The lit edge is the page's
+       own light, its deepest step most of the way to white, keeping its color. */
+    --sk-hi: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.85) calc(c * 0.9) h / 0.95),
+      oklch(100% 0 0 / 0.13)
+    );
     --sk-lo: light-dark(color-mix(in oklab, var(--ab-color-base-content) 22%, transparent), oklch(0% 0 0 / 0.45));
     --sk-lo-deep: light-dark(color-mix(in oklab, var(--ab-color-base-content) 32%, transparent), oklch(0% 0 0 / 0.65));
     --sk-edge: light-dark(color-mix(in oklab, var(--ab-color-muted) 30%, transparent), oklch(5% 0 0 / 0.6));

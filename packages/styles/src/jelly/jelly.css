@@ -108,8 +108,13 @@
       color-mix(in oklab, var(--ab-color-primary) calc(20% * var(--jl-strength)), transparent),
       oklch(3% 0 0 / calc(0.6 * var(--jl-strength)))
     );
+    /* The light is the page's deepest step most of the way to white, keeping its color, as Neumorphism's: on a warm or
+       colored page it is warm or colored too, never a white haze. */
     --jl-hi: light-dark(
-      oklch(100% 0 0 / calc(0.9 * var(--jl-strength))),
+      oklch(
+        from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h /
+          calc(0.9 * var(--jl-strength))
+      ),
       oklch(100% 0 0 / calc(0.14 * var(--jl-strength)))
     );
     --jl-lo: light-dark(
@@ -120,7 +125,10 @@
       color-mix(in oklab, var(--ab-color-primary) calc(24% * var(--jl-strength)), transparent),
       oklch(0% 0 0 / calc(0.55 * var(--jl-strength)))
     );
-    --jl-rim: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.1));
+    --jl-rim: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.85) calc(c * 0.9) h / 0.75),
+      oklch(100% 0 0 / 0.1)
+    );
 
     /* Where the light is: --ab-light-angle points toward it, clockwise from the top (-45deg: the top left). (sx, sy)
        is one step away from it, the way shadows fall; shines and glints sit on the side that faces it. */
