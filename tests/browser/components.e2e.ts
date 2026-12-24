@@ -1050,15 +1050,13 @@ test.describe("native behavior", () => {
     const piece = browserName === "firefox" ? "::-moz-progress-bar" : "::after";
     expect(await bars.nth(1).evaluate((el, at) => getComputedStyle(el, at).animationName, piece)).toBe("ab-progress");
     // A rounded piece, which speeds up and slows down instead of running at one speed.
-    const drawn = await bars
-      .nth(1)
-      .evaluate(
-        (el, at) => ({
-          radius: getComputedStyle(el, at).borderTopLeftRadius,
-          ease: getComputedStyle(el, at).animationTimingFunction,
-        }),
-        piece,
-      );
+    const drawn = await bars.nth(1).evaluate(
+      (el, at) => ({
+        radius: getComputedStyle(el, at).borderTopLeftRadius,
+        ease: getComputedStyle(el, at).animationTimingFunction,
+      }),
+      piece,
+    );
     expect(Number.parseFloat(drawn.radius)).toBeGreaterThan(0);
     expect(drawn.ease).not.toBe("linear");
   });
