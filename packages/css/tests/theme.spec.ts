@@ -139,7 +139,7 @@ describe("theme maker (@abgin/css/theme)", () => {
     expect([...light.keys()]).toEqual([`${COPY}color-primary`, `${COPY}color-primary-content`, `${COPY}ink-primary`]);
     expect([...dark.keys()]).toEqual([...light.keys()]);
     expect(light.get(`${COPY}color-primary`)).toBe(theme.light.tokens["--ab-color-primary"]);
-    expect(light.get(`${COPY}ink-primary`)).toBe("32%");
+    expect(light.get(`${COPY}ink-primary`)).toBe("34%");
     expect(dark.get(`${COPY}ink-primary`)).toBe("0%");
     expect(block(after(css), ":where([data-theme])")).toEqual(
       new Map([...light.keys()].map((key) => [key, "initial"])),
