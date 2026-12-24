@@ -93,6 +93,8 @@ you.
 - **Surfaces and lines:** in Standard only what floats has a shadow, so cards, tiles and stats lose their small shadow,
   and accordions and tables lose their outline.
 - **Chosen and pressed** look the same in every component and style.
+- **A narrow navbar**, below 40rem, puts its logo, menu button and end 8 px apart instead of 16, so they keep to one
+  row on a phone.
 - **Glass** draws with at most two device pixels per CSS pixel unless a surface asks for `ultra`. It looks the same and
   costs less on very sharp screens.
 
