@@ -18,6 +18,8 @@ import { directionOf } from "./direction.ts";
 
 /** Set on each mounted calendar, and on its weeks with `next` or `previous` while a new month slides in. */
 export const CALENDAR_ATTRIBUTE = "data-abgin-calendar";
+/** Where a month starts sliding in from, its opacity and its shift, when it takes over from one still on its way. */
+const FROM = ["--ab-private-calendar-from-opacity", "--ab-private-calendar-from-shift"] as const;
 
 const DAY = 86_400_000;
 /** Regions whose week starts on Sunday or on Saturday, after CLDR, for browsers that cannot tell. Others start on Monday,
@@ -369,8 +371,19 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
           }
           rows.at(-1)?.append(cell);
         }
+        // A month that comes while the last one is still sliding in starts where that one is, so quick presses
+        // never flash the days away or jump them back to the side.
+        const sliding = way && weeks.hasAttribute(CALENDAR_ATTRIBUTE) && weeks.getAnimations().length > 0;
+        const now = sliding ? getComputedStyle(weeks) : null;
+        const from = [now?.opacity, now?.translate.split(" ")[0]];
         weeks.replaceChildren(...rows);
         weeks.removeAttribute(CALENDAR_ATTRIBUTE);
+        FROM.forEach((name, i) => {
+          const value = from[i];
+          if (value && value !== "none") weeks.style.setProperty(name, value);
+          else weeks.style.removeProperty(name);
+        });
+        if (!weeks.getAttribute("style")) weeks.removeAttribute("style");
         if (way) {
           // Read the layout once, so the animation starts again when the months change quickly.
           weeks.getBoundingClientRect();
@@ -395,8 +408,11 @@ export const calendar: Behavior = /* @__PURE__ */ defineBehavior({
       paint();
     });
     scope.listen(element, "animationend", (event) => {
-      const target = event.target as Element;
-      if (target.classList.contains(`${prefix}calendar-weeks`)) target.removeAttribute(CALENDAR_ATTRIBUTE);
+      const target = event.target as HTMLElement;
+      if (!target.classList.contains(`${prefix}calendar-weeks`)) return;
+      target.removeAttribute(CALENDAR_ATTRIBUTE);
+      for (const name of FROM) target.style.removeProperty(name);
+      if (!target.getAttribute("style")) target.removeAttribute("style");
     });
     // While only the start of a range is chosen, the day under the pointer shows where it would end.
     if (end) {
