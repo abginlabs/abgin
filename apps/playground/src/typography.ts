@@ -208,6 +208,10 @@ character.addEventListener("change", (event) => {
   follow(switcher.look());
 });
 follow(switcher.look());
+// The height of the bar of controls, for the scroll padding that keeps a heading out from under it.
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--ty-bar", `${form.offsetHeight}px`);
+}).observe(form);
 form
   .querySelector<HTMLElement>('[data-look="style"] input:checked')
   ?.closest("label")

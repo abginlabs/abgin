@@ -254,7 +254,11 @@ body {
 .ty-head {
   display: grid;
   gap: var(--ab-gap-group);
-  padding-block-end: var(--ab-gap-section);
+  padding-block-end: var(--ab-gap-group);
+}
+/* A heading the page jumps to lands under the bar of controls, not behind it; the script keeps --ty-bar its height. */
+:root {
+  scroll-padding-block-start: calc(var(--ty-bar, 4rem) + var(--ab-gap-related));
 }
 .ty-intro {
   display: grid;
@@ -269,20 +273,30 @@ body {
 .ty-compare p {
   margin: 0;
 }
+/* The controls: one strip that stays at the top while the page scrolls, on a solid page color with a line under it,
+   across the whole width, so the six cards and everything below can be compared without scrolling back. */
 .ty-controls {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--ab-gap-related) var(--ab-gap-group);
+  margin: 0 calc(-1 * var(--ab-gap-group)) var(--ab-gap-section);
+  padding: var(--ab-gap-related) max(var(--ab-gap-group), calc((100% + 2 * var(--ab-gap-group) - 72rem) / 2));
+  border-block-end: 1px solid var(--ab-color-separator);
+  background: var(--ab-color-base-100);
 }
 .ty-control-row {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--ab-gap-related);
+  margin-inline-start: auto;
 }
 /* On a phone the six styles are a strip that scrolls sideways, without a bar under it; the chosen one starts in view. */
 .ty-styles {
-  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -407,9 +421,11 @@ body {
   gap: var(--ab-gap-group);
 }
 /* Each style on its own page color, with its own font, as a page of that style would be; Glass over its light. */
+/* Room for a card's own shadow, the long soft one of Neumorphism included, and clipped to the frame past that. */
 .ty-char-region {
   display: grid;
-  padding: var(--ab-gap-group);
+  padding: var(--ab-gap-section);
+  overflow: clip;
   border-radius: var(--ab-radius-container);
   background: var(--ab-color-base-100);
   color: var(--ab-color-base-content);
