@@ -3123,7 +3123,6 @@
     "--ab-file-input-item-fill",
     "--ab-file-input-padding",
     "--ab-file-input-press-motion",
-    "--ab-file-input-progress",
     "--ab-file-input-radius",
     "--ab-file-input-shadow",
     "--ab-file-input-target",

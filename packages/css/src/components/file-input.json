@@ -16,5 +16,6 @@
   "scale": ["height", "padding", "font-size"],
   "javascript": "optional",
   "module": "file-input",
+  "requires": ["progress"],
   "surfaces": []
 }
