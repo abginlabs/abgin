@@ -4,7 +4,7 @@
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, settled } from "./helpers.ts";
 
 const DIST = "/packages/css/dist";
 const SHEETS = [
@@ -193,6 +193,7 @@ test.describe("a select you can search", () => {
     expect(await values(page, "country")).toEqual(["de"]);
     // A click on the disabled one does nothing.
     await page.locator("#s .combobox-field").click();
+    await settled(page);
     await page.locator("#s [role=option]", { hasText: "France" }).click({ force: true });
     await expect(page.locator("#s .combobox-panel")).toBeVisible();
     await page.mouse.click(5, 5);
@@ -525,6 +526,8 @@ test("no axe violations, closed and open", async ({ page }) => {
   await open(page, SHEETS, page$(`${SELECT}${MANY()}${TAGS}`));
   await mount(page);
   const audit = async (): Promise<void> => {
+    // An option that has just become active fades its fill in; contrast is read once it is there.
+    await settled(page);
     const result = await new AxeBuilder({ page })
       .include(".combobox")
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
