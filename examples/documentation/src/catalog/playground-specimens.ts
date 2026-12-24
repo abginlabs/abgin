@@ -1379,7 +1379,121 @@ ${SCROLL}`,
   },
   modal: {
     height: 360,
-    html: `<button type="button" class="btn btn-error" command="show-modal" commandfor="delete-file">Delete</button>
+    hint: "Each button opens a real dialog over the page, in the theme of its side. Compare the sizes; Escape, a tap outside or a button closes it, and the focus goes back to the button. Shown open, under More, lays them in the card instead.",
+    html: `<div class="stack">
+  <div class="stack stack-horizontal" role="group" aria-label="Sizes">
+    <button type="button" class="btn btn-soft" command="show-modal" commandfor="modal-xs">XS</button>
+    <button type="button" class="btn btn-soft" command="show-modal" commandfor="modal-sm">SM</button>
+    <button type="button" class="btn btn-soft" command="show-modal" commandfor="modal-md">MD</button>
+    <button type="button" class="btn btn-soft" command="show-modal" commandfor="modal-lg">LG</button>
+    <button type="button" class="btn btn-soft" command="show-modal" commandfor="modal-xl">XL</button>
+    <button type="button" class="btn btn-soft" command="show-modal" commandfor="modal-full">Full screen</button>
+  </div>
+  <div class="stack stack-horizontal" role="group" aria-label="Examples">
+    <button type="button" class="btn btn-error" command="show-modal" commandfor="delete-file">Delete…</button>
+    <button type="button" class="btn" command="show-modal" commandfor="terms">Terms</button>
+    <button type="button" class="btn" command="show-modal" commandfor="leave">Alert</button>
+    <button type="button" class="btn" command="show-modal" commandfor="modal-phone">Full on a phone</button>
+  </div>
+</div>
+
+<dialog class="modal modal-xs" id="modal-xs" aria-labelledby="modal-xs-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-xs-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-xs-name">Name</label><input class="input" id="modal-xs-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-xs-mail">Email</label><input class="input" id="modal-xs-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-sm" id="modal-sm" aria-labelledby="modal-sm-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-sm-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-sm-name">Name</label><input class="input" id="modal-sm-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-sm-mail">Email</label><input class="input" id="modal-sm-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-md" id="modal-md" aria-labelledby="modal-md-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-md-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-md-name">Name</label><input class="input" id="modal-md-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-md-mail">Email</label><input class="input" id="modal-md-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-lg" id="modal-lg" aria-labelledby="modal-lg-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-lg-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-lg-name">Name</label><input class="input" id="modal-lg-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-lg-mail">Email</label><input class="input" id="modal-lg-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-xl" id="modal-xl" aria-labelledby="modal-xl-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-xl-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-xl-name">Name</label><input class="input" id="modal-xl-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-xl-mail">Email</label><input class="input" id="modal-xl-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-full" id="modal-full" aria-labelledby="modal-full-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-full-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-full-name">Name</label><input class="input" id="modal-full-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-full-mail">Email</label><input class="input" id="modal-full-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-full-phone" id="modal-phone" aria-labelledby="modal-phone-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="modal-phone-title">Edit profile</h2>
+    <div class="modal-body">
+      <div class="field"><label class="field-label" for="modal-phone-name">Name</label><input class="input" id="modal-phone-name" value="Mina Rahimi" autocomplete="off" /></div>
+      <div class="field"><label class="field-label" for="modal-phone-mail">Email</label><input class="input" id="modal-phone-mail" type="email" value="mina@example.com" autocomplete="off" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog class="modal" id="delete-file" aria-labelledby="delete-title" aria-describedby="delete-text">
   <form class="modal-box" method="dialog">
@@ -1388,6 +1502,37 @@ ${SCROLL}`,
     <div class="modal-actions">
       <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
       <button class="btn btn-error" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="terms" aria-labelledby="terms-title" closedby="any">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="terms-title">Terms of use</h2>
+    <div class="modal-body" tabindex="0">
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+      <p>We keep your notes on your own device first, and in your account only when you turn on sync. You can download everything as plain files at any time, and delete your account in Settings; what you delete is gone from our servers within thirty days.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="decline">Decline</button>
+      <button class="btn btn-primary" value="accept">Accept</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-alert" id="leave" role="alertdialog" aria-labelledby="leave-title" aria-describedby="leave-text">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="leave-title">Leave without saving?</h2>
+    <p id="leave-text">Your changes to this note will be lost.</p>
+    <div class="modal-actions">
+      <button class="btn" value="stay" autofocus>Stay</button>
+      <button class="btn btn-error" value="leave">Leave</button>
     </div>
   </form>
 </dialog>`,
@@ -2160,10 +2305,11 @@ ul[aria-label="Team"] li > span {
 </ol>`,
   },
   toast: {
-    hint: "This is the markup the toast script writes. createToaster() from @abgin/ui/toast shows and hides it for you.",
-    html: `<div class="toast toast-success" dir="auto">
-  <div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div>
-  <button type="button" class="btn btn-ghost btn-square btn-sm" aria-label="Dismiss">×</button>
+    hint: "Each button shows a real toast, in the corner of the page, in the theme of its side. Point at one or give it the focus: it waits. createToaster() from @abgin/ui/toast shows and hides them.",
+    html: `<div class="stack stack-horizontal">
+  <button type="button" class="btn" data-g-toast="success" data-g-title="Saved" data-g-message="The draft is saved.">Save</button>
+  <button type="button" class="btn" data-g-toast="error" data-g-title="Not sent" data-g-message="Check your connection and try again." data-g-action="Retry">Send</button>
+  <button type="button" class="btn" data-g-toast="neutral" data-g-message="Photo moved to Trash." data-g-action="Undo">Delete photo</button>
 </div>`,
   },
   toggle: {

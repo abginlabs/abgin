@@ -29,7 +29,7 @@ export interface CardSettings {
   shape?: string | undefined;
   option?: string | undefined;
   state?: string | undefined;
-  /** Whether a menu, popover or dialog is shown open in place. Open unless turned off. */
+  /** Whether a menu, popover or dialog is shown open in place. Closed unless turned on: its button opens it for real. */
   open?: boolean | undefined;
   side?: string | undefined;
   align?: string | undefined;
@@ -91,7 +91,7 @@ export function settingsFrom(c: Component, params: URLSearchParams): CardSetting
     shape: one("shape", offer.shapes),
     option: one("option", offer.options),
     state: one("state", offer.states),
-    open: offer.opens && params.get("open") === "off" ? false : undefined,
+    open: offer.opens && params.get("open") === "on" ? true : undefined,
     side: placedAt(c)
       ? one(
           "side",
@@ -135,7 +135,7 @@ export const choiceOf = (c: Component, settings: CardSettings): Choice => ({
   ...(settings.side ? { side: settings.side } : {}),
   ...(settings.align ? { align: settings.align } : {}),
   ...(settings.hold ? { hold: settings.hold } : {}),
-  ...(offers(c).opens && settings.open !== false ? { open: true } : {}),
+  ...(offers(c).opens && settings.open === true ? { open: true } : {}),
 });
 
 // ---- The bar ----
@@ -235,7 +235,7 @@ export function barOf(c: Component, settings: CardSettings, pageTheme: Look["the
     );
   if (offer.opens)
     more.push(
-      `<label class="field-inline" data-key="open"><input class="toggle toggle-xs" type="checkbox" role="switch" switch name="${id("open")}"${settings.open === false ? "" : " checked"} /><span class="field-label">Shown open</span></label>`,
+      `<label class="field-inline" data-key="open"><input class="toggle toggle-xs" type="checkbox" role="switch" switch name="${id("open")}"${settings.open === true ? " checked" : ""} /><span class="field-label">Shown open</span></label>`,
     );
   if (more.length)
     parts.push(
@@ -255,7 +255,7 @@ export function readControl(
 ): readonly [keyof CardSettings, CardSettings[keyof CardSettings]] | undefined {
   const key = control.closest<HTMLElement>("[data-key]")?.dataset["key"] as keyof CardSettings | undefined;
   if (!key) return undefined;
-  if (key === "open") return [key, control instanceof HTMLInputElement && control.checked ? undefined : false];
+  if (key === "open") return [key, control instanceof HTMLInputElement && control.checked ? true : undefined];
   const value = control.value;
   if (key === "size" && value === "md") return [key, undefined];
   if (key === "hold" && value === "1200") return [key, undefined];
