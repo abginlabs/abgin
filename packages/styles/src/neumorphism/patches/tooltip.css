@@ -10,7 +10,7 @@
   }
 }
 
-/* Opening, Neumorphism: it rises out of the page. It starts flat on it, without a shadow, and its shadows grow as it
+/* Opening, Neumorphism: it rises out of the page. It starts flat on it, without a shadow, and its shade grows as it
    lifts, on the calm spring. */
 @layer abgin.design {
   [data-style="neumorphism"] .tooltip {
@@ -21,11 +21,8 @@
     --ab-tooltip-open-duration: var(--ab-spring-smooth-duration);
     --ab-tooltip-open-ease: var(--ab-spring-smooth);
     --nm-tip-lift: 1;
-    --ab-tooltip-shadow:
-      calc(7px * var(--nm-tip-lift) * var(--nm-sx)) calc(7px * var(--nm-tip-lift) * var(--nm-sy))
-        calc(16px * var(--nm-tip-lift)) var(--nm-lo),
-      calc(-7px * var(--nm-tip-lift) * var(--nm-sx)) calc(-7px * var(--nm-tip-lift) * var(--nm-sy))
-        calc(16px * var(--nm-tip-lift)) var(--nm-hi);
+    --ab-tooltip-shadow: calc(7px * var(--nm-tip-lift) * var(--nm-sx)) calc(7px * var(--nm-tip-lift) * var(--nm-sy))
+      calc(16px * var(--nm-tip-lift)) var(--nm-lo);
   }
   [data-style="neumorphism"] .tooltip:where([popover]:not(:popover-open)) {
     --nm-tip-lift: 0;

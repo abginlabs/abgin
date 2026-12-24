@@ -30,16 +30,27 @@
       oklch(from var(--ab-color-base-300) calc(l + 0.017) calc(c * 1.4) h),
       oklch(from var(--ab-color-base-300) calc(l - 0.015) c h)
     );
-    /* The lit side and the shaded side of everything. */
+    /* The lit side and the shaded side of everything, both of the page's own hue: light on pink plastic is a paler
+       pink, never a white that turns it gray. */
     /* How strong the shadows are: the theme's depth (theme-file.ts), at least 0.4 so soft plastic never goes flat. */
     --nm-strength: clamp(0.4, var(--ab-theme-depth, 1), 2);
+    /* The light: the page color four fifths of the way to white, keeping three quarters of its color. It is less
+       bright than white, so the shade is a little deeper, to keep the edge between them as strong as it was. */
     --nm-hi: light-dark(
-      oklch(100% 0 0 / calc(0.92 * var(--nm-strength))),
+      oklch(
+        from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h /
+          calc(0.95 * var(--nm-strength))
+      ),
       oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / calc(0.7 * var(--nm-strength)))
     );
     --nm-lo: light-dark(
-      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.62 * var(--nm-strength))),
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.73 * var(--nm-strength))),
       oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / calc(0.9 * var(--nm-strength)))
+    );
+    /* The shade inside a dish stays as it was: words sit close to it there, as in a badge, and must still read. */
+    --nm-lo-in: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.62 * var(--nm-strength))),
+      var(--nm-lo)
     );
     /* A raised face is lighter at the top left; a dish is darker there. */
     --nm-top: light-dark(
@@ -73,19 +84,26 @@
       calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 5px var(--nm-lo),
       calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 5px var(--nm-hi);
     --nm-sink:
-      inset calc(5px * var(--nm-sx)) calc(5px * var(--nm-sy)) 11px var(--nm-lo),
+      inset calc(5px * var(--nm-sx)) calc(5px * var(--nm-sy)) 11px var(--nm-lo-in),
       inset calc(-5px * var(--nm-sx)) calc(-5px * var(--nm-sy)) 11px var(--nm-hi);
     --nm-sink-sm:
-      inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 7px var(--nm-lo),
+      inset calc(3px * var(--nm-sx)) calc(3px * var(--nm-sy)) 7px var(--nm-lo-in),
       inset calc(-3px * var(--nm-sx)) calc(-3px * var(--nm-sy)) 7px var(--nm-hi);
     --nm-sink-xs:
-      inset calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 4px var(--nm-lo),
+      inset calc(2px * var(--nm-sx)) calc(2px * var(--nm-sy)) 4px var(--nm-lo-in),
       inset calc(-2px * var(--nm-sx)) calc(-2px * var(--nm-sy)) 4px var(--nm-hi);
     /* A fine groove cut into the page: a line of shade with a line of light under it. */
     --nm-groove: inset 0 1px 0 var(--nm-lo), inset 0 2px 0 var(--nm-hi);
-    /* The two sides of a face, as see-through layers: the lit one and the shaded one. */
-    --nm-gloss: light-dark(oklch(100% 0 0 / 0.48), oklch(100% 0 0 / 0.04));
-    --nm-shade: light-dark(oklch(0% 0 0 / 0.04), oklch(0% 0 0 / 0.09));
+    /* The two sides of a face, as see-through layers: the lit one and the shaded one, in the colors of the lit and the
+       shaded side, as strong as the white and the black they once were. */
+    --nm-gloss: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h / 0.6),
+      oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / 0.44)
+    );
+    --nm-shade: light-dark(
+      oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / 0.2),
+      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / 0.09)
+    );
     --nm-convex: linear-gradient(var(--nm-face-angle), var(--nm-top), var(--nm-bottom));
     --nm-concave: linear-gradient(var(--nm-face-angle), var(--nm-bottom), var(--nm-top));
     /* The same faces as see-through layers, over a background color that can still change (on hover, say). */
@@ -221,6 +239,19 @@
   /* A separator catches light on its far side, so it reads as a fine groove. */
   [data-style="neumorphism"] :is(:--container, :--bar, :--overlay) {
     --ab-separator-light: var(--nm-hi);
+  }
+  /* What floats over the page takes no light from it: a raised thing's light side is the page lit, and a modal over a
+     dimmed page, or a menu over a picture, would wear a bright halo. It casts only its shade, and keeps the lit rim of
+     its overlay surface. What sits on it is raised out of it as anywhere else. */
+  [data-style="neumorphism"] :--overlay * {
+    --ab-elevation-2: var(--nm-raise-sm);
+    --ab-elevation-3: var(--nm-raise);
+    --ab-elevation-4: var(--nm-raise-lg);
+  }
+  [data-style="neumorphism"] :--overlay {
+    --ab-elevation-2: calc(4px * var(--nm-sx)) calc(4px * var(--nm-sy)) 10px var(--nm-lo);
+    --ab-elevation-3: calc(7px * var(--nm-sx)) calc(7px * var(--nm-sy)) 16px var(--nm-lo);
+    --ab-elevation-4: calc(12px * var(--nm-sx)) calc(12px * var(--nm-sy)) 28px var(--nm-lo);
   }
   [data-style="neumorphism"] :--overlay {
     --ab-groove-fill: transparent;
