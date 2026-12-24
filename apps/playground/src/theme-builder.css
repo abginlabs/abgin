@@ -200,9 +200,15 @@ body {
 .tb-starts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Room inside the rounded group, so its first and last rows keep clear of the corners in every style. */
+  padding-block: var(--ab-gap-related);
 }
 .tb-starts .list-item {
   padding-block: var(--ab-gap-tight);
+}
+/* Two columns: the last row of each has nothing under it to part from. */
+.tb-starts > :nth-last-child(2):nth-child(odd) > .list-item::after {
+  display: none;
 }
 .tb-starts .list-content {
   gap: var(--ab-gap-tight);
