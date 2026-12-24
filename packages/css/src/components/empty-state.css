@@ -61,12 +61,15 @@
   }
   .empty-state-title {
     font-family: var(--ab-theme-font-title, inherit);
-    --ab-private-empty-state-tracking: calc(var(--ab-type-title-2-tracking) * 1em);
+    /* Title 2, in the style's type (DESIGN_TOKENS.md, "The type of each style"). */
+    --ab-private-empty-state-tracking: calc(
+      (var(--ab-type-title-2-tracking) + var(--ab-style-type-title-tracking-shift, 0)) * 1em
+    );
 
     color: var(--ab-color-base-content);
     font-size: var(--ab-type-title-2-size);
-    font-weight: var(--ab-type-title-2-weight);
-    line-height: var(--ab-type-title-2-leading);
+    font-weight: clamp(100, calc(var(--ab-type-title-2-weight) + var(--ab-style-type-title-weight-shift, 0)), 900);
+    line-height: calc(var(--ab-type-title-2-leading) * var(--ab-style-type-title-leading-scale, 1));
     letter-spacing: var(--ab-private-empty-state-tracking);
     text-wrap: balance;
   }
