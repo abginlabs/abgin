@@ -454,12 +454,6 @@
       "components": {}
     },
     {
-      "id": "theme-builder",
-      "page": "theme-builder.html",
-      "sources": ["src/catalog/theme-builder.css", "src/catalog/theme-builder.ts"],
-      "components": {}
-    },
-    {
       "id": "dashboard",
       "page": "dashboard.html",
       "sources": ["src/catalog/dashboard.css", "src/catalog/dashboard.ts", "src/catalog/icons.ts"],

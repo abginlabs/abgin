@@ -18,7 +18,6 @@ change with them.
 | [Starter: dashboard](dashboard.html) | A shop's back office. Switch the period, search and page through the orders, ship one from its row menu, and add one with New order. |
 | [Starter: landing page](landing.html) | A product page. Switch the prices to yearly, open a question, and sign up. On a phone, open the menu. |
 | [Component playground](playground.html?component=button) | Pick any component, change its color, size, state, and look, try its tokens, and copy the code for HTML, React, or Vue. |
-| [Theme builder](theme-builder.html) | Pick your brand colors, grays, corners, density, glass, and motion, see the kit in light and dark, and copy the theme as CSS. Every color is checked for contrast. |
 
 ## Run the catalog with the private candidate
 
