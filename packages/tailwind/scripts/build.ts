@@ -264,6 +264,11 @@ for (const meta of components) {
   for (const [family, names] of Object.entries(families))
     for (const name of names) exclusive.set(`${meta.base}-${name}`, `${meta.name}:${family}`);
 }
+// Nor two text styles of type.css (TYPE.md): an element takes one, and only type-muted goes with any; type-headings
+// is set on a part of the page, not on the text. Without this, every text style would have to beat every one before
+// it, one cascade level each.
+for (const name of new Set([...read("type.css").matchAll(/\.type-([a-z0-9-]+)/g)].map((m) => m[1] ?? "")))
+  if (name !== "muted" && name !== "headings") exclusive.set(`type-${name}`, "type:style");
 
 /**
  * Splits global rules by what a component rule can conflict with, property by property: the declarations of a property
