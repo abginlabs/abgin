@@ -3,7 +3,7 @@
   "base": "modal",
   "category": "overlays",
   "native": "<dialog>",
-  "parts": ["box", "title", "actions"],
+  "parts": ["box", "title", "body", "actions"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
     "own": ["alert"]

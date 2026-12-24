@@ -1,6 +1,7 @@
 /* Modal: <dialog class="modal" id="confirm" aria-labelledby="..."> with a .modal-box, opened with showModal() or
    <button command="show-modal" commandfor="confirm">. Modality, Escape, and focus return are the browser's; closedby="any"
-   lets a click outside close it. */
+   lets a click outside close it. A box that may hold more than fits puts what is between its .modal-title and its
+   .modal-actions in a .modal-body: then only the body scrolls, and the title and the actions stay where they are. */
 
 @layer abgin.components {
   .modal {
@@ -100,6 +101,35 @@
   /* The title and the text under it are one group; the actions are the next. */
   .modal-box > .modal-title + :where(p) {
     margin-block-start: calc(var(--ab-gap-group) * -0.5);
+  }
+  /* The part that scrolls, when the box has one: from edge to edge of the box, so its scroll bar runs along the box's
+     side, between the title and the actions and clear of the corners. A short body looks as the box did without it. */
+  .modal-box:where(:has(> .modal-body)) {
+    overflow: hidden;
+  }
+  .modal-body {
+    /* Room for a focus ring at the top and the bottom of what scrolls, taken back outside, so nothing moves. */
+    --ab-private-modal-ring: calc(var(--ab-focus-offset) + var(--ab-focus-width));
+
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--ab-gap-group);
+    min-block-size: 0;
+    margin: calc(-1 * var(--ab-private-modal-ring)) calc(-1 * var(--ab-modal-padding));
+    padding: var(--ab-private-modal-ring) var(--ab-modal-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  /* A body that scrolls takes focus, so keys can scroll it: its ring is drawn inside, where the box doesn't cut it. */
+  .modal-body:where(:focus-visible) {
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+  .modal-body > :where(p, ul, ol, dl, h1, h2, h3, h4, h5, h6) {
+    margin-block: 0;
+  }
+  .modal-box > .modal-title + .modal-body:where(:has(> p:first-child)) {
+    margin-block-start: calc(var(--ab-gap-group) * -0.5 - var(--ab-private-modal-ring));
   }
   .modal-actions {
     display: flex;
