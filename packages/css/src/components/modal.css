@@ -1,7 +1,9 @@
 /* Modal: <dialog class="modal" id="confirm" aria-labelledby="..."> with a .modal-box, opened with showModal() or
    <button command="show-modal" commandfor="confirm">. Modality, Escape, and focus return are the browser's; closedby="any"
    lets a click outside close it. A box that may hold more than fits puts what is between its .modal-title and its
-   .modal-actions in a .modal-body: then only the body scrolls, and the title and the actions stay where they are. */
+   .modal-actions in a .modal-body: then only the body scrolls, and the title and the actions stay where they are.
+   modal-full covers the whole screen, clear of its notch and its rounded corners; modal-full-phone does so on a phone
+   only, and is a box of its size on a wider screen. */
 
 @layer abgin.components {
   .modal {
@@ -9,8 +11,14 @@
     --ab-modal-scrim: var(--ab-color-scrim);
     /* How far the box rises into place as it opens. */
     --ab-modal-rise: calc(var(--ab-space) * 4);
+    /* 1 when it covers the screen: from edge to edge, without round outer corners. */
+    --ab-private-modal-full: 0;
+    --ab-private-modal-round: calc(1 - var(--ab-private-modal-full));
 
-    inline-size: min(var(--ab-modal-size), 100vi - var(--ab-space) * 8);
+    inline-size: calc(
+      var(--ab-private-modal-full) * 100% + (1 - var(--ab-private-modal-full)) *
+        min(var(--ab-modal-size), 100vi - var(--ab-space) * 8)
+    );
     max-inline-size: none;
     max-block-size: none;
     /* Above the on-screen keyboard, in the part of the window it leaves (@abgin/ui/modal measures it). */
@@ -74,11 +82,20 @@
     flex-direction: column;
     gap: var(--ab-gap-group);
     inline-size: 100%;
-    max-block-size: calc(100dvb - var(--ab-keyboard-inset, 0px) - var(--ab-space) * 8);
+    min-block-size: calc(var(--ab-private-modal-full) * (100dvb - var(--ab-keyboard-inset, 0px)));
+    max-block-size: calc(
+      100dvb - var(--ab-keyboard-inset, 0px) - (1 - var(--ab-private-modal-full)) * var(--ab-space) * 8
+    );
     margin: 0;
-    padding: var(--ab-modal-padding);
-    border: var(--ab-border-width) solid var(--ab-modal-border);
-    border-radius: var(--ab-shape-radius, var(--ab-modal-radius));
+    /* Covering the screen, it keeps clear of the notch, the home indicator and the round corners. */
+    padding: max(var(--ab-modal-padding), env(safe-area-inset-top) * var(--ab-private-modal-full))
+      max(
+        var(--ab-modal-padding),
+        max(env(safe-area-inset-left), env(safe-area-inset-right)) * var(--ab-private-modal-full)
+      )
+      max(var(--ab-modal-padding), env(safe-area-inset-bottom) * var(--ab-private-modal-full));
+    border: calc(var(--ab-border-width) * var(--ab-private-modal-round)) solid var(--ab-modal-border);
+    border-radius: calc(var(--ab-shape-radius, var(--ab-modal-radius)) * var(--ab-private-modal-round));
     corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-modal-bg);
     box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-modal-shadow);
@@ -204,6 +221,16 @@
   }
   .modal-xl {
     --ab-modal-size: 64rem;
+  }
+  .modal-full {
+    --ab-private-modal-full: 1;
+    --ab-private-modal-round: 0;
+  }
+  @media (max-width: 30rem) {
+    .modal-full-phone {
+      --ab-private-modal-full: 1;
+      --ab-private-modal-round: 0;
+    }
   }
 
   /* The page behind does not scroll while a modal is open. Nothing has to be undone: the rule ends with the modal, however

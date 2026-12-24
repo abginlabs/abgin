@@ -1874,6 +1874,8 @@
       "modal-alert",
       "modal-body",
       "modal-box",
+      "modal-full",
+      "modal-full-phone",
       "modal-lg",
       "modal-md",
       "modal-sm",
