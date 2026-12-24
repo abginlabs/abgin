@@ -224,6 +224,8 @@ table of search and replace.
 - The title of a group of fields is a step larger and bolder than the labels in it.
 - Bars: groups in a toolbar stand 16 px apart where no line parts them, and the title of a sidebar section stands near
   its own items.
+- A navbar narrower than 40rem, where its links become a menu, puts its logo, its menu button and its end 8 px apart
+  instead of 16, so they keep to one row on a phone. Wider bars are as they were.
 - Dialogs: the title and the text under it stand together, apart from the buttons. In an action sheet, Cancel
   (`value="cancel"`) stands apart from the choices.
 - Cards: a paragraph right under the title stands half as far from it as the other parts do. Heroes: the buttons stand
