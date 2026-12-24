@@ -5,4 +5,13 @@
   [data-style="skeuo"] .fab {
     --ab-fab-shadow: 0 0 transparent;
   }
+
+  /* The actions turn into place as the keys of a dial do: a quarter turn, quick and firm. */
+  [data-style="skeuo"] .fab-dial {
+    --ab-fab-enter-scale: 0.8;
+    --ab-fab-enter-turn: -90deg;
+    --ab-fab-motion:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
 }

@@ -1600,8 +1600,15 @@
     "fab": [
       "fab",
       "fab-action",
+      "fab-close",
       "fab-dial",
+      "fab-half",
       "fab-icon",
+      "fab-label",
+      "fab-main",
+      "fab-morph",
+      "fab-quarter",
+      "fab-row",
       "fab-start"
     ],
     "field": [
@@ -2976,6 +2983,8 @@
     "--ab-fab-action-shadow",
     "--ab-fab-bottom",
     "--ab-fab-dial-size",
+    "--ab-fab-enter-scale",
+    "--ab-fab-enter-turn",
     "--ab-fab-margin",
     "--ab-fab-motion",
     "--ab-fab-shadow",
