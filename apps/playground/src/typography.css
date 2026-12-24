@@ -1,0 +1,458 @@
+/* The typography review page. Two parts: the proposal, which could move into @abgin/css as it is (the text classes
+   and the type of each style), and the page around it. The proposal lives only here for now, so no other page of the
+   playground looks any different. */
+@import "./gallery-styles.css";
+@import "@abgin/css/prose.css";
+
+/* ---------------------------------------------------------------------------------------------------------------------
+   Proposal 1: text classes made of the named text styles (DESIGN_TOKENS.md, "Text styles").
+
+   .type-large-title … .type-caption-2   the eleven styles, each from its four --ab-type-<style>-* tokens
+   .type-lead                            the opening paragraph of an article
+   .type-muted                           quieter words, in the muted ink; goes with any of the above
+   .type-label                           a small label over a group or a value
+   .type-headings                        on a part of the page: its h1 to h6 take the styles (opt-in, never global)
+
+   They sit in the utilities layer, so a class on a component's own title wins over the component. Sizes come from the
+   tokens, all in rem, and the smallest, Caption 2, is the 11 px floor. Titles take the theme's title font when it
+   names one, and the text styles inherit the page's font.
+
+   Proposal 2 sets six settings that each style may change, all off by default:
+   --ab-type-title-font, --ab-type-title-weight-shift, --ab-type-title-tracking-shift, --ab-type-title-leading-scale,
+   --ab-type-body-weight-shift, --ab-type-body-leading-scale, and for labels --ab-type-label-caps and
+   --ab-type-label-tracking.
+   ------------------------------------------------------------------------------------------------------------------ */
+
+@layer abgin.utilities {
+  /* Each style names its four tokens; the rules below apply them. */
+  .type-large-title {
+    --ab-private-type-size: var(--ab-type-large-title-size);
+    --ab-private-type-leading: var(--ab-type-large-title-leading);
+    --ab-private-type-weight: var(--ab-type-large-title-weight);
+    --ab-private-type-tracking: var(--ab-type-large-title-tracking);
+  }
+  .type-title-1,
+  .type-headings :where(h1) {
+    --ab-private-type-size: var(--ab-type-title-1-size);
+    --ab-private-type-leading: var(--ab-type-title-1-leading);
+    --ab-private-type-weight: var(--ab-type-title-1-weight);
+    --ab-private-type-tracking: var(--ab-type-title-1-tracking);
+  }
+  .type-title-2,
+  .type-headings :where(h2) {
+    --ab-private-type-size: var(--ab-type-title-2-size);
+    --ab-private-type-leading: var(--ab-type-title-2-leading);
+    --ab-private-type-weight: var(--ab-type-title-2-weight);
+    --ab-private-type-tracking: var(--ab-type-title-2-tracking);
+  }
+  .type-title-3,
+  .type-headings :where(h3) {
+    --ab-private-type-size: var(--ab-type-title-3-size);
+    --ab-private-type-leading: var(--ab-type-title-3-leading);
+    --ab-private-type-weight: var(--ab-type-title-3-weight);
+    --ab-private-type-tracking: var(--ab-type-title-3-tracking);
+  }
+  .type-headline,
+  .type-headings :where(h4) {
+    --ab-private-type-size: var(--ab-type-headline-size);
+    --ab-private-type-leading: var(--ab-type-headline-leading);
+    --ab-private-type-weight: var(--ab-type-headline-weight);
+    --ab-private-type-tracking: var(--ab-type-headline-tracking);
+  }
+  .type-headings :where(h5) {
+    --ab-private-type-size: var(--ab-type-subheadline-size);
+    --ab-private-type-leading: var(--ab-type-subheadline-leading);
+    --ab-private-type-weight: var(--ab-weight-semibold);
+    --ab-private-type-tracking: var(--ab-type-subheadline-tracking);
+  }
+  .type-headings :where(h6) {
+    --ab-private-type-size: var(--ab-type-footnote-size);
+    --ab-private-type-leading: var(--ab-type-footnote-leading);
+    --ab-private-type-weight: var(--ab-weight-semibold);
+    --ab-private-type-tracking: var(--ab-type-footnote-tracking);
+  }
+  .type-body {
+    --ab-private-type-size: var(--ab-type-body-size);
+    --ab-private-type-leading: var(--ab-type-body-leading);
+    --ab-private-type-weight: var(--ab-type-body-weight);
+    --ab-private-type-tracking: var(--ab-type-body-tracking);
+  }
+  .type-callout {
+    --ab-private-type-size: var(--ab-type-callout-size);
+    --ab-private-type-leading: var(--ab-type-callout-leading);
+    --ab-private-type-weight: var(--ab-type-callout-weight);
+    --ab-private-type-tracking: var(--ab-type-callout-tracking);
+  }
+  .type-subheadline {
+    --ab-private-type-size: var(--ab-type-subheadline-size);
+    --ab-private-type-leading: var(--ab-type-subheadline-leading);
+    --ab-private-type-weight: var(--ab-type-subheadline-weight);
+    --ab-private-type-tracking: var(--ab-type-subheadline-tracking);
+  }
+  .type-footnote {
+    --ab-private-type-size: var(--ab-type-footnote-size);
+    --ab-private-type-leading: var(--ab-type-footnote-leading);
+    --ab-private-type-weight: var(--ab-type-footnote-weight);
+    --ab-private-type-tracking: var(--ab-type-footnote-tracking);
+  }
+  .type-caption-1 {
+    --ab-private-type-size: var(--ab-type-caption-1-size);
+    --ab-private-type-leading: var(--ab-type-caption-1-leading);
+    --ab-private-type-weight: var(--ab-type-caption-1-weight);
+    --ab-private-type-tracking: var(--ab-type-caption-1-tracking);
+  }
+  .type-caption-2 {
+    --ab-private-type-size: var(--ab-type-caption-2-size);
+    --ab-private-type-leading: var(--ab-type-caption-2-leading);
+    --ab-private-type-weight: var(--ab-type-caption-2-weight);
+    --ab-private-type-tracking: var(--ab-type-caption-2-tracking);
+  }
+  /* The opening paragraph: a step larger than the body, with more room between its lines. */
+  .type-lead {
+    --ab-private-type-size: var(--ab-type-title-3-size);
+    --ab-private-type-leading: var(--ab-leading-normal);
+    --ab-private-type-weight: var(--ab-weight-regular);
+    --ab-private-type-tracking: var(--ab-type-title-3-tracking);
+  }
+
+  /* Titles: the title font, and the style's title character. A title is balanced over its lines. */
+  .type-large-title,
+  .type-title-1,
+  .type-title-2,
+  .type-title-3,
+  .type-headline,
+  .type-headings :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--ab-type-title-font, var(--ab-theme-font-title, inherit));
+    font-size: var(--ab-private-type-size);
+    font-weight: clamp(100, calc(var(--ab-private-type-weight) + var(--ab-type-title-weight-shift, 0)), 900);
+    line-height: calc(var(--ab-private-type-leading) * var(--ab-type-title-leading-scale, 1));
+    letter-spacing: calc((var(--ab-private-type-tracking) + var(--ab-type-title-tracking-shift, 0)) * 1em);
+    text-wrap: balance;
+  }
+  /* Running text: the page's font, and the style's body character. No widow at the end of a paragraph. */
+  .type-body,
+  .type-callout,
+  .type-subheadline,
+  .type-footnote,
+  .type-caption-1,
+  .type-caption-2,
+  .type-lead {
+    font-size: var(--ab-private-type-size);
+    font-weight: clamp(100, calc(var(--ab-private-type-weight) + var(--ab-type-body-weight-shift, 0)), 900);
+    line-height: calc(var(--ab-private-type-leading) * var(--ab-type-body-leading-scale, 1));
+    letter-spacing: calc(var(--ab-private-type-tracking) * 1em);
+    text-wrap: pretty;
+  }
+
+  .type-muted {
+    color: var(--ab-color-muted);
+  }
+  .type-label {
+    font-size: var(--ab-type-footnote-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-type-footnote-leading);
+    letter-spacing: calc(var(--ab-type-label-tracking, 0.01) * 1em);
+    font-variant-caps: var(--ab-type-label-caps, normal);
+  }
+
+  /* Headings in a type-headings part keep the rhythm of the gaps: a heading sits closer to what it opens than to what
+     came before it (Gestalt rule 2). */
+  .type-headings :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: 0 var(--ab-gap-related);
+  }
+  .type-headings :where(* + h2, * + h3) {
+    margin-block-start: var(--ab-gap-section);
+  }
+  .type-headings :where(* + h4, * + h5, * + h6) {
+    margin-block-start: var(--ab-gap-group);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------
+   Proposal 2: the type of each style, shown with After. Each line says what the material asks of the letters.
+   Only fonts Abgin ships (Nunito, for Clay and Jelly) or the system's own (the serif of Skeuo's titles).
+   ------------------------------------------------------------------------------------------------------------------ */
+
+/* Standard: Abgin's tokens as they are, modeled on the system's own text styles. Nothing changes. */
+
+/* Glass: letters over a blurred, moving background lose their thin parts. The body goes one step heavier (medium), as
+   text on glass does on Apple's platforms, and titles open a little so they keep their shape through the blur. */
+[data-type-character="after"] [data-style="glass"] {
+  --ab-type-body-weight-shift: 100;
+  --ab-type-title-tracking-shift: 0.006;
+}
+
+/* Neumorphism: everything is soft, raised from one surface, with little contrast. Heavy black titles fight that, so
+   titles go a step lighter (semibold), open slightly, and all text gets more air between its lines. */
+[data-type-character="after"] [data-style="neumorphism"] {
+  --ab-type-title-weight-shift: -100;
+  --ab-type-title-tracking-shift: 0.008;
+  --ab-type-title-leading-scale: 1.06;
+  --ab-type-body-leading-scale: 1.08;
+}
+
+/* Clay: Nunito, round and thick, like the pieces. At regular weight it looks thin next to them, so the body goes to
+   medium and titles to extra bold, drawn a little tighter. */
+[data-type-character="after"] [data-style="clay"] {
+  --ab-type-body-weight-shift: 100;
+  --ab-type-title-weight-shift: 100;
+  --ab-type-title-tracking-shift: -0.004;
+}
+
+/* Jelly: Nunito too, but bouncy and glossy. Titles go to black (900), tight and close, like candy letters; the body
+   to medium. */
+[data-type-character="after"] [data-style="jelly"] {
+  --ab-type-body-weight-shift: 100;
+  --ab-type-title-weight-shift: 200;
+  --ab-type-title-tracking-shift: -0.01;
+  --ab-type-title-leading-scale: 0.95;
+}
+
+/* Skeuo: real materials, printed and engraved. Titles take the system's serif, as a label on a device or a page in a
+   book would, one step lighter and without the sans's tight spacing; small labels are engraved small capitals, spaced
+   out. The body keeps the sans, a little more open between lines. */
+[data-type-character="after"] [data-style="skeuo"] {
+  --ab-type-title-font: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+  --ab-type-title-weight-shift: -100;
+  --ab-type-title-tracking-shift: 0.012;
+  --ab-type-body-leading-scale: 1.04;
+  --ab-type-label-caps: all-small-caps;
+  --ab-type-label-tracking: 0.06;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------
+   The page around the proposal.
+   ------------------------------------------------------------------------------------------------------------------ */
+
+body {
+  margin: 0;
+}
+
+.ty-page {
+  --ty-aurora:
+    radial-gradient(at 12% 8%, color-mix(in oklab, var(--ab-color-primary) 50%, transparent), transparent 55%),
+    radial-gradient(at 88% 30%, color-mix(in oklab, var(--ab-color-secondary) 40%, transparent), transparent 50%),
+    radial-gradient(at 40% 95%, color-mix(in oklab, var(--ab-color-accent) 40%, transparent), transparent 55%),
+    var(--ab-color-base-200);
+  min-block-size: 100dvh;
+  box-sizing: border-box;
+  padding: var(--ab-gap-group) var(--ab-gap-group) var(--ab-gap-page);
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-font-sans);
+}
+.ty-page[data-style="glass"] {
+  background: var(--ty-aurora);
+  background-attachment: fixed;
+}
+
+.ty-head,
+.ty-main {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+.ty-head {
+  display: grid;
+  gap: var(--ab-gap-group);
+  padding-block-end: var(--ab-gap-section);
+}
+.ty-intro {
+  display: grid;
+  gap: var(--ab-gap-related);
+  max-inline-size: 44rem;
+}
+.ty-intro > *,
+.ty-section-head > *,
+.ty-screen p,
+.ty-screen h3,
+.ty-screen h4,
+.ty-compare p {
+  margin: 0;
+}
+.ty-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+}
+.ty-control-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+/* On a phone the six styles are a strip that scrolls sideways, without a bar under it; the chosen one starts in view. */
+.ty-styles {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ty-main {
+  display: grid;
+  gap: var(--ab-gap-page);
+}
+.ty-section {
+  display: grid;
+  gap: var(--ab-gap-group);
+  min-inline-size: 0;
+}
+.ty-section-head {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  max-inline-size: 44rem;
+}
+
+/* The specimens: the class, the words in it, and what it draws. One column of text, lined up on one edge. */
+.ty-specimens {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ty-specimen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ab-gap-tight);
+  padding-block: var(--ab-gap-group);
+  border-block-end: 1px solid var(--ab-color-separator);
+}
+.ty-specimen:last-child {
+  border-block-end: 0;
+}
+.ty-specimen > * {
+  margin: 0;
+}
+.ty-specimen-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-tight) var(--ab-gap-related);
+  align-items: baseline;
+}
+.ty-specimen-numbers {
+  font-variant-numeric: tabular-nums;
+}
+.ty-page code {
+  white-space: nowrap;
+}
+@media (width >= 48rem) {
+  .ty-specimen {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--ab-gap-group);
+  }
+  .ty-specimen-meta {
+    display: grid;
+    gap: var(--ab-gap-tight);
+  }
+}
+
+/* Headings without and with the class, side by side. */
+.ty-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--ab-gap-section);
+}
+.ty-compare-side {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-related);
+}
+.ty-headings-sample > :first-child {
+  margin-block-start: 0;
+}
+
+.ty-article {
+  margin: 0;
+}
+
+/* The app screen: one phone-wide column on its own surface. */
+.ty-phone {
+  justify-self: start;
+  inline-size: min(100%, 24rem);
+  box-sizing: border-box;
+  padding: var(--ab-gap-group);
+  border: 1px solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+  background: var(--ab-color-base-200);
+}
+.ty-page[data-style="glass"] .ty-phone {
+  background: transparent;
+}
+.ty-screen {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+.ty-screen-head {
+  display: grid;
+  gap: var(--ab-gap-tight);
+}
+.ty-next .card-body {
+  gap: var(--ab-gap-tight);
+}
+.ty-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ab-gap-related);
+  margin-block: var(--ab-gap-related) 0;
+}
+.ty-center {
+  text-align: center;
+}
+
+/* The six styles, each in a region of its own, side by side. */
+.ty-chars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--ab-gap-group);
+}
+/* Each style on its own page color, with its own font, as a page of that style would be; Glass over its light. */
+.ty-char-region {
+  display: grid;
+  padding: var(--ab-gap-group);
+  border-radius: var(--ab-radius-container);
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-font-sans);
+}
+.ty-char-region[data-style="glass"] {
+  background: var(--ty-aurora);
+}
+.ty-char .card-body {
+  gap: var(--ab-gap-related);
+}
+.ty-char p,
+.ty-char h3,
+.ty-char dl {
+  margin: 0;
+}
+.ty-char-sample {
+  display: grid;
+  gap: var(--ab-gap-tight);
+}
+.ty-char-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--ab-gap-tight) var(--ab-gap-group);
+  padding-block-start: var(--ab-gap-related);
+  border-block-start: 1px solid var(--ab-color-separator);
+  font-variant-numeric: tabular-nums;
+}
+.ty-char-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* A setting the proposal changes: in semibold, with what it was beside it, so it shows without color. */
+.ty-changed {
+  font-weight: var(--ab-weight-semibold);
+}
+
+/* A short cross-fade of colors while the look changes; nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .ty-changing,
+  .ty-changing * {
+    transition:
+      background-color var(--ab-duration-normal) var(--ab-ease-standard),
+      color var(--ab-duration-normal) var(--ab-ease-standard);
+  }
+}

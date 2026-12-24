@@ -38,6 +38,7 @@ export default defineConfig({
         gestalt: resolve(import.meta.dirname, "gestalt.html"),
         looks: resolve(import.meta.dirname, "looks.html"),
         theme: resolve(import.meta.dirname, "theme.html"),
+        typography: resolve(import.meta.dirname, "typography.html"),
       },
     },
   },
