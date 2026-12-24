@@ -4,13 +4,25 @@
 
 import themeList from "@abgin/css/themes.json" with { type: "json" };
 import tokenJson from "@abgin/css/tokens.json" with { type: "json" };
-import { formatHex, formatOklch, parseColor, toOklch, type Oklch, type TokenData } from "@abgin/css/theme";
+import {
+  COLOR_FORMATS,
+  formatHex,
+  formatOklch,
+  parseColor,
+  toOklch,
+  writeColor,
+  type ColorFormat,
+  type Oklch,
+  type TokenData,
+} from "@abgin/css/theme";
 import {
   checkThemeFile,
   DEFAULTS,
   resolveThemeFile,
   STYLE_OWN,
   themeFileCss,
+  themeFileIn,
+  writeThemeFile,
   type FieldLook,
   type ResolvedTheme,
   type ThemeFile,
@@ -680,6 +692,43 @@ function syncPanel(): void {
 
 // ---- "Use this theme": the CSS, the file, and the browser call, each to copy or download ----
 
+// The form colors are written in: oklch() as Abgin writes them, or hex or rgb() for a tool that wants those. The theme
+// keeps oklch() inside; the choice changes only what you copy or download, here and in the color picker. The device
+// keeps the choice.
+const FORMAT_STORE = "abgin-theme-builder-format";
+const FORMAT_LINE: Record<ColorFormat, string> = {
+  oklch: "As Abgin writes them, every color as it is",
+  hex: "For tools that take hex; a screen's usual colors only",
+  rgb: "For tools that take rgb(); a screen's usual colors only",
+};
+let format: ColorFormat = ((): ColorFormat => {
+  try {
+    const kept = localStorage.getItem(FORMAT_STORE) as ColorFormat | null;
+    return kept && COLOR_FORMATS.includes(kept) ? kept : "oklch";
+  } catch {
+    return "oklch";
+  }
+})();
+function syncFormat(): void {
+  for (const radio of document.querySelectorAll<HTMLInputElement>(
+    'input[name="tb-format"], input[name="tb-pick-format"]',
+  ))
+    radio.checked = radio.value === format;
+}
+document.addEventListener("change", (event) => {
+  const input = event.target as HTMLInputElement;
+  if (input.name !== "tb-format" && input.name !== "tb-pick-format") return;
+  format = COLOR_FORMATS.includes(input.value as ColorFormat) ? (input.value as ColorFormat) : "oklch";
+  try {
+    localStorage.setItem(FORMAT_STORE, format);
+  } catch {
+    /* A private window forgets it. */
+  }
+  syncFormat();
+  syncPicker();
+  syncUse(tidy(draft));
+});
+
 // Simple, only what you changed, or Advanced, every option ready to edit (theme-export.ts): both make the same theme.
 // The device keeps the choice.
 const KIND_STORE = "abgin-theme-builder-file";
@@ -712,9 +761,8 @@ $("tb-use-kind").addEventListener("change", (event) => {
   }
   syncUse(tidy(draft));
 });
-document.querySelector(".tb-use-tabs .tabs-list")?.addEventListener("click", () => {
-  queueMicrotask(syncKind);
-});
+// The row shows on the tab it is for: watch the CSS tab itself, since the tabs script turns it after a click is heard.
+new MutationObserver(syncKind).observe($("tb-tab-css"), { attributes: true, attributeFilter: ["aria-selected"] });
 
 function syncUse(draftFile: Draft): void {
   const name = draftFile.name;
@@ -727,17 +775,24 @@ function syncUse(draftFile: Draft): void {
       advanced: fileOf("advanced", asFile, tokens, READY_THEMES),
     };
     const sheets = {
-      simple: themeFileCss(both.simple, tokens, { themes: READY_THEMES }),
-      advanced: themeFileCss(both.advanced, tokens, { themes: READY_THEMES }),
+      simple: writeThemeFile(both.simple, tokens, { themes: READY_THEMES, format }),
+      advanced: writeThemeFile(both.advanced, tokens, { themes: READY_THEMES, format }),
     };
-    file = both[kind] as unknown as Draft;
-    css = sheets[kind];
-    sameCss = sheets.simple === sheets.advanced;
+    const written = themeFileIn(both[kind], format);
+    file = written.file as unknown as Draft;
+    css = sheets[kind].css;
+    sameCss = sheets.simple.css === sheets.advanced.css;
+    formatLine(
+      sheets[kind].moved.length + written.moved.length > 0 ? sheets[kind].moved.concat(written.moved) : [],
+      sheets[kind].unreadable.length,
+    );
   } catch {
     /* A theme with a problem gives the file as it is; the readability line says what is wrong. */
     sameCss = true;
+    formatLine([], 0);
   }
   syncKind();
+  syncFormat();
   const json = JSON.stringify({ $schema: "./node_modules/@abgin/css/dist/theme.schema.json", ...file }, null, 2);
   const js = `import { applyTheme } from "@abgin/css/theme-file";
 import tokens from "@abgin/css/tokens.json" with { type: "json" };${
@@ -755,6 +810,16 @@ document.documentElement.dataset.theme = "${name}";`;
   fill("css", css, `${name}.css`, "text/css", "CSS");
   fill("json", json, `${name}.theme.json`, "application/json", "JSON");
   fill("js", js, `${name}.js`, "text/javascript", "JavaScript");
+}
+/** What the form says, and which colors it could not show as they are. */
+function formatLine(moved: readonly { from: string }[], unreadable: number): void {
+  const colors = new Set(moved.map((note) => note.from)).size;
+  const lost =
+    colors === 0
+      ? ""
+      : ` ${String(colors)} ${colors === 1 ? "color is" : "colors are"} past what hex and rgb() can show, so ${colors === 1 ? "it shows" : "they show"} a little less strong.`;
+  const hard = unreadable ? " Some text then reads under 4.5:1: keep oklch() for those." : "";
+  $("tb-use-format-line").textContent = `${FORMAT_LINE[format]}.${format === "oklch" ? "" : lost + hard}`;
 }
 const camel = (name: string): string => name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
 const downloads = new Map<string, { text: string; file: string; type: string }>();
@@ -810,7 +875,15 @@ picker.innerHTML = `
   <div class="field">
     <label class="field-label" for="tb-pick-code">Code</label>
     <input class="input input-sm tb-pick-code" id="tb-pick-code" dir="ltr" spellcheck="false" autocomplete="off" aria-describedby="tb-pick-code-help" />
-    <p class="field-help tb-dial-help" id="tb-pick-code-help">Paste a color from anywhere, a hex too: it becomes oklch().</p>
+    <p class="field-help tb-dial-help" id="tb-pick-code-help">Paste a color from anywhere, as oklch(), hex or rgb(). The theme keeps it as oklch().</p>
+  </div>
+  <div class="tb-pick-format">
+    <fieldset class="segmented segmented-xs" aria-label="Show the code as">
+      <label class="segmented-item"><input type="radio" name="tb-pick-format" value="oklch" />OKLCH</label>
+      <label class="segmented-item"><input type="radio" name="tb-pick-format" value="hex" />Hex</label>
+      <label class="segmented-item"><input type="radio" name="tb-pick-format" value="rgb" />RGB</label>
+    </fieldset>
+    <button type="button" class="btn btn-xs btn-outline btn-copy" id="tb-pick-copy" data-copy-from="tb-pick-code"><span data-icon="copy-01" aria-hidden="true"></span><span class="btn-say"><span>Copy</span><span data-say="done" aria-hidden="true">Copied</span></span></button>
   </div>
   <p class="tb-pick-note" id="tb-pick-note" role="status" hidden>
     <span>A screen can't show this color, so it shows the nearest one.</span>
@@ -871,9 +944,15 @@ function syncPicker(): void {
   );
   const code = $("tb-pick-code") as HTMLInputElement;
   if (document.activeElement !== code) {
-    code.value = shown && /^oklch\(/i.test(shown) ? shown : formatOklch(color);
+    code.value =
+      format !== "oklch"
+        ? writeColor(color, format).text
+        : shown && /^oklch\(/i.test(shown)
+          ? shown
+          : formatOklch(color);
     code.removeAttribute("aria-invalid");
   }
+  syncFormat();
   $("tb-pick-note").hidden = fit(color).c >= color.c - 0.002;
 }
 
@@ -993,10 +1072,10 @@ body.addEventListener("change", (event) => {
   }
   if (input.id === "tb-pick-code") {
     if (toOklch(input.value)) {
-      const given = draft[mode];
-      if (given && picking) input.value = given[picking] ?? input.value;
+      input.blur();
       remember();
       render();
+      syncPicker();
     } else input.setAttribute("aria-invalid", "true");
     return;
   }
@@ -1266,5 +1345,8 @@ render();
 drawHugeicons(document);
 const scope = createScope();
 const said = createAnnouncer(scope);
-mountClipboard(document, scope);
+// The picker's code is in a field: the copy button copies its value.
+mountClipboard(document, scope, {
+  getText: (trigger) => (trigger.id === "tb-pick-copy" ? ($("tb-pick-code") as HTMLInputElement).value : undefined),
+});
 void autoInit(scope);

@@ -77,20 +77,32 @@
         <div class="modal-box tb-use-box">
           <h2 class="modal-title" id="tb-use-title">Use this theme</h2>
           <div class="modal-body tb-use-body">
-            <div class="tb-use-kind" id="tb-use-kind">
-              <fieldset
-                class="segmented segmented-sm"
-                aria-label="How much the file says"
-                aria-describedby="tb-use-kind-line"
-              >
-                <label class="segmented-item"
-                  ><input type="radio" name="tb-use-kind" value="simple" checked />Simple mode</label
+            <div class="tb-use-choices">
+              <div class="tb-use-kind" id="tb-use-kind">
+                <fieldset
+                  class="segmented segmented-sm"
+                  aria-label="How much the file says"
+                  aria-describedby="tb-use-kind-line"
                 >
-                <label class="segmented-item"
-                  ><input type="radio" name="tb-use-kind" value="advanced" />Advanced mode</label
-                >
-              </fieldset>
-              <p class="tb-use-kind-line" id="tb-use-kind-line">Only what you changed</p>
+                  <label class="segmented-item"
+                    ><input type="radio" name="tb-use-kind" value="simple" checked />Simple mode</label
+                  >
+                  <label class="segmented-item"
+                    ><input type="radio" name="tb-use-kind" value="advanced" />Advanced mode</label
+                  >
+                </fieldset>
+                <p class="tb-use-kind-line" id="tb-use-kind-line">Only what you changed</p>
+              </div>
+              <div class="tb-use-kind" id="tb-use-format">
+                <fieldset class="segmented segmented-sm" aria-label="Colors as" aria-describedby="tb-use-format-line">
+                  <label class="segmented-item"
+                    ><input type="radio" name="tb-format" value="oklch" checked />OKLCH</label
+                  >
+                  <label class="segmented-item"><input type="radio" name="tb-format" value="hex" />Hex</label>
+                  <label class="segmented-item"><input type="radio" name="tb-format" value="rgb" />RGB</label>
+                </fieldset>
+                <p class="tb-use-kind-line" id="tb-use-format-line">As Abgin writes them, every color as it is.</p>
+              </div>
             </div>
             <p class="tb-use-line" id="tb-use-line"></p>
             <p class="tb-use-note" id="tb-use-note"></p>

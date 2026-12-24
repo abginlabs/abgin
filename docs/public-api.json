@@ -313,7 +313,10 @@
         ],
         "./theme": [
           "BORDER_STRONG",
+          "COLOR_FORMATS",
+          "ColorFormat",
           "ColorName",
+          "ColorNote",
           "ContrastCheck",
           "DEFAULT_CHOICES",
           "DENSITY_STEP",
@@ -336,7 +339,10 @@
           "ThemeRules",
           "ThemeScheme",
           "TokenData",
+          "WrittenColor",
+          "WrittenCss",
           "changedRoles",
+          "colorProblem",
           "createTheme",
           "darkContent",
           "deriveTheme",
@@ -350,11 +356,14 @@
           "narrowDeclarations",
           "oklchProblem",
           "parseColor",
+          "readColor",
           "regray",
           "resolveScheme",
           "themeCss",
           "themeRules",
-          "toOklch"
+          "toOklch",
+          "writeColor",
+          "writeCssColors"
         ],
         "./theme-file": [
           "ApplyThemeOptions",
@@ -389,7 +398,9 @@
           "remOf",
           "resolveThemeFile",
           "themeFileCss",
-          "themeFromFile"
+          "themeFileIn",
+          "themeFromFile",
+          "writeThemeFile"
         ]
       }
     },
