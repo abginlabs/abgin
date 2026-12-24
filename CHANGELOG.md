@@ -195,6 +195,8 @@
   with `@abgin/css/theme` or the theme builder to get this. Plain text in the region takes the theme's color too.
 - With the dark theme and a style on one element, a Standard region inside has dark shadows again, not light ones.
 - Skeuo, Clay and Jelly paint the round box of a dialog, not the square around it: no more light corners.
+- In Jelly, the light pooled at the bottom of a button and its lighter lower end start under the letters, in any
+  font, so light words on a dark button keep 4.5:1. The pool sits a little lower than before.
 
 ### Text classes and the type of each style
 
