@@ -205,6 +205,7 @@ a look of your own. Without a look class each control keeps the values of the bo
 | `--ab-field-glow` | `9%` | How strong the light is that spreads in the field on focus |
 | `--ab-field-notch` | `0` | `1` opens a gap in the edge for a label inside |
 | `--ab-field-text-halo`, `--ab-field-text-quiet` | none | The halo and the quiet ink of text that stands on the page itself, in a look with no fill |
+| `--ab-field-font` | not set | The font of what is typed in a field. Without it a field takes the theme's text font, then the style's, then `--ab-font-field` |
 | `--ab-field-cell`, `--ab-field-cell-edge`, `--ab-field-cell-sink`, `--ab-field-cell-cast` | the fill, the strong border color, `0px`, none | The boxes of a code entry: their fill, edge, depth, and shadow |
 | `--ab-field-x` | the middle | Where the light starts. `@abgin/ui/field` sets it to the point where the field was touched |
 
