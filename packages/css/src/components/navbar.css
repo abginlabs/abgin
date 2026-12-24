@@ -21,7 +21,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--ab-gap-related) var(--ab-navbar-gap);
+    /* In a narrow bar, where the list becomes a menu (below 40rem, as in the container query below), the logo, the
+       menu button and the end stand a related gap apart instead of a group's, so they keep to one row on a phone. A
+       percentage of a gap is the bar's own width, so the step falls where the container query's does. */
+    --ab-private-navbar-narrow: 40rem;
+    gap: var(--ab-gap-related)
+      clamp(
+        min(var(--ab-gap-related), var(--ab-navbar-gap)),
+        (100% - var(--ab-private-navbar-narrow)) * 1000 + var(--ab-navbar-gap),
+        var(--ab-navbar-gap)
+      );
     min-inline-size: 0;
     min-block-size: var(--ab-navbar-height);
     padding-block: calc(var(--ab-space) * 2);
