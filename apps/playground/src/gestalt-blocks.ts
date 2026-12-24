@@ -887,7 +887,7 @@ const orders = (id: string, count: number, has: Orders = {}): string => {
   const tools = `<div class="data-table-tools" hidden>
     <form class="search search-sm" role="search"><span class="search-icon" data-icon="search"></span>
       <input class="search-input" type="search" placeholder="Search orders" aria-label="Search orders">
-      <button class="search-clear" type="reset" aria-label="Clear search"><span data-icon="clear"></span></button></form>
+      <button class="search-clear" type="reset" aria-label="Clear search"></button></form>
     <select class="select select-sm" data-column="status" aria-label="Status"><option value="">Any status</option><option>Paid</option><option>Waiting</option><option>Late</option></select>${
       has.arrange
         ? `<div class="data-table-actions"><div class="dropdown"><button type="button" class="btn btn-ghost btn-sm" popovertarget="${id}-columns" aria-haspopup="menu">Columns</button><div class="dropdown-menu data-table-columns" popover id="${id}-columns" role="menu" aria-label="Columns"></div></div></div>`

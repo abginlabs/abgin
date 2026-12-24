@@ -107,7 +107,7 @@
     appearance: none;
   }
 
-  /* Clear: a small filled circle with a cross, only while there is text. */
+  /* Clear: a small filled circle with a cross, only while there is text. Left empty, the button draws it. */
   .search-clear {
     --ab-icon-size: 1.1em;
     /* As big as the field leaves room for inside its inset; the press reaches past it to the edges of the field. */
@@ -139,6 +139,13 @@
     position: absolute;
     inset: calc(var(--ab-private-field-inset) * -1);
   }
+  /* An empty clear button shows the clear mark every part shares (shared/clear.css), as the input group's does. */
+  .search-clear:where(:empty)::before {
+    content: "";
+    inline-size: var(--ab-icon-size);
+    block-size: var(--ab-icon-size);
+  }
+  /* @include clear {.search-clear:where(:empty)::before} */
   .search-clear > :where(svg, img) {
     inline-size: var(--ab-icon-size);
     block-size: var(--ab-icon-size);
