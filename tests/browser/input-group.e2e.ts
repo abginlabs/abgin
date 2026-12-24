@@ -258,7 +258,7 @@ test("the label inside moves up while there is text or the focus", async ({ page
   await expect(page.getByLabel("Full name")).toHaveValue("Mina");
 });
 
-test("each rule of a password gets its check, and the bar fills up", async ({ page }) => {
+test("each rule of a password gets its check, and the progress fills up", async ({ page }) => {
   await open(
     page,
     SHEETS,
@@ -270,13 +270,22 @@ test("each rule of a password gets its check, and the bar fills up", async ({ pa
   const rules = page.locator("#rules");
   const met = (): Promise<boolean[]> =>
     rules.locator("li").evaluateAll((all) => all.map((el) => el.dataset["met"] !== undefined));
+  // The bar is a real progress, before the list: named, and how many rules are met.
+  const bar = page.getByRole("progressbar", { name: "Strength" });
+  expect(await bar.evaluate((el) => el.nextElementSibling?.id)).toBe("rules");
   expect(await met()).toEqual([false, false, false]);
   await expect(rules).toHaveAttribute("data-level", "weak");
+  await expect(bar).toHaveClass(/\bprogress-error\b/);
+  expect(await bar.evaluate((el: HTMLProgressElement) => [el.value, el.max])).toEqual([0, 3]);
   await page.locator("#pass").fill("É7");
   expect(await met()).toEqual([false, true, true]);
   await expect(rules).toHaveAttribute("data-level", "fair");
+  await expect(bar).toHaveClass(/\bprogress-warning\b/);
+  await expect(bar).toHaveAttribute("aria-valuetext", "2 / 3");
   await page.locator("#pass").fill("École-77");
   await expect(rules).toHaveAttribute("data-level", "strong");
+  await expect(bar).toHaveClass(/\bprogress-success\b/);
+  await expect(bar).not.toHaveClass(/\bprogress-warning\b/);
   await page.locator("#pass").fill("");
   expect(await met()).toEqual([false, false, false]);
 });

@@ -229,6 +229,9 @@
   - `@abgin/ui/file-input` writes the upload bar as a `progress` and the remove button as a `btn`;
     `--ab-file-input-progress` is gone. "Load more" under a combobox select is a `btn`.
   - An empty `search-clear` button draws the clear mark itself, so it needs no SVG inside.
+  - `@abgin/ui/input-rules` writes the strength bar over the rules as a `progress` (`input-strength`), in the color
+    of danger, warning or success; the input group requires the progress. Name it with `data-strength`.
+    `--ab-private-input-group-part` is gone.
 - The marks that have no element of their own are drawn once, in `packages/css/src/shared`: the busy ring, the
   chevron that turns, the check, the cross, the clear mark, the magnifier and the grabber of a sheet. Each part keeps
   its size; the chevrons share one stroke, and the checks one drawing. A busy button can hold any spinner kind.

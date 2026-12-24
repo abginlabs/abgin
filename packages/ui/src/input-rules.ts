@@ -1,7 +1,9 @@
 // What a password needs: `<ul class="input-rules">` with a `<li data-pattern="\d">` for each rule, in the `.field` of its
-// input. A rule gets its check once the text matches its pattern, and the bar over the rules fills up. It only shows: the
-// `pattern` and `minlength` of the input, and the server, decide. A screen reader hears a rule when it is met, after the
-// word in `data-done`.
+// input. A rule gets its check once the text matches its pattern, and a progress over the rules (`progress input-strength`,
+// which this writes) fills up, in the color of danger, warning or success. It only shows: the `pattern` and `minlength`
+// of the input, and the server, decide. A screen reader hears a rule when it is met, after the word in `data-done`; the
+// progress is named by `data-strength` ("Strength" without it) and says how many rules are met when someone goes to it,
+// not on every letter.
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
@@ -21,6 +23,12 @@ export const inputRules: Behavior = /* @__PURE__ */ defineBehavior({
     if (!element.matches(`.${prefix}input-rules`) || !found || !rules.length) return;
     const input = found;
     const announcer = createAnnouncer(scope, doc.body);
+    const progress = doc.createElement("progress");
+    progress.className = `${prefix}progress ${prefix}input-strength`;
+    progress.max = rules.length;
+    progress.setAttribute("aria-label", element.dataset["strength"] ?? "Strength");
+    element.before(progress);
+    const TONES = { weak: "error", fair: "warning", strong: "success" } as const;
 
     const update = (): void => {
       const news: string[] = [];
@@ -35,8 +43,12 @@ export const inputRules: Behavior = /* @__PURE__ */ defineBehavior({
         item.dataset["met"] = "";
       }
       const part = met / rules.length;
-      element.style.setProperty("--ab-private-input-group-part", String(part));
-      element.dataset["level"] = part === 1 ? "strong" : part >= 0.5 ? "fair" : "weak";
+      const level = part === 1 ? "strong" : part >= 0.5 ? "fair" : "weak";
+      element.dataset["level"] = level;
+      progress.value = met;
+      progress.setAttribute("aria-valuetext", `${String(met)} / ${String(rules.length)}`);
+      for (const [each, tone] of Object.entries(TONES))
+        progress.classList.toggle(`${prefix}progress-${tone}`, each === level);
       if (news.length && doc.activeElement === input)
         announcer.announce(`${element.dataset["done"] ?? "Done"}: ${news.join(", ")}`);
     };
@@ -44,7 +56,7 @@ export const inputRules: Behavior = /* @__PURE__ */ defineBehavior({
     scope.listen(input, "change", update);
     update();
     scope.onDispose(() => {
-      element.style.removeProperty("--ab-private-input-group-part");
+      progress.remove();
       delete element.dataset["level"];
       for (const [item] of rules) delete item.dataset["met"];
     });

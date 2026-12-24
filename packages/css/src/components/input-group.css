@@ -669,11 +669,13 @@
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-error), var(--ab-color-error));
   }
 
-  /* What a password needs: a bar that fills up, and the rules, which get their check while you type. */
+  /* What a password needs: a progress that fills up (progress.css, written by @abgin/ui/input-rules), and the rules,
+     which get their check while you type. The progress is as thin as the bar it replaced and stands in the field's own
+     gap, as near the field as the rules are to it. */
+  .progress.input-strength {
+    --ab-progress-size: var(--ab-space);
+  }
   .input-rules {
-    --ab-private-input-group-part: 0;
-    --ab-private-input-group-tone: var(--ab-color-error);
-
     display: grid;
     gap: var(--ab-gap-tight);
     margin: 0;
@@ -682,26 +684,6 @@
     font-size: var(--ab-text-sm);
     line-height: var(--ab-leading-normal);
     list-style: none;
-  }
-  .input-rules[data-level="fair"] {
-    --ab-private-input-group-tone: var(--ab-color-warning);
-  }
-  .input-rules[data-level="strong"] {
-    --ab-private-input-group-tone: var(--ab-color-success);
-  }
-  .input-rules::before,
-  .input-rules::after {
-    grid-area: 1 / 1;
-    block-size: var(--ab-space);
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-color-base-300);
-    content: "";
-  }
-  .input-rules::after {
-    background-color: var(--ab-private-input-group-tone);
-    transform-origin: calc(50% - 50% * var(--ab-direction-sign)) 50%;
-    scale: var(--ab-private-input-group-part) 1;
-    transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
   /* They start where the text of the field starts, as a hint does. */
   .input-rules > li {
