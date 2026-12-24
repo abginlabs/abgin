@@ -1,5 +1,5 @@
-/* Abgin Move, step 1: the area and the objects in it. An object stands at --ab-move-x and --ab-move-y from the area's
-   inline start and top, with translate, so it is in its place before the script runs and moves without layout. The look of
+/* Abgin Move: the area and the objects in it. An object stands at --ab-move-x and --ab-move-y from the area's
+   inline start and top, so it is in its place before the script runs. The look of
    a lifted, picked or locked object comes from the style it is in: the raised shadow of an overlay, the ring of a chosen
    tile. No colors of its own; lines in px, the rest in tokens. */
 
@@ -10,13 +10,17 @@
   overflow: clip;
 }
 
-.move-area > :where([data-move], .move-ghost, .move-box) {
+/* The place is set with the inline-start and top insets, not translate: components use translate and transform for their
+   own press and hover, and some animate them, which would carry an object's place along. Inline-start follows the
+   direction by itself. */
+.move-area > :where([data-move], .move-ghost, .move-box, .move-guide) {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  inset-block-start: var(--ab-move-y, 0);
+  inset-inline-start: var(--ab-move-x, 0);
   box-sizing: border-box;
   margin: 0;
-  translate: calc(var(--ab-move-x, 0px) * var(--ab-direction-sign, 1)) var(--ab-move-y, 0);
+  /* An object without a width of its own keeps the width it would have at the start, wherever it stands. */
+  margin-inline-end: calc(var(--ab-move-x, 0px) * -1);
 }
 
 .move-area > [data-move] {
@@ -78,6 +82,138 @@
   }
 }
 
+/* Swap: the object it would change places with sinks a little and gets a dashed line, and an outline shows where it
+   will go. */
+.move-area > [data-move][data-move-swap] {
+  outline: calc(var(--ab-border-width) * 2) dashed var(--ab-color-primary);
+  outline-offset: var(--ab-focus-offset);
+  scale: 0.97;
+  transition: scale calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard);
+}
+
+.move-ghost[data-move-swap-mark] {
+  z-index: 300000;
+  border: calc(var(--ab-border-width) * 2) dashed var(--ab-color-primary);
+  background: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
+}
+
+/* A size of its own, once it was resized. */
+.move-area > [data-move][data-move-sized] {
+  inline-size: var(--ab-move-width);
+  block-size: var(--ab-move-height);
+}
+.move-area[data-move-resizing] {
+  user-select: none;
+}
+
+/* The grips that resize an object: easy to hit, wider on a touch screen, drawn only as small marks at the corners of a
+   picked object, or of one under the mouse. */
+.move-grip {
+  --ab-private-grip-edge: calc(var(--ab-target-min) / 3);
+  --ab-private-grip-corner: calc(var(--ab-target-min) / 2);
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+@media (pointer: coarse) {
+  .move-grip {
+    --ab-private-grip-edge: var(--ab-target-min);
+    --ab-private-grip-corner: var(--ab-target-coarse);
+  }
+  /* On a touch screen an object is picked first, so a finger on its edge still picks or drags it. */
+  [data-move]:not([data-move-picked]) > .move-grip {
+    pointer-events: none;
+  }
+}
+.move-grip:is([data-move-grip="start"], [data-move-grip="end"]) {
+  inset-block: calc(var(--ab-private-grip-corner) / 2);
+  inline-size: var(--ab-private-grip-edge);
+  cursor: ew-resize;
+}
+.move-grip[data-move-grip="start"] {
+  inset-inline-start: calc(var(--ab-private-grip-edge) / -2);
+}
+.move-grip[data-move-grip="end"] {
+  inset-inline-end: calc(var(--ab-private-grip-edge) / -2);
+}
+.move-grip:is([data-move-grip="top"], [data-move-grip="bottom"]) {
+  inset-inline: calc(var(--ab-private-grip-corner) / 2);
+  block-size: var(--ab-private-grip-edge);
+  cursor: ns-resize;
+}
+.move-grip[data-move-grip="top"] {
+  inset-block-start: calc(var(--ab-private-grip-edge) / -2);
+}
+.move-grip[data-move-grip="bottom"] {
+  inset-block-end: calc(var(--ab-private-grip-edge) / -2);
+}
+.move-grip[data-move-grip*="-"] {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ab-private-grip-corner);
+  block-size: var(--ab-private-grip-corner);
+}
+.move-grip[data-move-grip^="top-"] {
+  inset-block-start: calc(var(--ab-private-grip-corner) / -2);
+}
+.move-grip[data-move-grip^="bottom-"] {
+  inset-block-end: calc(var(--ab-private-grip-corner) / -2);
+}
+.move-grip[data-move-grip$="-start"] {
+  inset-inline-start: calc(var(--ab-private-grip-corner) / -2);
+}
+.move-grip[data-move-grip$="-end"] {
+  inset-inline-end: calc(var(--ab-private-grip-corner) / -2);
+}
+.move-grip:is([data-move-grip="top-start"], [data-move-grip="bottom-end"]) {
+  cursor: nwse-resize;
+}
+.move-grip:is([data-move-grip="top-end"], [data-move-grip="bottom-start"]) {
+  cursor: nesw-resize;
+}
+.move-grip:is([data-move-grip="top-start"], [data-move-grip="bottom-end"]):dir(rtl) {
+  cursor: nesw-resize;
+}
+.move-grip:is([data-move-grip="top-end"], [data-move-grip="bottom-start"]):dir(rtl) {
+  cursor: nwse-resize;
+}
+/* The corner marks: small and quiet, the surface with a line of the main color. */
+.move-grip[data-move-grip*="-"]::after {
+  content: "";
+  box-sizing: border-box;
+  inline-size: calc(var(--ab-target-min) / 3);
+  block-size: calc(var(--ab-target-min) / 3);
+  border: var(--ab-border-width) solid var(--ab-color-primary);
+  border-radius: 0.125rem;
+  background: var(--ab-color-base-100);
+  opacity: 0;
+  transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard);
+}
+[data-move][data-move-picked] > .move-grip::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  [data-move]:hover > .move-grip::after {
+    opacity: 1;
+  }
+}
+[data-move][data-move-locked] > .move-grip {
+  display: none;
+}
+
+/* The lines a snap lines objects up on: thin, in the main color. */
+.move-guide {
+  z-index: 300001;
+  background: var(--ab-color-primary);
+  pointer-events: none;
+}
+.move-guide[data-axis="x"] {
+  inline-size: var(--ab-border-width);
+}
+.move-guide[data-axis="y"] {
+  block-size: var(--ab-border-width);
+}
+
 /* The box that picks several. */
 .move-box {
   z-index: 300000;
@@ -97,7 +233,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .move-area > [data-move] {
+  .move-area > [data-move],
+  .move-area > [data-move][data-move-swap] {
     scale: none;
   }
 }
