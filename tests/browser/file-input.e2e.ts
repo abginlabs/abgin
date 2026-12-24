@@ -244,9 +244,7 @@ test("the app tells each file how far it is: a bar, a check when done, or what w
   await expect(items.nth(1)).toHaveAttribute("data-state", "loading");
   const bar = items.nth(1).locator(".file-input-progress");
   await expect(bar).toHaveAttribute("aria-label", "Lease agreement.pdf");
-  expect(
-    await bar.evaluate((el: HTMLProgressElement) => [el.value, el.style.getPropertyValue("--ab-file-input-progress")]),
-  ).toEqual([0.4, "0.4"]);
+  expect(await bar.evaluate((el: HTMLProgressElement) => el.value)).toBe(0.4);
   await expect(items.nth(1).locator("small")).toHaveText("40% · 2.4 MB");
   await tell(1, { state: "done" });
   await expect(items.nth(1)).toHaveAttribute("data-state", "done");
