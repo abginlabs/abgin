@@ -9,7 +9,7 @@
 // A right click on an object that isn't picked picks it first; on a picked one it keeps the group, and opens the group's
 // menu when there are several. On the empty area it opens the area's menu. On a touch screen, a finger that rests on an
 // object and lets go without moving opens its menu; one that rests and then moves drags, as before. The page decides
-// what the items are: the area sends abgin:move-menu-open before a menu opens, so the page can change an item's words,
+// what the items are, and an object can name a menu of its own in data-move-menu: the area sends abgin:move-menu-open before a menu opens, so the page can change an item's words,
 // and abgin:move-menu with the item's data-move-action and the objects when one is chosen. ./arrange.ts has the actions.
 
 import { contextMenu, openContextMenu } from "@abgin/ui/context-menu";
@@ -63,8 +63,10 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
     const ctrl: MoveArea = found;
     let keyed = -Infinity;
 
-    const menuFor = (kind: MenuKind): HTMLElement | null => {
-      const id = area.getAttribute(`data-move-menu-${kind}`);
+    /** An object may name a menu of its own in data-move-menu, as a window does. */
+    const menuFor = (kind: MenuKind, item?: MoveItem | null): HTMLElement | null => {
+      const own = kind === "object" ? item?.el.dataset["moveMenu"] : undefined;
+      const id = own ?? area.getAttribute(`data-move-menu-${kind}`);
       return id ? doc.getElementById(id) : null;
     };
 
@@ -78,7 +80,7 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
         objects = picked.length > 1 ? [...picked] : [item];
         kind = objects.length > 1 ? "group" : "object";
       }
-      const menu = menuFor(kind);
+      const menu = menuFor(kind, item);
       if (!menu?.id) return false;
       const elements = objects.map((o) => o.el);
       const detail: MenuOpenDetail = { kind, menu, objects: elements };
@@ -97,7 +99,9 @@ export const moveMenu: Behavior = /* @__PURE__ */ defineBehavior({
 
     // A finger that rested and let go: open it once the touch is over, so the end of it doesn't close the menu again.
     ctrl.hooks.held = (item, at) => {
-      if (!menuFor(item ? (ctrl.picked().length > 1 && ctrl.picked().includes(item) ? "group" : "object") : "area"))
+      if (
+        !menuFor(item ? (ctrl.picked().length > 1 && ctrl.picked().includes(item) ? "group" : "object") : "area", item)
+      )
         return false;
       setTimeout(() => open(item, item ? undefined : at));
       return true;
