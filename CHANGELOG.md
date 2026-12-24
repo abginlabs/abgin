@@ -209,6 +209,32 @@
 - The empty state's title and the alert dialog's title follow the style's title weight and line height. In
   Neumorphism they are a few pixels taller, in Jelly a few pixels shorter.
 - Text in Arabic script has no letter spacing in the text classes, in any style.
+- The titles inside components follow the style's type too: dialogs and sheets, cards, empty states, heroes, app bars,
+  the calendar, the data table, the timeline, toasts and the headings of groups, through one shared title
+  (`shared/title.css`).
+- `screen-grouped` lays a screen out as grouped lists and cards on a tinted ground, as a phone's settings do, in light
+  and dark.
+
+### Components inside components
+
+- A component that needs something Abgin already has now uses that component, so it takes its look in every style. To
+  move, change the markup:
+  - The badge of a tab bar item is an indicator: `<span class="indicator-item tabbar-badge">`. The tokens
+    `--ab-tabbar-badge-*` are gone; the indicator's own tokens size and color it.
+  - The dot on a button is an indicator: `<span class="indicator-item btn-dot"></span>`. `--ab-btn-dot-color` and
+    `--ab-btn-dot-ring` are gone.
+  - The key on a button is a key cap: `<kbd class="kbd btn-kbd">`, and a key in a command row is a `<kbd class="kbd">`.
+  - `@abgin/ui/combobox` writes the picture of an option as an `avatar` (`combobox-picture`); the `combobox-avatar`
+    part is gone.
+  - `@abgin/ui/file-input` writes the upload bar as a `progress` and the remove button as a `btn`;
+    `--ab-file-input-progress` is gone. "Load more" under a combobox select is a `btn`.
+  - An empty `search-clear` button draws the clear mark itself, so it needs no SVG inside.
+- The marks that have no element of their own are drawn once, in `packages/css/src/shared`: the busy ring, the
+  chevron that turns, the check, the cross, the clear mark, the magnifier and the grabber of a sheet. Each part keeps
+  its size; the chevrons share one stroke, and the checks one drawing. A busy button can hold any spinner kind.
+- `node tools/check-drawings.ts`, part of the lint, refuses a mark drawn by hand in a component or a style. The few that
+  belong to their part are listed, each with the reason, in `tools/drawing-exceptions.json`.
+- A small select or combobox keeps the tight gap between its text and its arrow.
 
 ### The light keeps still
 

@@ -85,6 +85,9 @@ Each style sets the type that suits its material, as described in
 serif titles and small-capital labels, and so on. The classes follow it with nothing more to do. A theme's own font
 still wins over a style's.
 
+The titles inside components follow it too, with no class: the title of a dialog, a sheet, a card, an empty state, a
+hero or an app bar, the month of a calendar, and the headings of groups.
+
 ## Other languages
 
 Letter spacing pulls apart the joined letters of Arabic script, so text in Arabic, Persian, Urdu, Pashto, Sindhi,
