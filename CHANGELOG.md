@@ -53,8 +53,8 @@ table of search and replace.
 - Breadcrumbs take icons, a Home icon alone, another separator (`breadcrumbs-slash`, `breadcrumbs-dot`) and the end
   side (`breadcrumbs-end`).
 - The floating button opens four more ways, with `fab-openings.css`: a quarter circle, a half circle, a row and a
-  button that grows into a panel (`fab-quarter`, `fab-half`, `fab-row`, `fab-morph`). Its actions can show their words, and a second press
-  closes the dial.
+  button that grows into a panel (`fab-quarter`, `fab-half`, `fab-row`, `fab-morph`). Its actions can show their
+  words, and a second press closes the dial.
 - Spinner kinds in `spinner-kinds.css`: dots, bars, pulse, orbit and morph. A progress without a value runs a rounded
   piece that eases in and out.
 - The status says more: words beside it, a pill, five sizes and the colors, and five motions in `status-motion.css`.
