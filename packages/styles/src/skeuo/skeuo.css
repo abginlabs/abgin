@@ -37,7 +37,7 @@
     --sk-cut-ink: light-dark(oklch(32% 0.02 270), oklch(10% 0.02 278));
     /* How much a color anodises metal (an avatar) in the dark: a little less with a theme that isn't Skeuo's, so its
        engraved letters still read on it. */
-    --sk-anodise-dark: 19%;
+    --sk-anodise-dark: 13%;
     --sk-chassis-top: light-dark(
       color-mix(in oklab, var(--ab-color-base-100), oklch(100% 0 0) 30%),
       color-mix(in oklab, var(--ab-color-base-100), var(--ab-color-base-content) 2%)
