@@ -43,7 +43,8 @@
     background-color: var(--ab-indicator-item-fill, var(--ab-indicator-color, var(--ab-color-error)));
     box-shadow: var(--ab-indicator-item-depth, 0 0 0 var(--ab-indicator-ring-width) var(--ab-indicator-ring));
     color: var(--ab-indicator-content, var(--ab-color-error-content));
-    font: var(--ab-weight-semibold) calc(var(--ab-indicator-size) * 0.65) / 1 var(--ab-font-sans);
+    font: var(--ab-weight-semibold) max(var(--ab-text-min), calc(var(--ab-indicator-size) * 0.65)) / 1
+      var(--ab-font-sans);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     /* 99+ keeps its plus sign at the end in a right-to-left page. */

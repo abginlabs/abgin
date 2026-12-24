@@ -41,7 +41,7 @@
 
   /* Sizes follow the small text styles: md is the caption a tooltip has always had. */
   .tooltip-xs {
-    --ab-tooltip-font-size: 0.625rem;
+    --ab-tooltip-font-size: var(--ab-text-min);
     --ab-tooltip-padding-block: calc(var(--ab-space) * 0.5);
     --ab-tooltip-padding-inline: calc(var(--ab-space) * 1.5);
   }

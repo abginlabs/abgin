@@ -3883,6 +3883,7 @@
     "--ab-text-halo",
     "--ab-text-lg",
     "--ab-text-md",
+    "--ab-text-min",
     "--ab-text-sm",
     "--ab-text-xl",
     "--ab-text-xs",

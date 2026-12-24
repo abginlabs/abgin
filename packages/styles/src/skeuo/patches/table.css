@@ -11,7 +11,7 @@
   }
   [data-style="skeuo"] .table > thead > tr > * {
     --ab-table-cell-fill: var(--sk-well);
-    font-size: 0.86em;
+    font-size: max(var(--ab-text-min), 0.86em);
     --ab-table-cell-tracking: 0.08em;
     text-transform: uppercase;
     --ab-table-cell-ink-shadow: var(--sk-engrave);

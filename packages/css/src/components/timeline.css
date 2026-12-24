@@ -19,6 +19,7 @@
     --ab-timeline-line: var(--ab-connector-width);
     --ab-timeline-gap: var(--ab-gap-group);
     --ab-timeline-font-size: var(--ab-text-md);
+    --ab-private-timeline-time: 0.8333em;
 
     margin: 0;
     padding: 0;
@@ -117,7 +118,8 @@
   .timeline > li > time {
     order: -1;
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
-    font-size: smaller;
+    /* A step smaller, as `smaller` is, and never under the smallest text. */
+    font-size: max(var(--ab-text-min), var(--ab-private-timeline-time));
     font-variant-numeric: tabular-nums;
   }
   .timeline > li > :where(strong, h2, h3, h4, h5, h6) {
