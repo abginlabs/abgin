@@ -4,7 +4,7 @@
 
 A fix for starting a new app. In 0.4.0, `npm create @abgin@latest my-app` stopped with "could not determine executable
 to run". It works again in 0.4.1, with the same options. Nothing else changed, so coming from 0.4.0 you only update the
-versions. Coming from 0.3.0, read [0.4.0](#040) and its [upgrade table](#upgrading).
+versions. Coming from 0.3.0, read what is new in [0.4.0](#whats-new) and its [upgrade table](#upgrading).
 
 ## 0.4.0
 
