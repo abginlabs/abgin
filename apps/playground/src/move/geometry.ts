@@ -152,3 +152,190 @@ export function nearestFree(
   for (const [x, y] of pairs) if (fits(group, walls, bounds, x, y, gap)) return [x, y];
   return null;
 }
+
+/** How much of two boxes covers each other, as an area. */
+export function overlapArea(a: Box, b: Box): number {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+
+const inside = (b: Box, bounds: Bounds): boolean =>
+  b.x >= bounds.x0 - EPS && b.y >= bounds.y0 - EPS && b.x + b.w <= bounds.x1 + EPS && b.y + b.h <= bounds.y1 + EPS;
+
+/**
+ * Moves a group along one axis by `distance` and pushes what stands ahead of it, in a chain, only as far as needed to
+ * keep `gap`. Only boxes that were ahead at the start are pushed, so a fast move never jumps over one. A box that can't
+ * move (`fixed`), or the edge of the bounds, stops the whole chain: the group then goes only as far as the chain allows,
+ * as in Block. Returns how far the group went and where every other box ends up.
+ */
+export function pushAlong(
+  group: readonly Box[],
+  others: readonly Box[],
+  fixed: readonly boolean[],
+  bounds: Bounds,
+  axis: "x" | "y",
+  distance: number,
+  gap: number,
+): { readonly distance: number; readonly others: readonly Box[] } {
+  const across = axis === "x" ? "y" : "x";
+  const size = axis === "x" ? "w" : "h";
+  const crossSize = axis === "x" ? "h" : "w";
+  const at = (b: Box, value: number): Box => (axis === "x" ? { ...b, x: value } : { ...b, y: value });
+  const beside = (a: Box, b: Box): boolean =>
+    a[across] < b[across] + b[crossSize] + gap - EPS && b[across] < a[across] + a[crossSize] + gap - EPS;
+  /** Whether `b` stood ahead of `a` at the start, in the direction of the move. */
+  const ahead = (a: Box, b: Box, forward: boolean): boolean =>
+    forward ? b[axis] >= a[axis] + a[size] - EPS : b[axis] + b[size] <= a[axis] + EPS;
+
+  const simulate = (d: number): Box[] | null => {
+    const forward = d > 0;
+    const movers = group.map((b) => at(b, b[axis] + d));
+    if (movers.some((b) => !inside(b, bounds))) return null;
+    const placed = [...others];
+    const starts = [...group, ...others];
+    const now = (): Box[] => [...movers, ...placed];
+    // Relax until nothing changes: each box keeps its gap from every box behind it that it stood ahead of.
+    for (let round = 0; round <= others.length + 1; round++) {
+      let changed = false;
+      const all = now();
+      for (let i = 0; i < others.length; i++) {
+        const start = others[i];
+        let box = placed[i];
+        if (!start || !box) continue;
+        for (let j = 0; j < all.length; j++) {
+          if (j === group.length + i) continue;
+          const pusher = all[j];
+          const pusherStart = starts[j];
+          if (!pusher || !pusherStart || !beside(pusher, box) || !ahead(pusherStart, start, forward)) continue;
+          const need = forward ? pusher[axis] + pusher[size] + gap : pusher[axis] - gap - box[size];
+          if (forward ? need > box[axis] + EPS : need < box[axis] - EPS) {
+            if (fixed[i]) return null;
+            box = at(box, need);
+            changed = true;
+          }
+        }
+        if (box !== placed[i]) {
+          if (!inside(box, bounds)) return null;
+          placed[i] = box;
+        }
+      }
+      if (!changed) return placed;
+    }
+    return placed;
+  };
+
+  const full = simulate(distance);
+  if (full) return { distance, others: full };
+  // The largest part of the move the chain allows: the room only shrinks as the move grows.
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (simulate(distance * mid)) lo = mid;
+    else hi = mid;
+  }
+  const d = distance * lo;
+  return { distance: d, others: simulate(d) ?? others };
+}
+
+/** Push along x, then along y from there, as the Block rule slides. */
+export function push(
+  group: readonly Box[],
+  others: readonly Box[],
+  fixed: readonly boolean[],
+  bounds: Bounds,
+  dx: number,
+  dy: number,
+  gap: number,
+): { readonly dx: number; readonly dy: number; readonly others: readonly Box[] } {
+  const [cx, cy] = clampGroup(group, bounds, dx, dy);
+  const alongX = pushAlong(group, others, fixed, bounds, "x", cx, gap);
+  const after = group.map((b) => moved(b, alongX.distance, 0));
+  const alongY = pushAlong(after, alongX.others, fixed, bounds, "y", cy, gap);
+  return { dx: alongX.distance, dy: alongY.distance, others: alongY.others };
+}
+
+/** Which side of a box a grip pulls, per axis: -1 the start or top, 1 the end or bottom, 0 neither. */
+export interface Grip {
+  readonly x: -1 | 0 | 1;
+  readonly y: -1 | 0 | 1;
+}
+
+export interface SizeLimits {
+  readonly minW: number;
+  readonly maxW: number;
+  readonly minH: number;
+  readonly maxH: number;
+}
+
+/**
+ * The box a grip pulls `from` into by `dx, dy`. The opposite side stays where it is; with `fromCenter` both sides move;
+ * with `keepShape` the box keeps its proportions, and a side grip grows the other way from the middle.
+ */
+export function pulled(
+  from: Box,
+  grip: Grip,
+  dx: number,
+  dy: number,
+  limits: SizeLimits,
+  options: { readonly keepShape?: boolean; readonly fromCenter?: boolean } = {},
+): Box {
+  const twice = options.fromCenter ? 2 : 1;
+  let w = from.w + grip.x * dx * twice;
+  let h = from.h + grip.y * dy * twice;
+  const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  let centerX = Boolean(options.fromCenter);
+  let centerY = Boolean(options.fromCenter);
+  if (options.keepShape && from.w > 0 && from.h > 0) {
+    const sw = w / from.w;
+    const sh = h / from.h;
+    let s = grip.x && grip.y ? (Math.abs(sw - 1) >= Math.abs(sh - 1) ? sw : sh) : grip.x ? sw : sh;
+    const lo = Math.max(limits.minW / from.w, limits.minH / from.h);
+    const hi = Math.min(limits.maxW / from.w, limits.maxH / from.h);
+    s = clamp(s, lo, hi);
+    w = from.w * s;
+    h = from.h * s;
+    if (!grip.x) centerX = true;
+    if (!grip.y) centerY = true;
+  } else {
+    w = clamp(w, limits.minW, limits.maxW);
+    h = clamp(h, limits.minH, limits.maxH);
+  }
+  const place = (start: number, size: number, next: number, side: -1 | 0 | 1, center: boolean): number =>
+    center ? start + (size - next) / 2 : side === -1 ? start + size - next : start;
+  return {
+    x: place(from.x, from.w, w, grip.x, centerX),
+    y: place(from.y, from.h, h, grip.y, centerY),
+    w,
+    h,
+  };
+}
+
+/** Boxes in between, from `a` (at 0) to `b` (at 1): each side moves in a straight line. */
+export function between(a: Box, b: Box, t: number): Box {
+  const mix = (p: number, q: number): number => p + (q - p) * t;
+  const x0 = mix(a.x, b.x);
+  const y0 = mix(a.y, b.y);
+  return { x: x0, y: y0, w: mix(a.x + a.w, b.x + b.w) - x0, h: mix(a.y + a.h, b.y + b.h) - y0 };
+}
+
+/** The largest step from `a` toward `b` (0 to 1) for which `ok` holds, when it holds at 0 and only shrinks after. */
+export function furthest(a: Box, b: Box, ok: (box: Box) => boolean): Box {
+  if (ok(b)) return b;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (ok(between(a, b, mid))) lo = mid;
+    else hi = mid;
+  }
+  return between(a, b, lo);
+}
+
+/** Whether a box is inside the bounds and clear of the walls it didn't already overlap at `start`. */
+export function clear(box: Box, start: Box, walls: readonly Box[], bounds: Bounds, gap: number): boolean {
+  if (!inside(box, bounds)) return false;
+  for (const wall of walls) if (!overlaps(start, wall, gap) && overlaps(box, wall, gap)) return false;
+  return true;
+}
