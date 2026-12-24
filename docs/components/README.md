@@ -127,6 +127,7 @@ is `@abgin/css/components.json`.
 | [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/styles/glass/search.css` |
 | [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/styles/glass/segmented.css` |
 | [Skeleton](skeleton.md) | `skeleton` | `@abgin/css/components/skeleton.css` |
+| [Spinner kinds](spinner-kinds.md) | `spinner-dots`, `spinner-bars`, `spinner-pulse`, `spinner-orbit`, `spinner-morph` | `@abgin/css/components/spinner-kinds.css` |
 | [Stack](stack.md) | `stack` | `@abgin/css/components/stack.css` |
 | [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
 | [Status dot](status.md) | `status` | `@abgin/css/components/status.css`, with an [indicator](indicator.md) on a picture |

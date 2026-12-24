@@ -1,0 +1,234 @@
+/* Spinner kinds: more ways for a spinner to say "busy", each a class on the one spinner element, with its sizes and
+   colors: <span class="spinner spinner-dots" aria-hidden="true"></span>. The ring, with no kind, stays the default.
+
+   - spinner-dots: three dots in a row, and a bright one that hops along them in the direction of the text.
+   - spinner-bars: eight bars around a center, the light going round them in steps, a tail behind it.
+   - spinner-pulse: rings that grow out of the middle and fade, one after the other.
+   - spinner-orbit: a faint track, and a dot that goes round on it.
+   - spinner-morph: a square that turns and becomes a circle, and a square again.
+
+   One family: the color of the text, a faint track of it where there is one, one stroke, and every time a share of
+   --ab-duration-loop. With reduced motion nothing travels or turns; each one only breathes. */
+
+@layer abgin.components {
+  @keyframes ab-spinner-hop {
+    0%,
+    20% {
+      translate: calc(var(--ab-private-spinner-step) * (1 - var(--ab-motion-scale)) * var(--ab-direction-sign)) 0;
+      opacity: 1;
+    }
+    27% {
+      translate: calc(var(--ab-private-spinner-step) * (1 - 0.5 * var(--ab-motion-scale)) * var(--ab-direction-sign))
+        calc(var(--ab-private-spinner-step) * -0.5 * var(--ab-motion-scale));
+    }
+    33%,
+    53% {
+      translate: calc(var(--ab-private-spinner-step) * var(--ab-direction-sign)) 0;
+      opacity: 1;
+    }
+    60% {
+      translate: calc(var(--ab-private-spinner-step) * (1 + 0.5 * var(--ab-motion-scale)) * var(--ab-direction-sign))
+        calc(var(--ab-private-spinner-step) * -0.5 * var(--ab-motion-scale));
+    }
+    66%,
+    86% {
+      translate: calc(var(--ab-private-spinner-step) * (1 + var(--ab-motion-scale)) * var(--ab-direction-sign)) 0;
+      opacity: 1;
+    }
+    /* It fades at the end of the row, and comes back at its start. */
+    93% {
+      translate: calc(var(--ab-private-spinner-step) * (1 + var(--ab-motion-scale)) * var(--ab-direction-sign)) 0;
+      opacity: calc(0.4 * (1 - var(--ab-motion-scale)));
+    }
+    94% {
+      translate: calc(var(--ab-private-spinner-step) * (1 - var(--ab-motion-scale)) * var(--ab-direction-sign)) 0;
+      opacity: calc(0.4 * (1 - var(--ab-motion-scale)));
+    }
+    100% {
+      translate: calc(var(--ab-private-spinner-step) * (1 - var(--ab-motion-scale)) * var(--ab-direction-sign)) 0;
+      opacity: 1;
+    }
+  }
+  /* The light of the bars moves one bar at a time: each eighth of a turn holds, then jumps. */
+  @keyframes ab-spinner-tick {
+    0%,
+    12.4% {
+      rotate: 0deg;
+    }
+    12.5%,
+    24.9% {
+      rotate: calc(45deg * var(--ab-motion-scale));
+    }
+    25%,
+    37.4% {
+      rotate: calc(90deg * var(--ab-motion-scale));
+    }
+    37.5%,
+    49.9% {
+      rotate: calc(135deg * var(--ab-motion-scale));
+    }
+    50% {
+      rotate: calc(180deg * var(--ab-motion-scale));
+      opacity: calc(0.4 + 0.6 * var(--ab-motion-scale));
+    }
+    62.4% {
+      rotate: calc(180deg * var(--ab-motion-scale));
+    }
+    62.5%,
+    74.9% {
+      rotate: calc(225deg * var(--ab-motion-scale));
+    }
+    75%,
+    87.4% {
+      rotate: calc(270deg * var(--ab-motion-scale));
+    }
+    87.5%,
+    100% {
+      rotate: calc(315deg * var(--ab-motion-scale));
+    }
+  }
+  /* A ring grows out of the middle and fades; with reduced motion it stays whole and only fades a little. */
+  @keyframes ab-spinner-ripple {
+    from {
+      scale: calc(1 - var(--ab-motion-scale));
+      opacity: 1;
+    }
+    to {
+      scale: 1;
+      opacity: calc(0.4 * (1 - var(--ab-motion-scale)));
+    }
+  }
+  /* The square is there for a third of the time, then fades as the circle comes, and comes back. */
+  @keyframes ab-spinner-morph {
+    0%,
+    35% {
+      opacity: 1;
+      scale: 1;
+    }
+    50%,
+    85% {
+      opacity: 0;
+      scale: calc(1 - 0.15 * var(--ab-motion-scale));
+    }
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  :where(.spinner-dots, .spinner-bars, .spinner-pulse, .spinner-orbit, .spinner-morph) {
+    /* The size of the spinner, which its size classes set. */
+    --ab-private-spinner-kind: var(--ab-spinner-size, 1.25rem);
+    /* The faint part, where a kind has one: the color a quarter strong, as the track of the ring. */
+    --ab-private-spinner-track: color-mix(in oklab, currentcolor 25%, transparent);
+    --ab-private-spinner-stroke: max(2px, calc(var(--ab-private-spinner-kind) * 0.125));
+  }
+  .spinner-dots.spinner-dots,
+  .spinner-bars.spinner-bars,
+  .spinner-pulse.spinner-pulse,
+  .spinner-orbit.spinner-orbit,
+  .spinner-morph.spinner-morph {
+    position: relative;
+    border: 0;
+    animation-name: none;
+  }
+  .spinner-dots::before,
+  .spinner-pulse::before,
+  .spinner-pulse::after,
+  .spinner-orbit::before,
+  .spinner-morph::before,
+  .spinner-morph::after {
+    content: "";
+    position: absolute;
+    border-radius: var(--ab-radius-pill);
+    pointer-events: none;
+  }
+
+  /* Dots: three faint ones, spaced out over the width, and the bright one on the first. */
+  .spinner-dots.spinner-dots {
+    --ab-private-spinner-dot: calc(var(--ab-private-spinner-kind) * 0.26);
+    /* From one dot to the next. */
+    --ab-private-spinner-step: calc((var(--ab-private-spinner-kind) - var(--ab-private-spinner-dot)) / 2);
+
+    background: radial-gradient(closest-side, var(--ab-private-spinner-track) 92%, transparent) center /
+      var(--ab-private-spinner-dot) var(--ab-private-spinner-dot) space no-repeat;
+  }
+  .spinner-dots::before {
+    inset-block-start: calc(50% - var(--ab-private-spinner-dot) / 2);
+    inset-inline-start: 0;
+    inline-size: var(--ab-private-spinner-dot);
+    block-size: var(--ab-private-spinner-dot);
+    background-color: currentcolor;
+    animation: ab-spinner-hop calc(var(--ab-duration-loop) * 1.5) linear infinite;
+  }
+
+  /* Bars: a ring cut into eight, its light a tail from faint to whole, turned an eighth at a time. */
+  .spinner-bars.spinner-bars {
+    --ab-private-spinner-hole: 40%;
+
+    border-radius: var(--ab-radius-pill);
+    background: conic-gradient(from 11.25deg, var(--ab-private-spinner-track) 12%, currentcolor);
+    mask:
+      repeating-conic-gradient(from -11.25deg, oklch(0% 0 0) 0 22.5deg, transparent 0 45deg),
+      radial-gradient(closest-side, transparent var(--ab-private-spinner-hole), oklch(0% 0 0) 0);
+    mask-composite: intersect;
+    animation: ab-spinner-tick calc(var(--ab-duration-loop) * 1.25) linear infinite;
+  }
+
+  /* Pulse: two rings, half a beat apart. */
+  .spinner-pulse::before,
+  .spinner-pulse::after {
+    inset: 0;
+    background-color: currentcolor;
+    animation: ab-spinner-ripple calc(var(--ab-duration-loop) * 2) var(--ab-ease-standard) infinite both;
+  }
+  .spinner-pulse::after {
+    animation-delay: calc(var(--ab-duration-loop) * -1);
+  }
+
+  /* Orbit: the track all round, and on it a dot a little thicker than the stroke. */
+  .spinner-orbit.spinner-orbit {
+    --ab-private-spinner-orb: calc(var(--ab-private-spinner-stroke) * 2);
+
+    border: var(--ab-private-spinner-stroke) solid var(--ab-private-spinner-track);
+  }
+  .spinner-orbit::before {
+    /* A circle through the middle of the stroke, as wide again as the dot, so the dot at its top sits on the track. */
+    inset: calc((var(--ab-private-spinner-stroke) + var(--ab-private-spinner-orb)) / -2);
+    background: radial-gradient(closest-side, currentcolor 92%, transparent) 50% 0 / var(--ab-private-spinner-orb)
+      var(--ab-private-spinner-orb) no-repeat;
+    animation: ab-spin calc(var(--ab-duration-loop) * 1.25) linear infinite;
+  }
+
+  /* Morph: it turns as a whole; a square and a circle take turns. */
+  .spinner-morph.spinner-morph {
+    --ab-private-spinner-square: 18%;
+    --ab-private-spinner-circle: 10%;
+
+    animation: ab-spin calc(var(--ab-duration-loop) * 2) linear infinite;
+  }
+  .spinner-morph::before {
+    inset: var(--ab-private-spinner-square);
+    border-radius: calc(var(--ab-private-spinner-kind) * 0.1);
+    background-color: currentcolor;
+    animation: ab-spinner-morph calc(var(--ab-duration-loop) * 2) var(--ab-ease-loop) infinite;
+  }
+  .spinner-morph::after {
+    inset: var(--ab-private-spinner-circle);
+    background-color: currentcolor;
+    animation: ab-spinner-morph calc(var(--ab-duration-loop) * 2) var(--ab-ease-loop) infinite;
+    animation-delay: calc(var(--ab-duration-loop) * -1);
+  }
+
+  /* Forced colors: the moving part in the color of text, the track in the color of what is off. */
+  @media (forced-colors: active) {
+    :where(.spinner-dots, .spinner-bars, .spinner-pulse, .spinner-orbit, .spinner-morph) {
+      --ab-private-spinner-track: GrayText;
+
+      color: CanvasText;
+    }
+    .spinner-orbit.spinner-orbit {
+      border-color: GrayText;
+    }
+  }
+}

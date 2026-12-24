@@ -2148,6 +2148,13 @@
       "spinner-xl",
       "spinner-xs"
     ],
+    "spinner-kinds": [
+      "spinner-bars",
+      "spinner-dots",
+      "spinner-morph",
+      "spinner-orbit",
+      "spinner-pulse"
+    ],
     "stack": [
       "stack",
       "stack-center",

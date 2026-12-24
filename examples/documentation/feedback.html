@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
     <link rel="stylesheet" href="@abgin/css/components/meter.css" />
     <link rel="stylesheet" href="@abgin/css/components/skeleton.css" />
+    <link rel="stylesheet" href="@abgin/css/components/spinner-kinds.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/feedback.ts"></script>
   </head>
@@ -32,7 +33,7 @@
           <progress class="progress progress-primary" id="task-progress" value="0" max="4"></progress>
         </div>
         <p id="spinner" class="example-row" hidden>
-          <span class="spinner spinner-sm" aria-hidden="true"></span><span id="activity">Working…</span>
+          <span class="spinner spinner-sm spinner-dots" aria-hidden="true"></span><span id="activity">Working…</span>
         </p>
       </section>
       <p id="task-result" role="status" aria-atomic="true">Ready to check the release.</p>
