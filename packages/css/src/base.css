@@ -87,7 +87,7 @@
     :where(*)::-webkit-scrollbar-thumb {
       --ab-private-scrollbar-thumb: var(
         --ab-scrollbar-color,
-        color-mix(in oklab, var(--ab-color-base-content) 50%, transparent)
+        color-mix(in oklab, var(--ab-color-base-content) 56%, transparent)
       );
       --ab-private-scrollbar-grab: calc(var(--ab-scrollbar-thickness, 6px) + 2 * var(--ab-gap-tight));
     }
@@ -130,7 +130,7 @@
     }
     @supports not selector(::-webkit-scrollbar) {
       :where(*) {
-        scrollbar-color: var(--ab-scrollbar-color, color-mix(in oklab, var(--ab-color-base-content) 50%, transparent))
+        scrollbar-color: var(--ab-scrollbar-color, color-mix(in oklab, var(--ab-color-base-content) 56%, transparent))
           transparent;
         scrollbar-width: thin;
       }
