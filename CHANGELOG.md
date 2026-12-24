@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## [0.4.0] - 2026-12-24
+
+Coming from 0.3.0, read the breaking changes below; the [release notes](docs/RELEASE_NOTES.md#upgrading) have them as a
+table of search and replace.
 
 ### One switch for styles
 
@@ -8,6 +11,73 @@
   (`<html data-style="clay">`), with no old name kept. With a class prefix it is `data-ab-style`. In JavaScript,
   `configure({ style })` and `resolve().style` take the place of `design`. `data-material` stays as it is: it picks
   how thick Glass's glass is. This is the first step of [the Look Contract](docs/LOOK_CONTRACT.md).
+- **Breaking:** Glass is a style of `@abgin/styles` now, like the other five: `@import "@abgin/styles/glass.css"`, and
+  `@abgin/styles/glass/*.css` for its component files. `@abgin/css` holds Standard only: `@abgin/css` is
+  `standard.css`, and its `abgin.css`, `glass.css` and `glass/*.css` are gone. The all-in-one `@abgin/abgin` still
+  ships `abgin.css` and `glass.css`, and Glass's script is still `@abgin/glass`.
+- **Breaking:** the styles share one engine: `start()` from `@abgin/styles/engine`, in place of
+  `@abgin/styles/clay/engine`, `jelly/engine`, `neumorphism/engine` and `skeuo/engine`.
+- A style now fills named slots that the components read ([the Look Contract](docs/LOOK_CONTRACT.md)), so a new
+  component gets the material of its role in every style, and [writing a style](docs/WRITING_A_STYLE.md) is one guide.
+  Clay, Jelly and Skeuo keep their colors in a theme of their own, and every ready-made theme reads with every style.
+- `selectCss` takes only the styles and themes your pages set, and `selection.unread` lists the places it can't read.
+  `fixed: "clay"` bakes one style into an app that never switches, in smaller files
+  ([one style for the whole app](docs/STYLES.md#one-style-for-the-whole-app)).
+
+### Themes
+
+- A theme is one small JSON file: a name and one color is enough, and Abgin works out the rest so that every text
+  reads. It can also set the other colors, the corners, the border, the depth, the fonts, the look of the fields and
+  how one style differs. `@abgin/css/theme.schema.json` checks it as you type. Turn it into CSS with
+  `npx -p @abgin/create abgin-theme`, with `buildTheme()` from `@abgin/create/theme` in a build, with
+  `applyTheme()` from `@abgin/css/theme-file` in a browser, or with the Tailwind plugin's `themeFile`. See
+  [make your own theme](docs/THEMES.md).
+- Twenty ready-made color themes with Persian names, light and dark, each a theme file in
+  `@abgin/css/themes/*.theme.json` and listed in `@abgin/css/themes.json`: the built-in colors are Abgineh, and the
+  others include Sadaf, Zarin, Lajevard, Mahtab (a near-white) and Nilufar. A theme file can start from one with
+  `extends`.
+- A theme builder in the playground: change what you see and get the theme file, as a Simple file with only what you
+  changed or an Advanced one with every option. Shuffle deals a whole theme from a mood.
+- People's own colors come in and go out as `oklch()`, hex or `rgb()`. Abgin works in `oklch()` inside and writes
+  `oklch()` unless you ask for hex or `rgb()`. Abgin's own files, tokens and shipped CSS are all `oklch()`, and the
+  build fails on any other color.
+- Neumorphism takes its light from the theme, and Clay, Jelly and Skeuo take their light from the page's color instead
+  of white. A very dark page is lifted a little in Neumorphism, so raised things still show.
+
+### More from the components you have
+
+- A modal can cover the whole screen (`modal-full`), or only on a phone (`modal-full-phone`). `modal-body` scrolls
+  on its own between a title and actions that stay in place, and the backdrop covers the whole window.
+- A drawer can come from the top (`drawer-block-start`), so from all four sides. A medium sheet grows and shrinks
+  without a drag.
+- Breadcrumbs take icons, a Home icon alone, another separator (`breadcrumbs-slash`, `breadcrumbs-dot`) and the end
+  side (`breadcrumbs-end`).
+- The floating button opens four more ways, with `fab-openings.css`: a quarter circle, a half circle, a row and a
+  button that grows into a panel (`fab-quarter`, `fab-half`, `fab-row`, `fab-morph`). Its actions can show their words, and a second press
+  closes the dial.
+- Spinner kinds in `spinner-kinds.css`: dots, bars, pulse, orbit and morph. A progress without a value runs a rounded
+  piece that eases in and out.
+- The status says more: words beside it, a pill, five sizes and the colors, and five motions in `status-motion.css`.
+  The countdown counts down to a moment, and with `data-countdown-after="up"` goes on counting the time since, in the
+  reader's own time.
+- The light and dark switch can also follow the device: light, dark and system.
+- Scroll bars take the theme's colors, thin and rounded, with `--ab-scrollbar-color`, `--ab-scrollbar-thickness` and
+  `--ab-scrollbar-radius`; the thumb keeps 3:1 on every surface.
+- A stepper is as wide as its widest value and draws its − and + in the middle of their keys. A meter's fair and poor
+  parts carry stripes, so color is never the only sign.
+
+### Text, size and reach
+
+- No text is under 11 px (`--ab-text-min`) at any size of any component, in every style, and a control's target is
+  at least 24 px, 44 px on a touch screen. A finger reaches a chip's remove button.
+- The label of a button, a chip, a tab, a key and the other one-line parts is centered by its letters: trimmed to its
+  capitals and its baseline, so it sits in the middle in any font. A browser without `text-box` keeps the look it had.
+- Text typed in a field sits in the middle of its line, a field takes the page's font and then the theme's, and the
+  field you type in stays above a phone's keyboard, in dialogs and sheets too.
+- Glass draws with at most two device pixels per CSS pixel, unless a surface asks for `ultra`: past two a blurred
+  backdrop looks no sharper and costs much more.
+- A busy button keeps its name, and a busy button and a new field error are announced to screen readers. A form keeps
+  what people typed after an error. In a dialog, Delete is red words on a soft fill, not the filled main button.
 
 ### Buttons
 
