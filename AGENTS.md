@@ -89,7 +89,8 @@ Each Gestalt principle, and the rule that keeps it. The check page `gestalt.html
    (`--ab-color-border`), and a connector joins steps (`--ab-connector-color`, `--ab-connector-width`). Try space first.
 6. **Line text up.** Text in one column starts on one edge, with or without an icon in front of it.
 7. **One main action in each area.** A dialog, a card, a form, a bar, or a screen has one button filled with a color. The
-   others are quiet. Open the gallery or the grouping check with `?focal=1`: it outlines every area with more than one.
+   others are quiet. In a dialog or a sheet, Delete and other red actions are red words on a soft fill
+   (`btn btn-soft btn-error`), never the filled button. Open the gallery or the grouping check with `?focal=1`: it outlines every area with more than one.
 8. **Move groups as one.** Items that come or go together take one direction and one curve, `--ab-motion-stagger` apart,
    and the whole group is done within 320 ms. With reduced motion nothing travels; only a short fade stays. Use
    `enterTogether`, `leaveTogether`, and `moveTogether` from `@abgin/core/motion`.

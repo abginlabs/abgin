@@ -1569,7 +1569,7 @@ ${SCROLL}`,
     <p id="delete-text">This cannot be undone.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
-      <button class="btn btn-error" value="delete">Delete</button>
+      <button class="btn btn-soft btn-error" value="delete">Delete</button>
     </div>
   </form>
 </dialog>
@@ -1600,7 +1600,7 @@ ${SCROLL}`,
     <p id="leave-text">Your changes to this note will be lost.</p>
     <div class="modal-actions">
       <button class="btn" value="stay" autofocus>Stay</button>
-      <button class="btn btn-error" value="leave">Leave</button>
+      <button class="btn btn-soft btn-error" value="leave">Leave</button>
     </div>
   </form>
 </dialog>`,

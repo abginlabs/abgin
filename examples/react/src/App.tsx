@@ -101,7 +101,7 @@ export function App() {
             <button type="submit" className="btn btn-ghost">
               Cancel
             </button>
-            <button type="submit" className="btn btn-error" onClick={() => setCount(0)}>
+            <button type="submit" className="btn btn-soft btn-error" onClick={() => setCount(0)}>
               Clear
             </button>
           </div>

@@ -49,7 +49,7 @@ const dialog = ref<HTMLDialogElement | null>(null);
       <h2 class="modal-title" id="clear-title">Clear all tasks?</h2>
       <div class="modal-actions">
         <button type="submit" class="btn btn-ghost">Cancel</button>
-        <button type="submit" class="btn btn-error" @click="count = 0">Clear</button>
+        <button type="submit" class="btn btn-soft btn-error" @click="count = 0">Clear</button>
       </div>
     </form>
   </dialog>

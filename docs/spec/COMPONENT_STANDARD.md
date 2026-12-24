@@ -331,7 +331,9 @@ An area has one main action, and it is the only button there filled with a color
 
 1. An area is what people take in at one look: a dialog, a sheet, a card, a toolbar, a form, a hero, or a whole screen. A
    button counts for the nearest area around it.
-2. The main action takes a color class with no look class: `btn btn-primary`, or `btn btn-error` when it deletes.
+2. The main action takes a color class with no look class: `btn btn-primary`, or `btn btn-error` when it deletes on a
+   page. In a dialog or a sheet a red action, such as Delete, is red words on a soft fill, `btn btn-soft btn-error`:
+   people stop and read before they delete, and nothing invites the press.
 3. The other actions are quiet: `btn`, `btn-ghost`, or a color with `btn-soft` or `btn-outline`.
 4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
 5. Actions behind a swiped row are the exception. Each has its color, since the color says which is which.
@@ -341,7 +343,7 @@ An area has one main action, and it is the only button there filled with a color
    a page of a pagination, a menu item, and the keys and helpers in the well of a field.
 
 The packages don't check this, and print no warning. A browser test checks every example and starter
-(`tests/browser/grouping.e2e.ts`). In the playground, `?focal=1` on the gallery and on the grouping check
+(`tests/browser/grouping.e2e.ts`), and that no dialog there has a filled red button. In the playground, `?focal=1` on the gallery and on the grouping check
 outlines every area with more than one main action.
 
 ### 2.11 Grouping and emphasis
@@ -834,7 +836,7 @@ The label element contains only the label text, so the hint and error are descri
     <p>This cannot be undone.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost" value="cancel">Cancel</button>
-      <button class="btn btn-error" value="delete">Delete</button>
+      <button class="btn btn-soft btn-error" value="delete">Delete</button>
     </div>
   </form>
 </dialog>
