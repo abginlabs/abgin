@@ -110,6 +110,21 @@
     inset-block: var(--ab-private-stepper-reach);
     inset-inline: 0;
   }
+  /* The − and + of a button that holds only them are drawn, two plain strokes with round ends, centered by their
+     shape: a character sits where its font puts it, often low. The character stays for screen readers and copying,
+     unseen. The target above reaches as far on both sides, so its middle is the button's. */
+  .stepper-button:where(:not(:has(*))) {
+    --ab-private-stepper-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    font-size: 0;
+  }
+  .stepper-button ~ .stepper-button:where(:not(:has(*))) {
+    --ab-private-stepper-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6h8M6 2v8' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .stepper-button:where(:not(:has(*)))::after {
+    background-color: currentcolor;
+    mask: var(--ab-private-stepper-sign) center / calc(var(--ab-stepper-font-size) * 1.05) no-repeat;
+  }
   @media (hover: hover) {
     .stepper-button:where(:hover:not(:disabled, [aria-disabled="true"])) {
       --ab-private-stepper-press: calc(var(--ab-state-hover-mix) * 100%);
@@ -258,6 +273,9 @@
     .stepper-button:where(:disabled, [aria-disabled="true"]) {
       color: GrayText;
       opacity: 1;
+    }
+    .stepper-button:where(:not(:has(*)))::after {
+      forced-color-adjust: none;
     }
     .stepper-button + .stepper-button::before {
       border-color: CanvasText;
