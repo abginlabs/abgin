@@ -11,6 +11,9 @@ export const HUGEICON_CARDS: Readonly<Record<string, Pick<Specimen, "html" | "cs
     <input type="checkbox" data-theme-switch aria-label="Dark theme" />
     <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span></span>
   </label>
+  <button type="button" class="btn btn-circle btn-ghost" data-theme-switch aria-label="Theme: System">
+    <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span></span>
+  </button>
   <div class="dropdown">
     <button type="button" class="btn btn-circle btn-ghost" popovertarget="swap-menu" aria-haspopup="menu" aria-label="Menu">
       <span class="swap" aria-hidden="true"><span data-icon="menu-01"></span><span data-icon="cancel-01"></span></span>
@@ -49,7 +52,7 @@ export const HUGEICON_CARDS: Readonly<Record<string, Pick<Specimen, "html" | "cs
 [aria-label="Like"] + .swap > :last-child path {
   fill: currentcolor;
 }`,
-    hint: "Press each one, twice quickly too. The sun and the moon switch the theme of this side; the menu opens and closes; the others are checkboxes.",
+    hint: "Press each one, twice quickly too. The sun and the moon switch the theme of this side; the one with a screen goes on to the device's setting too; the menu opens and closes; the others are checkboxes.",
   },
   fab: {
     html: `<ul class="list" aria-label="Notes">
@@ -92,13 +95,13 @@ export const HUGEICON_CARDS: Readonly<Record<string, Pick<Specimen, "html" | "cs
   <fieldset class="field">
     <legend class="field-label">Light or dark</legend>
     <div class="look-switch-mode">
-      <button type="button" class="btn btn-circle btn-ghost" aria-pressed="false" aria-label="Dark" data-look="dark">
-        <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span></span>
+      <button type="button" class="btn btn-circle btn-ghost" aria-label="Theme: System" data-look="dark">
+        <span class="swap swap-theme" aria-hidden="true"><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span></span>
       </button>
       <label class="field-inline"><input class="toggle" type="checkbox" role="switch" switch data-look="system" /><span class="field-label">Same as the device</span></label>
     </div>
   </fieldset>
 </form>`,
-    hint: "Choose a style, colors, and light or dark: this side of the card changes. With the switch on, it follows the device. Only the styles and colors the page has are offered.",
+    hint: "Choose a style, colors, and light or dark: this side of the card changes. The sun goes to the moon, then to the screen, which follows the device, as the switch does. Only the styles and colors the page has are offered.",
   },
 };

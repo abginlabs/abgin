@@ -19,6 +19,10 @@
 //       </div>
 //     </fieldset>
 //   </form>
+//
+// A dark button whose swap has a third piece, a screen, goes from light to dark, to the device's setting, and back, as
+// the light and dark switch of @abgin/ui does: its name says the choice ("Theme: System", from data-label and
+// data-label-light, -dark and -system), and a screen reader hears the new one. The system toggle is then not needed.
 
 import { configure, readPrefix, resolve } from "@abgin/core/config";
 
@@ -28,6 +32,9 @@ export interface Look {
   readonly colors: string;
   readonly mode: "light" | "dark" | "system";
 }
+
+const WORDS = { name: "Theme", light: "Light", dark: "Dark", system: "System" } as const;
+const NEXT = { light: "dark", dark: "system", system: "light" } as const;
 
 /** Where a switcher of the whole page keeps the choice. */
 export const LOOK_STORAGE_KEY = "abgin-look";
@@ -158,6 +165,20 @@ export function startLook(form: HTMLFormElement): LookSwitch {
   const system = view.matchMedia("(prefers-color-scheme: dark)");
   const dark = form.querySelector<HTMLButtonElement>('[data-look="dark"]');
   const follow = form.querySelector<HTMLInputElement>('input[data-look="system"]');
+  const three = (dark?.querySelector(".swap")?.querySelectorAll(":scope > :not(input)").length ?? 0) >= 3;
+  const word = (key: "name" | Look["mode"]): string =>
+    dark?.getAttribute(key === "name" ? "data-label" : `data-label-${key}`) ?? WORDS[key];
+  // Where a screen reader hears the new choice of a dark button with three: made once it is first needed.
+  let said: HTMLElement | null = null;
+  const say = (text: string): void => {
+    if (!said) {
+      said = doc.createElement("span");
+      said.setAttribute("role", "status");
+      said.className = "visually-hidden";
+      form.append(said);
+    }
+    said.textContent = text;
+  };
   const abort = new AbortController();
   const signal = abort.signal;
 
@@ -194,7 +215,11 @@ export function startLook(form: HTMLFormElement): LookSwitch {
     for (const input of radios("style")) input.checked = input.value === look.style;
     for (const input of radios("colors")) input.checked = input.value === look.colors;
     const isDark = look.mode === "dark" || (look.mode === "system" && system.matches);
-    dark?.setAttribute("aria-pressed", String(isDark));
+    if (dark && three) {
+      dark.setAttribute("data-abgin-theme-choice", look.mode);
+      dark.removeAttribute("aria-pressed");
+      dark.setAttribute("aria-label", `${word("name")}: ${word(look.mode)}`);
+    } else dark?.setAttribute("aria-pressed", String(isDark));
     if (follow) follow.checked = look.mode === "system";
   };
   const apply = (next: Look, remember: boolean): void => {
@@ -223,7 +248,11 @@ export function startLook(form: HTMLFormElement): LookSwitch {
   dark?.addEventListener(
     "click",
     () => {
-      apply({ ...look, mode: dark.getAttribute("aria-pressed") === "true" ? "light" : "dark" }, true);
+      if (three) {
+        const mode = NEXT[look.mode];
+        apply({ ...look, mode }, true);
+        say(`${word("name")}: ${word(mode)}`);
+      } else apply({ ...look, mode: dark.getAttribute("aria-pressed") === "true" ? "light" : "dark" }, true);
     },
     { signal },
   );

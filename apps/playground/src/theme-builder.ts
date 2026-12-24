@@ -16,6 +16,7 @@ import {
   type ThemeFile,
 } from "@abgin/css/theme-file";
 import { createScope } from "@abgin/core/lifecycle";
+import { createAnnouncer } from "@abgin/ui/announce";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { drawHugeicons } from "./hugeicons.ts";
@@ -230,11 +231,15 @@ let draft: Draft = ((): Draft => {
 })();
 let style: string = asked.get("style") ?? saved.style ?? "standard";
 if (!STYLES.some(([name]) => name === style)) style = "standard";
-let mode: Mode =
-  (asked.get("mode") ?? saved.mode) === "dark" ||
-  (!asked.get("mode") && !saved.mode && matchMedia("(prefers-color-scheme: dark)").matches)
-    ? "dark"
-    : "light";
+// The sun, the moon and the screen: the page in light, in dark, or as the device is set. The device's setting is the
+// start. The modes the theme file has are another choice, made in the panel.
+type Choice = Mode | "system";
+const device = matchMedia("(prefers-color-scheme: dark)");
+const askedMode = asked.get("mode") ?? saved.mode;
+let choice: Choice = askedMode === "light" || askedMode === "dark" ? askedMode : "system";
+const deviceMode = (): Mode => (device.matches ? "dark" : "light");
+let mode: Mode = choice === "system" ? deviceMode() : choice;
+const CHOICE_WORDS: Record<Choice, string> = { light: "Light", dark: "Dark", system: "System" };
 
 /** The modes the file has: both, or only one. */
 const modes = (): Mode[] => (["light", "dark"] as const).filter((m) => draft[m] !== false);
@@ -538,6 +543,8 @@ function readLine(problems: readonly string[]): void {
 }
 
 function render(): void {
+  // A theme with both modes shows the one chosen; a theme of one mode, that one.
+  if (modes().length === 2) mode = choice === "system" ? deviceMode() : choice;
   const file = tidy(draft);
   const { problems } = checkThemeFile(file);
   const words = problems.map((p) => (p.path ? `${p.path}: ${p.message}` : p.message));
@@ -564,10 +571,10 @@ function render(): void {
   // The address and the device keep it.
   const q = new URLSearchParams({ t: encode(file) });
   if (style !== "standard") q.set("style", style);
-  q.set("mode", mode);
+  q.set("mode", choice);
   history.replaceState(null, "", `?${q.toString()}`);
   try {
-    localStorage.setItem(STORE, JSON.stringify({ draft: file, style, mode }));
+    localStorage.setItem(STORE, JSON.stringify({ draft: file, style, mode: choice }));
   } catch {
     /* A private window keeps it in the address only. */
   }
@@ -611,7 +618,10 @@ function syncPanel(): void {
     radio.checked = radio.value === onlyOne;
   const switcher = $("tb-mode") as HTMLButtonElement;
   switcher.disabled = !both;
-  switcher.setAttribute("aria-pressed", String(mode === "dark"));
+  // A theme of one mode shows that mode, whatever was chosen.
+  const shown: Choice = both ? choice : mode;
+  switcher.setAttribute("data-abgin-theme-choice", shown);
+  switcher.setAttribute("aria-label", `Theme: ${CHOICE_WORDS[shown]}`);
   for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="tb-start"]'))
     radio.checked = radio.value === (draft.extends ?? "");
   for (const bar of document.querySelectorAll<HTMLElement>(".tb-bar")) {
@@ -1089,10 +1099,16 @@ document.addEventListener("keydown", (event) => {
   else travel(past, future);
 });
 
-// The sun and the moon: the whole page in the other mode.
+// The sun, the moon and the screen: each press goes on to the next, and a screen reader hears it.
+const NEXT_CHOICE: Record<Choice, Choice> = { light: "dark", dark: "system", system: "light" };
 $("tb-mode").addEventListener("click", () => {
-  mode = mode === "dark" ? "light" : "dark";
+  choice = NEXT_CHOICE[choice];
   render();
+  said.announce(`Theme: ${CHOICE_WORDS[choice]}`);
+});
+// Set to the device, the page follows it as it changes.
+device.addEventListener("change", () => {
+  if (choice === "system") render();
 });
 $("tb-styles").addEventListener("change", (event) => {
   style = (event.target as HTMLInputElement).value;
@@ -1246,5 +1262,6 @@ stage.addEventListener(
 render();
 drawHugeicons(document);
 const scope = createScope();
+const said = createAnnouncer(scope);
 mountClipboard(document, scope);
 void autoInit(scope);
