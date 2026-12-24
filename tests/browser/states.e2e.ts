@@ -343,3 +343,71 @@ for (const look of LOOKS)
       );
       expect(wrong).toEqual([]);
     });
+
+/** Controls that take the keyboard, each once, in a row on the page. */
+const FOCUSABLE = `<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+  <button type="button" class="btn btn-primary">Save</button>
+  <button type="button" class="btn">Cancel</button>
+  <button type="button" class="btn btn-outline">Export</button>
+  <button type="button" class="btn btn-ghost">More</button>
+  <input class="input" aria-label="Name" value="Ada">
+  <input type="checkbox" class="checkbox" aria-label="Agree">
+  <input type="radio" class="radio" name="r" aria-label="One">
+  <input type="checkbox" class="toggle" aria-label="Wi-Fi">
+  <div class="tabs"><div class="tabs-list" role="tablist" aria-label="Account">
+    <button type="button" class="tab" role="tab" aria-selected="true">Profile</button></div></div>
+  <ul class="menu" aria-label="Go"><li><a class="menu-item" href="#a">Inbox</a></li></ul>
+  <a href="#b">A link</a></div>`;
+
+// A press shows in every style, on what is pressed, while the pointer is down.
+for (const look of LOOKS)
+  for (const theme of ["light", "dark"])
+    test(`${look}, ${theme}: a press shows on every control while it is held`, async ({ page }) => {
+      await open(page, sheets(look), FOCUSABLE);
+      await page.evaluate(
+        ([look, theme]) => {
+          document.documentElement.setAttribute("data-style", look);
+          document.documentElement.setAttribute("data-theme", theme);
+        },
+        [look, theme] as const,
+      );
+      const wrong: string[] = [];
+      for (const selector of [
+        ".btn-primary",
+        ".btn:not([class*=' btn-'])",
+        ".btn-outline",
+        ".btn-ghost",
+        ".tab",
+        ".menu-item",
+      ]) {
+        const target = page.locator(selector).first();
+        await page.mouse.move(0, 0);
+        await target.evaluate((el) => {
+          el.id = "pressed";
+          (document.activeElement as HTMLElement | null)?.blur();
+        });
+        const rest = await page.evaluate(() => {
+          const s = getComputedStyle(document.getElementById("pressed") as HTMLElement);
+          return Object.fromEntries([...s].map((p) => [p, s.getPropertyValue(p)]));
+        });
+        const box = await target.boundingBox();
+        if (!box) throw new Error(`${selector} is not on the page`);
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await page.mouse.down();
+        const differs = await page.evaluate(
+          ([rest, cues]) => {
+            const el = document.getElementById("pressed") as HTMLElement;
+            const s = getComputedStyle(el);
+            const seen = Object.entries(cues).filter(([, properties]) =>
+              properties.some((p) => s.getPropertyValue(p) !== rest[p]),
+            );
+            el.removeAttribute("id");
+            return seen.map(([cue]) => cue);
+          },
+          [rest, CUES] as const,
+        );
+        await page.mouse.up();
+        if (!differs.length) wrong.push(`${selector}: a press does not show`);
+      }
+      expect(wrong).toEqual([]);
+    });
