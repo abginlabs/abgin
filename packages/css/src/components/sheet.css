@@ -147,16 +147,19 @@
     justify-self: end;
   }
   .sheet-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
+
     grid-column: 2;
     margin: 0;
     overflow: hidden;
     font-size: 1.0625rem;
-    font-weight: 600;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title sheet-title */
 
   .sheet-body {
     flex: 1 1 auto;
