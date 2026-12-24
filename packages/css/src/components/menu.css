@@ -77,7 +77,12 @@
     padding-block: var(--ab-private-label-room);
     padding-inline: calc(var(--ab-menu-padding) * 0.75);
     border: 0;
-    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-radius-container) - var(--ab-menu-inset)));
+    --ab-private-menu-inner-radius: max(
+      var(--ab-radius-indicator),
+      calc(var(--ab-radius-container) - var(--ab-menu-inset))
+    );
+
+    border-radius: var(--ab-private-menu-inner-radius);
     background-color: var(--ab-private-item);
     color: inherit;
     font: var(--ab-weight-regular) var(--ab-menu-font-size) / var(--ab-leading-normal) var(--ab-font-sans);

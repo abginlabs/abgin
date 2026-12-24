@@ -37,10 +37,12 @@
     padding-block: 0;
     padding-inline: calc(var(--ab-file-input-padding) * 0.75);
     border: 0;
-    border-radius: var(
-      --ab-file-input-button-radius,
-      max(var(--ab-radius-indicator), calc(var(--ab-private-field-round) - var(--ab-file-input-inset)))
+    --ab-private-file-input-button-inner-radius: max(
+      var(--ab-radius-indicator),
+      calc(var(--ab-private-field-round) - var(--ab-file-input-inset))
     );
+
+    border-radius: var(--ab-file-input-button-radius, var(--ab-private-file-input-button-inner-radius));
     background-color: var(
       --ab-file-input-button-fill,
       color-mix(in oklab, var(--ab-private-file-input-wash) calc(var(--ab-private-file-input-mix) * 100%), transparent)
@@ -172,7 +174,9 @@
     inline-size: var(--ab-file-input-thumb);
     block-size: var(--ab-file-input-thumb);
     overflow: hidden;
-    border-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    --ab-private-file-input-inner-radius: max(0px, calc(var(--ab-radius-container) - var(--ab-space) * 2));
+
+    border-radius: var(--ab-private-file-input-inner-radius);
     background-color: var(
       --ab-file-input-thumb-fill,
       color-mix(in oklab, var(--ab-color-base-content) 10%, transparent)

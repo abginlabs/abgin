@@ -16,7 +16,7 @@
   }
   [data-style="skeuo"] .tab {
     --sk-height: 0;
-    --ab-tab-radius: calc(var(--ab-tabs-radius) - var(--ab-gap-tight));
+    --ab-tab-radius: max(0px, calc(var(--ab-tabs-radius) - var(--ab-gap-tight)));
     font-size: calc(var(--ab-tabs-font-size) * 0.86);
     --ab-tab-weight: var(--ab-weight-bold);
     --ab-tab-tracking: 0.08em;

@@ -86,13 +86,16 @@
     block-size: auto;
     object-fit: cover;
   }
+  .card-media {
+    --ab-private-card-inner-radius: max(0px, calc(var(--ab-card-radius) - var(--ab-border-width)));
+  }
   .card-media:where(:first-child, [data-abgin-layer] + .card-media) {
-    border-start-start-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
-    border-start-end-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
+    border-start-start-radius: var(--ab-container-media-radius, var(--ab-private-card-inner-radius));
+    border-start-end-radius: var(--ab-container-media-radius, var(--ab-private-card-inner-radius));
   }
   .card-media:where(:last-child) {
-    border-end-start-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
-    border-end-end-radius: var(--ab-container-media-radius, calc(var(--ab-card-radius) - var(--ab-border-width)));
+    border-end-start-radius: var(--ab-container-media-radius, var(--ab-private-card-inner-radius));
+    border-end-end-radius: var(--ab-container-media-radius, var(--ab-private-card-inner-radius));
   }
 
   .card-body {

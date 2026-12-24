@@ -17,7 +17,7 @@
     --ab-code-caption-ink-shadow: var(--sk-engrave);
   }
   [data-style="skeuo"] .code-scroll {
-    --ab-code-scroll-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    --ab-code-scroll-radius: max(0px, calc(var(--ab-radius-container) - var(--ab-space) * 2));
     --ab-code-scroll-fill: var(--sk-well);
     --ab-code-scroll-depth: var(--sk-sink-sm);
   }
