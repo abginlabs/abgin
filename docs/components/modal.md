@@ -47,6 +47,31 @@ Opening a native `<dialog>` modally puts it in the top layer and makes the backg
 and Escape. Use `closedby="any"` to allow an outside press to close it, or `closedby="none"` to require an explicit
 close action.
 
+## A long body
+
+Put what may grow long in a `modal-body` between the title and the actions. Only the body scrolls: the title and the
+actions stay where they are, its scroll bar runs along the side of the box, and what passes the title or the actions
+fades out instead of ending on a hard edge. Keys scroll it once it has the focus, and a short body looks as the box did
+without it.
+
+```html
+<form class="modal-box" method="dialog">
+  <h2 class="modal-title" id="terms-title">Terms of use</h2>
+  <div class="modal-body">
+    <p>…</p>
+  </div>
+  <div class="modal-actions">…</div>
+</form>
+```
+
+## The whole screen
+
+`modal-full` makes the box cover the whole screen, from edge to edge, with no corners and no rise; its content keeps
+clear of a notch and of rounded screen corners. `modal-full-phone` does so on a phone only, up to 30 rem (480 px), and is a box
+of its size on a wider screen: a long form that needs all of a phone and only a box on a desk. With
+`@abgin/ui/modal`, it covers the room of the page's scroll bar too; without it, on a screen whose scroll bars take room,
+that strip stays the dimmed page.
+
 ## Alerts
 
 An alert asks one short question and offers two or three answers, like the alerts on a phone. Add `modal-alert` to
