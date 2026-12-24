@@ -1,0 +1,120 @@
+{
+  "exceptions": [
+    {
+      "path": "packages/css/src/components/breadcrumbs.css",
+      "match": "\\.breadcrumbs-(slash|dot)\\b",
+      "why": "The other separators a trail may choose: a slash and a dot. The default separator is the shared chevron."
+    },
+    {
+      "path": "packages/css/src/components/button-extra.css",
+      "match": "\\.btn-count\\b",
+      "why": "The count on a button: whether it becomes a quiet badge waits for the owner's look at the group 3 page."
+    },
+    {
+      "path": "packages/css/src/components/button-extra.css",
+      "match": "\\.btn-external::after",
+      "why": "The arrow out of a box on a link that leaves the site: no other part shows it."
+    },
+    {
+      "path": "packages/css/src/components/checkbox.css",
+      "match": "\\.checkbox::before",
+      "why": "The checkbox is the component whose mark it is: its face is cut to a check so each style's fill, ink and depth paint through it, and the same cut turns into the bar of an indeterminate box."
+    },
+    {
+      "path": "packages/css/src/components/cutout.css",
+      "match": "\\.cutout-(squircle|hexagon|diamond|flower|blob)\\b",
+      "why": "The shapes a cutout cuts a picture to: they are what the component is."
+    },
+    {
+      "path": "packages/css/src/components/data-table.css",
+      "match": "\\.data-table-sort::after",
+      "why": "The sort marks of a column, up and down arrows on a line: sort icons, not a chevron that turns."
+    },
+    {
+      "path": "packages/css/src/components/date-field.css",
+      "match": "\\.date-field-button",
+      "why": "The calendar and the clock on the button that opens the date and the time panel: no other part shows them."
+    },
+    {
+      "path": "packages/css/src/components/file-input.css",
+      "match": "data-state=\"error\"",
+      "why": "The mark of a file that failed, an exclamation in a circle: no other part shows it. The done mark next to it is the shared check."
+    },
+    {
+      "path": "packages/css/src/components/icon.css",
+      "match": "\\.icon-spin\\b",
+      "why": "Turns whatever icon the page gives it, such as arrows that reload: a motion for an icon, not a ring."
+    },
+    {
+      "path": "packages/css/src/components/input-group.css",
+      "match": "\\.input-(reveal|copy)\\b",
+      "why": "The eye that shows a password and the two sheets that copy: no other part shows them. The clear mark and the check beside them are shared."
+    },
+    {
+      "path": "packages/css/src/components/input-group.css",
+      "match": "\\.input-float\\)::before",
+      "why": "Cuts the gap in a field's line where a floating label sits: part of the field's own edge, not a mark."
+    },
+    {
+      "path": "packages/css/src/components/page-control.css",
+      "match": "\\.page-control-dot::before",
+      "why": "The dots of a page control are the component: one dot for each page, the current one long."
+    },
+    {
+      "path": "packages/css/src/components/rating.css",
+      "match": "\\.rating\\b",
+      "why": "The star of a rating, full and as an outline, which a page may swap for its own shape: what the component is."
+    },
+    {
+      "path": "packages/css/src/components/refresh.css",
+      "match": "\\.refresh\\b",
+      "why": "Pull to refresh: its spokes appear one by one as the finger pulls, then turn while it loads, as on a phone. A busy ring could not show how far the pull has gone."
+    },
+    {
+      "path": "packages/css/src/components/spinner-kinds.css",
+      "match": "\\.spinner-(orbit|morph)\\b",
+      "why": "Two of the spinner's own kinds: the spinner is the component that draws busy marks."
+    },
+    {
+      "path": "packages/css/src/components/stepper.css",
+      "match": "\\.stepper-button\\b",
+      "why": "The minus and the plus of a stepper's keys, drawn so they sit in the true middle of the key whatever the font: the keys are the stepper's own, kept as they are."
+    },
+    {
+      "path": "packages/css/src/components/tooltip.css",
+      "match": "\\.tooltip\\b",
+      "why": "The tail of a tooltip, pointing at what it explains from each side: part of the tooltip's shape."
+    },
+    {
+      "path": "packages/styles/src/skeuo/skeuo.css",
+      "match": "data-style=\"skeuo\"",
+      "why": "Skeuo's fine matte grain over its surfaces: a texture of the style, not a mark."
+    }
+  ],
+  "kept": [
+    {
+      "part": "A day in the calendar, a tab, a menu item, a page number",
+      "why": "Each is a choice inside its own component, with the size, the chosen look and the keys of that component; a btn would bring a look and a size that are not theirs."
+    },
+    {
+      "part": "The stepper's buttons and the keys in the well of a field",
+      "why": "They sit inside the field and take their height and their room from it (rule 10 of grouping); a btn has its own height and its own edge."
+    },
+    {
+      "part": "The chip's remove button",
+      "why": "A target that reaches into the chip's own words, smaller than any btn; only its cross is shared."
+    },
+    {
+      "part": "The swatch in a color field",
+      "why": "The browser's own color input, shown as a swatch: it can't be another component."
+    },
+    {
+      "part": "The two-color dot of the look switcher",
+      "why": "It shows a theme's two colors at once; a badge or an indicator has one."
+    },
+    {
+      "part": "Pull to refresh",
+      "why": "Its spokes show how far the finger has pulled before it turns; see its exception above."
+    }
+  ]
+}
