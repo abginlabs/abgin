@@ -16,6 +16,7 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 | `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](../../docs/THEMES.md#ready-made-themes), light and dark: `clay`, `jelly`, `skeuo`; and the list of them |
 | `@abgin/css/base.css` | Reset, typography defaults, focus indicator |
 | `@abgin/css/prose.css` | Optional [scoped article typography](../../docs/PROSE.md) |
+| `@abgin/css/type.css` | Optional [text classes](../../docs/TYPE.md) for the named text styles |
 | `@abgin/css/background.css` | Optional [decorative scene backgrounds](../../docs/BACKGROUND.md) |
 | `@abgin/css/utilities.css` | `visually-hidden`, `skip-link`, `mirror-rtl`, `responsive` (also part of `standard.css`) |
 | `@abgin/css/components/<name>.css` | One component, including opt-in `code.css` and `kbd.css` |

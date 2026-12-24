@@ -122,10 +122,12 @@ import "@abgin/css/components/modal.css";
 `@abgin/css/select` finds the components that templates use. See the [selective CSS guide](spec/BUILD_AND_DISTRIBUTION.md#42-without-tailwind-standalone-css)
 and the [Tailwind setup and compatibility policy](../packages/tailwind/README.md).
 
-Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, or `@abgin/css/prose.css` when you use
-those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`, and
-`@abgin/abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
-from the distribution. Code and Kbd are selectable components. [Prose](PROSE.md) is always an explicit import.
+Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, `@abgin/css/prose.css`, or
+`@abgin/css/type.css` ([text classes](TYPE.md)) when you use
+those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`,
+`@abgin/abgin/prose.css`, and `@abgin/abgin/type.css`. For copied files, load `css/components/code.css`,
+`css/components/kbd.css`, `css/prose.css`, or `css/type.css` from the distribution. Code and Kbd are selectable
+components. [Prose](PROSE.md) and the text classes are always explicit imports.
 
 ### Keep light-dark() in the build
 

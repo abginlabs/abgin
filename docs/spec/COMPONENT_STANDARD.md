@@ -1092,6 +1092,7 @@ is implemented.
 | Capability | Import | Purpose |
 |---|---|---|
 | [Prose](../PROSE.md) | `@abgin/css/prose.css` | Scoped typography for semantic HTML |
+| [Text classes](../TYPE.md) | `@abgin/css/type.css` | The named text styles as classes, and headings on request |
 | [Background](../BACKGROUND.md) | `@abgin/css/background.css` | Decorative artwork and media behind normal-flow content |
 | [Clipboard](../../packages/ui/README.md#clipboard) | `@abgin/ui/clipboard` | Copy text from a native button and report the result |
 
