@@ -1,0 +1,214 @@
+/* The Abgin Move try page. Everything on it is an Abgin component or reads Abgin's tokens, so the whole page wears the
+   style being tried; this file only lays it out and sizes the objects. One large area is the thing to look at. */
+@import "./gallery-styles.css";
+@import "./move/move.css";
+
+body {
+  margin: 0;
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-font-sans);
+}
+/* Glass needs something behind it: the theme's own colors, blurred into the page. */
+:root[data-style="glass"] body {
+  background:
+    radial-gradient(at 12% 8%, color-mix(in oklab, var(--ab-color-primary) 55%, transparent), transparent 55%),
+    radial-gradient(at 88% 18%, color-mix(in oklab, var(--ab-color-secondary) 45%, transparent), transparent 50%),
+    radial-gradient(at 55% 95%, color-mix(in oklab, var(--ab-color-accent) 45%, transparent), transparent 55%),
+    var(--ab-color-base-200);
+  background-attachment: fixed;
+}
+
+.mv-page {
+  display: grid;
+  gap: var(--ab-gap-group);
+  box-sizing: border-box;
+  max-inline-size: 76rem;
+  min-block-size: 100dvb;
+  margin-inline: auto;
+  padding: var(--ab-gap-group) var(--ab-gap-group) var(--ab-gap-section);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+
+.mv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+}
+.mv-title {
+  margin: 0;
+  font-size: var(--ab-text-xl);
+  line-height: var(--ab-leading-tight);
+}
+.mv-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+.mv-styles {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.mv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+}
+.mv-actions {
+  display: flex;
+  gap: var(--ab-gap-related);
+}
+
+/* The Move pad: four arrows in a cross, as on a game pad. */
+.mv-pad {
+  --ab-popover-padding: var(--ab-gap-related);
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  gap: var(--ab-gap-tight);
+}
+.mv-pad:popover-open {
+  display: grid;
+}
+.mv-up {
+  grid-area: up;
+}
+.mv-left {
+  grid-area: left;
+}
+.mv-right {
+  grid-area: right;
+}
+.mv-down {
+  grid-area: down;
+}
+
+.mv-help {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+}
+
+/* The area: a quiet region of the page, as tall as the window leaves. */
+.mv-area {
+  --ab-move-gap: var(--ab-gap-related);
+  min-block-size: 30rem;
+  border-radius: var(--ab-radius-container);
+  background: var(--ab-surface-region-fill, var(--ab-color-region));
+  box-shadow: var(--ab-surface-region-shadow, 0 0 transparent);
+  border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
+  padding: var(--ab-gap-related);
+}
+
+/* In Glass the area lets the light behind the page through, so the objects are glass on something. */
+:root[data-style="glass"] .mv-area {
+  background: color-mix(in oklab, var(--ab-color-base-100) 22%, transparent);
+}
+
+/* ---- The objects ---- */
+
+.mv-card {
+  inline-size: 17rem;
+}
+.mv-reply {
+  inline-size: 19rem;
+}
+.mv-list {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--ab-text-sm);
+}
+.mv-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.mv-list time {
+  color: var(--ab-color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.mv-quiet {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+}
+.mv-send {
+  display: flex;
+  gap: var(--ab-gap-related);
+}
+.mv-send .input {
+  flex: 1;
+  min-inline-size: 0;
+}
+.mv-line {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  margin: 0;
+  font-size: var(--ab-text-sm);
+}
+.mv-locked-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.mv-locked-title svg {
+  color: var(--ab-color-muted);
+}
+
+.mv-stat {
+  inline-size: 15rem;
+}
+
+/* The note moves by its top bar only. */
+.mv-note {
+  inline-size: 15rem;
+}
+.mv-handle {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+  border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-semibold);
+}
+
+/* Icons like a desktop's. */
+.mv-icon {
+  inline-size: 6rem;
+}
+
+/* On a phone the area is taller than wide, and the objects a little narrower. */
+@media (width < 40rem) {
+  .mv-page {
+    padding-inline: var(--ab-gap-related);
+  }
+  .mv-area {
+    min-block-size: 52rem;
+  }
+  .mv-card,
+  .mv-reply {
+    inline-size: 14rem;
+  }
+  .mv-note {
+    inline-size: 14rem;
+  }
+  .mv-icon {
+    inline-size: 5rem;
+  }
+}
