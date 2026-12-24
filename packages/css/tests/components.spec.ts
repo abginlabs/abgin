@@ -102,6 +102,7 @@ const OPTIONAL = [
   "shell",
   "sidebar",
   "skeleton",
+  "spinner-kinds",
   "stack",
   "stat",
   "status",

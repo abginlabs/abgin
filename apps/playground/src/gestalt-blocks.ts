@@ -642,6 +642,14 @@ const STATUSES = `<div class="stack">
     .join("")}</div>
 </div>`;
 
+/** Busy, in every kind of spinner: each in the color of the text beside it, with one stroke, so all read as one job. */
+const BUSY = `<div class="stack stack-horizontal">${["", "dots", "bars", "pulse", "orbit", "morph"]
+  .map(
+    (kind) =>
+      `<span aria-busy="true"><span class="spinner spinner-sm${kind ? ` spinner-${kind}` : ""}" aria-hidden="true"></span> ${kind || "ring"}</span>`,
+  )
+  .join("")}</div>`;
+
 /** A row of filters: the chosen one has a check as well as its color, and the reset shows once the row has changed. */
 const FILTER_ROW = `<form><fieldset class="chip-filter"><legend class="visually-hidden">Show</legend>
   <label class="chip"><input type="radio" name="g-filter" checked /> All</label>
@@ -1023,6 +1031,7 @@ export const BLOCKS: readonly Block[] = [
       ["Disabled", DISABLED],
       ["New", UNREAD],
       ["Who is online", STATUSES],
+      ["Busy, in every kind of spinner", BUSY],
     ],
   },
   {

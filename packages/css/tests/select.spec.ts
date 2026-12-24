@@ -405,9 +405,14 @@ describe("checkMarkup", () => {
 describe("the real stylesheets", () => {
   it("the manifest lists every class of every entry point, and nothing else", () => {
     const m = built();
-    expect(Object.keys(m.components)).toHaveLength(86);
+    expect(Object.keys(m.components)).toHaveLength(87);
     // The parts of an input group start with `input-`: input-addon, input-clear. The extras of a button start with `btn-`.
-    const base: Readonly<Record<string, string>> = { button: "btn", "button-extra": "btn", "input-group": "input" };
+    const base: Readonly<Record<string, string>> = {
+      button: "btn",
+      "button-extra": "btn",
+      "input-group": "input",
+      "spinner-kinds": "spinner",
+    };
     for (const [name, { classes }] of Object.entries(m.components)) {
       const defined = classesIn(out.files.get(`components/${name}.css`) ?? "");
       // A single tab of the tabs is a class of its own (COMPONENT_STANDARD.md section 13).

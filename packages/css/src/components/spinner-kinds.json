@@ -1,0 +1,13 @@
+{
+  "name": "spinner-kinds",
+  "base": "spinner-dots",
+  "category": "feedback",
+  "native": "A <span aria-hidden=\"true\"> with the spinner class",
+  "optional": true,
+  "classes": ["spinner-bars", "spinner-pulse", "spinner-orbit", "spinner-morph"],
+  "exceptions": {
+    "color": "They are kinds of a spinner and take its colors, such as spinner-primary.",
+    "size": "They are kinds of a spinner and take its sizes, such as spinner-lg."
+  },
+  "surfaces": []
+}
