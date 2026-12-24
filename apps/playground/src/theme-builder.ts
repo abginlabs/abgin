@@ -749,18 +749,22 @@ function fill(kind: string, text: string, file: string, type: string, label: str
     pane.innerHTML = `<figure class="code-block tb-code">
     <figcaption class="code-caption"><span id="tb-file-${kind}"></span> <span class="code-label" dir="ltr">${label}</span></figcaption>
     <pre class="code-scroll" dir="ltr"><code id="tb-code-${kind}"></code></pre>
-  </figure>
-  <div class="tb-code-actions">
-    <button type="button" class="btn btn-sm btn-outline btn-copy" data-copy-from="tb-code-${kind}">
-      <span data-icon="copy-01" aria-hidden="true"></span><span class="btn-say"><span>Copy</span><span data-say="done" aria-hidden="true">Copied</span></span>
-    </button>
-    <button type="button" class="btn btn-sm btn-ghost" data-download="${kind}">
-      <span data-icon="download-04" aria-hidden="true"></span>Download
-    </button>
-  </div>`;
+  </figure>`;
   $(`tb-file-${kind}`).textContent = file;
   $(`tb-code-${kind}`).textContent = text;
 }
+// Copy and Download sit with Close at the foot of the box, always in view, and take the code of the tab that is open.
+document.addEventListener(
+  "click",
+  (event) => {
+    if (!(event.target as Element).closest("#tb-copy, #tb-download")) return;
+    const open = document.querySelector<HTMLElement>('.tb-use-tabs [role="tab"][aria-selected="true"]');
+    const shown = open?.id.replace("tb-tab-", "") ?? "css";
+    $("tb-copy").setAttribute("data-copy-from", `tb-code-${shown}`);
+    $("tb-download").setAttribute("data-download", shown);
+  },
+  true,
+);
 document.addEventListener("click", (event) => {
   const button = (event.target as Element).closest<HTMLElement>("[data-download]");
   const what = button ? downloads.get(button.dataset["download"] ?? "") : undefined;
