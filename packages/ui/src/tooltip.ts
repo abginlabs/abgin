@@ -230,9 +230,20 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
     const observer = own.track(
       new MutationObserver(() => {
         if (!trigger.isConnected || !tip.isConnected || !trigger.getClientRects().length) hide();
+        // A name that changes while it shows, such as the choice of the light and dark switch after a press.
+        else if (tip === nameOnly) {
+          // Only a new name: writing the same one would wake this observer again.
+          const name = nameOf(trigger) ?? "";
+          if (tip.textContent !== name) tip.textContent = name;
+        }
       }),
     );
-    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden", "class", "aria-label"],
+    });
   }
   const wait = (tip: HTMLElement): number => {
     return shown || performance.now() - hiddenAt < WARM
@@ -300,8 +311,14 @@ export function tooltips(root: Root, scope: Scope, { delay = 0, linger = 120 }: 
       const event = e as PointerEvent;
       const inside = shown && event.target instanceof Node && shown.tip.contains(event.target);
       if (event.pointerType !== "touch") {
-        // The control is used: its description is out of the way.
-        if (!inside) hide();
+        // The control is used: its description is out of the way. A switch whose name is its choice, such as the
+        // light, dark and system switch, keeps it, and the name follows each press.
+        const says =
+          shown?.tip === nameOnly &&
+          event.target instanceof Node &&
+          shown.trigger.contains(event.target) &&
+          shown.trigger.hasAttribute("data-abgin-theme-choice");
+        if (!inside && !says) hide();
         return;
       }
       if (!inside) hide();
