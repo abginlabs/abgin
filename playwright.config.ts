@@ -109,6 +109,7 @@ export default defineConfig({
         "empty-state.e2e.ts",
         "fab-dial.e2e.ts",
         "file-input.e2e.ts",
+        "form-data.e2e.ts",
         "footer.e2e.ts",
         "hero.e2e.ts",
         "indicator.e2e.ts",

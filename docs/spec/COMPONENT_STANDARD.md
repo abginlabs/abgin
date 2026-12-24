@@ -987,6 +987,14 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Date picker (calendar) | `calendar`, `calendar-header`, `calendar-title`, `calendar-button`, `calendar-grid`, `calendar-week`, `calendar-weekday`, `calendar-weeks`, `calendar-day` | `<input type="date">`, which the script turns into a month of days | Required (draws the month from the input, moves with the keys, keeps the two in step) | none | color | Implemented optional |
 | Date field | `date-field`, `date-field-button`, `date-field-box`, `date-field-part`, `date-field-dash`, `date-field-panel`, `date-field-presets`, `date-field-foot`, `date-field-summary`, `date-field-times`, `date-field-time` | `<input type="date">`, two for a range, or `<input type="time">`, in a `<div>` | Optional (a button that opens a calendar or a list of times beside the field, or as a sheet on a phone; typing with the date format; quick choices) | overlay | none | Implemented optional |
 
+#### A form keeps what people put in it
+
+An error never costs anyone what they typed or chose. When the browser refuses a form, or a server answers with an
+error (`setCustomValidity()` and `reportValidity()`), every control keeps its value, and so does what Abgin draws
+over it: the chips of a select of many and of a tags field, the day of a calendar, the number of a stepper. The first
+wrong field takes the focus and says why under it. Only a reset of the form empties it. No behavior clears, redraws
+from scratch, or reloads a control because of an error. `tests/browser/form-data.e2e.ts` checks it.
+
 ### Data display
 
 | Component | Classes | Native basis | JS | Role | Modifiers | Status |
