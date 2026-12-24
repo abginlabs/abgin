@@ -373,8 +373,88 @@ const PANEL = (cls = ""): string => `
   <button type="button" class="btn" popovertarget="d" id="open" style="margin-inline-start: 30rem">Filters</button><button type="button" id="other">other</button>
   <div class="drawer ${cls}" popover id="d" role="group" aria-label="Filters"><button type="button" class="btn" popovertarget="d" popovertargetaction="hide" id="close">Close</button></div><div style="block-size: 2000px"></div>`;
 
+test.describe("modal sizes and a body that scrolls", () => {
+  const box = (page: Page) =>
+    page.locator("#m .modal-box").evaluate((element) => {
+      const r = element.getBoundingClientRect();
+      return {
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom,
+        radius: getComputedStyle(element).borderTopLeftRadius,
+      };
+    });
+
+  test("modal-full covers the screen everywhere, modal-full-phone only on a phone", async ({ page }) => {
+    for (const [width, height] of [
+      [1280, 800],
+      [375, 812],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      for (const cls of ["modal-full", "modal-full-phone"]) {
+        await overlayPage(page, [CSS.all], MODAL().replace('class="modal"', `class="modal ${cls}"`));
+        // With its script, the room of the page's scroll bar is kept as padding, so the box covers that too.
+        await mountRoot(page, "modal");
+        await page.locator("#open").click();
+        await expect.poll(() => isOpen(page, "m")).toBe(true);
+        const r = await box(page);
+        const label = `${cls} ${String(width)} ${JSON.stringify(r)}`;
+        if (cls === "modal-full" || width <= 480) {
+          expect([r.left, r.top, Math.round(r.right), Math.round(r.bottom)], label).toEqual([0, 0, width, height]);
+          expect(r.radius, label).toBe("0px");
+        } else {
+          expect(r.right - r.left, label).toBeLessThan(width - 100);
+          expect(r.bottom - r.top, label).toBeLessThan(height - 100);
+          expect(Number.parseFloat(r.radius), label).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  test("a modal-body scrolls between the title and the actions, which stay where they are", async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 500 });
+    const long = Array.from({ length: 30 }, (_, i) => `<p>Line ${String(i)} of what the file holds.</p>`).join("");
+    await overlayPage(
+      page,
+      [CSS.all],
+      MODAL("", "").replace(
+        '<p id="text">This cannot be undone.</p>',
+        `<div class="modal-body" id="body"><p id="text">This cannot be undone.</p>${long}</div>`,
+      ),
+    );
+    await page.locator("#open").click();
+    await expect.poll(() => isOpen(page, "m")).toBe(true);
+    const where = () =>
+      page.evaluate(() => {
+        const at = (id: string) => document.getElementById(id)!.getBoundingClientRect().top;
+        const body = document.getElementById("body")!;
+        const b = document.querySelector("#m .modal-box")!.getBoundingClientRect();
+        return {
+          title: at("title"),
+          ok: at("ok"),
+          scrolls: body.scrollHeight > body.clientHeight,
+          box: [b.top, b.bottom],
+        };
+      });
+    const before = await where();
+    expect(before.scrolls).toBe(true);
+    // The box stays inside the window.
+    expect(before.box[0]).toBeGreaterThanOrEqual(0);
+    expect(before.box[1]).toBeLessThanOrEqual(500);
+    await page.locator("#body").evaluate((body) => {
+      body.scrollTop = 400;
+    });
+    const after = await where();
+    expect([after.title, after.ok]).toEqual([before.title, before.ok]);
+    expect(await page.locator("#body").evaluate((body) => body.scrollTop)).toBeGreaterThan(0);
+    // The page behind did not scroll with it.
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+});
+
 test.describe("drawer", () => {
-  test("opens at the start or the end of the line or at the bottom, in both directions, without leaving the viewport", async ({
+  test("opens at the start or the end of the line, at the top or at the bottom, in both directions, without leaving the viewport", async ({
     page,
   }) => {
     for (const width of [320, 1024]) {
@@ -385,6 +465,7 @@ test.describe("drawer", () => {
         ["drawer-end", "ltr", "right"],
         ["drawer-end", "rtl", "left"],
         ["drawer-block-end", "rtl", "bottom"],
+        ["drawer-block-start", "ltr", "top"],
       ] as const) {
         await overlayPage(page, [CSS.all], `<div dir="${dir}">${DRAWER("", cls)}</div>`);
         await mountRoot(page, "drawer");
@@ -396,9 +477,11 @@ test.describe("drawer", () => {
         if (side === "left") expect([r.left, r.top, r.bottom], label).toEqual([0, 0, 600]);
         if (side === "right") expect([r.right, r.top, r.bottom], label).toEqual([width, 0, 600]);
         if (side === "bottom") expect([r.left, r.right, r.bottom], label).toEqual([0, width, 600]);
+        if (side === "top") expect([r.left, r.right, r.top], label).toEqual([0, width, 0]);
         // There is always something left to press outside.
-        if (side !== "bottom") expect(r.right - r.left, label).toBeLessThanOrEqual(width - 40);
-        else expect(r.top, label).toBeGreaterThanOrEqual(40);
+        if (side === "bottom") expect(r.top, label).toBeGreaterThanOrEqual(40);
+        else if (side === "top") expect(r.bottom, label).toBeLessThanOrEqual(600 - 40);
+        else expect(r.right - r.left, label).toBeLessThanOrEqual(width - 40);
       }
     }
   });
