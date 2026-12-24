@@ -32,7 +32,11 @@
     gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
     padding-block: var(--ab-accordion-padding-block);
-    padding-inline: var(--ab-accordion-padding-inline);
+    /* The end gives the chevron's square the room around its chevron (see below), so the square stays inside. */
+    --ab-private-accordion-chevron-room: 0.2em;
+
+    padding-inline: var(--ab-accordion-padding-inline)
+      calc(var(--ab-accordion-padding-inline) - var(--ab-private-accordion-chevron-room));
     --ab-private-accordion-inner-radius: max(0px, calc(var(--ab-accordion-radius) - var(--ab-border-width)));
 
     border-radius: var(--ab-private-accordion-inner-radius);
@@ -51,7 +55,8 @@
   }
 
   /* A chevron, the arrow every part shares (shared/chevron.css): it points down, and turns up in an open item. Its
-     square is wider than the chevron in it: the label keeps only the room of the chevron. */
+     square is wider than the chevron in it: the label keeps only the room of the chevron, and at the end the padding of
+     the summary gives way. */
   .accordion-item > :where(summary)::after {
     --ab-private-chevron-turn: 90deg;
 
@@ -60,7 +65,7 @@
     inline-size: 1.2em;
     block-size: 1.2em;
     /* stylelint-disable-next-line abgin/named-gap -- not a gap: it gives back the room around the chevron in its square */
-    margin-inline: -0.35em -0.2em;
+    margin-inline-start: -0.35em;
     transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
   /* @include chevron {.accordion-item > :where(summary)::after} */
