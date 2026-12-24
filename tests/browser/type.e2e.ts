@@ -215,7 +215,9 @@ test("a theme's title font, then its text font, wins over a style's title font",
   const theme = await page.addStyleTag({ content: " " });
   const use = (file: Partial<ThemeFile>): Promise<void> =>
     theme.evaluate(
-      (el, css) => (el.textContent = css),
+      (el, css) => {
+        el.textContent = css;
+      },
       themeFileCss({ name: "t", light: { primary: "oklch(55% 0.2 262)" }, ...file }, TOKENS),
     );
   await use({});
