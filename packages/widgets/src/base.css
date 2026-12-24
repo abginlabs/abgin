@@ -1,0 +1,404 @@
+/* The parent of every widget. Load it once; each widget then adds one small file of its own.
+
+   Here: the frame, the shared parts, the sizes, the look and the states. Not here: anything that only one widget needs,
+   any data, and a grid. This file never names a widget, so a new one doesn't make it bigger.
+
+   The frame is Abgin's own card, so the page's style and theme arrive by themselves:
+     <article class="card widget widget-analog-clock" data-surface="bar"> … </article>
+   data-surface="bar" makes the frame real glass in the Glass style. The other styles ignore it.
+
+   An app or a widget may set:
+     --ab-widget-color  the one color of a colored widget (data-theme="tint")
+     --ab-widget-turn   how far a gradient's hue travels, in degrees
+     --ab-widget-bg     a background of your own, on the color
+   and a drawing may read, to be made of the widget's own colors:
+     --ab-widget-tone, --ab-widget-tone-2, --ab-widget-tone-3, --ab-widget-line
+
+   A material (materials/jelly.css and the others) fills these for a colored widget:
+     --ab-widget-gloss  light and shade over the color or the picture, under the words
+     --ab-widget-rim    the edge, drawn inside
+     --ab-widget-depth  the shadow and the glow, drawn outside
+     --ab-widget-well   a sunken place inside the widget, such as the dial of a clock
+     --ab-widget-lip    how thick a solid rim is, so parts stay clear of it
+     --ab-widget-room   how much deeper or lighter the color has to be, so words still read under that light */
+
+/* Real colors, so the browser works each one out once and not again at every use. */
+@property --ab-private-widget-base {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-widget-tone {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-private-widget-base-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-widget-tone-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-private-widget-base-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-widget-tone-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-private-widget-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-widget-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ab-private-widget-paint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer abgin.components {
+  /* ---- 1. Frame ---- */
+  .widget {
+    --ab-card-radius: calc(var(--ab-radius-container) * 1.5);
+    container: ab-widget / size;
+    --ab-private-widget-quiet: var(--ab-color-muted);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 9.75rem;
+    font-family: var(--ab-theme-font-text, var(--ab-font-sans));
+    font-size: var(--ab-text-sm);
+    line-height: var(--ab-leading-tight);
+  }
+
+  /* A class gives the widget the shape of a phone widget. Without one, it fills the place it is given. */
+  .widget-s,
+  .widget-l {
+    aspect-ratio: 1;
+    block-size: auto;
+  }
+  .widget-m {
+    aspect-ratio: 2.12;
+    block-size: auto;
+  }
+
+  /* ---- 2. Parts: the same places in every widget, so neighbors line up ---- */
+  .widget-body {
+    /* Rounder corners need more room for the words. */
+    --ab-inset: max(calc(var(--ab-space) * 4), calc(var(--ab-card-radius) * 0.42));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ab-gap-tight);
+    flex: 1;
+    min-block-size: 0;
+    box-sizing: border-box;
+    padding: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+  }
+
+  .widget-body > * {
+    margin: 0;
+  }
+
+  .widget-title {
+    font-size: var(--ab-text-sm);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-leading-tight);
+  }
+
+  .widget-value {
+    font-size: clamp(2rem, 21cqi, 3.25rem);
+    font-weight: var(--ab-weight-bold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .widget-note {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    margin-block-start: auto;
+    color: var(--ab-private-widget-quiet);
+    font-size: max(0.8125rem, var(--ab-text-min));
+    font-weight: var(--ab-weight-medium);
+  }
+
+  .widget-note svg {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .widget-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* ---- 3. Sizes: the widget measures its own room. Bigger shows more, it doesn't blow up the text ---- */
+  @container ab-widget (inline-size < 17rem) {
+    .widget-from-m {
+      display: none !important;
+    }
+  }
+
+  @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+    .widget-from-l {
+      display: none !important;
+    }
+  }
+
+  @container ab-widget (inline-size >= 17rem) {
+    .widget-body {
+      --ab-inset: max(calc(var(--ab-space) * 5), calc(var(--ab-card-radius) * 0.48));
+    }
+    .widget-title {
+      font-size: var(--ab-text-md);
+    }
+    .widget-value {
+      font-size: clamp(2.5rem, 12.5cqi, 4rem);
+    }
+    .widget-note {
+      font-size: var(--ab-text-sm);
+    }
+  }
+
+  /* ---- 4. Look: one color becomes a small theme ----
+     A browser without relative colors shows the page's own look instead.
+     data-theme="tint" makes the widget its own theme region, so the page's style builds its material (clay, jelly,
+     metal, glass) from this color, and every Abgin component inside takes it too. */
+  @supports (color: oklch(from oklch(50% 0.1 0) l c h)) {
+    .widget[data-theme="tint"] {
+      --ab-private-widget-from: var(--ab-widget-color, oklch(52% 0.18 262));
+
+      /* Very pale colors turn deep on a dark page. The middle tones, where neither white nor black reads well, move
+         a little: darker for white text, lighter for dark text. Greens and teals look brighter than their number says,
+         so they go a step deeper. A glossy material asks for a little more room with --ab-widget-room. Text keeps 4.5:1
+         and a line 3:1 all around the color circle (tests/browser/widgets.e2e.ts). */
+      --ab-private-widget-pale: var(--ab-private-dark, 0) * clamp(0, (l - 0.9) * 999, 1);
+      --ab-private-widget-light: clamp(0, (l - 0.64) * 999, 1);
+      --ab-private-widget-green: max(0, cos((h - 175) * 1deg)) * min(1, c * 8);
+      --ab-private-widget-base: oklch(
+        from var(--ab-private-widget-from) l min(c, 0.21 - 0.1 * var(--ab-private-widget-green)) h
+      );
+      --ab-widget-tone: oklch(
+        from var(--ab-private-widget-base)
+          calc(
+            (1 - var(--ab-private-widget-pale)) *
+              (
+                var(--ab-private-widget-light) * max(l, 0.75 + var(--ab-widget-room, 0) * 0.6) +
+                  (1 - var(--ab-private-widget-light)) *
+                  min(l, 0.53 - 0.04 * var(--ab-private-widget-green) - var(--ab-widget-room, 0))
+              ) +
+              var(--ab-private-widget-pale) * 0.3
+          )
+          calc((1 - var(--ab-private-widget-pale)) * c + var(--ab-private-widget-pale) * min(c * 2.4, 0.09)) h
+      );
+
+      /* A gradient's other colors: the same color, its hue turned by --ab-widget-turn. They go through the same rule, so
+         the words that read on the first color read on all of them. */
+      --ab-private-widget-base-2: oklch(
+        from var(--ab-private-widget-from) l min(max(c, 0.05), 0.21 - 0.1 * var(--ab-private-widget-green))
+          calc(h + var(--ab-widget-turn, 0))
+      );
+      --ab-private-widget-base-3: oklch(
+        from var(--ab-private-widget-from) l min(max(c, 0.05), 0.21 - 0.1 * var(--ab-private-widget-green))
+          calc(h + var(--ab-widget-turn, 0) * -0.6)
+      );
+      --ab-widget-tone-2: oklch(
+        from var(--ab-private-widget-base-2)
+          calc(
+            (1 - var(--ab-private-widget-pale)) *
+              (
+                var(--ab-private-widget-light) * max(l, 0.75 + var(--ab-widget-room, 0) * 0.6) +
+                  (1 - var(--ab-private-widget-light)) *
+                  min(l, 0.53 - 0.04 * var(--ab-private-widget-green) - var(--ab-widget-room, 0))
+              ) +
+              var(--ab-private-widget-pale) * 0.3
+          )
+          calc((1 - var(--ab-private-widget-pale)) * c + var(--ab-private-widget-pale) * min(c * 2.4, 0.09)) h
+      );
+      --ab-widget-tone-3: oklch(
+        from var(--ab-private-widget-base-3)
+          calc(
+            (1 - var(--ab-private-widget-pale)) *
+              (
+                var(--ab-private-widget-light) * max(l, 0.75 + var(--ab-widget-room, 0) * 0.6) +
+                  (1 - var(--ab-private-widget-light)) *
+                  min(l, 0.53 - 0.04 * var(--ab-private-widget-green) - var(--ab-widget-room, 0))
+              ) +
+              var(--ab-private-widget-pale) * 0.3
+          )
+          calc((1 - var(--ab-private-widget-pale)) * c + var(--ab-private-widget-pale) * min(c * 2.4, 0.09)) h
+      );
+
+      --ab-private-widget-ink: oklch(
+        from var(--ab-widget-tone) calc(0.985 - var(--ab-private-widget-light) * 0.765) min(c * 0.4, 0.05) h
+      );
+      --ab-widget-line: oklch(
+        from var(--ab-widget-tone) calc(0.97 - var(--ab-private-widget-light) * 0.59)
+          calc(min(max(c, 0.06), 0.13) * (0.35 + var(--ab-private-widget-light) * 0.65)) h
+      );
+
+      --ab-color-base-100: var(--ab-widget-tone);
+      --ab-color-base-200: color-mix(in oklab, var(--ab-private-widget-ink) 9%, var(--ab-widget-tone));
+      --ab-color-base-300: color-mix(in oklab, var(--ab-private-widget-ink) 18%, var(--ab-widget-tone));
+      --ab-color-base-content: var(--ab-private-widget-ink);
+      --ab-color-muted: var(--ab-private-widget-ink);
+      --ab-private-widget-quiet: var(--ab-private-widget-ink);
+      --ab-color-border: color-mix(in oklab, var(--ab-private-widget-ink) 14%, var(--ab-widget-tone));
+      --ab-color-border-strong: color-mix(in oklab, var(--ab-private-widget-ink) 34%, var(--ab-widget-tone));
+      --ab-color-separator: color-mix(in oklab, var(--ab-private-widget-ink) 18%, transparent);
+      --ab-color-primary: var(--ab-widget-line);
+      --ab-color-primary-content: var(--ab-widget-tone);
+      --ab-color-neutral: var(--ab-private-widget-ink);
+      --ab-color-neutral-content: var(--ab-widget-tone);
+      /* On a colored widget, meaning comes from the icon and the words, as in a phone's tinted look. */
+      --ab-color-success: var(--ab-private-widget-ink);
+      --ab-color-warning: var(--ab-private-widget-ink);
+      --ab-color-error: var(--ab-private-widget-ink);
+      color: var(--ab-color-base-content);
+    }
+
+    /* The color is a layer of its own on the frame, and --ab-widget-bg (a gradient or a picture) lies on the color.
+       --ab-widget-color then names the tone behind the words, so they stay readable. */
+    .widget[data-theme="tint"] {
+      --ab-private-widget-paint: color-mix(
+        in oklab,
+        var(--ab-widget-tone) calc(100% - 8% * var(--ab-private-glass, 0)),
+        transparent
+      );
+      --ab-card-bg: var(--ab-private-widget-paint);
+      --ab-card-border: transparent;
+      border-width: 0;
+    }
+
+    .widget[data-theme="tint"]::before,
+    .widget[data-theme="tint"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      corner-shape: inherit;
+      pointer-events: none;
+    }
+
+    .widget[data-theme="tint"]::before {
+      background:
+        var(--ab-widget-bg, none) center / cover,
+        var(--ab-private-widget-flow, none),
+        var(--ab-private-widget-paint);
+    }
+
+    /* The material: light and depth over the color, the gradient or the picture, and under the words. The style gives
+       --ab-widget-gloss, --ab-widget-rim and --ab-widget-depth (materials/); without them it is flat. */
+    .widget[data-theme="tint"] {
+      --ab-card-depth: var(--ab-widget-depth, 0 0 transparent);
+    }
+    .widget[data-theme="tint"]::after {
+      background: var(--ab-widget-gloss, none);
+      box-shadow: var(--ab-widget-rim, none);
+    }
+
+    /* Gradients from the one color. Sweep goes from corner to corner; glow is soft light of three colors. */
+    .widget-sweep,
+    .widget-glow {
+      --ab-widget-turn: 50;
+    }
+    .widget-sweep {
+      --ab-private-widget-flow: linear-gradient(
+        125deg in oklch,
+        var(--ab-widget-tone-3),
+        var(--ab-widget-tone) 37.5%,
+        var(--ab-widget-tone-2)
+      );
+    }
+
+    .widget-glow {
+      --ab-private-widget-flow:
+        radial-gradient(90% 110% at 100% 0%, var(--ab-widget-tone-2), transparent 70%),
+        radial-gradient(80% 100% at 0% 100%, var(--ab-widget-tone-3), transparent 72%);
+    }
+  }
+
+  /* ---- 5. States: one attribute. The frame and the title never move ---- */
+  .widget-message,
+  .widget-stamp {
+    display: none;
+  }
+
+  /* One message, in the parent's own layout, however the widget lays out its parts. */
+  .widget:is([data-state="empty"], [data-state="error"]) .widget-body {
+    display: flex;
+    place-content: normal;
+    gap: var(--ab-gap-tight);
+    padding: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+  }
+
+  .widget:is([data-state="empty"], [data-state="error"]) .widget-body > :not(.widget-title, .widget-message) {
+    display: none !important;
+  }
+
+  .widget[data-state="empty"] .widget-message[data-for="empty"],
+  .widget[data-state="error"] .widget-message[data-for="error"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ab-gap-tight);
+    margin-block-start: auto;
+    font-weight: var(--ab-weight-medium);
+  }
+
+  .widget-message svg {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    color: var(--ab-private-widget-quiet);
+  }
+  .widget[data-state="old"] .widget-stamp {
+    display: flex;
+  }
+  .widget[data-state="old"] .widget-note:not(.widget-stamp) {
+    display: none;
+  }
+
+  /* Loading: the shape of the real content, with the color and pulse of Abgin's skeleton. */
+  .widget[data-state="loading"] :is(.widget-value, .widget-note) {
+    border-radius: var(--ab-radius-indicator);
+    background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+    color: transparent;
+    inline-size: fit-content;
+    --ab-skeleton-dim: 0.5;
+    animation: ab-skeleton calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
+  }
+
+  .widget[data-state="loading"] :is(.widget-value, .widget-note) * {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .widget[data-state="loading"] * {
+      animation: none !important;
+    }
+  }
+}

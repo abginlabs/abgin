@@ -1163,6 +1163,33 @@
           "typeAhead"
         ]
       }
+    },
+    {
+      "name": "@abgin/widgets",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./*.css": "./dist/*.css",
+        "./analog-clock": {
+          "types": "./dist/analog-clock.d.ts",
+          "default": "./dist/analog-clock.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "declarations": {
+        ".": [
+          "Widget",
+          "WidgetBeat",
+          "WidgetTools",
+          "start"
+        ],
+        "./analog-clock": [
+          "AnalogClock",
+          "analogClock"
+        ]
+      }
     }
   ],
   "classes": {

@@ -8,7 +8,7 @@ and [release-readiness summary](RELEASE_READINESS.md).
 ## Configure Trusted Publishing
 
 After merging the workflow into `abginlabs/abgin`, use **Settings → Trusted Publisher → GitHub Actions** on
-each of the nine npm package pages. Configure the following values for each package.
+each of the ten npm package pages. Configure the following values for each package.
 
 | Setting | Value |
 |---|---|
@@ -27,8 +27,8 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 
 ### A package that isn't on npm yet
 
-npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. All nine
-packages are on npm since 0.3.0. A package added later needs a placeholder published by hand once, before the first
+npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. Nine
+packages are on npm since 0.3.0. `@abgin/widgets` (D-115) isn't yet. A package added later needs a placeholder published by hand once, before the first
 release that includes it, as `@abgin/create` (D-111) and `@abgin/styles` had. In an empty folder, write a
 `package.json` with its name, such as `"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
 
@@ -47,7 +47,7 @@ Set the next version once from the repository root.
 pnpm run release:version 0.4.1
 ```
 
-The command updates all nine distribution manifests and the exact npm dependency pins in the example projects.
+The command updates all ten distribution manifests and the exact npm dependency pins in the example projects.
 Commit these changes before creating the release tag. The workspace root, playground, and test fixtures use private
 manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for additions and approved
 incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public API. A public prerelease can use

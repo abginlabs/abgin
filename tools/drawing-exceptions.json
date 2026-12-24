@@ -89,6 +89,11 @@
       "path": "packages/styles/src/skeuo/skeuo.css",
       "match": "data-style=\"skeuo\"",
       "why": "Skeuo's fine matte grain over its surfaces: a texture of the style, not a mark."
+    },
+    {
+      "path": "packages/widgets/src/analog-clock.css",
+      "match": "\\.widget-dial::before",
+      "why": "The marks around a clock's dial, as bars or as dots: they are what the clock is, and no other part shows them."
     }
   ],
   "kept": [

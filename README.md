@@ -112,6 +112,7 @@ packages/core/       @abgin/core: configuration, lifecycle, feature detection, f
 packages/css/        @abgin/css: tokens, themes, base, components, Prose, utilities, glass lite CSS, manifests
 packages/ui/         @abgin/ui: behaviors of navigation and overlay components, accessibility utilities
 packages/glass/      @abgin/glass: loader, scene and backdrop engine, WebGL 2 optical backend, motion engine
+packages/widgets/    @abgin/widgets: phone-style widgets, a shared parent and one small file for each widget
 packages/tailwind/   @abgin/tailwind: the Tailwind CSS 4 plugin
 packages/icons/      @abgin/icons: accessible SVG rendering and icon set adapters
 packages/abgin/      @abgin/abgin: standalone style sheets and browser module, for pages without a build step
@@ -132,7 +133,7 @@ docs/                project brief, roadmap, decisions, specifications
 
 ## Package boundaries
 
-`@abgin/core` imports nothing from the monorepo. `@abgin/ui` and `@abgin/glass` depend on `@abgin/core` only and
+`@abgin/core` imports nothing from the monorepo. `@abgin/ui`, `@abgin/glass` and `@abgin/widgets` depend on `@abgin/core` only and
 never on each other. `@abgin/css` has no JavaScript dependency and works without JavaScript. No package depends on
 an application framework. `@abgin/tailwind` has `tailwindcss` as its only peer. `@abgin/abgin` bundles Core, CSS, UI,
 and Glass. `@abgin/create` depends on CSS only, and it is the one package that runs in Node.js. ESLint,

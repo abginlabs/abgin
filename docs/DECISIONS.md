@@ -1793,6 +1793,23 @@ Deviations from D-33 and their reasons:
 - **Cost:** about 3% more CSS for a whole application. The raised limits are in QUALITY_STRATEGY.md.
 - **Agreed with the maintainer** on 2026-12-21, who judged every step by eye.
 
+### D-115 Widgets are a package of their own, with one parent (Accepted, 2026-12-24)
+
+- **Why:** admin panels and web apps want the small tiles of a phone's home screen: a clock, a number, a short list. There
+  may be 200 of them one day, and an app that uses three must not pay for the others.
+- **Decision:** `@abgin/widgets` has one parent stylesheet (`base.css`) and one parent script (`start`), and a small file
+  or two for each widget. A widget is an Abgin `card`, so the page's style and theme arrive by themselves. The core
+  never uses a widget.
+- **Only what is used:** the parent names no widget, no stylesheet imports another, and every rule of a widget starts at
+  its own class. The build checks it, and a test bundles each widget and looks at what came along.
+- **The app loads the parent once.** If each widget imported it, a bundler that builds one file for each stylesheet would
+  copy it into every one.
+- **Design only:** a widget fetches no data, and there is no grid. An app has both already.
+- **Any color:** `data-theme="tint"` turns one color into a theme for the widget. Colors on which neither light nor dark
+  words read well move a little, so words keep 4.5:1. What makes jelly look like jelly is a few variables in a file for
+  each style, loaded only for the styles an app uses.
+- **Asked for by the maintainer** on 2026-12-24, with the analog clock as the first widget.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

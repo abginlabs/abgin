@@ -1,0 +1,14 @@
+@layer abgin.components {
+  /* Neumorphism: one piece of soft plastic, lit from the upper left. */
+  .widget[data-theme="tint"]:--neumorphism {
+    --ab-widget-room: 0.045;
+    --ab-widget-gloss: linear-gradient(145deg, oklch(100% 0 0 / 0.13), transparent 45%, oklch(0% 0 0 / 0.13));
+    --ab-widget-rim: inset 1px 1px 1px oklch(100% 0 0 / 0.45), inset -1px -1px 2px oklch(0% 0 0 / 0.12);
+    --ab-widget-depth:
+      10px 12px 26px -4px oklch(from var(--ab-widget-tone-2) calc(l * 0.8) calc(c * 0.5) h / 0.5),
+      -9px -9px 22px light-dark(oklch(100% 0 0 / 0.85), oklch(100% 0 0 / 0.05));
+    --ab-widget-well:
+      inset 4px 5px 10px oklch(from var(--ab-widget-tone) calc(l - 0.16) c h / 0.6),
+      inset -4px -4px 9px oklch(100% 0 0 / 0.16);
+  }
+}

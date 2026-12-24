@@ -1,0 +1,24 @@
+@layer abgin.components {
+  /* Clay: matte and puffy. Light falls from the upper left and the far edge turns into shade. */
+  .widget[data-theme="tint"]:--clay {
+    --ab-widget-room: 0.105;
+    --ab-private-clay-shade: oklch(from var(--ab-widget-tone-2) calc(l - 0.2) calc(c * 1.1 + 0.02) h);
+    --ab-widget-gloss:
+      radial-gradient(60% 34% at 26% 0%, oklch(100% 0 0 / 0.2), transparent),
+      linear-gradient(
+        135deg,
+        oklch(100% 0 0 / 0.1),
+        transparent 36%,
+        color-mix(in oklab, var(--ab-private-clay-shade) 20%, transparent)
+      );
+    --ab-widget-rim:
+      inset 2px 3px 4px oklch(100% 0 0 / 0.5),
+      inset -9px -11px 20px color-mix(in oklab, var(--ab-private-clay-shade) 52%, transparent);
+    --ab-widget-depth:
+      9px 18px 36px -12px oklch(from var(--ab-widget-tone) calc(l - 0.22) calc(c * 0.8) h / 0.55),
+      3px 5px 10px -4px oklch(from var(--ab-widget-tone) calc(l - 0.25) calc(c * 0.7) h / 0.35);
+    --ab-widget-well:
+      inset 4px 5px 10px color-mix(in oklab, var(--ab-private-clay-shade) 60%, transparent),
+      inset -3px -4px 7px oklch(100% 0 0 / 0.28);
+  }
+}
