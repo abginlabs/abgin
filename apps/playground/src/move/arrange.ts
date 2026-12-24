@@ -6,7 +6,7 @@
 //
 // In every rule but Overlap, an object that an arrangement would put on another goes to the nearest free place.
 
-import type { Box } from "./geometry.ts";
+import { nearestFree, overlaps, type Bounds, type Box } from "./geometry.ts";
 import { moveAreaOf, nameList, type MoveArea, type MoveItem } from "./move.ts";
 
 export type Edge = "left" | "center" | "right" | "top" | "middle" | "bottom";
@@ -27,6 +27,7 @@ export function bringToFront(area: HTMLElement, elements: Iterable<Element>): vo
   const found = itemsOf(area, elements);
   if (!found?.items.length) return;
   found.ctrl.raise(found.items);
+  found.ctrl.changed("layer", found.items);
   found.ctrl.announce(`${nameList(found.items)} brought to the front.`);
 }
 
@@ -35,6 +36,7 @@ export function sendToBack(area: HTMLElement, elements: Iterable<Element>): void
   const found = itemsOf(area, elements);
   if (!found?.items.length) return;
   found.ctrl.lower(found.items);
+  found.ctrl.changed("layer", found.items);
   found.ctrl.announce(`${nameList(found.items)} sent to the back.`);
 }
 
@@ -43,15 +45,19 @@ export function setLocked(area: HTMLElement, elements: Iterable<Element>, locked
   const found = itemsOf(area, elements);
   if (!found?.items.length) return;
   for (const item of found.items) item.el.toggleAttribute("data-move-locked", locked);
+  found.ctrl.changed("lock", found.items);
   found.ctrl.announce(`${nameList(found.items)} ${locked ? "locked" : "unlocked"}.`);
 }
 
-/** Lines objects up on the edge or the middle of the space they take together. Left and right are as seen. */
+/**
+ * Lines objects up on the edge or the middle of the space they take together. Left and right are as seen. Objects that
+ * would then cover each other keep their order across and stand apart by the area's gap.
+ */
 export function align(area: HTMLElement, elements: Iterable<Element>, edge: Edge): void {
   const found = itemsOf(area, elements);
   if (!found || found.items.length < 2) return;
   const { ctrl, items } = found;
-  const { sign } = ctrl.measure();
+  const { sign, gap, bounds } = ctrl.measure();
   ctrl.measureSizes();
   const boxes = items.map((i) => ctrl.restOf(i));
   const x0 = Math.min(...boxes.map((b) => b.x));
@@ -72,6 +78,8 @@ export function align(area: HTMLElement, elements: Iterable<Element>, edge: Edge
     else if (edge === "middle") y = (y0 + y1) / 2 - b.h / 2;
     return { item, x, y };
   });
+  apart(places, edge === "top" || edge === "middle" || edge === "bottom" ? "x" : "y", gap, bounds);
+  clearOfOthers(ctrl, places, edge === "top" || edge === "middle" || edge === "bottom" ? "x" : "y");
   ctrl.place(places, "menu");
   const words: Record<Edge, string> = {
     left: "their left edges",
@@ -82,6 +90,86 @@ export function align(area: HTMLElement, elements: Iterable<Element>, edge: Edge
     bottom: "their bottoms",
   };
   ctrl.announce(`${nameList(items)} lined up on ${words[edge]}.`);
+}
+
+/**
+ * Sets places that cover each other apart along an axis, in the order they stand, by the gap; a row that would leave the
+ * area starts further back.
+ */
+function apart(places: { item: MoveItem; x: number; y: number }[], axis: "x" | "y", gap: number, bounds: Bounds): void {
+  const pos = (p: { x: number; y: number }): number => (axis === "x" ? p.x : p.y);
+  const size = (p: { item: MoveItem }): number => (axis === "x" ? p.item.w : p.item.h);
+  const across = (p: { x: number; y: number; item: MoveItem }): readonly [number, number] =>
+    axis === "x" ? [p.y, p.y + p.item.h] : [p.x, p.x + p.item.w];
+  const meet = (a: (typeof places)[number], b: (typeof places)[number]): boolean => {
+    const [a0, a1] = across(a);
+    const [b0, b1] = across(b);
+    return a0 < b1 + gap && b0 < a1 + gap && pos(a) < pos(b) + size(b) + gap && pos(b) < pos(a) + size(a) + gap;
+  };
+  const sorted = [...places].sort((a, b) => pos(a) - pos(b));
+  const set = (p: (typeof places)[number], value: number): void => {
+    if (axis === "x") p.x = value;
+    else p.y = value;
+  };
+  for (let i = 1; i < sorted.length; i++) {
+    const p = sorted[i];
+    if (!p) continue;
+    for (const q of sorted.slice(0, i)) if (meet(p, q)) set(p, Math.max(pos(p), pos(q) + size(q) + gap));
+  }
+  // Too far for the area: the whole row comes back, as far as it must.
+  const end = axis === "x" ? bounds.x1 : bounds.y1;
+  const start = axis === "x" ? bounds.x0 : bounds.y0;
+  const over = Math.max(0, ...sorted.map((p) => pos(p) + size(p) - end));
+  if (over > 0) for (const p of sorted) set(p, Math.max(start, pos(p) - over));
+}
+
+/**
+ * Keeps arranged objects off the others, in every rule: one that would cover another object, or one placed before it,
+ * moves along the axis to the nearest place that is free, so the line stays; failing that, to the nearest free place.
+ */
+function clearOfOthers(ctrl: MoveArea, places: { item: MoveItem; x: number; y: number }[], axis: "x" | "y"): void {
+  const { bounds, gap } = ctrl.room();
+  const moving = new Set(places.map((p) => p.item));
+  const walls = ctrl
+    .items()
+    .filter((i) => !moving.has(i))
+    .map((i) => ctrl.restOf(i));
+  const sorted = [...places].sort((a, b) => (axis === "x" ? a.x - b.x : a.y - b.y));
+  for (const p of sorted) {
+    if (ctrl.isLocked(p.item)) continue;
+    const box: Box = { x: p.x, y: p.y, w: p.item.w, h: p.item.h };
+    const free = (b: Box): boolean =>
+      b.x >= bounds.x0 - 0.5 &&
+      b.y >= bounds.y0 - 0.5 &&
+      b.x + b.w <= bounds.x1 + 0.5 &&
+      b.y + b.h <= bounds.y1 + 0.5 &&
+      !walls.some((w) => overlaps(b, w, gap));
+    if (!free(box)) {
+      const at = axis === "x" ? box.x : box.y;
+      const size = axis === "x" ? box.w : box.h;
+      const tries = [
+        at,
+        ...walls.flatMap((w) =>
+          axis === "x" ? [w.x + w.w + gap, w.x - gap - size] : [w.y + w.h + gap, w.y - gap - size],
+        ),
+      ];
+      const along = tries
+        .sort((a, b) => Math.abs(a - at) - Math.abs(b - at))
+        .map((v) => (axis === "x" ? { ...box, x: v } : { ...box, y: v }))
+        .find(free);
+      if (along) {
+        p.x = along.x;
+        p.y = along.y;
+      } else {
+        const room = nearestFree([box], walls, bounds, gap);
+        if (room) {
+          p.x = box.x + room[0];
+          p.y = box.y + room[1];
+        }
+      }
+    }
+    walls.push({ x: p.x, y: p.y, w: p.item.w, h: p.item.h });
+  }
 }
 
 /** Spaces objects evenly between the first and the last, along the way they are spread most. */
@@ -115,6 +203,7 @@ export function spaceEvenly(area: HTMLElement, elements: Iterable<Element>): voi
     at += size(b) + space;
     return place;
   });
+  clearOfOthers(ctrl, places, axis);
   ctrl.place(places, "menu");
   ctrl.announce(`${nameList(sorted)} spaced evenly.`);
 }
