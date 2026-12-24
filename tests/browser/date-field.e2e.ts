@@ -5,7 +5,7 @@
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, settled } from "./helpers.ts";
 
 const DIST = "/packages/css/dist";
 const SHEETS = [
@@ -211,6 +211,7 @@ test.describe("a time", () => {
     expect(await sent(page, "meet")).toBe("14:45");
     // A time you cannot choose does nothing.
     await button.click();
+    await settled(page);
     await list.locator('[data-value="19:15"]').click({ force: true });
     await expect(panel(page, "t")).toBeVisible();
     expect(await sent(page, "meet")).toBe("14:45");
@@ -229,6 +230,8 @@ test("days you cannot pick are gray in the calendar, and wrong when typed", asyn
   for (const date of ["2026-12-09", "2026-12-19", "2026-12-20", "2026-12-25"])
     await expect(day(page, "b", date)).toHaveAttribute("aria-disabled", "true");
   await expect(day(page, "b", "2026-12-21")).not.toHaveAttribute("aria-disabled", "true");
+  // A press with force doesn't wait for the panel to keep still, as it comes in.
+  await settled(page);
   await day(page, "b", "2026-12-19").click({ force: true });
   await expect(panel(page, "b")).toBeVisible();
   expect(await sent(page, "ship")).toBe("");
