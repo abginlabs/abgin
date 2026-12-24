@@ -1,0 +1,75 @@
+/* Goal: how far a value is to its target, on Abgin's ring, with the value in the middle.
+
+   To change it, set on the widget:
+     --ab-goal-ring   how big the ring is */
+@layer abgin.components {
+  .widget-goal {
+    .widget-ring {
+      --ab-private-goal-ring: var(--ab-goal-ring, calc(100cqmin - 4.75rem - 1.5 * var(--ab-widget-lip, 0px)));
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin: auto auto 0;
+    }
+
+    .widget-ring > .meter {
+      --ab-meter-ring: var(--ab-private-goal-ring);
+      --ab-meter-thickness: calc(var(--ab-private-goal-ring) * 0.12);
+      grid-area: 1 / 1;
+    }
+
+    .widget-ring > .widget-value {
+      grid-area: 1 / 1;
+      font-size: calc(var(--ab-private-goal-ring) * 0.24);
+      letter-spacing: -0.02em;
+    }
+
+    .widget-note {
+      text-wrap: balance;
+    }
+
+    &[data-state="loading"] .meter {
+      --ab-meter-color: transparent;
+    }
+
+    /* Medium: the ring, and the words beside it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: 1fr auto auto 1fr / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-ring {
+        --ab-private-goal-ring: var(
+          --ab-goal-ring,
+          calc(100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px))
+        );
+        grid-area: 1 / 1 / -1;
+        margin: 0;
+      }
+
+      .widget-title {
+        grid-area: 2 / 2;
+      }
+
+      .widget-note {
+        grid-area: 3 / 2;
+        margin: 0;
+      }
+    }
+
+    /* Large: the ring in the middle, the note at the foot. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-ring {
+        --ab-private-goal-ring: var(--ab-goal-ring, calc(100cqmin - 9.5rem - 1.5 * var(--ab-widget-lip, 0px)));
+        margin-block: auto;
+      }
+
+      .widget-note {
+        justify-content: center;
+        margin: 0;
+      }
+    }
+  }
+}

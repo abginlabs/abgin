@@ -7,6 +7,12 @@
 @import "@abgin/widgets/materials/skeuo.css";
 @import "@abgin/widgets/materials/neumorphism.css";
 @import "@abgin/widgets/analog-clock.css";
+@import "@abgin/widgets/number.css";
+@import "@abgin/widgets/goal.css";
+@import "@abgin/widgets/list.css";
+@import "@abgin/widgets/agenda.css";
+@import "@abgin/widgets/service-status.css";
+@import "@abgin/widgets/weather.css";
 
 body {
   margin: 0;
@@ -55,6 +61,10 @@ body {
 
 .w-row > :is(.widget-m, .widget-l) {
   grid-column: span 2;
+}
+
+.w-row > .widget-l {
+  grid-row: span 2;
 }
 
 @media (width < 26rem) {

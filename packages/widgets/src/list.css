@@ -1,0 +1,49 @@
+/* List: the newest or the best of something, such as orders. The rows are Abgin's own list, in a widget's room: small
+   keeps the title and the value of each. */
+@layer abgin.components {
+  .widget-list {
+    .list {
+      --ab-list-padding: 0px;
+      --ab-list-separator: transparent;
+      --ab-list-row-height: 2.5rem;
+      --ab-list-row-padding: 0px;
+      /* Bare rows on the widget: a style must not lay its sheen on them. */
+      background: none !important;
+    }
+
+    .list-title {
+      white-space: nowrap;
+      font-weight: var(--ab-weight-medium);
+      line-height: var(--ab-leading-tight);
+    }
+
+    .list-subtitle {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      line-height: var(--ab-leading-tight);
+    }
+
+    .list-trailing {
+      color: inherit;
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .list {
+        --ab-list-row-height: 1.75rem;
+      }
+
+      .list-item {
+        min-block-size: 1.75rem;
+        padding-inline-start: 0;
+      }
+
+      :is(.list-leading, .list-subtitle) {
+        display: none;
+      }
+    }
+  }
+}
