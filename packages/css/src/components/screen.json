@@ -5,6 +5,9 @@
   "native": "a <section> with an id for each screen of the app, opened by links to #its-id",
   "optional": true,
   "parts": ["back", "zoom"],
+  "modifiers": {
+    "own": ["grouped"]
+  },
   "exceptions": {
     "color": "A screen is a whole page of the app, on the page's own background; color goes on what is inside it.",
     "size": "A screen is as wide as the place you give it and as tall as its content."
