@@ -2050,6 +2050,7 @@
     "screen": [
       "screen",
       "screen-back",
+      "screen-grouped",
       "screen-zoom"
     ],
     "search": [
@@ -3848,9 +3849,6 @@
     "--ab-tab-tracking",
     "--ab-tab-translate",
     "--ab-tab-weight",
-    "--ab-tabbar-badge-depth",
-    "--ab-tabbar-badge-face",
-    "--ab-tabbar-badge-fill",
     "--ab-tabbar-before-depth",
     "--ab-tabbar-before-face",
     "--ab-tabbar-before-fill",

@@ -1,5 +1,5 @@
 /* Tab bar, Jelly: a floating still jelly strip. The current tab sits on it in a pill of clear jelly that moves like a
-   drop, its icon and label in the primary color; the badge is a drop of red jelly. */
+   drop, its icon and label in the primary color; the badge is the indicator's own. */
 
 @layer abgin.design {
   @media not (forced-colors: active) {
@@ -19,12 +19,6 @@
   }
   [data-style="jelly"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--jl-still-xs);
-  }
-  [data-style="jelly"] .tabbar-badge {
-    --jl-tone: var(--ab-color-error);
-    --ab-tabbar-badge-fill: transparent;
-    --ab-tabbar-badge-face: var(--jl-face);
-    --ab-tabbar-badge-depth: 0 0 0 2px var(--jl-slab), var(--jl-object);
   }
 }
 

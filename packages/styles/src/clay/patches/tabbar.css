@@ -1,5 +1,5 @@
 /* Tab bar, Clay: a floating clay strip. The current tab stands on it as a raised white puffy pill, its icon and label
-   in violet; the badge is a red puffy pebble. */
+   in violet; the badge is the indicator's own (indicator.css). */
 
 @layer abgin.design {
   @media not (forced-colors: active) {
@@ -18,10 +18,6 @@
   }
   [data-style="clay"] .tabbar-search:active:not(:disabled, [aria-disabled="true"]) {
     --ab-tabbar-shadow: var(--cl-puff-xs);
-  }
-  [data-style="clay"] .tabbar-badge {
-    --ab-tabbar-badge-face: var(--cl-face-strong);
-    --ab-tabbar-badge-depth: 0 0 0 2px var(--cl-slab);
   }
 }
 

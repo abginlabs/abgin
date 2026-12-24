@@ -191,28 +191,17 @@
     white-space: nowrap;
     letter-spacing: var(--ab-tabbar-label-tracking, revert-layer);
   }
-  .tabbar-badge {
-    position: absolute;
+  /* A count or a dot on a tab is an indicator (indicator.css): <span class="indicator-item tabbar-badge">3</span>. The
+     tab bar only places it, by the top end of the icon, and sizes it; the indicator draws it, in every style. Its ring
+     is the bar's own fill, so it cuts into the icon and not into the bar. */
+  .indicator-item.tabbar-badge {
+    --ab-indicator-size: 1.125rem;
+    --ab-indicator-dot: 0.625rem;
+    --ab-indicator-ring: var(--ab-tabbar-bg);
+    --ab-indicator-ring-width: var(--ab-border-width-strong);
+
     inset-block-start: 0.375rem;
-    inset-inline-start: calc(50% + var(--ab-tabbar-icon-size) * 0.25);
-    min-inline-size: 1.125rem;
-    block-size: 1.125rem;
-    padding-inline: 0.3125rem;
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-tabbar-badge-fill, var(--ab-color-error));
-    color: var(--ab-color-error-content);
-    font-size: 0.6875rem;
-    font-weight: var(--ab-weight-semibold);
-    line-height: 1.125rem;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    background-image: var(--ab-tabbar-badge-face, revert-layer);
-    box-shadow: var(--ab-tabbar-badge-depth, revert-layer);
-  }
-  .tabbar-badge:where(:empty) {
-    min-inline-size: 0.625rem;
-    block-size: 0.625rem;
-    padding: 0;
+    inset-inline: calc(50% + var(--ab-tabbar-icon-size) * 0.25) auto;
   }
 
   .tabbar-search {
