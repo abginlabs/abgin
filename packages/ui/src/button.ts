@@ -5,7 +5,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import { defineBehavior, type Behavior } from "./behavior.ts";
-import type { Scope } from "@abgin/core/lifecycle";
+import { createScope, type Scope } from "@abgin/core/lifecycle";
 import { createAnnouncer, type Announcer } from "./announce.ts";
 import { documentOf, type Root } from "./overlay.ts";
 
@@ -18,15 +18,30 @@ export interface FeedbackOptions {
 
 const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
+/** What a screen reader hears as a button starts working and as the work ends, unless the button says otherwise. */
+const HEARD: Record<Feedback, string> = { busy: "Working", done: "Done", failed: "Failed" };
+/** One announcer for each place it speaks in: the page, or a modal dialog, outside which nothing is heard. */
+const voices = new WeakMap<HTMLElement, Announcer>();
+
 function set(button: HTMLElement, state: Feedback | null): void {
   clearTimeout(timers.get(button));
   timers.delete(button);
   const prefix = readPrefix(button.ownerDocument.documentElement);
+  const was = button.getAttribute(`data-${prefix}feedback`);
   if (state) button.setAttribute(`data-${prefix}feedback`, state);
   else button.removeAttribute(`data-${prefix}feedback`);
   // It keeps focus and its place in the Tab order; it doesn't look disabled, as it is only waiting.
   if (state === "busy") button.setAttribute("aria-busy", "true");
   else button.removeAttribute("aria-busy");
+  // A spinner, a tick and a cross are only seen: they are said too, in the button's words (data-say-busy,
+  // data-say-done, data-say-failed) or in English.
+  if (state && state !== was) {
+    const words = button.dataset[`say${state[0]?.toUpperCase() ?? ""}${state.slice(1)}`] ?? HEARD[state];
+    const place = button.closest<HTMLElement>("dialog:modal") ?? button.ownerDocument.body;
+    let voice = voices.get(place);
+    if (!voice) voices.set(place, (voice = createAnnouncer(createScope(), place)));
+    voice.announce(words, { assertive: state === "failed" });
+  }
 }
 
 /** Shows the button as busy. With a promise it shows done or failed when the promise settles, and returns it. */

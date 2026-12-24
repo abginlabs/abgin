@@ -200,8 +200,10 @@ such as Clay or Skeuo sets them to draw its own.
 - Set `type="button"` for an action that should leave its form untouched. The native default is `submit`.
 - Give icon-only buttons an accessible name such as `aria-label`. A busy button keeps its name in the accessibility
   tree.
-- A busy button keeps its focus and its place in the Tab order, and doesn't look disabled: it is only waiting. Say how
-  the work went in words too, in a [toast](toast.md) or the form's message: a tick is only seen.
+- A busy button keeps its focus and its place in the Tab order, and doesn't look disabled: it is only waiting.
+  `busy()`, `done()` and `failed()` also say it to a screen reader: "Working", "Done" and "Failed", or the button's own
+  words in `data-say-busy`, `data-say-done` and `data-say-failed`. Say how the work went on the page too, in a
+  [toast](toast.md) or the form's message: a tick is only seen.
 - Buttons have a minimum target size of 24 × 24 px, which increases to 44 × 44 px for coarse pointers.
 - `btn-link` retains native button behavior when applied to a button. Use [`link`](link.md) for navigation within text.
 
