@@ -279,4 +279,87 @@ test.describe("a second press closes it", () => {
     );
     expect(states).toEqual(["none", "none", "none", "none", "none"]);
   });
+
+  // Where each opening puts the actions (docs/components/fab-openings.md), from left to right and from right to left.
+  const around = async (page: Page) =>
+    page.evaluate(() => {
+      const mid = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      const fab = document.getElementById("fab")!.getBoundingClientRect();
+      const dial = document.getElementById("create")!.getBoundingClientRect();
+      return {
+        fab: { ...mid(fab), left: fab.left, right: fab.right, top: fab.top, bottom: fab.bottom },
+        dial: { left: dial.left, right: dial.right, top: dial.top, bottom: dial.bottom },
+        actions: [...document.querySelectorAll(".fab-action")].map((a) => mid(a.getBoundingClientRect())),
+        labels: [...document.querySelectorAll(".fab-label")].map((l) => getComputedStyle(l).visibility),
+        middle: [...document.querySelectorAll(".fab-close, .fab-main")].map((m) => mid(m.getBoundingClientRect())),
+        width: innerWidth,
+      };
+    });
+  for (const dir of ["ltr", "rtl"] as const)
+    test(`each opening puts the actions in its own place, ${dir}`, async ({ page }) => {
+      for (const opening of OPENINGS) {
+        await open(
+          page,
+          [CSS.all, FAB, OPENINGS_CSS],
+          OPENED(opening, "close").replace("<main>", `<main dir="${dir}">`),
+        );
+        await page.locator("html").evaluate((html, d) => {
+          html.dir = d;
+        }, dir);
+        await still(page);
+        await page.locator("#fab").click();
+        await still(page);
+        const at = await around(page);
+        const label = `${opening || "column"} ${dir} ${JSON.stringify(at.actions)}`;
+        // Toward the page: to the left of a button on the right, to the right of one on the left.
+        const inward = (x: number) => (dir === "ltr" ? x <= at.fab.x + 1 : x >= at.fab.x - 1);
+        const distance = at.actions.map((a) => Math.hypot(a.x - at.fab.x, a.y - at.fab.y));
+        if (opening === "") {
+          // A column above the button, the first one nearest.
+          for (const a of at.actions) expect(Math.abs(a.x - at.fab.x), label).toBeLessThanOrEqual(1);
+          expect(
+            [...distance].sort((p, q) => p - q),
+            label,
+          ).toEqual(distance);
+        } else if (opening === "fab-quarter" || opening === "fab-half") {
+          // On a circle around the button: all as far from its middle, and none below it.
+          for (const d of distance) expect(Math.abs(d - (distance[0] ?? 0)), label).toBeLessThanOrEqual(2);
+          for (const a of at.actions) expect(a.y, label).toBeLessThanOrEqual(at.fab.y + 1);
+          if (opening === "fab-quarter") for (const a of at.actions) expect(inward(a.x), label).toBe(true);
+          else {
+            // A half circle: the button in the middle of the bottom edge, actions on both sides of it.
+            expect(Math.abs(at.fab.x - at.width / 2), label).toBeLessThanOrEqual(1);
+            expect(
+              at.actions.some((a) => a.x < at.fab.x - 4) && at.actions.some((a) => a.x > at.fab.x + 4),
+              label,
+            ).toBe(true);
+          }
+        } else if (opening === "fab-row") {
+          // In a row beside the button, toward the page, the first one nearest.
+          for (const a of at.actions) expect(Math.abs(a.y - at.fab.y), label).toBeLessThanOrEqual(1);
+          for (const a of at.actions) expect(inward(a.x), label).toBe(true);
+          expect(
+            [...distance].sort((p, q) => p - q),
+            label,
+          ).toEqual(distance);
+        } else {
+          // The button grows into a panel: the panel takes its corner, and holds every action.
+          const corner = dir === "ltr" ? at.dial.right - at.fab.right : at.fab.left - at.dial.left;
+          expect(Math.abs(corner), label).toBeLessThanOrEqual(1);
+          expect(Math.abs(at.dial.bottom - at.fab.bottom), label).toBeLessThanOrEqual(1);
+          for (const a of at.actions) {
+            expect(
+              a.x >= at.dial.left && a.x <= at.dial.right && a.y >= at.dial.top && a.y <= at.dial.bottom,
+              label,
+            ).toBe(true);
+          }
+        }
+        // A close button takes the button's place while the dial is open, whatever the opening.
+        expect(at.middle.length, label).toBe(1);
+        if (opening !== "fab-morph") {
+          expect(Math.abs((at.middle[0]?.x ?? 0) - at.fab.x), label).toBeLessThanOrEqual(1);
+          expect(Math.abs((at.middle[0]?.y ?? 0) - at.fab.y), label).toBeLessThanOrEqual(1);
+        }
+      }
+    });
 });
