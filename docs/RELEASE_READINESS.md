@@ -9,7 +9,7 @@ commit and package versions after reviewing the G5 evidence, then publish the Gi
 [npm workflow](RELEASING.md).
 
 Repository checks cover builds, package exports, declaration resolution, the API inventory, bundle budgets, and
-packed examples. Desktop browser automation exercises Chrome, Edge, Playwright Firefox, and Playwright WebKit (not a genuine Safari), including accessibility
+packed examples, on Linux and Windows; CI does not run on macOS. Desktop browser automation exercises Chrome, Edge, Playwright Firefox, and Playwright WebKit (not a genuine Safari), including accessibility
 and rendering fallbacks. Use the [browser support policy](spec/RENDERING_STRATEGY.md#12-browser-support-policy) to
 plan compatibility testing. Repository commands write verification reports to `artifacts/verification/`.
 
