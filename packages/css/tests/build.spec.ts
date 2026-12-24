@@ -28,6 +28,7 @@ describe("entry points (BUILD_AND_DISTRIBUTION.md section 3)", () => {
       "base.css",
       "utilities.css",
       "prose.css",
+      "type.css",
       "background.css",
       "components/button.css",
       "components/code.css",

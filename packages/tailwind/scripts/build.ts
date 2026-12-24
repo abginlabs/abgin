@@ -222,7 +222,11 @@ const glass = parsed.map((c) => {
   const defs: CssObject[] = [];
   return { ...c, defs, rules: c.glass ? entries(c.meta.name, c.glass, anchorOf(c.meta), defs) : [] };
 });
-const utilities = entries("utilities", parseCss(read("utilities.css")), null);
+// The utilities, then the text classes of type.css: each emitted only when Tailwind finds its class.
+const utilities = [
+  ...entries("utilities", parseCss(read("utilities.css")), null),
+  ...entries("utilities", parseCss(read("type.css")), null),
+];
 if (glassDefs.length || glass.some((c) => c.defs.length)) throw new Error("Definitions in a glass layer");
 
 // The other styles. Each file holds its rules in one nesting gate (packages/styles/scripts/nesting.ts); the converter

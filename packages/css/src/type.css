@@ -1,0 +1,178 @@
+/* Text classes (@abgin/css/type.css), an optional stylesheet like prose.css: the eleven named text styles of
+   DESIGN_TOKENS.md ("Text styles") as classes, made of their tokens, and three helpers.
+
+   .type-large-title … .type-caption-2   the eleven styles, each from its four --ab-type-<style>-* tokens
+   .type-lead                            the opening paragraph of an article
+   .type-muted                           quieter words, in the muted ink; goes with any of the above
+   .type-label                           a small label over a group or a value
+   .type-headings                        on a part of the page: its h1 to h6 take the styles (opt-in, never global)
+
+   They sit in the utilities layer, so a class wins over a component's own title, and type-headings wins over prose
+   whichever comes first. Sizes come from the tokens, all in rem; the smallest, Caption 2, is the 11 px floor. Titles
+   take the theme's title font, then its text font, then the style's title font (--ab-style-type-title-font).
+
+   Each style sets its type through these settings (DESIGN_TOKENS.md, "The type of each style"), all off without one:
+   --ab-style-type-title-font, --ab-style-type-title-weight-shift, --ab-style-type-title-tracking-shift, --ab-style-type-title-leading-scale,
+   --ab-style-type-body-weight-shift, --ab-style-type-body-leading-scale, --ab-style-type-label-caps and --ab-style-type-label-tracking. */
+@layer abgin.utilities {
+  /* Each style names its four tokens; the rules below apply them. */
+  .type-large-title {
+    --ab-private-type-size: var(--ab-type-large-title-size);
+    --ab-private-type-leading: var(--ab-type-large-title-leading);
+    --ab-private-type-weight: var(--ab-type-large-title-weight);
+    --ab-private-type-tracking: var(--ab-type-large-title-tracking);
+  }
+  .type-title-1,
+  .type-headings :where(h1) {
+    --ab-private-type-size: var(--ab-type-title-1-size);
+    --ab-private-type-leading: var(--ab-type-title-1-leading);
+    --ab-private-type-weight: var(--ab-type-title-1-weight);
+    --ab-private-type-tracking: var(--ab-type-title-1-tracking);
+  }
+  .type-title-2,
+  .type-headings :where(h2) {
+    --ab-private-type-size: var(--ab-type-title-2-size);
+    --ab-private-type-leading: var(--ab-type-title-2-leading);
+    --ab-private-type-weight: var(--ab-type-title-2-weight);
+    --ab-private-type-tracking: var(--ab-type-title-2-tracking);
+  }
+  .type-title-3,
+  .type-headings :where(h3) {
+    --ab-private-type-size: var(--ab-type-title-3-size);
+    --ab-private-type-leading: var(--ab-type-title-3-leading);
+    --ab-private-type-weight: var(--ab-type-title-3-weight);
+    --ab-private-type-tracking: var(--ab-type-title-3-tracking);
+  }
+  .type-headline,
+  .type-headings :where(h4) {
+    --ab-private-type-size: var(--ab-type-headline-size);
+    --ab-private-type-leading: var(--ab-type-headline-leading);
+    --ab-private-type-weight: var(--ab-type-headline-weight);
+    --ab-private-type-tracking: var(--ab-type-headline-tracking);
+  }
+  .type-headings :where(h5) {
+    --ab-private-type-size: var(--ab-type-subheadline-size);
+    --ab-private-type-leading: var(--ab-type-subheadline-leading);
+    --ab-private-type-weight: var(--ab-weight-semibold);
+    --ab-private-type-tracking: var(--ab-type-subheadline-tracking);
+  }
+  .type-headings :where(h6) {
+    --ab-private-type-size: var(--ab-type-footnote-size);
+    --ab-private-type-leading: var(--ab-type-footnote-leading);
+    --ab-private-type-weight: var(--ab-weight-semibold);
+    --ab-private-type-tracking: var(--ab-type-footnote-tracking);
+  }
+  .type-body {
+    --ab-private-type-size: var(--ab-type-body-size);
+    --ab-private-type-leading: var(--ab-type-body-leading);
+    --ab-private-type-weight: var(--ab-type-body-weight);
+    --ab-private-type-tracking: var(--ab-type-body-tracking);
+  }
+  .type-callout {
+    --ab-private-type-size: var(--ab-type-callout-size);
+    --ab-private-type-leading: var(--ab-type-callout-leading);
+    --ab-private-type-weight: var(--ab-type-callout-weight);
+    --ab-private-type-tracking: var(--ab-type-callout-tracking);
+  }
+  .type-subheadline {
+    --ab-private-type-size: var(--ab-type-subheadline-size);
+    --ab-private-type-leading: var(--ab-type-subheadline-leading);
+    --ab-private-type-weight: var(--ab-type-subheadline-weight);
+    --ab-private-type-tracking: var(--ab-type-subheadline-tracking);
+  }
+  .type-footnote {
+    --ab-private-type-size: var(--ab-type-footnote-size);
+    --ab-private-type-leading: var(--ab-type-footnote-leading);
+    --ab-private-type-weight: var(--ab-type-footnote-weight);
+    --ab-private-type-tracking: var(--ab-type-footnote-tracking);
+  }
+  .type-caption-1 {
+    --ab-private-type-size: var(--ab-type-caption-1-size);
+    --ab-private-type-leading: var(--ab-type-caption-1-leading);
+    --ab-private-type-weight: var(--ab-type-caption-1-weight);
+    --ab-private-type-tracking: var(--ab-type-caption-1-tracking);
+  }
+  .type-caption-2 {
+    --ab-private-type-size: var(--ab-type-caption-2-size);
+    --ab-private-type-leading: var(--ab-type-caption-2-leading);
+    --ab-private-type-weight: var(--ab-type-caption-2-weight);
+    --ab-private-type-tracking: var(--ab-type-caption-2-tracking);
+  }
+  /* The opening paragraph: a step larger than the body, with more room between its lines. */
+  .type-lead {
+    --ab-private-type-size: var(--ab-type-title-3-size);
+    --ab-private-type-leading: var(--ab-leading-normal);
+    --ab-private-type-weight: var(--ab-weight-regular);
+    --ab-private-type-tracking: var(--ab-type-title-3-tracking);
+  }
+
+  /* Titles: the title font, and the style's title character. A title is balanced over its lines. */
+  .type-large-title,
+  .type-title-1,
+  .type-title-2,
+  .type-title-3,
+  .type-headline,
+  .type-headings :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--ab-theme-font-title, var(--ab-theme-font-text, var(--ab-style-type-title-font, inherit)));
+    font-size: var(--ab-private-type-size);
+    font-weight: clamp(100, calc(var(--ab-private-type-weight) + var(--ab-style-type-title-weight-shift, 0)), 900);
+    line-height: calc(var(--ab-private-type-leading) * var(--ab-style-type-title-leading-scale, 1));
+    letter-spacing: calc((var(--ab-private-type-tracking) + var(--ab-style-type-title-tracking-shift, 0)) * 1em);
+    text-wrap: balance;
+  }
+  /* Running text: the page's font, and the style's body character. No widow at the end of a paragraph. */
+  .type-body,
+  .type-callout,
+  .type-subheadline,
+  .type-footnote,
+  .type-caption-1,
+  .type-caption-2,
+  .type-lead {
+    font-size: var(--ab-private-type-size);
+    font-weight: clamp(100, calc(var(--ab-private-type-weight) + var(--ab-style-type-body-weight-shift, 0)), 900);
+    line-height: calc(var(--ab-private-type-leading) * var(--ab-style-type-body-leading-scale, 1));
+    letter-spacing: calc(var(--ab-private-type-tracking) * 1em);
+    text-wrap: pretty;
+  }
+
+  .type-muted {
+    color: var(--ab-color-muted);
+  }
+  .type-label {
+    font-size: var(--ab-type-footnote-size);
+    font-weight: var(--ab-weight-semibold);
+    line-height: var(--ab-type-footnote-leading);
+    letter-spacing: calc(var(--ab-style-type-label-tracking, 0.01) * 1em);
+    font-variant-caps: var(--ab-style-type-label-caps, normal);
+  }
+
+  /* Headings in a type-headings part keep the rhythm of the gaps: a heading sits closer to what it opens than to what
+     came before it (Gestalt rule 2). */
+  .type-headings :where(h1, h2, h3, h4, h5, h6) {
+    margin-block: 0 var(--ab-gap-related);
+  }
+  .type-headings :where(* + h2, * + h3) {
+    margin-block-start: var(--ab-gap-section);
+  }
+  .type-headings :where(* + h4, * + h5, * + h6) {
+    margin-block-start: var(--ab-gap-group);
+  }
+
+  /* Letter spacing pulls apart the joined letters of Arabic script: none in Arabic, Persian, Urdu and the others. */
+  .type-large-title:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-title-1:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-title-2:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-title-3:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-headline:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-body:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-callout:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-subheadline:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-footnote:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-caption-1:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-caption-2:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-lead:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-label:lang(ar, fa, ur, ps, sd, ug, ckb, ks),
+  .type-headings :where(h1, h2, h3, h4, h5, h6):lang(ar, fa, ur, ps, sd, ug, ckb, ks) {
+    letter-spacing: 0;
+  }
+}
