@@ -6,7 +6,7 @@
          <h2 id="pages-title">Pages</h2>
          <ul>
            <li><a class="command-item" href="/orders">Orders</a></li>
-           <li><button type="button" class="command-item">New order <kbd>N</kbd></button></li>
+           <li><button type="button" class="command-item">New order <kbd class="kbd">N</kbd></button></li>
          </ul>
        </section>
      </div>
@@ -237,13 +237,13 @@
     color: var(--ab-color-muted);
     font-size: var(--ab-type-footnote-size);
   }
-  /* A shortcut, at the end of the row. */
-  .command-item > :where(kbd) {
+  /* A shortcut, at the end of the row: a key (kbd.css), <kbd class="kbd">. The row only places it and sizes it; the
+     key draws itself, in every style. */
+  .command-item > .kbd {
+    --ab-kbd-font-size: var(--ab-type-footnote-size);
+
     flex: none;
     margin-inline-start: auto;
-    color: var(--ab-color-muted);
-    font-family: inherit;
-    font-size: var(--ab-type-footnote-size);
   }
   @media (hover: hover) {
     .command-item:where(:hover:not([aria-disabled="true"], :disabled)) {

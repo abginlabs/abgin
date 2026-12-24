@@ -25,7 +25,7 @@ actions in the navigation too. On a phone, open it from a search button; the fie
     <section class="command-group" aria-labelledby="actions-title">
       <h2 id="actions-title">Actions</h2>
       <ul>
-        <li><button type="button" class="command-item">New order <kbd>N</kbd></button></li>
+        <li><button type="button" class="command-item">New order <kbd class="kbd">N</kbd></button></li>
       </ul>
     </section>
   </div>
@@ -61,7 +61,7 @@ button for an action. JavaScript: required to search, `@abgin/ui/command`, which
 | `command-empty` | The line that shows when nothing matches, such as "No results" |
 
 Inside a row, a picture first (an icon) sits in front in gray, `<small>` adds words after the name in gray, such as where a
-page is, and `<kbd>` shows the row's own shortcut at the end. Add `data-keywords` for words people might type that are not
+page is, and a [key](kbd.md), `<kbd class="kbd">`, shows the row's own shortcut at the end. Add `data-keywords` for words people might type that are not
 in the name, such as `data-keywords="theme night"` on "Switch to dark mode".
 
 ## What the script does
@@ -121,7 +121,7 @@ Reduced motion keeps only the fades.
 |---|---|
 | Name rows the way people say them: "New order", "Switch to dark mode". | Use the names of your code, such as "toggleTheme". |
 | Keep every page and action also somewhere people can see it. | Make the palette the only way to do something. |
-| Show a row's own shortcut with `<kbd>`, so people learn it. | Put long descriptions in rows: a few words of `<small>` at most. |
+| Show a row's own shortcut with a `kbd`, so people learn it. | Put long descriptions in rows: a few words of `<small>` at most. |
 
 ## Accessibility
 

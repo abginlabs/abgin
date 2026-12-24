@@ -252,6 +252,7 @@
       .stepper-button,
       .btn-bead,
       .indicator-item,
+      .kbd,
       .knob-input,
       .progress,
       .pagination :is(a, button)
@@ -330,7 +331,7 @@
   }
   /* Where the letters fill most of the piece, the shine stays in the top quarter, clear of them, and the lighter end of
      the body starts under them. */
-  [data-style="jelly"] :where(.badge, .chip) {
+  [data-style="jelly"] :where(.badge, .chip, .kbd) {
     --jl-body: linear-gradient(
       color-mix(in oklab, var(--jl-deep) calc(var(--jl-o-top) * 100%), transparent),
       color-mix(in oklab, var(--jl-tone) calc(var(--jl-o-mid) * 100%), transparent) 30% 78%,
