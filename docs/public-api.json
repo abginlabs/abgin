@@ -1269,6 +1269,7 @@
       "btn-secondary",
       "btn-sm",
       "btn-soft",
+      "btn-spinner",
       "btn-square",
       "btn-success",
       "btn-warning",
@@ -1489,6 +1490,7 @@
       "command-group",
       "command-input",
       "command-item",
+      "command-kbd",
       "command-list"
     ],
     "context-menu": [

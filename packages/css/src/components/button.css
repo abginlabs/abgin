@@ -286,12 +286,12 @@
   /* The ring, in the drawing every busy part shares (shared/busy-ring.css). */
   /* @include busy-ring {.btn:where([aria-busy="true"])::before} */
   /* Another kind of spinner (spinner-kinds.css) in the button stands in for the ring: <button class="btn"
-     aria-busy="true"><span class="spinner spinner-dots" aria-hidden="true"></span>Saving</button>. It takes the size
-     of the text. */
+     aria-busy="true"><span class="spinner spinner-dots btn-spinner" aria-hidden="true"></span>Saving</button>. The
+     button sizes it to its text. */
   .btn:where([aria-busy="true"]):has(> .spinner)::before {
     content: none;
   }
-  .btn > .spinner {
+  .spinner.btn-spinner {
     --ab-spinner-size: 1em;
   }
   /* The spinner takes the place of the icons, and of everything in an icon-only button. A class and an attribute, so

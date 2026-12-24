@@ -64,6 +64,7 @@ The [button extras](button-extra.md) add a second line, a count, a dot, a key hi
 | `btn-block` | Fills the available inline size |
 | `btn-wide` | Larger minimum inline size |
 | `btn-bead` | A round bead at the end of the button that holds its trailing icon |
+| `btn-spinner` | On a [spinner](spinner.md) of another kind in a busy button, in place of the ring: the button sizes it to its text |
 
 ## States
 

@@ -25,7 +25,7 @@ actions in the navigation too. On a phone, open it from a search button; the fie
     <section class="command-group" aria-labelledby="actions-title">
       <h2 id="actions-title">Actions</h2>
       <ul>
-        <li><button type="button" class="command-item">New order <kbd class="kbd">N</kbd></button></li>
+        <li><button type="button" class="command-item">New order <kbd class="kbd command-kbd">N</kbd></button></li>
       </ul>
     </section>
   </div>
@@ -58,10 +58,11 @@ button for an action. JavaScript: required to search, `@abgin/ui/command`, which
 | `command-list` | Everything under the field: rows, or groups of rows. The lists in it need no class |
 | `command-group` | A group of rows with a heading, which is its first child and names it |
 | `command-item` | A row: a link that goes somewhere, or a button that does something |
+| `command-kbd` | On a [key](kbd.md) at the end of a row, its shortcut: the row places it and sizes it |
 | `command-empty` | The line that shows when nothing matches, such as "No results" |
 
 Inside a row, a picture first (an icon) sits in front in gray, `<small>` adds words after the name in gray, such as where a
-page is, and a [key](kbd.md), `<kbd class="kbd">`, shows the row's own shortcut at the end. Add `data-keywords` for words people might type that are not
+page is, and a [key](kbd.md), `<kbd class="kbd command-kbd">`, shows the row's own shortcut at the end. Add `data-keywords` for words people might type that are not
 in the name, such as `data-keywords="theme night"` on "Switch to dark mode".
 
 ## What the script does
