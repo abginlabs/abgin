@@ -53,7 +53,8 @@ const TAGS = `
     </div>
   </form>`;
 
-const page$ = (body: string): string => `<div style="padding: 2rem; inline-size: 22rem">${body}</div>`;
+const page$ = (body: string, size = "22rem"): string =>
+  `<div style="padding: 2rem; inline-size: ${size}">${body}</div>`;
 
 /** Mounts the combobox on every wrapper, and keeps the events the controls send. */
 const mount = (page: Page): Promise<void> =>
@@ -224,7 +225,9 @@ test.describe("a select you can search", () => {
 
 test.describe("a select of many", () => {
   test("shows a chip for each choice, counts them, and keeps to the limit", async ({ page }) => {
-    await open(page, SHEETS, page$(MANY()));
+    // Room for both names in any system font: Linux's are wider, and at 22rem the second chip went to the count. A
+    // narrow field is in "the chips that do not fit on one line are counted".
+    await open(page, SHEETS, page$(MANY(), "26rem"));
     await mount(page);
     const chips = page.locator("#m .combobox-field .combobox-chip:not([hidden])");
     await expect(chips.locator(".combobox-chip-text")).toHaveText(["Ana Rahimi", "Bo Karimi"]);
