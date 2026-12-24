@@ -11,7 +11,8 @@
       radial-gradient(circle at 71% 60%, oklch(100% 0 0 / 0.55) 0 1.3px, oklch(100% 0 0 / 0) 2px);
     --ab-progress-depth: var(--jl-sink-sm);
   }
-  [data-style="jelly"] .progress::-webkit-progress-value {
+  [data-style="jelly"] .progress::-webkit-progress-value,
+  [data-style="jelly"] .progress::after {
     --ab-progress-value-face:
       var(--jl-bubbles), linear-gradient(oklch(100% 0 0 / 0) 10%, oklch(100% 0 0 / 0.55) 22%, oklch(100% 0 0 / 0) 45%),
       var(--jl-body);

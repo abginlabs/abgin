@@ -1,12 +1,27 @@
-/* Progress: <progress class="progress" value="40" max="100" aria-label="Upload">. Without a value it is indeterminate. */
+/* Progress: <progress class="progress" value="40" max="100" aria-label="Upload">. Without a value it is indeterminate:
+   a rounded piece of the bar, in the style's material, runs from the start to the end, fast in the middle and slow at
+   both ends. With reduced motion it stays in the middle and only breathes. */
 
 @layer abgin.components {
+  /* The piece is 40% of the bar; it moves by its own width, from just before the start to just past the end. Only
+     translate and opacity change, so the compositor runs it. Still (motion scale 0), it sits in the middle. */
   @keyframes ab-progress {
     from {
-      background-position: calc(100% - 100% * var(--ab-private-progress-start, 0)) 0;
+      opacity: 1;
+      translate: calc(
+          var(--ab-private-progress-turn) * var(--ab-private-progress-away) + var(--ab-private-progress-shift)
+        )
+        0;
+    }
+    50% {
+      opacity: calc(1 - 0.45 * (1 - var(--ab-motion-scale)));
     }
     to {
-      background-position: calc(100% * var(--ab-private-progress-start, 0)) 0;
+      opacity: 1;
+      translate: calc(
+          var(--ab-private-progress-turn) * var(--ab-private-progress-past) + var(--ab-private-progress-shift)
+        )
+        0;
     }
   }
 
@@ -56,16 +71,43 @@
     background-image: var(--ab-progress-value-face, revert-layer);
   }
 
-  /* Indeterminate: a stripe that moves along the inline axis, or with reduced motion a still pattern. */
+  /* Indeterminate. Chrome and Safari draw the moving piece as ::after, Firefox as its own bar, which it lets move. */
   .progress:where(:indeterminate) {
-    background-image: linear-gradient(90deg, transparent 0 25%, var(--ab-progress-fill) 25% 75%, transparent 75%);
-    background-size: 200% 100%;
-    animation: ab-progress calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
-    animation-direction: normal;
+    /* Where the piece starts and ends, by its own width; still, both are the middle. */
+    --ab-private-progress-away: calc(-100% * var(--ab-motion-scale) + 75% * (1 - var(--ab-motion-scale)));
+    --ab-private-progress-past: calc(250% * var(--ab-motion-scale) + 75% * (1 - var(--ab-motion-scale)));
+    --ab-private-progress-turn: var(--ab-direction-sign);
+    --ab-private-progress-shift: 0%;
+
+    position: relative;
   }
+  .progress:where(:indeterminate)::-webkit-progress-value {
+    visibility: hidden;
+  }
+  .progress:where(:indeterminate)::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 40%;
+    border-radius: inherit;
+    background-color: var(--ab-progress-fill);
+    background-image: var(--ab-progress-value-face, none);
+    box-shadow: var(--ab-progress-value-depth, inset 0 0 0 1px var(--ab-progress-text));
+    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  /* Firefox puts its bar on the left from right to left too: there the piece runs the other way from the far end. */
   .progress:where(:indeterminate)::-moz-progress-bar {
-    background-color: transparent;
-    box-shadow: var(--ab-progress-value-depth, none);
+    --ab-private-progress-shift: calc((1 - var(--ab-direction-sign)) * 75%);
+
+    inline-size: 40%;
+    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  /* Should Firefox one day draw ::after too, there is still one piece. */
+  @supports selector(::-moz-progress-bar) {
+    .progress:where(:indeterminate)::after {
+      content: none;
+    }
   }
 
   /* @colors */
@@ -100,8 +142,9 @@
       background-color: Highlight;
       box-shadow: none;
     }
-    .progress:where(:indeterminate) {
-      background-image: linear-gradient(90deg, Canvas 0 25%, Highlight 25% 75%, Canvas 75%);
+    .progress:where(:indeterminate)::after {
+      background: Highlight;
+      box-shadow: none;
     }
   }
 }

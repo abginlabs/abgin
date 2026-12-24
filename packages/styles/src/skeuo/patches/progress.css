@@ -6,7 +6,8 @@
     --ab-progress-track: var(--sk-groove);
     --ab-progress-depth: var(--sk-sink-sm);
   }
-  [data-style="skeuo"] .progress::-webkit-progress-value {
+  [data-style="skeuo"] .progress::-webkit-progress-value,
+  [data-style="skeuo"] .progress::after {
     --ab-progress-value-face: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
     --ab-progress-value-depth: 0 0 8px color-mix(in oklab, var(--sk-tone) 75%, transparent);
     --ab-progress-value-motion: inline-size calc(var(--ab-spring-smooth-duration) * var(--ab-motion-scale))
