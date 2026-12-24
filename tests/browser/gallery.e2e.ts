@@ -183,7 +183,7 @@ for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeu
         .evaluate(() => {
           const out: string[] = [];
           for (const element of document.body.querySelectorAll("*")) {
-            const own = [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim());
+            const own = [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim());
             if (!own || !element.getClientRects().length) continue;
             const size = Number.parseFloat(getComputedStyle(element).fontSize);
             // A text hidden by a size of 0, such as the name of a key drawn as a sign, is not read.
