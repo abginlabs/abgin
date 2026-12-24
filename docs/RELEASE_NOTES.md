@@ -1,4 +1,12 @@
-# Abgin 0.4.0 release notes
+# Abgin 0.4 release notes
+
+## 0.4.1
+
+A fix for starting a new app. In 0.4.0, `npm create @abgin@latest my-app` stopped with "could not determine executable
+to run". It works again in 0.4.1, with the same options. Nothing else changed, so coming from 0.4.0 you only update the
+versions. Coming from 0.3.0, read [0.4.0](#040) and its [upgrade table](#upgrading).
+
+## 0.4.0
 
 Abgin 0.4.0 makes the six styles a stable part of Abgin, gives you themes you can write in one small file, and adds a
 lot of new parts: inputs, a data table, more inside a button, and eight new components. Components now use each other
@@ -6,11 +14,12 @@ where they need the same thing, so a badge, a key or a check looks the same ever
 
 This release renames a few things. The [upgrade table](#upgrading) lists each one as a search and replace.
 
-## What's new
+### What's new
 
 - **Six styles, one switch.** Standard comes with `@abgin/css`; Glass, Neumorphism, Clay, Jelly and Skeuo are in
-  `@abgin/styles` now, and none of them is a preview. Pick one with `data-style="clay"`. A style fills named slots that the components read
-  ([the Look Contract](LOOK_CONTRACT.md)), so every component, new ones too, takes the style's material.
+  `@abgin/styles` now, and none of them is a preview. Pick one with `data-style="clay"`. A style fills named slots
+  that the components read ([the Look Contract](LOOK_CONTRACT.md)), so every component, new ones too, takes the style's
+  material.
 - **Themes in one file.** A theme is a small JSON file: a name and one color is enough, and Abgin works out the rest so
   every text reads. It can also set the other colors, the corners, the depth, the fonts and the look of the fields.
   Turn it into CSS with one command, a build call, the Tailwind plugin, or in the browser
@@ -46,9 +55,9 @@ This release renames a few things. The [upgrade table](#upgrading) lists each on
 
 The full list is in the [changelog](../CHANGELOG.md#040---2026-12-24).
 
-## Upgrading
+### Upgrading
 
-### Names
+#### Names
 
 | Before (0.3.0) | Now (0.4.0) |
 |---|---|
@@ -66,7 +75,7 @@ The full list is in the [changelog](../CHANGELOG.md#040---2026-12-24).
 `@import "@abgin/css"` still works, but it now gives Standard only. The all-in-one `@abgin/abgin` keeps its
 `abgin.css` and `glass.css`.
 
-### Markup
+#### Markup
 
 | Before (0.3.0) | Now (0.4.0) |
 |---|---|
@@ -84,7 +93,7 @@ If you load components one by one, load what they need as well: the tab bar need
 the key, the input group the progress, and the combobox the avatar, button, chip and input. `selectCss` does this for
 you.
 
-### What looks or acts different
+#### What looks or acts different
 
 - **The light keeps still.** In Neumorphism, Clay, Jelly and Skeuo the light no longer follows the mouse by itself. To
   have it back, use `start(region, { follow: "pointer" })` from `@abgin/styles/engine`.
@@ -100,7 +109,7 @@ you.
 
 Then run your build, interaction and visual tests again.
 
-## Known limits
+### Known limits
 
 - On Linux, Firefox and WebKit draw letters on whole pixels of the screen, so a large label can sit one screen pixel
   above or below its middle. CSS can't move it closer.
@@ -112,8 +121,8 @@ Then run your build, interaction and visual tests again.
 Review the [outstanding browser and accessibility checks](RELEASE_READINESS.md#outstanding-release-gates) when you
 decide which configurations to test in your app. WCAG 2.2 AA is the audit target.
 
-## Packages
+### Packages
 
 `@abgin/abgin`, `@abgin/core`, `@abgin/css`, `@abgin/ui`, `@abgin/glass`, `@abgin/styles`, `@abgin/icons`,
-`@abgin/tailwind` and `@abgin/create`, all at 0.4.0. Use the [installation guide](INSTALLATION.md) to choose a package
+`@abgin/tailwind` and `@abgin/create`, all at one version, 0.4.1 now. Use the [installation guide](INSTALLATION.md) to choose a package
 and the [example projects](../examples/README.md) for working integrations.
