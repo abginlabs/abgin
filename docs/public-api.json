@@ -894,8 +894,11 @@
           "openContextMenu"
         ],
         "./countdown": [
+          "CountdownAfter",
           "CountdownEndDetail",
           "CountdownUnit",
+          "countFrom",
+          "countTo",
           "countdown",
           "splitTime"
         ],

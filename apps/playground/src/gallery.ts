@@ -999,11 +999,18 @@ const startLooks = (): void => {
     startLook(form);
   }
 };
-// A countdown counts to two days, five hours and a quarter from when the page opened.
+// A countdown counts to two days, five hours and a quarter from when the page opened; one that goes on counting up
+// after its moment counts ten seconds first, and one that counts up counts from an hour and a quarter before.
 const countdownEnd = new Date(Date.now() + ((2 * 24 + 5) * 3600 + 17 * 60 + 42) * 1000).toISOString();
+const countdownSoon = new Date(Date.now() + 10_000).toISOString();
+const countdownStart = new Date(Date.now() - (3600 + 15 * 60) * 1000).toISOString();
 const startCountdowns = (): void => {
-  for (const clock of sections.querySelectorAll<HTMLElement>(".countdown[data-countdown-to]")) {
-    if (!clock.dataset["countdownTo"]) clock.dataset["countdownTo"] = countdownEnd;
+  for (const clock of sections.querySelectorAll<HTMLElement>(
+    ".countdown:is([data-countdown-to], [data-countdown-from])",
+  )) {
+    if (clock.dataset["countdownTo"] === "")
+      clock.dataset["countdownTo"] = clock.dataset["countdownAfter"] === "up" ? countdownSoon : countdownEnd;
+    if (clock.dataset["countdownFrom"] === "") clock.dataset["countdownFrom"] = countdownStart;
     countdown.mount(clock);
   }
 };

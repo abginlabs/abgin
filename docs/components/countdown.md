@@ -59,19 +59,39 @@ Element: a `<div role="timer">` with a part for each unit, its number and its wo
 
 ## What the script does
 
-- **It counts every second** to the moment in `data-countdown-to`, a date and time with its zone. It turns the digits
-  at the start of each second, with the clock.
+- **It counts every second** to the moment in `data-countdown-to`, or up from the moment in `data-countdown-from`. It
+  turns the digits at the start of each second, with the clock.
+- **A moment is an ISO 8601 date, or a date and time.** With a zone, such as `2027-01-01T00:00:00Z` or
+  `2027-03-21T09:00+03:30`, it is that moment everywhere. Without one it is the time on the reader's own clock:
+  `2027-01-01` is their midnight, and `2027-01-01T20:00` their eight in the evening.
+- **Days are days of the calendar.** When summer time starts or ends a day has 23 or 25 hours, and a countdown to a
+  midnight still shows whole days at midnight.
 - **It shows the units you put in.** Leave out days, and the hours count past 24.
 - **It writes the numbers for a screen reader** in the language of the page, so a Persian countdown says them in
   Persian. The wheels show Persian or Arabic digits by the `lang` of the page or the countdown.
-- **It stops at zero.** It then sets `data-ended` on the countdown and sends `abgin:countdown-end` from it, with the
-  moment in `detail.to`. A moment in the past shows zero at once.
+- **At zero it sets `data-ended`** on the countdown and sends `abgin:countdown-end` from it once, with the moment in
+  `detail.to`. Then it stops at zero, or with `data-countdown-after="up"` it goes on counting the time since. A
+  moment in the past shows zero at once, or the time since.
+- **It catches up after a sleep.** A tab in the background or a computer that slept shows the right time as soon as
+  it is seen again.
 
 ```ts
 clock.addEventListener("abgin:countdown-end", () => {
   clock.hidden = true;
 });
 ```
+
+Set the moment from a script with `countTo` or `countFrom`, with a `Date` or an ISO 8601 text. They start the
+countdown, or start it again with the new moment:
+
+```ts
+import { countFrom, countTo } from "@abgin/ui/countdown";
+
+countTo(clock, "2027-01-01", { after: "up" });
+countFrom(onAir, new Date());
+```
+
+Changing `data-countdown-to`, `data-countdown-from` or `data-countdown-after` starts it again too.
 
 Without the script, the countdown shows the numbers the page wrote into it.
 
@@ -112,8 +132,8 @@ region; a style sets them to draw its own.
 
 ## Accessibility
 
-- `role="timer"` and a name, such as `aria-label="The sale ends in"`, tell a screen reader what it is. A timer is not
-  read out every second.
+- `role="timer"` and a name, such as `aria-label="The sale ends in"`, tell a screen reader what it is. A timer is read
+  when asked, never by itself every second: the script sets `aria-live="off"` unless you set it.
 - A screen reader reads each number in words from `countdown-text`, with its unit, such as "2 days 5 hours". The
   wheels are hidden from it.
 - When it ends, show what happens next in words, such as "The sale has ended". The event is your cue.
