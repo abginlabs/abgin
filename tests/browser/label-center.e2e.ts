@@ -343,7 +343,7 @@ async function signsOf(page: Page): Promise<{ name: string; dx: number; dy: numb
 
 /** Every label is centered by its letters, within a pixel of the screen. A browser without text-box keeps the look
     every part had instead: nothing is trimmed, and nothing changes its display. */
-async function centered(page: Page, style?: string): Promise<void> {
+async function centered(page: Page, browserName: string, style?: string): Promise<void> {
   if (!(await page.evaluate(() => CSS.supports("text-box", "trim-both cap alphabetic")))) {
     const displays = await page
       .locator(".btn-primary, .chip, .tab, .badge")
@@ -351,7 +351,11 @@ async function centered(page: Page, style?: string): Promise<void> {
     expect(displays).not.toContain("inline-block");
     return;
   }
-  const off = (await inkOf(page, style)).filter((ink) => Math.abs(ink.above - ink.below) > 1);
+  // On Linux, Firefox and WebKit draw text through FreeType, whose hinting snaps the top of the capitals and the
+  // baseline to whole pixels of the screen: a large label can land one of them off its middle, high or low, whatever
+  // the CSS says. There the room may differ by two; everywhere else by one at most, as before.
+  const limit = process.platform === "linux" && browserName !== "chromium" ? 2 : 1;
+  const off = (await inkOf(page, style)).filter((ink) => Math.abs(ink.above - ink.below) > limit);
   expect(off, "room above the capitals and below the baseline, in pixels of the screen").toEqual([]);
 }
 
@@ -368,7 +372,7 @@ test.describe("labels centered by their letters", () => {
     try {
       const errors = pageErrors(page);
       await openParts(page);
-      await centered(page);
+      await centered(page, browserName);
       expect(errors).toEqual([]);
     } finally {
       await close();
@@ -428,7 +432,7 @@ test.describe("labels centered by their letters", () => {
       const { page, close } = await scaled(browser, browserName);
       try {
         await openParts(page, style);
-        await centered(page, style);
+        await centered(page, browserName, style);
       } finally {
         await close();
       }
