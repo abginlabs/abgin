@@ -8,7 +8,7 @@
     {
       "path": "packages/css/src/components/button-extra.css",
       "match": "\\.btn-count\\b",
-      "why": "The count on a button: whether it becomes a quiet badge waits for the owner's look at the group 3 page."
+      "why": "The count on a button stays its own quiet capsule in the button's ink (the owner's choice on 2026-12-24): a badge brings its own colors, loud on a filled button, a lamp in Skeuo and a glossy piece in Jelly."
     },
     {
       "path": "packages/css/src/components/button-extra.css",
@@ -111,6 +111,10 @@
     {
       "part": "The two-color dot of the look switcher",
       "why": "It shows a theme's two colors at once; a badge or an indicator has one."
+    },
+    {
+      "part": "The three dots of someone typing in a chat",
+      "why": "The owner's choice on 2026-12-24: spinner-dots are smaller and closer, and still they read as loading; the chat's own dots rise one after another and read as typing."
     },
     {
       "part": "Pull to refresh",
