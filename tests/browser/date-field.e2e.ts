@@ -333,8 +333,11 @@ test("no axe violations, closed and open", async ({ page }) => {
   for (const id of ["d", "r", "t"]) {
     await page.locator(`#${id} .date-field-button`).click();
     await expect(panel(page, id)).toBeVisible();
-    // Once it has faded in: halfway, its colors are not yet its own.
-    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    // Once it has faded in: halfway, its colors are not yet its own. An animation that was cancelled, as when another
+    // takes its place, is over too: its promise rejects with an AbortError, which is not a failure of the field.
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined))),
+    );
     await audit();
     await page.keyboard.press("Escape");
   }
