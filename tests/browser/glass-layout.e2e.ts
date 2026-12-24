@@ -791,7 +791,8 @@ test("browser zoom: layers are redrawn at the new resolution and size", async ({
   expect(out.map((v) => v.dpr)).toEqual([1, 1.5, 2, 4, 1]);
   for (const v of out) {
     expect([v.path, v.same], `zoom ${v.dpr}`).toEqual(["layer", true]);
-    expect(v.bitmap, `zoom ${v.dpr}`).toEqual(v.box.map((b) => Math.round(b * v.dpr)));
+    // At most two device pixels per CSS pixel unless the surface asks for ultra (RENDERING_STRATEGY.md, AGENTS.md).
+    expect(v.bitmap, `zoom ${v.dpr}`).toEqual(v.box.map((b) => Math.round(b * Math.min(v.dpr, 2))));
   }
   expect(errors).toEqual([]);
 });
