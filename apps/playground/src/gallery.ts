@@ -46,6 +46,7 @@ import {
   loadThemes,
 } from "./gallery-shared.ts";
 import { focalAsked, watchFocal } from "./focal.ts";
+import { previewsAsked, previewSwitch, watchPreviews } from "./previews.ts";
 import {
   barOf,
   choiceOf,
@@ -69,6 +70,7 @@ const CATEGORIES: readonly (readonly [string, string])[] = [
 
 const look = lookFrom(location.search);
 const focal = focalAsked();
+const previews = previewsAsked().join(",");
 const root = document.documentElement;
 const find = (id: string): HTMLElement => {
   const element = document.getElementById(id);
@@ -121,6 +123,7 @@ function address(): string {
   const params = new URLSearchParams(searchOf(look));
   for (const [key, value] of Object.entries(shown)) if (value) params.set(key, value);
   if (focal) params.set("focal", "1");
+  if (previews) params.set("preview", previews);
   const search = params.toString();
   return `./gallery.html${search ? `?${search}` : ""}${location.hash}`;
 }
@@ -237,7 +240,10 @@ let count = 0;
 function frameAddress(frame: HTMLIFrameElement): string {
   const theme = frame.dataset["theme"] === "dark" ? "dark" : "light";
   const extra = JSON.parse(frame.dataset["extra"] ?? "{}") as Record<string, string>;
-  return `./gallery-frame.html${searchOf({ ...look, theme }, focal ? { ...extra, focal: "1" } : extra)}`;
+  return `./gallery-frame.html${searchOf(
+    { ...look, theme },
+    { ...extra, ...(focal ? { focal: "1" } : {}), ...(previews ? { preview: previews } : {}) },
+  )}`;
 }
 
 function cell(c: Component, theme: ThemeName): HTMLElement {
@@ -939,6 +945,9 @@ void startEngine(look.design);
 // The forms are for show.
 const scope = createScope();
 if (focal) watchFocal(gallery);
+// Looks waiting for the owner's choice (previews.ts), each with its Before / After.
+watchPreviews(gallery);
+previewSwitch();
 scope.listen(sections, "submit", (event) => {
   event.preventDefault();
 });
