@@ -11,11 +11,13 @@
    says how much in --ab-private-label-room, and the room is added to it; base.css registers the three. A part with an
    icon or another element next to its text keeps its flex; there the text in a span of its own is trimmed, and without
    that span the part looks as it always did. A checkbox or a radio inside the part, as a chip or a segment has, is
-   hidden and does not count. A browser without text-box keeps every part as it is. */
+   hidden and does not count, and so does the canvas Glass draws a surface on ([data-abgin-layer]): with it, the part
+   would lose its trim the moment Glass draws, and with transition: all its padding would never come to rest. A browser
+   without text-box keeps every part as it is. */
 
 @supports (text-box: trim-both cap alphabetic) {
   /* Hidden words count as none. Named by the class attribute, also with a prefix, so a part names no other class. */
-  .CLASS:where(:not(:empty, :has(> :not(input, b, i, strong, em, [class*="visually-hidden"])))) {
+  .CLASS:where(:not(:empty, :has(> :not(input, b, i, strong, em, [class*="visually-hidden"], [data-abgin-layer])))) {
     --ab-private-label-pad: calc(var(--ab-private-label-room, 0px) + (1lh - 1cap) / 2);
 
     display: var(--ab-private-label-flow, inline-block);
