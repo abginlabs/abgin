@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-style="standard" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin Move · Abgin playground</title>
+    <link rel="stylesheet" href="./src/move-page.css" />
+    <script type="module" src="./src/move-page.ts"></script>
+  </head>
+  <body>
+    <!-- A try page for Abgin Move, step 1: one large area of objects to move, and a short row of controls. -->
+    <main class="mv-page">
+      <header class="mv-head">
+        <h1 class="mv-title">Abgin Move</h1>
+        <form class="look-switch mv-look" data-look-switch aria-label="Look">
+          <fieldset class="mv-styles" data-look="style">
+            <legend class="visually-hidden">Style</legend>
+            <div class="chip-group" id="styles"></div>
+          </fieldset>
+          <button type="button" class="btn btn-sm btn-circle btn-ghost" aria-label="Theme: System" data-look="dark">
+            <span class="swap swap-theme" aria-hidden="true"
+              ><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span
+            ></span>
+          </button>
+        </form>
+      </header>
+
+      <div class="mv-controls">
+        <fieldset class="segmented segmented-xs mv-rule" id="rule">
+          <legend class="visually-hidden">When objects meet</legend>
+          <label class="segmented-item"><input type="radio" name="rule" value="overlap" checked />Overlap</label>
+          <label class="segmented-item"><input type="radio" name="rule" value="block" />Block</label>
+          <label class="segmented-item"><input type="radio" name="rule" value="settle" />Settle</label>
+        </fieldset>
+        <div class="mv-actions">
+          <button type="button" class="btn btn-sm btn-soft" popovertarget="move-pad">
+            <span data-icon="move-01"></span><span>Move</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-ghost" id="reset">
+            <span data-icon="arrow-turn-backward"></span><span>Reset</span>
+          </button>
+        </div>
+        <div class="popover mv-pad" popover id="move-pad" aria-label="Move the picked objects">
+          <button
+            type="button"
+            class="btn btn-square btn-soft mv-up"
+            data-move-by="up"
+            data-move-for="desk"
+            aria-label="Move up"
+          >
+            <span data-icon="arrow-up-01"></span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-square btn-soft mv-left"
+            data-move-by="left"
+            data-move-for="desk"
+            aria-label="Move left"
+          >
+            <span data-icon="arrow-left-01"></span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-square btn-soft mv-right"
+            data-move-by="right"
+            data-move-for="desk"
+            aria-label="Move right"
+          >
+            <span data-icon="arrow-right-01"></span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-square btn-soft mv-down"
+            data-move-by="down"
+            data-move-for="desk"
+            aria-label="Move down"
+          >
+            <span data-icon="arrow-down-01"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="mv-help">
+        Drag to move. Click to pick, Shift-click to pick more, or draw a box. Arrow keys and Move work without dragging.
+      </p>
+
+      <div class="move-area mv-area" id="desk" role="region" aria-label="Desk" data-move-overlap="overlap"></div>
+    </main>
+  </body>
+</html>

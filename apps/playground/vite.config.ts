@@ -39,6 +39,7 @@ export default defineConfig({
         looks: resolve(import.meta.dirname, "looks.html"),
         theme: resolve(import.meta.dirname, "theme.html"),
         typography: resolve(import.meta.dirname, "typography.html"),
+        move: resolve(import.meta.dirname, "move.html"),
       },
     },
   },
