@@ -8,4 +8,39 @@
         color-mix(in oklch, var(--ab-btn-bg) 70%, transparent),
       var(--cl-puff-sm);
   }
+
+  /* The actions pop out like soft clay: from half their size, a little past and back. */
+  [data-style="clay"] .fab-dial {
+    --ab-fab-enter-scale: 0.5;
+    --ab-fab-motion:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-duration-normal) * var(--ab-motion-scale))
+        linear(
+          0,
+          0.034,
+          0.122,
+          0.242,
+          0.377,
+          0.515,
+          0.645,
+          0.762,
+          0.861,
+          0.941,
+          1.002,
+          1.046,
+          1.074,
+          1.089,
+          1.095,
+          1.092,
+          1.085,
+          1.074,
+          1.061,
+          1.048,
+          1.035,
+          1.024,
+          1.014,
+          1.007,
+          1
+        );
+  }
 }

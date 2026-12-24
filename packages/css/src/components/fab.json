@@ -4,9 +4,9 @@
   "category": "actions",
   "native": "<button> or <a>, with the btn class",
   "optional": true,
-  "parts": ["icon", "dial", "action"],
+  "parts": ["icon", "dial", "action", "label", "close", "main"],
   "modifiers": {
-    "own": ["start"]
+    "own": ["start", "quarter", "half", "row", "morph"]
   },
   "exceptions": {
     "color": "It is a button: btn-primary and the other button colors give it its color.",

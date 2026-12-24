@@ -12,7 +12,14 @@
          <button type="button" class="btn fab-action"><svg …></svg> Photo</button> …
        </div>
      The browser opens and closes it, also with Escape or a tap outside, and Tab goes from the button into it. The
-     actions rise out of the button one after another, the nearest first; the plus turns into a cross. No script. */
+     actions rise out of the button one after another, the nearest first; the plus turns into a cross. No script.
+   - Five ways to open, set on the button: a column (the default), fab-quarter (a quarter circle from the corner),
+     fab-half (a half circle above a button in the middle of the bottom), fab-row (a row to the side) and fab-morph (the
+     button grows into a small panel of actions). In a circle each action is a round button with its icon; up to five.
+   - An action's words in a fab-label, inside it: beside it in a column, a tip over it in a circle or a row.
+   - In the dial, a fab-close button, or the main action as a fab-main, takes the place of the button while it is open:
+       <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-close" popovertarget="create"
+         popovertargetaction="hide" aria-label="Close"><span class="fab-icon" data-icon="x" aria-hidden="true"></span></button> */
 
 @layer abgin.components {
   .fab,
@@ -72,6 +79,15 @@
     --ab-fab-dial-size: var(--ab-control-height-xl); /* the size of the button that opens it */
     --ab-private-fab-motion: var(--ab-fab-motion);
     --ab-fab-motion: initial;
+    /* How small an action starts and how far it turns as it comes, a style slot as --ab-fab-motion is. */
+    --ab-fab-enter-scale: 0.7;
+    --ab-fab-enter-turn: 0deg;
+    /* Where an action comes from, back toward the button: below it in a column (set below for the other openings). */
+    --ab-private-fab-back-x: 0px;
+    --ab-private-fab-back-y: 50%;
+    /* Toward the middle of the screen: from the end corner that is toward the start, from the start corner the end. */
+    --ab-private-fab-inward: -1;
+    --ab-private-fab-count: 1;
 
     position: fixed;
     inset: auto;
@@ -90,10 +106,13 @@
     display: flex;
   }
   .fab-start + .fab-dial {
+    --ab-private-fab-inward: 1;
+
     inset-inline: var(--ab-fab-margin) auto;
     align-items: flex-start;
   }
   .fab-action {
+    position: relative; /* its words, a fab-label, stand beside it */
     box-shadow: var(--ab-fab-action-shadow, var(--ab-elevation-2));
     /* One curve for the group, short enough that the last of five is done within --ab-duration-slow. */
     transition: var(
@@ -104,22 +123,254 @@
     transition-delay: calc(var(--ab-private-fab-step, 0) * var(--ab-motion-stagger) * var(--ab-motion-scale));
   }
   /* One after another, the nearest first: the whole dial is out within the time the Gestalt rules give a group. */
-  .fab-action:nth-child(2) {
+  .fab-action:nth-child(2 of .fab-action) {
     --ab-private-fab-step: 1;
   }
-  .fab-action:nth-child(3) {
+  .fab-action:nth-child(3 of .fab-action) {
     --ab-private-fab-step: 2;
   }
-  .fab-action:nth-child(4) {
+  .fab-action:nth-child(4 of .fab-action) {
     --ab-private-fab-step: 3;
   }
-  .fab-action:nth-child(n + 5) {
+  .fab-action:nth-child(n + 5 of .fab-action) {
     --ab-private-fab-step: 4;
   }
   @starting-style {
     .fab-dial:popover-open > .fab-action {
       opacity: 0;
-      transform: translateY(calc(50% * var(--ab-motion-scale))) scale(calc(1 - 0.3 * var(--ab-motion-scale)));
+      transform: translate(
+          calc(var(--ab-private-fab-back-x) * var(--ab-motion-scale)),
+          calc(var(--ab-private-fab-back-y) * var(--ab-motion-scale))
+        )
+        scale(calc(1 - (1 - var(--ab-fab-enter-scale)) * var(--ab-motion-scale)))
+        rotate(calc(var(--ab-fab-enter-turn) * var(--ab-direction-sign, 1) * var(--ab-motion-scale)));
+    }
+  }
+
+  /* How many actions there are, for the circles: up to five. */
+  .fab-dial:has(> .fab-action:nth-child(2 of .fab-action)) {
+    --ab-private-fab-count: 2;
+  }
+  .fab-dial:has(> .fab-action:nth-child(3 of .fab-action)) {
+    --ab-private-fab-count: 3;
+  }
+  .fab-dial:has(> .fab-action:nth-child(4 of .fab-action)) {
+    --ab-private-fab-count: 4;
+  }
+  .fab-dial:has(> .fab-action:nth-child(5 of .fab-action)) {
+    --ab-private-fab-count: 5;
+  }
+
+  /* An action's words. In a column they stand beside it, toward the middle of the screen, as a small tag. */
+  .fab-label {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(100% + var(--ab-gap-related));
+    translate: 0 -50%;
+    max-inline-size: min(16rem, 100vi - var(--ab-fab-margin) * 2 - var(--ab-fab-dial-size));
+    padding-block: calc(var(--ab-space) * 1);
+    padding-inline: calc(var(--ab-space) * 2);
+    border-radius: var(--ab-radius-control);
+    background-color: var(--ab-color-base-content);
+    box-shadow: var(--ab-elevation-2);
+    color: var(--ab-color-base-100);
+    font-size: var(--ab-text-xs);
+    font-weight: var(--ab-weight-medium);
+    line-height: var(--ab-leading-tight);
+    text-shadow: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  /* A round action stands on the same line as the middle of the button. */
+  .fab-dial > .fab-action:where(.btn-circle) {
+    margin-inline: calc((var(--ab-fab-dial-size) - max(var(--ab-btn-height), var(--ab-btn-target))) / 2);
+  }
+  .fab-start + .fab-dial .fab-label {
+    inset-inline: calc(100% + var(--ab-gap-related)) auto;
+  }
+
+  /* The button that takes the place of the one that opened the dial: a fab-close, or the main action as a fab-main. It
+     is a fab too, so it floats where the button is, with its look. */
+  .fab-dial > :is(.fab-close, .fab-main) {
+    margin: 0;
+  }
+  .fab-start + .fab-dial > :is(.fab-close, .fab-main) {
+    inset-inline: var(--ab-fab-margin) auto;
+  }
+  /* Its icon goes on turning where the button's stopped: a plus into a cross. */
+  @starting-style {
+    .fab-dial:popover-open > :is(.fab-close, .fab-main) {
+      transform: none;
+    }
+    .fab-dial:popover-open > .fab-close > .fab-icon {
+      transform: rotate(calc(-45deg * var(--ab-direction-sign, 1) * var(--ab-motion-scale)));
+    }
+  }
+
+  /* A half circle needs room on both sides: the button stands in the middle of the bottom. */
+  .fab-half,
+  .fab-half + .fab-dial,
+  .fab-half + .fab-dial > :is(.fab-close, .fab-main) {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+
+  /* The circles: round actions around the button, as far from it as five need to stay apart by a finger's room. */
+  :is(.fab-quarter, .fab-half) + .fab-dial {
+    --ab-private-fab-each: max(var(--ab-control-height-lg), var(--ab-target-coarse));
+    --ab-private-fab-apart: calc(
+      var(--ab-private-fab-span) / max(var(--ab-private-fab-count) - 1, 1)
+    ); /* the angle between two actions */
+    --ab-private-fab-reach: max(
+      var(--ab-fab-dial-size) / 2 + var(--ab-gap-group) + var(--ab-private-fab-each) / 2,
+      (var(--ab-private-fab-each) + var(--ab-gap-group)) / (2 * sin(var(--ab-private-fab-apart) / 2))
+    );
+
+    inset-block-end: var(--ab-fab-bottom);
+    inline-size: var(--ab-fab-dial-size);
+    block-size: var(--ab-fab-dial-size);
+  }
+  /* From the corner, a quarter: straight up first, then on round toward the middle of the screen. */
+  .fab-quarter + .fab-dial {
+    --ab-private-fab-from: 0deg;
+    --ab-private-fab-span: 90deg;
+  }
+  /* From the middle, a half: from the start side over the top to the end side; one action stands right above it. */
+  .fab-half + .fab-dial {
+    --ab-private-fab-inward: 1;
+    --ab-private-fab-from: calc(-90deg * min(var(--ab-private-fab-count) - 1, 1));
+    --ab-private-fab-span: 180deg;
+  }
+  :is(.fab-quarter, .fab-half) + .fab-dial > .fab-action {
+    --ab-btn-radius: var(--ab-radius-pill);
+    --ab-private-fab-angle: calc(
+      var(--ab-private-fab-from) + var(--ab-private-fab-apart) * var(--ab-private-fab-step, 0)
+    );
+    --ab-private-fab-x: calc(
+      var(--ab-private-fab-reach) * sin(var(--ab-private-fab-angle)) * var(--ab-private-fab-inward)
+    );
+    --ab-private-fab-y: calc(var(--ab-private-fab-reach) * cos(var(--ab-private-fab-angle)));
+    --ab-private-fab-back-x: calc(-1 * var(--ab-private-fab-x) * var(--ab-direction-sign, 1));
+    --ab-private-fab-back-y: var(--ab-private-fab-y);
+
+    position: absolute;
+    inset-block-end: calc(50% - var(--ab-private-fab-each) / 2 + var(--ab-private-fab-y));
+    inset-inline-start: calc(50% - var(--ab-private-fab-each) / 2 + var(--ab-private-fab-x));
+    inline-size: var(--ab-private-fab-each);
+    block-size: var(--ab-private-fab-each);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* A row to the side of the button, toward the middle, the nearest first. More than fit go on in a row above. */
+  .fab-row + .fab-dial {
+    --ab-private-fab-back-x: calc(-50% * var(--ab-private-fab-inward) * var(--ab-direction-sign, 1));
+    --ab-private-fab-back-y: 0px;
+
+    inset-block-end: var(--ab-fab-bottom);
+    inset-inline-end: calc(var(--ab-fab-margin) + var(--ab-fab-dial-size) + var(--ab-gap-group));
+    flex-direction: row-reverse;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    min-block-size: var(--ab-fab-dial-size);
+    max-inline-size: calc(100vi - var(--ab-fab-margin) * 2 - var(--ab-fab-dial-size) - var(--ab-gap-group));
+  }
+  .fab-row + .fab-dial > .fab-action {
+    margin: 0;
+  }
+  .fab-row.fab-start + .fab-dial {
+    inset-inline: calc(var(--ab-fab-margin) + var(--ab-fab-dial-size) + var(--ab-gap-group)) auto;
+    flex-direction: row;
+  }
+
+  /* Where there is no room beside an action, its words are a tip over it, while it is pointed at or has the focus. */
+  :is(.fab-quarter, .fab-half, .fab-row) + .fab-dial .fab-label {
+    inset-block: auto calc(100% + var(--ab-gap-tight));
+    inset-inline: 50% auto;
+    translate: calc(-50% * var(--ab-direction-sign, 1)) 0;
+    opacity: 0;
+    transition: opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  :is(.fab-quarter, .fab-half, .fab-row) + .fab-dial .fab-action:focus-visible > .fab-label {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    :is(.fab-quarter, .fab-half, .fab-row) + .fab-dial .fab-action:hover > .fab-label {
+      opacity: 1;
+    }
+  }
+
+  /* The button grows into a panel of actions, from its own round shape in the corner, and shrinks back into it. */
+  .fab-morph + .fab-dial {
+    --ab-private-fab-panel-radius: var(--ab-radius-container);
+    /* 1 when the corner of the button is on the right of the screen. */
+    --ab-private-fab-right: calc((1 - var(--ab-private-fab-inward) * var(--ab-direction-sign, 1)) / 2);
+    --ab-private-fab-back-y: 0px;
+    --ab-fab-enter-scale: 1;
+
+    inset-block-end: var(--ab-fab-bottom);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-inline-size: min(14rem, 100vi - var(--ab-fab-margin) * 2);
+    max-inline-size: calc(100vi - var(--ab-fab-margin) * 2);
+    max-block-size: calc(100dvb - var(--ab-fab-bottom) - var(--ab-fab-margin));
+    padding: var(--ab-gap-tight);
+    border: var(--ab-border-width) solid var(--ab-surface-overlay-edge, var(--ab-color-border));
+    border-radius: var(--ab-private-fab-panel-radius);
+    background-color: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+    box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-elevation-3);
+    backdrop-filter: var(--ab-surface-overlay-backdrop,);
+    color: var(--ab-color-base-content);
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* Open, it is cut a little wider than itself, so its shadow shows. */
+    clip-path: inset(
+      calc(-1 * var(--ab-gap-section)) round calc(var(--ab-private-fab-panel-radius) + var(--ab-gap-section))
+    );
+    transition: clip-path calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+  }
+  /* Shut, it is cut down to the round button in its corner. */
+  .fab-morph + .fab-dial:not(:popover-open) {
+    clip-path: inset(
+      calc(100% - var(--ab-fab-dial-size)) calc((100% - var(--ab-fab-dial-size)) * (1 - var(--ab-private-fab-right))) 0
+        calc((100% - var(--ab-fab-dial-size)) * var(--ab-private-fab-right)) round calc(var(--ab-fab-dial-size) / 2)
+    );
+    transition: clip-path calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  @starting-style {
+    .fab-morph + .fab-dial:popover-open {
+      clip-path: inset(
+        calc(100% - var(--ab-fab-dial-size)) calc((100% - var(--ab-fab-dial-size)) * (1 - var(--ab-private-fab-right)))
+          0 calc((100% - var(--ab-fab-dial-size)) * var(--ab-private-fab-right)) round calc(var(--ab-fab-dial-size) / 2)
+      );
+    }
+  }
+  /* The way back into the button, where the panel can stay in the top layer meanwhile. Elsewhere it goes at once. */
+  @supports (overlay: auto) {
+    .fab-morph + .fab-dial:not(:popover-open) {
+      transition:
+        clip-path calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        display calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete,
+        overlay calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete;
+    }
+    .fab-morph + .fab-dial:not(:popover-open) > * {
+      opacity: 0;
+    }
+  }
+  /* The button has become the panel: its glow does not show beside it. It is back as the panel shrinks into it. */
+  .fab-morph:where(:has(+ .fab-dial:popover-open)) {
+    opacity: 0;
+  }
+  .fab-morph + .fab-dial > .fab-action {
+    justify-content: flex-start;
+    box-shadow: none;
+  }
+  @media (forced-colors: active) {
+    .fab-morph + .fab-dial {
+      border-color: CanvasText;
     }
   }
 

@@ -1,0 +1,11 @@
+/* Floating action button, glass: its actions are glass buttons, and the panel of a morph the overlay material. */
+
+@layer abgin.design {
+  /* The actions condense out of the air: a slow fade from a little smaller, without a spring. */
+  .fab-dial {
+    --ab-fab-enter-scale: 0.85;
+    --ab-fab-motion:
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+}

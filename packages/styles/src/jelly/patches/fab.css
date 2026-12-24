@@ -7,4 +7,39 @@
     --ab-control-lift: 1.6;
     --ab-fab-shadow: 0 0 transparent;
   }
+
+  /* The actions wobble out of the button: from small, well past their size and back, as jelly does. */
+  [data-style="jelly"] .fab-dial {
+    --ab-fab-enter-scale: 0.3;
+    --ab-fab-motion:
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      transform calc(var(--ab-duration-normal) * var(--ab-motion-scale))
+        linear(
+          0,
+          0.061,
+          0.213,
+          0.412,
+          0.623,
+          0.818,
+          0.978,
+          1.096,
+          1.169,
+          1.202,
+          1.202,
+          1.179,
+          1.142,
+          1.099,
+          1.057,
+          1.02,
+          0.991,
+          0.972,
+          0.961,
+          0.958,
+          0.96,
+          0.967,
+          0.975,
+          0.984,
+          1
+        );
+  }
 }
