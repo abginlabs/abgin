@@ -22,5 +22,6 @@
     "color": "They are parts of a button and take its colors, such as btn-primary.",
     "size": "They are parts of a button and grow with its size, such as btn-lg."
   },
+  "requires": ["indicator"],
   "surfaces": []
 }
