@@ -6,6 +6,7 @@
 
 import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
+import { createAnnouncer, type Announcer } from "./announce.ts";
 import { defineBehavior, type Behavior } from "./behavior.ts";
 
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -80,7 +81,17 @@ export const field: Behavior = /* @__PURE__ */ defineBehavior({
     };
 
     show(control.getAttribute("aria-invalid") === "true");
-    scope.listen(control, "change", update);
+    let voice: Announcer | undefined;
+    scope.listen(control, "change", () => {
+      const before = error.hidden;
+      update();
+      // A message that comes as someone leaves the field, or changes a choice, is said as well: the words under a
+      // field are read when it takes the focus, not when they appear.
+      if (before && !error.hidden) {
+        voice ??= createAnnouncer(scope, control.closest<HTMLElement>("dialog:modal") ?? element.ownerDocument.body);
+        voice.announce(error.textContent);
+      }
+    });
     scope.listen(control, "input", () => {
       if (!error.hidden) update();
     });
