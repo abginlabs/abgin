@@ -1,10 +1,18 @@
 /* Breadcrumbs: <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li> ... The last link has
-   aria-current="page". The separators are drawn, so they are never read, and mirror with the direction. */
+   aria-current="page". The separators are drawn, so they are never read, and mirror with the direction.
+   - An icon before the words: <a href="/"><svg class="icon" …></svg><span>Home</span></a>. An icon alone names its
+     link with aria-label: <a href="/" aria-label="Home"><svg class="icon" …></svg></a>.
+   - Another separator: breadcrumbs-slash or breadcrumbs-dot, any picture in --ab-breadcrumbs-separator (a url() of an
+     SVG, drawn in the color of the text), or an icon of your set at the start of each item after the first:
+     <li><span class="breadcrumbs-separator" aria-hidden="true"><svg …></svg></span><a …>…</a></li>.
+   - breadcrumbs-end lines the trail up on the end side, the right in a left-to-right page. */
 
 @layer abgin.components {
   .breadcrumbs {
     --ab-breadcrumbs-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-breadcrumbs-gap: var(--ab-gap-related);
+    /* The picture of the separator, an SVG as a url(), drawn in the color of the text. */
+    --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.75 3 10.75 8 5.75 13' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='square'/%3E%3C/svg%3E");
 
     min-inline-size: 0;
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
@@ -29,17 +37,60 @@
     max-inline-size: 100%;
     overflow-wrap: anywhere;
   }
+  /* The separator is a picture drawn in the color of the text, mirrored from right to left: a chevron, or another. */
   .breadcrumbs > :where(ol, ul) > :where(li + li)::before {
     content: "";
     flex: none;
-    inline-size: 0.4em;
-    block-size: 0.4em;
-    /* Turned, the chevron stands in the end half of its box: less room before it makes both sides look even. */
-    margin-inline: calc(var(--ab-breadcrumbs-gap) * 0.65) var(--ab-breadcrumbs-gap);
-    border: solid currentcolor;
-    border-block-width: 1.5px 0;
-    border-inline-width: 0 1.5px;
-    rotate: calc(45deg * var(--ab-direction-sign));
+    inline-size: 1em;
+    block-size: 1em;
+    /* stylelint-disable-next-line abgin/named-gap -- the picture has room of its own around the chevron: less gap */
+    margin-inline: max(0px, var(--ab-breadcrumbs-gap) - 0.3em);
+    background-color: currentcolor;
+    mask: var(--ab-breadcrumbs-separator) center / contain no-repeat;
+    scale: var(--ab-direction-sign) 1;
+  }
+  .breadcrumbs-slash {
+    --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 2.5 6 13.5' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .breadcrumbs-dot {
+    --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='1.75'/%3E%3C/svg%3E");
+  }
+  /* An icon of the page's own set in each item: it takes the place of the drawn one. */
+  .breadcrumbs > :where(ol, ul) > :where(li:has(> .breadcrumbs-separator))::before {
+    content: none;
+  }
+  .breadcrumbs-separator {
+    display: inline-flex;
+    flex: none;
+    margin-inline: calc(var(--ab-breadcrumbs-gap) * 0.5);
+    opacity: 0.8;
+  }
+  .breadcrumbs-separator > :where(svg, img, .icon) {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  /* An icon before the words: the two read as one, the icon the size of the letters' height and a little more. */
+  .breadcrumbs > :where(ol, ul) > :where(li) > :where(a, span:not(.breadcrumbs-separator)) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+    min-block-size: var(--ab-target-min);
+  }
+  .breadcrumbs :where(li) > :where(a, span) > :where(svg, img, .icon, [data-icon]) {
+    flex: none;
+    inline-size: 1.15em;
+    block-size: 1.15em;
+  }
+  /* An icon alone, its name in aria-label: a square target, the icon in its middle. */
+  .breadcrumbs :where(li) > :where(a[aria-label]) {
+    justify-content: center;
+    min-inline-size: var(--ab-target-min);
+  }
+
+  /* The trail on the end side, also when it goes on to a second line. */
+  .breadcrumbs-end > :where(ol, ul) {
+    justify-content: flex-end;
   }
   .breadcrumbs :where(a:not(.btn)) {
     border-radius: var(--ab-radius-indicator);
