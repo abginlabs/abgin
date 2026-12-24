@@ -102,13 +102,15 @@
   }
 
   .footer-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
+
     margin: 0 0 var(--ab-gap-related);
     color: var(--ab-footer-strong);
     font-size: inherit;
-    font-weight: var(--ab-weight-semibold);
-    line-height: inherit;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title footer-title */
 
   .footer-bottom {
     display: flex;

@@ -273,12 +273,16 @@
     margin-block-start: var(--ab-gap-related);
   }
   .combobox-header {
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
+
     padding-block: var(--ab-space);
     padding-inline: calc(var(--ab-control-padding-md) * 0.75);
     color: var(--ab-color-muted);
     font-size: var(--ab-text-xs);
-    font-weight: var(--ab-weight-semibold);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title combobox-header */
   .combobox-panel .combobox-option {
     position: relative;
     flex-direction: row;

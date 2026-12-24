@@ -184,14 +184,17 @@
   }
   /* The name of a group: small and gray, over its rows. */
   .command-group > :where(h1, h2, h3, h4, h5, h6, p):first-child {
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-type-footnote-leading);
+
     margin: 0;
     padding-block: var(--ab-command-padding) calc(var(--ab-command-padding) * 0.5);
     padding-inline: calc(var(--ab-private-command-start) - var(--ab-command-padding));
     color: var(--ab-color-muted);
     font-size: var(--ab-type-footnote-size);
-    font-weight: var(--ab-weight-semibold);
-    line-height: var(--ab-type-footnote-leading);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title {.command-group > :where(h1, h2, h3, h4, h5, h6, p):first-child} */
 
   .command-item {
     --ab-private-command-item: transparent;
