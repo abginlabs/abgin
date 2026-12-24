@@ -282,16 +282,23 @@
     flex: none;
     inline-size: 1em;
     block-size: 1em;
-    border: 2px solid color-mix(in oklab, currentcolor 25%, transparent);
-    border-block-start-color: currentcolor;
-    border-radius: var(--ab-radius-pill);
-    animation: ab-spin var(--ab-duration-loop) linear infinite;
+  }
+  /* The ring, in the drawing every busy part shares (shared/busy-ring.css). */
+  /* @include busy-ring {.btn:where([aria-busy="true"])::before} */
+  /* Another kind of spinner (spinner-kinds.css) in the button stands in for the ring: <button class="btn"
+     aria-busy="true"><span class="spinner spinner-dots" aria-hidden="true"></span>Saving</button>. It takes the size
+     of the text. */
+  .btn:where([aria-busy="true"]):has(> .spinner)::before {
+    content: none;
+  }
+  .btn > .spinner {
+    --ab-spinner-size: 1em;
   }
   /* The spinner takes the place of the icons, and of everything in an icon-only button. A class and an attribute, so
      the display of an icon (icon.css) can't bring it back. With feedback or a progress fill
      (button-extra.css) they stay. */
   .btn[aria-busy="true"]:not([data-progress], [data-feedback]) > :where(svg, img, .btn-bead),
-  .btn:where(.btn-square, .btn-circle)[aria-busy="true"]:not([data-progress], [data-feedback]) > * {
+  .btn:where(.btn-square, .btn-circle)[aria-busy="true"]:not([data-progress], [data-feedback]) > :not(.spinner) {
     display: none;
   }
 

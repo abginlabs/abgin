@@ -12,15 +12,15 @@
     flex: none;
     inline-size: var(--ab-spinner-size);
     block-size: var(--ab-spinner-size);
-    border: max(2px, calc(var(--ab-spinner-size) * 0.125)) solid color-mix(in oklab, currentcolor 25%, transparent);
-    border-block-start-color: currentcolor;
-    border-radius: var(--ab-radius-pill);
+    --ab-private-ring-width: max(2px, calc(var(--ab-spinner-size) * 0.125));
+
     vertical-align: middle;
     /* A color is darkened toward the text color as far as it needs to stand out from the page. Without one the value is
        invalid, and the spinner inherits the color of the text. */
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-spinner-ink, 0%), var(--ab-spinner-color));
-    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
+  /* The ring, in the drawing every busy part shares (shared/busy-ring.css). */
+  /* @include busy-ring spinner */
 
   /* @colors */
 
