@@ -381,7 +381,7 @@ const unit = (
 ): string =>
   `<div class="field" ${has.around ?? ""}><label class="field-label" for="${id}">${label}</label><div class="stepper"><button type="button" class="stepper-button" tabindex="-1" aria-label="Less">−</button><input class="stepper-input" id="${id}" type="number" value="${value}" min="0" max="200" step="${has.step ?? "1"}" /><span class="stepper-unit">${word}</span><button type="button" class="stepper-button" tabindex="-1" aria-label="More">+</button></div></div>`;
 const file = (name: string, kind: string, state: string, small: string, progress?: number): string =>
-  `<li class="file-input-item" data-state="${state}"><span class="file-input-thumb">${kind}</span><span class="file-input-name"><span>${name}</span><small>${small}</small>${progress === undefined ? "" : `<progress class="progress file-input-progress" max="1" value="${progress}" aria-label="${name}"></progress>`}</span><button type="button" class="file-input-remove" aria-label="Remove ${name}"></button></li>`;
+  `<li class="file-input-item" data-state="${state}"><span class="file-input-thumb">${kind}</span><span class="file-input-name"><span>${name}</span><small>${small}</small>${progress === undefined ? "" : `<progress class="progress file-input-progress" max="1" value="${progress}" aria-label="${name}"></progress>`}</span><button type="button" class="btn btn-ghost btn-circle btn-sm file-input-remove" aria-label="Remove ${name}"></button></li>`;
 const FINISHING = `<div class="stack">
   ${pair("rp-price", "Price", 80, 320, { data: 'data-label="${value}"', around: 'lang="en-US"' })}
   ${pair("rp-age", "Age, close together", 30, 36, { max: 100, step: 1, cls: "range-success", around: 'lang="en-US"' })}

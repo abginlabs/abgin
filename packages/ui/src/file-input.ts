@@ -138,6 +138,7 @@ export const fileInput: Behavior = /* @__PURE__ */ defineBehavior({
           title.textContent = file.name;
           name.append(title, size);
           const remove = make("button", "remove");
+          remove.classList.add(`${prefix}btn`, `${prefix}btn-ghost`, `${prefix}btn-circle`, `${prefix}btn-sm`);
           remove.type = "button";
           remove.disabled = input.disabled;
           remove.setAttribute("aria-label", `${input.dataset["removeLabel"] ?? "Remove"} ${file.name}`);

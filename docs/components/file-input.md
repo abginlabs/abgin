@@ -78,7 +78,7 @@ Element: an `<input type="file">`, alone or in a `<label>`. JavaScript: optional
 | `file-input-item` | One chosen file. |
 | `file-input-thumb` | Its preview, or the type of the file. |
 | `file-input-name` | Its name, with the size under it. |
-| `file-input-remove` | The × button that takes it out. |
+| `file-input-remove` | Places the × [button](button.md), `btn btn-ghost btn-circle btn-sm`, that takes it out. The script makes it. |
 | `file-input-progress` | Places a [progress](progress.md) bar under a name while the file is on its way. The script makes it. |
 
 ## Files on their way
