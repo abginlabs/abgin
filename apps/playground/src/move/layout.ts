@@ -23,6 +23,12 @@ export interface SavedObject {
   readonly sized: boolean;
   readonly layer: number;
   readonly locked: boolean;
+  /** A window's state, from ./window.ts: its zone, whether it is minimized, and the place and size it goes back to. */
+  readonly window?: {
+    readonly zone: string | null;
+    readonly minimized: boolean;
+    readonly restore: string | null;
+  };
 }
 
 export interface SavedArea {
@@ -70,6 +76,15 @@ export function saveLayout(root: HTMLElement): SavedLayout {
               sized: item.el.hasAttribute("data-move-sized"),
               layer: item.z,
               locked: ctrl.isLocked(item),
+              ...(item.el.hasAttribute("data-move-window")
+                ? {
+                    window: {
+                      zone: item.el.getAttribute("data-move-zone"),
+                      minimized: item.el.hasAttribute("data-move-minimized"),
+                      restore: item.el.getAttribute("data-move-restore"),
+                    },
+                  }
+                : {}),
             };
           }),
         };
@@ -129,6 +144,15 @@ export function loadLayout(root: HTMLElement, data: unknown, options: LoadOption
       if (!item) continue;
       el.toggleAttribute("data-move-locked", object.locked);
       el.toggleAttribute("data-move-sized", object.sized);
+      if (object.window) {
+        const set = (name: string, value: string | null): void => {
+          if (value === null) el.removeAttribute(name);
+          else if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+        };
+        set("data-move-zone", object.window.zone);
+        set("data-move-restore", object.window.restore);
+        el.toggleAttribute("data-move-minimized", object.window.minimized);
+      }
       if (object.sized) {
         el.style.setProperty("--ab-move-width", `${Math.min(object.width, roomW)}px`);
         el.style.setProperty("--ab-move-height", `${object.height}px`);
@@ -141,7 +165,8 @@ export function loadLayout(root: HTMLElement, data: unknown, options: LoadOption
     ctrl.measureSizes();
     // Places, top to bottom: across a narrower room they come closer, in proportion; then any that would now cover
     // one placed before it steps to the nearest free place, unless it was set on that one on purpose when it was saved,
-    // covering at least half of the smaller of the two. Edges that only touched then come apart.
+    // covering at least half of the smaller of the two. Edges that only touched then come apart. An object whose own
+    // rule is to overlap, as a window's, floats: it goes back to its place, and nothing steps aside for it.
     const tall = { ...bounds, y1: bounds.y0 + 1e6 };
     const placed: { saved: Box; now: Box }[] = [];
     const sorted = [...found].sort((a, b) => a.saved.y - b.saved.y || a.saved.x - b.saved.x);
@@ -158,12 +183,13 @@ export function loadLayout(root: HTMLElement, data: unknown, options: LoadOption
       const was: Box = { x: object.x, y: object.y, w: object.width, h: object.height };
       const stacked = (other: Box): boolean =>
         overlapArea(was, other) >= 0.5 * Math.min(was.w * was.h, other.w * other.h);
-      const walls = placed.filter((p) => !stacked(p.saved)).map((p) => p.now);
+      const floats = item.el.getAttribute("data-move-overlap") === "overlap";
+      const walls = floats ? [] : placed.filter((p) => !stacked(p.saved)).map((p) => p.now);
       if (walls.some((wall) => overlaps(box, wall, gap))) {
         const free = nearestFree([box], walls, tall, gap);
         if (free) box = { ...box, x: box.x + free[0], y: box.y + free[1] };
       }
-      placed.push({ saved: was, now: box });
+      if (!floats) placed.push({ saved: was, now: box });
       ctrl.layer(item, object.layer);
       if (options.animate) ctrl.glide(item, box.x, box.y);
       else {

@@ -214,7 +214,8 @@ export function tidy(area: HTMLElement): void {
   if (!ctrl) return;
   const { bounds, gap } = ctrl.measure();
   ctrl.measureSizes();
-  const all = ctrl.items();
+  // Windows float over the rest and keep their places.
+  const all = ctrl.items().filter((i) => !i.el.hasAttribute("data-move-window"));
   const locked = all.filter((i) => ctrl.isLocked(i)).map((i) => ctrl.restOf(i));
   const free = all.filter((i) => !ctrl.isLocked(i));
   // Reading order: rows from the top, an object joining a row when it starts above that row's middle.

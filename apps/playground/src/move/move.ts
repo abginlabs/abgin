@@ -11,6 +11,8 @@
 //   settle                 it may cover others while it moves, and lands on the nearest free place;
 //   push                   it pushes the neighbors ahead of it, in a chain, and stops as in block when they can't go;
 //   swap                   over an object of about its size the two change places; otherwise as in settle.
+// An object may have a rule of its own in data-move-overlap: windows that always overlap on a desk whose icons settle. An
+// object whose rule is overlap is no wall for the others, and the others are none for it.
 // data-move-gap is the smallest gap between objects; objects always stay inside the area. An object has data-move with
 // its name, and its place in --ab-move-x and --ab-move-y, so it stands there before any script runs. With a
 // data-move-handle inside, only that part drags it. data-move-locked keeps it where it is (and makes it a wall for
@@ -49,11 +51,11 @@ import { clampGroup, moved, nearestFree, overlapArea, push, slide, type Bounds, 
 
 /** Sent by the area after a move ends, with the objects that moved. */
 export const MOVE_EVENT = "abgin:move";
-/** Sent by the area after objects changed in another way: their layer, or whether they are locked. */
+/** Sent by the area after objects changed in another way: their layer, whether they are locked, a window's state. */
 export const CHANGE_EVENT = "abgin:move-change";
 
 export interface ChangeDetail {
-  readonly what: "layer" | "lock";
+  readonly what: "layer" | "lock" | "window";
   readonly objects: readonly string[];
 }
 
@@ -174,6 +176,12 @@ export interface MoveHooks {
   arrive: ((drag: Drag) => boolean) | null;
   /** A drag ended, however: signs can go. */
   ended: ((drag: Drag) => void) | null;
+  /** A drag is about to begin, at a point in the area: an object may change its size and place first. */
+  starting: ((group: readonly MoveItem[], x: number, y: number) => void) | null;
+  /** Each frame of a drag, after the objects moved. */
+  moving: ((drag: Drag) => void) | null;
+  /** A drag was let go on a free place and the rule placed the objects: they may still go elsewhere. */
+  landed: ((drag: Drag) => void) | null;
 }
 
 /** A drag that comes from another area, with the pointer still down. */
@@ -211,7 +219,10 @@ export interface MoveArea {
   picked(): readonly MoveItem[];
   pick(items: Iterable<MoveItem>): void;
   itemOf(target: EventTarget | null): MoveItem | null;
-  rule(): Overlap;
+  /** The area's rule, or an object's own when it has one. */
+  rule(item?: MoveItem | null): Overlap;
+  /** Whether an object stands in the way of the others: it does unless its own rule is overlap. */
+  meets(item: MoveItem): boolean;
   /** Where objects may stand, the gap and the direction, measured now. */
   measure(): Room;
   /** The same, as last measured, for work done every frame. */
@@ -345,7 +356,17 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   const picked = new Set<MoveItem>();
   const sessions = new Map<number, Session>();
   const announcer = createAnnouncer(scope);
-  const hooks: MoveHooks = { snap: null, held: null, aim: null, drop: null, arrive: null, ended: null };
+  const hooks: MoveHooks = {
+    snap: null,
+    held: null,
+    aim: null,
+    drop: null,
+    arrive: null,
+    ended: null,
+    starting: null,
+    moving: null,
+    landed: null,
+  };
   let layer = 0;
   let low = 0;
   let paused = 0;
@@ -362,10 +383,14 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     probe.remove();
   });
 
-  const rule = (): Overlap => {
+  const rule = (item?: MoveItem | null): Overlap => {
+    const own = item?.el.dataset["moveOverlap"] ?? null;
+    if (isOverlap(own)) return own;
     const value = area.dataset["moveOverlap"] ?? null;
     return isOverlap(value) ? value : "overlap";
   };
+  /** Whether an object is a wall for the others: one that always overlaps floats over them, as a window does. */
+  const meets = (item: MoveItem): boolean => rule(item) !== "overlap";
   const reduced = (): boolean => motionScale(area) === 0;
   const isLocked = (item: MoveItem): boolean => item.el.hasAttribute("data-move-locked");
   const boxOf = (item: MoveItem, x = item.x, y = item.y): Box => ({ x, y, w: item.w, h: item.h });
@@ -516,7 +541,6 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     if (sessions.size || paused) return;
     measureArea();
     measureSizes();
-    const mode = rule();
     const placed: MoveItem[] = [];
     const changed: MoveItem[] = [];
     const all = [...items.values()];
@@ -529,8 +553,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     for (const item of [...all.filter(fitsWanted), ...all.filter((i) => !fitsWanted(i))]) {
       const want = boxOf(item, item.wantX, item.wantY);
       let [dx, dy] = clampGroup([want], bounds, 0, 0);
-      if ((dx || dy) && mode !== "overlap") {
-        const walls = placed.map((p) => boxOf(p));
+      if ((dx || dy) && meets(item)) {
+        const walls = placed.filter(meets).map((p) => boxOf(p));
         const free = nearestFree([moved(want, dx, dy)], walls, bounds, gap);
         if (free) {
           dx += free[0];
@@ -645,15 +669,14 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   ): void {
     measureArea();
     measureSizes();
-    const mode = rule();
     const moving = new Set(places.map((p) => p.item));
-    const walls = [...items.values()].filter((i) => !moving.has(i)).map(restOf);
+    const walls = [...items.values()].filter((i) => !moving.has(i) && meets(i)).map(restOf);
     const changed: MoveItem[] = [];
     for (const { item, x, y } of places) {
       if (isLocked(item)) continue;
       const box = boxOf(item, x, y);
       let [dx, dy] = clampGroup([box], bounds, 0, 0);
-      if (mode !== "overlap") {
+      if (meets(item)) {
         const free = nearestFree([moved(box, dx, dy)], walls, bounds, gap);
         if (free) {
           dx += free[0];
@@ -661,7 +684,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
         }
       }
       const to = moved(box, dx, dy);
-      walls.push(to);
+      if (meets(item)) walls.push(to);
       if (Math.abs(to.x - item.sx.target) < 0.5 && Math.abs(to.y - item.sy.target) < 0.5) continue;
       glide(item, to.x, to.y);
       changed.push(item);
@@ -680,9 +703,9 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     measureArea();
     measureSizes();
     const boxes = movable.map(restOf);
-    const others = [...items.values()].filter((i) => !movable.includes(i));
+    const others = [...items.values()].filter((i) => !movable.includes(i) && meets(i));
     const walls = others.map(restOf);
-    const mode = rule();
+    const mode = rule(movable[0]);
     let ox: number;
     let oy: number;
     const pushed: MoveItem[] = [];
@@ -739,10 +762,11 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     // The object under the pointer comes first: snapping lines it up.
     const group = [item, ...[...picked].filter((p) => p !== item && !isLocked(p) && !others.has(p))];
     measureArea();
+    hooks.starting?.(group, ...toLocal(session.startX, session.startY));
     measureSizes();
     session.group = group;
     session.from = new Map(group.map((g) => [g, [g.x, g.y] as const]));
-    session.others = [...items.values()].filter((i) => !session.from.has(i));
+    session.others = [...items.values()].filter((i) => !session.from.has(i) && meets(i));
     session.othersFrom = session.others.map(restOf);
     session.offset = [0, 0];
     session.state = "dragging";
@@ -785,7 +809,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       copy: session.copy,
       startOf: (item) => {
         const index = session.others.indexOf(item);
-        return (rule() === "push" ? session.othersFrom[index] : undefined) ?? restOf(item);
+        return (rule(session.item) === "push" ? session.othersFrom[index] : undefined) ?? restOf(item);
       },
       homeOf: (item) => homeOf(session, item),
       origin: session.origin?.area ?? null,
@@ -809,7 +833,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       const [x, y] = session.from.get(g) ?? [g.x, g.y];
       return boxOf(g, x, y);
     });
-    const mode = rule();
+    const mode = rule(session.item);
     if (session.target) {
       // Over a target the rule rests: the objects follow the pointer onto it, and neighbors a push moved go back.
       followFree(session, start, dx, dy);
@@ -821,7 +845,9 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const snap = session.free ? null : hooks.snap;
     let guides: readonly Guide[] = [];
     if (snap) {
-      const snapped = snap.move(start, walls, dx, dy);
+      // Lines come from every other object, also those that float over the rest.
+      const near = [...items.values()].filter((i) => !session.from.has(i)).map((i) => boxOf(i));
+      const snapped = snap.move(start, near, dx, dy);
       dx = snapped.dx;
       dy = snapped.dy;
       guides = snapped.guides;
@@ -873,6 +899,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       );
       showGhosts(session);
     } else hideGhosts(session.group);
+    hooks.moving?.(dragOf(session));
   }
 
   function followFree(session: Session, start: readonly Box[], dx: number, dy: number): void {
@@ -888,7 +915,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       g.sy.set(g.y);
       write(g);
     });
-    if (rule() === "push") {
+    if (rule(session.item) === "push") {
       session.others.forEach((other, index) => {
         const was = session.othersFrom[index];
         if (was && !isLocked(other) && !heldElsewhere(session, other)) aim(other, was.x, was.y);
@@ -904,7 +931,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   // ---- From one area to another: the drag goes on in the other area, the pointer holding each object where it held it.
 
   function handOver(session: Session, dest: MoveArea): void {
-    if (rule() === "push") {
+    if (rule(session.item) === "push") {
       session.others.forEach((other, index) => {
         const was = session.othersFrom[index];
         if (was) aim(other, was.x, was.y);
@@ -977,7 +1004,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       timer: undefined,
       group,
       from: new Map(group.map((g) => [g, [g.x, g.y] as const])),
-      others: [...items.values()].filter((i) => !group.includes(i)),
+      others: [...items.values()].filter((i) => !group.includes(i) && meets(i)),
       othersFrom: [],
       offset: [0, 0],
       room: null,
@@ -1138,7 +1165,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const now = performance.now();
     const [vx, vy] = velocityOf(session.samples, now);
     const velocity = [vx * sign, vy] as const;
-    const mode = rule();
+    const mode = rule(session.item);
     const also: MoveItem[] = [];
     const target = session.swap;
     const item = session.item;
@@ -1185,6 +1212,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
         });
       }
     }
+    hooks.landed?.(drag);
     end(session);
     if (session.origin && !(hooks.arrive?.(drag) ?? true)) {
       goHome(session);
@@ -1210,7 +1238,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     // Pushed neighbors go back too.
     session.others.forEach((other, index) => {
       const was = session.othersFrom[index];
-      if (was && rule() === "push") aim(other, was.x, was.y);
+      if (was && rule(session.item) === "push") aim(other, was.x, was.y);
     });
     end(session);
   }
@@ -1594,6 +1622,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     },
     itemOf,
     rule,
+    meets,
     measure: () => {
       measureArea();
       return { bounds, gap, sign };
