@@ -280,10 +280,12 @@
     --jl-tone-hi: oklch(100% 0 0 / calc(0.32 * var(--jl-lit)));
     --jl-tone-touch: color-mix(in oklab, var(--jl-deep) 45%, transparent);
     --jl-tone-pool: color-mix(in oklab, var(--jl-lite) 90%, transparent);
-    /* The body: deeper at the top, its color in the middle where the label is, lighter and thinner at the bottom. */
+    /* The body: deeper at the top, its color in the middle where the label is, lighter and thinner at the bottom. The
+       middle reaches past the baseline of a label centered by its letters (half its capitals under the middle), in any
+       font, so no letter stands on the lighter end. */
     --jl-body: linear-gradient(
       color-mix(in oklab, var(--jl-deep) calc(var(--jl-o-top) * 100%), transparent),
-      color-mix(in oklab, var(--jl-tone) calc(var(--jl-o-mid) * 100%), transparent) 38% 60%,
+      color-mix(in oklab, var(--jl-tone) calc(var(--jl-o-mid) * 100%), transparent) 38% max(60%, 50% + 0.45em),
       color-mix(in oklab, var(--jl-lite) calc(var(--jl-o-low) * 100%), transparent)
     );
     /* The wet shine across the top and the sharp glint in it, toward the light; the light pooled at the bottom. */
@@ -301,7 +303,9 @@
       oklch(100% 0 0 / calc(0.95 * var(--jl-lit))) 45%,
       oklch(100% 0 0 / 0) 100%
     );
-    --jl-pool: radial-gradient(70% 55% at 50% 108%, var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
+    /* The pool reaches no higher than just under the baseline of a label centered by its letters, in any font: light
+       words on a dark piece keep their contrast. (A gradient's size takes no mix of % and em; its place does.) */
+    --jl-pool: radial-gradient(70% 55% at 50% max(108%, 105% + 0.45em), var(--jl-tone-pool), oklch(100% 0 0 / 0) 100%);
     --jl-face: var(--jl-glint), var(--jl-shine), var(--jl-pool), var(--jl-body);
     --jl-face-strong: var(--jl-face);
     /* Its glow on the page and where it touches it; inside, the light along the bottom edge, a shade under the top
