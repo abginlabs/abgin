@@ -195,10 +195,9 @@
     content: "";
     inline-size: var(--ab-private-chip-cross);
     block-size: var(--ab-private-chip-cross);
-    background-color: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
+  /* The cross every part shares (shared/cross.css). */
+  /* @include cross {.chip-remove:where(:empty)::after} */
   /* The target, as big as the rules ask, without making the cross bigger: it reaches into the chip's own words and
      above and below the capsule, never past the chip's end, where the next chip may stand. */
   .chip-remove::before {
@@ -254,11 +253,10 @@
     flex: none;
     inline-size: var(--ab-private-chip-check);
     block-size: var(--ab-private-chip-check);
-    background-color: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.75 2.75L10 3.25' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
     animation: ab-chip-check calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
+  /* The check every part shares (shared/check.css). */
+  /* @include check {.chip-filter > .chip:has(> input:checked)::after} */
   @keyframes ab-chip-check {
     from {
       scale: 0;
@@ -289,10 +287,8 @@
     flex: none;
     inline-size: var(--ab-private-chip-cross);
     block-size: var(--ab-private-chip-cross);
-    background-color: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
+  /* @include cross {.chip-reset::after} */
   :where(.chip-filter, .chip-group):not(:has(input:checked:not(:default), input:default:not(:checked))) > .chip-reset {
     visibility: hidden;
     opacity: 0;
