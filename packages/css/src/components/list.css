@@ -215,19 +215,19 @@
     color: var(--ab-color-muted);
   }
 
-  /* Chevron: drawn in CSS, so a row needs no icon set for it. It points the other way in right-to-left text. */
+  /* Chevron: the arrow every part shares (shared/chevron.css), so a row needs no icon set for it. Its square is wider
+     than the chevron in it: the row keeps only the room of the chevron. */
   .list-chevron {
+    --ab-private-list-chevron: 1.1875rem;
+
     flex: none;
-    inline-size: 0.5rem;
-    block-size: 0.875rem;
-    background-color: currentcolor;
+    inline-size: var(--ab-private-list-chevron);
+    block-size: var(--ab-private-list-chevron);
+    /* stylelint-disable-next-line abgin/named-gap -- not a gap: it gives back the room around the chevron in its square */
+    margin-inline: calc((0.5rem - var(--ab-private-list-chevron)) / 2);
     color: color-mix(in oklab, var(--ab-color-muted) 70%, transparent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
-  .list-chevron:dir(rtl) {
-    scale: -1 1;
-  }
+  /* @include chevron list-chevron */
 
   /* Check: a radio or checkbox drawn as the iOS checkmark, at the end of a <label class="list-item">. */
   .list-check {

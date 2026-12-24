@@ -69,7 +69,7 @@ Breadcrumbs don't move. The trail is the same on every visit.
 |---|---|---|
 | `--ab-breadcrumbs-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
 | `--ab-breadcrumbs-gap` | `--ab-gap-related` (8px) | The space around each separator |
-| `--ab-breadcrumbs-separator` | a chevron | The picture of the separator, an SVG as a `url()`, drawn in the color of the text and turned in a right-to-left page |
+| `--ab-breadcrumbs-separator` | Unset: the shared chevron | The picture of the separator, an SVG as a `url()`, drawn in the color of the text and turned in a right-to-left page |
 
 ## Do and don't
 

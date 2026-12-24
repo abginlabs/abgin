@@ -77,18 +77,12 @@
     content: "";
     inline-size: var(--ab-calendar-chevron);
     block-size: var(--ab-calendar-chevron);
-    background-color: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
-  /* The first button goes back a month and the last one on. Each arrow points the way the months go, so right to left
-     they trade places. */
-  .calendar-button:where(:last-child)::before,
-  .calendar:where(:dir(rtl)) .calendar-button:where(:first-child)::before {
-    scale: -1 1;
-  }
-  .calendar:where(:dir(rtl)) .calendar-button:where(:last-child)::before {
-    scale: 1;
+  /* @include chevron {.calendar-button::before} */
+  /* The first button goes back a month and the last one on. Each arrow points the way the months go, and the shared
+     arrow mirrors from right to left by itself. */
+  .calendar-button:where(:first-child)::before {
+    --ab-private-chevron-turn: 180deg;
   }
 
   .calendar-grid {

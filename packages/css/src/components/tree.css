@@ -86,18 +86,13 @@
     flex: none;
     inline-size: var(--ab-tree-chevron);
     block-size: var(--ab-tree-chevron);
-    background-color: currentcolor;
     opacity: 0.6;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    rotate: -90deg;
     transition: rotate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
   }
-  summary.tree-item:dir(rtl)::before {
-    rotate: 90deg;
-  }
+  /* The arrow every part shares (shared/chevron.css). */
+  /* @include chevron {summary.tree-item::before} */
   .tree :where(details[open]) > summary.tree-item::before {
-    rotate: 0deg;
+    --ab-private-chevron-turn: 90deg;
   }
 
   /* A folder that opens shows its rows at once, so nothing below is pushed down slowly; they fade in and settle from a

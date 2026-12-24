@@ -1,0 +1,15 @@
+/* The arrow that turns: one chevron for every part that points somewhere or opens, drawn in the color of the text. It
+   points to the end of the line and mirrors in right-to-left text; --ab-private-chevron-turn turns it from there: 90deg
+   points down, 180deg to the start of the line, 270deg up. A part that opens turns it by a transition of rotate. The
+   part gives it a square size; the chevron takes about three fifths of it. --ab-private-chevron-src may put another
+   picture in its place, such as the separator a page chose for its breadcrumbs. */
+.CLASS {
+  background-color: currentcolor;
+  mask: var(
+      --ab-private-chevron-src,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    )
+    center / contain no-repeat;
+  rotate: calc(var(--ab-private-chevron-turn, 0deg) * var(--ab-direction-sign));
+  scale: var(--ab-direction-sign) 1;
+}

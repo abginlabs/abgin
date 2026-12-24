@@ -500,17 +500,13 @@
   .data-table-toggle::before {
     inline-size: var(--ab-private-data-table-arrow);
     block-size: var(--ab-private-data-table-arrow);
-    background-color: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")
-      center / contain no-repeat;
     transition: rotate calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
     content: "";
   }
-  .data-table-toggle:dir(rtl)::before {
-    rotate: 180deg;
-  }
+  /* The arrow every part shares (shared/chevron.css): toward the row's details, and down when they are open. */
+  /* @include chevron {.data-table-toggle::before} */
   .data-table-toggle[aria-expanded="true"]::before {
-    rotate: 90deg;
+    --ab-private-chevron-turn: 90deg;
   }
   /* The details belong to the row above them: no line parts the two. */
   .data-table table > tbody > tr:has(+ .data-table-details:not([hidden])) > * {

@@ -16,8 +16,9 @@
     --ab-private-breadcrumbs-mark-room: max(0px, var(--ab-breadcrumbs-gap) - 0.3em);
     --ab-breadcrumbs-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-breadcrumbs-gap: var(--ab-gap-related);
-    /* The picture of the separator, an SVG as a url(), drawn in the color of the text. */
-    --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.75 3 10.75 8 5.75 13' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='square'/%3E%3C/svg%3E");
+    /* The picture of the separator, an SVG as a url(), drawn in the color of the text. Unset, it is the chevron every
+       part shares (shared/chevron.css). */
+    --ab-breadcrumbs-separator: initial;
 
     min-inline-size: 0;
     color: var(--ab-text-bare-muted, var(--ab-color-muted));
@@ -49,10 +50,9 @@
     inline-size: var(--ab-private-breadcrumbs-mark);
     block-size: var(--ab-private-breadcrumbs-mark);
     margin-inline: var(--ab-private-breadcrumbs-mark-room);
-    background-color: currentcolor;
-    mask: var(--ab-breadcrumbs-separator) center / contain no-repeat;
-    scale: var(--ab-direction-sign) 1;
+    --ab-private-chevron-src: var(--ab-breadcrumbs-separator);
   }
+  /* @include chevron {.breadcrumbs > :where(ol, ul) > :where(li + li)::before} */
   .breadcrumbs-slash {
     --ab-breadcrumbs-separator: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 2.5 6 13.5' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E");
   }

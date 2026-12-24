@@ -27,8 +27,7 @@
     --ab-carousel-shadow: var(--ab-elevation-2);
     /* Not a card: the picture corners of a card around it do not reach its items; an item that is a card sets its own. */
     --ab-container-media-radius: initial;
-    --ab-private-carousel-chevron-width: 0.5rem;
-    --ab-private-carousel-chevron-height: 0.875rem;
+    --ab-private-carousel-chevron: 1.5rem;
 
     position: relative;
     display: block;
@@ -106,18 +105,13 @@
   .carousel-previous:where(:not(:has(> *)))::before,
   .carousel-next:where(:not(:has(> *)))::before {
     content: "";
-    inline-size: var(--ab-private-carousel-chevron-width);
-    block-size: var(--ab-private-carousel-chevron-height);
-    background-color: currentcolor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    inline-size: var(--ab-private-carousel-chevron);
+    block-size: var(--ab-private-carousel-chevron);
   }
-  .carousel-previous::before,
-  .carousel-next:dir(rtl)::before {
-    scale: -1 1;
-  }
-  .carousel-previous:dir(rtl)::before {
-    scale: 1;
+  /* The arrow every part shares (shared/chevron.css); the one back points to the start of the line. */
+  /* @include chevron {.carousel-previous:where(:not(:has(> *)))::before, .carousel-next:where(:not(:has(> *)))::before} */
+  .carousel-previous::before {
+    --ab-private-chevron-turn: 180deg;
   }
 
   /* Right inside the carousel: at the sides of the track, in the middle of its height. */
