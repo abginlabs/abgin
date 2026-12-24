@@ -36,6 +36,7 @@
     "./tokens.css": "./dist/css/tokens.css",
     "./base.css": "./dist/css/base.css",
     "./prose.css": "./dist/css/prose.css",
+    "./type.css": "./dist/css/type.css",
     "./background.css": "./dist/css/background.css",
     "./utilities.css": "./dist/css/utilities.css",
     "./layers.css": "./dist/css/layers.css",

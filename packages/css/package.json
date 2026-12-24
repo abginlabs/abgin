@@ -32,6 +32,7 @@
     "./themes/*.theme.json": "./dist/themes/*.theme.json",
     "./base.css": "./dist/base.css",
     "./prose.css": "./dist/prose.css",
+    "./type.css": "./dist/type.css",
     "./background.css": "./dist/background.css",
     "./utilities.css": "./dist/utilities.css",
     "./components/*.css": "./dist/components/*.css",

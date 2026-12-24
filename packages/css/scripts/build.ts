@@ -52,7 +52,7 @@ import { freeOf, pseudoUse } from "./pseudo.ts";
 export const LAYERS = "@layer abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities;";
 /** Standard-design targets (D-24); the release date is added when a release is cut (Phase 13). */
 export const TARGET_QUERY = "baseline widely available with downstream";
-export const OPTIONAL_STYLESHEETS = ["prose.css", "background.css"] as const;
+export const OPTIONAL_STYLESHEETS = ["prose.css", "type.css", "background.css"] as const;
 export { SEMANTIC_ROLES } from "./components.ts";
 const THEMES = ["light", "dark"] as const;
 const PRESET_PARAMS = ["opacity", "blur", "saturation", "brightness", "dim", "contrast", "edge-strength"] as const;
@@ -572,7 +572,7 @@ ${declarations(model.material, (t) => t.path.startsWith("material.")).replace(/^
 ${themeBlocks(model, glassTextTokens)}
   /* Design switch: a weight and a space toggle (empty = on, initial = off). Any other design, Standard or a pack,
      turns Glass off for its subtree (D-113). Under glass a light glows, such as a status dot (--ab-style-glow). */
-  :root, [data-style]:not([data-style="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; --ab-style-glow: 0; }
+  :root, [data-style]:not([data-style="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; --ab-style-glow: 0; --ab-style-type-body-weight-shift: initial; --ab-style-type-title-tracking-shift: initial; }
   [data-style="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; --ab-style-glow: 1; }
   /* Material presets (data-material); custom presets set the same properties. */
 ${presets
@@ -622,6 +622,10 @@ ${surfaceShapeRules(surfaceBoundaries)}
 
 @layer abgin.design {
 ${glassTextRules(":root, [data-theme], [data-style], [data-transparency]")}
+  /* The type (DESIGN_TOKENS.md, "The type of each style"): letters over a blurred, moving background lose their thin
+     parts, so running text goes one step heavier (medium) and titles open a little to keep their shape through the blur. In
+     this layer, so it holds in a Glass region inside another style too. */
+  [data-style="glass"] { --ab-style-type-body-weight-shift: 100; --ab-style-type-title-tracking-shift: 0.006; }
   /* The engine draws this surface's material itself: a member of a glass group's shared layer, or a morphing
      surface (D-76). The CSS material would double it, so it is hidden through properties that never transition
      (no transition starts, D-61); the focus halo stays. */
