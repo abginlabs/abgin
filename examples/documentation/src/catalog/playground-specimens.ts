@@ -2026,6 +2026,111 @@ ul[aria-label="Team"] li {
 ul[aria-label="Team"] li > span {
   color: var(--ab-text-bare-muted, var(--ab-color-muted));
 }`,
+    kinds: {
+      label: {
+        title: "With words",
+        about:
+          "The dot and its words as one: a title, and a second line if it needs one. The dot stands on the middle of the first line's letters.",
+        html: `<div class="g-status-col">
+  <span class="status-label"><span class="status status-online" aria-hidden="true"></span><span class="status-title">Online</span></span>
+  <span class="status-label"><span class="status status-busy" aria-hidden="true"></span><span class="status-title">In a meeting</span><span class="status-note">Until 15:00</span></span>
+  <span class="status-label"><span class="status status-away" aria-hidden="true"></span><span class="status-title">Away</span><span class="status-note">Back in 20 minutes</span></span>
+  <span class="status-label"><span class="status status-offline" aria-hidden="true"></span><span class="status-title">Offline</span><span class="status-note">Last seen yesterday</span></span>
+</div>`,
+        css: `.g-status-col {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+.g-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-group);
+}`,
+      },
+      pill: {
+        title: "As a pill",
+        about:
+          "The label on a soft capsule. As a button it is a target of its own, with the focus ring. Press the third one: its status changes, its color flows and it pings once.",
+        html: `<div class="g-status-row">
+  <span class="status-label status-pill"><span class="status status-online" aria-hidden="true"></span><span class="status-title">Online</span></span>
+  <span class="status-label status-pill"><span class="status status-busy" aria-hidden="true"></span><span class="status-title">Busy</span></span>
+  <button type="button" class="status-label status-pill" data-g-status-cycle aria-describedby="status-cycle-hint"><span class="status status-online" aria-hidden="true"></span><span class="status-title">Online</span></button>
+  <span class="visually-hidden" id="status-cycle-hint">Press to change the status</span>
+  <a class="status-label status-pill" href="#"><span class="status status-success status-ping" aria-hidden="true"></span><span class="status-title">All systems normal</span></a>
+</div>`,
+        css: `.g-status-col {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+.g-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-group);
+}`,
+      },
+      colors: {
+        title: "Colors and sizes",
+        about:
+          "A color of its own is a full dot, so it says what it means in words. Sizes go with the text around them.",
+        html: `<div class="g-status-col">
+  <div class="g-status-row">
+    <span class="status-label"><span class="status status-neutral" aria-hidden="true"></span><span>Neutral</span></span>
+    <span class="status-label"><span class="status status-primary" aria-hidden="true"></span><span>Primary</span></span>
+    <span class="status-label"><span class="status status-secondary" aria-hidden="true"></span><span>Secondary</span></span>
+    <span class="status-label"><span class="status status-accent" aria-hidden="true"></span><span>Accent</span></span>
+    <span class="status-label"><span class="status status-info" aria-hidden="true"></span><span>Info</span></span>
+    <span class="status-label"><span class="status status-success" aria-hidden="true"></span><span>Success</span></span>
+    <span class="status-label"><span class="status status-warning" aria-hidden="true"></span><span>Warning</span></span>
+    <span class="status-label"><span class="status status-error" aria-hidden="true"></span><span>Error</span></span>
+  </div>
+  <div class="g-status-row">
+    <span class="status-label"><span class="status status-online status-xs" aria-hidden="true"></span><span>xs</span></span>
+    <span class="status-label"><span class="status status-online status-sm" aria-hidden="true"></span><span>sm</span></span>
+    <span class="status-label"><span class="status status-online status-md" aria-hidden="true"></span><span>md</span></span>
+    <span class="status-label"><span class="status status-online status-lg" aria-hidden="true"></span><span>lg</span></span>
+    <span class="status-label"><span class="status status-online status-xl" aria-hidden="true"></span><span>xl</span></span>
+  </div>
+</div>`,
+        css: `.g-status-col {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+.g-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-group);
+}`,
+      },
+      motion: {
+        title: "Motion",
+        about:
+          "Ping, pulse, bounce, blink and live, each in its own time. With reduced motion each stands still in a look of its own.",
+        html: `<div class="g-status-col">
+  <span class="status-label"><span class="status status-online status-ping" aria-hidden="true"></span><span class="status-title">Ping</span><span class="status-note">A ring goes out</span></span>
+  <span class="status-label"><span class="status status-info status-pulse" aria-hidden="true"></span><span class="status-title">Pulse</span><span class="status-note">It breathes</span></span>
+  <span class="status-label"><span class="status status-warning status-bounce" aria-hidden="true"></span><span class="status-title">Bounce</span><span class="status-note">It hops</span></span>
+  <span class="status-label"><span class="status status-error status-blink" aria-hidden="true"></span><span class="status-title">Blink</span><span class="status-note">It dims, slowly</span></span>
+  <span class="status-label"><span class="status status-error status-live" aria-hidden="true"></span><span class="status-title">Live</span><span class="status-note">Three bars that move</span></span>
+</div>`,
+        css: `.g-status-col {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+.g-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-group);
+}`,
+      },
+    },
   },
   steps: {
     layout: "fill",

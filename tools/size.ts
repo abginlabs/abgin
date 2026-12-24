@@ -397,7 +397,8 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   ],
   meter: ["meter", "behavior"],
   knob: ["knob", "behavior"],
-  field: ["field", "behavior"],
+  // A newly shown error is read out.
+  field: ["field", "behavior", "announce", "live-region"],
   "input-group": ["input-group", "behavior", "announce", "live-region"],
   // Codes in groups load the typing format later, only where a code has groups; js-code-entry counts what loads first.
   "code-entry": [
@@ -420,6 +421,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   swipe: ["swipe", "behavior"],
   "theme-switch": ["theme-switch", "behavior"],
   countdown: ["countdown", "behavior"],
+  status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],
   button: ["button", "behavior", "overlay", "announce", "live-region"],
 };

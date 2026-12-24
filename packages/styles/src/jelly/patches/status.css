@@ -6,4 +6,9 @@
     --ab-status-face: var(--jl-shine), var(--jl-pool);
     --ab-status-depth: 0 calc(1px + 1px * var(--jl-sy)) 3px -1px var(--jl-drop);
   }
+
+  /* As it hops it squashes when it lands, and it swells a little past its size: it is soft. */
+  [data-style="jelly"] .status {
+    --ab-status-squash: 0.3;
+  }
 }

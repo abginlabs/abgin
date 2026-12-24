@@ -1,0 +1,7 @@
+/* Status, glass: the dot glows in its color, as a light behind glass does. */
+
+@layer abgin.design {
+  .status:not(.indicator-item) {
+    --ab-status-depth: 0 0 0.5em color-mix(in oklab, var(--ab-private-status) 55%, transparent);
+  }
+}

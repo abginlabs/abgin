@@ -772,6 +772,10 @@
           "types": "./dist/sidebar.d.ts",
           "default": "./dist/sidebar.js"
         },
+        "./status": {
+          "types": "./dist/status.d.ts",
+          "default": "./dist/status.js"
+        },
         "./stepper": {
           "types": "./dist/stepper.d.ts",
           "default": "./dist/stepper.js"
@@ -1079,6 +1083,10 @@
           "SidebarToggleDetail",
           "setCollapsed",
           "sidebar"
+        ],
+        "./status": [
+          "STATUS_ATTRIBUTE",
+          "status"
         ],
         "./stepper": [
           "STEPPER_ATTRIBUTE",
@@ -2165,10 +2173,32 @@
     ],
     "status": [
       "status",
+      "status-accent",
       "status-away",
+      "status-blink",
+      "status-bounce",
       "status-busy",
+      "status-error",
+      "status-info",
+      "status-label",
+      "status-lg",
+      "status-live",
+      "status-md",
+      "status-neutral",
+      "status-note",
       "status-offline",
-      "status-online"
+      "status-online",
+      "status-pill",
+      "status-ping",
+      "status-primary",
+      "status-pulse",
+      "status-secondary",
+      "status-sm",
+      "status-success",
+      "status-title",
+      "status-warning",
+      "status-xl",
+      "status-xs"
     ],
     "stepper": [
       "stepper",
@@ -3664,6 +3694,7 @@
     "--ab-status-depth",
     "--ab-status-face",
     "--ab-status-hole",
+    "--ab-status-squash",
     "--ab-stepper-bg",
     "--ab-stepper-border",
     "--ab-stepper-button-before-display",

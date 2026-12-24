@@ -196,6 +196,10 @@
       "types": "./dist/stepper.d.ts",
       "default": "./dist/stepper.js"
     },
+    "./status": {
+      "types": "./dist/status.d.ts",
+      "default": "./dist/status.js"
+    },
     "./swipe": {
       "types": "./dist/swipe.d.ts",
       "default": "./dist/swipe.js"
