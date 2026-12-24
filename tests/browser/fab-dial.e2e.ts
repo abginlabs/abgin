@@ -115,7 +115,9 @@ test.describe("speed dial", () => {
       await open(page, [CSS.all, FAB], DIAL("", attributes));
       await settle(page);
       await openDial(page);
-      return page.locator(".fab-icon").evaluate((icon) => {
+      // Read where the turn ends, not where it is after a fixed wait: a slow machine is still on its way there.
+      return page.locator(".fab-icon").evaluate(async (icon) => {
+        await Promise.all(icon.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
         const m = new DOMMatrix(getComputedStyle(icon).transform);
         return Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI);
       });
