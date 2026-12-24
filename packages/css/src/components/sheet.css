@@ -19,12 +19,14 @@
     --ab-private-sheet-away: 0 calc(100dvb * var(--ab-motion-scale));
 
     position: fixed;
-    inset: auto var(--ab-sheet-inset) calc(var(--ab-sheet-inset) + env(safe-area-inset-bottom, 0px) * 0.5);
+    /* It stands on the on-screen keyboard when one is up (@abgin/ui/sheet measures it). */
+    inset: auto var(--ab-sheet-inset)
+      calc(var(--ab-sheet-inset) + env(safe-area-inset-bottom, 0px) * 0.5 + var(--ab-keyboard-inset, 0px));
     box-sizing: border-box;
     inline-size: auto;
     max-inline-size: var(--ab-sheet-size);
     block-size: auto;
-    max-block-size: calc(100dvb - var(--ab-sheet-top) - var(--ab-sheet-inset));
+    max-block-size: calc(100dvb - var(--ab-sheet-top) - var(--ab-sheet-inset) - var(--ab-keyboard-inset, 0px));
     margin: 0 auto;
     padding: 0;
     overflow: hidden;
@@ -200,10 +202,10 @@
     .sheet-expanded {
       --ab-sheet-inset: 0px;
 
-      inset: 0;
+      inset: 0 0 var(--ab-keyboard-inset, 0);
       inline-size: min(var(--ab-sheet-size), 100vi - 4rem);
       block-size: fit-content;
-      max-block-size: min(46rem, 100dvb - 4rem);
+      max-block-size: min(46rem, 100dvb - var(--ab-keyboard-inset, 0px) - 4rem);
       margin: auto;
       border-radius: var(--ab-sheet-radius);
     }
