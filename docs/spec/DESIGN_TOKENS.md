@@ -204,6 +204,7 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | `--ab-font-sans` | UI font stack | `system-ui, sans-serif` (no bundled fonts) |
 | `--ab-font-mono` | Code font stack | `ui-monospace, monospace` |
 | `--ab-text-xs` to `--ab-text-2xl` | Font sizes in `rem` | 0.75, 0.875, 1, 1.125, 1.25, 1.5 rem |
+| `--ab-text-min` | The smallest text, at any size of any component: 11 px at the usual font size. A text that shrinks with its part takes `max(var(--ab-text-min), …)` | 0.6875 rem |
 | `--ab-leading-tight`, `-normal`, `-relaxed` | Unitless line heights | 1.25, 1.5, 1.7 |
 | `--ab-weight-regular`, `-medium`, `-semibold`, `-bold` | Font weights | 400, 500, 600, 700 |
 

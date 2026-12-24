@@ -347,7 +347,7 @@
     block-size: var(--ab-private-combobox-picture);
     overflow: hidden;
     border-radius: var(--ab-radius-indicator);
-    font-size: var(--ab-private-combobox-initials);
+    font-size: max(var(--ab-text-min), var(--ab-private-combobox-initials));
     font-weight: var(--ab-weight-semibold);
     line-height: 1;
     white-space: nowrap;
