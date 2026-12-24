@@ -128,7 +128,8 @@ for (const width of [1440, 390])
       test(`every specimen fits its column: ${design}, ${String(width)} px, ${dir}`, async ({ page }) => {
         test.slow();
         await page.setViewportSize({ width, height: 900 });
-        await open(page, `?theme=both&design=${design}&dir=${dir}`);
+        // Menus, popovers and dialogs shown open in place, so what they hold is checked too.
+        await open(page, `?theme=both&design=${design}&dir=${dir}&open=on`);
         // Cards out of view are laid out once they are scrolled to; a frame for the sizes to settle.
         await page.evaluate(async () => {
           for (const article of document.querySelectorAll<HTMLElement>(".g-component"))

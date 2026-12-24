@@ -216,7 +216,9 @@ function showDesign(): void {
 // ---- Each card's own settings, over the page's dials ----
 
 const cards = new Map<string, CardSettings>();
-const settingsOf = (name: string): CardSettings => cards.get(name) ?? {};
+/** ?open=on shows every menu, popover and dialog open in its card, for a check of what they hold. */
+const allOpen: CardSettings = asked.get("open") === "on" ? { open: true } : {};
+const settingsOf = (name: string): CardSettings => cards.get(name) ?? allOpen;
 
 /** The address of a card: its name, and its settings after it (#button?color=error&size=lg). */
 function cardHash(name: string): string {
@@ -940,6 +942,31 @@ scope.listen(sections, "submit", (event) => {
 });
 // Copy buttons copy, and say so.
 mountClipboard(document, scope);
+// The toast card's buttons show real toasts, in the theme of their side: one toaster for each side of the card.
+const toasters = new WeakMap<HTMLElement, Promise<import("@abgin/ui/toast").Toaster>>();
+scope.listen(sections, "click", (event) => {
+  const button = (event.target as Element).closest<HTMLElement>("[data-g-toast]");
+  const side = button?.closest<HTMLElement>(".g-theme");
+  if (!button || !side) return;
+  let toaster = toasters.get(side);
+  if (!toaster) {
+    // The light side's toasts in the start corner, the dark side's in the end one, so both can be seen at once.
+    const first = side.parentElement?.querySelector(".g-theme") === side;
+    toaster = import("@abgin/ui/toast").then(({ createToaster }) =>
+      createToaster(scope, { container: side, placement: `block-end ${first ? "start" : "end"}` }),
+    );
+    toasters.set(side, toaster);
+  }
+  const { gToast: color = "neutral", gTitle: title, gMessage: message = "", gAction: action } = button.dataset;
+  void toaster.then((t) =>
+    t.show({
+      color: color as import("@abgin/ui/toast").ToastColor,
+      message,
+      ...(title ? { title } : {}),
+      ...(action ? { action: { label: action, onClick: () => undefined } } : {}),
+    }),
+  );
+});
 // A look switcher changes its side of the card. It offers the color families, so the page has them.
 const looks = new WeakSet<HTMLFormElement>();
 const startLooks = (): void => {
