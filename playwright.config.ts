@@ -83,6 +83,7 @@ export default defineConfig({
       testMatch: [
         "avatar.e2e.ts",
         "button-extra.e2e.ts",
+        "builder.e2e.ts",
         "calendar.e2e.ts",
         "carousel.e2e.ts",
         "chat.e2e.ts",
