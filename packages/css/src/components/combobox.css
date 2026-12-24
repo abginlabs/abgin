@@ -375,12 +375,10 @@
     inline-size: var(--ab-private-combobox-spin);
     block-size: var(--ab-private-combobox-spin);
     margin-inline-end: var(--ab-gap-tight);
-    border: calc(var(--ab-border-width) * 2) solid currentcolor;
-    border-inline-end-color: transparent;
-    border-radius: var(--ab-radius-pill);
     vertical-align: middle;
-    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
+  /* The ring, in the drawing every busy part shares (shared/busy-ring.css). */
+  /* @include busy-ring {.combobox-loading::before, .combobox-list[aria-busy="true"]:not(.combobox-panel)::after} */
   .combobox-list[aria-busy="true"]:not(.combobox-panel)::after {
     display: block;
     margin: var(--ab-gap-tight) auto;

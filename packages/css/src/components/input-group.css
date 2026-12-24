@@ -369,13 +369,11 @@
     opacity: calc(1 - var(--ab-field-line, 0));
     clip-path: none;
     box-sizing: border-box;
-    border: 2px solid color-mix(in oklab, currentcolor 25%, transparent);
-    border-block-start-color: currentcolor;
-    border-radius: var(--ab-radius-pill);
     background-color: transparent;
     mask: none;
-    animation: ab-spin var(--ab-duration-loop) linear infinite;
   }
+  /* The ring, in the drawing every busy part shares (shared/busy-ring.css). */
+  /* @include busy-ring {.input-group:where([aria-busy="true"])::after} */
 
   /* The states of the control, on the box. */
   .input-group:has(> :is(input, textarea, select):not(.input-addon):focus-visible, > .input-float > :focus-visible) {
