@@ -342,3 +342,45 @@ test("a theme with no field look writes nothing about fields", () => {
   expect(themed()).not.toContain("--ab-field-");
   expect(themed("box")).toBe(themed());
 });
+
+// The text typed in a field (--ab-font-field): Segoe UI with its capitals in the middle of the line, where Windows has
+// it, from the system and never downloaded; a style with a font of its own, and a page that sets the field's font,
+// keep theirs.
+test("a field types in Segoe UI with its capitals in the middle, from the system, and a font of its own wins", async ({
+  page,
+}) => {
+  const fonts: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "font") fonts.push(request.url());
+  });
+  await open(
+    page,
+    SHEETS,
+    `<div class="input input-group"><input id="a" value="Hello"></div> <input class="input" id="b" value="Hello">
+     <select class="select" id="c"><option>Hello</option></select> <textarea class="textarea" id="d">Hello</textarea>
+     <div data-style="clay"><input class="input" id="e" value="Hello"></div>
+     <div style="--ab-font-field: Georgia, serif"><input class="input" id="f" value="Hello"></div>`,
+  );
+  await page.addStyleTag({ url: "/packages/styles/dist/clay.css" });
+  const family = (id: string) => page.locator(`#${id}`).evaluate((el) => getComputedStyle(el).fontFamily);
+  for (const id of ["a", "b", "c", "d"]) expect(await family(id), id).toMatch(/^"?Abgin Field"?, system-ui/);
+  expect(await family("e")).toMatch(/^"?Abgin Nunito"?, Nunito/);
+  expect(await family("f")).toBe("Georgia, serif");
+
+  // Where Segoe UI is installed the face is there, and its capitals have as much room above as the baseline has below.
+  const face = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const status = [...document.fonts]
+      .filter((f) => f.family.replaceAll('"', "") === "Abgin Field")
+      .map((f) => f.status);
+    const context = document.createElement("canvas").getContext("2d")!;
+    context.font = '400 16px "Abgin Field"';
+    const m = context.measureText("H");
+    return { status, above: m.fontBoundingBoxAscent - m.actualBoundingBoxAscent, below: m.fontBoundingBoxDescent };
+  });
+  if (process.platform === "win32") {
+    expect(face.status).toContain("loaded");
+    expect(Math.abs(face.above - face.below)).toBeLessThanOrEqual(0.5);
+  }
+  expect(fonts).toEqual([]);
+});

@@ -3122,6 +3122,7 @@
     "--ab-focus-halo",
     "--ab-focus-offset",
     "--ab-focus-width",
+    "--ab-font-field",
     "--ab-font-mono",
     "--ab-font-sans",
     "--ab-footer-bg",

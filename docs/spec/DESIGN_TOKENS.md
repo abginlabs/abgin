@@ -202,6 +202,7 @@ See [nested surfaces](COMPONENT_STANDARD.md#nested-surfaces-no-glass-on-glass) f
 | Token | Meaning | Default |
 |---|---|---|
 | `--ab-font-sans` | UI font stack | `system-ui, sans-serif` (no bundled fonts) |
+| `--ab-font-field` | The text typed in a field: the sans stack, with Segoe UI set so its capitals sit in the middle of the line (from the system, never downloaded). A style or a page that sets `--ab-font-sans` sets this to `var(--ab-font-sans)` | `"Abgin Field"`, then the sans stack |
 | `--ab-font-mono` | Code font stack | `ui-monospace, monospace` |
 | `--ab-text-xs` to `--ab-text-2xl` | Font sizes in `rem` | 0.75, 0.875, 1, 1.125, 1.25, 1.5 rem |
 | `--ab-text-min` | The smallest text, at any size of any component: 11 px at the usual font size. A text that shrinks with its part takes `max(var(--ab-text-min), …)` | 0.6875 rem |
