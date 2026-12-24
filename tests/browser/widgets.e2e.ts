@@ -229,10 +229,6 @@ test.describe("the parent of every widget", () => {
   });
 
   test("runs a widget of an app's own, and a changed copy in place of ours", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("console", (message) => {
-      if (message.type() === "error") errors.push(message.text());
-    });
     await open(
       page,
       [CSS.all, ...SHEETS],
@@ -244,6 +240,9 @@ test.describe("the parent of every widget", () => {
     await page.evaluate(async () => {
       const { start } = await import("@abgin/widgets");
       const { analogClock } = await import("@abgin/widgets/analog-clock");
+      // Read in the page: from outside, Firefox shows a logged error as an object without its words.
+      const errors: string[] = [];
+      console.error = (...words: unknown[]) => errors.push(words.map(String).join(" "));
       const fixed: AnalogClock = { ...analogClock, match: "#fixed", now: () => new Date(2027, 0, 1, 15, 0, 0) };
       const seconds: Widget = {
         name: "seconds",
@@ -253,11 +252,12 @@ test.describe("the parent of every widget", () => {
           });
         },
       };
-      Object.assign(window, { stop: start(analogClock, fixed, seconds) });
+      Object.assign(window, { errors, stop: start(analogClock, fixed, seconds) });
     });
     expect(await shown(page.locator("#fixed"))).toBe(15 * 3600);
     await expect(page.locator(".widget-seconds")).toHaveText("20");
     // A zone that doesn't exist is told, and stops no other widget.
+    const errors = await page.evaluate(() => (window as unknown as { errors: string[] }).errors);
     expect(errors).toHaveLength(1);
     expect(errors[0]).toContain("Nowhere/Land");
     expect(await shown(page.locator("#ours"))).toBe(10 * 3600 + 8 * 60 + 20);
