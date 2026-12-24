@@ -14,7 +14,7 @@ const DIAL = (extra = "", attributes = ""): string => `<main ${attributes}><h1>N
     <span class="fab-icon" aria-hidden="true">+</span>
   </button>
   <div class="fab-dial" popover id="create" role="group" aria-label="Create">
-    ${ACTIONS.map((a) => `<button type="button" class="btn fab-action"><span>${a}</span></button>`).join("")}
+    ${ACTIONS.map((a) => `<button type="button" class="btn fab-action" popovertarget="create" popovertargetaction="hide"><span>${a}</span></button>`).join("")}
   </div></main>`;
 
 const settle = (page: Page): Promise<void> =>
@@ -177,4 +177,106 @@ test.describe("speed dial", () => {
         const contrast = await wordContrast(page, ".fab-action > span");
         for (const [name, ratio] of Object.entries(contrast)) expect(ratio, name).toBeGreaterThanOrEqual(4.5);
       });
+});
+
+// A press in the middle of the button opens the dial, and a second press there closes it, whatever stands there while
+// it is open: the button itself, a fab-close or the main action as a fab-main, in each of the five openings. Each
+// action, and the main action, runs and closes the dial (popovertargetaction="hide"); the focus goes back to the button.
+test.describe("a second press closes it", () => {
+  // Waits for what moves to stop. Safari cancels a transition that a later one takes over, which ends its promise with an
+  // error: that one has stopped too.
+  const still = (page: Page): Promise<void> =>
+    page.evaluate(() => Promise.allSettled(document.getAnimations().map((a) => a.finished)).then(() => undefined));
+  const OPENINGS = ["", "fab-quarter", "fab-half", "fab-row", "fab-morph"] as const;
+  const MIDDLE = {
+    none: "",
+    close: `<button type="button" class="btn btn-primary btn-circle btn-xl fab fab-close" popovertarget="create" popovertargetaction="hide" aria-label="Close"><span class="fab-icon" aria-hidden="true">+</span></button>`,
+    main: `<button type="button" class="btn btn-secondary btn-circle btn-xl fab fab-main" popovertarget="create" popovertargetaction="hide" aria-label="Ask" onclick="document.body.dataset.ran = (document.body.dataset.ran ?? '') + 'Ask '"><span class="fab-icon" aria-hidden="true">*</span></button>`,
+  } as const;
+  const OPENED = (opening: string, middle: keyof typeof MIDDLE): string => `<main><h1>Notes</h1>
+  <button type="button" class="btn btn-primary btn-circle btn-xl fab ${opening}" id="fab" popovertarget="create" aria-label="Create">
+    <span class="fab-icon" aria-hidden="true">+</span>
+  </button>
+  <div class="fab-dial" popover id="create" role="group" aria-label="Create">${MIDDLE[middle]}
+    ${ACTIONS.map((a) => `<button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="create" popovertargetaction="hide" onclick="document.body.dataset.ran = (document.body.dataset.ran ?? '') + '${a} '"><span class="fab-label">${a}</span></button>`).join("")}
+  </div></main>`;
+  const OPENINGS_CSS = "/packages/css/dist/components/fab-openings.css";
+  const middleOf = async (page: Page): Promise<{ x: number; y: number }> => {
+    const box = (await page.locator("#fab").boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  for (const opening of OPENINGS)
+    for (const middle of Object.keys(MIDDLE) as (keyof typeof MIDDLE)[])
+      test(`${opening || "column"}, ${middle} in the middle`, async ({ page }) => {
+        const errors = pageErrors(page);
+        await open(page, [CSS.all, FAB, OPENINGS_CSS], OPENED(opening, middle));
+        await still(page);
+        const dial = page.locator("#create");
+        const { x, y } = await middleOf(page);
+        // Open, let it settle, close: twice, so it opens again after it was closed.
+        for (let round = 0; round < 2; round++) {
+          await page.mouse.click(x, y);
+          await expect(dial).toBeVisible();
+          await still(page);
+          await page.mouse.click(x, y);
+          await expect(dial).toBeHidden();
+        }
+        // A second press while it is still opening closes it too.
+        await page.mouse.click(x, y);
+        await page.waitForTimeout(40);
+        await page.mouse.click(x, y);
+        await expect(dial).toBeHidden();
+        await still(page);
+        // The main action runs as it closes the dial; nothing else does.
+        expect(await page.evaluate(() => document.body.dataset["ran"] ?? "")).toBe(
+          middle === "main" ? "Ask Ask Ask " : "",
+        );
+        expect(errors).toEqual([]);
+      });
+
+  for (const opening of OPENINGS)
+    test(`${opening || "column"}: an action runs and closes the dial, by pointer and by keyboard`, async ({
+      page,
+      browserName,
+    }) => {
+      await open(page, [CSS.all, FAB, OPENINGS_CSS], OPENED(opening, "none"));
+      await still(page);
+      const dial = page.locator("#create");
+      const { x, y } = await middleOf(page);
+      await page.mouse.click(x, y);
+      await still(page);
+      const event = (await page.locator(".fab-action").nth(1).boundingBox())!;
+      await page.mouse.click(event.x + event.width / 2, event.y + event.height / 2);
+      await expect(dial).toBeHidden();
+      // By keyboard: Enter opens it, Tab reaches the first action, Enter runs it, and the focus is back on the button.
+      await page.locator("#fab").focus();
+      await page.keyboard.press("Enter");
+      await expect(dial).toBeVisible();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(dial).toBeHidden();
+      // Safari gives the focus back only to a button that had it, which is this one, from the keyboard.
+      await expect(page.locator("#fab")).toBeFocused();
+      expect(await page.evaluate(() => document.body.dataset["ran"])).toBe("Note Photo ");
+      expect(browserName).toBeTruthy();
+    });
+
+  test("an action that closes the dial is not heard as expanded or collapsed itself", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Chromium tells its accessibility tree to the test");
+    await open(page, [CSS.all, FAB, OPENINGS_CSS], OPENED("", "main"));
+    await still(page);
+    await page.locator("#fab").click();
+    await still(page);
+    const cdp = await page.context().newCDPSession(page);
+    const { nodes } = (await cdp.send("Accessibility.getFullAXTree")) as {
+      nodes: { name?: { value?: string }; properties?: { name: string; value: { value: unknown } }[] }[];
+    };
+    const states = ["Ask", ...ACTIONS].map(
+      (name) =>
+        nodes.find((n) => n.name?.value === name)?.properties?.find((p) => p.name === "expanded")?.value.value ??
+        "none",
+    );
+    expect(states).toEqual(["none", "none", "none", "none", "none"]);
+  });
 });
