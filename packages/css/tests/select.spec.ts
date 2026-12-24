@@ -424,12 +424,22 @@ describe("the real stylesheets", () => {
       );
       // Classes of other components it only names: the buttons a group joins or an alert holds, a group in a field, and
       // the input that is a box around its control.
+      // A component placed inside another is named there too: a spinner in a button, a key, an indicator, an avatar, a
+      // progress (AGENTS.md, components inside components), and the parts a grouped screen or the look switcher sets.
       const named: Readonly<Record<string, string[]>> = {
         alert: ["btn"],
         breadcrumbs: ["btn"],
+        button: ["spinner"],
+        "button-extra": ["indicator-item", "kbd"],
+        combobox: ["avatar", "btn"],
+        command: ["kbd"],
         field: ["input", "join"],
+        "file-input": ["btn", "progress"],
         join: ["btn", "btn-outline"],
+        "look-switch": ["segmented"],
         menu: ["dropdown-menu"],
+        screen: ["card", "drawer", "dropdown-menu", "list", "modal-box", "popover", "sheet"],
+        tabbar: ["indicator-item"],
         toolbar: ["join"],
       };
       expect(defined.filter((c) => !own.includes(c))).toEqual(named[name] ?? []);
@@ -458,9 +468,12 @@ describe("the real stylesheets", () => {
     const css = code.toString();
     const defined = classesIn(css);
     expect(defined).toEqual(expect.arrayContaining([...(built().components["button"]?.classes ?? [])]));
-    // Others are named in lists of surfaces of the glass base only, where they set tokens of the material.
+    // Others are named in lists of surfaces of the glass base only, where they set tokens of the material, and the
+    // spinner a busy button may hold, which the button only sizes.
     const base = classesIn(out.files.get("glass/base.css") ?? "");
-    expect(defined.filter((c) => !built().components["button"]?.classes.includes(c) && !base.includes(c))).toEqual([]);
+    expect(
+      defined.filter((c) => !built().components["button"]?.classes.includes(c) && !base.includes(c) && c !== "spinner"),
+    ).toEqual([]);
     expect(checkMarkup({ manifest: built(), css, markup: [text('<button class="btn btn-primary btn-xl">')] })).toEqual(
       [],
     );

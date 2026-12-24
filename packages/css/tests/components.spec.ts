@@ -165,9 +165,22 @@ describe("the component registry (D-88)", () => {
       (bundle) => [bundle, classesIn(file(bundle))] as const,
     );
     expect(optional.map((c) => c.name)).toEqual(OPTIONAL);
+    // Components it places inside itself, whose classes it only names (AGENTS.md, components inside components).
+    const named: Readonly<Record<string, string[]>> = {
+      "button-extra": ["indicator-item", "kbd"],
+      combobox: ["avatar", "btn"],
+      command: ["kbd"],
+      "file-input": ["btn", "progress"],
+      "look-switch": ["segmented"],
+      screen: ["card", "drawer", "dropdown-menu", "list", "modal-box", "popover", "sheet"],
+      tabbar: ["indicator-item"],
+    };
     for (const c of optional) {
       const declared = classes(c);
-      expect(classesIn(file(c.css)), c.name).toEqual(declared);
+      expect(
+        classesIn(file(c.css)).filter((cls) => !(named[c.name] ?? []).includes(cls)),
+        c.name,
+      ).toEqual(declared);
       for (const [bundle, combined] of defaults)
         for (const cls of declared) expect(combined, bundle).not.toContain(cls);
       // An opt-in surface brings its own glass stylesheet, with the surface rules the bundled glass base has for the others.
@@ -342,10 +355,15 @@ describe("the component registry (D-88)", () => {
 
   it("names the components a behavior creates markup for", () => {
     expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
+      ["button-extra", ["indicator", "kbd"]],
       ["calendar", ["button"]],
-      ["combobox", ["button", "chip", "input"]],
+      ["combobox", ["avatar", "button", "chip", "input"]],
+      ["command", ["kbd"]],
+      ["data-table", ["menu", "skeleton"]],
       ["date-field", ["button", "calendar", "input"]],
+      ["file-input", ["button", "progress"]],
       ["sidebar", ["tooltip"]],
+      ["tabbar", ["indicator"]],
       ["toast", ["button"]],
     ]);
     expect(manifest.components["toast"]?.requires).toEqual(["button"]);
