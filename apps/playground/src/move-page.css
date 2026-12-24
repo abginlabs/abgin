@@ -80,35 +80,47 @@ body {
   gap: var(--ab-gap-related);
 }
 
-/* The Move pad: four arrows in a cross, as on a game pad. */
+.mv-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+/* Segmented controls where there is room, selects on a phone. */
+.mv-narrow {
+  display: none;
+}
+@media (width < 40rem) {
+  .mv-wide {
+    display: none;
+  }
+  .mv-narrow {
+    display: inline-flex;
+    inline-size: auto;
+  }
+}
+
+/* The Move pad: four arrows in a cross, as on a game pad, and the four sizes under them. */
 .mv-pad {
   --ab-popover-padding: var(--ab-gap-related);
-  grid-template-areas:
-    "note note note"
-    ". up ."
-    "left . right"
-    ". down .";
   justify-items: center;
-  gap: var(--ab-gap-tight);
-}
-/* The arrows a little larger than a button's icon, so they read at a glance. */
-.mv-pad .btn svg {
-  inline-size: 1.25em;
-  block-size: 1.25em;
-}
-.mv-pad-note {
-  grid-area: note;
-  max-inline-size: 9rem;
-  margin: 0 0 var(--ab-gap-tight);
-  color: var(--ab-color-muted);
-  font-size: var(--ab-text-sm);
-  text-align: center;
-}
-.mv-pad-note[hidden] {
-  display: none;
+  gap: var(--ab-gap-group);
 }
 .mv-pad:popover-open {
   display: grid;
+}
+.mv-pad-move {
+  display: grid;
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  gap: var(--ab-gap-tight);
+}
+/* The arrows a little larger than a button's icon, so they read at a glance. */
+.mv-pad-move .btn svg {
+  inline-size: 1.25em;
+  block-size: 1.25em;
 }
 .mv-up {
   grid-area: up;
@@ -121,6 +133,28 @@ body {
 }
 .mv-down {
   grid-area: down;
+}
+.mv-pad-size {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ab-gap-tight);
+  inline-size: 100%;
+}
+.mv-pad-title,
+.mv-pad-note {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+  text-align: center;
+}
+.mv-pad-title {
+  grid-column: 1 / -1;
+}
+.mv-pad-note {
+  max-inline-size: 9rem;
+}
+.mv-pad-note[hidden] {
+  display: none;
 }
 
 .mv-help {
@@ -137,7 +171,7 @@ body {
   background: var(--ab-surface-region-fill, var(--ab-color-region));
   box-shadow: var(--ab-surface-region-shadow, 0 0 transparent);
   border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
-  padding: var(--ab-gap-related);
+  padding: var(--ab-gap-group);
 }
 
 /* In Glass the area lets the light behind the page through, so the objects are glass on something. */
@@ -152,6 +186,9 @@ body {
 }
 .mv-reply {
   inline-size: 19rem;
+  min-inline-size: 14rem;
+  max-inline-size: 30rem;
+  max-block-size: 20rem;
 }
 .mv-list {
   display: grid;
@@ -190,23 +227,29 @@ body {
   margin: 0;
   font-size: var(--ab-text-sm);
 }
-.mv-locked-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ab-gap-related);
-}
-.mv-locked-title svg {
+/* A locked object shows a lock at its top end, where a card's title line is. */
+.mv-lock {
+  position: absolute;
+  inset-block-start: var(--ab-gap-related);
+  inset-inline-end: var(--ab-gap-related);
+  display: inline-flex;
   color: var(--ab-color-muted);
+  pointer-events: none;
 }
 
 .mv-stat {
   inline-size: 15rem;
+  min-inline-size: 11rem;
+  max-inline-size: 24rem;
+  max-block-size: 14rem;
 }
 
 /* The note moves by its top bar only. */
 .mv-note {
   inline-size: 15rem;
+  min-inline-size: 11rem;
+  max-inline-size: 28rem;
+  max-block-size: 24rem;
 }
 .mv-handle {
   display: flex;
