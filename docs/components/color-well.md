@@ -29,8 +29,8 @@ Swatches are radio buttons in a `<fieldset>`. A color class, or `--ab-color-well
 size, and its code for HTML, React, and Vue.
 
 The [settings example](../../examples/documentation/settings.html#profile) has a row of profile colors in the account
-sheet, with a well at the end for any other color. The [theme builder](../../examples/documentation/theme-builder.html)
-uses a well beside each color field.
+sheet, with a well at the end for any other color. The [theme builder](../../apps/playground/theme.html)
+uses a well beside each color, and opens its picker under it.
 
 ## Classes
 
