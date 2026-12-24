@@ -112,7 +112,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--ab-gap-tight);
-    padding-inline-end: calc(var(--ab-private-combobox-end) * 1.25 + var(--ab-private-combobox-arrow) * 2);
+    /* What is in the field keeps at least the tight gap from the arrow (grouping rule 10), as in a select. */
+    padding-inline-end: max(
+      calc(var(--ab-private-combobox-end) * 1.25 + var(--ab-private-combobox-arrow) * 2),
+      calc(var(--ab-private-combobox-end) * 0.75 + var(--ab-private-combobox-arrow) * 2 + var(--ab-gap-tight))
+    );
     /* Chips keep the field's inset from its edges and its line, in every look. A line of text may need more of the
        height than the chips, in a small field: then the chips stand in the middle of the line and keep their inset. */
     padding-block: min(var(--ab-private-combobox-inset), calc((var(--ab-private-combobox-inner) - 1lh) / 2));
