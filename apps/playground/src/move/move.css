@@ -1,0 +1,93 @@
+/* Abgin Move, step 1: the area and the objects in it. An object stands at --ab-move-x and --ab-move-y from the area's
+   inline start and top, with translate, so it is in its place before the script runs and moves without layout. The look of
+   a lifted, picked or locked object comes from the style it is in: the raised shadow of an overlay, the ring of a chosen
+   tile. No colors of its own; lines in px, the rest in tokens. */
+
+.move-area {
+  --ab-move-gap: var(--ab-gap-related);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.move-area > :where([data-move], .move-ghost, .move-box) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  margin: 0;
+  translate: calc(var(--ab-move-x, 0px) * var(--ab-direction-sign, 1)) var(--ab-move-y, 0);
+}
+
+.move-area > [data-move] {
+  scale: calc(1 + var(--ab-private-move-lift, 0) * 0.03);
+  cursor: grab;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* An object with a handle moves only by it; a finger on the handle drags at once, so the page doesn't scroll from it. */
+.move-area > [data-move]:has([data-move-handle]) {
+  cursor: auto;
+}
+.move-area [data-move-handle] {
+  cursor: grab;
+  touch-action: none;
+}
+.move-area > [data-move][data-move-locked] {
+  cursor: default;
+}
+
+/* Lifted: the raised shadow of the style, as a menu or a popover floats over the page. */
+.move-area > [data-move][data-move-lifted] {
+  box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-elevation-3);
+}
+
+/* Picked: the ring of a chosen tile, in the primary color, a little away from the object. The focus ring wins while
+   it shows. */
+.move-area > [data-move][data-move-picked]:not(:focus-visible) {
+  outline: calc(var(--ab-border-width) * 2) solid var(--ab-color-primary);
+  outline-offset: var(--ab-focus-offset);
+}
+
+.move-area[data-move-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+.move-area[data-move-dragging] > [data-move] {
+  cursor: grabbing;
+}
+
+/* The nearest free place, while an object moves in the settle rule: a faint outline where it will land. */
+.move-ghost {
+  z-index: 0;
+  border: var(--ab-border-width) dashed color-mix(in oklab, var(--ab-color-primary) 55%, transparent);
+  background: color-mix(in oklab, var(--ab-color-primary) 6%, transparent);
+  pointer-events: none;
+}
+.move-ghost[hidden] {
+  display: none;
+}
+
+/* The box that picks several. */
+.move-box {
+  z-index: 300000;
+  border: var(--ab-border-width) solid color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
+  border-radius: var(--ab-radius-control);
+  background: color-mix(in oklab, var(--ab-color-primary) 12%, transparent);
+  pointer-events: none;
+}
+
+/* Measures --ab-move-gap for the script. */
+.move-probe {
+  position: absolute;
+  inline-size: var(--ab-move-gap);
+  block-size: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .move-area > [data-move] {
+    scale: none;
+  }
+}
