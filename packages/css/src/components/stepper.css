@@ -158,7 +158,11 @@
   .stepper-input {
     appearance: textfield;
     flex: none;
-    inline-size: calc(var(--ab-stepper-input-width) + var(--ab-space) * 2);
+    /* As wide as its widest value (@abgin/ui/stepper counts it from min, max and step), and never less than the width
+       it is given. Its digits are all as wide as a 0, so the value doesn't move as it counts. */
+    --ab-private-stepper-text: max(var(--ab-stepper-input-width), var(--ab-private-stepper-chars, 0) * 1ch);
+
+    inline-size: calc(var(--ab-private-stepper-text) + var(--ab-space) * 2);
     min-inline-size: 0;
     margin: 0;
     padding: 0;
@@ -169,12 +173,20 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     text-shadow: inherit;
+    /* A number reads left to right in every language, so a minus stays in front of it on a right-to-left page. */
+    direction: ltr;
   }
   /* A unit after the value, such as kg: the two read as one, in the middle between the buttons. */
   .stepper-input:where(:has(+ .stepper-unit)) {
-    inline-size: calc(var(--ab-stepper-input-width) + var(--ab-space));
+    inline-size: calc(var(--ab-private-stepper-text) + var(--ab-space));
     padding-inline-start: var(--ab-space);
     text-align: end;
+  }
+  /* Right to left the unit comes first, on the left, and the value stands against it. The input itself reads left to
+     right, so its start is the left. */
+  .stepper:where(:dir(rtl)) > .stepper-input:where(:has(+ .stepper-unit)) {
+    padding-inline: 0 var(--ab-space);
+    text-align: start;
   }
   .stepper-unit {
     align-self: center;
@@ -183,6 +195,8 @@
     color: var(--ab-color-muted);
     font-weight: var(--ab-weight-regular);
     user-select: none;
+    /* The unit reads in its own direction: °C stays °C on a right-to-left page, and a Persian unit stays Persian. */
+    unicode-bidi: plaintext;
   }
 
   /* The buttons step the value, so the browser's own arrows go. */

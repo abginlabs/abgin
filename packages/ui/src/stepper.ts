@@ -20,6 +20,13 @@ const REPEAT = { first: 150, last: 50, ramp: 2000 } as const;
 /** A click this soon after a press ended belongs to it, in milliseconds. */
 const CLICK_AFTER_PRESS = 1000;
 const WATCHED = ["min", "max", "step", "value", "disabled", "readonly"];
+/** How many characters the widest value takes: the input is that wide, so the digits never move under a unit. */
+const CHARS = "--ab-private-stepper-chars";
+/** Digits after the point of a number as written: 0.25, 1e-3. */
+const places = (text: string): number => {
+  const [, fraction = "", exponent = "0"] = /(?:\.(\d+))?(?:e-(\d+))?$/i.exec(text) ?? [];
+  return fraction.length + Number(exponent);
+};
 
 interface Press {
   readonly id: number;
@@ -83,6 +90,16 @@ export const stepper: Behavior = /* @__PURE__ */ defineBehavior({
       } else if (rested.delete(button)) button.removeAttribute("aria-disabled");
     };
     const sync = (): void => {
+      // As wide as the widest value it can take, from min, max and step, or as the value now when there is no end.
+      const digits = Math.max(places(input.step === "any" ? "" : input.step), places(input.min), places(input.value));
+      const chars = Math.max(
+        0,
+        ...[input.min, input.max, input.value]
+          .map(Number)
+          .filter((n, i) => [input.min, input.max, input.value][i] !== "" && Number.isFinite(n) && Math.abs(n) < 1e15)
+          .map((n) => n.toFixed(Math.min(digits, 20)).length),
+      );
+      if (chars) element.style.setProperty(CHARS, String(chars));
       const off = input.disabled || input.readOnly;
       const value = input.valueAsNumber;
       const known = !Number.isNaN(value);
@@ -201,6 +218,8 @@ export const stepper: Behavior = /* @__PURE__ */ defineBehavior({
       if (press) mark(press.button, false);
       press = null;
       for (const button of [...rested]) rest(button, false);
+      element.style.removeProperty(CHARS);
+      if (!element.getAttribute("style")) element.removeAttribute("style");
     });
   },
 });
