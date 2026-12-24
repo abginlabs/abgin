@@ -54,15 +54,17 @@
   }
 
   .hero-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-bold);
+    --ab-private-title-leading: 1.05;
+    --ab-private-title-tracking: var(--ab-hero-title-tracking);
+
     margin: 0;
     font-size: var(--ab-hero-title-size);
-    font-weight: var(--ab-weight-bold);
-    line-height: 1.05;
-    letter-spacing: var(--ab-hero-title-tracking);
     text-wrap: balance;
     text-shadow: var(--ab-text-halo, none);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title hero-title */
 
   .hero-lead {
     max-inline-size: var(--ab-hero-measure);

@@ -111,14 +111,16 @@
     margin-block: 0;
   }
   .card-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-tight);
+
     margin: 0;
     font-size: var(--ab-card-title-size);
-    font-weight: var(--ab-weight-semibold);
-    line-height: var(--ab-leading-tight);
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title card-title */
   /* The title and the text under it are one group: half the space there is between the parts of the card. */
   .card-body > .card-title + :where(p) {
     margin-block-start: calc(var(--ab-card-gap) * -0.5);
