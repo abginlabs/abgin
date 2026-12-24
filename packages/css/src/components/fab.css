@@ -11,7 +11,8 @@
        <div class="fab-dial" popover id="create" role="group" aria-label="Create">
          <button type="button" class="btn fab-action"><svg …></svg> Photo</button> …
        </div>
-     The browser opens and closes it, also with Escape or a tap outside, and Tab goes from the button into it. The
+     The browser opens and closes it, also with Escape or a tap outside, and Tab goes from the button into it. Each
+     action closes it too, with popovertarget="create" popovertargetaction="hide"; leave them off one that keeps it open. The
      actions rise out of the button one after another, the nearest first; the plus turns into a cross. No script.
    - It opens as a column. fab-openings.css adds four more ways: a quarter circle, a half circle, a row, and the button
      growing into a panel.
@@ -121,6 +122,26 @@
     );
     transition-delay: calc(var(--ab-private-fab-step, 0) * var(--ab-motion-stagger) * var(--ab-motion-scale));
   }
+  /* While an action still comes out of the button it lies over it: it takes no press until it is on its way, so a
+     second press right after the first reaches the button and closes the dial. Reduced motion has no wait. */
+  @keyframes ab-fab-on-its-way {
+    0%,
+    99% {
+      pointer-events: none;
+    }
+  }
+  .fab-dial:popover-open > .fab-action {
+    animation: ab-fab-on-its-way
+      calc(
+        (var(--ab-duration-fast) + var(--ab-private-fab-step, 0) * var(--ab-motion-stagger)) * var(--ab-motion-scale)
+      )
+      linear;
+  }
+  /* A dial on its way out takes no press either: the next one opens it again. */
+  .fab-dial:not(:popover-open) {
+    pointer-events: none;
+  }
+
   /* One after another, the nearest first: the whole dial is out within the time the Gestalt rules give a group. */
   .fab-action:nth-child(2 of .fab-action) {
     --ab-private-fab-step: 1;

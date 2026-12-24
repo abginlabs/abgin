@@ -993,9 +993,9 @@ ${SCROLL}`,
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
 </button>
 <div class="fab-dial" popover id="new-item" role="group" aria-label="New">
-  <button type="button" class="btn fab-action"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
-  <button type="button" class="btn fab-action"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
-  <button type="button" class="btn fab-action"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
+  <button type="button" class="btn fab-action" popovertarget="new-item" popovertargetaction="hide"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
+  <button type="button" class="btn fab-action" popovertarget="new-item" popovertargetaction="hide"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
+  <button type="button" class="btn fab-action" popovertarget="new-item" popovertargetaction="hide"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
 </div>`,
     states: { disabled: disabled(".fab") },
     kinds: {
@@ -1016,12 +1016,12 @@ ${SCROLL}`,
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
 </button>
 <div class="fab-dial" popover id="fab-l" role="group" aria-label="New">
-  <button type="button" class="btn btn-secondary btn-circle btn-xl fab fab-main" aria-label="Ask">
+  <button type="button" class="btn btn-secondary btn-circle btn-xl fab fab-main" popovertarget="fab-l" popovertargetaction="hide" aria-label="Ask">
     <span class="fab-icon" data-icon="sparkle" aria-hidden="true"></span>
   </button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="bell" aria-hidden="true"></span><span class="fab-label">Reminder</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="calendar" aria-hidden="true"></span><span class="fab-label">Event</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-l" popovertargetaction="hide"><span data-icon="bell" aria-hidden="true"></span><span class="fab-label">Reminder</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-l" popovertargetaction="hide"><span data-icon="calendar" aria-hidden="true"></span><span class="fab-label">Event</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-l" popovertargetaction="hide"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
 </div>`,
       },
     },
@@ -1042,10 +1042,10 @@ ${SCROLL}`,
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
 </button>
 <div class="fab-dial" popover id="fab-m" role="group" aria-label="New">
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="people" aria-hidden="true"></span> Invite</button>
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
+  <button type="button" class="btn btn-ghost fab-action" popovertarget="fab-m" popovertargetaction="hide"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
+  <button type="button" class="btn btn-ghost fab-action" popovertarget="fab-m" popovertargetaction="hide"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
+  <button type="button" class="btn btn-ghost fab-action" popovertarget="fab-m" popovertargetaction="hide"><span data-icon="people" aria-hidden="true"></span> Invite</button>
+  <button type="button" class="btn btn-ghost fab-action" popovertarget="fab-m" popovertargetaction="hide"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
 </div>`,
     kinds: {
       quarter: {
@@ -1068,10 +1068,10 @@ ${SCROLL}`,
       <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-close" popovertarget="fab-q" popovertargetaction="hide" aria-label="Close">
     <span class="fab-icon" data-icon="close" aria-hidden="true"></span>
       </button>
-      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
-      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
-      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
-      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-q" popovertargetaction="hide"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-q" popovertargetaction="hide"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-q" popovertargetaction="hide"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-q" popovertargetaction="hide"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
     </div>`,
       },
       half: {
@@ -1091,11 +1091,11 @@ ${SCROLL}`,
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
 </button>
 <div class="fab-dial" popover id="fab-h" role="group" aria-label="New">
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="people" aria-hidden="true"></span><span class="fab-label">Invite</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="calendar" aria-hidden="true"></span><span class="fab-label">Event</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="bell" aria-hidden="true"></span><span class="fab-label">Reminder</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-h" popovertargetaction="hide"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-h" popovertargetaction="hide"><span data-icon="people" aria-hidden="true"></span><span class="fab-label">Invite</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-h" popovertargetaction="hide"><span data-icon="calendar" aria-hidden="true"></span><span class="fab-label">Event</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-h" popovertargetaction="hide"><span data-icon="bell" aria-hidden="true"></span><span class="fab-label">Reminder</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-h" popovertargetaction="hide"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
 </div>`,
       },
       row: {
@@ -1114,9 +1114,9 @@ ${SCROLL}`,
   <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
 </button>
 <div class="fab-dial" popover id="fab-r" role="group" aria-label="New">
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-r" popovertargetaction="hide"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-r" popovertargetaction="hide"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="fab-r" popovertargetaction="hide"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
 </div>`,
       },
     },
