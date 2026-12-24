@@ -5,15 +5,20 @@
 // files a theme may start from.
 
 import {
+  colorProblem,
   contrast,
   fitGamut,
   formatOklch,
-  isOklch,
   mixOklab,
-  oklchProblem,
   oklchToSrgb,
   parseColor,
+  readColor,
+  writeColor,
+  writeCssColors,
+  type ColorFormat,
+  type ColorNote,
   type Oklch,
+  type WrittenCss,
 } from "./color.ts";
 import { FIELD_LOOK_BASE, FIELD_LOOK_SLOTS, FIELD_LOOK_STYLES, FIELD_LOOKS, type FieldLook } from "./field-looks.ts";
 import { keptName } from "./kept.ts";
@@ -295,12 +300,10 @@ function checkColors(colors: unknown, path: string, add: (path: string, message:
     }
     if ((LINE_KEYS as readonly string[]).includes(key)) {
       if (value === STYLE_OWN) continue;
-      if (typeof value !== "string" || (!isOklch(value) && !LINE_REFERENCE.test(value.trim())))
+      if (typeof value !== "string" || (!readColor(value) && !LINE_REFERENCE.test(value.trim())))
         add(
           at,
-          parseColor(String(value))
-            ? (oklchProblem(value) ?? "")
-            : `${quote(value)} is not a line: an oklch() color, another color of the theme with how much of it shows, such as "primary 13%", or "style" for the style's own`,
+          `${quote(value)} is not a line: a color, as oklch(), hex or rgb(), another color of the theme with how much of it shows, such as "primary 13%", or "style" for the style's own`,
         );
       continue;
     }
@@ -308,7 +311,7 @@ function checkColors(colors: unknown, path: string, add: (path: string, message:
       add(at, `is not a color of a theme: ${list([...COLOR_KEYS, ...LINE_KEYS, "ink"])}`);
       continue;
     }
-    const problem = oklchProblem(value);
+    const problem = colorProblem(value);
     if (problem) add(at, problem);
   }
 }
@@ -447,10 +450,16 @@ function across(color: Oklch, to: Mode): Oklch {
   return fitGamut({ ...color, l: color.l >= 0.8 ? color.l : Math.min(color.l, 0.5) });
 }
 
-/** A line's color as CSS: another color of the theme, with how much of it shows (`primary 13%`), or a color as given. */
+/**
+ * A line's color as CSS: another color of the theme, with how much of it shows (`primary 13%`), or a color as given,
+ * in `oklch()`.
+ */
 export function lineValue(value: string): string {
   const reference = LINE_REFERENCE.exec(value.trim());
-  if (!reference?.[1]) return value.trim();
+  if (!reference?.[1]) {
+    const color = readColor(value);
+    return color ? formatOklch(color) : value.trim();
+  }
   const token = `var(--ab-color-${reference[1]})`;
   return reference[2] ? `color-mix(in oklch, ${token} ${reference[2]}%, transparent)` : token;
 }
@@ -596,6 +605,12 @@ export function resolveThemeFile(file: ThemeFile, data: TokenData, options: Reso
 export interface ThemeFileCssOptions extends ResolveOptions {
   /** Leave out the rules of `styles` for these styles: a style that pairs with the theme carries them itself. */
   readonly skipStyles?: readonly StyleName[];
+  /**
+   * The form its colors are written in: `oklch` (the default), `hex` or `rgb`. Hex and rgb() show only sRGB; a color
+   * outside it loses some chroma, at the same lightness and hue. Values the browser works out from other colors stay
+   * formulas. `writeThemeFile` says which colors moved.
+   */
+  readonly format?: ColorFormat;
 }
 
 const number = (n: number): string => String(Number(n.toFixed(4)));
@@ -709,7 +724,54 @@ const LOWERED: Record<Mode, [string, string][]> = {
   ],
 };
 
+/**
+ * The CSS of a theme file with its colors in `options.format`, and what that did: each color that lost chroma to fit
+ * sRGB, the values kept as formulas, and any color whose text no longer reads at 4.5:1.
+ */
+export function writeThemeFile(file: ThemeFile, data: TokenData, options: ThemeFileCssOptions = {}): WrittenCss {
+  return writeCssColors(oklchThemeCss(file, data, options), options.format ?? "oklch");
+}
+
+/** The CSS of a theme file, to load after the Abgin stylesheets, with its colors in `options.format`. */
 export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOptions = {}): string {
+  const css = oklchThemeCss(file, data, options);
+  return options.format && options.format !== "oklch" ? writeCssColors(css, options.format).css : css;
+}
+
+/**
+ * A theme file with every color in a form: `oklch`, `hex` or `rgb`, with a note for each that lost chroma to fit sRGB.
+ * Lines that name another color of the theme, and anything else, stay as they are.
+ */
+export function themeFileIn(file: ThemeFile, format: ColorFormat): { file: ThemeFile; moved: ColorNote[] } {
+  const moved: ColorNote[] = [];
+  const colors = (mode: ModeColors | false | undefined, path: string): ModeColors | false | undefined => {
+    if (!mode) return mode;
+    const out: Record<string, unknown> = { ...mode };
+    for (const [key, value] of Object.entries(mode)) {
+      const color = typeof value === "string" ? readColor(value) : null;
+      if (!color) continue;
+      const written = writeColor(color, format);
+      if (written.moved) moved.push({ at: `${path}.${key}`, from: value as string, to: written.text });
+      out[key] = written.text;
+    }
+    return out;
+  };
+  const out: Record<string, unknown> = { ...file, light: colors(file.light, "light"), dark: colors(file.dark, "dark") };
+  if (file.light === undefined) delete out["light"];
+  if (file.dark === undefined) delete out["dark"];
+  if (file.styles) {
+    const styles: Record<string, StyleOverrides> = {};
+    for (const [style, overrides] of Object.entries(file.styles) as [StyleName, StyleOverrides][]) {
+      const next: Record<string, unknown> = { ...overrides };
+      for (const mode of MODES) if (overrides[mode]) next[mode] = colors(overrides[mode], `styles.${style}.${mode}`);
+      styles[style] = next;
+    }
+    out["styles"] = styles;
+  }
+  return { file: out as unknown as ThemeFile, moved };
+}
+
+function oklchThemeCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOptions): string {
   const theme = resolveThemeFile(file, data, options);
   const flat = theme.file;
   const selectors = selectorsOf(flat);

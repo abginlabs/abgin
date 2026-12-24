@@ -112,7 +112,7 @@ A wrong file says what is wrong, where, and what is allowed, and changes nothing
 
 ```text
 ocean.theme.json has 2 problems:
-- light.primary: "blu" is not a color: write it as oklch(), such as "oklch(62% 0.19 255)"
+- light.primary: "blu" is not a color: write it as oklch(), such as "oklch(62% 0.19 255)", as hex, such as "#3b82f6", or as rgb(), such as "rgb(59 130 246)"
 - depth: 5 is out of range: a number from 0 to 2, from flat to deep
 ```
 
@@ -158,9 +158,19 @@ value or is worked out from what you give.
 
 ### Colors
 
-Abgin keeps every color as `oklch()`, with an optional alpha such as `oklch(62% 0.19 255 / 0.5)`. Have a brand color in
-hex? `npx -p @abgin/create abgin-theme --oklch "#0a84ff"` gives the same color in `oklch()`, and in code `toOklch` from
-`@abgin/css/theme` does the same; a file with a hex color says what to write instead.
+A color can be written three ways: `oklch()`, such as `oklch(62% 0.19 255 / 0.5)`; hex with 3, 4, 6 or 8 digits, such as
+`#3b82f6`; or `rgb()` and `rgba()`, with commas or spaces, such as `rgb(59 130 246)`. Abgin works in `oklch()` whichever
+you give, so a brand color can go in as your brand guide writes it.
+
+The CSS comes out in `oklch()`, unless you ask for another form: `--format hex` or `--format rgb` on the command, or
+`format: "hex"` for `themeFileCss`. Hex and `rgb()` show only the colors of an ordinary screen (sRGB): a color past them
+keeps its lightness and hue and loses a little of its strength, and the command says which. Values the browser works out
+from other colors, such as `color-mix()`, stay as they are. In code, `writeThemeFile` gives the CSS with those notes,
+and `themeFileIn` gives the theme file itself in a form.
+
+```sh
+npx -p @abgin/create abgin-theme ocean.theme.json --format hex -o ocean.css
+```
 
 Each mode can hold any of these:
 

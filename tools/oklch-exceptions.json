@@ -37,6 +37,21 @@
       "path": "packages/ui/src/color-field.ts",
       "line": "all count",
       "why": "Shows the codes people may paste from elsewhere, which the field writes as oklch()."
+    },
+    {
+      "path": "packages/css/src/color.ts",
+      "line": "is not a color: write it as",
+      "why": "A person's theme may be written in oklch(), hex or rgb() (the owner, 2026-12-24): the error shows the three forms."
+    },
+    {
+      "path": "packages/css/theme.schema.json",
+      "line": "\"description\": \"A color: oklch\\(\\)",
+      "why": "A person's theme may be written in oklch(), hex or rgb() (the owner, 2026-12-24): the schema shows the three forms."
+    },
+    {
+      "path": "docs/THEMES.md",
+      "line": "is not a color: write it as|three ways|such as `#3b82f6`|rgb\\(59 130 246\\)",
+      "why": "A person's theme may be written in oklch(), hex or rgb() (the owner, 2026-12-24): the guide shows the three forms."
     }
   ]
 }

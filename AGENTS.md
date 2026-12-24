@@ -22,6 +22,12 @@ playground, docs and examples: no hex, `rgb()`, `hsl()` or named colors. Keyword
 and the lint refuses any other. Colors Abgin works out, such as a theme's, are made in oklch() too, and the build checks
 the CSS it writes: a color there that is not `oklch()` fails it.
 
+One exception, for people's own themes, which the owner chose on 2026-12-24: "Yes, for people's themes. People can enter
+and export OKLCH, hex or RGB. Abgin's own files stay OKLCH". A theme file, `createTheme`, `applyTheme`, the
+`abgin-theme` command and the theme builder read a color given as `oklch()`, hex or `rgb()`, and work in `oklch()`
+inside; they write a person's theme as hex or `rgb()` only when that person asks for it, and `oklch()` is the default.
+Abgin's own source, tokens, styles and shipped CSS stay `oklch()`, and the check stays as strict.
+
 ## Units and screen density
 
 Sizes follow the reader's settings and stay sharp on every screen:

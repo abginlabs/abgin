@@ -459,6 +459,16 @@ body {
   inline-size: min(44rem, 100%);
   max-inline-size: min(44rem, 100%);
 }
+/* Simple or Advanced, and the form of the colors: two choices side by side, each with what it gives under it. */
+.tb-use-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--ab-gap-group) var(--ab-gap-section);
+}
+.tb-use-choices > .tb-use-kind {
+  flex: 1 1 14rem;
+}
 /* Simple or Advanced: the choice and what it gives, close together. */
 .tb-use-kind {
   display: grid;
@@ -656,6 +666,17 @@ body {
 }
 .tb-pick .range::-moz-range-progress {
   background: transparent;
+}
+/* The form of the code, and a button to copy it, in one row under it. */
+.tb-pick-format {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.tb-pick-format .segmented {
+  margin: 0;
 }
 .tb-pick-code {
   font-family: var(--ab-font-mono);

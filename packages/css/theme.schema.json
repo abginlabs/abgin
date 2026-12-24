@@ -168,8 +168,8 @@
   "$defs": {
     "color": {
       "type": "string",
-      "pattern": "^oklch\\(.*\\)$",
-      "description": "An oklch() color, with an optional alpha, such as \"oklch(62% 0.19 255)\" or \"oklch(62% 0.19 255 / 0.5)\". Have a hex color? \"npx abgin-theme --oklch #0a84ff\" gives the same color in oklch()."
+      "pattern": "^\\s*(?:(?:oklch|rgba?)\\(.*\\)|#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))\\s*$",
+      "description": "A color: oklch(), such as \"oklch(62% 0.19 255)\" or \"oklch(62% 0.19 255 / 0.5)\"; hex with 3, 4, 6 or 8 digits, such as \"#3b82f6\"; or rgb() and rgba(), with commas or spaces, such as \"rgb(59 130 246)\". Abgin works in oklch() whatever the form, and writes the theme in oklch() unless asked for hex or rgb()."
     },
     "mode": {
       "type": "object",
@@ -274,11 +274,11 @@
         },
         "separator": {
           "type": "string",
-          "description": "The line between things of one group. An oklch() color, another color of the theme with how much of it shows, such as \"primary 13%\", or \"style\" for the style's own."
+          "description": "The line between things of one group. A color, as oklch(), hex or rgb(), another color of the theme with how much of it shows, such as \"primary 13%\", or \"style\" for the style's own."
         },
         "connector": {
           "type": "string",
-          "description": "The line that joins steps. An oklch() color, another color of the theme with how much of it shows, such as \"primary 13%\", or \"style\" for the style's own."
+          "description": "The line that joins steps. A color, as oklch(), hex or rgb(), another color of the theme with how much of it shows, such as \"primary 13%\", or \"style\" for the style's own."
         },
         "ink": {
           "type": "object",

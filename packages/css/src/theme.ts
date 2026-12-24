@@ -16,14 +16,31 @@ import {
   oklchToSrgb,
   parseColor,
   type Oklch,
-  oklchProblem,
+  colorProblem,
   type Rgb,
 } from "./color.ts";
 import { keptName } from "./kept.ts";
 import { readable } from "./readable.ts";
 
 /** Reading and writing colors, for the fields of a theme editor. */
-export { formatHex, formatOklch, isOklch, oklchProblem, parseColor, toOklch, type Oklch } from "./color.ts";
+export {
+  COLOR_FORMATS,
+  colorProblem,
+  formatHex,
+  formatOklch,
+  isOklch,
+  oklchProblem,
+  parseColor,
+  readColor,
+  toOklch,
+  writeColor,
+  writeCssColors,
+  type ColorFormat,
+  type ColorNote,
+  type Oklch,
+  type WrittenColor,
+  type WrittenCss,
+} from "./color.ts";
 
 export const ROLES = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error"] as const;
 export type Role = (typeof ROLES)[number];
@@ -304,7 +321,7 @@ export type GlassPreset = "clear" | "regular" | "frosted";
 export type MotionPace = "relaxed" | "regular" | "quick";
 
 export interface ThemeChoices {
-  /** The brand color, as `oklch()`. Buttons, links, selection, and focus follow it. Have a hex? See `toOklch`. */
+  /** The brand color, as `oklch()`, hex or `rgb()`. Buttons, links, selection, and focus follow it. */
   readonly primary?: string;
   readonly secondary?: string;
   readonly accent?: string;
@@ -605,7 +622,7 @@ export function createTheme(choices: ThemeChoices, data: TokenData): Theme {
   const picked: Required<ThemeChoices> = { ...DEFAULT_CHOICES, ...choices };
   for (const role of ["primary", "secondary", "accent"] as const)
     if (picked[role]) {
-      const problem = oklchProblem(picked[role]);
+      const problem = colorProblem(picked[role]);
       if (problem) throw new Error(`${role}: ${problem}`);
     }
   const light = scheme(picked, data, "light");
