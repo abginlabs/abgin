@@ -60,12 +60,22 @@
 /* The nearest free place, while an object moves in the settle rule: a faint outline where it will land. */
 .move-ghost {
   z-index: 0;
-  border: var(--ab-border-width) dashed color-mix(in oklab, var(--ab-color-primary) 55%, transparent);
+  border: var(--ab-border-width) solid color-mix(in oklab, var(--ab-color-primary) 55%, transparent);
   background: color-mix(in oklab, var(--ab-color-primary) 6%, transparent);
   pointer-events: none;
 }
-.move-ghost[hidden] {
-  display: none;
+/* No free place: a dashed line in the error color around the object itself, over it, so it shows while it is held. On
+   release the object goes back, and a screen reader hears why. */
+.move-ghost[data-move-no-room] {
+  z-index: 300000;
+  border: calc(var(--ab-border-width) * 2) dashed var(--ab-color-error);
+  background: color-mix(in oklab, var(--ab-color-error) 8%, transparent);
+  scale: 1.03;
+}
+@media (prefers-reduced-motion: reduce) {
+  .move-ghost[data-move-no-room] {
+    scale: none;
+  }
 }
 
 /* The box that picks several. */
