@@ -1742,7 +1742,7 @@ ${SCROLL}`,
         layout: "fill",
         title: "Without a value",
         about:
-          "When nobody knows how long it takes: a piece of the bar runs from the start to the end, in the style's material: it comes in fast and slows down as it goes. With reduced motion it stays in the middle and only breathes.",
+          "When nobody knows how long it takes: a piece of the bar runs from the start to the end, in the style's material: it speeds up and slows down softly, so it never looks like a stop. With reduced motion it stays in the middle and only breathes.",
         html: `<div class="g-progress-col">
   <div class="field">
     <label class="field-label" for="sync">Syncing your files</label>
