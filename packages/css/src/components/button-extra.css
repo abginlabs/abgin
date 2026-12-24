@@ -3,7 +3,7 @@
    <button class="btn"><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
    <button class="btn">Inbox<span class="btn-count">12</span></button>
    <button class="btn btn-square" aria-label="Messages, new ones"><svg …></svg><span class="indicator-item btn-dot"></span></button>
-   <button class="btn" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+   <button class="btn" aria-keyshortcuts="Control+K">Search<kbd class="kbd btn-kbd">Ctrl K</kbd></button>
    <a class="btn btn-external" href="…" target="_blank">Docs</a>
    <button class="btn btn-outline btn-dash">Add a column</button> */
 
@@ -74,19 +74,17 @@
     inset-inline-end: var(--ab-gap-tight);
   }
 
-  /* A key that does the same: a quiet key at the end. On a touch screen there is no keyboard to press it on. */
-  .btn-kbd {
+  /* A key that does the same: a key (kbd.css), <kbd class="kbd btn-kbd">, at the end. The button only places it and
+     sizes it to its text; the key draws itself, with its own fill and ink, so it reads on a button of any color, in
+     every style. On a touch screen there is no keyboard to press it on. */
+  .kbd.btn-kbd {
+    --ab-kbd-font-size: max(var(--ab-text-min), calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.8));
+
+    flex: none;
     margin-inline-start: auto;
-    padding-inline: var(--ab-space);
-    border: var(--ab-border-width) solid color-mix(in oklab, currentcolor 30%, transparent);
-    border-radius: var(--ab-radius-indicator);
-    font: var(--ab-weight-regular) calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.8) / var(--ab-leading-normal)
-      var(--ab-font-mono);
-    opacity: 0.75;
-    unicode-bidi: isolate;
   }
   @media (pointer: coarse) and (not (any-pointer: fine)) {
-    .btn-kbd {
+    .kbd.btn-kbd {
       display: none;
     }
   }

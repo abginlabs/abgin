@@ -22,7 +22,7 @@ const PARTS = `
     <button type="button" class="btn" id="one">Download</button>
     <button type="button" class="btn" id="count">Inbox<span class="btn-count">12</span></button>
     <button type="button" class="btn btn-square" id="dot" aria-label="Messages, new ones"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"></svg><span class="indicator-item btn-dot"></span></button>
-    <button type="button" class="btn" id="kbd" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
+    <button type="button" class="btn" id="kbd" aria-keyshortcuts="Control+K">Search<kbd class="kbd btn-kbd">Ctrl K</kbd></button>
     <a class="btn btn-external" id="out" href="https://example.com/" target="_blank">Read the docs</a>
     <button type="button" class="btn btn-outline btn-dash" id="dash">Add a column</button>
     <button type="button" class="btn btn-soft btn-primary btn-dash" id="dash-color">New board</button>

@@ -239,7 +239,7 @@ ${SCROLL}`,
   <div class="stack stack-horizontal">
     <button type="button" class="btn btn-primary"><span class="icon" data-icon="share"></span><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
     <button type="button" class="btn btn-soft"><span>Inbox</span><span class="btn-count">12</span></button>
-    <button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K"><span>Search</span><kbd class="btn-kbd">Ctrl K</kbd></button>
+    <button type="button" class="btn btn-outline" aria-keyshortcuts="Control+K"><span>Search</span><kbd class="kbd btn-kbd">Ctrl K</kbd></button>
   </div>
   <div class="stack stack-horizontal">
     <a class="btn btn-ghost btn-external" href="https://example.com" target="_blank">Read the docs</a>
@@ -708,7 +708,7 @@ ${SCROLL}`,
     <section class="command-group" aria-labelledby="actions-title">
       <h2 id="actions-title">Actions</h2>
       <ul>
-        <li><button type="button" class="command-item">New note <kbd>N</kbd></button></li>
+        <li><button type="button" class="command-item">New note <kbd class="kbd">N</kbd></button></li>
         <li><button type="button" class="command-item" data-keywords="theme night">Switch to dark mode</button></li>
         <li><button type="button" class="command-item" disabled>Share with family <small>Family plan</small></button></li>
       </ul>

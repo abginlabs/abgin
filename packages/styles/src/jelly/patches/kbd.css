@@ -1,4 +1,5 @@
-/* Keyboard key, Jelly: a little clear jelly keycap. */
+/* Keyboard key, Jelly: a little clear jelly keycap, a piece of its own (../jelly.css), so a key on a button of a color
+   stays clear and its letters read. Its glint would sit on the letters: a key shows its shine and its body. */
 
 @layer abgin.design {
   [data-style="jelly"] .kbd {
@@ -6,7 +7,7 @@
       (var(--ab-border-width-strong) - var(--ab-border-width)) / 2
     ); /* no edge: the face is the whole key, whose bottom edge is thicker */
     --ab-kbd-fill: var(--jl-clear);
-    --ab-kbd-face: var(--jl-face);
+    --ab-kbd-face: var(--jl-shine), var(--jl-pool), var(--jl-body);
     --ab-kbd-depth: var(--jl-still-xs);
   }
   @media not (forced-colors: active) {

@@ -27,7 +27,7 @@ const PALETTE = (attributes = ""): string =>
        <section class="command-group" id="actions">
          <h2>Actions</h2>
          <ul>
-           <li><button type="button" class="command-item" id="new-order">New order <kbd>N</kbd></button></li>
+           <li><button type="button" class="command-item" id="new-order">New order <kbd class="kbd">N</kbd></button></li>
            <li><button type="button" class="command-item" id="dark" data-keywords="theme night">Switch to dark mode</button></li>
            <li><button type="button" class="command-item" id="export" disabled>Export to PDF</button></li>
          </ul>
