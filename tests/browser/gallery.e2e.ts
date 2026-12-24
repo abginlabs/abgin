@@ -130,11 +130,14 @@ for (const width of [1440, 390])
         await page.setViewportSize({ width, height: 900 });
         // Menus, popovers and dialogs shown open in place, so what they hold is checked too.
         await open(page, `?theme=both&design=${design}&dir=${dir}&open=on`);
-        // Cards out of view are laid out once they are scrolled to; a frame for the sizes to settle.
+        // Cards out of view are laid out once they are scrolled to; a frame for the sizes to settle. What opens there
+        // starts its entrance only then (an alert pops in from a little larger), so a transition still running is
+        // taken to its end: the column is measured as it settles.
         await page.evaluate(async () => {
           for (const article of document.querySelectorAll<HTMLElement>(".g-component"))
             article.style.contentVisibility = "visible";
           await new Promise((done) => setTimeout(done, 500));
+          for (const motion of document.getAnimations()) if (motion instanceof CSSTransition) motion.finish();
         });
         const cut = await page.evaluate(() => {
           const found: string[] = [];
