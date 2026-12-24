@@ -61,6 +61,22 @@ export function pageErrors(page: Page): string[] {
  * pointer stays where the last test in the same browser left it (Firefox does), so it could hover a part and change
  * how it looks; on the pane it hovers nothing that is read.
  */
+/**
+ * Waits until every animation and transition on the page that comes to an end has ended, so a check reads the colors
+ * and places things come to rest at, not ones on the way: an audit of contrast, or a press with `force`, which skips
+ * Playwright's own wait for a part to keep still. One that runs forever, such as a spinner, is left running.
+ */
+export async function settled(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map((animation) => animation.finished.catch(() => undefined)),
+    ),
+  );
+}
+
 export async function pointerAway(page: Page): Promise<void> {
   await page.evaluate(() => {
     const pane = document.createElement("div");
