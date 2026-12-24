@@ -3,7 +3,19 @@
 A widget is a small tile that shows one thing at a glance: the time, a number, a list of three. Phones have them on the
 home screen. `@abgin/widgets` brings them to admin panels and web apps.
 
-> The package is new and has one widget, the [analog clock](analog-clock.md). Names may still change.
+> The package is new, and names may still change.
+
+| Widget | What it shows | Needs from Abgin |
+|---|---|---|
+| [Number](number.md) | One value, how it changed, and where it comes from | `badge.css`, `meter.css` |
+| [Goal](goal.md) | How far a value is to its target, on a ring | `meter.css` |
+| [List](list.md) | The newest or the best of something, such as orders | `list.css`, `avatar.css` |
+| [Agenda](agenda.md) | Today, and what comes next | |
+| [Service status](service-status.md) | Do things work, and one row for each | `status.css` |
+| [Weather](weather.md) | Now, the next hours and the next days | |
+| [Analog clock](analog-clock.md) | The time here or in another city. The only one with a script | |
+
+The last column is only for you if you load Abgin's CSS by component. `@abgin/css` has all of them.
 
 A widget is design only. It shows what your page puts in it, and it doesn't fetch data. For a grid, use the one you
 have, such as Tailwind's.
@@ -64,6 +76,16 @@ If you load Abgin's CSS by component, a widget needs `card.css`, and `skeleton.c
 A widget measures its own room, so it is right in any grid. From 17rem wide it shows the parts with `widget-from-m`.
 From 17rem wide and high it also shows the ones with `widget-from-l`.
 
+Two more parts know the size by themselves:
+
+| Class | What it does |
+|---|---|
+| `widget-detail` | More about the value. Small hides it, medium puts it beside the value, large below it |
+| `widget-rows` | On a list: it shows as many whole rows as fit, and never a cut one. Put the most important first |
+
+So you can send the same six rows to every size. A row that didn't fit is still there for a screen reader, and if it
+has a link, it comes into view when the keyboard reaches it.
+
 ## Colors
 
 Without any setting, a widget looks like the page. Two things make it colorful:
@@ -82,9 +104,14 @@ inside. Any color works: if the words wouldn't read on it, the widget makes it a
 | `widget-glow` | Soft light of three colors that belong to it |
 | `--ab-widget-turn` | How far the gradient's colors are from the first, in degrees of hue: `50`, or `-70` |
 | `--ab-widget-bg` | A gradient or a picture of your own. Set `--ab-widget-color` to the tone behind the words |
+| `--ab-widget-plate` | On a colored widget, the color behind a badge or initials |
+
+On a colored widget, badges and status dots take the widget's color too, as on a phone. So say what they mean in words
+or with a shape: "+12%", "Slow".
 
 For a drawing of your own, put it first in the widget with the class `widget-art`, and color it with
-`--ab-widget-tone`, `--ab-widget-tone-2`, `--ab-widget-tone-3` and `--ab-widget-line`.
+`--ab-widget-tone`, `--ab-widget-tone-2`, `--ab-widget-tone-3` and `--ab-widget-line`. For quiet words of your own, use
+`--ab-widget-quiet`: it reads on every color.
 
 On a picture of your own, check that the words read. The widget can't see the picture.
 
