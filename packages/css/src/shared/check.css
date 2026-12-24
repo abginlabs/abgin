@@ -1,0 +1,7 @@
+/* The check, painted in the color of the text: what is chosen, done or right. One drawing for every part that shows a
+   check (shared/check-mark.css holds it); the part gives it its size, and may give it another color. */
+/* @include check-mark {.CLASS} */
+.CLASS {
+  background-color: currentcolor;
+  mask: var(--ab-private-check-mark) center / contain no-repeat;
+}

@@ -10,6 +10,8 @@
      writes while you type. .input-currency and .input-brand hold what it finds out: the symbol, and the brand of a card. */
 
 @layer abgin.components {
+  /* The check it shows when the value is right or copied: the one every part shares (shared/check-mark.css). */
+  /* @include check-mark input-group */
   .input-group {
     --ab-input-group-gap: var(--ab-gap-tight);
     /* How far what stands inside keeps from the edges: the field's own inset. */
@@ -27,7 +29,6 @@
       max(var(--ab-input-height, var(--ab-control-height-md)), var(--ab-input-target, var(--ab-target-min))) -
         var(--ab-border-width) * 2
     );
-    --ab-private-input-group-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 
     position: relative;
     display: flex;
@@ -287,7 +288,7 @@
     --ab-private-input-group-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11.5' height='11.5' rx='2.5'/%3E%3Cpath d='M15 5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V13a2 2 0 0 0 2 2'/%3E%3C/svg%3E");
   }
   .input-copy[data-copied] {
-    --ab-private-input-group-picture: var(--ab-private-input-group-check);
+    --ab-private-input-group-picture: var(--ab-private-check-mark);
 
     color: color-mix(in oklab, var(--ab-color-base-content) var(--ab-private-ink-success), var(--ab-color-success));
   }
@@ -330,7 +331,7 @@
   }
   .input-group[data-state="valid"]:not([aria-busy="true"])::after,
   .input-group-check:not([aria-busy="true"]):has(:user-valid:is(:required, :not(:placeholder-shown)))::after {
-    --ab-private-input-group-picture: var(--ab-private-input-group-check);
+    --ab-private-input-group-picture: var(--ab-private-check-mark);
 
     --ab-private-input-drawn: 1;
 
@@ -339,7 +340,7 @@
   }
   /* The check draws itself along its stroke. Its place is kept from the start. */
   .input-group-check::after {
-    --ab-private-input-group-picture: var(--ab-private-input-group-check);
+    --ab-private-input-group-picture: var(--ab-private-check-mark);
 
     display: block;
     clip-path: inset(0 calc((1 - var(--ab-private-input-drawn)) * 100%) 0 0);
@@ -723,14 +724,14 @@
   .input-rules > li[data-met] {
     color: var(--ab-color-base-content);
   }
+  /* A rule that is met: the check every part shares (shared/check.css), in the color of success. */
+  /* @include check {.input-rules > li[data-met]::before} */
   .input-rules > li[data-met]::before {
     background-color: color-mix(
       in oklab,
       var(--ab-color-base-content) var(--ab-private-ink-success),
       var(--ab-color-success)
     );
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
-      center / contain no-repeat;
   }
 
   @media (forced-colors: active) {

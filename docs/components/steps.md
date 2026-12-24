@@ -64,7 +64,7 @@ With reduced motion the colors change at once, and nothing squeezes.
 | `--ab-steps-line` | `--ab-connector-width` (2px) | The thickness of the circles' edge and of the lines |
 | `--ab-steps-gap` | `--ab-gap-tight` (6px) | The space between a circle and its line |
 | `--ab-steps-font-size` | `--ab-control-text-md` | The size of the names |
-| `--ab-steps-check` | a check mark | The mark of a done step, as an image used as a mask |
+| `--ab-steps-check` | the shared check | The mark of a done step, as an image used as a mask |
 
 ## Style slots
 
