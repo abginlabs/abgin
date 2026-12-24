@@ -207,7 +207,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       topPulled: boolean,
     ): Box {
       const { bounds, gap } = ctrl.room();
-      const solid = ctrl.rule() === "block" || ctrl.rule() === "push";
+      const solid = ctrl.rule(item) === "block" || ctrl.rule(item) === "push";
       const walls = solid ? others : [];
       const ok = (box: Box): boolean => clear(box, from, walls, bounds, gap);
       let box: Box;
@@ -216,7 +216,8 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
         const alongX = furthest(from, { x: target.x, w: target.w, y: from.y, h: from.h }, ok);
         box = furthest(alongX, { x: alongX.x, w: alongX.w, y: target.y, h: target.h }, ok);
       }
-      const need = contentHeight(item.el, box.w);
+      // A window's content scrolls by itself, so a window may be shorter than it.
+      const need = item.el.hasAttribute("data-move-window") ? 0 : contentHeight(item.el, box.w);
       if (box.h < need - 0.5) {
         // The content is never cut: the object grows down, or up when its top was pulled.
         box = { ...box, y: topPulled ? box.y + box.h - need : box.y, h: need };
@@ -252,7 +253,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
      * there is none. Returns false when it went back.
      */
     function land(item: MoveItem, box: Box, others: readonly Box[], from: Box, before: Sized): boolean {
-      const rule = ctrl.rule();
+      const rule = ctrl.rule(item);
       const { bounds, gap } = ctrl.measure();
       if ((rule === "settle" || rule === "swap") && others.some((o) => overlaps(box, o, gap))) {
         const free = nearestFree([box], others, bounds, gap);
@@ -311,7 +312,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
 
     /** In Settle and Swap: while a size covers a neighbor, an outline shows where it will land, or that it can't. */
     function outline(item: MoveItem, box: Box, others: readonly Box[]): void {
-      const rule = ctrl.rule();
+      const rule = ctrl.rule(item);
       const { bounds, gap } = ctrl.room();
       if ((rule !== "settle" && rule !== "swap") || !others.some((o) => overlaps(box, o, gap))) {
         ctrl.outline(item, null);
@@ -371,7 +372,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
         limits: limitsOf(item, bounds),
         others: ctrl
           .items()
-          .filter((i) => i !== item)
+          .filter((i) => i !== item && ctrl.meets(i))
           .map((i) => ctrl.restOf(i)),
         resume: ctrl.pause(),
         now: from,
@@ -438,7 +439,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
         const from = ctrl.restOf(item);
         const others = ctrl
           .items()
-          .filter((i) => i !== item)
+          .filter((i) => i !== item && ctrl.meets(i))
           .map((i) => ctrl.restOf(i));
         const before = sizedOf(item.el);
         const grip: Grip = { x: dw ? 1 : 0, y: dh ? 1 : 0 };
