@@ -33,6 +33,7 @@ const PARTS_SHEETS = [
   "menu",
   "badge",
   "kbd",
+  "stepper",
 ];
 const SHEETS = [
   SHEET.all,
@@ -48,6 +49,7 @@ const PARTS = `
     /* The letters are measured, not a style's shadow under or over them. */
     [data-part], [data-part] * { text-shadow: none !important; }
     .ink-off, .ink-off * { color: transparent !important; -webkit-text-fill-color: transparent !important; }
+    .sign-off::after { background: transparent !important; }
   </style>
   <button type="button" class="btn btn-xs" data-part>Save changes</button>
   <button type="button" class="btn btn-sm" data-part>Save changes</button>
@@ -71,7 +73,12 @@ const PARTS = `
   <ul class="menu" role="menu"><li role="none"><button type="button" class="menu-item" role="menuitem" data-part>Archive</button></li></ul>
   <kbd class="kbd" data-part>Ctrl K</kbd>
   <button type="button" class="btn btn-circle" aria-label="Add" id="icon-only">${ICON}</button>
-  <button type="button" class="btn" id="beside">Add</button>`;
+  <button type="button" class="btn" id="beside">Add</button>
+  <div class="stepper" id="signs">
+    <button type="button" class="stepper-button" aria-label="Fewer">−</button>
+    <input class="stepper-input" type="number" value="2" aria-label="Count" />
+    <button type="button" class="stepper-button" aria-label="More">+</button>
+  </div>`;
 
 /** A page at a scale of 2, real in Chromium and Edge, emulated in Firefox and WebKit. */
 async function scaled(browser: Browser, browserName: string): Promise<{ page: Page; close: () => Promise<void> }> {
@@ -257,6 +264,83 @@ async function inkOf(page: Page, style?: string): Promise<Ink[]> {
   return result;
 }
 
+/** How far the middle of each drawn − and + of the stepper is from the middle of its key, in CSS pixels: the picture
+    of the key with its sign and without it, the difference is the sign. */
+async function signsOf(page: Page): Promise<{ name: string; dx: number; dy: number }[]> {
+  const result: { name: string; dx: number; dy: number }[] = [];
+  const keys = page.locator("#signs .stepper-button");
+  for (let i = 0; i < (await keys.count()); i++) {
+    const key = keys.nth(i);
+    const box = (await key.boundingBox()) as { x: number; y: number; width: number; height: number };
+    const left = Math.floor(box.x) - 2;
+    const above = Math.floor(box.y) - 2;
+    const clip = {
+      x: left,
+      y: above,
+      width: Math.ceil(box.x + box.width) + 2 - left,
+      height: Math.ceil(box.y + box.height) + 2 - above,
+    };
+    const picture = async (): Promise<string> =>
+      (await page.screenshot({ clip, animations: "disabled", caret: "hide" })).toString("base64");
+    const shown = await picture();
+    await key.evaluate((element) => {
+      element.classList.add("sign-off");
+    });
+    const hidden = await picture();
+    await key.evaluate((element) => {
+      element.classList.remove("sign-off");
+    });
+    const ink = await page.evaluate(
+      async ({ shown, hidden, width }) => {
+        const read = async (data: string): Promise<{ width: number; height: number; data: Uint8ClampedArray }> => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+          const canvas = Object.assign(document.createElement("canvas"), {
+            width: bitmap.width,
+            height: bitmap.height,
+          });
+          const context = canvas.getContext("2d") as CanvasRenderingContext2D;
+          context.drawImage(bitmap, 0, 0);
+          return {
+            width: bitmap.width,
+            height: bitmap.height,
+            data: context.getImageData(0, 0, bitmap.width, bitmap.height).data,
+          };
+        };
+        const a = await read(shown);
+        const b = await read(hidden);
+        let top = Infinity;
+        let bottom = -1;
+        let start = Infinity;
+        let end = -1;
+        for (let y = 0; y < a.height; y++)
+          for (let x = 0; x < a.width; x++) {
+            const at = (y * a.width + x) * 4;
+            let sum = 0;
+            for (let c = 0; c < 3; c++) sum += Math.abs((a.data[at + c] ?? 0) - (b.data[at + c] ?? 0));
+            if (sum > 60) {
+              top = Math.min(top, y);
+              bottom = Math.max(bottom, y);
+              start = Math.min(start, x);
+              end = Math.max(end, x);
+            }
+          }
+        const per = a.width / width;
+        return bottom < 0 ? null : { x: (start + end + 1) / 2 / per, y: (top + bottom + 1) / 2 / per };
+      },
+      { shown, hidden, width: clip.width },
+    );
+    const name = (await key.getAttribute("aria-label")) ?? String(i);
+    expect(ink, `${name}: no sign`).not.toBeNull();
+    if (ink)
+      result.push({
+        name,
+        dx: ink.x - (box.x - left + box.width / 2),
+        dy: ink.y - (box.y - above + box.height / 2),
+      });
+  }
+  return result;
+}
+
 /** Every label is centered by its letters, within a pixel of the screen. A browser without text-box keeps the look
     every part had instead: nothing is trimmed, and nothing changes its display. */
 async function centered(page: Page, style?: string): Promise<void> {
@@ -313,6 +397,24 @@ test.describe("labels centered by their letters", () => {
       expect(Math.abs(icon.dy)).toBeLessThanOrEqual(0.5);
       const beside = await page.locator("#beside").evaluate((button) => button.getBoundingClientRect().height);
       expect(beside).toBeCloseTo(icon.height, 1);
+    } finally {
+      await close();
+    }
+  });
+
+  test("the − and + of a stepper are drawn and stand in the middle of their keys, in every style", async ({
+    browser,
+    browserName,
+  }) => {
+    const { page, close } = await scaled(browser, browserName);
+    try {
+      for (const style of [undefined, ...STYLES]) {
+        await openParts(page, style);
+        const off = (await signsOf(page)).filter((sign) => Math.abs(sign.dx) > 0.5 || Math.abs(sign.dy) > 0.5);
+        expect(off, `${style ?? "standard"}: the middle of a sign from the middle of its key, in CSS pixels`).toEqual(
+          [],
+        );
+      }
     } finally {
       await close();
     }
