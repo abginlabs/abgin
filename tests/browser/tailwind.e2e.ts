@@ -6,7 +6,7 @@
 import { expect, test } from "@playwright/test";
 import { SHEETS, SHEET_STYLE } from "./component-sheets.ts";
 import { computed as computedOf, customProperties, differences } from "./computed.ts";
-import { CSS, open, pointerAway } from "./helpers.ts";
+import { CSS, open } from "./helpers.ts";
 
 const GENERATED = "/tests/browser/.generated";
 const SHEET_ATTRIBUTE = "data-test-sheet";
@@ -35,7 +35,7 @@ const computed = (
   page: Parameters<typeof computedOf>[0],
   prefix: string,
   custom: readonly string[],
-): Promise<string[]> => pointerAway(page).then(() => computedOf(page, SHEET_SELECTOR, prefix, custom));
+): Promise<string[]> => computedOf(page, SHEET_SELECTOR, prefix, custom);
 
 test.use({ viewport: { width: 1000, height: 900 } });
 // About two million property reads per configuration.
