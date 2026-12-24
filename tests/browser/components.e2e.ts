@@ -1049,6 +1049,18 @@ test.describe("native behavior", () => {
     // Its piece moves: Chrome and Safari draw it as ::after, Firefox as its own bar.
     const piece = browserName === "firefox" ? "::-moz-progress-bar" : "::after";
     expect(await bars.nth(1).evaluate((el, at) => getComputedStyle(el, at).animationName, piece)).toBe("ab-progress");
+    // A rounded piece, which speeds up and slows down instead of running at one speed.
+    const drawn = await bars
+      .nth(1)
+      .evaluate(
+        (el, at) => ({
+          radius: getComputedStyle(el, at).borderTopLeftRadius,
+          ease: getComputedStyle(el, at).animationTimingFunction,
+        }),
+        piece,
+      );
+    expect(Number.parseFloat(drawn.radius)).toBeGreaterThan(0);
+    expect(drawn.ease).not.toBe("linear");
   });
 
   test("a busy button says so, keeps its name, and shows the same indicator as the spinner", async ({ page }) => {

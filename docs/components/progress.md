@@ -31,9 +31,10 @@ The default color is primary. Without `value` the progress is indeterminate.
 | Moment | What you see |
 |---|---|
 | The value changes | The fill grows or shrinks to the new value |
-| No value | A stripe moves along the track, one pass every 1.6 s |
+| No value | A rounded piece runs along the track, speeding up and slowing down, one pass every 1.6 s |
 
-With reduced motion the fill jumps to the new value and the stripe stands still, as a pattern that still says "busy".
+With reduced motion the fill jumps to the new value, and the piece stays in the middle of the track and only breathes,
+so it still says "busy".
 
 ## Customize it
 
