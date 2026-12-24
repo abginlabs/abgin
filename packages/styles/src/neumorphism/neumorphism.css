@@ -243,12 +243,13 @@
   /* What floats over the page takes no light from it: a raised thing's light side is the page lit, and a modal over a
      dimmed page, or a menu over a picture, would wear a bright halo. It casts only its shade, and keeps the lit rim of
      its overlay surface. What sits on it is raised out of it as anywhere else. */
-  [data-style="neumorphism"] :--overlay * {
+  [data-style="neumorphism"] :is(:--overlay, .navbar-mega-panel, .navbar-items:popover-open) * {
     --ab-elevation-2: var(--nm-raise-sm);
     --ab-elevation-3: var(--nm-raise);
     --ab-elevation-4: var(--nm-raise-lg);
   }
-  [data-style="neumorphism"] :--overlay {
+  /* The mega menu's panel and the menu a narrow bar opens float too, though they are not overlay surfaces. */
+  [data-style="neumorphism"] :is(:--overlay, .navbar-mega-panel, .navbar-items:popover-open) {
     --ab-elevation-2: calc(4px * var(--nm-sx)) calc(4px * var(--nm-sy)) 10px var(--nm-lo);
     --ab-elevation-3: calc(7px * var(--nm-sx)) calc(7px * var(--nm-sy)) 16px var(--nm-lo);
     --ab-elevation-4: calc(12px * var(--nm-sx)) calc(12px * var(--nm-sy)) 28px var(--nm-lo);
