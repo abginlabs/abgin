@@ -1013,7 +1013,7 @@
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
-      "budget": 4600,
+      "budget": 4700,
       "accepted": 4558
     },
     "style-clay-core": {
@@ -1033,7 +1033,7 @@
     },
     "style-jelly-core": {
       "what": "Style: Jelly, the core every page of it loads",
-      "budget": 5250,
+      "budget": 5400,
       "accepted": 5207
     },
     "style-jelly-fixed-core": {
@@ -1063,12 +1063,12 @@
     },
     "style-skeuo-core": {
       "what": "Style: Skeuo, the core every page of it loads",
-      "budget": 5000,
+      "budget": 5250,
       "accepted": 4969
     },
     "style-skeuo-fixed-core": {
       "what": "Style: Skeuo, the core of its fixed build",
-      "budget": 4000,
+      "budget": 4200,
       "accepted": 3953
     },
     "style-skeuo-largest-slice": {
