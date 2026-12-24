@@ -38,7 +38,7 @@
     var(--ab-field-ink-on, var(--ab-NAME-fg)) calc(var(--ab-private-field-on) * 100%),
     var(--ab-NAME-fg)
   );
-  font: var(--ab-weight-regular) var(--ab-NAME-font-size) / var(--ab-leading-normal) var(--ab-font-sans);
+  font: var(--ab-weight-regular) var(--ab-NAME-font-size) / var(--ab-leading-normal) var(--ab-font-field);
   text-align: start;
 }
 
