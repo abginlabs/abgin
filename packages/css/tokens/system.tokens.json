@@ -45,9 +45,9 @@
     },
     "field": {
       "$value": [
+        "-apple-system",
         "Abgin Field",
         "system-ui",
-        "-apple-system",
         "Segoe UI",
         "Roboto",
         "Noto Sans",
@@ -55,7 +55,7 @@
         "Arial",
         "sans-serif"
       ],
-      "$description": "The text typed in a field: the sans font, with Segoe UI set so its capitals sit in the middle of the line. A style or a page that sets --ab-font-sans sets this to var(--ab-font-sans)."
+      "$description": "The text typed in a field when neither the page (--ab-field-font) nor the theme (its text font) names one: the sans font, with Segoe UI set so its capitals sit in the middle of the line. A Mac keeps its own system font first. A style with a font of its own sets this to var(--ab-font-sans)."
     },
     "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"] }
   },
