@@ -565,6 +565,9 @@ function render(): void {
   document.documentElement.dataset["theme"] = page.dataset["theme"];
   page.dataset["style"] = style;
   document.documentElement.style.colorScheme = mode;
+  // Its fill as well: a style such as Neumorphism has a page color of its own, which the page's root, outside the
+  // style, does not have, and the room beside the scrollbar shows the root's.
+  document.documentElement.style.backgroundColor = getComputedStyle(page).backgroundColor;
   readLine([...words, ...(theme?.problems ?? [])]);
   syncPanel();
   syncUse(file);
