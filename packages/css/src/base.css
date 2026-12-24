@@ -73,6 +73,70 @@
     pointer-events: none;
   }
 
+  /* Scroll bars in the theme's colors, for every part that scrolls, the page and people's own areas too: a thin
+     rounded thumb of the ink on a clear track, no arrows, stronger under the pointer and while dragged. Three settings:
+     --ab-scrollbar-color (the thumb), --ab-scrollbar-thickness (how thick it looks) and --ab-scrollbar-radius. The bar
+     a pointer can grab is wider than the thumb it sees. Chrome, Edge and Safari draw it from ::-webkit-scrollbar: the
+     standard scrollbar-width and scrollbar-color would turn that off there, and on Windows they still draw arrows and
+     square ends, so they go only to Firefox, which has no other way. The track keeps clear of a rounded corner. A touch
+     screen keeps the system's overlay bars, and forced colors the system's own. An area that sets scrollbar-width
+     itself, such as one that hides its bar, keeps what it set. */
+  @media (pointer: fine) and (forced-colors: none) {
+    /* Worked out where it is drawn, so a region in another theme or mode gets its own. */
+    :where(*)::-webkit-scrollbar,
+    :where(*)::-webkit-scrollbar-thumb {
+      --ab-private-scrollbar-thumb: var(
+        --ab-scrollbar-color,
+        color-mix(in oklab, var(--ab-color-base-content) 50%, transparent)
+      );
+      --ab-private-scrollbar-grab: calc(var(--ab-scrollbar-thickness, 6px) + 2 * var(--ab-gap-tight));
+    }
+    :where(*)::-webkit-scrollbar {
+      inline-size: var(--ab-private-scrollbar-grab);
+      block-size: var(--ab-private-scrollbar-grab);
+      background: transparent;
+    }
+    :where(*)::-webkit-scrollbar-track:vertical {
+      margin-block: calc(var(--ab-radius-container) * 0.62);
+    }
+    :where(*)::-webkit-scrollbar-track:horizontal {
+      margin-inline: calc(var(--ab-radius-container) * 0.62);
+    }
+    :where(:root)::-webkit-scrollbar-track {
+      margin: 0;
+    }
+    :where(*)::-webkit-scrollbar-thumb {
+      border: var(--ab-gap-tight) solid transparent;
+      border-radius: var(--ab-scrollbar-radius, var(--ab-radius-pill));
+      background-color: var(--ab-private-scrollbar-thumb);
+      background-clip: padding-box;
+    }
+    /* However long what it scrolls, the thumb stays long enough to see and to grab. */
+    :where(*)::-webkit-scrollbar-thumb:vertical {
+      min-block-size: 2.5rem;
+    }
+    :where(*)::-webkit-scrollbar-thumb:horizontal {
+      min-inline-size: 2.5rem;
+    }
+    :where(*)::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in oklab, var(--ab-private-scrollbar-thumb), var(--ab-color-base-content) 40%);
+    }
+    :where(*)::-webkit-scrollbar-thumb:active {
+      background-color: color-mix(in oklab, var(--ab-private-scrollbar-thumb), var(--ab-color-base-content) 70%);
+    }
+    :where(*)::-webkit-scrollbar-button,
+    :where(*)::-webkit-scrollbar-corner {
+      display: none;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      :where(*) {
+        scrollbar-color: var(--ab-scrollbar-color, color-mix(in oklab, var(--ab-color-base-content) 50%, transparent))
+          transparent;
+        scrollbar-width: thin;
+      }
+    }
+  }
+
   /* The focus ring fades in and grows out from the edge, in every component. */
   @keyframes ab-focus-in {
     from {

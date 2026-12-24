@@ -48,7 +48,6 @@
     font-size: var(--ab-sidebar-font-size);
     overflow: hidden auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
     transition: inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
   }
 
