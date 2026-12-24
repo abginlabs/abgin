@@ -276,8 +276,11 @@
     text-shadow: var(--ab-text-halo, none);
   }
   .list-header {
-    font-weight: 600;
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: 1.35;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title list-header */
 
   @media (prefers-contrast: more) {
     .list {
