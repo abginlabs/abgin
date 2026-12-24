@@ -794,7 +794,7 @@
     "css-app-workspace": {
       "what": "CSS selected for a workspace page (navbar, tabs, dropdown, menu, modal, toast)",
       "budget": 11950,
-      "accepted": 11421
+      "accepted": 11713
     },
     "css-standard": {
       "what": "Complete standard CSS",
