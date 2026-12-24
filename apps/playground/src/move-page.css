@@ -30,29 +30,42 @@ body {
   grid-template-rows: auto auto auto minmax(0, 1fr);
 }
 
+/* The title and the light and dark button share the first line at every width; the styles sit between them where
+   there is room, and under them on a phone. */
 .mv-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title styles mode";
   align-items: center;
-  justify-content: space-between;
   gap: var(--ab-gap-related) var(--ab-gap-group);
 }
 .mv-title {
+  grid-area: title;
   margin: 0;
   font-size: var(--ab-text-xl);
   line-height: var(--ab-leading-tight);
 }
+/* The form only holds the choices together for the look switcher; its parts sit in the header's grid. */
 .mv-look {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ab-gap-related);
+  display: contents;
+}
+.mv-look > [data-look="dark"] {
+  grid-area: mode;
 }
 .mv-styles {
+  grid-area: styles;
   margin: 0;
   padding: 0;
   border: 0;
   min-inline-size: 0;
+}
+@media (width < 52rem) {
+  .mv-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title mode"
+      "styles styles";
+  }
 }
 
 .mv-controls {
@@ -71,10 +84,28 @@ body {
 .mv-pad {
   --ab-popover-padding: var(--ab-gap-related);
   grid-template-areas:
+    "note note note"
     ". up ."
     "left . right"
     ". down .";
+  justify-items: center;
   gap: var(--ab-gap-tight);
+}
+/* The arrows a little larger than a button's icon, so they read at a glance. */
+.mv-pad .btn svg {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+.mv-pad-note {
+  grid-area: note;
+  max-inline-size: 9rem;
+  margin: 0 0 var(--ab-gap-tight);
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+  text-align: center;
+}
+.mv-pad-note[hidden] {
+  display: none;
 }
 .mv-pad:popover-open {
   display: grid;
@@ -197,9 +228,6 @@ body {
 @media (width < 40rem) {
   .mv-page {
     padding-inline: var(--ab-gap-related);
-  }
-  .mv-area {
-    min-block-size: 52rem;
   }
   .mv-card,
   .mv-reply {
