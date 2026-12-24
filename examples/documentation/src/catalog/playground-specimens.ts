@@ -1165,17 +1165,17 @@ ${SCROLL}`,
   <li class="file-input-item" data-state="loading">
     <span class="file-input-thumb">jpg</span>
     <span class="file-input-name"><span>beach.jpg</span><small>40% · 2.4 MB</small><progress class="progress file-input-progress" max="1" value="0.4" aria-label="beach.jpg"></progress></span>
-    <button type="button" class="file-input-remove" aria-label="Remove beach.jpg"></button>
+    <button type="button" class="btn btn-ghost btn-circle btn-sm file-input-remove" aria-label="Remove beach.jpg"></button>
   </li>
   <li class="file-input-item" data-state="done">
     <span class="file-input-thumb">pdf</span>
     <span class="file-input-name"><span>contract.pdf</span><small>812 kB</small></span>
-    <button type="button" class="file-input-remove" aria-label="Remove contract.pdf"></button>
+    <button type="button" class="btn btn-ghost btn-circle btn-sm file-input-remove" aria-label="Remove contract.pdf"></button>
   </li>
   <li class="file-input-item" data-state="error">
     <span class="file-input-thumb">key</span>
     <span class="file-input-name"><span>slides.key</span><small>The file is larger than 25 MB</small></span>
-    <button type="button" class="file-input-remove" aria-label="Remove slides.key"></button>
+    <button type="button" class="btn btn-ghost btn-circle btn-sm file-input-remove" aria-label="Remove slides.key"></button>
   </li>
 </ul>`,
       },

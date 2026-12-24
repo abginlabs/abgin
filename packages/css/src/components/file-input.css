@@ -260,40 +260,20 @@
     font-weight: var(--ab-weight-medium);
   }
 
-  .file-input-remove {
+  /* The button that takes a file out is a button (button.css), <button class="btn btn-ghost btn-circle btn-sm
+     file-input-remove">: it has the button's size, target, states and look in every style. The row only places it. */
+  .btn.file-input-remove {
     --ab-private-file-input-cross: 0.75rem;
 
-    display: inline-grid;
     flex: none;
-    place-items: center;
-    inline-size: max(var(--ab-control-height-sm), var(--ab-target-min));
-    block-size: max(var(--ab-control-height-sm), var(--ab-target-min));
-    padding: 0;
-    border: 0;
-    border-radius: var(--ab-radius-pill);
-    background: transparent;
-    color: var(--ab-color-muted);
-    cursor: pointer;
-    transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
-  @media (hover: hover) {
-    .file-input-remove:where(:hover) {
-      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
-    }
-  }
-  .file-input-remove::after {
+  .btn.file-input-remove::after {
     content: "";
     inline-size: var(--ab-private-file-input-cross);
     block-size: var(--ab-private-file-input-cross);
     background-color: currentcolor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E")
       center / contain no-repeat;
-  }
-  @media (pointer: coarse) {
-    .file-input-remove {
-      inline-size: var(--ab-target-coarse);
-      block-size: var(--ab-target-coarse);
-    }
   }
 
   @media (forced-colors: active) {
