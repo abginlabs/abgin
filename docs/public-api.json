@@ -21,6 +21,7 @@
         "./standard.css": "./dist/css/standard.css",
         "./themes/*.css": "./dist/css/themes/*.css",
         "./tokens.css": "./dist/css/tokens.css",
+        "./type.css": "./dist/css/type.css",
         "./utilities.css": "./dist/css/utilities.css"
       },
       "declarations": {
@@ -295,6 +296,7 @@
         "./themes/*.theme.json": "./dist/themes/*.theme.json",
         "./tokens.css": "./dist/tokens.css",
         "./tokens.json": "./dist/tokens.json",
+        "./type.css": "./dist/type.css",
         "./utilities.css": "./dist/utilities.css"
       },
       "declarations": {
@@ -2458,6 +2460,23 @@
       "prose-exclude",
       "prose-reading"
     ],
+    "type.css": [
+      "type-body",
+      "type-callout",
+      "type-caption-1",
+      "type-caption-2",
+      "type-footnote",
+      "type-headings",
+      "type-headline",
+      "type-label",
+      "type-large-title",
+      "type-lead",
+      "type-muted",
+      "type-subheadline",
+      "type-title-1",
+      "type-title-2",
+      "type-title-3"
+    ],
     "background.css": [
       "background",
       "background-contain",
@@ -3756,6 +3775,14 @@
     "--ab-steps-track",
     "--ab-style-glow",
     "--ab-style-radius-floor",
+    "--ab-style-type-body-leading-scale",
+    "--ab-style-type-body-weight-shift",
+    "--ab-style-type-label-caps",
+    "--ab-style-type-label-tracking",
+    "--ab-style-type-title-font",
+    "--ab-style-type-title-leading-scale",
+    "--ab-style-type-title-tracking-shift",
+    "--ab-style-type-title-weight-shift",
     "--ab-surface-bar-backdrop",
     "--ab-surface-bar-edge",
     "--ab-surface-bar-fill",
