@@ -1,84 +1,110 @@
-# Abgin 0.3.0 release notes
+# Abgin 0.4.0 release notes
 
-Abgin 0.3.0 gives the components four new looks, a light that moves, and new pieces to build with. Your markup stays
-the same: a look is one attribute, for the whole page or one part of it.
+Abgin 0.4.0 makes the six styles a stable part of Abgin, gives you themes you can write in one small file, and adds a
+lot of new parts: inputs, a data table, more inside a button, and eight new components. Components now use each other
+where they need the same thing, so a badge, a key or a check looks the same everywhere.
+
+This release renames a few things. The [upgrade table](#upgrading) lists each one as a search and replace.
 
 ## What's new
 
-- **Six styles.** Standard and Glass come with `@abgin/css`. Four new ones are in the new package `@abgin/styles`, a
-  preview: Neumorphism (soft plastic, lit from one side), Clay (puffy modelling clay), Jelly (deep, wet jelly
-  sweets, see-through or opaque) and Skeuo (studio hardware: keys, knobs, faders and LEDs). A style redraws the
-  components themselves, not only their surfaces. Load its file after Abgin's CSS and set `data-design="clay"`
-  ([styles](STYLES.md)).
-- **Styles everywhere.** The Tailwind plugin takes them by name, like Glass (`languages: clay`), `selectCss` picks
-  their files for the components you use, and they work with a class prefix. A Standard or Glass region inside a
-  style looks and moves as it does on its own.
-- **Motion of its own.** A design language can now set its springs, how deep a press sinks, how much it squeezes, and
-  how far a dragged knob stretches, with a handful of motion profile tokens (`--ab-spring-*`, `--ab-press-depth`,
-  `--ab-press-squish`, `--ab-drag-stretch`). Standard keeps its springs.
-- **A moving light.** The one light of the page can follow the pointer or the tilt of a phone (`--ab-light-follow`),
-  and the styles draw their shadows and shine from it. Each style's small optional engine moves it and adds the motion
-  CSS can't do alone, such as a knob that stretches as you drag it. People can turn it off, and reduced motion keeps it
-  still.
-- **New components.** The [knob](components/knob.md), a dial you drag, and the [tile](components/tile.md), a square
-  with a picture and a short label. A button can hold its arrow or icon in a round bead at its end (`btn-bead`), and a
-  range can stand up (`range-vertical`).
-- **Smaller things.** Hover darkens a color in its own hue. The command palette and the combobox scroll only their
-  list, never the page. Escape closes the modal on top. Phones no longer draw a gray box over what you tap.
-- **Tested in four browsers.** The browser tests now run in Chrome, Edge, Firefox and WebKit. That run found and fixed
-  a few things, such as the segmented control's thumb, which jumped in Safari instead of sliding.
-- **Size budgets.** The new pieces cost a little: the budgets of the components they touch were raised by what they
-  add, each about 2.5% above its new size, with the reasons in [quality strategy](spec/QUALITY_STRATEGY.md).
+- **Six styles, one switch.** Standard, Glass, Neumorphism, Clay, Jelly and Skeuo are all in `@abgin/styles` now, and
+  none of them is a preview. Pick one with `data-style="clay"`. A style fills named slots that the components read
+  ([the Look Contract](LOOK_CONTRACT.md)), so every component, new ones too, takes the style's material.
+- **Themes in one file.** A theme is a small JSON file: a name and one color is enough, and Abgin works out the rest so
+  every text reads. It can also set the other colors, the corners, the depth, the fonts and the look of the fields.
+  Turn it into CSS with one command, a build call, the Tailwind plugin, or in the browser
+  ([make your own theme](THEMES.md)).
+- **Twenty color themes** with Persian names, such as Sadaf, Zarin, Lajevard and Mahtab, each in light and dark. They
+  work in every style.
+- **A theme builder** in the playground: change what you see and take the theme file with you.
+- **Your colors your way.** A theme takes colors as `oklch()`, hex or `rgb()`, and gives them back the way you ask.
+- **Inputs.** Things inside a field (`input-group`), eight field looks, typing with a format, a searchable select,
+  chips and tags in the combobox, a date field, a color field, two handles on a range, and upload progress.
+- **A data table** that sorts, chooses rows, searches, filters, pages and keeps columns in view, on your own HTML.
+- **Buttons do more:** a second line, a count, a key, a split button, hold to confirm, press twice, and feedback while
+  work runs.
+- **Eight new components:** a look switcher, a chat, filter chips, a speed dial, a status dot, a countdown, a mega menu
+  and image shapes. Plus a swap and a light, dark and system switch.
+- **More from what you have:** full-screen modals, a drawer from the top, breadcrumbs with icons, more ways to open the
+  floating button, more spinner kinds, and scroll bars in your theme's colors.
+- **Components inside components.** A tab bar badge is an indicator, a key in a command row is a key, the password
+  strength bar is a progress. The marks with no element of their own, such as the chevron, the check and the busy ring,
+  are drawn once and shared.
+- **Easier to read and to reach.** No text is under 11 px, controls are big enough to tap, and labels are centered by
+  their letters, so they sit in the middle in any font.
+- **Faster pages.** A page with every component opens in 4 seconds instead of 28, and the light of the styles no longer
+  restyles the page on every mouse move.
 
-The full list is in the [changelog](../CHANGELOG.md#030---2026-12-21).
+The full list is in the [changelog](../CHANGELOG.md#040---2026-12-24).
 
 ## Upgrading
 
-From 0.2.0 there is nothing to rename: everything new is opt-in, and what you have looks the same apart from hover,
-which keeps the color's hue now.
+### Names
 
-From 0.1.2, the last version on npm, a few names changed in 0.2.0. Each one is a search and replace:
-
-| Before | Now |
+| Before (0.3.0) | Now (0.4.0) |
 |---|---|
-| `data-appearance="glass"` | `data-design="glass"` |
-| `configure({ appearance })`, `resolve().appearance` | `configure({ design })`, `resolve().design` |
-| `Appearance`, `APPEARANCES` from `@abgin/core/config` | `Design`, `BUILT_IN_DESIGNS` |
-| `--ab-optics-light-angle` | `--ab-light-angle` |
-| `selectCss({ glass: false })` | `selectCss({ languages: [] })` |
-| Tailwind `glass: true` | Tailwind `languages: glass` |
-| `--ab-sidebar-padding` | Nothing: it had no effect, so remove it |
+| `data-design="clay"` | `data-style="clay"` |
+| `data-ab-design` (with a class prefix) | `data-ab-style` |
+| `configure({ design })`, `resolve().design` | `configure({ style })`, `resolve().style` |
+| `@import "@abgin/css/glass.css"` | `@import "@abgin/styles/glass.css"` |
+| `@abgin/css/glass/menu.css` (and the other Glass component files) | `@abgin/styles/glass/menu.css` |
+| `@import "@abgin/css"` or `"@abgin/css/abgin.css"` for Standard and Glass | `@import "@abgin/css/standard.css"` and `@import "@abgin/styles/glass.css"` |
+| `start()` from `@abgin/styles/clay/engine` (or `jelly`, `neumorphism`, `skeuo`) | `start()` from `@abgin/styles/engine` |
+| `input-outline`, `select-outline`, `textarea-outline`, `file-input-outline` | `field-outline` |
+| `input-ghost`, `select-ghost`, `textarea-ghost`, `file-input-ghost` | `field-ghost` |
+| `--ab-calendar-soft` | Nothing: the chosen day is always a solid circle |
 
-With a class prefix, the attributes are prefixed too: `data-ab-appearance` becomes `data-ab-design`. Then run your
-build, interaction, and visual tests again.
+`@import "@abgin/css"` still works, but it now gives Standard only. The all-in-one `@abgin/abgin` keeps its
+`abgin.css` and `glass.css`.
 
-To try a style:
+### Markup
 
-| You want | Add |
+| Before (0.3.0) | Now (0.4.0) |
 |---|---|
-| A style with plain CSS | `@import "@abgin/styles/clay.css";` after Abgin's CSS, and `data-design="clay"` |
-| A style with Tailwind | `languages: clay` in the plugin's options |
-| Jelly without the see-through | `data-transparency="reduced"` on the Jelly region |
-| The moving light and the style's motion | `start(region)` from `@abgin/styles/clay/engine` |
-| Clay's and Jelly's rounded font | `@import "@abgin/styles/fonts/nunito.css";` |
+| `<a class="appbar-button" …>` | `<a class="btn btn-soft btn-circle" …>`, or `btn-ghost` for a quieter one |
+| `<button class="sheet-button" …>` with an icon | `<button class="btn btn-soft btn-circle" …>` |
+| `<button class="sheet-button" …>` with a word | `<button class="btn btn-soft btn-pill" …>`, and `btn-primary` for Done |
+| `<span class="tabbar-badge">3</span>` | `<span class="indicator-item tabbar-badge">3</span>` |
+| `<kbd>N</kbd>` in a `command-item` | `<kbd class="kbd command-kbd">N</kbd>` |
+
+The tokens of the old buttons are gone with them: `--ab-appbar-button-size`, `--ab-sheet-button-bg`,
+`--ab-sheet-button-shadow` and `--ab-carousel-bg`. The button's own tokens size and color them now. The arrows of the
+calendar and the carousel and the toggle of a table row are buttons too, and need no change in your markup.
+
+If you load components one by one, load what they need as well: the tab bar needs the indicator, the command palette
+the key, the input group the progress, and the combobox the avatar, button, chip and input. `selectCss` does this for
+you.
+
+### What looks or acts different
+
+- **The light keeps still.** In Neumorphism, Clay, Jelly and Skeuo the light no longer follows the mouse by itself. To
+  have it back, use `start(region, { follow: "pointer" })` from `@abgin/styles/engine`.
+- **Spacing** comes from five named gaps, so most components move by 2 to 8 pixels, and the fields of a form stand
+  further apart.
+- **Surfaces and lines:** in Standard only what floats has a shadow, so cards, tiles and stats lose their small shadow,
+  and accordions and tables lose their outline.
+- **Chosen and pressed** look the same in every component and style.
+- **Glass** draws with at most two device pixels per CSS pixel unless a surface asks for `ultra`. It looks the same and
+  costs less on very sharp screens.
+
+Then run your build, interaction and visual tests again.
 
 ## Known limits
 
-- The styles are a preview: their look, their token names and the package layout may still change, so pin the version
-  if you use one in production.
-- Under a theme of your own, a Standard region inside a style takes the built-in themes' colors unless it names your
-  theme too. Nesting goes as deep as Glass's: a style, Standard inside it, and the style again inside that.
-- The pack format (the surface slots, the motion profile and the manifest) is still experimental, and becomes stable in
-  the next release.
+- In Firefox and WebKit on Linux, a font that doesn't say how tall its capitals are, such as DejaVu Sans, can leave a
+  large label one pixel off center. Abgin centers labels by the font's own capital height and can't measure the letters
+  itself.
 - Firefox can't keep a closing menu or popover on top of the page, so there it disappears at once instead of shrinking.
-- A surface with no shadow of its own, such as an app bar button, stays flat in every design language.
 - A number field shows Latin digits in a Persian page; that is the browser's choice.
+- The browser tests run in Chromium, Firefox and Playwright's WebKit. They are not a check in a real Safari or on a
+  real phone. Test the browsers and devices your users have.
 
 Review the [outstanding browser and accessibility checks](RELEASE_READINESS.md#outstanding-release-gates) when you
 decide which configurations to test in your app. WCAG 2.2 AA is the audit target.
 
 ## Packages
 
-`@abgin/abgin`, `@abgin/core`, `@abgin/css`, `@abgin/ui`, `@abgin/glass`, `@abgin/icons`, `@abgin/tailwind`,
-`@abgin/create`, and, new in this release, `@abgin/styles` (preview). Use the [installation guide](INSTALLATION.md) to
-choose a package and the [example projects](../examples/README.md) for working integrations.
+`@abgin/abgin`, `@abgin/core`, `@abgin/css`, `@abgin/ui`, `@abgin/glass`, `@abgin/styles`, `@abgin/icons`,
+`@abgin/tailwind` and `@abgin/create`, all at 0.4.0. Use the [installation guide](INSTALLATION.md) to choose a package
+and the [example projects](../examples/README.md) for working integrations.
