@@ -114,45 +114,63 @@ const THINGS: readonly Thing[] = [
   },
 ];
 
-/** Places for a wide area and for a phone, in rem from the area's start and top; icons sit in a column at the end. */
-const WIDE: Record<string, readonly [number, number]> = {
-  today: [1.5, 1.5],
-  note: [20, 1.5],
-  reply: [36, 1.5],
-  status: [1.5, 15],
-  sales: [20, 15],
-};
-/** On a phone the cards stand in one column, in this order, each as tall as its content. */
-const PHONE = ["today", "note", "status", "reply"];
+/** The icons stand in a column at the end of the area, as on a desktop; the cards fill the rest. */
 const ICONS = ["projects", "photos", "report"];
+/** On a phone the cards come in this order, one under the other. */
+const PHONE = ["today", "note", "status", "reply"];
 
+/**
+ * Lays the objects out for the room the area has, so they start without overlap at any width: the cards in rows, as
+ * many in a row as fit before the column of icons, then the next row under the tallest card of the one before. The area
+ * grows when it is too short for them. Sizes are measured, so long words and other fonts can't make two meet.
+ */
 function render(): void {
   const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const phone = desk.clientWidth < 40 * rem;
   const things = THINGS.filter((t) => !phone || t.phone);
+  desk.style.minBlockSize = "";
   desk.innerHTML = things.map((t) => t.html).join("");
   drawHugeicons(desk);
-  let column = 1;
-  for (const thing of phone ? [...things].sort((a, b) => PHONE.indexOf(a.name) - PHONE.indexOf(b.name)) : things) {
-    const el = desk.querySelector<HTMLElement>(`[data-move="${thing.name}"]`);
-    if (!el) continue;
-    const icon = ICONS.indexOf(thing.name);
-    let x: number;
-    let y: number;
-    if (icon >= 0) {
-      // A column of icons at the end of the area, as on a desktop.
-      x = desk.clientWidth / rem - (phone ? 6.5 : 8);
-      y = (phone ? 1 : 1.5) + icon * (phone ? 7.5 : 8.5);
-    } else if (phone) {
-      x = 1;
-      y = column;
-      column += el.offsetHeight / rem + 0.75;
-    } else {
-      [x, y] = WIDE[thing.name] ?? [1, 1];
-    }
-    el.style.setProperty("--ab-move-x", `${x}rem`);
-    el.style.setProperty("--ab-move-y", `${y}rem`);
+  const style = getComputedStyle(desk);
+  const pad = Number.parseFloat(style.paddingTop) || 0;
+  const gap = (phone ? 0.75 : 1.5) * rem;
+  const inner = desk.clientWidth - pad * 2;
+  const element = (name: string): HTMLElement | null => desk.querySelector<HTMLElement>(`[data-move="${name}"]`);
+  const place = (el: HTMLElement, x: number, y: number): void => {
+    el.style.setProperty("--ab-move-x", `${x / rem}rem`);
+    el.style.setProperty("--ab-move-y", `${y / rem}rem`);
+  };
+  let bottom = 0;
+  // The icons: a column at the end.
+  const icons = ICONS.map(element).filter((el): el is HTMLElement => el !== null);
+  const iconWidth = Math.max(0, ...icons.map((el) => el.offsetWidth));
+  let iconY = pad + gap / 2;
+  for (const el of icons) {
+    place(el, pad + inner - iconWidth - gap / 2, iconY);
+    iconY += el.offsetHeight + gap / 2;
   }
+  bottom = Math.max(bottom, iconY);
+  // The cards: rows, in the room before the icons.
+  const room = pad + inner - iconWidth - gap;
+  const order = things.filter((t) => !ICONS.includes(t.name)).map((t) => t.name);
+  if (phone) order.sort((a, b) => PHONE.indexOf(a) - PHONE.indexOf(b));
+  let x = pad + gap / 2;
+  let y = pad + gap / 2;
+  let row = 0;
+  for (const name of order) {
+    const el = element(name);
+    if (!el) continue;
+    if (x > pad + gap / 2 && x + el.offsetWidth > room) {
+      x = pad + gap / 2;
+      y += row + gap;
+      row = 0;
+    }
+    place(el, x, y);
+    x += el.offsetWidth + gap;
+    row = Math.max(row, el.offsetHeight);
+  }
+  bottom = Math.max(bottom, y + row + gap / 2 + pad);
+  if (bottom > desk.clientHeight) desk.style.minBlockSize = `${bottom / rem}rem`;
 }
 
 // The reply form only says it was sent: a field and a button inside a movable object keep working.
@@ -170,6 +188,15 @@ rule.addEventListener("change", (event) => {
   desk.dataset["moveOverlap"] = input.value;
 });
 
+// The Move pad says when there is nothing to move, instead of doing nothing.
+const pad = document.getElementById("move-pad") as HTMLElement;
+const padNote = document.getElementById("pad-note") as HTMLElement;
+const showNote = (): void => {
+  padNote.hidden = desk.querySelector("[data-move-picked]") !== null;
+};
+pad.addEventListener("beforetoggle", showNote);
+pad.addEventListener("click", showNote);
+
 reset.addEventListener("click", () => {
   render();
 });
@@ -177,6 +204,10 @@ reset.addEventListener("click", () => {
 drawHugeicons();
 const scope = createScope();
 startLook(form);
+// The rule the page opens with, also when the browser kept an earlier choice; and the sizes of the cards, once their font
+// is there.
+desk.dataset["moveOverlap"] = rule.querySelector<HTMLInputElement>("input:checked")?.value ?? "overlap";
+await document.fonts.ready;
 render();
 moveArea.mount(desk);
 void autoInit(scope);
