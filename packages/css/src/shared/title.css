@@ -1,0 +1,12 @@
+/* A title inside a component takes the type of the style (DESIGN_TOKENS.md, the type of each style), as the text classes
+   do: the theme's title font, then its text font, then the style's title font; and the style moves the title's own
+   weight, letter spacing and line height by its settings. The size stays the part's own. The part says what it draws
+   without a style in --ab-private-title-weight, --ab-private-title-leading and --ab-private-title-tracking; Standard
+   sets none of the settings, so there it draws them as they are. Only titles take it: not a control, a label of a
+   control, or data. */
+.CLASS {
+  font-family: var(--ab-theme-font-title, var(--ab-theme-font-text, var(--ab-style-type-title-font, inherit)));
+  font-weight: clamp(100, calc(var(--ab-private-title-weight, 600) + var(--ab-style-type-title-weight-shift, 0)), 900);
+  line-height: calc(var(--ab-private-title-leading, 1.25) * var(--ab-style-type-title-leading-scale, 1));
+  letter-spacing: calc(var(--ab-private-title-tracking, 0em) + var(--ab-style-type-title-tracking-shift, 0) * 1em);
+}

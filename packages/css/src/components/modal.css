@@ -111,14 +111,16 @@
     margin-block: 0;
   }
   .modal-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-tight);
+
     margin: 0;
     font-size: var(--ab-text-lg);
-    font-weight: var(--ab-weight-semibold);
-    line-height: var(--ab-leading-tight);
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title modal-title */
   /* The title and the text under it are one group; the actions are the next. */
   .modal-box > .modal-title + :where(p) {
     margin-block-start: calc(var(--ab-gap-group) * -0.5);
@@ -191,11 +193,12 @@
     line-height: var(--ab-type-subheadline-leading);
     text-wrap: pretty;
   }
-  /* Headline, in the style's type (DESIGN_TOKENS.md, "The type of each style"). */
+  /* Headline. */
   .modal-alert > .modal-box > .modal-title {
+    --ab-private-title-weight: var(--ab-type-headline-weight);
+    --ab-private-title-leading: var(--ab-type-headline-leading);
+
     font-size: var(--ab-type-headline-size);
-    font-weight: clamp(100, calc(var(--ab-type-headline-weight) + var(--ab-style-type-title-weight-shift, 0)), 900);
-    line-height: calc(var(--ab-type-headline-leading) * var(--ab-style-type-title-leading-scale, 1));
   }
   .modal-alert > .modal-box > .modal-actions {
     --ab-btn-radius: var(--ab-radius-pill);
