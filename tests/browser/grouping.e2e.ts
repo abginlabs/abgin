@@ -347,6 +347,26 @@ test("no dialog, sheet, card or bar in the examples has two main actions", async
   expect(all, "there are main actions to count").toBeGreaterThan(20);
 });
 
+/** The red buttons in a dialog that are filled: there Delete is red words on a soft fill, btn-soft btn-error. */
+const filledRed = (page: Page): Promise<string[]> =>
+  page.evaluate((main) => {
+    const roots = [document, ...[...document.querySelectorAll("template")].map((template) => template.content)];
+    return roots.flatMap((root) =>
+      [...root.querySelectorAll(`dialog .btn-error${main.slice(main.indexOf(":not("))}`)].map(
+        (button) => `${button.closest("dialog")?.id ?? "dialog"}: ${button.textContent.trim()}`,
+      ),
+    );
+  }, MAIN);
+
+// In a dialog the red action, such as Delete, is never the filled main button (COMPONENT_STANDARD.md, 2.10).
+test("a red action in a dialog of the examples is red words on a soft fill", async ({ page }) => {
+  const folder = join(ROOT, "examples", "documentation");
+  for (const name of readdirSync(folder).filter((file) => file.endsWith(".html"))) {
+    await page.setContent(readFileSync(join(folder, name), "utf8").replace(/<(script|link)\b[^]*?>/g, ""));
+    expect.soft(await filledRed(page), name).toEqual([]);
+  }
+});
+
 // The starters, with what their scripts add.
 for (const name of ["sample-app", "dashboard", "landing"])
   test(`${name}: no area has two main actions once it runs`, async ({ page }) => {
@@ -355,4 +375,5 @@ for (const name of ["sample-app", "dashboard", "landing"])
     const found = await mainActions(page);
     expect(found.double).toEqual([]);
     expect(found.all).toBeGreaterThan(0);
+    expect(await filledRed(page)).toEqual([]);
   });
