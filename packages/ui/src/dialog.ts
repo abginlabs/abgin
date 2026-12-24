@@ -7,6 +7,8 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { documentOf, isOpen, watchOverlays, type Root } from "./overlay.ts";
 
 const GUTTER = "--ab-scroll-gutter";
+const ROOM_LEFT = "--ab-private-scroll-room-left";
+const ROOM_RIGHT = "--ab-private-scroll-room-right";
 const SETTLE = 100;
 
 function dialogFor(root: Root, button: HTMLElement, selector: string): HTMLDialogElement | null {
@@ -101,18 +103,23 @@ export function dialogs(root: Root, scope: Scope, selector: string): void {
   const open = new Set<HTMLElement>();
   const release = (): void => {
     if (open.size) return;
-    doc.documentElement.style.removeProperty(GUTTER);
+    for (const name of [GUTTER, ROOM_LEFT, ROOM_RIGHT]) doc.documentElement.style.removeProperty(name);
     if (!doc.documentElement.getAttribute("style")) doc.documentElement.removeAttribute("style");
   };
-  // Before a dialog opens: whether the page has a scrollbar whose room must be kept.
+  // Before a dialog opens: whether the page has a scrollbar, and on which side. Its room is kept as padding, which the
+  // backdrop covers, and not as a gutter, which it can't.
   scope.listen(
     root,
     "beforetoggle",
     (event) => {
       const dialog = event.target as HTMLElement;
       if ((event as ToggleEvent).newState !== "open" || open.size || !dialog.matches(`dialog${selector}`)) return;
-      const bar = view.innerWidth > doc.documentElement.clientWidth;
-      doc.documentElement.style.setProperty(GUTTER, bar ? "stable" : "auto");
+      const page = doc.documentElement;
+      const left = page.clientLeft;
+      const right = view.innerWidth - page.clientWidth - left;
+      page.style.setProperty(GUTTER, "auto");
+      if (left > 0) page.style.setProperty(ROOM_LEFT, `${String(left)}px`);
+      if (right > 0) page.style.setProperty(ROOM_RIGHT, `${String(right)}px`);
       // It may never open, or be gone before that is known.
       setTimeout(() => {
         if (!doc.querySelector(`${selector}:modal`)) release();
