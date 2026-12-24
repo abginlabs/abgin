@@ -23,14 +23,20 @@
     display: flow-root;
     background-color: var(--ab-screen-background);
   }
-  /* A grouped screen, as the settings of iOS are: a tinted ground, and on it each list on the page's own fill. On the
-     tint the fill of a region is lost, and a group no longer shows where it starts and ends. A list in a card or in
-     what opens over the screen keeps its region fill, and a style that fills its regions keeps its own. */
+  /* A grouped screen, as the settings of iOS are: a ground a step darker than what lies on it, its lists and cards. On
+     a tinted ground the fill of a region is lost, and a group no longer shows where it starts and ends. A list in a
+     card or in what opens over the screen keeps its region fill, and a style that fills its regions keeps its own. */
   .screen-grouped {
     --ab-screen-background: var(--ab-color-base-200);
+    /* What lies on the ground is a step lighter than it, in light and in dark, as on iOS: base-100 in light, base-300
+       in dark. It follows the mode of the theme where it is. */
+    --ab-private-screen-raised: light-dark(var(--ab-color-base-100), var(--ab-color-base-300));
   }
   .screen-grouped .list:not(:where(.card, .modal-box, .sheet, .drawer, .popover, .dropdown-menu) .list) {
-    --ab-list-bg: var(--ab-surface-region-fill, var(--ab-color-base-100));
+    --ab-list-bg: var(--ab-surface-region-fill, var(--ab-private-screen-raised));
+  }
+  .screen-grouped .card:not(:where(.modal-box, .sheet, .drawer, .popover, .dropdown-menu) .card) {
+    --ab-private-card-fill: var(--ab-surface-container-fill, var(--ab-private-screen-raised));
   }
   /* The screen takes the focus when it opens, so a screen reader starts there; it is not a control. */
   .screen:focus {
