@@ -529,7 +529,10 @@
     --ab-surface-well-shadow: var(--nm-sink);
     /* What you type in: a colored one keeps a fine rim of its color. While it has the focus it sinks deeper and glows
        from inside, with a line of its color along the rim and no ring. A field that stands on the page is a pebble. */
+    /* A field with the focus: its own 1 px edge turns the focus color, and a second pixel inside it, drawn before the
+       deeper shade, makes the 2 px a keyboard user needs to find it. */
     --ab-surface-well-shadow-on:
+      inset 0 0 0 1px var(--ab-private-field-accent, var(--ab-color-focus)),
       inset calc(6px * var(--nm-sx)) calc(6px * var(--nm-sy)) 13px var(--nm-lo),
       inset calc(-6px * var(--nm-sx)) calc(-6px * var(--nm-sy)) 13px var(--nm-hi);
     --ab-surface-well-share: 0.45;

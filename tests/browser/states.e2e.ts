@@ -386,12 +386,13 @@ for (const look of LOOKS)
           const rgba = (c: string) => probe.rgba(c);
           const width = parseFloat(s.outlineWidth);
           const stands = (color: string): number => probe.ratio(probe.over(rgba(color), ground), ground);
-          /** The rings of 2 px or more: an outline, or a shadow ring with a field's own edge if it has its color. */
+          /** The rings of 2 px or more: an outline, or a shadow ring, outside the edge or inside it, with a field's own
+              edge if it has its color. */
           const rings: string[] = [];
           if (s.outlineStyle !== "none" && width >= 2 && rgba(s.outlineColor)[3] > 0) rings.push(s.outlineColor);
           const edge = rgba(s.borderTopColor);
           for (const layer of s.boxShadow.split(/,(?![^(]*\))/).map((l) => l.trim())) {
-            const m = /^(.*) 0px 0px 0px ([\d.]+)px$/.exec(layer);
+            const m = /^(.*) 0px 0px 0px ([\d.]+)px(?: inset)?$/.exec(layer);
             if (!m?.[1] || rgba(m[1])[3] === 0) continue;
             const same = rgba(m[1]).every((v, i) => Math.abs(v - (edge[i] ?? 0)) <= 2);
             if (Number(m[2]) + (same ? parseFloat(s.borderTopWidth) : 0) >= 2) rings.push(m[1]);
@@ -402,10 +403,7 @@ for (const look of LOOKS)
         });
         if (said) wrong.push(said);
       }
-      // Known and waiting for the owner: Neumorphism shows a field's focus as a 1 px edge in the focus color and the
-      // light in the well. The fix, a 2 px edge inside, is in the before and after previews. Only this one gap is
-      // expected, so anything else still fails, and this fails as soon as the fix is in: then take it out.
-      expect(wrong).toEqual(look === "neumorphism" ? ["input: no ring of 2 px (outline solid 2px)"] : []);
+      expect(wrong).toEqual([]);
     });
 
 // A press shows in every style, on what is pressed, while the pointer is down.
