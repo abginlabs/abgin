@@ -1737,6 +1737,26 @@ ${SCROLL}`,
   <progress class="progress" id="upload" value="40" max="100">40%</progress>
 </div>`,
     states: { indeterminate: unset("progress", "value") },
+    kinds: {
+      waiting: {
+        layout: "fill",
+        title: "Without a value",
+        about:
+          "When nobody knows how long it takes: a piece of the bar runs from the start to the end, fast in the middle and slow at both ends, in the style's material. With reduced motion it stays in the middle and only breathes.",
+        html: `<div class="g-progress-col">
+  <div class="field">
+    <label class="field-label" for="sync">Syncing your files</label>
+    <progress class="progress" id="sync"></progress>
+  </div>
+  <progress class="progress progress-success progress-lg" aria-label="Checking the backup"></progress>
+  <progress class="progress progress-warning progress-xs" aria-label="Looking for updates"></progress>
+</div>`,
+        css: `.g-progress-col {
+  display: grid;
+  gap: var(--ab-gap-group);
+}`,
+      },
+    },
   },
   radio: {
     layout: "fill",

@@ -1036,7 +1036,7 @@ test.describe("native behavior", () => {
     ).toBe(true);
   });
 
-  test("progress reports its value, and none while it is indeterminate", async ({ page }) => {
+  test("progress reports its value, and none while it is indeterminate", async ({ page, browserName }) => {
     await open(
       page,
       [CSS.all],
@@ -1046,7 +1046,9 @@ test.describe("native behavior", () => {
     await expect(bars).toHaveCount(2);
     expect(await bars.nth(0).evaluate((el: HTMLProgressElement) => el.value)).toBe(40);
     expect(await bars.nth(1).evaluate((el: HTMLProgressElement) => el.position)).toBe(-1);
-    expect(await bars.nth(1).evaluate((el) => getComputedStyle(el).animationName)).not.toBe("none");
+    // Its piece moves: Chrome and Safari draw it as ::after, Firefox as its own bar.
+    const piece = browserName === "firefox" ? "::-moz-progress-bar" : "::after";
+    expect(await bars.nth(1).evaluate((el, at) => getComputedStyle(el, at).animationName, piece)).toBe("ab-progress");
   });
 
   test("a busy button says so, keeps its name, and shows the same indicator as the spinner", async ({ page }) => {
@@ -1218,7 +1220,10 @@ test.describe("direction", () => {
 });
 
 test.describe("preferences", () => {
-  test("reduced motion: no movement, no transitions; busy indicators fade instead of turning", async ({ page }) => {
+  test("reduced motion: no movement, no transitions; busy indicators fade instead of turning", async ({
+    page,
+    browserName,
+  }) => {
     const markup = SHEET_STYLE() + NAMES.map((n) => `<div class="sheet">${SHEETS[n] ?? ""}</div>`).join("");
     for (const way of ["media", "attribute"] as const) {
       await emulate(page, { reducedMotion: way === "media" ? "reduce" : "no-preference" });
@@ -1246,15 +1251,45 @@ test.describe("preferences", () => {
         turns.every((r) => r === "none" || Number.parseFloat(r) === 0),
         `${way}: ${turns.join()}`,
       ).toBe(true);
-      const stripe = await page
-        .locator(".progress:not([value])")
-        .first()
-        .evaluate((el) => getComputedStyle(el).animationDuration);
-      expect(Number.parseFloat(stripe)).toBe(0);
+      // A progress bar without a value: its piece stays in the middle, where it starts and where it ends, and only
+      // breathes. The ends are what its animation runs between, read in every browser through a probe.
+      const bar = page.locator(".progress:not([value])").first();
+      const ends = await bar.evaluate((el) => {
+        const probe = document.createElement("div");
+        document.body.append(probe);
+        const at = (name: string): string => {
+          probe.style.translate = `${getComputedStyle(el).getPropertyValue(name)} 0`;
+          return getComputedStyle(probe).translate;
+        };
+        const both = [at("--ab-private-progress-away"), at("--ab-private-progress-past")];
+        probe.remove();
+        return both;
+      });
+      expect(ends, way).toEqual(["75%", "75%"]);
+      // Where the browser shows the piece's animation (Chrome and Safari draw it as ::after), it fades and stays.
+      const piece = await bar.evaluate(async (el) => {
+        const places = new Set<string>();
+        const fades = new Set<string>();
+        for (let i = 0; i < 20; i++) {
+          await new Promise((r) => requestAnimationFrame(r));
+          const after = getComputedStyle(el, "::after");
+          if (after.content === "none") break;
+          places.add(after.translate);
+          fades.add(after.opacity);
+        }
+        return { places: [...places], fades: fades.size };
+      });
+      if (browserName !== "firefox") {
+        expect(piece.places, way).toEqual(["75%"]);
+        expect(piece.fades, way).toBeGreaterThan(1);
+      }
     }
   });
 
-  test("with motion, the spinner turns and nothing else of a page at rest is animated", async ({ page }) => {
+  test("with motion, the spinner turns and nothing else of a page at rest is animated", async ({
+    page,
+    browserName,
+  }) => {
     await open(
       page,
       [CSS.all],
@@ -1271,9 +1306,13 @@ test.describe("preferences", () => {
       return [...new Set(names)].sort();
     };
     // Toasts enter when they are first drawn; after that they rest.
-    await expect.poll(animated).toEqual(["btn::before", "progress", "spinner"]);
+    // The piece of a progress bar without a value runs as ::after; Firefox runs it on its own bar, which it does not
+    // list among the animations.
+    const expected =
+      browserName === "firefox" ? ["btn::before", "spinner"] : ["btn::before", "progress::after", "spinner"];
+    await expect.poll(animated).toEqual(expected);
     await page.waitForTimeout(300);
-    expect(await animated()).toEqual(["btn::before", "progress", "spinner"]);
+    expect(await animated()).toEqual(expected);
   });
 
   test("reduced transparency and increased contrast: opaque fills, no filters", async ({ page, browserName }) => {

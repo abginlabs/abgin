@@ -5,7 +5,8 @@
     --ab-progress-track: var(--cl-groove);
     --ab-progress-depth: var(--cl-sink-sm);
   }
-  [data-style="clay"] .progress::-webkit-progress-value {
+  [data-style="clay"] .progress::-webkit-progress-value,
+  [data-style="clay"] .progress::after {
     --ab-progress-value-face: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
     --ab-progress-value-depth: 0 1px 6px -1px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
   }

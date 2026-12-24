@@ -5,7 +5,8 @@
     --ab-progress-track: var(--nm-bg);
     --ab-progress-depth: var(--nm-sink-xs);
   }
-  [data-style="neumorphism"] .progress::-webkit-progress-value {
+  [data-style="neumorphism"] .progress::-webkit-progress-value,
+  [data-style="neumorphism"] .progress::after {
     --ab-progress-value-face: linear-gradient(90deg, oklch(100% 0 0 / 0.25), transparent);
     --ab-progress-value-depth:
       inset 0 0 0 1px var(--ab-progress-text), 0 0 10px color-mix(in oklch, var(--ab-progress-fill) 60%, transparent);
