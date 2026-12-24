@@ -65,11 +65,7 @@ const laterDays = (time: number, days: number): number => {
  * The time from one moment to a later one, split over the units shown. Days are days of the calendar where the reader
  * is, so a change to or from summer time takes no hour away from them; the rest is split as `splitTime` does.
  */
-function splitBetween(
-  from: Date,
-  to: Date,
-  shown: readonly CountdownUnit[],
-): Partial<Record<CountdownUnit, number>> {
+function splitBetween(from: Date, to: Date, shown: readonly CountdownUnit[]): Partial<Record<CountdownUnit, number>> {
   const start = from.getTime();
   const end = to.getTime();
   if (!(end > start)) return splitTime(0, shown);
