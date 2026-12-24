@@ -39,7 +39,7 @@ auto loader (`@abgin/ui/auto`) loads each where its markup is.
 | `btn-sub` | A second, smaller line inside `btn-label`, such as a size or a price |
 | `btn-fold` | On the button: in a container narrower than 30rem the label folds away and the button turns square around its icon |
 | `btn-count` | How many there are, in a quiet capsule after the label |
-| `btn-dot` | A dot on the top end corner, for something new. Empty, last in the button |
+| `btn-dot` | Places an empty `indicator-item` on the top end corner, for something new. Last in the button |
 | `btn-kbd` | A key that does the same, at the end, on a `<kbd>`. Hidden on a touch screen |
 | `btn-external` | On a link that opens a new tab: an arrow out of a box after the label |
 | `btn-dash` | A dashed line, for a button that adds something: in the label's color on a button with a color, and the strong line of the page on one without. With `btn-outline`, `btn-soft` or `btn-ghost` |
@@ -57,7 +57,7 @@ A folding label needs a container to measure: give the bar `container-type: inli
     <span class="icon" data-icon="box" aria-hidden="true"></span><span class="btn-label">Archive</span>
   </button>
   <button type="button" class="btn btn-ghost btn-square" aria-label="Messages, new ones">
-    <span class="icon" data-icon="bell" aria-hidden="true"></span><span class="btn-dot"></span>
+    <span class="icon" data-icon="bell" aria-hidden="true"></span><span class="indicator-item btn-dot"></span>
   </button>
 </div>
 ```
@@ -171,8 +171,6 @@ but nothing gives way or rings out.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-btn-dot-color` | `--ab-color-error` | The color of the dot |
-| `--ab-btn-dot-ring` | `--ab-color-base-100` | The ring that parts the dot from the button, in the page color |
 
 ## Do and don't
 

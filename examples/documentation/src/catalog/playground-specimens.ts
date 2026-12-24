@@ -311,12 +311,12 @@ ${SCROLL}`,
   <div class="toolbar" role="toolbar" aria-label="Wide bar">
     <button type="button" class="btn btn-primary btn-fold"><span class="icon" data-icon="box"></span><span class="btn-label">Archive</span></button>
     <button type="button" class="btn btn-fold"><span class="icon" data-icon="folder"></span><span class="btn-label">Move</span></button>
-    <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
+    <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="indicator-item btn-dot"></span></button>
   </div>
   <div class="toolbar" role="toolbar" aria-label="Narrow bar">
     <button type="button" class="btn btn-primary btn-fold"><span class="icon" data-icon="box"></span><span class="btn-label">Archive</span></button>
     <button type="button" class="btn btn-fold"><span class="icon" data-icon="folder"></span><span class="btn-label">Move</span></button>
-    <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="btn-dot"></span></button>
+    <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones"><span class="icon" data-icon="bell"></span><span class="indicator-item btn-dot"></span></button>
   </div>
 </div>`,
     css: `[aria-label="Narrow bar"] {

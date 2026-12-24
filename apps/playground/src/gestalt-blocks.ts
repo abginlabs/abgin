@@ -520,7 +520,7 @@ const UNREAD = `<div class="stack">
     <button type="button" class="btn">Updates</button>
     <span class="indicator-item" aria-hidden="true"></span>
   </span>
-  <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones">${icon("bell")}<span class="btn-dot"></span></button></div>
+  <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones">${icon("bell")}<span class="indicator-item btn-dot"></span></button></div>
   <ul class="list">
     <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Inbox</span></span>
       <span class="list-trailing"><span class="badge badge-error badge-sm">3</span></span></a></li>
