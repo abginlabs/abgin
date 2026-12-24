@@ -257,7 +257,7 @@ test.describe("modifiers", () => {
       if (c.base === "tabs")
         return `<div class="${cls}"><div class="tabs-list probe" role="tablist"><button type="button" class="tab probe" role="tab" aria-selected="true">x</button></div></div>`;
       if (c.base === "breadcrumbs" || c.base === "pagination")
-        return `<nav class="${cls}"><ol><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;
+        return `<nav class="${cls}"><ol class="probe"><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;
       if (c.base === "link") return `<a class="${cls}" href="#x">x</a>`;
       if (c.base === "btn") return `<button type="button" class="${cls}">xx</button>`;
       return `<div class="${cls}">x</div>`;
@@ -265,10 +265,8 @@ test.describe("modifiers", () => {
     const unchanged: string[] = [];
     let modifiers = 0;
     await open(page, [CSS.standard]);
-    for (const c of required) {
-      const m = c.modifiers;
-      const words = [...(m.color ? ROLES : []), ...m.size, ...m.variant, ...m.shape, ...m.layout, ...m.own];
-      const result = await page.evaluate(
+    const drawn = (c: Published, words: readonly string[]): Promise<string[]> =>
+      page.evaluate(
         ({ items, props }) => {
           const read = (html: string): string => {
             document.body.innerHTML = `<div style="inline-size: 40rem">${html}</div>`;
@@ -299,6 +297,10 @@ test.describe("modifiers", () => {
                   mark.borderBottomColor,
                   mark.borderLeftColor,
                   mark.borderRightColor,
+                  // The picture of a separator.
+                  mark.maskImage,
+                  // Where a row lines up.
+                  style.justifyContent,
                 ].join(";");
               })
               .join("/");
@@ -307,13 +309,23 @@ test.describe("modifiers", () => {
         },
         { items: ["", ...words].map((w) => markup(c, w)), props: PROPS },
       );
-      const [base, ...rest] = result;
+    const same: [Published, string][] = [];
+    for (const c of required) {
+      const m = c.modifiers;
+      const words = [...(m.color ? ROLES : []), ...m.size, ...m.variant, ...m.shape, ...m.layout, ...m.own];
+      const [base, ...rest] = await drawn(c, words);
       rest.forEach((r, i) => {
         modifiers++;
         const word = words[i] ?? "";
-        if (r === base && word !== "md") unchanged.push(`${c.base}-${word}`);
+        if (r === base && word !== "md") same.push([c, word]);
         if (word === "md") expect(r, `${c.base}-md is the default size`).toBe(base);
       });
+    }
+    // A modifier for phones, such as modal-full-phone, changes what it draws on a phone.
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const [c, word] of same) {
+      const [base, onPhone] = await drawn(c, [word]);
+      if (onPhone === base) unchanged.push(`${c.base}-${word}`);
     }
     // The default color of each component looks like no color class (a neutral toast does too, though toasts have none).
     // The box is the look of a field without a class.
