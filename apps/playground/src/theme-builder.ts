@@ -553,6 +553,9 @@ function render(): void {
   }
   nameInput.setAttribute("aria-invalid", String(problems.some((p) => p.path === "name")));
   page.dataset["theme"] = `${shownName}-${mode}`;
+  // The page around it wears the theme too, so what shows past the screen's edge, like the room kept for a scrollbar
+  // while the modal is open, is in its colors.
+  document.documentElement.dataset["theme"] = page.dataset["theme"];
   page.dataset["style"] = style;
   document.documentElement.style.colorScheme = mode;
   readLine([...words, ...(theme?.problems ?? [])]);
