@@ -31,6 +31,14 @@ describe("@abgin/tailwind", () => {
     expect(new Set(list).size).toBe(list.length);
   });
 
+  it("emits a text class of type.css only where it is used", async () => {
+    const out = await build(css(), ["type-title-1", "type-headings"]);
+    expect(out).toContain(".type-title-1");
+    expect(out).toContain(".type-headings");
+    expect(out).not.toMatch(/\.type-(?:lead|caption-2|body)\b/);
+    expect(await build(css(), ["btn"])).not.toMatch(/\.type-/);
+  });
+
   it("emits selective Code and Kbd classes without automatically loading Prose", async () => {
     const unused = await build(css(), ["btn", "prose"]);
     expect(unused).not.toMatch(/\.(?:prose|code-inline|code-block|kbd)\b/);
