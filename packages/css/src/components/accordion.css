@@ -33,7 +33,9 @@
     min-block-size: var(--ab-target-min);
     padding-block: var(--ab-accordion-padding-block);
     padding-inline: var(--ab-accordion-padding-inline);
-    border-radius: calc(var(--ab-accordion-radius) - var(--ab-border-width));
+    --ab-private-accordion-inner-radius: max(0px, calc(var(--ab-accordion-radius) - var(--ab-border-width)));
+
+    border-radius: var(--ab-private-accordion-inner-radius);
     font-weight: var(--ab-weight-semibold);
     line-height: var(--ab-leading-tight);
     overflow-wrap: anywhere;

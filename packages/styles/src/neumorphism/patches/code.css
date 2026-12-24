@@ -11,7 +11,7 @@
     --ab-code-caption-fill: transparent;
   }
   [data-style="neumorphism"] .code-scroll {
-    --ab-code-scroll-radius: calc(var(--ab-radius-container) - var(--ab-space) * 2);
+    --ab-code-scroll-radius: max(0px, calc(var(--ab-radius-container) - var(--ab-space) * 2));
     --ab-code-scroll-depth: var(--nm-sink-sm);
   }
   [data-style="neumorphism"] .code-inline {

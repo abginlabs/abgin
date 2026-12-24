@@ -74,7 +74,7 @@
 
 .settings-example-sheet .list {
   --ab-list-bg: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
-  --ab-list-radius: calc(var(--ab-sheet-radius) - var(--ab-sheet-padding));
+  --ab-list-radius: max(0px, calc(var(--ab-sheet-radius) - var(--ab-sheet-padding)));
 }
 
 .settings-example-avatar-large {

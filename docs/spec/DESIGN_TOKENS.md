@@ -288,6 +288,17 @@ padding). A nested surface that opts into concentricity uses:
 border-radius: max(var(--ab-radius-min, 0.25rem), calc(var(--ab-radius-outer) - var(--ab-inset)));
 ```
 
+Inside the components, every such corner is written one way, and the lint rule `abgin/inner-corner` keeps it so:
+a custom property named for it, worked out where it is used, which the corner then takes.
+
+```css
+--ab-private-segmented-inner-radius: max(0px, calc(var(--ab-segmented-radius) - var(--ab-segmented-inset)));
+border-radius: var(--ab-private-segmented-inner-radius);
+```
+
+The floor is `0px`, or `--ab-radius-indicator` for a part that must never look square, such as a row in a list you
+choose from. When CSS `@function` is in every browser, it can be the one place for the formula.
+
 The `data-shape` dial scales the first three ([Dials](#dials)).
 
 `corner-shape` (Limited) may refine corner curvature as progressive enhancement. The glass `squircle` shape uses it

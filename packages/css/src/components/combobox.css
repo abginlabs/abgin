@@ -41,7 +41,12 @@
     min-block-size: max(calc(var(--ab-control-height-md) * 0.85), var(--ab-target-min));
     padding-block: calc(var(--ab-space) * 0.5);
     padding-inline: calc(var(--ab-control-padding-md) * 0.75);
-    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-combobox-radius) - var(--ab-combobox-inset)));
+    --ab-private-combobox-row-inner-radius: max(
+      var(--ab-radius-indicator),
+      calc(var(--ab-combobox-radius) - var(--ab-combobox-inset))
+    );
+
+    border-radius: var(--ab-private-combobox-row-inner-radius);
     background-color: var(--ab-private-option);
     font-size: var(--ab-control-text-md);
     overflow-wrap: anywhere;
@@ -402,7 +407,12 @@
     margin: 0;
     padding-inline: calc(var(--ab-control-padding-md) * 0.75);
     border: 0;
-    border-radius: max(var(--ab-radius-indicator), calc(var(--ab-combobox-radius) - var(--ab-combobox-inset)));
+    --ab-private-combobox-row-inner-radius: max(
+      var(--ab-radius-indicator),
+      calc(var(--ab-combobox-radius) - var(--ab-combobox-inset))
+    );
+
+    border-radius: var(--ab-private-combobox-row-inner-radius);
     background: transparent;
     color: var(--ab-color-primary);
     font: inherit;
