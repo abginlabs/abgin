@@ -12,7 +12,8 @@
    - The name stays on the control, so it never changes under a screen reader; the hidden piece is hidden from it too.
    - Both pieces share one cell, so the control never jumps.
    - .swap-theme is for a sun and a moon, or any day and night pair: the first sets below the edge, turning, while the
-     second rises into its place. It is the look of the light and dark switch (@abgin/ui/theme-switch).
+     second rises into its place. It is the look of the light and dark switch (@abgin/ui/theme-switch). A third piece,
+     a screen, is the switch's third choice, the system's own mode; the switch says which shows.
    How a piece leaves and comes is the style's: Standard turns it away and fades it. Reduced motion keeps a short fade. */
 
 @layer abgin.components {
@@ -124,6 +125,39 @@
       [open] > summary > *
     )
     > :nth-child(2 of :not(input)) {
+    --ab-private-swap-motion: var(--ab-swap-enter-motion);
+    --ab-private-swap-turn: var(--ab-private-swap-enter-turn);
+    --ab-private-swap-ease: var(--ab-private-swap-enter-ease);
+    --ab-private-swap-wait: var(--ab-private-swap-enter-wait);
+
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    filter: var(--ab-swap-glow, none);
+  }
+
+  /* The light and dark switch with three choices names the one it shows on itself: the sun, the moon, or a third
+     piece for the system's own mode. The pieces that are away leave and wait as the second one does. */
+  .swap > :nth-child(3 of :not(input)) {
+    visibility: hidden;
+    opacity: 0;
+    transform: var(--ab-swap-in, rotate(calc(-90deg * var(--ab-direction-sign))) scale(0.5));
+    filter: var(--ab-swap-blur, none);
+  }
+  .swap:is([data-abgin-theme-choice="dark"] > *, [data-abgin-theme-choice="system"] > *) > :nth-child(1 of :not(input)),
+  .swap:is([data-abgin-theme-choice="system"] > *) > :nth-child(2 of :not(input)) {
+    --ab-private-swap-motion: var(--ab-swap-motion);
+    --ab-private-swap-turn: var(--ab-private-swap-leave-turn);
+    --ab-private-swap-ease: var(--ab-ease-standard);
+    --ab-private-swap-wait: 0s;
+
+    visibility: hidden;
+    opacity: 0;
+    transform: var(--ab-swap-out, rotate(calc(90deg * var(--ab-direction-sign))) scale(0.5));
+    filter: var(--ab-swap-blur, none);
+  }
+  .swap:is([data-abgin-theme-choice="dark"] > *) > :nth-child(2 of :not(input)),
+  .swap:is([data-abgin-theme-choice="system"] > *) > :nth-child(3 of :not(input)) {
     --ab-private-swap-motion: var(--ab-swap-enter-motion);
     --ab-private-swap-turn: var(--ab-private-swap-enter-turn);
     --ab-private-swap-ease: var(--ab-private-swap-enter-ease);

@@ -1102,8 +1102,13 @@
           "tabs"
         ],
         "./theme-switch": [
+          "THEME_CHOICE_ATTRIBUTE",
           "THEME_STORAGE_KEY",
+          "ThemeChoice",
           "ThemeDetail",
+          "ThemeSwitchLabels",
+          "ThemeSwitchOptions",
+          "createThemeSwitch",
           "restoreTheme",
           "themePair",
           "themeSwitch"
