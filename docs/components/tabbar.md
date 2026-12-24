@@ -24,7 +24,7 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
         <path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-3 14-3-1z" stroke="currentColor" stroke-width="1.5" />
       </svg>
       <span class="tabbar-label">Library</span>
-      <span class="tabbar-badge">3</span>
+      <span class="indicator-item tabbar-badge">3</span>
     </a>
   </nav>
   <a class="tabbar-search" href="/search" aria-label="Search">
@@ -71,7 +71,9 @@ minimized. Keep it to one line.
 
 - Use three to five tabs. Each one is a section of the app, not an action: "Library", not "Add book".
 - Keep labels to one short word. They are small, and a long one is cut with an ellipsis.
-- Use a badge for things that need attention, such as unread messages. An empty `.tabbar-badge` shows a dot.
+- Use a badge for things that need attention, such as unread messages. The badge is an indicator,
+  `<span class="indicator-item tabbar-badge">3</span>`: the tab bar only places it by the icon and sizes it, and the
+  indicator draws it in every style. An empty one shows a dot.
 - Put search in `.tabbar-search` when it covers the whole app.
 
 ## Placement
@@ -90,7 +92,8 @@ sidebar on large screens and you can show the tab bar only on small ones with a 
 | `tabbar-dock` | Holds the bar, the search button, and the accessory. |
 | `tabbar` | The capsule. Use it on a `<nav>` with an `aria-label`. |
 | `tabbar-item` | A tab: a link with an icon and a `.tabbar-label`. Mark the current one with `aria-current="page"`. |
-| `tabbar-label`, `tabbar-badge` | The name of the tab, and a count or a dot. |
+| `tabbar-label` | The name of the tab. |
+| `tabbar-badge` | Places an `indicator-item` by the icon, as a count or a dot. |
 | `tabbar-search` | The round search button beside the bar. |
 | `tabbar-accessory` | A small capsule above the bar. |
 | `tabbar-fixed` | Pins the dock to the bottom of the screen. |
@@ -144,7 +147,6 @@ such as Clay or Skeuo sets them to draw its own.
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-tabbar-badge-depth`, `--ab-tabbar-badge-face`, `--ab-tabbar-badge-fill` | Unset | The badge: its shadow, painted face and fill color |
 | `--ab-tabbar-before-depth`, `--ab-tabbar-before-face`, `--ab-tabbar-before-fill`, `--ab-tabbar-before-motion`, `--ab-tabbar-before-translate` | Unset | Its ::before part, the lens: its shadow, painted face, fill color, motion and shift |
 | `--ab-tabbar-item-ink-shadow`, `--ab-tabbar-item-scale` | Unset | The item: its letter shadow and scale |
 | `--ab-tabbar-label-tracking` | Unset | The label: its letter spacing |

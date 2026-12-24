@@ -251,7 +251,6 @@
       .avatar,
       .stepper-button,
       .btn-bead,
-      .tabbar-badge,
       .indicator-item,
       .knob-input,
       .progress,
@@ -331,7 +330,7 @@
   }
   /* Where the letters fill most of the piece, the shine stays in the top quarter, clear of them, and the lighter end of
      the body starts under them. */
-  [data-style="jelly"] :where(.badge, .tabbar-badge, .chip) {
+  [data-style="jelly"] :where(.badge, .chip) {
     --jl-body: linear-gradient(
       color-mix(in oklab, var(--jl-deep) calc(var(--jl-o-top) * 100%), transparent),
       color-mix(in oklab, var(--jl-tone) calc(var(--jl-o-mid) * 100%), transparent) 30% 78%,

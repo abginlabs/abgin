@@ -2304,7 +2304,7 @@ ul[aria-label="Team"] li > span {
     <a class="tabbar-item" href="#">
       <span class="icon" data-icon="library"></span>
       <span class="tabbar-label">Library</span>
-      <span class="tabbar-badge">3</span>
+      <span class="indicator-item tabbar-badge">3</span>
     </a>
     <a class="tabbar-item" href="#">
       <span class="icon" data-icon="radio"></span>
