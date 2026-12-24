@@ -13,6 +13,16 @@
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in neumorphism.json.
 */
 @layer abgin.design {
+  /* The type (DESIGN_TOKENS.md, "The type of each style"): everything is soft and raised from one surface, with little
+     contrast, so heavy black titles fight it. Titles go a step lighter (semibold) and open slightly, and all text gets
+     more air between its lines. */
+  [data-style="neumorphism"] {
+    --ab-style-type-title-weight-shift: -100;
+    --ab-style-type-title-tracking-shift: 0.008;
+    --ab-style-type-title-leading-scale: 1.06;
+    --ab-style-type-body-leading-scale: 1.08;
+  }
+
   /* How far a pressable thing stands out of the page: 1 raised, 0 flat, -1 sunk. A registered number, so it can move
      between the three on a spring. An outer shadow can't turn into an inset one, but the shadows built from this number
      shrink to nothing on one side while they grow on the other. */

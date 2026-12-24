@@ -191,10 +191,11 @@
     line-height: var(--ab-type-subheadline-leading);
     text-wrap: pretty;
   }
+  /* Headline, in the style's type (DESIGN_TOKENS.md, "The type of each style"). */
   .modal-alert > .modal-box > .modal-title {
     font-size: var(--ab-type-headline-size);
-    font-weight: var(--ab-type-headline-weight);
-    line-height: var(--ab-type-headline-leading);
+    font-weight: clamp(100, calc(var(--ab-type-headline-weight) + var(--ab-style-type-title-weight-shift, 0)), 900);
+    line-height: calc(var(--ab-type-headline-leading) * var(--ab-style-type-title-leading-scale, 1));
   }
   .modal-alert > .modal-box > .modal-actions {
     --ab-btn-radius: var(--ab-radius-pill);
