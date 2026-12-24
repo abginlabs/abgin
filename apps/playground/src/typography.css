@@ -159,7 +159,7 @@ body {
   margin: 0;
 }
 
-/* The app screen: one phone-wide column on its own surface. */
+/* The app screen: one phone-wide column, a grouped screen (screen-grouped) with its tinted ground. */
 .ty-phone {
   justify-self: start;
   inline-size: min(100%, 24rem);
@@ -167,7 +167,6 @@ body {
   padding: var(--ab-gap-group);
   border: 1px solid var(--ab-color-border);
   border-radius: var(--ab-radius-container);
-  background: var(--ab-color-base-200);
 }
 .ty-page[data-style="glass"] .ty-phone {
   background: transparent;
@@ -246,4 +245,36 @@ body {
       background-color var(--ab-duration-normal) var(--ab-ease-standard),
       color var(--ab-duration-normal) var(--ab-ease-standard);
   }
+}
+
+/* Titles inside components: the real components, in groups, each in a row that wraps. */
+.ty-comps {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.ty-comp-group {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+.ty-comp-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: var(--ab-gap-group);
+}
+/* A dialog shown in place is as wide as its cell, never wider than a phone's column. */
+.ty-comp-row > * {
+  min-inline-size: 0;
+}
+.ty-comp-stack {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+/* The bar sits in the flow here, not at the top of the page. */
+.ty-appbar {
+  position: relative;
+  inset: auto;
+}
+.ty-hero {
+  border-radius: var(--ab-radius-container);
 }
