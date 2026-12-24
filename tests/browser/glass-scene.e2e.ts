@@ -371,6 +371,34 @@ test.describe("device pixel ratio 2", () => {
   });
 });
 
+test.describe("device pixel ratio 3", () => {
+  test.use({ deviceScaleFactor: 3 });
+  test("a layer is drawn with at most two device pixels per CSS pixel, and with all three in ultra", async ({
+    page,
+  }) => {
+    await glassPage(page, IMAGE_STAGE);
+    const result = await page.evaluate(async () => {
+      const h = await import("glass-harness");
+      const { startGlass } = await import("@abgin/glass");
+      const { diagnosticBackend } = await import("@abgin/glass/diagnostic");
+      (document.getElementById("src") as HTMLImageElement).src = await h.image("red");
+      const controller = await startGlass({ surfaces: await h.manifest(), backend: diagnosticBackend });
+      const surface = document.getElementById("s1")!;
+      await h.waitFor(() => controller.inspect(surface)?.path === "layer");
+      const ratio = (): number => surface.querySelector("canvas")!.width / surface.getBoundingClientRect().width;
+      const usual = ratio();
+      document.getElementById("region")!.dataset["quality"] = "ultra";
+      await h.waitFor(() => Math.abs(ratio() - 3) < 0.05);
+      const ultra = ratio();
+      controller.stop();
+      return { dpr: devicePixelRatio, usual, ultra };
+    });
+    expect(result.dpr).toBe(3);
+    expect(result.usual).toBeCloseTo(2, 1);
+    expect(result.ultra).toBeCloseTo(3, 1);
+  });
+});
+
 test("RTL and LTR: the same markup gives mirrored geometry and the matching part of the source", async ({ page }) => {
   const stage = (dir: string) => `
     <div dir="${dir}" style="position: relative; width: 600px; height: 300px; margin: 10px">

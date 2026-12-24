@@ -123,6 +123,9 @@ import type {
   SurfaceRole,
 } from "./types.ts";
 
+/** The most device pixels per CSS pixel a surface is drawn with, except in `ultra`. */
+const MAX_DENSITY = 2;
+
 export interface ControllerHooks {
   /**
    * Whether any registered surface could use the engine (CSS material active, quality above `lite`, no reduced
@@ -1307,9 +1310,13 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
 
   // Adaptive quality (D-84).
 
-  /** Device px per CSS px a surface is drawn with: fewer than the display's while `auto` is at `economy`. */
+  /**
+   * Device px per CSS px a surface is drawn with: the display's, but at most 2, where a blurred, refracted backdrop
+   * looks no sharper and costs far more; all of them in `ultra`. Fewer while `auto` is at `economy`.
+   */
   function resolutionOf(s: SurfaceRecord, dpr: number): number {
-    return s.quality === "auto" && governor.level === "economy" ? Math.max(Math.min(dpr, 1), dpr / 2) : dpr;
+    const screen = resolveQuality(s.quality, options.maxQuality) === "ultra" ? dpr : Math.min(dpr, MAX_DENSITY);
+    return s.quality === "auto" && governor.level === "economy" ? Math.max(Math.min(screen, 1), screen / 2) : screen;
   }
 
   /** Reports a drawn frame; `time` is when it started. */

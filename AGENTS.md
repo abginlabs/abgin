@@ -22,6 +22,21 @@ playground, docs and examples: no hex, `rgb()`, `hsl()` or named colors. Keyword
 and the lint refuses any other. Colors Abgin works out, such as a theme's, are made in oklch() too, and the build checks
 the CSS it writes: a color there that is not `oklch()` fails it.
 
+## Units and screen density
+
+Sizes follow the reader's settings and stay sharp on every screen:
+
+- **rem** for text, space, the sizes of parts and radius, so they grow with the reader's font size. Space comes from the
+  named gaps and `--ab-space`.
+- **em** for an icon and a mark inside text or a button, so it follows the text beside it.
+- **px** only for borders, lines, shadows and blur, which should stay thin and soft whatever the font size.
+- **Vector or CSS before bitmaps.** An icon is a font, an SVG or CSS; a picture that must be a bitmap comes at twice its
+  size at least.
+- **A canvas follows the screen's density**, `devicePixelRatio`, up to a limit: Glass draws with at most 2 device pixels
+  per CSS pixel, and with all of them in `ultra`.
+- **Big enough to hit:** a control's target is at least `--ab-target-min` (24 px), and `--ab-target-coarse` (44 px)
+  on a touch screen.
+
 ## Grouping and emphasis rules (Gestalt)
 
 People must see at a glance what belongs together and what matters first. Every component, style, starter, and example
