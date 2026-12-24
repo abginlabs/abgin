@@ -59,7 +59,6 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
     "sample-app",
     "playground",
     "playground-stage",
-    "theme-builder",
     "dashboard",
     "landing",
     "data-entry",
