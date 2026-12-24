@@ -1863,7 +1863,7 @@ ${SCROLL}`,
     html: `<form class="search" role="search">
   <span class="search-icon" data-icon="search"></span>
   <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search" />
-  <button class="search-clear" type="reset" aria-label="Clear search"><span data-icon="clear"></span></button>
+  <button class="search-clear" type="reset" aria-label="Clear search"></button>
 </form>`,
     states: { disabled: disabled("input") },
   },
@@ -2334,7 +2334,7 @@ ul[aria-label="Team"] li > span {
     <form class="search search-sm" role="search">
       <span class="search-icon" data-icon="search"></span>
       <input class="search-input" type="search" placeholder="Search orders" aria-label="Search orders" />
-      <button class="search-clear" type="reset" aria-label="Clear search"><span data-icon="clear"></span></button>
+      <button class="search-clear" type="reset" aria-label="Clear search"></button>
     </form>
     <select class="select select-sm" data-column="status" aria-label="Status">
       <option value="">Any status</option>

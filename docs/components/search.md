@@ -15,12 +15,7 @@ stylesheet. For Glass, also import `@abgin/styles/glass/search.css`.
     <path d="M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
   </svg>
   <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search" />
-  <button class="search-clear" type="reset" aria-label="Clear search">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path d="M9 9l6 6M15 9l-6 6" stroke="var(--ab-color-base-100)" stroke-width="1.75" stroke-linecap="round" />
-    </svg>
-  </button>
+  <button class="search-clear" type="reset" aria-label="Clear search"></button>
 </form>
 ```
 
@@ -57,7 +52,7 @@ form.addEventListener("reset", () => filter(""));
 | `search` | The capsule. Use it on a `<form role="search">`. |
 | `search-icon` | The magnifying glass at the start. |
 | `search-input` | The `<input type="search">`. Give it an accessible name with `aria-label`. |
-| `search-clear` | The clear button, a `<button type="reset">`. It shows only while there is text. |
+| `search-clear` | The clear button, a `<button type="reset">`. It shows only while there is text. Left empty, it draws the clear mark the input group shares; put an icon of yours inside for another. |
 | `search-xs`, `search-sm`, `search-md`, `search-lg`, `search-xl` | Height and text size from the control scale. `md` is the default. |
 
 ## How it moves
