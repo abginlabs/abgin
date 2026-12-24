@@ -1,9 +1,11 @@
 // Computed styles to compare: two builds that must draw the same thing, compared by every property of every element.
 
 import type { Page } from "@playwright/test";
+import { pointerAway } from "./helpers.ts";
 
 /** The custom properties the page's style sheets set (browsers do not list them alike in computed styles). */
 export async function customProperties(page: Page): Promise<string[]> {
+  await pointerAway(page);
   return page.evaluate(() => {
     const names = new Set<string>();
     const visit = (rules: CSSRuleList): void => {
@@ -20,7 +22,8 @@ export async function customProperties(page: Page): Promise<string[]> {
 
 /**
  * Every computed property of every element that matches `selector` or is inside it, and of their ::before and ::after,
- * and `custom` properties. Class names are shown without `prefix`.
+ * and `custom` properties. Class names are shown without `prefix`. The pointer is put away first, so a hover left by an
+ * earlier test can't make one build look different from the other.
  */
 export async function computed(
   page: Page,
