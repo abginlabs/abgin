@@ -94,7 +94,7 @@
   /* A unit after the number, such as "/ 5" or "kg". */
   .stat > div > dd:first-of-type small {
     color: var(--ab-stat-small-ink, var(--ab-text-bare-muted, var(--ab-color-muted)));
-    font-size: var(--ab-private-stat-unit);
+    font-size: max(var(--ab-text-min), var(--ab-private-stat-unit));
     font-weight: var(--ab-weight-medium);
     letter-spacing: normal;
   }

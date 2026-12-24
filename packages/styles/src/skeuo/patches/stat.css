@@ -12,7 +12,7 @@
     --ab-stat-plain-face: none;
   }
   [data-style="skeuo"] .stat > div > dt {
-    font-size: calc(var(--ab-stat-label-size) * 0.88);
+    font-size: max(var(--ab-text-min), calc(var(--ab-stat-label-size) * 0.88));
     --ab-stat-dt-weight: var(--ab-weight-bold);
     --ab-stat-dt-tracking: 0.1em;
     text-transform: uppercase;

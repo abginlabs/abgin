@@ -157,3 +157,46 @@ for (const width of [1440, 390])
         });
         expect(cut).toEqual([]);
       });
+
+// No text under 11 px (--ab-text-min), at the smallest size of every component, in every style: the words in a
+// specimen, and the gallery's own controls, which are components too.
+for (const design of ["standard", "glass", "neumorphism", "clay", "jelly", "skeuo"])
+  test(`${design}: no text is under 11 px, every component at its smallest size`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "the sizes are the same CSS in every browser");
+    test.setTimeout(120_000);
+    const errors = await open(page, `?design=${design}&theme=light`);
+    await page.locator('[data-key="size"] input[value="xs"]').evaluateAll((inputs) => {
+      for (const input of inputs) (input as HTMLInputElement).click();
+    });
+    // Every frame loads, and every card is laid out.
+    await page.locator("iframe").evaluateAll((frames) => {
+      for (const frame of frames) frame.removeAttribute("loading");
+    });
+    await page.evaluate(() => {
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await page.waitForTimeout(1500);
+    const small: string[] = [];
+    for (const frame of page.frames()) {
+      await frame.waitForLoadState().catch(() => undefined);
+      const found = await frame
+        .evaluate(() => {
+          const out: string[] = [];
+          for (const element of document.body.querySelectorAll("*")) {
+            const own = [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim());
+            if (!own || !element.getClientRects().length) continue;
+            const size = Number.parseFloat(getComputedStyle(element).fontSize);
+            // A text hidden by a size of 0, such as the name of a key drawn as a sign, is not read.
+            if (size > 0 && size < 10.95)
+              out.push(
+                `${element.closest("article")?.id ?? location.search} ${element.className} ${size.toFixed(1)} px`,
+              );
+          }
+          return out;
+        })
+        .catch(() => [] as string[]);
+      small.push(...found);
+    }
+    expect([...new Set(small)]).toEqual([]);
+    expect(errors).toEqual([]);
+  });

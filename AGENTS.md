@@ -40,6 +40,9 @@ Sizes follow the reader's settings and stay sharp on every screen:
   size at least.
 - **A canvas follows the screen's density**, `devicePixelRatio`, up to a limit: Glass draws with at most 2 device pixels
   per CSS pixel, and with all of them in `ultra`.
+- **No text under 11 px**, `--ab-text-min`, at any size of any component and in every style. Text that shrinks with
+  its part, as the initials of a small avatar do, takes `max(var(--ab-text-min), …)`. `tests/browser/gallery.e2e.ts`
+  checks every component at its smallest size in all six styles.
 - **Big enough to hit:** a control's target is at least `--ab-target-min` (24 px), and `--ab-target-coarse` (44 px)
   on a touch screen.
 

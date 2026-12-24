@@ -118,7 +118,8 @@
     box-shadow: var(--ab-btn-depth, var(--ab-private-btn-depth), var(--ab-btn-shadow));
     color: var(--ab-btn-fg);
     font: var(--ab-control-weight, var(--ab-weight-semibold))
-      calc(var(--ab-btn-font-size) * var(--ab-control-text-scale, 1)) / var(--ab-leading-tight) var(--ab-font-sans);
+      max(var(--ab-text-min), calc(var(--ab-btn-font-size) * var(--ab-control-text-scale, 1))) / var(--ab-leading-tight)
+      var(--ab-font-sans);
     /* Unset, each of these is as if it were not here: revert-layer leaves it to the browser and the layers below. */
     letter-spacing: var(--ab-control-tracking, revert-layer);
     text-transform: var(--ab-control-case, revert-layer);

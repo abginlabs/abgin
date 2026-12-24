@@ -14,7 +14,7 @@
     --ab-tabbar-bottom: max(1.25rem, env(safe-area-inset-bottom));
     --ab-tabbar-max-width: 30rem;
     --ab-tabbar-icon-size: 1.625rem;
-    --ab-tabbar-label-size: 0.625rem;
+    --ab-tabbar-label-size: var(--ab-text-min);
     --ab-tabbar-fg: var(--ab-color-base-content);
     --ab-tabbar-current: var(--ab-tabbar-color, var(--ab-color-primary));
     --ab-tabbar-lens: color-mix(in oklab, var(--ab-color-base-content) 9%, transparent);
