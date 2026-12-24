@@ -70,7 +70,8 @@ for (const design of ["standard", "glass", ...STYLES])
     const seen = new Map<string, string>();
     for (const look of LOOKS) {
       const each = await drawn(page, `[data-look="${look}"]`);
-      expect(new Set(each).size, `${look}: the same in every place`).toBe(1);
+      // On a failure the message lists what each place drew, property by property, to show which one differs.
+      expect(new Set(each).size, `${look}: the same in every place\n${[...new Set(each)].join("\n")}`).toBe(1);
       seen.set(look, each[0]!);
     }
     // The look without a class is the box; a look inside another starts clean.

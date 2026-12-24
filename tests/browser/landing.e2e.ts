@@ -74,7 +74,17 @@ test.describe("on a phone", () => {
     const nav = page.getByRole("navigation", { name: "Main" });
     // The bar keeps to one row.
     const height = await nav.evaluate((element) => element.getBoundingClientRect().height);
-    expect(height).toBeLessThan(80);
+    // On a failure the message gives the bar's width and where each part of it stands.
+    const parts = await nav.evaluate((element) =>
+      JSON.stringify({
+        width: element.clientWidth,
+        parts: [...element.children].map((child) => {
+          const box = child.getBoundingClientRect();
+          return [child.className, Math.round(box.width), Math.round(box.top)];
+        }),
+      }),
+    );
+    expect(height, parts).toBeLessThan(80);
     const links = page.locator("#site-links");
     await expect(links).toBeHidden();
     await nav.getByRole("button", { name: "Menu" }).click();
