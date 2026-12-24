@@ -133,8 +133,8 @@
       </div>
 
       <p class="mv-help">
-        Drag to move or into a folder, double-click a folder to open it, pull an edge to resize, right-click or hold for
-        more.
+        Drag to move or into a folder, double-click a folder or a file to open it, pull an edge to resize, right-click
+        or hold for more.
       </p>
 
       <div
@@ -174,6 +174,33 @@
           </li>
           <li role="none">
             <button type="button" class="menu-item" role="menuitem" data-move-action="delete">Delete</button>
+          </li>
+        </ul>
+      </div>
+      <div class="context-menu" popover id="menu-window" role="menu" aria-label="Window">
+        <ul class="menu" role="none">
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="move">Move…</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="size">Size…</button>
+          </li>
+          <li role="separator"></li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="window-left">Left half</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="window-right">Right half</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="window-max">Maximize</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="window-min">Minimize</button>
+          </li>
+          <li role="separator"></li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="window-close">Close</button>
           </li>
         </ul>
       </div>

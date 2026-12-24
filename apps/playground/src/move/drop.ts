@@ -30,7 +30,10 @@ import { areaAround, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveIt
 
 /** Sent by the target before objects go into it; cancel it and they go back. */
 export const DROP_EVENT = "abgin:drop";
-/** Sent by the target after objects went into it: the page moves, removes or copies the elements now. */
+/**
+ * Sent by the target after objects went into it: the page moves, removes or copies the elements now. A page that tells
+ * people itself, with a toast, cancels it, and the area says nothing, so a screen reader hears it once.
+ */
 export const DROPPED_EVENT = "abgin:dropped";
 /** Sent by an object with data-move-opens that a drag rested on. */
 export const OPEN_EVENT = "abgin:open";
@@ -265,6 +268,8 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
     ctrl.hooks.aim = (drag) => {
       const s = signsOf(drag.id);
       const els = drag.group.map((g) => g.el);
+      // A window is moved, never dropped into something.
+      if (els.some((el) => el.hasAttribute("data-move-window"))) return null;
       const under = areaUnder(drag);
       if (under && under !== area) {
         const other = moveAreaOf(under);
@@ -326,18 +331,18 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
         return "back";
       }
       if (detail.mode === "copy") {
-        send(target.el, DROPPED_EVENT, detail);
-        ctrl.announce(`${namesOf(els)} ${intoWords(target.el, null, "copy")}.`);
+        if (send(target.el, DROPPED_EVENT, detail))
+          ctrl.announce(`${namesOf(els)} ${intoWords(target.el, null, "copy")}.`);
         return "back";
       }
       ctrl.pick([]);
       void shrinkInto(els, target.el).then(() => {
-        send(target.el, DROPPED_EVENT, detail);
+        const tell = send(target.el, DROPPED_EVENT, detail);
         // A page that kept an element here gets it back in sight.
         for (const el of els) {
           if (el.isConnected && areaAround(el.parentElement) === area) for (const a of el.getAnimations()) a.cancel();
         }
-        ctrl.announce(`${namesOf(els)} ${intoWords(target.el, null, "move")}.`);
+        if (tell) ctrl.announce(`${namesOf(els)} ${intoWords(target.el, null, "move")}.`);
       });
       return "taken";
     };
@@ -349,8 +354,8 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
         ctrl.announce(`${namesOf(els)} went back.`);
         return false;
       }
-      send(area, DROPPED_EVENT, detail);
-      ctrl.announce(`${namesOf(els)} ${intoWords(area, drag.origin, detail.mode)}.`);
+      if (send(area, DROPPED_EVENT, detail))
+        ctrl.announce(`${namesOf(els)} ${intoWords(area, drag.origin, detail.mode)}.`);
       return detail.mode === "move";
     };
 
@@ -418,21 +423,18 @@ export function dropInto(
     };
     if (!send(target, DROP_EVENT, detail)) return false;
     if (mode === "move") for (const p of places) into.take(p.el, p.x, p.y);
-    send(target, DROPPED_EVENT, detail);
-    into.announce(words());
+    if (send(target, DROPPED_EVENT, detail)) into.announce(words());
     return true;
   }
   const detail: DropDetail = { objects, target, into: "object", mode, from: fromEl, home, places: [], by: "menu" };
   if (!send(target, DROP_EVENT, detail)) return false;
   if (mode === "copy") {
-    send(target, DROPPED_EVENT, detail);
-    from.announce(words());
+    if (send(target, DROPPED_EVENT, detail)) from.announce(words());
     return true;
   }
   from.pick([]);
   void shrinkInto(objects, target).then(() => {
-    send(target, DROPPED_EVENT, detail);
-    from.announce(words());
+    if (send(target, DROPPED_EVENT, detail)) from.announce(words());
   });
   return true;
 }
