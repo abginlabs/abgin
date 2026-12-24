@@ -13,7 +13,7 @@ Use a modal when a decision or task needs the user’s attention before they ret
     <p id="delete-text">This cannot be undone.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
-      <button class="btn btn-error" value="delete">Delete</button>
+      <button class="btn btn-soft btn-error" value="delete">Delete</button>
     </div>
   </form>
 </dialog>
@@ -23,6 +23,9 @@ Use a modal when a decision or task needs the user’s attention before they ret
 look, and its code for HTML, React, and Vue.
 
 The [review commands example](../../examples/documentation/navigation.html#modal) asks for confirmation before resetting local state. Focus starts on **Cancel** and returns to the trigger after dismissal.
+
+In a dialog, Delete and other red actions are red words on a soft fill, `btn btn-soft btn-error`, not a filled
+button: people stop and read before they delete. See [one main action](../spec/COMPONENT_STANDARD.md#210-one-main-action).
 
 ## Classes
 
@@ -50,7 +53,7 @@ An alert asks one short question and offers two or three answers, like the alert
 the dialog and `role="alertdialog"`, so screen readers announce it as an alert.
 
 ```html
-<button type="button" class="btn btn-error" command="show-modal" commandfor="delete-photo">Delete photo</button>
+<button type="button" class="btn btn-soft btn-error" command="show-modal" commandfor="delete-photo">Delete photo</button>
 
 <dialog class="modal modal-alert" id="delete-photo" role="alertdialog" aria-labelledby="delete-photo-title"
   aria-describedby="delete-photo-text">
@@ -59,7 +62,7 @@ the dialog and `role="alertdialog"`, so screen readers announce it as an alert.
     <p id="delete-photo-text">It will be deleted from all your devices.</p>
     <div class="modal-actions">
       <button class="btn btn-soft" value="cancel" autofocus>Cancel</button>
-      <button class="btn btn-error" value="delete">Delete</button>
+      <button class="btn btn-soft btn-error" value="delete">Delete</button>
     </div>
   </form>
 </dialog>

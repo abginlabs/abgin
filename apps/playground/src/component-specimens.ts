@@ -309,7 +309,7 @@ ${all.map((t, i) => `  <div class="tabs-panel" role="tabpanel" id="${id}-panel${
     <p>This cannot be undone.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost" value="cancel">Cancel</button>
-      <button class="btn btn-error" value="delete">Delete</button>
+      <button class="btn btn-soft btn-error" value="delete">Delete</button>
     </div>
   </form>
 </dialog>`;
