@@ -226,7 +226,7 @@ test.describe("a select of many", () => {
     await mount(page);
     const chips = page.locator("#m .combobox-field .combobox-chip:not([hidden])");
     await expect(chips.locator(".combobox-chip-text")).toHaveText(["Ana Rahimi", "Bo Karimi"]);
-    await expect(chips.first().locator(".combobox-avatar")).toHaveText("AR");
+    await expect(chips.first().locator(".combobox-picture:not(.avatar-square)")).toHaveText("AR");
     await expect(chips.first().locator(".combobox-remove")).toHaveAccessibleName("Remove Ana Rahimi");
     await page.locator("#m .combobox-field").click({ position: { x: 4, y: 4 } });
     await expect(page.locator("#m [role=listbox]")).toHaveAttribute("aria-multiselectable", "true");
@@ -312,7 +312,9 @@ test.describe("a select of many", () => {
     );
     await mount(page);
     // A zero-width non-joiner between the two letters, so they don't join into a word.
-    await expect(page.locator("#fa .combobox-field .combobox-avatar").first()).toHaveText("م\u2009ر");
+    await expect(page.locator("#fa .combobox-field .combobox-picture:not(.avatar-square)").first()).toHaveText(
+      "م\u2009ر",
+    );
     await page.locator("#fa .combobox-field").click({ position: { x: 4, y: 4 } });
     await expect(page.locator("#fa .combobox-count")).toHaveText("۲ از ۳");
   });
