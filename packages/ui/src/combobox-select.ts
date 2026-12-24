@@ -82,6 +82,7 @@ export function selectBox(element: HTMLElement, select: HTMLSelectElement, scope
   const loading = make("p", "loading");
   loading.textContent = say("loading", "Loading…");
   const more = make("button", "load");
+  more.classList.add(`${prefix}btn`, `${prefix}btn-ghost`, `${prefix}btn-block`);
   more.type = "button";
   more.textContent = say("load", "Load more");
   const scroll = make("div", "scroll");

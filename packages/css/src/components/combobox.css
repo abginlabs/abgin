@@ -386,36 +386,20 @@
     margin: var(--ab-gap-tight) auto;
     color: var(--ab-color-muted);
   }
-  /* The row that asks for more. */
-  .combobox-load {
-    display: block;
-    inline-size: 100%;
-    min-block-size: max(calc(var(--ab-control-height-md) * 0.85), var(--ab-target-min));
-    margin: 0;
-    padding-inline: calc(var(--ab-control-padding-md) * 0.75);
-    border: 0;
-    --ab-private-combobox-row-inner-radius: max(
-      var(--ab-radius-indicator),
-      calc(var(--ab-combobox-radius) - var(--ab-combobox-inset))
-    );
-
-    border-radius: var(--ab-private-combobox-row-inner-radius);
-    background: transparent;
-    color: var(--ab-color-primary);
-    font: inherit;
-    font-weight: var(--ab-weight-semibold);
-    text-align: center;
-    cursor: pointer;
+  /* What asks for more. Under the options of a select it is a button (button.css), <button class="btn btn-ghost
+     btn-block combobox-load">, which the combobox only places at the end of the list. In a list of suggestions it is
+     an option row of the list (li.combobox-load), in the primary color and centered. */
+  .btn.combobox-load {
+    flex: none;
   }
   li.combobox-load {
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  @media (hover: hover) {
-    button.combobox-load:hover {
-      background-color: color-mix(in oklab, currentcolor calc(var(--ab-state-hover-mix) * 100%), transparent);
-    }
+    min-block-size: max(calc(var(--ab-control-height-md) * 0.85), var(--ab-target-min));
+    color: var(--ab-color-primary);
+    font-weight: var(--ab-weight-semibold);
+    text-align: center;
   }
   .combobox-foot {
     display: flex;
