@@ -96,13 +96,37 @@ the same way as the checkbox.
 - **It follows the system until you choose.** A page with `data-theme="auto"`, or none, shows the light or the dark
   theme the system asks for, and the switch shows it too. When the system changes, the switch follows.
 - **It remembers the choice.** Once you press it, the page keeps the choice in `localStorage` under `abgin-theme`, as
-  `light` or `dark`, and takes it again on the next visit.
+  `light`, `dark` or `system`, and takes it again on the next visit.
 - **It keeps the family.** On a page with `data-theme="sadaf"`, which follows the system as `auto` does, dark is
   `sadaf-dark` and light is `sadaf-light`: each holds its mode whatever the system says.
 - **One part of the page.** A switch inside an element with its own `data-theme` switches only that element, and
   doesn't remember it.
 - **It tells you.** After it switches, it sends `abgin:theme` from the button, with `theme`, `scheme` (`light` or
-  `dark`), and `region`, the element it changed.
+  `dark`), `choice` (`light`, `dark` or `system`), and `region`, the element it changed.
+
+### Light, dark, or the system's own
+
+A button whose swap has a third piece, a screen, offers three choices: each press goes from light to dark, to the
+system's own mode, and back to light. The sun, the moon or the screen shows the choice.
+
+```html
+<button type="button" class="btn btn-circle btn-ghost" data-theme-switch aria-label="Theme">
+  <span class="swap swap-theme" aria-hidden="true">
+    <svg><!-- sun --></svg>
+    <svg><!-- moon --></svg>
+    <svg><!-- screen --></svg>
+  </span>
+</button>
+```
+
+- **Its name says the choice.** The button has no pressed state; its name is the choice, "Theme: Light", "Theme:
+  Dark" or "Theme: System", and a screen reader hears the new one after each press. `data-label`,
+  `data-label-light`, `data-label-dark` and `data-label-system` give the words in another language, as the option
+  `labels` does.
+- **Its tooltip follows.** An icon-only button shows its name as a tooltip ([tooltip](tooltip.md)). The tooltip stays
+  while you press the switch with a mouse, and says each new choice, by mouse and by keyboard.
+- **Two choices when you want them.** `data-system="off"` on the button, or the option `system: false`, keeps two
+  choices on a switch with three pieces: pressed is dark. A checkbox, or a swap with two pieces, always has two.
 
 ### No flash on load
 

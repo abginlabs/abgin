@@ -7,6 +7,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { themeFileCss } from "../../packages/css/src/theme-file.ts";
 import type { TokenData } from "../../packages/css/src/theme.ts";
 import { CSS, open, pageErrors } from "./helpers.ts";
+import { mountRoot } from "./overlay-helpers.ts";
 
 const SHEETS = [CSS.all, "/packages/css/dist/components/swap.css", "/packages/styles/dist/glass/swap.css"];
 const STYLES = ["clay", "jelly", "neumorphism", "skeuo"] as const;
@@ -380,5 +381,96 @@ test.describe("light and dark switch", () => {
       expect(await page.evaluate(() => (window as unknown as { firstSeen: string }).firstSeen), start).toBe(expected);
       await page.unroute("**/no-flash.html");
     }
+  });
+
+  // Three pieces, a sun, a moon and a screen: each press goes to the next choice, light, dark, the system's own mode.
+  const THREE = (attributes = "") => `<button type="button" class="btn btn-circle btn-ghost" data-theme-switch
+    aria-label="Theme" ${attributes}><span class="swap swap-theme" aria-hidden="true">${PIECES}<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/></svg></span></button>`;
+  const choice = (page: Page) =>
+    page.locator("[data-theme-switch]").evaluate((element) => ({
+      choice: element.getAttribute("data-abgin-theme-choice"),
+      name: element.getAttribute("aria-label"),
+      pressed: element.getAttribute("aria-pressed"),
+    }));
+
+  test("with a third piece it offers light, dark and the system's own mode, and says each", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await open(page, SHEETS, THREE());
+    await mount(page);
+    const button = page.locator("[data-theme-switch]");
+    const swap = button.locator(".swap");
+    const events: string[] = [];
+    await page.exposeFunction("seen", (choice: string) => events.push(choice));
+    await button.evaluate((element) => {
+      element.addEventListener("abgin:theme", (event) => {
+        const seen = (window as unknown as { seen: (c: string) => Promise<void> }).seen;
+        seen((event as CustomEvent<{ choice: string }>).detail.choice).catch(() => undefined);
+      });
+    });
+    // Not chosen yet: it follows the system, and says so; it has no pressed state, its name says the choice.
+    expect(await choice(page)).toEqual({ choice: "system", name: "Theme: System", pressed: null });
+    expect(await shown(swap)).toEqual([false, false, true]);
+    for (const [next, held, pieces] of [
+      ["light", "light", [true, false, false]],
+      ["dark", "dark", [false, true, false]],
+      ["system", "auto", [false, false, true]],
+    ] as const) {
+      await button.click();
+      const name = `Theme: ${next[0]?.toUpperCase() ?? ""}${next.slice(1)}`;
+      expect(await choice(page)).toEqual({ choice: next, name, pressed: null });
+      expect(await theme(page)).toBe(held);
+      expect(await page.evaluate(() => localStorage.getItem("abgin-theme"))).toBe(next);
+      expect(await shown(swap), next).toEqual(pieces);
+      // A screen reader hears the new choice.
+      await expect(page.locator("[aria-live]").filter({ hasText: name })).toHaveCount(1);
+    }
+    expect(events).toEqual(["light", "dark", "system"]);
+    // The page shows the system's mode again, and follows it.
+    await page.emulateMedia({ colorScheme: "light" });
+    expect(await choice(page)).toEqual({ choice: "system", name: "Theme: System", pressed: null });
+  });
+
+  test('data-system="off" keeps two choices on a switch with three pieces: pressed is dark', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await open(page, SHEETS, THREE('data-system="off"'));
+    await mount(page);
+    const button = page.locator("[data-theme-switch]");
+    expect(await choice(page)).toEqual({ choice: null, name: "Theme", pressed: "false" });
+    await button.click();
+    expect(await choice(page)).toEqual({ choice: null, name: "Theme", pressed: "true" });
+    expect(await theme(page)).toBe("dark");
+    await button.click();
+    expect(await theme(page)).toBe("light");
+    expect(await page.evaluate(() => localStorage.getItem("abgin-theme"))).toBe("light");
+  });
+
+  test("its tooltip stays while it is pressed, and says each new choice, by mouse and by keyboard", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await open(
+      page,
+      SHEETS,
+      `<div style="padding: 80px"><button type="button" id="before">Before</button> ${THREE()}</div>`,
+    );
+    await mount(page);
+    await mountRoot(page, "tooltip");
+    const button = page.locator("[data-theme-switch]");
+    const tip = page.locator(".tooltip:popover-open");
+    await button.hover();
+    await expect(tip).toHaveText("Theme: System");
+    await button.click();
+    await expect(tip).toHaveText("Theme: Light");
+    await button.click();
+    await expect(tip).toHaveText("Theme: Dark");
+    await page.mouse.move(0, 0);
+    await expect(tip).toHaveCount(0);
+    await page.locator("#before").focus();
+    await page.keyboard.press("Tab");
+    await expect(tip).toHaveText("Theme: Dark");
+    await page.keyboard.press("Enter");
+    await expect(tip).toHaveText("Theme: System");
+    // It names the button again, not twice: hidden from a screen reader, which hears the button's own name.
+    expect(await tip.getAttribute("aria-hidden")).toBe("true");
   });
 });
