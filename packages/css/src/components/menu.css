@@ -166,9 +166,10 @@
     > .menu-item:where(:not([role="menuitemcheckbox"], [role="menuitemradio"])) {
     padding-inline-start: calc(var(--ab-menu-padding) * 0.75 + var(--ab-private-menu-mark) + var(--ab-gap-tight));
   }
+  /* The check every part shares (shared/check.css), drawn a little past its box so it fills the room of the mark. */
+  /* @include check {.menu-item:where([role="menuitemcheckbox"][aria-checked="true"])::before} */
   .menu-item:where([role="menuitemcheckbox"][aria-checked="true"])::before {
-    background-color: currentcolor;
-    clip-path: polygon(14% 44%, 0 59%, 41% 100%, 100% 22%, 84% 8%, 39% 69%);
+    mask-size: 125%;
   }
   .menu-item:where([role="menuitemradio"][aria-checked="true"])::before {
     background-color: currentcolor;

@@ -234,11 +234,16 @@
       var(--ab-color-base-content) var(--ab-private-ink-success),
       var(--ab-color-success)
     );
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='11' mask='url(%23m)'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    /* A round mark with the check every part shares (shared/check-mark.css) cut out of it. */
+    mask:
+      var(--ab-private-check-mark) center / 62% no-repeat,
+      radial-gradient(closest-side, oklch(0% 0 0) 91%, transparent 92%);
+    mask-composite: exclude;
   }
+  /* @include check-mark {.file-input-item:where([data-state="done"]) > .file-input-name::after} */
   .file-input-item:where([data-state="error"]) > .file-input-name::after {
     background-color: var(--ab-private-file-input-wrong);
+    mask: center / contain no-repeat;
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Crect width='24' height='24' fill='white'/%3E%3Cpath d='M12 6.5v6.5M12 17v.01' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/mask%3E%3Ccircle cx='12' cy='12' r='11' mask='url(%23m)'/%3E%3C/svg%3E");
   }
   .file-input-item:where([data-state="done"], [data-state="error"]) > .file-input-name {
