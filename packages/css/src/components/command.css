@@ -152,12 +152,11 @@
     inset-inline-start: var(--ab-private-command-start);
     inline-size: var(--ab-private-command-icon);
     block-size: var(--ab-private-command-icon);
-    background-color: var(--ab-color-muted);
     font-size: var(--ab-command-input-size);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.75' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='m15.5 15.5 5 5' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
     pointer-events: none;
   }
+  /* The magnifier every search a part draws shares (shared/magnifier.css). */
+  /* @include magnifier {.command:where([data-abgin-command]:has(> .command-input:first-child))::before} */
   .command:where([data-abgin-command]:dir(rtl))::before {
     scale: -1 1;
   }
