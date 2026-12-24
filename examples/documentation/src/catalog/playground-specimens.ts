@@ -789,6 +789,29 @@ ${SCROLL}`,
 .countdown + .countdown {
   margin-block-start: var(--ab-gap-section);
 }`,
+    kinds: {
+      up: {
+        title: "Counting up",
+        about:
+          "The time since a moment, such as a show on air. The second one counts down ten seconds, and then goes on counting the time since.",
+        html: `<div class="countdown countdown-sm" role="timer" aria-label="On air for" data-countdown-from="">
+    <span class="countdown-unit" data-unit="hours"><span class="countdown-value"></span><span class="countdown-label">hours</span></span>
+    <span class="countdown-unit" data-unit="minutes"><span class="countdown-value"></span><span class="countdown-label">minutes</span></span>
+    <span class="countdown-unit" data-unit="seconds"><span class="countdown-value"></span><span class="countdown-label">seconds</span></span>
+</div>
+
+<div class="countdown countdown-sm" role="timer" aria-label="The doors opened" data-countdown-to="" data-countdown-after="up">
+    <span class="countdown-unit" data-unit="minutes"><span class="countdown-value"></span><span class="countdown-label">minutes</span></span>
+    <span class="countdown-unit" data-unit="seconds"><span class="countdown-value"></span><span class="countdown-label">seconds</span></span>
+</div>`,
+        css: `.countdown {
+  flex-wrap: nowrap;
+}
+.countdown + .countdown {
+  margin-block-start: var(--ab-gap-section);
+}`,
+      },
+    },
   },
   "date-field": {
     layout: "fill",

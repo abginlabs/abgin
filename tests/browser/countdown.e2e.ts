@@ -129,11 +129,76 @@ test.describe("countdown", () => {
     expect((await shown(page))["days"]?.wheels).toBe("00");
   });
 
+  test("with data-countdown-after=up it goes on counting the time since, after one end event", async ({ page }) => {
+    const soon = new Date(NOW.getTime() + 2000).toISOString();
+    await open(page, [CSS.all, ...SHEETS], CLOCK(soon, 'data-countdown-after="up"', ["minutes", "seconds"]));
+    await page.evaluate(() => {
+      (window as { ends?: number }).ends = 0;
+      document.addEventListener("abgin:countdown-end", () => {
+        (window as { ends?: number }).ends! += 1;
+      });
+    });
+    await mount(page);
+    expect((await shown(page))["seconds"]).toEqual({ wheels: "02", words: "2" });
+    // Each second turns a moment after the clock's, as in the test before.
+    await page.clock.runFor(2100);
+    await expect(page.locator("#clock")).toHaveAttribute("data-ended", "");
+    await page.clock.runFor(5000);
+    expect(await shown(page)).toEqual({ minutes: { wheels: "00", words: "0" }, seconds: { wheels: "05", words: "5" } });
+    expect(await page.evaluate(() => (window as { ends?: number }).ends)).toBe(1);
+  });
+
+  test("data-countdown-from counts up from a moment", async ({ page }) => {
+    const before = new Date(NOW.getTime() - (3600 + 15 * 60) * 1000).toISOString();
+    await open(
+      page,
+      [CSS.all, ...SHEETS],
+      CLOCK("", `data-countdown-from="${before}"`, ["hours", "minutes", "seconds"]),
+    );
+    await mount(page);
+    expect(Object.values(await shown(page)).map((u) => u.words)).toEqual(["1", "15", "0"]);
+    await page.clock.runFor(3100);
+    expect(Object.values(await shown(page)).map((u) => u.words)).toEqual(["1", "15", "3"]);
+    await expect(page.locator("#clock")).not.toHaveAttribute("data-ended");
+  });
+
+  test("countTo and countFrom start it from a script, and start it again with a new moment", async ({ page }) => {
+    await open(page, [CSS.all, ...SHEETS], CLOCK("", "", ["minutes", "seconds"]));
+    await page.evaluate(async () => {
+      const { countTo } = await import("@abgin/ui/countdown");
+      countTo(document.querySelector<HTMLElement>("#clock")!, new Date(Date.now() + 90_000));
+    });
+    expect(Object.values(await shown(page)).map((u) => u.words)).toEqual(["1", "30"]);
+    await page.evaluate(async () => {
+      const { countFrom } = await import("@abgin/ui/countdown");
+      countFrom(document.querySelector<HTMLElement>("#clock")!, new Date(Date.now() - 5000).toISOString());
+    });
+    await expect(page.locator("#clock .countdown-text").last()).toHaveText("5");
+    // A new moment in the attribute starts it again, too.
+    await page.locator("#clock").evaluate((clock) => {
+      clock.removeAttribute("data-countdown-from");
+      clock.dataset["countdownTo"] = new Date(Date.now() + 61_000).toISOString();
+    });
+    await expect(page.locator("#clock .countdown-text").first()).toHaveText("1");
+    await expect(page.locator("#clock .countdown-text").last()).toHaveText("1");
+  });
+
+  test("a tab that slept shows the right time as soon as it is seen again", async ({ page }) => {
+    await open(page, [CSS.all, ...SHEETS], CLOCK(LATER));
+    await mount(page);
+    // The clock jumps an hour on, with no timer run, as for a tab or a computer that slept.
+    await page.clock.setSystemTime(NOW.getTime() + 3600_000 + 8000);
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    expect(Object.values(await shown(page)).map((u) => u.words)).toEqual(["2", "4", "17", "34"]);
+  });
+
   test("a screen reader hears a timer with its name and the numbers in words, never the wheels", async ({ page }) => {
     await open(page, [CSS.all, ...SHEETS], CLOCK(LATER));
     await mount(page);
     await expect(page.getByRole("timer", { name: "The sale ends in" })).toBeVisible();
     await expect(page.getByRole("timer")).toHaveAccessibleName("The sale ends in");
+    // A timer is read when asked, not every second.
+    await expect(page.getByRole("timer")).toHaveAttribute("aria-live", "off");
     for (const wheel of await page.locator(".countdown-digit").all())
       await expect(wheel).toHaveAttribute("aria-hidden", "true");
     const tree = await page.getByRole("timer").ariaSnapshot();
@@ -203,4 +268,28 @@ test.describe("countdown", () => {
         const contrast = await wordContrast(page, ".countdown-digit, .countdown-label");
         for (const [name, ratio] of Object.entries(contrast)) expect(ratio, name).toBeGreaterThanOrEqual(4.5);
       });
+});
+
+test.describe("countdown to a date without a zone", () => {
+  // Berlin: summer time starts on 28 March 2027 at 02:00, so that day has 23 hours.
+  test.use({ timezoneId: "Europe/Berlin" });
+  /** Midnight of 27 March 2027 in Berlin. */
+  const MIDNIGHT = new Date("2027-03-26T23:00:00Z");
+  test.beforeEach(async ({ page }) => {
+    await page.clock.install({ time: MIDNIGHT.getTime() - 60_000 });
+    await page.clock.pauseAt(MIDNIGHT);
+  });
+
+  test("a date and time without a zone is the time on the reader's clock", async ({ page }) => {
+    await open(page, [CSS.all, ...SHEETS], CLOCK("2027-03-27T12:30"));
+    await mount(page);
+    expect(Object.values(await shown(page)).map((u) => u.words)).toEqual(["0", "12", "30", "0"]);
+  });
+
+  test("a date alone is the reader's midnight, and a day of summer time still counts as one day", async ({ page }) => {
+    // From midnight to midnight two days later: 47 hours, as the clocks go forward in between.
+    await open(page, [CSS.all, ...SHEETS], CLOCK("2027-03-29"));
+    await mount(page);
+    expect(Object.values(await shown(page)).map((u) => u.words)).toEqual(["2", "0", "0", "0"]);
+  });
 });
