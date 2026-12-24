@@ -302,6 +302,7 @@ fail when a component has neither the classes nor a reason.
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
+| spinner-kinds | They are kinds of a spinner and take its colors, such as spinner-primary. | They are kinds of a spinner and take its sizes, such as spinner-lg. |
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
@@ -1046,6 +1047,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Toast | `toast`, `toast-region`, `toast-body` | live region | Required | overlay | color, size | Required |
 | Progress | `progress` | `<progress>` | None | none | color, size | Required |
 | Spinner | `spinner` | decorative element inside an `aria-busy` region | None | none | color, size | Required |
+| Spinner kinds | `spinner-dots`, `spinner-bars`, `spinner-pulse`, `spinner-orbit`, `spinner-morph` | a `spinner` element | None | none | none | Implemented optional |
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |

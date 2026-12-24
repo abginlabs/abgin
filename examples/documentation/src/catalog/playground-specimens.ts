@@ -1967,6 +1967,32 @@ ${SCROLL}`,
   <span>Loading results</span>
 </div>`,
   },
+  "spinner-kinds": {
+    // The six kinds side by side, the ring first; a row in each size; and two in buttons, where they take its color.
+    hint: "The ring, then dots, bars, pulse, orbit and morph. Each takes the sizes and colors of the spinner.",
+    html: `<div class="stack" aria-busy="true">
+  <span class="visually-hidden">Loading</span>
+  <span class="stack stack-horizontal"><span class="spinner" aria-hidden="true"></span><span class="spinner spinner-dots" aria-hidden="true"></span><span class="spinner spinner-bars" aria-hidden="true"></span><span class="spinner spinner-pulse" aria-hidden="true"></span><span class="spinner spinner-orbit" aria-hidden="true"></span><span class="spinner spinner-morph" aria-hidden="true"></span></span>
+  <span class="stack stack-horizontal"><span class="spinner spinner-primary" aria-hidden="true"></span><span class="spinner spinner-dots spinner-primary" aria-hidden="true"></span><span class="spinner spinner-bars spinner-primary" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-primary" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-primary" aria-hidden="true"></span><span class="spinner spinner-morph spinner-primary" aria-hidden="true"></span></span>
+  <span class="stack stack-horizontal">
+    <button type="button" class="btn btn-primary"><span class="spinner spinner-dots" aria-hidden="true"></span><span>Sending</span></button>
+    <button type="button" class="btn"><span class="spinner spinner-orbit spinner-sm" aria-hidden="true"></span><span>Saving</span></button>
+  </span>
+</div>`,
+    kinds: {
+      sizes: {
+        title: "Sizes",
+        about: "Every kind in every size, from xs to xl. The smallest still reads as its kind.",
+        html: `<div class="stack" aria-hidden="true">
+  <span class="stack stack-horizontal"><span class="spinner spinner-xs" aria-hidden="true"></span><span class="spinner spinner-dots spinner-xs" aria-hidden="true"></span><span class="spinner spinner-bars spinner-xs" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-xs" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-xs" aria-hidden="true"></span><span class="spinner spinner-morph spinner-xs" aria-hidden="true"></span></span>
+  <span class="stack stack-horizontal"><span class="spinner spinner-sm" aria-hidden="true"></span><span class="spinner spinner-dots spinner-sm" aria-hidden="true"></span><span class="spinner spinner-bars spinner-sm" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-sm" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-sm" aria-hidden="true"></span><span class="spinner spinner-morph spinner-sm" aria-hidden="true"></span></span>
+  <span class="stack stack-horizontal"><span class="spinner spinner-md" aria-hidden="true"></span><span class="spinner spinner-dots spinner-md" aria-hidden="true"></span><span class="spinner spinner-bars spinner-md" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-md" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-md" aria-hidden="true"></span><span class="spinner spinner-morph spinner-md" aria-hidden="true"></span></span>
+  <span class="stack stack-horizontal"><span class="spinner spinner-lg" aria-hidden="true"></span><span class="spinner spinner-dots spinner-lg" aria-hidden="true"></span><span class="spinner spinner-bars spinner-lg" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-lg" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-lg" aria-hidden="true"></span><span class="spinner spinner-morph spinner-lg" aria-hidden="true"></span></span>
+  <span class="stack stack-horizontal"><span class="spinner spinner-xl" aria-hidden="true"></span><span class="spinner spinner-dots spinner-xl" aria-hidden="true"></span><span class="spinner spinner-bars spinner-xl" aria-hidden="true"></span><span class="spinner spinner-pulse spinner-xl" aria-hidden="true"></span><span class="spinner spinner-orbit spinner-xl" aria-hidden="true"></span><span class="spinner spinner-morph spinner-xl" aria-hidden="true"></span></span>
+</div>`,
+      },
+    },
+  },
   stack: {
     layout: "fill",
     hint: "Pick horizontal for a row. The spacer pushes Save to the far end.",
