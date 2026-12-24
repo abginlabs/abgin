@@ -364,26 +364,30 @@ for (const dir of ["ltr", "rtl"] as const)
     expect(Math.abs((await box(page, "#r0 > td:nth-child(4)")).x - middle)).toBeGreaterThan(150);
     expect((await box(page, "#t thead")).y).toBeCloseTo(head.y, 0);
     expect((await box(page, "#t tfoot")).y).toBeCloseTo(foot.y, 0);
-    // The columns pass under the ones that stay: nothing of them shows through. Looked at in the last row that is in
-    // view between the titles and the totals, measured on the page, since a classic scrollbar (WebKit) shows less.
+    // The columns pass under the ones that stay: nothing of them shows through. Looked at in the last row that shows at
+    // least half of its title between the titles and the totals, in the middle of what shows of it: a row can stand half
+    // under the totals, and its own middle then falls on their edge. Measured on the page, since a classic scrollbar
+    // (WebKit) shows less.
     expect(
       await page.locator("#t").evaluate((table) => {
         const head = table.querySelector("thead")!.getBoundingClientRect().bottom;
         const foot = table.querySelector("tfoot")!.getBoundingClientRect().top;
-        const middle = (r: DOMRect): number => r.top + r.height / 2;
+        const shown = (r: DOMRect): [number, number] => [Math.max(r.top, head), Math.min(r.bottom, foot)];
         const cell = [...table.querySelectorAll<HTMLElement>("tbody > tr > th")]
           .filter((th) => {
-            const m = middle(th.getBoundingClientRect());
-            return m > head && m < foot;
+            const r = th.getBoundingClientRect();
+            const [top, bottom] = shown(r);
+            return bottom - top >= r.height / 2;
           })
           .at(-1);
         if (!cell) return "no row in view";
         const r = cell.getBoundingClientRect();
-        const top = document.elementFromPoint((r.left + r.right) / 2, middle(r));
+        const [top, bottom] = shown(r);
+        const over = document.elementFromPoint((r.left + r.right) / 2, (top + bottom) / 2);
         // On a failure the message names what lies on the cell and where the cell, the titles and the totals are.
-        return cell.contains(top)
+        return cell.contains(over)
           ? cell.parentElement!.id
-          : `covered by <${top?.localName} class="${top?.className}"> in ${top?.closest("tr")?.id || top?.closest("thead, tfoot")?.localName}, cell ${[r.left, r.right, r.top, r.bottom].map(Math.round).join(" ")}, titles end ${Math.round(head)}, totals start ${Math.round(foot)}`;
+          : `covered by <${over?.localName} class="${over?.className}"> in ${over?.closest("tr")?.id || over?.closest("thead, tfoot")?.localName}, cell ${[r.left, r.right, r.top, r.bottom].map(Math.round).join(" ")}, titles end ${Math.round(head)}, totals start ${Math.round(foot)}`;
       }),
     ).toMatch(/^r\d+$/);
   });
