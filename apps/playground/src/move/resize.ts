@@ -296,6 +296,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       const box = settleSize(grab.item, grab.from, target, grab.others, grab.keepShape, grab.grip.y === -1);
       grab.now = box;
       show(grab.item, box);
+      outline(grab.item, box, grab.others);
       if (snap) {
         const same = (a: number, b: number): boolean => Math.abs(a - b) < 0.5;
         snap.show(
@@ -308,8 +309,21 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       }
     }
 
+    /** In Settle and Swap: while a size covers a neighbor, an outline shows where it will land, or that it can't. */
+    function outline(item: MoveItem, box: Box, others: readonly Box[]): void {
+      const rule = ctrl.rule();
+      const { bounds, gap } = ctrl.room();
+      if ((rule !== "settle" && rule !== "swap") || !others.some((o) => overlaps(box, o, gap))) {
+        ctrl.outline(item, null);
+        return;
+      }
+      const free = nearestFree([box], others, bounds, gap);
+      ctrl.outline(item, free ? moved(box, free[0], free[1]) : box, Boolean(free));
+    }
+
     function finish(grab: Grab, keep: boolean): void {
       grabs.delete(grab.id);
+      ctrl.outline(grab.item, null);
       ctrl.hooks.snap?.hide();
       grab.resume();
       const item = grab.item;
