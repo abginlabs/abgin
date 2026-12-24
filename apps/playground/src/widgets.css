@@ -1,0 +1,64 @@
+/* The widgets page. It lays out its own frame only: the widgets bring their own look, and the app brings the grid. */
+@import "./gallery-styles.css";
+@import "@abgin/widgets/base.css";
+@import "@abgin/widgets/materials/glass.css";
+@import "@abgin/widgets/materials/clay.css";
+@import "@abgin/widgets/materials/jelly.css";
+@import "@abgin/widgets/materials/skeuo.css";
+@import "@abgin/widgets/materials/neumorphism.css";
+@import "@abgin/widgets/analog-clock.css";
+
+body {
+  margin: 0;
+}
+
+.w-dials {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+  min-inline-size: 0;
+}
+
+.w-dials > * {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.w-main {
+  display: grid;
+  gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  inline-size: min(100%, 78rem);
+  margin-inline: auto;
+  padding: var(--ab-gap-section) var(--ab-gap-group) var(--ab-gap-page);
+}
+
+.w-block {
+  display: grid;
+  gap: var(--ab-gap-group);
+  min-inline-size: 0;
+}
+
+.w-block h2 {
+  margin: 0;
+  font: var(--ab-type-title-3-weight) var(--ab-type-title-3-size) / var(--ab-type-title-3-leading) var(--ab-font-sans);
+}
+
+.w-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--ab-gap-group);
+  align-items: start;
+  grid-auto-flow: dense;
+}
+
+.w-row > :is(.widget-m, .widget-l) {
+  grid-column: span 2;
+}
+
+@media (width < 26rem) {
+  .w-row > :is(.widget-m, .widget-l) {
+    grid-column: 1 / -1;
+  }
+}

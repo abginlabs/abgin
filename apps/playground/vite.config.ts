@@ -40,6 +40,7 @@ export default defineConfig({
         theme: resolve(import.meta.dirname, "theme.html"),
         typography: resolve(import.meta.dirname, "typography.html"),
         move: resolve(import.meta.dirname, "move.html"),
+        widgets: resolve(import.meta.dirname, "widgets.html"),
       },
     },
   },
