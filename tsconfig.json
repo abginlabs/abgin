@@ -8,6 +8,7 @@
     { "path": "./packages/ui" },
     { "path": "./packages/glass" },
     { "path": "./packages/styles" },
+    { "path": "./packages/widgets" },
     { "path": "./packages/abgin" },
     { "path": "./packages/tailwind" }
   ]

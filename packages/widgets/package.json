@@ -1,0 +1,56 @@
+{
+  "name": "@abgin/widgets",
+  "version": "0.4.1",
+  "description": "Phone-style widgets for admin panels and web apps, built on Abgin: one shared parent, and one small file for each widget you use.",
+  "keywords": [
+    "abgin",
+    "widgets",
+    "dashboard",
+    "admin-panel",
+    "clock",
+    "css"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/widgets#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/widgets"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./analog-clock": {
+      "types": "./dist/analog-clock.d.ts",
+      "default": "./dist/analog-clock.js"
+    },
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "dependencies": {
+    "@abgin/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@abgin/css": "workspace:*",
+    "lightningcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

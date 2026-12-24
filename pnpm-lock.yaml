@@ -301,6 +301,9 @@ importers:
       '@abgin/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@abgin/widgets':
+        specifier: workspace:*
+        version: link:../../packages/widgets
     devDependencies:
       '@hugeicons/core-free-icons':
         specifier: 4.5.1
@@ -448,6 +451,22 @@ importers:
         specifier: workspace:*
         version: link:../core
     devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/widgets:
+    dependencies:
+      '@abgin/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@abgin/css':
+        specifier: workspace:*
+        version: link:../css
+      lightningcss:
+        specifier: 'catalog:'
+        version: 1.33.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

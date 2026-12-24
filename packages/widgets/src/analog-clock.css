@@ -1,0 +1,225 @@
+/* Analog clock. Only its own look is here; the frame, the colors, the materials and the sizes come from base.css.
+   Every rule starts at .widget-analog-clock, so a part may have a short name and never meets another widget's.
+
+   To change it, set any of these on the widget, or write CSS of your own for its parts:
+     --ab-clock-face    the dial                  --ab-clock-hand    the hour and the minute hand
+     --ab-clock-mark    the marks and numbers     --ab-clock-second  the second hand
+     --ab-clock-width   how thick the hands are; 1 is normal */
+@layer abgin.components {
+  .widget-analog-clock {
+    --ab-clock-face: color-mix(in oklab, var(--ab-color-base-content) 7%, transparent);
+    --ab-clock-mark: var(--ab-color-base-content);
+    --ab-clock-hand: var(--ab-color-base-content);
+    --ab-clock-second: var(--ab-color-primary);
+    --ab-clock-width: 1;
+    --ab-private-clock-room: calc(6cqmin + var(--ab-widget-lip, 0px));
+    --ab-private-clock-size: calc(100cqmin - 2 * var(--ab-private-clock-room));
+
+    .widget-body {
+      display: grid;
+      place-content: center;
+      gap: 0;
+      padding: var(--ab-private-clock-room);
+    }
+
+    .widget-dial {
+      position: relative;
+      inline-size: var(--ab-private-clock-size);
+      block-size: var(--ab-private-clock-size);
+      border-radius: 50%;
+      background: var(--ab-clock-face);
+      box-shadow: var(--ab-widget-well, var(--ab-surface-well-shadow, none));
+      font-size: calc(var(--ab-private-clock-size) * 0.12);
+      /* A clock runs the same way in every language. */
+      direction: ltr;
+    }
+
+    /* A full dial: the color of the words fills it, and the widget's color draws on it. */
+    .widget-dial-solid {
+      --ab-clock-face: var(--ab-color-base-content);
+      --ab-clock-mark: var(--ab-color-base-100);
+      --ab-clock-hand: var(--ab-color-base-100);
+      --ab-clock-second: color-mix(in oklab, var(--ab-color-base-100) 72%, var(--ab-color-base-content));
+    }
+
+    /* Twelve marks, the quarters longer. One small drawing used as a stencil, so they take any color. */
+    .widget-dial::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ab-clock-mark);
+      mask: var(--ab-private-clock-marks) center / 100% 100% no-repeat;
+
+      --ab-private-clock-marks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' stroke='%23000' stroke-linecap='round' stroke-width='2'%3E%3Cpath stroke-width='3.2' d='M50 7v7M50 86v7M7 50h7M86 50h7'/%3E%3Cpath d='M71.5 12.8l-2.5 4.3M87.2 28.5l-4.3 2.5M87.2 71.5l-4.3-2.5M71.5 87.2l-2.5-4.3M28.5 87.2l2.5-4.3M12.8 71.5l4.3-2.5M12.8 28.5l4.3 2.5M28.5 12.8l2.5 4.3'/%3E%3C/svg%3E");
+    }
+
+    &[data-face="dots"] .widget-dial::before {
+      --ab-private-clock-marks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' stroke='%23000' stroke-linecap='round' stroke-width='3'%3E%3Cpath stroke-width='6' d='M50 10h0M50 90h0M10 50h0M90 50h0'/%3E%3Cpath d='M70 15.4h0M84.6 30h0M84.6 70h0M70 84.6h0M30 84.6h0M15.4 70h0M15.4 30h0M30 15.4h0'/%3E%3C/svg%3E");
+    }
+
+    &:is([data-face="numbers"], [data-face="roman"], [data-face="none"]) .widget-dial::before {
+      content: none;
+    }
+
+    /* The script writes the numbers, in the language of the page. */
+    .widget-dial-numbers {
+      position: absolute;
+      inset: 0;
+      color: var(--ab-clock-mark);
+    }
+
+    .widget-dial-numbers b {
+      position: absolute;
+      inset-block-start: calc(50% - 39% * cos(var(--ab-private-clock-hour) * 30deg));
+      inset-inline-start: calc(50% + 39% * sin(var(--ab-private-clock-hour) * 30deg));
+      translate: -50% -50%;
+      font-size: max(var(--ab-text-min), 1em);
+      font-weight: var(--ab-weight-semibold);
+      line-height: 1;
+    }
+
+    &[data-face="roman"] .widget-dial-numbers b {
+      font-size: max(var(--ab-text-min), 0.72em);
+    }
+
+    /* The hands. The script gives one number, the seconds of the day; without it they rest at ten past ten. */
+    .widget-hand {
+      --ab-private-hand-turn: 43200;
+      --ab-private-hand-long: 27%;
+      --ab-private-hand-wide: 5.4%;
+      position: absolute;
+      inset-block-end: 50%;
+      inset-inline-start: calc(50% - var(--ab-private-hand-wide) * var(--ab-clock-width) / 2);
+      inline-size: calc(var(--ab-private-hand-wide) * var(--ab-clock-width));
+      block-size: var(--ab-private-hand-long);
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-clock-hand);
+      transform-origin: 50% 100%;
+      rotate: calc(var(--ab-clock-time, 36600) / var(--ab-private-hand-turn) * 1turn);
+      transition: rotate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    }
+
+    .widget-hand-minute {
+      --ab-private-hand-turn: 3600;
+      --ab-private-hand-long: 40%;
+      --ab-private-hand-wide: 4%;
+    }
+
+    /* Numbers sit further in than marks, so the long hand stops before them. */
+    &:is([data-face="numbers"], [data-face="roman"]) .widget-hand-minute {
+      --ab-private-hand-long: 33%;
+    }
+
+    .widget-hand-second {
+      --ab-private-hand-turn: 60;
+      --ab-private-hand-long: 43%;
+      --ab-private-hand-wide: 1.6%;
+      background: var(--ab-clock-second);
+    }
+
+    /* The tail of the second hand, and the cap over the middle. */
+    .widget-hand-second::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      block-size: 22%;
+      border-radius: inherit;
+      background: inherit;
+    }
+
+    .widget-dial::after {
+      content: "";
+      position: absolute;
+      inset: 46%;
+      border-radius: 50%;
+      background: var(--ab-clock-second);
+      box-shadow: 0 0 0 calc(var(--ab-private-clock-size) * 0.012) var(--ab-clock-hand);
+    }
+
+    /* The first time, and after a pause: to their place at once. */
+    .widget-dial[data-jump] .widget-hand {
+      transition: none;
+    }
+
+    .widget-value small {
+      margin-inline-start: var(--ab-gap-tight);
+      font-size: 0.42em;
+      font-weight: var(--ab-weight-semibold);
+      letter-spacing: 0;
+    }
+
+    &[data-state="loading"] .widget-dial > *,
+    &[data-state="loading"] .widget-dial::before,
+    &[data-state="loading"] .widget-dial::after {
+      visibility: hidden;
+    }
+
+    /* Small: only the dial. The name stays for a screen reader. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: clip;
+        clip-path: inset(50%);
+      }
+    }
+
+    /* Medium: the dial, and the time in words beside it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: 1fr auto auto auto 1fr / auto minmax(0, 1fr);
+        place-content: stretch;
+        gap: var(--ab-gap-tight) var(--ab-gap-group);
+      }
+
+      .widget-dial {
+        grid-area: 1 / 1 / -1;
+        align-self: center;
+      }
+
+      .widget-title {
+        grid-area: 2 / 2;
+      }
+
+      .widget-value {
+        grid-area: 3 / 2;
+        font-size: clamp(1.75rem, 11cqi, 3.5rem);
+      }
+
+      .widget-note {
+        grid-area: 4 / 2;
+      }
+    }
+
+    /* Large: a big dial, with the words below it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body {
+        --ab-private-clock-size: min(100cqi - 2 * var(--ab-inset), 100cqb - 2 * var(--ab-inset) - 4.25rem);
+        grid-template: 1fr auto auto / minmax(0, 1fr) auto;
+        place-content: stretch;
+        gap: var(--ab-gap-tight) var(--ab-gap-group);
+        padding: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+      }
+
+      .widget-dial {
+        grid-area: 1 / 1 / auto / -1;
+        place-self: start center;
+      }
+
+      .widget-title {
+        grid-area: 2 / 1;
+      }
+
+      .widget-note {
+        grid-area: 3 / 1;
+      }
+
+      .widget-value {
+        grid-area: 2 / 2 / span 2;
+        align-self: center;
+        font-size: 2.25rem;
+      }
+    }
+  }
+}
