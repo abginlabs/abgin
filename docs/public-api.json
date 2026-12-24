@@ -1784,7 +1784,8 @@
       "input-group-check",
       "input-group-grow",
       "input-reveal",
-      "input-rules"
+      "input-rules",
+      "input-strength"
     ],
     "join": [
       "join",
