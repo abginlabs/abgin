@@ -14,6 +14,14 @@ how one looks. The owner approved it; until the move is done, parts of the code 
 Follow [adding or changing a component](docs/spec/COMPONENT_STANDARD.md#adding-or-changing-a-component), the steps in
 order and which of them a check enforces. For a style, follow [writing a style](docs/WRITING_A_STYLE.md).
 
+## Components inside components
+
+When a component needs something Abgin already has, it uses that component: a `btn`, an `indicator-item`, a `kbd`, an
+`avatar`, a `progress`. It may place it and size it, but it never draws its own. Where there is no element to use (the
+ring of a busy button, drawn in its `::before`), it takes the drawing from one shared file in `packages/css/src/shared`,
+as the field looks and the panel do. A component whose script writes another component lists it in `requires` in its
+JSON. See [one main action](docs/spec/COMPONENT_STANDARD.md#210-one-main-action), point 7.
+
 ## Colors are oklch()
 
 Every color Abgin writes, keeps, makes, shows or exports is `oklch()`, in code, tokens, styles, theme files, the
