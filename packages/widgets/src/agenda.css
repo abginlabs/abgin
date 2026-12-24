@@ -1,0 +1,74 @@
+/* Agenda: today, and what comes next. Small shows the date and the next event, medium and large a list of them. The one
+   that is on now has aria-current="time".
+
+   To change it, set on an event:
+     --ab-agenda-color   the color of its line, such as the calendar it is from */
+@layer abgin.components {
+  .widget-agenda {
+    .widget-title {
+      color: var(--ab-text-primary, inherit);
+    }
+
+    .widget-value {
+      line-height: 1;
+    }
+
+    .widget-detail {
+      display: flex;
+      gap: var(--ab-gap-related);
+    }
+
+    .widget-rows > * {
+      --ab-private-agenda-color: var(--ab-agenda-color, var(--ab-color-primary));
+      display: grid;
+      align-content: center;
+      min-block-size: 2.375rem;
+      padding-inline-start: calc(0.25rem + var(--ab-gap-related));
+      background: linear-gradient(var(--ab-private-agenda-color) 0 0) 0 50% / 0.25rem 2rem no-repeat;
+      line-height: var(--ab-leading-tight);
+    }
+
+    .widget-rows > *:dir(rtl) {
+      background-position-x: 100%;
+    }
+
+    .widget-rows > * > * {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows time {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    .widget-rows > [aria-current="time"] {
+      border-start-end-radius: var(--ab-radius-indicator);
+      border-end-end-radius: var(--ab-radius-indicator);
+      background-color: var(
+        --ab-widget-plate,
+        color-mix(in oklab, var(--ab-private-agenda-color) 9%, var(--ab-color-base-100))
+      );
+      background-size: 0.25rem 100%;
+    }
+
+    /* A date needs less room than what is on it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      > .widget-body:has(> .widget-detail) {
+        grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr);
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-detail {
+        max-block-size: 2.375rem;
+        margin-block-start: auto;
+      }
+    }
+  }
+}

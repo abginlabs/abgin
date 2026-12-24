@@ -13,6 +13,7 @@
      --ab-widget-bg     a background of your own, on the color
    and a drawing may read, to be made of the widget's own colors:
      --ab-widget-tone, --ab-widget-tone-2, --ab-widget-tone-3, --ab-widget-line
+   and quiet words, such as a time beside a name, take --ab-widget-quiet, which reads on every color.
 
    A material (materials/jelly.css and the others) fills these for a colored widget:
      --ab-widget-gloss  light and shade over the color or the picture, under the words
@@ -74,7 +75,7 @@
   .widget {
     --ab-card-radius: calc(var(--ab-radius-container) * 1.5);
     container: ab-widget / size;
-    --ab-private-widget-quiet: var(--ab-color-muted);
+    --ab-widget-quiet: var(--ab-color-muted);
     position: relative;
     isolation: isolate;
     overflow: clip;
@@ -123,7 +124,7 @@
   }
 
   .widget-value {
-    font-size: clamp(2rem, 21cqi, 3.25rem);
+    font-size: clamp(1.75rem, 19cqi, 3.25rem);
     font-weight: var(--ab-weight-bold);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.035em;
@@ -136,15 +137,47 @@
     align-items: center;
     gap: var(--ab-gap-tight);
     margin-block-start: auto;
-    color: var(--ab-private-widget-quiet);
+    color: var(--ab-widget-quiet);
     font-size: max(0.8125rem, var(--ab-text-min));
     font-weight: var(--ab-weight-medium);
+  }
+
+  .widget-note .badge {
+    flex: none;
+    /* +12% keeps its sign in front in a right-to-left page. */
+    unicode-bidi: plaintext;
   }
 
   .widget-note svg {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
+  }
+
+  /* Rows, such as the items of a list. As many show as fit, whole ones only, at any height: the next ones would start a
+     second column, outside. A row that takes the focus there comes into sight. */
+  .widget-rows {
+    display: flex;
+    flex: 1 1 0;
+    flex-flow: column wrap;
+    align-content: flex-start;
+    /* Far enough that the shadow of what is outside stays outside. */
+    column-gap: var(--ab-gap-group);
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    font-size: var(--ab-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .widget-rows > * {
+    box-sizing: border-box;
+    flex: 1 0 auto;
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+    max-block-size: 3.5rem;
   }
 
   .widget-art {
@@ -180,6 +213,44 @@
     }
     .widget-note {
       font-size: var(--ab-text-sm);
+    }
+  }
+
+  /* A summary (the title, the value, the note) and its details, in one part with this class. Small shows the summary
+     only, medium puts the details beside it, large puts them below. */
+  @container ab-widget (inline-size < 17rem) {
+    .widget-detail {
+      display: none;
+    }
+  }
+
+  @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+    .widget-body:has(> .widget-detail) {
+      display: grid;
+      grid-template: auto auto 1fr / minmax(min-content, 1fr) minmax(0, 1fr);
+      column-gap: var(--ab-gap-group);
+    }
+    .widget-body > :not(.widget-detail, .widget-art) {
+      grid-column: 1;
+    }
+    .widget-body > .widget-detail {
+      grid-area: 1 / 2 / 4;
+    }
+    .widget-body:has(> .widget-detail) > .widget-note {
+      align-self: end;
+    }
+    .widget-body:has(> .widget-detail) > .widget-value {
+      font-size: clamp(2rem, 9.5cqi, 3rem);
+    }
+  }
+
+  @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+    .widget-body > .widget-detail {
+      flex: 1 1 0;
+      margin-block-start: var(--ab-gap-group);
+    }
+    .widget-body:has(> .widget-detail) > .widget-note {
+      margin-block-start: 0;
     }
   }
 
@@ -265,7 +336,7 @@
       --ab-color-base-300: color-mix(in oklab, var(--ab-private-widget-ink) 18%, var(--ab-widget-tone));
       --ab-color-base-content: var(--ab-private-widget-ink);
       --ab-color-muted: var(--ab-private-widget-ink);
-      --ab-private-widget-quiet: var(--ab-private-widget-ink);
+      --ab-widget-quiet: var(--ab-private-widget-ink);
       --ab-color-border: color-mix(in oklab, var(--ab-private-widget-ink) 14%, var(--ab-widget-tone));
       --ab-color-border-strong: color-mix(in oklab, var(--ab-private-widget-ink) 34%, var(--ab-widget-tone));
       --ab-color-separator: color-mix(in oklab, var(--ab-private-widget-ink) 18%, transparent);
@@ -277,7 +348,31 @@
       --ab-color-success: var(--ab-private-widget-ink);
       --ab-color-warning: var(--ab-private-widget-ink);
       --ab-color-error: var(--ab-private-widget-ink);
+      /* A plate under words, such as a badge or initials: a step away from the ink, so the words read better on it. */
+      --ab-widget-plate: oklch(
+        from var(--ab-widget-tone) calc(l - 0.1 + var(--ab-private-widget-light) * 0.19) calc(c * 0.85) h
+      );
       color: var(--ab-color-base-content);
+    }
+
+    /* The styles paint badges and initials for a light or a dark page, not for any color. Here they are plates of the
+       widget's own color; set --ab-widget-plate to change them. Only the slots are forced, so your own color or
+       background on a badge still wins. */
+    .widget[data-theme="tint"] .badge {
+      --ab-badge-fill: var(--ab-widget-plate) !important;
+      --ab-badge-fg: var(--ab-private-widget-ink) !important;
+      --ab-badge-border: transparent !important;
+      --ab-badge-face: none !important;
+      --ab-badge-soft-face: none !important;
+      --ab-badge-depth: none !important;
+      --ab-badge-ink-shadow: none !important;
+    }
+    .widget[data-theme="tint"] .avatar {
+      --ab-avatar-fill: var(--ab-widget-plate) !important;
+      --ab-avatar-ink: var(--ab-private-widget-ink) !important;
+      --ab-avatar-face: none !important;
+      --ab-avatar-depth: none !important;
+      --ab-avatar-ink-shadow: none !important;
     }
 
     /* The color is a layer of its own on the frame, and --ab-widget-bg (a gradient or a picture) lies on the color.
@@ -373,7 +468,7 @@
   .widget-message svg {
     inline-size: 1.75rem;
     block-size: 1.75rem;
-    color: var(--ab-private-widget-quiet);
+    color: var(--ab-widget-quiet);
   }
   .widget[data-state="old"] .widget-stamp {
     display: flex;
@@ -392,7 +487,21 @@
     animation: ab-skeleton calc(var(--ab-duration-loop) * 2 * var(--ab-motion-scale)) linear infinite;
   }
 
-  .widget[data-state="loading"] :is(.widget-value, .widget-note) * {
+  .widget[data-state="loading"] :is(.widget-value, .widget-note, .widget-rows > *) * {
+    visibility: hidden;
+  }
+
+  .widget[data-state="loading"] .widget-rows > * {
+    background: linear-gradient(color-mix(in oklab, var(--ab-color-base-content) 12%, transparent) 0 0) 0 50% / 100%
+      1rem no-repeat !important;
+  }
+
+  .widget[data-state="loading"] .widget-detail:not(.widget-rows) {
+    border-radius: var(--ab-radius-indicator);
+    background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+  }
+
+  .widget[data-state="loading"] .widget-detail:not(.widget-rows) > * {
     visibility: hidden;
   }
 

@@ -1,0 +1,156 @@
+/* Weather: now, the next hours, the next days. Small shows now, medium adds the hours, large the days with their low
+   and high on one scale.
+
+   With data-theme="tint", data-sky colors it like the sky: clear, clouds, rain, snow, storm or night. Your own
+   --ab-widget-color, or a rule of yours, wins.
+
+   On the bar of a day, from 0 to 1 on the scale of the week:
+     --ab-weather-low, --ab-weather-high */
+@layer abgin.components {
+  .widget-weather {
+    &[data-sky="clear"] {
+      --ab-widget-color: oklch(58% 0.15 245);
+      --ab-widget-turn: -30;
+    }
+    &[data-sky="clouds"] {
+      --ab-widget-color: oklch(52% 0.05 245);
+      --ab-widget-turn: 25;
+    }
+    &[data-sky="rain"] {
+      --ab-widget-color: oklch(42% 0.07 250);
+      --ab-widget-turn: -35;
+    }
+    &[data-sky="snow"] {
+      --ab-widget-color: oklch(90% 0.035 235);
+      --ab-widget-turn: 45;
+    }
+    &[data-sky="storm"] {
+      --ab-widget-color: oklch(36% 0.08 285);
+      --ab-widget-turn: -40;
+    }
+    &[data-sky="night"] {
+      --ab-widget-color: oklch(30% 0.08 270);
+      --ab-widget-turn: 35;
+    }
+
+    .widget-value {
+      font-weight: var(--ab-weight-medium);
+    }
+
+    .widget-sky {
+      position: absolute;
+      inset-block-start: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+      inset-inline-end: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+
+    &[data-state="loading"] .widget-sky {
+      visibility: hidden;
+    }
+
+    .widget-hours {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      list-style: none;
+      font-size: var(--ab-text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .widget-hours > * {
+      display: grid;
+      justify-items: center;
+      gap: var(--ab-gap-related);
+    }
+
+    .widget-hours time {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    :is(.widget-hours, .widget-days) svg {
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+    }
+
+    .widget-hours b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-days {
+      display: none;
+    }
+
+    .widget-days > * {
+      display: grid;
+      grid-template-columns: 2.75rem 1.375rem 2rem minmax(0, 1fr) 2rem;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      min-block-size: 1.875rem;
+    }
+
+    .widget-days span {
+      color: var(--ab-widget-quiet);
+      text-align: end;
+    }
+
+    .widget-days b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-days b:last-child {
+      text-align: end;
+    }
+
+    /* The bar of a day: the week's scale, and the part of it from the low to the high. */
+    .widget-days i {
+      position: relative;
+      block-size: 0.25rem;
+      border-radius: var(--ab-radius-pill);
+      background: color-mix(in oklab, var(--ab-color-base-content) 16%, transparent);
+    }
+
+    .widget-days i::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc(var(--ab-weather-low, 0) * 100%) calc((1 - var(--ab-weather-high, 1)) * 100%);
+      border-radius: inherit;
+      background: var(--ab-color-primary);
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-hours {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-sky {
+        display: none;
+      }
+
+      > .widget-body:has(> .widget-detail) {
+        grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-sky {
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+      }
+
+      .widget-body > .widget-hours {
+        flex: none;
+      }
+
+      .widget-days {
+        display: flex;
+        margin-block-start: var(--ab-gap-related);
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 // Widgets (docs/widgets/README.md, @abgin/widgets): the parent and the analog clock. The clock shows the time of its
 // zone in the language of the page, all widgets share one timer that rests when nothing is seen, a widget that comes
 // later starts by itself, one that leaves cleans up, and the words stay readable in every style, color and gradient.
+// The widgets without a script are in widgets-static.e2e.ts.
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";

@@ -1,0 +1,32 @@
+/* Number: one value and how it changed. Medium and large also say where it comes from, in rows of a name, a bar and a
+   value; the bars show in large. */
+@layer abgin.components {
+  .widget-number {
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+      text-align: end;
+    }
+
+    .widget-rows .meter {
+      display: none;
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows > * {
+        grid-template-columns: 5.5rem minmax(0, 1fr) minmax(3.5rem, auto);
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-rows .meter {
+        display: block;
+      }
+    }
+  }
+}

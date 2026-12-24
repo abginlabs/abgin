@@ -4,6 +4,7 @@
 import { start } from "@abgin/widgets";
 import { analogClock } from "@abgin/widgets/analog-clock";
 import { DESIGNS, THEMES } from "./gallery-shared.ts";
+import { SPECIMENS, type Look } from "./widget-specimens.ts";
 
 interface Clock {
   readonly name: string;
@@ -34,9 +35,32 @@ function clock({ name, zone, classes = "widget-s", face, color, turn, attributes
   </article>`;
 }
 
+const { number, goal, list, agenda, "service-status": serviceStatus, weather } = SPECIMENS;
+const SIZES = ["s", "m", "l"] as const;
+/** One widget in its three sizes. */
+const sizes = (widget: (look: Look) => string, look: Omit<Look, "size"> = {}): string[] =>
+  SIZES.map((size) => widget({ size, ...look }));
+/** The weather takes its color from the sky. */
+const sky = (size: Look["size"], name: string): string =>
+  weather({ size, gradient: "glow", attributes: `data-theme="tint" data-sky="${name}"` });
+
 const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] = [
+  ["For admin panels, in the page's own look", Object.values(SPECIMENS).flatMap((widget) => sizes(widget))],
   [
-    "In the page's own look",
+    "The same, in a color",
+    [
+      ...sizes(number, { color: "oklch(52% 0.18 262)", gradient: "glow" }),
+      ...sizes(goal, { color: "oklch(60% 0.2 20)", gradient: "sweep" }),
+      ...sizes(list, { color: "oklch(80% 0.13 160)", gradient: "glow" }),
+      ...sizes(agenda, { color: "oklch(48% 0.19 300)", gradient: "sweep" }),
+      ...sizes(serviceStatus, { color: "oklch(84% 0.14 85)", gradient: "glow" }),
+      sky("s", "rain"),
+      sky("m", "night"),
+      sky("l", "clear"),
+    ],
+  ],
+  [
+    "Analog clock",
     [
       clock({ name: "Tehran", zone: "Asia/Tehran" }),
       clock({ name: "Berlin", zone: "Europe/Berlin", face: "dots" }),
@@ -52,7 +76,7 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
     ],
   ],
   [
-    "One color, or a gradient of it",
+    "Analog clock, in a color",
     [
       clock({ name: "Tehran", zone: "Asia/Tehran", color: "oklch(52% 0.18 262)" }),
       clock({
@@ -84,6 +108,9 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
   [
     "While it loads, and when something went wrong",
     [
+      ...[number, goal, list, agenda, serviceStatus, weather].map((widget) =>
+        widget({ size: "m", attributes: 'data-state="loading" aria-busy="true"' }),
+      ),
       clock({
         name: "Loading",
         zone: "UTC",

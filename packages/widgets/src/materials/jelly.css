@@ -5,12 +5,23 @@
     /* Quiet enough to stay inside sRGB: outside it, Chrome can draw stray green dots along a rounded edge. */
     --ab-private-jelly-deep: oklch(from var(--ab-widget-tone) calc(l - 0.17) calc(c * 0.7) h);
     --ab-private-jelly-lit: oklch(from var(--ab-widget-tone-2) calc(l + (1 - l) * 0.5) min(c * 0.4, 0.05) h);
+    --ab-private-jelly-bubble: oklch(100% 0 0 / 0.4);
     --ab-widget-gloss:
       radial-gradient(9px 4.5px at 27px 11px, oklch(100% 0 0 / 0.95) 40%, transparent),
       radial-gradient(farthest-side at 50% 0, oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.3) 74%, transparent) 50% 4px /
         calc(100% - 40px) 13px no-repeat,
-      radial-gradient(5px 5px at calc(100% - 34px) 38%, transparent 55%, oklch(100% 0 0 / 0.4) 80%, transparent),
-      radial-gradient(3px 3px at calc(100% - 52px) 29%, transparent 45%, oklch(100% 0 0 / 0.4) 80%, transparent),
+      radial-gradient(
+        5px 5px at calc(100% - 34px) 38%,
+        transparent 55%,
+        var(--ab-private-jelly-bubble) 80%,
+        transparent
+      ),
+      radial-gradient(
+        3px 3px at calc(100% - 52px) 29%,
+        transparent 45%,
+        var(--ab-private-jelly-bubble) 80%,
+        transparent
+      ),
       radial-gradient(
         70% 62% at 98% 114%,
         color-mix(in oklab, var(--ab-private-jelly-lit) 46%, transparent),
@@ -29,5 +40,10 @@
       inset 0 2px 7px color-mix(in oklab, var(--ab-private-jelly-deep) 80%, transparent),
       inset 0 -2px 5px color-mix(in oklab, var(--ab-private-jelly-lit) 70%, transparent),
       0 0 0 1px oklch(100% 0 0 / 0.28);
+  }
+
+  /* No bubbles where they would float behind words. */
+  .widget[data-theme="tint"]:has(.widget-detail, .widget-rows):--jelly {
+    --ab-private-jelly-bubble: transparent;
   }
 }

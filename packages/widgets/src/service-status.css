@@ -1,0 +1,69 @@
+/* Service status: do things work, in one line, and then one row for each service. The dot is Abgin's status, whose shape
+   says it too: online, away for slow, busy for down, offline for off. A row can end in a strip of its last days, one
+   <i> each, with data-level="slow" or "down" for the days that were not good. */
+@layer abgin.components {
+  .widget-service-status {
+    .widget-body > .widget-value {
+      font-size: clamp(1.375rem, 7.5cqi, 1.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+    }
+
+    .widget-rows b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: var(--ab-weight-medium);
+    }
+
+    .widget-rows span:last-child {
+      color: var(--ab-widget-quiet);
+    }
+
+    .widget-days {
+      display: none;
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows > :has(> .widget-days) {
+        grid-template-columns: auto minmax(0, 1fr) auto minmax(3.5rem, auto);
+        column-gap: var(--ab-gap-related);
+      }
+
+      .widget-rows span:last-child {
+        text-align: end;
+      }
+
+      .widget-days {
+        display: flex;
+        align-items: end;
+        /* stylelint-disable-next-line abgin/named-gap -- days of one strip: closer than any gap */
+        gap: 2px;
+        block-size: 1.125rem;
+      }
+
+      .widget-days i {
+        inline-size: 4px;
+        block-size: 100%;
+        border-radius: 2px;
+        background: color-mix(in oklab, var(--ab-color-base-content) 28%, transparent);
+      }
+
+      .widget-days [data-level="slow"] {
+        block-size: 60%;
+        background: var(--ab-color-warning);
+      }
+
+      .widget-days [data-level="down"] {
+        block-size: 30%;
+        background: var(--ab-color-error);
+      }
+    }
+  }
+}
