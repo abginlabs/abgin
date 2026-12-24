@@ -197,7 +197,11 @@
   "ease": {
     "$type": "cubicBezier",
     "standard": { "$value": [0.2, 0, 0, 1] },
-    "emphasized": { "$value": [0.05, 0.7, 0.1, 1] }
+    "emphasized": { "$value": [0.05, 0.7, 0.1, 1] },
+    "loop": {
+      "$value": [0.45, 0, 0.55, 1],
+      "$description": "A motion that goes on and on: it starts and ends softly, so no turn looks like a stop."
+    }
   },
   "state": {
     "$type": "number",

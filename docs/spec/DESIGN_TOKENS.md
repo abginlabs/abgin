@@ -644,7 +644,7 @@ pixel; adaptation decides how clear or dense the material looks while it does.
 |---|---|---|---|
 | `--ab-duration-fast`, `-normal`, `-slow` | `<time>` | Transition durations | 120ms, 200ms, 320ms |
 | `--ab-duration-loop` | `<time>` | One turn of a busy indicator: the spinner, a loading button, a spinning icon. The indeterminate progress bar takes two | 800ms |
-| `--ab-ease-standard`, `-emphasized` | easing function | Non-spring transitions | `cubic-bezier()` values in `tokens.json` |
+| `--ab-ease-standard`, `-emphasized`, `-loop` | easing function | Non-spring transitions; `-loop` for a motion that goes on, such as a progress bar without a value | `cubic-bezier()` values in `tokens.json` |
 | `--ab-spring-<name>-response` | `<time>` | Period of the undamped oscillation; natural frequency ω₀ = 2π / response | see presets |
 | `--ab-spring-<name>-damping` | `<number>`, 0 < ζ ≤ 1 | Damping ratio; 1 is critically damped (no overshoot) | see presets |
 | `--ab-spring-<name>` | `linear()` easing | Generated CSS approximation of the spring's step response | generated |
