@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typography · Abgin playground</title>
+    <link rel="stylesheet" href="./src/typography.css" />
+    <script type="module" src="./src/typography.ts"></script>
+  </head>
+  <body>
+    <!-- A review page, not a part of Abgin yet: the text classes and the character of each style below live in this
+         page's own stylesheet (src/typography.css), so nothing else in the playground changes. -->
+    <div class="ty-page" id="page" data-style="standard" data-theme="auto">
+      <header class="ty-head">
+        <div class="ty-intro">
+          <h1 class="type-large-title">Typography</h1>
+          <p class="type-callout type-muted">
+            The eleven text styles as classes, an article and an app screen made with them, and how each style could set
+            its type. A proposal to review: nothing here changes Abgin yet.
+          </p>
+        </div>
+        <form class="look-switch ty-controls" id="look" data-look-switch aria-label="See it in">
+          <fieldset class="segmented ty-styles" data-look="style" aria-label="Style">
+            <label class="segmented-item"><input type="radio" name="style" value="standard" />Standard</label>
+            <label class="segmented-item"><input type="radio" name="style" value="glass" />Glass</label>
+            <label class="segmented-item"><input type="radio" name="style" value="neumorphism" />Neumorphism</label>
+            <label class="segmented-item"><input type="radio" name="style" value="clay" />Clay</label>
+            <label class="segmented-item"><input type="radio" name="style" value="jelly" />Jelly</label>
+            <label class="segmented-item"><input type="radio" name="style" value="skeuo" />Skeuo</label>
+          </fieldset>
+          <div class="ty-control-row">
+            <fieldset class="segmented ty-character" id="character" aria-label="Type of each style">
+              <label class="segmented-item"><input type="radio" name="character" value="before" checked />Before</label>
+              <label class="segmented-item"><input type="radio" name="character" value="after" />After</label>
+            </fieldset>
+            <button type="button" class="btn btn-circle btn-ghost" aria-label="Theme: System" data-look="dark">
+              <span class="swap swap-theme" aria-hidden="true"
+                ><span data-icon="sun-03"></span><span data-icon="moon-02"></span><span data-icon="computer"></span
+              ></span>
+            </button>
+          </div>
+        </form>
+      </header>
+
+      <main class="ty-main">
+        <!-- 1. The classes -->
+        <section class="ty-section" aria-labelledby="ty-styles-title">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-styles-title">Text styles</h2>
+            <p class="type-subheadline type-muted">
+              One class for each named style, made of the tokens that exist today. The numbers are what this page draws
+              now, in the style you chose.
+            </p>
+          </div>
+          <ol class="ty-specimens" id="specimens"></ol>
+        </section>
+
+        <section class="ty-section" aria-labelledby="ty-headings-title">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-headings-title">Headings, when you ask for them</h2>
+            <p class="type-subheadline type-muted">
+              Abgin leaves headings as the browser draws them. Put <code class="code-inline">type-headings</code> on a
+              part of the page, and the headings in it take the text styles: h1 is Title 1, h2 is Title 2, h3 is Title
+              3, h4 is Headline, h5 and h6 are Subheadline and Footnote in semibold.
+            </p>
+          </div>
+          <div class="ty-compare">
+            <div class="ty-compare-side">
+              <p class="type-label">Without the class</p>
+              <div class="ty-headings-sample">
+                <h3>Heading three</h3>
+                <h4>Heading four</h4>
+                <h5>Heading five</h5>
+                <p class="type-caption-1 type-muted">
+                  The browser draws h6 at 10.7 px, under the 11 px floor, so it is left out here.
+                </p>
+              </div>
+            </div>
+            <div class="ty-compare-side">
+              <p class="type-label">With type-headings</p>
+              <div class="ty-headings-sample type-headings">
+                <h3>Heading three</h3>
+                <h4>Heading four</h4>
+                <h5>Heading five</h5>
+                <h6>Heading six</h6>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. A real article -->
+        <section class="ty-section" aria-labelledby="ty-article-head">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-article-head">An article</h2>
+            <p class="type-subheadline type-muted">
+              <code class="code-inline">prose type-headings</code> on the article,
+              <code class="code-inline">type-lead</code> on its first paragraph, and
+              <code class="code-inline">type-footnote type-muted</code> for the byline.
+            </p>
+          </div>
+          <article class="ty-article prose prose-reading type-headings" aria-labelledby="ty-article-title">
+            <h1 id="ty-article-title">The night ferry across the gulf</h1>
+            <p class="type-footnote type-muted">By Leila Moradi, six minutes to read</p>
+            <p class="type-lead">
+              At ten each evening a white ferry leaves the harbor with trucks on its lower deck and families asleep on
+              the upper one. By sunrise it is on the other shore. Here is what the crossing is like, and how to make the
+              most of it.
+            </p>
+            <h2>Before you board</h2>
+            <p>
+              Tickets go on sale a month ahead, and the cabins go first. A seat in the lounge costs a third of a cabin
+              and is fine for a short night, but the lights stay on until midnight. Bring a scarf: the air on deck turns
+              cold as soon as the coast is out of sight.
+            </p>
+            <h3>What to pack</h3>
+            <ul>
+              <li>Water and something to eat. The café closes at eleven.</li>
+              <li>A light blanket, even in summer.</li>
+              <li>Your ticket on paper. The phone signal drops halfway across.</li>
+            </ul>
+            <h2>The crossing</h2>
+            <p>
+              The first hour is the best. The harbor lights fall behind, the engines settle into a low hum, and the
+              people who stay on deck share tea from flasks. After that the ship is quiet until the call to breakfast,
+              which comes an hour before landing.
+            </p>
+            <h3>Arriving</h3>
+            <p>
+              Cars leave first, then foot passengers. The bus to the old town waits at the end of the pier and leaves
+              when it is full, so walk briskly.
+            </p>
+          </article>
+        </section>
+
+        <!-- 2. A real app screen -->
+        <section class="ty-section" aria-labelledby="ty-app-head">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-app-head">An app screen</h2>
+            <p class="type-subheadline type-muted">
+              The same classes on a screen: a large title, a number that matters, a list, and one action.
+            </p>
+          </div>
+          <div class="ty-phone">
+            <div class="ty-screen">
+              <header class="ty-screen-head">
+                <h3 class="type-large-title">Trips</h3>
+                <p class="type-subheadline type-muted">Three coming up this spring</p>
+              </header>
+
+              <article class="card ty-next" aria-labelledby="ty-next-title">
+                <div class="card-body">
+                  <p class="type-label type-muted">Next</p>
+                  <h4 class="type-title-3" id="ty-next-title">Lakeside cabin</h4>
+                  <p class="ty-count">
+                    <span class="type-title-1">12</span>
+                    <span class="type-callout">days until you leave</span>
+                  </p>
+                  <p class="type-footnote type-muted">Fri, May 8 to Sun, May 10, for two</p>
+                </div>
+              </article>
+
+              <div class="list-section">
+                <p class="list-header type-label">Coming up</p>
+                <ul class="list" role="list">
+                  <li>
+                    <a class="list-item" href="#ty-app-head">
+                      <span class="list-leading"><span data-icon="boat"></span></span>
+                      <span class="list-content">
+                        <span class="list-title type-headline">Night ferry</span>
+                        <span class="list-subtitle type-subheadline">Harbor to the old town</span>
+                      </span>
+                      <span class="list-trailing type-footnote type-muted">May 22</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="list-item" href="#ty-app-head">
+                      <span class="list-leading"><span data-icon="mountain"></span></span>
+                      <span class="list-content">
+                        <span class="list-title type-headline">Mountain hut</span>
+                        <span class="list-subtitle type-subheadline">Two nights, one long walk</span>
+                      </span>
+                      <span class="list-trailing type-footnote type-muted">Jun 14</span>
+                    </a>
+                  </li>
+                </ul>
+                <p class="list-footer type-caption-1 type-muted">Times are local to where you go.</p>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block">Plan a trip</button>
+              <p class="type-caption-2 type-muted ty-center">Synced a minute ago</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. The character of each style -->
+        <section class="ty-section" aria-labelledby="ty-char-title">
+          <div class="ty-section-head">
+            <h2 class="type-title-2" id="ty-char-title">The type of each style</h2>
+            <p class="type-subheadline type-muted">
+              Today all six set type the same way. Switch to After to see a proposal: a title weight, letter spacing and
+              line height that suit each material, with the fonts Abgin ships or the system has. No font is downloaded.
+            </p>
+          </div>
+          <div class="ty-chars" id="chars"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
