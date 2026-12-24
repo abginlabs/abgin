@@ -3,7 +3,7 @@
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CSS, open, pageErrors } from "./helpers.ts";
+import { CSS, open, pageErrors, pointsTo } from "./helpers.ts";
 
 const SHEETS = [CSS.all, "/packages/css/dist/components/tree.css"];
 
@@ -55,8 +55,8 @@ const nameAt = (page: Page, id: string): Promise<number> =>
     const tree = document.getElementById("t")!.getBoundingClientRect();
     return Math.round(range.getBoundingClientRect().left - tree.left);
   });
-const chevron = (page: Page, id: string): Promise<string> =>
-  page.locator(`#${id}`).evaluate((row) => getComputedStyle(row, "::before").rotate);
+/** Where a row's chevron points on the screen: 0 right, 90 down, 180 left. */
+const chevron = (page: Page, id: string): Promise<number> => pointsTo(page.locator(`#${id}`));
 
 test("without a script, a click opens and closes a folder, and every row is a Tab stop of its own", async ({
   page,
@@ -75,8 +75,9 @@ test("without a script, a click opens and closes a folder, and every row is a Ta
 
 test("the chevron points at the name while a folder is closed and turns down when it opens", async ({ page }) => {
   await open(page, SHEETS, `<style>*, *::before { transition: none !important }</style>${TREE()}`);
-  expect(await chevron(page, "src-row")).toBe("0deg");
-  expect(await chevron(page, "lib-row")).toBe("-90deg");
+  // src is open, so its chevron points down; lib is closed, so it points at its name.
+  expect(await chevron(page, "src-row")).toBe(90);
+  expect(await chevron(page, "lib-row")).toBe(0);
   // A file has no chevron.
   expect(await page.locator("#readme").evaluate((row) => getComputedStyle(row, "::before").content)).toBe("none");
 });
@@ -247,7 +248,7 @@ test("the arrow toward the end of the line opens a folder and then goes in; the 
 test("right to left, the arrows swap and a closed folder's chevron points left", async ({ page }) => {
   await open(page, SHEETS, `<style>*, *::before { transition: none !important }</style>${TREE("", 'dir="rtl"')}`);
   await mount(page);
-  expect(await chevron(page, "lib-row")).toBe("90deg");
+  expect(await chevron(page, "lib-row")).toBe(180);
   await page.locator("#lib-row").focus();
   await page.keyboard.press("ArrowLeft");
   expect(await isOpen(page, "lib")).toBe(true);

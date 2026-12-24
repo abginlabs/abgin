@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Stylesheets on the test server (built by `pnpm run build`; Standard with Glass, and that prefixed, by the global
     setup). */
@@ -54,4 +54,21 @@ export function pageErrors(page: Page): string[] {
     errors.push(error.message);
   });
   return errors;
+}
+
+/**
+ * Where a chevron points on the screen, in degrees: 0 to the right, 90 down, 180 to the left, 270 up. The picture points
+ * right (shared/chevron.css), and its rotate, scale and transform turn it, in the order CSS applies them.
+ */
+export function pointsTo(target: Locator, pseudo = "::before"): Promise<number> {
+  return target.evaluate((element, pseudo) => {
+    const style = getComputedStyle(element, pseudo);
+    const turn = style.rotate === "none" ? 0 : Number.parseFloat(style.rotate);
+    const [sx = 1, sy = sx] = style.scale === "none" ? [] : style.scale.split(" ").map(Number);
+    const matrix = new DOMMatrix()
+      .rotate(turn)
+      .scale(sx, sy)
+      .multiply(new DOMMatrix(style.transform === "none" ? undefined : style.transform));
+    return (Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI) + 360) % 360;
+  }, pseudo);
 }

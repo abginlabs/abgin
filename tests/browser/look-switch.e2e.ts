@@ -10,6 +10,7 @@ import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
 
 const SHEETS = [
   "/packages/css/dist/components/chip.css",
+  "/packages/css/dist/components/segmented.css",
   "/packages/css/dist/components/look-switch.css",
   "/packages/css/dist/components/swap.css",
   "/packages/css/dist/themes/sadaf.css",
