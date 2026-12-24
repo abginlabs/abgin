@@ -77,11 +77,11 @@ Every component guide also links to its playground, so the link works on GitHub 
 
 ## Host the theme builder
 
-`examples/documentation/theme-builder.html` makes a theme from a few choices and shows the kit in it, in light and
-dark, Standard and Glass, with every contrast check and the CSS to copy. It is a page of its own, not a frame: link to
-it from the theming guide ([make your own theme](../THEMES.md)) and the top navigation. It keeps the choices in its
-address, such as `?primary=%230a84ff&grays=warm&look=glass`, so the website can link to a ready-made theme. It loads
-the theme into its own page, so it needs no frame and no messages. Build it from `examples.json` with the others.
+`apps/playground/theme.html` is the theme builder. It makes a theme file from a ready-made theme or from nothing, and
+shows the whole kit in it in every style, light and dark, with every contrast check. It gives the theme as CSS, as a
+theme file or as a script, with its colors as OKLCH, hex or RGB. It loads the theme into its own page. Its address
+holds the theme, the style and the mode, such as `?t=…&style=clay&mode=dark`. It is built with the playground
+(`apps/playground`), not from `examples.json`.
 
 ## Two sections worth a style of their own
 
