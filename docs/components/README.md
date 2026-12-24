@@ -107,6 +107,7 @@ is `@abgin/css/components.json`.
 | [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/styles/glass/display-text.css` |
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
 | [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
+| [FAB openings](fab-openings.md) | `fab-quarter`, `fab-half`, `fab-row`, `fab-morph` | `@abgin/css/components/fab-openings.css` |
 | [File input](file-input.md) | `file-input`, `file-input-zone` | `@abgin/css/components/file-input.css`, and `@abgin/ui/file-input` to list the chosen files |
 | [Footer](footer.md) | `footer` | `@abgin/css/components/footer.css` |
 | [Hero](hero.md) | `hero` | `@abgin/css/components/hero.css` |
@@ -131,6 +132,7 @@ is `@abgin/css/components.json`.
 | [Stack](stack.md) | `stack` | `@abgin/css/components/stack.css` |
 | [Statistic](stat.md) | `stat` | `@abgin/css/components/stat.css` |
 | [Status dot](status.md) | `status` | `@abgin/css/components/status.css`, with an [indicator](indicator.md) on a picture |
+| [Status motions](status-motion.md) | `status-ping`, `status-pulse`, `status-bounce`, `status-blink`, `status-live` | `@abgin/css/components/status-motion.css` |
 | [Steps](steps.md) | `steps` | `@abgin/css/components/steps.css` |
 | [Stepper](stepper.md) | `stepper` | `@abgin/css/components/stepper.css`, `@abgin/styles/glass/stepper.css`, and `@abgin/ui/stepper` |
 | [Swap](swap.md) | `swap`, `swap-theme` | `@abgin/css/components/swap.css`, `@abgin/styles/glass/swap.css` for the light that crosses it, and `@abgin/ui/theme-switch` for the light and dark switch |

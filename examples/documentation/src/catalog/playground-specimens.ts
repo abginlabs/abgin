@@ -971,6 +971,55 @@ ${SCROLL}`,
 </div>`,
     states: { disabled: disabled(".fab") },
     kinds: {
+      labels: {
+        title: "Labels and a main action",
+        about:
+          "Round actions with their words beside them. While the dial is open, the main action, here Ask, takes the place of the button.",
+        hint: "Press the plus: it turns into Ask, the main action, with three more above it.",
+        phone: true,
+        layout: "page",
+        height: 420,
+        html: `<ul class="list" aria-label="Plans">
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+</ul>
+<button type="button" class="btn btn-primary btn-circle btn-xl fab " popovertarget="fab-l" aria-label="New">
+  <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
+</button>
+<div class="fab-dial" popover id="fab-l" role="group" aria-label="New">
+  <button type="button" class="btn btn-secondary btn-circle btn-xl fab fab-main" aria-label="Ask">
+    <span class="fab-icon" data-icon="sparkle" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="bell" aria-hidden="true"></span><span class="fab-label">Reminder</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="calendar" aria-hidden="true"></span><span class="fab-label">Event</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
+</div>`,
+      },
+    },
+  },
+  "fab-openings": {
+    // Four more ways for a speed dial to open: the button growing into a panel here, and a quarter circle, a half circle
+    // and a row as kinds.
+    hint: "Press the plus: the button opens into a panel. Escape or a tap outside closes it.",
+    phone: true,
+    layout: "page",
+    height: 420,
+    html: `<ul class="list" aria-label="Plans">
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+</ul>
+<button type="button" class="btn btn-primary btn-circle btn-xl fab fab-morph" popovertarget="fab-m" aria-label="New">
+  <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
+</button>
+<div class="fab-dial" popover id="fab-m" role="group" aria-label="New">
+  <button type="button" class="btn btn-ghost fab-action"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
+  <button type="button" class="btn btn-ghost fab-action"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
+  <button type="button" class="btn btn-ghost fab-action"><span data-icon="people" aria-hidden="true"></span> Invite</button>
+  <button type="button" class="btn btn-ghost fab-action"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
+</div>`,
+    kinds: {
       quarter: {
         title: "Quarter circle",
         about:
@@ -980,22 +1029,22 @@ ${SCROLL}`,
         layout: "page",
         height: 420,
         html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
-</ul>
-<button type="button" class="btn btn-primary btn-circle btn-xl fab fab-quarter" popovertarget="fab-q" aria-label="New">
-  <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
-</button>
-<div class="fab-dial" popover id="fab-q" role="group" aria-label="New">
-  <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-close" popovertarget="fab-q" popovertargetaction="hide" aria-label="Close">
+      <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
+      <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
+      <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
+    </ul>
+    <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-quarter" popovertarget="fab-q" aria-label="New">
+      <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
+    </button>
+    <div class="fab-dial" popover id="fab-q" role="group" aria-label="New">
+      <button type="button" class="btn btn-primary btn-circle btn-xl fab fab-close" popovertarget="fab-q" popovertargetaction="hide" aria-label="Close">
     <span class="fab-icon" data-icon="close" aria-hidden="true"></span>
-  </button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
-</div>`,
+      </button>
+      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
+      <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
+    </div>`,
       },
       half: {
         title: "Half circle",
@@ -1040,54 +1089,6 @@ ${SCROLL}`,
   <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="video" aria-hidden="true"></span><span class="fab-label">Video</span></button>
   <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="share" aria-hidden="true"></span><span class="fab-label">Share</span></button>
   <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="copy" aria-hidden="true"></span><span class="fab-label">Copy</span></button>
-</div>`,
-      },
-      morph: {
-        title: "Morph",
-        about:
-          "The button grows into a small panel of actions, from its own round shape, and shrinks back into it when it closes.",
-        hint: "Press the plus: the button opens into a panel. Escape or a tap outside closes it.",
-        phone: true,
-        layout: "page",
-        height: 420,
-        html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
-</ul>
-<button type="button" class="btn btn-primary btn-circle btn-xl fab fab-morph" popovertarget="fab-m" aria-label="New">
-  <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
-</button>
-<div class="fab-dial" popover id="fab-m" role="group" aria-label="New">
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="bell" aria-hidden="true"></span> Reminder</button>
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="calendar" aria-hidden="true"></span> Event</button>
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="people" aria-hidden="true"></span> Invite</button>
-  <button type="button" class="btn btn-ghost fab-action"><span data-icon="folder" aria-hidden="true"></span> Folder</button>
-</div>`,
-      },
-      labels: {
-        title: "Labels and a main action",
-        about:
-          "Round actions with their words beside them. While the dial is open, the main action, here Ask, takes the place of the button.",
-        hint: "Press the plus: it turns into Ask, the main action, with three more above it.",
-        phone: true,
-        layout: "page",
-        height: 420,
-        html: `<ul class="list" aria-label="Plans">
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Groceries</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Trip to Shiraz</span></span></a></li>
-  <li><a class="list-item" href="#"><span class="list-content"><span class="list-title">Book club</span></span></a></li>
-</ul>
-<button type="button" class="btn btn-primary btn-circle btn-xl fab " popovertarget="fab-l" aria-label="New">
-  <span class="fab-icon" data-icon="plus" aria-hidden="true"></span>
-</button>
-<div class="fab-dial" popover id="fab-l" role="group" aria-label="New">
-  <button type="button" class="btn btn-secondary btn-circle btn-xl fab fab-main" aria-label="Ask">
-    <span class="fab-icon" data-icon="sparkle" aria-hidden="true"></span>
-  </button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="bell" aria-hidden="true"></span><span class="fab-label">Reminder</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="calendar" aria-hidden="true"></span><span class="fab-label">Event</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span data-icon="folder" aria-hidden="true"></span><span class="fab-label">Folder</span></button>
 </div>`,
       },
     },
@@ -2153,30 +2154,17 @@ ul[aria-label="Team"] li > span {
   gap: var(--ab-gap-group);
 }`,
       },
-      motion: {
-        title: "Motion",
-        about:
-          "Ping, pulse, bounce, blink and live, each in its own time. With reduced motion each stands still in a look of its own.",
-        html: `<div class="g-status-col">
+    },
+  },
+  "status-motion": {
+    hint: "Ping, pulse, bounce, blink and live, each in its own time. With reduced motion each stands still in a look of its own.",
+    html: `<div class="stack">
   <span class="status-label"><span class="status status-online status-ping" aria-hidden="true"></span><span class="status-title">Ping</span><span class="status-note">A ring goes out</span></span>
   <span class="status-label"><span class="status status-info status-pulse" aria-hidden="true"></span><span class="status-title">Pulse</span><span class="status-note">It breathes</span></span>
   <span class="status-label"><span class="status status-warning status-bounce" aria-hidden="true"></span><span class="status-title">Bounce</span><span class="status-note">It hops</span></span>
   <span class="status-label"><span class="status status-error status-blink" aria-hidden="true"></span><span class="status-title">Blink</span><span class="status-note">It dims, slowly</span></span>
   <span class="status-label"><span class="status status-error status-live" aria-hidden="true"></span><span class="status-title">Live</span><span class="status-note">Three bars that move</span></span>
 </div>`,
-        css: `.g-status-col {
-  display: grid;
-  justify-items: start;
-  gap: var(--ab-gap-group);
-}
-.g-status-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ab-gap-group);
-}`,
-      },
-    },
   },
   steps: {
     layout: "fill",

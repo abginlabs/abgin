@@ -1,0 +1,13 @@
+{
+  "name": "fab-openings",
+  "base": "fab-morph",
+  "category": "actions",
+  "native": "The <button> of a fab that opens a fab-dial",
+  "optional": true,
+  "classes": ["fab-quarter", "fab-half", "fab-row"],
+  "exceptions": {
+    "color": "They are ways for a fab to open, and take the colors of its button, such as btn-primary.",
+    "size": "They are ways for a fab to open, and take the size of its button, such as btn-xl."
+  },
+  "surfaces": []
+}
