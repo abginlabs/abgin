@@ -25,10 +25,14 @@
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
   [data-style="neumorphism"],
   [data-style="neumorphism"] [data-theme] {
+    /* What the dark side is made from: the theme's deepest base color, but never darker than 0.285, so the page is at
+       least 0.27. On a page darker than that the shaded side of a raised thing has no room to be darker than the page,
+       and cards and keys all but vanish; the lift keeps the hue and the color. */
+    --nm-seed-dark: oklch(from var(--ab-color-base-300) max(l, 0.285) c h);
     /* The page: a step lighter than the theme's deepest base color in light themes, a step darker in dark ones. */
     --nm-bg: light-dark(
       oklch(from var(--ab-color-base-300) calc(l + 0.017) calc(c * 1.4) h),
-      oklch(from var(--ab-color-base-300) calc(l - 0.015) c h)
+      oklch(from var(--nm-seed-dark) calc(l - 0.015) c h)
     );
     /* The lit side and the shaded side of everything, both of the page's own hue: light on pink plastic is a paler
        pink, never a white that turns it gray. */
@@ -39,11 +43,11 @@
        is a little deeper, to keep the edge between them as strong as it was. */
     --nm-hi: light-dark(
       oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.72) calc(c * 1.7) h / var(--nm-strength)),
-      oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / calc(0.7 * var(--nm-strength)))
+      oklch(from var(--nm-seed-dark) calc(l + 0.08) calc(c * 1.2) h / calc(0.7 * var(--nm-strength)))
     );
     --nm-lo: light-dark(
       oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / calc(0.75 * var(--nm-strength))),
-      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / calc(0.9 * var(--nm-strength)))
+      oklch(from var(--nm-seed-dark) calc(l - 0.16) c h / calc(0.9 * var(--nm-strength)))
     );
     /* The shade inside a dish stays as it was: words sit close to it there, as in a badge, and must still read. */
     --nm-lo-in: light-dark(
@@ -53,11 +57,11 @@
     /* A raised face is lighter at the top left; a dish is darker there. */
     --nm-top: light-dark(
       oklch(from var(--ab-color-base-300) calc(l + 0.05) c h),
-      oklch(from var(--ab-color-base-300) calc(l + 0.015) c h)
+      oklch(from var(--nm-seed-dark) calc(l + 0.015) c h)
     );
     --nm-bottom: light-dark(
       oklch(from var(--ab-color-base-300) calc(l - 0.02) calc(c * 1.7) h),
-      oklch(from var(--ab-color-base-300) calc(l - 0.04) c h)
+      oklch(from var(--nm-seed-dark) calc(l - 0.04) c h)
     );
     --nm-soft-ink: color-mix(in oklab, var(--ab-color-base-content) 70%, var(--nm-bg));
 
@@ -97,11 +101,11 @@
        things: words sit on it, as on a soft button, and keep 4.5:1. */
     --nm-gloss: light-dark(
       oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h / 0.6),
-      oklch(from var(--ab-color-base-300) calc(l + 0.08) calc(c * 1.2) h / 0.44)
+      oklch(from var(--nm-seed-dark) calc(l + 0.08) calc(c * 1.2) h / 0.44)
     );
     --nm-shade: light-dark(
       oklch(from var(--ab-color-base-300) calc(l - 0.195) calc(c + 0.027) h / 0.2),
-      oklch(from var(--ab-color-base-300) calc(l - 0.16) c h / 0.09)
+      oklch(from var(--nm-seed-dark) calc(l - 0.16) c h / 0.09)
     );
     --nm-convex: linear-gradient(var(--nm-face-angle), var(--nm-top), var(--nm-bottom));
     --nm-concave: linear-gradient(var(--nm-face-angle), var(--nm-bottom), var(--nm-top));
