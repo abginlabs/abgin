@@ -1742,7 +1742,7 @@ ${SCROLL}`,
         layout: "fill",
         title: "Without a value",
         about:
-          "When nobody knows how long it takes: a piece of the bar runs from the start to the end, fast in the middle and slow at both ends, in the style's material. With reduced motion it stays in the middle and only breathes.",
+          "When nobody knows how long it takes: a piece of the bar runs from the start to the end, in the style's material: it comes in fast and slows down as it goes. With reduced motion it stays in the middle and only breathes.",
         html: `<div class="g-progress-col">
   <div class="field">
     <label class="field-label" for="sync">Syncing your files</label>
@@ -2469,12 +2469,23 @@ ul[aria-label="Team"] li > span {
 </ol>`,
   },
   toast: {
-    hint: "Each button shows a real toast, in the corner of the page, in the theme of its side. Point at one or give it the focus: it waits. createToaster() from @abgin/ui/toast shows and hides them.",
-    html: `<div class="stack stack-horizontal">
+    hint: "This is the markup the toast script writes. createToaster() from @abgin/ui/toast shows and hides it for you.",
+    html: `<div class="toast toast-success" dir="auto">
+  <div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div>
+  <button type="button" class="btn btn-ghost btn-square btn-sm" aria-label="Dismiss">×</button>
+</div>`,
+    kinds: {
+      live: {
+        title: "Shown by buttons",
+        about:
+          "Each button shows a real toast, in the corner of the page, in the theme of its side. Point at one or give it the focus: it waits.",
+        html: `<div class="stack stack-horizontal">
   <button type="button" class="btn" data-g-toast="success" data-g-title="Saved" data-g-message="The draft is saved.">Save</button>
   <button type="button" class="btn" data-g-toast="error" data-g-title="Not sent" data-g-message="Check your connection and try again." data-g-action="Retry">Send</button>
   <button type="button" class="btn" data-g-toast="neutral" data-g-message="Photo moved to Trash." data-g-action="Undo">Delete photo</button>
 </div>`,
+      },
+    },
   },
   toggle: {
     layout: "fill",

@@ -71,6 +71,8 @@
   }
 
   .modal-box {
+    /* The part of the screen a phone's keyboard covers (dialog.ts sets it on the page). */
+    --ab-private-modal-keyboard: var(--ab-keyboard-inset, 0px);
     --ab-modal-padding: calc(var(--ab-space) * 6);
     --ab-private-modal-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-modal-bg: var(--ab-private-modal-fill);
@@ -82,9 +84,9 @@
     flex-direction: column;
     gap: var(--ab-gap-group);
     inline-size: 100%;
-    min-block-size: calc(var(--ab-private-modal-full, 0) * (100dvb - var(--ab-keyboard-inset, 0px)));
+    min-block-size: calc(var(--ab-private-modal-full, 0) * (100dvb - var(--ab-private-modal-keyboard)));
     max-block-size: calc(
-      100dvb - var(--ab-keyboard-inset, 0px) - (1 - var(--ab-private-modal-full, 0)) * var(--ab-space) * 8
+      100dvb - var(--ab-private-modal-keyboard) - (1 - var(--ab-private-modal-full, 0)) * var(--ab-space) * 8
     );
     margin: 0;
     /* Covering the screen, it keeps clear of the notch, the home indicator and the round corners. */
@@ -242,7 +244,7 @@
     scrollbar-gutter: var(--ab-scroll-gutter, stable);
     padding-inline: var(--ab-private-scroll-room-left, 0) var(--ab-private-scroll-room-right, 0);
   }
-  :root:dir(rtl):has(.modal:modal) {
+  :root:where([dir="rtl"]):has(.modal:modal) {
     padding-inline: var(--ab-private-scroll-room-right, 0) var(--ab-private-scroll-room-left, 0);
   }
 

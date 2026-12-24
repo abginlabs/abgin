@@ -104,10 +104,8 @@
 
   /* It opens somewhere else: an arrow out of a box after the label, read out as words. */
   .btn-external {
-    --ab-private-label-flow: inline-flex; /* the arrow stands after the label */
-  }
-  .btn-external:where(.btn-block) {
-    --ab-private-label-flow: flex;
+    /* The arrow stands after the label; in a block button the two take the whole width (button.css). */
+    --ab-private-label-flow: var(--ab-private-label-flow-wide, inline-flex);
   }
   .btn-external::after {
     --ab-private-btn-out: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.9);
@@ -474,18 +472,13 @@
      the button keeps its height. */
   @supports (text-box: trim-both cap alphabetic) {
     /* A label in an element of its own is a grid, so it can take a second line; with one line it is a block, trimmed. */
-    .btn > .btn-label:where(:not(:has(> :not(.visually-hidden)))) {
+    .btn-label.btn-label:where(:not(:has(> :not([class*="visually-hidden"])))) {
       display: block;
       padding-block: calc((1lh - 1cap) / 2);
       text-box: trim-both cap alphabetic;
     }
-    /* The two words of a swap in a button (Follow, Following) stand in one place, each trimmed alike. */
-    .btn > .swap > :where(span:not([class])):where(:not(:has(> *))) {
-      padding-block: calc((1lh - 1cap) / 2);
-      text-box: trim-both cap alphabetic;
-    }
     /* The words of a careful button are stacked in one place: each of them alike. */
-    .btn-say > :where(:not(:has(> :not(.visually-hidden)))) {
+    .btn-say > :where(:not(:has(> :not([class*="visually-hidden"])))) {
       padding-block: calc((1lh - 1cap) / 2);
       text-box: trim-both cap alphabetic;
     }

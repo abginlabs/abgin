@@ -1,6 +1,6 @@
 /* Progress: <progress class="progress" value="40" max="100" aria-label="Upload">. Without a value it is indeterminate:
-   a rounded piece of the bar, in the style's material, runs from the start to the end, fast in the middle and slow at
-   both ends. With reduced motion it stays in the middle and only breathes. */
+   a rounded piece of the bar, in the style's material, runs from the start to the end: it comes in fast and slows down
+   as it goes. With reduced motion it stays in the middle and only breathes. */
 
 @layer abgin.components {
   /* The piece is 40% of the bar; it moves by its own width, from just before the start to just past the end. Only
@@ -36,6 +36,8 @@
     --ab-progress-fill: var(--ab-private-progress-vivid, var(--ab-progress-color));
     --ab-progress-track: color-mix(in oklab, var(--ab-color-base-content) 16%, var(--ab-color-base-100));
     --ab-progress-size: 0.5rem;
+    /* A line around the done part, so a light color keeps 3:1 against the track. */
+    --ab-private-progress-ring: inset 0 0 0 1px var(--ab-progress-text);
 
     appearance: none;
     display: block;
@@ -57,7 +59,7 @@
     --ab-private-progress-value-motion: var(--ab-progress-value-motion);
     border-radius: inherit;
     background-color: var(--ab-progress-fill);
-    box-shadow: var(--ab-progress-value-depth, inset 0 0 0 1px var(--ab-progress-text));
+    box-shadow: var(--ab-progress-value-depth, var(--ab-private-progress-ring));
     transition: var(
       --ab-private-progress-value-motion,
       inline-size calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard)
@@ -67,7 +69,7 @@
   .progress::-moz-progress-bar {
     border-radius: inherit;
     background-color: var(--ab-progress-fill);
-    box-shadow: var(--ab-progress-value-depth, inset 0 0 0 1px var(--ab-progress-text));
+    box-shadow: var(--ab-progress-value-depth, var(--ab-private-progress-ring));
     background-image: var(--ab-progress-value-face, revert-layer);
   }
 
@@ -93,15 +95,15 @@
     border-radius: inherit;
     background-color: var(--ab-progress-fill);
     background-image: var(--ab-progress-value-face, none);
-    box-shadow: var(--ab-progress-value-depth, inset 0 0 0 1px var(--ab-progress-text));
-    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    box-shadow: var(--ab-progress-value-depth, var(--ab-private-progress-ring));
+    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) var(--ab-ease-standard) infinite;
   }
   /* Firefox puts its bar on the left from right to left too: there the piece runs the other way from the far end. */
   .progress:where(:indeterminate)::-moz-progress-bar {
     --ab-private-progress-shift: calc((1 - var(--ab-direction-sign)) * 75%);
 
     inline-size: 40%;
-    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) var(--ab-ease-standard) infinite;
   }
   /* Should Firefox one day draw ::after too, there is still one piece. */
   @supports selector(::-moz-progress-bar) {
@@ -120,6 +122,8 @@
   }
   .progress-md {
     --ab-progress-size: 0.5rem;
+    /* A line around the done part, so a light color keeps 3:1 against the track. */
+    --ab-private-progress-ring: inset 0 0 0 1px var(--ab-progress-text);
   }
   .progress-lg {
     --ab-progress-size: 0.75rem;

@@ -4,6 +4,8 @@
 
 @layer abgin.components {
   .drawer {
+    /* The part of the screen a phone's keyboard covers (dialog.ts sets it on the page). */
+    --ab-private-drawer-keyboard: var(--ab-keyboard-inset, 0px);
     --ab-drawer-size: 20rem;
     --ab-drawer-padding: calc(var(--ab-space) * 5);
     --ab-drawer-scrim: var(--ab-color-scrim);
@@ -69,7 +71,7 @@
     inset-inline: 0;
     inline-size: auto;
     /* Room for the on-screen keyboard under it, when a field in it has the focus. */
-    max-block-size: calc(100dvb - var(--ab-keyboard-inset, 0px) - var(--ab-space) * 12);
+    max-block-size: calc(100dvb - var(--ab-private-drawer-keyboard) - var(--ab-space) * 12);
     border-start-start-radius: 0;
     border-start-end-radius: 0;
     border-end-end-radius: var(--ab-drawer-radius);

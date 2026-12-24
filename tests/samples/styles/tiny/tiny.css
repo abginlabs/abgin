@@ -19,7 +19,7 @@
   }
 
   [data-style="tiny"] :--control {
-    --ab-control-face: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08));
+    --ab-control-face: linear-gradient(to bottom, transparent, oklch(0% 0 0 / 0.08));
     --ab-control-radius: 0;
   }
 

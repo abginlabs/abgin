@@ -223,4 +223,13 @@
       translate: 70% 0;
     }
   }
+
+  /* In a button, whose label is trimmed to its letters, the two words of a swap (Follow, Following) stand in one place,
+     each trimmed alike. The button says so (button.css); elsewhere they keep their line. */
+  @supports (text-box: trim-both cap alphabetic) {
+    .swap > :where(span:not([class])):where(:not(:has(> *))) {
+      padding-block: calc((1lh - 1cap) / 2 * var(--ab-private-label-trimmed, 0));
+      text-box: var(--ab-private-label-trim, normal);
+    }
+  }
 }

@@ -163,11 +163,13 @@
 
   /* An action's words. In a column they stand beside it, toward the middle of the screen, as a small tag. */
   .fab-label {
+    --ab-private-fab-label-max: 16rem;
+
     position: absolute;
     inset-block-start: 50%;
     inset-inline-end: calc(100% + var(--ab-gap-related));
     translate: 0 -50%;
-    max-inline-size: min(16rem, 100vi - var(--ab-fab-margin) * 2 - var(--ab-fab-dial-size));
+    max-inline-size: min(var(--ab-private-fab-label-max), 100vi - var(--ab-fab-margin) * 2 - var(--ab-fab-dial-size));
     padding-block: calc(var(--ab-space) * 1);
     padding-inline: calc(var(--ab-space) * 2);
     border-radius: var(--ab-radius-control);
@@ -183,9 +185,16 @@
     text-overflow: ellipsis;
     pointer-events: none;
   }
-  /* A round action stands on the same line as the middle of the button. */
-  .fab-dial > .fab-action:where(.btn-circle) {
-    margin-inline: calc((var(--ab-fab-dial-size) - max(var(--ab-btn-height), var(--ab-btn-target))) / 2);
+  /* A round action stands on the same line as the middle of the button (a button with even sides says so). */
+  .fab-dial > .fab-action {
+    margin-inline: calc(
+      var(--ab-private-btn-even, 0) *
+        (
+          var(--ab-fab-dial-size) -
+            max(var(--ab-btn-height, var(--ab-control-height-md)), var(--ab-btn-target, var(--ab-target-min)))
+        ) /
+        2
+    );
   }
   .fab-start + .fab-dial .fab-label {
     inset-inline: calc(100% + var(--ab-gap-related)) auto;
@@ -305,6 +314,7 @@
   /* The button grows into a panel of actions, from its own round shape in the corner, and shrinks back into it. */
   .fab-morph + .fab-dial {
     --ab-private-fab-panel-radius: var(--ab-radius-container);
+    --ab-private-fab-panel-min: 14rem;
     /* 1 when the corner of the button is on the right of the screen. */
     --ab-private-fab-right: calc((1 - var(--ab-private-fab-inward) * var(--ab-direction-sign, 1)) / 2);
     --ab-private-fab-back-y: 0px;
@@ -314,7 +324,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    min-inline-size: min(14rem, 100vi - var(--ab-fab-margin) * 2);
+    min-inline-size: min(var(--ab-private-fab-panel-min), 100vi - var(--ab-fab-margin) * 2);
     max-inline-size: calc(100vi - var(--ab-fab-margin) * 2);
     max-block-size: calc(100dvb - var(--ab-fab-bottom) - var(--ab-fab-margin));
     padding: var(--ab-gap-tight);
@@ -326,33 +336,32 @@
     color: var(--ab-color-base-content);
     overflow: auto;
     overscroll-behavior: contain;
-    /* Open, it is cut a little wider than itself, so its shadow shows. */
-    clip-path: inset(
-      calc(-1 * var(--ab-gap-section)) round calc(var(--ab-private-fab-panel-radius) + var(--ab-gap-section))
-    );
-    transition: clip-path calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    /* It grows out of the button's corner, and shrinks back into it. */
+    transform-origin: calc(100% * var(--ab-private-fab-right)) 100%;
+    transition:
+      scale calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized),
+      opacity calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
-  /* Shut, it is cut down to the round button in its corner. */
+  /* Shut, it is the size of the button in its corner, and gone. */
   .fab-morph + .fab-dial:not(:popover-open) {
-    clip-path: inset(
-      calc(100% - var(--ab-fab-dial-size)) calc((100% - var(--ab-fab-dial-size)) * (1 - var(--ab-private-fab-right))) 0
-        calc((100% - var(--ab-fab-dial-size)) * var(--ab-private-fab-right)) round calc(var(--ab-fab-dial-size) / 2)
-    );
-    transition: clip-path calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    scale: 0.25;
+    opacity: 0;
+    transition:
+      scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+      opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
   @starting-style {
     .fab-morph + .fab-dial:popover-open {
-      clip-path: inset(
-        calc(100% - var(--ab-fab-dial-size)) calc((100% - var(--ab-fab-dial-size)) * (1 - var(--ab-private-fab-right)))
-          0 calc((100% - var(--ab-fab-dial-size)) * var(--ab-private-fab-right)) round calc(var(--ab-fab-dial-size) / 2)
-      );
+      scale: 0.25;
+      opacity: 0;
     }
   }
   /* The way back into the button, where the panel can stay in the top layer meanwhile. Elsewhere it goes at once. */
   @supports (overlay: auto) {
     .fab-morph + .fab-dial:not(:popover-open) {
       transition:
-        clip-path calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        scale calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
         display calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete,
         overlay calc(var(--ab-duration-normal) * var(--ab-motion-scale)) allow-discrete;
     }

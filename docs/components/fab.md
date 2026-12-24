@@ -29,6 +29,12 @@ Element: a `<button>`, or an `<a>` for a link, with the `btn` class. JavaScript:
 | `fab-icon` | The icon of a button that opens a speed dial. It turns a plus into a cross while the dial is open |
 | `fab-dial` | A speed dial: a popover of a few more actions, in a column above the button |
 | `fab-action` | One action in a speed dial: a button with its icon and its words, which floats on its own |
+| `fab-label` | The words of a round action, as a tag beside it in a column, or as a tip on hover and focus in a quarter, a half or a row |
+| `fab-quarter` | On the dial: the actions open on a quarter circle around the button, toward the page |
+| `fab-half` | On the dial: the actions open on a half circle above the button, which stands in the middle of the bottom edge |
+| `fab-row` | On the dial: the actions open in a row beside the button, and wrap upward when they don't fit |
+| `fab-morph` | On the dial: the button grows into a panel of its actions, as an overlay surface |
+| `fab-close`, `fab-main` | The button's place while the dial is open: a close button, or the main action, which takes the place of the button |
 
 Everything else comes from the [button](button.md): `btn-primary` and the other colors, `btn-lg` or `btn-xl` for its
 size, and `btn-circle` for a round button with an icon. Leave `btn-circle` out for a capsule with a short label, such
@@ -72,6 +78,8 @@ the button and a gap, 88 px for an `xl` button.
 | Press | It squeezes a little and springs back, like every button |
 | Keyboard focus | The focus ring takes the place of its shadow |
 | A speed dial opens | The actions rise out of the button one after another, the nearest first, and the plus turns into a cross; all within 320 ms |
+| A quarter, a half or a row opens | The actions travel out of the button to their places, one after another, on the same curve |
+| A morph opens | The button grows into the panel from its corner, and shrinks back into it as it closes |
 | A speed dial closes | The actions are gone at once, and the cross turns back |
 
 With reduced motion it appears at once, nothing squeezes, and a speed dial opens at once, its icon turned.
@@ -86,6 +94,8 @@ With reduced motion it appears at once, nothing squeezes, and a speed dial opens
 | `--ab-fab-dial-size` | `--ab-control-height-xl`, 56 px | The size of the button that opens a dial, so the dial sits right above it. Set it for a `btn-lg` button |
 | `--ab-fab-action-shadow` | `--ab-elevation-2` | The shadow that lifts each action of a dial |
 | `--ab-fab-motion` | Unset: a fade and a rise on the `snappy` spring | How the actions come and the icon turns, a style slot of the [Look Contract](../LOOK_CONTRACT.md) |
+| `--ab-fab-enter-scale` | `0.7` | How small an action is as it comes out of the button, a style slot: a soft style starts it smaller |
+| `--ab-fab-enter-turn` | `0deg` | How far an action turns as it comes out, a style slot: Skeuo's turn in like a dial |
 
 ## Do and don't
 

@@ -14,10 +14,13 @@
    hidden and does not count. A browser without text-box keeps every part as it is. */
 
 @supports (text-box: trim-both cap alphabetic) {
-  .CLASS:where(:not(:empty, :has(> :not(input, b, i, strong, em, .visually-hidden)))) {
+  /* Hidden words count as none. Named by the class attribute, also with a prefix, so a part names no other class. */
+  .CLASS:where(:not(:empty, :has(> :not(input, b, i, strong, em, [class*="visually-hidden"])))) {
+    --ab-private-label-pad: calc(var(--ab-private-label-room, 0px) + (1lh - 1cap) / 2);
+
     display: var(--ab-private-label-flow, inline-block);
     align-content: center;
-    padding-block: calc(var(--ab-private-label-room, 0px) + (1lh - 1cap) / 2);
+    padding-block: var(--ab-private-label-pad);
     text-align: var(--ab-private-label-align, center);
     text-box: trim-both cap alphabetic;
   }

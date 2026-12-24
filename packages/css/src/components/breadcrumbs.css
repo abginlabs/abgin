@@ -9,6 +9,11 @@
 
 @layer abgin.components {
   .breadcrumbs {
+    /* The separator's picture and an icon: the height of the letters, and a little more for an icon. */
+    --ab-private-breadcrumbs-mark: 1em;
+    --ab-private-breadcrumbs-icon: 1.15em;
+    /* The picture has room of its own around the chevron: a little less gap. */
+    --ab-private-breadcrumbs-mark-room: max(0px, var(--ab-breadcrumbs-gap) - 0.3em);
     --ab-breadcrumbs-font-size: var(--ab-private-text, var(--ab-control-text-md));
     --ab-breadcrumbs-gap: var(--ab-gap-related);
     /* The picture of the separator, an SVG as a url(), drawn in the color of the text. */
@@ -41,10 +46,9 @@
   .breadcrumbs > :where(ol, ul) > :where(li + li)::before {
     content: "";
     flex: none;
-    inline-size: 1em;
-    block-size: 1em;
-    /* stylelint-disable-next-line abgin/named-gap -- the picture has room of its own around the chevron: less gap */
-    margin-inline: max(0px, var(--ab-breadcrumbs-gap) - 0.3em);
+    inline-size: var(--ab-private-breadcrumbs-mark);
+    block-size: var(--ab-private-breadcrumbs-mark);
+    margin-inline: var(--ab-private-breadcrumbs-mark-room);
     background-color: currentcolor;
     mask: var(--ab-breadcrumbs-separator) center / contain no-repeat;
     scale: var(--ab-direction-sign) 1;
@@ -65,9 +69,9 @@
     margin-inline: calc(var(--ab-breadcrumbs-gap) * 0.5);
     opacity: 0.8;
   }
-  .breadcrumbs-separator > :where(svg, img, .icon) {
-    inline-size: 1em;
-    block-size: 1em;
+  .breadcrumbs-separator > * {
+    inline-size: var(--ab-private-breadcrumbs-mark);
+    block-size: var(--ab-private-breadcrumbs-mark);
   }
 
   /* An icon before the words: the two read as one, the icon the size of the letters' height and a little more. */
@@ -77,10 +81,10 @@
     gap: var(--ab-gap-tight);
     min-block-size: var(--ab-target-min);
   }
-  .breadcrumbs :where(li) > :where(a, span) > :where(svg, img, .icon, [data-icon]) {
+  .breadcrumbs :where(li) > :where(a, span) > :where(svg, img, i, [class*="icon"], [data-icon]) {
     flex: none;
-    inline-size: 1.15em;
-    block-size: 1.15em;
+    inline-size: var(--ab-private-breadcrumbs-icon);
+    block-size: var(--ab-private-breadcrumbs-icon);
   }
   /* An icon alone, its name in aria-label: a square target, the icon in its middle. */
   .breadcrumbs :where(li) > :where(a[aria-label]) {
