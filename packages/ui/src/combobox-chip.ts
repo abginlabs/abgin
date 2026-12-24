@@ -34,8 +34,9 @@ export function pictureOf(option: HTMLElement, label: string, prefix: string): H
   if (image === undefined && avatar === undefined) return null;
   const doc = option.ownerDocument;
   const box = doc.createElement("span");
-  box.className = `${prefix}combobox-picture`;
-  if (avatar !== undefined) box.classList.add(`${prefix}combobox-avatar`);
+  // An avatar: square for a flag or a logo, round for a person.
+  box.className = `${prefix}avatar ${prefix}combobox-picture`;
+  if (avatar === undefined) box.classList.add(`${prefix}avatar-square`);
   const src = image ?? avatar;
   if (src) {
     const img = doc.createElement("img");
