@@ -22,6 +22,12 @@ ring of a busy button, drawn in its `::before`), it takes the drawing from one s
 as the field looks and the panel do. A component whose script writes another component lists it in `requires` in its
 JSON. See [one main action](docs/spec/COMPONENT_STANDARD.md#210-one-main-action), point 7.
 
+The shared drawings are the busy ring, the chevron that turns, the check, the cross, the clear mark, the magnifier and
+the grabber of a sheet. `node tools/check-drawings.ts`, part of the lint, refuses a mark drawn by hand in a component
+or a style: a picture in a `data:` URL, a shape cut with `polygon()`, a ring turned with `ab-spin`, a chevron of two
+borders, a badge, key or dot painted as a pill. A drawing that truly belongs to its part goes in
+`tools/drawing-exceptions.json` with the reason, as a color does in `tools/oklch-exceptions.json`.
+
 ## Colors are oklch()
 
 Every color Abgin writes, keeps, makes, shows or exports is `oklch()`, in code, tokens, styles, theme files, the

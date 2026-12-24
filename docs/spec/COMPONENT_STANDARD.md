@@ -346,8 +346,10 @@ An area has one main action, and it is the only button there filled with a color
    is an `avatar`, the bar of an upload is a `progress`. The component may place it and size it, but never draws its
    own. Where there is no element to use, as for the ring of a busy button drawn in its `::before`, the drawing comes
    from one shared file in `src/shared`, as the look of a field and a panel do: the busy ring, the arrow that turns, the
-   check and the cross, the clear button, and the sheet's grabber. A component whose script writes another component
-   lists it in `requires` in its JSON, so a selective build takes its CSS too.
+   check and the cross, the clear mark, the magnifier, and the sheet's grabber. A component whose script writes another
+   component lists it in `requires` in its JSON, so a selective build takes its CSS too. `node tools/check-drawings.ts`,
+   part of the lint, refuses a mark drawn by hand in a component or a style; one that truly belongs to its part is listed
+   in `tools/drawing-exceptions.json` with the reason.
 
 The packages don't check this, and print no warning. A browser test checks every example and starter
 (`tests/browser/grouping.e2e.ts`), and that no dialog there has a filled red button. In the playground, `?focal=1` on the gallery and on the grouping check
