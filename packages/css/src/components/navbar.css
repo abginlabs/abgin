@@ -201,6 +201,25 @@
   .navbar-floating:where(.navbar-sticky) {
     inset-block-start: var(--ab-gap-related);
   }
+  /* A bar that stays at the top keeps what the page scrolls to, the target of a link or the next control by Tab, from
+     going under it: the page leaves its height free at the top, for a floating bar its gap too. */
+  :root:has(.navbar-sticky) {
+    scroll-padding-block-start: calc(
+      var(--ab-private-navbar-stuck, var(--ab-control-height-md)) + var(--ab-space) * 4 + var(--ab-gap-related)
+    );
+  }
+  :root:has(.navbar-sticky.navbar-xs) {
+    --ab-private-navbar-stuck: var(--ab-control-height-xs);
+  }
+  :root:has(.navbar-sticky.navbar-sm) {
+    --ab-private-navbar-stuck: var(--ab-control-height-sm);
+  }
+  :root:has(.navbar-sticky.navbar-lg) {
+    --ab-private-navbar-stuck: var(--ab-control-height-lg);
+  }
+  :root:has(.navbar-sticky.navbar-xl) {
+    --ab-private-navbar-stuck: var(--ab-control-height-xl);
+  }
 
   /* A size of the bar is the size of the controls in it; an own size wins. */
   .navbar-xs {
