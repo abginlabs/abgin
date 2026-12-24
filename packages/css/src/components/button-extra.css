@@ -2,7 +2,7 @@
    <button class="btn btn-fold"><svg …></svg><span class="btn-label">Archive</span></button>
    <button class="btn"><span class="btn-label">Download<span class="btn-sub">macOS, 42 MB</span></span></button>
    <button class="btn">Inbox<span class="btn-count">12</span></button>
-   <button class="btn btn-square" aria-label="Messages, new ones"><svg …></svg><span class="btn-dot"></span></button>
+   <button class="btn btn-square" aria-label="Messages, new ones"><svg …></svg><span class="indicator-item btn-dot"></span></button>
    <button class="btn" aria-keyshortcuts="Control+K">Search<kbd class="btn-kbd">Ctrl K</kbd></button>
    <a class="btn btn-external" href="…" target="_blank">Docs</a>
    <button class="btn btn-outline btn-dash">Add a column</button> */
@@ -61,28 +61,17 @@
     unicode-bidi: plaintext;
   }
 
-  /* Something new: the dot of an indicator, on the top end corner. Say it in the button's name too. */
+  /* Something new: the dot of an indicator (indicator.css), <span class="indicator-item btn-dot"></span>, last in the
+     button. The button only places it on its top end corner and sizes it to its text; the indicator draws it, in
+     every style. Say it in the button's name too. */
   :has(> .btn-dot) {
     position: relative;
   }
-  .btn-dot {
-    --ab-private-btn-dot: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.6);
+  .indicator-item.btn-dot {
+    --ab-indicator-dot: calc(var(--ab-btn-font-size, var(--ab-text-md)) * 0.6);
 
-    position: absolute;
     inset-block-start: var(--ab-gap-tight);
     inset-inline-end: var(--ab-gap-tight);
-    inline-size: var(--ab-private-btn-dot);
-    block-size: var(--ab-private-btn-dot);
-    border-radius: var(--ab-radius-pill);
-    background-color: var(--ab-btn-dot-color, var(--ab-color-error));
-    box-shadow: 0 0 0 var(--ab-border-width-strong) var(--ab-btn-dot-ring, var(--ab-color-base-100));
-    pointer-events: none;
-    transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
-  }
-  @starting-style {
-    .btn-dot {
-      scale: 0;
-    }
   }
 
   /* A key that does the same: a quiet key at the end. On a touch screen there is no keyboard to press it on. */
@@ -460,10 +449,6 @@
   }
 
   @media (forced-colors: active) {
-    .btn-dot {
-      background-color: Highlight;
-      forced-color-adjust: none;
-    }
     .btn-external::after {
       background-color: ButtonText;
     }

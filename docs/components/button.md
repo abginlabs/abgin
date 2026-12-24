@@ -163,7 +163,6 @@ light still change.
 | `--ab-btn-hold-w`, `--ab-btn-hold-h` | 160, 40 | The size of a held button in pixels, without a unit, for the ring that goes out when it is done. The script sets them |
 | `--ab-btn-hold-time` | 1.2s | How long a hold takes, when the button has no time in `data-hold` |
 | `--ab-btn-wait` | 3s | How long the line of a button that asks again runs. The script sets it |
-| `--ab-btn-dot-color`, `--ab-btn-dot-ring` | `--ab-color-error`, `--ab-color-base-100` | The dot of the [button extras](button-extra.md) and the ring around it |
 
 Set them on a class of your own to change some buttons and not others:
 
