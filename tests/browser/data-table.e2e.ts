@@ -76,7 +76,7 @@ function markup(has: Has = {}): string {
         ${extra.map((name) => `<th scope="col">${name}</th>`).join("")}${sort("Total", 'data-sort="number" class="data-table-end"')}
         <th scope="col" class="data-table-fit"><span class="visually-hidden">Actions</span></th></tr></thead>
       ${bodies}
-      ${foot ? `<tfoot><tr><td></td><td></td><th scope="row">All</th><td></td><td></td><td></td>${extra.map(() => "<td></td>").join("")}<td class="data-table-end">$999.00</td><td></td></tr></tfoot>` : ""}
+      ${foot ? `<tfoot><tr><td class="data-table-select"></td><td class="data-table-open"></td><th scope="row">All</th><td></td><td></td><td></td>${extra.map(() => "<td></td>").join("")}<td class="data-table-end">$999.00</td><td></td></tr></tfoot>` : ""}
     </table></div>
     <div class="empty-state data-table-none" hidden><h3 class="empty-state-title">No orders found</h3>
       <button type="button" class="btn btn-sm data-table-reset">Show all orders</button></div>
@@ -364,13 +364,26 @@ for (const dir of ["ltr", "rtl"] as const)
     expect(Math.abs((await box(page, "#r0 > td:nth-child(4)")).x - middle)).toBeGreaterThan(150);
     expect((await box(page, "#t thead")).y).toBeCloseTo(head.y, 0);
     expect((await box(page, "#t tfoot")).y).toBeCloseTo(foot.y, 0);
-    // The columns pass under the ones that stay: nothing of them shows through.
+    // The columns pass under the ones that stay: nothing of them shows through. Looked at in the last row that is in
+    // view between the titles and the totals, measured on the page, since a classic scrollbar (WebKit) shows less.
     expect(
-      await page.locator("#r6 > th").evaluate((cell) => {
-        const { left, right, top, height } = cell.getBoundingClientRect();
-        return cell.contains(document.elementFromPoint((left + right) / 2, top + height / 2));
+      await page.locator("#t").evaluate((table) => {
+        const head = table.querySelector("thead")!.getBoundingClientRect().bottom;
+        const foot = table.querySelector("tfoot")!.getBoundingClientRect().top;
+        const middle = (r: DOMRect): number => r.top + r.height / 2;
+        const cell = [...table.querySelectorAll<HTMLElement>("tbody > tr > th")]
+          .filter((th) => {
+            const m = middle(th.getBoundingClientRect());
+            return m > head && m < foot;
+          })
+          .at(-1);
+        if (!cell) return "no row in view";
+        const r = cell.getBoundingClientRect();
+        return cell.contains(document.elementFromPoint((r.left + r.right) / 2, middle(r)))
+          ? cell.parentElement!.id
+          : "covered";
       }),
-    ).toBe(true);
+    ).toMatch(/^r\d+$/);
   });
 
 test("where the columns fit, the head stays at the top of the page", async ({ page }) => {
