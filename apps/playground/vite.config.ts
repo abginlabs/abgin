@@ -10,6 +10,8 @@ export default defineConfig({
     emptyOutDir: true,
     // The targets support module preloading; the polyfill would be a script of its own on every page.
     modulePreload: { polyfill: false },
+    // Browsers with light-dark(), so the CSS is built as Abgin ships it (docs/INSTALLATION.md, "Keep light-dark()").
+    cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5", "ios17.5"],
     rolldownOptions: {
       input: {
         index: resolve(import.meta.dirname, "index.html"),

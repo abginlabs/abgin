@@ -127,6 +127,23 @@ those styles. The matching standalone imports are `@abgin/abgin/components/code.
 `@abgin/abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
 from the distribution. Code and Kbd are selectable components. [Prose](PROSE.md) is always an explicit import.
 
+### Keep light-dark() in the build
+
+Abgin's colors use `light-dark()`. Vite's default build target, and Lightning CSS with older browsers as its
+targets, rewrite it into helper variables that are set only where the CSS they saw sets `color-scheme`. Modes that
+`data-theme` sets in Abgin's stylesheets keep working. A theme put on the page while it runs (`applyTheme()`, the
+theme builder) sets the helper variables itself. A `color-scheme` from an inline style or a script of your own does
+not, and dark colors then come out light. Build for browsers that have `light-dark()`, as the starters do:
+
+```js
+// vite.config.js
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5", "ios17.5"] },
+});
+```
+
 For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `@abgin/abgin/background.css`.
 With copied files, load `css/background.css` from the distribution. Background works without a script.
 
@@ -226,6 +243,10 @@ rounder, and `data-density` (`compact`, `regular`, `roomy`) makes controls and g
 <html data-style="glass" data-shape="round" data-density="compact">
 ```
 
+Switch light and dark with `data-theme` (or `configure`, or the light and dark switch), not with an inline
+`color-scheme`: Abgin's modes set more than the color scheme, and a build that lowers `light-dark()` only follows
+the modes its stylesheets set ([above](#keep-light-dark-in-the-build)).
+
 `configure({ theme, direction, style, shape, density })` from `@abgin/core/config` writes them. See
 [Design languages](DESIGN_LANGUAGES.md) for what each language and dial does. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
@@ -302,6 +323,7 @@ devices the application supports.
 | A menu opens but arrow keys do nothing | Mount the dropdown behavior and use the command-menu markup in the component reference. Wait for `ready` when using automatic mounting. |
 | A replaced component loses its keyboard behavior | Call `refresh(node)` when replacing the internal parts of a mounted component. Pass the shadow root explicitly when the component is inside one. |
 | Glass is opaque or flat | Check the appearance, stylesheet, backdrop support and accessibility preferences. Inspect the quality and declared source eligibility before expecting optical rendering. |
+| Dark mode shows light colors, or Neumorphism glows, after a build | Build with a `cssTarget` that keeps `light-dark()` ([how](#keep-light-dark-in-the-build)), and switch modes with `data-theme`, not an inline `color-scheme`. |
 | Dynamic classes are missing | Include complete component names in `selectCss`, or enumerate the Tailwind classes with `@source inline()`. |
 | The browser cannot load a lazy module | Serve the copied standalone `dist/` directory with the `chunks/` directory beside `abgin.js` and a JavaScript MIME type. |
 
