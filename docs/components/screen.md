@@ -118,6 +118,7 @@ With reduced motion every change fades instead of sliding or growing. A swipe st
 | `screen` | One screen of the app: a `<section>` with an `id`. |
 | `screen-back` | The link back to the screen before. It also tells the script where back is when a shared link opened the screen. |
 | `screen-zoom` | A card that grows into the screen it opens. It gives a little under the finger first. |
+| `screen-grouped` | A screen of grouped lists and cards, as a phone's settings are: a ground a step darker than the lists and cards on it, in light and in dark. A list or card inside a card or in something that opens over the screen keeps its own fill, and so does a style that fills its regions. |
 
 ## Customize it
 

@@ -250,8 +250,10 @@ The optional [text classes](../TYPE.md) (`@abgin/css/type.css`) give each style 
 ### The type of each style
 
 Each style sets its type to suit its material through eight settings. They are off without a style, so Standard draws
-the tokens as they are. The text classes, the empty state's title, and the alert dialog's title read them; a region of
-another style inside a style takes them back. Set one on a region of a style to change it there.
+the tokens as they are. The text classes and the titles inside components read them: dialogs and sheets, cards, empty
+states, heroes, app bars, the calendar, the data table, the timeline, toasts and the headings of groups, all through
+one shared title (`packages/css/src/shared/title.css`). A region of another style inside a style takes them back. Set
+one on a region of a style to change it there.
 
 | Setting | What it changes | Without one |
 |---|---|---|
