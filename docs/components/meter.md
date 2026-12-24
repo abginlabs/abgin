@@ -36,11 +36,13 @@ Element: a `<meter>`, or a `<progress>` for the ring of a task under way. JavaSc
 ## Good, fair, and poor
 
 Give the meter `low`, `high`, and `optimum`, and the browser sorts the value into a region. The bar keeps its color in
-the good region, turns amber in the fair one, and red in the poor one. For storage, where less is better, set `optimum`
+the good region, turns amber with stripes in the fair one, and red with stripes twice as close in the poor one, so the
+color is never the only sign. For storage, where less is better, set `optimum`
 below `low`: 7.8 GB of 10 with `low="6"` and `high="9"` is fair, and 9.5 GB is poor.
 
 A ring keeps one color, because browsers tell CSS the region of a bar only. To turn a ring amber or red, change its
-color class as the value changes, `meter-warning` and then `meter-error`, as the feedback example does.
+color class as the value changes, `meter-warning` and then `meter-error`, as the feedback example does, and say it in
+words beside the ring too, such as "Almost full": a color alone is not enough.
 
 ## The ring
 
@@ -105,6 +107,7 @@ such as Clay or Skeuo sets them to draw its own.
   `aria-labelledby`, and put the value in words close by, since a screen reader may not say the unit.
 - A `<progress>` ring is read like any progress bar. Without a value it is read as busy.
 - The end of the bar has a thin, deeper edge, so a light color such as amber keeps 3:1 against the track.
+- The fair and the poor part of a bar carry stripes, so they are told apart without color, also in forced colors.
 - In forced colors the bar and the ring use the highlight color on the canvas, with an outline.
 
 ## Direction

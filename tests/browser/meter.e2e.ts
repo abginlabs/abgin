@@ -49,6 +49,45 @@ test("a bar takes the color in the good region, and turns amber and red in the f
   expect(errors).toEqual([]);
 });
 
+/** How many colors a line across the middle of a bar has, from a little in from its start: one where it is plain. */
+async function colorsAcross(page: Page, selector: string): Promise<number> {
+  const box = (await page.locator(selector).boundingBox())!;
+  const shot = await page.screenshot({ clip: { x: box.x + 6, y: box.y + box.height / 2, width: 48, height: 1 } });
+  return page.evaluate(async (png) => {
+    const picture = new Image();
+    picture.src = `data:image/png;base64,${png}`;
+    await picture.decode();
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [picture.width, picture.height];
+    const context = canvas.getContext("2d")!;
+    context.drawImage(picture, 0, 0);
+    const { data } = context.getImageData(0, 0, picture.width, picture.height);
+    const colors = new Set<string>();
+    for (let i = 0; i < data.length; i += 4) colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+    return colors.size;
+  }, shot.toString("base64"));
+}
+
+test("the fair and the poor part carry stripes, so the color is not the only sign", async ({ page }) => {
+  for (const forced of [false, true]) {
+    await page.emulateMedia({ forcedColors: forced ? "active" : "none" });
+    await open(
+      page,
+      SHEETS,
+      `<div style="inline-size: 300px; display: grid; gap: 12px">
+        <meter class="meter" id="good" value="2" min="0" max="10" low="6" high="9" optimum="2" aria-label="a"></meter>
+        <meter class="meter" id="fair" value="7.8" min="0" max="10" low="6" high="9" optimum="2" aria-label="b"></meter>
+        <meter class="meter" id="poor" value="9.5" min="0" max="10" low="6" high="9" optimum="2" aria-label="c"></meter>
+      </div>`,
+    );
+    await page.addStyleTag({ content: STILL });
+    const forcedNote = forced ? " in forced colors" : "";
+    expect(await colorsAcross(page, "#good"), `good${forcedNote}`).toBe(1);
+    expect(await colorsAcross(page, "#fair"), `fair${forcedNote}`).toBeGreaterThan(1);
+    expect(await colorsAcross(page, "#poor"), `poor${forcedNote}`).toBeGreaterThan(1);
+  }
+});
+
 test("a ring reads its value from the attributes, and follows a change", async ({ page }) => {
   await open(
     page,
