@@ -693,6 +693,71 @@ test.describe("breadcrumbs and pagination", () => {
     expect([...x].sort((l, r) => r - l)).toEqual(x);
   });
 
+  test("icons before the words or alone, another separator, an icon of your own, and the end side", async ({
+    page,
+  }) => {
+    const ICON = `<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8 8 2l6 6v6H2z"/></svg>`;
+    const trail = (cls: string, first: string, more = "") =>
+      `<nav class="breadcrumbs ${cls}" aria-label="Breadcrumb ${cls || "chevron"}"><ol><li>${first}</li><li>${more}<a href="#d">Docs</a></li><li>${more}<a href="#p" aria-current="page">Page</a></li></ol></nav>`;
+    await open(
+      page,
+      [CSS.standard],
+      `${still}<div style="inline-size: 30rem">
+        ${trail("", `<a href="#h" id="words">${ICON}<span>Home</span></a>`)}
+        ${trail("breadcrumbs-slash", `<a href="#h" aria-label="Home" id="alone">${ICON}</a>`)}
+        ${trail("breadcrumbs-dot", '<a href="#h">Home</a>')}
+        ${trail("", '<a href="#h">Home</a>', `<span class="breadcrumbs-separator" aria-hidden="true">${ICON}</span>`)}
+        ${trail("breadcrumbs-end", '<a href="#h">Home</a>')}
+      </div>`,
+    );
+    const navs = page.locator("nav.breadcrumbs");
+    // The separator each draws: the chevron, a slash, a dot, none where an icon of your own stands in its place.
+    const marks = await navs.evaluateAll((all) =>
+      all.map((nav) => {
+        const after = getComputedStyle(nav.querySelectorAll("li")[1]!, "::before");
+        return after.content === "none" ? "none" : after.maskImage;
+      }),
+    );
+    expect(new Set(marks.slice(0, 3)).size).toBe(3);
+    expect(marks[3]).toBe("none");
+    expect(marks[4]).toBe(marks[0]);
+    // The icon of your own is not read, and no separator is.
+    expect(await navs.nth(3).ariaSnapshot()).not.toMatch(/img|text: /);
+    // An icon before the words is a little taller than the letters and reads as one with them; an icon alone is named
+    // by its link and has a square target.
+    const words = await page.locator("#words").evaluate((a) => {
+      const icon = a.querySelector("svg")!.getBoundingClientRect();
+      const text = a.querySelector("span")!.getBoundingClientRect();
+      return {
+        icon: icon.height,
+        size: Number.parseFloat(getComputedStyle(a).fontSize),
+        middle: Math.abs(icon.top + icon.height / 2 - (text.top + text.height / 2)),
+      };
+    });
+    expect(words.icon).toBeCloseTo(words.size * 1.15, 0);
+    expect(words.middle).toBeLessThanOrEqual(1);
+    await expect(page.getByRole("link", { name: "Home" }).nth(1)).toHaveId("alone");
+    const alone = await page.locator("#alone").boundingBox();
+    expect(alone?.width).toBeGreaterThanOrEqual(24);
+    expect(alone?.height).toBeGreaterThanOrEqual(24);
+    // breadcrumbs-end lines the trail up on the end side, from left to right and from right to left.
+    for (const dir of ["ltr", "rtl"]) {
+      await page.evaluate((d) => {
+        document.documentElement.dir = d;
+      }, dir);
+      const { nav, list } = await navs.nth(4).evaluate((n) => {
+        const box = n.getBoundingClientRect();
+        const items = [...n.querySelectorAll("li")].map((li) => li.getBoundingClientRect());
+        return {
+          nav: [box.left, box.right],
+          list: [Math.min(...items.map((r) => r.left)), Math.max(...items.map((r) => r.right))],
+        };
+      });
+      if (dir === "ltr") expect(Math.abs(nav[1]! - list[1]!), dir).toBeLessThanOrEqual(1);
+      else expect(Math.abs(nav[0]! - list[0]!), dir).toBeLessThanOrEqual(1);
+    }
+  });
+
   test("a long path and many pages wrap at 320 px, and every target keeps its size", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     const crumbs = Array.from(
