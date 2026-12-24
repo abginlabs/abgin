@@ -124,5 +124,5 @@ decide which configurations to test in your app. WCAG 2.2 AA is the audit target
 ### Packages
 
 `@abgin/abgin`, `@abgin/core`, `@abgin/css`, `@abgin/ui`, `@abgin/glass`, `@abgin/styles`, `@abgin/icons`,
-`@abgin/tailwind` and `@abgin/create`, all at one version, 0.4.1 now. Use the [installation guide](INSTALLATION.md) to choose a package
-and the [example projects](../examples/README.md) for working integrations.
+`@abgin/tailwind` and `@abgin/create`, all at one version, 0.4.1 now. Use the [installation guide](INSTALLATION.md)
+to choose a package and the [example projects](../examples/README.md) for working integrations.
