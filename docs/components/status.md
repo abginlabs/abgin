@@ -68,6 +68,7 @@ Clay or Skeuo sets them to draw its own.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-status-face`, `--ab-status-depth` | Unset | The dot of its own: its painted face and its shadow |
+| `--ab-style-glow` | `0`; Glass sets `1` | Set by a style where things give light: the dot of its own glows in its color, as much as the number says |
 | `--ab-status-squash` | `0` | How much the dot squashes as it lands and swells as it breathes: Clay and Jelly are soft |
 
 ## Do and don't

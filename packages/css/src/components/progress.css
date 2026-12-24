@@ -1,6 +1,6 @@
 /* Progress: <progress class="progress" value="40" max="100" aria-label="Upload">. Without a value it is indeterminate:
-   a rounded piece of the bar, in the style's material, runs from the start to the end: it comes in fast and slows down
-   as it goes. With reduced motion it stays in the middle and only breathes. */
+   a rounded piece of the bar, in the style's material, runs from the start to the end: it speeds up and slows down
+   softly, so it never looks like a stop. With reduced motion it stays in the middle and only breathes. */
 
 @layer abgin.components {
   /* The piece is 40% of the bar; it moves by its own width, from just before the start to just past the end. Only
@@ -96,14 +96,14 @@
     background-color: var(--ab-progress-fill);
     background-image: var(--ab-progress-value-face, none);
     box-shadow: var(--ab-progress-value-depth, var(--ab-private-progress-ring));
-    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) var(--ab-ease-standard) infinite;
+    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) var(--ab-ease-loop) infinite;
   }
   /* Firefox puts its bar on the left from right to left too: there the piece runs the other way from the far end. */
   .progress:where(:indeterminate)::-moz-progress-bar {
     --ab-private-progress-shift: calc((1 - var(--ab-direction-sign)) * 75%);
 
     inline-size: 40%;
-    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) var(--ab-ease-standard) infinite;
+    animation: ab-progress calc(var(--ab-duration-loop) * 1.6) var(--ab-ease-loop) infinite;
   }
   /* Should Firefox one day draw ::after too, there is still one piece. */
   @supports selector(::-moz-progress-bar) {

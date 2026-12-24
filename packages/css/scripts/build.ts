@@ -571,9 +571,9 @@ ${declarations(model.material, (t) => t.path.startsWith("material.")).replace(/^
      text of any kind needs. */
 ${themeBlocks(model, glassTextTokens)}
   /* Design switch: a weight and a space toggle (empty = on, initial = off). Any other design, Standard or a pack,
-     turns Glass off for its subtree (D-113). */
-  :root, [data-style]:not([data-style="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; }
-  [data-style="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; }
+     turns Glass off for its subtree (D-113). Under glass a light glows, such as a status dot (--ab-style-glow). */
+  :root, [data-style]:not([data-style="glass"]) { --ab-private-glass: 0; --ab-private-if-glass: initial; --ab-style-glow: 0; }
+  [data-style="glass"] { --ab-private-glass: 1; --ab-private-if-glass: ; --ab-style-glow: 1; }
   /* Material presets (data-material); custom presets set the same properties. */
 ${presets
   .filter((name) => !(NARROW_PRESETS as readonly string[]).includes(name))
@@ -590,7 +590,7 @@ ${presets
   }
   /* Forced colors removes every glass effect. */
   @media (forced-colors: active) {
-    :root, [data-style] { --ab-private-glass: 0; --ab-private-if-glass: initial; }
+    :root, [data-style] { --ab-private-glass: 0; --ab-private-if-glass: initial; --ab-style-glow: 0; }
   }
   /* Without backdrop-filter the tint carries legibility alone. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
