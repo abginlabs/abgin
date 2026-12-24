@@ -9,7 +9,7 @@ commit and package versions after reviewing the G5 evidence, then publish the Gi
 [npm workflow](RELEASING.md).
 
 Repository checks cover builds, package exports, declaration resolution, the API inventory, bundle budgets, and
-packed examples. Desktop browser automation exercises Chrome, Edge, and Playwright Firefox, including accessibility
+packed examples. Desktop browser automation exercises Chrome, Edge, Playwright Firefox, and Playwright WebKit (not a genuine Safari), including accessibility
 and rendering fallbacks. Use the [browser support policy](spec/RENDERING_STRATEGY.md#12-browser-support-policy) to
 plan compatibility testing. Repository commands write verification reports to `artifacts/verification/`.
 
@@ -21,7 +21,7 @@ plan compatibility testing. Repository commands write verification reports to `a
 | Accessibility and direction | Test NVDA with Chrome and Firefox, VoiceOver with macOS and iOS Safari, and TalkBack with Android Chrome. Verify names and states, validation, dialog focus and restoration, and toast announcements. Complete manual keyboard, zoom, contrast, preferences, mixed-direction, and integration checks. WCAG 2.2 AA remains the audit target. |
 | Reference-device performance | Measure displayed low-, mid-, and high-class reference devices, including startup, interaction latency, frame timing, idle work, sustained video, retained resources, and power where measurable. |
 | Hosted CI | Record the hosted verification matrix and browser job results for the exact reviewed candidate SHA. |
-| npm ownership and provenance | Confirm publishing and recovery access for all nine `@abgin` packages (`@abgin/create` and `@abgin/styles` need a [placeholder publish](RELEASING.md#a-package-that-isnt-on-npm-yet) first), maintainer two-factor authentication, and Trusted Publishing permission for the release workflow. Verify the resulting provenance on npm. |
+| npm ownership and provenance | Confirm publishing and recovery access for all nine `@abgin` packages (a package new to npm needs a [placeholder publish](RELEASING.md#a-package-that-isnt-on-npm-yet) first), maintainer two-factor authentication, and Trusted Publishing permission for the release workflow. Verify the resulting provenance on npm. |
 | Licensing and identity | Approve copyright attribution and documentation licensing. Record the browser test media's origin and complete the trademark review. |
 | Private security reporting | Verify that the documented reporting channel receives private reports and is accessible to maintainers. |
 | Release decision | Independently review the candidate evidence, close the mandatory [G5 criteria](spec/QUALITY_STRATEGY.md#g5-production-release-approval) or document approved exceptions, and record separate authorization for the exact commit and package versions. |

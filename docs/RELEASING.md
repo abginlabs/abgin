@@ -27,9 +27,10 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 
 ### A package that isn't on npm yet
 
-npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. `@abgin/create`
-(D-111) is new, so before the first release that includes it, publish a placeholder by hand once. In an empty folder,
-write a `package.json` with `"name": "@abgin/create"` and `"version": "0.0.0-placeholder.0"`, then run:
+npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. All nine
+packages are on npm since 0.3.0. A package added later needs a placeholder published by hand once, before the first
+release that includes it, as `@abgin/create` (D-111) and `@abgin/styles` had. In an empty folder, write a
+`package.json` with its name, such as `"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
 
 ```sh
 npm publish --access public --tag placeholder
@@ -43,10 +44,10 @@ and moves `latest` to it like the other packages.
 Set the next version once from the repository root.
 
 ```sh
-pnpm run release:version 0.1.3
+pnpm run release:version 0.4.1
 ```
 
-The command updates all eight distribution manifests and the exact npm dependency pins in the example projects.
+The command updates all nine distribution manifests and the exact npm dependency pins in the example projects.
 Commit these changes before creating the release tag. The workspace root, playground, and test fixtures use private
 manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for additions and approved
 incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public API. A public prerelease can use
@@ -77,9 +78,11 @@ this order.
 | 2 | `@abgin/css` | Build input to standalone and Tailwind |
 | 3 | `@abgin/ui` | Runs against the published core |
 | 4 | `@abgin/glass` | Runs against the published core |
-| 5 | `@abgin/tailwind` | Installs with the verified Tailwind peer |
-| 6 | `@abgin/icons` | SVG rendering and icon set adapters |
-| 7 | `@abgin/abgin` | Bundled standalone runtime and CSS |
+| 5 | `@abgin/styles` | The six styles' CSS and their engine, on the published core and CSS |
+| 6 | `@abgin/tailwind` | Installs with the verified Tailwind peer |
+| 7 | `@abgin/icons` | SVG rendering and icon set adapters |
+| 8 | `@abgin/abgin` | Bundled standalone runtime and CSS |
+| 9 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
 
 The workflow publishes to `next` and waits up to five minutes per newly published version for npm to serve it.
 It checks registry integrity against the packed files, installs the exact versions from npm, and promotes stable
