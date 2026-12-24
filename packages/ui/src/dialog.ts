@@ -7,6 +7,9 @@ import type { Scope } from "@abgin/core/lifecycle";
 import { documentOf, isOpen, watchOverlays, type Root } from "./overlay.ts";
 
 const GUTTER = "--ab-scroll-gutter";
+/** How much of the window the on-screen keyboard covers, in pixels, while a dialog is open; the stylesheets lift the
+    dialogs above it. */
+const KEYBOARD = "--ab-keyboard-inset";
 const ROOM_LEFT = "--ab-private-scroll-room-left";
 const ROOM_RIGHT = "--ab-private-scroll-room-right";
 const SETTLE = 100;
@@ -131,6 +134,7 @@ export function dialogs(root: Root, scope: Scope, selector: string): void {
     selector: `dialog${selector}`,
     open({ overlay, scope: session }) {
       open.add(overlay);
+      followKeyboard(overlay, session);
       session.onDispose(() => {
         open.delete(overlay);
         // Popovers of a dialog that closed would come back with it.
@@ -145,4 +149,36 @@ export function dialogs(root: Root, scope: Scope, selector: string): void {
     open.clear();
     release();
   });
+}
+
+/**
+ * Keeps what is typed in above the on-screen keyboard while a dialog is open. A phone's keyboard shrinks the visual
+ * viewport and leaves the layout one as it was, so a dialog fixed to the bottom of the window would sit under it:
+ * the part it covers is set on the page as --ab-keyboard-inset, which a modal and a sheet stand on, and the field
+ * that has the focus is brought into view. A pinch zoom shrinks the visual viewport too, and is left alone.
+ */
+function followKeyboard(dialog: HTMLElement, scope: Scope): void {
+  const doc = dialog.ownerDocument;
+  const view = doc.defaultView;
+  const viewport = view?.visualViewport;
+  if (!view || !viewport) return;
+  const page = doc.documentElement;
+  const update = (): void => {
+    const covered = viewport.scale > 1.01 ? 0 : Math.round(view.innerHeight - viewport.height - viewport.offsetTop);
+    if (covered > 0) page.style.setProperty(KEYBOARD, `${String(covered)}px`);
+    else page.style.removeProperty(KEYBOARD);
+    const field = doc.activeElement;
+    if (covered > 0 && field instanceof view.HTMLElement && dialog.contains(field) && field !== dialog) {
+      const box = field.getBoundingClientRect();
+      if (box.bottom > viewport.offsetTop + viewport.height || box.top < viewport.offsetTop)
+        field.scrollIntoView({ block: "nearest" });
+    }
+  };
+  scope.listen(viewport, "resize", update);
+  scope.listen(viewport, "scroll", update);
+  scope.onDispose(() => {
+    page.style.removeProperty(KEYBOARD);
+    if (!page.getAttribute("style")) page.removeAttribute("style");
+  });
+  update();
 }

@@ -137,6 +137,12 @@
     }
   }
 
+  /* A field brought into view, by the browser as it takes the focus or by a script, keeps a little room around it,
+     so it never sits against the edge of the window, a bar, or the on-screen keyboard. */
+  :where(input:not([type="hidden"]), textarea, select, [contenteditable]:not([contenteditable="false"])) {
+    scroll-margin-block: var(--ab-gap-section);
+  }
+
   /* The focus ring fades in and grows out from the edge, in every component. */
   @keyframes ab-focus-in {
     from {
