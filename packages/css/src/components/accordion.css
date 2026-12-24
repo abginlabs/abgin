@@ -50,23 +50,22 @@
     font: inherit;
   }
 
-  /* A chevron: it points down, and up in an open item. Vertical, so it does not mirror. */
+  /* A chevron, the arrow every part shares (shared/chevron.css): it points down, and turns up in an open item. Its
+     square is wider than the chevron in it: the label keeps only the room of the chevron. */
   .accordion-item > :where(summary)::after {
+    --ab-private-chevron-turn: 90deg;
+
     content: "";
     flex: none;
-    inline-size: 0.5em;
-    block-size: 0.5em;
-    /* stylelint-disable-next-line abgin/named-gap -- room for the corner of the turned mark */
-    margin-inline-end: 0.15em;
-    border: solid currentcolor;
-    border-width: 0 2px 2px 0; /* both borders turn with the box, so the sides are physical */
-    translate: 0 -25%;
-    rotate: 45deg;
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    /* stylelint-disable-next-line abgin/named-gap -- not a gap: it gives back the room around the chevron in its square */
+    margin-inline: -0.35em -0.2em;
     transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
   }
+  /* @include chevron {.accordion-item > :where(summary)::after} */
   .accordion-item:where([open]) > :where(summary)::after {
-    translate: 0 25%;
-    rotate: 225deg;
+    --ab-private-chevron-turn: 270deg;
   }
   @media (hover: hover) {
     .accordion-item > :where(summary:hover:not([aria-disabled="true"])) {
