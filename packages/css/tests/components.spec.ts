@@ -688,9 +688,11 @@ describe("component stylesheets", () => {
           for (const part of standardMotion(value).split(/,(?![^(]*\))/))
             expect(part, name).toContain("--ab-motion-scale");
     }
-    // Looping animations: the rotation of busy indicators loses its angle, the progress stripe its duration.
+    // Looping animations: the rotation of busy indicators loses its angle, and the piece of a progress bar without a
+    // value its way along the bar (the browser test checks that it stays in the middle).
     expect(file("base.css")).toMatch(/@keyframes ab-spin[\s\S]*--ab-motion-scale/);
-    expect(file("components/progress.css")).toMatch(/ab-progress[^;]*calc\([^;]*--ab-motion-scale/);
+    expect(file("components/progress.css")).toMatch(/--ab-private-progress-away:[^;]*--ab-motion-scale/);
+    expect(file("components/progress.css")).toMatch(/--ab-private-progress-past:[^;]*--ab-motion-scale/);
   });
 });
 

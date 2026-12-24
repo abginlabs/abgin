@@ -27,6 +27,9 @@ Element: `<nav> with <ol>`. JavaScript: none.
 |---|---|
 | `breadcrumbs` | Base class |
 | `breadcrumbs-xs`, `breadcrumbs-sm`, `breadcrumbs-md`, `breadcrumbs-lg`, `breadcrumbs-xl` | Size; `md` is the default |
+| `breadcrumbs-slash`, `breadcrumbs-dot` | Another separator: a slash or a dot instead of the chevron |
+| `breadcrumbs-separator` | An icon of your own set as the separator, at the start of each item after the first; it takes the place of the drawn one |
+| `breadcrumbs-end` | Lines the trail up on the end side, the right in a left-to-right page |
 
 A [dropdown](dropdown.md) may stand in for the middle of a long path: put its button into an `<li>`.
 
@@ -45,6 +48,7 @@ Breadcrumbs don't move. The trail is the same on every visit.
 |---|---|---|
 | `--ab-breadcrumbs-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
 | `--ab-breadcrumbs-gap` | `--ab-gap-related` (8px) | The space around each separator |
+| `--ab-breadcrumbs-separator` | a chevron | The picture of the separator, an SVG as a `url()`, drawn in the color of the text and turned in a right-to-left page |
 
 ## Do and don't
 

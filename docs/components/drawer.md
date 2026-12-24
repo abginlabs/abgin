@@ -31,6 +31,7 @@ Element: `<dialog>`, `<div popover>`. JavaScript: optional (`@abgin/ui/drawer`).
 | `drawer` | Base class |
 | `drawer-xs`, `drawer-sm`, `drawer-md`, `drawer-lg`, `drawer-xl` | Size; `md` is the default |
 | `drawer-end` | At the end of the line |
+| `drawer-block-start` | From above |
 | `drawer-block-end` | From below |
 
 The default drawer opens from the inline start. `drawer-end` opens from the inline end and `drawer-block-end` opens from
