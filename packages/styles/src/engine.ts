@@ -143,8 +143,18 @@ function watchPresses(doc: Document): void {
 }
 
 /** Watches a document's knobs, pieces and badges, wherever a style asks for their motion. Watching twice changes
-    nothing. */
+    nothing. A document that has no root yet, such as a frame's while it loads, is watched once it has one. */
 export function watch(doc: Document): void {
+  if (!(doc.documentElement as HTMLElement | null)) {
+    doc.addEventListener(
+      "readystatechange",
+      () => {
+        watch(doc);
+      },
+      { once: true },
+    );
+    return;
+  }
   once(doc, "engine", () => {
     watchCounts(doc, count);
     watchPresses(doc);
