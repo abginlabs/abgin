@@ -8,7 +8,7 @@
     <script type="module" src="./src/move-page.ts"></script>
   </head>
   <body>
-    <!-- A try page for Abgin Move, step 1: one large area of objects to move, and a short row of controls. -->
+    <!-- A try page for Abgin Move: one large area of objects to move and resize, and a short row of controls. -->
     <main class="mv-page">
       <header class="mv-head">
         <h1 class="mv-title">Abgin Move</h1>
@@ -26,66 +26,184 @@
       </header>
 
       <div class="mv-controls">
-        <fieldset class="segmented segmented-xs mv-rule" id="rule">
-          <legend class="visually-hidden">When objects meet</legend>
-          <label class="segmented-item"><input type="radio" name="rule" value="overlap" checked />Overlap</label>
-          <label class="segmented-item"><input type="radio" name="rule" value="block" />Block</label>
-          <label class="segmented-item"><input type="radio" name="rule" value="settle" />Settle</label>
-        </fieldset>
+        <div class="mv-choices">
+          <fieldset class="segmented segmented-xs mv-wide" id="rule">
+            <legend class="visually-hidden">When objects meet</legend>
+            <label class="segmented-item"><input type="radio" name="rule" value="overlap" checked />Overlap</label>
+            <label class="segmented-item"><input type="radio" name="rule" value="block" />Block</label>
+            <label class="segmented-item"><input type="radio" name="rule" value="settle" />Settle</label>
+            <label class="segmented-item"><input type="radio" name="rule" value="push" />Push</label>
+            <label class="segmented-item"><input type="radio" name="rule" value="swap" />Swap</label>
+          </fieldset>
+          <select class="select select-sm mv-narrow" id="rule-select" aria-label="When objects meet">
+            <option value="overlap">Overlap</option>
+            <option value="block">Block</option>
+            <option value="settle">Settle</option>
+            <option value="push">Push</option>
+            <option value="swap">Swap</option>
+          </select>
+          <fieldset class="segmented segmented-xs mv-wide" id="snap">
+            <legend class="visually-hidden">Snap</legend>
+            <label class="segmented-item"><input type="radio" name="snap" value="none" checked />No snap</label>
+            <label class="segmented-item"><input type="radio" name="snap" value="edges" />Edges</label>
+            <label class="segmented-item"><input type="radio" name="snap" value="16" />Steps</label>
+          </fieldset>
+          <select class="select select-sm mv-narrow" id="snap-select" aria-label="Snap">
+            <option value="none">No snap</option>
+            <option value="edges">Snap to edges</option>
+            <option value="16">Snap to steps</option>
+          </select>
+        </div>
         <div class="mv-actions">
-          <button type="button" class="btn btn-sm btn-soft" popovertarget="move-pad">
+          <button type="button" class="btn btn-sm btn-soft" popovertarget="move-pad" id="move-button">
             <span data-icon="move-01"></span><span>Move</span>
           </button>
           <button type="button" class="btn btn-sm btn-ghost" id="reset">
             <span data-icon="arrow-turn-backward"></span><span>Reset</span>
           </button>
         </div>
-        <div class="popover mv-pad" popover id="move-pad" aria-label="Move the picked objects">
+        <div class="popover mv-pad" popover id="move-pad" aria-label="Move or resize the picked objects">
           <p class="mv-pad-note" id="pad-note" hidden>Pick an object first.</p>
-          <button
-            type="button"
-            class="btn btn-square mv-up"
-            data-move-by="up"
-            data-move-for="desk"
-            aria-label="Move up"
-          >
-            <span data-icon="arrow-up-01"></span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-square mv-left"
-            data-move-by="left"
-            data-move-for="desk"
-            aria-label="Move left"
-          >
-            <span data-icon="arrow-left-01"></span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-square mv-right"
-            data-move-by="right"
-            data-move-for="desk"
-            aria-label="Move right"
-          >
-            <span data-icon="arrow-right-01"></span>
-          </button>
-          <button
-            type="button"
-            class="btn btn-square mv-down"
-            data-move-by="down"
-            data-move-for="desk"
-            aria-label="Move down"
-          >
-            <span data-icon="arrow-down-01"></span>
-          </button>
+          <div class="mv-pad-move" role="group" aria-label="Move">
+            <button
+              type="button"
+              class="btn btn-square mv-up"
+              data-move-by="up"
+              data-move-for="desk"
+              aria-label="Move up"
+            >
+              <span data-icon="arrow-up-01"></span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-square mv-left"
+              data-move-by="left"
+              data-move-for="desk"
+              aria-label="Move left"
+            >
+              <span data-icon="arrow-left-01"></span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-square mv-right"
+              data-move-by="right"
+              data-move-for="desk"
+              aria-label="Move right"
+            >
+              <span data-icon="arrow-right-01"></span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-square mv-down"
+              data-move-by="down"
+              data-move-for="desk"
+              aria-label="Move down"
+            >
+              <span data-icon="arrow-down-01"></span>
+            </button>
+          </div>
+          <div class="mv-pad-size" role="group" aria-labelledby="size-title">
+            <p class="mv-pad-title" id="size-title">Size</p>
+            <button type="button" class="btn btn-sm" data-move-size="wider" data-move-for="desk">Wider</button>
+            <button type="button" class="btn btn-sm" data-move-size="narrower" data-move-for="desk">Narrower</button>
+            <button type="button" class="btn btn-sm" data-move-size="taller" data-move-for="desk">Taller</button>
+            <button type="button" class="btn btn-sm" data-move-size="shorter" data-move-for="desk">Shorter</button>
+          </div>
         </div>
       </div>
 
       <p class="mv-help">
-        Drag to move. Click to pick, Shift-click to pick more, or draw a box. Arrow keys and Move work without dragging.
+        Drag to move, pull an edge to resize, right-click or hold for more. Arrow keys and Move work without dragging.
       </p>
 
-      <div class="move-area mv-area" id="desk" role="region" aria-label="Desk" data-move-overlap="overlap"></div>
+      <div
+        class="move-area mv-area"
+        id="desk"
+        role="region"
+        aria-label="Desk"
+        data-move-overlap="overlap"
+        data-move-snap="none"
+        data-move-menu-object="menu-object"
+        data-move-menu-group="menu-group"
+        data-move-menu-area="menu-area"
+      ></div>
+
+      <div class="context-menu" popover id="menu-object" role="menu" aria-label="Object">
+        <ul class="menu" role="none">
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="front">Bring to front</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="back">Send to back</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="lock">Lock</button>
+          </li>
+          <li role="separator"></li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="move">Move…</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="size">Size…</button>
+          </li>
+          <li role="separator"></li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="duplicate">Duplicate</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="delete">Delete</button>
+          </li>
+        </ul>
+      </div>
+      <div class="context-menu" popover id="menu-group" role="menu" aria-label="Picked objects">
+        <ul class="menu" role="none">
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="align-left">Align left</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="align-center">
+              Align center
+            </button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="align-right">Align right</button>
+          </li>
+          <li role="separator"></li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="align-top">Align top</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="align-middle">
+              Align middle
+            </button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="align-bottom">
+              Align bottom
+            </button>
+          </li>
+          <li role="separator"></li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="space">Space evenly</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="lock">Lock</button>
+          </li>
+        </ul>
+      </div>
+      <div class="context-menu" popover id="menu-area" role="menu" aria-label="Desk">
+        <ul class="menu" role="none">
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="select-all">Select all</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="tidy">Tidy up</button>
+          </li>
+          <li role="none">
+            <button type="button" class="menu-item" role="menuitem" data-move-action="reset">Reset</button>
+          </li>
+        </ul>
+      </div>
     </main>
   </body>
 </html>
