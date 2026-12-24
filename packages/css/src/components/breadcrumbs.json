@@ -4,10 +4,12 @@
   "category": "navigation",
   "native": "<nav> with <ol>",
   "modifiers": {
-    "size": ["xs", "sm", "md", "lg", "xl"]
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["slash", "dot", "end"]
   },
   "exceptions": {
     "color": "Breadcrumbs are a quiet trail, so they use the theme's link and text colors."
   },
-  "surfaces": []
+  "surfaces": [],
+  "parts": ["separator"]
 }

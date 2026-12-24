@@ -679,13 +679,14 @@ test.describe("breadcrumbs and pagination", () => {
     await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("listitem")).toHaveCount(3);
     await expect(page.getByRole("link", { name: "Page" })).toHaveAttribute("aria-current", "page");
     expect(await page.getByRole("navigation").ariaSnapshot()).not.toMatch(/[›>»]|text: /);
+    // The chevron is a picture: from right to left it is turned over, so it points the other way.
     const chevron = (): Promise<string> =>
-      page.evaluate(() => getComputedStyle(document.querySelectorAll(".breadcrumbs li")[1]!, "::before").rotate);
-    expect(await chevron()).toBe("45deg");
+      page.evaluate(() => getComputedStyle(document.querySelectorAll(".breadcrumbs li")[1]!, "::before").scale);
+    expect(await chevron()).toBe("1");
     await page.evaluate(() => {
       document.documentElement.dir = "rtl";
     });
-    expect(await chevron()).toBe("-45deg");
+    expect(await chevron()).toBe("-1 1");
     const x = await page.evaluate(() =>
       ["a", "b", "c"].map((id) => document.getElementById(id)!.getBoundingClientRect().left),
     );

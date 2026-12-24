@@ -174,6 +174,53 @@ ${SCROLL}`,
     <li><a href="#" aria-current="page">Breadcrumbs</a></li>
   </ol>
 </nav>`,
+    kinds: {
+      icons: {
+        title: "With icons",
+        about: "An icon before the words of each step.",
+        html: `<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#"><span class="icon" data-icon="home" aria-hidden="true"></span><span>Home</span></a></li>
+    <li><a href="#"><span class="icon" data-icon="folder" aria-hidden="true"></span><span>Documents</span></a></li>
+    <li><span aria-current="page"><span class="icon" data-icon="receipt" aria-hidden="true"></span><span>Report</span></span></li>
+  </ol>
+</nav>`,
+      },
+      home: {
+        title: "Home as an icon",
+        about: "The first step is an icon alone, named Home for screen readers by its aria-label.",
+        html: `<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#" aria-label="Home"><span class="icon" data-icon="home" aria-hidden="true"></span></a></li>
+    <li><a href="#">Documents</a></li>
+    <li><span aria-current="page">Report</span></li>
+  </ol>
+</nav>`,
+      },
+      slash: {
+        title: "Another separator",
+        about:
+          "A slash between the steps, with breadcrumbs-slash; breadcrumbs-dot draws a dot, and any picture can be set in --ab-breadcrumbs-separator.",
+        html: `<nav class="breadcrumbs breadcrumbs-slash" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Documents</a></li>
+    <li><span aria-current="page">Report</span></li>
+  </ol>
+</nav>`,
+      },
+      end: {
+        title: "On the end side",
+        about: "Lined up on the end side, the right in a left-to-right page, the left in a right-to-left one.",
+        html: `<nav class="breadcrumbs breadcrumbs-end" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#"><span class="icon" data-icon="home" aria-hidden="true"></span><span>Home</span></a></li>
+    <li><a href="#"><span class="icon" data-icon="folder" aria-hidden="true"></span><span>Documents</span></a></li>
+    <li><span aria-current="page"><span class="icon" data-icon="receipt" aria-hidden="true"></span><span>Report</span></span></li>
+  </ol>
+</nav>`,
+      },
+    },
   },
   button: {
     // One button, so every state and option shows on it; its end bead holds the arrow.
