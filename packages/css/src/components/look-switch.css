@@ -16,6 +16,9 @@
   .look-switch > fieldset {
     min-inline-size: 0;
     margin: 0;
+  }
+  /* A plain group loses the frame of a fieldset; a segmented control keeps its own room around the chosen piece. */
+  .look-switch > fieldset:not(.segmented) {
     padding: 0;
     border: 0;
   }
