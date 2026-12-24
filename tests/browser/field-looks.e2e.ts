@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { TokenData } from "../../packages/css/src/theme.ts";
 import { themeFileCss, type ThemeFile } from "../../packages/css/src/theme-file.ts";
-import { CSS, open } from "./helpers.ts";
+import { CSS, open, pointerAway } from "./helpers.ts";
 
 const SHEETS = [
   CSS.all,
@@ -45,6 +45,7 @@ const designs = async (page: Page, design: string, theme = "light"): Promise<voi
     },
     [design, theme],
   );
+  await pointerAway(page);
 };
 
 for (const design of ["standard", "glass", ...STYLES])

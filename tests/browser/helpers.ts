@@ -57,6 +57,20 @@ export function pageErrors(page: Page): string[] {
 }
 
 /**
+ * Lays a clear pane over the whole page and puts the pointer on it, for a test that reads how parts look at rest. The
+ * pointer stays where the last test in the same browser left it (Firefox does), so it could hover a part and change
+ * how it looks; on the pane it hovers nothing that is read.
+ */
+export async function pointerAway(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const pane = document.createElement("div");
+    pane.style.cssText = "position: fixed; inset: 0; z-index: 2147483647";
+    document.body.append(pane);
+  });
+  await page.mouse.move(1, 1);
+}
+
+/**
  * Where a chevron points on the screen, in degrees: 0 to the right, 90 down, 180 to the left, 270 up. The picture points
  * right (shared/chevron.css), and its rotate, scale and transform turn it, in the order CSS applies them.
  */
