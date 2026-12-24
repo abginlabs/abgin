@@ -96,9 +96,13 @@
     margin-block: 0;
   }
   .toast-body > :where(strong) {
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
+
     display: block;
-    font-weight: var(--ab-weight-semibold);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title {.toast-body > :where(strong)} */
   /* A letter as a mark, without an alternative: the text of the toast names its kind. */
   .toast:where(.toast-info, .toast-success, .toast-warning, .toast-error)::before {
     content: var(--ab-private-toast-mark);
