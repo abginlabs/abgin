@@ -1,6 +1,6 @@
-// The typography review page: the text classes and the type of each style, in the style and the mode chosen, with
-// Before and After for the proposal. The style and the mode are a look switcher (@abgin/styles/look); this adds the
-// specimens, the six style cards, the numbers each one draws, and the address that keeps the choice.
+// The typography page: the text classes of @abgin/css/type.css and the type of each style, in the style and the mode
+// chosen. The style and the mode are a look switcher (@abgin/styles/look); this adds the specimens, the six style
+// cards, the numbers each one draws, and the address that keeps the choice.
 
 import { configure } from "@abgin/core/config";
 import { startLook, themeOf, type Look } from "@abgin/styles/look";
@@ -46,7 +46,6 @@ const page = document.getElementById("page") as HTMLElement;
 const form = document.getElementById("look") as HTMLFormElement;
 const specimens = document.getElementById("specimens") as HTMLElement;
 const chars = document.getElementById("chars") as HTMLElement;
-const character = document.getElementById("character") as HTMLFieldSetElement;
 
 const escape = (text: string): string =>
   text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
@@ -82,18 +81,14 @@ chars.innerHTML = STYLES.map(
 const asked = new URLSearchParams(location.search);
 const askedStyle = asked.get("style") ?? "standard";
 const askedMode = (["light", "dark", "system"] as const).find((m) => m === asked.get("mode")) ?? "system";
-const after = asked.get("type") === "after";
 configure(
   { style: STYLE_NAMES.includes(askedStyle) ? askedStyle : "standard", theme: themeOf("own", askedMode) },
   { root: page },
 );
-document.documentElement.dataset["typeCharacter"] = after ? "after" : "before";
-const chosen = character.querySelector<HTMLInputElement>(`input[value="${after ? "after" : "before"}"]`);
-if (chosen) chosen.checked = true;
 
 drawHugeicons(document);
 
-// ---- The numbers each sample draws: what the browser computed, so they follow the style, After and the fonts.
+// ---- The numbers each sample draws: what the browser computed, so they follow the style and the fonts.
 
 const round = (n: number, places = 2): string => String(Math.round(n * 10 ** places) / 10 ** places);
 const px = (value: string): number => Number.parseFloat(value) || 0;
@@ -111,41 +106,14 @@ const family = (style: CSSStyleDeclaration): string => {
   return first === "system-ui" || first === "-apple-system" ? "System sans" : first;
 };
 
-/** What a piece of text draws without the proposal: Before, read once from the same page. */
-let before: Map<Element, CSSStyleDeclaration> | null = null;
-
-function facts(sample: Element, base: CSSStyleDeclaration | undefined): [string, string][] {
+function facts(sample: Element): [string, string][] {
   const now = getComputedStyle(sample);
-  const pair = (read: (s: CSSStyleDeclaration) => string): string => {
-    const value = read(now);
-    const was = base ? read(base) : value;
-    return value === was ? escape(value) : `<span class="ty-changed">${escape(value)}</span>, was ${escape(was)}`;
-  };
   return [
-    ["Font", pair(family)],
-    ["Weight", pair((s) => s.fontWeight)],
-    ["Spacing", pair(em)],
-    ["Line height", pair(leading)],
+    ["Font", family(now)],
+    ["Weight", now.fontWeight],
+    ["Spacing", em(now)],
+    ["Line height", leading(now)],
   ];
-}
-
-function snapshot(elements: Element[]): Map<Element, CSSStyleDeclaration> {
-  const root = document.documentElement;
-  const was = root.dataset["typeCharacter"];
-  root.dataset["typeCharacter"] = "before";
-  const map = new Map<Element, CSSStyleDeclaration>();
-  for (const el of elements) {
-    const s = getComputedStyle(el);
-    map.set(el, {
-      fontFamily: s.fontFamily,
-      fontWeight: s.fontWeight,
-      letterSpacing: s.letterSpacing,
-      lineHeight: s.lineHeight,
-      fontSize: s.fontSize,
-    } as CSSStyleDeclaration);
-  }
-  root.dataset["typeCharacter"] = was;
-  return map;
 }
 
 function measure(): void {
@@ -156,21 +124,18 @@ function measure(): void {
     const s = getComputedStyle(sample);
     out.textContent = `${round(px(s.fontSize))} px, line ${leading(s)}, weight ${s.fontWeight}, spacing ${em(s)}`;
   }
-  const titles = [...chars.querySelectorAll("[data-title]")];
-  const bodies = [...chars.querySelectorAll("[data-body]")];
-  before = snapshot([...titles, ...bodies]);
   for (const card of chars.querySelectorAll<HTMLElement>(".ty-char-region")) {
     const title = card.querySelector("[data-title]");
     const body = card.querySelector("[data-body]");
     const list = card.querySelector<HTMLElement>("[data-facts]");
     if (!title || !body || !list) continue;
     const rows = [
-      ...facts(title, before.get(title)).map(([k, v]) => [`Title ${k.toLowerCase()}`, v]),
-      ...facts(body, before.get(body))
+      ...facts(title).map(([k, v]) => [`Title ${k.toLowerCase()}`, v]),
+      ...facts(body)
         .filter(([k]) => k !== "Spacing")
         .map(([k, v]) => [`Body ${k.toLowerCase()}`, v]),
     ];
-    list.innerHTML = rows.map(([k, v]) => `<dt class="type-muted">${k}</dt><dd>${v}</dd>`).join("");
+    list.innerHTML = rows.map(([k, v]) => `<dt class="type-muted">${k}</dt><dd>${escape(v ?? "")}</dd>`).join("");
   }
 }
 
@@ -182,7 +147,6 @@ function follow(look: Look): void {
   const q = new URLSearchParams();
   if (look.style !== "standard") q.set("style", look.style);
   if (look.mode !== "system") q.set("mode", look.mode);
-  if (document.documentElement.dataset["typeCharacter"] === "after") q.set("type", "after");
   history.replaceState(null, "", `${location.pathname}${q.size ? `?${q}` : ""}`);
   measure();
 }
@@ -200,12 +164,6 @@ const switcher = startLook(form);
 form.addEventListener("abgin:look", (event) => {
   fade();
   follow((event as CustomEvent<Look>).detail);
-});
-character.addEventListener("change", (event) => {
-  const value = (event.target as HTMLInputElement).value;
-  document.documentElement.dataset["typeCharacter"] = value === "after" ? "after" : "before";
-  fade();
-  follow(switcher.look());
 });
 follow(switcher.look());
 // The height of the bar of controls, for the scroll padding that keeps a heading out from under it.
