@@ -87,13 +87,16 @@
     min-inline-size: 0;
   }
   .navbar-mega-title {
-    font-family: var(--ab-theme-font-title, inherit);
+    --ab-private-title-weight: var(--ab-weight-semibold);
+    --ab-private-title-leading: var(--ab-leading-normal);
+
     margin: 0;
     padding-inline: var(--ab-gap-related);
     color: var(--ab-color-muted);
     font-size: inherit;
-    font-weight: var(--ab-weight-semibold);
   }
+  /* Its title, in the style's type (shared/title.css). */
+  /* @include title navbar-mega-title */
   .navbar-mega-list {
     display: flex;
     flex-direction: column;
