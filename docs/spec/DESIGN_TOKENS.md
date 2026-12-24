@@ -329,6 +329,20 @@ style sets each one once.
 A control you type in or switch keeps the stronger `--ab-color-border-strong`. With increased contrast, separators and
 connectors take that color too.
 
+### Scroll bars
+
+The page and every part that scrolls draw a thin rounded thumb of the theme's ink on a clear track, with no arrows. It
+is stronger under the pointer and while it is dragged, keeps 3:1 against the deepest surface of every theme, and the
+bar a pointer can grab is wider than the thumb it sees. Chrome, Edge and Safari draw it from `::-webkit-scrollbar`,
+Firefox from `scrollbar-color` and `scrollbar-width: thin`. A touch screen keeps the system's overlay bars, forced
+colors the system's own, and an area that sets `scrollbar-width` itself keeps what it set.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-scrollbar-color` | 56% of the text color | The thumb |
+| `--ab-scrollbar-thickness` | `6px` | How thick the thumb looks |
+| `--ab-scrollbar-radius` | `--ab-radius-pill` | The corners of the thumb |
+
 ## Shadows and elevation
 
 Elevation levels describe distance from the content plane; each level maps to a shadow per theme.
