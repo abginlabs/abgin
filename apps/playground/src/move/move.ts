@@ -505,20 +505,18 @@ function startArea(area: HTMLElement, scope: Scope): void {
   }
 
   function showGhosts(session: Session): void {
+    // With no free place, the outline goes around the object itself, in the error color and dashed, and it will go back.
+    const room = session.free;
     for (const g of session.group) {
-      if (!session.free) {
-        g.ghost?.setAttribute("hidden", "");
-        continue;
-      }
       if (!g.ghost) {
         g.ghost = area.ownerDocument.createElement("div");
         g.ghost.className = "move-ghost";
         g.ghost.setAttribute("aria-hidden", "true");
         area.append(g.ghost);
       }
-      g.ghost.removeAttribute("hidden");
-      g.ghost.style.setProperty("--ab-move-x", `${g.x + session.free[0]}px`);
-      g.ghost.style.setProperty("--ab-move-y", `${g.y + session.free[1]}px`);
+      g.ghost.toggleAttribute("data-move-no-room", !room);
+      g.ghost.style.setProperty("--ab-move-x", `${g.x + (room?.[0] ?? 0)}px`);
+      g.ghost.style.setProperty("--ab-move-y", `${g.y + (room?.[1] ?? 0)}px`);
       g.ghost.style.inlineSize = `${g.w}px`;
       g.ghost.style.blockSize = `${g.h}px`;
       g.ghost.style.borderRadius = getComputedStyle(g.el).borderRadius;
