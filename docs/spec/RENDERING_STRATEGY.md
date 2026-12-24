@@ -124,7 +124,9 @@ Acquisition rules:
 | Backdrop adaptation | Theme-based CSS material | Tint, dimming, edge lighting, and scattering sampled from the declared source | Same adaptation cadence, with more scattering taps |
 | Motion and geometry | Component CSS motion | Spring interaction, morphing, and eligible group merging | Same as `balanced` |
 
-`auto` begins at `balanced` and can reduce resolution or switch to the CSS material under sustained load.
+`auto` begins at `balanced` and can reduce resolution or switch to the CSS material under sustained load. A surface is
+drawn with the display's device pixels, but at most 2 per CSS pixel: past that a blurred, refracted backdrop looks no
+sharper, and a ratio of 3 costs more than twice the pixels of 2. `ultra` draws with all of them.
 A tier changes rendering quality while preserving layout, content, and native interactions. `lite` needs
 no JavaScript. Both optical tiers sample continuous sources for adaptation at most every 200 ms. Labels
 retain their theme color, and the shader raises tint alpha per pixel to its legibility target. Scattering taps
@@ -153,7 +155,7 @@ surfaces whose resolved quality is `auto` only: `lite`, `balanced`, and `ultra` 
 | Level | Surfaces with quality `auto` |
 |---|---|
 | `balanced` | As `balanced` (the start) |
-| `economy` | The same material drawn with fewer pixels: one device pixel per CSS pixel up to a device pixel ratio of 2, half the ratio above. Skipped where the ratio is 1 |
+| `economy` | The same material drawn with fewer pixels: one device pixel per CSS pixel, from the ratio of at most 2 it is drawn with. Skipped where the ratio is 1 |
 | `lite` | The CSS material; layers are removed, and the backend is released after the grace period if nothing else uses it |
 
 - **Sample:** every drawn frame reports its time, the CPU time the engine took in it, whether the engine had asked for it
