@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- [`@abgin/widgets`](docs/widgets/README.md), a new package: phone-style widgets for admin panels and web apps. They
+  take the style and the theme of the page, and `data-theme="tint"` with one color makes them colorful, in the
+  material of each style. All widgets share one parent stylesheet and one parent script, and each adds a small file of
+  its own, so a bundle holds only the widgets it uses. The first widget is the
+  [analog clock](docs/widgets/analog-clock.md). The package is new, and names may still change.
+
 ## [0.4.1] - 2026-12-24
 
 ### Fixed

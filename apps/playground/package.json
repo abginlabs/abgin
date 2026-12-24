@@ -15,7 +15,8 @@
     "@abgin/glass": "workspace:*",
     "@abgin/icons": "workspace:*",
     "@abgin/styles": "workspace:*",
-    "@abgin/ui": "workspace:*"
+    "@abgin/ui": "workspace:*",
+    "@abgin/widgets": "workspace:*"
   },
   "devDependencies": {
     "@hugeicons/core-free-icons": "4.5.1",
