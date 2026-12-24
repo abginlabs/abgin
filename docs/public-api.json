@@ -3062,6 +3062,7 @@
     "--ab-field-fill",
     "--ab-field-fill-hover",
     "--ab-field-fill-on",
+    "--ab-field-font",
     "--ab-field-font-size",
     "--ab-field-foot",
     "--ab-field-gap",

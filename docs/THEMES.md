@@ -205,7 +205,7 @@ corners by its own roundness and keeps a floor of its own.
 | `border.strong` | `1px` to `6px` | `2px` | Strong lines |
 | `depth` | `0` to `2` | `1` | How strong shadows are: `0` flat, `2` deep |
 | `noise` | `0` to `1` | `0` | A fine grain over the whole page: its background, cards, and buttons. With a grain, the colors aim higher by what it takes from small text (up to 7%), so text still reads at 4.5:1 |
-| `font.text`, `font.title`, `font.code` | `system`, `rounded`, `serif`, `mono`, `style`, or a font list | `style`: the style's own | The fonts of text, of titles and headings, and of code and keys |
+| `font.text`, `font.title`, `font.code` | `system`, `rounded`, `serif`, `mono`, `style`, or a font list | `style`: the style's own | The fonts of text and of what is typed in a field, of titles and headings, and of code and keys |
 | `motion.speed` | `0.8` to `2` | `1` | How fast things move. Reduced motion still turns motion off |
 | `glass.opacity` | `0.2` to `0.95` | `0.55` | How much of the glass is opaque |
 | `glass.blur` | `0px` to `40px` | `12px` | How much the page behind the glass is blurred |
