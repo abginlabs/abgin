@@ -5,11 +5,15 @@
    a page can also print a month on the server. */
 
 @layer abgin.components {
-  /* A new month slides in from the side it comes from. */
+  /* A new month slides in from the side it comes from, or, if the last one was still on its way, from where that one
+     was (@abgin/ui/calendar). */
   @keyframes ab-calendar-month {
     from {
-      opacity: 0;
-      translate: calc(var(--ab-private-calendar-way) * var(--ab-private-calendar-side) * var(--ab-calendar-day) * 0.75)
+      opacity: var(--ab-private-calendar-from-opacity, 0);
+      translate: var(
+          --ab-private-calendar-from-shift,
+          calc(var(--ab-private-calendar-way) * var(--ab-private-calendar-side) * var(--ab-calendar-day) * 0.75)
+        )
         0;
     }
   }
