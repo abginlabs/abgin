@@ -3159,6 +3159,7 @@
     "--ab-kbd-fill",
     "--ab-kbd-font-size",
     "--ab-kbd-ink-shadow",
+    "--ab-keyboard-inset",
     "--ab-knob-arc",
     "--ab-knob-before-depth",
     "--ab-knob-cap",

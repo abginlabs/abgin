@@ -13,6 +13,8 @@
     inline-size: min(var(--ab-modal-size), 100vi - var(--ab-space) * 8);
     max-inline-size: none;
     max-block-size: none;
+    /* Above the on-screen keyboard, in the part of the window it leaves (@abgin/ui/modal measures it). */
+    inset-block-end: var(--ab-keyboard-inset, 0);
     margin: auto;
     padding: 0;
     border: 0;
@@ -72,7 +74,7 @@
     flex-direction: column;
     gap: var(--ab-gap-group);
     inline-size: 100%;
-    max-block-size: calc(100dvb - var(--ab-space) * 8);
+    max-block-size: calc(100dvb - var(--ab-keyboard-inset, 0px) - var(--ab-space) * 8);
     margin: 0;
     padding: var(--ab-modal-padding);
     border: var(--ab-border-width) solid var(--ab-modal-border);
