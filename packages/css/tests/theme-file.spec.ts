@@ -3,7 +3,18 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildCss } from "../scripts/build.ts";
-import { contrast, formatHex, formatOklch, oklchToSrgb, parseColor, toOklch } from "../src/color.ts";
+import {
+  contrast,
+  formatHex,
+  formatOklch,
+  inGamut,
+  oklchToSrgb,
+  parseColor,
+  readColor,
+  toOklch,
+  writeColor,
+  writeCssColors,
+} from "../src/color.ts";
 import {
   checkThemeFile,
   COLOR_KEYS,
@@ -14,6 +25,8 @@ import {
   resolveThemeFile,
   STYLES,
   themeFileCss,
+  themeFileIn,
+  writeThemeFile,
   type ThemeFile,
 } from "../src/theme-file.ts";
 import { ROLES, type TokenData } from "../src/theme.ts";
@@ -106,15 +119,23 @@ describe("the theme file and its schema", () => {
       expect(problemsOf({ name: "ocean", light: { primary: color } }), color).toEqual([]);
   });
 
-  it("keeps colors as oklch(), and gives a hex or rgb() color back as the same color in oklch()", () => {
-    expect(problemsOf({ name: "ocean", light: { primary: "#0a84ff" } })).toEqual([
-      'light.primary: "#0a84ff" is a hex color: Abgin keeps colors as oklch(). The same color is "oklch(62.425% 0.20558 255.49)", ready to paste',
-    ]);
-    expect(problemsOf({ name: "ocean", light: { primary: "rgb(10 132 255 / 0.5)" } })).toEqual([
-      'light.primary: "rgb(10 132 255 / 0.5)" is an rgb() color: Abgin keeps colors as oklch(). The same color is "oklch(62.425% 0.20558 255.49 / 0.5)", ready to paste',
-    ]);
-    expect(problemsOf({ name: "ocean", light: { primary: "oklch(62% 0.19 255)", separator: "#ccc" } })[0]).toMatch(
-      /^light\.separator: "#ccc" is a hex color: .*"oklch\(/,
+  it("takes a color as oklch(), hex or rgb(), and works with it as oklch()", () => {
+    // A person's theme may come in any of the three forms (the owner, 2026-12-24).
+    for (const color of ["#0a84ff", "#0af", "#0a84ff80", "#0af8", "rgb(10 132 255)", "rgb(10, 132, 255)"])
+      expect(problemsOf({ name: "ocean", light: { primary: color } }), color).toEqual([]);
+    for (const color of ["rgba(10, 132, 255, 0.5)", "rgb(10 132 255 / 50%)", "rgb(4% 52% 100%)"])
+      expect(problemsOf({ name: "ocean", light: { primary: color } }), color).toEqual([]);
+    expect(problemsOf({ name: "ocean", light: { primary: "oklch(62% 0.19 255)", separator: "#ccc" } })).toEqual([]);
+    // Each form gives the same theme: the CSS is oklch() whichever one it came in.
+    const css = (primary: string): string => themeFileCss({ name: "ocean", light: { primary }, dark: false }, data);
+    expect(css("rgb(10, 132, 255)")).toBe(css("#0a84ff"));
+    expect(css("#0af")).toBe(css("rgb(0 170 255)"));
+    expect(css("#0a84ff")).toContain(`--ab-color-primary: ${exact("#0a84ff")};`);
+    expect(css("#0a84ff")).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(/);
+    // A line given as hex is written as oklch() too.
+    const line = themeFileCss({ name: "ocean", light: { separator: "#cccccc" }, dark: false }, data);
+    expect(line).toContain(
+      `--ab-color-separator: ${formatOklch(parseColor("#cccccc") ?? { l: 0, c: 0, h: 0, alpha: 1 })};`,
     );
     // The same color: every pixel comes back as it was.
     const same: Record<string, string> = {
@@ -137,7 +158,7 @@ describe("the theme file and its schema", () => {
     expect(problemsOf({ name: "dark", light: { primary: "oklch(0% 0 0)" } })[0]).toMatch(/^name: "dark" is taken/);
     expect(problemsOf({ name: "a-dark", light: { primary: "oklch(0% 0 0)" } })[0]).toMatch(/^name: "a-dark" is taken/);
     expect(problemsOf({ name: "a", light: { primary: "blu" } })).toEqual([
-      'light.primary: "blu" is not a color: write it as oklch(), such as "oklch(62% 0.19 255)"',
+      'light.primary: "blu" is not a color: write it as oklch(), such as "oklch(62% 0.19 255)", as hex, such as "#3b82f6", or as rgb(), such as "rgb(59 130 246)"',
     ]);
     expect(problemsOf({ name: "a", light: { primary: "oklch(0% 0 0)", page: "oklch(100% 0 0)" } })[0]).toMatch(
       /^light\.page: is not a color of a theme: base-100, /,
@@ -495,5 +516,128 @@ describe("the ready-made themes", () => {
     expect(themeFileCss({ name: "my-sadaf", extends: "sadaf" }, data, { themes, skipStyles: ["clay"] })).not.toContain(
       '[data-style="clay"]',
     );
+  });
+});
+
+describe("colors in and out as oklch(), hex or rgb()", () => {
+  it("reads each form, and refuses what is not one, or out of its range", () => {
+    const same = (a: string, b: string): void => {
+      expect(formatOklch(readColor(a) ?? { l: 0, c: 0, h: 0, alpha: 0 }), a).toBe(
+        formatOklch(readColor(b) ?? { l: 1, c: 0, h: 0, alpha: 0 }),
+      );
+    };
+    same("#0af", "#00aaff");
+    same("#0af8", "#00aaff88");
+    same("rgb(0, 170, 255)", "#00aaff");
+    same("rgba(0, 170, 255, 0.5)", "rgb(0 170 255 / 50%)");
+    same("rgb(0% 66.667% 100%)", "#00aaff");
+    same("RGB(0 170 255)", "#00AAFF");
+    same("oklch(0.62 0.19 255deg / 0.5)", "oklch(62% 0.19 255 / 0.5)");
+    for (const wrong of [
+      "red",
+      "#12345",
+      "#ggg",
+      "hsl(0 0% 0%)",
+      "rgb(256 0 0)",
+      "rgb(10 20)",
+      "rgb(10% 20 30)",
+      "rgb(10 20 30 / 2)",
+      "rgb(10, 20 30)",
+      "oklch(120% 0.1 20)",
+      "oklch(62%, 0.19, 255)",
+      "",
+    ])
+      expect(readColor(wrong), wrong).toBeNull();
+  });
+
+  it("goes from hex to oklch() and back to the same hex, every byte, alpha included", () => {
+    for (const hex of [
+      "#000000",
+      "#ffffff",
+      "#0a84ff",
+      "#ff0000",
+      "#00ff00",
+      "#0000ff",
+      "#ffff00",
+      "#808080",
+      "#123456",
+    ]) {
+      const there = readColor(toOklch(hex) ?? "");
+      expect(there && writeColor(there, "hex"), hex).toEqual({ text: hex, moved: false });
+    }
+    // Every grey, and a sweep of colors: none moves.
+    for (let v = 0; v < 256; v += 5) {
+      const hex = `#${v.toString(16).padStart(2, "0").repeat(3)}`;
+      expect(writeColor(readColor(toOklch(hex) ?? "") ?? { l: 0, c: 0, h: 0, alpha: 1 }, "hex").text, hex).toBe(hex);
+    }
+    expect(writeColor(readColor("#0a84ff80") ?? { l: 0, c: 0, h: 0, alpha: 1 }, "hex").text).toBe("#0a84ff80");
+    expect(writeColor(readColor("rgb(10 132 255 / 0.25)") ?? { l: 0, c: 0, h: 0, alpha: 1 }, "rgb").text).toBe(
+      "rgb(10 132 255 / 0.25)",
+    );
+    expect(writeColor(readColor("oklch(62% 0.19 255 / 0.5)") ?? { l: 0, c: 0, h: 0, alpha: 1 }, "oklch").text).toBe(
+      "oklch(62% 0.19 255 / 0.5)",
+    );
+  });
+
+  it("brings a color outside sRGB in by its chroma, at the same lightness and hue, and says so", () => {
+    for (const wide of ["oklch(70% 0.35 145)", "oklch(60% 0.3 30)", "oklch(90% 0.25 100)", "oklch(45% 0.33 265)"]) {
+      const color = readColor(wide) ?? { l: 0, c: 0, h: 0, alpha: 1 };
+      expect(inGamut(color), wide).toBe(false);
+      const written = writeColor(color, "rgb");
+      expect(written.moved, wide).toBe(true);
+      const back = readColor(written.text) ?? { l: 0, c: 0, h: 0, alpha: 1 };
+      // Lightness and hue stay, within what 8 bits a channel can say; only chroma goes.
+      expect(Math.abs(back.l - color.l), wide).toBeLessThan(0.01);
+      expect(Math.abs(((back.h - color.h + 540) % 360) - 180), wide).toBeLessThan(2.5);
+      expect(back.c, wide).toBeLessThan(color.c);
+    }
+    // The edges: black, white, and a color already at the gamut's edge stay where they are.
+    for (const edge of ["oklch(0% 0 0)", "oklch(100% 0 0)", toOklch("#ff0000") ?? ""])
+      expect(writeColor(readColor(edge) ?? { l: 0, c: 0, h: 0, alpha: 1 }, "hex").moved, edge).toBe(false);
+  });
+
+  it("writes a whole stylesheet in a form, keeps formulas, notes what moved, and checks the text on each color", () => {
+    const css = `:root {
+  --ab-color-primary: oklch(70% 0.35 145);
+  --ab-color-primary-content: oklch(98% 0.01 145);
+  --ab-color-secondary: oklch(62.425% 0.20558 255.49);
+  --ab-shadow: 0 1px 2px oklch(20% 0 0 / 0.2);
+  --ab-line: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);
+  --ab-from: oklch(from var(--ab-color-primary) l c h / 0.5);
+}
+`;
+    const hex = writeCssColors(css, "hex");
+    expect(hex.css).not.toMatch(/oklch\((?!from)/);
+    expect(hex.css).toContain("--ab-color-secondary: #0a84ff;");
+    expect(hex.css).toContain("--ab-shadow: 0 1px 2px #16161633;");
+    expect(hex.css).toContain("--ab-line: color-mix(in oklch, var(--ab-color-primary) 13%, transparent);");
+    expect(hex.css).toContain("--ab-from: oklch(from var(--ab-color-primary) l c h / 0.5);");
+    expect(hex.moved.map((note) => [note.at, note.from, note.to.charAt(0)])).toEqual([
+      ["--ab-color-primary", "oklch(70% 0.35 145)", "#"],
+    ]);
+    expect(hex.formulas).toEqual(["--ab-line", "--ab-from"]);
+    for (const note of hex.unreadable) expect(note.ratio).toBeLessThan(4.5);
+    const kept = writeCssColors(css, "oklch");
+    expect([kept.css, kept.moved]).toEqual([css, []]);
+    expect(writeCssColors(css, "rgb").css).toContain("--ab-color-secondary: rgb(10 132 255);");
+  });
+
+  it("writes a theme file's CSS, and the file itself, in a form", () => {
+    const file: ThemeFile = { name: "ocean", light: { primary: "#0a84ff", accent: "oklch(70% 0.35 145)" } };
+    const written = writeThemeFile(file, data, { format: "hex" });
+    expect(written.css).toBe(themeFileCss(file, data, { format: "hex" }));
+    expect(written.css).not.toMatch(/oklch\((?!from)/);
+    expect(written.moved.map((note) => note.from)).toContain("oklch(70% 0.35 145)");
+    expect(themeFileCss(file, data)).not.toMatch(/#[0-9a-f]{3,8}\b/);
+    const asRgb = themeFileIn(file, "rgb");
+    const light = asRgb.file.light || {};
+    expect([light.primary, light.accent?.slice(0, 4)]).toEqual(["rgb(10 132 255)", "rgb("]);
+    expect(asRgb.moved.map((note) => [note.at, note.from, note.to.slice(0, 4)])).toEqual([
+      ["light.accent", "oklch(70% 0.35 145)", "rgb("],
+    ]);
+    expect(checkThemeFile(asRgb.file).problems).toEqual([]);
+    const asOklch = themeFileIn({ ...file, light: { ...file.light, separator: "primary 13%" } }, "oklch");
+    const kept = asOklch.file.light || {};
+    expect([kept.primary, kept.separator]).toEqual([exact("#0a84ff"), "primary 13%"]);
   });
 });

@@ -49,5 +49,19 @@ describe("a theme file in Node", () => {
     writeFileSync(file, JSON.stringify({ name: "brand", depth: 9, extends: "zarin" }));
     const failed = run(file);
     expect([failed.status, failed.stderr]).toEqual([1, expect.stringContaining("depth: 9 is out of range")]);
+    // Colors in and out as hex or rgb(): a color past sRGB is noted on stderr, the CSS stays clean on stdout.
+    writeFileSync(
+      file,
+      JSON.stringify({ name: "brand", light: { primary: "#0a84ff", accent: "oklch(70% 0.35 145)" } }),
+    );
+    const hex = run(file, "--format", "hex");
+    expect(hex.status).toBe(0);
+    expect(hex.stdout).toContain("--ab-color-primary: #0a84ff;");
+    expect(hex.stdout).not.toMatch(/oklch\((?!from)/);
+    expect(hex.stderr).toMatch(/--ab-color-accent: oklch\(70% 0\.35 145\) is outside sRGB; written as #/);
+    expect(run(file, "--format", "rgb").stdout).toContain("--ab-color-primary: rgb(10 132 255);");
+    expect(run(file).stdout).not.toMatch(/#0a84ff|rgb\(/);
+    const wrong = run(file, "--format", "cmyk");
+    expect([wrong.status, wrong.stderr]).toEqual([1, expect.stringContaining('--format "cmyk" is not a form')]);
   });
 });

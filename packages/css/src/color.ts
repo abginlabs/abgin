@@ -217,6 +217,152 @@ export function toOklch(text: string): string | null {
   return `oklch(${String(round(color.l * 100, 3))}% ${String(round(color.c, 5))} ${String(hue)}${alpha})`;
 }
 
+/** The forms a person's theme may be read from and written in. Abgin's own colors are always `oklch()`. */
+export const COLOR_FORMATS = ["oklch", "hex", "rgb"] as const;
+export type ColorFormat = (typeof COLOR_FORMATS)[number];
+
+const CHANNEL = /^(?:\d+(?:\.\d+)?|\.\d+)%?$/;
+const ANGLE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg)?$/;
+
+/**
+ * A color a person may give a theme, as OKLCH: `oklch()`, hex with 3, 4, 6 or 8 digits, or `rgb()` and `rgba()` with
+ * commas or spaces, each part in its range. Null for anything else, also for a channel past 255 or 100%.
+ */
+export function readColor(text: string): Oklch | null {
+  const value = text.trim().toLowerCase();
+  if (value.startsWith("#")) return parseColor(value);
+  const fn = /^(rgba?|oklch)\(\s*([^()]*?)\s*\)$/.exec(value);
+  if (!fn?.[1] || fn[2] === undefined) return null;
+  const body = fn[2];
+  // Either all commas (the older syntax, alpha as the fourth) or spaces with an optional "/ alpha".
+  const commas = body.includes(",");
+  const [main = "", alpha, more] = commas ? [body, undefined, undefined] : body.split("/").map((p) => p.trim());
+  if (more !== undefined) return null;
+  const parts = commas ? main.split(",").map((p) => p.trim()) : main.split(/\s+/);
+  if (commas && fn[1] === "oklch") return null;
+  const channels = parts.slice(0, 3);
+  const given = commas ? parts[3] : alpha;
+  if (channels.length !== 3 || parts.length > (commas ? 4 : 3)) return null;
+  if (given !== undefined && (!CHANNEL.test(given) || Number.parseFloat(given) > (given.endsWith("%") ? 100 : 1)))
+    return null;
+  if (fn[1] === "oklch") {
+    const [l = "", c = "", h = ""] = channels;
+    if (!CHANNEL.test(l) || !CHANNEL.test(c) || !(ANGLE.test(h) || h === "none")) return null;
+    if (Number.parseFloat(l) > (l.endsWith("%") ? 100 : 1)) return null;
+  } else {
+    const percent = channels.filter((p) => p.endsWith("%")).length;
+    if (percent !== 0 && percent !== 3) return null;
+    for (const p of channels) if (!CHANNEL.test(p) || Number.parseFloat(p) > (p.endsWith("%") ? 100 : 255)) return null;
+  }
+  return parseColor(`${fn[1]}(${channels.join(" ")}${given === undefined ? "" : ` / ${given}`})`);
+}
+
+/** Why a value is not a color a theme can take, in words, or null when it is one. */
+export function colorProblem(value: unknown): string | null {
+  if (typeof value === "string" && readColor(value)) return null;
+  const shown =
+    typeof value === "string" ? `"${value}"` : ((JSON.stringify(value) as string | undefined) ?? String(value));
+  return `${shown} is not a color: write it as oklch(), such as "oklch(62% 0.19 255)", as hex, such as "#3b82f6", or as rgb(), such as "rgb(59 130 246)"`;
+}
+
+/** What writing a color in a form did to it: the color as written, and whether sRGB had to take some of its chroma. */
+export interface WrittenColor {
+  readonly text: string;
+  /** The color was outside sRGB, which hex and rgb() can't show: it lost chroma, at the same lightness and hue. */
+  readonly moved: boolean;
+}
+
+/**
+ * A color in a form. `oklch` writes it as it is. `hex` and `rgb` can show only sRGB: a color outside it keeps its
+ * lightness and hue and loses as little chroma as it must, never clipped channel by channel.
+ */
+export function writeColor(color: Oklch, format: ColorFormat): WrittenColor {
+  if (format === "oklch") return { text: formatOklch(color), moved: false };
+  const bytes = (c: Oklch): number[] => oklchToSrgb(c).rgb.map((v) => Math.round(v * 255));
+  const fitted = inGamut(color) ? color : fitGamut(color);
+  const [r, g, b] = bytes(fitted);
+  // Moved only when it shows: a color a hair outside sRGB, such as one read from hex, gives the same bytes either way.
+  const moved = fitted !== color && bytes(color).some((v, i) => v !== [r, g, b][i]);
+  const alpha = round(color.alpha, 3);
+  if (format === "hex") {
+    const hex = (n: number): string => n.toString(16).padStart(2, "0");
+    return {
+      text: `#${[r ?? 0, g ?? 0, b ?? 0].map(hex).join("")}${alpha < 1 ? hex(Math.round(alpha * 255)) : ""}`,
+      moved,
+    };
+  }
+  return {
+    text: `rgb(${String(r)} ${String(g)} ${String(b)}${alpha < 1 ? ` / ${String(alpha)}` : ""})`,
+    moved,
+  };
+}
+
+/** A note on one color that the form could not show as it was. */
+export interface ColorNote {
+  /** The custom property, or where in a file. */
+  readonly at: string;
+  readonly from: string;
+  readonly to: string;
+}
+
+/** What `writeCssColors` did to a stylesheet. */
+export interface WrittenCss {
+  readonly css: string;
+  /** Colors outside sRGB that lost some chroma; empty for `oklch`. */
+  readonly moved: readonly ColorNote[];
+  /**
+   * Properties whose value the browser works out from other colors, such as `color-mix()` or `oklch(from …)`: they are
+   * kept as formulas, since no hex or rgb() can stand for them.
+   */
+  readonly formulas: readonly string[];
+  /** Pairs of a color and its text that no longer read at 4.5:1 once written, with the ratio. */
+  readonly unreadable: readonly { readonly at: string; readonly ratio: number }[];
+}
+
+const LITERAL_OKLCH = /oklch\(\s*(?!from\b)[^()]*\)/g;
+
+/**
+ * Every plain `oklch()` color of a stylesheet written in a form, with a note for each that moved, the properties kept as
+ * formulas, and a contrast check of each color against its text (`--ab-color-<x>` and `--ab-color-<x>-content`).
+ */
+export function writeCssColors(css: string, format: ColorFormat): WrittenCss {
+  const moved: ColorNote[] = [];
+  const formulas = new Set<string>();
+  const unreadable: { at: string; ratio: number }[] = [];
+  const blocks = css.split(/(?<=\})/);
+  const out = blocks.map((block) => {
+    const written = new Map<string, Oklch>();
+    const text = block.replace(/(--[\w-]+|[a-z-]+)\s*:\s*([^;{}]*);/g, (whole, property: string, value: string) => {
+      if (/color-mix\(|oklch\(\s*from\b|oklab\(/.test(value)) formulas.add(property);
+      if (format === "oklch") {
+        const only = readColor(value);
+        if (only) written.set(property, only);
+        return whole;
+      }
+      const next = value.replace(LITERAL_OKLCH, (literal) => {
+        const color = parseColor(literal);
+        if (!color) return literal;
+        const result = writeColor(color, format);
+        // One note for each color, at the first property that has it.
+        if (result.moved && !moved.some((note) => note.from === literal))
+          moved.push({ at: property, from: literal, to: result.text });
+        if (literal === value.trim()) written.set(property, readColor(result.text) ?? color);
+        return result.text;
+      });
+      return `${whole.slice(0, whole.length - value.length - 1)}${next};`;
+    });
+    for (const [property, fill] of written) {
+      const match = /^--ab-color-([\w-]+?)$/.exec(property);
+      const ink = match && !property.endsWith("-content") ? written.get(`${property}-content`) : undefined;
+      if (!ink) continue;
+      const r = contrast(oklchToSrgb(fill).rgb, oklchToSrgb(ink).rgb);
+      if (r < 4.5) unreadable.push({ at: property, ratio: round(r, 2) });
+    }
+    return text;
+  });
+  return { css: out.join(""), moved, formulas: [...formulas], unreadable };
+}
+
 /**
  * Why a value is not an `oklch()` color, in words, or null when it is one. A hex or `rgb()` color gets the same color
  * in `oklch()`, ready to paste.
