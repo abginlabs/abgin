@@ -873,9 +873,48 @@ ${SCROLL}`,
   },
   drawer: {
     height: 420,
-    html: `<button type="button" class="btn" command="show-modal" commandfor="site-menu">Menu</button>
+    hint: "Each button opens the drawer from its side: start and end (left and right in a left-to-right page), top and bottom. Escape or a tap outside closes it.",
+    html: `<div class="stack stack-horizontal" role="group" aria-label="Sides">
+  <button type="button" class="btn" command="show-modal" commandfor="menu-start">Start</button>
+  <button type="button" class="btn" command="show-modal" commandfor="menu-end">End</button>
+  <button type="button" class="btn" command="show-modal" commandfor="menu-top">Top</button>
+  <button type="button" class="btn" command="show-modal" commandfor="menu-bottom">Bottom</button>
+</div>
 
-<dialog class="drawer" id="site-menu" aria-label="Site menu" closedby="any">
+<dialog class="drawer" id="menu-start" aria-label="Site menu" closedby="any">
+  <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" autofocus>Close</button></form>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a class="menu-item" href="#" aria-current="page">Home</a></li>
+      <li><a class="menu-item" href="#">Reports</a></li>
+      <li><a class="menu-item" href="#">Settings</a></li>
+    </ul>
+  </nav>
+</dialog>
+
+<dialog class="drawer drawer-end" id="menu-end" aria-label="Site menu" closedby="any">
+  <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" autofocus>Close</button></form>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a class="menu-item" href="#" aria-current="page">Home</a></li>
+      <li><a class="menu-item" href="#">Reports</a></li>
+      <li><a class="menu-item" href="#">Settings</a></li>
+    </ul>
+  </nav>
+</dialog>
+
+<dialog class="drawer drawer-block-start" id="menu-top" aria-label="Site menu" closedby="any">
+  <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" autofocus>Close</button></form>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a class="menu-item" href="#" aria-current="page">Home</a></li>
+      <li><a class="menu-item" href="#">Reports</a></li>
+      <li><a class="menu-item" href="#">Settings</a></li>
+    </ul>
+  </nav>
+</dialog>
+
+<dialog class="drawer drawer-block-end" id="menu-bottom" aria-label="Site menu" closedby="any">
   <form method="dialog"><button type="submit" class="btn btn-ghost btn-sm" autofocus>Close</button></form>
   <nav aria-label="Main">
     <ul class="menu">

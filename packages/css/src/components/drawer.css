@@ -1,5 +1,6 @@
 /* Drawer: a panel at an edge of the viewport. Modal: <dialog class="drawer">, like a modal. Not modal:
-   <div class="drawer" popover>, like a popover. Inline-start by default; drawer-end and drawer-block-end move it. */
+   <div class="drawer" popover>, like a popover. On the start side by default (the left in a left-to-right page); drawer-end
+   puts it on the end side, drawer-block-start at the top, drawer-block-end at the bottom. */
 
 @layer abgin.components {
   .drawer {
@@ -24,6 +25,8 @@
     padding: var(--ab-drawer-padding);
     padding-block: max(var(--ab-drawer-padding), env(safe-area-inset-top))
       max(var(--ab-drawer-padding), env(safe-area-inset-bottom));
+    /* Clear of a notch on the side, as a phone held sideways has. */
+    padding-inline: max(var(--ab-drawer-padding), env(safe-area-inset-left), env(safe-area-inset-right));
     border: var(--ab-border-width) solid var(--ab-drawer-border);
     border-start-start-radius: 0;
     border-start-end-radius: var(--ab-drawer-radius);
@@ -58,6 +61,19 @@
     border-start-end-radius: var(--ab-drawer-radius);
     border-end-end-radius: 0;
     border-end-start-radius: 0;
+  }
+  .drawer-block-start {
+    --ab-private-away: 0 calc(-100% * var(--ab-motion-scale));
+
+    inset-block: 0 auto;
+    inset-inline: 0;
+    inline-size: auto;
+    /* Room for the on-screen keyboard under it, when a field in it has the focus. */
+    max-block-size: calc(100dvb - var(--ab-keyboard-inset, 0px) - var(--ab-space) * 12);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: var(--ab-drawer-radius);
+    border-end-start-radius: var(--ab-drawer-radius);
   }
   .drawer::backdrop {
     background-color: transparent;
