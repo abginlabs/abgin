@@ -133,6 +133,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/screen",
       "@abgin/ui/sheet",
       "@abgin/ui/sidebar",
+      "@abgin/ui/status",
       "@abgin/ui/stepper",
       "@abgin/ui/swipe",
       "@abgin/ui/tabbar",

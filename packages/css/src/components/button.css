@@ -294,6 +294,14 @@
     display: none;
   }
 
+  /* Its label is trimmed to its letters: so are the words of a swap in it (swap.css). */
+  @supports (text-box: trim-both cap alphabetic) {
+    .btn {
+      --ab-private-label-trim: trim-both cap alphabetic;
+      --ab-private-label-trimmed: 1;
+    }
+  }
+
   /* The halo goes around the button's own shadow; it doesn't replace it. */
   .btn:where(:focus-visible) {
     box-shadow:
@@ -312,12 +320,17 @@
   }
   .btn-square,
   .btn-circle {
+    /* 1 when its sides are even, for what lines it up by its middle (a speed dial, fab.css). */
+    --ab-private-btn-even: 1;
+
     inline-size: max(var(--ab-btn-height), var(--ab-btn-target));
     block-size: max(var(--ab-btn-height), var(--ab-btn-target));
     padding-inline: 0;
   }
   .btn-block {
     --ab-private-label-flow: block;
+    /* A label with a mark after it (button-extra.css) takes the whole width too. */
+    --ab-private-label-flow-wide: flex;
 
     display: flex;
     inline-size: 100%;

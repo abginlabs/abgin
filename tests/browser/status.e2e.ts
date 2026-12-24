@@ -70,7 +70,18 @@ test.describe("status dot", () => {
     expect(item.position).toBe("absolute");
     // A little bigger than a plain dot of an indicator, so its shape shows: 0.7 of a 20 px count.
     expect(item.width).toBeCloseTo(14, 0);
-    expect(item.fill).toBe(await page.locator("#busy").evaluate((el) => getComputedStyle(el).backgroundColor));
+    // The same color as a busy dot of its own, which the light theme does not need to darken: compared as pixels, since
+    // the dot of its own is mixed toward the text (by nothing here) and so written in another color space.
+    const pixel = (color: string): Promise<number[]> =>
+      page.evaluate((c) => {
+        const ctx = document.createElement("canvas").getContext("2d");
+        if (!ctx) return [];
+        ctx.fillStyle = c;
+        ctx.fillRect(0, 0, 1, 1);
+        return [...ctx.getImageData(0, 0, 1, 1).data];
+      }, color);
+    const busy = await page.locator("#busy").evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(await pixel(item.fill)).toEqual(await pixel(busy));
     // It sits on the edge of the picture, at the bottom.
     const avatar = await page.locator(".avatar").boundingBox();
     const dot = await page.locator("#item").boundingBox();

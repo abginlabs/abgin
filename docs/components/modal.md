@@ -33,9 +33,12 @@ Element: `<dialog>`. JavaScript: optional (`@abgin/ui/modal`).
 | `modal` | Base class |
 | `modal-box` | The visible box |
 | `modal-title` | The heading |
+| `modal-body` | Content that scrolls on its own between the title and the actions |
 | `modal-actions` | A row of buttons at the end |
 | `modal-alert` | An alert: a short question and two or three answers, as on a phone. See [Alerts](#alerts) |
 | `modal-xs`, `modal-sm`, `modal-md`, `modal-lg`, `modal-xl` | Size; `md` is the default |
+| `modal-full` | Covers the whole screen, from edge to edge, clear of the notch and the rounded corners |
+| `modal-full-phone` | Covers the whole screen on a phone only; on a wider screen it is a box of its size |
 
 Opening a native `<dialog>` modally puts it in the top layer and makes the background inert. The browser manages focus
 and Escape. Use `closedby="any"` to allow an outside press to close it, or `closedby="none"` to require an explicit

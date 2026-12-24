@@ -6,6 +6,8 @@
 
 @layer abgin.components {
   .sheet {
+    /* The part of the screen a phone's keyboard covers (dialog.ts sets it on the page). */
+    --ab-private-sheet-keyboard: var(--ab-keyboard-inset, 0px);
     --ab-sheet-radius: calc(2.375rem * var(--ab-roundness, 1));
     --ab-sheet-inset: 0.5rem;
     --ab-sheet-size: 36rem;
@@ -21,12 +23,12 @@
     position: fixed;
     /* It stands on the on-screen keyboard when one is up (@abgin/ui/sheet measures it). */
     inset: auto var(--ab-sheet-inset)
-      calc(var(--ab-sheet-inset) + env(safe-area-inset-bottom, 0px) * 0.5 + var(--ab-keyboard-inset, 0px));
+      calc(var(--ab-sheet-inset) + env(safe-area-inset-bottom, 0px) * 0.5 + var(--ab-private-sheet-keyboard));
     box-sizing: border-box;
     inline-size: auto;
     max-inline-size: var(--ab-sheet-size);
     block-size: auto;
-    max-block-size: calc(100dvb - var(--ab-sheet-top) - var(--ab-sheet-inset) - var(--ab-keyboard-inset, 0px));
+    max-block-size: calc(100dvb - var(--ab-sheet-top) - var(--ab-sheet-inset) - var(--ab-private-sheet-keyboard));
     margin: 0 auto;
     padding: 0;
     overflow: hidden;
@@ -205,7 +207,7 @@
       inset: 0 0 var(--ab-keyboard-inset, 0);
       inline-size: min(var(--ab-sheet-size), 100vi - 4rem);
       block-size: fit-content;
-      max-block-size: min(46rem, 100dvb - var(--ab-keyboard-inset, 0px) - 4rem);
+      max-block-size: min(46rem, 100dvb - var(--ab-private-sheet-keyboard) - 4rem);
       margin: auto;
       border-radius: var(--ab-sheet-radius);
     }

@@ -119,6 +119,7 @@ Without a color modifier, a component shows its default color. Each component na
 |---|---|---|
 | `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
+| `success` | status | Someone who is there is green almost everywhere people show who is online; busy, away and offline bring their own color and shape, so they are told apart without color too |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
 | `neutral` | button, badge | Most buttons on a screen are not the main action. Add `btn-primary` to the one that is |
 | `none` | alert, icon, input, select, textarea, file-input, segmented, toast, display-text, spinner, divider, tooltip, card, stepper, page-control, avatar, timeline, color-well, color-field, code-entry, tile, data-table | They use the theme's base colors until you pick one. An icon, display text, and a spinner take the color of the text around them (a spinner is gray on iOS too, and it has to fit inside any button), the segmented control has a plain thumb, the stepper plain − and + signs, the page control dots in the text color, and an avatar soft gray initials, as on iOS, a timeline gray dots, so a color can mark the events that matter, a swatch is gray until you give it the color it offers (the well always shows the color you picked), code entry has the edges of a text field and the focus color, a tooltip is dark on light pages and light on dark ones, a card is a plain surface until a color makes it a callout, and so is a tile until a color fills it (chosen, its ring takes the color of its picture), and the rows of a data table until one asks for attention |
@@ -301,7 +302,6 @@ fail when a component has neither the classes nor a reason.
 | search | The search field takes the look of the bar or page it sits in, as it does on iOS. | Yes |
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
-| status | Each status has its own color and its own shape: online, busy, away, and offline are told apart without color too. | It takes the size of the text around it, or of the indicator it sits in. |
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
@@ -1049,7 +1049,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Skeleton | `skeleton` | a `<div>` or `<span>` with `aria-hidden="true"`, or around placeholder text | None | none | shape | Implemented optional |
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
-| Status dot | `status`, `status-online`, `status-busy`, `status-away`, `status-offline` | a `<span>`: `role="img"` with `aria-label` alone, `aria-hidden="true"` beside a word that says it | None | none | none | Implemented optional |
+| Status dot | `status`, `status-online`, `status-busy`, `status-away`, `status-offline`, `status-label`, `status-title`, `status-note` | a `<span>`: `role="img"` with `aria-label` alone, `aria-hidden="true"` beside a word that says it; a label, a link or a button around it with its words | Optional: `@abgin/ui/status` pings a dot once when its status changes | none | color, size, shape | Implemented optional |
 | Meter | `meter`, `meter-circle` | `<meter>`, or `<progress>` for the ring of a task under way | Optional (the value of the ring, where the browser can't read it in CSS) | none | color, size, shape | Implemented optional |
 | Pull to refresh | `refresh`, `refresh-indicator` | a `<div>` around the content at the top of something that scrolls, with `aria-busy="true"` while it updates | Optional (follows the finger, starts the update, and sends `abgin:refresh`) | none | none | Implemented optional |
 
