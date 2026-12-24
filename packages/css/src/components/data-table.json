@@ -45,5 +45,6 @@
   },
   "javascript": "optional",
   "module": "data-table",
+  "requires": ["menu", "skeleton"],
   "surfaces": []
 }
