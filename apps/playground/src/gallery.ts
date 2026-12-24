@@ -944,6 +944,26 @@ scope.listen(sections, "submit", (event) => {
 });
 // Copy buttons copy, and say so.
 mountClipboard(document, scope);
+// A status button goes on to the next status, so the flow of its color and its one ping can be seen.
+const STATUSES = [
+  ["online", "Online"],
+  ["busy", "Busy"],
+  ["away", "Away"],
+  ["offline", "Offline"],
+] as const;
+scope.listen(sections, "click", (event) => {
+  const button = (event.target as Element).closest<HTMLElement>("[data-g-status-cycle]");
+  const dot = button?.querySelector<HTMLElement>(".status");
+  if (!button || !dot) return;
+  const now = STATUSES.findIndex(([word]) => dot.classList.contains(`status-${word}`));
+  const next = STATUSES[(now + 1) % STATUSES.length];
+  if (!next) return;
+  const [word, name] = next;
+  for (const [each] of STATUSES) dot.classList.remove(`status-${each}`);
+  dot.classList.add(`status-${word}`);
+  const title = button.querySelector(".status-title");
+  if (title) title.textContent = name;
+});
 // The toast card's buttons show real toasts, in the theme of their side: one toaster for each side of the card.
 const toasters = new WeakMap<HTMLElement, Promise<import("@abgin/ui/toast").Toaster>>();
 scope.listen(sections, "click", (event) => {

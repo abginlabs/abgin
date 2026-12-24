@@ -6,4 +6,9 @@
     --ab-status-face: var(--cl-face-strong);
     --ab-status-depth: calc(1px * var(--cl-sx)) calc(1px + 1px * var(--cl-sy)) 3px -1px var(--cl-drop);
   }
+
+  /* As it hops it squashes when it lands, and it swells a little past its size: it is soft. */
+  [data-style="clay"] .status {
+    --ab-status-squash: 0.18;
+  }
 }
