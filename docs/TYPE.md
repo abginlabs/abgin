@@ -30,7 +30,8 @@ See them all in each style on the playground's typography page (`apps/playground
 | `type-caption-2` | Caption 2 | 0.6875 rem (11 px), the smallest text Abgin draws |
 
 Each class takes the four tokens of its style, `--ab-type-<style>-size`, `-leading`, `-weight`, and `-tracking`, so
-changing a token changes the class. Sizes are in `rem` and grow with the reader's text size. Three more:
+changing a token changes the class. Sizes are in `rem` and grow with the reader's text size. Give a piece of text one of
+them: two on one element don't add up, and with Tailwind which one wins is not fixed. Three more:
 
 - `type-lead`: the opening paragraph of an article, a step larger than the body with more room between its lines.
 - `type-muted`: quieter words, in the muted ink. Put it beside any of the others: `class="type-footnote type-muted"`.
