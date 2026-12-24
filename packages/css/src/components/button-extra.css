@@ -170,8 +170,9 @@
     color: transparent;
     text-shadow: none;
   }
+  /* Unseen, but still read: a label in a span of its own is still the button's name. */
   :is([data-feedback]) > * {
-    visibility: hidden;
+    opacity: 0;
   }
   :is([data-feedback])::before {
     position: absolute;
