@@ -205,8 +205,8 @@ The workspace pins its package manager and dependencies in `package.json`, `pnpm
 
 ### 9.1 Runtime: Node.js
 
-The build tools require Node.js 24.15 or newer. CI exercises Node.js 26 across Linux, Windows, and macOS,
-and Node.js 24 on Linux.
+The build tools require Node.js 24.15 or newer. CI exercises Node.js 26 on Linux and Windows, and Node.js 24 on
+Linux. CI does not run on macOS.
 
 ### 9.2 Package manager
 
