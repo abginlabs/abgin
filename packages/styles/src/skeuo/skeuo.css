@@ -14,6 +14,19 @@
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in skeuo.json.
 */
 @layer abgin.design {
+  /* The type (DESIGN_TOKENS.md, "The type of each style"): real materials, printed and engraved. Titles take the
+     system's serif, as a label on a device or a page in a book would, a step lighter and without the sans's tight
+     spacing; small labels are engraved small capitals, spaced out. Running text keeps the sans, with a little more room
+     between lines. A theme's own font still wins over the serif. */
+  [data-style="skeuo"] {
+    --ab-style-type-title-font: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+    --ab-style-type-title-weight-shift: -100;
+    --ab-style-type-title-tracking-shift: 0.012;
+    --ab-style-type-body-leading-scale: 1.04;
+    --ab-style-type-label-caps: all-small-caps;
+    --ab-style-type-label-tracking: 0.06;
+  }
+
   /* The material. On the region, and again where a theme starts inside it, because the theme sets its own colors. */
   [data-style="skeuo"],
   [data-style="skeuo"] [data-theme] {

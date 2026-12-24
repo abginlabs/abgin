@@ -18,6 +18,15 @@
   The slots carry what they can. What they can't say is in patches/<component>.css, listed in jelly.json.
 */
 @layer abgin.design {
+  /* The type (DESIGN_TOKENS.md, "The type of each style"): Nunito too, but bouncy and glossy. Titles go to black (900),
+     tight and close, like candy letters; running text to medium. */
+  [data-style="jelly"] {
+    --ab-style-type-body-weight-shift: 100;
+    --ab-style-type-title-weight-shift: 200;
+    --ab-style-type-title-tracking-shift: -0.01;
+    --ab-style-type-title-leading-scale: 0.95;
+  }
+
   /* The two modes. Each says how much of a piece is opaque at its top, its middle and its bottom, how much of the page
      shows through a clear piece and a panel, and how much the page behind is blurred. */
   [data-style="jelly"] {
