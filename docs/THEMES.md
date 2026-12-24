@@ -320,7 +320,7 @@ const css = themeCss(theme, { name: "ocean" });
 
 Without a name the CSS takes the place of the built-in themes; with one it has the three names a theme file has.
 `theme.problems` lists anything that fails, and `theme.hints` anything that passes but may not look as you meant. The
-older theme builder (`examples/documentation/theme-builder.html`) shows it live.
+[theme builder](../apps/playground/theme.html) in the playground makes a theme file the same way, and shows it live.
 
 ## A few rules
 
