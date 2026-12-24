@@ -83,6 +83,7 @@ function readme(starter: Starter, modules: readonly string[]): string {
     ["src/style.css", "The layout of this page. Abgin draws the components."],
     ["src/theme.css", "Your colors, corners, density, glass, and motion. Empty means Abgin's built-in themes."],
     ...modules.map((name) => [`src/${name}`, MODULES[name] ?? "A module that main.ts imports."]),
+    ["vite.config.js", "Builds for browsers that have `light-dark()`, so dark mode works the same after a build."],
   ];
   return `# ${starter.title}
 

@@ -53,3 +53,40 @@ test("applyTheme puts a theme file on the page, and its dials and colors reach t
   await page.emulateMedia({ colorScheme: "dark" });
   expect(await page.locator("#region").evaluate((region) => getComputedStyle(region).colorScheme)).toBe("dark");
 });
+
+test("a theme put on the page keeps its dark colors where a build lowered light-dark() for older browsers", async ({
+  page,
+}) => {
+  // Vite, with its default build target, has Lightning CSS turn light-dark(a, b) into helper variables that are set
+  // only where the CSS it saw sets color-scheme. A theme applied while the page runs was never seen by it.
+  const { transform, browserslistToTargets } = await import("lightningcss");
+  const { readFileSync } = await import("node:fs");
+  const targets = browserslistToTargets(["chrome 111", "edge 111", "firefox 114", "safari 16.4", "ios_saf 16.4"]);
+  const sheets = ["packages/css/dist/standard.css", "packages/styles/dist/neumorphism.css"];
+  const lower = (path: string): string => {
+    const code = transform({ filename: path, code: readFileSync(path), targets, minify: true }).code.toString();
+    expect(code, `${path} is lowered`).toContain("--lightningcss-dark");
+    return code;
+  };
+  const body = `<div data-theme="brand-dark" id="plain"><div class="card" id="plain-card">A</div></div>
+    <div data-theme="brand-dark" data-style="neumorphism" id="soft"><div class="card" id="soft-card">B</div></div>
+    <div data-theme="brand-light"><div class="card" id="light-card">C</div></div>`;
+  const read = () =>
+    page.evaluate(() =>
+      ["plain-card", "soft-card", "light-card"].map((id) => {
+        const style = getComputedStyle(document.getElementById(id) as HTMLElement);
+        return `${style.colorScheme} ${style.backgroundColor} ${style.color} ${style.boxShadow}`;
+      }),
+    );
+  const brand = { name: "brand", light: { primary: "oklch(53% 0.2 300)" }, dark: { primary: "oklch(75% 0.15 300)" } };
+  const looks: string[][] = [];
+  for (const css of [sheets.map((path) => readFileSync(path, "utf8")), sheets.map(lower)]) {
+    await open(page, [], body);
+    for (const content of css) await page.addStyleTag({ content });
+    expect(await apply(page, brand)).toBe("applied");
+    looks.push(await read());
+  }
+  const [asShipped, lowered] = looks;
+  expect(asShipped?.[0]).toMatch(/^dark /);
+  expect(lowered).toEqual(asShipped);
+});

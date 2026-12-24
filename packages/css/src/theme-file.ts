@@ -692,6 +692,23 @@ function selectorsOf(file: ThemeFile): Record<Mode, string[]> & { auto: string[]
 }
 
 /** The theme as CSS to load after the Abgin stylesheets: `data-theme="<name>"`, and its modes as `<name>-light` and `<name>-dark`. */
+/**
+ * What a build tool that lowers light-dark() for older browsers (Lightning CSS, and Vite with its default build
+ * target) needs beside each color-scheme. It turns light-dark(a, b) into var(--lightningcss-light, a)
+ * var(--lightningcss-dark, b) and sets these two where the CSS it saw sets color-scheme. A theme put on the page
+ * while it runs, by applyTheme(), is CSS it never saw, so it sets them itself; elsewhere they do nothing.
+ */
+const LOWERED: Record<Mode, [string, string][]> = {
+  light: [
+    ["--lightningcss-light", "initial"],
+    ["--lightningcss-dark", " "],
+  ],
+  dark: [
+    ["--lightningcss-light", " "],
+    ["--lightningcss-dark", "initial"],
+  ],
+};
+
 export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOptions = {}): string {
   const theme = resolveThemeFile(file, data, options);
   const flat = theme.file;
@@ -733,7 +750,7 @@ export function themeFileCss(file: ThemeFile, data: TokenData, options: ThemeFil
   const blocks: Partial<Record<Mode, [string, string][]>> = {};
   for (const mode of MODES) {
     const scheme = theme.modes[mode];
-    if (scheme) blocks[mode] = [["color-scheme", mode], ...declarationsOf(scheme), ...pair];
+    if (scheme) blocks[mode] = [["color-scheme", mode], ...LOWERED[mode], ...declarationsOf(scheme), ...pair];
   }
   const resets = [
     ...new Set(
