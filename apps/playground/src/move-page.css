@@ -2,6 +2,7 @@
    style being tried; this file only lays it out and sizes the objects. One large area is the thing to look at. */
 @import "./gallery-styles.css";
 @import "./move/move.css";
+@import "./move/window.css";
 
 body {
   margin: 0;
@@ -267,39 +268,58 @@ body {
   inline-size: 6.5rem;
 }
 
-/* An open folder: a card with a title bar to move it by and a button to close it, over an area of its own. */
-.mv-panel {
+/* Windows: an open folder holds an area of its own; a file and a picture show what is in them. */
+.mv-window {
+  inline-size: 24rem;
+  block-size: 17rem;
+}
+.mv-folder-window {
+  inline-size: 25rem;
+  block-size: 18rem;
+}
+.mv-folder-area {
+  --ab-move-gap: var(--ab-gap-related);
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: var(--ab-gap-related);
+}
+.mv-doc {
   display: flex;
   flex-direction: column;
-  inline-size: 25rem;
-  min-inline-size: 16rem;
-  max-inline-size: 40rem;
-  min-block-size: 16rem;
-  max-block-size: 32rem;
-}
-.mv-panel-bar {
-  display: flex;
-  align-items: center;
   gap: var(--ab-gap-related);
-  padding-block: var(--ab-gap-tight);
-  padding-inline: var(--ab-gap-group) var(--ab-gap-tight);
-  border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
-  color: var(--ab-color-muted);
+  padding: var(--ab-gap-group);
 }
-.mv-panel-title {
-  flex: 1;
+.mv-doc h3 {
   margin: 0;
-  color: var(--ab-color-base-content);
-  font-size: var(--ab-text-sm);
+  font-size: var(--ab-text-md);
   font-weight: var(--ab-weight-semibold);
 }
-.mv-panel-area {
-  --ab-move-gap: var(--ab-gap-related);
-  flex: 1 1 auto;
-  min-block-size: 9rem;
+.mv-doc p {
+  margin: 0;
+}
+.mv-photo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ab-gap-related);
+  block-size: 100%;
+  box-sizing: border-box;
+  margin: 0;
   padding: var(--ab-gap-related);
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
+}
+/* A beach drawn with three bands: sky, sea and wet sand, as a picture would show it. */
+.mv-scene {
+  flex: 1;
+  min-block-size: 6rem;
+  border-radius: var(--ab-radius-control);
+  background: linear-gradient(
+    to bottom,
+    oklch(0.9 0.04 230) 0%,
+    oklch(0.82 0.07 225) 42%,
+    oklch(0.62 0.1 215) 43%,
+    oklch(0.7 0.09 205) 62%,
+    oklch(0.8 0.05 85) 63%,
+    oklch(0.72 0.06 75) 100%
+  );
 }
 
 /* On a phone the area is taller than wide, and the objects a little narrower. */
@@ -317,12 +337,9 @@ body {
   .mv-icon {
     inline-size: 5.5rem;
   }
-  .mv-panel {
-    inline-size: 18rem;
-  }
 }
 
-/* In a folder's panel the icons keep the width of a file's name, also on a phone. */
-.mv-panel .mv-icon {
+/* In a folder's window the icons keep the width of a file's name, also on a phone. */
+.mv-folder-area .mv-icon {
   inline-size: 6.5rem;
 }

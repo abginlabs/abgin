@@ -4,7 +4,6 @@
 // engine in ./move, which is tried here before it becomes a package of its own.
 
 import { createScope } from "@abgin/core/lifecycle";
-import { motionScale } from "@abgin/core/motion";
 import { startLook } from "@abgin/styles/look";
 import { autoInit } from "@abgin/ui/auto";
 import { createToaster, type Toast } from "@abgin/ui/toast";
@@ -24,8 +23,8 @@ import {
   type OpenDetail,
 } from "./move/drop.ts";
 import { HISTORY_EVENT, moveHistory, type HistoryDetail } from "./move/history.ts";
-import { nearestFree } from "./move/geometry.ts";
 import { loadLayout, saveLayout, type SavedLayout } from "./move/layout.ts";
+import { CLOSED_EVENT, moveWindows, openWindow, WINDOW_EVENT, type CloseDetail } from "./move/window.ts";
 import { MENU_EVENT, MENU_OPEN_EVENT, moveMenu, type MenuDetail, type MenuOpenDetail } from "./move/menu.ts";
 import { areaAround, moveArea, moveAreaOf } from "./move/move.ts";
 import { moveResize } from "./move/resize.ts";
@@ -158,7 +157,7 @@ const known = new Map<string, HTMLElement>();
 const copies: { name: string; base: string; label: string }[] = [];
 /** What a closed folder holds; an open folder holds its objects in its panel's area. */
 const inside = new Map<string, HTMLElement[]>();
-/** The open folders' panels. */
+/** The open windows, by the name of what they show. */
 const panels = new Map<string, HTMLElement>();
 
 const templateOf = (name: string): Thing | undefined => [...THINGS, ...INSIDE].find((t) => t.name === name);
@@ -190,7 +189,10 @@ function make(name: string): HTMLElement | null {
  * grows when it is too short for them. Sizes are measured, so long words and other fonts can't make two meet.
  */
 function render(): void {
-  for (const name of [...panels.keys()]) closeFolder(name, false);
+  for (const [name, win] of [...panels]) {
+    forget(name, win);
+    win.remove();
+  }
   known.clear();
   copies.length = 0;
   inside.clear();
@@ -382,7 +384,7 @@ function spotOf(el: HTMLElement): Spot | null {
   return { el, area, x: rest.x - bounds.x0, y: rest.y - bounds.y0 };
 }
 
-// ---- Folders: what is in them, and a panel with its own area when one is open.
+// ---- Folders: what is in them, and in their window's area when one is open.
 
 const areaOfFolder = (name: string): HTMLElement | null =>
   panels.get(name)?.querySelector<HTMLElement>(".move-area") ?? null;
@@ -424,92 +426,110 @@ function takeFromFolder(name: string, els: readonly HTMLElement[]): void {
   );
 }
 
-/** Opens a folder's panel beside the folder, with its objects in an area of their own. */
-function openFolder(name: string, focus = true): void {
+// ---- Windows: an open folder, with its objects in an area of their own, and a file or a picture to look at.
+
+/** Words and a table for a file, and a scene for a picture: enough to look real, nothing to edit. */
+const VIEWS: Readonly<Record<string, string>> = {
+  report: `<article class="mv-doc">
+      <h3>Quarterly report</h3>
+      <p class="mv-quiet">October to December</p>
+      <p>Sales grew by 8% over the quarter, most of it from the two new shops. Returns stayed under 2%.</p>
+      <table class="table table-sm">
+        <thead><tr><th scope="col">Month</th><th scope="col">Sales</th></tr></thead>
+        <tbody><tr><td>October</td><td>$38,200</td></tr><tr><td>November</td><td>$41,900</td></tr>
+        <tr><td>December</td><td>$47,600</td></tr></tbody>
+      </table>
+    </article>`,
+  budget: `<article class="mv-doc">
+      <table class="table table-sm">
+        <thead><tr><th scope="col">Item</th><th scope="col">Planned</th><th scope="col">Spent</th></tr></thead>
+        <tbody><tr><td>Printing</td><td>$2,400</td><td>$2,150</td></tr><tr><td>Photos</td><td>$1,800</td><td>$1,920</td></tr>
+        <tr><td>Travel</td><td>$900</td><td>$640</td></tr></tbody>
+      </table>
+    </article>`,
+  brief: `<article class="mv-doc">
+      <h3>Spring catalog</h3>
+      <p>Twelve pages, the new chairs first. Photos by Mina, words by Arash, proofs to the printer by March 3.</p>
+      <p class="mv-quiet">Ask about the paper before ordering.</p>
+    </article>`,
+  beach: `<figure class="mv-photo">
+      <div class="mv-scene" role="img" aria-label="A beach at low tide: wet sand in front, a calm sea, a pale sky"></div>
+      <figcaption class="mv-quiet">Taken in Kish, 4 May</figcaption>
+    </figure>`,
+};
+
+/** The window of what a name shows: a folder, or a file or a picture, a copy too. */
+const baseOf = (name: string): string => name.replace(/-copy-\d+$/, "");
+const canOpen = (name: string): boolean => Boolean(FOLDERS[name] ?? VIEWS[baseOf(name)]);
+
+function windowFor(name: string, label: string, icon: string, body: string): HTMLElement {
+  const holder = document.createElement("div");
+  holder.innerHTML = `<section class="card move-window mv-window" data-move="${name}-window" data-move-window data-move-resize
+      data-move-menu="menu-window" aria-label="${label}">
+    <header class="move-window-bar" data-move-handle>
+      <span class="move-window-icon" data-icon="${icon}" aria-hidden="true"></span><h2 class="move-window-title">${label}</h2>
+    </header>
+    <div class="move-window-body">${body}</div>
+  </section>`;
+  const win = holder.firstElementChild as HTMLElement;
+  drawHugeicons(win);
+  return win;
+}
+
+/** Opens a window, or shows it again when it is open: a folder's, or a file's or a picture's. */
+function openThing(name: string): void {
   fresh = false;
   const open = panels.get(name);
-  const ctrl = moveAreaOf(desk);
+  const from = known.get(name) ?? null;
   if (open) {
-    const item = ctrl?.itemOf(open);
-    if (item) ctrl?.raise([item]);
-    if (focus) open.focus();
+    openWindow(desk, open, undefined, from);
     return;
   }
   const f = FOLDERS[name];
-  if (!f || !ctrl) return;
-  const holder = document.createElement("div");
-  holder.innerHTML = `<section class="card mv-panel" data-move="${name}-panel" data-move-resize aria-label="${f.label} folder">
-    <header class="mv-panel-bar" data-move-handle>
-      <span data-icon="folder-01" aria-hidden="true"></span><h2 class="mv-panel-title">${f.label}</h2>
-      <button type="button" class="btn btn-sm btn-ghost btn-square mv-panel-close" data-panel-close aria-label="Close ${f.label}">
-        <span data-icon="cancel-01"></span>
-      </button>
-    </header>
-    <div class="move-area mv-panel-area" id="area-${name}" role="region" aria-label="${f.label}"
-      data-move-accepts="${f.accepts}" data-move-menu-object="menu-object" data-move-menu-group="menu-group"></div>
-  </section>`;
-  const panel = holder.firstElementChild as HTMLElement;
-  const area = panel.querySelector(".move-area") as HTMLElement;
-  area.dataset["moveOverlap"] = desk.dataset["moveOverlap"] ?? "overlap";
-  area.dataset["moveSnap"] = desk.dataset["moveSnap"] ?? "none";
-  drawHugeicons(panel);
-  // Beside the folder, toward the start, where it can be seen, in the nearest place that covers nothing. Where there is
-  // no such place it opens over what is there, as a window does, when objects may overlap; under the other rules the
-  // desk grows and the panel opens below, in view.
-  const { bounds, gap } = ctrl.measure();
-  const icon = known.get(name);
-  const iconItem = icon ? ctrl.itemOf(icon) : null;
-  panel.style.visibility = "hidden";
-  desk.append(panel);
-  const w = panel.offsetWidth;
-  const h = panel.offsetHeight;
-  const at = iconItem ? ctrl.restOf(iconItem) : { x: bounds.x0, y: bounds.y0, w: 0, h: 0 };
-  const wanted = {
-    x: Math.max(bounds.x0, Math.min(at.x - w - gap, bounds.x1 - w)),
-    y: Math.max(bounds.y0, Math.min(at.y, bounds.y1 - h)),
-    w,
-    h,
-  };
-  const others = ctrl.items().map((i) => ctrl.restOf(i));
-  const overlap = (desk.dataset["moveOverlap"] ?? "overlap") === "overlap";
-  const free =
-    nearestFree([wanted], others, bounds, gap) ??
-    (overlap ? null : nearestFree([wanted], others, { ...bounds, y1: bounds.y0 + 1e6 }, gap)) ??
-    ([0, 0] as const);
-  const x = wanted.x + free[0];
-  const y = wanted.y + free[1];
-  const below = y + h - bounds.y1;
-  if (below > 0) desk.style.minBlockSize = `${desk.clientHeight + below}px`;
-  panel.style.setProperty("--ab-move-x", `${x}px`);
-  panel.style.setProperty("--ab-move-y", `${y}px`);
-  panel.style.visibility = "";
-  panels.set(name, panel);
-  for (const behavior of [moveArea, moveResize, moveSnap, moveMenu, moveDrop]) behavior.mount(area);
-  // What the folder holds: where each stood last, or to a free place when it never was here.
-  const contents = inside.get(name) ?? [];
-  inside.set(name, []);
-  for (const el of contents) if (el.style.getPropertyValue("--ab-move-x")) area.append(el);
-  addToFolder(
-    name,
-    contents.filter((el) => !el.isConnected),
-  );
-  const scale = motionScale(panel);
-  panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: scale ? 160 * scale : 80 });
-  // The desk adopts the panel when its observer runs: then it comes to the front.
+  const view = VIEWS[baseOf(name)];
+  const label = f?.label ?? from?.getAttribute("aria-label") ?? name;
+  let win: HTMLElement;
+  if (f) {
+    win = windowFor(
+      name,
+      label,
+      "folder-01",
+      `<div class="move-area mv-folder-area" id="area-${name}" role="region" aria-label="${f.label}"
+        data-move-accepts="${f.accepts}" data-move-menu-object="menu-object" data-move-menu-group="menu-group"></div>`,
+    );
+    win.classList.add("mv-folder-window");
+  } else if (view) {
+    const picture = from?.dataset["moveKind"] === "picture";
+    win = windowFor(name, label, picture ? "image-01" : "file-01", view);
+  } else return;
+  panels.set(name, win);
+  openWindow(desk, win, undefined, from);
+  drawHugeicons(desk);
+  const area = areaOfFolder(name);
+  if (f && area) {
+    area.dataset["moveOverlap"] = desk.dataset["moveOverlap"] ?? "overlap";
+    area.dataset["moveSnap"] = desk.dataset["moveSnap"] ?? "none";
+    for (const behavior of [moveArea, moveResize, moveSnap, moveMenu, moveDrop]) behavior.mount(area);
+    // What the folder holds: where each stood last, or to a free place when it never was here.
+    const contents = inside.get(name) ?? [];
+    inside.set(name, []);
+    for (const el of contents) if (el.style.getPropertyValue("--ab-move-x")) area.append(el);
+    addToFolder(
+      name,
+      contents.filter((el) => !el.isConnected),
+    );
+  }
   setTimeout(() => {
-    const item = ctrl.itemOf(panel);
-    if (item) ctrl.raise([item]);
     history.rebase();
     keep();
   });
-  if (focus) panel.focus({ preventScroll: true });
-  panel.scrollIntoView({ block: "nearest" });
 }
 
-function closeFolder(name: string, focus = true): void {
-  const panel = panels.get(name);
-  const area = areaOfFolder(name);
-  if (!panel || !area) return;
+/** What a closed folder's window held goes back into the folder, and its area stops. */
+function forget(name: string, win: HTMLElement): void {
+  panels.delete(name);
+  const area = win.querySelector<HTMLElement>(".move-area");
+  if (!area || !FOLDERS[name]) return;
   const contents = [...area.children].filter(
     (el): el is HTMLElement => el instanceof HTMLElement && el.hasAttribute("data-move"),
   );
@@ -519,37 +539,40 @@ function closeFolder(name: string, focus = true): void {
     el.remove();
   }
   inside.set(name, contents);
-  panels.delete(name);
-  panel.remove();
-  if (focus) known.get(name)?.focus();
-  history.rebase();
-  keep();
 }
 
-desk.addEventListener("click", (event) => {
-  const close = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-panel-close]") : null;
-  const name = close?.closest<HTMLElement>(".mv-panel")?.dataset["move"]?.replace(/-panel$/, "");
-  if (!name) return;
+const nameOfWindow = (win: HTMLElement): string => (win.dataset["move"] ?? "").replace(/-window$/, "");
+
+// The window part asks before a window closes and says when it is gone: then the page puts things away.
+desk.addEventListener(CLOSED_EVENT, (event) => {
+  const win = (event as CustomEvent<CloseDetail>).detail.window;
+  forget(nameOfWindow(win), win);
   fresh = false;
-  closeFolder(name);
+  history.rebase();
+  keep();
 });
+desk.addEventListener(WINDOW_EVENT, () => {
+  keep();
+});
+
 desk.addEventListener("dblclick", (event) => {
-  const icon = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-move-opens]") : null;
-  const name = icon?.dataset["move"];
-  if (name && FOLDERS[name]) openFolder(name);
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest("[data-move-window] > .move-window-bar")) return;
+  const el = target?.closest<HTMLElement>("[data-move]");
+  const name = el?.dataset["move"];
+  if (name && !el.hasAttribute("data-move-window") && canOpen(name)) openThing(name);
 });
 desk.addEventListener("keydown", (event) => {
   const el = event.target instanceof HTMLElement ? event.target : null;
-  if (event.key !== "Enter" || !el?.hasAttribute("data-move-opens")) return;
-  const name = el.dataset["move"];
-  if (!name || !FOLDERS[name]) return;
+  const name = el?.dataset["move"];
+  if (event.key !== "Enter" || !name || el.hasAttribute("data-move-window") || !canOpen(name)) return;
   event.preventDefault();
-  openFolder(name);
+  openThing(name);
 });
 // A drag that rests on a folder opens it, and goes on into it.
 desk.addEventListener(OPEN_EVENT, (event) => {
   const name = (event as CustomEvent<OpenDetail>).detail.target.dataset["move"];
-  if (name && FOLDERS[name]) openFolder(name, false);
+  if (name && FOLDERS[name]) openThing(name);
 });
 
 // ---- Drops: into a folder, the page moves the elements; between areas the engine did, and the page only copies.
@@ -624,6 +647,8 @@ document.addEventListener(DROPPED_EVENT, (event) => {
         },
       });
     }
+    // The toast tells it, so the area says nothing.
+    event.preventDefault();
     toastFor(said(detail));
     return;
   }
@@ -645,6 +670,8 @@ document.addEventListener(DROPPED_EVENT, (event) => {
         },
       });
     }
+    // The toast tells it, so the area says nothing.
+    event.preventDefault();
     toastFor(said(detail));
   }
 });
@@ -710,7 +737,9 @@ desk.addEventListener(MENU_OPEN_EVENT, (event) => {
   const moving = menu.querySelector<HTMLElement>('[data-move-action="move"]');
   const locked = objects.every((o) => o.hasAttribute("data-move-locked"));
   if (moving) moving.setAttribute("aria-disabled", String(locked || !onDesk));
-  if (kind === "object") fillMoveTo(menu, objects);
+  if (kind === "object" && menu.id !== "menu-window") fillMoveTo(menu, objects);
+  const max = menu.querySelector<HTMLElement>('[data-move-action="window-max"]');
+  if (max) max.textContent = objects[0]?.getAttribute("data-move-zone") === "max" ? "Restore" : "Maximize";
 });
 
 function duplicate(el: HTMLElement): void {
@@ -740,7 +769,6 @@ function remove(objects: readonly HTMLElement[]): void {
   const spots = objects.flatMap((el) => spotOf(el) ?? []);
   const names = objects.map((o) => o.getAttribute("aria-label") ?? o.dataset["move"]).join(", ");
   for (const el of objects) el.remove();
-  moveAreaOf(desk)?.announce(`${names} deleted.`);
   history.add({
     label: "Delete",
     undo: () => {
@@ -889,11 +917,12 @@ function restore(): void {
     }
   }
   showLocks();
-  for (const name of kept.open) openFolder(name, false);
+  for (const name of kept.open) openThing(name);
   const layout = kept.layout;
   // The areas adopt new objects when their observers run; load after that.
   setTimeout(() => {
     loadLayout(desk, layout);
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     restoring = false;
     history.clear();
   });
@@ -922,6 +951,6 @@ setRule(rule.querySelector<HTMLInputElement>("input:checked")?.value ?? "overlap
 setSnap(snap.querySelector<HTMLInputElement>("input:checked")?.value ?? "none");
 await document.fonts.ready;
 render();
-for (const behavior of [moveArea, moveResize, moveSnap, moveMenu, moveDrop]) behavior.mount(desk);
+for (const behavior of [moveArea, moveResize, moveSnap, moveMenu, moveDrop, moveWindows]) behavior.mount(desk);
 restore();
 void autoInit(scope);
