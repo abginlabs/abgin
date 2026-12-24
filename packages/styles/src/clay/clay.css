@@ -54,8 +54,13 @@
       color-mix(in oklab, var(--ab-color-primary) calc(26% * var(--cl-strength)), transparent),
       oklch(5% 0 0 / calc(0.6 * var(--cl-strength)))
     );
+    /* The light is the page's deepest step four fifths of the way to white, keeping its color, as Neumorphism's: on a
+       warm or colored page it is warm or colored too, never a white haze. */
     --cl-hi: light-dark(
-      oklch(100% 0 0 / calc(0.95 * var(--cl-strength))),
+      oklch(
+        from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h /
+          calc(0.95 * var(--cl-strength))
+      ),
       oklch(100% 0 0 / calc(0.12 * var(--cl-strength)))
     );
     --cl-lo: light-dark(
@@ -124,7 +129,12 @@
   [data-style="clay"] [data-theme],
   [data-style="clay"] :is(.btn, .badge, .avatar) {
     --cl-lit: var(--ab-part-shading, 1);
-    --cl-shine: light-dark(oklch(100% 0 0 / calc(0.45 * var(--cl-lit))), oklch(100% 0 0 / calc(0.12 * var(--cl-lit))));
+    --cl-shine: light-dark(
+      oklch(
+        from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.8) calc(c * 1.05) h / calc(0.45 * var(--cl-lit))
+      ),
+      oklch(100% 0 0 / calc(0.12 * var(--cl-lit)))
+    );
     --cl-sheen: radial-gradient(
       58% 44% at calc(50% - 26% * var(--cl-sx)) calc(50% - 62% * var(--cl-sy)),
       var(--cl-shine),
