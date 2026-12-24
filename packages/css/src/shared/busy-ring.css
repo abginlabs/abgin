@@ -1,9 +1,10 @@
 /* The busy ring: a faint circle of the text color with a bright quarter that turns, as the spinner draws it. One
    drawing for every part that says "busy" where there is no element to hold a spinner: the busy button's ::before, the
    busy field, the list of a combobox that waits. The part gives it its size; --ab-private-ring-width says how thick it
-   is, 2px unless said. It keeps turning when motion is reduced, because it reports a state. */
+   is, a strong border unless said. It keeps turning when motion is reduced, because it reports a state. */
 .CLASS {
-  border: var(--ab-private-ring-width, 2px) solid color-mix(in oklab, currentcolor 25%, transparent);
+  border: var(--ab-private-ring-width, var(--ab-border-width-strong)) solid
+    color-mix(in oklab, currentcolor 25%, transparent);
   border-block-start-color: currentcolor;
   border-radius: var(--ab-radius-pill);
   animation: ab-spin var(--ab-duration-loop) linear infinite;

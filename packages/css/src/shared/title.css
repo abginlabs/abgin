@@ -5,8 +5,13 @@
    sets none of the settings, so there it draws them as they are. Only titles take it: not a control, a label of a
    control, or data. */
 .CLASS {
+  /* The part's letter spacing in em, moved by the style's shift, which is a number of em. */
+  --ab-private-title-spacing: calc(
+    var(--ab-private-title-tracking, 0em) + var(--ab-style-type-title-tracking-shift, 0) * 1em
+  );
+
   font-family: var(--ab-theme-font-title, var(--ab-theme-font-text, var(--ab-style-type-title-font, inherit)));
   font-weight: clamp(100, calc(var(--ab-private-title-weight, 600) + var(--ab-style-type-title-weight-shift, 0)), 900);
   line-height: calc(var(--ab-private-title-leading, 1.25) * var(--ab-style-type-title-leading-scale, 1));
-  letter-spacing: calc(var(--ab-private-title-tracking, 0em) + var(--ab-style-type-title-tracking-shift, 0) * 1em);
+  letter-spacing: var(--ab-private-title-spacing);
 }
