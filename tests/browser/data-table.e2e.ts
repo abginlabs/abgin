@@ -379,9 +379,11 @@ for (const dir of ["ltr", "rtl"] as const)
           .at(-1);
         if (!cell) return "no row in view";
         const r = cell.getBoundingClientRect();
-        return cell.contains(document.elementFromPoint((r.left + r.right) / 2, middle(r)))
+        const top = document.elementFromPoint((r.left + r.right) / 2, middle(r));
+        // On a failure the message names what lies on the cell and where the cell, the titles and the totals are.
+        return cell.contains(top)
           ? cell.parentElement!.id
-          : "covered";
+          : `covered by <${top?.localName} class="${top?.className}"> in ${top?.closest("tr")?.id || top?.closest("thead, tfoot")?.localName}, cell ${[r.left, r.right, r.top, r.bottom].map(Math.round).join(" ")}, titles end ${Math.round(head)}, totals start ${Math.round(foot)}`;
       }),
     ).toMatch(/^r\d+$/);
   });
