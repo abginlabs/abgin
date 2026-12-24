@@ -6,7 +6,7 @@
   "parts": ["box", "title", "body", "actions"],
   "modifiers": {
     "size": ["xs", "sm", "md", "lg", "xl"],
-    "own": ["alert"]
+    "own": ["alert", "full", "full-phone"]
   },
   "exceptions": {
     "color": "An overlay has no semantic color of its own. Its content carries the color."
