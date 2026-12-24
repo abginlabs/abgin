@@ -1,0 +1,866 @@
+// Abgin Move, windows: an object with data-move-window is a window, with a title bar to move it by, buttons to minimize,
+// maximize and close it, and content below that scrolls by itself. Mount moveWindows on the area beside the others:
+//
+//   <section class="card move-window" data-move="notes" data-move-window data-move-resize>
+//     <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header>
+//     <div class="move-window-body">…</div>
+//   </section>
+//
+// The buttons come in at the end of the bar, or at its start with data-move-window-buttons="start" on the window or the
+// area; they are Abgin buttons with Hugeicons names in data-icon, which the page draws, as it draws its own. An icon in
+// the bar with the class move-window-icon stands for the window in the dock too. A window always overlaps, also
+// on a desk whose icons settle, and a press or focus in it makes it the active one, in front. Maximize fills the area,
+// halves and quarters come from a drag to an edge or a corner (data-move-zones="off" on the area turns that off), and
+// the old place and size come back on restore or when it is pulled away. A dock at the bottom of the area lists the
+// windows. Ctrl+Shift with the arrows takes halves, maximizes and restores the window the focus is in.
+//
+// openWindow() opens one, closeWindow() asks the page with abgin:close, which it may cancel, and the area sends
+// abgin:closed once it is gone. The state is in attributes, so ./layout.ts keeps it and ./history.ts undoes it:
+// data-move-zone (max, start, end, start-top, start-bottom, end-top, end-bottom), data-move-minimized, and the old place
+// and size in data-move-restore.
+
+import { motionScale } from "@abgin/core/motion";
+import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
+import { toolbar } from "@abgin/ui/toolbar";
+import { MENU_EVENT, type MenuDetail } from "./menu.ts";
+import { areaAround, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveItem } from "./move.ts";
+import { RESIZE_EVENT, type ResizeDetail } from "./resize.ts";
+import type { Box } from "./geometry.ts";
+
+/** Sent by a window before it closes; cancel it to keep it open, as for unsaved text. */
+export const CLOSE_EVENT = "abgin:close";
+/** Sent by the area after a window closed and left the page. */
+export const CLOSED_EVENT = "abgin:closed";
+/** Sent by the area when a window is minimized, restored, maximized or put in a half. */
+export const WINDOW_EVENT = "abgin:window";
+
+export type Zone = "max" | "start" | "end" | "start-top" | "start-bottom" | "end-top" | "end-bottom";
+
+export interface CloseDetail {
+  readonly window: HTMLElement;
+}
+export interface WindowDetail {
+  readonly window: HTMLElement;
+  readonly state: Zone | "normal" | "minimized";
+}
+
+/** How near an edge of the room the pointer brings a window into a half, a quarter or the whole, in CSS pixels. */
+const EDGE = 24;
+/** Under this width of the room, windows open maximized and the dock switches between them, in CSS pixels. */
+const SMALL = 600;
+/** The narrowest a half may get when two share an edge, in CSS pixels. */
+const NARROWEST = 160;
+const FIELDS = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
+
+const ZONES: readonly Zone[] = ["max", "start", "end", "start-top", "start-bottom", "end-top", "end-bottom"];
+const isZone = (value: string | null | undefined): value is Zone => ZONES.includes(value as Zone);
+
+const titleOf = (win: HTMLElement): string =>
+  win.querySelector(".move-window-title")?.textContent.trim() ?? win.getAttribute("aria-label") ?? "Window";
+
+let ids = 0;
+
+/** The box a zone takes in a room. */
+export function zoneBox(zone: Zone, bounds: { x0: number; y0: number; x1: number; y1: number }, gap: number): Box {
+  const w = bounds.x1 - bounds.x0;
+  const h = bounds.y1 - bounds.y0;
+  if (zone === "max") return { x: bounds.x0, y: bounds.y0, w, h };
+  const half = (w - gap) / 2;
+  const x = zone.startsWith("start") ? bounds.x0 : bounds.x0 + half + gap;
+  if (zone === "start" || zone === "end") return { x, y: bounds.y0, w: half, h };
+  const quarter = (h - gap) / 2;
+  return { x, y: zone.endsWith("top") ? bounds.y0 : bounds.y0 + quarter + gap, w: half, h: quarter };
+}
+
+/** The controller of an area's windows, for openWindow and closeWindow. */
+interface Windows {
+  open(win: HTMLElement, at?: { readonly x: number; readonly y: number }, opener?: HTMLElement | null): void;
+  close(win: HTMLElement): boolean;
+  zone(win: HTMLElement, zone: Zone | null): void;
+  minimize(win: HTMLElement): void;
+  show(win: HTMLElement): void;
+}
+const controllers = new WeakMap<HTMLElement, Windows>();
+
+/**
+ * Opens a window in an area: it is added when it isn't there yet, at `at` (from the start and top of the room) or a
+ * little below the last one, comes to the front and gets the focus. On a small area it opens maximized.
+ */
+export function openWindow(
+  area: HTMLElement,
+  win: HTMLElement,
+  at?: { readonly x: number; readonly y: number },
+  opener?: HTMLElement | null,
+): void {
+  controllers.get(area)?.open(win, at, opener);
+}
+
+/** Asks to close a window; false when the page kept it open. */
+export function closeWindow(win: HTMLElement): boolean {
+  const area = areaAround(win.parentElement);
+  return area ? (controllers.get(area)?.close(win) ?? false) : false;
+}
+
+/** Puts a window in a zone, or back to its own place and size with null. */
+export function setZone(win: HTMLElement, zone: Zone | null): void {
+  const area = areaAround(win.parentElement);
+  if (area) controllers.get(area)?.zone(win, zone);
+}
+
+/** Mount it on a .move-area, beside moveArea; it mounts moveArea if it isn't mounted yet. */
+export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
+  name: "move-windows",
+  setup(area, scope) {
+    moveArea.mount(area);
+    const found = moveAreaOf(area);
+    if (!found) return;
+    const ctrl: MoveArea = found;
+    const doc = area.ownerDocument;
+    const openers = new WeakMap<HTMLElement, HTMLElement | null>();
+    let active: HTMLElement | null = null;
+    /** Windows this part changed this moment: its own changes need no fitting again. */
+    const mine = new Set<HTMLElement>();
+
+    const windows = (): HTMLElement[] =>
+      [...area.children].filter(
+        (el): el is HTMLElement => el instanceof HTMLElement && el.hasAttribute("data-move-window"),
+      );
+    const windowOf = (node: EventTarget | null): HTMLElement | null => {
+      const win = node instanceof Element ? node.closest<HTMLElement>("[data-move-window]") : null;
+      return win && win.parentElement === area ? win : null;
+    };
+    const reduced = (): boolean => motionScale(area) === 0;
+    const scale = (): number => motionScale(area) || 1;
+    const small = (): boolean => {
+      const { bounds } = ctrl.measure();
+      return bounds.x1 - bounds.x0 < SMALL;
+    };
+    const tell = (win: HTMLElement, state: WindowDetail["state"]): void => {
+      area.dispatchEvent(
+        new CustomEvent<WindowDetail>(WINDOW_EVENT, { bubbles: true, detail: { window: win, state } }),
+      );
+    };
+
+    // ---- Dressing: the buttons, the name and the rule of a window.
+
+    function button(action: string, label: string, icons: readonly (readonly [string, string])[]): HTMLButtonElement {
+      const b = doc.createElement("button");
+      b.type = "button";
+      b.className = `btn btn-ghost btn-sm btn-square move-window-${action}`;
+      b.dataset["moveWindowAction"] = action;
+      b.setAttribute("aria-label", label);
+      for (const [icon, kind] of icons) {
+        const span = doc.createElement("span");
+        span.dataset["icon"] = icon;
+        span.className = `move-window-glyph move-window-${kind}`;
+        span.setAttribute("aria-hidden", "true");
+        b.append(span);
+      }
+      return b;
+    }
+
+    function dress(win: HTMLElement): void {
+      if (!win.hasAttribute("data-move-overlap")) win.dataset["moveOverlap"] = "overlap";
+      win.setAttribute("role", "dialog");
+      win.setAttribute("aria-roledescription", "window");
+      const title = win.querySelector<HTMLElement>(".move-window-title");
+      if (title) {
+        if (!title.id) title.id = `move-window-title-${String(++ids)}`;
+        win.setAttribute("aria-labelledby", title.id);
+      }
+      const bar = win.querySelector<HTMLElement>("[data-move-handle]");
+      if (!bar || bar.querySelector(".move-window-buttons")) return;
+      const name = titleOf(win);
+      const group = doc.createElement("div");
+      group.className = "move-window-buttons";
+      group.append(
+        button("minimize", `Minimize ${name}`, [["minus-sign", "glyph-min"]]),
+        button("maximize", `Maximize ${name}`, [
+          ["arrow-expand-01", "glyph-max"],
+          ["arrow-shrink-01", "glyph-restore"],
+        ]),
+        button("close", `Close ${name}`, [["cancel-01", "glyph-close"]]),
+      );
+      const start = (win.dataset["moveWindowButtons"] ?? area.dataset["moveWindowButtons"]) === "start";
+      if (start) bar.prepend(group);
+      else bar.append(group);
+      showMaximized(win);
+    }
+
+    function showMaximized(win: HTMLElement): void {
+      const max = win.querySelector<HTMLElement>(".move-window-maximize");
+      const on = win.getAttribute("data-move-zone") === "max";
+      max?.setAttribute("aria-label", `${on ? "Restore" : "Maximize"} ${titleOf(win)}`);
+    }
+
+    // ---- The active window: in front, with a line along its bar, the others quieter.
+
+    function activate(win: HTMLElement | null, raise = true): void {
+      if (win === active) {
+        if (win && raise) bringForward(win);
+        return;
+      }
+      active?.removeAttribute("data-move-active");
+      active = win;
+      if (win) {
+        win.setAttribute("data-move-active", "");
+        if (raise) bringForward(win);
+      }
+      updateDock();
+    }
+
+    function bringForward(win: HTMLElement): void {
+      const item = ctrl.itemOf(win);
+      const top = Math.max(0, ...ctrl.items().map((i) => i.z));
+      if (item && item.z < top) ctrl.raise([item]);
+    }
+
+    // ---- Sizes and places.
+
+    function put(item: MoveItem, box: Box, now: boolean): void {
+      setSize(item.el, box.w, box.h);
+      ctrl.measureSizes();
+      if (now || reduced()) {
+        item.x = item.wantX = box.x;
+        item.y = item.wantY = box.y;
+        item.sx.set(box.x);
+        item.sy.set(box.y);
+        ctrl.write(item);
+      } else ctrl.glide(item, box.x, box.y);
+    }
+
+    function setSize(el: HTMLElement, w: number, h: number): void {
+      el.setAttribute("data-move-sized", "");
+      el.style.setProperty("--ab-move-width", `${w}px`);
+      el.style.setProperty("--ab-move-height", `${h}px`);
+    }
+
+    /** Sizes glide for a moment, when a window takes a zone or leaves it. */
+    function easeSize(win: HTMLElement): void {
+      if (reduced()) return;
+      win.setAttribute("data-move-zoning", "");
+      setTimeout(() => {
+        win.removeAttribute("data-move-zoning");
+      }, 260 * scale());
+    }
+
+    function restoreBox(win: HTMLElement): (Box & { sized: boolean }) | null {
+      const parts = (win.dataset["moveRestore"] ?? "").split(" ").map(Number);
+      if (parts.length < 5 || parts.some((n) => !Number.isFinite(n))) return null;
+      const [x = 0, y = 0, w = 0, h = 0, sized = 0] = parts;
+      const { bounds } = ctrl.measure();
+      const width = Math.min(w, bounds.x1 - bounds.x0);
+      const height = Math.min(h, bounds.y1 - bounds.y0);
+      return {
+        x: Math.min(Math.max(bounds.x0, bounds.x0 + x), bounds.x1 - width),
+        y: Math.min(Math.max(bounds.y0, bounds.y0 + y), bounds.y1 - height),
+        w: width,
+        h: height,
+        sized: sized === 1,
+      };
+    }
+
+    function keepRestore(win: HTMLElement, item: MoveItem): void {
+      if (win.hasAttribute("data-move-restore")) return;
+      const { bounds } = ctrl.measure();
+      const box = ctrl.restOf(item);
+      const sized = win.hasAttribute("data-move-sized") ? 1 : 0;
+      win.dataset["moveRestore"] = [box.x - bounds.x0, box.y - bounds.y0, box.w, box.h, sized]
+        .map((n) => String(Math.round(n * 10) / 10))
+        .join(" ");
+    }
+
+    function zone(win: HTMLElement, next: Zone | null, now = false): void {
+      const item = ctrl.itemOf(win);
+      if (!item) return;
+      const was = win.getAttribute("data-move-zone");
+      if (next === was || (next === null && !was)) return;
+      mine.add(win);
+      const { bounds, gap } = ctrl.measure();
+      easeSize(win);
+      if (next) {
+        keepRestore(win, item);
+        win.setAttribute("data-move-zone", next);
+        put(item, zoneBox(next, bounds, gap), now);
+      } else {
+        const back = restoreBox(win);
+        win.removeAttribute("data-move-zone");
+        win.removeAttribute("data-move-restore");
+        if (back) {
+          put(item, back, now);
+          if (!back.sized) {
+            win.removeAttribute("data-move-sized");
+            ctrl.measureSizes();
+          }
+        }
+      }
+      showMaximized(win);
+      if (!now) ctrl.changed("window", [item]);
+      tell(win, next ?? "normal");
+      const words: Record<Zone, string> = {
+        max: "maximized",
+        start: `in the ${ctrl.measure().sign === 1 ? "left" : "right"} half`,
+        end: `in the ${ctrl.measure().sign === 1 ? "right" : "left"} half`,
+        "start-top": "in a top corner",
+        "start-bottom": "in a bottom corner",
+        "end-top": "in a top corner",
+        "end-bottom": "in a bottom corner",
+      };
+      if (!now) ctrl.announce(`${titleOf(win)} ${next ? words[next] : "restored"}.`);
+    }
+
+    /** Windows in a zone follow the room when it changes; on a small area every window fills it. */
+    function fit(): void {
+      if (small()) for (const win of windows()) if (!win.hasAttribute("data-move-zone")) zone(win, "max", true);
+      const { bounds, gap } = ctrl.measure();
+      for (const win of windows()) {
+        const z = win.getAttribute("data-move-zone");
+        const item = ctrl.itemOf(win);
+        if (!item || !isZone(z)) continue;
+        put(item, zoneBox(z, bounds, gap), true);
+      }
+    }
+
+    // ---- Minimizing, showing, closing: toward the dock and back, or a short fade with reduced motion.
+
+    function flyTo(win: HTMLElement, to: Element | null, away: boolean): Promise<void> {
+      const from = win.getBoundingClientRect();
+      const target = to?.getBoundingClientRect();
+      const fade = [{ opacity: 1 }, { opacity: 0 }];
+      let frames: Keyframe[] = fade;
+      if (!reduced() && target && from.width && from.height) {
+        const dx = target.left + target.width / 2 - (from.left + from.width / 2);
+        const dy = target.top + target.height / 2 - (from.top + from.height / 2);
+        const s = Math.max(0.08, Math.min(target.width / from.width, target.height / from.height));
+        frames = [
+          { transform: "none", opacity: 1 },
+          { transform: `translate(${String(dx)}px, ${String(dy)}px) scale(${String(s)})`, opacity: 0 },
+        ];
+      }
+      if (!away) frames = [...frames].reverse();
+      const duration = reduced() ? 120 : 240 * scale();
+      const run = win.animate(frames, { duration, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+      return run.finished.then(
+        () => undefined,
+        () => undefined,
+      );
+    }
+
+    function minimize(win: HTMLElement): void {
+      if (win.hasAttribute("data-move-minimized")) return;
+      const hadFocus = win.contains(doc.activeElement);
+      const target = dockButtonOf(win);
+      void flyTo(win, target, true).then(() => {
+        win.setAttribute("data-move-minimized", "");
+        if (active === win) activate(null);
+        updateDock();
+        if (hadFocus) dockButtonOf(win)?.focus();
+      });
+      tell(win, "minimized");
+      ctrl.announce(`${titleOf(win)} minimized.`);
+    }
+
+    function show(win: HTMLElement): void {
+      if (win.hasAttribute("data-move-minimized")) {
+        win.removeAttribute("data-move-minimized");
+        void flyTo(win, dockButtonOf(win), false);
+        tell(win, (win.getAttribute("data-move-zone") as Zone | null) ?? "normal");
+        ctrl.announce(`${titleOf(win)} shown.`);
+      }
+      activate(win);
+      win.focus({ preventScroll: true });
+    }
+
+    function close(win: HTMLElement): boolean {
+      const asked = win.dispatchEvent(
+        new CustomEvent<CloseDetail>(CLOSE_EVENT, { bubbles: true, cancelable: true, detail: { window: win } }),
+      );
+      if (!asked) return false;
+      const name = titleOf(win);
+      const back = openers.get(win) ?? null;
+      const hadFocus = win.contains(doc.activeElement) || doc.activeElement === doc.body;
+      if (active === win) active = null;
+      win.removeAttribute("data-move-active");
+      const run = reduced()
+        ? win.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 80 })
+        : win.animate(
+            [
+              { opacity: 1, transform: "none" },
+              { opacity: 0, transform: "scale(0.96)" },
+            ],
+            { duration: 160 * scale(), easing: "cubic-bezier(0.3, 0, 1, 1)" },
+          );
+      // It is no longer a window people can reach while it goes.
+      win.inert = true;
+      const gone = (): void => {
+        win.remove();
+        updateDock();
+        area.dispatchEvent(new CustomEvent<CloseDetail>(CLOSED_EVENT, { bubbles: true, detail: { window: win } }));
+        if (hadFocus) {
+          if (back?.isConnected) back.focus({ preventScroll: true });
+          else topmost()?.focus({ preventScroll: true });
+        }
+        ctrl.announce(`${name} closed.`);
+      };
+      run.finished.then(gone, gone);
+      return true;
+    }
+
+    const topmost = (): HTMLElement | null => {
+      const shown = windows().filter((w) => !w.hasAttribute("data-move-minimized"));
+      shown.sort((a, b) => (ctrl.itemOf(b)?.z ?? 0) - (ctrl.itemOf(a)?.z ?? 0));
+      return shown[0] ?? null;
+    };
+
+    function open(
+      win: HTMLElement,
+      at?: { readonly x: number; readonly y: number },
+      opener?: HTMLElement | null,
+    ): void {
+      openers.set(win, opener === undefined ? (doc.activeElement as HTMLElement | null) : opener);
+      if (win.parentElement === area && ctrl.itemOf(win)) {
+        show(win);
+        return;
+      }
+      dress(win);
+      const { bounds, gap } = ctrl.measure();
+      // The window in front before this one: the new one opens a step below and after it.
+      const last = topmost();
+      const lastItem = last && !last.hasAttribute("data-move-zone") ? ctrl.itemOf(last) : null;
+      win.style.visibility = "hidden";
+      area.append(win);
+      const w = Math.min(win.offsetWidth, bounds.x1 - bounds.x0);
+      const h = Math.min(win.offsetHeight, bounds.y1 - bounds.y0);
+      // Where it was asked for; else a step below and after the window in front, or a third of the way down the room,
+      // and back to the top start when the step would leave the room. A step is the height of a title bar, so each title
+      // stays in sight.
+      const bar = last?.querySelector<HTMLElement>("[data-move-handle]");
+      const step = Math.max(gap * 2, bar?.offsetHeight ?? 0);
+      let x = bounds.x0 + (bounds.x1 - bounds.x0 - w) / 2;
+      let y = bounds.y0 + (bounds.y1 - bounds.y0 - h) / 3;
+      if (at) {
+        x = bounds.x0 + at.x;
+        y = bounds.y0 + at.y;
+      } else if (lastItem) {
+        const rest = ctrl.restOf(lastItem);
+        x = rest.x + step;
+        y = rest.y + step;
+        if (x + w > bounds.x1 || y + h > bounds.y1) {
+          x = bounds.x0 + step;
+          y = bounds.y0 + step;
+        }
+      }
+      const box = {
+        x: Math.max(bounds.x0, Math.min(x, bounds.x1 - w)),
+        y: Math.max(bounds.y0, Math.min(y, bounds.y1 - h)),
+      };
+      win.style.setProperty("--ab-move-x", `${String(box.x)}px`);
+      win.style.setProperty("--ab-move-y", `${String(box.y)}px`);
+      win.style.visibility = "";
+      const item = ctrl.take(win, box.x, box.y);
+      if (item && small()) zone(win, "max", true);
+      activate(win);
+      updateDock();
+      win.focus({ preventScroll: true });
+      if (!reduced())
+        win.animate(
+          [
+            { opacity: 0, transform: "scale(0.96)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 200 * scale(), easing: "cubic-bezier(0.2, 0, 0, 1)" },
+        );
+      else win.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+    }
+
+    controllers.set(area, {
+      open,
+      close,
+      zone: (win, z) => {
+        zone(win, z);
+      },
+      minimize,
+      show,
+    });
+
+    // ---- The dock: a toolbar of the windows, inside the area at its bottom; the room above it is the windows' room.
+
+    const dock = doc.createElement("div");
+    dock.className = "toolbar move-dock";
+    dock.setAttribute("role", "toolbar");
+    dock.setAttribute("aria-label", "Windows");
+    dock.hidden = true;
+    area.append(dock);
+    toolbar.mount(dock);
+    let padding: number | null = null;
+    scope.onDispose(() => {
+      toolbar.unmount(dock);
+      dock.remove();
+      area.style.paddingBlockEnd = "";
+      area.removeAttribute("data-move-docked");
+    });
+
+    const dockButtonOf = (win: HTMLElement): HTMLButtonElement | null =>
+      [...dock.querySelectorAll<HTMLButtonElement>("button")].find(
+        (b) => b.dataset["moveFor"] === win.dataset["move"],
+      ) ?? null;
+
+    function updateDock(): void {
+      // A page that empties the area takes the dock too: it comes back.
+      if (dock.parentElement !== area) area.append(dock);
+      const list = windows();
+      const had = new Map(
+        [...dock.querySelectorAll<HTMLButtonElement>("button")].map((b) => [b.dataset["moveFor"], b]),
+      );
+      const buttons = list.map((win) => {
+        const name = win.dataset["move"] ?? "";
+        let b = had.get(name);
+        if (!b) {
+          b = doc.createElement("button");
+          b.type = "button";
+          b.className = "btn btn-ghost btn-sm move-dock-button";
+          b.dataset["moveFor"] = name;
+          const icon = win.querySelector(".move-window-icon");
+          if (icon) b.append(icon.cloneNode(true));
+          const label = doc.createElement("span");
+          label.className = "move-dock-label";
+          b.append(label);
+        }
+        const label = b.querySelector(".move-dock-label");
+        if (label) label.textContent = titleOf(win);
+        const minimized = win.hasAttribute("data-move-minimized");
+        b.classList.toggle("move-dock-minimized", minimized);
+        b.setAttribute("aria-pressed", String(win === active && !minimized));
+        if (minimized) b.setAttribute("aria-description", "Minimized");
+        else b.removeAttribute("aria-description");
+        return b;
+      });
+      // Put back only what changed, so a button with the focus keeps it.
+      if (buttons.length !== dock.children.length || buttons.some((b, i) => dock.children[i] !== b))
+        dock.replaceChildren(...buttons);
+      const docked = buttons.length > 0;
+      if (docked === !dock.hidden) return;
+      dock.hidden = !docked;
+      area.toggleAttribute("data-move-docked", docked);
+      if (docked) {
+        padding ??= Number.parseFloat(getComputedStyle(area).paddingBottom) || 0;
+        const { gap } = ctrl.measure();
+        area.style.paddingBlockEnd = `${String(padding + dock.offsetHeight + gap)}px`;
+      } else {
+        area.style.paddingBlockEnd = "";
+        padding = null;
+      }
+    }
+
+    scope.listen(dock, "click", (event) => {
+      const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;
+      const win = windows().find((w) => w.dataset["move"] === b?.dataset["moveFor"]);
+      if (!win) return;
+      if (win.hasAttribute("data-move-minimized") || win !== active) show(win);
+      else minimize(win);
+    });
+
+    // ---- Presses, focus, buttons, keys and the menu.
+
+    // Where the last press began: the area holds the pointer while it drags, so a click names the window, not the bar.
+    let pressed: Element | null = null;
+    scope.listen(
+      area,
+      "pointerdown",
+      (event) => {
+        pressed = event.target instanceof Element ? event.target : null;
+        const win = windowOf(event.target);
+        if (win) activate(win);
+      },
+      true,
+    );
+    scope.listen(area, "focusin", (event) => {
+      const win = windowOf(event.target);
+      if (win) activate(win);
+    });
+
+    scope.listen(area, "click", (event) => {
+      const b = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-move-window-action]") : null;
+      const win = windowOf(b);
+      if (!b || !win) return;
+      const action = b.dataset["moveWindowAction"];
+      if (action === "minimize") minimize(win);
+      else if (action === "maximize") zone(win, win.getAttribute("data-move-zone") === "max" ? null : "max");
+      else if (action === "close") close(win);
+    });
+
+    scope.listen(area, "dblclick", (event) => {
+      const own = event.target instanceof Element ? event.target : null;
+      const target = pressed && own?.contains(pressed) ? pressed : own;
+      const win = windowOf(target);
+      if (!win || !target?.closest("[data-move-handle]") || target.closest("button")) return;
+      zone(win, win.getAttribute("data-move-zone") === "max" ? null : "max");
+    });
+
+    // Ctrl+Shift with an arrow, in a window and not in a field: left and right halves as seen, maximize, restore.
+    // (Ctrl+Alt with the arrows moves between table cells in NVDA and JAWS, and Ctrl+Option is VoiceOver's key.)
+    scope.listen(
+      area,
+      "keydown",
+      (event) => {
+        const e = event as KeyboardEvent;
+        if (!e.ctrlKey || !e.shiftKey || e.altKey || e.metaKey) return;
+        const target = e.target instanceof Element ? e.target : null;
+        const win = windowOf(target);
+        if (!win || target?.closest(FIELDS)) return;
+        const { sign } = ctrl.measure();
+        const left: Zone = sign === 1 ? "start" : "end";
+        const right: Zone = sign === 1 ? "end" : "start";
+        const keys: Record<string, Zone | null | undefined> = {
+          ArrowLeft: left,
+          ArrowRight: right,
+          ArrowUp: "max",
+          ArrowDown: null,
+        };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        zone(win, keys[e.key] ?? null);
+      },
+      true,
+    );
+
+    scope.listen(area, MENU_EVENT, (event) => {
+      const { action, objects } = (event as CustomEvent<MenuDetail>).detail;
+      const win = objects[0] && windowOf(objects[0]);
+      if (!win) return;
+      const { sign } = ctrl.measure();
+      if (action === "window-left") zone(win, sign === 1 ? "start" : "end");
+      else if (action === "window-right") zone(win, sign === 1 ? "end" : "start");
+      else if (action === "window-max") zone(win, win.getAttribute("data-move-zone") === "max" ? null : "max");
+      else if (action === "window-min") minimize(win);
+      else if (action === "window-close") close(win);
+    });
+
+    // ---- Dragging: a window in a zone takes its own size back under the pointer, and an edge offers a zone.
+
+    let pending: { win: HTMLElement; zone: Zone } | null = null;
+    let preview: HTMLElement | null = null;
+
+    const zonesOn = (): boolean => area.dataset["moveZones"] !== "off";
+
+    ctrl.hooks.starting = (group, px) => {
+      for (const item of group) {
+        const win = item.el;
+        if (!win.hasAttribute("data-move-window") || !win.hasAttribute("data-move-zone")) continue;
+        const back = restoreBox(win);
+        win.removeAttribute("data-move-zone");
+        win.removeAttribute("data-move-restore");
+        showMaximized(win);
+        if (!back) continue;
+        // The same point of the bar stays under the pointer, across, and the top stays where it is.
+        const ratio = item.w ? (px - item.x) / item.w : 0.5;
+        const x = px - ratio * back.w;
+        setSize(win, back.w, back.h);
+        if (!back.sized) win.removeAttribute("data-move-sized");
+        item.x = item.wantX = x;
+        item.sx.set(x);
+        ctrl.write(item);
+      }
+    };
+
+    function zoneAt(drag: Drag): Zone | null {
+      const { bounds } = ctrl.measure();
+      const atStart = drag.x <= bounds.x0 + EDGE;
+      const atEnd = drag.x >= bounds.x1 - EDGE;
+      const atTop = drag.y <= bounds.y0 + EDGE;
+      const atBottom = drag.y >= bounds.y1 - EDGE;
+      if ((atStart || atEnd) && (atTop || atBottom))
+        return `${atStart ? "start" : "end"}-${atTop ? "top" : "bottom"}` as Zone;
+      if (atStart) return "start";
+      if (atEnd) return "end";
+      if (atTop) return "max";
+      return null;
+    }
+
+    function showPreview(win: HTMLElement, box: Box | null): void {
+      if (!box) {
+        preview?.remove();
+        preview = null;
+        return;
+      }
+      if (!preview) {
+        preview = doc.createElement("div");
+        preview.className = "move-zone";
+        preview.setAttribute("aria-hidden", "true");
+        area.append(preview);
+      }
+      preview.style.setProperty("--ab-move-x", `${String(box.x)}px`);
+      preview.style.setProperty("--ab-move-y", `${String(box.y)}px`);
+      preview.style.inlineSize = `${String(box.w)}px`;
+      preview.style.blockSize = `${String(box.h)}px`;
+      preview.style.borderRadius = getComputedStyle(win).borderRadius;
+      preview.style.zIndex = String(Math.max(0, (Number(win.style.zIndex) || 1) - 1));
+    }
+
+    ctrl.hooks.moving = (drag) => {
+      const lead = drag.group[0]?.el;
+      if (!lead || drag.group.length !== 1 || !lead.hasAttribute("data-move-window") || !zonesOn()) {
+        pending = null;
+        showPreview(area, null);
+        return;
+      }
+      const z = zoneAt(drag);
+      pending = z ? { win: lead, zone: z } : null;
+      const { bounds, gap } = ctrl.measure();
+      showPreview(lead, z ? zoneBox(z, bounds, gap) : null);
+    };
+
+    ctrl.hooks.landed = (drag) => {
+      const lead = drag.group[0]?.el;
+      const chosen = pending && pending.win === lead ? pending.zone : null;
+      pending = null;
+      showPreview(area, null);
+      if (lead && chosen) zone(lead, chosen);
+    };
+
+    // A drag that was cancelled or went elsewhere leaves no preview behind.
+    const clearSoon = (): void => {
+      setTimeout(() => {
+        if (![...area.querySelectorAll("[data-move-lifted]")].length) {
+          pending = null;
+          showPreview(area, null);
+        }
+      });
+    };
+    scope.listen(doc, "pointerup", clearSoon, true);
+    scope.listen(doc, "pointercancel", clearSoon, true);
+    scope.listen(doc, "keydown", (event) => {
+      if ((event as KeyboardEvent).key === "Escape") clearSoon();
+    });
+
+    scope.onDispose(() => {
+      ctrl.hooks.starting = null;
+      ctrl.hooks.moving = null;
+      ctrl.hooks.landed = null;
+      preview?.remove();
+      controllers.delete(area);
+    });
+
+    // ---- Two halves side by side share their edge: pulling it resizes both. A resize that leaves a zone ends it.
+
+    let resizing: HTMLElement | null = null;
+    const follow = scope.track(
+      new ResizeObserver(() => {
+        if (resizing) shareEdge(resizing);
+      }),
+    );
+    scope.listen(
+      area,
+      "pointerdown",
+      (event) => {
+        const grip = event.target instanceof Element ? event.target.closest("[data-move-grip]") : null;
+        const win = windowOf(grip);
+        if (!win) return;
+        resizing = win;
+        follow.observe(win);
+      },
+      true,
+    );
+    const stopFollowing = (): void => {
+      if (resizing) follow.unobserve(resizing);
+      resizing = null;
+    };
+    scope.listen(doc, "pointerup", stopFollowing, true);
+    scope.listen(doc, "pointercancel", stopFollowing, true);
+
+    function partnerOf(win: HTMLElement): HTMLElement | null {
+      const z = win.getAttribute("data-move-zone");
+      if (z !== "start" && z !== "end") return null;
+      const other = z === "start" ? "end" : "start";
+      return windows().find((w) => w !== win && w.getAttribute("data-move-zone") === other) ?? null;
+    }
+
+    function shareEdge(win: HTMLElement): void {
+      const partner = partnerOf(win);
+      const item = ctrl.itemOf(win);
+      const pItem = partner ? ctrl.itemOf(partner) : null;
+      if (!partner || !item || !pItem) return;
+      const { bounds, gap } = ctrl.measure();
+      const w = win.offsetWidth;
+      const x = item.x;
+      const box: Box =
+        win.getAttribute("data-move-zone") === "start"
+          ? { x: x + w + gap, y: pItem.y, w: bounds.x1 - (x + w + gap), h: pItem.h }
+          : { x: bounds.x0, y: pItem.y, w: x - gap - bounds.x0, h: pItem.h };
+      if (box.w < NARROWEST) return;
+      put(pItem, box, true);
+    }
+
+    scope.listen(area, RESIZE_EVENT, (event) => {
+      const { resized } = (event as CustomEvent<ResizeDetail>).detail;
+      const { bounds, gap } = ctrl.measure();
+      for (const name of resized.map((r) => r.name)) {
+        const win = windows().find((w) => w.dataset["move"] === name);
+        const z = win?.getAttribute("data-move-zone");
+        const item = win ? ctrl.itemOf(win) : null;
+        if (!win || !item || !isZone(z)) continue;
+        // A half keeps its zone while it fills the height and touches its own side; anything else is a size of its own.
+        const box = ctrl.restOf(item);
+        const want = zoneBox(z, bounds, gap);
+        const tall = Math.abs(box.y - want.y) < 1 && Math.abs(box.h - want.h) < 1;
+        const side = z.startsWith("start") ? Math.abs(box.x - bounds.x0) < 1 : Math.abs(box.x + box.w - bounds.x1) < 1;
+        if (z === "max" || !tall || !side || z.includes("-")) {
+          win.removeAttribute("data-move-zone");
+          win.removeAttribute("data-move-restore");
+          showMaximized(win);
+        }
+      }
+    });
+
+    // ---- What changes around it: windows that come or go, the room, the state written by a load or an undo.
+
+    const changes = scope.track(
+      new MutationObserver((records) => {
+        let refit = false;
+        let list = false;
+        const isWindow = (node: Node): node is HTMLElement =>
+          node instanceof HTMLElement && node.hasAttribute("data-move-window");
+        for (const r of records) {
+          if (r.type === "childList" && r.target === area) {
+            for (const node of r.addedNodes) if (isWindow(node) && node.parentElement === area) dress(node);
+            if ([...r.addedNodes, ...r.removedNodes].some((node) => isWindow(node) || node === dock)) list = true;
+          } else if (r.type === "attributes" && r.target instanceof HTMLElement && r.target.parentElement === area) {
+            list = true;
+            if (r.attributeName === "data-move-zone" && !mine.has(r.target)) {
+              showMaximized(r.target);
+              refit = true;
+            }
+          }
+        }
+        mine.clear();
+        if (refit) fit();
+        if (list) {
+          if (active && !active.isConnected) active = null;
+          updateDock();
+        }
+      }),
+    );
+    changes.observe(area, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeOldValue: false,
+      attributeFilter: ["data-move-zone", "data-move-minimized"],
+    });
+
+    let lastWidth = area.clientWidth;
+    const room = scope.track(
+      new ResizeObserver(() => {
+        if (area.clientWidth === lastWidth && !windows().some((w) => w.hasAttribute("data-move-zone"))) return;
+        lastWidth = area.clientWidth;
+        // After the area placed its objects for the new room.
+        requestAnimationFrame(fit);
+      }),
+    );
+    room.observe(area);
+
+    for (const win of windows()) dress(win);
+    updateDock();
+  },
+});
