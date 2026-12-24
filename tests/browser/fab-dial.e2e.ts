@@ -304,7 +304,7 @@ test.describe("a second press closes it", () => {
           OPENED(opening, "close").replace("<main>", `<main dir="${dir}">`),
         );
         await page.locator("html").evaluate((html, d) => {
-          html.dir = d;
+          html.setAttribute("dir", d);
         }, dir);
         await still(page);
         await page.locator("#fab").click();
