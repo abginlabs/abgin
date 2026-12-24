@@ -62,8 +62,9 @@ remaining assistive-technology and physical-device checks.
 ### Cross-browser behavior
 
 - Policy: [RENDERING_STRATEGY.md](RENDERING_STRATEGY.md#12-browser-support-policy).
-- Configured hosted CI runs Playwright Chromium and Firefox. The local Windows suite uses Chrome, Edge, and Playwright Firefox.
-  Both also run the component contract, the disabled states, and the toggle's motion in Playwright WebKit (D-108).
+- Hosted CI builds and checks on Linux and Windows, not on macOS, and runs the browser tests on Linux in Playwright
+  Chromium and Firefox. The local Windows suite uses Chrome, Edge, and Playwright Firefox. Both also run a chosen part
+  of the tests in Playwright WebKit (D-108).
 - Release: real Safari (macOS, current and previous major), real iOS Safari, real Android Chrome, and
   Edge on Windows. Playwright WebKit results are never reported as Safari results.
 - Firefox remote-protocol screenshots have omitted `backdrop-filter` in desktop tests even when the visible window
