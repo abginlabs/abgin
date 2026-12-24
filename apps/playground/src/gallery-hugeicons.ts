@@ -64,9 +64,9 @@ export const HUGEICON_CARDS: Readonly<Record<string, Pick<Specimen, "html" | "cs
   <span class="fab-icon" data-icon="plus-sign" aria-hidden="true"></span>
 </button>
 <div class="fab-dial" popover id="new-note" role="group" aria-label="New note">
-  <button type="button" class="btn fab-action"><span data-icon="note-edit" aria-hidden="true"></span> Text</button>
-  <button type="button" class="btn fab-action"><span data-icon="camera-01" aria-hidden="true"></span> Photo</button>
-  <button type="button" class="btn fab-action"><span data-icon="mic-01" aria-hidden="true"></span> Voice</button>
+  <button type="button" class="btn fab-action" popovertarget="new-note" popovertargetaction="hide"><span data-icon="note-edit" aria-hidden="true"></span> Text</button>
+  <button type="button" class="btn fab-action" popovertarget="new-note" popovertargetaction="hide"><span data-icon="camera-01" aria-hidden="true"></span> Photo</button>
+  <button type="button" class="btn fab-action" popovertarget="new-note" popovertargetaction="hide"><span data-icon="mic-01" aria-hidden="true"></span> Voice</button>
 </div>`,
     hint: "It floats in the bottom corner. Press it: three more actions rise out of it, and the plus turns into a cross. Pick start for the other corner.",
   },

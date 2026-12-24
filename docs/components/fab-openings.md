@@ -11,8 +11,8 @@ small panel of its actions. Without them a speed dial opens as a column.
   <span class="fab-icon" aria-hidden="true"><span class="icon" data-icon="plus"></span></span>
 </button>
 <div class="fab-dial" popover id="create" role="group" aria-label="Create">
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span class="icon" data-icon="camera" aria-hidden="true"></span><span class="fab-label">Photo</span></button>
-  <button type="button" class="btn btn-circle btn-lg fab-action"><span class="icon" data-icon="note" aria-hidden="true"></span><span class="fab-label">Note</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="create" popovertargetaction="hide"><span class="icon" data-icon="camera" aria-hidden="true"></span><span class="fab-label">Photo</span></button>
+  <button type="button" class="btn btn-circle btn-lg fab-action" popovertarget="create" popovertargetaction="hide"><span class="icon" data-icon="note" aria-hidden="true"></span><span class="fab-label">Note</span></button>
 </div>
 ```
 

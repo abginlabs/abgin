@@ -56,6 +56,12 @@
     inset-block-end: var(--ab-private-fab-bottom);
     inline-size: var(--ab-private-fab-size);
     block-size: var(--ab-private-fab-size);
+    /* The dial is the size of the button and lies right over it: only what is in it takes a press, so a press in the
+       middle reaches the button, which closes it. */
+    pointer-events: none;
+  }
+  :is(.fab-quarter, .fab-half) + [class~="fab-dial"] > * {
+    pointer-events: auto;
   }
   /* From the corner, a quarter: straight up first, then on round toward the middle of the screen. */
   .fab-quarter + [class~="fab-dial"] {
@@ -191,6 +197,13 @@
   /* The button has become the panel: its glow does not show beside it. It is back as the panel shrinks into it. */
   .fab-morph:where(:has(+ [class~="fab-dial"]:popover-open)) {
     opacity: 0;
+  }
+  /* The panel stands where the button was: a press on it between its actions reaches the button, which closes it. */
+  .fab-morph + [class~="fab-dial"] {
+    pointer-events: none;
+  }
+  .fab-morph + [class~="fab-dial"]:popover-open > * {
+    pointer-events: auto;
   }
   .fab-morph + [class~="fab-dial"] > [class~="fab-action"] {
     justify-content: flex-start;

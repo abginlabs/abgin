@@ -46,13 +46,16 @@ When the main action comes in a few kinds, such as a new photo, note, or file, t
   <span class="fab-icon" aria-hidden="true"><span class="icon" data-icon="plus"></span></span>
 </button>
 <div class="fab-dial" popover id="create" role="group" aria-label="Create">
-  <button type="button" class="btn fab-action"><span class="icon" data-icon="camera" aria-hidden="true"></span> Photo</button>
-  <button type="button" class="btn fab-action"><span class="icon" data-icon="note" aria-hidden="true"></span> Note</button>
-  <button type="button" class="btn fab-action"><span class="icon" data-icon="file" aria-hidden="true"></span> File</button>
+  <button type="button" class="btn fab-action" popovertarget="create" popovertargetaction="hide"><span class="icon" data-icon="camera" aria-hidden="true"></span> Photo</button>
+  <button type="button" class="btn fab-action" popovertarget="create" popovertargetaction="hide"><span class="icon" data-icon="note" aria-hidden="true"></span> Note</button>
+  <button type="button" class="btn fab-action" popovertarget="create" popovertargetaction="hide"><span class="icon" data-icon="file" aria-hidden="true"></span> File</button>
 </div>
 ```
 
-The browser opens and closes it: the button, Escape, and a tap outside all close it. No script. The actions sit in a
+The browser opens and closes it: the button, Escape, and a tap outside all close it. No script. Each action names the
+dial too, with `popovertargetaction="hide"`: pressing it runs it and closes the dial, and the focus goes back to the
+button. Leave the two attributes off an action that should keep the dial open. The main action, a `fab-main`, takes
+them as well, so a second press in the middle always closes the dial, whatever stands there. The actions sit in a
 column above the button, lined up on its outer edge, the first one nearest. They have no panel behind them: each one
 floats, with the look of a button in every style. Keep it to two to five actions; for more, open a
 [sheet](sheet.md).
