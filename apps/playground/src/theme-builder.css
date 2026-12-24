@@ -289,11 +289,37 @@ body {
   display: grid;
   gap: var(--ab-gap-related);
 }
+/* A quiet link with the chevron of an accordion after it, not the browser's triangle: down when closed, up when open,
+   turning as an accordion's does. */
 .tb-more-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+  justify-self: start;
+  list-style: none;
   cursor: pointer;
   color: var(--ab-color-primary);
   font-size: var(--ab-text-sm);
   font-weight: var(--ab-weight-medium);
+}
+.tb-more-summary::-webkit-details-marker {
+  display: none;
+}
+.tb-more-summary::after {
+  content: "";
+  flex: none;
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  margin-inline: 0.15em;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  translate: 0 -25%;
+  rotate: 45deg;
+  transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+}
+.tb-more[open] > .tb-more-summary::after {
+  translate: 0 25%;
+  rotate: 225deg;
 }
 .tb-more[open] > .tb-more-summary {
   margin-block-end: var(--ab-gap-related);
@@ -304,7 +330,8 @@ body {
 }
 .tb-modes {
   display: grid;
-  gap: var(--ab-gap-tight);
+  /* The same room under its heading as every other group of the panel. */
+  gap: var(--ab-gap-related);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
