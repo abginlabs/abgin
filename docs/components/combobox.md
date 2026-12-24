@@ -256,7 +256,8 @@ optional, `@abgin/ui/combobox`. A select or tags also need the [chip](chip.md) a
 | `combobox-group`, `combobox-header`, `combobox-text` | A group of options with its header, and the words of an option. |
 | `combobox-picture` | Sizes the picture of an option, an [avatar](avatar.md) the script writes: square for `data-image`, round for `data-avatar`. |
 | `combobox-match` | What matches the search. |
-| `combobox-empty`, `combobox-loading`, `combobox-load` | No matches, waiting for your application, and the row that asks for more. |
+| `combobox-empty`, `combobox-loading` | No matches, and waiting for your application. |
+| `combobox-load` | What asks for more: a [button](button.md), `btn btn-ghost btn-block`, under the options of a select, and a row in a list of suggestions. The script makes it. |
 | `combobox-foot`, `combobox-count` | Under the options of a select of many: how many, and the actions for all. |
 
 The field is an [input](input.md), so its classes work as usual: `input-sm` for a smaller field, `input-error` for
