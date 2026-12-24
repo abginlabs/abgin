@@ -86,10 +86,13 @@ export function dropChip(chip: HTMLElement, done: () => void): void {
     return;
   }
   chip.inert = true;
-  const [, amount = "120", unit = "ms"] =
-    /([\d.]+)(m?s)/.exec(getComputedStyle(chip).getPropertyValue("--ab-duration-fast")) ?? [];
+  const style = getComputedStyle(chip);
+  const [, amount = "120", unit = "ms"] = /([\d.]+)(m?s)/.exec(style.getPropertyValue("--ab-duration-fast")) ?? [];
+  // A chip taken away while it still pops in leaves from where it is, not from its full size.
+  const now = { opacity: style.opacity, scale: style.scale === "none" ? "1" : style.scale };
+  for (const running of chip.getAnimations()) running.cancel();
   chip
-    .animate([{}, { opacity: 0, scale: "0.6" }], {
+    .animate([now, { opacity: 0, scale: "0.6" }], {
       duration: Number(amount) * (unit === "s" ? 1000 : 1) * scale,
       easing: "ease-in",
       fill: "forwards",
