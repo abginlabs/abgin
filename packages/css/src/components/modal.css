@@ -82,20 +82,20 @@
     flex-direction: column;
     gap: var(--ab-gap-group);
     inline-size: 100%;
-    min-block-size: calc(var(--ab-private-modal-full) * (100dvb - var(--ab-keyboard-inset, 0px)));
+    min-block-size: calc(var(--ab-private-modal-full, 0) * (100dvb - var(--ab-keyboard-inset, 0px)));
     max-block-size: calc(
-      100dvb - var(--ab-keyboard-inset, 0px) - (1 - var(--ab-private-modal-full)) * var(--ab-space) * 8
+      100dvb - var(--ab-keyboard-inset, 0px) - (1 - var(--ab-private-modal-full, 0)) * var(--ab-space) * 8
     );
     margin: 0;
     /* Covering the screen, it keeps clear of the notch, the home indicator and the round corners. */
-    padding: max(var(--ab-modal-padding), env(safe-area-inset-top) * var(--ab-private-modal-full))
+    padding: max(var(--ab-modal-padding), env(safe-area-inset-top) * var(--ab-private-modal-full, 0))
       max(
         var(--ab-modal-padding),
-        max(env(safe-area-inset-left), env(safe-area-inset-right)) * var(--ab-private-modal-full)
+        max(env(safe-area-inset-left), env(safe-area-inset-right)) * var(--ab-private-modal-full, 0)
       )
-      max(var(--ab-modal-padding), env(safe-area-inset-bottom) * var(--ab-private-modal-full));
-    border: calc(var(--ab-border-width) * var(--ab-private-modal-round)) solid var(--ab-modal-border);
-    border-radius: calc(var(--ab-shape-radius, var(--ab-modal-radius)) * var(--ab-private-modal-round));
+      max(var(--ab-modal-padding), env(safe-area-inset-bottom) * var(--ab-private-modal-full, 0));
+    border: calc(var(--ab-border-width) * var(--ab-private-modal-round, 1)) solid var(--ab-modal-border);
+    border-radius: calc(var(--ab-shape-radius, var(--ab-modal-radius)) * var(--ab-private-modal-round, 1));
     corner-shape: superellipse(calc(1 + var(--ab-shape-smoothing, 0)));
     background-color: var(--ab-modal-bg);
     box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-modal-shadow);
