@@ -321,6 +321,8 @@ test.describe("a second press closes it", () => {
             [...distance].sort((p, q) => p - q),
             label,
           ).toEqual(distance);
+          // Each with its words as a tag beside it.
+          expect(at.labels, label).toEqual(ACTIONS.map(() => "visible"));
         } else if (opening === "fab-quarter" || opening === "fab-half") {
           // On a circle around the button: all as far from its middle, and none below it.
           for (const d of distance) expect(Math.abs(d - (distance[0] ?? 0)), label).toBeLessThanOrEqual(2);
