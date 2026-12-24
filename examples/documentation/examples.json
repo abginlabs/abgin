@@ -233,6 +233,14 @@
           "anchor": "drawer",
           "interaction": "enhanced"
         },
+        "fab": {
+          "anchor": "fab-openings",
+          "interaction": "native"
+        },
+        "fab-openings": {
+          "anchor": "fab-openings",
+          "interaction": "native"
+        },
         "tooltip": {
           "anchor": "tooltip",
           "interaction": "enhanced"
@@ -515,6 +523,10 @@
           "interaction": "native"
         },
         "status": {
+          "anchor": "people",
+          "interaction": "static"
+        },
+        "status-motion": {
           "anchor": "people",
           "interaction": "static"
         },

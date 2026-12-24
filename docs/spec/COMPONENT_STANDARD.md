@@ -281,6 +281,7 @@ fail when a component has neither the classes nor a reason.
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | fab | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape. |
+| fab-openings | They are ways for a fab to open, and take the colors of its button, such as btn-primary. | They are ways for a fab to open, and take the size of its button, such as btn-xl. |
 | empty-state | An empty state is quiet gray text so that its button stands out. Color goes on the button. | An empty state has one look, from the iOS text styles; it fills the space it is given. |
 | field | A field is the label, help text and error around a control. The control carries the color, and an error is always shown in the error color. | Yes |
 | footer | A footer takes the colors of the page, in quieter text. --ab-footer-bg gives it a band of its own color. | Yes |
@@ -303,6 +304,7 @@ fail when a component has neither the classes nor a reason.
 | sheet | An overlay has no semantic color of its own. Its content carries the color. | A sheet has detents, medium and expanded, instead of sizes. |
 | skeleton | A skeleton stands in for content that hasn't loaded, so it stays a quiet gray on any surface. | A skeleton takes the size of what it stands in for: the text inside it, or the size you give it. |
 | spinner-kinds | They are kinds of a spinner and take its colors, such as spinner-primary. | They are kinds of a spinner and take its sizes, such as spinner-lg. |
+| status-motion | They move a status dot and take its color, such as status-online or status-primary. | They move a status dot and take its size, such as status-lg. |
 | stack | A stack only lays out what is inside it, and each thing keeps its own color. | Yes |
 | stat | Figures take the colors of the surface. Put color on what is inside a note, such as a badge for the change. | Yes |
 | swap | It takes the color of the control it sits in. | It takes the size of the control it sits in: its icons are an icon's size, its words the control's text. |
@@ -959,6 +961,7 @@ surface role; **Modifiers** lists the shared families (color, size, variant, sha
 | Tile | `tile`, `tile-media`, `tile-label`, `tile-group` | `<a>` or `<button>` holding a picture and a label, or a `<label>` around a radio button or checkbox | None | none | color, size, variant | Implemented optional |
 | Button group | `join`, `join-item`, `join-vertical` | element with `role="group"` | None | none; glass group | size | Required |
 | Floating action button | `fab`, `fab-start`, `fab-icon`, `fab-dial`, `fab-action` | `<button>` or `<a>`, with `btn`; a speed dial is a `<button aria-expanded>` and a `<menu>` of buttons | None | none; the button is the control | none | Implemented optional |
+| FAB openings | `fab-morph`, `fab-quarter`, `fab-half`, `fab-row` | the `<button>` of a `fab` that opens a `fab-dial` | None | none | none | Implemented optional |
 | Link | `link` | `<a>` | None | none | color | Required |
 | Segmented control | `segmented`, `segmented-item` | radio inputs in a `<fieldset>` | None | bar | color, size, layout | Implemented optional |
 
@@ -1052,6 +1055,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Empty state | `empty-state`, `empty-state-icon`, `empty-state-title`, `empty-state-actions` | a `<div>` in the place of the empty content, with a heading | None | none | none | Implemented optional |
 | Indicator | `indicator`, `indicator-item` | a `<span>` around the thing it marks, with a count or a dot | None | none | color, size, shape | Implemented optional |
 | Status dot | `status`, `status-online`, `status-busy`, `status-away`, `status-offline`, `status-label`, `status-title`, `status-note` | a `<span>`: `role="img"` with `aria-label` alone, `aria-hidden="true"` beside a word that says it; a label, a link or a button around it with its words | Optional: `@abgin/ui/status` pings a dot once when its status changes | none | color, size, shape | Implemented optional |
+| Status motions | `status-ping`, `status-pulse`, `status-bounce`, `status-blink`, `status-live` | a status dot | None | none | none | Implemented optional |
 | Meter | `meter`, `meter-circle` | `<meter>`, or `<progress>` for the ring of a task under way | Optional (the value of the ring, where the browser can't read it in CSS) | none | color, size, shape | Implemented optional |
 | Pull to refresh | `refresh`, `refresh-indicator` | a `<div>` around the content at the top of something that scrolls, with `aria-busy="true"` while it updates | Optional (follows the finger, starts the update, and sends `abgin:refresh`) | none | none | Implemented optional |
 

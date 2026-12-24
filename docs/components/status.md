@@ -34,24 +34,21 @@ and `aria-label` when it stands alone. JavaScript: none.
 | `status-label` | The dot and its words as one, the dot on the middle of the first line's letters. It can be a link or a button |
 | `status-title`, `status-note` | The words of a label: its title, and a second line under it |
 | `status-pill` | The label on a soft capsule |
-| `status-ping` | A ring goes out of the dot and fades, again and again |
-| `status-pulse` | The dot breathes: a little bigger and lighter, and back |
-| `status-bounce` | The dot hops and lands |
-| `status-blink` | The dot dims and comes back, slowly |
-| `status-live` | Three bars in its color that rise and fall, as a sound does |
 
 On an avatar, put it in an [indicator](indicator.md) as its `indicator-item`, with `indicator-circle` and
 `indicator-bottom`. The indicator puts it on the edge of the picture and rings it with the page color.
+
+A dot can move, for what is going on now: a ping, a pulse, a bounce, a blink, or three bars. Those are the
+[status motions](status-motion.md), in a file of their own.
 
 ## How it moves
 
 | Moment | What you see |
 |---|---|
 | The status changes | The color flows to the new one; with `@abgin/ui/status` a ring goes out of it once |
-| A motion class | Ping, pulse, bounce, blink or live, again and again; only transform and opacity change |
 | On an avatar, it appears | It pops in, as every item of an indicator does |
 
-With reduced motion it appears at once, the color changes at once, and each motion class stands still in a look of its own: a soft halo, a still dot, three still bars.
+With reduced motion it appears at once and the color changes at once.
 
 ## Customize it
 

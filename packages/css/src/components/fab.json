@@ -6,7 +6,7 @@
   "optional": true,
   "parts": ["icon", "dial", "action", "label", "close", "main"],
   "modifiers": {
-    "own": ["start", "quarter", "half", "row", "morph"]
+    "own": ["start"]
   },
   "exceptions": {
     "color": "It is a button: btn-primary and the other button colors give it its color.",

@@ -8,7 +8,7 @@
     "color": true,
     "size": ["xs", "sm", "md", "lg", "xl"],
     "shape": ["pill"],
-    "own": ["online", "busy", "away", "offline", "ping", "pulse", "bounce", "blink", "live"]
+    "own": ["online", "busy", "away", "offline"]
   },
   "surfaces": [],
   "parts": ["label", "title", "note"],

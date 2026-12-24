@@ -1615,14 +1615,16 @@
       "fab-action",
       "fab-close",
       "fab-dial",
-      "fab-half",
       "fab-icon",
       "fab-label",
       "fab-main",
+      "fab-start"
+    ],
+    "fab-openings": [
+      "fab-half",
       "fab-morph",
       "fab-quarter",
-      "fab-row",
-      "fab-start"
+      "fab-row"
     ],
     "field": [
       "field",
@@ -2182,23 +2184,18 @@
       "status",
       "status-accent",
       "status-away",
-      "status-blink",
-      "status-bounce",
       "status-busy",
       "status-error",
       "status-info",
       "status-label",
       "status-lg",
-      "status-live",
       "status-md",
       "status-neutral",
       "status-note",
       "status-offline",
       "status-online",
       "status-pill",
-      "status-ping",
       "status-primary",
-      "status-pulse",
       "status-secondary",
       "status-sm",
       "status-success",
@@ -2206,6 +2203,13 @@
       "status-warning",
       "status-xl",
       "status-xs"
+    ],
+    "status-motion": [
+      "status-blink",
+      "status-bounce",
+      "status-live",
+      "status-ping",
+      "status-pulse"
     ],
     "stepper": [
       "stepper",

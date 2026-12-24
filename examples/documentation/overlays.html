@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="@abgin/css/components/command.css" />
     <link rel="stylesheet" href="@abgin/styles/glass/command.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fab.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fab-openings.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/overlays.ts"></script>
   </head>
@@ -181,6 +183,27 @@
           </div>
           <p class="command-empty">No results</p>
         </dialog>
+      </section>
+
+      <section id="fab-openings" aria-labelledby="jump-title">
+        <h2 id="jump-title">Jump to a part of this page</h2>
+        <p>The button in the corner grows into a panel of the parts of this page, and shrinks back into itself.</p>
+        <button
+          type="button"
+          class="btn btn-primary btn-circle btn-xl fab fab-morph"
+          popovertarget="jump"
+          aria-label="Jump to"
+        >
+          <svg class="fab-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="fab-dial" popover id="jump" role="group" aria-label="Jump to">
+          <a class="btn fab-action" href="#tooltip">Control description</a>
+          <a class="btn fab-action" href="#drawer">Review details</a>
+          <a class="btn fab-action" href="#context-menu">File actions</a>
+          <a class="btn fab-action" href="#command">Search</a>
+        </div>
       </section>
     </main>
   </body>

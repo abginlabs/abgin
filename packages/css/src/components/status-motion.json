@@ -1,0 +1,13 @@
+{
+  "name": "status-motion",
+  "base": "status-ping",
+  "category": "feedback",
+  "native": "A status dot: <span class=\"status\" aria-hidden=\"true\">",
+  "optional": true,
+  "classes": ["status-pulse", "status-bounce", "status-blink", "status-live"],
+  "exceptions": {
+    "color": "They move a status dot and take its color, such as status-online or status-primary.",
+    "size": "They move a status dot and take its size, such as status-lg."
+  },
+  "surfaces": []
+}
