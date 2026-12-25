@@ -12,6 +12,17 @@
   [agenda](docs/widgets/agenda.md), [service status](docs/widgets/service-status.md),
   [weather](docs/widgets/weather.md) and the [analog clock](docs/widgets/analog-clock.md). The package is new, and
   names may still change.
+- `--ab-corner-room` and `--ab-corner-max`, two settings for
+  [the room at round corners](docs/spec/DESIGN_TOKENS.md#room-at-the-corners).
+
+### Changed
+
+- What stands in a round corner keeps clear of its curve, in every style and theme. A card, stat, popover, drawer,
+  dialog, sheet, list and widget pad at least 65% of their own corner radius, and none is rounder than 40px (48px for
+  Clay's squircles). Menus, comboboxes, the command palette and small tables keep their rows and get a little less
+  round. It shows most in Jelly, Clay and Neumorphism, and with `data-shape="round"`. In Standard and Glass
+  the sheet has 24px inside, where it had 16px, and the smallest popovers and lists are a little less round.
+- The corners of a sheet and a list follow the theme's `radius.box` too, as cards and dialogs do.
 
 ## [0.4.1] - 2026-12-24
 

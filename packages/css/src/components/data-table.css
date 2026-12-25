@@ -40,7 +40,11 @@
     inline-size: 100%;
     overflow: clip;
     border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
-    border-radius: var(--ab-data-table-radius, var(--ab-radius-control));
+    /* No rounder than the first column has room for. */
+    border-radius: min(
+      var(--ab-data-table-radius, var(--ab-radius-control)),
+      calc(var(--ab-private-data-table-pad) / var(--ab-private-corner-room))
+    );
     background-color: var(--ab-surface-region-fill, var(--ab-color-region));
     box-shadow: var(--ab-surface-region-shadow, none);
     color: var(--ab-color-base-content);

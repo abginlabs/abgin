@@ -112,7 +112,7 @@ Reduced motion keeps only the fades.
 | `--ab-command-bg` | `--ab-color-base-100` | The fill. In Glass, glass |
 | `--ab-command-border` | `--ab-color-border` | The edge, and the line under the field |
 | `--ab-command-shadow` | `--ab-elevation-4` | The shadow |
-| `--ab-command-radius` | `--ab-radius-container` × 1.5 | The corners |
+| `--ab-command-radius` | `--ab-radius-container` × 1.5 | The corners, as round as its rows leave room for ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-command-scrim` | the scrim color at 60% | The dimmed page behind. Lighter in Glass |
 | `--ab-command-active` | a gray, from the text color | The fill of the marked row |
 

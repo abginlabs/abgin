@@ -197,7 +197,7 @@ corners by its own roundness and keeps a floor of its own.
 |---|---|---|---|
 | `radius.small` | `0` to `1rem` | `0.25rem` | Badges, checkboxes, keys |
 | `radius.control` | `0` to `2rem` | `0.5rem` | Buttons and fields |
-| `radius.box` | `0` to `3rem` | `1rem` | Cards, dialogs, menus |
+| `radius.box` | `0` to `3rem` | `1rem` | Cards, dialogs, menus. The padding grows with it, up to corners of 40px ([why](spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `size.small` | `0.2rem` to `0.35rem` | `0.25rem` | The unit of checkboxes, radios, toggles, and dots |
 | `size.control` | `0.2rem` to `0.35rem` | `0.25rem` | The unit of buttons and fields. A regular button is 10 units tall |
 | `size.space` | `0.2rem` to `0.35rem` | `0.25rem` | The unit of the space between things |

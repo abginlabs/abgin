@@ -103,7 +103,7 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | `--ab-dropdown-fg` | the text color | The text |
 | `--ab-dropdown-border` | the border color | The line around it |
 | `--ab-dropdown-shadow` | `--ab-elevation-3` | The shadow |
-| `--ab-dropdown-radius` | `--ab-radius-container` | The corners |
+| `--ab-dropdown-radius` | `--ab-radius-container` | The corners, as round as its rows leave room for ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-dropdown-min-size` | `10rem` | The narrowest the menu gets. It is never narrower than its button |
 | `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
 | `--ab-dropdown-offset` | `--ab-gap-tight` (6px) | The space between the button and the menu |

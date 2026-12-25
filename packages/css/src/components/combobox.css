@@ -24,6 +24,11 @@
     /* Six or seven rows show at once; the rest scroll. */
     --ab-combobox-max-block: 18rem;
     --ab-combobox-inset: calc(var(--ab-space) * 1.5);
+    /* A dense panel gets smaller corners rather than taller rows, so the first and the last label stay clear of them. */
+    --ab-combobox-radius: min(
+      var(--ab-radius-container),
+      calc((var(--ab-space) * 1.5 + var(--ab-control-padding-md) * 0.75) / var(--ab-private-corner-room))
+    );
     /* It opens again with every letter you type, so it only grows a little. */
     --ab-private-combobox-grow: 0.94;
 

@@ -161,11 +161,11 @@ With reduced motion it appears, changes height, and closes at once.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-sheet-bg` | the page color | The fill |
-| `--ab-sheet-radius` | `2.375rem`, times the shape dial | The corners |
+| `--ab-sheet-radius` | `--ab-radius-container` × 2.375, at most `40px` | The corners. They follow the theme and the shape dial |
 | `--ab-sheet-inset` | `0.5rem` | The space between a floating sheet and the edges of the screen |
 | `--ab-sheet-medium` | `50dvb` | The half height |
 | `--ab-sheet-size` | `36rem` | The widest a sheet gets |
-| `--ab-sheet-padding` | `1rem` | The space inside the header and the body |
+| `--ab-sheet-padding` | `24px`, at least `1rem` | The space inside the header and the body. It follows the corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-sheet-wide` | `20rem` | How wide an action sheet is on a wide screen |
 | `--ab-sheet-scrim` | a soft dark shade | The shade over the page |
 | `--ab-sheet-top` | `12px` below the safe area | The gap above a full-height sheet, where the page still shows |

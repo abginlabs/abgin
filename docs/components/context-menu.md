@@ -79,7 +79,7 @@ With reduced motion the menu appears and disappears at once, and the item doesn'
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-context-menu-bg` | the page color | The fill |
-| `--ab-context-menu-radius` | 1.5 × the container radius | The corners |
+| `--ab-context-menu-radius` | 1.5 × the container radius | The corners, as round as its rows leave room for ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-context-menu-min-size` | `13.75rem` | The narrowest it gets |
 | `--ab-context-menu-max-size` | `20rem` | The widest it gets |
 | `--ab-context-menu-hold` | `500ms` | How long a finger holds an item before the menu opens. Set it on the item or the page. |

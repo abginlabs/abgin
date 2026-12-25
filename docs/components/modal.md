@@ -125,8 +125,8 @@ With reduced motion it appears and disappears at once.
 | `--ab-modal-size` | `512px`, `300px` for an alert | The width of the box. The size classes set it. |
 | `--ab-modal-scrim` | the theme's scrim | The dimmed page behind. It is lighter in Glass. |
 | `--ab-modal-rise` | `16px`, none for an alert | How far the box rises into place as it opens. |
-| `--ab-modal-padding` | `24px`, `20px` for an alert | The space inside the box. |
-| `--ab-modal-radius` | `16px`, `32px` for an alert | The corners of the box. |
+| `--ab-modal-padding` | `24px`, `20px` for an alert | The space inside the box. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)). |
+| `--ab-modal-radius` | `16px`, `32px` for an alert, at most `40px` | The corners of the box. |
 | `--ab-modal-bg`, `--ab-modal-border`, `--ab-modal-shadow` | `base-100`, the border color, a high shadow | The box itself. |
 
 ## JavaScript

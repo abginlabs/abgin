@@ -10,7 +10,12 @@
   /* @include panel context-menu */
   .context-menu {
     --ab-context-menu-min-size: 13.75rem;
-    --ab-context-menu-radius: calc(var(--ab-radius-container) * 1.5);
+    /* A dense panel gets smaller corners rather than taller rows, so the first and the last label stay clear of them. */
+    --ab-context-menu-radius: min(
+      calc(var(--ab-radius-container) * 1.5),
+      calc((var(--ab-space) * 1.5 + var(--ab-control-padding-md) * 0.75) / var(--ab-private-corner-room))
+    );
+    --ab-private-menu-outer: var(--ab-context-menu-radius);
 
     min-inline-size: min(var(--ab-context-menu-min-size), 100vi - var(--ab-space) * 4);
   }

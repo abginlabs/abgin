@@ -73,7 +73,8 @@
   .modal-box {
     /* The part of the screen a phone's keyboard covers (dialog.ts sets it on the page). */
     --ab-private-modal-keyboard: var(--ab-keyboard-inset, 0px);
-    --ab-modal-padding: calc(var(--ab-space) * 6);
+    --ab-private-modal-room: round(down, calc(var(--ab-modal-radius) * var(--ab-private-corner-room)), 1px);
+    --ab-modal-padding: max(calc(var(--ab-space) * 6), var(--ab-private-modal-room));
     --ab-private-modal-fill: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
     --ab-modal-bg: var(--ab-private-modal-fill);
     --ab-modal-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
@@ -186,8 +187,8 @@
     }
   }
   .modal-alert > .modal-box {
-    --ab-modal-padding: calc(var(--ab-space) * 5);
-    --ab-modal-radius: calc(var(--ab-radius-container) * 2);
+    --ab-modal-padding: max(calc(var(--ab-space) * 5), var(--ab-private-modal-room));
+    --ab-modal-radius: min(var(--ab-private-corner-max), calc(var(--ab-radius-container) * 2));
 
     font-size: var(--ab-type-subheadline-size);
     line-height: var(--ab-type-subheadline-leading);
