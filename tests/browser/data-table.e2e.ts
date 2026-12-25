@@ -565,10 +565,11 @@ for (const width of [1100, 360])
   test(`the title of a group stays under the head while its rows pass, ${String(width)} px wide`, async ({ page }) => {
     await page.setViewportSize({ width, height: 600 });
     await start(page, { groups: true, rows: 27, size: 50 });
-    await page.locator("#r16").evaluate((row) => {
-      row.scrollIntoView({ block: "center", behavior: "instant" });
-    });
     const gap = async (): Promise<number> => {
+      // Each time: on a slow machine the rows become blocks after the first scroll, and the page gets much longer.
+      await page.locator("#r16").evaluate((row) => {
+        row.scrollIntoView({ block: "center", behavior: "instant" });
+      });
       const [head, title] = [await box(page, "#t thead"), await box(page, "#g1 > .data-table-group")];
       return Math.abs(title.y - head.y - head.height);
     };
