@@ -1,19 +1,14 @@
-// Every part of @abgin/move together, and both of its stylesheets.
-import { createScope } from "@abgin/core/lifecycle";
+// Every part of @abgin/move with everything it exports, and both of its stylesheets.
 import { moveArea } from "@abgin/move";
-import { tidy } from "@abgin/move/arrange";
-import { moveDrop } from "@abgin/move/drop";
-import { moveHistory } from "@abgin/move/history";
-import { saveLayout } from "@abgin/move/layout";
-import { moveMenu } from "@abgin/move/menu";
-import { moveResize } from "@abgin/move/resize";
-import { moveSnap } from "@abgin/move/snap";
-import { moveWindows } from "@abgin/move/window";
+import * as arrange from "@abgin/move/arrange";
+import * as drop from "@abgin/move/drop";
+import * as history from "@abgin/move/history";
+import * as layout from "@abgin/move/layout";
+import * as menu from "@abgin/move/menu";
+import * as resize from "@abgin/move/resize";
+import * as snap from "@abgin/move/snap";
+import * as window from "@abgin/move/window";
 
 const area = document.querySelector<HTMLElement>(".move-area");
-if (area) {
-  for (const part of [moveArea, moveResize, moveSnap, moveMenu, moveDrop, moveWindows]) part.mount(area);
-  moveHistory(area, createScope());
-  tidy(area);
-  localStorage.setItem("layout", JSON.stringify(saveLayout(area)));
-}
+if (area) moveArea.mount(area);
+Object.assign(globalThis, { arrange, drop, history, layout, menu, resize, snap, window });

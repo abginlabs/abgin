@@ -1,10 +1,8 @@
-// One optional part of @abgin/move, with /layout inside; measured as what it adds to the engine.
-import { createScope } from "@abgin/core/lifecycle";
+// One optional part of @abgin/move with everything it exports, on an area with the engine; measured as what it adds to
+// the engine.
 import { moveArea } from "@abgin/move";
-import { moveHistory } from "@abgin/move/history";
+import * as part from "@abgin/move/history";
 
 const area = document.querySelector<HTMLElement>(".move-area");
-if (area) {
-  moveArea.mount(area);
-  moveHistory(area, createScope());
-}
+if (area) moveArea.mount(area);
+Object.assign(globalThis, { part });
