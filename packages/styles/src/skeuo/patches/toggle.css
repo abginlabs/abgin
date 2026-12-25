@@ -18,15 +18,21 @@
   }
 
   [data-style="skeuo"] .toggle::before {
-    /* Three grip lines across the middle of the cap: a cut with a line of light beside it. */
+    /* Three grip lines across the middle of the cap: a cut with a line of light beside it. Each is drawn, not
+       repeated, as Firefox drops thin lines from a repeating gradient. */
     --sk-grip: calc(var(--ab-private-toggle-knob) * 0.16);
     --ab-toggle-before-fill: var(--sk-metal-mid);
     --ab-toggle-before-face:
-      repeating-linear-gradient(
+      linear-gradient(
         90deg,
         var(--sk-metal-cut) 0 1px,
         var(--sk-metal-lit) 1px 2px,
-        transparent 2px var(--sk-grip)
+        transparent 2px var(--sk-grip),
+        var(--sk-metal-cut) var(--sk-grip) calc(var(--sk-grip) + 1px),
+        var(--sk-metal-lit) calc(var(--sk-grip) + 1px) calc(var(--sk-grip) + 2px),
+        transparent calc(var(--sk-grip) + 2px) calc(var(--sk-grip) * 2),
+        var(--sk-metal-cut) calc(var(--sk-grip) * 2) calc(var(--sk-grip) * 2 + 1px),
+        var(--sk-metal-lit) calc(var(--sk-grip) * 2 + 1px)
       ),
       var(--sk-grain), var(--sk-sheen), var(--sk-metal);
     background-size:
