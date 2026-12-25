@@ -20,8 +20,9 @@
       );
       position: relative;
       z-index: 0;
-      /* A column for each digit: no column has room for two. The number stays one word for whoever reads or writes it. */
-      columns: var(--ab-private-flap);
+      /* A column for each digit: no column has room for two. The number stays one word for whoever reads or writes it.
+         Their count, not their width: by a rounding Firefox finds room for one less. */
+      columns: var(--ab-number-letters, 6);
       column-gap: 0;
       column-fill: auto;
       inline-size: calc(var(--ab-private-flap) * var(--ab-number-letters, 6));
