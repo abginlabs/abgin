@@ -177,6 +177,19 @@
       ]
     },
     {
+      "title": "Move",
+      "part": "more",
+      "places": [
+        ["move", "Overview"],
+        "move-areas",
+        "move-resize",
+        ["move-menu", "Menus"],
+        ["move-drop", "Folders and areas"],
+        "move-save",
+        "move-windows"
+      ]
+    },
+    {
       "title": "Advanced",
       "part": "more",
       "places": [
