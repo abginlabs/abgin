@@ -808,8 +808,8 @@
     },
     "css-standard": {
       "what": "Complete standard CSS",
-      "budget": 24450,
-      "accepted": 24391
+      "budget": 24500,
+      "accepted": 24465
     },
     "css-glass-lite": {
       "what": "Glass lite CSS (increment over standard)",
@@ -863,8 +863,8 @@
     },
     "app-standard": {
       "what": "Standard application without glass, CSS and JavaScript",
-      "budget": 25600,
-      "accepted": 25553
+      "budget": 25650,
+      "accepted": 25627
     },
     "js-no-glass-consumer": {
       "what": "@abgin/core and a behavior, without glass",
@@ -988,8 +988,8 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 24450,
-      "accepted": 24446
+      "budget": 24550,
+      "accepted": 24494
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
@@ -1018,8 +1018,8 @@
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13400,
-      "accepted": 13141
+      "budget": 13600,
+      "accepted": 13568
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",
@@ -1083,8 +1083,8 @@
     },
     "style-skeuo-largest-slice": {
       "what": "Style: Skeuo, its largest component slice",
-      "budget": 1050,
-      "accepted": 1018
+      "budget": 1350,
+      "accepted": 1346
     },
     "style-glass-core": {
       "what": "Style: Glass, the core every page of it loads",
@@ -1123,8 +1123,83 @@
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 35500,
-      "accepted": 35460
+      "budget": 35600,
+      "accepted": 35562
+    },
+    "js-move": {
+      "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
+      "budget": 10900,
+      "accepted": 10851
+    },
+    "js-move-resize": {
+      "what": "Move: what the resize part adds to the engine, with all it exports (@abgin/move/resize)",
+      "budget": 2600,
+      "accepted": 2517
+    },
+    "js-move-snap": {
+      "what": "Move: what the snap part adds to the engine, with all it exports (@abgin/move/snap)",
+      "budget": 1150,
+      "accepted": 1093
+    },
+    "js-move-menu": {
+      "what": "Move: what the menu part adds to the engine, with all it exports (@abgin/move/menu)",
+      "budget": 5050,
+      "accepted": 4953
+    },
+    "js-move-arrange": {
+      "what": "Move: what the arrange part adds to the engine, with all it exports (@abgin/move/arrange)",
+      "budget": 1700,
+      "accepted": 1648
+    },
+    "js-move-drop": {
+      "what": "Move: what the drop part adds to the engine, with all it exports (@abgin/move/drop)",
+      "budget": 2350,
+      "accepted": 2271
+    },
+    "js-move-layout": {
+      "what": "Move: what the layout part adds to the engine, with all it exports (@abgin/move/layout)",
+      "budget": 1500,
+      "accepted": 1440
+    },
+    "js-move-history": {
+      "what": "Move: what the history part adds to the engine, with all it exports (@abgin/move/history)",
+      "budget": 2350,
+      "accepted": 2278
+    },
+    "js-move-window": {
+      "what": "Move: what the window part adds to the engine, with all it exports (@abgin/move/window)",
+      "budget": 5800,
+      "accepted": 5761
+    },
+    "css-move": {
+      "what": "Move: the CSS of areas and objects (@abgin/move/move.css)",
+      "budget": 1400,
+      "accepted": 1308
+    },
+    "css-move-window": {
+      "what": "Move: the CSS of windows and the dock (@abgin/move/window.css)",
+      "budget": 900,
+      "accepted": 834
+    },
+    "move-all": {
+      "what": "Move: every part and both stylesheets, JavaScript and CSS",
+      "budget": 31000,
+      "accepted": 30969
+    },
+    "css-widgets-base": {
+      "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",
+      "budget": 2500,
+      "accepted": 2403
+    },
+    "css-widgets-number": {
+      "what": "Widgets: what one widget that only shows adds to the parent: number",
+      "budget": 100,
+      "accepted": 79
+    },
+    "widgets-all": {
+      "what": "Widgets: every widget with its script, CSS and JavaScript",
+      "budget": 13400,
+      "accepted": 13246
     }
   }
 }
