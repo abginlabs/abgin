@@ -501,7 +501,12 @@
     --ab-press-squish: 0;
     --ab-drag-stretch: 0;
     --ab-light-follow: none;
+  }
 
+  /* The surfaces, on the region and again where a theme starts inside it, so a card, a bar, a list, a field or an
+     overlay with a theme of its own, or in a wrapper with one, is made of that theme's colors. */
+  [data-style="neumorphism"],
+  [data-style="neumorphism"] [data-theme] {
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
        (shadow and backdrop only). Made of the page, lifted high by their own elevation, with a lit rim at the top left;
        nothing shows through them. */

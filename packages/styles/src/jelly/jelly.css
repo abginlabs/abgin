@@ -605,7 +605,12 @@
       "Abgin Nunito", Nunito, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
     /* A field types in the same rounded font, not the default's Segoe UI. */
     --ab-font-field: var(--ab-font-sans);
+  }
 
+  /* The surfaces, on the region and again where a theme starts inside it, so a card, a bar, a list, a field or an
+     overlay with a theme of its own, or in a wrapper with one, is made of that theme's colors. */
+  [data-style="jelly"],
+  [data-style="jelly"] [data-theme] {
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
        (shadow and backdrop only). Clear jelly slabs floating high; in the transparent mode the page shows through,
        blurred. */
