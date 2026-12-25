@@ -3,7 +3,7 @@
 @layer abgin.design {
   [data-style="jelly"] .picker {
     --ab-picker-band: var(--jl-well);
-    --ab-picker-radius: calc(var(--ab-radius-container) * 1.1);
+    --ab-picker-radius: min(var(--ab-private-corner-max), calc(var(--ab-radius-container) * 1.1));
     --ab-picker-fill: var(--jl-slab);
     --ab-picker-depth: var(--jl-still);
   }

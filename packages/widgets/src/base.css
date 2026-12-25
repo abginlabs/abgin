@@ -73,7 +73,7 @@
 @layer abgin.components {
   /* ---- 1. Frame ---- */
   .widget {
-    --ab-card-radius: calc(var(--ab-radius-container) * 1.5);
+    --ab-card-radius: min(var(--ab-private-corner-max), calc(var(--ab-radius-container) * 1.5));
     container: ab-widget / size;
     --ab-widget-quiet: var(--ab-color-muted);
     position: relative;
@@ -102,7 +102,7 @@
   /* ---- 2. Parts: the same places in every widget, so neighbors line up ---- */
   .widget-body {
     /* Rounder corners need more room for the words. */
-    --ab-inset: max(calc(var(--ab-space) * 4), calc(var(--ab-card-radius) * 0.42));
+    --ab-inset: max(calc(var(--ab-space) * 4), var(--ab-private-card-room));
     position: relative;
     display: flex;
     flex-direction: column;
@@ -203,7 +203,7 @@
 
   @container ab-widget (inline-size >= 17rem) {
     .widget-body {
-      --ab-inset: max(calc(var(--ab-space) * 5), calc(var(--ab-card-radius) * 0.48));
+      --ab-inset: max(calc(var(--ab-space) * 5), var(--ab-private-card-room));
     }
     .widget-title {
       font-size: var(--ab-text-md);

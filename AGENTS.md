@@ -117,6 +117,10 @@ Each Gestalt principle, and the rule that keeps it. The check page `gestalt.html
     `--ab-gap-tight` from its edges and its line, in every look and size, and take their height from the field. Use
     `--ab-private-field-inset`; don't let anything sit on a field's line. See
     [room inside a field](docs/spec/COMPONENT_STANDARD.md#211-grouping-and-emphasis).
+    The same goes for round corners: a container pads at least 65% of its own corner radius
+    (`--ab-private-corner-room`), and no corner is rounder than `--ab-private-corner-max`. Never multiply a radius
+    without both. A new container goes into `tests/browser/corner-room.e2e.ts`, which fails until it is there. See
+    [room at the corners](docs/spec/DESIGN_TOKENS.md#room-at-the-corners).
 11. **Keep it balanced.** What is centered is truly centered, from right to left too. Two actions side by side have
     the same height and the same space around them. Center what the eye sees, not the box: a label of one line is
     trimmed to its capitals and its baseline (`shared/label-line.css`), and text next to an icon, a count or a key is in

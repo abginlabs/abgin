@@ -30,7 +30,12 @@
     --ab-command-bg: var(--ab-private-command-fill);
     --ab-command-border: var(--ab-surface-overlay-edge, var(--ab-color-border));
     --ab-command-shadow: var(--ab-elevation-4);
-    --ab-command-radius: calc(var(--ab-radius-container) * 1.5);
+    /* A dense panel gets smaller corners rather than taller rows, so the first and the last label stay clear of them. */
+    --ab-command-radius: min(
+      var(--ab-private-corner-max),
+      calc(var(--ab-radius-container) * 1.5),
+      calc(var(--ab-private-command-start) / var(--ab-private-corner-room))
+    );
     --ab-command-active: color-mix(in oklab, currentcolor calc(var(--ab-state-active-mix) * 100%), transparent);
     --ab-icon-size: 1.25em;
 

@@ -79,7 +79,7 @@
     border: 0;
     --ab-private-menu-inner-radius: max(
       var(--ab-radius-indicator),
-      calc(var(--ab-radius-container) - var(--ab-menu-inset))
+      calc(var(--ab-private-menu-outer, var(--ab-radius-container)) - var(--ab-menu-inset))
     );
 
     border-radius: var(--ab-private-menu-inner-radius);

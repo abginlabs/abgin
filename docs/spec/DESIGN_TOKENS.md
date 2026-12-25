@@ -340,6 +340,34 @@ The `data-shape` dial scales the first three ([Dials](#dials)).
 `corner-shape` (Limited) may refine corner curvature as progressive enhancement. The glass `squircle` shape uses it
 where supported (Geometry tokens, below).
 
+### Room at the corners
+
+The rounder a corner is, the more it cuts into the padding, so a title or a button that stands 16px from the sides can
+end up 4px from the curve. Two settings tie the padding and the corner together in every container:
+
+| Setting | Built in | Meaning |
+|---|---|---|
+| `--ab-corner-room` | `0.65` | The share of its own radius that a container keeps free inside its edges |
+| `--ab-corner-max` | `2.5rem` | The roundest a container gets |
+
+```css
+--ab-card-padding: max(calc(var(--ab-space) * 5), calc(var(--ab-card-radius) * 0.65));
+```
+
+- With 65%, about three quarters of the room along the sides is left at the corner. Up to a radius of 30px a card keeps
+  its usual padding, so most themes look as they did.
+- It is all CSS, worked out from the radius the container has at that moment. Another style, theme or `data-shape`
+  moves the padding with it, with no script.
+- A dense panel works the other way around. A menu, a combobox, a command palette, a small table and the `xs` and `sm`
+  sizes keep their rows, and their corners get less round.
+- Set them where you set the [dials](#dials): on `:root`, or on an element with `data-style`, `data-theme`, `data-shape`
+  or `data-density`. `--ab-corner-room: 0` turns the extra padding off. A padding you set yourself, such as
+  `--ab-card-padding`, always wins.
+- A style gives its own starting point with `--ab-style-corner-room` and `--ab-style-corner-max`. Clay does, where the
+  browser draws squircles: they cut less off a corner, so 40% is enough there and they may go up to `3rem`.
+
+A component reads `--ab-private-corner-room` and `--ab-private-corner-max`, which hold the values that apply there.
+
 ## Borders
 
 | Token | Meaning | Default |
@@ -899,7 +927,7 @@ Two numbers change the feel of a whole page or any part of it without touching c
 
 | Dial | Number | Attribute | What one step does |
 |---|---|---|---|
-| Roundness | `--ab-roundness`, `0` to `2`, built-in `1` | `data-shape`: `square` 0, `soft` 0.5, `regular` 1, `round` 2 | Multiplies `--ab-radius-control`, `--ab-radius-container`, `--ab-radius-indicator`, and the corners of lists and sheets |
+| Roundness | `--ab-roundness`, `0` to `2`, built-in `1` | `data-shape`: `square` 0, `soft` 0.5, `regular` 1, `round` 2 | Multiplies `--ab-radius-control`, `--ab-radius-container`, `--ab-radius-indicator`, and the corners of lists and sheets. A container stops at [`--ab-corner-max`](#room-at-the-corners) |
 | Density | `--ab-density`, `-1`, `0`, or `1` | `data-density`: `compact` -1, `regular` 0, `roomy` 1 | Moves every `--ab-control-height-<size>` by 0.25rem, every `--ab-control-padding-<size>` by 0.125rem, and `--ab-space` by 0.05rem |
 
 ```html

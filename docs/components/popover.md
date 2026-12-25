@@ -61,7 +61,7 @@ Enter and Space on the button; Tab goes from the button into the panel; Escape c
 | `--ab-popover-border` | the border color | The line around it |
 | `--ab-popover-shadow` | `--ab-elevation-3` | The shadow |
 | `--ab-popover-radius` | `--ab-radius-container` | The corners |
-| `--ab-popover-padding` | `16px` | The space inside |
+| `--ab-popover-padding` | `16px` | The space inside. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-popover-max-size` | `20rem` | The widest it gets |
 | `--ab-popover-offset` | `--ab-gap-tight` (6px) | The space between the button and the popover |
 

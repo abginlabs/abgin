@@ -2,6 +2,6 @@
 
 @layer abgin.design {
   [data-style="jelly"] .drawer {
-    --ab-drawer-radius: calc(var(--ab-radius-container) * 1.1);
+    --ab-drawer-radius: min(var(--ab-private-corner-max), calc(var(--ab-radius-container) * 1.1));
   }
 }

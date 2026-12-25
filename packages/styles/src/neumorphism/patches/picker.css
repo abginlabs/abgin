@@ -3,7 +3,7 @@
 @layer abgin.design {
   [data-style="neumorphism"] .picker {
     --ab-picker-band: transparent;
-    --ab-picker-radius: calc(var(--ab-radius-container) * 1.1);
+    --ab-picker-radius: min(var(--ab-private-corner-max), calc(var(--ab-radius-container) * 1.1));
     --ab-picker-depth: var(--nm-raise);
   }
   [data-style="neumorphism"] .picker::before {

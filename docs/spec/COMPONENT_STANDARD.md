@@ -402,6 +402,13 @@ weakest one that does it. [How Abgin groups things](../GROUPING.md) shows the sa
    whose face sits lower or higher than the box says by how much in `--ab-kbd-face-offset`. Text of more lines, and
    every part in a browser without `text-box`, keep the look they had. `tests/browser/label-center.e2e.ts` measures
    the painted letters at a real 2× scale.
+8. **Room at the corners.** A round corner cuts into the padding, so what stands in it comes closer to the edge there
+   than along the sides. A roomy container (card, stat, popover, drawer, dialog, sheet, list, widget) pads at least 65%
+   of its own radius. A dense one (menu, combobox, command, table, and the `xs` and `sm` sizes) keeps its rows and gets
+   less round instead. No container is rounder than 40px. Both numbers are
+   [tokens](DESIGN_TOKENS.md#room-at-the-corners), and both follow the style, the theme and the shape dial.
+   `tests/browser/corner-room.e2e.ts` measures the painted curve in every style, from square themes to very round
+   ones, and fails when a new container is not in it.
 
 ## 3. Theme and appearance inheritance
 

@@ -62,7 +62,7 @@ There are no classes inside. The parts come from the elements:
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-stat-min` | `9.5rem` | The narrowest a figure gets before the next one wraps onto a new row |
-| `--ab-stat-padding` | `--ab-space` × 5 | The space around each figure |
+| `--ab-stat-padding` | `--ab-space` × 5 | The space around each figure. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-stat-gap` | `--ab-gap-tight` (6px) | The space between the name, the number, and the notes |
 | `--ab-stat-radius` | `--ab-radius-container` | The corners of the surface |
 | `--ab-stat-bg` | `--ab-color-base-100` | The surface |
