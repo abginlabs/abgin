@@ -224,9 +224,18 @@ test.describe("a second press closes it", () => {
           await page.mouse.click(x, y);
           await expect(dial).toBeHidden();
         }
-        // A second press while it is still opening closes it too.
+        // A second press while it is still opening closes it too. It comes as soon as the button in the middle of the
+        // dial, or the opener when there is none, is what lies under the pointer, checked every frame: a fixed wait
+        // could press the opener on a slow machine, before the dial's middle came over it.
         await page.mouse.click(x, y);
-        await page.waitForTimeout(40);
+        await page.waitForFunction(
+          ([px, py, own]) => {
+            const under = document.elementFromPoint(px, py);
+            return Boolean(under?.closest(own ? "#create .fab-main, #create .fab-close" : "#fab"));
+          },
+          [x, y, middle !== "none"] as const,
+          { polling: "raf" },
+        );
         await page.mouse.click(x, y);
         await expect(dial).toBeHidden();
         await still(page);
