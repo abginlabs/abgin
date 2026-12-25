@@ -68,3 +68,20 @@
     --ab-toggle-mark: var(--ab-color-muted);
   }
 }
+
+/* Empty or off, a thin line in front of the soft shadows, so the control shows on a card of the same tone (WCAG 1.4.11,
+   3:1). Checked, on, disabled and invalid keep their own look; forced colors keep the border. */
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-style="neumorphism"]
+      .toggle:not(:checked, :disabled, [aria-disabled="true"], :user-invalid, [aria-invalid="true"]) {
+      --ab-toggle-depth:
+        inset 0 0 0 1px
+          light-dark(
+            color-mix(in oklab, var(--ab-color-muted) 73%, transparent),
+            color-mix(in oklab, var(--ab-color-muted) 70%, transparent)
+          ),
+        var(--nm-sink-sm);
+    }
+  }
+}

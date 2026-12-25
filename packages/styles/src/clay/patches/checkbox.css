@@ -74,3 +74,29 @@
       var(--ab-spring-bouncy);
   }
 }
+
+/* Empty or off, a thin line in front of the soft shadows, so the control shows on a card of the same tone (WCAG 1.4.11,
+   3:1). Checked, on, disabled and invalid keep their own look; forced colors keep the border. */
+@layer abgin.design {
+  @media not (forced-colors: active) {
+    [data-style="clay"]
+      .checkbox:not(:checked, :indeterminate, :disabled, [aria-disabled="true"], :user-invalid, [aria-invalid="true"]) {
+      --ab-checkbox-depth:
+        inset 0 0 0 1px
+          light-dark(
+            color-mix(in oklab, var(--ab-color-muted) 68%, transparent),
+            color-mix(in oklab, var(--ab-color-muted) 95%, transparent)
+          ),
+        var(--cl-sink-sm);
+    }
+    [data-style="clay"] .radio:not(:checked, :disabled, [aria-disabled="true"], :user-invalid, [aria-invalid="true"]) {
+      --ab-radio-depth:
+        inset 0 0 0 1px
+          light-dark(
+            color-mix(in oklab, var(--ab-color-muted) 68%, transparent),
+            color-mix(in oklab, var(--ab-color-muted) 95%, transparent)
+          ),
+        var(--cl-sink-sm);
+    }
+  }
+}

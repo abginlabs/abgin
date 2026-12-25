@@ -98,6 +98,7 @@ export default defineConfig({
         "command.e2e.ts",
         "context-menu.e2e.ts",
         "contract.e2e.ts",
+        "control-edge.e2e.ts",
         "controls-motion.e2e.ts",
         "countdown.e2e.ts",
         "cutout.e2e.ts",
