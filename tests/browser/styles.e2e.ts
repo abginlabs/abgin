@@ -473,6 +473,24 @@ for (const name of styles) {
         }
       });
 
+    // A plain list runs on the page with no card behind it: no fill, no shadow, and no face of a panel either.
+    test("gives a plain list no panel face", async ({ page }) => {
+      await open(
+        page,
+        [CSS.all, "/packages/css/dist/components/list.css", url(name)],
+        `<div data-style="${name}"><ul class="list list-plain" id="plain"><li class="list-row">Row</li></ul>` +
+          `<ul class="list" id="panel"><li class="list-row">Row</li></ul></div>`,
+      );
+      const face = (id: string): Promise<string[]> =>
+        page.locator(`#${id}`).evaluate((el) => {
+          const s = getComputedStyle(el);
+          return [s.backgroundColor, s.backgroundImage, s.boxShadow];
+        });
+      expect(await face("plain")).toEqual(["rgba(0, 0, 0, 0)", "none", "none"]);
+      // The list that is not plain keeps its panel.
+      expect(await face("panel")).not.toEqual(["rgba(0, 0, 0, 0)", "none", "none"]);
+    });
+
     for (const theme of ["light", "dark"])
       test(`a Standard region inside it looks and moves as it does on its own, ${theme}`, async ({ page }) => {
         const alone = await looks(
