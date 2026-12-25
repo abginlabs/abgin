@@ -57,9 +57,8 @@ const shipped = classes.components;
 const standard = read(css, "standard.css");
 const stylesheet = (name: string) => read(css, "components", `${name}.css`);
 
-/** The first one is known to the script of the tooltip only, so the list of Abgin's classes leaves it out. */
+/** Names without a style of their own, so the list of Abgin's classes leaves them out. */
 const inScripts: Record<string, string[]> = {
-  tooltip: ["tooltip-open"],
   // The hour hand needs nothing that the others don't have, so this name has no style.
   "widget-analog-clock": ["widget-hand-hour"],
 };
