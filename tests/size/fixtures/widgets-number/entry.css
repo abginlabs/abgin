@@ -1,0 +1,3 @@
+/* The parent and one widget that only shows something: a number. Measured as what the number adds. */
+@import "@abgin/widgets/base.css";
+@import "@abgin/widgets/number.css";
