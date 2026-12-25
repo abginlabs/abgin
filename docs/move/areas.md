@@ -1,0 +1,165 @@
+# Areas and objects
+
+An area holds objects and the rules for them. An object is any element in it with `data-move`. Read [Move](README.md)
+first for how to load it.
+
+```html
+<div class="move-area" id="board" aria-label="Board" data-move-overlap="block" data-move-gap="0.5rem" style="block-size: 22rem">
+  <article class="card" data-move="today" aria-label="Today" style="--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 14rem">
+    <header class="card-body" data-move-handle><h3 class="card-title">Today</h3></header>
+    <div class="card-body"><a href="#plan">Open the plan</a></div>
+  </article>
+  <article class="card" data-move="logo" aria-label="Logo" data-move-locked style="--ab-move-x: 17rem; --ab-move-y: 1rem; inline-size: 8rem">
+    <div class="card-body">Logo</div>
+  </article>
+  <article class="card" data-move="later" aria-label="Later" style="--ab-move-x: 1rem; --ab-move-y: 11rem; inline-size: 14rem">
+    <div class="card-body">Later</div>
+  </article>
+</div>
+<p id="said" aria-hidden="true"></p>
+```
+
+```js
+import { MOVE_EVENT, moveArea } from "@abgin/move";
+
+const board = document.getElementById("board");
+moveArea.mount(board);
+
+board.addEventListener(MOVE_EVENT, (event) => {
+  const { moved, by } = event.detail;
+  document.getElementById("said").textContent = moved
+    .map((object) => `${object.name} to ${object.x}, ${object.y} by ${by}`)
+    .join("; ");
+});
+```
+
+"Today" moves only by its header, and its link still opens. "Logo" is locked: it stays, and the others stop at it.
+
+## Objects
+
+An object is a child of the area with `data-move="name"`. The name is how events and saved layouts know it, so keep it
+the same from visit to visit and unique in the area.
+
+Its place is `--ab-move-x` and `--ab-move-y`, from the start and the top of the area, inside its padding. Write it in the
+markup and the object stands there before the script runs. Any length works there, `1rem` too. Once something moves
+it, Move writes pixels.
+
+An object without a width of its own keeps the width it would have at the start of the area.
+
+Give each object a name a person can hear: `aria-label`, or `data-move-label` when the label is only for Move. Without
+one, Move says its `data-move` name. If it has no tab stop, Move gives it one, and the role `group`.
+
+### Handles
+
+With a `data-move-handle` inside, only that part drags the object. The rest is free for reading, selecting text and
+scrolling, and a finger on the handle drags at once, with no wait.
+
+Links, buttons, fields, `label`, `summary` and editable text keep their own clicks and never start a drag. Put
+`data-move-ignore` on anything else that should do the same.
+
+## Picking
+
+| Do this | And |
+|---|---|
+| Click an object | It is the one picked |
+| Ctrl, Cmd or Shift with a click | Adds it to the picks or takes it out |
+| Draw a box on the empty area | Picks what the box touches |
+| Ctrl or Cmd with A | Picks all |
+| Escape, or a click on the empty area | No picks |
+
+Picked objects move together, by a drag, the arrow keys or the direction buttons. From your own code, use
+`moveAreaOf(area).pick(objects)` and `.picked()`.
+
+## Layers
+
+A pressed object comes to the front. `data-move-top` keeps an object above all the others, as a note pinned on top.
+The menu actions Bring to front and Send to back are in [Menus](menu.md).
+
+## Locking
+
+`data-move-locked` keeps an object where it is. It can't be dragged or moved by a key, and in every rule but
+`overlap` it is a wall for the others. Add or take the attribute, or use `setLocked()` from `@abgin/move/arrange`.
+
+## When objects meet
+
+`data-move-overlap` on the area sets the rule. An object can have a rule of its own in the same attribute, as a window
+does on a desk of icons. An object whose rule is `overlap` is no wall for the others, and they are none for it.
+
+| Rule | What happens | Good for |
+|---|---|---|
+| `overlap` | Objects may cover each other. This is the default | Notes on a board, windows |
+| `block` | An object stops at a neighbor's edge and slides along it | A floor plan, seats |
+| `settle` | It may cover others while it moves, then lands on the nearest free place | A desk of icons |
+| `push` | It pushes the neighbors ahead of it, in a chain. When they can't go, it stops as in `block` | A row of cards to make room in |
+| `swap` | Over an object of about its size, the two change places. Otherwise as in `settle` | Tiles of the same size |
+
+`data-move-gap` is the smallest space between two objects in every rule but `overlap`, in any CSS length. Without it,
+the gap is `--ab-gap-related`.
+
+In `settle` and `swap` a faint outline shows where the object will land while you drag. "About its size" for `swap`
+means neither side is more than one and a half times the other's, and the dragged object covers about a third of the
+smaller one.
+
+### No room
+
+In `settle` and `swap`, if there is no free place where you let go, the object goes back to where it started, and a screen reader hears
+"There is no free place there; it went back." A dashed line in the error color shows this while you still hold it.
+
+### A smaller area
+
+When the area gets smaller, objects that no longer fit come inside, each to the nearest free place. Move remembers where
+they were put, so they go back there when the area grows again. An object wider than its area keeps to the start.
+
+The area sends `abgin:move` with `by: "area"` for these moves. You don't have to save them: they are the area's, not
+the person's.
+
+## Areas inside objects
+
+An area can sit inside an object of another area, as an open folder on a desk. Each keeps its own objects and rules,
+and the outer one leaves the inner one alone. Moving objects from one to the other is in [Dropping](drop.md).
+
+## From your own code
+
+```js
+import { moveArea, moveAreaOf } from "@abgin/move";
+
+const board = document.getElementById("board");
+moveArea.mount(board);
+
+const area = moveAreaOf(board);
+const later = board.querySelector('[data-move="later"]');
+area.moveTo(later, 240, 160);
+console.log(area.placeOf(later));
+```
+
+`moveTo` follows the rule of the area: in every rule but `overlap` the object goes to the nearest free place. It sends
+`abgin:move` with `by: "app"`.
+
+## Reference
+
+| Name | Kind | What it does |
+|---|---|---|
+| `move-area` | Class | The area. It needs a height |
+| `data-move` | Attribute, object | Makes it an object, with its name |
+| `--ab-move-x`, `--ab-move-y` | Property, object | Its place, from the start and the top of the area |
+| `data-move-overlap` | Attribute, area or object | `overlap`, `block`, `settle`, `push` or `swap` |
+| `data-move-gap` | Attribute, area | The smallest gap between objects, any CSS length |
+| `--ab-move-gap` | Property, area | The same, from your CSS |
+| `data-move-handle` | Attribute, inside an object | Only this part drags the object |
+| `data-move-ignore` | Attribute, inside an object | Keeps its own clicks; never starts a drag |
+| `data-move-label` | Attribute, object | The name Move says, when there is no `aria-label` |
+| `data-move-locked` | Attribute, object | It stays, and it is a wall for the others |
+| `data-move-top` | Attribute, object | Always above the others |
+| `data-move-picked` | Attribute, object, set by Move | It is picked |
+| `data-move-lifted` | Attribute, object, set by Move | It is held up during a drag |
+| `abgin:move` | Event, area | Objects moved: `detail.moved` with `name`, `x`, `y`, and `detail.by` |
+| `abgin:move-change` | Event, area | A layer, a lock or a window changed: `detail.what`, `detail.objects`, `detail.window` |
+| `MOVE_EVENT`, `CHANGE_EVENT` | Constant | The names of the two events |
+| `moveArea` | Behavior | `moveArea.mount(area)` and `moveArea.unmount(area)` |
+| `moveAreaOf()` | Function | The area's handle, or `null` when it isn't mounted |
+| `areaAround()` | Function | The nearest area an element is in |
+| `objects()`, `picked()`, `pick()` | Handle | The objects, the picked ones, and picking from code |
+| `placeOf()` | Handle | Where an object stands or is going, and its size |
+| `moveTo()` | Handle | Moves an object under the area's rule |
+| `add()` | Handle | Brings an element in and lets it glide to a free place, with no event |
+| `announce()` | Handle | Says something to a screen reader, through the area's own live region |
