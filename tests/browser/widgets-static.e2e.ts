@@ -331,6 +331,40 @@ test("your own color for a badge wins on a colored widget", async ({ page }) => 
   expect(ours).not.toContain("oklch(0.2 0 0)");
 });
 
+test("the sun's horizon ends where the words do, and a city stands clear of the corners of its sky", async ({
+  page,
+}) => {
+  for (const style of STYLES) {
+    const both = SIZES.map((size) => placed("sun-moon", { size }) + placed("world-clocks", { size })).join("");
+    await inStyle(page, style, "light", SHEETS, `<div style="inline-size: 22rem">${both}</div>`);
+    const off = await page.locator(".widget-sun-moon").evaluateAll((all) =>
+      all.map((widget) => {
+        const side = (selector: string, end: "left" | "right"): number =>
+          widget.querySelector(selector)!.getBoundingClientRect()[end];
+        const body = widget.querySelector(".widget-body")!.getBoundingClientRect();
+        const room = side(".widget-title", "left") - body.left;
+        const medium = widget.classList.contains("widget-m");
+        const start = medium ? room : side(".widget-way", "left") - body.left;
+        return Math.max(Math.abs(start - room), Math.abs(body.right - side(".widget-way", "right") - room));
+      }),
+    );
+    expect(Math.max(...off), style).toBeLessThanOrEqual(1);
+    const clocks = await page.locator(".widget-world-clocks li:first-child").evaluateAll((all) =>
+      all.map((city) => {
+        const time = city.querySelector("time")!;
+        // The widest time there is.
+        time.innerHTML = "12:46<small>PM</small>";
+        const room = city.querySelector("b")!.getBoundingClientRect().left - city.getBoundingClientRect().left;
+        return { room, cut: time.scrollWidth > time.clientWidth };
+      }),
+    );
+    for (const { room, cut } of clocks) {
+      expect(room, style).toBeGreaterThanOrEqual(12);
+      expect(cut, style).toBe(false);
+    }
+  }
+});
+
 test("show their shape while they load", async ({ page }) => {
   await openAll(page, every({ attributes: 'data-state="loading" aria-busy="true"' }));
   // No word but the title is seen.
