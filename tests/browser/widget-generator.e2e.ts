@@ -401,6 +401,11 @@ test("fits a phone, one thing at a time under the preview", async ({ page }) => 
 for (const style of ["standard", "glass", "clay", "jelly", "skeuo", "neumorphism"])
   test(`has no accessibility problems in ${style}`, async ({ page }) => {
     await open(page);
+    // The widgets themselves are tested in widgets-static.e2e.ts. The small ones of the list are taken off the page,
+    // for all of them are drawn again at each change of the style.
+    await page.locator(".g-thumb").evaluateAll((thumbs) => {
+      for (const thumb of thumbs) thumb.replaceWith(thumb.cloneNode(false));
+    });
     await page.locator(`#styles input[value="${style}"]`).check({ force: true });
     await page.addStyleTag({ content: "*, ::before, ::after { transition: none !important }" });
     for (const [name, now] of [
@@ -414,8 +419,10 @@ for (const style of ["standard", "glass", "clay", "jelly", "skeuo", "neumorphism
       });
       for (let mode = 0; mode < 2; mode++) {
         await page.locator("#mode").click();
-        // The widgets themselves are tested in widgets-static.e2e.ts.
-        const axe = new AxeBuilder({ page }).withTags(TAGS).exclude(".g-thumb").exclude("#stage");
+        const axe = new AxeBuilder({ page })
+          .options({ resultTypes: ["violations"] })
+          .withTags(TAGS)
+          .exclude("#stage");
         const { violations } = await axe.analyze();
         expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html, nodes[0]?.any[0]?.message])).toEqual([]);
       }
