@@ -1,9 +1,8 @@
-// One optional part of @abgin/move; measured as what it adds to the engine.
+// One optional part of @abgin/move with everything it exports, on an area with the engine; measured as what it adds to
+// the engine.
 import { moveArea } from "@abgin/move";
-import { tidy } from "@abgin/move/arrange";
+import * as part from "@abgin/move/arrange";
 
 const area = document.querySelector<HTMLElement>(".move-area");
-if (area) {
-  moveArea.mount(area);
-  tidy(area);
-}
+if (area) moveArea.mount(area);
+Object.assign(globalThis, { part });
