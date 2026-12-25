@@ -445,7 +445,7 @@ them with its own value as the fallback, so Standard looks exactly as before and
 |---|---|
 | `--ab-surface-overlay-fill`, `-edge`, `-shadow`, `-backdrop` | menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette; tooltips read the shadow and the backdrop only (their fill is inverted) |
 | `--ab-surface-bar-fill`, `-edge`, `-shadow`, `-backdrop` | navbar, toolbar, tab bar, sidebar |
-| `--ab-surface-control-fill`, `-shadow` | carousel buttons, sheet buttons, app bar buttons (fill only); buttons read the shadow only (their fill is their color) |
+| `--ab-surface-control-fill`, `-shadow` | buttons read the shadow, after `--ab-control-depth`; no component reads the fill, which controls take from `--ab-control-fill` (the Look Contract), and `@abgin/styles` reads it only to see whether a style is loaded |
 | `--ab-surface-control-shadow-pressed` | buttons while pressed |
 | `--ab-surface-container-fill`, `-edge`, `-shadow` | cards (not the soft and outline looks), stats |
 | `--ab-surface-region-fill`, `-edge`, `-shadow` | lists, accordions, tables in a `table-scroll` |
