@@ -111,7 +111,9 @@
       .widget-cover {
         grid-column: 1 / -1;
         inline-size: 100%;
-        block-size: 100%;
+        /* Stretched, not 100% high: Safari takes that from the whole widget, and the picture covers the words. */
+        align-self: stretch;
+        min-block-size: 0;
         aspect-ratio: auto;
         border-radius: var(--ab-radius-container);
         scale: 0.97;

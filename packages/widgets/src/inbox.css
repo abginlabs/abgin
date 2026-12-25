@@ -50,7 +50,7 @@
     }
 
     .avatar-group {
-      --ab-avatar-size: 1.75rem;
+      --ab-avatar-size: 1.5rem;
       order: 1;
       margin-block-start: auto;
     }
