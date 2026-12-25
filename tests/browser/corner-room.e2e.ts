@@ -3,6 +3,7 @@
 // dense one gets less round, and none goes past --ab-corner-max. This measures the painted curve in every style, from
 // square themes to very round ones: the words, icons and buttons stay clear of it.
 
+import { readdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import surfaces from "../../packages/css/dist/surfaces.json" with { type: "json" };
 import { inStyle, STYLES } from "./readable.ts";
@@ -204,4 +205,50 @@ test("the room and the limit are settings, and a padding you set yourself wins",
   expect(await look()).toEqual(["24px", "24px", "24px"]);
   await set(".card", "--ab-card-padding", "4px");
   expect((await look())[0]).toBe("4px");
+});
+
+test("a list has as much more room over its first row as at its sides", async ({ page }) => {
+  const row = `<li><a class="list-item" href="#row"><span class="list-leading">${icon}</span>Copy</a></li>`;
+  const room = (): Promise<number[]> =>
+    page.evaluate(() => {
+      const list = document.querySelector(".list")!.getBoundingClientRect();
+      const tiles = [...document.querySelectorAll(".list-leading")].map((tile) => tile.getBoundingClientRect());
+      return [tiles[0]!.top - list.top, list.bottom - tiles.at(-1)!.bottom, tiles[0]!.left - list.left];
+    });
+  for (const style of STYLES) {
+    await inStyle(page, style, "light", SHEETS, `<ul class="list" style="inline-size: 20rem">${row.repeat(3)}</ul>`);
+    const [over, under, side] = await room();
+    expect(over, style).toBeCloseTo(under!, 0);
+    expect(over! / side!, style).toBeGreaterThan(0.55);
+  }
+});
+
+test("no color of a Jelly list leaves sRGB, or Chrome paints yellow dots at its corners", async ({ page }) => {
+  await inStyle(
+    page,
+    "jelly",
+    "light",
+    SHEETS,
+    `<ul class="list"><li><a class="list-item" href="#row">Copy</a></li></ul>`,
+  );
+  const names = readdirSync("packages/css/dist/themes").flatMap((file) => /^(\w+)\.css$/.exec(file)?.[1] ?? []);
+  for (const name of names) await page.addStyleTag({ url: `/packages/css/dist/themes/${name}.css` });
+  const over = await page.evaluate((names) => {
+    const list = document.querySelector(".list")!;
+    const probe = document.body.appendChild(document.createElement("i"));
+    return ["light", ...names].flatMap((name) => {
+      document.documentElement.dataset["theme"] = name;
+      const { boxShadow, backgroundColor, backgroundImage } = getComputedStyle(list);
+      return (`${boxShadow} ${backgroundColor} ${backgroundImage}`.match(/\w+\([\d. /-]+\)/g) ?? []).flatMap(
+        (color) => {
+          probe.style.color = `color(from ${color} srgb r g b)`;
+          const parts = getComputedStyle(probe)
+            .color.match(/[\d.]+(?= |\))/g)!
+            .map(Number);
+          return Math.max(...parts) > 1.002 ? [`${name}: ${color}`] : [];
+        },
+      );
+    });
+  }, names);
+  expect(over).toEqual([]);
 });

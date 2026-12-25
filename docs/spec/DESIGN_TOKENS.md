@@ -358,6 +358,8 @@ end up 4px from the curve. Two settings tie the padding and the corner together 
   its usual padding, so most themes look as they did.
 - It is all CSS, worked out from the radius the container has at that moment. Another style, theme or `data-shape`
   moves the padding with it, with no script.
+- A list pads the sides of its rows. Its first and last row also get 70% of what the sides gained, over and under them,
+  so the space around the rows keeps its shape.
 - A dense panel works the other way around. A menu, a combobox, a command palette, a small table and the `xs` and `sm`
   sizes keep their rows, and their corners get less round.
 - Set them where you set the [dials](#dials): on `:root`, or on an element with `data-style`, `data-theme`, `data-shape`
