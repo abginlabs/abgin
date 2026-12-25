@@ -27,6 +27,7 @@
   Clay's squircles). Menus, comboboxes, the command palette and small tables keep their rows and get a little less
   round. It shows most in Jelly, Clay and Neumorphism, and with `data-shape="round"`. In Standard and Glass
   the sheet has 24px inside, where it had 16px, and the smallest popovers and lists are a little less round.
+  In a round list the first and the last row also have more room over and under them.
 - The corners of a sheet and a list follow the theme's `radius.box` too, as cards and dialogs do.
 
 ## [0.4.1] - 2026-12-24
