@@ -30,6 +30,14 @@ Read [how to write one](docs/pages/README.md#write-a-page) first; the rules ther
 
 A component without a page, a class that is missing on it, or a page with the wrong version fails CI.
 
+## Every change has its line in the changelog
+
+The changelog of the website comes from [docs/pages/releases](docs/pages/README.md#the-changelog). When people can
+notice a change of a component, a style or a theme, add one short line about it to `docs/pages/releases/next.ts` in the
+same commit, and write the file when it isn't there. Name every class, attribute, file or function that changed its name
+under `renamed`. New components need no line. `pnpm run check:pages` fails when a component changed since the last release
+and nobody wrote about it. Add the longer entry to `CHANGELOG.md` too, as before.
+
 ## Components inside components
 
 When a component needs something Abgin already has, it uses that component: a `btn`, an `indicator-item`, a `kbd`, an

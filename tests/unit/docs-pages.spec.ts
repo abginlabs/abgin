@@ -5,9 +5,31 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Page } from "../../docs/pages/kit/page.ts";
+import type { Release } from "../../docs/pages/kit/release.ts";
 import { classesIn, iconsIn, markupOf, slug } from "../../docs/pages/kit/read.ts";
 import { OPTICAL_PARAMETERS } from "../../packages/glass/src/optics.ts";
-import { folder, hashOf, newer, readPages, sinceOf, withSince, type Index } from "../../tools/docs-pages.ts";
+import {
+  firstOf,
+  folder,
+  hashOf,
+  newer,
+  readPages,
+  releasesFolder,
+  sinceOf,
+  withSince,
+  type Index,
+} from "../../tools/docs-pages.ts";
+import {
+  addedIn,
+  codeOf,
+  pageOf,
+  problemsOf,
+  readReleases,
+  releaseData,
+  releaseText,
+  withDate,
+  withoutLine,
+} from "../../tools/page-releases.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const css = join(root, "packages", "css", "dist");
@@ -221,7 +243,11 @@ describe.each([...pages])("the page of %s", (id, page) => {
 });
 
 describe("the page of all components", () => {
-  const tiles = placesOf("components").map((id) => ({ id, tile: pages.get(id)?.tile }));
+  // A group with a page of its own is one tile on the changelog, so that page has one too.
+  const groups = map.sections.flatMap(({ places: [first] }) =>
+    typeof first === "object" && first[1] === "Overview" && pages.has(first[0]) ? [first[0]] : [],
+  );
+  const tiles = [...new Set([...placesOf("components"), ...groups])].map((id) => ({ id, tile: pages.get(id)?.tile }));
 
   it("has a tile for each one, with other words to find it by", () => {
     expect(tiles.filter(({ tile }) => !tile?.also).map(({ id }) => id)).toEqual([]);
@@ -279,6 +305,99 @@ describe("the page of the Glass engine", () => {
   });
 });
 
+const releases = await readReleases(releasesFolder);
+
+describe("the changelog", () => {
+  it.each([...releases])("of %s is short, and about pages that exist", (version, release) => {
+    expect(version).toMatch(/^(?:next|\d+\.\d+\.\d+)$/);
+    expect(release.date).toMatch(version === "next" ? /^next$/ : /^\d{4}-\d\d-\d\d$/);
+    expect(problemsOf(release, pages)).toEqual([]);
+  });
+
+  it("has one version to come at most", () => {
+    const { version } = json(root, "packages", "css", "package.json") as { version: string };
+    expect([...releases.keys()].filter((name) => name !== "next" && newer(name, version))).toEqual([]);
+  });
+
+  it("finds the new pages, and shows a group that is new as a whole as one", () => {
+    const all = new Set(placesOf().filter((id) => id === "chart" || /^(?:widgets?|move)(?:-|$)/.test(id)));
+    expect(addedIn(all, map)).toEqual(["chart", "widgets", "move"]);
+    all.delete("widget-gauge");
+    const [chart, widgets, number] = addedIn(all, map);
+    expect([chart, widgets, number]).toEqual(["chart", "widgets", "widget-number"]);
+  });
+
+  it("knows which page a file belongs to", () => {
+    const ids = new Set(pages.keys());
+    const page = (path: string) => pageOf(path, ids, map.partOf);
+    expect(page("packages/css/src/components/card.css")).toBe("card");
+    expect(page("packages/css/src/components/button-extra.css")).toBe("button");
+    expect(page("packages/styles/src/skeuo/patches/meter.css")).toBe("meter");
+    expect(page("packages/ui/src/date-field-panel.ts")).toBe("date-field");
+    expect(page("packages/ui/src/input-format-date.ts")).toBe("input-group");
+    expect(page("packages/widgets/src/gauge.css")).toBe("widget-gauge");
+    expect(page("packages/widgets/src/base.css")).toBe("widgets");
+    expect(page("packages/move/src/snap.ts")).toBe("move");
+    // Shared by many, so nobody can say which page it is.
+    expect(page("packages/ui/src/position.ts")).toBeUndefined();
+    expect(page("packages/css/src/base.css")).toBeUndefined();
+    expect(page("packages/css/src/components/card.json")).toBeUndefined();
+  });
+
+  it("asks for a line about every component that changed", () => {
+    const release: Release = {
+      date: "next",
+      lead: "Something.",
+      improved: [["card stat", "Better."]],
+      fixed: [["menu", "Right."]],
+      quiet: "tabs",
+    };
+    const changed = ["card", "menu", "tabs", "tree", "tree", "chart"];
+    expect(withoutLine(changed, release, new Set(["chart"]))).toEqual(["tree"]);
+    expect(withoutLine(["card"], undefined, new Set())).toEqual(["card"]);
+  });
+
+  it("takes no other comment or line break for a change", () => {
+    const before = "/* One. */\n.card {\n  color: red;\n}\n";
+    expect(codeOf("/* Two,\n   longer. */\r\n.card { color: red; }")).toBe(codeOf(before));
+    expect(codeOf(before.replace("red", "blue"))).not.toBe(codeOf(before));
+    expect(codeOf('// Why.\nopen("https://a.b");')).toBe(codeOf('open("https://a.b");'));
+  });
+
+  it("finds a line without a page, a page that doesn't exist, and too many words", () => {
+    const release = (text: string, names = "card"): Release => ({ date: "next", lead: "One.", fixed: [[names, text]] });
+    expect(problemsOf(release("It is right."), pages)).toEqual([]);
+    expect(problemsOf(release("It is right.", "cart"), pages)).toEqual(["There is no page cart."]);
+    expect(problemsOf(release("It is right.", ""), pages)).toHaveLength(1);
+    expect(problemsOf(release("Fixed"), pages)).toHaveLength(1);
+    expect(problemsOf(release("It is right".padEnd(90, "!") + "."), pages)).toHaveLength(1);
+  });
+
+  it("becomes the text of the release on GitHub", () => {
+    const release: Release = {
+      date: "2027-01-02",
+      lead: "One.",
+      fixed: [["card menu", "`x` is right."]],
+      renamed: [["a", "b"]],
+    };
+    const text = releaseText(
+      releaseData(release, ["chart"]),
+      (id) => id.toUpperCase(),
+      (id) => `/${id}`,
+    );
+    expect(text).toBe(
+      "One.\n\n## New\n\n- [CHART](/chart)\n\n## Fixed\n\n- [CARD](/card), [MENU](/menu): `x` is right.\n\n" +
+        "## How to update\n\nSearch and replace:\n\n| Before | Now |\n|---|---|\n| `a` | `b` |",
+    );
+  });
+
+  it("gets its day once, from the release", () => {
+    const source = '  date: "next",\n  lead: "One.",\n';
+    expect(withDate(source, "2027-01-02")).toBe('  date: "2027-01-02",\n  lead: "One.",\n');
+    expect(() => withDate('  date: "2027-01-02",\n', "2027-01-03")).toThrow(/next/);
+  });
+});
+
 describe("the version of a page", () => {
   const index: Index = {
     format: 1,
@@ -305,6 +424,17 @@ describe("the version of a page", () => {
 
   it("is what the page says as long as no release had pages", () => {
     expect(sinceOf("card", { since: "0.4.0", hash: "any" }, { version: "0.4.1" })).toBe("0.4.0");
+  });
+
+  it("that brought it stays, whatever changes later", () => {
+    expect(firstOf("card", "next", last)).toBe("0.4.0");
+    expect(firstOf("chart", "next", last)).toBe("0.5.0");
+    expect(firstOf("map", "next", last)).toBe("next");
+    const known: Index = { format: 1, pages: { card: { since: "0.5.0", hash: "old", first: "0.4.0" } } };
+    expect(firstOf("card", "next", { version: "0.5.0", index: known })).toBe("0.4.0");
+    // Without a tag to look at, the list in the folder tells it.
+    expect(firstOf("card", "0.6.0", undefined, known)).toBe("0.4.0");
+    expect(firstOf("map", "0.6.0", undefined, known)).toBe("0.6.0");
   });
 
   it("goes by numbers, not by letters", () => {
