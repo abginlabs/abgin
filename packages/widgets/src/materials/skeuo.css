@@ -1,7 +1,7 @@
 @layer abgin.components {
   /* Skeuo: enamel poured into a metal rim, with a fine grain and one hard reflection. */
   .widget[data-theme="tint"]:--skeuo {
-    --ab-widget-room: 0.065;
+    --ab-widget-room: 0.09;
     --ab-widget-lip: 5px;
     --ab-widget-gloss:
       linear-gradient(
@@ -11,7 +11,7 @@
         oklch(100% 0 0 / 0.04) 78%,
         transparent 78.4%
       ),
-      linear-gradient(oklch(100% 0 0 / 0.12), transparent 32%, oklch(0% 0 0 / 0.14));
+      linear-gradient(oklch(100% 0 0 / 0.07), transparent 32%, oklch(0% 0 0 / 0.14));
     --ab-widget-rim:
       inset 0 0 0 1px oklch(48% 0.01 265), inset 0 0 0 4px oklch(88% 0.006 265),
       inset 0 0 0 5px oklch(38% 0.01 265 / 0.75), inset 0 8px 9px -3px oklch(0% 0 0 / 0.42),

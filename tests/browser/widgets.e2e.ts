@@ -35,11 +35,21 @@ const CLOCK = ({ attributes = "", classes = "widget-m", width = "24rem", second 
     </div>
   </article></div>`;
 
+/** Starts the clocks, and waits until the browser has told them which of them are on the screen: a widget ticks only
+    while it is seen, and a test that turns the clock on before that finds it standing still. */
 const run = (page: Page): Promise<void> =>
   page.evaluate(async () => {
     const { start } = await import("@abgin/widgets");
     const { analogClock } = await import("@abgin/widgets/analog-clock");
     start(analogClock);
+    // An observer made after theirs hears of the screen after them.
+    await new Promise<void>((seen) => {
+      const last = new IntersectionObserver(() => {
+        last.disconnect();
+        seen();
+      });
+      last.observe(document.body);
+    });
   });
 /** Where a hand points, in degrees from twelve. */
 const angle = (hand: Locator): Promise<number> =>
@@ -284,7 +294,7 @@ test.describe("the parent of every widget", () => {
     const room = await page
       .locator(".widget")
       .evaluateAll((all) => all.map((el) => getComputedStyle(el).getPropertyValue("--ab-widget-room")));
-    expect(room).toEqual(["", ".066", ".105", ".066", "", ".065"]);
+    expect(room).toEqual(["", ".066", ".105", ".066", "", ".09"]);
   });
 
   test("shows the shape of the content while it loads, and one message when there is none", async ({ page }) => {
