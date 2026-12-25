@@ -134,8 +134,13 @@
       color-mix(in oklab, var(--ab-color-primary) calc(24% * var(--jl-strength)), transparent),
       oklch(0% 0 0 / calc(0.55 * var(--jl-strength)))
     );
+    /* This close to white there is hardly any room for color: more of it leaves sRGB, and Chrome then paints single
+       yellow pixels along a round corner. */
     --jl-rim: light-dark(
-      oklch(from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.85) calc(c * 0.9) h / 0.75),
+      oklch(
+        from var(--ab-color-base-300) calc(l + 0.017 + (0.983 - l) * 0.85) min(c * 0.9, max(0, 0.983 - l) * 0.06) h /
+          0.75
+      ),
       oklch(100% 0 0 / 0.1)
     );
 
