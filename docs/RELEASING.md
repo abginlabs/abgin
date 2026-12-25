@@ -28,8 +28,9 @@ and [dist-tag permissions](https://docs.npmjs.com/trusted-publishers/#managing-d
 ### A package that isn't on npm yet
 
 npm sets up Trusted Publishing on a package's page, and a package gets its page with its first publish. Nine
-packages are on npm since 0.3.0. `@abgin/widgets` (D-115) and `@abgin/move` (D-116) aren't yet. A package added later needs a placeholder published by hand once, before the first
-release that includes it, as `@abgin/create` (D-111) and `@abgin/styles` had. In an empty folder, write a
+packages are on npm since 0.3.0, and `@abgin/widgets` (D-115) and `@abgin/move` (D-116) join them with 0.5.0: each
+of these two needs its placeholder before 0.5.0 is tagged. A package added later needs a placeholder published by hand
+once, before the first release that includes it, as `@abgin/create` (D-111) and `@abgin/styles` had. In an empty folder, write a
 `package.json` with its name, such as `"name": "@abgin/create"`, and `"version": "0.0.0-placeholder.0"`, then run:
 
 ```sh
@@ -82,10 +83,12 @@ this order.
 | 3 | `@abgin/ui` | Runs against the published core |
 | 4 | `@abgin/glass` | Runs against the published core |
 | 5 | `@abgin/styles` | The six styles' CSS and their engine, on the published core and CSS |
-| 6 | `@abgin/tailwind` | Installs with the verified Tailwind peer |
-| 7 | `@abgin/icons` | SVG rendering and icon set adapters |
-| 8 | `@abgin/abgin` | Bundled standalone runtime and CSS |
-| 9 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
+| 6 | `@abgin/widgets` | The widgets' CSS and scripts, on the published core |
+| 7 | `@abgin/move` | The free-move engine and its parts, on the published core and UI |
+| 8 | `@abgin/tailwind` | Installs with the verified Tailwind peer |
+| 9 | `@abgin/icons` | SVG rendering and icon set adapters |
+| 10 | `@abgin/abgin` | Bundled standalone runtime and CSS |
+| 11 | `@abgin/create` | The starters and the theme command, pinned to the versions above |
 
 The workflow publishes to `next` and waits up to five minutes per newly published version for npm to serve it.
 It checks registry integrity against the packed files, installs the exact versions from npm, and promotes stable
