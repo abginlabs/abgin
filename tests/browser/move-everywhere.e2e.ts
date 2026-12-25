@@ -159,4 +159,11 @@ test("unmounting leaves no listener, observer or part behind", async ({ page }) 
   await expect(page.locator("[aria-live]")).toHaveCount(0);
   const at = await place(page, "a").catch(() => null);
   expect(at).toBeNull();
+  // The objects are ordinary elements again, where they stood, for a list on a small screen or the area coming back.
+  const alpha = object(page, "a");
+  for (const name of ["aria-roledescription", "role", "data-move-picked"])
+    await expect(alpha).not.toHaveAttribute(name, /.*/);
+  // Its own tabindex, which the page wrote, stays.
+  await expect(alpha).toHaveAttribute("tabindex", "0");
+  await expect(alpha).toHaveAttribute("style", /--ab-move-y: 8px/);
 });
