@@ -28,7 +28,7 @@ ${window("photos", "Photos", "Twelve pictures of the lake.", "--ab-move-x: 1rem;
 <button class="btn" id="open">Open Photos</button>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.0",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",

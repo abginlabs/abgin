@@ -8,7 +8,7 @@ const action = (icon: string, name: string, color: string) => `<li>
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Quick actions widget",
   name: "quick-actions",
   lead: "The things people do most, one press away.",

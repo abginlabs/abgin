@@ -10,7 +10,7 @@ const level = (icon: string, name: string, value: number, color: string) => `<li
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Levels widget",
   name: "levels",
   lead: "How full several things are, such as batteries.",

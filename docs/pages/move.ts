@@ -7,7 +7,7 @@ const direction = (name: string, icon: string) =>
   </button>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.0",
   title: "Move",
   route: "/docs/move/",
   source: "docs/move/README.md",

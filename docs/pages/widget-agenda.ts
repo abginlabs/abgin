@@ -4,7 +4,7 @@ const event = (name: string, time: string, about = "") => `<li${about}><b>${name
 const inColor = (name: string) => ` style="--ab-agenda-color: var(--ab-color-${name})"`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Agenda widget",
   name: "agenda",
   lead: "Today, and what comes next.",

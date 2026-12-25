@@ -16,7 +16,7 @@ const letter = (
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Inbox widget",
   name: "inbox",
   lead: "Messages or approvals that wait for an answer.",
