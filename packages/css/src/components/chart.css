@@ -279,7 +279,6 @@
 
     /* Half of the first and of the last mark lies outside, and a page must not get wider by it. */
     overflow-x: clip;
-    overflow-clip-margin: var(--ab-gap-tight);
   }
   .chart-line > svg {
     position: absolute;
