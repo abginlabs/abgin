@@ -435,6 +435,44 @@ for (const name of styles) {
       expect(await bar(page, "#glass"), "Glass elsewhere").toBe(without.glass);
     });
 
+    // A theme that starts inside the style, on a surface itself or on a wrapper, gives the surfaces in it that theme's
+    // material, as a region of the style inside that theme has: the slots are worked out again where a theme starts. The
+    // built-in themes and two theme files, one light and one dark, whose colors differ from the page's.
+    const file = (theme: string): string[] => NAMED_THEMES.filter((t) => t.name === theme).map((t) => t.css);
+    for (const [outer, inner] of [
+      ["light", "dark"],
+      ["dark", "light"],
+      ["light", "firuzeh-light"],
+      ["light", "golnar-dark"],
+    ] as const)
+      test(`a ${inner} theme inside a ${outer} page makes its surfaces of its own colors`, async ({ page }) => {
+        const kit = (id: string, theme = ""): string =>
+          `<div class="card" id="${id}-card"${theme}><div class="card-body">Card</div></div>` +
+          `<nav class="navbar" id="${id}-bar"${theme}>Library</nav>` +
+          `<ul class="list" id="${id}-region"${theme}><li class="list-row">Row</li></ul>` +
+          `<input class="input" id="${id}-well" aria-label="Name"${theme}>` +
+          `<div class="popover" popover="manual" id="${id}-overlay"${theme}>Saved</div>`;
+        const at = ` data-theme="${inner}"`;
+        await open(
+          page,
+          [CSS.all, "/packages/css/dist/components/list.css", ...file(inner), url(name)],
+          `<div data-theme="${inner}"><div data-style="${name}">${kit("want")}</div></div>` +
+            `<div data-theme="${outer}"><div data-style="${name}">${kit("own", at)}<div${at}>${kit("wrapped")}</div>` +
+            `${kit("page")}</div></div>`,
+        );
+        const surface = (id: string): Promise<string> =>
+          page
+            .locator(`#${id}`)
+            .evaluate((el) => `${getComputedStyle(el).backgroundColor} | ${getComputedStyle(el).boxShadow}`);
+        for (const part of ["card", "bar", "region", "well", "overlay"]) {
+          const want = await surface(`want-${part}`);
+          expect(await surface(`wrapped-${part}`), `${part} in a wrapper with the theme`).toBe(want);
+          expect(await surface(`own-${part}`), `${part} with the theme on it`).toBe(want);
+          // The page's own theme still makes the rest.
+          expect(await surface(`page-${part}`), `${part} of the page`).not.toBe(want);
+        }
+      });
+
     for (const theme of ["light", "dark"])
       test(`a Standard region inside it looks and moves as it does on its own, ${theme}`, async ({ page }) => {
         const alone = await looks(
