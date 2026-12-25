@@ -546,6 +546,139 @@
       }
     },
     {
+      "name": "@abgin/move",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./arrange": {
+          "types": "./dist/arrange.d.ts",
+          "default": "./dist/arrange.js"
+        },
+        "./drop": {
+          "types": "./dist/drop.d.ts",
+          "default": "./dist/drop.js"
+        },
+        "./history": {
+          "types": "./dist/history.d.ts",
+          "default": "./dist/history.js"
+        },
+        "./layout": {
+          "types": "./dist/layout.d.ts",
+          "default": "./dist/layout.js"
+        },
+        "./menu": {
+          "types": "./dist/menu.d.ts",
+          "default": "./dist/menu.js"
+        },
+        "./move.css": "./dist/move.css",
+        "./package.json": "./package.json",
+        "./resize": {
+          "types": "./dist/resize.d.ts",
+          "default": "./dist/resize.js"
+        },
+        "./snap": {
+          "types": "./dist/snap.d.ts",
+          "default": "./dist/snap.js"
+        },
+        "./window": {
+          "types": "./dist/window.d.ts",
+          "default": "./dist/window.js"
+        },
+        "./window.css": "./dist/window.css"
+      },
+      "declarations": {
+        ".": [
+          "Bounds",
+          "Box",
+          "CHANGE_EVENT",
+          "ChangeDetail",
+          "LineEdge",
+          "MOVE_EVENT",
+          "MoveAreaControl",
+          "MoveDetail",
+          "MovePlace",
+          "MoveWords",
+          "MovedBy",
+          "Overlap",
+          "WindowPlace",
+          "areaAround",
+          "moveArea",
+          "moveAreaOf",
+          "setMoveWords"
+        ],
+        "./arrange": [
+          "Edge",
+          "align",
+          "bringToFront",
+          "pickAll",
+          "sendToBack",
+          "setLocked",
+          "spaceEvenly",
+          "tidy"
+        ],
+        "./drop": [
+          "DROPPED_EVENT",
+          "DROP_EVENT",
+          "DropDetail",
+          "OPEN_EVENT",
+          "OpenDetail",
+          "accepts",
+          "dropInto",
+          "moveDrop",
+          "moveOut",
+          "outerAreaOf",
+          "targetLabel",
+          "targetsFor"
+        ],
+        "./history": [
+          "HISTORY_EVENT",
+          "HistoryDetail",
+          "HistoryStep",
+          "MoveHistory",
+          "moveHistory"
+        ],
+        "./layout": [
+          "LoadOptions",
+          "SavedArea",
+          "SavedLayout",
+          "SavedObject",
+          "loadLayout",
+          "sameLayout",
+          "saveLayout"
+        ],
+        "./menu": [
+          "MENU_EVENT",
+          "MENU_OPEN_EVENT",
+          "MenuDetail",
+          "MenuKind",
+          "MenuOpenDetail",
+          "moveMenu"
+        ],
+        "./resize": [
+          "RESIZE_EVENT",
+          "ResizeDetail",
+          "moveResize"
+        ],
+        "./snap": [
+          "moveSnap"
+        ],
+        "./window": [
+          "CLOSED_EVENT",
+          "CLOSE_EVENT",
+          "CloseDetail",
+          "WINDOW_EVENT",
+          "WindowDetail",
+          "Zone",
+          "closeWindow",
+          "moveWindows",
+          "openWindow",
+          "setZone"
+        ]
+      }
+    },
+    {
       "name": "@abgin/styles",
       "exports": {
         "./*.css": "./dist/*.css",

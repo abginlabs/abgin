@@ -21,6 +21,8 @@
       "@abgin/styles/look": ["./packages/styles/src/look.ts"],
       "@abgin/widgets": ["./packages/widgets/src/index.ts"],
       "@abgin/widgets/*": ["./packages/widgets/src/*.ts"],
+      "@abgin/move": ["./packages/move/src/index.ts"],
+      "@abgin/move/*": ["./packages/move/src/*.ts"],
       // Browser tests only: internal modules of the built package (not package exports).
       "glass-internal/*": ["./packages/glass/src/*.ts"],
       "glass-harness": ["./tests/browser/fixtures/glass-harness.d.ts"]

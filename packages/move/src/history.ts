@@ -1,6 +1,6 @@
 // Abgin Move, history: undo and redo for what people do to the objects of an area and the areas inside it.
 //
-//   const history = moveHistory(desk, scope);
+//   const history = moveHistory(desk, scope);       // from the entry @abgin/move/history
 //   history.add({ label: "Delete", undo: () => putBack(el), redo: () => el.remove() });
 //
 // It keeps a step by itself after each move, resize, change of layer or lock, arrangement (align, space, tidy up) and
@@ -11,12 +11,38 @@
 
 import type { Scope } from "@abgin/core/lifecycle";
 import { createAnnouncer } from "@abgin/ui/announce";
-import { DROPPED_EVENT, type DropDetail } from "./drop.ts";
+import type { MoveDetail } from "./area.ts";
+import type { DropDetail } from "./drop.ts";
+import { CHANGE_EVENT, DROPPED_EVENT, HISTORY_EVENT, MOVE_EVENT, RESIZE_EVENT } from "./events.ts";
 import { loadLayout, sameLayout, saveLayout, type SavedLayout } from "./layout.ts";
-import { CHANGE_EVENT, MOVE_EVENT, type MoveDetail } from "./move.ts";
-import { RESIZE_EVENT } from "./resize.ts";
+import { wordsOf, type MoveWords } from "./words.ts";
 
-export const HISTORY_EVENT = "abgin:history";
+export { HISTORY_EVENT };
+
+const HISTORY_WORDS: Pick<
+  MoveWords,
+  | "stepMove"
+  | "stepArrange"
+  | "stepResize"
+  | "stepLock"
+  | "stepLayer"
+  | "stepInto"
+  | "undone"
+  | "redone"
+  | "nothingToUndo"
+  | "nothingToRedo"
+> = {
+  stepMove: "Move",
+  stepArrange: "Arrange",
+  stepResize: "Resize",
+  stepLock: "Lock",
+  stepLayer: "Layer",
+  stepInto: (target) => `Move into ${target ?? "another area"}`,
+  undone: (step) => `Undone: ${step.charAt(0).toLocaleLowerCase()}${step.slice(1)}.`,
+  redone: (step) => `Redone: ${step.charAt(0).toLocaleLowerCase()}${step.slice(1)}.`,
+  nothingToUndo: "Nothing to undo.",
+  nothingToRedo: "Nothing to redo.",
+};
 
 export interface HistoryStep {
   /** A short name for what it did, such as "Move" or "Delete". */
@@ -56,6 +82,7 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
   const done: HistoryStep[] = [];
   const undone: HistoryStep[] = [];
   const announcer = createAnnouncer(scope);
+  const say = (): typeof HISTORY_WORDS => wordsOf(root, HISTORY_WORDS);
   let last: SavedLayout = saveLayout(root);
   let pending: string | null = null;
   let quiet = false;
@@ -97,13 +124,6 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
     }
   }
 
-  const words: Record<MoveDetail["by"], string> = {
-    pointer: "Move",
-    keyboard: "Move",
-    button: "Move",
-    menu: "Arrange",
-    area: "",
-  };
   scope.listen(root, MOVE_EVENT, (event) => {
     const by = (event as CustomEvent<MoveDetail>).detail.by;
     // The area moving objects that no longer fit, as the window gets smaller, is no step of anyone's.
@@ -111,19 +131,19 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
       if (pending === null) last = saveLayout(root);
       return;
     }
-    note(words[by]);
+    note(by === "menu" ? say().stepArrange : say().stepMove);
   });
   scope.listen(root, RESIZE_EVENT, () => {
-    note("Resize");
+    note(say().stepResize);
   });
   scope.listen(root, CHANGE_EVENT, (event) => {
-    note((event as CustomEvent<{ what: string }>).detail.what === "lock" ? "Lock" : "Layer");
+    note((event as CustomEvent<{ what: string }>).detail.what === "lock" ? say().stepLock : say().stepLayer);
   });
   // Into another area the engine moved the elements, and keeps the step; into an object the page does, and adds it.
   scope.listen(root, DROPPED_EVENT, (event) => {
     const detail = (event as CustomEvent<DropDetail>).detail;
     if (detail.into === "area" && detail.mode === "move") {
-      note(`Move into ${detail.target.getAttribute("aria-label") ?? "another area"}`);
+      note(say().stepInto(detail.target.getAttribute("aria-label")));
     }
   });
 
@@ -143,9 +163,7 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
     queueMicrotask(() => {
       last = saveLayout(root);
     });
-    announcer.announce(
-      `${way === "undo" ? "Undone" : "Redone"}: ${step.label.charAt(0).toLocaleLowerCase()}${step.label.slice(1)}.`,
-    );
+    announcer.announce(way === "undo" ? say().undone(step.label) : say().redone(step.label));
     tell(way, step.label);
   }
 
@@ -160,7 +178,7 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
       flush();
       const step = done.pop();
       if (!step) {
-        announcer.announce("Nothing to undo.");
+        announcer.announce(say().nothingToUndo);
         return false;
       }
       undone.push(step);
@@ -171,7 +189,7 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
       flush();
       const step = undone.pop();
       if (!step) {
-        announcer.announce("Nothing to redo.");
+        announcer.announce(say().nothingToRedo);
         return false;
       }
       done.push(step);

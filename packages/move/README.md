@@ -1,0 +1,70 @@
+# @abgin/move
+
+Objects that people move and resize freely inside an area, with a mouse, a finger, a pen or the keyboard, built on
+[Abgin](https://github.com/abginlabs/abgin). For desks, boards, dashboards your users arrange, and windows inside a
+page. The objects are ordinary Abgin components, so they take the style and the theme of your page.
+
+The package is new, and names may still change.
+
+```sh
+npm install @abgin/css @abgin/core @abgin/ui @abgin/move
+```
+
+```css
+@import "@abgin/css";
+@import "@abgin/move/move.css";
+```
+
+```html
+<div class="move-area" id="desk" data-move-overlap="settle">
+  <article class="card" data-move="notes" aria-label="Notes" tabindex="0" style="--ab-move-x: 2rem; --ab-move-y: 1rem">…</article>
+  <article class="card" data-move="todo" aria-label="To do" tabindex="0">…</article>
+</div>
+```
+
+```js
+import { moveArea } from "@abgin/move";
+
+moveArea.mount(document.getElementById("desk"));
+```
+
+`data-move-overlap` says what happens when objects meet: `overlap` (the default), `block`, `settle`, `push` or `swap`.
+The arrow keys move the focused object, and Space picks it.
+
+## Parts
+
+The engine is all a page needs. Each other ability is a part of its own, mounted on the same area, so your bundle holds
+only the ones you import.
+
+| Import | What it adds |
+|---|---|
+| `@abgin/move/resize` | Sides and corners to pull, and Alt with the arrow keys |
+| `@abgin/move/snap` | Snapping to edges, middles and steps |
+| `@abgin/move/menu` | A right click, a long press or Shift+F10 opens your context menu |
+| `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up |
+| `@abgin/move/drop` | Objects into folders and into other areas |
+| `@abgin/move/history` | Undo and redo |
+| `@abgin/move/layout` | Where everything is, as JSON, and back |
+| `@abgin/move/window` | Windows with a title bar, halves and a dock (with `@abgin/move/window.css`) |
+
+The package fetches and saves nothing: keep the JSON of `/layout` wherever your app keeps things.
+
+## Your words
+
+Every word an area says, on the screen or to a screen reader, is English by default. Give your own:
+
+```js
+import { setMoveWords } from "@abgin/move";
+
+setMoveWords(document, {
+  picked: (name) => `${name} gewählt.`,
+  list: (names) => new Intl.ListFormat("de").format(names),
+});
+```
+
+A window's buttons are Abgin ghost buttons. Their icons are yours: each holds a `<span data-icon="…">` with a
+[Hugeicons](https://hugeicons.com) name, which you draw as you draw your own icons, and `data-move-icon-close` (or
+`-minimize`, `-maximize`, `-restore`) on a window names another. Without an icon a button keeps its name.
+
+With a class prefix (`ab-`), the scripts write and find prefixed classes, as `@abgin/ui` does; prefix the two
+stylesheets with the same build step as Abgin's.

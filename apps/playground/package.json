@@ -14,6 +14,7 @@
     "@abgin/css": "workspace:*",
     "@abgin/glass": "workspace:*",
     "@abgin/icons": "workspace:*",
+    "@abgin/move": "workspace:*",
     "@abgin/styles": "workspace:*",
     "@abgin/ui": "workspace:*",
     "@abgin/widgets": "workspace:*"

@@ -32,16 +32,26 @@ import {
   BUTTON_STEP,
   KEY_STEP,
   KEY_STEP_LONG,
+  classOf,
   labelOf,
   moveArea,
   moveAreaOf,
   type MoveArea,
   type Guide,
   type MoveItem,
-} from "./move.ts";
+} from "./area.ts";
+import { RESIZE_EVENT } from "./events.ts";
+import { wordsOf, type MoveWords } from "./words.ts";
 
-/** Sent by the area after a resize ends. */
-export const RESIZE_EVENT = "abgin:resize";
+export { RESIZE_EVENT };
+
+const RESIZE_WORDS: Pick<MoveWords, "noRoomForSize" | "cantResizeWay" | "sizeNow" | "cantResize" | "pickResizable"> = {
+  noRoomForSize: "There is no free place for that size; it went back.",
+  cantResizeWay: (name, larger) => `${name} can't get ${larger ? "larger" : "smaller"} that way.`,
+  sizeNow: (name, width, height) => `${name} is now ${String(width)} by ${String(height)}.`,
+  cantResize: (name) => `${name} can't be resized.`,
+  pickResizable: "Pick an object that can be resized first.",
+};
 
 export interface ResizeDetail {
   readonly resized: readonly {
@@ -64,7 +74,7 @@ const GRIPS: Readonly<Record<string, Grip>> = {
   "bottom-start": { x: -1, y: 1 },
   start: { x: -1, y: 0 },
 };
-const ALL = Object.keys(GRIPS);
+const ALL = /* @__PURE__ */ Object.keys(GRIPS);
 
 interface Grab {
   readonly id: number;
@@ -108,6 +118,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
     const ctrl: MoveArea = found;
     const grabs = new Map<number, Grab>();
     const doc = area.ownerDocument;
+    const say = (): typeof RESIZE_WORDS => wordsOf(area, RESIZE_WORDS);
 
     // ---- The grips: spans inside each object that can be resized, kept in step with the attribute.
 
@@ -120,7 +131,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       for (const name of wanted) {
         if (!GRIPS[name] || el.querySelector(`:scope > [data-move-grip="${name}"]`)) continue;
         const grip = doc.createElement("span");
-        grip.className = "move-grip";
+        grip.className = classOf(area, "move-grip");
         grip.dataset["moveGrip"] = name;
         grip.setAttribute("aria-hidden", "true");
         el.append(grip);
@@ -260,7 +271,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
         if (!free) {
           restore(item, before);
           ctrl.glide(item, from.x, from.y);
-          ctrl.announce("There is no free place for that size; it went back.");
+          ctrl.announce(say().noRoomForSize);
           return false;
         }
         const at = moved(box, free[0], free[1]);
@@ -448,13 +459,12 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
         const box = settleSize(item, from, target, others, false, false);
         resume();
         if (Math.abs(box.w - from.w) < 0.5 && Math.abs(box.h - from.h) < 0.5) {
-          const way = dw > 0 || dh > 0 ? "larger" : "smaller";
-          ctrl.announce(`${labelOf(item)} can't get ${way} that way.`);
+          ctrl.announce(say().cantResizeWay(labelOf(item), dw > 0 || dh > 0));
           continue;
         }
         show(item, box);
         if (!land(item, box, others, from, before)) continue;
-        ctrl.announce(`${labelOf(item)} is now ${Math.round(box.w)} by ${Math.round(box.h)}.`);
+        ctrl.announce(say().sizeNow(labelOf(item), Math.round(box.w), Math.round(box.h)));
         done.push(item);
       }
       if (done.length) send(done, by);
@@ -477,7 +487,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       // Alt with an arrow would go back or forward in the browser's history.
       e.preventDefault();
       if (!canResize(item)) {
-        ctrl.announce(`${labelOf(item)} can't be resized.`);
+        ctrl.announce(say().cantResize(labelOf(item)));
         return;
       }
       const { sign } = ctrl.measure();
@@ -498,7 +508,7 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       if (!way) return;
       const targets = ctrl.picked().filter(canResize);
       if (!targets.length) {
-        ctrl.announce("Pick an object that can be resized first.");
+        ctrl.announce(say().pickResizable);
         return;
       }
       const size = Number.parseFloat(button.dataset["moveStep"] ?? "") || BUTTON_STEP;
