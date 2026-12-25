@@ -49,6 +49,10 @@ only the ones you import.
 
 The package fetches and saves nothing: keep the JSON of `/layout` wherever your app keeps things.
 
+Read [Move](https://github.com/abginlabs/abgin/blob/main/docs/move/README.md) for every part: areas and objects,
+resizing and snapping, menus, dropping, history and saving, windows, and the keys and words for people who don't use a
+pointer.
+
 ## Your words
 
 Every word an area says, on the screen or to a screen reader, is English by default. Give your own:

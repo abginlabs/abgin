@@ -2,7 +2,7 @@
 // put on a page with Abgin's CSS and both Move sheets, and every ```js block after it, up to the next such block, runs
 // there as a module of its own, in order. Nothing may throw, and when there was a script, every area is mounted after it.
 // Imports of @abgin/icons and @hugeicons/core-free-icons, which the test page's import map doesn't have, are pointed
-// at the files in the repository.
+// at the files in the repository: one file for each icon, which exports it as its default.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
@@ -39,7 +39,7 @@ function runnable(code: string): string {
         .split(",")
         .map((name) => name.trim())
         .filter(Boolean)
-        .map((name) => `import { ${name} } from "${ICONS}${name}.js";`)
+        .map((name) => `import ${name} from "${ICONS}${name}.js";`)
         .join("\n"),
     );
 }
