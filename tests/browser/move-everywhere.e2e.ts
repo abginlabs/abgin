@@ -25,7 +25,7 @@ test("right to left, places count from the right, and the arrows move the way th
   await page.keyboard.press("ArrowRight");
   await restsAt(page, "a", 92, 0);
   await still(page, "a");
-  expect(Math.round((await box()) - before)).toBe(8);
+  await expect.poll(async () => Math.round((await box()) - before)).toBe(8);
   await drag(page, await middle(object(page, "a")), -50, 0);
   await restsAt(page, "a", 142, 0);
 });

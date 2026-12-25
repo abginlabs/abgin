@@ -151,6 +151,36 @@ test.describe("dropping", () => {
       expect(apart, `${other}: ${JSON.stringify([p, o])}`).toBe(true);
     }
   });
+
+  test("let go before the next frame, it still goes into another area and out of it", async ({ page }) => {
+    await desk(page, DESK, { parts: ["drop"] });
+    // A slow device: the whole drag passes with no frame, and they all come after it.
+    await page.evaluate(() => {
+      const frame = window.requestAnimationFrame.bind(window);
+      let waiting: FrameRequestCallback[] | null = null;
+      window.requestAnimationFrame = (run) => (waiting ? waiting.push(run) : frame(run));
+      document.addEventListener("pointerdown", () => (waiting = []), { capture: true });
+      document.addEventListener("pointerup", () => {
+        const held = waiting ?? [];
+        waiting = null;
+        for (const run of held) frame(run);
+      });
+    });
+    await dragOnto(page, "file", "#inner");
+    await heard(page, "Report moved into Open folder.");
+    expect(await parentOf(page, "file")).toBe("inner");
+    await still(page, "file");
+    const from = await middle(object(page, "file"));
+    const area = await page.locator("#desk").boundingBox();
+    if (!area) throw new Error("no area");
+    await drag(page, from, area.x + 60 - from.x, area.y + 150 - from.y, { steps: 12 });
+    await heard(page, "Report moved out of Open folder.");
+    expect(await parentOf(page, "file")).toBe("desk");
+    await restsAt(page, "file", 10, 120);
+    expect((await sent(page, "abgin:dropped")).map((d) => d["into"])).toEqual(["area", "area"]);
+    // Nothing is left over: the next drag starts as usual.
+    await expect(page.locator("[data-move-dragging], [data-move-lifted], [data-move-over]")).toHaveCount(0);
+  });
 });
 
 test.describe("history and saving", () => {
