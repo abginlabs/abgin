@@ -1196,10 +1196,15 @@
       "budget": 100,
       "accepted": 79
     },
-    "widgets-all": {
-      "what": "Widgets: every widget with its script, CSS and JavaScript",
-      "budget": 13400,
-      "accepted": 13246
+    "css-widgets-largest": {
+      "what": "Widgets: what the largest widget or design adds to the parent",
+      "budget": 1200,
+      "accepted": 1079
+    },
+    "js-widgets": {
+      "what": "Widgets: the scripts of all widgets, with the parent",
+      "budget": 3500,
+      "accepted": 3303
     }
   }
 }
