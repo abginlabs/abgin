@@ -365,6 +365,39 @@ test("the sun's horizon ends where the words do, and a city stands clear of the 
   }
 });
 
+test("nothing stands past the padding, in any style and size", async ({ page }) => {
+  // These draw up to the edge: a picture, and the strip of the memo.
+  const names = NAMES.filter((name) => name !== "story" && name !== "memo");
+  const all = names.flatMap((name) => SIZES.map((size) => placed(name, { size }))).join("");
+  for (const style of STYLES) {
+    await inStyle(
+      page,
+      style,
+      "light",
+      SHEETS,
+      `<main style="display: flex; flex-wrap: wrap; gap: 1rem">${all}</main>`,
+    );
+    await page.addStyleTag({ content: STILL });
+    await run(page);
+    const past = await page.locator(".widget-body").evaluateAll((bodies) =>
+      bodies.flatMap((body) => {
+        const { bottom, top } = body.getBoundingClientRect();
+        const { paddingBottom, paddingTop } = getComputedStyle(body);
+        return [...body.children]
+          .filter((part) => getComputedStyle(part).position !== "absolute" && part.checkVisibility())
+          .map((part) => part.getBoundingClientRect())
+          .filter((part) => part.width > 1)
+          .map((part) =>
+            Math.max(part.bottom - (bottom - parseFloat(paddingBottom)), top + parseFloat(paddingTop) - part.top),
+          )
+          .filter((over) => over > 1)
+          .map((over) => `${body.parentElement!.className} ${over.toFixed(1)}`);
+      }),
+    );
+    expect(past, style).toEqual([]);
+  }
+});
+
 test("show their shape while they load", async ({ page }) => {
   await openAll(page, every({ attributes: 'data-state="loading" aria-busy="true"' }));
   // No word but the title is seen.
@@ -404,18 +437,24 @@ const part = (n: number): WidgetName[] => NAMES.filter((_, i) => Math.floor((i *
 for (const style of STYLES)
   for (const names of Array.from({ length: PARTS }, (_, n) => part(n)))
     for (const theme of THEMES)
-      test(`read in ${style}, ${theme}, from ${names[0]!} to ${names.at(-1)!}`, async ({ page }) => {
-        await page.setViewportSize({ width: 1500, height: 4000 });
+      test(`read in ${style}, ${theme}, from ${names[0]!} to ${names.at(-1)!}`, async ({ page, browserName }) => {
+        // The colors are the same in every engine. WebKit is slow at pictures, so it reads each way to paint once: the
+        // page's look, plain, sweep and glow.
+        const looks = browserName === "webkit" ? LOOKS.slice(0, 4) : LOOKS;
         // The clocks stand still, so no word is written again while it is read.
         await page.clock.setFixedTime(new Date("2026-12-24T09:30:00Z"));
         // Every widget once in its large size, each in another color.
         const cells = names.flatMap((name, n) =>
-          LOOKS.map((look, i) => placed(name, i === 1 + n ? { ...look, size: "l" } : look)),
+          looks.map((look, i) => placed(name, i === 1 + (n % (looks.length - 1)) ? { ...look, size: "l" } : look)),
         );
         const grid = "display: grid; grid-template-columns: repeat(4, 22rem); gap: 1rem; grid-auto-flow: dense";
+        await page.setViewportSize({ width: 1500, height: 800 });
         await inStyle(page, style, theme, SHEETS, `<div style="${grid}; align-items: start">${cells.join("")}</div>`);
         await page.addStyleTag({ content: STILL });
         await run(page);
+        // One picture holds them all, and no more than them.
+        const height = await page.evaluate(() => Math.ceil(document.body.getBoundingClientRect().bottom + 16));
+        await page.setViewportSize({ width: 1500, height });
         // A long text runs on in a column outside; a short one stands where it is read.
         await page.locator(".widget-memo .widget-text").evaluateAll((all) => {
           for (const text of all) text.textContent = "Ask Mina about the prices.";
@@ -436,7 +475,7 @@ for (const style of STYLES)
                 `${String(widget.classList.item(widget.classList.length - 1))} ${String(i % count)} ${el.textContent}`;
             }
           });
-        }, LOOKS.length);
+        }, looks.length);
         // An icon says something too: a tick, a cross, a door.
         await page.locator(".widget svg:not(.chart *)").evaluateAll((all, count) => {
           for (const icon of all) {
@@ -446,23 +485,18 @@ for (const style of STYLES)
             const box = icon.getBoundingClientRect();
             if (box.width < 1 || box.bottom > room.bottom + 1 || box.right > room.right + 1) continue;
             if (!icon.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-            icon.setAttribute("data-icon", "");
             (icon as SVGElement).dataset["name"] =
-              `${String(widget.classList.item(widget.classList.length - 1))} ${String(turn)} icon`;
+              `icon of ${String(widget.classList.item(widget.classList.length - 1))} ${String(turn)}`;
           }
-        }, LOOKS.length);
-        expect(
-          Object.entries(await wordContrast(page, ".widget [data-icon]"))
-            .filter(([, ratio]) => ratio < 3)
-            .map((e) => e.join(" ")),
-        ).toEqual([]);
-        const contrast = await wordContrast(page, ".widget [data-name]:not([data-icon])");
-        expect(Object.keys(contrast).length).toBeGreaterThan(100);
+        }, looks.length);
+        const contrast = await wordContrast(page, ".widget [data-name]");
+        const words = Object.keys(contrast).filter((name) => !name.startsWith("icon of "));
+        expect(words.length).toBeGreaterThan(looks.length * 14);
         // The numbers beside a chart are among them.
-        if (names.includes("bars")) expect(Object.keys(contrast)).toContain("widget-bars 1 500");
+        if (names.includes("bars")) expect(words).toContain("widget-bars 1 500");
         expect(
           Object.entries(contrast)
-            .filter(([, ratio]) => ratio < 4.5)
+            .filter(([name, ratio]) => ratio < (name.startsWith("icon of ") ? 3 : 4.5))
             .map((e) => e.join(" ")),
         ).toEqual([]);
       });
