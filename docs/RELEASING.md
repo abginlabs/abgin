@@ -50,7 +50,9 @@ pnpm run release:version 0.5.0
 
 The command updates all eleven distribution manifests and the exact npm dependency pins in the example projects. It also
 gives the version to every page in `docs/pages` that is new or changed since the last release
-([the version of a page](pages/README.md#the-version-of-a-page)).
+([the version of a page](pages/README.md#the-version-of-a-page)), and the version and the day to the
+[changelog of the website](pages/README.md#the-changelog). Read `docs/pages/releases/<version>.ts` once more: its first
+sentence is what people read about the version.
 Commit these changes before creating the release tag. The workspace root, playground, and test fixtures use private
 manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for additions and approved
 incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public API. A public prerelease can use
@@ -67,7 +69,8 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
    Its name must match the package version with a `v` prefix, for example `v0.1.1`. Verify that the tag resolves to
    the reviewed commit.
 3. In GitHub, create a release for that tag and click **Publish release**. Mark a prerelease as a prerelease in
-   GitHub. Include the reviewed release notes. [Managing GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+   GitHub. Its text is what `node tools/docs-pages.ts notes 0.5.0` prints, with a link to the release notes of the tag.
+   [Managing GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
 ## Verify publication
 

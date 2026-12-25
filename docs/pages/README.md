@@ -9,7 +9,9 @@ here changes the website, and nothing has to be done there.
 | `<name>.demo.ts` | What the samples of that page do by script. Few pages need one |
 | `map.json` | The sidebar: the groups, and the pages in them |
 | `index.json` | The version of every page. A tool writes it |
+| `releases/<version>.ts` | What a version brings, for the changelog. `next.ts` is the version to come |
 | `kit/page.ts` | What a page can have, with a sentence about each part, and the lists of colors and sizes |
+| `kit/release.ts` | What a file of the changelog can have |
 | `kit/widget.ts` | The pages of the widgets, which are all told in the same way |
 | `kit/move.ts` | The area, the cards and the icons in the samples of Move |
 | `kit/icons.json` | The drawings of the icons in the samples, from the free set of Hugeicons |
@@ -35,6 +37,39 @@ It compares every page with the last release. A page that is new or changed gets
 
 When a component is removed, delete its page and its place in `map.json`. The website keeps the page for the versions
 that had the component.
+
+## The changelog
+
+The changelog of the website is short: one sentence about the version, the new components as tiles, one line for each
+change, and what people have to rename. `CHANGELOG.md` is the other half and says everything.
+
+When you change what people see or write, add a line to `releases/next.ts` in the same commit. If the file isn't there,
+yours is the first change since the last release, so write it:
+
+```ts
+import type { Release } from "../kit/release.ts";
+
+export const release: Release = {
+  date: "next",
+  lead: "Quieter menus, and a calendar that reads better.",
+  improved: [["menu dropdown", "The chosen row stands out more."]],
+  fixed: [["calendar", "Today keeps its ring in Clay."]],
+};
+```
+
+- **A line** begins with the pages it is about, by their names in this folder, and says what is different in one
+  sentence of 90 letters at most. Say what people notice, not what you did in the code. One line may name a few pages.
+- **New pages need no line.** A tool finds them and shows their tiles. A group that is new as a whole, such as the
+  widgets, is one tile.
+- **`renamed`** has the old text and the new one, for every name that changed or is gone.
+- **`quiet`** names the pages of components that changed too and need no line: nobody can see it, or another line tells
+  it already.
+- **`lead`** is about the whole version. Read it again whenever you add something big.
+
+`pnpm run check:pages` compares the packages with the last release, and fails when a component changed and has no line.
+CI runs it, so a release can't forget one. `pnpm run release:version` gives the file its number and its day.
+
+`node tools/docs-pages.ts notes 0.6.0` prints the same text with links, for the release on GitHub.
 
 ## Write a page
 
