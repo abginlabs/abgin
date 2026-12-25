@@ -1831,6 +1831,29 @@ Deviations from D-33 and their reasons:
 - **Outside the layers:** `move.css` places the objects, which no style may undo, so it is in no layer.
 - **The maintainer's idea**, tried first on the playground's Move page.
 
+### D-117 Glass is ready before it reaches the screen (Accepted, 2026-12-25; refines D-54, D-68, and D-76)
+
+- **Defect:** nothing can be hit outside the viewport, so a surface was measured 100 px before the edge, found to be
+  outside, and measured again only 150 ms after the scroll ended. During a scroll every new surface showed the CSS material
+  (in a test page 44 of 44 frames), and a surface that left lost its layer, so it came late again on the way back. A
+  group's shared layer was placed from viewport boxes of the last measurement: a pass during a scroll put it as far from
+  its buttons as the page had scrolled (249 px of 250). After the page had loaded, the optical material replaced the
+  CSS material from one frame to the next.
+- **Decision:** surfaces within one screen of the viewport are prepared and keep their layers. Off the screen, a surface is
+  drawn from the last ready source it lies over completely, and its layer stays hidden (`pathReason` is `ahead`). In the
+  frame in which its edge scrolls in, the samples are spread over the part that shows; only they decide whether the
+  layer is shown, so a covered source is still never shown. A Background scene is sampled then as well, and is not
+  prepared.
+- **Boxes follow the source:** a pass moves the measured boxes of drawn surfaces by the way their source has moved.
+  Scrolling therefore redraws no group.
+- **Off the screen nothing is redrawn:** a layer over a video or a canvas waits, and is drawn once when it comes back.
+- **Loading:** the backend is prepared while the source loads, not after it. Where people have watched the CSS material
+  meanwhile, the layer fades in over 240 ms; not with reduced motion.
+- **Cost:** a second IntersectionObserver without a margin, and, while the page scrolls, one rectangle for each prepared
+  surface that has not been on the screen yet.
+- **Evidence:** `tests/browser/glass-scroll.e2e.ts`; four of its five tests fail with the engine of 0.5.0.
+- **Asked for by the maintainer** on 2026-12-25, who saw all of it on the page of the glass engine.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

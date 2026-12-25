@@ -878,7 +878,7 @@ test("cost: unrelated changes request no frame, and one comparison reads one rec
   expect(r.frames).toBe(0);
   expect(r.renders).toBe(0);
   expect(r.idle).toEqual([0, 0, 0]);
-  expect(r.observers.a).toEqual({ MutationObserver: 1, IntersectionObserver: 1, ResizeObserver: 1 });
+  expect(r.observers.a).toEqual({ MutationObserver: 1, IntersectionObserver: 2, ResizeObserver: 1 });
   expect(r.observers.b).toEqual(r.observers.a);
   expect(r.observers.listeners[0]).toBe(r.observers.listeners[1]);
   expect(r.after).toEqual({ MutationObserver: 0, IntersectionObserver: 0, ResizeObserver: 0 });

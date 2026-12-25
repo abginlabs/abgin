@@ -33,7 +33,15 @@ import { createScope, isDisposedError, LifecycleDisposedError, type Scope } from
 import { createFrameScheduler } from "@abgin/core/scheduler";
 import { backgroundSceneOf } from "./background.ts";
 import { createGovernor } from "./governor.ts";
-import { classify, createSampleCache, overSource, type SampleEvidence, type SampleReuse } from "./classify.ts";
+import {
+  classify,
+  createSampleCache,
+  MISSED,
+  NOT_IN_VIEWPORT,
+  overSource,
+  type SampleEvidence,
+  type SampleReuse,
+} from "./classify.ts";
 import {
   containsFlat,
   FITS_ATTRIBUTE,
@@ -69,12 +77,13 @@ import {
 import {
   createLayer,
   ensureAttached,
+  fadeIn,
+  type Layer,
   placeLayer,
   placeLayerAt,
   removeLayer,
   resumeLayer,
   suspendLayer,
-  type Layer,
 } from "./layers.ts";
 import { MOTION_OFF, readMotion, type MotionConfig } from "./motion-config.ts";
 import { createLazyMotionScene } from "./motion-loader.ts";
@@ -123,6 +132,10 @@ import type {
   SurfaceRole,
 } from "./types.ts";
 
+/** Surfaces within one screen of what people see are prepared, and keep their layers when they are scrolled away. */
+const NEAR = "100%";
+/** Why a surface shows the CSS material only until something has loaded. */
+const LOADING = /(?:^|:)(?:backend|source|text)-loading$/;
 /** The most device pixels per CSS pixel a surface is drawn with, except in `ultra`. */
 const MAX_DENSITY = 2;
 
@@ -143,7 +156,19 @@ interface SurfaceRecord extends MotionSurface {
   materialActive: boolean;
   quality: Quality;
   reducedTransparency: boolean;
+  /** On the screen or within one screen of it: it is prepared there, and keeps its layer. */
   visible: boolean;
+  /** Any of it is on the screen. */
+  onScreen: boolean;
+  /**
+   * Prepared before it is on the screen, where nothing can be hit: its layer is drawn over the source it lies over, and
+   * stays hidden until the samples confirm that source (D-117).
+   */
+  ahead: boolean;
+  /** Only a part of it was on the screen when it was measured. */
+  partial: boolean;
+  /** People have seen the CSS material while the engine or the source loaded: the layer fades in over it. */
+  waited: boolean;
   rect: Rect;
   /** Where the surface was when it was measured (D-81), and what made its backdrop unknown then. */
   place: Place | null;
@@ -506,9 +531,26 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       }
       schedule();
     },
-    { rootMargin: "100px" },
+    { rootMargin: NEAR },
   );
   scope.track(intersection);
+
+  // What is really on the screen, also inside a scroller that clips it.
+  const screen = new view.IntersectionObserver((entries) => {
+    let wanted = false;
+    for (const entry of entries) {
+      const s = surfaces.get(entry.target as HTMLElement);
+      if (!s) continue;
+      s.onScreen = entry.isIntersecting;
+      if (s.source?.kind === "video") wanted = true;
+      if (!s.onScreen || s.needsMeasure) continue;
+      if (waits(s) || s.classification?.reason === MISSED) s.needsMeasure = true;
+      else if (!outdated(s)) continue;
+      wanted = true;
+    }
+    if (wanted) schedule();
+  });
+  scope.track(screen);
 
   // Geometry invalidation (D-73). Layers hold pixels drawn for the geometry of the last measurement. A change that
   // can move or resize a surface or the image behind it makes the affected surfaces stale: their layers are hidden
@@ -528,6 +570,20 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     noteEngineStyle(layer.surface);
   };
 
+  /** Whether a surface off the screen waits to be sampled as soon as any of it is on the screen. */
+  const waits = (s: SurfaceRecord): boolean => s.ahead || s.classification?.reason === NOT_IN_VIEWPORT;
+
+  /** Whether the source changed while nobody could see the layer: it is drawn again when it comes back. */
+  const outdated = (s: SurfaceRecord): boolean =>
+    (s.path === "layer" || s.path === "group") && s.renderedVersion !== s.source?.version;
+
+  const viewportRect = (): Rect => ({
+    x: 0,
+    y: 0,
+    width: doc.documentElement.clientWidth || view.innerWidth,
+    height: doc.documentElement.clientHeight || view.innerHeight,
+  });
+
   /** The layer of `s` may show pixels drawn for outdated geometry: hide it and re-measure. */
   function staleSurface(s: SurfaceRecord): void {
     s.needsMeasure = true;
@@ -546,10 +602,10 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   }
 
   /** Hides a group's shared layer; its members show their CSS material until it is drawn again. */
-  function suspendGroup(g: GroupRecord): void {
+  function suspendGroup(g: GroupRecord, stale = true): void {
     if (g.layer) suspendLayer(g.layer);
     for (const m of g.members) share(m, false);
-    g.needsRender = true;
+    if (stale) g.needsRender = true;
   }
 
   function groupFor(element: HTMLElement): GroupRecord {
@@ -841,6 +897,26 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     return differs(r.left, p.surface.x) || differs(r.top, p.surface.y);
   }
 
+  /**
+   * A drawn surface moves with its source while the page scrolls, and nothing is measured then. Its boxes follow the
+   * source, so that a pass during a scroll places a group's layer, and the pointer's light, where the surface is now.
+   */
+  function followSources(): void {
+    const boxes = new Map<Element, DOMRect>();
+    for (const s of surfaces.values()) {
+      const p = s.place;
+      if (!p?.media || s.needsMeasure || (s.path !== "layer" && s.path !== "group")) continue;
+      let m = boxes.get(p.media);
+      if (!m) boxes.set(p.media, (m = p.media.getBoundingClientRect()));
+      const dx = m.left - p.mediaRect.x;
+      const dy = m.top - p.mediaRect.y;
+      if (!dx && !dy) continue;
+      const shift = (r: Rect): Rect => ({ ...r, x: r.x + dx, y: r.y + dy });
+      s.rect = shift(s.rect);
+      s.place = { ...p, surface: shift(p.surface), mediaRect: shift(p.mediaRect) };
+    }
+  }
+
   /** The element that hid the source from a surface is gone, hidden, or elsewhere. */
   function unblocked(s: SurfaceRecord): boolean {
     if (!s.blocker) return false;
@@ -979,6 +1055,10 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       quality: "auto",
       reducedTransparency: false,
       visible: false,
+      onScreen: false,
+      ahead: false,
+      partial: false,
+      waited: false,
       rect: EMPTY_RECT,
       place: null,
       scroller: false,
@@ -1038,6 +1118,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     };
     surfaces.set(el, s);
     intersection.observe(el);
+    screen.observe(el);
     sizeObserver.observe(el);
   }
 
@@ -1048,6 +1129,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     share(s, false);
     releaseLayer(s);
     intersection.unobserve(s.element);
+    screen.unobserve(s.element);
     sizeObserver.unobserve(s.element);
     surfaces.delete(s.element);
   }
@@ -1417,6 +1499,10 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     s.place = null;
     s.blocker = null;
     s.scroll = "unknown";
+    s.ahead = false;
+    const seen = intersect(s.rect, viewport);
+    s.onScreen = seen.width > 0 && seen.height > 0;
+    s.partial = seen.width < s.rect.width || seen.height < s.rect.height;
     if (!s.materialActive || !aboveLite(s.quality) || s.reducedTransparency || !s.visible) {
       s.classification = null;
       s.evidence = null;
@@ -1511,13 +1597,16 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     };
     // Behind a modal dialog nothing can be hit: what is drawn stays drawn, at the place it is measured to have now (D-96).
     const drawn = s.path !== "css" && s.classification?.class === "B1" ? s.classification : null;
-    const classification =
+    const sampled =
       drawn?.sourceId !== undefined &&
       drawn.reason !== "background-source" &&
       cache.modal() &&
       !el.closest("dialog:modal")
         ? overSource(s.rect, drawn, drawn.sourceId, sources, cache)
         : classify(el, s.rect, viewport, sources, cache, (x, y) => shapeField(x, y, outline).d, reuse);
+    const expected = sampled.reason === NOT_IN_VIEWPORT ? sourceAhead(s, cache) : null;
+    const classification = expected ?? sampled;
+    s.ahead = expected !== null;
     s.classification = classification;
     s.evidence = reuse.next;
     s.unsettled = reuse.partial;
@@ -1545,6 +1634,22 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     s.region = region;
     s.visibleRegion = visible;
     return record;
+  }
+
+  /**
+   * Off the screen nothing can be hit. The surface most likely shows the last source, in document order, that it lies
+   * over completely: its layer is drawn from that one, and is shown only after the samples have hit it (D-117). The paint
+   * of a Background scene is not known without a sample.
+   */
+  function sourceAhead(s: SurfaceRecord, cache: ReturnType<typeof createSampleCache>): Classification | null {
+    if (cache.background.sceneOf(s.element)) return null;
+    let found: Classification | null = null;
+    for (const record of sources.all()) {
+      if (!record.media || record.state !== "ready" || !record.media.isConnected) continue;
+      const over: Classification = { class: "B1", reason: "declared-source", sourceId: record.id };
+      if (overSource(s.rect, over, record.id, sources, cache).class === "B1") found = over;
+    }
+    return found;
   }
 
   /** The engine moved or scaled the element (D-79): its box is read again; its material, read at rest, is kept. */
@@ -1697,13 +1802,13 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     if (backendState === "failed") return css("backend-failed");
     if (backendState === "lost") return css("context-lost");
     if (backendState !== "ready") return css("backend-loading");
-    return { path: "layer", reason: "layer" };
+    return { path: "layer", reason: s.ahead ? "ahead" : "layer" };
   }
 
   function layerDemand(): boolean {
     for (const s of surfaces.values()) {
       const d = decide(s);
-      if (d.path === "layer" || d.reason === "backend-loading") return true;
+      if (d.path === "layer" || LOADING.test(d.reason)) return true;
     }
     return false;
   }
@@ -1885,6 +1990,26 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     };
   }
 
+  /** Shows the drawn layer of a surface, softly where people have watched the CSS material until now. */
+  function reveal(s: SurfaceRecord): void {
+    const { layer } = s;
+    if (!layer) return;
+    if (layer.suspended) resumeLayer(layer);
+    // A morph that differs from the surface's own shape hides the CSS material (it would show around it).
+    const own = s.shape === s.rest;
+    share(s, !own);
+    if (s.waited && own && s.motion.enabled && !s.motion.reduced) fadeIn(layer);
+    s.waited = false;
+  }
+
+  /** No member of the group is known to be on the screen: its layer waits for the first one. */
+  const hidden = (g: GroupRecord): boolean => g.members.every((m) => m.ahead);
+
+  function revealGroup(g: GroupRecord): void {
+    if (g.layer?.suspended) resumeLayer(g.layer);
+    for (const m of g.members) share(m, true);
+  }
+
   function draw(list: SurfaceRecord[], groupList: GroupRecord[] = []): void {
     if (!backend || (!list.length && !groupList.length)) return;
     const batch: BackendSurface[] = [];
@@ -1910,9 +2035,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
         s.renderedVersion = s.source?.version ?? -1;
       }
       for (const s of drawn) {
-        if (s.layer?.suspended) resumeLayer(s.layer);
-        // A morph that differs from the surface's own shape hides the CSS material (it would show around it).
-        share(s, s.shape !== s.rest);
+        if (!s.ahead) reveal(s);
       }
       for (const g of drawnGroups) {
         g.needsRender = false;
@@ -1921,8 +2044,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
           m.needsRender = false;
           m.renderedVersion = g.renderedVersion;
         }
-        if (g.layer?.suspended) resumeLayer(g.layer);
-        for (const m of g.members) share(m, true);
+        if (!hidden(g)) revealGroup(g);
       }
     } catch (error) {
       backendError = error instanceof Error ? error.message : String(error);
@@ -1937,10 +2059,11 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     if (stopped || !backend) return;
     const list: SurfaceRecord[] = [];
     for (const s of surfaces.values())
-      if (s.source === record && s.layer && !s.layer.suspended && s.path === "layer") list.push(s);
+      if (s.source === record && s.onScreen && s.layer && !s.layer.suspended && s.path === "layer") list.push(s);
     const groupList: GroupRecord[] = [];
     for (const g of groups.values())
-      if (g.layer && !g.layer.suspended && g.members[0]?.source === record) groupList.push(g);
+      if (g.layer && !g.layer.suspended && g.members[0]?.source === record && g.members.some((m) => m.onScreen))
+        groupList.push(g);
     const started = performance.now();
     draw(list, groupList);
     const drawn = [...list, ...groupList.flatMap((g) => g.members)];
@@ -2058,6 +2181,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     reclassifyUnder(pending.added);
     reclassifyUnder(pending.shown);
     pending.shown.clear();
+    followSources();
     const compare = pending.layout;
     pending.layout = false;
     let moved = false;
@@ -2084,12 +2208,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     for (const s of surfaces.values()) if (s.needsMeasure && s.shared) staleSurface(s);
 
     // Reads first: every measurement of the pass, then every write.
-    const viewport: Rect = {
-      x: 0,
-      y: 0,
-      width: doc.documentElement.clientWidth || view.innerWidth,
-      height: doc.documentElement.clientHeight || view.innerHeight,
-    };
+    const viewport = viewportRect();
     const cache = createSampleCache(prefix, viewport);
     const animations = new Map<Element, boolean>();
     const dpr = view.devicePixelRatio || 1;
@@ -2112,7 +2231,11 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       const decision = grouped.has(s) ? { path: "group" as const, reason: "group" } : decide(s);
       s.path = decision.path;
       s.pathReason = decision.reason;
-      if (decision.reason === "backend-loading") demandLayers = true;
+      if (LOADING.test(decision.reason)) {
+        // The backend is prepared while the picture loads, not after it.
+        demandLayers = true;
+        if (s.onScreen) s.waited = true;
+      }
       if (decision.path === "group") {
         // Drawn on the group's shared layer; its own layer (if any) goes.
         demandLayers = true;
@@ -2147,10 +2270,11 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
         s.needsRender = true;
       }
       if (placeLayer(s.layer, s.rect, s.scale, s.borderLeft, s.borderTop, s.dpr, s.pad)) s.needsRender = true;
-      if (s.needsRender || s.renderedVersion !== s.source?.version) render.push(s);
-      else if (s.layer.suspended) {
+      if (s.ahead) suspendLayer(s.layer);
+      if (s.needsRender || (s.onScreen && outdated(s))) render.push(s);
+      else if (s.layer.suspended && !s.ahead) {
         // Re-measured after an invalidation and nothing changed: the pixels are still valid.
-        resumeLayer(s.layer);
+        reveal(s);
         resumed = true;
       }
     }
@@ -2214,24 +2338,31 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       }
       noteLayerStyle(g.layer);
       if (placeLayerAt(g.layer, box, g.scale, first.dpr)) g.needsRender = true;
-      if (box.x !== g.rect.x || box.y !== g.rect.y || box.width !== g.rect.width || box.height !== g.rect.height)
-        g.needsRender = true;
       g.rect = box;
       // The layer's rectangle in source pixels, from the first member's mapping (all share the source and its fit).
       const r = first.region as SourceRegion;
       const ksx = r.width / Math.max(first.rect.width, 1e-6);
       const ksy = r.height / Math.max(first.rect.height, 1e-6);
-      g.region = {
+      const region: SourceRegion = {
         x: r.x + (box.x - first.rect.x) * ksx,
         y: r.y + (box.y - first.rect.y) * ksy,
         width: box.width * ksx,
         height: box.height * ksy,
       };
-      if (members.some((m) => m.needsRender) || g.renderedVersion !== first.source?.version) g.needsRender = true;
+      // Compared over the source: scrolling moves the box, and changes nothing that is drawn.
+      if (
+        !g.region ||
+        (["x", "y", "width", "height"] as const).some((k) => Math.abs(region[k] - (g.region?.[k] ?? 0)) > 1e-3)
+      )
+        g.needsRender = true;
+      g.region = region;
+      if (hidden(g)) suspendGroup(g, false);
+      const seen = members.some((m) => m.onScreen);
+      if (members.some((m) => m.needsRender) || (seen && g.renderedVersion !== first.source?.version))
+        g.needsRender = true;
       if (g.needsRender) renderGroups.push(g);
-      else if (g.layer.suspended) {
-        resumeLayer(g.layer);
-        for (const m of members) share(m, true);
+      else if (g.layer.suspended && !hidden(g)) {
+        revealGroup(g);
         resumed = true;
       }
     }
@@ -2239,8 +2370,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     else if (backendState === "loading")
       disposeBackend(); // nothing was ready yet: cancel instead of waiting
     else scheduleRelease();
-    for (const s of render) if (s.layer?.suspended) resumed = true;
-    for (const g of renderGroups) if (g.layer?.suspended) resumed = true;
+    for (const s of render) if (s.layer?.suspended && !s.ahead) resumed = true;
+    for (const g of renderGroups) if (g.layer?.suspended && !hidden(g)) resumed = true;
     draw(render, renderGroups);
     // After layers were shown again, look once more in the next frame: a change made later in this frame (by an
     // animation frame callback that runs after this one) is then measured before that frame is painted, instead
@@ -2253,7 +2384,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
       let wanted = false;
       if (!doc.hidden && !paused)
         for (const s of surfaces.values())
-          if (s.source === record && (s.path === "layer" || s.path === "group")) wanted = true;
+          if (s.source === record && s.onScreen && (s.path === "layer" || s.path === "group")) wanted = true;
       sources.setFramesWanted(record, wanted);
     }
 
@@ -2295,16 +2426,30 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   const scrollSettled = (): void => {
     if (scrollTimer !== null) view.clearTimeout(scrollTimer);
     scrollTimer = null;
-    // Layered surfaces scroll with their source; only the others can see different content now.
-    for (const s of surfaces.values()) if (s.path !== "layer") s.needsMeasure = true;
+    // Layered surfaces scroll with their source; only the others can see different content now, and those of which no
+    // more than a part was sampled.
+    for (const s of surfaces.values())
+      if ((s.path !== "layer" && s.path !== "group") || (s.partial && !s.ahead)) s.needsMeasure = true;
     schedule();
   };
   const onScroll = (event: Event): void => {
     const target = event.target;
+    const viewport = viewportRect();
     let affected = false;
     for (const s of surfaces.values()) {
-      if (s.needsMeasure || s.classification?.reason !== "background-source") continue;
+      if (s.needsMeasure) continue;
+      const late = !s.onScreen && s.visible && (waits(s) || outdated(s));
+      if (!late && s.classification?.reason !== "background-source") continue;
       if (isElement(target) && !containsFlat(target, s.element)) continue;
+      if (late) {
+        // It comes onto the screen: it is sampled, or drawn again, in this frame and not after the scroll.
+        const seen = intersect(toRect(s.element.getBoundingClientRect()), viewport);
+        if (!(seen.width > 0 && seen.height > 0)) continue;
+        s.onScreen = true;
+        if (waits(s)) s.needsMeasure = true;
+        affected = true;
+        continue;
+      }
       // The source and surface move together, but a viewport or scroll clip can narrow the visible crop.
       staleSurface(s);
       affected = true;
