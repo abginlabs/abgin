@@ -119,6 +119,29 @@ test("a drag to an edge offers a half, and a drag away gives the size back", asy
   await expect.poll(async () => (await place(page, "notes")).width).toBe(300);
 });
 
+test("two halves share their edge: the other follows a pull to the end", async ({ page }) => {
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60) + WINDOW("mail", "Mail", 400, 100)), OPTIONS);
+  await page.evaluate(async () => {
+    const { setZone } = await import("@abgin/move/window");
+    const at = (name: string): HTMLElement =>
+      document.querySelector<HTMLElement>(`[data-move="${name}"]`) ?? document.body;
+    setZone(at("notes"), "start");
+    setZone(at("mail"), "end");
+  });
+  await expect(win(page)).not.toHaveAttribute("data-move-zoning");
+  await expect(win(page, "mail")).not.toHaveAttribute("data-move-zoning");
+  await still(page, "notes");
+  await still(page, "mail");
+  // Two halves of the 800 pixels, with the gap of 8 between them.
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(396);
+  // The pull ends at once, with no frame to spare: WebKit may not have told the other half a thing yet.
+  await drag(page, await middle(win(page, "mail").locator('[data-move-grip="start"]')), 80, 0, { steps: 4 });
+  await expect.poll(async () => (await place(page, "mail")).width).toBe(316);
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(476);
+  expect(await zoneOf(page)).toBe("start");
+  expect(await zoneOf(page, "mail")).toBe("end");
+});
+
 test("minimize goes to the dock and back, and undo says what it undid", async ({ page }) => {
   await desk(page, DESK(WINDOW("notes", "Notes", 100, 60) + WINDOW("mail", "Mail", 400, 100)), OPTIONS);
   await win(page).getByRole("button", { name: "Minimize Notes" }).click();
