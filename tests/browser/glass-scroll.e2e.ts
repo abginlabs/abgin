@@ -28,8 +28,11 @@ interface Seen {
   off: number;
 }
 
-async function start(page: Page): Promise<void> {
-  await glassPage(page, `<style>[data-glass-group] { display: flex; gap: 12px }</style>${PAGE}`);
+async function start(page: Page, room = 0): Promise<void> {
+  await glassPage(
+    page,
+    `<style>[data-glass-group] { display: flex; gap: 12px }</style><div style="height: ${String(room)}px"></div>${PAGE}`,
+  );
   await page.evaluate(async () => {
     const h = await import("glass-harness");
     const { startGlass } = await import("@abgin/glass");
@@ -93,13 +96,17 @@ async function glide(page: Page, distance: number): Promise<void> {
 
 test("glass is there when it scrolls onto the screen, and still there on the way back", async ({ page }) => {
   const errors = pageErrors(page);
-  await start(page);
+  // Room above the first glass, and two glides each way, both longer than the screen: a slow machine draws only a few
+  // frames of a scroll, and each glass has to be seen in more of them than the two that may be plain.
+  await start(page, 300);
   const down = await watch(page);
-  await glide(page, 3000);
+  await glide(page, 1650);
+  await glide(page, 1650);
   const first = await down();
   await page.waitForTimeout(400);
   const up = await watch(page);
-  await glide(page, -3000);
+  await glide(page, -1650);
+  await glide(page, -1650);
   const back = await up();
   test.info().annotations.push({ type: "scroll", description: JSON.stringify({ first, back }) });
   for (const seen of [first, back])

@@ -1166,6 +1166,10 @@ body {
   #surprise {
     padding-inline: 0.5rem;
   }
+  /* Room for a wide font, such as DejaVu Sans on many a Linux machine. */
+  .g-top .btn-copy {
+    padding-inline: 0.75rem;
+  }
   .g-main {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto minmax(0, 1fr);

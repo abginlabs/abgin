@@ -117,8 +117,11 @@ test("behaviors work in the preview: menus, dialogs, tabs, tooltips, and toasts,
   page,
 }) => {
   const errors = await openPage(page, "#dropdown");
+  // The page also shows a tooltip-open, which stays open beside its button.
   const open = (): Promise<string> =>
-    page.evaluate(() => [...document.querySelectorAll(":popover-open, dialog[open]")].map((el) => el.id).join());
+    page.evaluate(() =>
+      [...document.querySelectorAll(":popover-open:not(.tooltip-open), dialog[open]")].map((el) => el.id).join(),
+    );
   await page.selectOption("#placement", "block-start end");
   await page.locator("#specimen .btn").focus();
   await page.keyboard.press("ArrowDown");

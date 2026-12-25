@@ -459,7 +459,11 @@ test("cuts no button at any width", async ({ page }) => {
       page.evaluate(() =>
         ["html", ".g-top", ".g-around", ".g-styles", ".g-under", ".g-code-top"].filter((name) => {
           const bar = document.querySelector(name);
-          return bar && bar.scrollWidth > bar.clientWidth;
+          if (!bar) return false;
+          // The top bar keeps its edge free too; only Firefox counts that edge in scrollWidth.
+          const end = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingInlineEnd);
+          const over = name === ".g-top" && bar.lastElementChild!.getBoundingClientRect().right > end + 0.5;
+          return over || bar.scrollWidth > bar.clientWidth;
         }),
       );
     await expect.poll(cut, `${String(width)} pixels wide`).toEqual([]);

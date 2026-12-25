@@ -32,7 +32,8 @@
       direction: ltr;
       font-size: calc(var(--ab-private-flap) * 0.9);
       letter-spacing: 0;
-      line-height: var(--ab-private-high);
+      /* A little lower than its column: a line that is higher by a rounding makes Safari leave a flap empty. */
+      line-height: calc(var(--ab-private-high) - 1px);
       text-align: center;
       white-space: normal;
       word-break: break-all;
