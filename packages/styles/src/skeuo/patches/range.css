@@ -14,15 +14,16 @@
     --ab-range-track-size: max(4px, calc(var(--ab-range-size) * 0.3));
     /* Room for the tall cap and the ticks round the groove. */
     block-size: max(calc(var(--sk-cap-long) + 4px), var(--ab-range-target));
-    /* The ticks: from the middle of the cap at one end to its middle at the other, a tick at every tenth. */
+    /* The ticks: from the middle of the cap at one end to its middle at the other, a tick at every tenth. One tick
+       tiled a tenth apart, as Firefox drops thin lines from a repeating gradient. */
     --ab-range-face:
-      repeating-linear-gradient(90deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10)),
-      repeating-linear-gradient(90deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10));
-    background-size: calc(100% - var(--sk-cap-short) + 1px) calc(var(--ab-range-size) * 0.28);
+      linear-gradient(90deg, var(--sk-tick) 0 1px, transparent 1px),
+      linear-gradient(90deg, var(--sk-tick) 0 1px, transparent 1px);
+    background-size: calc((100% - var(--sk-cap-short)) / 10) calc(var(--ab-range-size) * 0.28);
     background-position:
-      50% calc(50% - var(--ab-range-track-size) / 2 - var(--ab-range-size) * 0.32),
-      50% calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32);
-    background-repeat: no-repeat;
+      calc(var(--sk-cap-short) / 2 - 0.5px) calc(50% - var(--ab-range-track-size) / 2 - var(--ab-range-size) * 0.32),
+      calc(var(--sk-cap-short) / 2 - 0.5px) calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32);
+    background-repeat: repeat-x;
   }
   [data-style="skeuo"] .range::-webkit-slider-runnable-track {
     --ab-range-track-depth: var(--sk-sink-sm);
@@ -83,12 +84,15 @@
      cap lies across it with its line level, as the turned writing mode lays it. The ticks and the lit line turn here. */
   [data-style="skeuo"] .range-vertical {
     --ab-range-face:
-      repeating-linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10)),
-      repeating-linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px calc((100% - 1px) / 10));
-    background-size: calc(var(--ab-range-size) * 0.28) calc(100% - var(--sk-cap-short) + 1px);
+      linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px),
+      linear-gradient(0deg, var(--sk-tick) 0 1px, transparent 1px);
+    background-size: calc(var(--ab-range-size) * 0.28) calc((100% - var(--sk-cap-short)) / 10);
     background-position:
-      calc(50% - var(--ab-range-track-size) / 2 - var(--ab-range-size) * 0.32) 50%,
-      calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32) 50%;
+      calc(50% - var(--ab-range-track-size) / 2 - var(--ab-range-size) * 0.32)
+        calc(100% - var(--sk-cap-short) / 2 + 0.5px),
+      calc(50% + var(--ab-range-track-size) / 2 + var(--ab-range-size) * 0.32)
+        calc(100% - var(--sk-cap-short) / 2 + 0.5px);
+    background-repeat: repeat-y;
   }
   [data-style="skeuo"] .range-vertical::-webkit-slider-thumb {
     border-image: linear-gradient(0deg, var(--sk-tone) 50%, transparent 0) 1 0 / 100vw calc(50% - var(--sk-fill) / 2) /

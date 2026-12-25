@@ -104,13 +104,15 @@
     );
     max-inline-size: 100%;
     block-size: var(--ab-code-entry-height);
-    background: repeating-linear-gradient(
+    /* One line under each box: a tile a box and a gap wide, repeated, as Firefox drops lines from a repeating
+       gradient. */
+    background: linear-gradient(
         90deg,
         var(--ab-private-code-entry-under, var(--ab-code-entry-text, var(--ab-field-rule, transparent))) 0
           var(--ab-code-entry-box),
-        transparent 0 var(--ab-private-code-entry-pitch)
+        transparent var(--ab-code-entry-box)
       )
-      0 100% / 100% calc(var(--ab-field-line, 0) * var(--ab-border-width)) no-repeat;
+      0 100% / var(--ab-private-code-entry-pitch) calc(var(--ab-field-line, 0) * var(--ab-border-width)) repeat-x;
     /* A code reads left to right in every language, as digits do. */
     direction: ltr;
     vertical-align: middle;
@@ -218,19 +220,19 @@
   .code-entry:where([data-abgin-code-entry][data-groups="3 3"], [data-abgin-code-entry][data-groups="4 4"]) {
     background-image:
       linear-gradient(var(--ab-color-muted), var(--ab-color-muted)),
-      repeating-linear-gradient(
+      linear-gradient(
         90deg,
         var(--ab-private-code-entry-under, var(--ab-code-entry-text, var(--ab-field-rule, transparent))) 0
           var(--ab-code-entry-box),
-        transparent 0 var(--ab-private-code-entry-pitch)
+        transparent var(--ab-code-entry-box)
       );
     background-position:
       calc(var(--ab-private-code-entry-pitch) * var(--ab-private-code-entry-dash) + var(--ab-code-entry-box) * 0.3) 50%,
       0 100%;
     background-size:
       calc(var(--ab-code-entry-box) * 0.4) calc(var(--ab-border-width) * 2),
-      100% calc(var(--ab-field-line, 0) * var(--ab-border-width));
-    background-repeat: no-repeat;
+      var(--ab-private-code-entry-pitch) calc(var(--ab-field-line, 0) * var(--ab-border-width));
+    background-repeat: no-repeat, repeat-x;
   }
 
   /* The hidden box the others are copied from. */
