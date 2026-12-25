@@ -15,7 +15,7 @@ body {
     var(--ab-color-base-200);
   --g-line: var(--ab-border-width, 1px) solid var(--ab-color-separator);
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
   block-size: 100dvh;
   background: var(--ab-color-base-100);
   color: var(--ab-color-base-content);
@@ -163,11 +163,13 @@ body {
 /* ---- The preview ---- */
 .g-show {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto minmax(9rem, 1fr);
   min-inline-size: 0;
   min-block-size: 0;
 }
 .g-around {
+  container: g-around / inline-size;
   display: flex;
   align-items: center;
   gap: var(--ab-gap-related);
@@ -185,11 +187,28 @@ body {
   margin: 0;
 }
 .g-around .select {
-  inline-size: 9rem;
+  inline-size: 7.5rem;
   flex: none;
 }
 #page-style {
   display: none;
+}
+/* Without room for the six styles side by side, a list has them. */
+@container g-around (inline-size < 43rem) {
+  .g-styles {
+    display: none;
+  }
+  #page-style {
+    display: block;
+  }
+  .g-around .select {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+    max-inline-size: 12rem;
+  }
+  #mode {
+    margin-inline-start: auto;
+  }
 }
 .g-around .btn {
   flex: none;
@@ -313,7 +332,9 @@ body {
 
 /* ---- The code ---- */
 .g-code {
+  container: g-code / inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   min-block-size: 0;
   margin: 0 var(--ab-gap-group) var(--ab-gap-group);
@@ -336,6 +357,12 @@ body {
 .g-code-top .btn {
   flex: none;
   white-space: nowrap;
+}
+/* "Paste a widget" is the icon alone; its name stays for a screen reader. */
+@container g-code (inline-size < 30rem) {
+  .g-wide {
+    display: none;
+  }
 }
 .g-code-note {
   flex: 1 1 0;
@@ -1043,20 +1070,6 @@ body {
   display: none;
 }
 @media (max-width: 74.99rem) {
-  .g-styles {
-    display: none;
-  }
-  #page-style {
-    display: block;
-  }
-  .g-around .select {
-    flex: 1 1 6rem;
-    min-inline-size: 0;
-    max-inline-size: 12rem;
-  }
-  #mode {
-    margin-inline-start: auto;
-  }
   .g-panel-tabs {
     display: none;
   }
@@ -1113,10 +1126,11 @@ body {
     display: none;
   }
   .g-top {
-    gap: var(--ab-gap-related);
+    gap: var(--ab-gap-tight);
   }
   .g-top h1 {
-    font-size: var(--ab-text-md);
+    font-size: var(--ab-text-sm);
+    overflow-wrap: normal;
   }
   .g-tools {
     gap: 0;
@@ -1165,6 +1179,7 @@ body {
   }
   .g-under {
     grid-area: under;
+    gap: var(--ab-gap-related);
     padding-block: var(--ab-gap-tight);
   }
   #about {

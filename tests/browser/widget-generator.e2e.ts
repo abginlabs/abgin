@@ -10,6 +10,9 @@ import { DRAWINGS } from "../../apps/playground/src/widget-drawings.ts";
 import { ABOUTS, type WidgetName } from "../../packages/widgets/about/index.ts";
 import { pageErrors } from "./helpers.ts";
 
+// Wide enough for the six styles side by side.
+test.use({ viewport: { width: 1440, height: 900 } });
+
 const PAGE = "/apps/playground/dist/widget-generator.html";
 const NAMES = Object.keys(ABOUTS) as WidgetName[];
 const titleOf = (name: WidgetName): string => ABOUTS[name].title;
@@ -396,6 +399,21 @@ test("fits a phone, one thing at a time under the preview", async ({ page }) => 
   await expect(page.locator("#panel-tabs input:checked")).toHaveValue("look");
   await expect(page.locator("#panel")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("cuts no button at any width", async ({ page }) => {
+  await open(page);
+  for (const width of [1600, 1366, 1280, 1200, 1024, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cut = (): Promise<string[]> =>
+      page.evaluate(() =>
+        ["html", ".g-top", ".g-around", ".g-styles", ".g-under", ".g-code-top"].filter((name) => {
+          const bar = document.querySelector(name);
+          return bar && bar.scrollWidth > bar.clientWidth;
+        }),
+      );
+    await expect.poll(cut, `${String(width)} pixels wide`).toEqual([]);
+  }
 });
 
 for (const style of ["standard", "glass", "clay", "jelly", "skeuo", "neumorphism"])
