@@ -312,10 +312,11 @@
       /* Very pale colors turn deep on a dark page. The middle tones, where neither white nor black reads well, move
          a little: darker for white text, lighter for dark text. Greens and teals look brighter than their number says,
          so they go a step deeper. A glossy material asks for a little more room with --ab-widget-room. Text keeps 4.5:1
-         and a line 3:1 all around the color circle (tests/browser/widgets.e2e.ts). */
+         and a line 3:1 all around the color circle (tests/browser/widgets.e2e.ts). The hue is turned into radians by
+         its number: with `* 1deg` some versions of Safari take the degrees for radians. */
       --ab-private-widget-pale: var(--ab-private-dark, 0) * clamp(0, (l - 0.9) * 999, 1);
       --ab-private-widget-light: clamp(0, (l - 0.64) * 999, 1);
-      --ab-private-widget-green: max(0, cos((h - 175) * 1deg)) * min(1, c * 8);
+      --ab-private-widget-green: max(0, cos((h - 175) * 0.0174533)) * min(1, c * 8);
       --ab-private-widget-base: oklch(
         from var(--ab-private-widget-from) l min(c, 0.21 - 0.1 * var(--ab-private-widget-green)) h
       );
