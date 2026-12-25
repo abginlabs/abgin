@@ -41,7 +41,8 @@
     min-inline-size: 0;
     padding-inline: calc(var(--ab-space) * 1);
     text-align: center;
-    overflow-wrap: anywhere;
+    /* A name keeps its words whole: one a little wider than its step stays centered under the circle. */
+    overflow-wrap: break-word;
   }
 
   /* The number in a circle: an outline for a step to come, the color for the current one, a check for a done one. */
