@@ -4,7 +4,7 @@
   [data-style="clay"] .accordion {
     --ab-accordion-radius: min(
       calc(var(--ab-radius-container) * 0.8),
-      calc(var(--ab-space) * 4 / var(--ab-private-corner-room))
+      calc(var(--ab-accordion-padding-inline) / var(--ab-private-corner-room))
     );
   }
 }

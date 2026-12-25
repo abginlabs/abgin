@@ -2,7 +2,10 @@
 
 @layer abgin.design {
   [data-style="neumorphism"] .accordion {
-    --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-accordion-radius: min(
+      calc(var(--ab-radius-container) * 0.8),
+      calc(var(--ab-accordion-padding-inline) / var(--ab-private-corner-room))
+    );
   }
   @media not (forced-colors: active) {
     [data-style="neumorphism"] .accordion-item:not(:first-child) {

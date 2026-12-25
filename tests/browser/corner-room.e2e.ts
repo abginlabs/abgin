@@ -50,7 +50,7 @@ const BOXES = `
   <div class="context-menu" data-box>${menu}</div>
   <ul class="combobox-list" role="listbox" data-box>${rows.map((row) => `<li class="combobox-option" role="option">${row}</li>`).join("")}</ul>
   <div class="command" data-box><div class="command-list"><ul class="command-group">${rows.map((row) => `<li><button type="button" class="command-item">${row}</button></li>`).join("")}</ul></div></div>
-  ${each((size) => `<div class="accordion accordion-${size}" data-box><details><summary>Delivery</summary><p>Two days.</p></details><details><summary>Returns</summary><p>Two weeks.</p></details></div>`)}
+  ${each((size) => `<div class="accordion accordion-${size}" data-box><details class="accordion-item"><summary>Delivery</summary><p>Two days.</p></details><details class="accordion-item"><summary>Returns</summary><p>Two weeks.</p></details></div>`)}
   ${each((size) => `<div class="alert alert-${size}" data-box>${icon}<span>Your changes are saved.</span></div>`)}
   ${each((size) => `<div class="toast toast-${size}" data-box><div class="toast-body"><strong>Saved</strong><p>The draft is saved.</p></div></div>`)}
   ${each((size) => `<div class="table-scroll" data-box><table class="table table-${size}"><thead><tr><th>Name</th><th>City</th></tr></thead><tbody><tr><td>Sara</td><td>Tehran</td></tr></tbody></table></div>`)}

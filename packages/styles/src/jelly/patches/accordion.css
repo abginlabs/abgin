@@ -2,6 +2,9 @@
 
 @layer abgin.design {
   [data-style="jelly"] .accordion {
-    --ab-accordion-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-accordion-radius: min(
+      calc(var(--ab-radius-container) * 0.8),
+      calc(var(--ab-accordion-padding-inline) / var(--ab-private-corner-room))
+    );
   }
 }
