@@ -1,0 +1,65 @@
+/* Memo: a few words to yourself, on ruled paper under a colored strip with the title. It shows whole lines only.
+
+   To change it, set on the widget:
+     --ab-memo-color   the strip
+     --ab-memo-ink     the title on it */
+@layer abgin.components {
+  .widget-memo {
+    .widget-title {
+      --ab-private-memo-out: calc(-1 * (var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6));
+      overflow: hidden;
+      margin: var(--ab-private-memo-out) var(--ab-private-memo-out) 0;
+      padding: calc(var(--ab-inset) * 0.75 + var(--ab-widget-lip, 0px) * 0.6) calc(-1 * var(--ab-private-memo-out))
+        calc(var(--ab-inset) * 0.5);
+      background: var(
+        --ab-memo-color,
+        var(--ab-widget-plate, linear-gradient(in oklab, oklch(87% 0.15 92), oklch(82% 0.16 82)))
+      );
+      color: var(--ab-memo-ink, oklch(26% 0.06 75));
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    &[data-theme="tint"] .widget-title {
+      color: var(--ab-memo-ink, inherit);
+    }
+
+    /* The text runs on in a second column, outside: so no line is ever cut in half. */
+    .widget-text {
+      --ab-private-memo-line: 1.5rem;
+      flex: 1 1 0;
+      overflow: hidden;
+      min-block-size: 0;
+      column-gap: var(--ab-gap-section);
+      column-width: 100cqi;
+      column-fill: auto;
+      background: repeating-linear-gradient(
+        transparent 0 calc(var(--ab-private-memo-line) - 1px),
+        var(--ab-color-separator) 0 var(--ab-private-memo-line)
+      );
+      line-height: var(--ab-private-memo-line);
+    }
+
+    .widget-note {
+      margin: 0;
+      font-size: var(--ab-text-xs);
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-note {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-text {
+        --ab-private-memo-line: 1.75rem;
+        font-size: var(--ab-text-md);
+      }
+    }
+
+    &[data-state="loading"] .widget-text {
+      color: transparent;
+    }
+  }
+}

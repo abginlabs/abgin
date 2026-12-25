@@ -1,0 +1,96 @@
+/* Countdown: the time left until something. The numbers are Abgin's countdown, whose script turns the digits. Small shows
+   the two biggest units, medium all of them in a row, and large in two rows. */
+@layer abgin.components {
+  .widget-countdown {
+    .countdown {
+      --ab-countdown-fill: var(
+        --ab-widget-plate,
+        color-mix(in oklab, var(--ab-color-primary) 9%, var(--ab-color-base-100))
+      );
+      --ab-countdown-edge: transparent;
+      flex: 1;
+      flex-wrap: nowrap;
+      align-content: center;
+      align-items: center;
+      gap: var(--ab-gap-related);
+      min-block-size: 0;
+    }
+
+    .countdown-unit {
+      flex: 1 1 0;
+    }
+
+    .countdown-value {
+      --ab-private-countdown-tile: 0;
+      --ab-countdown-size: clamp(1.25rem, 15cqi, 1.75rem);
+      inline-size: 100%;
+      padding-inline: 0;
+      font-weight: var(--ab-weight-bold);
+    }
+
+    /* A shadow or a light around a tile would wash out the words beside it, on a color. */
+    &[data-theme="tint"] .countdown-value {
+      --ab-countdown-depth: none !important;
+    }
+
+    /* Words stay over the shadow of the tiles beside them. */
+    :is(.widget-title, .widget-note, .countdown-label) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-label {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    .widget-note {
+      display: block;
+      overflow: hidden;
+      margin: 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .countdown-value {
+        --ab-countdown-size: 1.375rem;
+        padding-block: var(--ab-gap-tight);
+      }
+
+      .countdown-unit:nth-child(n + 3) {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .countdown-value {
+        --ab-countdown-size: clamp(1.25rem, 8cqi, 2.25rem);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .countdown {
+        display: grid;
+        grid-template: 1fr 1fr / 1fr 1fr;
+        align-content: normal;
+        align-items: stretch;
+        margin-block: var(--ab-gap-related);
+      }
+
+      .countdown-value {
+        --ab-countdown-size: 16cqi;
+        flex: 1;
+        align-items: center;
+      }
+    }
+
+    &[data-state="loading"] .countdown-value {
+      color: transparent;
+    }
+
+    &[data-state="loading"] .countdown-label {
+      visibility: hidden;
+    }
+  }
+}

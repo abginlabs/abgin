@@ -21,12 +21,30 @@ home screen. `@abgin/widgets` brings them to admin panels and web apps.
 | [Ranking](ranking.md) | The first ones of something, each on a bar | |
 | [Gauge](gauge.md) | Where a value stands between two ends | `meter.css` |
 | [Rings](rings.md) | Up to three goals in one picture | `meter.css` |
-| [Analog clock](analog-clock.md) | The time here or in another city. The only one with a script of its own | |
+| [Checklist](checklist.md) | What is left to do, with a box to tick | `checkbox.css` |
+| [Activity](activity.md) | Who did what, the newest first | `timeline.css` |
+| [Inbox](inbox.md) | Messages or approvals that wait for an answer | `list.css`, `avatar.css` |
+| [Alert](alert.md) | The one thing that needs people now, with its button | `button.css` |
+| [Tracker](tracker.md) | Where an order or a deploy is on its way | `steps.css` |
+| [Levels](levels.md) | How full several things are, such as batteries | `meter.css` |
+| [Month](month.md) | The month, with a dot under busy days. It has a script | `calendar.css` and its script |
+| [Analog clock](analog-clock.md) | The time here or in another city, with hands. It has a script | |
+| [Digital clock](digital-clock.md) | The time in big type. It has a script | |
+| [World clocks](world-clocks.md) | The time in several cities, and whether it is night there. It has a script | |
+| [Countdown](countdown.md) | The time left until something | `countdown.css` and its script |
+| [Player](player.md) | What is playing now, and the buttons | `button.css`, `progress.css` |
+| [Photo](photo.md) | One picture from edge to edge | |
+| [Story](story.md) | A piece of news with its picture | |
+| [Memo](memo.md) | A few words to yourself, on ruled paper | |
+| [Sun and moon](sun-moon.md) | The sun on its way through the day. It has a script | |
+| [Quick actions](quick-actions.md) | The things people do most, one press away | `tile.css` |
+| [Switches](switches.md) | Things to turn on and off | `toggle.css` |
+| [People](people.md) | A team, and who is here now | `avatar.css`, `indicator.css` |
 
 The stylesheets are only for you if you load Abgin's CSS by component. `@abgin/css` has all of them.
 
-Four of them have a [chart](../components/chart.md) inside. Abgin draws it with a script from `@abgin/ui`. If your app
-calls `autoInit()`, it runs already.
+The charts, the calendar and the countdown inside a widget are Abgin's own, and scripts from `@abgin/ui` draw them. If your
+app calls `autoInit()`, they run already.
 
 A widget is design only. It shows what your page puts in it, and it doesn't fetch data. For a grid, use the one you
 have, such as Tailwind's.

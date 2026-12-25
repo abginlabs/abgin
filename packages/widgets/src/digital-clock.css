@@ -1,0 +1,97 @@
+/* Digital clock: the time in big type. Small and large put the hours over the minutes, medium writes them in one line.
+   digital-clock.ts writes the time and the date in the language of the page.
+
+   To change it, set on the widget:
+     --ab-clock-minute   the color of the minutes */
+@layer abgin.components {
+  .widget-digital-clock {
+    .widget-value {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-content: center;
+      column-gap: var(--ab-gap-tight);
+      font-size: calc((100cqmin - 2 * var(--ab-inset)) * 0.45);
+      font-weight: var(--ab-weight-bold);
+      letter-spacing: -0.05em;
+      line-height: 0.86;
+      /* The hour comes first in every language. */
+      direction: ltr;
+    }
+
+    .widget-value b {
+      grid-column: 1;
+      font-weight: inherit;
+    }
+
+    .widget-value b + b,
+    .widget-value i + b {
+      color: var(--ab-clock-minute, color-mix(in oklab, var(--ab-color-base-content) 30%, var(--ab-color-primary)));
+    }
+
+    .widget-value i {
+      display: none;
+      font-style: normal;
+      translate: 0 -0.06em;
+    }
+
+    /* Before or after noon, beside the hours. */
+    .widget-value small {
+      grid-area: 1 / 2;
+      align-self: start;
+      font-size: max(var(--ab-text-xs), 0.2em);
+      font-weight: var(--ab-weight-semibold);
+      letter-spacing: 0;
+      line-height: 1.6;
+    }
+
+    @container ab-widget ((inline-size < 17rem) or (block-size >= 17rem)) {
+      .widget-value {
+        flex: 1;
+      }
+
+      /* The date fills the corner beside the minutes. */
+      .widget-body > .widget-note {
+        position: absolute;
+        inset-block-end: var(--ab-inset);
+        inset-inline-end: var(--ab-inset);
+        margin: 0;
+        text-align: end;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body > .widget-note {
+        font-size: var(--ab-text-xs);
+        max-inline-size: 3rem;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-note {
+        font-size: var(--ab-text-md);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body > .widget-value {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        font-size: min(25cqi, 56cqb);
+      }
+
+      .widget-value i {
+        display: block;
+      }
+
+      .widget-value small {
+        margin-inline-start: var(--ab-gap-related);
+      }
+    }
+
+    &[data-state="loading"] .widget-value {
+      align-self: start;
+    }
+  }
+}

@@ -1,0 +1,128 @@
+/* Switches: things to turn on and off, such as the lights of an office or the features of a site. Each row is a label
+   around Abgin's toggle, so the whole row turns it. The sign of a row fills with the color while it is on. */
+@layer abgin.components {
+  .widget-switches {
+    .widget-rows > * {
+      display: grid;
+    }
+
+    .widget-rows label {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      cursor: pointer;
+    }
+
+    .widget-sign {
+      display: grid;
+      grid-area: 1 / 1 / 3;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: var(--ab-radius-pill);
+      background: color-mix(in oklab, var(--ab-color-base-content) 9%, var(--ab-color-base-100));
+      color: var(--ab-widget-quiet);
+      transition:
+        background-color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard),
+        color calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
+    }
+
+    .widget-sign svg {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+
+    label:has(:checked) .widget-sign {
+      background: var(--ab-color-primary);
+      color: var(--ab-color-primary-content);
+    }
+
+    :is(b, small) {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .widget-rows b {
+      grid-area: 1 / 2 / 3;
+      font-weight: var(--ab-weight-medium);
+    }
+
+    .widget-rows small {
+      display: none;
+      grid-area: 2 / 2;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    .toggle {
+      grid-area: 1 / 3 / 3;
+    }
+
+    /* On a color, some styles draw a switch that is off as a dent, too soft to find. */
+    &[data-theme="tint"] .toggle:not(:checked, :focus-visible) {
+      outline: 1.5px solid var(--ab-widget-line);
+      outline-offset: -1.5px;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-sign {
+        display: none;
+      }
+
+      .widget-rows > * {
+        min-block-size: 1.75rem;
+      }
+
+      .widget-rows label {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .widget-rows b {
+        grid-column: 1;
+      }
+
+      .toggle {
+        grid-column: 2;
+      }
+    }
+
+    /* Medium: two beside each other. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-rows {
+        flex-flow: row wrap;
+        align-content: stretch;
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-rows > * {
+        inline-size: calc(50% - var(--ab-gap-group) / 2);
+        flex: 0 0 auto;
+        block-size: 50%;
+      }
+
+      .widget-rows > :nth-child(n + 5) {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows > * {
+        min-block-size: 2.75rem;
+      }
+
+      .widget-rows label {
+        align-content: center;
+      }
+
+      .widget-rows small {
+        display: block;
+      }
+
+      .widget-rows b:has(+ small) {
+        grid-row-end: 2;
+      }
+    }
+  }
+}

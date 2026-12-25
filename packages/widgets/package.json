@@ -33,6 +33,22 @@
       "types": "./dist/analog-clock.d.ts",
       "default": "./dist/analog-clock.js"
     },
+    "./digital-clock": {
+      "types": "./dist/digital-clock.d.ts",
+      "default": "./dist/digital-clock.js"
+    },
+    "./month": {
+      "types": "./dist/month.d.ts",
+      "default": "./dist/month.js"
+    },
+    "./sun-moon": {
+      "types": "./dist/sun-moon.d.ts",
+      "default": "./dist/sun-moon.js"
+    },
+    "./world-clocks": {
+      "types": "./dist/world-clocks.d.ts",
+      "default": "./dist/world-clocks.js"
+    },
     "./*.css": "./dist/*.css",
     "./package.json": "./package.json"
   },

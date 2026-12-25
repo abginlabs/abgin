@@ -1,0 +1,116 @@
+/* Tracker: where an order, a deploy or a request is on its way. The way is Abgin's steps: the one with aria-current="step"
+   is now, and those before it are done. Medium names them, and large adds what else there is to know. */
+@layer abgin.components {
+  .widget-tracker {
+    .widget-body > .widget-value {
+      flex: none;
+      overflow: hidden;
+      font-size: clamp(1.25rem, 7.5cqi, 1.75rem);
+      letter-spacing: -0.02em;
+      text-overflow: ellipsis;
+    }
+
+    .widget-note {
+      margin: 0;
+    }
+
+    .steps {
+      --ab-steps-marker: 1.5rem;
+      --ab-steps-font-size: var(--ab-text-xs);
+      margin-block-start: auto;
+      margin-inline: calc(var(--ab-gap-related) * -1);
+      color: var(--ab-widget-quiet);
+    }
+
+    .steps > li {
+      padding-inline: 0;
+    }
+
+    /* Small: the marks alone. The words stay for a screen reader. */
+    @container ab-widget (inline-size < 17rem) {
+      .steps {
+        --ab-steps-marker: 1.25rem;
+        --ab-steps-gap: var(--ab-gap-tight);
+        display: flex;
+        margin-inline: 0;
+      }
+
+      .steps > li {
+        flex: 1;
+        align-items: start;
+        gap: 0;
+        font-size: 0;
+      }
+
+      .steps > li:last-child {
+        flex: none;
+      }
+
+      .steps > li::before {
+        font-size: var(--ab-text-min);
+      }
+
+      .steps > li:not(:last-child)::after {
+        inset-inline-start: calc(var(--ab-steps-marker) + var(--ab-steps-gap));
+      }
+    }
+
+    /* Medium: when it comes stands across from what it is. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-body > .widget-value,
+      .steps {
+        grid-column: 1 / -1;
+      }
+
+      .widget-note {
+        grid-area: 1 / 2;
+      }
+
+      .steps {
+        align-self: end;
+        margin-block-start: 0;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .steps {
+        --ab-steps-marker: 2rem;
+        margin-block: var(--ab-gap-section) var(--ab-gap-group);
+      }
+
+      .widget-rows > * {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ab-gap-related);
+        border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+      }
+
+      .widget-rows span {
+        color: var(--ab-widget-quiet);
+      }
+
+      .widget-rows b {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-weight: var(--ab-weight-semibold);
+      }
+    }
+
+    &[data-state="loading"] .steps {
+      border-radius: var(--ab-radius-indicator);
+      background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+    }
+
+    &[data-state="loading"] .steps > li {
+      visibility: hidden;
+    }
+  }
+}
