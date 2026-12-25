@@ -63,6 +63,7 @@ const OPTIONAL = [
   "button-extra",
   "calendar",
   "carousel",
+  "chart",
   "chat",
   "chip",
   "code",
@@ -358,6 +359,7 @@ describe("the component registry (D-88)", () => {
     expect(components.filter((c) => c.requires.length).map((c) => [c.name, c.requires])).toEqual([
       ["button-extra", ["indicator", "kbd"]],
       ["calendar", ["button"]],
+      ["chart", ["tooltip"]],
       ["combobox", ["avatar", "button", "chip", "input"]],
       ["command", ["kbd"]],
       ["data-table", ["menu", "skeleton"]],
@@ -768,6 +770,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     "components/progress.css": ["inline-size"],
     // So does the value of a meter bar.
     "components/meter.css": ["inline-size"],
+    // Its bars, dots and lines stand in a picture of a set height, and the parts of a split bar in its row.
+    "components/chart.css": ["inset-block-end", "block-size", "inline-size", "d"],
     // The sheet floats above the page, and its height follows its detent.
     "components/sheet.css": ["block-size", "inset"],
     // Collapsing the sidebar is meant to widen the page.

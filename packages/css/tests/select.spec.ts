@@ -405,7 +405,7 @@ describe("checkMarkup", () => {
 describe("the real stylesheets", () => {
   it("the manifest lists every class of every entry point, and nothing else", () => {
     const m = built();
-    expect(Object.keys(m.components)).toHaveLength(89);
+    expect(Object.keys(m.components)).toHaveLength(90);
     // The parts of an input group start with `input-`: input-addon, input-clear. The extras of a button start with `btn-`.
     const base: Readonly<Record<string, string>> = {
       button: "btn",

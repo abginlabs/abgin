@@ -117,7 +117,7 @@ Without a color modifier, a component shows its default color. Each component na
 
 | Default | Components | Why |
 |---|---|---|
-| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
+| `primary` | checkbox, radio, toggle, range, knob, progress, link, tabs, tabbar, sidebar, menu, pagination, calendar, chip, steps, meter, tree, chart | They show a choice, a value, or where you are, so they carry your brand color, as the tint does on iOS |
 | `warning` | rating | Stars are gold almost everywhere people rate things, so a gold star reads as a rating at a glance |
 | `success` | status | Someone who is there is green almost everywhere people show who is online; busy, away and offline bring their own color and shape, so they are told apart without color too |
 | `error` | indicator | A count or a dot on a corner says that something is waiting, and it is red on iOS app icons and tabs |
@@ -1027,6 +1027,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Badge | `badge` | `<span>` | None | none | color, size, variant | Required |
 | Accordion | `accordion`, `accordion-item` | `<details name>` | None | container | size | Required |
 | Avatar | `avatar`, `avatar-group` | `<img>`, or a `<span>` with initials | None | none | color, size, shape | Implemented optional |
+| Chart | `chart`, `chart-bars`, `chart-line`, `chart-split`, `chart-heat`, `chart-days`, `chart-values`, `chart-plain`, `chart-scale`, `chart-average`, `chart-legend`, `chart-name`, `chart-name-row` | `<div>` read as a list, with an `<i>` for each number: its name and the number in words | Optional (draws the numbers of `data-values`, with a scale, names, a tooltip and the arrow keys) | none | color, size | Implemented optional |
 | Chat | `chat`, `chat-group`, `chat-mine`, `chat-avatar`, `chat-stack`, `chat-meta`, `chat-name`, `chat-time`, `chat-bubble`, `chat-typing` | `<ol>` of messages, a `<li>` for each run from one person, with a `<time>` in each | None | none | none | Implemented optional |
 | Swipe actions | `swipe`, `swipe-actions` | `<li>` or `<div>` around a row and its `<button>` actions | Optional (mouse drag, one open row, tap and Escape to close) | none | none | Implemented optional |
 | Grouped list | `list`, `list-section`, `list-header`, `list-item`, `list-leading`, `list-content`, `list-trailing`, `list-chevron`, `list-check`, `list-plain` | `<ul>`, `<ol>` | None | none | size | Implemented optional |

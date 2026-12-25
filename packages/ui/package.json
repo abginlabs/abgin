@@ -136,6 +136,10 @@
       "types": "./dist/carousel.d.ts",
       "default": "./dist/carousel.js"
     },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "default": "./dist/chart.js"
+    },
     "./chip-filter": {
       "types": "./dist/chip-filter.d.ts",
       "default": "./dist/chip-filter.js"

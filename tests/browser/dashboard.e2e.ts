@@ -45,10 +45,10 @@ for (const [design, theme] of [
 test("the period changes the figures and the chart", async ({ page }) => {
   const errors = await open(page);
   await expect(page.locator('[data-stat="revenue"]')).toHaveText("$10,980");
-  await expect(page.locator("#chart > li")).toHaveCount(7);
-  await expect(page.locator("#chart > li").first()).toHaveText("Mon: $1,240");
+  await expect(page.locator("#chart > i")).toHaveCount(7);
+  await expect(page.locator("#chart > i").first()).toHaveText("Mon$1,240");
   await page.locator("#period").getByText("Year").click();
-  await expect(page.locator("#chart > li")).toHaveCount(12);
+  await expect(page.locator("#chart > i")).toHaveCount(12);
   await expect(page.locator('[data-stat="orders"]')).toHaveText("21,480");
   await expect(page.locator('[data-change="revenue"]')).toHaveText("Up 11% from last year");
   await expect(page.locator("#sales-note")).toHaveText("Each month of this year");

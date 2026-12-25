@@ -319,6 +319,7 @@ const CONTENT: Record<string, string> = {
   badge: "content",
   breadcrumbs: "links to where you are; there is nothing to disable",
   card: "content; its actions are buttons and links",
+  chart: "content; it shows numbers and has nothing to press",
   chat: "content; a conversation of bubbles, with nothing to press",
   carousel: "a row of your own items; at either end the script turns off the button that can go no further",
   code: "content; its copy button is a button",
