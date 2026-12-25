@@ -79,9 +79,10 @@
       }
     }
 
-    /* Small: room for the sign before the number. */
+    /* Small: room for the sign before the number, with a wide font too. */
     @container ab-widget (inline-size < 17rem) {
       .widget-value {
+        font-size: clamp(1.5rem, (100cqi - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px)) * 0.215, 3.25rem);
         letter-spacing: -0.045em;
       }
     }

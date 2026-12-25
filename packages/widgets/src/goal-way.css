@@ -129,6 +129,13 @@
         margin-block: auto 0;
       }
 
+      /* One line: with a wide font a second one would push the stops over the edge. */
+      .widget-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
       /* Room for the first, the middle and the last name. */
       .widget-way > :nth-child(even) {
         color: transparent;
