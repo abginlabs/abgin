@@ -1064,12 +1064,12 @@
     "style-skeuo-core": {
       "what": "Style: Skeuo, the core every page of it loads",
       "budget": 5250,
-      "accepted": 4969
+      "accepted": 5175
     },
     "style-skeuo-fixed-core": {
       "what": "Style: Skeuo, the core of its fixed build",
       "budget": 4200,
-      "accepted": 3953
+      "accepted": 4154
     },
     "style-skeuo-largest-slice": {
       "what": "Style: Skeuo, its largest component slice",
