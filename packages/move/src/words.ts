@@ -6,6 +6,9 @@
 /** Where an object stands or a window lies, as the words say it. */
 export type WindowPlace = "max" | "left" | "right" | "top-corner" | "bottom-corner" | "normal";
 
+/** What happened to a window, as a step of undo names it. */
+export type WindowChange = WindowPlace | "minimized" | "shown";
+
 /** What objects were lined up by. */
 export type LineEdge = "left" | "center" | "right" | "top" | "middle" | "bottom";
 
@@ -61,6 +64,8 @@ export interface MoveWords {
   stepResize: string;
   stepLock: string;
   stepLayer: string;
+  /** A window maximized, put in a half or a corner, restored, minimized or shown again. */
+  stepWindow(change: WindowChange): string;
   /** A move into another area; null when it has no name. */
   stepInto(target: string | null): string;
   undone(step: string): string;

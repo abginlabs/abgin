@@ -27,7 +27,7 @@ import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import { toolbar } from "@abgin/ui/toolbar";
 import { areaAround, classOf, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveItem } from "./area.ts";
 import { CLOSE_EVENT, CLOSED_EVENT, MENU_EVENT, RESIZE_EVENT, WINDOW_EVENT } from "./events.ts";
-import { zoneBox, type Box, type Zone } from "./geometry.ts";
+import { ZONES, zoneBox, type Box, type Zone } from "./geometry.ts";
 import type { MenuDetail } from "./menu.ts";
 import type { ResizeDetail } from "./resize.ts";
 import { wordsOf, type MoveWords, type WindowPlace } from "./words.ts";
@@ -52,7 +52,6 @@ const SMALL = 600;
 const NARROWEST = 160;
 const FIELDS = "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
 
-const ZONES: readonly Zone[] = ["max", "start", "end", "start-top", "start-bottom", "end-top", "end-bottom"];
 const isZone = (value: string | null | undefined): value is Zone => ZONES.includes(value as Zone);
 
 const WINDOW_WORDS: Pick<
@@ -252,7 +251,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     function room(): { bounds: { x0: number; y0: number; x1: number; y1: number }; gap: number } {
       const { bounds, gap } = ctrl.measure();
       if (dock.hidden || dock.parentElement !== area) return { bounds, gap };
-      const top = dock.getBoundingClientRect().top - area.getBoundingClientRect().top - area.clientTop;
+      const top =
+        (dock.getBoundingClientRect().top - area.getBoundingClientRect().top) / ctrl.room().zoom - area.clientTop;
       return { bounds: { ...bounds, y1: Math.max(bounds.y0, Math.min(bounds.y1, top - gap)) }, gap };
     }
 
@@ -322,6 +322,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       win.setAttribute("data-move-zoning", "");
       setTimeout(() => {
         win.removeAttribute("data-move-zoning");
+        // A size read while it glided, as by a drag that began then, is the size it ends with now.
+        ctrl.measureSizes();
       }, 260 * scale());
     }
 
@@ -373,21 +375,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         }
       }
       showMaximized(win);
-      if (!now) ctrl.changed("window", [item]);
+      const place = placeOf(next);
+      if (!now) ctrl.changed("window", [item], place);
       tell(win, next ?? "normal");
-      if (!now) {
-        const ltr = ctrl.measure().sign === 1;
-        const places: Record<Zone, WindowPlace> = {
-          max: "max",
-          start: ltr ? "left" : "right",
-          end: ltr ? "right" : "left",
-          "start-top": "top-corner",
-          "start-bottom": "bottom-corner",
-          "end-top": "top-corner",
-          "end-bottom": "bottom-corner",
-        };
-        ctrl.announce(say(area).windowPlaced(titleOf(win), next ? places[next] : "normal"));
-      }
+      if (!now) ctrl.announce(say(area).windowPlaced(titleOf(win), place));
     }
 
     /** Windows in a zone follow the room when it changes; on a small area every window fills it. */
@@ -411,8 +402,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       const fade = [{ opacity: 1 }, { opacity: 0 }];
       let frames: Keyframe[] = fade;
       if (!reduced() && target && from.width && from.height) {
-        const dx = target.left + target.width / 2 - (from.left + from.width / 2);
-        const dy = target.top + target.height / 2 - (from.top + from.height / 2);
+        // A transform is in the window's own pixels, the rectangles in the screen's.
+        const zoom = ctrl.room().zoom;
+        const dx = (target.left + target.width / 2 - (from.left + from.width / 2)) / zoom;
+        const dy = (target.top + target.height / 2 - (from.top + from.height / 2)) / zoom;
         const s = Math.max(0.08, Math.min(target.width / from.width, target.height / from.height));
         frames = [
           { transform: "none", opacity: 1 },
@@ -428,12 +421,30 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       );
     }
 
+    /** A zone as the words say it: start and end are left and right as seen. */
+    function placeOf(next: Zone | null): WindowPlace {
+      if (!next) return "normal";
+      const ltr = ctrl.measure().sign === 1;
+      const places: Record<Zone, WindowPlace> = {
+        max: "max",
+        start: ltr ? "left" : "right",
+        end: ltr ? "right" : "left",
+        "start-top": "top-corner",
+        "start-bottom": "bottom-corner",
+        "end-top": "top-corner",
+        "end-bottom": "bottom-corner",
+      };
+      return places[next];
+    }
+
     function minimize(win: HTMLElement): void {
       if (win.hasAttribute("data-move-minimized")) return;
       const hadFocus = win.contains(doc.activeElement);
       const target = dockButtonOf(win);
       void flyTo(win, target, true).then(() => {
         win.setAttribute("data-move-minimized", "");
+        const item = ctrl.itemOf(win);
+        if (item) ctrl.changed("window", [item], "minimized");
         if (active === win) activate(null);
         updateDock();
         if (hadFocus) dockButtonOf(win)?.focus();
@@ -445,6 +456,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     function show(win: HTMLElement): void {
       if (win.hasAttribute("data-move-minimized")) {
         win.removeAttribute("data-move-minimized");
+        const item = ctrl.itemOf(win);
+        if (item) ctrl.changed("window", [item], "shown");
         void flyTo(win, dockButtonOf(win), false);
         tell(win, (win.getAttribute("data-move-zone") as Zone | null) ?? "normal");
         ctrl.announce(say(area).shown(titleOf(win)));
@@ -754,6 +767,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         const x = px - ratio * back.w;
         setSize(win, back.w, back.h);
         if (!back.sized) win.removeAttribute("data-move-sized");
+        // Under the pointer it has its size at once, also while it still glided into the zone: the drag measures it.
+        for (const run of win.getAnimations()) if (run instanceof CSSTransition) run.finish();
         item.x = item.wantX = x;
         item.sx.set(x);
         ctrl.write(item);

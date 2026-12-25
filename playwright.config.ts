@@ -75,7 +75,7 @@ export default defineConfig({
       // the capsules of chips, the corners of indicators, empty states, the stars of a rating, the circles of steps,
       // the rings of meters, the hairlines between figures, the dots of a timeline, the folders of a tree, the rows of a
       // data table, widgets, the layouts of a hero, the columns of a footer, the rings of color wells, the boxes of code entry,
-      // the pages of a carousel, the arrows of tooltips, the colors of a color field, the two handles of a range pair, the pull of pull to refresh, the suggestions of a combobox, the search of a command
+      // the pages of a carousel, the arrows of tooltips, the colors of a color field, the two handles of a range pair, the pull of pull to refresh, objects moved, resized, dropped and in windows (@abgin/move), the suggestions of a combobox, the search of a command
       // palette, the files of a file input, the moves between screens, Fern, the sample app that puts them all together,
       // and every component in the playground, which catch a style or a gesture that only works in Chromium and Firefox;
       // real Safari stays a release check.
@@ -120,6 +120,11 @@ export default defineConfig({
         "landing.e2e.ts",
         "look-switch.e2e.ts",
         "meter.e2e.ts",
+        "move-drop.e2e.ts",
+        "move-everywhere.e2e.ts",
+        "move-moving.e2e.ts",
+        "move-resize.e2e.ts",
+        "move-window.e2e.ts",
         "navbar-mega.e2e.ts",
         "page-control.e2e.ts",
         "picker.e2e.ts",

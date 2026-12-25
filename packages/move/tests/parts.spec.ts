@@ -19,8 +19,8 @@ const PARTS: Readonly<Record<string, readonly string[]>> = {
   menu: ["menu"],
   arrange: ["arrange"],
   drop: ["drop"],
-  history: ["history", "layout"],
-  layout: ["layout"],
+  history: ["history", "layout", "saved"],
+  layout: ["layout", "saved"],
   window: ["window"],
 };
 /** What every part brings: the engine, its arithmetic, its words and the names of the events. */
