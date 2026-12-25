@@ -648,6 +648,24 @@ const measured: Record<string, number> = {
   "tailwind-all": tailwindSizes.all.brotli,
   "tailwind-all-glass": tailwindSizes.glass.brotli,
   "tailwind-all-clay": tailwindSizes.clay.brotli,
+  // @abgin/move: the engine with what it takes from @abgin/core and @abgin/ui, what each part adds to it, its two
+  // stylesheets, and everything together.
+  "js-move": jsBrotli("move-engine"),
+  "js-move-resize": jsBrotli("move-resize") - jsBrotli("move-engine"),
+  "js-move-snap": jsBrotli("move-snap") - jsBrotli("move-engine"),
+  "js-move-menu": jsBrotli("move-menu") - jsBrotli("move-engine"),
+  "js-move-arrange": jsBrotli("move-arrange") - jsBrotli("move-engine"),
+  "js-move-drop": jsBrotli("move-drop") - jsBrotli("move-engine"),
+  "js-move-layout": jsBrotli("move-layout") - jsBrotli("move-engine"),
+  "js-move-history": jsBrotli("move-history") - jsBrotli("move-engine"),
+  "js-move-window": jsBrotli("move-window") - jsBrotli("move-engine"),
+  "css-move": cssBrotli("move-css"),
+  "css-move-window": cssBrotli("move-window-css"),
+  "move-all": jsBrotli("move-all") + cssBrotli("move-all"),
+  // @abgin/widgets: the parent, what one widget that only shows adds to it, and every widget with its script.
+  "css-widgets-base": cssBrotli("widgets-base"),
+  "css-widgets-number": cssBrotli("widgets-number") - cssBrotli("widgets-base"),
+  "widgets-all": cssBrotli("widgets-all") + jsBrotli("widgets-all"),
 };
 const budgetFile = JSON.parse(readFileSync(BUDGETS, "utf8")) as BudgetFile;
 if (process.argv.includes("--accept"))

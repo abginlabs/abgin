@@ -504,12 +504,18 @@ importers:
       '@abgin/glass':
         specifier: workspace:*
         version: link:../../packages/glass
+      '@abgin/move':
+        specifier: workspace:*
+        version: link:../../packages/move
       '@abgin/styles':
         specifier: workspace:*
         version: link:../../packages/styles
       '@abgin/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@abgin/widgets':
+        specifier: workspace:*
+        version: link:../../packages/widgets
 
 packages:
 
