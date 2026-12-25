@@ -749,7 +749,7 @@
       .navbar,
       .toolbar,
       .stat,
-      .list,
+      .list:not(.list-plain),
       .menu
     ) {
     background-image: var(--jl-sheen-wide);
