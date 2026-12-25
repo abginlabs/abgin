@@ -1,6 +1,6 @@
 {
   "name": "@abgin/widgets",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Phone-style widgets for admin panels and web apps, built on Abgin: one shared parent, and one small file for each widget you use.",
   "keywords": [
     "abgin",

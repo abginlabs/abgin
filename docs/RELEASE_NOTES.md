@@ -1,5 +1,47 @@
 # Abgin release notes
 
+## 0.5.1
+
+Abgin 0.5.1 makes glass keep up with you while you scroll, gives the widgets more than twice as many designs, and
+clears away the small mistakes we found while writing the documentation. Nothing is renamed or removed, so coming from
+0.5.0 you update the versions and your pages keep working.
+
+### What's new in 0.5.1
+
+- **Glass that is there before you are.** Bent glass is now prepared one screen ahead, so a panel, a button or a sample
+  has its glass when it scrolls into view, and keeps it when you scroll back. Buttons that share one drop of glass no
+  longer slide out of it while the page moves. On the first load the glass fades in over the plain look instead of
+  jumping.
+- **Widgets: 38 new designs.** The eleven widgets that show numbers and charts come in more shapes: a counter on flaps,
+  rising water, a needle, candles, stacked bars, a donut, a river, a podium, a month of busy days. That makes 71 designs
+  in all. Each has a class and a small stylesheet of its own, so a page loads only the ones it uses. In the widget
+  generator you choose a design, and your words, numbers and colors go along. See [the widgets](widgets/README.md).
+
+### Also better
+
+- **Colors you can see.** Icons and big text in `neutral` and `warning`, neutral dividers and card edges, and the dots of
+  later steps show on a light page. In dark Clay, Jelly and Skeuo, colored icons, page dots and toast stripes keep their
+  color.
+- **Words that stay whole.** A button beside a field, a short label beside its checkbox and a chip in a row no longer
+  break or slip out of line. Codes of seven and eight characters fit on a phone.
+- **Themes of your own.** A theme's own quiet text and strong lines work on a page that also loads Glass, its field look
+  takes the material of its own region, and its colored text is right in dark mode.
+- **A style inside another.** A Standard region inside Neumorphism or Jelly has its own quiet text and lines again.
+- **Charts from edge to edge.** `--ab-chart-side: 0px` lets a line run from one side of its box to the other.
+
+The full list is in the [changelog](../CHANGELOG.md#051---2026-12-25).
+
+### Upgrading to 0.5.1
+
+Update every `@abgin` package to 0.5.1 together. There is nothing to search and replace. What you may notice:
+
+- If a theme file of yours sets `muted` or `border-strong`, those colors now show on pages that load `glass.css`. On Glass
+  itself both still come from the text color, so words stay readable over a picture.
+- A row of `chip-filter` starts where the text around it does. If you moved one by hand, take that back.
+- Bent glass is prepared a screen earlier, so a page with many glass panels does that work a little sooner.
+
+Then run your build, interaction and visual tests again.
+
 ## 0.5.0
 
 Abgin 0.5.0 brings three new things: widgets, objects people can move around a page, and charts. Around them, many
