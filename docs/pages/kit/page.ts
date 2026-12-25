@@ -115,7 +115,7 @@ export interface Page {
   lead: string;
   /** How it looks on the page of all components. */
   tile?: Tile;
-  /** The component stylesheets the samples need besides `@abgin/css/standard.css`. */
+  /** The stylesheets the samples need besides `@abgin/css/standard.css`: `table`, or `widgets/gauge` of another package. */
   sheets?: readonly string[];
   /** A text field, which comes in several kinds. The page gets a button to choose one for all its samples. */
   kinds?: boolean;
