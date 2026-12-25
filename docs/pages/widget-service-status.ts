@@ -11,7 +11,7 @@ const service = (name: string, status: string, word: string, bad?: Parameters<ty
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Service status widget",
   name: "service-status",
   lead: "Do things work? One line answers it, and there is a row for each service.",

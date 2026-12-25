@@ -4,7 +4,7 @@ const city = (name: string, zone: string) =>
   `<li data-time-zone="${zone}"><b>${name}</b><span></span><time></time></li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "World clocks widget",
   name: "world-clocks",
   lead: "The time in several cities, light by day and dark by night.",

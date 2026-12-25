@@ -54,7 +54,7 @@
       "hash": "20a198d200c99ec5"
     },
     "chart": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "5001efb3d12ebaca"
     },
     "chat": {
@@ -238,31 +238,31 @@
       "hash": "9b7f66065d4a5b66"
     },
     "move": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "05e65ec7d07da061"
     },
     "move-areas": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "2a12f5344e22ff63"
     },
     "move-drop": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "13714bcbcce7334b"
     },
     "move-menu": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "79c9adc7eacea8c4"
     },
     "move-resize": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "9f7bd390c63bfc13"
     },
     "move-save": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "ce6ff5972e061b21"
     },
     "move-windows": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "979d6245797fef0c"
     },
     "navbar": {
@@ -462,139 +462,139 @@
       "hash": "979880076acf0e50"
     },
     "widget-activity": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "ac836eb2afbf1dec"
     },
     "widget-agenda": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "2393564b0ca92bed"
     },
     "widget-alert": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "81be7ab43d46fbe9"
     },
     "widget-analog-clock": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "8667f9371d7ecd19"
     },
     "widget-bars": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "90cc1fe9aa042968"
     },
     "widget-breakdown": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "9dee20f015c43dd4"
     },
     "widget-checklist": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "016859e038bd5694"
     },
     "widget-countdown": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "903a25ff1953dd5a"
     },
     "widget-digital-clock": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "7fda6d202317dba8"
     },
     "widget-funnel": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "88629b988f5ef95c"
     },
     "widget-gauge": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "2e3a0a87641f65c8"
     },
     "widget-goal": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "40f699527e5e5fb9"
     },
     "widget-heat-map": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "0d60beb97c2c57e9"
     },
     "widget-inbox": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "5896ea4e1c99e07a"
     },
     "widget-levels": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "1233d6b2cb5d9d4e"
     },
     "widget-list": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "7dd50392ee2e0388"
     },
     "widget-memo": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "d685a2a1950dd6f0"
     },
     "widget-month": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "1b04426d03a180a0"
     },
     "widget-number": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "0b48ccd8dd834e31"
     },
     "widget-people": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "385c0bd4bdfe61d4"
     },
     "widget-photo": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "ea18c2c9350bc8a2"
     },
     "widget-player": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "8a02436b815cbfb9"
     },
     "widget-quick-actions": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "fbc6cc6f904578fa"
     },
     "widget-ranking": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "008dc218d7f76ec7"
     },
     "widget-rings": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "e3b7ec9746a06137"
     },
     "widget-service-status": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "f756b82d003912ee"
     },
     "widget-story": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "770c02df33c474cf"
     },
     "widget-sun-moon": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "82e34b11eb70c171"
     },
     "widget-switches": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "9e1722fbe26b3479"
     },
     "widget-tracker": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "7428eee10366ae81"
     },
     "widget-trend": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "516731505b597f3a"
     },
     "widget-weather": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "c438ed4fae29a42d"
     },
     "widget-world-clocks": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "936bda1db00a75ee"
     },
     "widgets": {
-      "since": "next",
+      "since": "0.5.0",
       "hash": "af53d4166a247a11"
     },
     "write-a-style": {

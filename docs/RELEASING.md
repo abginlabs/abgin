@@ -45,7 +45,7 @@ and moves `latest` to it like the other packages.
 Set the next version once from the repository root.
 
 ```sh
-pnpm run release:version 0.4.1
+pnpm run release:version 0.5.0
 ```
 
 The command updates all eleven distribution manifests and the exact npm dependency pins in the example projects. It also

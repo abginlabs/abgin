@@ -3,7 +3,7 @@ import { startOf, widgetPage } from "./kit/widget.ts";
 const fact = (name: string, value: string) => `<li><span>${name}</span><b>${value}</b></li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Sun and moon widget",
   name: "sun-moon",
   lead: "The sun on its way from sunrise to sunset, and the moon through the night.",

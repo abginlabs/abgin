@@ -1,7 +1,7 @@
 import { widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Player widget",
   name: "player",
   lead: "What is playing now, and the buttons for it.",

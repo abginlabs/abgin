@@ -1,7 +1,7 @@
 import { widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Goal widget",
   name: "goal",
   lead: "How far a value is to its target, on a ring.",

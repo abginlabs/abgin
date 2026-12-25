@@ -10,7 +10,7 @@ const control = (icon: string, name: string, note: string, on = "") => `<li>
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Switches widget",
   name: "switches",
   lead: "Things to turn on and off, such as the lights of an office.",

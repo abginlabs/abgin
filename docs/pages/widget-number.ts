@@ -4,7 +4,7 @@ const share = (name: string, value: number, text: string) =>
   `<li><span>${name}</span><meter class="meter meter-sm" value="${String(value)}" aria-label="${name}"></meter><b>${text}</b></li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Number widget",
   name: "number",
   lead: "One value, how it changed, and where it comes from.",

@@ -5,7 +5,7 @@ const size = (name: string, label: string) =>
   `  <button class="btn join-item" [[data-move-size="${name}" data-move-for="frame"]]>${label}</button>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.0",
   title: "Resize and snap",
   route: "/docs/move/resize/",
   source: "docs/move/resize-and-snap.md",
