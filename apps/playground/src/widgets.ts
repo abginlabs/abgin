@@ -12,7 +12,7 @@ import { chart } from "@abgin/ui/chart";
 import { countdown as countdownBehavior } from "@abgin/ui/countdown";
 import { tooltip } from "@abgin/ui/tooltip";
 import { DESIGNS, THEMES } from "./gallery-shared.ts";
-import { SPECIMENS, type Look } from "./widget-specimens.ts";
+import { ownLook, specimen, WIDGETS, type Look, type WidgetName } from "./widget-specimens.ts";
 
 interface Clock {
   readonly name: string;
@@ -43,80 +43,20 @@ function clock({ name, zone, classes = "widget-s", face, color, turn, attributes
   </article>`;
 }
 
-const { number, goal, list, agenda, "service-status": serviceStatus, weather } = SPECIMENS;
-const { trend, bars, breakdown, "heat-map": heatMap, funnel, ranking, gauge, rings } = SPECIMENS;
-const { checklist, activity, inbox, alert, tracker, levels, month, countdown } = SPECIMENS;
-const {
-  "digital-clock": digital,
-  "world-clocks": cities,
-  "sun-moon": sunMoon,
-  "quick-actions": quickActions,
-} = SPECIMENS;
-const { player, photo, story, memo, switches, people } = SPECIMENS;
 const SIZES = ["s", "m", "l"] as const;
+/** The clock has a place of its own below: it is shown with all its faces. */
+const NAMES = WIDGETS.filter((name) => name !== "analog-clock");
 /** One widget in its three sizes. */
-const sizes = (widget: (look: Look) => string, look: Omit<Look, "size"> = {}): string[] =>
-  SIZES.map((size) => widget({ size, ...look }));
+const sizes = (name: WidgetName, look: Omit<Look, "size"> = {}): string[] =>
+  SIZES.map((size) => specimen(name, { size, ...look }));
 /** The weather takes its color from the sky. */
 const sky = (size: Look["size"], name: string): string =>
-  weather({ size, gradient: "glow", attributes: `data-theme="tint" data-sky="${name}"` });
+  specimen("weather", { size, gradient: "glow", attributes: `data-theme="tint" data-sky="${name}"` });
 
 const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] = [
-  ["For admin panels, in the page's own look", Object.values(SPECIMENS).flatMap((widget) => sizes(widget))],
-  [
-    "The same, in a color",
-    [
-      ...sizes(number, { color: "oklch(52% 0.18 262)", gradient: "glow" }),
-      ...sizes(goal, { color: "oklch(60% 0.2 20)", gradient: "sweep" }),
-      ...sizes(list, { color: "oklch(80% 0.13 160)", gradient: "glow" }),
-      ...sizes(agenda, { color: "oklch(48% 0.19 300)", gradient: "sweep" }),
-      ...sizes(serviceStatus, { color: "oklch(84% 0.14 85)", gradient: "glow" }),
-      sky("s", "rain"),
-      sky("m", "night"),
-      sky("l", "clear"),
-    ],
-  ],
-  [
-    "Pictures of numbers, in a color",
-    [
-      ...sizes(trend, { color: "oklch(46% 0.17 258)", gradient: "glow" }),
-      ...sizes(bars, { color: "oklch(48% 0.19 12)", gradient: "sweep" }),
-      ...sizes(breakdown, { color: "oklch(82% 0.12 165)", gradient: "glow" }),
-      ...sizes(heatMap, { color: "oklch(44% 0.19 290)", gradient: "sweep" }),
-      ...sizes(funnel, { color: "oklch(85% 0.14 80)", gradient: "glow" }),
-      ...sizes(ranking, { color: "oklch(42% 0.09 175)", gradient: "sweep" }),
-      ...sizes(gauge, { color: "oklch(32% 0.05 265)", gradient: "glow" }),
-      ...sizes(rings, { color: "oklch(47% 0.17 28)", gradient: "sweep" }),
-    ],
-  ],
-  [
-    "Work and time, in a color",
-    [
-      ...sizes(checklist, { color: "oklch(46% 0.13 165)", gradient: "glow" }),
-      ...sizes(activity, { color: "oklch(84% 0.1 300)", gradient: "sweep" }),
-      ...sizes(inbox, { color: "oklch(45% 0.17 262)", gradient: "glow" }),
-      ...sizes(alert, { color: "oklch(50% 0.19 25)", gradient: "sweep" }),
-      ...sizes(tracker, { color: "oklch(83% 0.14 85)", gradient: "glow" }),
-      ...sizes(levels, { color: "oklch(33% 0.06 200)", gradient: "sweep" }),
-      ...sizes(month, { color: "oklch(47% 0.18 5)", gradient: "glow" }),
-      ...sizes(digital, { color: "oklch(30% 0.09 285)", gradient: "sweep" }),
-      ...sizes(cities, { color: "oklch(38% 0.1 240)", gradient: "glow" }),
-      ...sizes(countdown, { color: "oklch(44% 0.2 305)", gradient: "sweep" }),
-    ],
-  ],
-  [
-    "Pictures, words and buttons, in a color",
-    [
-      ...sizes(player, { color: "oklch(42% 0.15 20)", gradient: "glow" }),
-      ...sizes(photo, { color: "oklch(40% 0.1 230)" }),
-      ...sizes(story, { color: "oklch(86% 0.09 75)", gradient: "sweep" }),
-      ...sizes(memo, { color: "oklch(87% 0.12 130)", gradient: "glow" }),
-      ...sizes(sunMoon, { color: "oklch(52% 0.13 235)", gradient: "sweep" }),
-      ...sizes(quickActions, { color: "oklch(46% 0.17 275)", gradient: "glow" }),
-      ...sizes(switches, { color: "oklch(82% 0.11 195)", gradient: "sweep" }),
-      ...sizes(people, { color: "oklch(48% 0.17 340)", gradient: "glow" }),
-    ],
-  ],
+  ["In the page's own look", NAMES.flatMap((name) => sizes(name))],
+  ["The same, in a color", NAMES.flatMap((name) => sizes(name, ownLook(name)))],
+  ["The weather in the color of its sky", [sky("s", "rain"), sky("m", "night"), sky("l", "clear")]],
   [
     "Analog clock",
     [
@@ -166,9 +106,7 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
   [
     "While it loads, and when something went wrong",
     [
-      ...Object.values(SPECIMENS).map((widget) =>
-        widget({ size: "m", attributes: 'data-state="loading" aria-busy="true"' }),
-      ),
+      ...NAMES.map((name) => specimen(name, { size: "m", attributes: 'data-state="loading" aria-busy="true"' })),
       clock({
         name: "Loading",
         zone: "UTC",

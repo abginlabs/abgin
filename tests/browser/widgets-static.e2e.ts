@@ -5,17 +5,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { Widget } from "../../packages/widgets/src/index.ts";
-import { SPECIMENS, type Look, type WidgetName } from "../../apps/playground/src/widget-specimens.ts";
+import { ABOUTS } from "../../packages/widgets/about/index.ts";
+import { specimen, WIDGETS, type Look, type WidgetName } from "../../apps/playground/src/widget-specimens.ts";
 import { CSS, open } from "./helpers.ts";
 import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
 
 const DIST = "/packages/widgets/dist";
-const NAMES = Object.keys(SPECIMENS) as WidgetName[];
+const NAMES = WIDGETS.filter((name) => name !== "analog-clock");
 const SHEETS = [
-  ...[
-    ...["avatar", "badge", "button", "calendar", "chart", "checkbox", "countdown", "indicator", "list", "meter"],
-    ...["progress", "status", "steps", "tile", "timeline", "toggle"],
-  ].map((name) => `/packages/css/dist/components/${name}.css`),
+  // Every part of Abgin that a widget says it is made of.
+  ...[...new Set(NAMES.flatMap((name) => ABOUTS[name].needs))].map(
+    (name) => `/packages/css/dist/components/${name}.css`,
+  ),
   `${DIST}/base.css`,
   ...["glass", "clay", "jelly", "skeuo", "neumorphism"].map((name) => `${DIST}/materials/${name}.css`),
   ...NAMES.map((name) => `${DIST}/${name}.css`),
@@ -23,7 +24,7 @@ const SHEETS = [
 const SIZES = ["s", "m", "l"] as const;
 const WIDTH = { s: "10.25rem", m: "22rem", l: "22rem" } as const;
 const placed = (name: WidgetName, look: Look): string =>
-  `<div style="inline-size: ${WIDTH[look.size]}">${SPECIMENS[name](look)}</div>`;
+  `<div style="inline-size: ${WIDTH[look.size]}">${specimen(name, look)}</div>`;
 const every = (look: Omit<Look, "size"> = {}): string =>
   `<main style="display: flex; flex-wrap: wrap; gap: 1rem">${NAMES.flatMap((name) => SIZES.map((size) => placed(name, { size, ...look }))).join("")}</main>`;
 
@@ -334,9 +335,12 @@ test("your own color for a badge wins on a colored widget", async ({ page }) => 
 test("the sun's horizon ends where the words do, and a city stands clear of the corners of its sky", async ({
   page,
 }) => {
+  // Before noon in Tehran, so the sun is up.
+  await page.clock.setFixedTime(new Date("2026-12-24T07:30:00Z"));
   for (const style of STYLES) {
     const both = SIZES.map((size) => placed("sun-moon", { size }) + placed("world-clocks", { size })).join("");
     await inStyle(page, style, "light", SHEETS, `<div style="inline-size: 22rem">${both}</div>`);
+    await run(page);
     const off = await page.locator(".widget-sun-moon").evaluateAll((all) =>
       all.map((widget) => {
         const side = (selector: string, end: "left" | "right"): number =>
