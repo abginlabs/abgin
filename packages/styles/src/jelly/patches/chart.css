@@ -1,0 +1,41 @@
+/* Chart, Jelly: each mark is a rod of jelly of its color, with light along its side and pooled at its foot. A
+   split bar lies in a groove. */
+
+@layer abgin.design {
+  [data-style="jelly"] .chart {
+    --ab-chart-radius: 0.5rem;
+    --ab-chart-track: var(--jl-groove);
+    --ab-chart-track-depth: var(--jl-sink-sm);
+    --ab-chart-duration: var(--ab-spring-bouncy-duration);
+    --ab-chart-ease: var(--ab-spring-bouncy);
+    --ab-chart-glow: drop-shadow(0 2px 3px color-mix(in oklab, var(--ab-chart-color) 45%, transparent));
+  }
+  [data-style="jelly"] .chart > i {
+    --ab-chart-face:
+      linear-gradient(
+        90deg,
+        oklch(100% 0 0 / 0) 12%,
+        oklch(100% 0 0 / 0.5) 24%,
+        oklch(100% 0 0 / 0.12) 40%,
+        oklch(100% 0 0 / 0) 60%
+      ),
+      linear-gradient(oklch(0% 0 0 / 0.08), oklch(100% 0 0 / 0) 40%, oklch(100% 0 0 / 0.28));
+    --ab-chart-depth:
+      inset 0 1px 1px oklch(100% 0 0 / 0.55), inset 0 -2px 3px -1px oklch(100% 0 0 / 0.5),
+      0 1px 8px -1px color-mix(in oklab, var(--ab-private-chart-fill, var(--ab-chart-color)) 55%, transparent);
+  }
+  /* Lying down, the light runs along the top. */
+  [data-style="jelly"] .chart-split > i {
+    --ab-chart-face: linear-gradient(
+      oklch(100% 0 0 / 0) 10%,
+      oklch(100% 0 0 / 0.5) 24%,
+      oklch(100% 0 0 / 0) 48%,
+      oklch(100% 0 0 / 0.22)
+    );
+  }
+  /* A heat square is told by its color alone, so its shine stays small. */
+  [data-style="jelly"] .chart-heat > i {
+    --ab-chart-face: linear-gradient(oklch(100% 0 0 / 0.22), oklch(100% 0 0 / 0) 45%);
+    --ab-chart-depth: inset 0 1px 0 oklch(100% 0 0 / 0.35);
+  }
+}

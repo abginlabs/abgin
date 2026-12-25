@@ -1,0 +1,24 @@
+/* Chart, Clay: puffy marks of their color, lit along the top. A split bar lies in a groove pressed into the clay. */
+
+@layer abgin.design {
+  [data-style="clay"] .chart {
+    --ab-chart-radius: 0.5rem;
+    --ab-chart-track: var(--cl-groove);
+    --ab-chart-track-depth: var(--cl-sink-sm);
+    --ab-chart-line: 4px;
+    --ab-chart-duration: var(--ab-spring-bouncy-duration);
+    --ab-chart-ease: var(--ab-spring-bouncy);
+    --ab-chart-glow: drop-shadow(0 2px 2px color-mix(in oklab, var(--ab-chart-color) 35%, transparent));
+  }
+  [data-style="clay"] .chart > i {
+    --ab-chart-face: linear-gradient(oklch(100% 0 0 / 0.35), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.08));
+    --ab-chart-depth:
+      inset 1px 2px 2px oklch(100% 0 0 / 0.4), inset -2px -3px 5px oklch(0% 0 0 / 0.12),
+      0 1px 6px -1px color-mix(in oklch, var(--ab-private-chart-fill, var(--ab-chart-color)) 60%, transparent);
+  }
+  /* A heat square is told by its color alone, so its light stays small. */
+  [data-style="clay"] .chart-heat > i {
+    --ab-chart-face: none;
+    --ab-chart-depth: inset 1px 1px 1px oklch(100% 0 0 / 0.3), inset -1px -2px 3px oklch(0% 0 0 / 0.1);
+  }
+}

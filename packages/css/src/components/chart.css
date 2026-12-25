@@ -1,0 +1,561 @@
+/* Chart: a list of numbers as a small picture. Four shapes, on one element:
+     <div class="chart chart-bars" data-values="240, 310, 180, 420" data-labels="Mon, Tue, Wed, Thu"
+       aria-label="Orders this week"></div>
+   - chart-bars: values side by side. chart-line: a value over time. chart-split: the parts of a whole, on one bar.
+     chart-heat: busy and quiet, as a grid of squares.
+   - @abgin/ui/chart reads data-values and draws it: one <i> for each number, with the number and its name inside for a
+     screen reader. When data-values changes, the chart moves to the new numbers.
+   - Bars, split and heat need no script when the page writes the parts itself, with real numbers and the biggest one:
+       <div class="chart chart-bars" role="list" aria-label="Orders this week" style="--ab-chart-max: 420">
+         <i role="listitem" style="--ab-chart-value: 240"><b>240</b><span>Mon</span></i> …
+     The <b> is the number and the <span> its name. The number shows with chart-values; the name shows under a bar.
+   - aria-current="true" on one bar, such as today, makes it stand out and quiets the others.
+   - Bars and lines stand on a scale: round numbers at the end side, a hairline from each, a stronger one at the foot.
+     chart-plain leaves it out, for a small picture beside a number, and so do chart-xs and chart-sm. */
+
+@layer abgin.components {
+  .chart {
+    --ab-chart-color: var(--ab-color-primary);
+    --ab-chart-min: 0;
+    --ab-chart-max: 1;
+    --ab-chart-height: 11rem;
+    /* The widest a bar gets; more room stays air. */
+    --ab-chart-bar: 2.5rem;
+    --ab-chart-line: 2px;
+    --ab-chart-radius: 0.375rem;
+    /* 0 leaves out the numbers at the side, or the names under the marks, such as in a small place (@container). */
+    --ab-chart-scale: 1;
+    --ab-chart-names: 1;
+    /* The columns of a heat grid, and the tallest a square gets. */
+    --ab-chart-columns: 7;
+    --ab-chart-square: 2.5rem;
+    /* What a style draws them of (the Look Contract). */
+    --ab-chart-face: initial;
+    --ab-chart-depth: initial;
+    --ab-chart-track: initial;
+    --ab-chart-track-depth: initial;
+    --ab-chart-glow: initial;
+    --ab-chart-duration: var(--ab-duration-slow);
+    --ab-chart-ease: var(--ab-ease-emphasized);
+    /* stylelint-disable-next-line abgin/named-gap -- between the marks of one picture: closer than any gap */
+    --ab-private-chart-gap: 2px;
+    --ab-private-chart-dot: 0.5rem;
+    /* The room over the marks for their numbers, and under them for their names. */
+    --ab-private-chart-head: 0px;
+    --ab-private-chart-foot: 0px;
+    --ab-private-chart-words: 1.375rem;
+    /* The room at the end side for the numbers of the scale, and what a line keeps free at its edges for a dot. */
+    --ab-private-chart-aside: 0px;
+    --ab-private-chart-side: 0px;
+
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    color: var(--ab-text-bare-muted, var(--ab-color-muted));
+    font: var(--ab-weight-regular) var(--ab-text-xs) / var(--ab-leading-tight)
+      var(--ab-theme-font-text, var(--ab-font-sans));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart > :is(i, .chart-average),
+  .chart-scale > span {
+    /* Where its value lies between the smallest and the biggest, from 0 to 1. */
+    --ab-private-chart-part: clamp(
+      0,
+      (var(--ab-chart-value, 0) - var(--ab-chart-min)) / (var(--ab-chart-max) - var(--ab-chart-min)),
+      1
+    );
+    /* The height of the plot, and how far up its value stands. */
+    --ab-private-chart-plot: (
+      100% - var(--ab-private-chart-foot) - var(--ab-private-chart-head) - 2 * var(--ab-private-chart-side)
+    );
+    --ab-private-chart-spot: calc(
+      var(--ab-private-chart-foot) + var(--ab-private-chart-side) + var(--ab-private-chart-part) *
+        var(--ab-private-chart-plot)
+    );
+  }
+  .chart > i {
+    --ab-private-chart-fill: var(--ab-chart-color);
+
+    position: relative;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    font-style: normal;
+  }
+  /* A light color keeps its shape on a light page: a line around it, as on a progress bar. */
+  .chart > i,
+  .chart-legend > * {
+    --ab-private-chart-edge: inset 0 0 0 var(--ab-border-width)
+      color-mix(
+        in oklab,
+        var(--ab-color-base-content) var(--ab-private-chart-ink, var(--ab-private-ink-primary)),
+        var(--ab-private-chart-fill)
+      );
+  }
+  .chart > i:focus-visible {
+    border-radius: var(--ab-chart-radius);
+  }
+
+  /* The number and the name of a mark: there for a screen reader, shown where a shape has room for them. */
+  .chart > i > :is(b, span) {
+    position: absolute;
+    inline-size: var(--ab-border-width);
+    block-size: var(--ab-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    font-weight: inherit;
+  }
+
+  /* Bars and lines: a plot as high as you say, with the words over and under it. */
+  .chart:is(.chart-bars, .chart-line) {
+    display: flex;
+    block-size: var(--ab-chart-height);
+  }
+  .chart:is(.chart-bars, .chart-line):has(> i > span) {
+    --ab-private-chart-foot: calc(var(--ab-chart-names) * var(--ab-private-chart-words));
+  }
+  .chart-values:is(.chart-bars, .chart-line) {
+    --ab-private-chart-head: var(--ab-private-chart-words);
+  }
+  .chart:is(.chart-bars, .chart-line) > i > span:where(:not([data-quiet])) {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    display: flex;
+    justify-content: center;
+    opacity: var(--ab-chart-names);
+  }
+  /* On a line only the last one shows. */
+  .chart-values > i:where(.chart-bars > i, .chart-line > :last-of-type) > b {
+    inset-block: auto calc(var(--ab-private-chart-spot) + var(--ab-gap-tight) / 2);
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    display: flex;
+    justify-content: center;
+    color: var(--ab-text-bare, var(--ab-color-base-content));
+    font-weight: var(--ab-weight-medium);
+    transition: inset-block-end calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease);
+  }
+
+  /* The scale, behind the marks: a round number at the end side, and a hairline from it across the plot. */
+  .chart:has(> .chart-scale) {
+    --ab-private-chart-aside: calc(
+      var(--ab-chart-scale) * (var(--ab-private-chart-letters, 3) * 1ch + var(--ab-gap-related))
+    );
+  }
+  .chart:has(> .chart-scale):not(.chart-values) {
+    --ab-private-chart-head: 0.5em;
+  }
+  .chart-scale {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  :is(.chart-plain, .chart-xs, .chart-sm) {
+    --ab-chart-scale: 0;
+  }
+  .chart > :is(.chart-scale, .chart-average) {
+    opacity: var(--ab-chart-scale);
+  }
+  .chart-scale > span,
+  .chart > .chart-average {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: var(--ab-private-chart-spot);
+    block-size: 0;
+    display: flex;
+    align-items: center;
+    padding-inline-start: calc(var(--ab-chart-scale) * (100% - var(--ab-private-chart-aside) + var(--ab-gap-related)));
+    white-space: nowrap;
+    transition: inset-block-end calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease);
+  }
+  .chart-scale > span::before,
+  .chart > .chart-average::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0 var(--ab-private-chart-aside);
+    border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+  }
+  .chart-scale > [data-base]::before {
+    border-color: var(--ab-color-border-strong);
+  }
+  .chart-scale > [data-quiet] {
+    color: transparent;
+  }
+  /* The average, over the marks: a dashed line with its word on the scale. */
+  .chart > .chart-average {
+    color: var(--ab-text-bare, var(--ab-color-base-content));
+    font-weight: var(--ab-weight-medium);
+    pointer-events: none;
+  }
+  .chart > .chart-average::before {
+    border-block-start: calc(var(--ab-border-width) * 1.5) dashed
+      color-mix(in oklab, var(--ab-color-base-content) 70%, transparent);
+  }
+
+  /* A bar fills two thirds of its place, and the whole place answers the mouse. */
+  .chart-bars {
+    /* Where zero is: the bars stand on it, and numbers under zero hang from it. */
+    --ab-private-chart-zero: clamp(0, (0 - var(--ab-chart-min)) / (var(--ab-chart-max) - var(--ab-chart-min)), 1);
+
+    padding-inline-end: var(--ab-private-chart-aside);
+  }
+  .chart-bars > i {
+    flex: 1 1 0;
+  }
+  /* With the numbers on the bars there is no scale, only the line they stand on. */
+  .chart-values.chart-bars::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(
+      var(--ab-private-chart-foot) + var(--ab-private-chart-zero) *
+        (100% - var(--ab-private-chart-foot) - var(--ab-private-chart-head))
+    );
+    border-block-start: var(--ab-border-width) solid var(--ab-color-border-strong);
+  }
+  .chart-bars > i::after {
+    content: "";
+    position: absolute;
+    inset-block: auto
+      calc(
+        var(--ab-private-chart-foot) + min(var(--ab-private-chart-part), var(--ab-private-chart-zero)) *
+          var(--ab-private-chart-plot)
+      );
+    inset-inline: 0;
+    inline-size: min(66%, var(--ab-chart-bar));
+    block-size: calc(
+      max(
+          var(--ab-private-chart-part) - var(--ab-private-chart-zero),
+          var(--ab-private-chart-zero) - var(--ab-private-chart-part)
+        ) *
+        var(--ab-private-chart-plot)
+    );
+    margin-inline: auto;
+    border-radius: var(--ab-chart-radius) var(--ab-chart-radius) 0 0;
+    background-color: var(--ab-private-chart-fill);
+    background-image: var(--ab-chart-face, none);
+    box-shadow: var(--ab-chart-depth, var(--ab-private-chart-edge));
+    transition:
+      inset-block-end calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease),
+      block-size calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease),
+      background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  .chart-bars > [data-below]::after {
+    border-radius: 0 0 var(--ab-chart-radius) var(--ab-chart-radius);
+  }
+  @media (hover: hover) {
+    .chart-bars:has(> i:hover) > i:not(:hover) {
+      --ab-private-chart-fill: color-mix(in oklab, var(--ab-chart-color) 55%, var(--ab-color-base-100));
+    }
+  }
+  /* One that stands out: the others go quiet, and its name is stronger, so it shows without color too. */
+  .chart-bars:has(> [aria-current]) > i:not([aria-current]) {
+    --ab-private-chart-fill: color-mix(in oklab, var(--ab-chart-color) 38%, var(--ab-color-base-100));
+  }
+  .chart-bars > [aria-current] > span {
+    color: var(--ab-text-bare, var(--ab-color-base-content));
+    font-weight: var(--ab-weight-semibold);
+  }
+
+  /* Line: the script draws the curve and its area in two <svg>, and lays a mark on each value. */
+  .chart-line {
+    /* A thin line needs more contrast than a bar: its color as the theme writes text in it. */
+    --ab-private-chart-stroke: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-chart-ink, var(--ab-private-ink-primary)),
+      var(--ab-chart-color)
+    );
+    --ab-private-chart-side: calc(var(--ab-private-chart-dot) / 2 + var(--ab-private-chart-gap));
+    --ab-private-chart-wide: (100% - 2 * var(--ab-private-chart-side) - var(--ab-private-chart-aside));
+  }
+  .chart-line > svg {
+    position: absolute;
+    inset-block: calc(var(--ab-private-chart-head) + var(--ab-private-chart-side))
+      calc(var(--ab-private-chart-foot) + var(--ab-private-chart-side));
+    inset-inline: var(--ab-private-chart-side) auto;
+    inline-size: calc(var(--ab-private-chart-wide));
+    block-size: calc(
+      100% - var(--ab-private-chart-head) - var(--ab-private-chart-foot) - 2 * var(--ab-private-chart-side)
+    );
+    overflow: visible;
+    /* Time runs in the direction of the page. */
+    scale: var(--ab-direction-sign) 1;
+    fill: none;
+    stroke: var(--ab-private-chart-stroke);
+    stroke-width: var(--ab-chart-line);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: var(--ab-chart-glow, none);
+  }
+  .chart-line > svg > path {
+    vector-effect: non-scaling-stroke;
+    transition: d calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease);
+  }
+  /* The wash under the line, gone at its foot. */
+  .chart-line > svg:first-of-type {
+    fill: color-mix(in oklab, var(--ab-chart-color) 32%, transparent);
+    stroke: none;
+    filter: none;
+    mask: linear-gradient(oklch(0% 0 0), transparent);
+  }
+  .chart-line > i {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(
+      var(--ab-private-chart-side) + (var(--ab-private-chart-at, 0) - var(--ab-private-chart-step, 0.1) / 2) *
+        var(--ab-private-chart-wide)
+    );
+    inline-size: calc(var(--ab-private-chart-step, 0.1) * var(--ab-private-chart-wide));
+  }
+  .chart-line > i::before,
+  .chart-line > i::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    opacity: 0;
+  }
+  .chart-line > i::before {
+    inset-block: var(--ab-private-chart-head) var(--ab-private-chart-foot);
+    inline-size: var(--ab-border-width);
+    background: var(--ab-color-border-strong);
+  }
+  /* The dot, with a ring of the surface, so it stays clear on the line. */
+  .chart-line > i::after {
+    inset-block-end: calc(var(--ab-private-chart-spot) - var(--ab-private-chart-dot) / 2);
+    inline-size: var(--ab-private-chart-dot);
+    block-size: var(--ab-private-chart-dot);
+    border-radius: var(--ab-radius-pill);
+    background: var(--ab-private-chart-stroke);
+    box-shadow: 0 0 0 var(--ab-private-chart-gap) var(--ab-color-base-100);
+    transition: inset-block-end calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease);
+  }
+  .chart-line > i:is(:hover, :focus-visible)::before,
+  .chart-line > i:is(:hover, :focus-visible)::after,
+  .chart-line > i:last-of-type::after {
+    opacity: 1;
+  }
+  .chart.chart-line > i:first-of-type > span {
+    justify-content: start;
+    inset-inline-start: calc(50% - var(--ab-private-chart-side));
+  }
+  .chart-line:not(:has(> .chart-scale)) > i:last-of-type > span {
+    justify-content: end;
+    inset-inline-end: calc(50% - var(--ab-private-chart-side));
+  }
+  .chart-values.chart-line > i:last-of-type > b {
+    justify-content: end;
+    inset-inline-end: calc(50% - var(--ab-private-chart-side));
+    inset-block-end: calc(var(--ab-private-chart-spot) + var(--ab-private-chart-dot));
+  }
+
+  /* Split: each part as wide as its share. The rest of the bar shows when the parts don't fill it. */
+  .chart-split {
+    --ab-chart-thickness: 1.25rem;
+
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .chart-split::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--ab-chart-thickness);
+    border-radius: var(--ab-chart-radius);
+    background: var(--ab-chart-track, color-mix(in oklab, var(--ab-color-base-content) 10%, var(--ab-color-base-100)));
+    box-shadow: var(--ab-chart-track-depth, none);
+  }
+  .chart-split > i {
+    flex: none;
+    /* Less than its share by the gap, so the parts never wrap. */
+    inline-size: max(0%, var(--ab-private-chart-part) * 100% - var(--ab-private-chart-gap));
+    margin-inline-end: var(--ab-private-chart-gap);
+    block-size: var(--ab-chart-thickness);
+    border-radius: var(--ab-private-chart-gap);
+    background-color: var(--ab-private-chart-fill);
+    background-image: var(--ab-chart-face, none);
+    box-shadow: var(--ab-chart-depth, var(--ab-private-chart-edge));
+    transition: inline-size calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease);
+  }
+  .chart-split > i:first-of-type {
+    border-start-start-radius: var(--ab-chart-radius);
+    border-end-start-radius: var(--ab-chart-radius);
+  }
+  .chart-split > i:last-of-type {
+    border-start-end-radius: var(--ab-chart-radius);
+    border-end-end-radius: var(--ab-chart-radius);
+    margin-inline-end: 0;
+  }
+  /* Steps of one color, from strong to quiet, so they are told apart in any theme and without seeing hues. A part, and
+     its name in the legend, can have a color of its own: --ab-chart-color. */
+  :is(.chart-split, .chart-legend) > :nth-child(n) {
+    --ab-private-chart-fill: color-mix(
+      in oklab,
+      var(--ab-chart-color) var(--ab-private-chart-tone, 100%),
+      var(--ab-color-base-100)
+    );
+  }
+  :is(.chart-split, .chart-legend) > :nth-child(1) {
+    --ab-private-chart-tone: 100%;
+  }
+  :is(.chart-split, .chart-legend) > :nth-child(2) {
+    --ab-private-chart-tone: 76%;
+  }
+  :is(.chart-split, .chart-legend) > :nth-child(3) {
+    --ab-private-chart-tone: 58%;
+  }
+  :is(.chart-split, .chart-legend) > :nth-child(n + 4) {
+    --ab-private-chart-tone: 44%;
+  }
+  :is(.chart-split, .chart-legend) > [style*="--ab-chart-color"] {
+    --ab-private-chart-tone: 100%;
+  }
+
+  /* Legend: the names of the parts, each with its color. The script writes it from data-labels. */
+  .chart-legend {
+    --ab-private-chart-key: 0.625rem;
+
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ab-gap-tight) var(--ab-gap-group);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--ab-text-sm);
+  }
+  .chart-split > .chart-legend {
+    margin-block-start: var(--ab-gap-related);
+  }
+  .chart-legend > * {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-tight);
+  }
+  .chart-legend > ::before {
+    content: "";
+    flex: none;
+    inline-size: var(--ab-private-chart-key);
+    block-size: var(--ab-private-chart-key);
+    border-radius: var(--ab-radius-pill);
+    background: var(--ab-private-chart-fill);
+    box-shadow: var(--ab-private-chart-edge);
+  }
+
+  /* With the numbers: a row for each part, its number at the end side. */
+  .chart-values > .chart-legend {
+    display: grid;
+    gap: var(--ab-gap-related);
+  }
+  .chart-legend > * > b {
+    margin-inline-start: auto;
+    color: var(--ab-text-bare, var(--ab-color-base-content));
+    font-weight: var(--ab-weight-medium);
+  }
+
+  /* Heat: the more, the stronger the color. A name over a column and beside a row says what the squares are. */
+  .chart-heat {
+    display: grid;
+    grid-template-columns: repeat(var(--ab-chart-columns), minmax(0, 1fr));
+    gap: calc(var(--ab-private-chart-gap) * 1.5);
+    align-items: stretch;
+  }
+  .chart-heat:has(> .chart-name-row) {
+    grid-template-columns: max-content repeat(var(--ab-chart-columns), minmax(0, 1fr));
+  }
+  /* A square for each day and a column for each week: the numbers go down, seven at a time. */
+  .chart-days {
+    --ab-chart-square: 1.5rem;
+
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+  }
+  .chart-days:has(> .chart-name:not(.chart-name-row)) {
+    grid-template-rows: repeat(8, auto);
+  }
+  .chart-name {
+    align-self: center;
+    min-inline-size: 0;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .chart-name-row {
+    min-inline-size: max-content;
+    padding-inline-end: var(--ab-gap-tight);
+    text-align: end;
+  }
+  .chart-days > .chart-name:not(.chart-name-row) {
+    text-align: start;
+  }
+  /* The squares share the width, and the height too when the grid has one. In a wide place they get wider, not taller. */
+  .chart-heat > i {
+    inline-size: 100%;
+    max-block-size: var(--ab-chart-square);
+    aspect-ratio: 1;
+    border-radius: min(var(--ab-chart-radius), 25%);
+    /* Nothing is a faint square, a shade of the surface under it, and the smallest number is already a color. */
+    background-color: color-mix(
+      in oklab,
+      var(--ab-chart-color) calc(var(--ab-private-chart-part) * 84% + min(1, var(--ab-private-chart-part) * 1000) * 16%),
+      color-mix(in oklab, var(--ab-color-base-content) 12%, transparent)
+    );
+    background-image: var(--ab-chart-face, none);
+    box-shadow: var(--ab-chart-depth, none);
+    transition: background-color calc(var(--ab-chart-duration) * var(--ab-motion-scale)) var(--ab-chart-ease);
+  }
+  .chart-heat > i:hover {
+    outline: var(--ab-border-width) solid var(--ab-color-border-strong);
+    outline-offset: var(--ab-border-width);
+  }
+
+  /* @colors */
+
+  .chart-xs {
+    --ab-chart-height: 2.5rem;
+  }
+  .chart-sm {
+    --ab-chart-height: 4.5rem;
+  }
+  .chart-md {
+    --ab-chart-height: 11rem;
+  }
+  .chart-lg {
+    --ab-chart-height: 15rem;
+  }
+  .chart-xl {
+    --ab-chart-height: 20rem;
+  }
+
+  @media (forced-colors: active) {
+    .chart > i,
+    .chart-legend > ::before {
+      forced-color-adjust: none;
+    }
+    .chart-bars > i::after,
+    .chart-split > i,
+    .chart-line > i::after,
+    .chart-legend > ::before {
+      background: CanvasText;
+      box-shadow: none;
+    }
+    .chart-line > svg {
+      stroke: CanvasText;
+    }
+    /* No strength of a color here: the square fills up from its middle instead. */
+    .chart-heat > i {
+      background: linear-gradient(CanvasText 0 0) center / calc(var(--ab-private-chart-part) * 100%)
+        calc(var(--ab-private-chart-part) * 100%) no-repeat Canvas;
+      outline: var(--ab-border-width) solid GrayText;
+    }
+  }
+}

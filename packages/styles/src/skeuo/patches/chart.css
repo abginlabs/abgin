@@ -1,0 +1,38 @@
+/* Chart, Skeuo: polished columns, round like enamel rods, with light down their middle. A split bar lies in
+   a milled groove. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .chart {
+    --ab-chart-radius: 0.25rem;
+    --ab-chart-track: var(--sk-groove);
+    --ab-chart-track-depth: inset 0 1px 3px oklch(0% 0 0 / 0.35);
+    --ab-chart-duration: var(--ab-spring-smooth-duration);
+    --ab-chart-ease: var(--ab-spring-smooth);
+    --ab-chart-glow: drop-shadow(0 1px 1px oklch(0% 0 0 / 0.3));
+  }
+  [data-style="skeuo"] .chart > i {
+    --ab-chart-face: linear-gradient(
+      90deg,
+      oklch(0% 0 0 / 0.22),
+      oklch(100% 0 0 / 0.34) 28%,
+      oklch(100% 0 0 / 0.06) 58%,
+      oklch(0% 0 0 / 0.24)
+    );
+    --ab-chart-depth:
+      inset 0 1px 0 oklch(100% 0 0 / 0.45), inset 0 0 0 1px oklch(0% 0 0 / 0.22), 0 1px 3px oklch(0% 0 0 / 0.35);
+  }
+  /* Lying down, the light runs along the top. */
+  [data-style="skeuo"] .chart-split > i {
+    --ab-chart-face: linear-gradient(
+      oklch(100% 0 0 / 0.42),
+      oklch(100% 0 0 / 0.12) 48%,
+      oklch(0% 0 0 / 0.06) 52%,
+      oklch(0% 0 0 / 0.2)
+    );
+  }
+  /* Heat squares are enamel tiles. */
+  [data-style="skeuo"] .chart-heat > i {
+    --ab-chart-face: linear-gradient(oklch(100% 0 0 / 0.24), oklch(100% 0 0 / 0) 60%);
+    --ab-chart-depth: inset 0 1px 0 oklch(100% 0 0 / 0.3), inset 0 0 0 1px oklch(0% 0 0 / 0.16);
+  }
+}

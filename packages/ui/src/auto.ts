@@ -16,6 +16,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   appbar: ["appbar", async () => (await import("./appbar.ts")).appbar],
   calendar: ["calendar", async () => (await import("./calendar.ts")).calendar],
   carousel: ["carousel", async () => (await import("./carousel.ts")).carousel],
+  chart: ["chart", async () => (await import("./chart.ts")).chart],
   "chip-filter": ["chip-filter", async () => (await import("./chip-filter.ts")).chipFilter],
   countdown: ["countdown", async () => (await import("./countdown.ts")).countdown],
   "code-entry": ["code-entry", async () => (await import("./code-entry.ts")).codeEntry],

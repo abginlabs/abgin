@@ -712,6 +712,12 @@ const STORAGE = `<div class="card"><div class="card-body">
   <p>43 of 50 GB used.</p>
 </div></div>`;
 
+const BARS = `<div class="card"><div class="card-body">
+  <h4 class="card-title">Orders</h4>
+  <p>1,970 this week, 12% more than last week.</p>
+  <div class="chart chart-bars" data-average="Avg" data-values="240, 310, 180, 420, 390, 150, 280" data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun" aria-label="Orders this week"></div>
+</div></div>`;
+
 const NOTHING = `<div class="empty-state">
   <span class="empty-state-icon" data-icon="search-thin"></span>
   <h4 class="empty-state-title">No results for “jazz”</h4>
@@ -1012,6 +1018,7 @@ export const BLOCKS: readonly Block[] = [
       ["Choices, and the way out", ACTIONS],
       ["A conversation", CHAT],
       ["A countdown: each number with its word", COUNTDOWN],
+      ["A chart: each bar with its name, and the scale beside them", BARS],
       ["Three choices of a look", LOOK_SWITCH],
     ],
   },

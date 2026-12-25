@@ -27,6 +27,7 @@
     "range": "patches/range.css",
     "progress": "patches/progress.css",
     "meter": "patches/meter.css",
+    "chart": "patches/chart.css",
     "rating": "patches/rating.css",
     "stepper": "patches/stepper.css",
     "skeleton": "patches/skeleton.css",

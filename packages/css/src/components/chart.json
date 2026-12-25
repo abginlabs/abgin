@@ -1,0 +1,21 @@
+{
+  "name": "chart",
+  "base": "chart",
+  "category": "data",
+  "native": "a list of numbers",
+  "optional": true,
+  "parts": ["scale", "average", "legend", "name", "name-row"],
+  "modifiers": {
+    "color": true,
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["bars", "line", "split", "heat", "days", "values", "plain"]
+  },
+  "defaults": {
+    "color": "primary"
+  },
+  "color": ["ink"],
+  "javascript": "optional",
+  "module": "chart",
+  "requires": ["tooltip"],
+  "surfaces": []
+}

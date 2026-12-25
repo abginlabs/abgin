@@ -17,6 +17,10 @@
   and other areas, undo and redo, saving a layout as JSON, and windows with a dock are parts of their own, so an app
   takes only what it uses. Every word it says can be replaced, and the classes take the page's prefix. The package is
   new, and names may still change.
+- [Chart](docs/components/chart.md) (`chart.css`, `@abgin/ui/chart`): bars, a line, a split bar and a heat grid, drawn
+  from the numbers in `data-values`. Bars and lines stand on a scale of round numbers, and a chart moves to new numbers
+  when they change. A screen reader reads it as a list, and the arrow keys go from number to number. `autoInit()` starts
+  it. The [dashboard starter](examples/documentation/dashboard.html#chart) uses it.
 - `--ab-corner-room` and `--ab-corner-max`, two settings for
   [the room at round corners](docs/spec/DESIGN_TOKENS.md#room-at-the-corners).
 
