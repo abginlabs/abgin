@@ -454,13 +454,13 @@ describe("a theme from a file", () => {
     const out = css(file);
     const clay = block(
       out,
-      '[data-style="clay"][data-theme="duo-light"], [data-style="clay"] [data-theme="duo-light"], [data-theme="duo-light"] [data-style="clay"]',
+      '[data-style="clay"][data-theme="duo-light"], [data-style="clay"] [data-theme="duo-light"]:not(:where([data-style])), [data-theme="duo-light"] [data-style="clay"]',
     );
     expect(clay.get("--ab-color-primary")).toBe(exact("oklch(48.155% 0.20193 285.26)"));
     expect(clay.has("--ab-color-secondary")).toBe(false);
     // The theme's own name follows the system: Clay's light colors only while the system is light.
     expect(out).toContain(
-      '  @media not (prefers-color-scheme: dark) {\n    [data-style="clay"][data-theme="duo"], [data-style="clay"] [data-theme="duo"], [data-theme="duo"] [data-style="clay"] {\n      --ab-color-primary: ' +
+      '  @media not (prefers-color-scheme: dark) {\n    [data-style="clay"][data-theme="duo"], [data-style="clay"] [data-theme="duo"]:not(:where([data-style])), [data-theme="duo"] [data-style="clay"] {\n      --ab-color-primary: ' +
         exact("oklch(48.155% 0.20193 285.26)"),
     );
     expect(out).toContain('  @media (prefers-color-scheme: dark) {\n    [data-style="clay"][data-theme="duo"]');

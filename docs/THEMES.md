@@ -181,7 +181,7 @@ Each mode can hold any of these:
 | `primary`, `secondary`, `accent`, `neutral` | The colors of buttons, links, chosen things, and plain bars |
 | `info`, `success`, `warning`, `error` | The colors of messages |
 | `<color>-content` | Text and icons on that color, such as `primary-content` |
-| `muted`, `border`, `border-strong`, `scrim` | Quiet text, the line around a group, the edge of a control, the dim layer behind a dialog |
+| `muted`, `border`, `border-strong`, `scrim` | Quiet text, the line around a group, the edge of a control, the dim layer behind a dialog. On Glass, `muted` and `border-strong` come from the text color instead, so they stay readable over a picture |
 | `separator`, `connector` | Optional: the line between things of a group, and the line that joins steps. A color, another color of the theme with how much of it shows, such as `"primary 13%"`, or `"style"`, the style's own, as when it is left out |
 | `ink` | Optional: how much of the text color each color takes when it is text on the page, from 0 to 1, such as `{ "primary": 0.35 }` |
 

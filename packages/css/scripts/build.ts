@@ -417,7 +417,9 @@ function glassTextRules(boundaries: string): string {
     `calc(${inkBase(role)} + var(--ab-private-ink-${role}-glass) * var(--ab-private-gw))`;
   const share = (name: string, standard: number): string =>
     `calc(${String(Math.round(standard * 100))}% + var(--ab-private-${name}-glass) * var(--ab-private-gw))`;
-  return `  ${boundaries} {
+  const glass = '[data-style="glass"]';
+  return `  /* Only on Glass and in it. Every other style keeps the text and the lines of its theme, or its own. */
+  ${glass}, ${glass} :where(${boundaries}) {
 ${INKED_ROLES.map((role) => `    --ab-private-ink-${role}: ${value(role)};`).join("\n")}
     --ab-color-muted: color-mix(in oklab, var(--ab-color-base-content) ${share("muted", MUTED)}, var(--ab-color-base-100));
     --ab-color-border-strong: color-mix(in oklab, var(--ab-color-base-content) ${share("border", BORDER_STRONG)}, var(--ab-color-base-100));
@@ -634,7 +636,7 @@ ${surfaceShapeRules(surfaceBoundaries)}
 }
 
 @layer abgin.design {
-${glassTextRules(":root, [data-theme], [data-style], [data-transparency]")}
+${glassTextRules("[data-theme], [data-style], [data-transparency]")}
   /* The type (DESIGN_TOKENS.md, "The type of each style"): letters over a blurred, moving background lose their thin
      parts, so running text goes one step heavier (medium) and titles open a little to keep their shape through the blur. In
      this layer, so it holds in a Glass region inside another style too. */
