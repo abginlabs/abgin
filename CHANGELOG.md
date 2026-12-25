@@ -1,9 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.5.1] - 2026-12-25
 
-More designs for the widgets, and small mistakes that came up while the documentation was written. Nothing is renamed or
-removed.
+Glass that is ready when it scrolls into view, more designs for the widgets, and small mistakes that came up while the
+documentation was written. Coming from 0.5.0 nothing is renamed or removed: update the versions and your pages work as
+before. If a theme of yours sets `muted` or `border-strong`, those colors now also show on pages that load Glass.
 
 ### Added
 
