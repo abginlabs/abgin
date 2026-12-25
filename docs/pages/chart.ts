@@ -3,7 +3,7 @@ import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./k
 const week = `data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun"`;
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Chart",
   lead: "Shows a few numbers as a picture: bars, a line, the parts of a whole, or busy and quiet hours.",
   tile: {
@@ -138,6 +138,7 @@ setChart(document.querySelector("#orders"), [240, 310, 180]);`,
         ["--ab-chart-names", "0 leaves out the names"],
         ["--ab-chart-columns", "The columns of a heat grid without names"],
         ["--ab-chart-square", "The tallest a square gets"],
+        ["--ab-chart-side", "What a line keeps free at its ends. 0px lets it run from edge to edge"],
         ["--ab-chart-duration", "How long the way to new numbers takes"],
       ],
     },

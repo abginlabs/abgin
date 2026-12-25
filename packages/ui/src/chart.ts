@@ -301,6 +301,7 @@ export const chart: Behavior = /* @__PURE__ */ defineBehavior({
               [rows[Math.floor(i / columns.length)], columns[i % columns.length]].filter(Boolean).join(", ")
           : undefined;
       const current = dataset["current"];
+      let before = 0;
       values.forEach((value, i) => {
         let mark = all[i];
         if (!mark) {
@@ -323,6 +324,11 @@ export const chart: Behavior = /* @__PURE__ */ defineBehavior({
         const number = part(mark, "b");
         if (number.textContent !== text) number.textContent = text;
         mark.style.setProperty("--ab-chart-value", String(Number.isFinite(value) ? value : min));
+        if (is("split")) {
+          // Where its share begins, from 0 to 1: for a shape that is no bar, such as a ring.
+          mark.style.setProperty("--ab-chart-from", String(before / max));
+          before += value;
+        }
         mark.toggleAttribute("data-below", value < 0);
         if (colors[i]) mark.style.setProperty("--ab-chart-color", colors[i]);
         else mark.style.removeProperty("--ab-chart-color");
