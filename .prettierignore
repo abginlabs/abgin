@@ -1,5 +1,6 @@
-# Documentation is hand-wrapped Markdown.
-docs/
+# Documentation is hand-wrapped Markdown. The pages of the website are data.
+docs/*
+!docs/pages/
 *.md
 .review/
 .claude/

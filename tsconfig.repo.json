@@ -11,6 +11,8 @@
       "@abgin/core": ["./packages/core/src/index.ts"],
       "@abgin/core/*": ["./packages/core/src/*.ts"],
       "@abgin/css/select": ["./packages/css/src/select.ts"],
+      "@abgin/css/theme-file": ["./packages/css/src/theme-file.ts"],
+      "@abgin/css/tokens.json": ["./packages/css/dist/tokens.json"],
       "@abgin/ui/*": ["./packages/ui/src/*.ts"],
       "@abgin/icons": ["./packages/icons/src/index.ts"],
       "@abgin/icons/*": ["./packages/icons/src/*.ts"],
@@ -30,6 +32,7 @@
   },
   "include": [
     "tools/**/*.ts",
+    "docs/pages/**/*.ts",
     "tests/**/*.ts",
     "packages/*/tests/**/*.ts",
     "packages/*/scripts/**/*.ts",

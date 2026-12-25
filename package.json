@@ -22,6 +22,8 @@
     "check:boundaries": "node tools/check-boundaries.ts",
     "check:exports": "node tools/check-exports.ts",
     "check:api": "node tools/check-api.ts",
+    "docs:pages": "node tools/docs-pages.ts write",
+    "check:pages": "node tools/docs-pages.ts check",
     "release:version": "node tools/set-release-version.ts",
     "handoff:prepare": "node tools/website-handoff/cli.ts prepare",
     "handoff:verify": "node tools/website-handoff/cli.ts verify",
@@ -29,7 +31,7 @@
     "size": "node tools/size.ts",
     "dev": "pnpm --filter @abgin/playground run dev",
     "showcase": "pnpm --filter @abgin/showcase run dev",
-    "verify": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:boundaries && pnpm run check:exports && pnpm run check:api && pnpm run size"
+    "verify": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:boundaries && pnpm run check:exports && pnpm run check:api && pnpm run check:pages && pnpm run size"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
