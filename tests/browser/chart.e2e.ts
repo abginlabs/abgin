@@ -141,8 +141,10 @@ test("a line runs from edge to edge with --ab-chart-side", async ({ page }) => {
   await show(page, `${line} style="${style}"></div>`);
   const sides = await page.locator(".chart").evaluate((element) => {
     const box = element.getBoundingClientRect();
-    const path = element.querySelector("svg:last-of-type path")!.getBoundingClientRect();
-    return [path.left - box.left, box.right - path.right];
+    // The ends of the line itself: Firefox counts half of its thickness in the box of a path.
+    const path = element.querySelector<SVGPathElement>("svg:last-of-type path")!;
+    const at = (length: number): number => path.getPointAtLength(length).matrixTransform(path.getScreenCTM()!).x;
+    return [at(0) - box.left, box.right - at(path.getTotalLength())];
   });
   for (const side of sides) expect(Math.abs(side)).toBeLessThan(1);
 });

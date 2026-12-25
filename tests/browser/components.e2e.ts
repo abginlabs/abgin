@@ -259,6 +259,8 @@ test.describe("modifiers", () => {
       if (c.base === "breadcrumbs" || c.base === "pagination")
         return `<nav class="${cls}"><ol class="probe"><li><a href="#x">x</a></li><li class="probe"><a class="probe" href="#x" aria-current="page">y</a></li></ol></nav>`;
       if (c.base === "link") return `<a class="${cls}" href="#x">x</a>`;
+      // The script opens a tooltip-open and marks it while the page loads: then it is there without moving.
+      if (c.base === "tooltip") return `<div class="${cls}" data-still>x</div>`;
       if (c.base === "btn") return `<button type="button" class="${cls}">xx</button>`;
       return `<div class="${cls}">x</div>`;
     };
@@ -301,6 +303,7 @@ test.describe("modifiers", () => {
                   mark.maskImage,
                   // Where a row lines up.
                   style.justifyContent,
+                  el.hasAttribute("data-still") ? style.transitionProperty : "",
                 ].join(";");
               })
               .join("/");
