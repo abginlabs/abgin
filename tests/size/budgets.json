@@ -108,8 +108,8 @@
     },
     "css-list": {
       "what": "Optional component CSS: list (increment)",
-      "budget": 1650,
-      "accepted": 1601
+      "budget": 1750,
+      "accepted": 1688
     },
     "css-sheet": {
       "what": "Optional component CSS: sheet (increment)",
@@ -180,6 +180,11 @@
       "what": "One behavior with its runtime: countdown",
       "budget": 2500,
       "accepted": 2415
+    },
+    "js-chart": {
+      "what": "One behavior with its runtime: chart",
+      "budget": 4200,
+      "accepted": 4159
     },
     "js-status": {
       "what": "One behavior with its runtime: status",
@@ -340,6 +345,11 @@
       "what": "Optional component CSS: chat (increment)",
       "budget": 700,
       "accepted": 669
+    },
+    "css-chart": {
+      "what": "Optional component CSS: chart (increment)",
+      "budget": 2400,
+      "accepted": 2384
     },
     "css-context-menu": {
       "what": "Optional component CSS: context-menu (increment)",
@@ -913,13 +923,13 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 43500,
-      "accepted": 42601
+      "budget": 45900,
+      "accepted": 45009
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
-      "budget": 3050,
-      "accepted": 3002
+      "budget": 3150,
+      "accepted": 3055
     },
     "glass-components": {
       "what": "@abgin/glass/components: motion of components",
@@ -968,8 +978,8 @@
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
-      "budget": 4250,
-      "accepted": 4226
+      "budget": 4350,
+      "accepted": 4271
     },
     "dist-abgin-glass-chunk": {
       "what": "Standalone package: the glass chunk that start({ glass }) loads (loader, WebGL 2 descriptor, component motion)",
@@ -993,23 +1003,23 @@
     },
     "style-neumorphism": {
       "what": "Style: Neumorphism, the whole style in one file (@abgin/styles/neumorphism.css)",
-      "budget": 8450,
-      "accepted": 8258
+      "budget": 8650,
+      "accepted": 8468
     },
     "style-clay": {
       "what": "Style: Clay, the whole style in one file (@abgin/styles/clay.css)",
-      "budget": 10450,
-      "accepted": 10213
+      "budget": 10750,
+      "accepted": 10526
     },
     "style-jelly": {
       "what": "Style: Jelly, the whole style in one file (@abgin/styles/jelly.css)",
-      "budget": 11500,
-      "accepted": 11226
+      "budget": 11750,
+      "accepted": 11500
     },
     "style-skeuo": {
       "what": "Style: Skeuo, the whole style in one file (@abgin/styles/skeuo.css)",
-      "budget": 13150,
-      "accepted": 12861
+      "budget": 13400,
+      "accepted": 13141
     },
     "style-glass": {
       "what": "Style: Glass, the whole style in one file (@abgin/styles/glass.css)",

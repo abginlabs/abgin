@@ -421,6 +421,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   swipe: ["swipe", "behavior"],
   "theme-switch": ["theme-switch", "behavior"],
   countdown: ["countdown", "behavior"],
+  chart: ["chart", "behavior", "direction"],
   status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],
   button: ["button", "behavior", "overlay", "announce", "live-region"],

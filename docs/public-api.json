@@ -778,6 +778,10 @@
           "types": "./dist/carousel.d.ts",
           "default": "./dist/carousel.js"
         },
+        "./chart": {
+          "types": "./dist/chart.d.ts",
+          "default": "./dist/chart.js"
+        },
         "./chip-filter": {
           "types": "./dist/chip-filter.d.ts",
           "default": "./dist/chip-filter.js"
@@ -1005,6 +1009,11 @@
           "Track",
           "carousel",
           "pageTo"
+        ],
+        "./chart": [
+          "chart",
+          "linePath",
+          "setChart"
         ],
         "./chip-filter": [
           "chipFilter"
@@ -1501,6 +1510,34 @@
       "carousel-next",
       "carousel-previous",
       "carousel-track"
+    ],
+    "chart": [
+      "chart",
+      "chart-accent",
+      "chart-average",
+      "chart-bars",
+      "chart-days",
+      "chart-error",
+      "chart-heat",
+      "chart-info",
+      "chart-legend",
+      "chart-lg",
+      "chart-line",
+      "chart-md",
+      "chart-name",
+      "chart-name-row",
+      "chart-neutral",
+      "chart-plain",
+      "chart-primary",
+      "chart-scale",
+      "chart-secondary",
+      "chart-sm",
+      "chart-split",
+      "chart-success",
+      "chart-values",
+      "chart-warning",
+      "chart-xl",
+      "chart-xs"
     ],
     "chat": [
       "chat",
@@ -2911,6 +2948,26 @@
     "--ab-carousel-radius",
     "--ab-carousel-shadow",
     "--ab-carousel-size",
+    "--ab-chart-bar",
+    "--ab-chart-color",
+    "--ab-chart-columns",
+    "--ab-chart-depth",
+    "--ab-chart-duration",
+    "--ab-chart-ease",
+    "--ab-chart-face",
+    "--ab-chart-glow",
+    "--ab-chart-height",
+    "--ab-chart-line",
+    "--ab-chart-max",
+    "--ab-chart-min",
+    "--ab-chart-names",
+    "--ab-chart-radius",
+    "--ab-chart-scale",
+    "--ab-chart-square",
+    "--ab-chart-thickness",
+    "--ab-chart-track",
+    "--ab-chart-track-depth",
+    "--ab-chart-value",
     "--ab-chat-bubble-depth",
     "--ab-chat-bubble-edge",
     "--ab-chat-bubble-fill",
@@ -4070,6 +4127,7 @@
     "--ab-target-coarse",
     "--ab-target-min",
     "--ab-text-2xl",
+    "--ab-text-bare",
     "--ab-text-bare-muted",
     "--ab-text-halo",
     "--ab-text-lg",
