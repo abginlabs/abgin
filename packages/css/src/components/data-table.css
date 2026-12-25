@@ -633,8 +633,15 @@
   .data-table[data-abgin-data-table="stacked"] table > thead > tr > :not(.data-table-select, :has(> .data-table-sort)) {
     display: none;
   }
-  /* The last title reaches the end, so the fill of the head does too. */
-  .data-table[data-abgin-data-table="stacked"] table > thead > tr > :nth-last-child(1 of :has(> .data-table-sort)) {
+  /*
+   * The last title reaches the end, so the fill of the head does too. Not `:nth-last-child(1 of :has(…))`: with that
+   * anywhere in its CSS, Chrome styles the whole page again for each element that comes or goes.
+   */
+  .data-table[data-abgin-data-table="stacked"]
+    table
+    > thead
+    > tr
+    > :has(> .data-table-sort):not(:has(~ * > .data-table-sort)) {
     flex: 1 0 auto;
     text-align: start;
   }
