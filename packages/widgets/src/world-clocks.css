@@ -5,6 +5,13 @@
      --ab-world-day, --ab-world-night     the two skies, a color or a gradient; the words on them are dark and light */
 @layer abgin.components {
   .widget-world-clocks {
+    /* The room between the edge of a sky and its words, more in a rounder one. */
+    --ab-private-world-room: clamp(
+      calc(var(--ab-space) * 3),
+      calc(var(--ab-radius-control) * 0.65),
+      calc(var(--ab-space) * 4)
+    );
+
     .widget-rows {
       gap: var(--ab-gap-tight) var(--ab-gap-group);
     }
@@ -15,7 +22,7 @@
       align-content: center;
       column-gap: var(--ab-gap-related);
       min-block-size: 2.375rem;
-      padding-inline: var(--ab-gap-related);
+      padding-inline: var(--ab-private-world-room);
       border-radius: var(--ab-radius-control);
       background: var(--ab-world-day, linear-gradient(in oklab, oklch(82% 0.09 238), oklch(92% 0.05 222)));
       color: oklch(24% 0.05 255);
@@ -59,12 +66,18 @@
     }
 
     @container ab-widget (inline-size < 17rem) {
+      /* Small: the name and the time under it, clear of the corners. */
       .widget-rows > * {
-        column-gap: var(--ab-gap-tight);
-        padding-inline: var(--ab-gap-tight);
+        grid-template-columns: minmax(0, 1fr);
+        line-height: 1.15;
+      }
+
+      .widget-rows span {
+        display: none;
       }
 
       .widget-rows time {
+        grid-area: 2 / 1;
         font-size: var(--ab-text-md);
       }
     }
@@ -78,18 +91,19 @@
       }
 
       .widget-rows > * {
-        flex: 1 0 5.25rem;
+        flex: 1 0 5.75rem;
         grid-template: auto auto 1fr / minmax(0, 1fr);
         align-content: normal;
         inline-size: auto;
         block-size: 100%;
         max-block-size: none;
-        padding: var(--ab-gap-related);
+        padding: var(--ab-private-world-room);
       }
 
       .widget-rows time {
         grid-area: 3 / 1;
         align-self: end;
+        font-size: var(--ab-text-md);
       }
     }
 
@@ -99,7 +113,7 @@
       }
 
       .widget-rows > * {
-        padding-inline: var(--ab-gap-group);
+        --ab-private-world-room: calc(var(--ab-space) * 4);
       }
 
       .widget-rows b {
