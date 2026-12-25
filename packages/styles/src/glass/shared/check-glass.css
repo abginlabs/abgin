@@ -1,9 +1,12 @@
 /* Checkbox, radio, and toggle, glass: the fill for surfaces with text, and the semantic color at its floor when checked
-   (NAME is the base class). Native inputs host no layer, so this is their material in every quality. */
+   (NAME is the base class). Native inputs host no layer, so this is their material in every quality. The glass edge is
+   their depth, which the component draws, with the focus halo around it. */
 .NAME {
   --ab-private-NAME-floor: max(var(--ab-material-legibility-floor-primary), var(--ab-private-floor-primary));
   --ab-NAME-bg: var(--ab-private-in-glass, var(--ab-material-text-fill));
-  box-shadow: var(--ab-NAME-depth, var(--ab-private-in-glass, var(--ab-private-control-edge)));
+  /* Inside a glass surface, no edge: an empty shadow rather than nothing, as the focus halo is drawn in a list with it. */
+  --ab-private-NAME-nested: var(--ab-private-in-glass) 0 0 transparent;
+  --ab-NAME-depth: var(--ab-private-NAME-nested, var(--ab-private-control-edge));
 }
 .NAME:where(:checked, :indeterminate:not([type="radio"], [role="switch"])) {
   --ab-NAME-bg: color-mix(
@@ -16,9 +19,3 @@
   );
 }
 /* @floors */
-.NAME:where(:focus-visible) {
-  box-shadow: var(
-    --ab-NAME-depth,
-    0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo)
-  );
-}
