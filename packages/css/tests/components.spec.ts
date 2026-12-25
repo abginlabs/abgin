@@ -439,12 +439,25 @@ describe("the component registry (D-88)", () => {
 describe("the documentation (docs/components)", () => {
   const page = (name: string): string =>
     readFileSync(new URL(`../../../docs/components/${name}.md`, import.meta.url), "utf8");
+  /** The names in the first column of every table that begins with "Class". */
+  const tabled = (text: string): Set<string> =>
+    new Set(
+      [...text.matchAll(/^\| Class +\|.*\n\|[-| ]+\n((?:\|.*\n?)*)/gm)].flatMap(([, rows = ""]) =>
+        rows
+          .split("\n")
+          .flatMap((row) => [...(row.split("|")[1] ?? "").matchAll(/`([^`]+)`/g)].map(([, name = ""]) => name)),
+      ),
+    );
 
   it("has a page for every component, with every class of it and what Required components document", () => {
     const index = page("README");
     for (const c of components) {
       const text = page(c.name);
-      for (const cls of classes(c)) expect(text, `${c.name}: ${cls}`).toContain(`\`${cls}\``);
+      // In a table of classes, not only in a sentence: the website reads these tables.
+      expect(
+        classes(c).filter((cls) => !tabled(text).has(cls)),
+        `${c.name}: classes missing in its tables`,
+      ).toEqual([]);
       for (const section of ["## Classes", "## Accessibility", "## Direction", "## Standard and glass", "```html"])
         expect(text, `${c.name}: ${section}`).toContain(section);
       // Where it fits, before anything else: a web designer can tell a phone-only pattern at a glance.
