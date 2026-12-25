@@ -896,8 +896,13 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       },
       true,
     );
+    /** The window whose pull just ended: its partner follows the size the pull ended with, from abgin:resize. */
+    let pulled: HTMLElement | null = null;
     const stopFollowing = (): void => {
-      if (resizing) follow.unobserve(resizing);
+      if (!resizing) return;
+      // The pull ends after this, and WebKit may hold the observer's last reports, or all of them, until then.
+      pulled = resizing;
+      follow.unobserve(resizing);
       resizing = null;
     };
     scope.listen(doc, "pointerup", stopFollowing, true);
@@ -928,6 +933,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     scope.listen(area, RESIZE_EVENT, (event) => {
       const { resized } = (event as CustomEvent<ResizeDetail>).detail;
+      if (pulled && resized.some((r) => r.name === pulled?.dataset["move"])) shareEdge(pulled);
+      pulled = null;
       const { bounds, gap } = room();
       for (const name of resized.map((r) => r.name)) {
         const win = windows().find((w) => w.dataset["move"] === name);
