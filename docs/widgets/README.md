@@ -41,7 +41,8 @@ home screen. `@abgin/widgets` brings them to admin panels and web apps.
 | [Switches](switches.md) | Things to turn on and off | `toggle.css` |
 | [People](people.md) | A team, and who is here now | `avatar.css`, `indicator.css` |
 
-The stylesheets are only for you if you load Abgin's CSS by component. `@abgin/css` has all of them.
+`@abgin/css` brings the badge, button, checkbox, progress and toggle. Load the others beside it, such as
+`@import "@abgin/css/components/meter.css";`.
 
 The charts, the calendar and the countdown inside a widget are Abgin's own, and scripts from `@abgin/ui` draw them. If your
 app calls `autoInit()`, they run already.
