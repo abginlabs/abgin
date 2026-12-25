@@ -405,6 +405,56 @@ test("nothing stands past the padding, in any style and size", async ({ page }) 
   }
 });
 
+test("a wide font cuts no number, no time and no action", async ({ page }) => {
+  const names = ["number", "trend", "bars", "funnel", "ranking", "world-clocks", "quick-actions", "alert"] as const;
+  const all = names.flatMap((name) => SIZES.map((size) => placed(name, { size }))).join("");
+  for (const style of STYLES) {
+    await inStyle(page, style, "light", SHEETS, `<div style="display: flex; flex-wrap: wrap; gap: 1rem">${all}</div>`);
+    await page.addStyleTag({ content: STILL });
+    await run(page);
+    // As wide as in DejaVu Sans, the font of many a Linux machine, whatever fonts are here.
+    await page.locator(".widget *").evaluateAll((parts) => {
+      const pen = document.createElement("canvas").getContext("2d")!;
+      const words = "New order $12,480";
+      pen.font = `700 100px ${getComputedStyle(document.body).fontFamily}`;
+      const more = Math.max(0, 10.76 - pen.measureText(words).width / 100) / words.length;
+      const own = parts.map((part) => getComputedStyle(part));
+      const spacing = own.map((css) => (parseFloat(css.letterSpacing) || 0) + parseFloat(css.fontSize) * more);
+      parts.forEach((part, i) => {
+        (part as HTMLElement).style.letterSpacing = `${String(spacing[i])}px`;
+      });
+    });
+    const cut = await page
+      .locator(".widget :is(.widget-value, .widget-rows b, time, .tile-label, .btn)")
+      .evaluateAll((parts) =>
+        parts.flatMap((part) => {
+          const list = part.closest(".widget-rows")?.getBoundingClientRect();
+          const place = part.getBoundingClientRect();
+          // A row without room is out of the list, and a name that only a screen reader reads is one pixel wide.
+          if (list && (place.left >= list.right || place.top >= list.bottom)) return [];
+          if (place.width < 2 || !part.textContent.trim()) return [];
+          if (part.matches(".widget-world-clocks b")) return [];
+          const range = document.createRange();
+          range.selectNodeContents(part);
+          const words = range.getBoundingClientRect();
+          const body = part.closest(".widget-body")!;
+          const room = body.getBoundingClientRect().right - parseFloat(getComputedStyle(body).paddingRight);
+          const holder = part.parentElement!;
+          const around = holder.getBoundingClientRect();
+          // A tile has a color: its name keeps clear of the edge.
+          const inset = part.matches(".tile-label") ? 3 : parseFloat(getComputedStyle(holder).paddingRight);
+          const end = 1 + (part.matches(".widget-value") ? room : Math.min(room, around.right - inset));
+          // The space after the last letter is not a part of it.
+          const right = words.right - (parseFloat(getComputedStyle(part).letterSpacing) || 0);
+          return right > end || words.bottom > around.bottom + 1
+            ? [`${part.closest(".widget")!.className.slice(12)}: ${part.textContent.trim()}`]
+            : [];
+        }),
+      );
+    expect.soft(cut, style).toEqual([]);
+  }
+});
+
 test("show their shape while they load", async ({ page }) => {
   await openAll(page, every({ attributes: 'data-state="loading" aria-busy="true"' }));
   // No word but the title is seen.

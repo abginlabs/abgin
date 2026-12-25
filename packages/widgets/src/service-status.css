@@ -30,6 +30,14 @@
       display: none;
     }
 
+    /* Small: the line is words, so it may take two lines. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body > .widget-value {
+        white-space: normal;
+        text-wrap: balance;
+      }
+    }
+
     @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
       .widget-rows > :has(> .widget-days) {
         grid-template-columns: auto minmax(0, 1fr) auto minmax(3.5rem, auto);
