@@ -164,8 +164,14 @@
     --ab-elevation-2: var(--sk-plate-sm);
     --ab-elevation-3: var(--sk-plate);
     --ab-elevation-4: var(--sk-plate-xl);
+  }
 
-    /* The page: the chassis, lit from the top, with the grain. */
+  /* The page: the chassis, lit from the top, with the grain. Again where a theme starts inside the style, but not on a
+     part that has a surface of its own: a card, a bar or a list with a theme on it is a plate of that theme. The parts
+     are the roles and the plates of the rule for the grain (below). */
+  [data-style="skeuo"],
+  [data-style="skeuo"]
+    [data-theme]:not(:--container, :--bar, :--overlay, :--control, :--item, .list, .menu, .stat, .toolbar) {
     background-color: var(--sk-chassis-bottom);
     background-image: var(--sk-grain), linear-gradient(var(--sk-chassis-top), var(--sk-chassis-bottom));
     background-attachment: fixed;
@@ -556,7 +562,12 @@
     --ab-press-squish: 0;
     --ab-drag-stretch: 0;
     --ab-light-follow: none;
+  }
 
+  /* The surfaces, on the region and again where a theme starts inside it, so a card, a bar, a list, a field or an
+     overlay with a theme of its own, or in a wrapper with one, is made of that theme's colors. */
+  [data-style="skeuo"],
+  [data-style="skeuo"] [data-theme] {
     /* overlay: menus, popovers, context menus, combobox lists, modals, drawers, sheets, toasts, command palette, tooltips
        (shadow and backdrop only). Plates that stand off the chassis, with a stronger shadow. */
     --ab-surface-overlay-fill: var(--sk-plate-face);
