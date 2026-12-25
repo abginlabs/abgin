@@ -14,12 +14,10 @@
 
 import { contextMenu, openContextMenu } from "@abgin/ui/context-menu";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
-import { areaAround, moveArea, moveAreaOf, type MoveArea, type MoveItem } from "./move.ts";
+import { areaAround, moveArea, moveAreaOf, type MoveArea, type MoveItem } from "./area.ts";
+import { MENU_EVENT, MENU_OPEN_EVENT } from "./events.ts";
 
-/** Sent before a menu opens. */
-export const MENU_OPEN_EVENT = "abgin:move-menu-open";
-/** Sent when an item of a menu is chosen. */
-export const MENU_EVENT = "abgin:move-menu";
+export { MENU_EVENT, MENU_OPEN_EVENT };
 
 export type MenuKind = "object" | "group" | "area";
 

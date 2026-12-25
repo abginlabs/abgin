@@ -1,8 +1,8 @@
 /* The Abgin Move try page. Everything on it is an Abgin component or reads Abgin's tokens, so the whole page wears the
    style being tried; this file only lays it out and sizes the objects. One large area is the thing to look at. */
 @import "./gallery-styles.css";
-@import "./move/move.css";
-@import "./move/window.css";
+@import "@abgin/move/move.css";
+@import "@abgin/move/window.css";
 
 body {
   margin: 0;

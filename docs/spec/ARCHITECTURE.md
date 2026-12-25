@@ -54,7 +54,7 @@ Related specifications: [COMPONENT_STANDARD.md](COMPONENT_STANDARD.md) (public c
 
 ## 3. Packages
 
-The ten distribution packages follow the [release procedure](../RELEASING.md).
+The eleven distribution packages follow the [release procedure](../RELEASING.md).
 
 | Package | Contents | Depends on | Side effects | Why a separate package |
 |---|---|---|---|---|
@@ -64,6 +64,7 @@ The ten distribution packages follow the [release procedure](../RELEASING.md).
 | `@abgin/glass` | Loader entry (`@abgin/glass/loader`), glass controller and engine modules; backends as lazy entry points | `@abgin/core` | none until started | Heavy, optional, independently loadable |
 | `@abgin/styles` | The styles besides Standard (Glass, Neumorphism, Clay, Jelly, Skeuo): a stylesheet each, patches, optional light engines | `@abgin/core` (engines only) | CSS files only | Glass's base is generated from the tokens of `@abgin/css`; its optical engine is `@abgin/glass` |
 | `@abgin/widgets` | Phone-style widgets: a parent stylesheet and script, a material for each style, and one stylesheet (and a script, if it lives) for each widget (D-115) | `@abgin/core` | CSS files only | An app that uses no widget gets none, and an app that does gets only the ones it names |
+| `@abgin/move` | Objects people move freely in an area: the engine, and a part each for resizing, snapping, menus, arranging, dropping, undo, layouts and windows (D-116) | `@abgin/core`, `@abgin/ui` | CSS files only | Few websites need it, and an app that does takes only the parts it uses |
 | `@abgin/tailwind` | Tailwind v4 plugin | none at run time (its data is generated from `@abgin/css` and `@abgin/styles` when it is built); peer: `tailwindcss` | none | Keeps the Tailwind peer dependency out of every other package |
 | `@abgin/icons` | SVG rendering and icon set adapters | None | None on import | Use an icon set with Abgin or render icons on the server |
 | `@abgin/abgin` | Standalone CSS and browser module, lazy behaviors and glass | Core, CSS, UI, Glass, and the Glass CSS of `@abgin/styles` at build time | CSS files only | Prebuilt files for use without a build step |
@@ -88,6 +89,8 @@ graph TD
   ui["@abgin/ui"] --> core
   glass["@abgin/glass"] --> core
   widgets["@abgin/widgets"] --> core
+  move["@abgin/move"] --> ui
+  move --> core
   tw["@abgin/tailwind"] -. build time .-> css
   dist["abgin (bundle)"] -. build time .-> ui
   dist -. build time .-> glass

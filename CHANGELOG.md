@@ -12,6 +12,11 @@
   [agenda](docs/widgets/agenda.md), [service status](docs/widgets/service-status.md),
   [weather](docs/widgets/weather.md) and the [analog clock](docs/widgets/analog-clock.md). The package is new, and
   names may still change.
+- `@abgin/move`, a new package: objects that people move and resize freely inside an area, with a mouse, a finger, a
+  pen or the keyboard, and five rules for when they meet. Snapping, right-click menus, arranging, dropping into folders
+  and other areas, undo and redo, saving a layout as JSON, and windows with a dock are parts of their own, so an app
+  takes only what it uses. Every word it says can be replaced, and the classes take the page's prefix. The package is
+  new, and names may still change.
 - `--ab-corner-room` and `--ab-corner-max`, two settings for
   [the room at round corners](docs/spec/DESIGN_TOKENS.md#room-at-the-corners).
 

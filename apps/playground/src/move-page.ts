@@ -1,18 +1,18 @@
 // The Abgin Move try page: a desk of objects to move and resize, folders to drop files into and open, the six styles,
 // light or dark, the rule for when objects meet, snapping, right-click menus, a Move pad for people who don't drag, undo
-// and redo, and Reset. The layout is kept in the browser. Everything on it is an Abgin component; the desk is the
-// engine in ./move, which is tried here before it becomes a package of its own.
+// and redo, and Reset. The layout is kept in the browser. Everything on it is an Abgin component; the desk is
+// @abgin/move, used as an app would use it.
 
 import { createScope } from "@abgin/core/lifecycle";
 import { startLook } from "@abgin/styles/look";
 import { autoInit } from "@abgin/ui/auto";
 import { createToaster, type Toast } from "@abgin/ui/toast";
 import { drawHugeicons } from "./hugeicons.ts";
-import { align, bringToFront, pickAll, sendToBack, setLocked, spaceEvenly, tidy, type Edge } from "./move/arrange.ts";
+import { areaAround, moveArea, moveAreaOf } from "@abgin/move";
+import { align, bringToFront, pickAll, sendToBack, setLocked, spaceEvenly, tidy, type Edge } from "@abgin/move/arrange";
 import {
   DROPPED_EVENT,
   dropInto,
-  freePlace,
   moveDrop,
   moveOut,
   OPEN_EVENT,
@@ -21,14 +21,13 @@ import {
   targetsFor,
   type DropDetail,
   type OpenDetail,
-} from "./move/drop.ts";
-import { HISTORY_EVENT, moveHistory, type HistoryDetail } from "./move/history.ts";
-import { loadLayout, saveLayout, type SavedLayout } from "./move/layout.ts";
-import { CLOSED_EVENT, moveWindows, openWindow, WINDOW_EVENT, type CloseDetail } from "./move/window.ts";
-import { MENU_EVENT, MENU_OPEN_EVENT, moveMenu, type MenuDetail, type MenuOpenDetail } from "./move/menu.ts";
-import { areaAround, moveArea, moveAreaOf } from "./move/move.ts";
-import { moveResize } from "./move/resize.ts";
-import { moveSnap } from "./move/snap.ts";
+} from "@abgin/move/drop";
+import { HISTORY_EVENT, moveHistory, type HistoryDetail } from "@abgin/move/history";
+import { loadLayout, saveLayout, type SavedLayout } from "@abgin/move/layout";
+import { MENU_EVENT, MENU_OPEN_EVENT, moveMenu, type MenuDetail, type MenuOpenDetail } from "@abgin/move/menu";
+import { moveResize } from "@abgin/move/resize";
+import { moveSnap } from "@abgin/move/snap";
+import { CLOSED_EVENT, moveWindows, openWindow, WINDOW_EVENT, type CloseDetail } from "@abgin/move/window";
 
 const STYLES = [
   ["standard", "Standard"],
@@ -372,23 +371,13 @@ interface Spot {
 /** Puts an object back in an area, near where it was, under the area's rule; an area that is gone means the desk. */
 function putAt(spot: Spot): void {
   const area = spot.area.isConnected ? spot.area : desk;
-  const ctrl = moveAreaOf(area);
-  if (!ctrl) return;
-  const { bounds } = ctrl.measure();
-  const x = bounds.x0 + spot.x;
-  const y = bounds.y0 + spot.y;
-  const item = ctrl.take(spot.el, x, y);
-  if (item) ctrl.place([{ item, x, y }], "menu");
+  moveAreaOf(area)?.moveTo(spot.el, spot.x, spot.y);
 }
 
 function spotOf(el: HTMLElement): Spot | null {
   const area = areaAround(el.parentElement);
-  const ctrl = moveAreaOf(area);
-  const item = ctrl?.itemOf(el);
-  if (!area || !ctrl || !item) return null;
-  const { bounds } = ctrl.room();
-  const rest = ctrl.restOf(item);
-  return { el, area, x: rest.x - bounds.x0, y: rest.y - bounds.y0 };
+  const place = moveAreaOf(area)?.placeOf(el);
+  return area && place ? { el, area, x: place.x, y: place.y } : null;
 }
 
 // ---- Folders: what is in them, and in their window's area when one is open.
@@ -400,24 +389,11 @@ const areaOfFolder = (name: string): HTMLElement | null =>
 function addToFolder(name: string, els: readonly HTMLElement[]): void {
   const area = areaOfFolder(name);
   const ctrl = moveAreaOf(area);
-  const taken: { x: number; y: number; w: number; h: number }[] = [];
   for (const el of els) {
     for (const a of el.getAnimations()) a.cancel();
     el.removeAttribute("data-move-picked");
-    if (area && ctrl) {
-      const w = el.isConnected ? el.offsetWidth : 0;
-      const h = el.isConnected ? el.offsetHeight : 0;
-      if (!el.isConnected) {
-        // Measured where it goes, so it gets a free place of its own size.
-        el.style.visibility = "hidden";
-        area.append(el);
-      }
-      const size = [w || el.offsetWidth, h || el.offsetHeight] as const;
-      const [x, y] = freePlace(ctrl, size[0], size[1], taken);
-      el.style.visibility = "";
-      taken.push({ x, y, w: size[0], h: size[1] });
-      ctrl.take(el, x, y);
-    } else {
+    if (ctrl) ctrl.add(el);
+    else {
       el.remove();
       const list = inside.get(name) ?? [];
       if (!list.includes(el)) list.push(el);
@@ -752,14 +728,12 @@ desk.addEventListener(MENU_OPEN_EVENT, (event) => {
 function duplicate(el: HTMLElement): void {
   const area = areaAround(el.parentElement);
   const ctrl = moveAreaOf(area);
-  const from = ctrl?.itemOf(el);
+  const from = ctrl?.placeOf(el);
   const copy = copyOf(el);
   if (!area || !ctrl || !from || !copy) return;
-  const { bounds } = ctrl.room();
-  const spot: Spot = { el: copy, area, x: from.x + 24 - bounds.x0, y: from.y + 24 - bounds.y0 };
+  const spot: Spot = { el: copy, area, x: from.x + 24, y: from.y + 24 };
   putAt(spot);
-  const item = ctrl.itemOf(copy);
-  if (item) ctrl.pick([item]);
+  ctrl.pick([copy]);
   ctrl.announce(`${copy.getAttribute("aria-label")} added.`);
   history.add({
     label: "Duplicate",

@@ -1,15 +1,41 @@
 // Abgin Move, arranging: what a menu or a toolbar does with objects in an area. Every function takes the area and the
 // objects (elements with data-move), works under the area's rule, animates, and tells a screen reader what happened.
+// They come from the entry @abgin/move/arrange:
 //
-//   import { align, bringToFront, tidy } from "./move/arrange.ts";
 //   align(desk, picked, "left");
 //
 // In every rule but Overlap, an object that an arrangement would put on another goes to the nearest free place.
 
 import { nearestFree, overlaps, type Bounds, type Box } from "./geometry.ts";
-import { moveAreaOf, nameList, type MoveArea, type MoveItem } from "./move.ts";
+import { moveAreaOf, nameList, type MoveArea, type MoveItem } from "./area.ts";
+import { wordsOf, type LineEdge, type MoveWords } from "./words.ts";
 
-export type Edge = "left" | "center" | "right" | "top" | "middle" | "bottom";
+export type Edge = LineEdge;
+
+const ARRANGE_WORDS: Pick<
+  MoveWords,
+  "front" | "back" | "lockChanged" | "linedUp" | "spaceNeedsThree" | "spaced" | "tidied" | "allPicked"
+> = {
+  front: (names) => `${names} brought to the front.`,
+  back: (names) => `${names} sent to the back.`,
+  lockChanged: (names, locked) => `${names} ${locked ? "locked" : "unlocked"}.`,
+  linedUp: (names, edge) =>
+    `${names} lined up on ${
+      {
+        left: "their left edges",
+        center: "their centers",
+        right: "their right edges",
+        top: "their tops",
+        middle: "their middles",
+        bottom: "their bottoms",
+      }[edge]
+    }.`,
+  spaceNeedsThree: "Pick three or more objects to space them evenly.",
+  spaced: (names) => `${names} spaced evenly.`,
+  tidied: "Tidied up.",
+  allPicked: (count) => `All ${String(count)} objects picked.`,
+};
+const say = (area: HTMLElement): typeof ARRANGE_WORDS => wordsOf(area, ARRANGE_WORDS);
 
 function itemsOf(area: HTMLElement, elements: Iterable<Element>): { ctrl: MoveArea; items: MoveItem[] } | null {
   const ctrl = moveAreaOf(area);
@@ -28,7 +54,7 @@ export function bringToFront(area: HTMLElement, elements: Iterable<Element>): vo
   if (!found?.items.length) return;
   found.ctrl.raise(found.items);
   found.ctrl.changed("layer", found.items);
-  found.ctrl.announce(`${nameList(found.items)} brought to the front.`);
+  found.ctrl.announce(say(area).front(nameList(found.items)));
 }
 
 /** Sends objects below the others; one with data-move-top still stays above them. */
@@ -37,7 +63,7 @@ export function sendToBack(area: HTMLElement, elements: Iterable<Element>): void
   if (!found?.items.length) return;
   found.ctrl.lower(found.items);
   found.ctrl.changed("layer", found.items);
-  found.ctrl.announce(`${nameList(found.items)} sent to the back.`);
+  found.ctrl.announce(say(area).back(nameList(found.items)));
 }
 
 /** Locks objects, so they can't be moved or resized and stand as walls, or unlocks them. */
@@ -46,7 +72,7 @@ export function setLocked(area: HTMLElement, elements: Iterable<Element>, locked
   if (!found?.items.length) return;
   for (const item of found.items) item.el.toggleAttribute("data-move-locked", locked);
   found.ctrl.changed("lock", found.items);
-  found.ctrl.announce(`${nameList(found.items)} ${locked ? "locked" : "unlocked"}.`);
+  found.ctrl.announce(say(area).lockChanged(nameList(found.items), locked));
 }
 
 /**
@@ -81,15 +107,7 @@ export function align(area: HTMLElement, elements: Iterable<Element>, edge: Edge
   apart(places, edge === "top" || edge === "middle" || edge === "bottom" ? "x" : "y", gap, bounds);
   clearOfOthers(ctrl, places, edge === "top" || edge === "middle" || edge === "bottom" ? "x" : "y");
   ctrl.place(places, "menu");
-  const words: Record<Edge, string> = {
-    left: "their left edges",
-    center: "their centers",
-    right: "their right edges",
-    top: "their tops",
-    middle: "their middles",
-    bottom: "their bottoms",
-  };
-  ctrl.announce(`${nameList(items)} lined up on ${words[edge]}.`);
+  ctrl.announce(say(area).linedUp(nameList(items), edge));
 }
 
 /**
@@ -178,7 +196,7 @@ export function spaceEvenly(area: HTMLElement, elements: Iterable<Element>): voi
   if (!found) return;
   const { ctrl, items } = found;
   if (items.length < 3) {
-    ctrl.announce("Pick three or more objects to space them evenly.");
+    ctrl.announce(say(area).spaceNeedsThree);
     return;
   }
   const { gap } = ctrl.measure();
@@ -205,7 +223,7 @@ export function spaceEvenly(area: HTMLElement, elements: Iterable<Element>): voi
   });
   clearOfOthers(ctrl, places, axis);
   ctrl.place(places, "menu");
-  ctrl.announce(`${nameList(sorted)} spaced evenly.`);
+  ctrl.announce(say(area).spaced(nameList(sorted)));
 }
 
 /** Puts every object that isn't locked into clean rows, in the order people read them, around the locked ones. */
@@ -258,7 +276,7 @@ export function tidy(area: HTMLElement): void {
     tallest = Math.max(tallest, h);
   }
   ctrl.place(places, "menu");
-  ctrl.announce("Tidied up.");
+  ctrl.announce(say(area).tidied);
 }
 
 /** Picks every object in the area. */
@@ -266,5 +284,5 @@ export function pickAll(area: HTMLElement): void {
   const ctrl = moveAreaOf(area);
   if (!ctrl) return;
   ctrl.pick(ctrl.items());
-  ctrl.announce(`All ${ctrl.items().length} objects picked.`);
+  ctrl.announce(say(area).allPicked(ctrl.items().length));
 }

@@ -10,7 +10,7 @@
 // (unless one was set on the other on purpose), and an area too short for them grows.
 
 import { nearestFree, overlapArea, overlaps, type Box } from "./geometry.ts";
-import { areaAround, moveAreaOf, moveAreas, type MoveArea, type MoveItem } from "./move.ts";
+import { areaAround, moveAreaOf, moveAreas, type MoveArea, type MoveItem } from "./area.ts";
 
 export interface SavedObject {
   readonly name: string;

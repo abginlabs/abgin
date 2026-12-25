@@ -32,8 +32,9 @@
 // (front, back, lock, align, space, tidy), ./drop.ts (objects into objects and into other areas), ./layout.ts (saving and
 // loading where everything is) and ./history.ts (undo and redo). They reach the area through moveAreaOf().
 //
-// This lives in the playground while it is tried; it is written to become packages/move later.
+// This file is the engine, shared by the parts; ./index.ts says what of it an app may use.
 
+import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import {
   animate,
@@ -47,12 +48,11 @@ import {
 import { createAnnouncer } from "@abgin/ui/announce";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import { directionOf } from "@abgin/ui/direction";
+import { CHANGE_EVENT, MOVE_EVENT } from "./events.ts";
 import { clampGroup, moved, nearestFree, overlapArea, push, slide, type Bounds, type Box } from "./geometry.ts";
+import { ENGLISH_LIST, wordsOf, type MoveWords } from "./words.ts";
 
-/** Sent by the area after a move ends, with the objects that moved. */
-export const MOVE_EVENT = "abgin:move";
-/** Sent by the area after objects changed in another way: their layer, whether they are locked, a window's state. */
-export const CHANGE_EVENT = "abgin:move-change";
+export { CHANGE_EVENT, MOVE_EVENT };
 
 export interface ChangeDetail {
   readonly what: "layer" | "lock" | "window";
@@ -60,7 +60,8 @@ export interface ChangeDetail {
 }
 
 export type Overlap = "overlap" | "block" | "settle" | "push" | "swap";
-export type MovedBy = "pointer" | "keyboard" | "button" | "area" | "menu";
+/** What moved the objects: a drag, a key, a direction button, the area itself, a menu, or the app with moveTo(). */
+export type MovedBy = "pointer" | "keyboard" | "button" | "area" | "menu" | "app";
 
 export interface MoveDetail {
   readonly moved: readonly { readonly name: string; readonly x: number; readonly y: number }[];
@@ -79,7 +80,7 @@ export const BUTTON_STEP = 40;
 const OWN_CLICKS =
   "a[href], button, input, select, textarea, label, summary, [contenteditable]:not([contenteditable='false']), [data-move-ignore]";
 /** Parts the other modules draw, which the area leaves to them. */
-const NOT_MINE = ".move-ghost, .move-box, .move-probe, .move-guide, [data-move-grip]";
+const NOT_MINE = "[data-move-part], [data-move-grip]";
 /** Layers start here; an object with data-move-top stays this many layers higher. */
 const TOP = 100000;
 /** Two objects are about the same size, for Swap, when neither side differs by more than this factor. */
@@ -315,10 +316,51 @@ export const labelOf = (item: MoveItem): string =>
   item.el.getAttribute("aria-label") ?? item.el.dataset["moveLabel"] ?? item.name;
 
 export function nameList(items: readonly MoveItem[]): string {
-  const names = items.map(labelOf);
-  if (names.length <= 1) return names[0] ?? "";
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  const first = items[0];
+  return first ? wordsOf(first.el, { list: ENGLISH_LIST }).list(items.map(labelOf)) : "";
 }
+
+/** A class of Abgin's, or of Move's own, with the prefix of the page's build (`ab-` makes `.btn` `.ab-btn`). */
+export const classOf = (el: Element, names: string): string => {
+  const prefix = readPrefix(el.ownerDocument.documentElement);
+  return prefix ? names.replace(/\S+/g, (name) => prefix + name) : names;
+};
+
+/** A part an area or a module draws in the area, which the area leaves alone. */
+export function part(el: Element, tag: keyof HTMLElementTagNameMap, name: string): HTMLElement {
+  const made = el.ownerDocument.createElement(tag);
+  made.className = classOf(el, name);
+  made.dataset["movePart"] = "";
+  return made;
+}
+
+/** What the area says, in English unless the app gave words of its own. */
+const AREA_WORDS: Pick<
+  MoveWords,
+  | "locked"
+  | "pickFirst"
+  | "cantMove"
+  | "movedTo"
+  | "pushed"
+  | "swapped"
+  | "noRoom"
+  | "allPicked"
+  | "picked"
+  | "pickedToo"
+  | "unpicked"
+> = {
+  locked: (names) => `${names} is locked.`,
+  pickFirst: "Pick an object first.",
+  cantMove: (names) => `${names} can't move further that way.`,
+  movedTo: (names, x, y) => `${names} moved to ${String(x)}, ${String(y)}.`,
+  pushed: (names) => `It pushed ${names}.`,
+  swapped: (one, other) => `${one} and ${other} changed places.`,
+  noRoom: "There is no free place there; it went back.",
+  allPicked: (count) => `All ${String(count)} objects picked.`,
+  picked: (name) => `${name} picked.`,
+  pickedToo: (name, count) => `${name} picked. ${String(count)} picked.`,
+  unpicked: (name, count) => `${name} no longer picked. ${String(count)} picked.`,
+};
 
 const areas = new Map<HTMLElement, MoveArea>();
 
@@ -342,6 +384,16 @@ export function areaAround(node: Node | null): HTMLElement | null {
   return null;
 }
 
+/** A free place for a box of this size in an area, as near its start and top as there is one. */
+export function freePlace(ctrl: MoveArea, w: number, h: number, taken: readonly Box[]): readonly [number, number] {
+  const { bounds, gap } = ctrl.measure();
+  ctrl.measureSizes();
+  const walls = [...ctrl.items().map((i) => ctrl.restOf(i)), ...taken];
+  const box: Box = { x: bounds.x0, y: bounds.y0, w, h };
+  const free = nearestFree([box], walls, bounds, gap);
+  return free ? [box.x + free[0], box.y + free[1]] : [bounds.x0, bounds.y0];
+}
+
 /** Mount it on each .move-area; one mount serves the whole area. */
 export const moveArea: Behavior = /* @__PURE__ */ defineBehavior({
   name: "move-area",
@@ -356,6 +408,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   const picked = new Set<MoveItem>();
   const sessions = new Map<number, Session>();
   const announcer = createAnnouncer(scope);
+  const say = (): typeof AREA_WORDS => wordsOf(area, AREA_WORDS);
   const hooks: MoveHooks = {
     snap: null,
     held: null,
@@ -375,8 +428,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   let sign: 1 | -1 = 1;
   let suppressClick = false;
 
-  const probe = area.ownerDocument.createElement("div");
-  probe.className = "move-probe";
+  const probe = part(area, "div", "move-probe");
   probe.setAttribute("aria-hidden", "true");
   area.append(probe);
   scope.onDispose(() => {
@@ -697,7 +749,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   function stepBy(group: readonly MoveItem[], dx: number, dy: number, by: MovedBy): void {
     const movable = group.filter((item) => !isLocked(item));
     if (!movable.length) {
-      announcer.announce(group.length ? `${nameList(group)} is locked.` : "Pick an object first.");
+      announcer.announce(group.length ? say().locked(nameList(group)) : say().pickFirst);
       return;
     }
     measureArea();
@@ -735,16 +787,20 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       } else [ox, oy] = [0, 0];
     }
     if (Math.abs(ox) < 0.5 && Math.abs(oy) < 0.5) {
-      announcer.announce(`${nameList(movable)} can't move further that way.`);
+      announcer.announce(say().cantMove(nameList(movable)));
       return;
     }
     raise(movable);
     for (const item of movable) glide(item, item.sx.target + ox, item.sy.target + oy);
     const first = movable[0];
     if (first) {
-      const where = `${Math.round(first.wantX - bounds.x0)}, ${Math.round(first.wantY - bounds.y0)}`;
-      const also = pushed.length ? ` It pushed ${nameList(pushed)}.` : "";
-      announcer.announce(`${nameList(movable)} moved to ${where}.${also}`);
+      const words = say();
+      const where = words.movedTo(
+        nameList(movable),
+        Math.round(first.wantX - bounds.x0),
+        Math.round(first.wantY - bounds.y0),
+      );
+      announcer.announce(pushed.length ? `${where} ${words.pushed(nameList(pushed))}` : where);
     }
     send([...movable, ...pushed], by);
   }
@@ -1119,8 +1175,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   function ghostOf(item: MoveItem): HTMLElement {
     if (!item.ghost) {
-      item.ghost = area.ownerDocument.createElement("div");
-      item.ghost.className = "move-ghost";
+      item.ghost = part(area, "div", "move-ghost");
       item.ghost.setAttribute("aria-hidden", "true");
       area.append(item.ghost);
     }
@@ -1187,7 +1242,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
         glide(pair.item, at.x, at.y, pair.v);
       }
       also.push(target);
-      announcer.announce(`${labelOf(item)} and ${labelOf(target)} changed places.`);
+      announcer.announce(say().swapped(labelOf(item), labelOf(target)));
     } else if (mode === "settle" || mode === "swap") {
       const room = session.room ?? null;
       for (const g of session.group) {
@@ -1195,7 +1250,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
         if (room) glide(g, g.x + room[0], g.y + room[1], velocity);
         else if (from) glide(g, from[0], from[1], velocity);
       }
-      if (!room) announcer.announce("There is no free place there; it went back.");
+      if (!room) announcer.announce(say().noRoom);
     } else {
       for (const g of session.group) {
         g.wantX = g.x;
@@ -1287,8 +1342,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const y1 = session.lastY - a.top - area.clientTop;
     const box: Box = { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) };
     if (!session.box) {
-      session.box = area.ownerDocument.createElement("div");
-      session.box.className = "move-box";
+      session.box = part(area, "div", "move-box");
       session.box.setAttribute("aria-hidden", "true");
       area.append(session.box);
     }
@@ -1503,7 +1557,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       if (target?.closest(OWN_CLICKS) || areaAround(target) !== area) return;
       e.preventDefault();
       setPicked(items.values());
-      announcer.announce(`All ${items.size} objects picked.`);
+      announcer.announce(say().allPicked(items.size));
       return;
     }
     const item = e.target instanceof HTMLElement ? items.get(e.target) : undefined;
@@ -1529,10 +1583,12 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
         if (next.has(item)) next.delete(item);
         else next.add(item);
         setPicked(next);
-        announcer.announce(`${labelOf(item)} ${next.has(item) ? "picked" : "no longer picked"}. ${next.size} picked.`);
+        announcer.announce(
+          next.has(item) ? say().pickedToo(labelOf(item), next.size) : say().unpicked(labelOf(item), next.size),
+        );
       } else {
         setPicked([item]);
-        announcer.announce(`${labelOf(item)} picked.`);
+        announcer.announce(say().picked(labelOf(item)));
       }
     }
   });

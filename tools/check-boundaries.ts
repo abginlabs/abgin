@@ -4,7 +4,7 @@
 // command line package @abgin/create may use them), a framework dependency, or an export that points outside the build
 // output. A bundling package (`@abgin/abgin`, D-100) declares the Abgin packages its build output contains as
 // devDependencies and must not depend on them at run time. A behavior never knows the style (LOOK_CONTRACT.md section
-// 7, rule 1): code in @abgin/ui, @abgin/widgets and @abgin/core reads no data-style, data-design or data-material, names no style, and
+// 7, rule 1): code in @abgin/ui, @abgin/widgets, @abgin/move and @abgin/core reads no data-style, data-design or data-material, names no style, and
 // takes from @abgin/core/config only what has nothing to do with the style. configure() and resolve() in core's own
 // config.ts are the one place that reads them, for the page to set.
 // Usage: node tools/check-boundaries.ts (writes artifacts/verification/package-graph.json)
@@ -61,6 +61,7 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/glass": ["@abgin/core"],
   "@abgin/styles": ["@abgin/core"],
   "@abgin/widgets": ["@abgin/core"],
+  "@abgin/move": ["@abgin/core", "@abgin/ui"],
   "@abgin/tailwind": ["@abgin/css"],
   "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/styles", "@abgin/ui", "@abgin/glass"],
   "@abgin/create": ["@abgin/css"],
@@ -71,7 +72,7 @@ export const NODE_PACKAGES: ReadonlySet<string> = new Set(["@abgin/create"]);
 export const BUNDLES: ReadonlySet<string> = new Set(["@abgin/abgin"]);
 const REPORT_DIR = join(ROOT, "artifacts", "verification");
 /** The packages of behaviors, which show state with native attributes and ARIA and never read the style. */
-const BEHAVIOR_PACKAGES: ReadonlySet<string> = new Set(["@abgin/ui", "@abgin/widgets", "@abgin/core"]);
+const BEHAVIOR_PACKAGES: ReadonlySet<string> = new Set(["@abgin/ui", "@abgin/widgets", "@abgin/move", "@abgin/core"]);
 /** The one file of them that reads the style: the page's configuration. */
 const CONFIG_FILE = "src/config.ts";
 /** What a behavior must not read: the attributes that pick a style, and the names of the styles. */

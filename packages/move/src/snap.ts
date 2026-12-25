@@ -11,7 +11,7 @@
 
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import type { Box } from "./geometry.ts";
-import { moveArea, moveAreaOf, type MoveArea, type Guide, type Snapped, type Snapper } from "./move.ts";
+import { moveArea, moveAreaOf, part, type MoveArea, type Guide, type Snapped, type Snapper } from "./area.ts";
 
 /** How close a line must be, in CSS pixels, before an object snaps to it. */
 const DISTANCE = 6;
@@ -189,8 +189,7 @@ export const moveSnap: Behavior = /* @__PURE__ */ defineBehavior({
         guides.forEach((guide, index) => {
           let el = shown[index];
           if (!el) {
-            el = area.ownerDocument.createElement("div");
-            el.className = "move-guide";
+            el = part(area, "div", "move-guide");
             el.setAttribute("aria-hidden", "true");
             area.append(el);
             shown.push(el);

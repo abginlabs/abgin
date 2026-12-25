@@ -7,7 +7,9 @@
 //   </section>
 //
 // The buttons come in at the end of the bar, or at its start with data-move-window-buttons="start" on the window or the
-// area; they are Abgin buttons with Hugeicons names in data-icon, which the page draws, as it draws its own. An icon in
+// area. They are ordinary Abgin ghost buttons named in aria-label, and their icons are the page's: a span with a Hugeicons
+// name in data-icon, which the page draws as it draws its own, and data-move-icon-minimize, -maximize, -restore or -close
+// on the window or the area names another. Without an icon drawn, a button keeps its name. An icon in
 // the bar with the class move-window-icon stands for the window in the dock too. A window always overlaps, also
 // on a desk whose icons settle, and a press or focus in it makes it the active one, in front. Maximize fills the area,
 // halves and quarters come from a drag to an edge or a corner (data-move-zones="off" on the area turns that off), and
@@ -23,19 +25,16 @@
 import { motionScale } from "@abgin/core/motion";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import { toolbar } from "@abgin/ui/toolbar";
-import { MENU_EVENT, type MenuDetail } from "./menu.ts";
-import { areaAround, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveItem } from "./move.ts";
-import { RESIZE_EVENT, type ResizeDetail } from "./resize.ts";
-import type { Box } from "./geometry.ts";
+import { areaAround, classOf, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveItem } from "./area.ts";
+import { CLOSE_EVENT, CLOSED_EVENT, MENU_EVENT, RESIZE_EVENT, WINDOW_EVENT } from "./events.ts";
+import { zoneBox, type Box, type Zone } from "./geometry.ts";
+import type { MenuDetail } from "./menu.ts";
+import type { ResizeDetail } from "./resize.ts";
+import { wordsOf, type MoveWords, type WindowPlace } from "./words.ts";
 
-/** Sent by a window before it closes; cancel it to keep it open, as for unsaved text. */
-export const CLOSE_EVENT = "abgin:close";
-/** Sent by the area after a window closed and left the page. */
-export const CLOSED_EVENT = "abgin:closed";
-/** Sent by the area when a window is minimized, restored, maximized or put in a half. */
-export const WINDOW_EVENT = "abgin:window";
+export { CLOSE_EVENT, CLOSED_EVENT, WINDOW_EVENT };
 
-export type Zone = "max" | "start" | "end" | "start-top" | "start-bottom" | "end-top" | "end-bottom";
+export type { Zone };
 
 export interface CloseDetail {
   readonly window: HTMLElement;
@@ -56,22 +55,60 @@ const FIELDS = "input, textarea, select, [contenteditable]:not([contenteditable=
 const ZONES: readonly Zone[] = ["max", "start", "end", "start-top", "start-bottom", "end-top", "end-bottom"];
 const isZone = (value: string | null | undefined): value is Zone => ZONES.includes(value as Zone);
 
+const WINDOW_WORDS: Pick<
+  MoveWords,
+  | "window"
+  | "minimize"
+  | "maximize"
+  | "restore"
+  | "close"
+  | "windowPlaced"
+  | "minimized"
+  | "shown"
+  | "closed"
+  | "dock"
+  | "dockMinimized"
+> = {
+  window: "Window",
+  minimize: (title) => `Minimize ${title}`,
+  maximize: (title) => `Maximize ${title}`,
+  restore: (title) => `Restore ${title}`,
+  close: (title) => `Close ${title}`,
+  windowPlaced: (title, place) =>
+    `${title} ${
+      {
+        max: "maximized",
+        left: "in the left half",
+        right: "in the right half",
+        "top-corner": "in a top corner",
+        "bottom-corner": "in a bottom corner",
+        normal: "restored",
+      }[place]
+    }.`,
+  minimized: (title) => `${title} minimized.`,
+  shown: (title) => `${title} shown.`,
+  closed: (title) => `${title} closed.`,
+  dock: "Windows",
+  dockMinimized: "Minimized",
+};
+const say = (el: Element): typeof WINDOW_WORDS => wordsOf(el, WINDOW_WORDS);
+
+/** The Hugeicons the buttons of a window name, for the page to draw; data-move-icon-<name> on a window or its area changes one. */
+const ICONS = {
+  minimize: "minus-sign",
+  maximize: "arrow-expand-01",
+  restore: "arrow-shrink-01",
+  close: "cancel-01",
+} as const;
+/** The class of each icon, so the stylesheet shows maximize or restore. */
+const GLYPHS = { minimize: "min", maximize: "max", restore: "restore", close: "close" } as const;
+
 const titleOf = (win: HTMLElement): string =>
-  win.querySelector(".move-window-title")?.textContent.trim() ?? win.getAttribute("aria-label") ?? "Window";
+  win.querySelector(`.${classOf(win, "move-window-title")}`)?.textContent.trim() ??
+  win.getAttribute("aria-label") ??
+  say(win).window;
 
 let ids = 0;
-
-/** The box a zone takes in a room. */
-export function zoneBox(zone: Zone, bounds: { x0: number; y0: number; x1: number; y1: number }, gap: number): Box {
-  const w = bounds.x1 - bounds.x0;
-  const h = bounds.y1 - bounds.y0;
-  if (zone === "max") return { x: bounds.x0, y: bounds.y0, w, h };
-  const half = (w - gap) / 2;
-  const x = zone.startsWith("start") ? bounds.x0 : bounds.x0 + half + gap;
-  if (zone === "start" || zone === "end") return { x, y: bounds.y0, w: half, h };
-  const quarter = (h - gap) / 2;
-  return { x, y: zone.endsWith("top") ? bounds.y0 : bounds.y0 + quarter + gap, w: half, h: quarter };
-}
 
 /** The controller of an area's windows, for openWindow and closeWindow. */
 interface Windows {
@@ -155,16 +192,24 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     // ---- Dressing: the buttons, the name and the rule of a window.
 
-    function button(action: string, label: string, icons: readonly (readonly [string, string])[]): HTMLButtonElement {
+    // An ordinary Abgin button with the window's name in aria-label, so it keeps its name when no icon is drawn. Its
+    // icons are the page's: a span with data-icon for each, which the page draws as it draws its own.
+    function button(
+      win: HTMLElement,
+      action: keyof typeof ICONS,
+      label: string,
+      glyphs: readonly (keyof typeof ICONS)[],
+    ): HTMLButtonElement {
       const b = doc.createElement("button");
       b.type = "button";
-      b.className = `btn btn-ghost btn-sm btn-square move-window-${action}`;
+      b.className = classOf(area, `btn btn-ghost btn-sm btn-square move-window-${action}`);
       b.dataset["moveWindowAction"] = action;
       b.setAttribute("aria-label", label);
-      for (const [icon, kind] of icons) {
+      for (const glyph of glyphs) {
         const span = doc.createElement("span");
-        span.dataset["icon"] = icon;
-        span.className = `move-window-glyph move-window-${kind}`;
+        const own = `data-move-icon-${glyph}`;
+        span.dataset["icon"] = win.getAttribute(own) ?? area.getAttribute(own) ?? ICONS[glyph];
+        span.className = classOf(area, `move-window-glyph move-window-glyph-${GLYPHS[glyph]}`);
         span.setAttribute("aria-hidden", "true");
         b.append(span);
       }
@@ -175,23 +220,21 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       if (!win.hasAttribute("data-move-overlap")) win.dataset["moveOverlap"] = "overlap";
       win.setAttribute("role", "dialog");
       win.setAttribute("aria-roledescription", "window");
-      const title = win.querySelector<HTMLElement>(".move-window-title");
+      const title = win.querySelector<HTMLElement>(`.${classOf(area, "move-window-title")}`);
       if (title) {
         if (!title.id) title.id = `move-window-title-${String(++ids)}`;
         win.setAttribute("aria-labelledby", title.id);
       }
       const bar = win.querySelector<HTMLElement>("[data-move-handle]");
-      if (!bar || bar.querySelector(".move-window-buttons")) return;
+      if (!bar || bar.querySelector(`.${classOf(area, "move-window-buttons")}`)) return;
       const name = titleOf(win);
       const group = doc.createElement("div");
-      group.className = "move-window-buttons";
+      group.className = classOf(area, "move-window-buttons");
+      const words = say(area);
       group.append(
-        button("minimize", `Minimize ${name}`, [["minus-sign", "glyph-min"]]),
-        button("maximize", `Maximize ${name}`, [
-          ["arrow-expand-01", "glyph-max"],
-          ["arrow-shrink-01", "glyph-restore"],
-        ]),
-        button("close", `Close ${name}`, [["cancel-01", "glyph-close"]]),
+        button(win, "minimize", words.minimize(name), ["minimize"]),
+        button(win, "maximize", words.maximize(name), ["maximize", "restore"]),
+        button(win, "close", words.close(name), ["close"]),
       );
       const start = (win.dataset["moveWindowButtons"] ?? area.dataset["moveWindowButtons"]) === "start";
       if (start) bar.prepend(group);
@@ -200,9 +243,9 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     }
 
     function showMaximized(win: HTMLElement): void {
-      const max = win.querySelector<HTMLElement>(".move-window-maximize");
+      const max = win.querySelector<HTMLElement>(`.${classOf(area, "move-window-maximize")}`);
       const on = win.getAttribute("data-move-zone") === "max";
-      max?.setAttribute("aria-label", `${on ? "Restore" : "Maximize"} ${titleOf(win)}`);
+      max?.setAttribute("aria-label", on ? say(area).restore(titleOf(win)) : say(area).maximize(titleOf(win)));
     }
 
     /** The room of the zones: the area's, above the dock while it shows. */
@@ -332,16 +375,19 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       showMaximized(win);
       if (!now) ctrl.changed("window", [item]);
       tell(win, next ?? "normal");
-      const words: Record<Zone, string> = {
-        max: "maximized",
-        start: `in the ${ctrl.measure().sign === 1 ? "left" : "right"} half`,
-        end: `in the ${ctrl.measure().sign === 1 ? "right" : "left"} half`,
-        "start-top": "in a top corner",
-        "start-bottom": "in a bottom corner",
-        "end-top": "in a top corner",
-        "end-bottom": "in a bottom corner",
-      };
-      if (!now) ctrl.announce(`${titleOf(win)} ${next ? words[next] : "restored"}.`);
+      if (!now) {
+        const ltr = ctrl.measure().sign === 1;
+        const places: Record<Zone, WindowPlace> = {
+          max: "max",
+          start: ltr ? "left" : "right",
+          end: ltr ? "right" : "left",
+          "start-top": "top-corner",
+          "start-bottom": "bottom-corner",
+          "end-top": "top-corner",
+          "end-bottom": "bottom-corner",
+        };
+        ctrl.announce(say(area).windowPlaced(titleOf(win), next ? places[next] : "normal"));
+      }
     }
 
     /** Windows in a zone follow the room when it changes; on a small area every window fills it. */
@@ -393,7 +439,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         if (hadFocus) dockButtonOf(win)?.focus();
       });
       tell(win, "minimized");
-      ctrl.announce(`${titleOf(win)} minimized.`);
+      ctrl.announce(say(area).minimized(titleOf(win)));
     }
 
     function show(win: HTMLElement): void {
@@ -401,7 +447,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         win.removeAttribute("data-move-minimized");
         void flyTo(win, dockButtonOf(win), false);
         tell(win, (win.getAttribute("data-move-zone") as Zone | null) ?? "normal");
-        ctrl.announce(`${titleOf(win)} shown.`);
+        ctrl.announce(say(area).shown(titleOf(win)));
       }
       activate(win);
       win.focus({ preventScroll: true });
@@ -451,7 +497,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
           if (back?.isConnected) back.focus({ preventScroll: true });
           else topmost()?.focus({ preventScroll: true });
         }
-        ctrl.announce(`${name} closed.`);
+        ctrl.announce(say(area).closed(name));
       };
       run.finished.then(gone, gone);
       return true;
@@ -544,9 +590,9 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     // ---- The dock: a toolbar of the windows, over the bottom of the area; a window in a zone stays above it.
 
     const dock = doc.createElement("div");
-    dock.className = "toolbar move-dock";
+    dock.className = classOf(area, "toolbar move-dock");
     dock.setAttribute("role", "toolbar");
-    dock.setAttribute("aria-label", "Windows");
+    dock.setAttribute("aria-label", say(area).dock);
     dock.hidden = true;
     area.append(dock);
     toolbar.mount(dock);
@@ -575,20 +621,20 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         if (!b) {
           b = doc.createElement("button");
           b.type = "button";
-          b.className = "btn btn-ghost btn-sm move-dock-button";
+          b.className = classOf(area, "btn btn-ghost btn-sm move-dock-button");
           b.dataset["moveFor"] = name;
-          const icon = win.querySelector(".move-window-icon");
+          const icon = win.querySelector(`.${classOf(area, "move-window-icon")}`);
           if (icon) b.append(icon.cloneNode(true));
           const label = doc.createElement("span");
-          label.className = "move-dock-label";
+          label.className = classOf(area, "move-dock-label");
           b.append(label);
         }
-        const label = b.querySelector(".move-dock-label");
+        const label = b.querySelector(`.${classOf(area, "move-dock-label")}`);
         if (label) label.textContent = titleOf(win);
         const minimized = win.hasAttribute("data-move-minimized");
-        b.classList.toggle("move-dock-minimized", minimized);
+        b.classList.toggle(classOf(area, "move-dock-minimized"), minimized);
         b.setAttribute("aria-pressed", String(win === active && !minimized));
-        if (minimized) b.setAttribute("aria-description", "Minimized");
+        if (minimized) b.setAttribute("aria-description", say(area).dockMinimized);
         else b.removeAttribute("aria-description");
         return b;
       });
@@ -736,7 +782,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       }
       if (!preview) {
         preview = doc.createElement("div");
-        preview.className = "move-zone";
+        preview.className = classOf(area, "move-zone");
         preview.setAttribute("aria-hidden", "true");
         area.append(preview);
       }

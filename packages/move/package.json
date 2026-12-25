@@ -1,0 +1,86 @@
+{
+  "name": "@abgin/move",
+  "version": "0.4.1",
+  "description": "Objects people move freely inside an area, with a mouse, a finger, a pen or the keyboard: resize, snap, menus, drop, undo, layouts and windows, each a part of its own.",
+  "keywords": [
+    "abgin",
+    "drag-and-drop",
+    "draggable",
+    "resizable",
+    "windows",
+    "accessibility"
+  ],
+  "homepage": "https://github.com/abginlabs/abgin/tree/main/packages/move#readme",
+  "bugs": {
+    "url": "https://github.com/abginlabs/abgin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abginlabs/abgin.git",
+    "directory": "packages/move"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./resize": {
+      "types": "./dist/resize.d.ts",
+      "default": "./dist/resize.js"
+    },
+    "./snap": {
+      "types": "./dist/snap.d.ts",
+      "default": "./dist/snap.js"
+    },
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "default": "./dist/menu.js"
+    },
+    "./arrange": {
+      "types": "./dist/arrange.d.ts",
+      "default": "./dist/arrange.js"
+    },
+    "./drop": {
+      "types": "./dist/drop.d.ts",
+      "default": "./dist/drop.js"
+    },
+    "./history": {
+      "types": "./dist/history.d.ts",
+      "default": "./dist/history.js"
+    },
+    "./layout": {
+      "types": "./dist/layout.d.ts",
+      "default": "./dist/layout.js"
+    },
+    "./window": {
+      "types": "./dist/window.d.ts",
+      "default": "./dist/window.js"
+    },
+    "./move.css": "./dist/move.css",
+    "./window.css": "./dist/window.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -b"
+  },
+  "dependencies": {
+    "@abgin/core": "workspace:*",
+    "@abgin/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@abgin/css": "workspace:*",
+    "lightningcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

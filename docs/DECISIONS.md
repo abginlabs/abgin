@@ -1810,6 +1810,27 @@ Deviations from D-33 and their reasons:
   each style, loaded only for the styles an app uses.
 - **Asked for by the maintainer** on 2026-12-24, with the analog clock as the first widget.
 
+### D-116 Moving objects freely is a package of its own, in parts (Accepted, 2026-12-25)
+
+- **Why:** desks, boards, dashboards an app's user arranges, and windows inside a page all need objects that people
+  move and resize freely, with a mouse, a finger, a pen or the keyboard. A website seldom does, so no other package
+  carries it.
+- **Decision:** `@abgin/move` has an engine (`@abgin/move`, the area and its rules for when objects meet) and a part
+  for each other ability: `/resize`, `/snap`, `/menu`, `/arrange`, `/drop`, `/history`, `/layout` and `/window`,
+  with `move.css` and `window.css`. It uses `@abgin/core` and the behaviors of `@abgin/ui` (announcer, context menu,
+  toolbar), and Abgin's own components inside it: a window's buttons are ghost `btn`s, a drag's sign is a `badge`, the
+  dock is a `toolbar`.
+- **Only what is used:** a test bundles each entry and refuses a part that brings another; the event names are in one
+  small file, so a part that listens for another's event doesn't load it.
+- **A small surface:** an app gets the behaviors, the events, and a handle on an area in elements and pixels
+  (`moveAreaOf`). The engine's hooks for its parts and the geometry stay inside.
+- **Words and names are the app's:** every word a person sees or hears has an English default that
+  `setMoveWords()` replaces, and the classes take the page's prefix. Icons are the page's: a window's button names one,
+  and keeps its accessible name when none is drawn.
+- **No backend:** `/layout` turns the places into JSON and back, and the app keeps it where it likes.
+- **Outside the layers:** `move.css` places the objects, which no style may undo, so it is in no layer.
+- **The maintainer's idea**, tried first on the playground's Move page.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

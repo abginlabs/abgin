@@ -295,6 +295,9 @@ importers:
       '@abgin/icons':
         specifier: workspace:*
         version: link:../../packages/icons
+      '@abgin/move':
+        specifier: workspace:*
+        version: link:../../packages/move
       '@abgin/styles':
         specifier: workspace:*
         version: link:../../packages/styles
@@ -407,6 +410,25 @@ importers:
 
   packages/icons:
     devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/move:
+    dependencies:
+      '@abgin/core':
+        specifier: workspace:*
+        version: link:../core
+      '@abgin/ui':
+        specifier: workspace:*
+        version: link:../ui
+    devDependencies:
+      '@abgin/css':
+        specifier: workspace:*
+        version: link:../css
+      lightningcss:
+        specifier: 'catalog:'
+        version: 1.33.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
