@@ -113,7 +113,8 @@ function toolsFor(element: HTMLElement, scope: Scope): WidgetTools {
               remove(listener);
               return;
             }
-            guard(now);
+            // What it wrote at the start, or before a short pause, still holds.
+            if (listener.turn !== Math.floor(Date.now() / length)) guard(now);
             add(listener);
           }),
         )

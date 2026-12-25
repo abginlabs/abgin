@@ -164,8 +164,9 @@
     /* Far enough that the shadow of what is outside stays outside. */
     column-gap: var(--ab-gap-group);
     min-block-size: 0;
-    margin: 0;
-    padding: 0;
+    /* A little room at both sides, for the shadow of a face or a box that starts a row. */
+    margin: 0 calc(var(--ab-gap-tight) * -1);
+    padding: 0 var(--ab-gap-tight);
     overflow: hidden;
     list-style: none;
     font-size: var(--ab-text-sm);
@@ -395,6 +396,18 @@
       --ab-avatar-face: none !important;
       --ab-avatar-depth: none !important;
       --ab-avatar-ink-shadow: none !important;
+    }
+
+    /* The main button is a plate of the ink with its words in the widget's color, the strongest pair there is. */
+    .widget[data-theme="tint"] .btn-primary:not(.btn-ghost, .btn-soft, .btn-outline, .btn-link) {
+      --ab-btn-fg: var(--ab-widget-tone) !important;
+      --ab-btn-fill: color-mix(
+        in oklab,
+        var(--ab-widget-tone) var(--ab-private-state-mix),
+        var(--ab-private-widget-ink)
+      ) !important;
+      --ab-btn-face: none !important;
+      --ab-btn-ink-shadow: none !important;
     }
 
     /* The color is a layer of its own on the frame, and --ab-widget-bg (a gradient or a picture) lies on the color.
