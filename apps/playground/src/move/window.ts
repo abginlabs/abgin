@@ -12,7 +12,8 @@
 // on a desk whose icons settle, and a press or focus in it makes it the active one, in front. Maximize fills the area,
 // halves and quarters come from a drag to an edge or a corner (data-move-zones="off" on the area turns that off), and
 // the old place and size come back on restore or when it is pulled away. A dock at the bottom of the area lists the
-// windows. Ctrl+Shift with the arrows takes halves, maximizes and restores the window the focus is in.
+// windows; it lies over the area's lower edge and moves nothing there, and only a window in a zone leaves room for it. A
+// window that closes and opens again comes back to its last place and size. Ctrl+Shift with the arrows takes halves, maximizes and restores the window the focus is in.
 //
 // openWindow() opens one, closeWindow() asks the page with abgin:close, which it may cancel, and the area sends
 // abgin:closed once it is gone. The state is in attributes, so ./layout.ts keeps it and ./history.ts undoes it:
@@ -117,6 +118,17 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     const ctrl: MoveArea = found;
     const doc = area.ownerDocument;
     const openers = new WeakMap<HTMLElement, HTMLElement | null>();
+    /** Where each window stood when it closed, by its name, from the start and top of the room. */
+    interface Place {
+      readonly x: number;
+      readonly y: number;
+      readonly w: number;
+      readonly h: number;
+      readonly sized: boolean;
+      readonly zone: string | null;
+      readonly restore: string | null;
+    }
+    const places = new Map<string, Place>();
     let active: HTMLElement | null = null;
     /** Windows this part changed this moment: its own changes need no fitting again. */
     const mine = new Set<HTMLElement>();
@@ -193,7 +205,15 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       max?.setAttribute("aria-label", `${on ? "Restore" : "Maximize"} ${titleOf(win)}`);
     }
 
-    // ---- The active window: in front, with a line along its bar, the others quieter.
+    /** The room of the zones: the area's, above the dock while it shows. */
+    function room(): { bounds: { x0: number; y0: number; x1: number; y1: number }; gap: number } {
+      const { bounds, gap } = ctrl.measure();
+      if (dock.hidden || dock.parentElement !== area) return { bounds, gap };
+      const top = dock.getBoundingClientRect().top - area.getBoundingClientRect().top - area.clientTop;
+      return { bounds: { ...bounds, y1: Math.max(bounds.y0, Math.min(bounds.y1, top - gap)) }, gap };
+    }
+
+    // ---- The active window: in front, with a deeper shadow and its title at full strength, the others quieter.
 
     function activate(win: HTMLElement | null, raise = true): void {
       if (win === active) {
@@ -233,6 +253,24 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       el.setAttribute("data-move-sized", "");
       el.style.setProperty("--ab-move-width", `${w}px`);
       el.style.setProperty("--ab-move-height", `${h}px`);
+    }
+
+    /** A window of its own size takes it back, but never more than the area: then it keeps a size that fits. */
+    function ownSize(win: HTMLElement): void {
+      win.removeAttribute("data-move-sized");
+      win.style.removeProperty("--ab-move-width");
+      win.style.removeProperty("--ab-move-height");
+      fitSize(win);
+    }
+
+    /** A window is never wider or taller than the area. */
+    function fitSize(win: HTMLElement): void {
+      const { bounds } = ctrl.measure();
+      const w = bounds.x1 - bounds.x0;
+      const h = bounds.y1 - bounds.y0;
+      if (win.offsetWidth > w + 0.5 || win.offsetHeight > h + 0.5)
+        setSize(win, Math.min(win.offsetWidth, w), Math.min(win.offsetHeight, h));
+      ctrl.measureSizes();
     }
 
     /** Sizes glide for a moment, when a window takes a zone or leaves it. */
@@ -276,7 +314,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       const was = win.getAttribute("data-move-zone");
       if (next === was || (next === null && !was)) return;
       mine.add(win);
-      const { bounds, gap } = ctrl.measure();
+      const { bounds, gap } = room();
       easeSize(win);
       if (next) {
         keepRestore(win, item);
@@ -288,10 +326,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         win.removeAttribute("data-move-restore");
         if (back) {
           put(item, back, now);
-          if (!back.sized) {
-            win.removeAttribute("data-move-sized");
-            ctrl.measureSizes();
-          }
+          if (!back.sized) ownSize(win);
         }
       }
       showMaximized(win);
@@ -312,12 +347,13 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     /** Windows in a zone follow the room when it changes; on a small area every window fills it. */
     function fit(): void {
       if (small()) for (const win of windows()) if (!win.hasAttribute("data-move-zone")) zone(win, "max", true);
-      const { bounds, gap } = ctrl.measure();
+      const { bounds, gap } = room();
       for (const win of windows()) {
         const z = win.getAttribute("data-move-zone");
         const item = ctrl.itemOf(win);
-        if (!item || !isZone(z)) continue;
-        put(item, zoneBox(z, bounds, gap), true);
+        if (!item) continue;
+        if (isZone(z)) put(item, zoneBox(z, bounds, gap), true);
+        else fitSize(win);
       }
     }
 
@@ -390,6 +426,21 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
             ],
             { duration: 160 * scale(), easing: "cubic-bezier(0.3, 0, 1, 1)" },
           );
+      // Kept, so it opens there again.
+      const item = ctrl.itemOf(win);
+      if (item && win.dataset["move"]) {
+        const { bounds } = ctrl.measure();
+        const rest = ctrl.restOf(item);
+        places.set(win.dataset["move"], {
+          x: rest.x - bounds.x0,
+          y: rest.y - bounds.y0,
+          w: rest.w,
+          h: rest.h,
+          sized: win.hasAttribute("data-move-sized"),
+          zone: win.getAttribute("data-move-zone"),
+          restore: win.getAttribute("data-move-restore"),
+        });
+      }
       // It is no longer a window people can reach while it goes.
       win.inert = true;
       const gone = (): void => {
@@ -427,10 +478,13 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       // The window in front before this one: the new one opens a step below and after it.
       const last = topmost();
       const lastItem = last && !last.hasAttribute("data-move-zone") ? ctrl.itemOf(last) : null;
+      const kept = at ? undefined : places.get(win.dataset["move"] ?? "");
       win.style.visibility = "hidden";
       area.append(win);
-      const w = Math.min(win.offsetWidth, bounds.x1 - bounds.x0);
-      const h = Math.min(win.offsetHeight, bounds.y1 - bounds.y0);
+      if (kept?.sized) setSize(win, kept.w, kept.h);
+      fitSize(win);
+      const w = win.offsetWidth;
+      const h = win.offsetHeight;
       // Where it was asked for; else a step below and after the window in front, or a third of the way down the room,
       // and back to the top start when the step would leave the room. A step is the height of a title bar, so each title
       // stays in sight.
@@ -438,9 +492,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       const step = Math.max(gap * 2, bar?.offsetHeight ?? 0);
       let x = bounds.x0 + (bounds.x1 - bounds.x0 - w) / 2;
       let y = bounds.y0 + (bounds.y1 - bounds.y0 - h) / 3;
-      if (at) {
-        x = bounds.x0 + at.x;
-        y = bounds.y0 + at.y;
+      if (at ?? kept) {
+        const from = at ?? kept;
+        x = bounds.x0 + (from?.x ?? 0);
+        y = bounds.y0 + (from?.y ?? 0);
       } else if (lastItem) {
         const rest = ctrl.restOf(lastItem);
         x = rest.x + step;
@@ -458,7 +513,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       win.style.setProperty("--ab-move-y", `${String(box.y)}px`);
       win.style.visibility = "";
       const item = ctrl.take(win, box.x, box.y);
-      if (item && small()) zone(win, "max", true);
+      if (item && kept?.zone && isZone(kept.zone)) {
+        if (kept.restore) win.dataset["moveRestore"] = kept.restore;
+        zone(win, kept.zone, true);
+      } else if (item && small()) zone(win, "max", true);
       activate(win);
       updateDock();
       win.focus({ preventScroll: true });
@@ -483,7 +541,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       show,
     });
 
-    // ---- The dock: a toolbar of the windows, inside the area at its bottom; the room above it is the windows' room.
+    // ---- The dock: a toolbar of the windows, over the bottom of the area; a window in a zone stays above it.
 
     const dock = doc.createElement("div");
     dock.className = "toolbar move-dock";
@@ -492,12 +550,9 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     dock.hidden = true;
     area.append(dock);
     toolbar.mount(dock);
-    let padding: number | null = null;
     scope.onDispose(() => {
       toolbar.unmount(dock);
       dock.remove();
-      area.style.paddingBlockEnd = "";
-      area.removeAttribute("data-move-docked");
     });
 
     const dockButtonOf = (win: HTMLElement): HTMLButtonElement | null =>
@@ -506,8 +561,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       ) ?? null;
 
     function updateDock(): void {
-      // A page that empties the area takes the dock too: it comes back.
-      if (dock.parentElement !== area) area.append(dock);
+      // A page that empties the area takes the dock too: it comes back, and it comes last, so Tab goes through the
+      // windows first. One that holds the focus stays where it is.
+      if (dock.parentElement !== area || (area.lastElementChild !== dock && !dock.contains(doc.activeElement)))
+        area.append(dock);
       const list = windows();
       const had = new Map(
         [...dock.querySelectorAll<HTMLButtonElement>("button")].map((b) => [b.dataset["moveFor"], b]),
@@ -541,15 +598,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       const docked = buttons.length > 0;
       if (docked === !dock.hidden) return;
       dock.hidden = !docked;
-      area.toggleAttribute("data-move-docked", docked);
-      if (docked) {
-        padding ??= Number.parseFloat(getComputedStyle(area).paddingBottom) || 0;
-        const { gap } = ctrl.measure();
-        area.style.paddingBlockEnd = `${String(padding + dock.offsetHeight + gap)}px`;
-      } else {
-        area.style.paddingBlockEnd = "";
-        padding = null;
-      }
+      // Nothing else moves for the dock: only the windows in a zone take the room above it, or all of it again.
+      fit();
     }
 
     scope.listen(dock, "click", (event) => {
@@ -707,7 +757,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       }
       const z = zoneAt(drag);
       pending = z ? { win: lead, zone: z } : null;
-      const { bounds, gap } = ctrl.measure();
+      const { bounds, gap } = room();
       showPreview(lead, z ? zoneBox(z, bounds, gap) : null);
     };
 
@@ -781,7 +831,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       const item = ctrl.itemOf(win);
       const pItem = partner ? ctrl.itemOf(partner) : null;
       if (!partner || !item || !pItem) return;
-      const { bounds, gap } = ctrl.measure();
+      const { bounds, gap } = room();
       const w = win.offsetWidth;
       const x = item.x;
       const box: Box =
@@ -794,7 +844,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     scope.listen(area, RESIZE_EVENT, (event) => {
       const { resized } = (event as CustomEvent<ResizeDetail>).detail;
-      const { bounds, gap } = ctrl.measure();
+      const { bounds, gap } = room();
       for (const name of resized.map((r) => r.name)) {
         const win = windows().find((w) => w.dataset["move"] === name);
         const z = win?.getAttribute("data-move-zone");
@@ -850,7 +900,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     });
 
     let lastWidth = area.clientWidth;
-    const room = scope.track(
+    const roomWatch = scope.track(
       new ResizeObserver(() => {
         if (area.clientWidth === lastWidth && !windows().some((w) => w.hasAttribute("data-move-zone"))) return;
         lastWidth = area.clientWidth;
@@ -858,7 +908,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         requestAnimationFrame(fit);
       }),
     );
-    room.observe(area);
+    roomWatch.observe(area);
 
     for (const win of windows()) dress(win);
     updateDock();
