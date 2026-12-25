@@ -441,7 +441,7 @@
     .widget[data-theme="tint"] {
       --ab-private-widget-paint: color-mix(
         in oklab,
-        var(--ab-widget-tone) calc(100% - 8% * var(--ab-private-glass, 0)),
+        var(--ab-widget-tone) var(--ab-private-widget-solid, 100%),
         transparent
       );
       --ab-card-bg: var(--ab-private-widget-paint);
