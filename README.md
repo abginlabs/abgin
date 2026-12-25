@@ -39,6 +39,8 @@ your HTML file. Use the stylesheet and a button class.
 The [installation guide](docs/INSTALLATION.md) covers selective CSS imports, optional Glass rendering,
 and the [public npm Quick Start](docs/INSTALLATION.md#quick-start).
 The [component reference](docs/components/README.md) covers markup, modifiers, and interaction details.
+[Widgets](docs/widgets/README.md) shows the phone-style widgets of `@abgin/widgets`, and [Move](docs/move/README.md) the
+objects people move freely in an area with `@abgin/move`.
 To use your brand colors, [make your own theme](docs/THEMES.md) with the theme builder or `@abgin/css/theme`.
 [How Abgin groups things](docs/GROUPING.md) helps you lay out a page: space, surfaces, and one main action.
 [Design languages](docs/DESIGN_LANGUAGES.md) explains how one attribute switches the look between Standard and Glass,
@@ -120,6 +122,8 @@ packages/abgin/      @abgin/abgin: standalone style sheets and browser module, f
 packages/create/     @abgin/create: `npm create @abgin`, a new app from a starter (runs in Node.js)
 examples/            example projects: HTML, Vite and TypeScript, Tailwind, React, Vue, Laravel and Livewire, Django
 docs/components/     one page per component
+docs/widgets/        one page per widget of @abgin/widgets
+docs/move/           how to use @abgin/move, one page for each part
 apps/playground/     components, application demo, reference, glass debug, optical, material, geometry, motion, accessibility, and performance pages (private, not published)
 apps/showcase/       one page for each design language around the same small app (private, not published)
 tests/unit/          cross-package unit tests (SSR imports, boundary checker, budgets, statistics)
