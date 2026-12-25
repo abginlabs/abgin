@@ -97,6 +97,11 @@ export function resumeLayer(layer: Layer): void {
   layer.canvas.style.visibility = "";
 }
 
+/** Lets a layer appear over the CSS material that was shown until now. */
+export function fadeIn(layer: Layer): void {
+  layer.canvas.animate({ opacity: [0, 1] }, { duration: 240, easing: "ease-out" });
+}
+
 /** Writes the canvas position and size that changed. */
 function place(layer: Layer, left: number, top: number, width: number, height: number, clip: boolean): void {
   const { style } = layer.canvas;

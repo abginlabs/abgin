@@ -55,7 +55,7 @@ test("registration: incremental discovery, idempotent attach, removal, and no du
   expect(result.inserted).toEqual({ glass: true, standard: false });
   expect(result.attached).toMatchObject({ surfaces: 2, role: "container" });
   expect(result.attached.observers).toEqual(result.started);
-  expect(result.started).toEqual({ MutationObserver: 1, IntersectionObserver: 1, ResizeObserver: 1 });
+  expect(result.started).toEqual({ MutationObserver: 1, IntersectionObserver: 2, ResizeObserver: 1 });
   expect(result.removed).toEqual({ surfaces: 0, button: null, box: null });
   expect(result.stopped).toEqual({ MutationObserver: 0, IntersectionObserver: 0, ResizeObserver: 0 });
 });

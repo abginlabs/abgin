@@ -4,6 +4,8 @@ export const release: Release = {
   date: "next",
   lead: "Many small mistakes are gone: colors you couldn't see, and words that broke in two.",
   fixed: [
+    ["renderer", "Glass is ready before you scroll to it, and stays on its buttons."],
+    ["renderer", "After the page loads, bent glass fades in instead of jumping in."],
     ["icon display-text", "Neutral and warning are dark enough to see on a light page."],
     ["divider card", "The neutral line shows on a light page."],
     ["timeline steps", "What comes later has a dot you can see in every style."],

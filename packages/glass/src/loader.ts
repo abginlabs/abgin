@@ -132,7 +132,7 @@ export function createGlassLoader(options: GlassLoaderOptions): ProductionGlassL
           }
           changed(false);
         },
-        { rootMargin: "100px" },
+        { rootMargin: "100%" },
       ),
     );
     const mo = own.track(

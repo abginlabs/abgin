@@ -20,6 +20,9 @@ import {
 import { colorAlpha, type SourceRecord, type SourceRegistry } from "./sources.ts";
 import type { Classification } from "./types.ts";
 
+/** Reason of a surface no sample could be taken of. */
+export const NOT_IN_VIEWPORT = "not-in-viewport";
+
 export type PointResult =
   | { readonly kind: "source"; readonly sourceId: number }
   | { readonly kind: "uniform"; readonly color: string; readonly declared: boolean }
@@ -29,7 +32,7 @@ export type PointResult =
 /** Combines the samples of one surface (pure; unit-tested). */
 export function combine(points: readonly PointResult[]): Classification {
   const inside = points.filter((p) => p.kind !== "outside");
-  if (!inside.length) return { class: "B0", reason: "not-in-viewport" };
+  if (!inside.length) return { class: "B0", reason: NOT_IN_VIEWPORT };
   const unknown = inside.find((p) => p.kind === "unknown");
   if (unknown)
     return {
@@ -56,7 +59,7 @@ export function combine(points: readonly PointResult[]): Classification {
 export const GRID: readonly number[] = [1 / 6, 1 / 2, 5 / 6];
 
 /** Reason of a sample that did not hit the surface itself. */
-const MISSED = "surface-not-hit-testable";
+export const MISSED = "surface-not-hit-testable";
 
 const REPLACED = new Set([
   "img",
@@ -318,13 +321,14 @@ export function classify(
     scene && cache.background.hasMedia(scene)
       ? { scene, point: () => (backgroundPoint ??= cache.background.point(surface, scene, rect, sources)) }
       : undefined;
-  const px = (index: number): number => rect.x + rect.width * (GRID[index % GRID.length] ?? 0);
-  const py = (index: number): number => rect.y + rect.height * (GRID[Math.floor(index / GRID.length)] ?? 0);
+  // The samples are spread over the part on the screen, so a surface is known as soon as its edge scrolls in.
+  const seen = intersect(rect, viewport);
+  if (!(seen.width > 0 && seen.height > 0)) return combine([]);
+  const px = (index: number): number => seen.x + seen.width * (GRID[index % GRID.length] ?? 0);
+  const py = (index: number): number => seen.y + seen.height * (GRID[Math.floor(index / GRID.length)] ?? 0);
   const sample = (index: number): PointResult => {
     const x = px(index);
     const y = py(index);
-    if (x < viewport.x || y < viewport.y || x >= viewport.x + viewport.width || y >= viewport.y + viewport.height)
-      return { kind: "outside" };
     const point = samplePoint(root, surface, x, y, sources, cache, background);
     if (point.kind === "unknown" && point.element) cache.blockers.set(surface, point.element);
     // Within a pixel of the edge the browser's hit test may differ from the field.

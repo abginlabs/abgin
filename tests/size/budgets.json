@@ -948,8 +948,8 @@
     },
     "glass-engine": {
       "what": "Glass engine (lazy chunk)",
-      "budget": 24300,
-      "accepted": 24037
+      "budget": 24700,
+      "accepted": 24633
     },
     "glass-optics": {
       "what": "Optics and shapes, shared by engine and backend (lazy chunk)",
@@ -973,8 +973,8 @@
     },
     "glass-total": {
       "what": "Everything a page with glass, WebGL 2, motion, and glass letters loads",
-      "budget": 49400,
-      "accepted": 49237
+      "budget": 49900,
+      "accepted": 49833
     },
     "dist-abgin-js": {
       "what": "Standalone package: abgin.js, the entry (lifecycle, configuration, automatic mounting)",
