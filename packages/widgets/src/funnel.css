@@ -12,7 +12,8 @@
 
     .widget-rows {
       display: grid;
-      grid-template-columns: minmax(2.5rem, 1fr) auto auto;
+      /* With little room the names are cut before the numbers. */
+      grid-template-columns: minmax(1.5rem, 1fr) minmax(0, auto) auto;
       grid-auto-rows: minmax(0, 1fr);
       /* stylelint-disable-next-line abgin/named-gap -- bands of one shape: closer than any gap */
       row-gap: 2px;
@@ -39,6 +40,11 @@
 
     .widget-rows > :nth-child(n + 4) {
       --ab-private-funnel-tone: 46%;
+    }
+
+    .widget-rows span {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .widget-rows b {
