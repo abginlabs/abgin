@@ -156,6 +156,10 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/tree",
       "@abgin/widgets",
       "@abgin/widgets/analog-clock",
+      "@abgin/widgets/digital-clock",
+      "@abgin/widgets/month",
+      "@abgin/widgets/sun-moon",
+      "@abgin/widgets/world-clocks",
     ]);
     for (const e of list) {
       expect(existsSync(e.file), `${e.name} is built`).toBe(true);
