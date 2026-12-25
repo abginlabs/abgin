@@ -94,6 +94,11 @@
       "path": "packages/widgets/src/analog-clock.css",
       "match": "\\.widget-dial::before",
       "why": "The marks around a clock's dial, as bars or as dots: they are what the clock is, and no other part shows them."
+    },
+    {
+      "path": "packages/widgets/src/funnel.css",
+      "match": "\\.widget-rows i\\b",
+      "why": "The band of a funnel is the picture of its number: as wide as its share, and its slanted sides lead to the share of the next step. No icon or component can show it."
     }
   ],
   "kept": [

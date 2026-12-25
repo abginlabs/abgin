@@ -3,8 +3,9 @@
 Phone-style widgets for admin panels and web apps, built on [Abgin](https://github.com/abginlabs/abgin). They take the
 style and the theme of your page, and one color makes them colorful.
 
-There are seven so far: number, goal, list, agenda, service status, weather and an analog clock. The package is new, and
-names may still change.
+There are fifteen so far: number, goal, list, agenda, service status, weather, an analog clock, and eight with a
+picture: trend, bars, breakdown, heat map, funnel, ranking, gauge and rings. The package is new, and names may still
+change.
 
 ```sh
 npm install @abgin/css @abgin/core @abgin/widgets

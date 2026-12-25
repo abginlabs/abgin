@@ -1,0 +1,9 @@
+/* Trend: a value over time, on Abgin's chart. Small keeps the line alone; medium and large add the scale and the names
+   under it. */
+@layer abgin.components {
+  .widget-trend {
+    .chart {
+      --ab-chart-line: 2.5px;
+    }
+  }
+}

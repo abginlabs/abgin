@@ -1,0 +1,37 @@
+/* Breakdown: the parts of a whole, on Abgin's split bar. Medium and large name each part with its number. */
+@layer abgin.components {
+  .widget-breakdown {
+    .chart {
+      align-content: start;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .chart {
+        flex: none;
+      }
+
+      .chart-legend {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .chart {
+        align-self: center;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .chart {
+        --ab-chart-thickness: 2.25rem;
+        font-size: var(--ab-text-md);
+      }
+
+      .chart-legend {
+        gap: var(--ab-gap-group);
+        margin-block-start: var(--ab-gap-group);
+        font-size: inherit;
+      }
+    }
+  }
+}

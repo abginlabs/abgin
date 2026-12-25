@@ -1,0 +1,59 @@
+/* Ranking: the first ones of something, such as pages or countries, each on a bar as long as its share of the first.
+
+   A row sets:
+     --ab-ranking-share   from 0 to 1
+   and the widget may set:
+     --ab-ranking-color   the color of the bars, quiet enough for the names on them */
+@layer abgin.components {
+  .widget-ranking {
+    --ab-ranking-color: color-mix(in oklab, var(--ab-color-primary) 18%, transparent);
+
+    /* On a colored widget the bars are a step away from the ink, so the names read better on them. */
+    &[data-theme="tint"] {
+      --ab-ranking-color: var(--ab-widget-plate);
+    }
+
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      min-block-size: 1.5rem;
+      max-block-size: 2.5rem;
+    }
+
+    .widget-rows > * > * {
+      grid-area: 1 / 1;
+    }
+
+    .widget-rows span {
+      overflow: hidden;
+      padding-inline: var(--ab-gap-related);
+      font-weight: var(--ab-weight-medium);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .widget-rows b {
+      grid-column: 2;
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    /* The bar lies under the name, and keeps clear of the next bar. */
+    .widget-rows i {
+      align-self: stretch;
+      inline-size: calc(100% * var(--ab-ranking-share, 0));
+      min-inline-size: 0.375rem;
+      /* stylelint-disable-next-line abgin/named-gap -- bars of one picture: closer than any gap */
+      margin-block: 0.125rem;
+      border-radius: var(--ab-radius-indicator);
+      background: var(--ab-ranking-color);
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows i {
+        border: var(--ab-border-width) solid CanvasText;
+      }
+    }
+  }
+}

@@ -126,5 +126,119 @@ const weather = (look: Look): string =>
     </ul>`,
   );
 
-export const SPECIMENS = { number, goal, list, agenda, "service-status": serviceStatus, weather } as const;
+const chart = (classes: string, label: string, values: string, attributes = ""): string =>
+  `<div class="widget-detail chart ${classes}" data-values="${values}" aria-label="${label}" ${attributes}></div>`;
+const trend = (look: Look): string =>
+  widget(
+    "trend",
+    look,
+    `<h3 class="widget-title">Revenue</h3>
+    <p class="widget-value">$48,200</p>
+    <p class="widget-note widget-from-m"><span class="badge badge-sm badge-soft badge-success">+8%</span> this year</p>
+    ${chart("chart-line", "Revenue this year", "21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200", 'data-format="currency:USD" data-labels="Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec"')}`,
+  );
+const bars = (look: Look): string =>
+  widget(
+    "bars",
+    look,
+    `<h3 class="widget-title">Orders</h3>
+    <p class="widget-value">1,970</p>
+    <p class="widget-note widget-from-m"><span class="badge badge-sm badge-soft badge-success">+12%</span> this week</p>
+    ${chart("chart-bars", "Orders this week", "240, 310, 180, 420, 390, 150, 280", 'data-current="last" data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun"')}`,
+  );
+const breakdown = (look: Look): string =>
+  widget(
+    "breakdown",
+    look,
+    `<h3 class="widget-title">Payments</h3>
+    <p class="widget-value">52%</p>
+    <p class="widget-note">by card</p>
+    ${chart("chart-split chart-values", "How people pay", "0.52, 0.26, 0.14, 0.08", 'data-format="percent" data-labels="Card, Cash, Wallet, Other"')}`,
+  );
+/** Customers by day and hour, most of them on Wednesday afternoon. */
+const BUSY = Array.from({ length: 56 }, (_, i) =>
+  Math.max(0, 34 - Math.abs((i % 8) - 5) * 7 - Math.abs(Math.floor(i / 8) - 2) * 5 + ((i * 7) % 5)),
+).join(", ");
+const heatMap = (look: Look): string =>
+  widget(
+    "heat-map",
+    look,
+    `<h3 class="widget-title">Busy hours</h3>
+    <p class="widget-value">Wed, 14:00</p>
+    <p class="widget-note">is the busiest</p>
+    ${chart("chart-heat", "Customers by day and hour", BUSY, 'data-columns="9, 10, 11, 12, 13, 14, 15, 16" data-rows="Mon, Tue, Wed, Thu, Fri, Sat, Sun"')}`,
+  );
+
+const step = (name: string, value: string, share: number, next?: number): string =>
+  `<li style="--ab-funnel-share: ${String(share)}${next === undefined ? "" : `; --ab-funnel-next: ${String(next)}`}"><i></i><span>${name}</span><b>${value}</b></li>`;
+const funnel = (look: Look): string =>
+  widget(
+    "funnel",
+    look,
+    `<h3 class="widget-title">Conversion</h3>
+    <p class="widget-value">16%</p>
+    <p class="widget-note">of visits buy</p>
+    <ol class="widget-detail widget-rows">
+      ${step("Visits", "12,400", 1, 0.62)}${step("Cart", "7,690", 0.62, 0.34)}${step("Checkout", "4,220", 0.34, 0.16)}${step("Orders", "1,980", 0.16)}
+    </ol>`,
+  );
+
+const place = (name: string, value: string, share: number): string =>
+  `<li style="--ab-ranking-share: ${String(share)}"><i></i><span>${name}</span><b>${value}</b></li>`;
+const ranking = (look: Look): string =>
+  widget(
+    "ranking",
+    look,
+    `<h3 class="widget-title">Top pages</h3>
+    <ol class="widget-rows">
+      ${place("Home", "8,120", 1)}${place("Pricing", "5,340", 0.66)}${place("Docs", "4,410", 0.54)}${place("Blog", "2,980", 0.37)}${place("About us", "1,620", 0.2)}${place("Jobs", "890", 0.11)}${place("Contact", "540", 0.07)}
+    </ol>`,
+  );
+
+const gauge = (look: Look): string =>
+  widget(
+    "gauge",
+    look,
+    `<h3 class="widget-title">Server load</h3>
+    <div class="widget-ring">
+      <meter class="meter meter-circle" value="0.68" style="--ab-meter-value: 0.68" aria-label="Server load"></meter>
+      <p class="widget-value">68%</p>
+      <small>0</small><small>100</small>
+    </div>
+    <p class="widget-note widget-from-m">Normal, 12 of 18 cores busy</p>`,
+  );
+
+const ring = (name: string, value: number, color: string): string =>
+  `<meter class="meter meter-circle" value="${String(value)}" style="--ab-meter-value: ${String(value)}; --ab-rings-color: ${color}" aria-label="${name}"></meter>`;
+const rings = (look: Look): string =>
+  widget(
+    "rings",
+    look,
+    `<h3 class="widget-title">Today's goals</h3>
+    <div class="widget-ring">
+      ${ring("Sales", 0.82, "var(--ab-color-error)")}${ring("Calls", 0.6, "var(--ab-color-success)")}${ring("Replies", 0.45, "var(--ab-color-info)")}
+    </div>
+    <ul class="widget-detail widget-rows">
+      <li style="--ab-rings-color: var(--ab-color-error)"><span>Sales</span><b>82%</b></li>
+      <li style="--ab-rings-color: var(--ab-color-success)"><span>Calls</span><b>60%</b></li>
+      <li style="--ab-rings-color: var(--ab-color-info)"><span>Replies</span><b>45%</b></li>
+    </ul>`,
+  );
+
+export const SPECIMENS = {
+  number,
+  goal,
+  list,
+  agenda,
+  "service-status": serviceStatus,
+  weather,
+  trend,
+  bars,
+  breakdown,
+  "heat-map": heatMap,
+  funnel,
+  ranking,
+  gauge,
+  rings,
+} as const;
 export type WidgetName = keyof typeof SPECIMENS;

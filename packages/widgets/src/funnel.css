@@ -1,0 +1,95 @@
+/* Funnel: how many go on from step to step, the first at the top. Each step is a band as wide as its share, and leans in
+   to the next one, so the eye sees where people leave. Small keeps the bands alone.
+
+   A row sets:
+     --ab-funnel-share   the share of the first step, from 0 to 1
+     --ab-funnel-next    the share of the step after it; without it the band is straight
+   and the widget may set:
+     --ab-funnel-color   the color; each step is a little quieter than the one before */
+@layer abgin.components {
+  .widget-funnel {
+    --ab-funnel-color: var(--ab-color-primary);
+
+    .widget-rows {
+      display: grid;
+      grid-template-columns: minmax(2.5rem, 1fr) auto auto;
+      grid-auto-rows: minmax(0, 1fr);
+      /* stylelint-disable-next-line abgin/named-gap -- bands of one shape: closer than any gap */
+      row-gap: 2px;
+    }
+
+    .widget-rows > * {
+      --ab-private-funnel-tone: 100%;
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: center;
+      min-block-size: 0;
+      max-block-size: none;
+      white-space: nowrap;
+    }
+
+    .widget-rows > :nth-child(2) {
+      --ab-private-funnel-tone: 80%;
+    }
+
+    .widget-rows > :nth-child(3) {
+      --ab-private-funnel-tone: 62%;
+    }
+
+    .widget-rows > :nth-child(n + 4) {
+      --ab-private-funnel-tone: 46%;
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+      text-align: end;
+    }
+
+    /* The band stands in the middle, and its lower edge is as wide as the next one's upper edge. */
+    .widget-rows i {
+      --ab-private-funnel-wide: max(0.06, var(--ab-funnel-share, 1));
+      --ab-private-funnel-lean: calc(
+        50% * max(0.06, var(--ab-funnel-next, var(--ab-private-funnel-wide))) / var(--ab-private-funnel-wide)
+      );
+      justify-self: center;
+      align-self: stretch;
+      inline-size: calc(100% * var(--ab-private-funnel-wide));
+      background: color-mix(in oklab, var(--ab-funnel-color) var(--ab-private-funnel-tone), var(--ab-color-base-100));
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        calc(50% + var(--ab-private-funnel-lean)) 100%,
+        calc(50% - var(--ab-private-funnel-lean)) 100%
+      );
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows i {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body > .widget-detail {
+        display: grid;
+        grid-template-columns: 100%;
+      }
+
+      .widget-rows :is(span, b) {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+      }
+
+      .widget-rows {
+        column-gap: var(--ab-gap-related);
+      }
+    }
+  }
+}

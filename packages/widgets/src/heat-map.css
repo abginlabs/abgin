@@ -1,0 +1,37 @@
+/* Heat map: when it is busy, on Abgin's heat grid. Small keeps the squares alone, so the title says what they are;
+   medium and large name the hours and the days. */
+@layer abgin.components {
+  .widget-heat-map {
+    /* The squares share the room, so the grid is never cut. */
+    .chart {
+      --ab-chart-square: none;
+      grid-template-rows: auto;
+      grid-auto-rows: minmax(0, 1fr);
+    }
+
+    .chart > i {
+      aspect-ratio: auto;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .chart {
+        grid-template: none / repeat(var(--ab-chart-columns), minmax(0, 1fr));
+      }
+
+      :is(.widget-value, .widget-note, .chart-name) {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body > .widget-value {
+        font-size: clamp(1.375rem, 7cqi, 1.75rem);
+      }
+
+      /* Every other name. */
+      .chart-name:nth-of-type(odd) {
+        visibility: hidden;
+      }
+    }
+  }
+}

@@ -55,7 +55,23 @@ describe("@abgin/widgets", () => {
       "neumorphism",
       "skeuo",
     ]);
-    expect(widgets).toEqual(["agenda", "analog-clock", "goal", "list", "number", "service-status", "weather"]);
+    expect(widgets).toEqual([
+      "agenda",
+      "analog-clock",
+      "bars",
+      "breakdown",
+      "funnel",
+      "gauge",
+      "goal",
+      "heat-map",
+      "list",
+      "number",
+      "ranking",
+      "rings",
+      "service-status",
+      "trend",
+      "weather",
+    ]);
   });
 
   it("refuses what would make an app pay for a widget it doesn't use", () => {

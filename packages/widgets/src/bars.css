@@ -1,0 +1,11 @@
+/* Bars: one number and the days that made it, on Abgin's chart. Small keeps the bars alone; medium and large add the
+   scale and the names of the days. */
+@layer abgin.components {
+  .widget-bars {
+    @container ab-widget (inline-size < 17rem) {
+      .chart {
+        --ab-chart-radius: 0.1875rem;
+      }
+    }
+  }
+}

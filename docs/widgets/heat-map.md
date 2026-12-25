@@ -1,0 +1,31 @@
+# Heat map
+
+When something happens most, by day and hour. Read [Widgets](README.md) first for how to load it.
+
+```html
+<article class="card widget widget-m widget-heat-map" data-surface="bar">
+  <div class="widget-body">
+    <h3 class="widget-title">Busy hours</h3>
+    <p class="widget-value">Wed, 14:00</p>
+    <p class="widget-note">is the busiest</p>
+    <div
+      class="widget-detail chart chart-heat"
+      data-values="0, 0, 7, 11, 20, 24, 19, 14, …"
+      data-columns="9, 10, 11, 12, 13, 14, 15, 16"
+      data-rows="Mon, Tue, Wed, Thu, Fri, Sat, Sun"
+      aria-label="Customers by day and hour"
+    ></div>
+  </div>
+</article>
+```
+
+Abgin's [chart](../components/chart.md) draws the picture from the numbers you write in `data-values`. Load `chart.css`,
+and start the script once in your app, with `autoInit()` or `@abgin/ui/chart`. The numbers go row by row: all hours of Monday first, then Tuesday.
+
+| Size | What it shows |
+|---|---|
+| Small | The squares alone, so let the title say what they are |
+| Medium | The busiest time in words, and the squares with every other name |
+| Large | Every day and every hour with its name |
+
+The value says the answer in words, because nobody should have to compare shades. Up to twelve columns fit in medium.

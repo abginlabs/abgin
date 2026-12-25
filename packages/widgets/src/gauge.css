@@ -1,0 +1,145 @@
+/* Gauge: where a value stands between two ends, on three quarters of a ring, with the value in the middle and the ends
+   under it. The ring is Abgin's meter-circle.
+
+   To change it, set on the widget:
+     --ab-gauge-ring   how big the ring is */
+@layer abgin.components {
+  .widget-gauge {
+    .widget-ring {
+      --ab-private-gauge-ring: var(--ab-gauge-ring, calc(100cqmin - 4.25rem - 1.5 * var(--ab-widget-lip, 0px)));
+      position: relative;
+      display: grid;
+      grid-template-columns: auto auto;
+      place-content: center;
+      margin: auto;
+    }
+
+    /* The open quarter of the ring is at its foot: the band starts at half past seven and ends at half past four. */
+    .widget-ring > .meter {
+      --ab-meter-ring: var(--ab-private-gauge-ring);
+      --ab-meter-thickness: calc(var(--ab-private-gauge-ring) * 0.115);
+      --ab-private-gauge-end: calc(var(--ab-meter-thickness) / 2);
+      --ab-private-gauge-mid: calc((var(--ab-meter-ring) - var(--ab-meter-thickness)) / 2);
+      --ab-private-gauge-side: calc(var(--ab-private-gauge-mid) * 0.7071);
+      --ab-private-gauge-tip: calc(-135deg + clamp(0, var(--ab-meter-value), 1) * 270deg);
+      grid-area: 1 / 1 / 2 / -1;
+      margin-block-end: calc(var(--ab-private-gauge-ring) * -0.09);
+      background:
+        radial-gradient(
+          circle var(--ab-private-gauge-end) at calc(50% - var(--ab-private-gauge-side))
+            calc(50% + var(--ab-private-gauge-side)),
+          var(--ab-meter-color) 92%,
+          transparent
+        ),
+        radial-gradient(
+          circle var(--ab-private-gauge-end) at
+            calc(50% + sin(var(--ab-private-gauge-tip)) * var(--ab-private-gauge-mid))
+            calc(50% - cos(var(--ab-private-gauge-tip)) * var(--ab-private-gauge-mid)),
+          var(--ab-meter-color) 92%,
+          transparent
+        ),
+        conic-gradient(
+          from -135deg,
+          var(--ab-meter-color) calc(clamp(0, var(--ab-meter-value), 1) * 270deg),
+          var(--ab-meter-track) 0 292deg,
+          var(--ab-meter-color) 0
+        );
+      mask:
+        radial-gradient(
+          circle var(--ab-private-gauge-end) at calc(50% - var(--ab-private-gauge-side))
+            calc(50% + var(--ab-private-gauge-side)),
+          oklch(0% 0 0) 92%,
+          transparent
+        ),
+        radial-gradient(
+          circle var(--ab-private-gauge-end) at calc(50% + var(--ab-private-gauge-side))
+            calc(50% + var(--ab-private-gauge-side)),
+          oklch(0% 0 0) 92%,
+          transparent
+        ),
+        conic-gradient(from -135deg, oklch(0% 0 0) 270deg, transparent 0),
+        radial-gradient(
+          closest-side,
+          transparent calc(100% - var(--ab-meter-thickness) - 1px),
+          oklch(0% 0 0) calc(100% - var(--ab-meter-thickness)) calc(100% - 1px),
+          transparent
+        );
+      mask-composite: add, add, intersect;
+      border-radius: 0;
+    }
+
+    .widget-ring > .widget-value {
+      grid-area: 1 / 1 / 2 / -1;
+      place-self: center;
+      font-size: calc(var(--ab-private-gauge-ring) * 0.26);
+      letter-spacing: -0.02em;
+    }
+
+    /* The ends of the scale, under the ends of the band. */
+    .widget-ring > small {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      font-variant-numeric: tabular-nums;
+      justify-self: start;
+      margin-inline-start: calc(var(--ab-private-gauge-ring) * 0.1);
+    }
+
+    .widget-ring > small:last-child {
+      justify-self: end;
+      margin-inline: 0 calc(var(--ab-private-gauge-ring) * 0.1);
+    }
+
+    @media (forced-colors: active) {
+      .widget-ring > .meter {
+        --ab-meter-color: Highlight;
+        --ab-meter-track: GrayText;
+      }
+    }
+
+    &[data-state="loading"] .meter {
+      --ab-meter-color: var(--ab-meter-track);
+    }
+
+    &[data-state="loading"] .widget-ring > small {
+      visibility: hidden;
+    }
+
+    /* Medium: the gauge, and the words beside it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: 1fr auto auto 1fr / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-ring {
+        --ab-private-gauge-ring: var(
+          --ab-gauge-ring,
+          calc(100cqb - 2 * var(--ab-inset) - 0.5rem - 1.2 * var(--ab-widget-lip, 0px))
+        );
+        grid-area: 1 / 1 / -1;
+      }
+
+      .widget-title {
+        grid-area: 2 / 2;
+      }
+
+      .widget-note {
+        grid-area: 3 / 2;
+        margin: 0;
+      }
+    }
+
+    /* Large: the gauge in the middle, the note at the foot. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-ring {
+        --ab-private-gauge-ring: var(--ab-gauge-ring, calc(100cqmin - 9.5rem - 1.5 * var(--ab-widget-lip, 0px)));
+      }
+
+      .widget-note {
+        justify-content: center;
+        margin: 0;
+      }
+    }
+  }
+}
