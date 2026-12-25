@@ -373,9 +373,11 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       ctrl.raise([item]);
       const { bounds } = ctrl.measure();
       ctrl.measureSizes();
-      const from: Box = { x: item.x, y: item.y, w: item.w, h: item.h };
-      item.sx.set(item.x);
-      item.sy.set(item.y);
+      // An object still settling after a glide, as a window that just took a half, may stand a fraction of a pixel
+      // outside the area: the pull starts from where it comes to rest, or no size would fit.
+      const from = ctrl.restOf(item);
+      item.sx.set((item.x = from.x));
+      item.sy.set((item.y = from.y));
       grabs.set(e.pointerId, {
         id: e.pointerId,
         item,
