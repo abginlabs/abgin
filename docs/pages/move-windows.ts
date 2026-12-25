@@ -1,0 +1,109 @@
+import type { Page } from "./kit/page.ts";
+
+const window = (name: string, title: string, text: string, place: string, extra = "", indent = "  ") =>
+  `<section class="card" data-move="${name}" [[data-move-window]] data-move-resize${extra}
+  style="${place}; inline-size: 20rem; block-size: 12rem">
+  <header class="[[move-window-bar]]" data-move-handle>
+    <h3 class="[[move-window-title]]">${title}</h3>
+  </header>
+  <div class="[[move-window-body]] card-body">
+    <p>${text}</p>
+  </div>
+</section>`.replace(/^/gm, indent);
+
+/** The website draws the icons from these. In an app they are where its other icons are. */
+const drawings = `<template data-draw="minus-sign">{{minus}}</template>
+<template data-draw="arrow-expand-01">{{expand}}</template>
+<template data-draw="arrow-shrink-01">{{shrink}}</template>
+<template data-draw="cancel-01">{{close}}</template>`;
+
+const desk = `<div class="move-area" id="desk" aria-label="Desk" style="block-size: 26rem">
+${window("notes", "Notes", "Call the printer about the new cards.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
+${window("trip", "Trip", "The train leaves on Friday at 8:40.", "--ab-move-x: 10rem; --ab-move-y: 7rem")}
+</div>`;
+
+const start = `<div class="move-area" id="studio" aria-label="Studio" [[data-move-window-buttons="start"]] style="block-size: 20rem">
+${window("photos", "Photos", "Twelve pictures of the lake.", "--ab-move-x: 1rem; --ab-move-y: 1rem")}
+</div>
+<button class="btn" id="open">Open Photos</button>`;
+
+export const page: Page = {
+  since: "next",
+  title: "Windows",
+  route: "/docs/move/windows/",
+  source: "docs/move/windows.md",
+  lead: "Windows inside your page, with a title bar, three buttons and a dock.",
+  sheets: ["move/move", "move/window"],
+  samples: [
+    {
+      title: "Basic",
+      note: "Drag one to an edge or a corner for a half or a quarter. A double click on its bar fills the area.",
+      wide: true,
+      code: desk,
+      live: `${desk}\n${drawings}`,
+      next: [
+        `import { moveResize } from "@abgin/move/resize";
+import { moveWindows } from "@abgin/move/window";
+
+const desk = document.getElementById("desk");
+moveWindows.mount(desk);
+moveResize.mount(desk);`,
+        `// The buttons name their icons. Draw them as you draw your others.
+const icons = {
+  "minus-sign": \`{{minus}}\`,
+  "arrow-expand-01": \`{{expand}}\`,
+  "arrow-shrink-01": \`{{shrink}}\`,
+  "cancel-01": \`{{close}}\`,
+};
+for (const place of desk.querySelectorAll("[data-icon]")) {
+  place.innerHTML = icons[place.dataset.icon];
+  place.firstChild.setAttribute("class", place.className);
+  place.replaceWith(place.firstChild);
+}`,
+      ],
+    },
+    {
+      title: "Open and close",
+      note: "A closed window comes back where it was. Here the buttons stand at the start of the bar.",
+      wide: true,
+      code: start,
+      next: [
+        `import { openWindow } from "@abgin/move/window";
+
+const photos = document.querySelector('[data-move="photos"]');
+open.addEventListener("click", () => [[openWindow(studio, photos)]]);`,
+      ],
+    },
+  ],
+  rows: [
+    {
+      title: "Attributes",
+      settings: [
+        ["data-move-window", "Makes the object a window. It overlaps the others in every rule."],
+        ["data-move-window-buttons", "start puts the buttons at the start of the bar."],
+        ["data-move-zones", "off, on the area, and dragging to an edge does nothing."],
+        ["data-move-icon-…", "The name of another icon for close, minimize, maximize or restore."],
+      ],
+    },
+    {
+      title: "Ask before it closes",
+      code: `import { CLOSE_EVENT } from "@abgin/move/window";
+
+desk.addEventListener(CLOSE_EVENT, (event) => {
+  if (unsaved) event.preventDefault();
+});`,
+    },
+    {
+      title: "Keyboard",
+      points: [
+        "Ctrl+Shift with the left or right arrow takes a half.",
+        "With the up arrow it fills the area, with the down arrow it goes back.",
+        "A window opens with the focus in it, and gives it back when it closes.",
+      ],
+    },
+    {
+      title: "On a phone",
+      text: "In an area narrower than 600 pixels a window opens full size, and the dock changes between them.",
+    },
+  ],
+};

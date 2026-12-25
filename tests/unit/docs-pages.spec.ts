@@ -56,7 +56,17 @@ const classesOfWidget = (name: string) => [...new Set(widgetFiles.get(name)?.mat
 /** `gauge` for the page `widget-gauge`, and `base` for the one about all widgets. */
 const widgetOf = (id: string) => (id === "widgets" ? "base" : /^widget-(.+)/.exec(id)?.[1]);
 
+/** Move has two stylesheets, for the area and for windows. */
+const move = join(root, "packages", "move", "dist");
+const moveFiles = new Map(["move", "window"].map((name) => [name, read(move, `${name}.css`)]));
+/** The second one names the area too, but only the first one draws it. */
+const classesOfMove = (name: string): string[] =>
+  [...new Set(moveFiles.get(name)?.match(/(?<=\.)move-[a-z-]+/g))].filter(
+    (own) => name === "move" || !classesOfMove("move").includes(own),
+  );
+
 const everyClass = new Set([
+  ...[...moveFiles.keys()].flatMap(classesOfMove),
   ...[...widgetFiles.keys()].flatMap(classesOfWidget),
   ...Object.values(inScripts).flat(),
   ...Object.values(shipped).flatMap((component) => component.classes),
@@ -66,10 +76,15 @@ const everyClass = new Set([
 
 /** Every word in the scripts of Abgin, which read `data-choose-date` as `chooseDate`. */
 const scripts = new Set(
-  readdirSync(join(root, "packages", "ui", "dist"))
-    .filter((name) => name.endsWith(".js"))
-    .flatMap((name) => read(root, "packages", "ui", "dist", name).match(/[a-zA-Z][a-zA-Z-]*/g) ?? [])
-    .flatMap((word) => [word, word.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase())]),
+  [join(root, "packages", "ui", "dist"), move]
+    .flatMap((from) => readdirSync(from).map((name) => [from, name] as const))
+    .filter(([, name]) => name.endsWith(".js"))
+    .flatMap(([from, name]) => read(from, name).match(/[a-zA-Z][a-zA-Z-]*/g) ?? [])
+    .flatMap((word) => [
+      word,
+      word.replace(/^data-/, ""),
+      word.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase()),
+    ]),
 );
 /** What `npm create @abgin` understands. */
 const optionsOfCreate = new Set(["--template", "--style", "--color", "--force"]);
@@ -81,6 +96,9 @@ const extra = Object.entries(shipped).filter(([, { classes }]) =>
 const sheetsFor = (used: ReadonlySet<string>) => [
   ...extra.filter(([, { classes }]) => classes.some((name) => used.has(name))).map(([component]) => component),
   ...[...widgetFiles.keys()].filter((name) => used.has(`widget-${name}`)).map((name) => `widgets/${name}`),
+  ...[...moveFiles.keys()]
+    .filter((name) => classesOfMove(name).some((own) => used.has(own)))
+    .map((name) => `move/${name}`),
 ];
 
 /** A component, and the small ones that are told on its page. */
