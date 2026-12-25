@@ -1,4 +1,73 @@
-# Abgin 0.4 release notes
+# Abgin release notes
+
+## 0.5.0
+
+Abgin 0.5.0 brings three new things: widgets, objects people can move around a page, and charts. Around them, many
+small parts look better in the five styles beyond Standard, and a page changes faster in Chrome. Nothing is renamed or
+removed, so coming from 0.4.1 you update the versions and your pages keep working.
+
+`@abgin/widgets` and `@abgin/move` are new packages. Try them, but know that their names may still change before they
+settle.
+
+### What's new in 0.5.0
+
+- **Widgets.** `@abgin/widgets` brings the widgets of a phone's home screen to the web, for admin panels and apps:
+  33 to start with, such as a number, a goal, an agenda, a clock and the weather. They take the style and the theme of
+  the page, and `data-theme="tint"` with one color makes one colorful. You load only the widgets you use. The
+  playground has a widget generator: pick one, change its words, colors and shape, and copy the HTML. See
+  [the widgets](widgets/README.md).
+- **Move.** `@abgin/move` lets people move and resize objects inside an area with a mouse, a finger, a pen or the
+  keyboard: a desk of icons, a board of notes, a dashboard each person arranges, or windows with a dock. You choose
+  what happens when two objects meet: they overlap, stop at each other, push, swap, or one finds the nearest free place.
+  Snapping, right-click menus, arranging, folders, undo and saving a layout are parts of their own, so an app takes
+  only what it uses. A screen reader hears every move, and every word it hears can be yours. See [Move](move/README.md).
+- **Charts.** `chart` draws bars, a line, a split bar or a heat grid from the numbers you put in `data-values`. It moves
+  to new numbers when they change, a screen reader reads it as a list, and the arrow keys go from number to number. See
+  [the chart](components/chart.md).
+
+### Also better
+
+- **Room at the corners.** Content keeps clear of a round corner in every style: a card, a dialog, a sheet or a list
+  pads more where it is very round, and menus, comboboxes and small tables get a little less round instead.
+  `--ab-corner-room` and `--ab-corner-max` change the two numbers.
+- **Checkboxes, radios and toggles** show their style's depth on every page, also when it loads one style alone. Empty
+  ones have a thin edge in Neumorphism, Clay, Skeuo and Jelly, so they don't fade into a card of the same tone. On focus
+  they keep their depth inside the focus ring.
+- **A theme inside a style.** A card or a bar with its own `data-theme` now takes that theme's surfaces in Clay, Jelly,
+  Neumorphism and Skeuo.
+- **Skeuo.** In Firefox the knob, the fader's ticks, the meter's segments and the lines of a code entry show as they
+  do in Chrome and Safari, and in every browser the meter keeps its fair and poor stripes under its sheen.
+- **Smaller fixes.** Step names break between words, `list-plain` has no panel in Clay, Jelly and Skeuo, a Jelly list
+  has no yellow dots at its corners, and a ring meter shows one band in Windows contrast themes.
+- **Faster in Chrome.** A page with many elements coming and going no longer styles itself again for each one. In our
+  test page of 2,000 elements, a change took 150 ms and now takes 2 ms.
+
+The full list is in the [changelog](../CHANGELOG.md#050---2026-12-25).
+
+### Upgrading to 0.5.0
+
+Update every `@abgin` package to 0.5.0 together. There is nothing to search and replace. What you may notice:
+
+- Round cards, dialogs, sheets and lists have a little more room inside, and small menus, comboboxes and accordions are
+  a little less round. Set `--ab-corner-room` and `--ab-corner-max` if you want other numbers.
+- In Neumorphism, Clay, Skeuo and Jelly, empty checkboxes, radios and toggles that are off have a thin edge, and on
+  pages that missed it before they now have their style's depth.
+- With `standard.css` alone, a focused checkbox, radio or toggle has the focus ring every other focused part has.
+
+To add the new packages, install `@abgin/widgets` or `@abgin/move` at the same version as the rest.
+
+Then run your build, interaction and visual tests again.
+
+### Known limits of 0.5.0
+
+- Move's tests drive it with a mouse, the keyboard and touch events made in the page. It was not tried on a real
+  touch screen or with a real pen, so try it on the phones and tablets your users have before you rely on it there.
+- The limits of [0.4.0](#known-limits) still hold.
+
+### Packages in 0.5.0
+
+`@abgin/abgin`, `@abgin/core`, `@abgin/css`, `@abgin/ui`, `@abgin/glass`, `@abgin/styles`, `@abgin/widgets`,
+`@abgin/move`, `@abgin/icons`, `@abgin/tailwind` and `@abgin/create`, all at one version, 0.5.0.
 
 ## 0.4.1
 
