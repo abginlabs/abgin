@@ -1,6 +1,7 @@
 @layer abgin.components {
   /* Glass: colored glass. It is clearer toward the lower right, and light runs along its edge. */
   .widget[data-theme="tint"]:--glass {
+    --ab-private-widget-solid: 92%;
     --ab-widget-room: 0.07;
     --ab-widget-gloss: linear-gradient(120deg, oklch(100% 0 0 / 0.14), transparent 30%);
     --ab-widget-rim:
