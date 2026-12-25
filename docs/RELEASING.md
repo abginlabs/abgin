@@ -62,8 +62,9 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
 
 1. Run the required release checks on the exact commit, including the hosted CI matrix, browser tests, advisory
    audit, packed consumers, and the performance measurements required by the quality strategy.
-2. Push a signed, annotated Git tag for the approved commit. Its name must match the package version with a
-   `v` prefix, for example `v0.1.1`. Verify that the tag resolves to the reviewed commit.
+2. Push an annotated Git tag for the approved commit. It needs no signature, but one that is there has to be valid.
+   Its name must match the package version with a `v` prefix, for example `v0.1.1`. Verify that the tag resolves to
+   the reviewed commit.
 3. In GitHub, create a release for that tag and click **Publish release**. Mark a prerelease as a prerelease in
    GitHub. Include the reviewed release notes. [Managing GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
@@ -93,8 +94,9 @@ Review the workflow results and registry tags before announcing the release. Ret
 checksums with the release evidence and compare the npm provenance attestations with the tagged commit.
 
 After a stable publication succeeds, the workflow sends its verified receipt to the Website. The Website builds
-with the exact npm packages and the documentation from the signed tag, verifies Pagefind, and opens a pull
-request automatically. Set up the two scoped App environments once before the first linked release.
+with the exact npm packages and the documentation from the commit of the tag. When its tests pass, it opens a pull
+request and merges it by itself. If the message is lost, it finds the release within a day. Set up the two scoped App
+environments once before the first linked release.
 [Website synchronization setup](https://github.com/abginlabs/website/blob/main/docs/synchronization-setup.md#public-npm-releases)
 [npm provenance verification](https://docs.npmjs.com/viewing-package-provenance/)
 
