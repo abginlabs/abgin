@@ -25,6 +25,6 @@
   "components/toggle.css": 5,
   "components/toolbar.css": 1,
   "shared/check-control.css": 3,
-  "glass/shared/check-glass.css": 1,
+  "glass/shared/check-glass.css": 0,
   "shared/text-control.css": 2
 }
