@@ -56,6 +56,7 @@ const isZone = (value: string | null | undefined): value is Zone => ZONES.includ
 
 const WINDOW_WORDS: Pick<
   MoveWords,
+  | "windowRole"
   | "window"
   | "minimize"
   | "maximize"
@@ -68,6 +69,7 @@ const WINDOW_WORDS: Pick<
   | "dock"
   | "dockMinimized"
 > = {
+  windowRole: "window",
   window: "Window",
   minimize: (title) => `Minimize ${title}`,
   maximize: (title) => `Maximize ${title}`,
@@ -220,7 +222,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     function dress(win: HTMLElement): void {
       if (!win.hasAttribute("data-move-overlap")) win.dataset["moveOverlap"] = "overlap";
       win.setAttribute("role", "dialog");
-      win.setAttribute("aria-roledescription", "window");
+      win.setAttribute("aria-roledescription", say(area).windowRole);
       const title = win.querySelector<HTMLElement>(`.${classOf(area, "move-window-title")}`);
       if (title) {
         if (!title.id) title.id = `move-window-title-${String(++ids)}`;

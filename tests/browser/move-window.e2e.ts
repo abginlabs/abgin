@@ -3,7 +3,7 @@
 // and undo, which names each of these steps.
 
 import { expect, test, type Page } from "@playwright/test";
-import { pageErrors } from "./helpers.ts";
+import { open, pageErrors } from "./helpers.ts";
 import { desk, drag, heard, middle, object, place, restsAt, sent, still, WINDOW_SHEETS } from "./move.ts";
 
 const WINDOW = (name: string, title: string, x: number, y: number, extra = ""): string => `
@@ -19,6 +19,26 @@ const OPTIONS = { parts: ["window", "resize"], sheets: WINDOW_SHEETS, history: t
 
 const win = (page: Page, name = "notes") => object(page, name);
 const zoneOf = (page: Page, name = "notes"): Promise<string | null> => win(page, name).getAttribute("data-move-zone");
+
+test("the role descriptions of an object and a window are words the page can give", async ({ page }) => {
+  await open(
+    page,
+    WINDOW_SHEETS,
+    DESK(`${WINDOW("notes", "Notes", 100, 60)}
+      <article class="card" data-move="file" aria-label="File" style="--ab-move-x: 500px; --ab-move-y: 60px">File</article>`),
+  );
+  const roles = await page.evaluate(async () => {
+    const { setMoveWords } = await import("@abgin/move");
+    const { moveWindows } = await import("@abgin/move/window");
+    setMoveWords(document, { movable: "movible", windowRole: "ventana" });
+    const area = document.getElementById("desk");
+    if (area) moveWindows.mount(area);
+    const role = (name: string) =>
+      document.querySelector(`[data-move="${name}"]`)?.getAttribute("aria-roledescription") ?? null;
+    return [role("notes"), role("file")];
+  });
+  expect(roles).toEqual(["ventana", "movible"]);
+});
 
 test("its buttons are Abgin ghost buttons named for it, with the page's icons", async ({ page }) => {
   const errors = pageErrors(page);

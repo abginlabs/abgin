@@ -18,6 +18,8 @@ export interface MoveWords {
   list(names: readonly string[]): string;
 
   // Moving and picking.
+  /** What a screen reader calls an object, in its role description. */
+  movable: string;
   /** Nothing was moved, because the objects are locked. */
   locked(names: string): string;
   /** A move from the keyboard or a button with nothing picked. */
@@ -74,6 +76,8 @@ export interface MoveWords {
   nothingToRedo: string;
 
   // Windows (./window).
+  /** What a screen reader calls a window, in its role description. */
+  windowRole: string;
   /** The name of a window without a title. */
   window: string;
   minimize(title: string): string;
