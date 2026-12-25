@@ -35,6 +35,9 @@
 ### Fixed
 
 - In Windows contrast themes, a `meter-circle` showed the browser's own bar across its ring.
+- A page changes much faster in Chrome. One rule of the data table made it style the whole page again for each element
+  that came or went, also on pages without a table. In our test page of 2,000 elements that took 150 ms, and takes
+  2 ms now.
 
 ## [0.4.1] - 2026-12-24
 
