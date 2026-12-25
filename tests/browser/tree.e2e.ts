@@ -369,6 +369,8 @@ for (const design of ["standard", "glass"] as const)
       }, TREE("tree-lines"));
       await mount(page);
       await page.locator("#lib-row").click();
+      // The colors of the row are still changing for a moment, and in between they read less well.
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
       const results = await new AxeBuilder({ page }).disableRules(["page-has-heading-one"]).analyze();
       expect(results.violations).toEqual([]);
     });

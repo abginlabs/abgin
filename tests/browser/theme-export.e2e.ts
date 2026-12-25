@@ -55,7 +55,9 @@ const PAGE = `<main class="t-page">
   <progress class="progress progress-primary" value="60" max="100"></progress><hr class="divider">
   <div class="tabs"><div class="tabs-list" role="tablist"><button class="tab" role="tab" aria-selected="true">One</button><button class="tab" role="tab" aria-selected="false">Two</button></div></div>
   <div class="glass-card card" data-material="regular"><div class="card-body"><h3>Glass</h3></div></div>
-</main><style>*, ::before, ::after { transition: none !important; animation: none !important }</style>`;
+</main><style>*, ::before, ::after { transition: none !important; animation: none !important }
+  /* Firefox runs in a window on GitHub, and the pointer of that screen rests on the select. */
+  .t-page { pointer-events: none }</style>`;
 const PROPERTIES = [
   "color",
   "background-color",
