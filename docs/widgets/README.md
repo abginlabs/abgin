@@ -208,7 +208,15 @@ again.
 
 ### Adding one to the package
 
-Put `NAME.css` in `packages/widgets/src`, and `NAME.ts` if it lives, with its export in `package.json`. The build
-refuses a stylesheet that imports another one, names another widget, or has a rule that doesn't start at
+1. Put `NAME.css` in `packages/widgets/src`, and `NAME.ts` if it lives, with its export in `package.json`.
+2. Describe it in `packages/widgets/about/NAME.ts`: its title and group, a sample of its HTML, and the settings that only
+   this widget has ([how to write one](../../packages/widgets/about/README.md)).
+3. Write its page in this folder.
+
+That is all. The widgets page and the widget generator of the playground show it after the next build, and the browser
+tests look at it in every style, size and direction.
+
+The build refuses a stylesheet that imports another one, names another widget, or has a rule that doesn't start at
 `.widget-NAME`, and a parent that names a widget. That is what keeps an app's bundle as small with 200 widgets as with
-one.
+one. It also stops at a setting that the widget reads and its description does not offer, so there is nothing people
+can't change in the generator.

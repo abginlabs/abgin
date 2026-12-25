@@ -8,19 +8,24 @@
 //   - no stylesheet imports another: an app loads the parent once, and a bundler never copies it into each widget;
 //   - everything sits in the components layer, so an app's own CSS always wins.
 //
+// It also checks that every widget can be changed in the widget generator: about/ has one file for each, which offers
+// every setting the widget's CSS and script read (about/README.md).
+//
 // A material belongs to a style. In src/ it is written as `.widget…:--jelly`; the build turns that into "in a region of
 // the Jelly style, and not in a region of another style inside it", as @abgin/styles does for its own rules.
 // Usage: node scripts/build.ts
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { LAYERS, lower } from "../../css/scripts/build.ts";
 import { gateOf } from "../../styles/scripts/nesting.ts";
+import type { About } from "../about/types.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
 const DIST = join(ROOT, "dist");
+const ABOUT = join(ROOT, "about");
 const PARENT = "base";
 
 export interface Sheet {
@@ -89,6 +94,110 @@ export function problemsOf(sheets: readonly Sheet[]): string[] {
   return problems;
 }
 
+/** The groups in the order people read them. One that is not here comes after them. */
+const GROUPS = ["Numbers", "Charts", "Work", "Time", "Weather", "Pictures", "Buttons and people"];
+const rank = (group: string): number => (GROUPS.includes(group) ? GROUPS.indexOf(group) : GROUPS.length);
+
+/** The files of about/, by the name of their widget. */
+export async function readAbouts(): Promise<Map<string, About>> {
+  const names = readdirSync(ABOUT)
+    .filter((file) => file.endsWith(".ts") && file !== "types.ts" && file !== "index.ts")
+    .map((file) => file.slice(0, -3))
+    .sort();
+  const files = await Promise.all(
+    names.map(async (name) => {
+      const file = (await import(pathToFileURL(join(ABOUT, `${name}.ts`)).href)) as { default: About };
+      return [name, file.default] as const;
+    }),
+  );
+  return new Map(
+    files.sort(
+      ([, a], [, b]) =>
+        rank(a.group) - rank(b.group) ||
+        a.group.localeCompare(b.group) ||
+        Number(b.first ?? false) - Number(a.first ?? false),
+    ),
+  );
+}
+
+/** about/index.ts: all of them in one object. The build writes it, so a new file is in it by itself. */
+export function aboutIndex(abouts: ReadonlyMap<string, About>): string {
+  const names = [...abouts.keys()];
+  const local = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  const key = (name: string): string =>
+    name === local(name) ? `  ${name},` : `  ${JSON.stringify(name)}: ${local(name)},`;
+  return `// Written by scripts/build.ts from the files in this folder.
+import type { About } from "./types.ts";
+${names.map((name) => `import ${local(name)} from "./${name}.ts";`).join("\n")}
+
+export const ABOUTS = {
+${names.map(key).join("\n")}
+} as const satisfies Readonly<Record<string, About>>;
+export type WidgetName = keyof typeof ABOUTS;
+`;
+}
+
+const variablesIn = (css: string): Set<string> => new Set(css.match(/--ab-[a-z\d-]+/g));
+const attributesIn = (css: string): string[] => [...css.matchAll(/\[(data-[a-z-]+)/g)].map(([, name]) => name ?? "");
+const withoutComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
+
+export interface Widget {
+  readonly name: string;
+  readonly css: string;
+  /** The source of its script, or nothing. */
+  readonly script: string;
+}
+
+/**
+ * What people can't change, one line each: a setting that only this widget reads, and that its file in about/ neither
+ * offers nor lists as `written` by the script. `shared` is the CSS of Abgin and of the parent, whose settings are
+ * offered once for all widgets.
+ */
+export function missingFrom(abouts: ReadonlyMap<string, About>, widgets: readonly Widget[], shared: string): string[] {
+  const missing: string[] = [];
+  const known = new Set([...variablesIn(shared), ...attributesIn(shared)]);
+  for (const { name, css, script } of widgets) {
+    const about = abouts.get(name);
+    if (!about) {
+      missing.push(`about/${name}.ts: is missing, so nobody can change the widget in the generator`);
+      continue;
+    }
+    if (!about.html.includes(`widget-${name}`)) missing.push(`about/${name}.ts: the sample is another widget`);
+    // The sample shows a setting without offering it, so it doesn't count.
+    const said = JSON.stringify({ ...about, html: "" });
+    const options = /options: \[([^\]]*)\]/.exec(script)?.[1] ?? "";
+    const bare = withoutComments(css);
+    const read = new Set([...variablesIn(bare), ...attributesIn(bare), ...(options.match(/data-[a-z-]+/g) ?? [])]);
+    for (const setting of read)
+      if (!known.has(setting) && !setting.startsWith("--ab-private-") && !said.includes(setting))
+        missing.push(`about/${name}.ts: does not offer ${setting}`);
+  }
+  for (const name of abouts.keys())
+    if (!widgets.some((widget) => widget.name === name)) missing.push(`about/${name}.ts: there is no such widget`);
+  return missing;
+}
+
+/** The widgets with their scripts, and the CSS they share: for `missingFrom`. Needs the build of @abgin/css. */
+export function readWidgets(sheets: readonly Sheet[]): { widgets: Widget[]; shared: string } {
+  const css = join(ROOT, "../css/dist");
+  const script = (name: string): string => {
+    const file = join(SRC, `${name}.ts`);
+    return existsSync(file) ? readFileSync(file, "utf8") : "";
+  };
+  return {
+    widgets: sheets
+      .filter(({ name }) => name !== PARENT && !name.includes("/"))
+      .map((sheet) => ({ ...sheet, script: script(sheet.name) })),
+    shared: [
+      sheets.find(({ name }) => name === PARENT)?.css ?? "",
+      readFileSync(join(css, "tokens.css"), "utf8"),
+      ...readdirSync(join(css, "components"))
+        .filter((file) => file.endsWith(".css"))
+        .map((file) => readFileSync(join(css, "components", file), "utf8")),
+    ].join("\n"),
+  };
+}
+
 export const readSheets = (): Sheet[] => [...sheetsIn("."), ...sheetsIn("materials")];
 
 /** A stylesheet as it ships. */
@@ -97,8 +206,13 @@ export const builtCss = ({ name, css }: Sheet): string =>
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sheets = readSheets();
-  const problems = problemsOf(sheets);
+  const abouts = await readAbouts();
+  const { widgets, shared } = readWidgets(sheets);
+  const problems = [...problemsOf(sheets), ...missingFrom(abouts, widgets, shared)];
   if (problems.length) throw new Error(`@abgin/widgets:\n- ${problems.join("\n- ")}`);
+  const index = join(ABOUT, "index.ts");
+  if (!existsSync(index) || readFileSync(index, "utf8") !== aboutIndex(abouts))
+    writeFileSync(index, aboutIndex(abouts));
   // Only the stylesheets: the scripts beside them are TypeScript's, which writes them again only when they changed.
   for (const folder of [DIST, join(DIST, "materials")])
     if (existsSync(folder))

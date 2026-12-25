@@ -36,6 +36,7 @@
     "tests/**/*.ts",
     "packages/*/tests/**/*.ts",
     "packages/*/scripts/**/*.ts",
+    "packages/*/about/**/*.ts",
     "apps/*/src/**/*.ts",
     "apps/*/*.config.ts",
     "*.config.ts"

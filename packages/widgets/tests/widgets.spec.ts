@@ -5,7 +5,17 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { rolldown } from "rolldown";
 import { describe, expect, it } from "vitest";
-import { builtCss, problemsOf, readSheets, type Sheet } from "../scripts/build.ts";
+import type { About } from "../about/types.ts";
+import {
+  aboutIndex,
+  builtCss,
+  missingFrom,
+  problemsOf,
+  readAbouts,
+  readSheets,
+  readWidgets,
+  type Sheet,
+} from "../scripts/build.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
@@ -118,6 +128,48 @@ describe("@abgin/widgets", () => {
     expect(css).toContain('[data-style="jelly"]');
     expect(css).not.toContain(":--");
     expect(() => builtCss(sheet("base", ".widget { color: #123456 }"))).toThrow(/oklch/);
+  });
+
+  it("has a file for each widget that offers every setting it reads", async () => {
+    const abouts = await readAbouts();
+    expect([...abouts.keys()].sort()).toEqual(widgets);
+    const { widgets: read, shared } = readWidgets(sheets);
+    expect(missingFrom(abouts, read, shared)).toEqual([]);
+    // The build writes the index: a new file is in it after the next build.
+    expect(readFileSync(join(ROOT, "about/index.ts"), "utf8")).toBe(aboutIndex(abouts));
+    // A group is one block, and what stands first in it comes first.
+    const groups = [...abouts.values()].map(({ group }) => group);
+    expect(groups.filter((group, i) => group !== groups[i - 1])).toEqual([...new Set(groups)]);
+    expect([...abouts.keys()][0]).toBe("number");
+  });
+
+  it("names a setting that nobody can change", () => {
+    const about: About = {
+      title: "Dial",
+      group: "Numbers",
+      text: "",
+      find: "",
+      needs: [],
+      look: null,
+      html: `<article class="card widget widget-m widget-dial" data-turns style="--ab-dial-hand: red"></article>`,
+      options: [{ label: "Hand", as: "color", set: "--ab-dial-hand" }],
+      written: ["--ab-dial-at"],
+    };
+    const css = `/* --ab-dial-old was here */
+      .widget-dial { color: var(--ab-dial-hand); rotate: var(--ab-dial-at); inset: var(--ab-private-dial, var(--ab-card-x)) }`;
+    const dial = { name: "dial", css, script: "" };
+    const shared = ".card { inset: var(--ab-card-x) } .card[data-state] { color: inherit }";
+    expect(missingFrom(new Map([["dial", about]]), [dial], shared)).toEqual([]);
+    // The sample shows data-turns, and that is no way to change it.
+    const more = `${css} .widget-dial[data-turns][data-state] i { gap: var(--ab-dial-gap) }`;
+    const script = `widget({ name: "dial", options: ["data-zone", "data-state"] })`;
+    expect(missingFrom(new Map([["dial", about]]), [{ name: "dial", css: more, script }], shared)).toEqual([
+      "about/dial.ts: does not offer --ab-dial-gap",
+      "about/dial.ts: does not offer data-turns",
+      "about/dial.ts: does not offer data-zone",
+    ]);
+    expect(missingFrom(new Map(), [dial], shared)).toHaveLength(1);
+    expect(missingFrom(new Map([["dial", about]]), [], shared)).toEqual(["about/dial.ts: there is no such widget"]);
   });
 
   it("exports every script, and only those", () => {
