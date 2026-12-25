@@ -1,7 +1,7 @@
 import { widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "Gauge widget",
   name: "gauge",
   lead: "Where a value stands between two ends.",

@@ -25,3 +25,23 @@ the first one first. A long name ends in three dots.
 |---|---|---|
 | `--ab-ranking-share` | A row | How long the bar is: the number divided by the first one, from `0` to `1` |
 | `--ab-ranking-color` | The widget | The color of the bars. Keep it quiet, because the names stand on them |
+
+## Designs
+
+The same widget, drawn in other ways. Each design has a class and a small stylesheet of its own, in place of
+`widget-ranking` and `ranking.css`. Its name leads to its HTML.
+
+| Design | Class | What it shows | Needs from Abgin |
+|---|---|---|---|
+| [Podium](../../packages/widgets/about/ranking-podium.ts) | `widget-ranking-podium` | The best three, the first in the middle and highest | `avatar.css` |
+| [Board](../../packages/widgets/about/ranking-board.ts) | `widget-ranking-board` | Who is first, and who climbs or falls. As many rows show as fit | `avatar.css` |
+| [Bubbles](../../packages/widgets/about/ranking-bubbles.ts) | `widget-ranking-bubbles` | The more, the bigger. Small shows three, medium four, and large five | |
+
+| Design | Variable | Where | What it changes |
+|---|---|---|---|
+| Podium | `--ab-ranking-color` | The widget | The color of the steps. Keep it quiet, because the words stand on them |
+| Bubbles | `--ab-ranking-share` | A row | How big it is, by its area, from `0` to `1` |
+| Bubbles | `--ab-ranking-color` | A row, or the widget | Its color. The words on it turn light or dark by themselves |
+
+The list is in the order of the places, and the places are counted by themselves. On Board, how far one moved gets
+`widget-up` or `widget-down`; say "up" or "down" for a screen reader with `visually-hidden`.

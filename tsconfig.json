@@ -9,6 +9,7 @@
     { "path": "./packages/glass" },
     { "path": "./packages/styles" },
     { "path": "./packages/widgets" },
+    { "path": "./packages/widgets/about" },
     { "path": "./packages/move" },
     { "path": "./packages/abgin" },
     { "path": "./packages/tailwind" }

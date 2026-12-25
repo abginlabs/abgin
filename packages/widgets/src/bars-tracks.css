@@ -1,0 +1,30 @@
+/* Tracks: each day fills a track, so you see how far it was from the most it can be. They are bars of Abgin's chart:
+   data-max is the top of a track, and data-current the bar that stands out. */
+@layer abgin.components {
+  .widget-bars-tracks {
+    .chart > i::before,
+    .chart > i::after {
+      inline-size: min(72%, var(--ab-chart-bar));
+      border-radius: var(--ab-radius-pill);
+    }
+
+    .chart > i::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 calc(var(--ab-chart-names) * 1.375rem);
+      margin-inline: auto;
+      background: var(--ab-chart-track, color-mix(in oklab, var(--ab-color-base-content) 13%, transparent));
+      box-shadow: var(--ab-chart-track-depth, none);
+    }
+
+    .chart > i:not([aria-current])::after {
+      background-color: color-mix(in oklab, var(--ab-chart-color) 62%, var(--ab-color-base-100));
+    }
+
+    @media (forced-colors: active) {
+      .chart > i::before {
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}

@@ -210,18 +210,23 @@ function floors(meta: Component): string {
   ).join("\n");
 }
 
-/** Replaces the markers of a component stylesheet; `shared` reads a file of src/shared. */
-export function expand(css: string, meta: Component, shared: (name: string) => string): string {
-  const marker = /\/\* @(colors|sizes|floors|include ([a-z-]+)(?: ([a-z-]+(?:::[a-z-]+)?|\{[^}]+\}))?) \*\//g;
-  return css.replace(marker, (_, kind: string, name?: string, cls?: string) => {
-    if (kind === "colors") return colors(meta, css);
-    if (kind === "sizes") return sizes(meta);
-    if (kind === "floors") return floors(meta);
+/** Puts the shared pieces in place of their markers; `shared` reads a file of src/shared, and `base` is the class. */
+export function include(css: string, base: string, shared: (name: string) => string): string {
+  const marker = /\/\* @include ([a-z-]+)(?: ([a-z-]+(?:::[a-z-]+)?|\{[^}]+\}))? \*\//g;
+  return css.replace(marker, (_, name: string, cls?: string) => {
     const selector = cls?.startsWith("{") ? cls.slice(1, -1).trim() : undefined;
-    const text = shared(name ?? "")
-      .replaceAll("NAME", meta.base)
-      .replaceAll(selector === undefined ? "CLASS" : ".CLASS", selector ?? cls ?? meta.base);
-    return expand(text, meta, shared);
+    const text = shared(name)
+      .replaceAll("NAME", base)
+      .replaceAll(selector === undefined ? "CLASS" : ".CLASS", selector ?? cls ?? base);
+    return include(text, base, shared);
+  });
+}
+
+/** Replaces all markers of a component stylesheet; `shared` reads a file of src/shared. */
+export function expand(css: string, meta: Component, shared: (name: string) => string): string {
+  return include(css, meta.base, shared).replace(/\/\* @(colors|sizes|floors) \*\//g, (_, kind: string) => {
+    if (kind === "colors") return colors(meta, css);
+    return kind === "sizes" ? sizes(meta) : floors(meta);
   });
 }
 

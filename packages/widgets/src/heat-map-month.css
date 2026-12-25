@@ -1,0 +1,114 @@
+/* Month: the days of a month, the busy ones marked, on Abgin's heat grid. data-columns names the days of the week,
+   data-labels the days, and an empty place before the first of the month keeps it in its column. A quiet day gets a shade
+   and a busy one the full color, so its number reads on both. */
+@layer abgin.components {
+  .widget-heat-map-month {
+    .chart {
+      --ab-chart-square: none;
+      grid-template-rows: auto;
+      grid-auto-rows: minmax(0, 1fr);
+      /* stylelint-disable-next-line abgin/named-gap -- between the squares of one picture: closer than any gap */
+      gap: 2px;
+      font-size: max(0.6875rem, var(--ab-text-min));
+      line-height: 1;
+    }
+
+    .chart > i {
+      /* How busy it is from 0 to 1, and 1 from two thirds of the busiest on. */
+      --ab-private-month-part: calc(
+        (var(--ab-chart-value) - var(--ab-chart-min)) / (var(--ab-chart-max) - var(--ab-chart-min))
+      );
+      --ab-private-month-full: clamp(0, (var(--ab-private-month-part) - 0.66) * 999, 1);
+      display: grid;
+      place-items: center;
+      aspect-ratio: auto;
+      border-radius: var(--ab-chart-radius);
+      background: color-mix(
+        in oklab,
+        var(--ab-chart-color)
+          max(
+            var(--ab-private-month-full) * 100%,
+            min(var(--ab-private-month-part) * 200%, 8% + 24% * var(--ab-private-month-part))
+          ),
+        transparent
+      );
+      color: color-mix(
+        in oklab,
+        var(--ab-color-primary-content) calc(var(--ab-private-month-full) * 100%),
+        var(--ab-color-base-content)
+      );
+      font-weight: calc(400 + 200 * var(--ab-private-month-full));
+      box-shadow: none;
+    }
+
+    /* On a color, a quiet day is a shade deeper, which its number reads on in every color. */
+    &[data-theme="tint"] .chart > i {
+      background: color-mix(
+        in oklab,
+        var(--ab-chart-color) calc(var(--ab-private-month-full) * 100%),
+        color-mix(
+          in oklab,
+          var(--ab-widget-plate) min(var(--ab-private-month-part) * 400%, 25% + 90% * var(--ab-private-month-part)),
+          transparent
+        )
+      );
+    }
+
+    .chart > i > span {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      clip-path: none;
+    }
+
+    /* A place before the first of the month. */
+    .chart > i:has(> span:empty) {
+      visibility: hidden;
+    }
+
+    @media (forced-colors: active) {
+      .chart > i {
+        color: CanvasText;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      :is(.widget-value, .widget-note) {
+        display: none;
+      }
+
+      .chart {
+        /* stylelint-disable-next-line abgin/named-gap -- between the squares of one picture: closer than any gap */
+        gap: 1px;
+        letter-spacing: -0.03em;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template-columns: minmax(min-content, 0.9fr) minmax(0, 1fr);
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-body > .widget-value {
+        font-size: clamp(1.375rem, 8cqi, 2rem);
+      }
+
+      /* It may take two lines, so the month gets its room. */
+      .widget-body > .widget-note {
+        inline-size: 0;
+        min-inline-size: 100%;
+        text-wrap: balance;
+        white-space: normal;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .chart {
+        /* stylelint-disable-next-line abgin/named-gap -- between the squares of one picture: closer than any gap */
+        gap: 3px;
+        font-size: var(--ab-text-sm);
+      }
+    }
+  }
+}

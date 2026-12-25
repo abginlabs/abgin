@@ -125,28 +125,45 @@ export const PARTS: readonly Part[] = [
   {
     match: ".chart",
     options: [
-      { label: "Names and numbers", as: "series", when: ":not(.chart-heat)" },
-      { label: "Numbers", as: "grid", when: ".chart-heat" },
-      { label: "Numbers are", as: "format", attr: "data-format" },
+      { label: "Names and numbers", as: "series", when: "[data-values]:not([data-columns])" },
+      { label: "Numbers", as: "grid", when: "[data-columns]" },
+      { label: "Numbers are", as: "format", attr: "data-format", when: "[data-values]" },
       {
         label: "The strong bar",
         as: "choice",
         attr: "data-current",
         values: { "The last one": "last", None: null },
-        when: ".chart-bars",
+        when: "[data-values].chart-bars",
       },
       {
         label: "Line of the average",
         as: "switch",
         attr: "data-average",
         value: "Average",
-        when: ".chart-bars, .chart-line",
+        when: "[data-values]:is(.chart-bars, .chart-line):not(.chart-plain, .chart-sm, .chart-xs)",
       },
-      { label: "A number on each bar", as: "switch", has: "chart-values", when: ".chart-bars" },
-      { label: "Lowest number of the scale", as: "text", attr: "data-min", when: ".chart-bars, .chart-line" },
-      { label: "Highest number of the scale", as: "text", attr: "data-max", when: ".chart-bars, .chart-line" },
-      { label: "Color", as: "color", set: "--ab-chart-color" },
-      { label: "Width of a bar", as: "length", set: "--ab-chart-bar", min: 0.25, max: 4, when: ".chart-bars" },
+      { label: "A number on each bar", as: "switch", has: "chart-values", when: "[data-values].chart-bars" },
+      {
+        label: "Lowest number of the scale",
+        as: "text",
+        attr: "data-min",
+        when: "[data-values]:is(.chart-bars, .chart-line)",
+      },
+      {
+        label: "Highest number of the scale",
+        as: "text",
+        attr: "data-max",
+        when: "[data-values]:is(.chart-bars, .chart-line)",
+      },
+      { label: "Color", as: "color", set: "--ab-chart-color", when: "[data-values]" },
+      {
+        label: "Width of a bar",
+        as: "length",
+        set: "--ab-chart-bar",
+        min: 0.25,
+        max: 4,
+        when: "[data-values].chart-bars",
+      },
       {
         label: "Thickness of the line",
         as: "number",
@@ -166,8 +183,19 @@ export const PARTS: readonly Part[] = [
         max: 4,
         when: ".chart-split",
       },
-      { label: "Corners", as: "length", set: "--ab-chart-radius", min: 0, max: 1.25, when: ":not(.chart-line)" },
+      {
+        label: "Corners",
+        as: "length",
+        set: "--ab-chart-radius",
+        min: 0,
+        max: 1.25,
+        when: "[data-values]:not(.chart-line)",
+      },
     ],
+  },
+  {
+    match: "[role='img'][aria-label]",
+    options: [{ label: "What it shows, for a screen reader", as: "text", attr: "aria-label" }],
   },
   {
     match: ".widget-cover, .widget-picture",
@@ -219,9 +247,16 @@ export interface List {
   readonly match: string;
   readonly one: string;
   readonly many: string;
+  /** The rows that the file of a widget speaks of. */
+  readonly own?: boolean;
+  /** As many as there are parts of the picture, in the same order. */
+  readonly fixed?: boolean;
 }
 /** Things that people add to, take from and put in order. */
 export const LISTS: readonly List[] = [
+  { match: ".widget-rows, .steps", one: "row", many: "Rows", own: true },
+  { match: ".widget-week", one: "day", many: "Days", own: true },
+  { match: ".chart-legend", one: "name", many: "Names", fixed: true },
   { match: "ul, ol", one: "row", many: "Rows" },
   { match: ".avatar-group", one: "face", many: "Faces in small" },
   { match: ".widget-actions", one: "button", many: "Buttons" },

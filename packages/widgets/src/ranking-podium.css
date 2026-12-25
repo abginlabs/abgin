@@ -1,0 +1,161 @@
+/* Podium: the best three, the first in the middle and highest. The list is in the order of the places; the places are
+   counted by themselves. Small keeps the names and the steps.
+
+   The widget may set:
+     --ab-ranking-color   the color of the steps, quiet enough for the words on them */
+@layer abgin.components {
+  .widget-ranking-podium {
+    .widget-rows {
+      --ab-private-podium-room: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+      --ab-private-podium-words: 3.5rem;
+      counter-reset: ab-podium;
+      display: grid;
+      grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+      align-items: end;
+      align-content: stretch;
+      column-gap: var(--ab-gap-tight);
+      /* The steps stand on the foot of the widget. */
+      margin: 0 0 calc(var(--ab-widget-lip, 0px) - var(--ab-private-podium-room));
+      padding: 0;
+    }
+
+    .widget-rows > * {
+      --ab-private-podium-high: 1;
+      counter-increment: ab-podium;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      min-block-size: 0;
+      max-block-size: none;
+      font-size: max(0.8125rem, var(--ab-text-min));
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .widget-rows > :nth-child(1) {
+      grid-column: 2;
+    }
+
+    .widget-rows > :nth-child(2) {
+      --ab-private-podium-high: 0.87;
+      grid-area: 1 / 1;
+    }
+
+    .widget-rows > :nth-child(3) {
+      --ab-private-podium-high: 0.75;
+      grid-area: 1 / 3;
+    }
+
+    .widget-rows > :nth-child(n + 4) {
+      display: none;
+    }
+
+    .avatar {
+      --ab-avatar-size: 1.75rem;
+    }
+
+    .widget-rows > * > span:not(.avatar) {
+      max-inline-size: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows b {
+      box-sizing: border-box;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      inline-size: 100%;
+      /* The words end on the line of the other words of the widget. */
+      padding-block-end: calc(var(--ab-private-podium-room) - var(--ab-widget-lip, 0px));
+      block-size: calc(
+        (100cqb - var(--ab-private-podium-room) - var(--ab-widget-lip, 0px) - var(--ab-private-podium-words)) *
+          var(--ab-private-podium-high)
+      );
+      margin-block-start: var(--ab-gap-tight);
+      border-radius: min(var(--ab-radius-control), 0.75rem) min(var(--ab-radius-control), 0.75rem) 0 0;
+      background: var(--ab-ranking-color, color-mix(in oklab, var(--ab-color-primary) 22%, transparent));
+      font-size: var(--ab-text-xs);
+      font-weight: var(--ab-weight-medium);
+    }
+
+    &[data-theme="tint"] .widget-rows b {
+      background: var(--ab-ranking-color, var(--ab-widget-plate));
+    }
+
+    .widget-rows b::before {
+      content: counter(ab-podium);
+      font-size: var(--ab-text-lg);
+      font-weight: var(--ab-weight-bold);
+      line-height: 1.15;
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows b {
+        border: 1px solid CanvasText;
+      }
+    }
+
+    /* The title shows in large. In the other sizes a screen reader reads it. */
+    @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+      &:not([data-state="empty"], [data-state="error"]) .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows {
+        --ab-private-podium-words: 1.5rem;
+        column-gap: var(--ab-gap-tight);
+      }
+
+      .widget-rows > * {
+        font-size: max(0.75rem, var(--ab-text-min));
+      }
+
+      .avatar {
+        display: none;
+      }
+
+      .widget-rows > :nth-child(2) {
+        --ab-private-podium-high: 0.8;
+      }
+
+      .widget-rows > :nth-child(3) {
+        --ab-private-podium-high: 0.64;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        --ab-private-podium-words: 7.25rem;
+      }
+
+      .widget-rows > * {
+        font-size: var(--ab-text-md);
+      }
+
+      .widget-rows > :nth-child(3) {
+        --ab-private-podium-high: 0.64;
+      }
+
+      .avatar {
+        --ab-avatar-size: 3rem;
+        margin-block-end: var(--ab-gap-tight);
+      }
+
+      .widget-rows b {
+        font-size: var(--ab-text-md);
+      }
+
+      .widget-rows b::before {
+        font-size: 2.5rem;
+      }
+    }
+  }
+}

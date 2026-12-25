@@ -1,0 +1,109 @@
+/* Stacked: what each day is made of, up to three parts on one bar. They are bars of Abgin's chart, written by the page,
+   and need no script.
+
+   The chart sets the top of the scale:
+     --ab-chart-max
+   and each bar its parts, from the foot up:
+     --ab-bars-one, --ab-bars-two, --ab-bars-three
+   On the widget:
+     --ab-bars-one-color, --ab-bars-two-color, --ab-bars-three-color */
+@layer abgin.components {
+  .widget-bars-stacked {
+    --ab-private-stack-one: var(--ab-bars-one-color, var(--ab-color-primary));
+    --ab-private-stack-two: var(--ab-bars-two-color, var(--ab-color-warning));
+    --ab-private-stack-three: var(--ab-bars-three-color, var(--ab-color-accent));
+
+    /* On a colored widget they are three steps of its own ink. */
+    &[data-theme="tint"] {
+      --ab-private-stack-two: var(
+        --ab-bars-two-color,
+        color-mix(in oklab, var(--ab-color-primary) 64%, var(--ab-color-base-100))
+      );
+      --ab-private-stack-three: var(
+        --ab-bars-three-color,
+        color-mix(in oklab, var(--ab-color-primary) 38%, var(--ab-color-base-100))
+      );
+    }
+
+    .chart-legend {
+      flex: none;
+      font-size: var(--ab-text-xs);
+    }
+
+    .chart-legend > ::before {
+      background: var(--ab-private-stack-one);
+    }
+
+    .chart-legend > :nth-child(2)::before {
+      background: var(--ab-private-stack-two);
+    }
+
+    .chart-legend > :nth-child(3)::before {
+      background: var(--ab-private-stack-three);
+    }
+
+    .chart > i {
+      --ab-private-stack-all: (var(--ab-bars-one, 0) + var(--ab-bars-two, 0) + var(--ab-bars-three, 0));
+      --ab-private-stack-first: calc(100% * var(--ab-bars-one, 0) / max(var(--ab-private-stack-all), 0.001));
+      --ab-private-stack-both: calc(
+        100% * (var(--ab-bars-one, 0) + var(--ab-bars-two, 0)) / max(var(--ab-private-stack-all), 0.001)
+      );
+    }
+
+    .chart > i::after {
+      inset-block-end: calc(var(--ab-chart-names) * 1.375rem);
+      inline-size: min(76%, var(--ab-chart-bar));
+      block-size: calc((100% - var(--ab-chart-names) * 1.375rem) * var(--ab-private-stack-all) / var(--ab-chart-max));
+      background:
+        var(--ab-chart-face, linear-gradient(transparent 0 0)),
+        linear-gradient(
+          to top,
+          var(--ab-private-stack-one) calc(var(--ab-private-stack-first) - 1px),
+          transparent 0 calc(var(--ab-private-stack-first) + 1px),
+          var(--ab-private-stack-two) 0 calc(var(--ab-private-stack-both) - 1px),
+          transparent 0 calc(var(--ab-private-stack-both) + 1px),
+          var(--ab-private-stack-three) 0
+        );
+      box-shadow: none;
+    }
+
+    /* Without colors the parts are full, half full and empty. */
+    @media (forced-colors: active) {
+      --ab-private-stack-one: CanvasText;
+      --ab-private-stack-two: GrayText;
+      --ab-private-stack-three: Canvas;
+
+      .chart > i::after {
+        outline: 1px solid CanvasText;
+      }
+
+      .chart-legend > ::before {
+        outline: 1px solid CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .chart {
+        --ab-chart-radius: 0.1875rem;
+      }
+    }
+
+    /* Medium: the names of the parts at the foot, and every other day named. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .chart-legend {
+        align-self: end;
+        column-gap: var(--ab-gap-related);
+        min-inline-size: 9rem;
+      }
+
+      .chart > i:nth-of-type(even) > span {
+        opacity: 0;
+      }
+
+      .chart > i:last-of-type > span {
+        justify-content: end;
+      }
+    }
+  }
+}

@@ -1315,6 +1315,10 @@
           "default": "./dist/index.js"
         },
         "./*.css": "./dist/*.css",
+        "./about": {
+          "types": "./dist/about/index.d.ts",
+          "default": "./dist/about/index.js"
+        },
         "./analog-clock": {
           "types": "./dist/analog-clock.d.ts",
           "default": "./dist/analog-clock.js"
@@ -1343,6 +1347,13 @@
           "WidgetBeat",
           "WidgetTools",
           "start"
+        ],
+        "./about": [
+          "ABOUTS",
+          "About",
+          "Follow",
+          "Setting",
+          "WidgetName"
         ],
         "./analog-clock": [
           "AnalogClock",
@@ -2995,6 +3006,7 @@
     "--ab-chart-names",
     "--ab-chart-radius",
     "--ab-chart-scale",
+    "--ab-chart-side",
     "--ab-chart-square",
     "--ab-chart-thickness",
     "--ab-chart-track",

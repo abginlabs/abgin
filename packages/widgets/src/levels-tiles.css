@@ -1,0 +1,128 @@
+/* Full tiles: how full several things are. Each is a tile that fills from its foot, with its sign, its number and its
+   name on it. Small keeps the sign and the number.
+
+   A tile sets:
+     --ab-levels-share   from 0 to 1
+   and a tile, or the widget for all of them, may set:
+     --ab-levels-color   quiet enough for the words on it */
+@layer abgin.components {
+  .widget-levels-tiles {
+    .widget-rows {
+      display: grid;
+      grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr));
+      gap: var(--ab-gap-related);
+      margin: var(--ab-gap-tight) 0 0;
+      padding: 0;
+    }
+
+    .widget-rows > * {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      min-block-size: 0;
+      max-block-size: none;
+      border-radius: min(var(--ab-radius-control), 1rem);
+      background: color-mix(in oklab, var(--ab-color-base-content) 7%, transparent);
+      font-size: var(--ab-text-xs);
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    .widget-rows > ::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      block-size: calc(100% * clamp(0, var(--ab-levels-share, 0), 1));
+      background: var(--ab-levels-color, color-mix(in oklab, var(--ab-color-primary) 26%, var(--ab-color-base-100)));
+      transition: block-size calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    }
+
+    &[data-theme="tint"] .widget-rows > ::before {
+      background: var(--ab-levels-color, var(--ab-widget-plate));
+    }
+
+    .widget-rows svg {
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+    }
+
+    .widget-rows b {
+      font-size: var(--ab-text-md);
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows span {
+      overflow: hidden;
+      max-inline-size: 100%;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows > * {
+        border: var(--ab-border-width) solid CanvasText;
+      }
+
+      .widget-rows > ::before {
+        border-block-start: 0.1875rem solid Highlight;
+      }
+    }
+
+    &[data-state="loading"] .widget-rows > ::before {
+      display: none;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      /* The tiles need the room of a second line. */
+      .widget-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .widget-rows {
+        grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+      }
+
+      .widget-rows svg {
+        inline-size: 1rem;
+        block-size: 1rem;
+      }
+
+      .widget-rows b {
+        font-size: var(--ab-text-sm);
+        line-height: 1.2;
+      }
+
+      .widget-rows span {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+        margin-block-start: var(--ab-gap-related);
+      }
+
+      .widget-rows > * {
+        font-size: var(--ab-text-sm);
+      }
+
+      .widget-rows svg {
+        inline-size: 2rem;
+        block-size: 2rem;
+      }
+
+      .widget-rows b {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}

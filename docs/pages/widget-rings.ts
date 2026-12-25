@@ -14,7 +14,7 @@ const circles = goals
   .join("\n  ");
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "Rings widget",
   name: "rings",
   lead: "Up to three goals in one picture.",

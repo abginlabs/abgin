@@ -2,12 +2,22 @@
 
 ## [Unreleased]
 
-Small mistakes that came up while the documentation was written. Nothing is renamed or removed.
+More designs for the widgets, and small mistakes that came up while the documentation was written. Nothing is renamed or
+removed.
 
 ### Added
 
 - `--ab-style-mark-ink`: how much of the ink of colored text an icon, a dot, a check and big colored text take, for
   [people who write a style](docs/spec/DESIGN_TOKENS.md#colored-icons-and-big-text).
+
+- Widgets come in more designs: 38 new ones for the eleven widgets that show numbers and charts, such as a counter on
+  flaps, a donut, candles, a podium and a month of busy days. Each has a class and a small stylesheet of its own, so an
+  app loads only the ones it uses. The page of each [widget](docs/widgets/README.md) shows its designs.
+- In the widget generator you choose a design, and your words, numbers and colors go along.
+- `@abgin/widgets/about` describes every widget for tools: its name, a sample of its HTML, what it needs and what can be
+  set.
+- `--ab-chart-side`: `0px` lets a line of a [chart](docs/components/chart.md) run from edge to edge. The script also
+  writes `--ab-chart-from` on the parts of a split bar, for a shape of your own, such as a ring.
 
 ### Changed
 

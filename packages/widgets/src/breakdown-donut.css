@@ -1,0 +1,219 @@
+/* Donut: the parts of a whole as a ring, with the whole in its middle. The HTML is that of the breakdown, on Abgin's split
+   bar. Small keeps the ring; medium and large name each part with its number.
+
+   The widget may set:
+     --ab-breakdown-ring   how wide the ring is */
+@layer abgin.components {
+  .widget-breakdown-donut {
+    --ab-private-donut-room: calc(2 * var(--ab-inset) + 1.2 * var(--ab-widget-lip, 0px));
+
+    .widget-body {
+      --ab-private-donut-size: var(--ab-breakdown-ring, calc(100cqb - var(--ab-private-donut-room)));
+    }
+
+    .widget-body > .chart {
+      display: grid;
+      align-content: center;
+      grid-template-columns: var(--ab-private-donut-size) minmax(0, 1fr);
+      column-gap: var(--ab-gap-section);
+    }
+
+    .chart::before {
+      display: none;
+    }
+
+    /* Each part is cut out of a whole ring, so the mouse finds the right one. */
+    .chart > i {
+      --ab-private-donut-start: calc(var(--ab-chart-from, 0) * 360deg + 1.25deg);
+      --ab-private-donut-turn: max(
+        1deg,
+        360deg * var(--ab-chart-value, 0) / (var(--ab-chart-max) - var(--ab-chart-min)) - 2.5deg
+      );
+      grid-area: 1 / 1;
+      inline-size: auto;
+      block-size: auto;
+      aspect-ratio: 1;
+      margin: 0;
+      border-radius: var(--ab-radius-pill);
+      box-shadow: none;
+      clip-path: polygon(
+        50% 50%,
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.125))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.125)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.25))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.25)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.375))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.375)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.5))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.5)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.625))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.625)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.75))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.75)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.875))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 0.875)),
+        calc(50% + 60% * sin(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 1))
+          calc(50% - 60% * cos(var(--ab-private-donut-start) + var(--ab-private-donut-turn) * 1))
+      );
+      mask: radial-gradient(closest-side, transparent calc(68% - 1px), oklch(0% 0 0) 68%);
+    }
+
+    .chart > .chart-legend {
+      grid-area: 1 / 2;
+      align-self: center;
+      margin: 0;
+    }
+
+    /* On the look of the page each part has a color; on a colored widget they are steps of its own. A color given to a
+       part in data-colors wins. */
+    &:not([data-theme]) :is(.chart > i:nth-of-type(2), .chart-legend > :nth-child(2)) {
+      --ab-private-donut-color: var(--ab-color-warning);
+    }
+
+    &:not([data-theme]) :is(.chart > i:nth-of-type(3), .chart-legend > :nth-child(3)) {
+      --ab-private-donut-color: var(--ab-color-accent);
+    }
+
+    &:not([data-theme]) :is(.chart > i:nth-of-type(n + 4), .chart-legend > :nth-child(n + 4)) {
+      --ab-private-donut-color: var(--ab-color-secondary);
+    }
+
+    &:not([data-theme]) .chart > i:not([style*="--ab-chart-color"]),
+    &:not([data-theme]) .chart-legend > :not([style])::before {
+      background-color: var(--ab-private-donut-color, var(--ab-color-primary));
+      box-shadow: none;
+    }
+
+    /* The whole, in the middle of the ring. */
+    .widget-body > .widget-value {
+      font-size: calc(var(--ab-private-donut-size) * 0.19);
+      text-align: center;
+    }
+
+    .widget-note {
+      display: none;
+    }
+
+    /* Only the ring is left of it. */
+    &[data-state="loading"] .widget-body > .chart {
+      place-self: center start;
+      inline-size: var(--ab-private-donut-size);
+      block-size: var(--ab-private-donut-size);
+      border-radius: var(--ab-radius-pill);
+      mask: radial-gradient(closest-side, transparent 67%, oklch(0% 0 0) 68%);
+    }
+
+    @media (forced-colors: active) {
+      .chart > i {
+        background: CanvasText;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body {
+        --ab-private-donut-size: var(--ab-breakdown-ring, calc(100cqb - var(--ab-private-donut-room) - 1.625rem));
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+      }
+
+      &[data-state="loading"] .widget-body > .chart {
+        justify-self: center;
+      }
+
+      .widget-body > .chart {
+        grid-area: 2 / 1;
+        grid-template-columns: var(--ab-private-donut-size);
+        justify-content: center;
+      }
+
+      .widget-body > .widget-value {
+        grid-area: 2 / 1;
+        place-self: center;
+      }
+
+      .chart-legend {
+        display: none;
+      }
+    }
+
+    /* Medium: the ring first, and beside it the title over the names of the parts. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto minmax(0, 1fr) / var(--ab-private-donut-size) minmax(0, 1fr);
+      }
+
+      .widget-body > .widget-title {
+        grid-area: 1 / 2;
+      }
+
+      .widget-body > .widget-value {
+        grid-area: 1 / 1 / 3;
+        place-self: center;
+      }
+
+      .widget-body > .chart {
+        grid-area: 1 / 1 / 3 / 3;
+      }
+
+      .chart > .chart-legend {
+        align-self: end;
+        gap: var(--ab-gap-tight);
+      }
+
+      .chart-legend > * {
+        line-height: min(1.25em, (100cqb - var(--ab-private-donut-room) - 2.5rem) / 4);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body {
+        --ab-private-donut-size: var(
+          --ab-breakdown-ring,
+          min(100cqb - var(--ab-private-donut-room) - 6.75rem, 100cqi - var(--ab-private-donut-room))
+        );
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+        row-gap: var(--ab-gap-group);
+      }
+
+      &[data-state="loading"] .widget-body > .chart {
+        place-self: start center;
+      }
+
+      .widget-body > .chart {
+        grid-area: 2 / 1;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: space-between;
+        margin: 0;
+        font-size: var(--ab-text-md);
+      }
+
+      .chart > i {
+        justify-self: center;
+        inline-size: var(--ab-private-donut-size);
+      }
+
+      .chart > .chart-legend {
+        grid-area: 2 / 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--ab-gap-section);
+        font-size: inherit;
+      }
+
+      .widget-body > .widget-value {
+        grid-area: 2 / 1;
+        place-self: start center;
+        margin-block-start: calc(var(--ab-private-donut-size) * 0.39);
+      }
+
+      .widget-body > .widget-note {
+        display: flex;
+        grid-area: 2 / 1;
+        place-self: start center;
+        margin: calc(var(--ab-private-donut-size) * 0.62) 0 0;
+      }
+    }
+  }
+}

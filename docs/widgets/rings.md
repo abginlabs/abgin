@@ -40,3 +40,20 @@ For one goal, use [goal](goal.md): it has the value in the middle.
 |---|---|---|
 | `--ab-rings-color` | A ring and its row | Their color |
 | `--ab-rings-size` | The widget | How big the outer ring is. Without it, the rings fill the widget |
+
+## Designs
+
+The same widget, drawn in other ways. Each design has a class and a small stylesheet of its own, in place of
+`widget-rings` and `rings.css`. Its name leads to its HTML.
+
+| Design | Class | What it shows | Needs from Abgin |
+|---|---|---|---|
+| [Pills](../../packages/widgets/about/rings-pills.ts) | `widget-rings-pills` | Each goal fills a pill from its foot, like the sliders of a phone, with its sign on it | |
+| [Arches](../../packages/widgets/about/rings-arches.ts) | `widget-rings-arches` | Half rings, one in another, in half the room | `meter.css` |
+| [Wide bars](../../packages/widgets/about/rings-bars.ts) | `widget-rings-bars` | Each goal on a bar as high as a row, with its name and its value on it | |
+
+| Design | Variable | Where | What it changes |
+|---|---|---|---|
+| Pills, Wide bars | `--ab-rings-share` | A pill or a row | How full it is, from `0` to `1` |
+| All three | `--ab-rings-color` | A goal and its row | Their color. On Wide bars keep it quiet, because the words stand on it |
+| Arches | `--ab-rings-size` | The widget | How wide the outer arch is. Without it, the arches fill the widget |

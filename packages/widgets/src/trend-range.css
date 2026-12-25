@@ -1,0 +1,43 @@
+/* From and to: the lowest and the highest of each day, on a bar between the two. They are marks of Abgin's chart, written
+   by the page, and need no script. Large names the days.
+
+   The chart sets the ends of the scale:
+     --ab-chart-min, --ab-chart-max
+   and each mark its two values:
+     --ab-trend-low, --ab-trend-high
+   On the widget:
+     --ab-trend-color   the bars */
+@layer abgin.components {
+  .widget-trend-range {
+    .widget-value small {
+      font-size: var(--ab-text-lg);
+      font-weight: var(--ab-weight-semibold);
+      letter-spacing: 0;
+    }
+
+    .chart {
+      --ab-chart-names: 0;
+    }
+
+    .chart > i {
+      --ab-private-range-foot: var(--ab-chart-names) * 1.375rem;
+      --ab-private-range-one: (100% - var(--ab-private-range-foot)) / (var(--ab-chart-max) - var(--ab-chart-min));
+    }
+
+    .chart > i::after {
+      inset-block-end: calc(
+        var(--ab-private-range-foot) + (var(--ab-trend-low) - var(--ab-chart-min)) * var(--ab-private-range-one)
+      );
+      inline-size: min(60%, 1rem);
+      block-size: calc((var(--ab-trend-high) - var(--ab-trend-low)) * var(--ab-private-range-one));
+      border-radius: var(--ab-radius-pill);
+      background-color: var(--ab-trend-color, var(--ab-color-primary));
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .chart {
+        --ab-chart-names: 1;
+      }
+    }
+  }
+}

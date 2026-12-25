@@ -56,7 +56,8 @@ async function bundled(code: string): Promise<string[]> {
 }
 
 describe("@abgin/widgets", () => {
-  it("has a parent, its materials, and one stylesheet for each widget", () => {
+  it("has a parent, its materials, and one stylesheet for each widget and each design", async () => {
+    const abouts = await readAbouts();
     expect(problemsOf(sheets)).toEqual([]);
     expect(sheets.map(({ name }) => name)).toContain("base");
     expect(sheets.filter(({ name }) => name.startsWith("materials/")).map(({ name }) => name.slice(10))).toEqual([
@@ -66,7 +67,7 @@ describe("@abgin/widgets", () => {
       "neumorphism",
       "skeuo",
     ]);
-    expect(widgets).toEqual([
+    expect(widgets.filter((name) => !abouts.get(name)?.design)).toEqual([
       "activity",
       "agenda",
       "alert",
@@ -133,12 +134,22 @@ describe("@abgin/widgets", () => {
 
   it("has a file for each widget that offers every setting it reads", async () => {
     const abouts = await readAbouts();
-    expect([...abouts.keys()].sort()).toEqual(widgets);
+    expect([...abouts.keys()].sort()).toEqual([...widgets].sort());
     const { widgets: read, shared } = readWidgets(sheets);
     expect(missingFrom(abouts, read, shared)).toEqual([]);
     // The build writes the index: a new file is in it after the next build.
     expect(readFileSync(join(ROOT, "about/index.ts"), "utf8")).toBe(aboutIndex(abouts));
-    expect(readFileSync(join(ROOT, "about/index.css"), "utf8")).toBe(aboutSheet(sheets));
+    expect(readFileSync(join(DIST, "about/all.css"), "utf8")).toBe(aboutSheet(sheets));
+    // A design follows the widget it belongs to, under a name of its own.
+    let kind = "";
+    for (const [name, { design }] of abouts) {
+      kind = design ? kind : name;
+      expect(design?.of ?? name, name).toBe(kind);
+    }
+    const designs = [...abouts.values()].flatMap(({ design }) => (design ? [`${design.of} ${design.name}`] : []));
+    expect(new Set(designs).size).toBe(designs.length);
+    const titles = [...abouts.values()].map(({ title }) => title);
+    expect(new Set(titles).size).toBe(titles.length);
     // A group is one block, and what stands first in it comes first.
     const groups = [...abouts.values()].map(({ group }) => group);
     expect(groups.filter((group, i) => group !== groups[i - 1])).toEqual([...new Set(groups)]);
@@ -170,6 +181,24 @@ describe("@abgin/widgets", () => {
       "about/dial.ts: does not offer data-turns",
       "about/dial.ts: does not offer data-zone",
     ]);
+    // A design is named after its widget, and stands in its group.
+    const face = { ...about, html: about.html.replace("widget-dial", "widget-dial-face") };
+    const faces = { name: "dial-face", css, script: "" };
+    const withDesign = (design: NonNullable<About["design"]>, group = "Numbers"): string[] =>
+      missingFrom(
+        new Map([
+          ["dial", about],
+          ["dial-face", { ...face, group, design }],
+        ]),
+        [dial, faces],
+        shared,
+      );
+    expect(withDesign({ of: "dial", name: "Face" })).toEqual([]);
+    const wrong = (of: string): string[] => [
+      `about/dial-face.ts: a design of "${of}" is named after it and stands in its group`,
+    ];
+    expect(withDesign({ of: "clock", name: "Face" })).toEqual(wrong("clock"));
+    expect(withDesign({ of: "dial", name: "Face" }, "Time")).toEqual(wrong("dial"));
     expect(missingFrom(new Map(), [dial], shared)).toHaveLength(1);
     expect(missingFrom(new Map([["dial", about]]), [], shared)).toEqual(["about/dial.ts: there is no such widget"]);
   });
@@ -178,7 +207,9 @@ describe("@abgin/widgets", () => {
     const scripts = readdirSync(join(ROOT, "src"))
       .filter((file) => file.endsWith(".ts") && file !== "index.ts")
       .map((file) => `./${file.slice(0, -3)}`);
-    expect(Object.keys(exported.exports).sort()).toEqual([".", "./*.css", "./package.json", ...scripts].sort());
+    expect(Object.keys(exported.exports).sort()).toEqual(
+      [".", "./*.css", "./about", "./package.json", ...scripts].sort(),
+    );
     for (const name of scripts)
       expect(widgets, "a script belongs to a widget with a stylesheet").toContain(name.slice(2));
     for (const { name } of sheets) expect(existsSync(join(DIST, `${name}.css`)), name).toBe(true);

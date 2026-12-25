@@ -21,12 +21,14 @@ const MONTH = `${String(today.getFullYear())}-${String(today.getMonth() + 1).pad
 
 export function specimen(name: WidgetName, { size, color, gradient, turn, attributes = "" }: Look): string {
   const style = [color && `--ab-widget-color: ${color}`, turn && `--ab-widget-turn: ${String(turn)}`].filter(Boolean);
-  const tint = color ? ` data-theme="tint" style="${style.join("; ")}"` : "";
   return ABOUTS[name].html
     .trim()
     .replaceAll("{month}", MONTH)
     .replace("widget-m", `widget-${size}${gradient ? ` widget-${gradient}` : ""}`)
-    .replace(' data-surface="bar"', ` data-surface="bar"${tint} ${attributes}`)
+    .replace(/ data-surface="bar"(?: style="([^"]*)")?/, (_, own?: string) => {
+      const all = [own, ...style].filter(Boolean).join("; ");
+      return ` data-surface="bar"${color ? ' data-theme="tint"' : ""}${all && ` style="${all}"`} ${attributes}`;
+    })
     .replace(/src="([\w-]+\.jpg)"/g, (_, file: string) => `src="${DRAWINGS[file] ?? file}"`);
 }
 

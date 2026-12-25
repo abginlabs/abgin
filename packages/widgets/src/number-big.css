@@ -1,0 +1,46 @@
+/* Big: the number fills the widget, for a screen on the wall, or for the one value that counts. Large adds what it is
+   made of.
+
+   The number is as big as its letters allow. If it hasn't about seven, say how many:
+     --ab-number-letters   7 for $12,480 */
+@layer abgin.components {
+  .widget-number-big {
+    .widget-value {
+      margin-block: auto;
+      font-size: min(
+        (100cqi - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px)) / var(--ab-number-letters, 7) / 0.635,
+        100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px) - 3.5rem
+      );
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .widget-note {
+      margin: 0;
+    }
+
+    /* Large: the number, and its parts under it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-value {
+        margin-block: var(--ab-gap-related) var(--ab-gap-tight);
+      }
+
+      .widget-rows {
+        margin-block-start: var(--ab-gap-group);
+      }
+
+      .widget-rows > * {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ab-gap-related);
+        border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+      }
+
+      .widget-rows b {
+        font-weight: var(--ab-weight-semibold);
+      }
+    }
+  }
+}

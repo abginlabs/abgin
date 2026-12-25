@@ -1,0 +1,48 @@
+/* To the edges: the line of a trend runs through the whole widget, behind its words. The HTML is that of the trend, with
+   chart-plain, because a picture this quiet has no scale. */
+@layer abgin.components {
+  .widget-trend-edge {
+    .widget-body {
+      display: flex;
+    }
+
+    .widget-body > :not(.chart) {
+      position: relative;
+      z-index: 1;
+      align-self: start;
+    }
+
+    .widget-note {
+      margin: 0;
+    }
+
+    .chart {
+      --ab-chart-line: 3px;
+      --ab-chart-names: 0;
+      --ab-chart-side: 0px;
+      position: absolute;
+      inset: 42% 0 0.375rem;
+      inline-size: auto;
+      margin: 0;
+    }
+
+    /* The wash reaches the foot. */
+    .chart > svg:first-of-type {
+      padding-block-end: 0;
+    }
+
+    /* The last dot would be half outside. */
+    .chart > i:last-of-type:not(:hover, :focus-visible)::after {
+      opacity: 0;
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      /* The change stands across from the title, so the line has the room under the value. */
+      .widget-body > .widget-note {
+        position: absolute;
+        inset-block-start: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+        inset-inline-end: calc(var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6);
+      }
+    }
+  }
+}

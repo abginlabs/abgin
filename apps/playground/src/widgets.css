@@ -1,6 +1,6 @@
 /* The widgets page. It lays out its own frame only: the widgets bring their own look, and the app brings the grid. */
 @import "./gallery-styles.css";
-@import "../../../packages/widgets/about/index.css";
+@import "../../../packages/widgets/dist/about/all.css";
 
 body {
   margin: 0;

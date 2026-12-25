@@ -1,0 +1,123 @@
+/* Scale: where a value stands on a line that runs from good to bad, such as the air of a city. The words say what it
+   means, so the color is never alone.
+
+   On the widget:
+     --ab-gauge-share    where the value stands, from 0 to 1
+   and to change it:
+     --ab-gauge-colors   the line, a gradient from left to right */
+@layer abgin.components {
+  .widget-gauge-scale {
+    .widget-value {
+      font-size: clamp(1.875rem, 11cqi, 4rem);
+    }
+
+    .widget-value small {
+      margin-inline-start: var(--ab-gap-tight);
+      font-size: clamp(var(--ab-text-md), 5cqi, 1.5rem);
+      font-weight: var(--ab-weight-semibold);
+      letter-spacing: 0;
+    }
+
+    .widget-note {
+      margin: 0;
+    }
+
+    .widget-line {
+      position: relative;
+      flex: none;
+      block-size: 0.75rem;
+      margin-block: auto var(--ab-gap-tight);
+    }
+
+    /* The line turns round in a page that reads from the right. */
+    .widget-line::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      scale: var(--ab-direction-sign) 1;
+      border-radius: var(--ab-radius-pill);
+      background: var(
+        --ab-gauge-colors,
+        linear-gradient(
+          90deg,
+          oklch(74% 0.17 150),
+          oklch(86% 0.16 98) 32%,
+          oklch(73% 0.17 55) 55%,
+          oklch(62% 0.21 25) 76%,
+          oklch(50% 0.19 320)
+        )
+      );
+    }
+
+    /* The knob: a white ring that shows the color of its place. */
+    .widget-line::after {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(50% - 0.75rem);
+      inset-inline-start: calc((100% - 1.5rem) * clamp(0, var(--ab-gauge-share, 0), 1));
+      box-sizing: border-box;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      border: 0.3125rem solid oklch(100% 0 0);
+      border-radius: var(--ab-radius-pill);
+      box-shadow:
+        0 0 0 1px oklch(0% 0 0 / 0.2),
+        0 1px 4px oklch(0% 0 0 / 0.35);
+      transition: inset-inline-start calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    }
+
+    .widget-ends {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    @media (forced-colors: active) {
+      .widget-line::before {
+        border: var(--ab-border-width) solid CanvasText;
+      }
+
+      .widget-line::after {
+        border-color: Highlight;
+      }
+    }
+
+    &[data-state="loading"] .widget-line::after {
+      display: none;
+    }
+
+    &[data-state="loading"] .widget-ends {
+      visibility: hidden;
+    }
+
+    /* Small: the first, the middle and the last number under the line. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-ends > :nth-child(even) {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-line {
+        block-size: 1.25rem;
+        margin-block: auto var(--ab-gap-related);
+      }
+
+      .widget-line::after {
+        inset-block-start: calc(50% - 1rem);
+        inset-inline-start: calc((100% - 2rem) * clamp(0, var(--ab-gauge-share, 0), 1));
+        inline-size: 2rem;
+        block-size: 2rem;
+        border-width: 0.4375rem;
+      }
+
+      .widget-ends {
+        margin-block-end: auto;
+        font-size: var(--ab-text-sm);
+      }
+    }
+  }
+}

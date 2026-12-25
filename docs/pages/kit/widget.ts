@@ -1,6 +1,7 @@
-// The pages of the widgets are all told in the same way: the widget, its three sizes, and its colors.
+// The pages of the widgets are all told in the same way: the widget, its three sizes, its colors, and its other designs.
 
-import type { Page, Sample } from "./page.ts";
+import { ABOUTS, type About, type Setting } from "../../../packages/widgets/about/index.ts";
+import type { GuideRow, Page, Sample } from "./page.ts";
 
 /** What makes one widget. */
 export interface WidgetPage extends Pick<Page, "since" | "title" | "lead" | "classes"> {
@@ -56,6 +57,45 @@ export const widget = (
 </article>`;
 };
 
+/** The other designs of a widget, from the files that describe them (packages/widgets/about). */
+const designsOf = (type: string): [name: string, about: About, called: string][] =>
+  Object.entries<About>(ABOUTS).flatMap(([name, about]) =>
+    about.design?.of === type ? [[name, about, about.design.name]] : [],
+  );
+/** The parts that standard.css brings, so no page asks for them. */
+const everyday = new Set(["badge", "button", "checkbox", "progress", "toggle"]);
+const sheetsOf = ([name, { needs }]: [name: string, about: About, called: string]) => [
+  `widgets/${name}`,
+  ...needs.filter((part) => !everyday.has(part)),
+];
+const designSample = ([name, about, called]: [name: string, about: About, called: string]): Sample => {
+  const html = about.html.trim();
+  return {
+    title: called,
+    note: about.text,
+    code: html.replace(`widget-${name}`, "[[$&]]"),
+    live: ["widget-s", "widget-m"].map((size) => html.replace("widget-m", size)).join("\n"),
+  };
+};
+/** What only the designs can set. Two designs with the same setting share its line. */
+const designSettings = (type: string): GuideRow[] => {
+  const settings = new Map<string, string[]>();
+  for (const [, { options = [], rows = [] }, called] of designsOf(type))
+    for (const { label, set, attr, marks } of [...options, ...rows] as readonly Setting[])
+      for (const [name, meaning] of marks
+        ? Object.entries(marks).map(([part, property]) => [property, `${called}, on each mark: ${part}`] as const)
+        : [[set ?? attr ?? "", `${called}: ${label}`] as const])
+        if (name) settings.set(name, [...(settings.get(name) ?? []), meaning]);
+  return settings.size
+    ? [
+        {
+          title: "Customize a design",
+          settings: [...settings].map(([name, meanings]) => [name, meanings.join(". ")] as const),
+        },
+      ]
+    : [];
+};
+
 const tintOf = (color: string) => ` data-theme="tint" style="--ab-widget-color: ${color}"`;
 
 export function widgetPage(parts: WidgetPage): Page {
@@ -87,7 +127,7 @@ export function widgetPage(parts: WidgetPage): Page {
       html: widget(still ? { ...parts, body: () => still } : parts, { rows }),
       size: "small",
     },
-    sheets: [`widgets/${name}`, ...sheets],
+    sheets: [...new Set([`widgets/${name}`, ...sheets, ...designsOf(name).flatMap(sheetsOf)])],
     samples: [
       {
         title: "Basic",
@@ -121,9 +161,10 @@ export function widgetPage(parts: WidgetPage): Page {
           ]
         : []),
       ...(parts.samples ?? []),
+      ...designsOf(name).map(designSample),
     ],
     ...(parts.classes && { classes: parts.classes }),
-    rows: parts.more ?? [],
+    rows: [...(parts.more ?? []), ...designSettings(name)],
   };
 }
 

@@ -1,0 +1,159 @@
+/* Needle: a dial of three parts, good, busy and too much, with a needle on the value.
+
+   On the widget:
+     --ab-gauge-share   where the needle points, from 0 to 1
+   and to change the dial:
+     --ab-gauge-fair, --ab-gauge-poor   where the second and the third part begin, 0.58 and 0.8
+     --ab-gauge-good, --ab-gauge-busy, --ab-gauge-much   the three colors
+     --ab-gauge-size    how wide it is */
+@layer abgin.components {
+  .widget-gauge-needle {
+    /* In Jelly no bubble floats behind the words beside the dial. */
+    --ab-private-widget-bubble: transparent;
+
+    .widget-dial {
+      --ab-private-dial-room: calc(2 * var(--ab-inset) + 1.2 * var(--ab-widget-lip, 0px));
+      --ab-private-dial-size: var(--ab-gauge-size, calc(100cqi - var(--ab-private-dial-room)));
+      --ab-private-dial-fair: calc(var(--ab-gauge-fair, 0.58) * 180deg);
+      --ab-private-dial-poor: calc(var(--ab-gauge-poor, 0.8) * 180deg);
+      position: relative;
+      inline-size: var(--ab-private-dial-size);
+      /* Half of a circle, and the lower half of the needle's knob. */
+      block-size: calc(var(--ab-private-dial-size) * 0.55);
+      margin: auto;
+    }
+
+    /* The three parts, with a gap between them. */
+    .widget-dial::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      block-size: calc(var(--ab-private-dial-size) / 2);
+      background: conic-gradient(
+        from -90deg at 50% 100%,
+        var(--ab-gauge-good, var(--ab-color-success)) calc(var(--ab-private-dial-fair) - 2deg),
+        transparent 0 calc(var(--ab-private-dial-fair) + 2deg),
+        var(--ab-gauge-busy, var(--ab-color-warning)) 0 calc(var(--ab-private-dial-poor) - 2deg),
+        transparent 0 calc(var(--ab-private-dial-poor) + 2deg),
+        var(--ab-gauge-much, var(--ab-color-error)) 0 180deg,
+        transparent 0
+      );
+      mask: radial-gradient(
+        circle calc(var(--ab-private-dial-size) / 2) at 50% 100%,
+        transparent calc(82% - 1px),
+        oklch(0% 0 0) 82% calc(100% - 1px),
+        transparent
+      );
+    }
+
+    /* On a colored widget they are three steps of its color. */
+    &[data-theme="tint"] .widget-dial::before {
+      --ab-color-success: var(--ab-color-primary);
+      --ab-color-warning: color-mix(in oklab, var(--ab-color-primary) 66%, var(--ab-color-base-100));
+      --ab-color-error: color-mix(in oklab, var(--ab-color-primary) 40%, var(--ab-color-base-100));
+    }
+
+    .widget-dial::after {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(var(--ab-private-dial-size) * 0.17);
+      inset-inline-start: calc(50% - var(--ab-private-dial-size) * 0.045);
+      inline-size: calc(var(--ab-private-dial-size) * 0.09);
+      block-size: calc(var(--ab-private-dial-size) * 0.375);
+      background: currentcolor;
+      /* A long tip that grows out of a round knob. */
+      mask:
+        linear-gradient(oklch(0% 0 0) 0 0) 50% 0 / 36% 88% no-repeat,
+        radial-gradient(circle closest-side, oklch(0% 0 0) 94%, transparent) 50% 100% / 100%
+          calc(var(--ab-private-dial-size) * 0.09) no-repeat;
+      clip-path: polygon(44% 0, 56% 0, 68% 76%, 100% 76%, 100% 100%, 0 100%, 0 76%, 32% 76%);
+      rotate: calc(-90deg + clamp(0, var(--ab-gauge-share, 0), 1) * 180deg);
+      transform-origin: 50% 88%;
+      transition: rotate calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    }
+
+    .widget-value {
+      font-size: clamp(1.625rem, 9.5cqi, 3rem);
+    }
+
+    .widget-note {
+      margin: 0;
+    }
+
+    @media (forced-colors: active) {
+      .widget-dial::before {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+
+      .widget-dial::after {
+        background: Highlight;
+        forced-color-adjust: none;
+      }
+    }
+
+    &[data-state="loading"] .widget-dial::after {
+      display: none;
+    }
+
+    /* Small: the title, the dial and the value under it. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-dial {
+        --ab-private-dial-size: var(
+          --ab-gauge-size,
+          min(100cqi - var(--ab-private-dial-room), (100cqb - var(--ab-private-dial-room) - 3.5rem) / 0.55)
+        );
+      }
+
+      .widget-value {
+        align-self: center;
+      }
+    }
+
+    /* Medium: the dial, and the words beside it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: 1fr auto auto auto 1fr / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-section);
+      }
+
+      .widget-dial {
+        --ab-private-dial-size: var(
+          --ab-gauge-size,
+          min(
+            (100cqb - var(--ab-private-dial-room)) / 0.55,
+            (100cqi - var(--ab-private-dial-room) - var(--ab-gap-section)) * 0.58
+          )
+        );
+        grid-area: 1 / 1 / -1;
+      }
+
+      .widget-title {
+        grid-area: 2 / 2;
+      }
+
+      .widget-value {
+        grid-area: 3 / 2;
+      }
+
+      .widget-note {
+        grid-area: 4 / 2;
+      }
+    }
+
+    /* Large: the dial in the middle, the value and the note at its foot. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-dial {
+        --ab-private-dial-size: var(
+          --ab-gauge-size,
+          min(100cqi - var(--ab-private-dial-room), (100cqb - var(--ab-private-dial-room) - 7.5rem) / 0.55)
+        );
+      }
+
+      :is(.widget-value, .widget-note) {
+        align-self: center;
+      }
+    }
+  }
+}

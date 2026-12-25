@@ -1,0 +1,134 @@
+/* Week: a habit, such as a daily report. A day that is done is ticked, and today waits with a dashed ring.
+
+   A day gets data-done, and says it in words too, with <span class="visually-hidden">, done</span> after its name. Today
+   gets aria-current="date". Large says more under the week. On the widget:
+     --ab-goal-color, --ab-goal-ink   the days that are done, and the tick on them */
+@layer abgin.components {
+  .widget-goal-week {
+    --ab-private-week-color: var(--ab-goal-color, var(--ab-color-primary));
+
+    .widget-value {
+      font-size: clamp(1.625rem, 9.5cqi, 2.75rem);
+    }
+
+    .widget-value small {
+      font-size: var(--ab-text-sm);
+      font-weight: var(--ab-weight-medium);
+      letter-spacing: 0;
+    }
+
+    .widget-week {
+      /* Seven circles, with about a fifth of a circle between them. */
+      --ab-private-week-day: min(
+        2.75rem,
+        (100cqi - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px)) / 8.4,
+        100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px) - 5.5rem
+      );
+      display: flex;
+      justify-content: space-between;
+      margin-block-start: auto;
+      padding: 0;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      font-weight: var(--ab-weight-medium);
+      line-height: 1;
+      list-style: none;
+    }
+
+    .widget-week > li {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: var(--ab-gap-tight);
+      inline-size: var(--ab-private-week-day);
+    }
+
+    .widget-week > li::before {
+      content: "";
+      box-sizing: border-box;
+      inline-size: var(--ab-private-week-day);
+      block-size: var(--ab-private-week-day);
+      border-radius: var(--ab-radius-pill);
+      background: color-mix(in oklab, var(--ab-color-base-content) 14%, transparent);
+    }
+
+    .widget-week > [aria-current]::before {
+      border: 0.125rem dashed var(--ab-private-week-color);
+      background: none;
+    }
+
+    .widget-week > [aria-current] {
+      color: var(--ab-color-base-content);
+      font-weight: var(--ab-weight-bold);
+    }
+
+    .widget-week > [data-done]::before {
+      border: 0;
+      background: var(--ab-private-week-color);
+    }
+
+    /* @include check {.widget-week > [data-done]::after} */
+    .widget-week > [data-done]::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      block-size: var(--ab-private-week-day);
+      background: var(--ab-goal-ink, var(--ab-color-primary-content));
+      mask-size: 48%;
+    }
+
+    @media (forced-colors: active) {
+      .widget-week > li::before {
+        border: var(--ab-border-width) solid CanvasText;
+      }
+
+      .widget-week > [data-done]::after {
+        background: CanvasText;
+      }
+    }
+
+    &[data-state="loading"] .widget-week > li {
+      visibility: hidden;
+    }
+
+    /* Small: the first letter of each day, and what the number counts on a line of its own. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-value small {
+        display: block;
+        line-height: 1.2;
+      }
+
+      .widget-week > li {
+        font-size: 0;
+      }
+
+      .widget-week > li > span {
+        display: block;
+      }
+
+      .widget-week > li > span::first-letter {
+        font-size: var(--ab-text-min);
+      }
+    }
+
+    /* Large: the week in the middle, and more to know under it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-week {
+        margin-block: var(--ab-gap-group);
+        font-size: var(--ab-text-sm);
+      }
+
+      .widget-rows > * {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ab-gap-related);
+        border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+      }
+
+      .widget-rows b {
+        font-weight: var(--ab-weight-semibold);
+      }
+    }
+  }
+}

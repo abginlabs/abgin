@@ -1,0 +1,134 @@
+/* Four numbers: a whole shop at a glance, in four fields with a hairline between them. Small keeps the numbers and leaves
+   out how they changed; large says what they are about.
+
+   A change is a word with its sign, +12%, and gets widget-up or widget-down for its color and its little arrow. */
+@layer abgin.components {
+  .widget-number-four {
+    .widget-rows {
+      display: grid;
+      grid-template: 1fr 1fr / 1fr 1fr;
+      column-gap: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-content: center;
+      align-items: baseline;
+      column-gap: var(--ab-gap-related);
+      min-block-size: 0;
+      max-block-size: none;
+    }
+
+    .widget-rows > :nth-child(odd) {
+      border-inline-end: var(--ab-border-width) solid var(--ab-color-separator);
+    }
+
+    .widget-rows > :nth-child(even) {
+      padding-inline-start: var(--ab-gap-group);
+    }
+
+    .widget-rows > :nth-child(-n + 2) {
+      border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    .widget-rows span {
+      grid-column: 1 / -1;
+      overflow: hidden;
+      color: var(--ab-widget-quiet);
+      font-size: max(0.8125rem, var(--ab-text-min));
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .widget-rows b {
+      font-size: clamp(1.125rem, 7cqi, 2.25rem);
+      font-weight: var(--ab-weight-bold);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .widget-rows small {
+      color: var(--ab-widget-quiet);
+      font-size: max(0.8125rem, var(--ab-text-min));
+      font-weight: var(--ab-weight-medium);
+      white-space: nowrap;
+      unicode-bidi: plaintext;
+    }
+
+    .widget-rows :is(.widget-up, .widget-down) {
+      color: color-mix(in oklab, var(--ab-private-change, var(--ab-color-success)) 55%, var(--ab-color-base-content));
+    }
+
+    .widget-down {
+      --ab-private-change: var(--ab-color-error);
+    }
+
+    /* @include change {:is(.widget-up, .widget-down)::before} */
+    :is(.widget-up, .widget-down)::before {
+      content: "";
+      display: inline-block;
+      inline-size: 0.6em;
+      block-size: 0.5em;
+      margin-inline-end: var(--ab-gap-tight);
+    }
+
+    .widget-down::before {
+      scale: 1 -1;
+    }
+
+    /* The title shows in large. In the other sizes a screen reader reads it. */
+    @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+      &:not([data-state="empty"], [data-state="error"]) .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows {
+        grid-template-columns: 1.25fr 1fr;
+      }
+
+      .widget-rows > * {
+        grid-template-columns: 1fr;
+      }
+
+      .widget-rows > :nth-child(even) {
+        padding-inline-start: var(--ab-gap-related);
+      }
+
+      .widget-rows span {
+        font-size: max(0.75rem, var(--ab-text-min));
+      }
+
+      .widget-rows b {
+        font-size: 1.0625rem;
+      }
+
+      .widget-rows small {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        margin-block-start: var(--ab-gap-related);
+      }
+
+      .widget-rows > * {
+        grid-template-columns: 1fr;
+        row-gap: var(--ab-gap-tight);
+      }
+    }
+  }
+}

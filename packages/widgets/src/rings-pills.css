@@ -1,0 +1,144 @@
+/* Pills: up to three goals as the sliders of a phone, each filling from its foot, with its sign on it. Medium and large
+   name them, with their values.
+
+   A pill sets:
+     --ab-rings-share   from 0 to 1
+   and a pill and its row may share a color of their own: set --ab-rings-color on both. */
+@layer abgin.components {
+  .widget-rings-pills {
+    .widget-pills > *,
+    .widget-rows > * {
+      --ab-private-pills-color: var(--ab-rings-color, var(--ab-color-primary));
+    }
+
+    :is(.widget-pills, .widget-rows) > :nth-child(2) {
+      --ab-private-pills-color: var(--ab-rings-color, var(--ab-color-warning));
+    }
+
+    :is(.widget-pills, .widget-rows) > :nth-child(3) {
+      --ab-private-pills-color: var(--ab-rings-color, var(--ab-color-accent));
+    }
+
+    /* On a colored widget they have its color, each a step quieter than the one before. */
+    &[data-theme="tint"] :is(.widget-pills, .widget-rows) > :nth-child(2) {
+      --ab-private-pills-color: color-mix(in oklab, var(--ab-color-primary) 84%, var(--ab-color-base-100));
+    }
+
+    &[data-theme="tint"] :is(.widget-pills, .widget-rows) > :nth-child(3) {
+      --ab-private-pills-color: color-mix(in oklab, var(--ab-color-primary) 70%, var(--ab-color-base-100));
+    }
+
+    .widget-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      flex: 1 1 0;
+      gap: var(--ab-gap-related);
+      min-block-size: 0;
+      margin-block-start: var(--ab-gap-tight);
+    }
+
+    .widget-pills > * {
+      position: relative;
+      overflow: clip;
+      border-radius: min(var(--ab-radius-container), 1.25rem);
+      background:
+        linear-gradient(
+          to top,
+          var(--ab-private-pills-color) calc(100% * clamp(0, var(--ab-rings-share, 0), 1)),
+          transparent 0
+        ),
+        color-mix(in oklab, var(--ab-color-base-content) 13%, transparent);
+    }
+
+    /* The sign stands at the foot. It takes a color that reads on the pill, or on the track when the pill is low. */
+    .widget-pills svg {
+      --ab-private-pills-low: clamp(0, (0.3 - var(--ab-rings-share, 0)) * 999, 1);
+      position: absolute;
+      inset-block-end: var(--ab-gap-related);
+      inset-inline-start: calc(50% - 0.6875rem);
+      inline-size: 1.375rem;
+      block-size: 1.375rem;
+      color: color-mix(
+        in oklab,
+        var(--ab-color-base-content) calc(var(--ab-private-pills-low) * 100%),
+        oklch(from var(--ab-private-pills-color) clamp(0.08, (0.565 - l) * 999, 1) 0.02 h)
+      );
+    }
+
+    .widget-rows {
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      flex: 0 1 auto;
+      min-block-size: 1.875rem;
+    }
+
+    .widget-rows > ::before {
+      content: "";
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-private-pills-color);
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    @media (forced-colors: active) {
+      .widget-pills > * {
+        --ab-private-pills-color: Highlight;
+        border: var(--ab-border-width) solid CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+
+    &[data-state="loading"] .widget-pills > * {
+      --ab-rings-share: 0 !important;
+    }
+
+    /* Medium: the pills, and beside them the title over the rows. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: var(--ab-gap-section);
+      }
+
+      .widget-body > .widget-pills {
+        grid-area: 1 / 1 / 3;
+        margin: 0;
+      }
+
+      .widget-body > .widget-title {
+        grid-area: 1 / 2;
+      }
+
+      .widget-body > .widget-detail {
+        grid-area: 2 / 2;
+      }
+    }
+
+    /* Large: the rows under the pills. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-pills {
+        gap: var(--ab-gap-group);
+        margin-block-start: var(--ab-gap-related);
+      }
+
+      .widget-pills svg {
+        inset-block-end: var(--ab-gap-group);
+      }
+
+      .widget-body > .widget-detail {
+        flex: none;
+        margin-block: var(--ab-gap-related) 0;
+      }
+    }
+  }
+}

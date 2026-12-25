@@ -3,8 +3,8 @@
 Phone-style widgets for admin panels and web apps, built on [Abgin](https://github.com/abginlabs/abgin). They take the
 style and the theme of your page, and one color makes them colorful.
 
-There are 33 so far, for numbers and charts, for work, for time, and for pictures, people and buttons. The package is new,
-and names may still change.
+There are 33 so far, for numbers and charts, for work, for time, and for pictures, people and buttons. Eleven of them come
+in more than one design, 71 in all. The package is new, and names may still change.
 
 ```sh
 npm install @abgin/css @abgin/core @abgin/widgets
@@ -37,6 +37,10 @@ start(analogClock);
 
 `base.css` and `start` are the parent of every widget. Each widget adds one small file of its own, so your bundle holds
 only the widgets you name.
+
+A tool that shows or edits widgets, as Abgin's own widget generator does, can read what each one is from
+`@abgin/widgets/about`: its name, a sample of its HTML, what it needs, and every setting. `@abgin/widgets/about/all.css`
+has the stylesheets of all of them. An app needs neither.
 
 Read [Widgets](https://github.com/abginlabs/abgin/blob/main/docs/widgets/README.md) for every widget, the sizes, colors,
 materials and states, and how to make your own.

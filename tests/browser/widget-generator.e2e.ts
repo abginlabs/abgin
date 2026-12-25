@@ -31,13 +31,15 @@ const press = (target: Locator): Promise<void> =>
   target.evaluate((element: HTMLElement) => {
     element.click();
   });
-const choose = (page: Page, name: WidgetName): Promise<void> =>
-  press(page.locator(".g-kind").getByRole("button", { name: titleOf(name), exact: true }));
+/** Every widget and design has its button in the list; those of the designs show in a search. */
+const kind = (page: Page, name: WidgetName): Locator =>
+  page.locator("#widgets .g-kind").getByRole("button", { name: titleOf(name), exact: true, includeHidden: true });
+const choose = (page: Page, name: WidgetName): Promise<void> => press(kind(page, name));
 const code = async (page: Page): Promise<string> => (await page.locator("#code").textContent()) ?? "";
 const tab = (page: Page, name: string): Promise<void> => press(page.locator(`#panel-tabs input[value="${name}"]`));
 
 /** The widgets in a few tests that run beside each other. */
-const PARTS = 4;
+const PARTS = 8;
 const part = (n: number): WidgetName[] => NAMES.filter((_, i) => i % PARTS === n);
 
 for (let n = 0; n < PARTS; n++)
@@ -140,11 +142,18 @@ const useAll = (page: Page): Promise<string[]> =>
       if (control.type === "radio") control.click();
       else if (control.type === "range") control.value = control.value === control.max ? control.min : control.max;
       else if (control.matches(".g-code-field")) control.value = "#336699";
-      else control.value = TYPED[control.type] ?? (/^[\d.,\s-]+$/.test(control.value) ? "3" : `${control.value} x`);
+      else if (TYPED[control.type]) control.value = TYPED[control.type]!;
+      else if (/^[\d.,\s-]+$/.test(control.value)) control.value = control.value === "3" ? "4" : "3";
+      else control.value += " x";
       return control.type === "radio" || say("input", "change");
     };
-    // A button that opens something is not a field, and a few days of a month stand for all of them.
-    const skipped = "[aria-expanded], .g-lock, .g-icons > *, .g-dots > :nth-child(5n + 1)";
+    // A button that opens something is not a field. A few days of a month stand for all of them, and so do the first
+    // three rows of a table of numbers.
+    const skipped = [
+      "[aria-expanded], .g-lock, .g-icons > *, .g-dots > :nth-child(5n + 1)",
+      ":is(.g-series, .g-grid tbody) > :nth-child(n + 4) *",
+      ".g-more > :nth-child(n + 5) *",
+    ].join();
     const all = (): HTMLElement[] =>
       [...panel.querySelectorAll<HTMLElement>("input:not([type=file]), select, textarea, button")].filter(
         (control) => !control.matches(skipped),
@@ -231,6 +240,50 @@ test("the look goes along to another widget once it was changed, and each widget
   await page.getByRole("button", { name: "Teal" }).click();
   await choose(page, "number");
   expect(await code(page)).toMatch(/--ab-widget-color: oklch\(45% 0.085 200\)[\s\S]*Orders/);
+});
+
+test("a design takes the words, the numbers and the colors along", async ({ page }) => {
+  await open(page);
+  const design = (name: string): Promise<void> =>
+    page.getByRole("group", { name: "Design" }).getByRole("button", { name, exact: true }).click();
+  await page.locator("#stage").getByText("Sales today").click();
+  await page.getByRole("textbox", { name: "Title" }).fill("Orders");
+  await page.locator("#stage .widget-value").click();
+  await page.locator("#panel :focus").fill("1,250");
+  await tab(page, "look");
+  await page.getByRole("button", { name: "Teal" }).click();
+  await design("Big");
+  const widget = page.locator("#stage .widget");
+  await expect(widget).toHaveClass(/widget-number-big/);
+  await expect(widget.locator(".widget-title")).toHaveText("Orders");
+  await expect(widget.locator(".widget-value")).toHaveText("1,250");
+  expect(await code(page)).toContain("--ab-widget-color: oklch(45% 0.085 200)");
+  // A word that nobody changed is the design's own, and the way back is one step.
+  await page.locator("#undo").click();
+  await expect(widget).not.toHaveClass(/widget-number-big/);
+  await expect(widget.locator(".widget-title")).toHaveText("Orders");
+  // The numbers of a chart go along to a design that draws the same ones.
+  await choose(page, "bars");
+  await tab(page, "content");
+  await page.getByRole("textbox", { name: "Number 1", exact: true }).fill("77");
+  await tab(page, "look");
+  await design("Tracks");
+  await expect(page.locator("#stage .chart")).toHaveAttribute("data-values", /^77\D/);
+});
+
+test("a search finds the designs too", async ({ page }) => {
+  await open(page);
+  const seen = page.locator("#widgets .g-kind:visible");
+  const types = NAMES.filter((name) => !ABOUTS[name].design);
+  await expect(seen).toHaveCount(types.length);
+  await page.locator("#find").fill("candle");
+  await expect(seen).toHaveCount(1);
+  await seen.getByRole("button").click();
+  await expect(page.locator("#name")).toHaveText(titleOf("trend-candles"));
+  await expect(seen).toHaveAttribute("data-on");
+  await page.locator("#find").fill("");
+  // Without a search its widget stands for it.
+  await expect(page.locator("#widgets [data-on]:visible")).toHaveText(new RegExp(titleOf("trend")));
 });
 
 test("a picture of one's own stays in the browser, and the words on it can be read", async ({ page }) => {
@@ -344,7 +397,7 @@ test("names stylesheets and scripts that exist", async ({ page }) => {
     const read = (): string => document.querySelector("#code")?.textContent ?? "";
     const tab = (value: string): HTMLElement | null => document.querySelector(`#code-tabs input[value="${value}"]`);
     tab("css")?.click();
-    return [...document.querySelectorAll<HTMLElement>(".g-kind > button")].map((press) => {
+    return [...document.querySelectorAll<HTMLElement>("#widgets .g-kind > button")].map((press) => {
       press.click();
       const css = read();
       const script = tab("js");
@@ -378,10 +431,7 @@ test("fits a phone, one thing at a time under the preview", async ({ page }) => 
   const wide = (): Promise<number> => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   const tabs = page.locator("#tabs");
   await expect(page.locator("#widgets")).toBeVisible();
-  await page
-    .locator(".g-kind")
-    .getByRole("button", { name: titleOf("trend"), exact: true })
-    .click();
+  await kind(page, "trend").click();
   await expect(page.locator("#panel")).toBeVisible();
   expect(await wide()).toBe(0);
   for (const [name, id] of [

@@ -160,6 +160,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/tooltip",
       "@abgin/ui/tree",
       "@abgin/widgets",
+      "@abgin/widgets/about",
       ...WIDGET_SCRIPTS,
     ]);
     for (const e of list) {

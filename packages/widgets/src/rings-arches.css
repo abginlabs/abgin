@@ -1,0 +1,180 @@
+/* Arches: up to three goals as half rings, one in another, the most important outside. Each is Abgin's meter-circle.
+   Medium and large name them, with their values. The HTML is that of the rings.
+
+   An arch and its row may share a color of their own: set --ab-rings-color on both. And on the widget:
+     --ab-rings-size   how wide the outer arch is */
+@layer abgin.components {
+  .widget-rings-arches {
+    .widget-ring > .meter,
+    .widget-rows > * {
+      --ab-private-arches-at: 0;
+      --ab-private-arches-color: var(--ab-rings-color, var(--ab-color-primary));
+    }
+
+    :is(.widget-ring, .widget-rows) > :nth-child(2) {
+      --ab-private-arches-at: 1;
+      --ab-private-arches-color: var(--ab-rings-color, var(--ab-color-warning));
+    }
+
+    :is(.widget-ring, .widget-rows) > :nth-child(3) {
+      --ab-private-arches-at: 2;
+      --ab-private-arches-color: var(--ab-rings-color, var(--ab-color-accent));
+    }
+
+    /* On a colored widget all have its color, so each is a step quieter than the one around it. */
+    &[data-theme="tint"] :is(.widget-ring > .meter, .widget-rows > *) {
+      --ab-private-arches-color: color-mix(
+        in oklab,
+        var(--ab-color-primary) calc(100% - 24% * var(--ab-private-arches-at)),
+        var(--ab-color-base-100)
+      );
+    }
+
+    .widget-ring {
+      --ab-private-arches-room: calc(2 * var(--ab-inset) + 1.2 * var(--ab-widget-lip, 0px));
+      --ab-private-arches-size: var(--ab-rings-size, calc(100cqi - var(--ab-private-arches-room)));
+      --ab-private-arches-band: calc(var(--ab-private-arches-size) * 0.09);
+      display: grid;
+      justify-items: center;
+      align-items: end;
+      margin: auto auto 0;
+    }
+
+    /* A half ring, with round ends that stand on the same line. */
+    .widget-ring > .meter {
+      --ab-meter-color: var(--ab-private-arches-color);
+      --ab-meter-track: color-mix(in oklab, var(--ab-private-arches-color) 22%, var(--ab-color-base-100));
+      --ab-meter-thickness: var(--ab-private-arches-band);
+      --ab-meter-ring: calc(
+        var(--ab-private-arches-size) - var(--ab-private-arches-at) * 2.35 * var(--ab-private-arches-band)
+      );
+      --ab-private-arches-end: calc(var(--ab-meter-thickness) / 2);
+      --ab-private-arches-half: calc(var(--ab-meter-ring) / 2);
+      --ab-private-arches-mid: calc(var(--ab-private-arches-half) - var(--ab-private-arches-end));
+      --ab-private-arches-tip: calc(-90deg + clamp(0, var(--ab-meter-value), 1) * 180deg);
+      grid-area: 1 / 1;
+      block-size: calc(var(--ab-private-arches-half) + var(--ab-private-arches-end));
+      background:
+        radial-gradient(
+          circle var(--ab-private-arches-end) at var(--ab-private-arches-end) var(--ab-private-arches-half),
+          var(--ab-meter-color) 92%,
+          transparent
+        ),
+        radial-gradient(
+          circle var(--ab-private-arches-end) at
+            calc(50% + sin(var(--ab-private-arches-tip)) * var(--ab-private-arches-mid))
+            calc(var(--ab-private-arches-half) - cos(var(--ab-private-arches-tip)) * var(--ab-private-arches-mid)),
+          var(--ab-meter-color) 92%,
+          transparent
+        ),
+        conic-gradient(
+          from -90deg at 50% var(--ab-private-arches-half),
+          var(--ab-meter-color) calc(clamp(0, var(--ab-meter-value), 1) * 180deg),
+          var(--ab-meter-track) 0 225deg,
+          var(--ab-meter-color) 0
+        );
+      mask:
+        radial-gradient(
+          circle var(--ab-private-arches-end) at var(--ab-private-arches-end) var(--ab-private-arches-half),
+          oklch(0% 0 0) 92%,
+          transparent
+        ),
+        radial-gradient(
+          circle var(--ab-private-arches-end) at calc(100% - var(--ab-private-arches-end)) var(--ab-private-arches-half),
+          oklch(0% 0 0) 92%,
+          transparent
+        ),
+        linear-gradient(oklch(0% 0 0) 0 0) 0 0 / 100% var(--ab-private-arches-half) no-repeat,
+        radial-gradient(
+          circle var(--ab-private-arches-half) at 50% var(--ab-private-arches-half),
+          transparent calc(100% - var(--ab-meter-thickness) - 1px),
+          oklch(0% 0 0) calc(100% - var(--ab-meter-thickness)) calc(100% - 1px),
+          transparent
+        );
+      mask-composite: add, add, intersect;
+      border-radius: 0;
+    }
+
+    .widget-rows {
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      flex: 0 1 auto;
+      min-block-size: 1.875rem;
+    }
+
+    .widget-rows > ::before {
+      content: "";
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-private-arches-color);
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    @media (forced-colors: active) {
+      .widget-ring > .meter {
+        --ab-meter-color: Highlight;
+        --ab-meter-track: GrayText;
+      }
+    }
+
+    &[data-state="loading"] .meter {
+      --ab-meter-color: var(--ab-meter-track);
+    }
+
+    /* Medium: the arches, and beside them the title over the rows. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-section);
+      }
+
+      .widget-body > .widget-ring {
+        /* As high as the widget, or a little more than half as wide. */
+        --ab-private-arches-size: var(
+          --ab-rings-size,
+          min(
+            (100cqb - var(--ab-private-arches-room)) / 0.545,
+            (100cqi - var(--ab-private-arches-room) - var(--ab-gap-section)) * 0.58
+          )
+        );
+        grid-area: 1 / 1 / 3;
+        margin-block: auto;
+      }
+
+      .widget-body > .widget-title {
+        grid-area: 1 / 2;
+      }
+
+      .widget-body > .widget-detail {
+        grid-area: 2 / 2;
+      }
+    }
+
+    /* Large: the rows under the arches. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-ring {
+        --ab-private-arches-size: var(
+          --ab-rings-size,
+          min(100cqi - var(--ab-private-arches-room), (100cqb - var(--ab-private-arches-room) - 9rem) / 0.545)
+        );
+        margin-block: auto;
+      }
+
+      .widget-body > .widget-detail {
+        flex: none;
+        margin: 0;
+      }
+    }
+  }
+}

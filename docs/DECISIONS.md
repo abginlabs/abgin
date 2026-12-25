@@ -1854,6 +1854,20 @@ Deviations from D-33 and their reasons:
 - **Evidence:** `tests/browser/glass-scroll.e2e.ts`; four of its five tests fail with the engine of 0.5.0.
 - **Asked for by the maintainer** on 2026-12-25, who saw all of it on the page of the glass engine.
 
+### D-118 Another design of a widget is a widget of its own (Accepted, 2026-12-25)
+
+- **Why:** people want the same number as a counter, as four numbers or as one that fills the widget. As variants inside
+  one stylesheet, an app would load all of them for the one it shows.
+- **Decision:** a design has its own class, stylesheet and description, named after its widget: `widget-gauge-needle`.
+  It stands in for the first design and shares nothing with it but the parent. Where the first design is built on a
+  chart or a meter, its designs take the same HTML when they can.
+- **One place to describe it:** the file in `packages/widgets/about` says which widget it is a design of. From that the
+  generator, the playground, the page on the website and the tests know it. The package ships these files as
+  `@abgin/widgets/about`, so a tool outside this repository can do the same. No app needs them.
+- **Sizes are counted for each widget,** not for all together: a package with twice as many widgets costs a page
+  nothing. Each may add at most 1,200 bytes to the parent, and all scripts together may have 3,500.
+- **Asked for by the maintainer** on 2026-12-25, who looked at the first 38 designs and approved them, and the limits.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |
