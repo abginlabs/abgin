@@ -215,7 +215,6 @@ function render(): void {
     el.style.setProperty("--ab-move-x", `${x / rem}rem`);
     el.style.setProperty("--ab-move-y", `${y / rem}rem`);
   };
-  let bottom = 0;
   // The icons: a column at the end.
   const icons = ICONS.flatMap((name) => known.get(name) ?? []).filter((el) => el.parentElement === desk);
   const iconWidth = Math.max(0, ...icons.map((el) => el.offsetWidth));
@@ -224,7 +223,6 @@ function render(): void {
     place(el, pad + inner - iconWidth - gap / 2, iconY);
     iconY += el.offsetHeight + gap / 2;
   }
-  bottom = Math.max(bottom, iconY);
   // The cards: rows, in the room before the icons.
   const room = pad + inner - iconWidth - gap;
   const order = things.filter((t) => !ICONS.includes(t.name)).map((t) => t.name);
@@ -244,7 +242,16 @@ function render(): void {
     x += el.offsetWidth + gap;
     row = Math.max(row, el.offsetHeight);
   }
-  bottom = Math.max(bottom, y + row + gap / 2 + pad);
+  // The dock of the windows lies over the bottom of the desk and moves nothing: the start leaves it a band of its own,
+  // so nothing starts under it.
+  const sample = document.createElement("div");
+  sample.className = "toolbar move-dock";
+  sample.style.visibility = "hidden";
+  sample.innerHTML = `<button type="button" class="btn btn-ghost btn-sm">Window</button>`;
+  desk.append(sample);
+  const dockSpace = sample.offsetHeight + (Number.parseFloat(getComputedStyle(sample).bottom) || 0) + gap / 2;
+  sample.remove();
+  const bottom = Math.max(iconY, y + row + gap / 2) + Math.max(pad, dockSpace);
   if (bottom > desk.clientHeight) desk.style.minBlockSize = `${bottom / rem}rem`;
 }
 

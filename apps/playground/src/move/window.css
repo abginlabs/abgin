@@ -19,9 +19,11 @@
   padding-block: var(--ab-gap-tight);
   padding-inline: var(--ab-gap-group) var(--ab-gap-tight);
   border-block-end: var(--ab-border-width) solid var(--ab-color-separator);
-  /* The line of the active window follows the round top corners. */
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;
+  /* The bar is of the style's bar material, real glass in Glass; the content below stays the card. */
+  background-color: var(--ab-surface-bar-fill, transparent);
+  backdrop-filter: var(--ab-surface-bar-backdrop,);
   color: var(--ab-color-muted);
   cursor: grab;
   user-select: none;
@@ -73,17 +75,29 @@
   overscroll-behavior: contain;
 }
 
-/* The active window: a line of the main color along the top of its bar, and its title at full strength. The others
-   keep their bars quiet, with a lighter title, so the difference isn't told by color alone. */
-.move-area > [data-move-window][data-move-active] > .move-window-bar {
-  box-shadow: inset 0 calc(var(--ab-border-width) * 2) 0 var(--ab-color-primary);
+/* The active window floats higher, with the raised shadow of the style, and its title is bold at full strength. The
+   others have a lighter title, icon and buttons, so the difference isn't told by color alone. */
+.move-area > [data-move-window][data-move-active] {
+  box-shadow: var(--ab-surface-overlay-shadow, 0 0 transparent), var(--ab-elevation-3);
 }
 .move-area > [data-move-window]:not([data-move-active]) .move-window-title {
   font-weight: var(--ab-weight-regular);
   opacity: 0.7;
 }
-.move-area > [data-move-window]:not([data-move-active]) .move-window-icon {
+.move-area > [data-move-window]:not([data-move-active]) :is(.move-window-icon, .move-window-buttons) {
   opacity: 0.7;
+}
+
+/* Being active is enough: a window has no picked ring and no marks at its corners, and only the focus ring shows when
+   the keyboard is on it. Its sides and corners stay pullable, on a touch screen too. */
+.move-area > [data-move-window][data-move-picked]:not(:focus-visible) {
+  outline: none;
+}
+.move-area > [data-move-window] > .move-grip {
+  pointer-events: auto;
+}
+.move-area > [data-move-window] > .move-grip::after {
+  display: none;
 }
 
 .move-area > [data-move-window][data-move-minimized] {
