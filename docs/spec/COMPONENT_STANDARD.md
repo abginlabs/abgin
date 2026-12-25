@@ -42,8 +42,9 @@ the review.
    component tests check the motion scale; axe runs on the reference pages)*
 9. **Behavior, if it needs any,** goes in `@abgin/ui`, reads ARIA and native state, and fires events from the typed
    list in `@abgin/ui/events` (section 5). *(checked: the event list matches every event fired, both ways)*
-10. **Docs, gallery, tests, size.** A page in `docs/components/<name>.md` with every class, a table of its public
-    tokens, do and don't pairs, and how it moves *(checked)*; markup in
+10. **Docs, gallery, tests, size.** A document in `docs/components/<name>.md` with every class, a table of its public
+    tokens, do and don't pairs, and how it moves *(checked)*; its page for the website in `docs/pages/<name>.ts`, short
+    and full of samples ([how to write a page](../pages/README.md)) *(checked)*; markup in
     `examples/documentation/src/catalog/playground-specimens.ts` *(checked)*; a browser test of its behavior; and a size
     limit in `tests/size/budgets.json`, which the owner sets *(checked: a size with no limit fails)*.
 
@@ -76,6 +77,8 @@ No style names `.sample-action`, yet it is a jelly piece in Jelly and a key in S
 - **A real property a style sets on a component** (`box-shadow`, `text-transform`) is a special case. It goes on the
   style's list with a reason. *(checked: the styles build fails on one that is not listed, and on a drawing on a part's
   pseudo-element that `components.json` doesn't leave free)*
+- **What people write or see changes its page too,** in `docs/pages/<name>.ts`, and `pnpm run docs:pages` gives that page
+  the next version. *(checked)*
 - **Ask the owner first** for a change you can see, and for a higher size limit. Lowering one is fine. *(the size
   check fails over a limit; only the owner raises one)*
 - **Never loosen a rule, a check or a test** to make a change pass ([AGENTS.md](../../AGENTS.md)).

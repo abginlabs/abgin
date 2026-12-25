@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stampPages } from "./docs-pages.ts";
 import { releasePackages } from "./release-packages.ts";
 import { versionPattern } from "./website-handoff/contract.ts";
 
@@ -103,3 +104,5 @@ if (guide !== updatedGuide) {
   writeFileSync(guidePath, updatedGuide);
   console.log("Updated the public installation guide pins.");
 }
+const stamped = await stampPages(version);
+if (stamped.length) console.log(`Gave ${version} to the new and changed pages:\n  ${stamped.join("\n  ")}`);

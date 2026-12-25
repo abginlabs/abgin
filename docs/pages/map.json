@@ -1,0 +1,170 @@
+{
+  "sections": [
+    {
+      "title": "Get started",
+      "part": "guides",
+      "open": true,
+      "places": [
+        ["overview", "Introduction"],
+        ["installation", "Installation"],
+        ["styles", "Styles and themes"],
+        ["themes", "Customize"],
+        "right-to-left",
+        "accessibility",
+        "contribute"
+      ]
+    },
+    {
+      "title": "Foundations",
+      "part": "guides",
+      "places": [
+        ["text", "Typography"],
+        ["prose", "Article text"],
+        "colors",
+        ["grouping", "Spacing"],
+        "shape",
+        "motion",
+        ["icons", "Icons"],
+        ["background", "Backgrounds"],
+        ["renderer", "Glass engine"]
+      ]
+    },
+    {
+      "title": "Actions",
+      "part": "components",
+      "places": ["button", "join", "chip", ["fab", "FAB"], "link", "segmented", "swap", "tile"]
+    },
+    {
+      "title": "Text fields",
+      "part": "components",
+      "places": [
+        "input-kinds",
+        "input",
+        "code-entry",
+        "date-field",
+        "field",
+        "file-input",
+        "input-group",
+        "search",
+        "stepper",
+        "textarea"
+      ]
+    },
+    {
+      "title": "Choices and pickers",
+      "part": "components",
+      "places": [
+        "calendar",
+        "checkbox",
+        "color-field",
+        "color-well",
+        "combobox",
+        "knob",
+        "picker",
+        "radio",
+        "range",
+        "rating",
+        "select",
+        "toggle"
+      ]
+    },
+    {
+      "title": "Layout",
+      "part": "components",
+      "places": ["accordion", "shell", "card", "carousel", "divider", "footer", "hero", "screen", "stack"]
+    },
+    {
+      "title": "Data display",
+      "part": "components",
+      "places": [
+        "avatar",
+        "badge",
+        "chart",
+        "chat",
+        "code",
+        "countdown",
+        "cutout",
+        "data-table",
+        "display-text",
+        "icon",
+        "kbd",
+        "list",
+        "stat",
+        "swipe",
+        "table",
+        "timeline",
+        "tree"
+      ]
+    },
+    {
+      "title": "Navigation",
+      "part": "components",
+      "places": [
+        "appbar",
+        "breadcrumbs",
+        "look-switch",
+        "navbar-mega",
+        "menu",
+        "navbar",
+        "page-control",
+        "pagination",
+        "sidebar",
+        "steps",
+        "tabbar",
+        "tabs",
+        "toolbar"
+      ]
+    },
+    {
+      "title": "Feedback",
+      "part": "components",
+      "places": [
+        "alert",
+        "empty-state",
+        "indicator",
+        "meter",
+        "progress",
+        "refresh",
+        "skeleton",
+        "spinner",
+        "status",
+        "toast"
+      ]
+    },
+    {
+      "title": "Overlays",
+      "part": "components",
+      "places": ["command", "context-menu", "drawer", "dropdown", "modal", "popover", "sheet", "tooltip"]
+    },
+    {
+      "title": "Advanced",
+      "part": "more",
+      "places": [
+        "how-its-built",
+        "testing",
+        "benchmarks",
+        ["write-a-style", "Write a style"],
+        ["tailwind", "Tailwind"],
+        "use-with-ai"
+      ]
+    },
+    {
+      "title": "Reference",
+      "part": "more",
+      "places": [
+        ["api", "API"],
+        ["css", "@abgin/css"],
+        ["configuration", "@abgin/core"],
+        ["behaviors", "@abgin/ui"],
+        ["standalone", "@abgin/abgin"]
+      ]
+    }
+  ],
+  "partOf": {
+    "button-extra": "button",
+    "fab-openings": "fab",
+    "spinner-kinds": "spinner",
+    "status-motion": "status",
+    "switching": "styles"
+  }
+}

@@ -47,7 +47,9 @@ Set the next version once from the repository root.
 pnpm run release:version 0.4.1
 ```
 
-The command updates all eleven distribution manifests and the exact npm dependency pins in the example projects.
+The command updates all eleven distribution manifests and the exact npm dependency pins in the example projects. It also
+gives the version to every page in `docs/pages` that is new or changed since the last release
+([the version of a page](pages/README.md#the-version-of-a-page)).
 Commit these changes before creating the release tag. The workspace root, playground, and test fixtures use private
 manifests. During `0.x`, use patch releases for backward-compatible fixes and minor releases for additions and approved
 incompatible changes. At `1.0.0`, adopt the major/minor/patch rules for a stable public API. A public prerelease can use

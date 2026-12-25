@@ -54,6 +54,11 @@ jobs:
         run: |
           pnpm run check:api --write
           git diff --exit-code -- docs/public-api.json
+      - name: Check that every page of the documentation names the right version
+        shell: bash
+        run: |
+          git fetch --no-tags --depth=1 origin '+refs/tags/v*:refs/tags/v*'
+          pnpm run check:pages
       - run: pnpm run size
       - name: Size report summary
         if: matrix.os == 'ubuntu-latest' && matrix.node == 26
