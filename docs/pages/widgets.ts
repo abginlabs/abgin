@@ -54,7 +54,7 @@ const small = (attributes: string) =>
   `<article class="card widget widget-s widget-number" data-surface="bar" ${attributes}>…</article>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.0",
   title: "Widgets",
   route: "/docs/widgets/",
   source: "docs/widgets/README.md",

@@ -9,7 +9,7 @@ const person = (initials: string, name: string, work: string, color: string, her
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "People widget",
   name: "people",
   lead: "The faces of a team, and who is here now.",

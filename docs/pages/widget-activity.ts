@@ -7,7 +7,7 @@ const done = (color: string, icon: string, name: string, time: string) => `<li${
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Activity widget",
   name: "activity",
   lead: "Who did what, the newest first.",

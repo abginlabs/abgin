@@ -39,7 +39,7 @@ const skies = [
 ] as const;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Weather widget",
   name: "weather",
   lead: "The weather now, in the next hours, and on the next days.",

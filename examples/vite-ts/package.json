@@ -10,11 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@abgin/core": "0.4.1",
-    "@abgin/css": "0.4.1",
-    "@abgin/glass": "0.4.1",
-    "@abgin/styles": "0.4.1",
-    "@abgin/ui": "0.4.1"
+    "@abgin/core": "0.5.0",
+    "@abgin/css": "0.5.0",
+    "@abgin/glass": "0.5.0",
+    "@abgin/styles": "0.5.0",
+    "@abgin/ui": "0.5.0"
   },
   "devDependencies": {
     "typescript": "6.0.3",

@@ -18,7 +18,7 @@ const faces = [
 ] as const;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Analog clock widget",
   name: "analog-clock",
   lead: "A clock with hands, for the time here or in another city.",

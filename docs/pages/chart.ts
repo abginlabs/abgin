@@ -3,7 +3,7 @@ import { classesOf, colors, each, label, type Page, sizeNames, sizes } from "./k
 const week = `data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun"`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.0",
   title: "Chart",
   lead: "Shows a few numbers as a picture: bars, a line, the parts of a whole, or busy and quiet hours.",
   tile: {

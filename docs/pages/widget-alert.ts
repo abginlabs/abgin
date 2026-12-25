@@ -8,7 +8,7 @@ const levels = [
 ] as const;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Alert widget",
   name: "alert",
   lead: "The one thing that needs people now, and what they can do about it.",

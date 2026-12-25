@@ -1,7 +1,7 @@
 import { widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Photo widget",
   name: "photo",
   lead: "One picture from edge to edge, with a few words on it.",

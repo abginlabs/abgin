@@ -7,7 +7,7 @@ const customers = Array.from({ length: 56 }, (_, place) => {
 }).join(", ");
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Heat map widget",
   name: "heat-map",
   lead: "When something happens most, by day and hour.",

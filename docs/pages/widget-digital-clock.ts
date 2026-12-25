@@ -1,7 +1,7 @@
 import { startOf, widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Digital clock widget",
   name: "digital-clock",
   lead: "The time in big type, here or in another city.",

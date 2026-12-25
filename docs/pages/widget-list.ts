@@ -10,7 +10,7 @@ const order = (initials: string, name: string, note: string, value: string) => `
 </li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "List widget",
   name: "list",
   lead: "The newest or the best of something, such as orders.",

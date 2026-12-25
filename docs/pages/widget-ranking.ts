@@ -4,7 +4,7 @@ const place = (name: string, value: string, share: number) =>
   `<li style="--ab-ranking-share: ${String(share)}"><i></i><span>${name}</span><b>${value}</b></li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Ranking widget",
   name: "ranking",
   lead: "The first ones of something, each on a bar.",

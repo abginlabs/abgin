@@ -52,10 +52,10 @@ HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the in
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
 [enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Install `@abgin/ui` at
-the same version as `@abgin/css` in `package.json`. For `0.4.1`, run the following from the same directory.
+the same version as `@abgin/css` in `package.json`. For `0.5.0`, run the following from the same directory.
 
 ```sh
-npm install --save-exact @abgin/ui@0.4.1
+npm install --save-exact @abgin/ui@0.5.0
 npm run dev
 ```
 
@@ -94,7 +94,7 @@ npm install @abgin/css
 
 ```html
 <!-- Without a build step: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.4.1/dist/css/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.5.0/dist/css/standard.css">
 ```
 
 ```js

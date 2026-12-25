@@ -4,7 +4,7 @@ const task = (name: string, time: string, done = "") =>
   `<li><label><input type="checkbox" class="checkbox"${done} /><span>${name}</span><time>${time}</time></label></li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.0",
   title: "Checklist widget",
   name: "checklist",
   lead: "What is left to do, with a box to tick.",
