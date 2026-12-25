@@ -10,4 +10,4 @@ export { moveAreaOf } from "./control.ts";
 export type { MoveAreaControl, MovePlace } from "./control.ts";
 export type { Bounds, Box } from "./geometry.ts";
 export { setMoveWords } from "./words.ts";
-export type { LineEdge, MoveWords, WindowPlace } from "./words.ts";
+export type { LineEdge, MoveWords, WindowChange, WindowPlace } from "./words.ts";

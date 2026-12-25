@@ -1,0 +1,150 @@
+// @abgin/move, windows: plain Abgin buttons named for the window, with the page's icons; maximize, halves and restore
+// by a button, a double click, the keys and a drag to an edge; minimize to the dock and back; a close the page refuses;
+// and undo, which names each of these steps.
+
+import { expect, test, type Page } from "@playwright/test";
+import { pageErrors } from "./helpers.ts";
+import { desk, drag, heard, middle, object, place, restsAt, sent, still, WINDOW_SHEETS } from "./move.ts";
+
+const WINDOW = (name: string, title: string, x: number, y: number, extra = ""): string => `
+  <section class="card move-window w" data-move="${name}" data-move-window data-move-resize tabindex="-1" ${extra}
+           style="--ab-move-x: ${String(x)}px; --ab-move-y: ${String(y)}px">
+    <header class="move-window-bar" data-move-handle><h2 class="move-window-title">${title}</h2></header>
+    <div class="move-window-body"><p>${title} text</p></div>
+  </section>`;
+const DESK = (windows: string): string => `
+  <style>.w { inline-size: 300px; block-size: 200px; }</style>
+  <div class="move-area" id="desk" data-move-gap="8px" style="inline-size: 800px; block-size: 500px; padding: 0">${windows}</div>`;
+const OPTIONS = { parts: ["window", "resize"], sheets: WINDOW_SHEETS, history: true } as const;
+
+const win = (page: Page, name = "notes") => object(page, name);
+const zoneOf = (page: Page, name = "notes"): Promise<string | null> => win(page, name).getAttribute("data-move-zone");
+
+test("its buttons are Abgin ghost buttons named for it, with the page's icons", async ({ page }) => {
+  const errors = pageErrors(page);
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60, 'data-move-icon-close="multiplication-sign"')), OPTIONS);
+  const bar = win(page).locator(".move-window-bar");
+  const names = ["Minimize Notes", "Maximize Notes", "Close Notes"];
+  for (const name of names) {
+    // No icon is drawn on this page: each button keeps its name all the same.
+    const button = bar.getByRole("button", { name, exact: true });
+    await expect(button).toHaveClass(/\bbtn\b/);
+    await expect(button).toHaveClass(/\bbtn-ghost\b/);
+  }
+  await expect(bar.getByRole("button", { name: "Minimize Notes" }).locator("[data-icon]")).toHaveAttribute(
+    "data-icon",
+    "minus-sign",
+  );
+  await expect(bar.getByRole("button", { name: "Close Notes" }).locator("[data-icon]")).toHaveAttribute(
+    "data-icon",
+    "multiplication-sign",
+  );
+  const dock = page.getByRole("toolbar", { name: "Windows" });
+  await expect(dock.getByRole("button", { name: "Notes" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("maximize and restore by the button, a double click and the keys, and undo names each step", async ({ page }) => {
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60)), OPTIONS);
+  await win(page).getByRole("button", { name: "Maximize Notes" }).click();
+  await expect.poll(() => zoneOf(page)).toBe("max");
+  await heard(page, "Notes maximized.");
+  await expect(win(page).getByRole("button", { name: "Restore Notes" })).toBeVisible();
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(800);
+  // The step was a window's, not a layer's.
+  await page.keyboard.press("ControlOrMeta+z");
+  await heard(page, "Undone: maximize.");
+  await expect.poll(() => zoneOf(page)).toBeNull();
+  await restsAt(page, "notes", 100, 60);
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(300);
+
+  await win(page).locator(".move-window-title").dblclick();
+  await expect.poll(() => zoneOf(page)).toBe("max");
+  await win(page).locator(".move-window-title").dblclick();
+  await expect.poll(() => zoneOf(page)).toBeNull();
+
+  await win(page).focus();
+  await page.keyboard.press("ControlOrMeta+Shift+ArrowLeft");
+  await expect.poll(() => zoneOf(page)).toBe("start");
+  await heard(page, "Notes in the left half.");
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(396);
+  await page.keyboard.press("ControlOrMeta+z");
+  await heard(page, "Undone: move to the left half.");
+  await expect.poll(() => zoneOf(page)).toBeNull();
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await heard(page, "Redone: move to the left half.");
+  await expect.poll(() => zoneOf(page)).toBe("start");
+  await page.keyboard.press("ControlOrMeta+Shift+ArrowDown");
+  await expect.poll(() => zoneOf(page)).toBeNull();
+  await restsAt(page, "notes", 100, 60);
+  expect((await sent(page, "abgin:window")).map((w) => w["state"])).toContain("start");
+});
+
+test("a drag to an edge offers a half, and a drag away gives the size back", async ({ page }) => {
+  await desk(page, DESK(WINDOW("notes", "Notes", 300, 100)), OPTIONS);
+  const area = await page.locator("#desk").boundingBox();
+  if (!area) throw new Error("no area");
+  const title = await middle(win(page).locator(".move-window-title"));
+  await drag(page, title, area.x + 4 - title.x, 0, { steps: 12, release: false });
+  await expect(page.locator(".move-zone")).toBeVisible();
+  await page.mouse.up();
+  await expect.poll(() => zoneOf(page)).toBe("start");
+  await expect(page.locator(".move-zone")).toHaveCount(0);
+  // Its size glides into the half: the bar is where it ends.
+  await expect(win(page)).not.toHaveAttribute("data-move-zoning");
+  await still(page, "notes");
+  const now = await middle(win(page).locator(".move-window-title"));
+  await drag(page, now, 300, 100, { steps: 12 });
+  await expect.poll(() => zoneOf(page)).toBeNull();
+  await expect.poll(async () => (await place(page, "notes")).width).toBe(300);
+});
+
+test("minimize goes to the dock and back, and undo says what it undid", async ({ page }) => {
+  await desk(page, DESK(WINDOW("notes", "Notes", 100, 60) + WINDOW("mail", "Mail", 400, 100)), OPTIONS);
+  await win(page).getByRole("button", { name: "Minimize Notes" }).click();
+  await expect(win(page)).toHaveAttribute("data-move-minimized", "");
+  await heard(page, "Notes minimized.");
+  const button = page.getByRole("toolbar", { name: "Windows" }).getByRole("button", { name: "Notes" });
+  await expect(button).toHaveAttribute("aria-description", "Minimized");
+  await expect(button).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+z");
+  await heard(page, "Undone: minimize.");
+  await expect(win(page)).not.toHaveAttribute("data-move-minimized", "");
+  await win(page).getByRole("button", { name: "Minimize Notes" }).click();
+  await expect(win(page)).toHaveAttribute("data-move-minimized", "");
+  await button.click();
+  await expect(win(page)).not.toHaveAttribute("data-move-minimized", "");
+  await heard(page, "Notes shown.");
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a close the page refuses keeps the window; otherwise it goes, and opens again where it was", async ({ page }) => {
+  await desk(page, DESK(WINDOW("notes", "Notes", 120, 80)), OPTIONS);
+  await page.evaluate(() => {
+    document.addEventListener("abgin:close", (event) => {
+      if (!document.body.dataset["letClose"]) event.preventDefault();
+    });
+  });
+  await win(page).getByRole("button", { name: "Close Notes" }).click();
+  await expect(win(page)).toBeVisible();
+  expect(await sent(page, "abgin:close")).toHaveLength(1);
+  expect(await sent(page, "abgin:closed")).toEqual([]);
+  await page.evaluate(() => {
+    document.body.dataset["letClose"] = "yes";
+  });
+  await win(page).getByRole("button", { name: "Close Notes" }).click();
+  await expect(win(page)).toHaveCount(0);
+  await heard(page, "Notes closed.");
+  expect(await sent(page, "abgin:closed")).toEqual([{ window: "notes" }]);
+  await page.evaluate(async () => {
+    const { openWindow } = await import("@abgin/move/window");
+    const made = document.createElement("template");
+    made.innerHTML = `<section class="card move-window w" data-move="notes" data-move-window tabindex="-1">
+      <header class="move-window-bar" data-move-handle><h2 class="move-window-title">Notes</h2></header></section>`;
+    const area = document.getElementById("desk");
+    const el = made.content.firstElementChild;
+    if (area && el instanceof HTMLElement) openWindow(area, el);
+  });
+  await restsAt(page, "notes", 120, 80);
+  await expect(win(page)).toBeFocused();
+});

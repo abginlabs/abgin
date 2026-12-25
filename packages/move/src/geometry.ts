@@ -342,6 +342,7 @@ export function clear(box: Box, start: Box, walls: readonly Box[], bounds: Bound
 
 /** A part of the room a window can take: all of it, a half, or a quarter. Start and end follow the direction. */
 export type Zone = "max" | "start" | "end" | "start-top" | "start-bottom" | "end-top" | "end-bottom";
+export const ZONES: readonly Zone[] = ["max", "start", "end", "start-top", "start-bottom", "end-top", "end-bottom"];
 
 /** The box a zone takes in a room. */
 export function zoneBox(zone: Zone, bounds: Bounds, gap: number): Box {

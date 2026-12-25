@@ -92,6 +92,8 @@ interface Grab {
   readonly before: Sized;
   readonly limits: SizeLimits;
   readonly others: readonly Box[];
+  /** Every other object, for snapping: also those that are no wall, as in Overlap. */
+  readonly near: readonly Box[];
   readonly resume: () => void;
   now: Box;
 }
@@ -248,13 +250,18 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
     function send(items: readonly MoveItem[], by: ResizeDetail["by"]): void {
       const detail: ResizeDetail = {
         by,
-        resized: items.map((item) => ({
-          name: item.name,
-          x: Math.round(item.wantX),
-          y: Math.round(item.wantY),
-          width: Math.round(item.w),
-          height: Math.round(item.h),
-        })),
+        resized: items.map((item) => {
+          // From the start and top of the room, as abgin:move and placeOf() say it.
+          const rest = ctrl.restOf(item);
+          const { bounds } = ctrl.room();
+          return {
+            name: item.name,
+            x: Math.round(rest.x - bounds.x0),
+            y: Math.round(rest.y - bounds.y0),
+            width: Math.round(item.w),
+            height: Math.round(item.h),
+          };
+        }),
       };
       area.dispatchEvent(new CustomEvent<ResizeDetail>(RESIZE_EVENT, { bubbles: true, detail }));
     }
@@ -291,14 +298,14 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
     };
 
     function follow(grab: Grab): void {
-      const { sign } = ctrl.room();
-      let dx = (grab.lastX - grab.startX) * sign;
-      let dy = grab.lastY - grab.startY;
+      const { sign, zoom } = ctrl.room();
+      let dx = ((grab.lastX - grab.startX) * sign) / zoom;
+      let dy = (grab.lastY - grab.startY) / zoom;
       const snap = grab.free || grab.keepShape || grab.fromCenter ? null : ctrl.hooks.snap;
       let guides: readonly Guide[] = [];
       if (snap) {
         const rough = pulled(grab.from, grab.grip, dx, dy, grab.limits);
-        const snapped = snap.edges(rough, grab.grip.x, grab.grip.y, grab.others);
+        const snapped = snap.edges(rough, grab.grip.x, grab.grip.y, grab.near);
         dx += snapped.dx;
         dy += snapped.dy;
         guides = snapped.guides;
@@ -385,6 +392,10 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
           .items()
           .filter((i) => i !== item && ctrl.meets(i))
           .map((i) => ctrl.restOf(i)),
+        near: ctrl
+          .items()
+          .filter((i) => i !== item)
+          .map((i) => ctrl.restOf(i)),
         resume: ctrl.pause(),
         now: from,
       });
@@ -406,7 +417,10 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
     });
     scope.listen(area, "pointerup", (event) => {
       const grab = grabs.get((event as PointerEvent).pointerId);
-      if (grab) finish(grab, true);
+      if (!grab) return;
+      // A release can come before the next frame: the size first catches up with the last move.
+      follow(grab);
+      finish(grab, true);
     });
     const cancel = (event: Event): void => {
       const grab = grabs.get((event as PointerEvent).pointerId);

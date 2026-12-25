@@ -602,6 +602,7 @@
           "MoveWords",
           "MovedBy",
           "Overlap",
+          "WindowChange",
           "WindowPlace",
           "areaAround",
           "moveArea",
