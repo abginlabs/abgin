@@ -4,7 +4,7 @@
 
 import { expect, test, type Page } from "@playwright/test";
 import type { Widget } from "@abgin/widgets";
-import { SPECIMENS, type Look, type WidgetName } from "../../apps/playground/src/widget-specimens.ts";
+import { specimen, type Look, type WidgetName } from "../../apps/playground/src/widget-specimens.ts";
 import { CSS, open, pageErrors } from "./helpers.ts";
 
 const DIST = "/packages/widgets/dist";
@@ -20,7 +20,7 @@ async function show(page: Page, name: WidgetName, look: Look, change: (html: str
   await open(
     page,
     [CSS.all, "/packages/css/dist/components/calendar.css", `${DIST}/base.css`, `${DIST}/${name}.css`],
-    `<div style="inline-size: ${width}">${change(SPECIMENS[name](look))}</div>`,
+    `<div style="inline-size: ${width}">${change(specimen(name, look))}</div>`,
   );
   await page.evaluate(
     async ([dist, file]) => {
@@ -129,7 +129,7 @@ test("the sun goes from sunrise to sunset, and the moon through the night", asyn
   // 13:00:20 in Tehran.
   const day = { rise: "07:00", set: "17:00" };
   const sky = await show(page, "sun-moon", { size: "m" }, (html) =>
-    html.replace(/data-rise="[^"]*" data-set="[^"]*"/, `data-rise="${day.rise}" data-set="${day.set}"`),
+    html.replace(/data-rise="[^"]*"\s+data-set="[^"]*"/, `data-rise="${day.rise}" data-set="${day.set}"`),
   );
   const at = (): Promise<number> => sky.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--ab-sun-at")));
   const [sunset, sunrise] = [sky.getByText("Sunset", { exact: true }), sky.locator('[data-for="night"]')];

@@ -25,7 +25,7 @@
 
     .widget-value b + b,
     .widget-value i + b {
-      color: var(--ab-clock-minute, color-mix(in oklab, var(--ab-color-base-content) 30%, var(--ab-color-primary)));
+      color: var(--ab-clock-minute, color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-color-primary)));
     }
 
     .widget-value i {

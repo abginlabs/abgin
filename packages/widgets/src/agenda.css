@@ -5,10 +5,6 @@
      --ab-agenda-color   the color of its line, such as the calendar it is from */
 @layer abgin.components {
   .widget-agenda {
-    .widget-title {
-      color: var(--ab-text-primary, inherit);
-    }
-
     .widget-value {
       line-height: 1;
     }
