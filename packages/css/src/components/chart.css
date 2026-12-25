@@ -276,6 +276,10 @@
     );
     --ab-private-chart-side: calc(var(--ab-private-chart-dot) / 2 + var(--ab-private-chart-gap));
     --ab-private-chart-wide: (100% - 2 * var(--ab-private-chart-side) - var(--ab-private-chart-aside));
+
+    /* Half of the first and of the last mark lies outside, and a page must not get wider by it. */
+    overflow-x: clip;
+    overflow-clip-margin: var(--ab-gap-tight);
   }
   .chart-line > svg {
     position: absolute;
