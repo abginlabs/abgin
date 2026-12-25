@@ -671,16 +671,20 @@ function declarationsOf(s: ThemeScheme): [string, string][] {
 export function themeCss(theme: Theme, options: ThemeCssOptions = {}): string {
   const name = options.name?.replace(/[^\w-]/g, "");
   const complete = name ? true : (options.complete ?? false);
-  const lines = (s: ThemeScheme): string[] => {
-    const builtIn = theme.builtIn[s.scheme];
-    return declarationsOf(s)
-      .filter(([key, value]) => complete || builtIn[key] !== value)
-      .map(([key, value]) => `${key}: ${value};`);
-  };
+  // The light block covers :root and auto as well, so what it writes the dark one writes too, even where that is the
+  // built-in value: otherwise the light value would stay in the dark.
+  const written = (s: ThemeScheme): [string, string][] =>
+    declarationsOf(s).filter(([key, value]) => complete || theme.builtIn[s.scheme][key] !== value);
+  const inLight = new Set(written(theme.light).map(([key]) => key));
+  const lines = (values: readonly [string, string][]): string[] => values.map(([key, value]) => `${key}: ${value};`);
   const rule = (selector: string, body: readonly string[], indent: string): string[] =>
     body.length ? [`${indent}${selector} {`, ...body.map((line) => `${indent}  ${line}`), `${indent}}`] : [];
-  const light = lines(theme.light);
-  const dark = lines(theme.dark);
+  const light = lines(written(theme.light));
+  const dark = lines(
+    declarationsOf(theme.dark).filter(
+      ([key, value]) => complete || inLight.has(key) || theme.builtIn.dark[key] !== value,
+    ),
+  );
   const schemes = (light: readonly string[], dark: readonly string[]): string[] => {
     // A name follows the device, as auto does; <name>-light and <name>-dark hold a mode.
     if (name)
