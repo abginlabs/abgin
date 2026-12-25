@@ -1,0 +1,79 @@
+/* Inbox: messages or approvals that wait for an answer. Small shows how many, and the faces of who asks; medium and large
+   also the messages, as Abgin's list. A new one has data-new on its row: bold, with a dot, and the page says "new" in
+   words for a screen reader. */
+@layer abgin.components {
+  .widget-inbox {
+    .list {
+      --ab-list-padding: 0px;
+      --ab-list-separator: transparent;
+      --ab-list-row-height: 2.75rem;
+      --ab-list-row-padding: 0px;
+    }
+
+    .list-title,
+    .list-subtitle {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      line-height: var(--ab-leading-tight);
+    }
+
+    .list-subtitle,
+    .list-trailing {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    .list-trailing {
+      align-self: start;
+      display: flex;
+      align-items: center;
+      gap: var(--ab-gap-tight);
+      padding-block-start: var(--ab-gap-tight);
+      line-height: var(--ab-leading-tight);
+    }
+
+    [data-new] .list-title {
+      font-weight: var(--ab-weight-bold);
+    }
+
+    [data-new] .list-trailing::after {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-color-primary);
+    }
+
+    .list-leading {
+      --ab-avatar-size: 1.75rem;
+    }
+
+    .avatar-group {
+      --ab-avatar-size: 1.75rem;
+      order: 1;
+      margin-block-start: auto;
+    }
+
+    .widget-body:has(> .avatar-group) > .widget-note {
+      margin-block-start: 0;
+    }
+
+    /* The messages have their faces beside them. */
+    @container ab-widget (inline-size >= 17rem) {
+      .avatar-group {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      > .widget-body:has(> .widget-detail) {
+        grid-template-columns: minmax(5.25rem, auto) minmax(0, 1fr);
+      }
+    }
+
+    &[data-state="loading"] .avatar-group {
+      visibility: hidden;
+    }
+  }
+}

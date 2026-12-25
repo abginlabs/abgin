@@ -1,0 +1,171 @@
+/* Month: this month, with a dot under the days that have something. It is Abgin's calendar, in the language and the
+   calendar of the page. In small and medium it is a picture to look at; large has the arrows too, and its days can be
+   chosen. month.ts puts the dots, and writes today's date.
+
+   To change it, set on the widget:
+     --ab-month-mark   the color of the dots */
+@layer abgin.components {
+  .widget-month {
+    /* The calendar stands on the widget itself, so it gives up the plate a style draws under it, its room too. */
+    .calendar {
+      --ab-calendar-padding: 0px !important;
+      --ab-calendar-padding-inline: 0px !important;
+      --ab-calendar-fill: transparent !important;
+      --ab-calendar-face: none !important;
+      --ab-calendar-depth: none !important;
+      --ab-calendar-radius: 0px !important;
+      --ab-calendar-max: none;
+      --ab-calendar-gap: var(--ab-gap-related);
+      --ab-calendar-day: min(100cqi / 9.4, 1.125rem);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      min-block-size: 0;
+      pointer-events: none;
+    }
+
+    /* Each week takes its share of the height, so five weeks fill the room of six. */
+    .calendar-grid {
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-row: -2;
+      min-block-size: 0;
+    }
+
+    .calendar-weeks {
+      grid-auto-rows: minmax(0, 1fr);
+      align-content: normal;
+      min-block-size: 0;
+    }
+
+    /* The days of the week by their first letter, until there is room for more. */
+    .calendar-weekday {
+      display: block;
+      padding: 0;
+      color: var(--ab-widget-quiet);
+      font-size: 0;
+      line-height: 1.2;
+    }
+
+    .calendar-weekday::first-letter {
+      font-size: var(--ab-text-min);
+    }
+
+    .calendar-day {
+      font-size: var(--ab-text-min);
+      font-weight: var(--ab-weight-medium);
+    }
+
+    .calendar-header {
+      display: none;
+    }
+
+    /* Today has the color, until another day is chosen. */
+    .calendar:not(:has([aria-selected="true"])) .calendar-day[aria-current="date"] {
+      background: var(--ab-calendar-color);
+      box-shadow: none;
+      color: var(--ab-calendar-content);
+      font-weight: var(--ab-weight-bold);
+    }
+
+    [data-marked] {
+      position: relative;
+    }
+
+    [data-marked]::after {
+      content: "";
+      position: absolute;
+      inset-block-end: 1px;
+      inset-inline: 0;
+      margin-inline: auto;
+      inline-size: 3px;
+      block-size: 3px;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-month-mark, currentcolor);
+    }
+
+    /* Small has no room for dots: its marked days are bolder and in the color. */
+    @container ab-widget (inline-size < 17rem) {
+      [data-marked]::after {
+        content: none;
+      }
+
+      [data-marked]:not([aria-current="date"]) {
+        color: var(--ab-calendar-text);
+        font-weight: var(--ab-weight-bold);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+    }
+
+    /* Small and large: the month alone. The date stays for a screen reader. */
+    @container ab-widget ((inline-size < 17rem) or (block-size >= 17rem)) {
+      .widget-body > :is(.widget-value, .widget-note) {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: clip;
+        clip-path: inset(50%);
+      }
+
+      .widget-body > .calendar {
+        flex: 1;
+        margin: 0;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      > .widget-body:has(> .widget-detail) {
+        grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr);
+        column-gap: var(--ab-gap-section);
+      }
+
+      .widget-body > .widget-value {
+        font-size: clamp(2.5rem, 15cqi, 4rem);
+        line-height: 1;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .calendar {
+        --ab-calendar-day: min(11.5cqi, 11cqb, 2.75rem);
+        --ab-calendar-chevron: 1rem;
+        pointer-events: auto;
+      }
+
+      .calendar-header {
+        display: flex;
+        padding: 0;
+      }
+
+      /* It is the title of the widget now. */
+      .calendar-title {
+        font: inherit;
+        font-size: var(--ab-text-md);
+        font-weight: var(--ab-weight-semibold);
+        letter-spacing: normal;
+      }
+
+      .calendar-weekday,
+      .calendar-weekday::first-letter {
+        font-size: var(--ab-text-xs);
+      }
+
+      .calendar-day {
+        font-size: var(--ab-text-md);
+      }
+
+      [data-marked]::after {
+        inline-size: 5px;
+        block-size: 5px;
+        inset-block-end: 10%;
+      }
+
+      .widget-body > .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: clip;
+        clip-path: inset(50%);
+      }
+    }
+  }
+}

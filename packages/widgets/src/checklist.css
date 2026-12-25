@@ -1,0 +1,67 @@
+/* Checklist: what is left to do, with a box to tick for each. Small shows the first tasks, medium and large also how many
+   are done. The box is Abgin's checkbox, so a tick is a real one: the app hears `change` and saves it. */
+@layer abgin.components {
+  .widget-checklist {
+    .widget-rows > * {
+      display: grid;
+    }
+
+    /* The whole row ticks its box. */
+    .widget-rows label {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      cursor: pointer;
+    }
+
+    .widget-rows .checkbox {
+      --ab-checkbox-size: 1.125rem;
+    }
+
+    /* On a color, some styles draw an empty box as a dent, too soft to find. */
+    &[data-theme="tint"] .checkbox:not(:checked, :focus-visible) {
+      outline: 1.5px solid var(--ab-widget-line);
+      outline-offset: -1.5px;
+    }
+
+    .widget-rows span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-weight: var(--ab-weight-medium);
+    }
+
+    .widget-rows time {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    /* Done: struck through, as on paper, and quiet. */
+    .widget-rows label:has(:checked) span {
+      color: var(--ab-widget-quiet);
+      text-decoration: line-through;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-detail {
+        display: flex;
+      }
+
+      .widget-rows > * {
+        min-block-size: 1.75rem;
+      }
+
+      .widget-rows time {
+        display: none;
+      }
+    }
+
+    /* The tasks need more room than the number. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      > .widget-body:has(> .widget-detail) {
+        grid-template-columns: minmax(5.25rem, auto) minmax(0, 1fr);
+      }
+    }
+  }
+}

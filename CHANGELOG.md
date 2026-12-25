@@ -5,15 +5,11 @@
 ### Added
 
 - [`@abgin/widgets`](docs/widgets/README.md), a new package: phone-style widgets for admin panels and web apps. They
-  take the style and the theme of the page, and `data-theme="tint"` with one color makes them colorful, in the
-  material of each style. All widgets share one parent stylesheet and one parent script, and each adds a small file of
-  its own, so a bundle holds only the widgets it uses. The first fifteen are
-  [number](docs/widgets/number.md), [goal](docs/widgets/goal.md), [list](docs/widgets/list.md),
-  [agenda](docs/widgets/agenda.md), [service status](docs/widgets/service-status.md),
-  [weather](docs/widgets/weather.md), the [analog clock](docs/widgets/analog-clock.md), and eight with a picture:
-  [trend](docs/widgets/trend.md), [bars](docs/widgets/bars.md), [breakdown](docs/widgets/breakdown.md),
-  [heat map](docs/widgets/heat-map.md), [funnel](docs/widgets/funnel.md), [ranking](docs/widgets/ranking.md),
-  [gauge](docs/widgets/gauge.md) and [rings](docs/widgets/rings.md). The package is new, and names may still change.
+  take the style and the theme of the page, and `data-theme="tint"` with one color makes them colorful, in the material
+  of each style. All widgets share one parent stylesheet and one parent script, and each adds a small file of its own,
+  so a bundle holds only the widgets it uses. There are 33 to start with, for numbers and charts, for work, for time,
+  and for pictures, people and buttons: [all widgets](docs/widgets/README.md). The package is new, and names may still
+  change.
 - `@abgin/move`, a new package: objects that people move and resize freely inside an area, with a mouse, a finger, a
   pen or the keyboard, and five rules for when they meet. Snapping, right-click menus, arranging, dropping into folders
   and other areas, undo and redo, saving a layout as JSON, and windows with a dock are parts of their own, so an app
