@@ -97,10 +97,11 @@
   background: color-mix(in oklab, var(--ab-color-primary) 10%, transparent);
 }
 
-/* A size of its own, once it was resized. */
+/* A size of its own, once it was resized. It wins over a size in the object's style attribute, where most pages write
+   the first one; that one stays there for when this size goes. */
 .move-area > [data-move][data-move-sized] {
-  inline-size: var(--ab-move-width);
-  block-size: var(--ab-move-height);
+  inline-size: var(--ab-move-width) !important;
+  block-size: var(--ab-move-height) !important;
 }
 .move-area[data-move-resizing] {
   user-select: none;

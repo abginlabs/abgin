@@ -80,6 +80,26 @@ test("maximize and restore by the button, a double click and the keys, and undo 
   expect((await sent(page, "abgin:window")).map((w) => w["state"])).toContain("start");
 });
 
+test("a size in the style attribute is where a window starts, and what it comes back to", async ({ page }) => {
+  const own = WINDOW("notes", "Notes", 100, 60).replace('style="', 'style="inline-size: 320px; block-size: 240px; ');
+  await desk(page, DESK(own), OPTIONS);
+  const size = async (): Promise<number[]> => {
+    const { width, height } = await place(page, "notes");
+    return [width, height];
+  };
+  await win(page).getByRole("button", { name: "Maximize Notes" }).click();
+  // As wide as the area, and as tall as the dock leaves it.
+  await expect.poll(async () => (await size())[0]).toBe(800);
+  await win(page).getByRole("button", { name: "Restore Notes" }).click();
+  await expect.poll(size).toEqual([320, 240]);
+  // A pull measures the window, and undo gives it back what the page wrote.
+  await still(page, "notes");
+  await drag(page, await middle(win(page).locator('[data-move-grip="end"]')), 40, 0);
+  await expect.poll(size).toEqual([360, 240]);
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(size).toEqual([320, 240]);
+});
+
 test("a drag to an edge offers a half, and a drag away gives the size back", async ({ page }) => {
   await desk(page, DESK(WINDOW("notes", "Notes", 300, 100)), OPTIONS);
   const area = await page.locator("#desk").boundingBox();
