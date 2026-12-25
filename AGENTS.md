@@ -14,6 +14,22 @@ how one looks. The owner approved it; until the move is done, parts of the code 
 Follow [adding or changing a component](docs/spec/COMPONENT_STANDARD.md#adding-or-changing-a-component), the steps in
 order and which of them a check enforces. For a style, follow [writing a style](docs/WRITING_A_STYLE.md).
 
+## Every component has its page
+
+The website shows the pages in [docs/pages](docs/pages/README.md) and takes them from each release. So a page is part of
+the work: when you add a component, or change what people write or see, you write or change its page in the same commit.
+Read [how to write one](docs/pages/README.md#write-a-page) first; the rules there are the owner's.
+
+1. Write `docs/pages/<name>.ts` like `button.ts`: one sentence, the samples, every class once, a few closed rows. Give a
+   new one its place in `docs/pages/map.json`.
+2. Keep it minimal and about the component. A sample holds the component alone, with real words, and one sentence at most.
+3. Run `pnpm run docs:pages`. It gives a new or changed page its version; never write a number yourself.
+4. Run `pnpm exec vitest run tests/unit/docs-pages.spec.ts`, and look at the page in all six styles, light and dark, wide
+   and narrow.
+5. Change `docs/components/<name>.md` too. The page shows; that document says everything.
+
+A component without a page, a class that is missing on it, or a page with the wrong version fails CI.
+
 ## Components inside components
 
 When a component needs something Abgin already has, it uses that component: a `btn`, an `indicator-item`, a `kbd`, an
