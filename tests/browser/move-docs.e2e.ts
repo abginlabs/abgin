@@ -1,6 +1,6 @@
 // The examples of the Move docs (docs/move/*.md) run as they are written. Each ```html block that holds a move-area is
 // put on a page with Abgin's CSS and both Move sheets, and every ```js block after it, up to the next such block, runs
-// there as a module of its own, in order. Nothing may throw, and every area on the page must be mounted after it.
+// there as a module of its own, in order. Nothing may throw, and when there was a script, every area is mounted after it.
 // Imports of @abgin/icons and @hugeicons/core-free-icons, which the test page's import map doesn't have, are pointed
 // at the files in the repository.
 
@@ -82,7 +82,8 @@ for (const file of readdirSync(DOCS).filter((name) => name.endsWith(".md"))) {
           .filter((area) => !moveAreaOf(area))
           .map((area) => area.id);
       });
-      expect(unmounted).toEqual([]);
+      // An example of markup alone shows the page before its script; one with a script mounts every area.
+      if (example.scripts.length) expect(unmounted).toEqual([]);
       expect(errors).toEqual([]);
     });
 }
