@@ -11,6 +11,11 @@ import { describe, expect, it } from "vitest";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PACKAGES = join(ROOT, "packages");
 
+/** Every widget with a script has an entry of its own: src/NAME.ts is @abgin/widgets/NAME. A new one is in here by itself. */
+const WIDGET_SCRIPTS = readdirSync(join(PACKAGES, "widgets", "src"))
+  .filter((file) => file.endsWith(".ts") && file !== "index.ts")
+  .map((file) => `@abgin/widgets/${file.slice(0, -3)}`);
+
 interface ExportTarget {
   types?: string;
   default?: string;
@@ -155,11 +160,7 @@ describe("SSR-safe imports", () => {
       "@abgin/ui/tooltip",
       "@abgin/ui/tree",
       "@abgin/widgets",
-      "@abgin/widgets/analog-clock",
-      "@abgin/widgets/digital-clock",
-      "@abgin/widgets/month",
-      "@abgin/widgets/sun-moon",
-      "@abgin/widgets/world-clocks",
+      ...WIDGET_SCRIPTS,
     ]);
     for (const e of list) {
       expect(existsSync(e.file), `${e.name} is built`).toBe(true);
