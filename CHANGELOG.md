@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [0.5.0] - 2026-12-25
+
+Coming from 0.4.1 nothing is renamed or removed: update the versions and your pages work as before. What changes is
+mostly how things look, and it is listed under Changed and Fixed. Checkboxes, radios and toggles show their style's depth
+on more pages, empty ones have a thin edge in Neumorphism, Clay, Skeuo and Jelly, and round boxes keep their content
+clear of the corners. The two new packages, `@abgin/widgets` and `@abgin/move`, are yours to add when you want them.
 
 ### Added
 
@@ -12,7 +17,7 @@
   change.
 - A [widget generator](docs/widgets/README.md#make-one-without-writing-code) in the playground: pick a widget, change its
   words, colors, picture and shape while you see it, and copy the HTML.
-- `@abgin/move`, a new package: objects that people move and resize freely inside an area, with a mouse, a finger, a
+- [`@abgin/move`](docs/move/README.md), a new package: objects that people move and resize freely inside an area, with a mouse, a finger, a
   pen or the keyboard, and five rules for when they meet. Snapping, right-click menus, arranging, dropping into folders
   and other areas, undo and redo, saving a layout as JSON, and windows with a dock are parts of their own, so an app
   takes only what it uses. Every word it says can be replaced, and the classes take the page's prefix. The package is
@@ -23,19 +28,39 @@
   it. The [dashboard starter](examples/documentation/dashboard.html#chart) uses it.
 - `--ab-corner-room` and `--ab-corner-max`, two settings for
   [the room at round corners](docs/spec/DESIGN_TOKENS.md#room-at-the-corners).
+- The pages of the website live in [docs/pages](docs/pages/README.md) now, one small file for each component, and the
+  website takes them from each release. Each page says the version it is written for.
 
 ### Changed
 
 - What stands in a round corner keeps clear of its curve, in every style and theme. A card, stat, popover, drawer,
   dialog, sheet, list and widget pad at least 65% of their own corner radius, and none is rounder than 40px (48px for
   Clay's squircles). Menus, comboboxes, the command palette and small tables keep their rows and get a little less
-  round. It shows most in Jelly, Clay and Neumorphism, and with `data-shape="round"`. In Standard and Glass
+  round, as a small accordion does in Neumorphism, Jelly and Clay. It shows most in Jelly, Clay and Neumorphism, and with `data-shape="round"`. In Standard and Glass
   the sheet has 24px inside, where it had 16px, and the smallest popovers and lists are a little less round.
   In a round list the first and the last row also have more room over and under them.
 - The corners of a sheet and a list follow the theme's `radius.box` too, as cards and dialogs do.
+- An empty checkbox, an empty radio and a toggle that is off have a thin edge in Neumorphism and Clay, and the checkbox
+  and the radio in Skeuo, so they stand out from a card of the same tone at 3:1. Jelly's ring is a little stronger in
+  dark themes. Checked, on, disabled and invalid look as before.
+- On focus, a checkbox, a radio and a toggle keep their depth, or Glass's edge, inside the focus halo, as a button
+  does. With `standard.css` alone they now get the halo that every other focused part has.
 
 ### Fixed
 
+- Checkboxes, radios and toggles were flat in Neumorphism, Clay, Jelly and Skeuo on a page that loads one of these
+  styles without Glass. They show their style's depth now.
+- A card, a bar, a list, a field or an overlay with its own `data-theme`, inside a page in Clay, Jelly, Neumorphism or
+  Skeuo, kept the page's surface colors. It takes its own theme's now, and in Skeuo it no longer turns into the
+  chassis.
+- In Clay, Jelly and Skeuo a `list-plain` took the panel's sheen or plate. It sits on the page now, as its name says.
+- In Firefox, the Skeuo knob has its knurl and its turned rings again, and the ticks of the Skeuo fader, the segments of the
+  Skeuo meter and of a held button, the grip of the Skeuo toggle and the full line under each box of an underlined code
+  entry are all there again. Chrome and Safari look as before.
+- The Skeuo meter shows the stripes of its fair and poor parts under its sheen, so color is not the only sign there
+  either.
+- The name of a step breaks between words, and no longer in the middle of one, when there is little room.
+- Chrome no longer paints yellow dots at the round corners of a Jelly list.
 - In Windows contrast themes, a `meter-circle` showed the browser's own bar across its ring.
 - A page changes much faster in Chrome. One rule of the data table made it style the whole page again for each element
   that came or went, also on pages without a table. In our test page of 2,000 elements that took 150 ms, and takes
