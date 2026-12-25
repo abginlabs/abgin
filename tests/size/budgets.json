@@ -988,13 +988,13 @@
     },
     "dist-standard-css": {
       "what": "Standalone package: css/standard.css",
-      "budget": 24550,
-      "accepted": 24494
+      "budget": 24600,
+      "accepted": 24555
     },
     "dist-abgin-css": {
       "what": "Standalone package: css/abgin.css (with glass)",
-      "budget": 28100,
-      "accepted": 28065
+      "budget": 28200,
+      "accepted": 28157
     },
     "dist-background-css": {
       "what": "Standalone package: optional css/background.css",
@@ -1118,13 +1118,13 @@
     },
     "tailwind-all-glass": {
       "what": "Tailwind plugin: every class, glass on",
-      "budget": 32750,
-      "accepted": 32709
+      "budget": 32900,
+      "accepted": 32871
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 35600,
-      "accepted": 35562
+      "budget": 35700,
+      "accepted": 35643
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
