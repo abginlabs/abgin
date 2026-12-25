@@ -39,6 +39,8 @@
     border: 1.5px solid var(--ab-toggle-border);
     border-radius: var(--ab-toggle-radius, var(--ab-radius-pill));
     background-color: var(--ab-toggle-bg);
+    /* A style's depth (the Look Contract); Standard has none. */
+    box-shadow: var(--ab-toggle-depth, none);
     vertical-align: middle;
     cursor: pointer;
     /* A sideways drag belongs to the knob; scrolling the page still works. */
@@ -149,8 +151,13 @@
     );
     outline: 1px solid var(--ab-toggle-border);
   }
+  /* With a style's depth, the halo goes around it, as on a button. With none, the list is invalid and there is no
+     shadow: Standard keeps the outline alone. */
   .toggle:where(:focus-visible) {
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    box-shadow:
+      0 0 0 calc(var(--ab-focus-offset) + var(--ab-focus-width) + 2px) var(--ab-focus-halo),
+      var(--ab-toggle-depth);
   }
   .toggle:where(:disabled, [aria-disabled="true"]) {
     opacity: var(--ab-state-disabled-opacity);
