@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Widget generator · Abgin playground</title>
+    <link rel="stylesheet" href="./src/widget-generator/page.css" />
+    <script type="module" src="./src/widget-generator/page.ts"></script>
+  </head>
+  <body>
+    <!-- Pick a widget, change it, and copy its HTML. The page wears the style and the theme that the widget will stand in.
+         What each widget offers comes from its file in packages/widgets/about. -->
+    <div class="g-page" id="page" data-style="standard" data-tab="look" aria-busy="true">
+      <header class="g-top">
+        <h1>Widget generator</h1>
+        <div class="g-tools" role="toolbar" aria-label="The whole widget">
+          <button type="button" class="btn btn-ghost btn-circle" id="undo" aria-label="Undo">
+            <span data-icon="undo-02" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-circle" id="redo" aria-label="Redo">
+            <span data-icon="redo-02" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-circle" id="over" aria-label="Start this widget over">
+            <span data-icon="refresh" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="surprise" aria-label="Surprise me">
+            <span data-icon="sparkles" aria-hidden="true"></span><span class="g-wide">Surprise me</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary btn-copy" id="copy" data-copy-from="code" data-copy-status="said">
+          <span data-icon="copy-01" aria-hidden="true"></span
+          ><span class="btn-say"
+            ><span>Copy<span class="g-wide"> the HTML</span></span
+            ><span data-say="done" aria-hidden="true">Copied</span></span
+          >
+        </button>
+      </header>
+      <main class="g-main">
+        <nav class="g-list" aria-label="Widgets">
+          <input
+            class="input input-sm"
+            type="search"
+            id="find"
+            placeholder="Search widgets"
+            aria-label="Search widgets"
+          />
+          <div class="g-scroll" id="widgets"></div>
+          <p class="field-hint" id="none" hidden>No widget like this yet.</p>
+        </nav>
+        <section class="g-show" aria-labelledby="name">
+          <div class="g-around" role="group" aria-label="The page around it">
+            <div class="g-styles" id="styles"></div>
+            <select class="select select-sm" id="page-style" aria-label="Style of your page"></select>
+            <select class="select select-sm" id="page-theme" aria-label="Theme of your page"></select>
+            <button type="button" class="btn btn-ghost btn-circle btn-sm" id="mode">
+              <span class="swap swap-theme" aria-hidden="true"
+                ><span data-icon="sun-03"></span><span data-icon="moon-02"></span
+              ></span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="page-dir" aria-pressed="false" title="Right to left">
+              RTL
+            </button>
+          </div>
+          <div class="g-stage">
+            <div class="g-live" id="stage"></div>
+            <button
+              type="button"
+              class="g-grip"
+              id="grip"
+              aria-label="Pull to change the size. The panel has sliders for it too."
+              hidden
+            ></button>
+            <div class="g-hot" id="hot" hidden></div>
+          </div>
+          <div class="g-under">
+            <p class="g-name"><b id="name"></b> <span id="about"></span></p>
+            <p class="g-read" id="read" role="status"></p>
+            <button type="button" class="btn btn-ghost btn-sm" id="trial" aria-pressed="false">
+              <span data-icon="touch-01" aria-hidden="true"></span>Try it
+            </button>
+          </div>
+          <section class="g-code" aria-label="Code">
+            <div class="g-code-top">
+              <div id="code-tabs"></div>
+              <span class="g-code-note" id="code-note"></span>
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                id="paste"
+                aria-label="Paste a widget"
+                command="show-modal"
+                commandfor="paste-box"
+              >
+                <span data-icon="clipboard-paste" aria-hidden="true"></span><span class="g-wide">Paste a widget</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft btn-sm btn-copy"
+                id="copy-this"
+                data-copy-from="code"
+                data-copy-status="said"
+              >
+                <span data-icon="copy-01" aria-hidden="true"></span
+                ><span class="btn-say"><span>Copy</span><span data-say="done" aria-hidden="true">Copied</span></span>
+              </button>
+            </div>
+            <pre dir="ltr" tabindex="0" role="region" aria-label="The code"><code id="code"></code></pre>
+          </section>
+        </section>
+        <aside class="g-panel" aria-label="Change it">
+          <div class="g-panel-tabs" id="panel-tabs"></div>
+          <div class="g-panel-body" id="panel"></div>
+        </aside>
+        <div class="g-tabs" id="tabs"></div>
+      </main>
+      <p class="visually-hidden" id="said" role="status"></p>
+      <dialog class="modal" id="paste-box" aria-labelledby="paste-title" closedby="any">
+        <div class="modal-box">
+          <h2 class="modal-title" id="paste-title">Go on with a widget you have</h2>
+          <div class="modal-body">
+            <textarea
+              class="textarea g-code-field"
+              id="paste-text"
+              rows="8"
+              spellcheck="false"
+              aria-label="HTML of the widget"
+              aria-describedby="paste-wrong"
+              placeholder='&lt;article class="card widget …"&gt;'
+            ></textarea>
+            <p class="field-error" id="paste-wrong" role="alert"></p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" command="close" commandfor="paste-box">Close</button>
+            <button type="button" class="btn btn-primary" id="paste-use">Use it</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </body>
+</html>

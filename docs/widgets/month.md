@@ -14,7 +14,7 @@ This month, with a dot under the days that have something. Read [Widgets](README
 ```
 
 ```js
-import { autoInit } from "@abgin/ui";
+import { autoInit } from "@abgin/ui/auto";
 import { start } from "@abgin/widgets";
 import { month } from "@abgin/widgets/month";
 
