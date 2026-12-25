@@ -96,9 +96,49 @@
       "why": "The marks around a clock's dial, as bars or as dots: they are what the clock is, and no other part shows them."
     },
     {
+      "path": "packages/widgets/src/breakdown-donut.css",
+      "match": "\\.chart > i\\b",
+      "why": "Each part of the donut is a piece of a ring as long as its share. The marks are those of the chart; only their shape is new."
+    },
+    {
+      "path": "packages/widgets/src/breakdown-dots.css",
+      "match": "\\.chart > i\\b",
+      "why": "Each part covers its own dots of the fifty, column by column, and its edge steps around the first and the last one. The marks are those of the chart."
+    },
+    {
+      "path": "packages/widgets/src/funnel-flow.css",
+      "match": "\\.widget-rows i::before",
+      "why": "The river of a funnel is the picture of its numbers: as wide as each share, with banks that lead to the next one."
+    },
+    {
       "path": "packages/widgets/src/funnel.css",
       "match": "\\.widget-rows i\\b",
       "why": "The band of a funnel is the picture of its number: as wide as its share, and its slanted sides lead to the share of the next step. No icon or component can show it."
+    },
+    {
+      "path": "packages/widgets/src/gauge-needle.css",
+      "match": "\\.widget-dial::after",
+      "why": "The needle that points at the value: it is what this gauge is, and no other part shows one."
+    },
+    {
+      "path": "packages/widgets/src/gauge-ticks.css",
+      "match": "\\.widget-ring > \\.meter\\b",
+      "why": "Cuts the ring of the meter into small lines, as on a thermostat. The ring itself is the meter."
+    },
+    {
+      "path": "packages/widgets/src/goal-water.css",
+      "match": "\\.widget-body::(before|after)",
+      "why": "The waves on top of the water. The water is the picture of the goal, and no other part shows any."
+    },
+    {
+      "path": "packages/widgets/src/heat-map-clock.css",
+      "match": "\\.chart > i\\b",
+      "why": "Each hour is a piece of the ring, one of twenty-four. The marks are those of the chart; only their shape is new."
+    },
+    {
+      "path": "packages/widgets/src/number-counter.css",
+      "match": "\\.widget-value::(before|after)",
+      "why": "The flaps of a station board behind the digits, and the fold across them: they are what the counter is."
     }
   ],
   "kept": [

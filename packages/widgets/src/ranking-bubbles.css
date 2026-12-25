@@ -1,0 +1,199 @@
+/* Bubbles: the more, the bigger, by the area of a bubble. The HTML is that of the ranking. Small shows three, medium four,
+   and large five with the title.
+
+   A row sets:
+     --ab-ranking-share   from 0 to 1
+   and a row, or the widget for all of them, may set:
+     --ab-ranking-color   the color; the words on it turn light or dark by themselves */
+@layer abgin.components {
+  .widget-ranking-bubbles {
+    .widget-rows {
+      --ab-private-bubbles-cap: 80cqb;
+      position: relative;
+      display: block;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Each has its place, and a later one never gets so big that it covers the words of another. */
+    .widget-rows > * {
+      --ab-private-bubbles-color: var(--ab-ranking-color, var(--ab-color-primary));
+      --ab-private-bubbles-most: 1;
+      position: absolute;
+      inset-block: 50% auto;
+      inset-inline: 22% auto;
+      translate: calc(-50% * var(--ab-direction-sign)) -50%;
+      display: grid;
+      grid-template-columns: 100%;
+      place-content: center;
+      inline-size: calc(
+        var(--ab-private-bubbles-cap) *
+          clamp(0.45, sqrt(max(0, var(--ab-ranking-share, 1))), var(--ab-private-bubbles-most))
+      );
+      min-block-size: 0;
+      max-block-size: none;
+      aspect-ratio: 1;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-private-bubbles-color);
+      color: oklch(from var(--ab-private-bubbles-color) clamp(0.08, (0.565 - l) * 999, 1) 0.02 h);
+      font-size: max(var(--ab-text-min), var(--ab-text-xs));
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .widget-rows > :nth-child(2) {
+      --ab-private-bubbles-color: var(--ab-ranking-color, var(--ab-color-secondary));
+      --ab-private-bubbles-most: 0.82;
+      inset-block: 40% auto;
+      inset-inline: 52% auto;
+    }
+
+    .widget-rows > :nth-child(3) {
+      --ab-private-bubbles-color: var(--ab-ranking-color, var(--ab-color-accent));
+      --ab-private-bubbles-most: 0.7;
+      inset-block: 63% auto;
+      inset-inline: 74.5% auto;
+    }
+
+    .widget-rows > :nth-child(n + 4) {
+      --ab-private-bubbles-color: var(--ab-ranking-color, var(--ab-color-info));
+      --ab-private-bubbles-most: 0.57;
+      inset-block: 28% auto;
+      inset-inline: 91% auto;
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    /* On a colored widget they are steps of its plate, and the words keep its ink. */
+    &[data-theme="tint"] .widget-rows > :not([style*="--ab-ranking-color"]) {
+      --ab-private-bubbles-tone: 100%;
+      background: var(
+        --ab-ranking-color,
+        color-mix(in oklab, var(--ab-widget-plate) var(--ab-private-bubbles-tone), var(--ab-color-base-100))
+      );
+      color: inherit;
+    }
+
+    &[data-theme="tint"] .widget-rows > :nth-child(2) {
+      --ab-private-bubbles-tone: 80%;
+    }
+
+    &[data-theme="tint"] .widget-rows > :nth-child(3) {
+      --ab-private-bubbles-tone: 64%;
+    }
+
+    &[data-theme="tint"] .widget-rows > :nth-child(n + 4) {
+      --ab-private-bubbles-tone: 50%;
+    }
+
+    .widget-rows i {
+      display: none;
+    }
+
+    .widget-rows b {
+      order: -1;
+      font-size: var(--ab-text-md);
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows > :first-child b {
+      font-size: var(--ab-text-xl);
+      letter-spacing: -0.03em;
+    }
+
+    .widget-rows span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-inline: 0.25rem;
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows > * {
+        border: 1px solid CanvasText;
+      }
+    }
+
+    &[data-state="loading"] .widget-rows > * {
+      background-size: 100% 100% !important;
+    }
+
+    /* The title shows in large. In the other sizes a screen reader reads it. */
+    @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+      &:not([data-state="empty"], [data-state="error"]) .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows {
+        --ab-private-bubbles-cap: 60cqb;
+      }
+
+      .widget-rows > :nth-child(1) {
+        inset-block: 32% auto;
+        inset-inline: 34% auto;
+      }
+
+      .widget-rows > :nth-child(2) {
+        --ab-private-bubbles-most: 0.78;
+        inset-block: 76% auto;
+        inset-inline: 74% auto;
+      }
+
+      .widget-rows > :nth-child(3) {
+        --ab-private-bubbles-most: 0.5;
+        inset-block: 88% auto;
+        inset-inline: 19% auto;
+      }
+
+      .widget-rows > :nth-child(4) {
+        display: none;
+      }
+
+      .widget-rows b {
+        font-size: var(--ab-text-sm);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        --ab-private-bubbles-cap: 42cqb;
+      }
+
+      .widget-rows > :nth-child(1) {
+        inset-block: 30% auto;
+        inset-inline: 25% auto;
+      }
+
+      .widget-rows > :nth-child(2) {
+        inset-block: 25% auto;
+        inset-inline: 73% auto;
+      }
+
+      .widget-rows > :nth-child(3) {
+        inset-block: 71% auto;
+        inset-inline: 62% auto;
+      }
+
+      .widget-rows > :nth-child(4) {
+        inset-block: 80% auto;
+        inset-inline: 21% auto;
+      }
+
+      .widget-rows > :nth-child(5) {
+        --ab-private-bubbles-most: 0.46;
+        display: grid;
+        inset-block: 60% auto;
+        inset-inline: 90% auto;
+      }
+    }
+  }
+}

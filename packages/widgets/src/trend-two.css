@@ -1,0 +1,90 @@
+/* Two lines: a value, and the same days before it. They are two charts of Abgin on one place, so give both the same
+   data-min and data-max. The older one is dotted, so the two are told apart without color. */
+@layer abgin.components {
+  .widget-trend-two {
+    .chart-legend {
+      flex: none;
+      font-size: var(--ab-text-xs);
+    }
+
+    .chart-legend > ::before {
+      inline-size: 0.875rem;
+      block-size: 0;
+      border-block-start: 0.1875rem solid var(--ab-color-primary);
+      background: none;
+      box-shadow: none;
+    }
+
+    .chart-legend > :nth-child(2)::before {
+      border-block-start: 0.15625rem dotted var(--ab-widget-quiet);
+      border-radius: 0;
+    }
+
+    .widget-detail {
+      display: grid;
+      min-block-size: 0;
+    }
+
+    .chart {
+      --ab-chart-height: auto;
+      --ab-chart-line: 3px;
+      grid-area: 1 / 1;
+      min-block-size: 0;
+      color: var(--ab-widget-quiet);
+    }
+
+    /* The first one lies on top and answers the mouse. */
+    .chart:first-child {
+      z-index: 1;
+    }
+
+    .chart + .chart {
+      --ab-chart-color: var(--ab-widget-quiet);
+      --ab-chart-line: 2px;
+      --ab-chart-glow: none;
+    }
+
+    .chart + .chart > svg {
+      stroke-dasharray: 0.1 5;
+    }
+
+    .chart + .chart > :is(svg:first-of-type, i) {
+      visibility: hidden;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body > .widget-detail {
+        display: grid;
+        flex: 1 1 0;
+      }
+
+      .chart {
+        --ab-chart-names: 0;
+      }
+    }
+
+    /* Medium: the names of the lines across from the title, and the lines on the whole width. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+      }
+
+      .widget-body > .widget-value {
+        font-size: clamp(1.5rem, 8cqi, 2.25rem);
+      }
+
+      .widget-body > .chart-legend {
+        grid-area: 1 / 2;
+        align-self: center;
+      }
+
+      .widget-body > .widget-detail {
+        grid-area: 3 / 1 / auto / 3;
+      }
+
+      .chart {
+        --ab-chart-names: 0;
+      }
+    }
+  }
+}

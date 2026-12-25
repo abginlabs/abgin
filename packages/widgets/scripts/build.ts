@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { LAYERS, lower } from "../../css/scripts/build.ts";
+import { include } from "../../css/scripts/components.ts";
 import { gateOf } from "../../styles/scripts/nesting.ts";
 import type { About } from "../about/types.ts";
 
@@ -110,13 +111,20 @@ export async function readAbouts(): Promise<Map<string, About>> {
       return [name, file.default] as const;
     }),
   );
+  // The designs of a widget come right after it.
+  const all = new Map(files);
+  const home = (name: string): string => all.get(name)?.design?.of ?? name;
   return new Map(
-    files.sort(
-      ([, a], [, b]) =>
+    files.sort(([one, a], [two, b]) => {
+      const [here, there] = [home(one), home(two)];
+      return (
         rank(a.group) - rank(b.group) ||
         a.group.localeCompare(b.group) ||
-        Number(b.first ?? false) - Number(a.first ?? false),
-    ),
+        Number(all.get(there)?.first ?? false) - Number(all.get(here)?.first ?? false) ||
+        here.localeCompare(there) ||
+        Number(one !== here) - Number(two !== there)
+      );
+    }),
   );
 }
 
@@ -134,16 +142,17 @@ export const ABOUTS = {
 ${names.map(key).join("\n")}
 } as const satisfies Readonly<Record<string, About>>;
 export type WidgetName = keyof typeof ABOUTS;
+export type { About, Follow, Setting } from "./types.ts";
 `;
 }
 
-/** about/index.css: every stylesheet, for the pages of the playground that show all widgets. An app loads the few it uses. */
+/** dist/about/all.css: every stylesheet, for a page that shows all widgets. An app loads the few it uses. */
 export const aboutSheet = (sheets: readonly Sheet[]): string =>
   [
     "/* Written by scripts/build.ts: every widget, for a page that shows them all. An app loads only those it uses. */",
     ...[PARENT, ...sheets.map(({ name }) => name).filter((name) => name !== PARENT)]
       .sort((a, b) => Number(b === PARENT) - Number(a === PARENT) || Number(b.includes("/")) - Number(a.includes("/")))
-      .map((name) => `@import "../dist/${name}.css";`),
+      .map((name) => `@import "../${name}.css";`),
     "",
   ].join("\n");
 
@@ -172,6 +181,10 @@ export function missingFrom(abouts: ReadonlyMap<string, About>, widgets: readonl
       missing.push(`about/${name}.ts: is missing, so nobody can change the widget in the generator`);
       continue;
     }
+    const { design } = about;
+    const first = design && abouts.get(design.of);
+    if (design && (!first || first.design || first.group !== about.group || !name.startsWith(`${design.of}-`)))
+      missing.push(`about/${name}.ts: a design of "${design.of}" is named after it and stands in its group`);
     if (!about.html.includes(`widget-${name}`)) missing.push(`about/${name}.ts: the sample is another widget`);
     // The sample shows a setting without offering it, so it doesn't count.
     const said = JSON.stringify({ ...about, html: "" });
@@ -210,9 +223,14 @@ export function readWidgets(sheets: readonly Sheet[]): { widgets: Widget[]; shar
 
 export const readSheets = (): Sheet[] => [...sheetsIn("."), ...sheetsIn("materials")];
 
+/** The drawings every part of Abgin shares, such as the check: `/* @include check {selector} *\/`. */
+const drawing = (name: string): string => readFileSync(join(ROOT, "../css/src/shared", `${name}.css`), "utf8");
+
 /** A stylesheet as it ships. */
-export const builtCss = ({ name, css }: Sheet): string =>
-  lower(`${LAYERS}\n\n${css.replace(/:--([a-z]+)\b/g, (_, style: string) => within(style))}`, `${name}.css`);
+export const builtCss = ({ name, css }: Sheet): string => {
+  const whole = include(css, `widget-${name}`, drawing);
+  return lower(`${LAYERS}\n\n${whole.replace(/:--([a-z]+)\b/g, (_, style: string) => within(style))}`, `${name}.css`);
+};
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sheets = readSheets();
@@ -220,18 +238,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { widgets, shared } = readWidgets(sheets);
   const problems = [...problemsOf(sheets), ...missingFrom(abouts, widgets, shared)];
   if (problems.length) throw new Error(`@abgin/widgets:\n- ${problems.join("\n- ")}`);
-  for (const [file, text] of [
-    ["index.ts", aboutIndex(abouts)],
-    ["index.css", aboutSheet(sheets)],
-  ] as const) {
-    const path = join(ABOUT, file);
-    if (!existsSync(path) || readFileSync(path, "utf8") !== text) writeFileSync(path, text);
-  }
+  const index = join(ABOUT, "index.ts");
+  if (!existsSync(index) || readFileSync(index, "utf8") !== aboutIndex(abouts))
+    writeFileSync(index, aboutIndex(abouts));
   // Only the stylesheets: the scripts beside them are TypeScript's, which writes them again only when they changed.
   for (const folder of [DIST, join(DIST, "materials")])
     if (existsSync(folder))
       for (const file of readdirSync(folder)) if (file.endsWith(".css")) rmSync(join(folder, file));
-  mkdirSync(join(DIST, "materials"), { recursive: true });
+  for (const folder of ["materials", "about"]) mkdirSync(join(DIST, folder), { recursive: true });
   for (const sheet of sheets) writeFileSync(join(DIST, `${sheet.name}.css`), builtCss(sheet));
+  writeFileSync(join(DIST, "about", "all.css"), aboutSheet(sheets));
   console.log(`@abgin/widgets: ${String(sheets.length)} stylesheets.`);
 }

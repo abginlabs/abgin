@@ -1,0 +1,137 @@
+/* Watch list: a few things that go up and down, each with its line, its value and its change. As many rows show as fit.
+   Large adds the title.
+
+   A change is a word with its sign, +8.2%, and gets widget-up or widget-down for its color and its little arrow. A row may
+   set --ab-chart-color for its line. */
+@layer abgin.components {
+  .widget-trend-watch {
+    .widget-rows > * {
+      --ab-private-go: var(--ab-color-success);
+      display: grid;
+      grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr) minmax(4.25rem, 0.7fr);
+      align-content: center;
+      column-gap: var(--ab-gap-group);
+      min-block-size: 2.25rem;
+      line-height: var(--ab-leading-tight);
+    }
+
+    .widget-rows > * + * {
+      border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+    }
+
+    .widget-rows > :has(.widget-down) {
+      --ab-private-go: var(--ab-color-error);
+    }
+
+    /* On a color, up is a fresh green and down a warm red, light on a dark widget and dark on a light one. */
+    &[data-theme="tint"] .widget-rows > * {
+      --ab-private-go: oklch(from var(--ab-widget-tone) clamp(0.4, (0.64 - l) * 999, 0.84) 0.16 150);
+      --ab-private-go-part: 25%;
+    }
+
+    &[data-theme="tint"] .widget-rows > :has(.widget-down) {
+      --ab-private-go: oklch(from var(--ab-widget-tone) clamp(0.4, (0.64 - l) * 999, 0.8) 0.13 25);
+    }
+
+    .widget-rows :is(b, span, small) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows span {
+      grid-area: 2 / 1;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    .widget-rows .chart {
+      --ab-chart-height: 1.75rem;
+      --ab-chart-color: var(--ab-private-go);
+      grid-area: 1 / 2 / 3;
+      align-self: center;
+    }
+
+    /* The value and its change. */
+    .widget-rows > * > b:last-of-type {
+      grid-area: 1 / 3;
+      text-align: end;
+    }
+
+    .widget-rows small {
+      grid-area: 2 / 3;
+      color: color-mix(in oklab, var(--ab-private-go) var(--ab-private-go-part, 55%), var(--ab-color-base-content));
+      font-size: var(--ab-text-xs);
+      font-weight: var(--ab-weight-medium);
+      text-align: end;
+      unicode-bidi: plaintext;
+    }
+
+    /* @include change {.widget-rows small::before} */
+    .widget-rows small::before {
+      content: "";
+      display: inline-block;
+      inline-size: 0.6em;
+      block-size: 0.5em;
+      margin-inline-end: var(--ab-gap-tight);
+    }
+
+    .widget-rows .widget-down::before {
+      scale: 1 -1;
+    }
+
+    &[data-state="loading"] .chart {
+      visibility: hidden;
+    }
+
+    /* The title shows in large. In the other sizes a screen reader reads it. */
+    @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+      &:not([data-state="empty"], [data-state="error"]) .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    /* Small: the name, the value and its change. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows > * {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: var(--ab-gap-tight);
+      }
+
+      .widget-rows .chart {
+        display: none;
+      }
+
+      .widget-rows span {
+        display: none;
+      }
+
+      .widget-rows b:first-child {
+        grid-row: 1 / 3;
+        align-self: center;
+      }
+
+      .widget-rows > * > b:last-of-type {
+        grid-column: 2;
+      }
+
+      .widget-rows small {
+        grid-column: 2;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows > * {
+        min-block-size: 3rem;
+      }
+    }
+  }
+}

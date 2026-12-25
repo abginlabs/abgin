@@ -1,0 +1,180 @@
+/* Way: a goal with five stops. A stop is ticked when you have passed it, and the line runs on to where you are.
+
+   On the widget:
+     --ab-goal-share   how far, from 0 to 1
+   and to change it:
+     --ab-goal-color, --ab-goal-ink   the line and the stops behind you, and the tick on them */
+@layer abgin.components {
+  .widget-goal-way {
+    --ab-private-way-color: var(--ab-goal-color, var(--ab-color-primary));
+    --ab-private-way-rest: color-mix(in oklab, var(--ab-color-base-content) 18%, var(--ab-color-base-100));
+
+    .widget-value {
+      font-size: clamp(1.75rem, 8cqi, 2.25rem);
+    }
+
+    .widget-value small {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-sm);
+      font-weight: var(--ab-weight-medium);
+      letter-spacing: 0;
+    }
+
+    .widget-note {
+      margin: 0;
+    }
+
+    .widget-way {
+      --ab-private-way-stop: 1.75rem;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      margin-block: auto;
+      padding: 0;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      list-style: none;
+    }
+
+    /* The line, from the middle of the first stop to the middle of the last. */
+    .widget-way::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--ab-private-way-stop) / 2 - 0.1875rem) calc(var(--ab-private-way-stop) / 2) auto;
+      block-size: 0.375rem;
+      background: linear-gradient(
+        calc(90deg * var(--ab-direction-sign)),
+        var(--ab-private-way-color) calc(100% * clamp(0, var(--ab-goal-share, 0), 1)),
+        var(--ab-private-way-rest) 0
+      );
+    }
+
+    .widget-way > li {
+      /* 1 when this stop is behind you, 0 when it is still to come. */
+      --ab-private-way-on: clamp(0, (var(--ab-goal-share, 0) - var(--ab-private-way-at, 0)) * 9999 + 1, 1);
+      position: relative;
+      display: grid;
+      grid-template-columns: 100%;
+      justify-items: center;
+      gap: var(--ab-gap-tight);
+      inline-size: var(--ab-private-way-stop);
+    }
+
+    .widget-way > :nth-child(2) {
+      --ab-private-way-at: 0.25;
+    }
+
+    .widget-way > :nth-child(3) {
+      --ab-private-way-at: 0.5;
+    }
+
+    .widget-way > :nth-child(4) {
+      --ab-private-way-at: 0.75;
+    }
+
+    .widget-way > :nth-child(5) {
+      --ab-private-way-at: 1;
+    }
+
+    .widget-way > li::before {
+      content: "";
+      box-sizing: border-box;
+      inline-size: var(--ab-private-way-stop);
+      block-size: var(--ab-private-way-stop);
+      border: 0.1875rem solid
+        color-mix(
+          in oklab,
+          var(--ab-private-way-color) calc(var(--ab-private-way-on) * 100%),
+          var(--ab-private-way-rest)
+        );
+      border-radius: var(--ab-radius-pill);
+      background: color-mix(
+        in oklab,
+        var(--ab-private-way-color) calc(var(--ab-private-way-on) * 100%),
+        var(--ab-color-base-100)
+      );
+    }
+
+    /* @include check {.widget-way > li::after} */
+    .widget-way > li::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      block-size: var(--ab-private-way-stop);
+      background: var(--ab-goal-ink, var(--ab-color-primary-content));
+      mask-size: 50%;
+      opacity: var(--ab-private-way-on);
+    }
+
+    @media (forced-colors: active) {
+      .widget-way::before,
+      .widget-way > li::before {
+        border-color: CanvasText;
+      }
+
+      .widget-way > li::after {
+        background: CanvasText;
+      }
+    }
+
+    &[data-state="loading"] .widget-way > li {
+      visibility: hidden;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-way {
+        --ab-private-way-stop: 1.25rem;
+        margin-block: auto 0;
+      }
+
+      /* Room for the first, the middle and the last name. */
+      .widget-way > :nth-child(even) {
+        color: transparent;
+      }
+
+      .widget-way > :last-child {
+        justify-items: end;
+      }
+
+      .widget-note {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: auto 1fr auto / minmax(0, 1fr) auto;
+        align-items: baseline;
+      }
+
+      .widget-value {
+        grid-area: 1 / 2;
+        font-size: var(--ab-text-lg);
+        letter-spacing: -0.01em;
+      }
+
+      .widget-way {
+        grid-area: 2 / 1 / 3 / 3;
+        align-self: center;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-way {
+        --ab-private-way-stop: 2.5rem;
+        font-size: var(--ab-text-sm);
+      }
+
+      .widget-value {
+        font-size: 3.5rem;
+      }
+
+      .widget-value small {
+        font-size: var(--ab-text-lg);
+      }
+    }
+  }
+}

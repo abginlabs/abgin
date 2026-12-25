@@ -590,6 +590,22 @@ const entry = (fixture: string): number =>
     .get(fixture)
     ?.js.filter((c) => c.kind === "entry")
     .reduce((a, c) => a + c.brotli, 0) ?? 0;
+/**
+ * What each widget and each design adds to the parent. An app loads the few it uses, so the largest one has a budget and
+ * not all of them together: a package with twice as many costs a page nothing.
+ */
+const widgetSizes: { name: string; brotli: number }[] = [];
+for (const file of readdirSync(join(ROOT, "packages", "widgets", "dist"))) {
+  if (!file.endsWith(".css") || file === "base.css") continue;
+  const name = file.slice(0, -4);
+  const entryFile = join(BUILD, "widget.css");
+  writeFileSync(entryFile, `@import "@abgin/widgets/base.css";\n@import "@abgin/widgets/${file}";\n`);
+  const { sizes, code } = await buildCss(`widget-${name}`, entryFile);
+  if (GLASS_RULES.test(code)) distributionViolations.push(`widgets: ${file} contains glass rules`);
+  widgetSizes.push({ name, brotli: sizes.brotli - cssBrotli("widgets-base") });
+}
+widgetSizes.sort((a, b) => b.brotli - a.brotli);
+
 const measured: Record<string, number> = {
   "css-empty": cssBrotli("empty"),
   "css-button": cssBrotli("button") - cssBrotli("empty"),
@@ -662,10 +678,11 @@ const measured: Record<string, number> = {
   "css-move": cssBrotli("move-css"),
   "css-move-window": cssBrotli("move-window-css"),
   "move-all": jsBrotli("move-all") + cssBrotli("move-all"),
-  // @abgin/widgets: the parent, what one widget that only shows adds to it, and every widget with its script.
+  // @abgin/widgets: the parent, what one widget that only shows adds to it, the largest widget, and all scripts.
   "css-widgets-base": cssBrotli("widgets-base"),
   "css-widgets-number": cssBrotli("widgets-number") - cssBrotli("widgets-base"),
-  "widgets-all": cssBrotli("widgets-all") + jsBrotli("widgets-all"),
+  "css-widgets-largest": widgetSizes[0]?.brotli ?? 0,
+  "js-widgets": jsBrotli("widgets-scripts"),
 };
 const budgetFile = JSON.parse(readFileSync(BUDGETS, "utf8")) as BudgetFile;
 if (process.argv.includes("--accept"))
@@ -688,6 +705,7 @@ const report = {
   applications: applicationSizes,
   distribution: { standalone: standalone.files, tailwind: tailwindSizes },
   styles: styleParts,
+  widgets: widgetSizes,
   measures: measured,
   budgets,
   standardOnlyFixtures: results.filter((r) => !GLASS_FIXTURES.has(r.name)).map((r) => r.name),
@@ -757,6 +775,10 @@ ${styleParts
       `| ${s.name} | ${kb(s.core)} | ${s.fixedCore === null ? "-" : kb(s.fixedCore)} | ${String(Object.keys(s.slices).length)} | ${s.largestSlice ? `${s.largestSlice.component} ${kb(s.largestSlice.brotli)}` : "-"} | ${kb(Object.values(s.slices).reduce((x, y) => x + y, 0))} |`,
   )
   .join("\n")}
+
+Widgets: what each one adds to the parent (Brotli), the largest first. An app loads only those it uses.
+
+${widgetSizes.map(({ name, brotli }) => `${name} ${kb(brotli)}`).join(", ")}.
 
 | Fixture | Output | Minified | gzip | Brotli | Modules |
 |---|---|---|---|---|---|

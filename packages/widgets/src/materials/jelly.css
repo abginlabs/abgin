@@ -5,7 +5,7 @@
     /* Quiet enough to stay inside sRGB: outside it, Chrome can draw stray green dots along a rounded edge. */
     --ab-private-jelly-deep: oklch(from var(--ab-widget-tone) calc(l - 0.17) calc(c * 0.7) h);
     --ab-private-jelly-lit: oklch(from var(--ab-widget-tone-2) calc(l + (1 - l) * 0.5) min(c * 0.4, 0.05) h);
-    --ab-private-jelly-bubble: oklch(100% 0 0 / 0.4);
+    --ab-private-jelly-bubble: var(--ab-private-widget-bubble, oklch(100% 0 0 / 0.4));
     --ab-widget-gloss:
       radial-gradient(9px 4.5px at 27px 11px, oklch(100% 0 0 / 0.95) 40%, transparent),
       radial-gradient(farthest-side at 50% 0, oklch(100% 0 0 / 0.7), oklch(100% 0 0 / 0.3) 74%, transparent) 50% 4px /

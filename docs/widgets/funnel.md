@@ -33,3 +33,15 @@ Three to five steps read best.
 | `--ab-funnel-share` | A row | How wide the band is: its share of the first step, from `0` to `1` |
 | `--ab-funnel-next` | A row | The share of the step after it, so the band leans in to it. Leave it out on the last row |
 | `--ab-funnel-color` | The widget | The color. Each step is a little quieter than the one before |
+
+## Designs
+
+The same widget, drawn in other ways. Each design has a class and a small stylesheet of its own, in place of
+`widget-funnel` and `funnel.css`. Its name leads to its HTML.
+
+| Design | Class | What it shows |
+|---|---|---|
+| [Flow](../../packages/widgets/about/funnel-flow.ts) | `widget-funnel-flow` | People as a river that gets narrower at each step |
+| [Stairs](../../packages/widgets/about/funnel-stairs.ts) | `widget-funnel-stairs` | How many are left at each step, and how many went |
+
+Both take the same HTML and the same variables as the funnel.

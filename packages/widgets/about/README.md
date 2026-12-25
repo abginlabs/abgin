@@ -32,20 +32,39 @@ From the sample the generator makes, without a word from you:
 
 Only what the widget has of its own needs a line:
 
-| Key       | What it says                                                                                                                |
-| --------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `names`   | A better name for a field, by its selector: `{ "li > b": "Number" }`                                                        |
-| `show`    | A part people may leave out: `{ "li > meter": "Bars" }`                                                                     |
-| `options` | A setting of the whole widget                                                                                               |
-| `rows`    | A setting of one row                                                                                                        |
-| `follow`  | A bar that follows the number beside it: `{ in: "li", read: "b", to: "meter", by: "sum" }`, or by `first`, `percent`, `scale` |
-| `written` | What the widget's script writes, so nobody is asked for it                                                                  |
-| `twins`   | Things in the same order as the rows, such as the ring of each row                                                          |
-| `icons`   | Icons that fit this widget best, shown before all the others                                                                |
+| Key       | What it says                                                                                    |
+| --------- | ----------------------------------------------------------------------------------------------- |
+| `design`  | It is another design of a widget, and its name: `{ of: "gauge", name: "Needle" }`               |
+| `names`   | A better name for a field, by its selector: `{ "li > b": "Number" }`                            |
+| `show`    | A part people may leave out: `{ "li > meter": "Bars" }`                                         |
+| `options` | A setting of the whole widget                                                                   |
+| `rows`    | A setting of one row                                                                            |
+| `most`    | How many rows or numbers it has room for                                                        |
+| `follow`  | A bar that follows the number beside it: `{ in: "li", read: "b", to: "meter", by: "sum" }`      |
+| `written` | What the widget's script, a chart or `follow` writes, so nobody is asked for it                 |
+| `without` | Settings of an Abgin part that do nothing here, by their label: `["Corners"]`                   |
+| `twins`   | Things in the same order as the rows, such as the ring of each row                              |
+| `icons`   | Icons that fit this widget best, shown before all the others                                    |
 
 A setting has a `label`, what it is (`as`), and where it is kept: `set` for a CSS variable, `attr` for an attribute,
 `class` for one of several classes, `has` for one class. `types.ts` has every key with a line about it.
 
-The build (`pnpm --filter @abgin/widgets run build`) writes `index.ts` and `index.css` from the files here. It stops when a widget has
-no file, or when its CSS or script reads a setting that the file does not offer, so nothing is forgotten. The package on
-npm does not contain this folder.
+What follows a number can count it in several ways, in `by`: its `percent`, its share of the `first` one, of the biggest
+(`most`) or of all together (`sum`), the `number` as it is, how many `letters` it has, or two ends on one `scale`. It
+goes `to` a meter, a variable of the row, or the row's `twin`. A variable with a `#` is kept on the list, with the place
+of the row for the `#`: `--ab-breakdown-#`.
+
+A chart whose marks the page writes itself, such as candles, is one option `as: "marks"`: `marks` names the numbers of a
+mark, and `ends` says how far the scale goes.
+
+A design has the group of its widget and a title of its own, for the search. When people change from one design to
+another, the generator takes the title, the value, the note, the rows and the numbers of a chart along, as far as both
+have them. So give the same thing the same class in every design.
+
+The build (`pnpm --filter @abgin/widgets run build`) writes `index.ts` from the files here. It stops when a widget has no
+file, when its CSS or script reads a setting that the file does not offer, or when a design doesn't belong to a widget,
+so nothing is forgotten.
+
+The package has all of it as `@abgin/widgets/about`, for tools that show or edit widgets: `ABOUTS`, and the types. The
+stylesheets of all widgets together are in `@abgin/widgets/about/all.css`. An app needs neither, and pays nothing for
+them.

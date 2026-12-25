@@ -29,6 +29,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./about": {
+      "types": "./dist/about/index.d.ts",
+      "default": "./dist/about/index.js"
+    },
     "./analog-clock": {
       "types": "./dist/analog-clock.d.ts",
       "default": "./dist/analog-clock.js"
@@ -59,7 +63,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node scripts/build.ts && tsc -b"
+    "build": "node scripts/build.ts && tsc -b . about"
   },
   "dependencies": {
     "@abgin/core": "workspace:*"

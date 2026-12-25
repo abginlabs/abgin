@@ -1,0 +1,96 @@
+/* Ticks: a value on a ring of small lines, like a thermostat, with the value in the middle. The ring is Abgin's
+   meter-circle, and the HTML is that of the gauge.
+
+   To change it, set on the widget:
+     --ab-gauge-ring   how big the ring is */
+@layer abgin.components {
+  .widget-gauge-ticks {
+    .widget-ring {
+      --ab-private-ticks-ring: var(
+        --ab-gauge-ring,
+        calc(100cqmin - 2 * var(--ab-inset) - 1.75rem - 1.5 * var(--ab-widget-lip, 0px))
+      );
+      display: grid;
+      place-items: center;
+      margin: auto;
+    }
+
+    /* 41 lines on three quarters of a turn, one each 6.75 degrees, open at the foot. */
+    .widget-ring > .meter {
+      --ab-private-ticks-turn: calc(clamp(0, var(--ab-meter-value), 1) * 270deg + 3.4deg);
+      --ab-meter-ring: var(--ab-private-ticks-ring);
+      grid-area: 1 / 1;
+      margin-block-end: calc(var(--ab-private-ticks-ring) * -0.08);
+      background: conic-gradient(
+        from -138.4deg,
+        var(--ab-meter-color) var(--ab-private-ticks-turn),
+        color-mix(in oklab, var(--ab-color-base-content) 20%, var(--ab-color-base-100)) 0
+      );
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='45' fill='none' stroke='%23000' stroke-width='10' pathLength='160' stroke-dasharray='1.3 1.7' transform='rotate(99.79)'/%3E%3C/svg%3E")
+          center / 100%,
+        conic-gradient(from -138.4deg, oklch(0% 0 0) 276.8deg, transparent 0);
+      mask-composite: intersect;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .widget-ring > .widget-value {
+      grid-area: 1 / 1;
+      font-size: calc(var(--ab-private-ticks-ring) * 0.22);
+      letter-spacing: -0.02em;
+    }
+
+    @media (forced-colors: active) {
+      .widget-ring > .meter {
+        background: conic-gradient(from -138.4deg, Highlight var(--ab-private-ticks-turn), GrayText 0);
+      }
+    }
+
+    &[data-state="loading"] .meter {
+      --ab-meter-value: 0 !important;
+    }
+
+    /* Medium: the ring, and the words beside it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: 1fr auto auto 1fr / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-section);
+      }
+
+      .widget-ring {
+        --ab-private-ticks-ring: var(
+          --ab-gauge-ring,
+          calc(100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px))
+        );
+        grid-area: 1 / 1 / -1;
+      }
+
+      .widget-ring > .meter {
+        margin: 0;
+      }
+
+      .widget-title {
+        grid-area: 2 / 2;
+      }
+
+      .widget-note {
+        grid-area: 3 / 2;
+        margin: 0;
+      }
+    }
+
+    /* Large: the ring in the middle, the note at the foot. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-ring {
+        --ab-private-ticks-ring: var(--ab-gauge-ring, calc(100cqmin - 8.5rem - 1.5 * var(--ab-widget-lip, 0px)));
+      }
+
+      .widget-note {
+        justify-content: center;
+        margin: 0;
+      }
+    }
+  }
+}

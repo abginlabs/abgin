@@ -1,0 +1,6 @@
+/* The arrow beside a change, such as +12%: a small triangle in the color of the text. The part gives it its size. It
+   points up; for down, the part turns it over with scale: 1 -1. */
+.CLASS {
+  background: currentcolor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}

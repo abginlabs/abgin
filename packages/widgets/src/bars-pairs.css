@@ -1,0 +1,82 @@
+/* Pairs: each value beside the one before it, such as this year beside the last. They are bars of Abgin's chart, written
+   by the page, and need no script.
+
+   The chart sets the top of the scale:
+     --ab-chart-max
+   and each pair its two values:
+     --ab-chart-value, --ab-bars-before
+   On the widget:
+     --ab-bars-color, --ab-bars-before-color */
+@layer abgin.components {
+  .widget-bars-pairs {
+    --ab-private-pairs-now: var(--ab-bars-color, var(--ab-color-primary));
+    --ab-private-pairs-before: var(
+      --ab-bars-before-color,
+      color-mix(in oklab, var(--ab-color-primary) 42%, var(--ab-color-base-100))
+    );
+
+    .chart-legend {
+      flex: none;
+      font-size: var(--ab-text-xs);
+    }
+
+    .chart-legend > ::before {
+      background: var(--ab-private-pairs-now);
+    }
+
+    .chart-legend > :nth-child(2)::before {
+      background: var(--ab-private-pairs-before);
+    }
+
+    .chart {
+      --ab-chart-radius: 0.25rem;
+      --ab-chart-color: var(--ab-private-pairs-now);
+    }
+
+    .chart > i::before,
+    .chart > i::after {
+      inline-size: min(38%, var(--ab-chart-bar) / 2);
+    }
+
+    /* The older one stands first, and the two are 2px apart. */
+    .chart > i::before {
+      content: "";
+      position: absolute;
+      inset-block-end: calc(var(--ab-chart-names) * 1.375rem);
+      inset-inline-end: calc(50% + 1px);
+      block-size: calc((100% - var(--ab-chart-names) * 1.375rem) * var(--ab-bars-before, 0) / var(--ab-chart-max));
+      border-radius: var(--ab-chart-radius) var(--ab-chart-radius) 0 0;
+      background: var(--ab-chart-face, none) var(--ab-private-pairs-before);
+      box-shadow: var(--ab-chart-depth, none);
+    }
+
+    .chart > i::after {
+      inset-inline: calc(50% + 1px) auto;
+      margin-inline: 0;
+    }
+
+    @media (forced-colors: active) {
+      .chart > i::before {
+        border: 1px solid CanvasText;
+        background: none;
+      }
+
+      .chart-legend > :nth-child(2)::before {
+        border: 1px solid CanvasText;
+        background: Canvas;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .chart {
+        --ab-chart-radius: 0.1875rem;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .chart-legend {
+        align-self: end;
+      }
+    }
+  }
+}

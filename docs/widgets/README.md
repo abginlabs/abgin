@@ -5,6 +5,9 @@ home screen. `@abgin/widgets` brings them to admin panels and web apps.
 
 > The package is new, and names may still change.
 
+There are 33 widgets. Eleven of them come in more than one design, 71 in all: a number can also be a counter on flaps, a
+trend can be candles, and a breakdown can be a donut. The page of each widget shows its designs.
+
 | Widget | What it shows | Needs from Abgin |
 |---|---|---|
 | [Number](number.md) | One value, how it changed, and where it comes from | `badge.css`, `meter.css` |
@@ -61,11 +64,12 @@ have, such as Tailwind's.
 
 ## Make one without writing code
 
-The [widget generator](../../apps/playground/widget-generator.html) in the playground (`pnpm run dev`) shows every widget
-as it is, and lets you change all of it: the words and the numbers, the size, the color, a gradient or a picture of your
-own, the material, the corners and the letters. **Surprise me** gives a new look at every press. Then **Copy the HTML**.
-Only what you changed is in it, and beside it stand the stylesheets and the script it needs. Paste the HTML of a widget
-you have, and you can go on from there.
+The [widget generator](../../apps/playground/widget-generator.html) in the playground (`pnpm run dev`) shows every
+widget as it is, and lets you change all of it: the words and the numbers, the size, the color, a gradient or a picture
+of your own, the material, the corners and the letters. Take another **design** of a widget, and your words, numbers and
+colors go along. **Surprise me** gives a new look at every press. Then **Copy the HTML**. Only what you changed is in
+it, and beside it stand the stylesheets and the script it needs. Paste the HTML of a widget you have, and you can go on
+from there.
 
 ## Load only what you use
 
@@ -224,6 +228,13 @@ again.
 
 That is all. The widgets page and the widget generator of the playground show it after the next build, and the browser
 tests look at it in every style, size and direction.
+
+**Another design of a widget** is named after it: `gauge-needle.css` for `widget-gauge-needle`, and `gauge-needle.ts` in
+`about` with `design: { of: "gauge", name: "Needle" }`. It is a widget of its own and stands in for the first design, so
+nobody loads both. The generator shows it as a choice of the gauge, and the website on the gauge's page. Name it in
+`docs/widgets/gauge.md`, with the settings that only it has.
+
+Each widget may add at most 1,200 bytes to the parent, compressed. `pnpm run size` lists what each one adds.
 
 The build refuses a stylesheet that imports another one, names another widget, or has a rule that doesn't start at
 `.widget-NAME`, and a parent that names a widget. That is what keeps an app's bundle as small with 200 widgets as with

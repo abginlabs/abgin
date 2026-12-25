@@ -1,0 +1,170 @@
+/* Stairs: how many are left at each step, and how many went. A step stands before the shade of the one before it, with the
+   loss over it. The HTML is that of the funnel. Small keeps the stairs, with the first and the last number.
+
+   A row sets:
+     --ab-funnel-share   the share of the first step, from 0 to 1
+     --ab-funnel-next    the share of the step after it: the loss is counted from it
+   and the widget may set:
+     --ab-funnel-color   the color of the stairs */
+@layer abgin.components {
+  .widget-funnel-stairs {
+    .widget-rows {
+      --ab-private-stairs-gap: var(--ab-gap-related);
+      --ab-private-stairs-radius: min(var(--ab-radius-indicator), 0.375rem);
+      /* The room for the loss over a step, and for the words under it. */
+      --ab-private-stairs-head: 1.125rem;
+      --ab-private-stairs-foot: 2.5rem;
+      display: grid;
+      grid-template: minmax(0, 1fr) / none;
+      align-content: stretch;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      column-gap: var(--ab-private-stairs-gap);
+      margin: 0;
+      padding: 0;
+    }
+
+    .widget-rows > * {
+      --ab-private-stairs-plot: (100% - var(--ab-private-stairs-head) - var(--ab-private-stairs-foot));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      inline-size: auto;
+      min-block-size: 0;
+      max-block-size: none;
+      font-size: max(0.8125rem, var(--ab-text-min));
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .widget-rows > :first-child {
+      --ab-private-stairs-plot: (100% - var(--ab-private-stairs-foot));
+    }
+
+    .widget-rows :is(span, b) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .widget-rows b {
+      order: 1;
+      font-size: var(--ab-text-md);
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows span {
+      order: 2;
+      color: var(--ab-widget-quiet);
+    }
+
+    .widget-rows i,
+    .widget-rows > :not(:last-child)::after {
+      position: absolute;
+      inset-block-end: var(--ab-private-stairs-foot);
+      border-radius: var(--ab-private-stairs-radius) var(--ab-private-stairs-radius) 0 0;
+    }
+
+    .widget-rows i {
+      inset-inline: 0;
+      z-index: 1;
+      block-size: max(3px, var(--ab-private-stairs-plot) * var(--ab-funnel-share, 1));
+      background: var(--ab-funnel-color, var(--ab-color-primary));
+    }
+
+    /* In the place of the next step: as high as this one. */
+    .widget-rows > :not(:last-child)::after {
+      content: "";
+      inset-inline-start: calc(100% + var(--ab-private-stairs-gap));
+      inline-size: 100%;
+      block-size: calc(
+        (100% - var(--ab-private-stairs-head) - var(--ab-private-stairs-foot)) * var(--ab-funnel-share, 1)
+      );
+      background: color-mix(in oklab, var(--ab-color-base-content) 13%, transparent);
+    }
+
+    .widget-rows > :not(:last-child)::before {
+      --ab-private-stairs-loss: calc(100 - 100 * var(--ab-funnel-next, 0) / max(var(--ab-funnel-share, 1), 0.001));
+      content: "\2212" counter(ab-stairs) "%";
+      counter-reset: ab-stairs var(--ab-private-stairs-loss);
+      position: absolute;
+      inset-inline-start: calc(100% + var(--ab-private-stairs-gap));
+      inset-block-end: calc(
+        var(--ab-private-stairs-foot) + 0.125rem +
+          (100% - var(--ab-private-stairs-head) - var(--ab-private-stairs-foot)) * var(--ab-funnel-share, 1)
+      );
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: plaintext;
+    }
+
+    &[data-state="loading"] .widget-rows > ::before,
+    &[data-state="loading"] .widget-rows > ::after {
+      visibility: hidden;
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows i {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+
+      .widget-rows > :not(:last-child)::after {
+        border: 1px solid CanvasText;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body > .widget-detail {
+        --ab-private-stairs-gap: var(--ab-gap-tight);
+        --ab-private-stairs-head: 0px;
+        --ab-private-stairs-foot: 1.125rem;
+        display: grid;
+        margin-block-start: var(--ab-gap-tight);
+      }
+
+      .widget-note,
+      .widget-rows span,
+      .widget-rows > ::before {
+        display: none;
+      }
+
+      .widget-rows b {
+        overflow: visible;
+        font-size: max(0.6875rem, var(--ab-text-min));
+      }
+
+      .widget-rows > :last-child {
+        align-items: flex-end;
+      }
+
+      .widget-rows > :not(:first-child, :last-child) b {
+        visibility: hidden;
+      }
+    }
+
+    /* Medium: the value across from the title, and the stairs on the whole width. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+        row-gap: var(--ab-gap-related);
+      }
+
+      .widget-body > .widget-value {
+        grid-area: 1 / 2;
+        align-self: center;
+        font-size: var(--ab-text-lg);
+        letter-spacing: -0.01em;
+      }
+
+      .widget-body > .widget-note {
+        display: none;
+      }
+
+      .widget-body > .widget-detail {
+        grid-area: 2 / 1 / auto / 3;
+      }
+    }
+  }
+}
