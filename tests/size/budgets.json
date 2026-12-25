@@ -833,8 +833,8 @@
     },
     "css-all": {
       "what": "Complete CSS, standard and glass lite",
-      "budget": 28050,
-      "accepted": 28015
+      "budget": 28150,
+      "accepted": 28103
     },
     "js-core": {
       "what": "@abgin/core: the configuration module",

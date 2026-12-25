@@ -20,6 +20,13 @@ Small mistakes that came up while the documentation was written. Nothing is rena
 - Bent glass came late while a page scrolled, and joined buttons lost their glass. It is now ready one screen before you
   reach it, keeps its drawing when you scroll back, and stays on its buttons. On the first load it fades in over the
   plain look instead of jumping, and it is prepared while the photo loads.
+- A theme's own `muted` and `border-strong` did nothing on a page that also loads the Glass stylesheet. Now only Glass
+  works them out itself. The same for the quiet text of Skeuo, Clay and Jelly when `glass.css` loads after them.
+- A theme with a field look took the material of a style around its region: Skeuo's gray fields in a Clay region.
+- A theme made with `createTheme` kept the light scheme's share of the text color in dark mode, so its colored text,
+  toggles and tabs were mixed a little wrong there.
+- The quiet text and strong lines of a Standard region inside Neumorphism or Jelly were still mixed from the colors of that
+  style.
 - Colors you could hardly see. Icons and big text in `neutral` and `warning`, the line of `divider-neutral` and the edge
   of `card-neutral` show on a light page. In dark Clay, Jelly and Skeuo, timeline icons, page dots, the stripes of toasts
   and the check of a list keep their color. Colored list icons can be read in Skeuo. Icons, checks and big text reach

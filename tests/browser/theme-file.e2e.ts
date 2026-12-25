@@ -90,3 +90,66 @@ test("a theme put on the page keeps its dark colors where a build lowered light-
   expect(asShipped?.[0]).toMatch(/^dark /);
   expect(lowered).toEqual(asShipped);
 });
+
+test("a theme keeps its own quiet text and lines beside the Glass stylesheet, and so does a style", async ({
+  page,
+}) => {
+  const region = (id: string, attributes: string): string =>
+    `<div ${attributes}><p id="${id}" style="color: var(--ab-color-muted); border: 1px solid var(--ab-color-border-strong)">Quiet</p></div>`;
+  const body =
+    region("plain", 'data-theme="brand"') +
+    region("skeuo", 'data-style="skeuo" data-theme="light"') +
+    region("glass", 'data-style="glass" data-theme="light"') +
+    `<div data-style="glass" data-theme="light">${region("inside", 'data-style="standard"')}</div>` +
+    region("light", 'data-theme="light"');
+  const colors = async (sheets: string[]): Promise<Record<string, string>> => {
+    await open(page, sheets, body);
+    expect(
+      await apply(page, {
+        name: "brand",
+        extends: "light",
+        light: { muted: "oklch(45% 0.12 20)", "border-strong": "oklch(55% 0.14 20)" },
+      }),
+    ).toBe("applied");
+    return page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll("p")].map((p) => {
+          const style = getComputedStyle(p);
+          return [p.id, `${style.color} ${style.borderTopColor}`];
+        }),
+      ),
+    );
+  };
+  const skeuo = "/packages/styles/dist/skeuo.css";
+  const glass = "/packages/styles/dist/glass.css";
+  const without = await colors([CSS.standard, skeuo]);
+  expect(without["plain"]).toBe("oklch(0.45 0.12 20) oklch(0.55 0.14 20)");
+  const last = await colors([CSS.standard, skeuo, glass]);
+  const first = await colors([CSS.standard, glass, skeuo]);
+  for (const id of ["plain", "skeuo"]) {
+    expect(last[id], id).toBe(without[id]);
+    expect(first[id], id).toBe(without[id]);
+  }
+  // On glass both are stronger, and a Standard region in it has the ones of the page again.
+  expect(last["glass"]).not.toBe(last["light"]);
+  expect(last["inside"]).toBe(last["light"]);
+});
+
+test("the field look of a theme takes the material of its own region, not of a style around it", async ({ page }) => {
+  await open(
+    page,
+    [CSS.standard, "/packages/styles/dist/skeuo.css", "/packages/styles/dist/clay.css"],
+    `<div data-style="clay" data-theme="brand"><input class="input" id="alone" aria-label="Name"></div>
+     <div data-style="skeuo"><div data-style="clay" data-theme="brand"><input class="input" id="inside" aria-label="Name"></div></div>
+     <div data-style="skeuo"><div data-theme="brand"><input class="input" id="skeuo" aria-label="Name"></div></div>`,
+  );
+  expect(await apply(page, { name: "brand", extends: "light", field: "filled" })).toBe("applied");
+  const look = (id: string) =>
+    page.locator(`#${id}`).evaluate((input) => {
+      const { backgroundColor, backgroundImage, boxShadow, borderTopColor } = getComputedStyle(input);
+      return { backgroundColor, backgroundImage, boxShadow, borderTopColor };
+    });
+  const alone = await look("alone");
+  expect(await look("inside")).toEqual(alone);
+  expect(await look("skeuo")).not.toEqual(alone);
+});

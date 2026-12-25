@@ -243,7 +243,13 @@ export function resetOf(
   const everywhere: string[] = [];
   const unthemed: string[] = [];
   const problems: string[] = [];
-  for (const name of [...inherited].sort()) {
+  // Quiet text and lines are mixed from the text color and the page's fill, so they go back with those two. Their place
+  // in the list only decides how well the file packs: after the page's fills it is the smallest.
+  const mixed = ["--ab-color-base-100", "--ab-color-base-content"].some((name) => inherited.has(name));
+  const names = [...inherited].filter((name) => !mixed || !neutrals.has(name)).sort();
+  const place = names.findIndex((name) => name > "--ab-color-c");
+  if (mixed) names.splice(place < 0 ? names.length : place, 0, ...neutrals.keys());
+  for (const name of names) {
     if (name.startsWith("--ab-surface-") || !name.startsWith("--ab-") || dials.has(name)) continue;
     // Without a theme that sets the dial, the copy is not there either, and the dial is unset, as in Standard.
     if (name === "--ab-roundness") everywhere.push(`${name}: ${themed(name)};`);

@@ -6,6 +6,10 @@ export const release: Release = {
   fixed: [
     ["renderer", "Glass is ready before you scroll to it, and stays on its buttons."],
     ["renderer", "After the page loads, bent glass fades in instead of jumping in."],
+    ["themes", "A theme's own quiet text and lines also work on a page that loads Glass."],
+    ["themes", "In dark mode, colored text of a theme of your own no longer keeps a light setting."],
+    ["styles", "A Standard region inside Neumorphism or Jelly has its own quiet text and lines."],
+    ["themes", "A theme's field look wears the material of its own region."],
     ["icon display-text", "Neutral and warning are dark enough to see on a light page."],
     ["divider card", "The neutral line shows on a light page."],
     ["timeline steps", "What comes later has a dot you can see in every style."],

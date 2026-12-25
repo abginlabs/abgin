@@ -827,11 +827,13 @@ function oklchThemeCss(file: ThemeFile, data: TokenData, options: ThemeFileCssOp
   const dials = dialValues(flat).filter(([key, value]) => BUILT_IN_DIALS[key] !== value);
   const all = [...selectors.light, ...selectors.dark, ...selectors.auto].filter((s) => !s.startsWith(":root"));
   const scope = flat.default ? [":root", ...all] : all;
-  /** A region of one style in the theme, or the theme in it. */
+  /** A region of one style in the theme, or the theme in it: not on a region in there that has another style. */
   const within = (style: StyleName, list: readonly string[]): string[] =>
     list.flatMap((s) => {
       const at = `[data-style="${style}"]`;
-      return s.startsWith(":root") ? [`${s}${at}`, `${s} ${at}`] : [`${at}${s}`, `${at} ${s}`, `${s} ${at}`];
+      return s.startsWith(":root")
+        ? [`${s}${at}`, `${s} ${at}`]
+        : [`${at}${s}`, `${at} ${s}:not(:where([data-style]))`, `${s} ${at}`];
     });
   const fields = fieldRules(flat, options, scope, within, rule);
   const out: string[] = [
