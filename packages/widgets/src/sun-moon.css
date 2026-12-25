@@ -56,7 +56,9 @@
       position: relative;
       flex: 1 1 0;
       min-block-size: 0;
-      margin: calc(var(--ab-private-sun-disc) / 2) calc(var(--ab-private-sun-disc) / 2) 0;
+      /* The horizon starts and ends under the words, where every other row does. Only a sun that rises or sets reaches
+         out, by half of itself. */
+      margin: calc(var(--ab-private-sun-disc) / 2) 0 0;
       border-block-end: 1.5px solid color-mix(in oklab, currentcolor 45%, transparent);
       /* The sun goes the same way in every language. */
       direction: ltr;
@@ -130,17 +132,23 @@
       .widget-way {
         --ab-private-sun-disc: 1.75rem;
         grid-area: 1 / 2 / 4;
-        align-self: center;
+        align-self: end;
         max-block-size: 100%;
-        aspect-ratio: 2;
+        aspect-ratio: 1.8;
       }
     }
 
     @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
       .widget-way {
         --ab-private-sun-disc: 2rem;
-        flex-grow: 1.4;
+        flex-grow: 8;
         margin-block-end: var(--ab-gap-group);
+      }
+
+      /* Room for two rows at least. */
+      .widget-rows {
+        flex-basis: 4.75rem;
+        min-block-size: 4.75rem;
       }
     }
 

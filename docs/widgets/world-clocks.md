@@ -26,7 +26,8 @@ start(worldClocks);
 The script writes the time in `<time>`, and in the `<span>` how far the city is from the reader's own time: "+5:30", or
 "+13, tomorrow" if it is another day there. It puts `data-night` on a city from 18:00 to 6:00.
 
-Every size shows as many whole cities as fit, so put the most important first.
+Every size shows as many whole cities as fit, so put the most important first. Small has the names and the times
+alone.
 
 | Variable | Where | What it changes |
 |---|---|---|
