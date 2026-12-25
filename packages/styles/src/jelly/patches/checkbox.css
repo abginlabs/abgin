@@ -7,9 +7,15 @@
     --jl-height: 0.6;
     --ab-checkbox-bg: var(--jl-groove);
     --ab-radio-bg: var(--jl-groove);
-    /* Empty, the dent keeps a ring dark enough to find (3:1). */
+    /* Empty, the dent keeps a ring dark enough to find (3:1), in front of the light lip at its foot, which would hide it
+       there in Firefox. */
     --ab-checkbox-depth:
-      var(--jl-sink-sm), inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 80%, transparent);
+      inset 0 0 0 1.5px
+        light-dark(
+          color-mix(in oklab, var(--ab-color-muted) 80%, transparent),
+          color-mix(in oklab, var(--ab-color-muted) 40%, var(--ab-color-base-content))
+        ),
+      var(--jl-sink-sm);
     --ab-checkbox-origin: 50% 100%;
     --ab-checkbox-motion:
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
@@ -21,8 +27,15 @@
     --jl-height: 0.6;
     --ab-checkbox-bg: var(--jl-groove);
     --ab-radio-bg: var(--jl-groove);
-    /* Empty, the dent keeps a ring dark enough to find (3:1). */
-    --ab-radio-depth: var(--jl-sink-sm), inset 0 0 0 1.5px color-mix(in oklab, var(--ab-color-muted) 80%, transparent);
+    /* Empty, the dent keeps a ring dark enough to find (3:1), in front of the light lip at its foot, which would hide it
+       there in Firefox. */
+    --ab-radio-depth:
+      inset 0 0 0 1.5px
+        light-dark(
+          color-mix(in oklab, var(--ab-color-muted) 80%, transparent),
+          color-mix(in oklab, var(--ab-color-muted) 40%, var(--ab-color-base-content))
+        ),
+      var(--jl-sink-sm);
     --ab-radio-origin: 50% 100%;
     --ab-radio-motion:
       border-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard),
