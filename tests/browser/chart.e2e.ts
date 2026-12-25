@@ -135,6 +135,20 @@ test("a line goes through each number, and its marks lie on it", async ({ page }
   for (const distance of off) expect(distance).toBeLessThan(1);
 });
 
+test("a line with few numbers makes no page wider, in both directions", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  const wide = `<div class="chart chart-line chart-sm" data-values="5, 9" aria-label="Orders"></div>`;
+  await show(page, `<div dir="ltr">${wide}</div><div dir="rtl">${wide}</div>`);
+  expect(
+    await page.locator("html").evaluate((root) => {
+      root.scrollLeft = -500;
+      const left = root.scrollLeft;
+      root.scrollLeft = 500;
+      return [left, root.scrollLeft];
+    }),
+  ).toEqual([0, 0]);
+});
+
 test("a split bar gives each part its share, and its legend names them", async ({ page }) => {
   const parts = 'data-labels="Card, Cash, Other" data-format="percent"';
   await show(page, chart("chart-split chart-values", "0.5, 0.3, 0.2", parts));
