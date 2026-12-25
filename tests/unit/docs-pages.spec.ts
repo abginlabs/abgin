@@ -34,14 +34,30 @@ const shipped = classes.components;
 const standard = read(css, "standard.css");
 const stylesheet = (name: string) => read(css, "components", `${name}.css`);
 
-/** This one is known to the script of the tooltip only, so the list of Abgin's classes leaves it out. */
-const inScripts: Record<string, string[]> = { tooltip: ["tooltip-open"] };
+/** The first one is known to the script of the tooltip only, so the list of Abgin's classes leaves it out. */
+const inScripts: Record<string, string[]> = {
+  tooltip: ["tooltip-open"],
+  // The hour hand needs nothing that the others don't have, so this name has no style.
+  "widget-analog-clock": ["widget-hand-hour"],
+};
 /** Pages about something that isn't a component, and its stylesheet. */
 const wholeFiles: Record<string, string> = { text: "type", prose: "prose", background: "background" };
 const classesOfFile = (name: string) => [
   ...new Set(read(css, `${name}.css`).match(new RegExp(`(?<=\\.)${name}(?:-[a-z0-9-]+)?`, "g"))),
 ];
+/** The files of the widgets, by their name: the parent is `base`, and `gauge` is the one of `widget-gauge`. */
+const widgets = join(root, "packages", "widgets", "dist");
+const widgetFiles = new Map(
+  readdirSync(widgets)
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => [name.slice(0, -".css".length), read(widgets, name)]),
+);
+const classesOfWidget = (name: string) => [...new Set(widgetFiles.get(name)?.match(/(?<=\.)widget(?:-[a-z0-9-]+)?/g))];
+/** `gauge` for the page `widget-gauge`, and `base` for the one about all widgets. */
+const widgetOf = (id: string) => (id === "widgets" ? "base" : /^widget-(.+)/.exec(id)?.[1]);
+
 const everyClass = new Set([
+  ...[...widgetFiles.keys()].flatMap(classesOfWidget),
   ...Object.values(inScripts).flat(),
   ...Object.values(shipped).flatMap((component) => component.classes),
   ...classes.utilities,
@@ -62,8 +78,10 @@ const optionsOfCreate = new Set(["--template", "--style", "--color", "--force"])
 const extra = Object.entries(shipped).filter(([, { classes }]) =>
   classes.every((name) => !standard.includes(`.${name}`)),
 );
-const sheetsFor = (used: ReadonlySet<string>) =>
-  extra.filter(([, { classes }]) => classes.some((name) => used.has(name))).map(([component]) => component);
+const sheetsFor = (used: ReadonlySet<string>) => [
+  ...extra.filter(([, { classes }]) => classes.some((name) => used.has(name))).map(([component]) => component),
+  ...[...widgetFiles.keys()].filter((name) => used.has(`widget-${name}`)).map((name) => `widgets/${name}`),
+];
 
 /** A component, and the small ones that are told on its page. */
 const partsOf = (id: string) => [id, ...Object.keys(map.partOf).filter((small) => map.partOf[small] === id)];
@@ -77,6 +95,11 @@ describe("the pages", () => {
     const places = placesOf();
     expect([...pages.keys()].filter((id) => !places.includes(id) && id !== "start")).toEqual([]);
     expect(places).toEqual([...new Set(places)]);
+  });
+
+  it("are there for every widget", () => {
+    const names = [...widgetFiles.keys()].filter((name) => name !== "base");
+    expect(names.filter((name) => !pages.has(`widget-${name}`))).toEqual([]);
   });
 
   it("have a place only when they exist", () => {
@@ -136,6 +159,13 @@ describe.each([...pages])("the page of %s", (id, page) => {
     const styles = partsOf(id)
       .map((part) => (part in shipped ? stylesheet(part) : standard + read(css, "background.css")))
       .join("\n");
+    const widget = widgetOf(id);
+    const script = join(widgets, `${widget ?? ""}.js`);
+    const ofWidget = widget
+      ? (widgetFiles.get(widget) ?? "") +
+        (widget === "base" ? [...widgetFiles.values()].join("") : (widgetFiles.get("base") ?? "")) +
+        (existsSync(script) ? read(script) : "")
+      : "";
     const settings = [...all, ...rows.flatMap(({ settings = [] }) => settings)].map(
       // Three dots stand for many names that begin the same way.
       ([name]) => name.replace("…", ""),
@@ -144,6 +174,7 @@ describe.each([...pages])("the page of %s", (id, page) => {
       styles.includes(name) ||
       (id === "styles" && read(root, "packages", "styles", "dist", "glass.css").includes(name)) ||
       (id === "start" && optionsOfCreate.has(name)) ||
+      ofWidget.includes(name) ||
       scripts.has(name.replace(/^(?:data-|--)/, ""));
     expect(settings.filter((name) => /^(?:--|data-)/.test(name) && !known(name))).toEqual([]);
   });
@@ -197,6 +228,7 @@ describe.each([...pages].filter(([, { classes }]) => classes))("all classes of %
         ...(shipped[part]?.classes ?? []),
         ...(inScripts[part] ?? []),
         ...(wholeFiles[part] ? classesOfFile(wholeFiles[part]) : []),
+        ...classesOfWidget(widgetOf(part) ?? ""),
       ]),
     );
     const listed = (page.classes ?? []).flatMap(([, names]) => names.split(" "));

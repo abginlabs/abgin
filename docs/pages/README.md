@@ -10,6 +10,7 @@ here changes the website, and nothing has to be done there.
 | `map.json` | The sidebar: the groups, and the pages in them |
 | `index.json` | The version of every page. A tool writes it |
 | `kit/page.ts` | What a page can have, with a sentence about each part, and the lists of colors and sizes |
+| `kit/widget.ts` | The pages of the widgets, which are all told in the same way |
 | `kit/icons.json` | The drawings of the icons in the samples, from the free set of Hugeicons |
 | `pictures/` | The photos in the samples, from Unsplash, cropped and small |
 
@@ -50,9 +51,16 @@ that had the component.
    `Accessibility`, `Right-to-left`.
 5. **`tile`:** its small picture on the page of all components, and in `also` the other words people search for, such as
    “switch” for a toggle.
-6. **`sheets`:** the stylesheets that `standard.css` doesn't bring. The test names the ones you forgot.
+6. **`sheets`:** the stylesheets that `standard.css` doesn't bring, such as `table`, or `widgets/gauge` for one of
+   another package. The test names the ones you forgot.
 
 Then give it a place in `map.json`.
+
+### A widget
+
+`widget-<name>.ts` calls `widgetPage`, which draws the widget, its three sizes and its colors. You write its name, its
+content and what is special about it. `widget-gauge.ts` is a short one, `widget-countdown.ts` one with a script. A
+widget that is empty until its script runs needs `still`, its picture for the page of all components.
 
 ### Rules
 
