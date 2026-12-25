@@ -1,9 +1,9 @@
 {
   "$schema": "../theme.schema.json",
-  "name": "khazar",
-  "label": "Khazar",
+  "name": "caspian",
+  "label": "Caspian",
   "native": "خزر",
-  "description": "Khazar (خزر, the Caspian Sea): sea blues, from deep water to a pale sky. Made from six colors the owner chose, darkest to lightest.",
+  "description": "Caspian (خزر), after the Caspian Sea: sea blues, from deep water to a pale sky. Made from six colors the owner chose, darkest to lightest.",
   "version": 1,
   "light": {
     "primary": "oklch(55.56% 0.0987 227.38)",
