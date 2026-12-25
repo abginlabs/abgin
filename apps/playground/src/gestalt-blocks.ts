@@ -171,8 +171,8 @@ const HERE = `<div class="stack">
   </ul></nav>
 </div>`;
 
-const PICK = `<section class="list-section"><h4 id="theme-pick" class="list-header">Theme</h4>
-  <ul class="list" role="radiogroup" aria-labelledby="theme-pick">${["Light", "Dark", "Like the system"]
+const PICK = `<section class="list-section" role="radiogroup" aria-labelledby="theme-pick"><h4 id="theme-pick" class="list-header">Theme</h4>
+  <ul class="list">${["Light", "Dark", "Like the system"]
     .map(
       (word, i) =>
         `<li><label class="list-item"><span class="list-content"><span class="list-title">${word}</span></span><input class="list-check" type="radio" name="theme-pick" value="${word}"${i === 1 ? " checked" : ""} /></label></li>`,

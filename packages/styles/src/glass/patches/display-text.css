@@ -14,13 +14,13 @@
     --ab-private-display-text-on: var(--ab-private-if-glass) var(--ab-private-if-transparent);
     --ab-private-display-text-tint: var(--ab-display-text-color, oklch(100% 0 0));
 
-    color: var(--ab-display-text-ink, var(--ab-private-display-text-ink, var(--ab-display-text-color, currentcolor)));
+    color: var(--ab-display-text-ink, var(--ab-private-display-text-glass, var(--ab-private-display-text-solid)));
     -webkit-text-stroke: var(--ab-private-display-text-on) var(--ab-display-text-rim-width) var(--ab-display-text-rim);
   }
 
   @supports (-webkit-mask-clip: text) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .display-text {
-      --ab-private-display-text-ink: var(--ab-private-display-text-on) transparent;
+      --ab-private-display-text-glass: var(--ab-private-display-text-on) transparent;
       --ab-private-display-text-filter: var(--ab-private-display-text-on) blur(var(--ab-display-text-blur))
         brightness(1.2) saturate(1.5);
 
@@ -49,7 +49,7 @@
 
   @supports not ((-webkit-mask-clip: text) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))) {
     .display-text {
-      --ab-private-display-text-ink: var(--ab-private-display-text-on)
+      --ab-private-display-text-glass: var(--ab-private-display-text-on)
         color-mix(in oklab, var(--ab-private-display-text-tint) 35%, transparent);
 
       mix-blend-mode: var(--ab-private-display-text-on) plus-lighter;

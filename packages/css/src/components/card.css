@@ -52,6 +52,7 @@
     box-shadow: var(--ab-card-depth, var(--ab-private-card-depth), var(--ab-card-shadow));
     backdrop-filter: var(--ab-surface-container-backdrop,);
     color: var(--ab-color-base-content);
+    text-decoration: none;
   }
 
   /* A card with a color. A style may give it a fill, an edge and a glow of its own. It is tinted, as a soft card is: a
@@ -72,6 +73,7 @@
   }
   .card-neutral {
     --ab-part-vivid: 0;
+    --ab-private-card-tinted: var(--ab-color-border-strong);
   }
   .card-soft {
     --ab-part-tinted: 1;

@@ -173,6 +173,7 @@ describe("the component registry (D-88)", () => {
       command: ["kbd"],
       "file-input": ["btn", "progress"],
       "input-group": ["progress"],
+      kbd: ["menu-item"],
       "look-switch": ["segmented"],
       screen: ["card", "drawer", "dropdown-menu", "list", "modal-box", "popover", "sheet"],
       tabbar: ["indicator-item"],

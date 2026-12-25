@@ -455,8 +455,6 @@
     --ab-roundness: 1.9;
     /* A theme may make corners smaller, down to half the built-in ones: jelly never goes square (theme-file.ts). */
     --ab-style-radius-floor: 0.5;
-    /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
-    --jl-pill: calc(var(--ab-radius-control) * 3);
     /* The motion profile (PACKS.md, Motion). Jelly is loose: a press squashes it a lot, and let go it springs up past
        its shape and wobbles twice before it settles; a dragged knob stretches with the speed of the drag (engine.ts);
        the light follows the mouse. The curves come from tools/spring-curve.ts. */
@@ -658,7 +656,6 @@
       inset 0 2px 7px var(--jl-lo-deep), inset 0 -2px 3px light-dark(oklch(100% 0 0 / 0.95), oklch(100% 0 0 / 0.14)),
       inset 0 0 0 1px var(--jl-rim);
     --ab-surface-well-share: 0.45;
-    --ab-surface-well-radius: var(--jl-pill);
     --ab-surface-well-radius-tall: calc(var(--ab-radius-control) * 1.6);
     --ab-surface-well-halo-blur: 7px;
     --ab-surface-well-halo-mix: 34%;
@@ -674,7 +671,7 @@
   /* A tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. Clear jelly with a little
      of the color in it; in dark, mixed into a quieter base so each color keeps its own hue. */
   [data-style="jelly"],
-  [data-style="jelly"] :is([data-theme], [data-material]) {
+  [data-style="jelly"] :is([data-theme], [data-material], [data-shape]) {
     /* The share of ink in each color as text: some, and in dark most of it, so it reads on the deep jelly too. A
        theme with a bright color (Sabzeh's lime, say) asks more for it, and gets it. Said
        again where a material starts (data-material on a bar, say): there Glass sets its
@@ -689,6 +686,11 @@
     --ab-private-ink-warning: max(60%, var(--jl-ink-all));
     --ab-private-ink-error: max(var(--jl-ink-all), var(--ab-private-theme-ink-error, 0%));
     --ab-private-ink-neutral: var(--jl-ink-all);
+    /* An icon, a dot or a check needs less of it than a word does, and keeps more of its color. */
+    --ab-style-mark-ink: calc(1 - 0.35 * var(--ab-private-dark));
+    /* Pills: buttons, chips and fields are as round as the dial allows, and square where data-shape says so. */
+    --jl-pill: calc(var(--ab-radius-control) * 3);
+    --ab-surface-well-radius: var(--jl-pill);
     --jl-tint-base: light-dark(var(--jl-clear), oklch(from var(--jl-tint-dark) l c h / var(--jl-clear-a)));
   }
   [data-style="jelly"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
@@ -750,12 +752,11 @@
   [data-style="jelly"]
     :where(
       :--container:not(.input, .select, .textarea, .alert),
-      :--overlay:not(.dropdown-menu, .popover, .tooltip),
+      :--overlay:not(.popover, .tooltip),
       .navbar,
       .toolbar,
-      .stat,
-      .list:not(.list-plain),
-      .menu
+      .stat:not(.stat-plain),
+      .list:not(.list-plain)
     ) {
     background-image: var(--jl-sheen-wide);
   }

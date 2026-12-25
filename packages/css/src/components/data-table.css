@@ -617,6 +617,10 @@
   .data-table[data-abgin-data-table="stacked"] table > caption {
     display: block;
   }
+  /* Nothing to sort by and nothing to choose: no head, and no line under an empty row. */
+  .data-table[data-abgin-data-table="stacked"] table > thead:not(:has(.data-table-sort, .data-table-select)) {
+    display: none;
+  }
   /* The head becomes one row of what you can sort by, which scrolls sideways when it has to. */
   .data-table[data-abgin-data-table="stacked"] table > thead > tr {
     display: flex;

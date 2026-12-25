@@ -97,7 +97,7 @@
     /* Deepened enough to read on the tint, for light colors such as amber too. */
     color: color-mix(
       in oklab,
-      var(--ab-color-base-content) var(--ab-private-timeline-ink, 0%),
+      var(--ab-color-base-content) calc(var(--ab-private-timeline-ink, 0%) * var(--ab-style-mark-ink, 1)),
       var(--ab-timeline-color, var(--ab-color-muted))
     );
     background-image: var(--ab-timeline-icon-face, revert-layer);

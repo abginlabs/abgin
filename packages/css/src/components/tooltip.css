@@ -175,7 +175,7 @@
     }
   }
   /* Open as the page loads (tooltip-open): it is just there. */
-  .tooltip:where([data-still]) {
+  .tooltip-open:where([data-still]) {
     transition: none;
   }
 

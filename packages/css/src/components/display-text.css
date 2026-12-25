@@ -14,9 +14,16 @@
     --ab-display-text-rim: color-mix(in oklab, oklch(100% 0 0) 60%, transparent);
     --ab-display-text-rim-width: 0.016em;
 
+    /* A color class: deep enough to read at this size (3:1), for a light amber or gray too. */
+    --ab-private-display-text-solid: color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc(var(--ab-private-display-text-ink, 0%) * var(--ab-style-mark-ink, 0.8)),
+      var(--ab-display-text-color, currentcolor)
+    );
+
     display: inline-block;
     max-inline-size: 100%;
-    color: var(--ab-display-text-ink, var(--ab-display-text-color, currentcolor));
+    color: var(--ab-display-text-ink, var(--ab-private-display-text-solid));
     font-size: var(--ab-display-text-size);
     font-weight: var(--ab-display-text-weight);
     font-variant-numeric: tabular-nums;

@@ -3,10 +3,10 @@
 
 @layer abgin.design {
   [data-style="jelly"] .steps > li::before {
-    --ab-steps-step-before-edge: transparent;
     --ab-steps-step-before-depth: var(--jl-sink-sm);
   }
   [data-style="jelly"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+    --ab-steps-step-before-edge: transparent;
     --ab-steps-step-before-face:
       radial-gradient(46% 40% at 50% 8%, oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.15) 80%, oklch(100% 0 0 / 0) 86%),
       radial-gradient(70% 50% at 50% 105%, oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 100%),
@@ -17,7 +17,6 @@
   }
   @media (forced-colors: active) {
     [data-style="jelly"] .steps > li::before {
-      --ab-steps-step-before-edge: CanvasText;
       --ab-steps-step-before-face: none;
     }
   }

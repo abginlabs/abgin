@@ -277,6 +277,13 @@ one on a region of a style to change it there.
 
 Weights stay between 100 and 900. Text in Arabic script has no letter spacing in any style.
 
+### Colored icons and big text
+
+A colored icon, a dot, a check and big colored text need less of the page's ink than a word does: 3:1 is enough to see
+them, and they keep more of their color. `--ab-style-mark-ink` says how much of the ink of colored text they take, from
+`0` to `1`. Clay, Jelly and Skeuo set it in the dark, where their colored text is mostly ink. Standard takes `0.8` for
+icons and big text.
+
 ## Spacing
 
 - `--ab-space` is the base unit (`0.25rem`). Component sizes use multiples such as `calc(var(--ab-space) * 3)`.
