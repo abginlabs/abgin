@@ -24,6 +24,23 @@ const arrow = (page: Page, id = "t"): Promise<{ side: string; x: number; y: numb
     const across = side === "top" || side === "bottom";
     return { side, x: across ? box.left + at : box.left, y: across ? box.top : box.top + at };
   }, id);
+/** Whether the arrow has settled: the same side and the same point in two reads a frame apart, with its place set. While
+    it opens, the tooltip is aimed once more on each frame, and one frame may still show where it stood before it was
+    placed beside its control. */
+const settled = (page: Page, id = "t"): Promise<boolean> =>
+  page.evaluate(async (id) => {
+    const tip = document.getElementById(id)!;
+    const read = (): string => {
+      const box = tip.getBoundingClientRect();
+      const at = Number.parseFloat(tip.style.getPropertyValue("--ab-private-tooltip-arrow-at"));
+      return at > 0
+        ? `${tip.getAttribute("data-side") ?? ""} ${String(at)} ${String(box.left)} ${String(box.top)}`
+        : "";
+    };
+    const before = read();
+    await new Promise((done) => requestAnimationFrame(done));
+    return before !== "" && read() === before;
+  }, id);
 const middle = async (page: Page, selector: string): Promise<{ x: number; y: number }> => {
   const r = await rect(page, selector);
   return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
@@ -43,6 +60,7 @@ for (const dir of ["ltr", "rtl"] as const)
         const label = `${dir} ${side} ${align}`;
         await expect.poll(() => isOpen(page, "t"), label).toBe(true);
         await expect.poll(async () => (await arrow(page)).side, label).toBe(physical);
+        await expect.poll(() => settled(page), label).toBe(true);
         const control = await rect(page, "#c");
         const tip = await rect(page, "#t");
         // The arrow and the tight gap between the box and its control.
