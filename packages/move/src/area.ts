@@ -86,6 +86,8 @@ const OWN_CLICKS =
 const NOT_MINE = "[data-move-part], [data-move-grip]";
 /** Layers start here; an object with data-move-top stays this many layers higher. */
 const TOP = 100000;
+/** What an area gave an object that the page hadn't, to take back when it is unmounted; it goes with the object. */
+const givenTo = new WeakMap<HTMLElement, string[]>();
 /** Two objects are about the same size, for Swap, when neither side differs by more than this factor. */
 const SWAP_SIZE = 1.5;
 /** How much of the smaller object must be covered before Swap offers to change places. */
@@ -566,8 +568,14 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       ghost: null,
     };
     items.set(el, item);
-    if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
-    if (!el.hasAttribute("role")) el.setAttribute("role", "group");
+    if (!el.hasAttribute("tabindex")) {
+      el.tabIndex = 0;
+      givenTo.set(el, [...(givenTo.get(el) ?? []), "tabindex"]);
+    }
+    if (!el.hasAttribute("role")) {
+      el.setAttribute("role", "group");
+      givenTo.set(el, [...(givenTo.get(el) ?? []), "role"]);
+    }
     el.setAttribute("aria-roledescription", "movable");
     setLayer(item);
     write(item);
@@ -1686,7 +1694,16 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   scope.onDispose(() => {
     cancelAll();
-    for (const item of items.values()) release(item);
+    for (const item of items.values()) {
+      release(item);
+      // Unmounted, an object is an ordinary element again; it keeps its place, for when the area comes back.
+      const el = item.el;
+      for (const name of ["aria-roledescription", "data-move-picked", "data-move-lifted", ...(givenTo.get(el) ?? [])])
+        el.removeAttribute(name);
+      givenTo.delete(el);
+      el.style.removeProperty("z-index");
+      el.style.removeProperty("--ab-private-move-lift");
+    }
     area.removeAttribute("data-move-dragging");
   });
 
