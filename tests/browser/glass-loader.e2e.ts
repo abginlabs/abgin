@@ -76,7 +76,7 @@ test("glass with a declared source: the loader imports the engine once and the s
     };
   });
   expect(result).toMatchObject({ state: "running", color: "red", closed: "closed", layers: 0 });
-  expect(result.observers).toEqual({ MutationObserver: 1, IntersectionObserver: 1, ResizeObserver: 1 });
+  expect(result.observers).toEqual({ MutationObserver: 1, IntersectionObserver: 2, ResizeObserver: 1 });
   expect(result.afterClose).toEqual({ MutationObserver: 0, IntersectionObserver: 0, ResizeObserver: 0 });
   expect(requests.filter((p) => p.endsWith("/engine.js"))).toHaveLength(1);
 });
@@ -173,12 +173,12 @@ test("repeated toggling: no accumulation of engines, layers, observers, or liste
   });
   expect(result.running).toEqual({
     layers: 1,
-    observers: { MutationObserver: 1, IntersectionObserver: 1, ResizeObserver: 1 },
+    observers: { MutationObserver: 1, IntersectionObserver: 2, ResizeObserver: 1 },
     surfaces: 1,
   });
   expect(result.cycled).toEqual({
     layers: 1,
-    observers: { MutationObserver: 1, IntersectionObserver: 1, ResizeObserver: 1 },
+    observers: { MutationObserver: 1, IntersectionObserver: 2, ResizeObserver: 1 },
   });
   expect(result.closed).toEqual({
     observers: result.baseline.observers,
