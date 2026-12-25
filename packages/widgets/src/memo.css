@@ -33,10 +33,9 @@
       column-gap: var(--ab-gap-section);
       column-width: 100cqi;
       column-fill: auto;
-      background: repeating-linear-gradient(
-        transparent 0 calc(var(--ab-private-memo-line) - 1px),
-        var(--ab-color-separator) 0 var(--ab-private-memo-line)
-      );
+      /* One line in a tile that repeats: Firefox draws a repeating gradient this fine as thick bars. */
+      background: linear-gradient(to top, var(--ab-color-separator) 1px, transparent 0) 0 0 / 100%
+        var(--ab-private-memo-line);
       line-height: var(--ab-private-memo-line);
     }
 
