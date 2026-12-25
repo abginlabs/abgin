@@ -47,7 +47,7 @@ export const page: Page = {
       note: "A small square for each day, seven to a column.",
       code: `<div class="chart chart-heat [[chart-days]] chart-success" data-rows="Mon, , Wed, , Fri, , "
   data-values="4, 6, 3, 8, 5, 0, 0, 7, 9, 4, 6, 8, 1, 0, 3, 5, 8, 6, 9, 2, 0, 5, 7, 6, 4, 8, 1, 1"
-  aria-label="Changes a day, in the last four weeks"></div>`,
+  aria-label="Changes a day, in the last four weeks" style="inline-size: 9.5rem"></div>`,
     },
     {
       title: "Numbers on the bars",
