@@ -23,7 +23,7 @@ const EXCEPTIONS = (JSON.parse(readFileSync("tools/drawing-exceptions.json", "ut
 // The shared drawings are where marks belong; everything else is held to the rule.
 const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { encoding: "utf8" })
   .split("\n")
-  .filter((file) => /^packages\/(css\/src\/components|styles\/src|widgets\/src)\/.+\.css$/.test(file));
+  .filter((file) => /^packages\/(css\/src\/components|styles\/src|widgets\/src|move\/src)\/.+\.css$/.test(file));
 
 interface Kind {
   name: string;

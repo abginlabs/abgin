@@ -25,18 +25,30 @@
 
 import { motionScale } from "@abgin/core/motion";
 import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
-import { nearestFree, type Box } from "./geometry.ts";
-import { areaAround, moveArea, moveAreaOf, type Drag, type MoveArea, type MoveItem } from "./move.ts";
+import type { Box } from "./geometry.ts";
+import {
+  areaAround,
+  classOf,
+  freePlace,
+  moveArea,
+  moveAreaOf,
+  type Drag,
+  type MoveArea,
+  type MoveItem,
+} from "./area.ts";
+import { DROP_EVENT, DROPPED_EVENT, OPEN_EVENT } from "./events.ts";
+import { ENGLISH_LIST, wordsOf, type MoveWords } from "./words.ts";
 
-/** Sent by the target before objects go into it; cancel it and they go back. */
-export const DROP_EVENT = "abgin:drop";
-/**
- * Sent by the target after objects went into it: the page moves, removes or copies the elements now. A page that tells
- * people itself, with a toast, cancels it, and the area says nothing, so a screen reader hears it once.
- */
-export const DROPPED_EVENT = "abgin:dropped";
-/** Sent by an object with data-move-opens that a drag rested on. */
-export const OPEN_EVENT = "abgin:open";
+export { DROP_EVENT, DROPPED_EVENT, OPEN_EVENT };
+
+const DROP_WORDS: Pick<MoveWords, "list" | "refused" | "wentBack" | "into" | "outOf"> = {
+  list: ENGLISH_LIST,
+  refused: (target, names) => `${target} doesn't take ${names}; it went back.`,
+  wentBack: (names) => `${names} went back.`,
+  into: (names, target, copied) => `${names} ${copied ? "copied" : "moved"} into ${target}.`,
+  outOf: (names, from, copied) => `${names} ${copied ? "copied" : "moved"} out of ${from}.`,
+};
+const say = (el: Element): typeof DROP_WORDS => wordsOf(el, DROP_WORDS);
 
 export interface DropDetail {
   readonly objects: readonly HTMLElement[];
@@ -66,11 +78,7 @@ const RIM = 0.2;
 const kindOf = (el: Element): string | null => el.getAttribute("data-move-kind");
 const labelOfEl = (el: Element): string =>
   el.getAttribute("aria-label") ?? el.getAttribute("data-move-label") ?? el.getAttribute("data-move") ?? "";
-function namesOf(els: readonly Element[]): string {
-  const names = els.map(labelOfEl);
-  if (names.length <= 1) return names[0] ?? "";
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
+const namesOf = (els: readonly Element[]): string => (els[0] ? say(els[0]).list(els.map(labelOfEl)) : "");
 
 /** Whether a target takes every one of the objects; never one of them, nor something inside one of them. */
 export function accepts(target: Element, objects: readonly Element[]): boolean {
@@ -137,11 +145,17 @@ function shrinkInto(els: readonly HTMLElement[], target: HTMLElement): Promise<v
   );
 }
 
-function intoWords(target: HTMLElement, from: HTMLElement | null, mode: "move" | "copy"): string {
-  const done = mode === "copy" ? "copied" : "moved";
-  // Out of an area into the one around it: "moved out of Projects".
-  if (from && moveAreaOf(target) && target.contains(from)) return `${done} out of ${labelOfEl(from)}`;
-  return `${done} into ${labelOfEl(target)}`;
+/** What a screen reader hears after objects went into a target, or out of an area into the one around it. */
+function intoWords(
+  els: readonly Element[],
+  target: HTMLElement,
+  from: HTMLElement | null,
+  mode: "move" | "copy",
+): string {
+  const words = say(target);
+  const copied = mode === "copy";
+  if (from && moveAreaOf(target) && target.contains(from)) return words.outOf(namesOf(els), labelOfEl(from), copied);
+  return words.into(namesOf(els), labelOfEl(target), copied);
 }
 
 /** Mount it on each area whose objects can go into others; it mounts moveArea if that isn't mounted yet. */
@@ -177,7 +191,7 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
 
     function badge(kind: "copy" | "no"): HTMLElement {
       const el = doc.createElement("span");
-      el.className = `badge move-badge ${kind === "copy" ? "badge-primary" : "badge-error"}`;
+      el.className = classOf(area, `badge move-badge ${kind === "copy" ? "badge-primary" : "badge-error"}`);
       el.dataset["moveBadge"] = kind;
       el.setAttribute("aria-hidden", "true");
       el.textContent = kind === "copy" ? "+" : "×";
@@ -213,7 +227,7 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
         } else if (el.hasAttribute("data-move-opens") && !s.opened.has(el)) {
           // A rest here opens it: a fill grows over it first, so the wait is seen.
           s.fill = doc.createElement("span");
-          s.fill.className = "move-fill";
+          s.fill.className = classOf(area, "move-fill");
           s.fill.setAttribute("aria-hidden", "true");
           s.fill.style.setProperty("--ab-private-move-open", `${OPEN_AFTER}ms`);
           el.append(s.fill);
@@ -322,17 +336,16 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
     ctrl.hooks.drop = (drag, target) => {
       const els = drag.group.map((g) => g.el);
       if (!target.accepted) {
-        ctrl.announce(`${labelOfEl(target.el)} doesn't take ${namesOf(els)}; it went back.`);
+        ctrl.announce(say(area).refused(labelOfEl(target.el), namesOf(els)));
         return "back";
       }
       const detail = detailOf(drag, target.el, "object");
       if (!send(target.el, DROP_EVENT, detail)) {
-        ctrl.announce(`${namesOf(els)} went back.`);
+        ctrl.announce(say(area).wentBack(namesOf(els)));
         return "back";
       }
       if (detail.mode === "copy") {
-        if (send(target.el, DROPPED_EVENT, detail))
-          ctrl.announce(`${namesOf(els)} ${intoWords(target.el, null, "copy")}.`);
+        if (send(target.el, DROPPED_EVENT, detail)) ctrl.announce(intoWords(els, target.el, null, "copy"));
         return "back";
       }
       ctrl.pick([]);
@@ -342,7 +355,7 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
         for (const el of els) {
           if (el.isConnected && areaAround(el.parentElement) === area) for (const a of el.getAnimations()) a.cancel();
         }
-        if (tell) ctrl.announce(`${namesOf(els)} ${intoWords(target.el, null, "move")}.`);
+        if (tell) ctrl.announce(intoWords(els, target.el, null, "move"));
       });
       return "taken";
     };
@@ -351,11 +364,10 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
       const els = drag.group.map((g) => g.el);
       const detail = detailOf(drag, area, "area");
       if (!send(area, DROP_EVENT, detail)) {
-        ctrl.announce(`${namesOf(els)} went back.`);
+        ctrl.announce(say(area).wentBack(namesOf(els)));
         return false;
       }
-      if (send(area, DROPPED_EVENT, detail))
-        ctrl.announce(`${namesOf(els)} ${intoWords(area, drag.origin, detail.mode)}.`);
+      if (send(area, DROPPED_EVENT, detail)) ctrl.announce(intoWords(els, area, drag.origin, detail.mode));
       return detail.mode === "move";
     };
 
@@ -368,16 +380,6 @@ export const moveDrop: Behavior = /* @__PURE__ */ defineBehavior({
     });
   },
 });
-
-/** A free place for a box of this size in an area, as near its start and top as there is one. */
-export function freePlace(ctrl: MoveArea, w: number, h: number, taken: readonly Box[]): readonly [number, number] {
-  const { bounds, gap } = ctrl.measure();
-  ctrl.measureSizes();
-  const walls = [...ctrl.items().map((i) => ctrl.restOf(i)), ...taken];
-  const box: Box = { x: bounds.x0, y: bounds.y0, w, h };
-  const free = nearestFree([box], walls, bounds, gap);
-  return free ? [box.x + free[0], box.y + free[1]] : [bounds.x0, bounds.y0];
-}
 
 /**
  * Moves (or, as asked, copies) objects into a target without dragging, as the menu's Move to does: the same event the
@@ -401,7 +403,7 @@ export function dropInto(
     return { el: i.el, x: Math.round(r.x - bounds.x0), y: Math.round(r.y - bounds.y0) };
   });
   const into = moveAreaOf(target);
-  const words = (): string => `${namesOf(objects)} ${intoWords(target, fromEl, mode)}.`;
+  const words = (): string => intoWords(objects, target, fromEl, mode);
   if (into) {
     // Into an area: each to a free place there, near its start.
     const taken: Box[] = [];

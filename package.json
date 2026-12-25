@@ -10,7 +10,7 @@
   "scripts": {
     "build": "pnpm --filter \"./packages/*\" run build",
     "typecheck": "tsc -b && tsc -p tsconfig.repo.json --noEmit",
-    "lint": "eslint . && stylelint \"packages/css/src/**/*.css\" \"packages/styles/src/**/*.css\" \"packages/widgets/src/**/*.css\" \"apps/*/src/**/*.css\" \"examples/documentation/src/catalog/**/*.css\" && node tools/check-oklch.ts && node tools/check-drawings.ts",
+    "lint": "eslint . && stylelint \"packages/css/src/**/*.css\" \"packages/styles/src/**/*.css\" \"packages/widgets/src/**/*.css\" \"packages/move/src/**/*.css\" \"apps/*/src/**/*.css\" \"examples/documentation/src/catalog/**/*.css\" && node tools/check-oklch.ts && node tools/check-drawings.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "pnpm run test:unit",

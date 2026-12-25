@@ -339,3 +339,18 @@ export function clear(box: Box, start: Box, walls: readonly Box[], bounds: Bound
   for (const wall of walls) if (!overlaps(start, wall, gap) && overlaps(box, wall, gap)) return false;
   return true;
 }
+
+/** A part of the room a window can take: all of it, a half, or a quarter. Start and end follow the direction. */
+export type Zone = "max" | "start" | "end" | "start-top" | "start-bottom" | "end-top" | "end-bottom";
+
+/** The box a zone takes in a room. */
+export function zoneBox(zone: Zone, bounds: Bounds, gap: number): Box {
+  const w = bounds.x1 - bounds.x0;
+  const h = bounds.y1 - bounds.y0;
+  if (zone === "max") return { x: bounds.x0, y: bounds.y0, w, h };
+  const half = (w - gap) / 2;
+  const x = zone.startsWith("start") ? bounds.x0 : bounds.x0 + half + gap;
+  if (zone === "start" || zone === "end") return { x, y: bounds.y0, w: half, h };
+  const quarter = (h - gap) / 2;
+  return { x, y: zone.endsWith("top") ? bounds.y0 : bounds.y0 + quarter + gap, w: half, h: quarter };
+}
