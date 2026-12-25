@@ -211,16 +211,16 @@
      these colors, exact. */
   :--theme {
     --jl-page: light-dark(oklch(96.6% 0.016 265), oklch(20.5% 0.045 278));
-    --jl-slab-solid: light-dark(oklch(99.6% 0.006 265), oklch(27% 0.05 278));
+    --jl-slab-solid: light-dark(oklch(99.5% 0.0025 234), oklch(27% 0.05 278));
     --jl-slab: light-dark(
-      oklch(99.6% 0.006 265 / var(--jl-panel-a)),
+      oklch(99.5% 0.0025 234 / var(--jl-panel-a)),
       oklch(27% 0.05 278 / calc(var(--jl-panel-a) * 0.7 + 0.3))
     );
     --jl-well: light-dark(oklch(93.4% 0.022 265 / var(--jl-panel-a)), oklch(16.5% 0.04 278 / var(--jl-panel-a)));
     --jl-groove: light-dark(oklch(90.5% 0.03 265), oklch(15% 0.04 278));
-    --jl-clear-solid: light-dark(oklch(99% 0.008 265), oklch(37% 0.06 278));
+    --jl-clear-solid: light-dark(oklch(98.9% 0.005 252), oklch(37% 0.06 278));
     --jl-clear: light-dark(
-      oklch(99% 0.008 265 / var(--jl-clear-a)),
+      oklch(98.9% 0.005 252 / var(--jl-clear-a)),
       oklch(37% 0.06 278 / calc(var(--jl-clear-a) * 0.3 + 0.7))
     );
     --jl-ink: light-dark(oklch(24% 0.06 275), oklch(96% 0.015 280));

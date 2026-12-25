@@ -12,6 +12,7 @@
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
     --ab-private-list-room: round(down, calc(var(--ab-list-radius) * var(--ab-private-corner-room)), 1px);
     --ab-list-padding: max(1rem, var(--ab-private-list-room));
+    --ab-private-list-more: max(0px, (var(--ab-list-padding) - 1rem) * 0.7);
     --ab-list-row-height: 3.25rem;
     --ab-list-row-padding: 0.625rem;
     /* Rows take the size of the text around them; xs and sm make it smaller. */
@@ -98,9 +99,13 @@
     gap: var(--ab-list-gap);
     box-sizing: border-box;
     inline-size: 100%;
-    min-block-size: max(var(--ab-list-row-height), var(--ab-target-min));
+    min-block-size: calc(
+      max(var(--ab-list-row-height), var(--ab-target-min)) +
+        (var(--ab-private-list-over, 0) + var(--ab-private-list-under, 0)) * var(--ab-private-list-more)
+    );
     margin: 0;
-    padding-block: var(--ab-list-row-padding);
+    padding-block: calc(var(--ab-list-row-padding) + var(--ab-private-list-over, 0) * var(--ab-private-list-more))
+      calc(var(--ab-list-row-padding) + var(--ab-private-list-under, 0) * var(--ab-private-list-more));
     padding-inline: var(--ab-list-padding);
     border: 0;
     background-color: transparent;
@@ -110,6 +115,14 @@
     text-align: start;
     text-decoration: none;
     transition: background-color calc(var(--ab-duration-fast) * var(--ab-motion-scale)) var(--ab-ease-standard);
+  }
+  /* Where rounder corners push the content in from the sides, the first and the last row get more room over and under
+     them too, so the list keeps the same shape of space all around. */
+  .list > :first-child {
+    --ab-private-list-over: 1;
+  }
+  .list > :last-child {
+    --ab-private-list-under: 1;
   }
   .list-item:where(:has(> .list-leading)) {
     --ab-private-list-rule: calc(var(--ab-list-padding) + var(--ab-list-leading-size) + var(--ab-list-gap));
