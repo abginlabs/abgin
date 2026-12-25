@@ -873,6 +873,8 @@ test.describe("medium sheet", () => {
     // Closed and opened again, it starts at half height and the first focus lands where it did.
     await page.keyboard.press("Escape");
     expect(await isOpen(page, "m2")).toBe(false);
+    // The grabber leaves the tab order in the dialog's close event, which the browser fires a moment after it closes.
+    await expect(grabber).not.toHaveAttribute("tabindex");
     await page.locator("#open").focus();
     await page.keyboard.press("Enter");
     expect(await active(page)).toBe("close");
