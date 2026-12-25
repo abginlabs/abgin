@@ -135,6 +135,18 @@ test("a line goes through each number, and its marks lie on it", async ({ page }
   for (const distance of off) expect(distance).toBeLessThan(1);
 });
 
+test("a line runs from edge to edge with --ab-chart-side", async ({ page }) => {
+  const style = "inline-size: 360px; --ab-chart-side: 0px";
+  const line = `<div class="chart chart-line chart-plain" data-values="4, 9, 2, 7" aria-label="Orders"`;
+  await show(page, `${line} style="${style}"></div>`);
+  const sides = await page.locator(".chart").evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const path = element.querySelector("svg:last-of-type path")!.getBoundingClientRect();
+    return [path.left - box.left, box.right - path.right];
+  });
+  for (const side of sides) expect(Math.abs(side)).toBeLessThan(1);
+});
+
 test("a line with few numbers makes no page wider, in both directions", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 600 });
   const wide = `<div class="chart chart-line chart-sm" data-values="5, 9" aria-label="Orders"></div>`;
@@ -175,6 +187,13 @@ test("a split bar gives each part its share, and its legend names them", async (
   });
   await expect.poll(async () => (await colors()).some((color) => steps.includes(color))).toBe(false);
   expect(await names()).toEqual(await colors());
+  // Each part knows where it begins, for a shape that is no bar.
+  const from = await page
+    .locator(".chart > i")
+    .evaluateAll((marks) => marks.map((mark) => Number(mark.style.getPropertyValue("--ab-chart-from"))));
+  [0, 0.5, 0.8].forEach((share, i) => {
+    expect(from[i]).toBeCloseTo(share, 5);
+  });
   // Under its maximum the rest of the bar stays free.
   await show(page, chart("chart-split", "32, 32", 'data-max="128"'));
   expect((await page.locator(".chart > i").first().boundingBox())!.width).toBeCloseTo(360 / 4 - 2, 0);
