@@ -4,7 +4,7 @@ const step = (name: string, value: string, share: number, next?: number) =>
   `<li style="--ab-funnel-share: ${String(share)}${next ? `; --ab-funnel-next: ${String(next)}` : ""}"><i></i><span>${name}</span><b>${value}</b></li>`;
 
 export const page = widgetPage({
-  since: "next",
+  since: "0.5.1",
   title: "Funnel widget",
   name: "funnel",
   lead: "How many go on from step to step.",

@@ -1,6 +1,6 @@
 {
   "name": "@abgin/create",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Start a new Abgin app with one command: npm create @abgin@latest. Pick a phone app, a dashboard, or a landing page.",
   "keywords": [
     "abgin",

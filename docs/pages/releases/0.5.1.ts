@@ -1,8 +1,8 @@
 import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
-  date: "next",
-  lead: "38 new designs for widgets, and many small mistakes are gone.",
+  date: "2026-12-25",
+  lead: "Glass is ready when you scroll to it, and widgets have 38 new designs.",
   improved: [
     [
       "widget-number widget-goal widget-rings widget-gauge widget-levels",

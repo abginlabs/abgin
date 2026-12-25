@@ -67,7 +67,7 @@
       "first": "0.4.0"
     },
     "chart": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "2e715740b382c9cf",
       "first": "0.5.0"
     },
@@ -297,7 +297,7 @@
       "first": "0.4.0"
     },
     "move": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "b49bedd108cadc0e",
       "first": "0.5.0"
     },
@@ -597,12 +597,12 @@
       "first": "0.5.0"
     },
     "widget-bars": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "bed6f35b41da8484",
       "first": "0.5.0"
     },
     "widget-breakdown": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "684959cfeadfdf7b",
       "first": "0.5.0"
     },
@@ -622,22 +622,22 @@
       "first": "0.5.0"
     },
     "widget-funnel": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "b20bb89528baf990",
       "first": "0.5.0"
     },
     "widget-gauge": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "dc9e777cb623ae84",
       "first": "0.5.0"
     },
     "widget-goal": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "9c1bc60964d63c7e",
       "first": "0.5.0"
     },
     "widget-heat-map": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "a66f57e4fc558659",
       "first": "0.5.0"
     },
@@ -647,7 +647,7 @@
       "first": "0.5.0"
     },
     "widget-levels": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "7a23bbc5a8bc26d5",
       "first": "0.5.0"
     },
@@ -667,7 +667,7 @@
       "first": "0.5.0"
     },
     "widget-number": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "b9c48c6b3fd02709",
       "first": "0.5.0"
     },
@@ -692,12 +692,12 @@
       "first": "0.5.0"
     },
     "widget-ranking": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "a7f7d839e659b176",
       "first": "0.5.0"
     },
     "widget-rings": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "597850621b26f08d",
       "first": "0.5.0"
     },
@@ -727,7 +727,7 @@
       "first": "0.5.0"
     },
     "widget-trend": {
-      "since": "next",
+      "since": "0.5.1",
       "hash": "a1b78d717980b089",
       "first": "0.5.0"
     },
