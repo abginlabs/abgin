@@ -20,7 +20,7 @@ declare global {
 }
 
 /** Counts listeners and observers from the start of the page. */
-const COUNT = `(() => {
+export const COUNT = `(() => {
   const targets = new Map();
   const add = EventTarget.prototype.addEventListener;
   const remove = EventTarget.prototype.removeEventListener;

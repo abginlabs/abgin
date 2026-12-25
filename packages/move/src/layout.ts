@@ -11,38 +11,9 @@
 
 import { nearestFree, overlapArea, overlaps, type Box } from "./geometry.ts";
 import { areaAround, moveAreaOf, moveAreas, type MoveArea, type MoveItem } from "./area.ts";
+import { readLayout, type SavedLayout, type SavedObject } from "./saved.ts";
 
-export interface SavedObject {
-  readonly name: string;
-  /** From the start and top of the room inside the area, in CSS pixels. */
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
-  readonly height: number;
-  /** Whether the size is the object's own, from a resize; otherwise it takes its size from its content. */
-  readonly sized: boolean;
-  readonly layer: number;
-  readonly locked: boolean;
-  /** A window's state, from ./window.ts: its zone, whether it is minimized, and the place and size it goes back to. */
-  readonly window?: {
-    readonly zone: string | null;
-    readonly minimized: boolean;
-    readonly restore: string | null;
-  };
-}
-
-export interface SavedArea {
-  readonly id: string;
-  /** The room inside the area when it was saved. */
-  readonly width: number;
-  readonly height: number;
-  readonly objects: readonly SavedObject[];
-}
-
-export interface SavedLayout {
-  readonly version: 1;
-  readonly areas: readonly SavedArea[];
-}
+export type { SavedArea, SavedLayout, SavedObject } from "./saved.ts";
 
 /** The area and every area inside it, outer ones first. */
 function areasIn(root: HTMLElement): MoveArea[] {
@@ -98,15 +69,6 @@ export function sameLayout(a: SavedLayout, b: SavedLayout): boolean {
   return key(a) === key(b);
 }
 
-function isLayout(data: unknown): data is SavedLayout {
-  return (
-    typeof data === "object" &&
-    data !== null &&
-    (data as { version?: unknown }).version === 1 &&
-    Array.isArray((data as { areas?: unknown }).areas)
-  );
-}
-
 export interface LoadOptions {
   /** Glide to the places; false puts them there at once (default). */
   readonly animate?: boolean;
@@ -114,10 +76,12 @@ export interface LoadOptions {
 
 /**
  * Puts everything back as saved, in this area and the areas inside it. Objects move into the area they were saved in
- * when both are on the page. Returns false when the data is not a saved layout.
+ * when both are on the page. Returns false when the data is not a saved layout. Of a layout that is partly damaged,
+ * as by a hand or an older app, what can be read is put back and the rest is left where it is.
  */
-export function loadLayout(root: HTMLElement, data: unknown, options: LoadOptions = {}): boolean {
-  if (!isLayout(data)) return false;
+export function loadLayout(root: HTMLElement, input: unknown, options: LoadOptions = {}): boolean {
+  const data = readLayout(input);
+  if (!data) return false;
   const doc = root.ownerDocument;
   const inRoot = (el: Element | null): el is HTMLElement =>
     el instanceof HTMLElement && (el === root || root.contains(el));
@@ -162,6 +126,10 @@ export function loadLayout(root: HTMLElement, data: unknown, options: LoadOption
       }
       found.push({ saved: object, item });
     }
+    // A size still gliding, as a window's that just took a zone, is read where it ends: places depend on it.
+    for (const { item } of found)
+      for (const run of item.el.getAnimations())
+        if (run instanceof CSSTransition && /size|width|height/.test(run.transitionProperty)) run.finish();
     ctrl.measureSizes();
     // Places, top to bottom: across a narrower room they come closer, in proportion; then any that would now cover
     // one placed before it steps to the nearest free place, unless it was set on that one on purpose when it was saved,

@@ -28,6 +28,7 @@ import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import type { Box } from "./geometry.ts";
 import {
   areaAround,
+  areaLabel,
   classOf,
   freePlace,
   moveArea,
@@ -77,7 +78,9 @@ const RIM = 0.2;
 
 const kindOf = (el: Element): string | null => el.getAttribute("data-move-kind");
 const labelOfEl = (el: Element): string =>
-  el.getAttribute("aria-label") ?? el.getAttribute("data-move-label") ?? el.getAttribute("data-move") ?? "";
+  moveAreaOf(el)
+    ? (areaLabel(el) ?? "")
+    : (el.getAttribute("aria-label") ?? el.getAttribute("data-move-label") ?? el.getAttribute("data-move") ?? "");
 const namesOf = (els: readonly Element[]): string => (els[0] ? say(els[0]).list(els.map(labelOfEl)) : "");
 
 /** Whether a target takes every one of the objects; never one of them, nor something inside one of them. */
@@ -127,8 +130,10 @@ function shrinkInto(els: readonly HTMLElement[], target: HTMLElement): Promise<v
   const scale = motionScale(target);
   const runs = els.map((el) => {
     const r = el.getBoundingClientRect();
-    const dx = t.left + t.width / 2 - (r.left + r.width / 2);
-    const dy = t.top + t.height / 2 - (r.top + r.height / 2);
+    // A transform is in the object's own pixels, the rectangles in the screen's, which differ on a zoomed page.
+    const zoom = el.offsetWidth > 0 && r.width > 0 ? r.width / el.offsetWidth : 1;
+    const dx = (t.left + t.width / 2 - (r.left + r.width / 2)) / zoom;
+    const dy = (t.top + t.height / 2 - (r.top + r.height / 2)) / zoom;
     const travel = scale > 0;
     const frames: Keyframe[] = travel
       ? [

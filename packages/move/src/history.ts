@@ -11,7 +11,7 @@
 
 import type { Scope } from "@abgin/core/lifecycle";
 import { createAnnouncer } from "@abgin/ui/announce";
-import type { MoveDetail } from "./area.ts";
+import { areaLabel, type ChangeDetail, type MoveDetail } from "./area.ts";
 import type { DropDetail } from "./drop.ts";
 import { CHANGE_EVENT, DROPPED_EVENT, HISTORY_EVENT, MOVE_EVENT, RESIZE_EVENT } from "./events.ts";
 import { loadLayout, sameLayout, saveLayout, type SavedLayout } from "./layout.ts";
@@ -26,6 +26,7 @@ const HISTORY_WORDS: Pick<
   | "stepResize"
   | "stepLock"
   | "stepLayer"
+  | "stepWindow"
   | "stepInto"
   | "undone"
   | "redone"
@@ -37,6 +38,17 @@ const HISTORY_WORDS: Pick<
   stepResize: "Resize",
   stepLock: "Lock",
   stepLayer: "Layer",
+  stepWindow: (change) =>
+    ({
+      max: "Maximize",
+      left: "Move to the left half",
+      right: "Move to the right half",
+      "top-corner": "Move to a top corner",
+      "bottom-corner": "Move to a bottom corner",
+      normal: "Restore",
+      minimized: "Minimize",
+      shown: "Show",
+    })[change],
   stepInto: (target) => `Move into ${target ?? "another area"}`,
   undone: (step) => `Undone: ${step.charAt(0).toLocaleLowerCase()}${step.slice(1)}.`,
   redone: (step) => `Redone: ${step.charAt(0).toLocaleLowerCase()}${step.slice(1)}.`,
@@ -137,13 +149,15 @@ export function moveHistory(root: HTMLElement, scope: Scope, options: { readonly
     note(say().stepResize);
   });
   scope.listen(root, CHANGE_EVENT, (event) => {
-    note((event as CustomEvent<{ what: string }>).detail.what === "lock" ? say().stepLock : say().stepLayer);
+    const { what, window } = (event as CustomEvent<ChangeDetail>).detail;
+    const words = say();
+    note(what === "lock" ? words.stepLock : what === "window" && window ? words.stepWindow(window) : words.stepLayer);
   });
   // Into another area the engine moved the elements, and keeps the step; into an object the page does, and adds it.
   scope.listen(root, DROPPED_EVENT, (event) => {
     const detail = (event as CustomEvent<DropDetail>).detail;
     if (detail.into === "area" && detail.mode === "move") {
-      note(say().stepInto(detail.target.getAttribute("aria-label")));
+      note(say().stepInto(areaLabel(detail.target)));
     }
   });
 

@@ -50,19 +50,22 @@ import { defineBehavior, type Behavior } from "@abgin/ui/behavior";
 import { directionOf } from "@abgin/ui/direction";
 import { CHANGE_EVENT, MOVE_EVENT } from "./events.ts";
 import { clampGroup, moved, nearestFree, overlapArea, push, slide, type Bounds, type Box } from "./geometry.ts";
-import { ENGLISH_LIST, wordsOf, type MoveWords } from "./words.ts";
+import { ENGLISH_LIST, wordsOf, type MoveWords, type WindowChange } from "./words.ts";
 
 export { CHANGE_EVENT, MOVE_EVENT };
 
 export interface ChangeDetail {
   readonly what: "layer" | "lock" | "window";
   readonly objects: readonly string[];
+  /** For a window: what happened to it. */
+  readonly window?: WindowChange;
 }
 
 export type Overlap = "overlap" | "block" | "settle" | "push" | "swap";
 /** What moved the objects: a drag, a key, a direction button, the area itself, a menu, or the app with moveTo(). */
 export type MovedBy = "pointer" | "keyboard" | "button" | "area" | "menu" | "app";
 
+/** Where each object comes to rest, from the start and top of the room inside the area, and what moved it. */
 export interface MoveDetail {
   readonly moved: readonly { readonly name: string; readonly x: number; readonly y: number }[];
   readonly by: MovedBy;
@@ -210,6 +213,8 @@ export interface Room {
   readonly bounds: Bounds;
   readonly gap: number;
   readonly sign: 1 | -1;
+  /** Pixels of the screen to one CSS pixel of the area: more than 1 on a zoomed page or in a scaled parent. */
+  readonly zoom: number;
 }
 
 /** One area, for the other modules and for pages. */
@@ -260,8 +265,8 @@ export interface MoveArea {
   layer(item: MoveItem, z: number): void;
   /** Shows where an object will land, or that it has no place (`room` false); null hides it. */
   outline(item: MoveItem, box: Box | null, room?: boolean): void;
-  /** Tells the page an object's layer or lock changed. */
-  changed(what: ChangeDetail["what"], items: readonly MoveItem[]): void;
+  /** Tells the page an object's layer or lock changed, or what happened to a window. */
+  changed(what: ChangeDetail["what"], items: readonly MoveItem[], window?: WindowChange): void;
   /** Takes over a drag that comes from another area. */
   receive(incoming: Incoming): void;
 }
@@ -314,6 +319,14 @@ const isOverlap = (value: string | null): value is Overlap => RULES.includes(val
 
 export const labelOf = (item: MoveItem): string =>
   item.el.getAttribute("aria-label") ?? item.el.dataset["moveLabel"] ?? item.name;
+
+/** What an area is called: its own name, else that of the object it is in, as an open folder's window. */
+export function areaLabel(el: Element): string | null {
+  const named = (e: Element): string | null =>
+    e.getAttribute("aria-label") ?? e.getAttribute("data-move-label") ?? e.getAttribute("data-move");
+  const holder = el.parentElement?.closest("[data-move]");
+  return named(el) ?? (holder ? named(holder) : null);
+}
 
 export function nameList(items: readonly MoveItem[]): string {
   const first = items[0];
@@ -426,6 +439,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   let bounds: Bounds = { x0: 0, y0: 0, x1: 0, y1: 0 };
   let gap = 0;
   let sign: 1 | -1 = 1;
+  let zoom = 1;
   let suppressClick = false;
 
   const probe = part(area, "div", "move-probe");
@@ -455,6 +469,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   function measureArea(): void {
     sign = directionOf(area) === "rtl" ? -1 : 1;
+    const shown = area.getBoundingClientRect().width;
+    zoom = area.offsetWidth > 0 && shown > 0 ? shown / area.offsetWidth : 1;
     const style = getComputedStyle(area);
     const px = (value: string): number => Number.parseFloat(value) || 0;
     const start = px(sign === 1 ? style.paddingLeft : style.paddingRight);
@@ -479,11 +495,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   /** The place of an element from the area's inline start, as the browser shows it now. */
   function placeOf(el: HTMLElement): readonly [number, number] {
-    const a = area.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    const borderEnd = a.width - area.clientWidth - area.clientLeft;
-    const x = sign === 1 ? r.left - a.left - area.clientLeft : a.right - borderEnd - r.right;
-    return [x, r.top - a.top - area.clientTop];
+    return toLocal(sign === 1 ? r.left : r.right, r.top);
   }
 
   // ---- Showing: a place, a layer and a lift per object, written once a frame.
@@ -581,9 +594,10 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   /** A point in the window, in the area's own coordinates: from its inline start, and from its top. */
   function toLocal(cx: number, cy: number): readonly [number, number] {
     const a = area.getBoundingClientRect();
-    const borderEnd = a.width - area.clientWidth - area.clientLeft;
-    const x = sign === 1 ? cx - a.left - area.clientLeft : a.right - borderEnd - cx;
-    return [x, cy - a.top - area.clientTop];
+    // The rectangle is in pixels of the screen, the borders and the room in the area's own.
+    const borderEnd = area.offsetWidth - area.clientWidth - area.clientLeft;
+    const x = sign === 1 ? (cx - a.left) / zoom - area.clientLeft : (a.right - cx) / zoom - borderEnd;
+    return [x, (cy - a.top) / zoom - area.clientTop];
   }
 
   // ---- The room changes: objects that no longer fit come inside, nearest free place first, and go back to where they
@@ -615,7 +629,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       }
       const x = want.x + dx;
       const y = want.y + dy;
-      if (x !== item.x || y !== item.y) {
+      // An object still gliding to this place is left to arrive: only where it goes counts, not where it is now.
+      if (Math.abs(x - item.sx.target) > 0.01 || Math.abs(y - item.sy.target) > 0.01) {
         item.x = x;
         item.y = y;
         item.sx.set(x);
@@ -704,10 +719,14 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   // ---- Telling: the event after a move, and words for a screen reader after a move from the keyboard or a button.
 
+  /** Tells the page where objects went: where each comes to rest, from the start and top of the room, as placeOf(). */
   function send(group: readonly MoveItem[], by: MovedBy): void {
     const detail: MoveDetail = {
       by,
-      moved: group.map((item) => ({ name: item.name, x: Math.round(item.wantX), y: Math.round(item.wantY) })),
+      moved: group.map((item) => {
+        const rest = restOf(item);
+        return { name: item.name, x: Math.round(rest.x - bounds.x0), y: Math.round(rest.y - bounds.y0) };
+      }),
     };
     area.dispatchEvent(new CustomEvent<MoveDetail>(MOVE_EVENT, { bubbles: true, detail }));
   }
@@ -841,7 +860,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   /** Where the pointer asks the group to be, from where it began, in the area's own direction. */
   function asked(session: Session): readonly [number, number] {
-    return [(session.lastX - session.startX) * sign, session.lastY - session.startY];
+    return [((session.lastX - session.startX) * sign) / zoom, (session.lastY - session.startY) / zoom];
   }
 
   /** Where an object of a drag stood before it, here or in the area it came from. */
@@ -1219,7 +1238,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     }
     const now = performance.now();
     const [vx, vy] = velocityOf(session.samples, now);
-    const velocity = [vx * sign, vy] as const;
+    const velocity = [(vx * sign) / zoom, vy / zoom] as const;
     const mode = rule(session.item);
     const also: MoveItem[] = [];
     const target = session.swap;
@@ -1333,13 +1352,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
   // ---- The box that picks several, drawn on the empty area.
 
   function drawBox(session: Session): void {
-    const a = area.getBoundingClientRect();
-    const borderEnd = a.width - area.clientWidth - area.clientLeft;
-    const toLocal = (cx: number): number => (sign === 1 ? cx - a.left - area.clientLeft : a.right - borderEnd - cx);
-    const x0 = toLocal(session.startX);
-    const x1 = toLocal(session.lastX);
-    const y0 = session.startY - a.top - area.clientTop;
-    const y1 = session.lastY - a.top - area.clientTop;
+    const [x0, y0] = toLocal(session.startX, session.startY);
+    const [x1, y1] = toLocal(session.lastX, session.lastY);
     const box: Box = { x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), h: Math.abs(y1 - y0) };
     if (!session.box) {
       session.box = part(area, "div", "move-box");
@@ -1492,9 +1506,16 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const e = event as PointerEvent;
     const session = sessions.get(e.pointerId);
     if (!session) return;
-    if (session.state === "dragging") drop(session);
-    else if (session.state === "box") end(session);
-    else {
+    // A release can come before the next frame: the objects, or the box, first catch up with the last move. Unless
+    // that move takes them into another area, which only a frame does.
+    if (session.state === "dragging") {
+      const aimed = hooks.aim?.(dragOf(session)) ?? null;
+      if (!(aimed && "into" in aimed && aimed.into !== self)) follow(session);
+      drop(session);
+    } else if (session.state === "box") {
+      drawBox(session);
+      end(session);
+    } else {
       const state = session.state;
       end(session);
       session.state = state;
@@ -1681,9 +1702,9 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     meets,
     measure: () => {
       measureArea();
-      return { bounds, gap, sign };
+      return { bounds, gap, sign, zoom };
     },
-    room: () => ({ bounds, gap, sign }),
+    room: () => ({ bounds, gap, sign, zoom }),
     measureSizes,
     isLocked,
     restOf,
@@ -1736,8 +1757,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       ghost.style.blockSize = `${box.h}px`;
       ghost.style.borderRadius = getComputedStyle(item.el).borderRadius;
     },
-    changed: (what, changedItems) => {
-      const detail: ChangeDetail = { what, objects: changedItems.map((i) => i.name) };
+    changed: (what, changedItems, window) => {
+      const detail: ChangeDetail = { what, objects: changedItems.map((i) => i.name), ...(window ? { window } : {}) };
       area.dispatchEvent(new CustomEvent<ChangeDetail>(CHANGE_EVENT, { bubbles: true, detail }));
     },
     receive,
