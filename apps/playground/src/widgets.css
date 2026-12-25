@@ -13,6 +13,14 @@
 @import "@abgin/widgets/agenda.css";
 @import "@abgin/widgets/service-status.css";
 @import "@abgin/widgets/weather.css";
+@import "@abgin/widgets/trend.css";
+@import "@abgin/widgets/bars.css";
+@import "@abgin/widgets/breakdown.css";
+@import "@abgin/widgets/heat-map.css";
+@import "@abgin/widgets/funnel.css";
+@import "@abgin/widgets/ranking.css";
+@import "@abgin/widgets/gauge.css";
+@import "@abgin/widgets/rings.css";
 
 body {
   margin: 0;
