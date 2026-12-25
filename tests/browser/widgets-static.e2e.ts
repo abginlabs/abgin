@@ -1,9 +1,10 @@
-// The widgets that only show something (docs/widgets/README.md, @abgin/widgets): all but the clock. Each fits its three
+// The widgets as a page shows them (docs/widgets/README.md, @abgin/widgets): all but the analog clock. Each fits its three
 // sizes, shows whole rows only, says its meaning in words too, and stays readable in every style and color. The ones with
 // a picture draw the number they name. The clock and the parent are in widgets.e2e.ts.
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import type { Widget } from "../../packages/widgets/src/index.ts";
 import { SPECIMENS, type Look, type WidgetName } from "../../apps/playground/src/widget-specimens.ts";
 import { CSS, open } from "./helpers.ts";
 import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
@@ -11,7 +12,10 @@ import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
 const DIST = "/packages/widgets/dist";
 const NAMES = Object.keys(SPECIMENS) as WidgetName[];
 const SHEETS = [
-  ...["avatar", "badge", "chart", "list", "meter", "status"].map((name) => `/packages/css/dist/components/${name}.css`),
+  ...[
+    ...["avatar", "badge", "button", "calendar", "chart", "checkbox", "countdown", "indicator", "list", "meter"],
+    ...["progress", "status", "steps", "tile", "timeline", "toggle"],
+  ].map((name) => `/packages/css/dist/components/${name}.css`),
   `${DIST}/base.css`,
   ...["glass", "clay", "jelly", "skeuo", "neumorphism"].map((name) => `${DIST}/materials/${name}.css`),
   ...NAMES.map((name) => `${DIST}/${name}.css`),
@@ -37,16 +41,24 @@ const rows = (widget: Locator): Promise<{ whole: number; cut: number }> =>
     }
     return count;
   });
-const drawCharts = (page: Page): Promise<void> =>
-  page.evaluate(async () => {
+/** Runs what a page would run: Abgin's own scripts, and those of the widgets that live. */
+const run = (page: Page): Promise<void> =>
+  page.evaluate(async (dist) => {
     const { chart } = await import("@abgin/ui/chart");
-    for (const element of document.querySelectorAll<HTMLElement>(".chart")) chart.mount(element);
-  });
+    const { calendar } = await import("@abgin/ui/calendar");
+    const { countdown } = await import("@abgin/ui/countdown");
+    for (const [name, behavior] of Object.entries({ chart, calendar, countdown }))
+      for (const element of document.querySelectorAll<HTMLElement>(`.${name}`)) behavior.mount(element);
+    const { start } = (await import(`${dist}/index.js`)) as typeof import("../../packages/widgets/src/index.ts");
+    const files = ["digital-clock", "month", "sun-moon", "world-clocks"];
+    const widgets = await Promise.all(files.map((file) => import(`${dist}/${file}.js`) as Promise<object>));
+    start(...widgets.flatMap((file) => Object.values(file) as Widget[]));
+  }, DIST);
 const STILL = "*, ::before, ::after { transition: none !important; animation: none !important }";
 const openAll = async (page: Page, html: string): Promise<void> => {
   await open(page, [CSS.all, ...SHEETS], html);
   await page.addStyleTag({ content: STILL });
-  await drawCharts(page);
+  await run(page);
 };
 
 test("fit their three sizes, in both directions", async ({ page }) => {
@@ -68,7 +80,10 @@ test("fit their three sizes, in both directions", async ({ page }) => {
 
 test("show whole rows only, and more of them in a bigger widget", async ({ page }) => {
   await openAll(page, every());
-  for (const name of ["number", "list", "agenda", "service-status", "weather", "ranking"] as const) {
+  for (const name of [
+    ...(["number", "list", "agenda", "service-status", "weather", "ranking"] as const),
+    ...(["checklist", "activity", "inbox", "world-clocks", "switches"] as const),
+  ]) {
     const seen: number[] = [];
     for (const size of SIZES) {
       const widget = page.locator(`.widget-${name}.widget-${size}`);
@@ -82,6 +97,17 @@ test("show whole rows only, and more of them in a bigger widget", async ({ page 
   // Small keeps what matters most: the next event, and no row for the ones with one value.
   expect(await rows(page.locator(".widget-agenda.widget-s"))).toEqual({ whole: 1, cut: 0 });
   expect(await rows(page.locator(".widget-number.widget-s"))).toEqual({ whole: 0, cut: 0 });
+  // Four of a kind in small and medium, and more in large.
+  for (const [name, most] of [
+    ["levels", 5],
+    ["quick-actions", 6],
+    ["people", 9],
+  ] as const)
+    for (const size of SIZES)
+      expect(await rows(page.locator(`.widget-${name}.widget-${size}`)), `${name} ${size}`).toEqual({
+        whole: size === "l" ? most : 4,
+        cut: 0,
+      });
   // Every step and every ring is named, or none is.
   for (const [name, count] of [
     ["funnel", 4],
@@ -338,13 +364,16 @@ const LOOKS: readonly Look[] = [
     return { size: "m", color, turn: 60, ...(i % 3 ? { gradient: i % 3 === 1 ? "sweep" : "glow" } : {}) };
   }),
 ];
-/** Half of the widgets in a test, so one picture holds them all. */
-const HALVES = [NAMES.slice(0, 7), NAMES.slice(7)];
+/** Seven or so widgets in a test, so one picture holds them all. */
+const PARTS = 5;
+const part = (n: number): WidgetName[] => NAMES.filter((_, i) => Math.floor((i * PARTS) / NAMES.length) === n);
 for (const style of STYLES)
-  for (const [half, names] of HALVES.entries())
+  for (const names of Array.from({ length: PARTS }, (_, n) => part(n)))
     for (const theme of THEMES)
-      test(`read in ${style}, ${theme}, ${String(half + 1)} of 2`, async ({ page }) => {
+      test(`read in ${style}, ${theme}, from ${names[0]!} to ${names.at(-1)!}`, async ({ page }) => {
         await page.setViewportSize({ width: 1500, height: 4000 });
+        // The clocks stand still, so no word is written again while it is read.
+        await page.clock.setFixedTime(new Date("2026-12-24T09:30:00Z"));
         // Every widget once in its large size, each in another color.
         const cells = names.flatMap((name, n) =>
           LOOKS.map((look, i) => placed(name, i === 1 + n ? { ...look, size: "l" } : look)),
@@ -352,11 +381,17 @@ for (const style of STYLES)
         const grid = "display: grid; grid-template-columns: repeat(4, 22rem); gap: 1rem; grid-auto-flow: dense";
         await inStyle(page, style, theme, SHEETS, `<div style="${grid}; align-items: start">${cells.join("")}</div>`);
         await page.addStyleTag({ content: STILL });
-        await drawCharts(page);
+        await run(page);
+        // A long text runs on in a column outside; a short one stands where it is read.
+        await page.locator(".widget-memo .widget-text").evaluateAll((all) => {
+          for (const text of all) text.textContent = "Ask Mina about the prices.";
+        });
         // The words that are seen: a row that found no room is out of the widget's rows.
         await page.locator(".widget").evaluateAll((all, count) => {
           all.forEach((widget, i) => {
-            for (const el of widget.querySelectorAll<HTMLElement>("h3, p, b, time, span, small")) {
+            for (const el of widget.querySelectorAll<HTMLElement>(
+              "h3, p, li, b, i, time, span, small, strong, button",
+            )) {
               const box = el.getBoundingClientRect();
               const room = (el.closest(".widget-rows") ?? widget).getBoundingClientRect();
               const seen = box.right < room.right + 1 && box.left > room.left - 1 && box.bottom < room.bottom + 1;
@@ -368,10 +403,29 @@ for (const style of STYLES)
             }
           });
         }, LOOKS.length);
-        const contrast = await wordContrast(page, ".widget [data-name]");
-        expect(Object.keys(contrast).length).toBeGreaterThan(200);
+        // An icon says something too: a tick, a cross, a door.
+        await page.locator(".widget svg:not(.chart *)").evaluateAll((all, count) => {
+          for (const icon of all) {
+            const widget = icon.closest(".widget")!;
+            const turn = [...document.querySelectorAll(".widget")].indexOf(widget) % count;
+            const room = (icon.closest(".widget-rows") ?? widget).getBoundingClientRect();
+            const box = icon.getBoundingClientRect();
+            if (box.width < 1 || box.bottom > room.bottom + 1 || box.right > room.right + 1) continue;
+            if (!icon.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+            icon.setAttribute("data-icon", "");
+            (icon as SVGElement).dataset["name"] =
+              `${String(widget.classList.item(widget.classList.length - 1))} ${String(turn)} icon`;
+          }
+        }, LOOKS.length);
+        expect(
+          Object.entries(await wordContrast(page, ".widget [data-icon]"))
+            .filter(([, ratio]) => ratio < 3)
+            .map((e) => e.join(" ")),
+        ).toEqual([]);
+        const contrast = await wordContrast(page, ".widget [data-name]:not([data-icon])");
+        expect(Object.keys(contrast).length).toBeGreaterThan(100);
         // The numbers beside a chart are among them.
-        if (half === 1) expect(Object.keys(contrast)).toContain("widget-bars 1 500");
+        if (names.includes("bars")) expect(Object.keys(contrast)).toContain("widget-bars 1 500");
         expect(
           Object.entries(contrast)
             .filter(([, ratio]) => ratio < 4.5)

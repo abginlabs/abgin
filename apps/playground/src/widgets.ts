@@ -3,7 +3,13 @@
 
 import { start } from "@abgin/widgets";
 import { analogClock } from "@abgin/widgets/analog-clock";
+import { digitalClock } from "@abgin/widgets/digital-clock";
+import { month as monthWidget } from "@abgin/widgets/month";
+import { sunMoon as sunMoonWidget } from "@abgin/widgets/sun-moon";
+import { worldClocks as worldClocksWidget } from "@abgin/widgets/world-clocks";
+import { calendar } from "@abgin/ui/calendar";
 import { chart } from "@abgin/ui/chart";
+import { countdown as countdownBehavior } from "@abgin/ui/countdown";
 import { tooltip } from "@abgin/ui/tooltip";
 import { DESIGNS, THEMES } from "./gallery-shared.ts";
 import { SPECIMENS, type Look } from "./widget-specimens.ts";
@@ -39,6 +45,14 @@ function clock({ name, zone, classes = "widget-s", face, color, turn, attributes
 
 const { number, goal, list, agenda, "service-status": serviceStatus, weather } = SPECIMENS;
 const { trend, bars, breakdown, "heat-map": heatMap, funnel, ranking, gauge, rings } = SPECIMENS;
+const { checklist, activity, inbox, alert, tracker, levels, month, countdown } = SPECIMENS;
+const {
+  "digital-clock": digital,
+  "world-clocks": cities,
+  "sun-moon": sunMoon,
+  "quick-actions": quickActions,
+} = SPECIMENS;
+const { player, photo, story, memo, switches, people } = SPECIMENS;
 const SIZES = ["s", "m", "l"] as const;
 /** One widget in its three sizes. */
 const sizes = (widget: (look: Look) => string, look: Omit<Look, "size"> = {}): string[] =>
@@ -73,6 +87,34 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
       ...sizes(ranking, { color: "oklch(42% 0.09 175)", gradient: "sweep" }),
       ...sizes(gauge, { color: "oklch(32% 0.05 265)", gradient: "glow" }),
       ...sizes(rings, { color: "oklch(47% 0.17 28)", gradient: "sweep" }),
+    ],
+  ],
+  [
+    "Work and time, in a color",
+    [
+      ...sizes(checklist, { color: "oklch(46% 0.13 165)", gradient: "glow" }),
+      ...sizes(activity, { color: "oklch(84% 0.1 300)", gradient: "sweep" }),
+      ...sizes(inbox, { color: "oklch(45% 0.17 262)", gradient: "glow" }),
+      ...sizes(alert, { color: "oklch(50% 0.19 25)", gradient: "sweep" }),
+      ...sizes(tracker, { color: "oklch(83% 0.14 85)", gradient: "glow" }),
+      ...sizes(levels, { color: "oklch(33% 0.06 200)", gradient: "sweep" }),
+      ...sizes(month, { color: "oklch(47% 0.18 5)", gradient: "glow" }),
+      ...sizes(digital, { color: "oklch(30% 0.09 285)", gradient: "sweep" }),
+      ...sizes(cities, { color: "oklch(38% 0.1 240)", gradient: "glow" }),
+      ...sizes(countdown, { color: "oklch(44% 0.2 305)", gradient: "sweep" }),
+    ],
+  ],
+  [
+    "Pictures, words and buttons, in a color",
+    [
+      ...sizes(player, { color: "oklch(42% 0.15 20)", gradient: "glow" }),
+      ...sizes(photo, { color: "oklch(40% 0.1 230)" }),
+      ...sizes(story, { color: "oklch(86% 0.09 75)", gradient: "sweep" }),
+      ...sizes(memo, { color: "oklch(87% 0.12 130)", gradient: "glow" }),
+      ...sizes(sunMoon, { color: "oklch(52% 0.13 235)", gradient: "sweep" }),
+      ...sizes(quickActions, { color: "oklch(46% 0.17 275)", gradient: "glow" }),
+      ...sizes(switches, { color: "oklch(82% 0.11 195)", gradient: "sweep" }),
+      ...sizes(people, { color: "oklch(48% 0.17 340)", gradient: "glow" }),
     ],
   ],
   [
@@ -184,6 +226,7 @@ main.innerHTML = BLOCKS.map(
     `<section class="w-block"><h2>${title}</h2><div class="w-row">${widgets.join("")}</div></section>`,
 ).join("");
 show();
-start(analogClock);
-for (const element of main.querySelectorAll<HTMLElement>(".chart")) chart.mount(element);
+for (const [name, behavior] of Object.entries({ calendar, chart, countdown: countdownBehavior }))
+  for (const element of main.querySelectorAll<HTMLElement>(`.${name}`)) behavior.mount(element);
+start(analogClock, digitalClock, monthWidget, sunMoonWidget, worldClocksWidget);
 tooltip.mount(document);

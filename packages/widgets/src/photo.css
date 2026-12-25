@@ -1,0 +1,64 @@
+/* Photo: one picture, edge to edge, and a few words on it. The picture is the .widget-art; the words are white on a shade
+   that rises from the bottom, so they read on any picture.
+
+   To change it, set on the widget:
+     --ab-photo-shade      the color of the shade; keep it dark
+     --ab-photo-position   the part of the picture that always shows, such as 50% 20% */
+@layer abgin.components {
+  .widget-photo {
+    --ab-private-photo-shade: var(--ab-photo-shade, oklch(16% 0.02 260));
+
+    .widget-art {
+      object-fit: cover;
+      object-position: var(--ab-photo-position, 50% 50%);
+    }
+
+    .widget-body {
+      --ab-private-photo-words: 3.5rem;
+      justify-content: flex-end;
+      gap: 0;
+      background: linear-gradient(
+        to top in oklab,
+        color-mix(in oklab, var(--ab-private-photo-shade) 86%, transparent),
+        color-mix(in oklab, var(--ab-private-photo-shade) 66%, transparent) var(--ab-private-photo-words),
+        transparent calc(var(--ab-private-photo-words) * 1.9)
+      );
+      color: oklch(99% 0 0);
+    }
+
+    .widget-title {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-weight: var(--ab-weight-bold);
+    }
+
+    .widget-note {
+      display: block;
+      overflow: hidden;
+      margin: 0;
+      color: oklch(94% 0.01 260);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body {
+        --ab-private-photo-words: 4.5rem;
+      }
+
+      .widget-title {
+        font-size: var(--ab-text-xl);
+      }
+    }
+
+    &[data-state]:not([data-state="old"]) .widget-body {
+      background: none;
+      color: inherit;
+    }
+
+    &[data-state]:not([data-state="old"]) > .widget-art {
+      display: none;
+    }
+  }
+}

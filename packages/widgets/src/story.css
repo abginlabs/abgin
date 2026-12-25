@@ -1,0 +1,90 @@
+/* Story: a piece of news or a post, with its picture, its headline and where it is from. The picture reaches the edge of
+   the widget: at the top in small and large, at the end in medium. */
+@layer abgin.components {
+  .widget-story {
+    .widget-picture {
+      --ab-private-story-out: calc(-1 * (var(--ab-inset) + var(--ab-widget-lip, 0px) * 0.6));
+      flex: 1 1 0;
+      inline-size: calc(100% - 2 * var(--ab-private-story-out));
+      min-block-size: 0;
+      margin: var(--ab-private-story-out) var(--ab-private-story-out) var(--ab-gap-tight);
+      object-fit: cover;
+    }
+
+    .widget-title {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-weight: var(--ab-weight-bold);
+      text-wrap: pretty;
+    }
+
+    .widget-text {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      color: var(--ab-widget-quiet);
+      line-height: var(--ab-leading-normal);
+    }
+
+    .widget-note {
+      display: block;
+      overflow: hidden;
+      margin: 0;
+      font-size: var(--ab-text-xs);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 40cqi;
+        column-gap: var(--ab-gap-group);
+      }
+
+      .widget-picture {
+        grid-area: 1 / 2 / 3;
+        inline-size: calc(100% - var(--ab-private-story-out));
+        block-size: calc(100% - 2 * var(--ab-private-story-out));
+        margin: var(--ab-private-story-out) var(--ab-private-story-out) var(--ab-private-story-out) 0;
+      }
+
+      .widget-title {
+        grid-area: 1 / 1;
+        align-self: start;
+        -webkit-line-clamp: 4;
+      }
+
+      .widget-note {
+        grid-area: 2 / 1;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-picture {
+        margin-block-end: var(--ab-gap-related);
+      }
+
+      .widget-title {
+        font-size: var(--ab-text-lg);
+      }
+
+      .widget-note {
+        font-size: var(--ab-text-sm);
+      }
+    }
+
+    /* Loading: the place of the picture, without it. */
+    &[data-state="loading"] .widget-picture {
+      background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+      object-position: 200vmax 0;
+    }
+
+    &[data-state="loading"] .widget-text {
+      visibility: hidden;
+    }
+  }
+}

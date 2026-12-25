@@ -21,6 +21,24 @@
 @import "@abgin/widgets/ranking.css";
 @import "@abgin/widgets/gauge.css";
 @import "@abgin/widgets/rings.css";
+@import "@abgin/widgets/checklist.css";
+@import "@abgin/widgets/activity.css";
+@import "@abgin/widgets/inbox.css";
+@import "@abgin/widgets/alert.css";
+@import "@abgin/widgets/tracker.css";
+@import "@abgin/widgets/levels.css";
+@import "@abgin/widgets/month.css";
+@import "@abgin/widgets/digital-clock.css";
+@import "@abgin/widgets/world-clocks.css";
+@import "@abgin/widgets/countdown.css";
+@import "@abgin/widgets/player.css";
+@import "@abgin/widgets/photo.css";
+@import "@abgin/widgets/story.css";
+@import "@abgin/widgets/memo.css";
+@import "@abgin/widgets/sun-moon.css";
+@import "@abgin/widgets/quick-actions.css";
+@import "@abgin/widgets/switches.css";
+@import "@abgin/widgets/people.css";
 
 body {
   margin: 0;

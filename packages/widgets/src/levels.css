@@ -1,0 +1,130 @@
+/* Levels: how full several things are, such as batteries, shelves or disks. Each is Abgin's meter-circle with an icon
+   inside. Small shows four rings, medium also says how full each is, and large lists them all. A low one gets
+   meter-warning or meter-error; its number says it too.
+
+   On the widget you may set:
+     --ab-levels-ring   how big a ring is */
+@layer abgin.components {
+  .widget-levels {
+    .widget-rows {
+      --ab-private-levels-ring: var(
+        --ab-levels-ring,
+        calc((100cqb - 2 * var(--ab-inset) - 1.75rem - 1.2 * var(--ab-widget-lip, 0px)) / 2 - var(--ab-gap-tight))
+      );
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* Nothing runs over here, and the parts may cast their shadow. */
+      overflow: visible;
+      place-content: space-evenly;
+      gap: var(--ab-gap-related) 0;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      justify-items: center;
+      min-block-size: 0;
+      max-block-size: none;
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    .widget-ring {
+      display: grid;
+      place-items: center;
+    }
+
+    .widget-ring > * {
+      grid-area: 1 / 1;
+    }
+
+    .meter {
+      --ab-meter-ring: var(--ab-private-levels-ring);
+      --ab-meter-thickness: calc(var(--ab-private-levels-ring) * 0.12);
+    }
+
+    .widget-ring svg {
+      inline-size: calc(var(--ab-private-levels-ring) * 0.42);
+      block-size: calc(var(--ab-private-levels-ring) * 0.42);
+    }
+
+    b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows > * > span:not(.widget-ring) {
+      overflow: hidden;
+      max-inline-size: 100%;
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* Small: the rings alone. Their labels say the rest to a screen reader. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows > * > :not(.widget-ring) {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-rows {
+        --ab-private-levels-ring: var(
+          --ab-levels-ring,
+          calc(100cqb - 2 * var(--ab-inset) - 4.75rem - 1.2 * var(--ab-widget-lip, 0px))
+        );
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .widget-ring {
+        margin-block-end: var(--ab-gap-tight);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        --ab-private-levels-ring: var(--ab-levels-ring, 2.5rem);
+        --ab-private-levels-at: 0 50%;
+        display: flex;
+        margin-block-start: var(--ab-gap-related);
+        place-content: flex-start;
+      }
+
+      .widget-rows > * {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        justify-items: start;
+        column-gap: var(--ab-gap-group);
+        min-block-size: 3rem;
+        max-block-size: 4rem;
+      }
+
+      .widget-rows > :nth-child(n + 5) {
+        display: grid;
+      }
+
+      .widget-rows > * > span:not(.widget-ring) {
+        grid-area: 1 / 2;
+        color: inherit;
+        font-size: inherit;
+      }
+
+      .widget-rows b {
+        grid-column: 3;
+        font-size: var(--ab-text-md);
+      }
+    }
+
+    /* Loading: the circles alone. */
+    &[data-state="loading"] .widget-rows > * {
+      background: radial-gradient(
+          closest-side,
+          color-mix(in oklab, var(--ab-color-base-content) 12%, transparent) 97%,
+          transparent
+        )
+        var(--ab-private-levels-at, 50% 0) / var(--ab-private-levels-ring) var(--ab-private-levels-ring) no-repeat !important;
+    }
+  }
+}

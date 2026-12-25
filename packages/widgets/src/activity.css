@@ -1,0 +1,77 @@
+/* Activity: who did what, and when, the newest first. The rows are Abgin's timeline, in a widget's room: the name of the
+   event in one line, and the time under it. An event can have an icon in place of its dot, and a color class. */
+@layer abgin.components {
+  .widget-activity {
+    .timeline {
+      --ab-timeline-icon: 1.75rem;
+      --ab-timeline-gap: 0px;
+    }
+
+    .timeline > li {
+      min-block-size: 2.375rem;
+      line-height: var(--ab-leading-tight);
+    }
+
+    .timeline > li > * {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* On a color, an icon stands on a plate of it: a style's own disc can be as dark as the icon. */
+    &[data-theme="tint"] .timeline-icon {
+      --ab-timeline-icon-fill: var(--ab-widget-plate) !important;
+      --ab-timeline-icon-face: none !important;
+      color: var(--ab-color-base-content);
+    }
+
+    /* A name is data here, not a title: it takes the letters of the widget. */
+    .timeline > li > strong {
+      font-family: inherit;
+      font-weight: var(--ab-weight-semibold);
+      letter-spacing: normal;
+      line-height: inherit;
+    }
+
+    /* The time belongs under what happened. */
+    .timeline > li > time {
+      order: 0;
+      color: var(--ab-widget-quiet);
+    }
+
+    /* Small: an icon becomes a dot of its color, and a name may take two lines. */
+    @container ab-widget (inline-size < 17rem) {
+      .timeline {
+        --ab-timeline-dot: 0.625rem;
+        --ab-timeline-icon: 0.625rem;
+        font-size: var(--ab-text-xs);
+      }
+
+      .timeline > li {
+        gap: 0;
+        min-block-size: 2.5rem;
+        line-height: 1.15;
+      }
+
+      .timeline-icon {
+        background: var(--ab-timeline-color, var(--ab-color-border-strong));
+      }
+
+      .timeline-icon > * {
+        display: none;
+      }
+
+      .timeline > li > strong {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+      }
+    }
+
+    &[data-state="loading"] .timeline > li::before,
+    &[data-state="loading"] .timeline > li::after {
+      visibility: hidden;
+    }
+  }
+}

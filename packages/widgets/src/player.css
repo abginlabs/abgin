@@ -1,0 +1,152 @@
+/* Player: what is playing now, with its cover, how far it is, and the buttons. Small keeps the cover, the name and the
+   button to play. data-playing on the widget lets the cover grow to its full size; paused, it steps back a little. The
+   sound itself is the app's. */
+@layer abgin.components {
+  .widget-player {
+    .widget-cover {
+      display: block;
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 3.75rem;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--ab-radius-control);
+      box-shadow: 0 0.25rem 0.75rem -0.25rem oklch(0% 0 0 / 0.35);
+      scale: 0.92;
+      transition: scale calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+    }
+
+    &[data-playing] .widget-cover {
+      scale: 1;
+    }
+
+    :is(.widget-title, .widget-note) {
+      display: block;
+      overflow: hidden;
+      margin: 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .widget-title {
+      margin-block-start: auto;
+      font-weight: var(--ab-weight-bold);
+    }
+
+    .widget-time {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--ab-gap-tight);
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .widget-time .progress {
+      --ab-progress-size: 0.375rem;
+      grid-column: 1 / -1;
+      inline-size: 100%;
+    }
+
+    .widget-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--ab-gap-related);
+    }
+
+    .widget-actions svg {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+    }
+
+    /* Small: one button, across from the cover. */
+    @container ab-widget (inline-size < 17rem) {
+      .widget-actions {
+        position: absolute;
+        inset-block-start: var(--ab-inset);
+        inset-inline-end: var(--ab-inset);
+      }
+
+      .widget-actions > :not(.btn-primary) {
+        display: none;
+      }
+    }
+
+    /* Medium: the cover as tall as the widget, and the rest beside it. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: auto auto 1fr auto / auto minmax(0, 1fr);
+        gap: 0 var(--ab-gap-group);
+      }
+
+      .widget-cover {
+        grid-area: 1 / 1 / 5;
+        align-self: center;
+        inline-size: calc(100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px));
+      }
+
+      .widget-title {
+        margin: 0;
+      }
+
+      .widget-time {
+        align-self: center;
+      }
+
+      .widget-body > :not(.widget-cover) {
+        grid-column: 2;
+      }
+    }
+
+    /* Large: the cover first, as big as it can be. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto auto auto / minmax(0, 1fr) auto;
+        gap: 0 var(--ab-gap-related);
+      }
+
+      .widget-cover {
+        grid-column: 1 / -1;
+        inline-size: 100%;
+        block-size: 100%;
+        aspect-ratio: auto;
+        border-radius: var(--ab-radius-container);
+        scale: 0.97;
+      }
+
+      .widget-title {
+        grid-row: 2;
+        margin-block-start: var(--ab-gap-group);
+        font-size: var(--ab-text-lg);
+      }
+
+      .widget-note {
+        grid-row: 3;
+      }
+
+      .widget-actions {
+        grid-area: 2 / 2 / 4;
+        align-self: end;
+      }
+
+      .widget-time {
+        grid-column: 1 / -1;
+        margin-block-start: var(--ab-gap-group);
+      }
+    }
+
+    /* Loading: the place of the cover, without the picture. */
+    &[data-state="loading"] .widget-cover {
+      background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent);
+      box-shadow: none;
+      object-position: 200vmax 0;
+    }
+
+    &[data-state="loading"] :is(.widget-time, .widget-actions) {
+      visibility: hidden;
+    }
+  }
+}

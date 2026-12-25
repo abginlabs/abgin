@@ -1,0 +1,96 @@
+/* People: the faces of a team, and who is here now. Each is Abgin's avatar, with an indicator dot for who is here; the
+   page says it in words too, for a screen reader. Small shows four faces, medium names them, large has room for nine. */
+@layer abgin.components {
+  .widget-people {
+    .widget-rows {
+      --ab-private-people-face: calc(
+        (100cqb - 2 * var(--ab-inset) - 1.75rem - 1.2 * var(--ab-widget-lip, 0px)) / 2 - var(--ab-gap-tight)
+      );
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* Nothing runs over here, and the parts may cast their shadow. */
+      overflow: visible;
+      place-content: space-evenly;
+      gap: var(--ab-gap-related) 0;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      justify-items: center;
+      min-inline-size: 0;
+      min-block-size: 0;
+      max-block-size: none;
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    .avatar {
+      --ab-avatar-size: var(--ab-private-people-face);
+    }
+
+    .widget-rows > * > :is(b, small) {
+      overflow: hidden;
+      max-inline-size: 100%;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    .widget-rows small {
+      color: var(--ab-widget-quiet);
+      font-size: var(--ab-text-xs);
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows > * > b {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        clip-path: inset(50%);
+      }
+
+      .widget-rows > * > small {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) {
+      .widget-rows .indicator {
+        margin-block-end: var(--ab-gap-tight);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-rows {
+        --ab-private-people-face: calc(100cqb - 2 * var(--ab-inset) - 4.75rem - 1.2 * var(--ab-widget-lip, 0px));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        --ab-private-people-face: 2.75rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .widget-rows > :nth-child(-n + 9) {
+        display: grid;
+      }
+    }
+
+    /* Loading: the circles alone. */
+    &[data-state="loading"] .widget-rows > * {
+      background: radial-gradient(
+          closest-side,
+          color-mix(in oklab, var(--ab-color-base-content) 12%, transparent) 97%,
+          transparent
+        )
+        50% 0 / var(--ab-private-people-face) var(--ab-private-people-face) no-repeat !important;
+    }
+  }
+}

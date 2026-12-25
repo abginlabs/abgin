@@ -1,0 +1,90 @@
+/* Quick actions: the things people do most, one press away. Each is Abgin's tile, a real button or a link, in a color of
+   its own. Small shows four icons, medium names them, large has room for six. */
+@layer abgin.components {
+  .widget-quick-actions {
+    .widget-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* Nothing runs over here, and the parts may cast their shadow. */
+      overflow: visible;
+      grid-auto-rows: minmax(0, 1fr);
+      gap: var(--ab-gap-related);
+    }
+
+    .widget-rows > * {
+      display: grid;
+      min-block-size: 0;
+      max-block-size: none;
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    .tile {
+      --ab-tile-size: 0px;
+      --ab-tile-padding: 0px;
+      --ab-tile-media-size: 1.5rem;
+      --ab-tile-font-size: var(--ab-text-xs);
+      --ab-tile-gap: var(--ab-gap-tight);
+      --ab-tile-radius: var(--ab-radius-control);
+      /* The name stands low on its tile, where a style may pool light, so the tile takes less of it. */
+      --ab-part-shading: 0.35;
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    .tile-label {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* On a colored widget the tiles are plates of its color. */
+    &[data-theme="tint"] .tile {
+      --ab-tile-color: var(--ab-widget-plate) !important;
+      --ab-tile-content: var(--ab-color-base-content) !important;
+      --ab-tile-bg: var(--ab-widget-plate) !important;
+      --ab-tile-fg: var(--ab-color-base-content) !important;
+      --ab-tile-media-color: currentcolor !important;
+      --ab-tile-ink-shadow: none !important;
+    }
+
+    /* Small: icons alone. The names stay for a screen reader. */
+    @container ab-widget (inline-size < 17rem) {
+      .tile-label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        clip-path: inset(50%);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-rows {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-block-start: var(--ab-gap-tight);
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        margin-block-start: var(--ab-gap-tight);
+      }
+
+      .widget-rows > :nth-child(n + 5) {
+        display: grid;
+      }
+
+      .tile {
+        --ab-tile-media-size: 2rem;
+        --ab-tile-font-size: var(--ab-text-sm);
+      }
+    }
+
+    &[data-state="loading"] .widget-rows > * {
+      border-radius: var(--ab-radius-control);
+      background: color-mix(in oklab, var(--ab-color-base-content) 12%, transparent) !important;
+    }
+  }
+}
