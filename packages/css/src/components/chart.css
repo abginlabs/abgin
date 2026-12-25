@@ -46,7 +46,7 @@
     --ab-private-chart-words: 1.375rem;
     /* The room at the end side for the numbers of the scale, and what a line keeps free at its edges for a dot. */
     --ab-private-chart-aside: 0px;
-    --ab-private-chart-side: 0px;
+    --ab-chart-side: 0px;
 
     position: relative;
     box-sizing: border-box;
@@ -68,11 +68,10 @@
     );
     /* The height of the plot, and how far up its value stands. */
     --ab-private-chart-plot: (
-      100% - var(--ab-private-chart-foot) - var(--ab-private-chart-head) - 2 * var(--ab-private-chart-side)
+      100% - var(--ab-private-chart-foot) - var(--ab-private-chart-head) - 2 * var(--ab-chart-side)
     );
     --ab-private-chart-spot: calc(
-      var(--ab-private-chart-foot) + var(--ab-private-chart-side) + var(--ab-private-chart-part) *
-        var(--ab-private-chart-plot)
+      var(--ab-private-chart-foot) + var(--ab-chart-side) + var(--ab-private-chart-part) * var(--ab-private-chart-plot)
     );
   }
   .chart > i {
@@ -274,21 +273,20 @@
       var(--ab-color-base-content) var(--ab-private-chart-ink, var(--ab-private-ink-primary)),
       var(--ab-chart-color)
     );
-    --ab-private-chart-side: calc(var(--ab-private-chart-dot) / 2 + var(--ab-private-chart-gap));
-    --ab-private-chart-wide: (100% - 2 * var(--ab-private-chart-side) - var(--ab-private-chart-aside));
+    /* The room for a dot at the ends. 0px lets the line run from edge to edge. */
+    --ab-chart-side: calc(var(--ab-private-chart-dot) / 2 + var(--ab-private-chart-gap));
+    --ab-private-chart-wide: (100% - 2 * var(--ab-chart-side) - var(--ab-private-chart-aside));
 
     /* Half of the first and of the last mark lies outside, and a page must not get wider by it. */
     overflow-x: clip;
   }
   .chart-line > svg {
     position: absolute;
-    inset-block: calc(var(--ab-private-chart-head) + var(--ab-private-chart-side))
-      calc(var(--ab-private-chart-foot) + var(--ab-private-chart-side));
-    inset-inline: var(--ab-private-chart-side) auto;
+    inset-block: calc(var(--ab-private-chart-head) + var(--ab-chart-side))
+      calc(var(--ab-private-chart-foot) + var(--ab-chart-side));
+    inset-inline: var(--ab-chart-side) auto;
     inline-size: calc(var(--ab-private-chart-wide));
-    block-size: calc(
-      100% - var(--ab-private-chart-head) - var(--ab-private-chart-foot) - 2 * var(--ab-private-chart-side)
-    );
+    block-size: calc(100% - var(--ab-private-chart-head) - var(--ab-private-chart-foot) - 2 * var(--ab-chart-side));
     overflow: visible;
     /* Time runs in the direction of the page. */
     scale: var(--ab-direction-sign) 1;
@@ -314,7 +312,7 @@
     position: absolute;
     inset-block: 0;
     inset-inline-start: calc(
-      var(--ab-private-chart-side) + (var(--ab-private-chart-at, 0) - var(--ab-private-chart-step, 0.1) / 2) *
+      var(--ab-chart-side) + (var(--ab-private-chart-at, 0) - var(--ab-private-chart-step, 0.1) / 2) *
         var(--ab-private-chart-wide)
     );
     inline-size: calc(var(--ab-private-chart-step, 0.1) * var(--ab-private-chart-wide));
@@ -349,15 +347,15 @@
   }
   .chart.chart-line > i:first-of-type > span {
     justify-content: start;
-    inset-inline-start: calc(50% - var(--ab-private-chart-side));
+    inset-inline-start: calc(50% - var(--ab-chart-side));
   }
   .chart-line:not(:has(> .chart-scale)) > i:last-of-type > span {
     justify-content: end;
-    inset-inline-end: calc(50% - var(--ab-private-chart-side));
+    inset-inline-end: calc(50% - var(--ab-chart-side));
   }
   .chart-values.chart-line > i:last-of-type > b {
     justify-content: end;
-    inset-inline-end: calc(50% - var(--ab-private-chart-side));
+    inset-inline-end: calc(50% - var(--ab-chart-side));
     inset-block-end: calc(var(--ab-private-chart-spot) + var(--ab-private-chart-dot));
   }
 
