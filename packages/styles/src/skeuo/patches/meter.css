@@ -8,11 +8,14 @@
     --sk-seg: max(6px, calc(var(--ab-meter-size) * 1.25));
     /* stylelint-disable-next-line abgin/named-gap -- inside a drawing: between the segments of a meter */
     --sk-seg-gap: 2px;
-    --sk-segments: repeating-linear-gradient(
-      calc(90deg * var(--ab-direction-sign)),
-      oklch(0% 0 0) 0 calc(var(--sk-seg) - var(--sk-seg-gap)),
-      transparent calc(var(--sk-seg) - var(--sk-seg-gap)) var(--sk-seg)
-    );
+    /* One segment and its gap as a tile, repeated from the start side, as Firefox drops the segments of a repeating
+       gradient. */
+    --sk-segments: linear-gradient(
+        calc(90deg * var(--ab-direction-sign)),
+        oklch(0% 0 0) 0 calc(100% - var(--sk-seg-gap)),
+        transparent calc(100% - var(--sk-seg-gap))
+      )
+      calc(50% - 50% * var(--ab-direction-sign)) 0 / var(--sk-seg) 100% repeat-x;
     --ab-meter-track: var(--sk-screen);
     --ab-meter-radius: calc(var(--ab-meter-size) * 0.3 + 2px);
   }
@@ -22,12 +25,12 @@
     /* The unlit segments: faint shapes behind the glass. */
     background:
       linear-gradient(oklch(100% 0 0 / 0.08), oklch(100% 0 0 / 0) 50%) border-box,
-      repeating-linear-gradient(
+      linear-gradient(
           calc(90deg * var(--ab-direction-sign)),
-          oklch(100% 0 0 / 0.07) 0 calc(var(--sk-seg) - var(--sk-seg-gap)),
-          transparent calc(var(--sk-seg) - var(--sk-seg-gap)) var(--sk-seg)
+          oklch(100% 0 0 / 0.07) 0 calc(100% - var(--sk-seg-gap)),
+          transparent calc(100% - var(--sk-seg-gap))
         )
-        content-box,
+        calc(50% - 50% * var(--ab-direction-sign)) 0 / var(--sk-seg) 100% repeat-x content-box,
       var(--sk-screen);
     box-shadow:
       inset 0 0 0 1px var(--sk-screen-edge),

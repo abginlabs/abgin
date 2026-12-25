@@ -39,20 +39,22 @@
   [data-style="skeuo"] .btn-hold:has(> .btn-say):not([data-feedback])::before {
     inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
     --ab-btn-hold-before-radius: calc(var(--ab-space) * 0.5);
-    mask: repeating-linear-gradient(
-      to right,
-      oklch(0% 0 0) 0 calc(100% / var(--sk-leds) - var(--ab-space) * 0.5),
-      transparent 0 calc(100% / var(--sk-leds))
-    );
+    mask: linear-gradient(
+        to right,
+        oklch(0% 0 0) 0 calc(100% - var(--ab-space) * 0.5),
+        transparent calc(100% - var(--ab-space) * 0.5)
+      )
+      0 0 / calc(100% / var(--sk-leds)) 100% repeat-x;
   }
   [data-style="skeuo"] .btn-hold > .btn-say::before {
     inset: calc(var(--ab-space) * 1.25) calc(var(--ab-space) * 2);
     border-radius: calc(var(--ab-space) * 0.5);
-    mask: repeating-linear-gradient(
-      to right,
-      oklch(0% 0 0) 0 calc(100% / var(--sk-leds) - var(--ab-space) * 0.5),
-      transparent 0 calc(100% / var(--sk-leds))
-    );
+    mask: linear-gradient(
+        to right,
+        oklch(0% 0 0) 0 calc(100% - var(--ab-space) * 0.5),
+        transparent calc(100% - var(--ab-space) * 0.5)
+      )
+      0 0 / calc(100% / var(--sk-leds)) 100% repeat-x;
   }
   /* Lit, in steps: whole segments only. */
   [data-style="skeuo"] .btn-hold:has(> .btn-say):not([data-feedback])::before {
