@@ -17,6 +17,8 @@
       )
       calc(50% - 50% * var(--ab-direction-sign)) 0 / var(--sk-seg) 100% repeat-x;
     --ab-meter-track: var(--sk-screen);
+    /* The light on a lit segment. */
+    --sk-lit-sheen: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
     --ab-meter-radius: calc(var(--ab-meter-size) * 0.3 + 2px);
   }
   [data-style="skeuo"] .meter:not(.meter-circle) {
@@ -46,8 +48,15 @@
   [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-even-less-good-value {
     border-radius: 1px;
     box-shadow: none;
-    background-image: linear-gradient(oklch(100% 0 0 / 0.45), oklch(100% 0 0 / 0) 60%);
+    background-image: var(--sk-lit-sheen);
     mask: var(--sk-segments);
+  }
+  /* The fair and the poor part keep the core's stripes under the sheen, so the state isn't told by color alone. */
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-suboptimum-value {
+    background: var(--sk-lit-sheen), var(--ab-private-meter-fair-marks), var(--ab-meter-fair);
+  }
+  [data-style="skeuo"] .meter:not(.meter-circle)::-webkit-meter-even-less-good-value {
+    background: var(--sk-lit-sheen), var(--ab-private-meter-poor-marks), var(--ab-meter-poor);
   }
   [data-style="skeuo"] .meter:not(.meter-circle)::-moz-meter-bar {
     border-radius: 1px;
