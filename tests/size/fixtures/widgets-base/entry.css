@@ -1,0 +1,2 @@
+/* The parent of every widget: the card, its type and its parts, without any widget of its own. */
+@import "@abgin/widgets/base.css";
