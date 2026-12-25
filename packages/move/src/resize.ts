@@ -182,13 +182,22 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
       item.h = item.el.offsetHeight;
     }
 
+    /** Reads an object at another size for a moment. The size in its style attribute comes back after. */
+    function readAt(el: HTMLElement, sizes: Record<string, string>, read: () => number): number {
+      const own = Object.keys(sizes).map(
+        (name) => [name, el.style.getPropertyValue(name), el.style.getPropertyPriority(name)] as const,
+      );
+      for (const [name, size] of Object.entries(sizes)) el.style.setProperty(name, size, "important");
+      const found = read();
+      for (const [name, size, priority] of own) el.style.setProperty(name, size, priority);
+      return found;
+    }
+
     /** The smallest and largest size: the object's own CSS, its content, and the room in the area. */
     function limitsOf(item: MoveItem, bounds: Bounds): SizeLimits {
       const el = item.el;
       const style = getComputedStyle(el);
-      el.style.inlineSize = "min-content";
-      const content = el.offsetWidth;
-      el.style.inlineSize = "";
+      const content = readAt(el, { "inline-size": "min-content" }, () => el.offsetWidth);
       return {
         minW: Math.max(px(style.minInlineSize, 0), content),
         maxW: Math.min(px(style.maxInlineSize, Infinity), bounds.x1 - bounds.x0),
@@ -198,14 +207,8 @@ export const moveResize: Behavior = /* @__PURE__ */ defineBehavior({
     }
 
     /** How tall the content needs the object to be at a width. */
-    function contentHeight(el: HTMLElement, w: number): number {
-      el.style.inlineSize = `${w}px`;
-      el.style.blockSize = "auto";
-      const h = el.offsetHeight;
-      el.style.inlineSize = "";
-      el.style.blockSize = "";
-      return h;
-    }
+    const contentHeight = (el: HTMLElement, w: number): number =>
+      readAt(el, { "inline-size": `${w}px`, "block-size": "auto" }, () => el.offsetHeight);
 
     /**
      * The box a resize ends at, from `from` toward `target`: inside the area, clear of the neighbors in Block and Push,
