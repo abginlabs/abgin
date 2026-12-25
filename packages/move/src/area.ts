@@ -356,6 +356,7 @@ export function part(el: Element, tag: keyof HTMLElementTagNameMap, name: string
 /** What the area says, in English unless the app gave words of its own. */
 const AREA_WORDS: Pick<
   MoveWords,
+  | "movable"
   | "locked"
   | "pickFirst"
   | "cantMove"
@@ -368,6 +369,7 @@ const AREA_WORDS: Pick<
   | "pickedToo"
   | "unpicked"
 > = {
+  movable: "movable",
   locked: (names) => `${names} is locked.`,
   pickFirst: "Pick an object first.",
   cantMove: (names) => `${names} can't move further that way.`,
@@ -578,7 +580,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       el.setAttribute("role", "group");
       givenTo.set(el, [...(givenTo.get(el) ?? []), "role"]);
     }
-    el.setAttribute("aria-roledescription", "movable");
+    el.setAttribute("aria-roledescription", say().movable);
     setLayer(item);
     write(item);
     sizes.observe(el);

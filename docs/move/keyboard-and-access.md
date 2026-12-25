@@ -20,6 +20,7 @@ import { moveArea, setMoveWords } from "@abgin/move";
 
 const shelf = document.getElementById("shelf");
 setMoveWords(shelf, {
+  movable: "movible",
   list: (names) => new Intl.ListFormat("es").format(names),
   movedTo: (names, x, y) => `${names} se movió a ${x}, ${y}.`,
   picked: (name) => `${name} seleccionado.`,
@@ -59,8 +60,9 @@ Not everyone can drag, and not everyone can use these keys either. Every move ha
 
 ## What a screen reader hears
 
-An object is a `group` with the role description "movable", unless it has a role of its own, and its name comes from
-`aria-label`, then `data-move-label`, then its `data-move` name. If it has no tab stop, Move gives it one.
+An object is a `group` with the role description "movable", unless it has a role of its own, and a window is a
+`dialog` with the role description "window". Both words can be yours. An object's name comes from `aria-label`, then
+`data-move-label`, then its `data-move` name. If it has no tab stop, Move gives it one.
 
 After each change, the area says what happened through a live region of its own:
 
@@ -92,12 +94,12 @@ Every word is a string or a function that gets the names, already joined by your
 | Group | Words |
 |---|---|
 | Names | `list` |
-| Moving and picking | `locked`, `pickFirst`, `cantMove`, `movedTo`, `pushed`, `swapped`, `noRoom`, `allPicked`, `picked`, `pickedToo`, `unpicked` |
+| Moving and picking | `movable`, `locked`, `pickFirst`, `cantMove`, `movedTo`, `pushed`, `swapped`, `noRoom`, `allPicked`, `picked`, `pickedToo`, `unpicked` |
 | Arranging | `front`, `back`, `lockChanged`, `linedUp`, `spaceNeedsThree`, `spaced`, `tidied` |
 | Resizing | `noRoomForSize`, `cantResizeWay`, `sizeNow`, `cantResize`, `pickResizable` |
 | Dropping | `refused`, `wentBack`, `into`, `outOf` |
 | Undo and redo | `stepMove`, `stepArrange`, `stepResize`, `stepLock`, `stepLayer`, `stepWindow`, `stepInto`, `undone`, `redone`, `nothingToUndo`, `nothingToRedo` |
-| Windows | `window`, `minimize`, `maximize`, `restore`, `close`, `windowPlaced`, `minimized`, `shown`, `closed`, `dock`, `dockMinimized` |
+| Windows | `windowRole`, `window`, `minimize`, `maximize`, `restore`, `close`, `windowPlaced`, `minimized`, `shown`, `closed`, `dock`, `dockMinimized` |
 
 Each part keeps its own English, so a page pays only for the words of the parts it uses.
 
@@ -112,7 +114,6 @@ and a window that closes or goes to the dock fades too.
   the area.
 - Which objects are picked is shown, and said when it changes, but it is no state a screen reader keeps: going back to
   a picked object doesn't say so.
-- The role description "movable" is always English, whatever words you give.
 - Touch was tested with an emulated finger in Chromium, Firefox and WebKit, not on a real phone, and not with a screen
   reader on a phone.
 
