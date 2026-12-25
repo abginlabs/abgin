@@ -648,8 +648,8 @@ const measured: Record<string, number> = {
   "tailwind-all": tailwindSizes.all.brotli,
   "tailwind-all-glass": tailwindSizes.glass.brotli,
   "tailwind-all-clay": tailwindSizes.clay.brotli,
-  // @abgin/move: the engine with what it takes from @abgin/core and @abgin/ui, what each part adds to it, its two
-  // stylesheets, and everything together.
+  // @abgin/move: the engine with what it takes from @abgin/core and @abgin/ui, what each part with all it exports adds
+  // to it, its two stylesheets, and everything together.
   "js-move": jsBrotli("move-engine"),
   "js-move-resize": jsBrotli("move-resize") - jsBrotli("move-engine"),
   "js-move-snap": jsBrotli("move-snap") - jsBrotli("move-engine"),
