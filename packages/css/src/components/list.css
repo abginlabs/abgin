@@ -7,10 +7,11 @@
 @layer abgin.components {
   .list {
     --ab-list-bg: var(--ab-surface-region-fill, var(--ab-color-region));
-    --ab-list-radius: calc(1.625rem * var(--ab-roundness, 1));
+    --ab-list-radius: min(var(--ab-private-corner-max), calc(var(--ab-radius-container) * 1.625));
     --ab-list-separator: var(--ab-color-separator);
     --ab-list-pressed: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
-    --ab-list-padding: 1rem;
+    --ab-private-list-room: round(down, calc(var(--ab-list-radius) * var(--ab-private-corner-room)), 1px);
+    --ab-list-padding: max(1rem, var(--ab-private-list-room));
     --ab-list-row-height: 3.25rem;
     --ab-list-row-padding: 0.625rem;
     /* Rows take the size of the text around them; xs and sm make it smaller. */
@@ -48,7 +49,15 @@
   }
 
   /* Densities, as on iOS: md is the plain list. Smaller sizes fit more rows on a screen, larger ones give room to big
-     icons. Rows never get shorter than a comfortable touch target. */
+     icons. Rows never get shorter than a comfortable touch target. Small rows stay small, so in them the corners get
+     less round instead. */
+  :is(.list-xs, .list-sm):not(.list-plain) {
+    --ab-list-radius: min(
+      var(--ab-private-corner-max),
+      calc(var(--ab-radius-container) * 1.625),
+      calc(1rem / var(--ab-private-corner-room))
+    );
+  }
   .list-xs {
     --ab-list-font-size: var(--ab-text-sm);
     --ab-list-row-height: 2.75rem;

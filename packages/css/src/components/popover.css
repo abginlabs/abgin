@@ -4,10 +4,12 @@
 @layer abgin.components {
   .popover {
     --ab-popover-max-size: 20rem;
-    --ab-popover-padding: calc(var(--ab-space) * 4);
   }
   /* @include panel popover */
   .popover {
+    --ab-private-popover-room: round(down, calc(var(--ab-popover-radius) * var(--ab-private-corner-room)), 1px);
+    --ab-popover-padding: max(calc(var(--ab-space) * 4), var(--ab-private-popover-room));
+
     padding: var(--ab-popover-padding);
   }
   .popover > :where(:first-child, [data-abgin-layer] + *) {
@@ -29,21 +31,29 @@
   .popover-xs {
     --ab-popover-max-size: 12rem;
     --ab-popover-padding: calc(var(--ab-space) * 2);
+    --ab-popover-radius: min(
+      var(--ab-radius-container),
+      calc(var(--ab-popover-padding) / var(--ab-private-corner-room))
+    );
   }
   .popover-sm {
     --ab-popover-max-size: 16rem;
     --ab-popover-padding: calc(var(--ab-space) * 3);
+    --ab-popover-radius: min(
+      var(--ab-radius-container),
+      calc(var(--ab-popover-padding) / var(--ab-private-corner-room))
+    );
   }
   .popover-md {
     --ab-popover-max-size: 20rem;
-    --ab-popover-padding: calc(var(--ab-space) * 4);
+    --ab-popover-padding: max(calc(var(--ab-space) * 4), var(--ab-private-popover-room));
   }
   .popover-lg {
     --ab-popover-max-size: 28rem;
-    --ab-popover-padding: calc(var(--ab-space) * 5);
+    --ab-popover-padding: max(calc(var(--ab-space) * 5), var(--ab-private-popover-room));
   }
   .popover-xl {
     --ab-popover-max-size: 36rem;
-    --ab-popover-padding: calc(var(--ab-space) * 6);
+    --ab-popover-padding: max(calc(var(--ab-space) * 6), var(--ab-private-popover-room));
   }
 }

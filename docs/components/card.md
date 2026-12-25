@@ -56,7 +56,7 @@ The line of an outline card is stronger, since it has only the line.
 | `--ab-card-border` | the border color, or the tint | The line around it |
 | `--ab-card-shadow` | none | A shadow under the card |
 | `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
-| `--ab-card-padding` | `20px` | The space inside |
+| `--ab-card-padding` | `20px` | The space inside. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 

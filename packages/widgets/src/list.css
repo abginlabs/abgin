@@ -7,8 +7,6 @@
       --ab-list-separator: transparent;
       --ab-list-row-height: 2.5rem;
       --ab-list-row-padding: 0px;
-      /* Bare rows on the widget: a style must not lay its sheen on them. */
-      background: none !important;
     }
 
     .list-title {

@@ -248,6 +248,13 @@ const CONNECTOR = 0.28;
 const GAPS = { tight: 1.5, related: 2, group: 4, section: 8, page: 16 } as const;
 
 /**
+ * Round corners and what stands in them (DESIGN_TOKENS.md, "Room at the corners"): the room is the share of its corner
+ * radius that a container keeps free inside its edges, and max is the roundest a container gets. An application sets
+ * --ab-corner-*, a style --ab-style-corner-*.
+ */
+const CORNERS = { room: "0.65", max: "2.5rem" } as const;
+
+/**
  * What a theme file sets for each dial (src/theme-file.ts): the radius of each group of things and the units of their
  * sizes, as they are in Standard. A style scales a radius by its own roundness and keeps a floor of its own under it
  * (--ab-style-radius-floor, a share of the built-in radius), so no theme makes Clay square.
@@ -266,8 +273,10 @@ function dialDeclarations(set: TokenSet): string {
     .map((t) => {
       const value = cssValue(t);
       const theme = THEME_RADIUS[t.path];
-      if (theme)
-        return `  ${cssName(t.path)}: calc(max(var(${theme}, ${value}), ${value} * var(--ab-style-radius-floor, 0)) * var(--ab-roundness, 1));`;
+      if (theme) {
+        const radius = `calc(max(var(${theme}, ${value}), ${value} * var(--ab-style-radius-floor, 0)) * var(--ab-roundness, 1))`;
+        return `  ${cssName(t.path)}: ${t.path === "radius.container" ? `min(var(--ab-private-corner-max), ${radius})` : radius};`;
+      }
       if (t.path.startsWith("radius.")) return `  ${cssName(t.path)}: calc(${value} * var(--ab-roundness, 1));`;
       if (t.path === "space")
         return `  ${cssName(t.path)}: calc(var(--ab-theme-space, ${value}) + var(--ab-density, 0) * ${String(DENSITY_STEP.space)}rem);`;
@@ -284,6 +293,10 @@ function dialDeclarations(set: TokenSet): string {
       return `  ${cssName(t.path)}: calc(${value} + var(--ab-density, 0) * ${String(step)}rem);`;
     })
     .concat(
+      Object.entries(CORNERS).map(
+        ([name, value]) =>
+          `  --ab-private-corner-${name}: var(--ab-corner-${name}, var(--ab-style-corner-${name}, ${value}));`,
+      ),
       Object.entries(GAPS).map(
         ([name, units]) => `  --ab-gap-${name}: calc(var(--ab-space) * ${String(units)} * var(--ab-gap-scale, 1));`,
       ),

@@ -3,7 +3,10 @@
 @layer abgin.design {
   [data-style="clay"] .tree {
     --ab-tree-inset: calc(var(--ab-space) * 2);
-    --ab-tree-radius: calc(var(--ab-radius-container) * 0.8);
+    --ab-tree-radius: min(
+      calc(var(--ab-radius-container) * 0.8),
+      calc(var(--ab-space) * 4 / var(--ab-private-corner-room))
+    );
     --ab-tree-fill: var(--cl-slab);
     --ab-tree-depth: var(--cl-puff);
   }

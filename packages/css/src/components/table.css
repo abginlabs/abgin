@@ -14,10 +14,21 @@
     max-inline-size: 100%;
     overflow-x: auto;
     border: var(--ab-border-width) solid var(--ab-surface-region-edge, transparent);
-    border-radius: var(--ab-table-scroll-radius, var(--ab-radius-control));
+    /* No rounder than the first column has room for. */
+    border-radius: min(
+      var(--ab-table-scroll-radius, var(--ab-radius-control)),
+      calc(var(--ab-private-table-room, calc(var(--ab-space) * 4)) / var(--ab-private-corner-room))
+    );
     background-color: var(--ab-surface-region-fill, var(--ab-color-region));
     box-shadow: var(--ab-surface-region-shadow, none);
     background-image: var(--ab-table-scroll-face, none);
+  }
+
+  .table-scroll:where(:has(> .table-xs)) {
+    --ab-private-table-room: calc(var(--ab-space) * 2);
+  }
+  .table-scroll:where(:has(> .table-sm)) {
+    --ab-private-table-room: calc(var(--ab-space) * 3);
   }
 
   .table {

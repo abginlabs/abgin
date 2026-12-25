@@ -741,9 +741,11 @@ test.describe("action sheet", () => {
       expect(width - sheet.right, dir).toBeCloseTo(8, 0);
       expect(844 - sheet.bottom, dir).toBeLessThanOrEqual(12);
       const choices = [await rect(page, "#delete"), await rect(page, "#save"), await rect(page, "#cancel")];
+      // 65% of the sheet's 38px corners (DESIGN_TOKENS.md, "Room at the corners").
+      const room = 24;
       for (const [i, c] of choices.entries()) {
-        expect(c.left, `${dir} ${String(i)}`).toBeCloseTo(sheet.left + 16, 0);
-        expect(c.right, `${dir} ${String(i)}`).toBeCloseTo(sheet.right - 16, 0);
+        expect(c.left, `${dir} ${String(i)}`).toBeCloseTo(sheet.left + room, 0);
+        expect(c.right, `${dir} ${String(i)}`).toBeCloseTo(sheet.right - room, 0);
         if (i > 0) expect(c.top, `${dir} ${String(i)}`).toBeGreaterThan(choices[i - 1]!.bottom);
       }
       const look = await page.locator("#save").evaluate((b) => ({
