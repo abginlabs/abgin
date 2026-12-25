@@ -7,11 +7,29 @@ const direction = (name: string, icon: string) =>
   </button>`;
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Move",
   route: "/docs/move/",
   source: "docs/move/README.md",
   lead: "Things people drag to where they want them, such as notes on a board or windows on a desk.",
+  tile: {
+    also: "drag drop arrange board desk",
+    size: "small",
+    html: `<div class="move-area" aria-label="Desk" style="inline-size: 14.5rem; block-size: 12.5rem">
+  <article class="card card-sm" data-move="photo" aria-label="Photo"
+    style="--ab-move-x: 0rem; --ab-move-y: 0.5rem; inline-size: 8.5rem">
+    <img class="card-media" src="/lake.jpg" alt="A lake between mountains" />
+    <div class="card-body">Lake Tekapo</div>
+  </article>
+  <article class="card card-sm" data-move="notes" aria-label="Notes"
+    style="--ab-move-x: 6rem; --ab-move-y: 7rem; inline-size: 8.5rem">
+    <div class="card-body">
+      <h3 class="card-title">Notes</h3>
+      <p>Call the printer.</p>
+    </div>
+  </article>
+</div>`,
+  },
   sheets: ["move/move"],
   samples: [
     {

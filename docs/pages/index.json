@@ -297,8 +297,8 @@
       "first": "0.4.0"
     },
     "move": {
-      "since": "0.5.0",
-      "hash": "05e65ec7d07da061",
+      "since": "next",
+      "hash": "b49bedd108cadc0e",
       "first": "0.5.0"
     },
     "move-areas": {
