@@ -16,6 +16,7 @@ script.
 The words are white, on a shade that rises from the bottom, so they read on any picture, light or dark.
 
 To make all of it one link, put the link around the title: `<h3 class="widget-title"><a href="…">…</a></h3>`.
+A button or another link in the widget keeps its own press.
 
 | Variable | What it changes |
 |---|---|

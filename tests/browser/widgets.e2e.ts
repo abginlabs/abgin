@@ -297,6 +297,27 @@ test.describe("the parent of every widget", () => {
     expect(room).toEqual(["", ".066", ".105", ".066", "", ".09"]);
   });
 
+  test("a link in the title opens the whole widget, and a button in it keeps its own press", async ({ page }) => {
+    await open(
+      page,
+      SHEETS,
+      `<div style="inline-size: 24rem"><article class="card widget widget-l" data-surface="bar"><div class="widget-body">
+        <h3 class="widget-title"><a href="#story">A calmer desk</a></h3>
+        <p class="widget-note">Ten minutes</p>
+        <div><button class="btn">Save</button> <a class="link" href="#author">Mina</a></div>
+      </div></article></div>`,
+    );
+    const at = (selector: string): Promise<string> =>
+      page.locator(selector).evaluate((el) => {
+        const { left, top, width, height } = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+        return hit?.closest("a, button")?.textContent ?? "";
+      });
+    expect(await at(".widget-note")).toBe("A calmer desk");
+    expect(await at(".btn")).toBe("Save");
+    expect(await at(".link")).toBe("Mina");
+  });
+
   test("shows the shape of the content while it loads, and one message when there is none", async ({ page }) => {
     await open(page, [CSS.all, ...SHEETS], CLOCK({ attributes: 'data-state="loading" aria-busy="true"' }));
     await run(page);

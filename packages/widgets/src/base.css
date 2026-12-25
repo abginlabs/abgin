@@ -142,6 +142,11 @@
     outline: var(--ab-focus-width) solid var(--ab-focus-color);
     outline-offset: calc(-1 * var(--ab-focus-width));
   }
+  /* What can be pressed by itself stays on top of that link. */
+  :where(.widget:has(.widget-title > a) :is(a, button, input, label, select, summary):not(.widget-title > a)) {
+    position: relative;
+    z-index: 1;
+  }
 
   .widget-value {
     font-size: clamp(1.75rem, 19cqi, 3.25rem);
