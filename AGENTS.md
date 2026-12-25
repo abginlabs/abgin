@@ -44,6 +44,14 @@ or a style: a picture in a `data:` URL, a shape cut with `polygon()`, a ring tur
 borders, a badge, key or dot painted as a pill. A drawing that truly belongs to its part goes in
 `tools/drawing-exceptions.json` with the reason, as a color does in `tools/oklch-exceptions.json`.
 
+## Adding a widget
+
+A widget of `@abgin/widgets` is one stylesheet in `packages/widgets/src`, one description in `packages/widgets/about`,
+and its pages, `docs/widgets/<name>.md` and `docs/pages/widget-<name>.ts`
+([the three steps](docs/widgets/README.md#adding-one-to-the-package)). The build, the widgets page, the widget generator
+and the browser tests find it by its description, so never name a single widget in their code. When a widget gets a new
+setting, its description offers it in the same commit.
+
 ## Colors are oklch()
 
 Every color Abgin writes, keeps, makes, shows or exports is `oklch()`, in code, tokens, styles, theme files, the

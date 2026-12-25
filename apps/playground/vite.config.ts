@@ -41,6 +41,7 @@ export default defineConfig({
         typography: resolve(import.meta.dirname, "typography.html"),
         move: resolve(import.meta.dirname, "move.html"),
         widgets: resolve(import.meta.dirname, "widgets.html"),
+        "widget-generator": resolve(import.meta.dirname, "widget-generator.html"),
       },
     },
   },

@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import type { About } from "../about/types.ts";
 import {
   aboutIndex,
+  aboutSheet,
   builtCss,
   missingFrom,
   problemsOf,
@@ -137,6 +138,7 @@ describe("@abgin/widgets", () => {
     expect(missingFrom(abouts, read, shared)).toEqual([]);
     // The build writes the index: a new file is in it after the next build.
     expect(readFileSync(join(ROOT, "about/index.ts"), "utf8")).toBe(aboutIndex(abouts));
+    expect(readFileSync(join(ROOT, "about/index.css"), "utf8")).toBe(aboutSheet(sheets));
     // A group is one block, and what stands first in it comes first.
     const groups = [...abouts.values()].map(({ group }) => group);
     expect(groups.filter((group, i) => group !== groups[i - 1])).toEqual([...new Set(groups)]);

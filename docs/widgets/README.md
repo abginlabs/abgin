@@ -59,6 +59,14 @@ have, such as Tailwind's.
 - `widget-analog-clock` is the widget itself.
 - `data-surface="bar"` makes the frame real glass in the Glass style. The other styles ignore it.
 
+## Make one without writing code
+
+The [widget generator](../../apps/playground/widget-generator.html) in the playground (`pnpm run dev`) shows every widget
+as it is, and lets you change all of it: the words and the numbers, the size, the color, a gradient or a picture of your
+own, the material, the corners and the letters. **Surprise me** gives a new look at every press. Then **Copy the HTML**.
+Only what you changed is in it, and beside it stand the stylesheets and the script it needs. Paste the HTML of a widget
+you have, and you can go on from there.
+
 ## Load only what you use
 
 ```sh
@@ -211,7 +219,8 @@ again.
 1. Put `NAME.css` in `packages/widgets/src`, and `NAME.ts` if it lives, with its export in `package.json`.
 2. Describe it in `packages/widgets/about/NAME.ts`: its title and group, a sample of its HTML, and the settings that only
    this widget has ([how to write one](../../packages/widgets/about/README.md)).
-3. Write its page in this folder.
+3. Write its page in this folder, and [the one for the website](../pages/README.md#write-a-page),
+   `docs/pages/widget-NAME.ts`.
 
 That is all. The widgets page and the widget generator of the playground show it after the next build, and the browser
 tests look at it in every style, size and direction.

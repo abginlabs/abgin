@@ -10,6 +10,8 @@
   so a bundle holds only the widgets it uses. There are 33 to start with, for numbers and charts, for work, for time,
   and for pictures, people and buttons: [all widgets](docs/widgets/README.md). The package is new, and names may still
   change.
+- A [widget generator](docs/widgets/README.md#make-one-without-writing-code) in the playground: pick a widget, change its
+  words, colors, picture and shape while you see it, and copy the HTML.
 - `@abgin/move`, a new package: objects that people move and resize freely inside an area, with a mouse, a finger, a
   pen or the keyboard, and five rules for when they meet. Snapping, right-click menus, arranging, dropping into folders
   and other areas, undo and redo, saving a layout as JSON, and windows with a dock are parts of their own, so an app

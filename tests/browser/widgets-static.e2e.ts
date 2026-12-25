@@ -43,18 +43,21 @@ const rows = (widget: Locator): Promise<{ whole: number; cut: number }> =>
     return count;
   });
 /** Runs what a page would run: Abgin's own scripts, and those of the widgets that live. */
+const LIVE = NAMES.filter((name) => ABOUTS[name].script?.split(" ").some((script) => script !== "autoInit"));
 const run = (page: Page): Promise<void> =>
-  page.evaluate(async (dist) => {
-    const { chart } = await import("@abgin/ui/chart");
-    const { calendar } = await import("@abgin/ui/calendar");
-    const { countdown } = await import("@abgin/ui/countdown");
-    for (const [name, behavior] of Object.entries({ chart, calendar, countdown }))
-      for (const element of document.querySelectorAll<HTMLElement>(`.${name}`)) behavior.mount(element);
-    const { start } = (await import(`${dist}/index.js`)) as typeof import("../../packages/widgets/src/index.ts");
-    const files = ["digital-clock", "month", "sun-moon", "world-clocks"];
-    const widgets = await Promise.all(files.map((file) => import(`${dist}/${file}.js`) as Promise<object>));
-    start(...widgets.flatMap((file) => Object.values(file) as Widget[]));
-  }, DIST);
+  page.evaluate(
+    async ([dist, files]) => {
+      const { chart } = await import("@abgin/ui/chart");
+      const { calendar } = await import("@abgin/ui/calendar");
+      const { countdown } = await import("@abgin/ui/countdown");
+      for (const [name, behavior] of Object.entries({ chart, calendar, countdown }))
+        for (const element of document.querySelectorAll<HTMLElement>(`.${name}`)) behavior.mount(element);
+      const { start } = (await import(`${dist}/index.js`)) as typeof import("../../packages/widgets/src/index.ts");
+      const widgets = await Promise.all(files.map((file) => import(`${dist}/${file}.js`) as Promise<object>));
+      start(...widgets.flatMap((file) => Object.values(file) as Widget[]));
+    },
+    [DIST, LIVE] as const,
+  );
 const STILL = "*, ::before, ::after { transition: none !important; animation: none !important }";
 const openAll = async (page: Page, html: string): Promise<void> => {
   await open(page, [CSS.all, ...SHEETS], html);
