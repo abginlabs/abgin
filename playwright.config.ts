@@ -121,6 +121,7 @@ export default defineConfig({
         "label-center.e2e.ts",
         "landing.e2e.ts",
         "look-switch.e2e.ts",
+        "marks.e2e.ts",
         "meter.e2e.ts",
         "move-docs.e2e.ts",
         "move-drop.e2e.ts",
