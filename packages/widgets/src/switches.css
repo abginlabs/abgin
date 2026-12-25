@@ -66,7 +66,8 @@
       outline-offset: -1.5px;
     }
 
-    @container ab-widget (inline-size < 17rem) {
+    /* Small, and medium on a narrow phone: the names need the room of the signs. */
+    @container ab-widget (inline-size < 17rem) or ((inline-size < 21rem) and (block-size < 17rem)) {
       .widget-sign {
         display: none;
       }

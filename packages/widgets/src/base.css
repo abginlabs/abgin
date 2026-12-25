@@ -123,6 +123,26 @@
     line-height: var(--ab-leading-tight);
   }
 
+  /* A link around the title is a link for the whole widget. */
+  .widget-title > a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .widget-title > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--ab-card-radius);
+  }
+  .widget-title > a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .widget-title > a:focus-visible::after {
+    outline: var(--ab-focus-width) solid var(--ab-focus-color);
+    outline-offset: calc(-1 * var(--ab-focus-width));
+  }
+
   .widget-value {
     font-size: clamp(1.75rem, 19cqi, 3.25rem);
     font-weight: var(--ab-weight-bold);
