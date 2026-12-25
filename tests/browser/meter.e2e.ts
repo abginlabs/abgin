@@ -62,9 +62,13 @@ async function colorsAcross(page: Page, selector: string): Promise<number> {
     const context = canvas.getContext("2d")!;
     context.drawImage(picture, 0, 0);
     const { data } = context.getImageData(0, 0, picture.width, picture.height);
-    const colors = new Set<string>();
-    for (let i = 0; i < data.length; i += 4) colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
-    return colors.size;
+    // A gradient of one color is dithered: a step more or less is the same color.
+    const colors: number[][] = [];
+    for (let i = 0; i < data.length; i += 4) {
+      const color = [...data.subarray(i, i + 3)];
+      if (!colors.some((seen) => seen.every((value, c) => Math.abs(value - color[c]!) < 3))) colors.push(color);
+    }
+    return colors.length;
   }, shot.toString("base64"));
 }
 
@@ -86,6 +90,17 @@ test("the fair and the poor part carry stripes, so the color is not the only sig
     expect(await colorsAcross(page, "#fair"), `fair${forcedNote}`).toBeGreaterThan(1);
     expect(await colorsAcross(page, "#poor"), `poor${forcedNote}`).toBeGreaterThan(1);
   }
+});
+
+test("a ring in forced colors is one band of the system's color", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await open(
+    page,
+    SHEETS,
+    `<meter class="meter meter-circle" id="ring" value="0.2" style="--ab-meter-value: 1; --ab-meter-ring: 8rem; --ab-meter-thickness: 4rem" aria-label="Storage"></meter>`,
+  );
+  // The browser's own bar would lie across the band as a second shade.
+  expect(await colorsAcross(page, "#ring")).toBe(1);
 });
 
 test("a ring reads its value from the attributes, and follows a change", async ({ page }) => {
