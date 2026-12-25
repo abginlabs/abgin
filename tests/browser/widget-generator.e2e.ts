@@ -336,19 +336,28 @@ test("names stylesheets and scripts that exist", async ({ page }) => {
       return [name, JSON.parse(readFileSync(file, "utf8")) as { exports: Record<string, unknown> }];
     }),
   );
-  const seen = new Set<string>();
-  for (const name of NAMES) {
-    await choose(page, name);
-    for (const kind of ["CSS files", "Script"]) {
-      const button = page.locator("#code-tabs").getByText(kind);
-      if (kind === "Script" && !ABOUTS[name].script) {
-        await expect(button).toHaveCount(0);
-        continue;
-      }
-      await press(button);
-      for (const [, path = ""] of (await code(page)).matchAll(/"(@abgin\/[^"]+)"/g)) seen.add(path);
-    }
-  }
+  // All widgets in one go in the page: a call for each press would take most of the time of the test.
+  const shown = await page.evaluate(() => {
+    const read = (): string => document.querySelector("#code")?.textContent ?? "";
+    const tab = (value: string): HTMLElement | null => document.querySelector(`#code-tabs input[value="${value}"]`);
+    tab("css")?.click();
+    return [...document.querySelectorAll<HTMLElement>(".g-kind > button")].map((press) => {
+      press.click();
+      const css = read();
+      const script = tab("js");
+      script?.click();
+      const js = script ? read() : "";
+      tab("css")?.click();
+      return { title: press.textContent, css, js };
+    });
+  });
+  expect(shown.map(({ title, js }) => [title, js !== ""]).sort()).toEqual(
+    Object.values(ABOUTS)
+      .map((about) => [about.title, Boolean(about.script)])
+      .sort(),
+  );
+  const used = shown.flatMap(({ css, js }) => [...`${css}${js}`.matchAll(/"(@abgin\/[^"]+)"/g)]);
+  const seen = new Set(used.map(([, path = ""]) => path));
   const missing = [...seen].filter((path) => {
     const [, name = "", rest] = /^@abgin\/(\w+)(?:\/(.*))?$/.exec(path) ?? [];
     const own = exported[name]?.exports ?? {};
