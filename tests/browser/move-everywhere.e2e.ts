@@ -2,7 +2,7 @@
 // no axe violations in any of the six styles, and unmounting, which leaves no listener, observer or part behind.
 
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { COUNT } from "./overlay-helpers.ts";
 import { STYLES } from "./readable.ts";
 import { desk, drag, heard, middle, object, place, restsAt, sent, still, WINDOW_SHEETS } from "./move.ts";
@@ -60,21 +60,32 @@ test("with reduced motion an object is at its place at once", async ({ page }) =
   await heard(page, "Alpha moved to 40, 0.");
 });
 
+/**
+ * Gives the area a width, and asks for a frame, as anything on a real page does: WebKit on Windows can leave a change of
+ * style alone, with no frame and so no ResizeObserver, until something asks for one.
+ */
+async function sizeArea(page: Page, width: string): Promise<void> {
+  await page.locator("#desk").evaluate(
+    (el, to) =>
+      new Promise((done) => {
+        el.style.inlineSize = to;
+        requestAnimationFrame(() => {
+          done(null);
+        });
+      }),
+    width,
+  );
+}
+
 test("an area that gets smaller brings its objects inside, and gives them their places back", async ({ page }) => {
   await desk(page, DESK(TILE("a", "Alpha", 0, 0) + TILE("b", "Beta", 450, 100), 'data-move-overlap="settle"'));
-  await page.locator("#desk").evaluate((el) => {
-    el.style.inlineSize = "300px";
-  });
+  await sizeArea(page, "300px");
   await restsAt(page, "b", 200, 100);
   expect((await sent(page, "abgin:move")).at(-1)).toEqual({ by: "area", moved: [{ name: "b", x: 200, y: 100 }] });
   // Narrower than an object: it keeps to the start, and nothing is lost.
-  await page.locator("#desk").evaluate((el) => {
-    el.style.inlineSize = "80px";
-  });
+  await sizeArea(page, "80px");
   await restsAt(page, "b", 0, 100);
-  await page.locator("#desk").evaluate((el) => {
-    el.style.inlineSize = "600px";
-  });
+  await sizeArea(page, "600px");
   await restsAt(page, "b", 450, 100);
   await restsAt(page, "a", 0, 0);
 });
