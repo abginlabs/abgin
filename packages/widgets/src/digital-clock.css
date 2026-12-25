@@ -78,7 +78,8 @@
         display: flex;
         align-items: center;
         gap: 0;
-        font-size: min(25cqi, 56cqb);
+        /* What the padding, the title and the date leave. */
+        font-size: min(25cqi, (100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px) - 3.25rem) / 0.86);
       }
 
       .widget-value i {

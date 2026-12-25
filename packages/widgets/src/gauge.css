@@ -6,7 +6,10 @@
 @layer abgin.components {
   .widget-gauge {
     .widget-ring {
-      --ab-private-gauge-ring: var(--ab-gauge-ring, calc(100cqmin - 4.25rem - 1.5 * var(--ab-widget-lip, 0px)));
+      --ab-private-gauge-ring: var(
+        --ab-gauge-ring,
+        calc(100cqmin - 2 * var(--ab-inset) - 2.25rem - 1.5 * var(--ab-widget-lip, 0px))
+      );
       position: relative;
       display: grid;
       grid-template-columns: auto auto;

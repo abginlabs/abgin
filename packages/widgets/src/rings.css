@@ -33,7 +33,10 @@
     }
 
     .widget-ring {
-      --ab-private-rings-size: var(--ab-rings-size, calc(100cqmin - 4.25rem - 1.5 * var(--ab-widget-lip, 0px)));
+      --ab-private-rings-size: var(
+        --ab-rings-size,
+        calc(100cqmin - 2 * var(--ab-inset) - 2.25rem - 1.5 * var(--ab-widget-lip, 0px))
+      );
       --ab-private-rings-band: calc(var(--ab-private-rings-size) * 0.13);
       display: grid;
       place-items: center;

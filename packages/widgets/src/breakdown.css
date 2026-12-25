@@ -19,6 +19,11 @@
       .chart {
         align-self: center;
       }
+
+      /* Four names fit in the height that the padding and the bar leave, however round the corners are. */
+      .chart-legend > * {
+        line-height: min(1.25em, (100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px) - 3.25rem) / 4);
+      }
     }
 
     @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
