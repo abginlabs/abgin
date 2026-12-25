@@ -11,7 +11,12 @@
     --sk-lamp: var(--ab-color-primary);
     --ab-list-leading-bg: var(--sk-key);
     --ab-list-leading-color: color-mix(in oklab, var(--sk-ink) var(--sk-ink-share), var(--sk-lamp));
-    --ab-list-leading-face: var(--sk-grain), var(--sk-sheen), linear-gradient(var(--sk-key-top), var(--sk-key-bottom));
+    --ab-list-leading-face:
+      var(--sk-grain), var(--sk-sheen),
+      linear-gradient(
+        oklch(from var(--ab-list-leading-bg) calc(l + 0.025 + 0.03 * var(--ab-private-dark)) c h),
+        oklch(from var(--ab-list-leading-bg) calc(l - 0.033 - 0.022 * var(--ab-private-dark)) c h)
+      );
     --ab-list-leading-depth:
       inset 0 1px 0 var(--sk-hi), 0 0 0 1px var(--sk-edge), 0 2px 0 var(--sk-side),
       calc(1px * var(--sk-sx)) 3px 4px -2px var(--sk-drop);

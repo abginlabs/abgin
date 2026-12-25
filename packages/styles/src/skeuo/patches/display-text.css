@@ -16,16 +16,7 @@
       .display-text-error,
       .display-text-neutral
     ) {
-    --ab-display-text-ink: color-mix(
-      in oklab,
-      var(--ab-color-base-content) var(--sk-ink-share),
-      var(--ab-display-text-color, currentcolor)
-    );
     --ab-display-text-ink-shadow:
       var(--sk-engrave), 0 0 18px color-mix(in oklab, var(--ab-display-text-color, currentcolor) 35%, transparent);
-  }
-  /* Warning is too light to read on white ceramic, even big: it takes more than half ink there. */
-  [data-style="skeuo"] .display-text-warning {
-    --ab-display-text-color: color-mix(in oklab, var(--ab-color-base-content) 50%, var(--ab-color-warning));
   }
 }

@@ -28,8 +28,12 @@ const look = (p: Page): Promise<Look> =>
   p.evaluate(() => {
     const s = getComputedStyle(document.getElementById("t")!);
     const mask = s.getPropertyValue("-webkit-mask-image") || s.maskImage;
+    // As it is drawn: a mixed color is written in another way in each browser.
+    const paint = document.createElement("canvas").getContext("2d")!;
+    paint.fillStyle = s.color;
+    paint.fillRect(0, 0, 1, 1);
     return {
-      color: s.color,
+      color: `rgba(${[...paint.getImageData(0, 0, 1, 1).data].join(", ")})`,
       backdrop: s.backdropFilter || s.getPropertyValue("-webkit-backdrop-filter"),
       mask,
       stroke: s.getPropertyValue("-webkit-text-stroke-width"),
@@ -48,7 +52,7 @@ const cuts = (p: Page): Promise<boolean> =>
         window.CSS.supports("-webkit-backdrop-filter", "blur(1px)")),
   );
 
-const solid = (l: Look, color = "rgb(20, 30, 40)"): void => {
+const solid = (l: Look, color = "rgba(20, 30, 40, 255)"): void => {
   expect(l.color).toBe(color);
   expect(l.backdrop).toMatch(/^(none|)$/);
   expect(l.mask).toMatch(/^(none|)$/);
@@ -74,7 +78,7 @@ test("solid text in Standard, glass letters in Glass, and real text in both", as
     expect(glass.background).toContain("linear-gradient");
   } else {
     expect(glass.blend).toBe("plus-lighter");
-    expect(glass.color).not.toBe("rgb(20, 30, 40)");
+    expect(glass.color).not.toBe("rgba(20, 30, 40, 255)");
   }
   await expect(page.locator("#t")).toHaveText("9:41");
   expect(await page.locator("#t").evaluate((el) => el.closest("[aria-hidden]"))).toBeNull();
@@ -138,7 +142,10 @@ test("a color tints the glass, and colors the solid text in Standard", async ({ 
     const probe = document.createElement("i");
     probe.style.color = "var(--ab-color-primary)";
     document.body.append(probe);
-    return getComputedStyle(probe).color;
+    const paint = document.createElement("canvas").getContext("2d")!;
+    paint.fillStyle = getComputedStyle(probe).color;
+    paint.fillRect(0, 0, 1, 1);
+    return `rgba(${[...paint.getImageData(0, 0, 1, 1).data].join(", ")})`;
   });
   expect((await look(page)).color).toBe(primary);
 });

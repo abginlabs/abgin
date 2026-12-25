@@ -1,5 +1,39 @@
 # Changelog
 
+## [Unreleased]
+
+Small mistakes that came up while the documentation was written. Nothing is renamed or removed.
+
+### Added
+
+- `--ab-style-mark-ink`: how much of the ink of colored text an icon, a dot, a check and big colored text take, for
+  [people who write a style](docs/spec/DESIGN_TOKENS.md#colored-icons-and-big-text).
+
+### Changed
+
+- `chip-filter` has a margin of its own that takes back the room for its focus ring, so the first chip starts where the
+  text around it does. A row you moved by hand to correct this can go back.
+- The buttons of a group beside a field no longer shrink. The field takes the room that is left.
+
+### Fixed
+
+- Colors you could hardly see. Icons and big text in `neutral` and `warning`, the line of `divider-neutral` and the edge
+  of `card-neutral` show on a light page. In dark Clay, Jelly and Skeuo, timeline icons, page dots, the stripes of toasts
+  and the check of a list keep their color. Colored list icons can be read in Skeuo. Icons, checks and big text reach
+  3:1 in every style, light and dark.
+- What comes later in `timeline` and `steps` has an edge that shows in every style, and `tile-outline` has its line in
+  Neumorphism.
+- In Clay, Jelly and Skeuo a `stat-plain` and a menu outside a panel no longer show the sheen of a panel, and
+  `data-shape` on a button or a field works.
+- Words that broke in two: a button beside a field in a `join`, and a short label beside its checkbox, radio or toggle
+  in a row.
+- Things too close to an edge or out of place: a form in a dropdown, a `kbd` in a menu, the magnifier of the command
+  palette in Clay and Jelly, and code entries of seven and eight characters, which were wider than a phone.
+- A card that is a link no longer underlines its words, and a color field no longer shows its code in capitals.
+- A data table that can't be sorted has no empty row and no line on top on a phone.
+- The guide of the list puts `role="radiogroup"` on the section around the list. On the `<ul>` it took away the list for
+  screen readers. `tooltip-open` is in the list of classes.
+
 ## [0.5.0] - 2026-12-25
 
 Coming from 0.4.1 nothing is renamed or removed: update the versions and your pages work as before. What changes is

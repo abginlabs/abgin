@@ -20,7 +20,12 @@
     flex: none;
     inline-size: 1em;
     block-size: 1em;
-    color: var(--ab-icon-color, currentcolor);
+    /* A color class: deep enough to see on the page (3:1), for a light amber or gray too. */
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc(var(--ab-private-icon-ink, 0%) * var(--ab-style-mark-ink, 0.8)),
+      var(--ab-icon-color, currentcolor)
+    );
     font-size: var(--ab-icon-size, 1.25em);
     font-style: normal;
     line-height: 1;

@@ -11,11 +11,11 @@
     );
   }
   .tabs-soft > .tabs-list:where(:not([data-surface="container"])) {
+    --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-tabs-bg: var(
       --ab-private-in-glass,
       color-mix(in oklab, var(--ab-material-text-fill) calc(var(--ab-private-gw) * 100%), var(--ab-private-tabs-fill))
     );
-    --ab-private-text-contrast: var(--ab-material-text-contrast);
     --ab-private-glass-fill: color-mix(
       in oklab,
       var(--ab-material-tint) calc(min(1, var(--ab-material-opacity) * var(--ab-material-bar-thickness)) * 100%),
