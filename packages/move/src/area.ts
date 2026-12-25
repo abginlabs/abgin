@@ -205,6 +205,8 @@ export interface Incoming {
   readonly free: boolean;
   readonly samples: PointerSample[];
   readonly origin: Origin;
+  /** The pointer is up already: the objects land in the new area at once. */
+  readonly letGo: boolean;
 }
 
 /** The area a drag began in, and where its objects stood there. */
@@ -1016,7 +1018,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   // ---- From one area to another: the drag goes on in the other area, the pointer holding each object where it held it.
 
-  function handOver(session: Session, dest: MoveArea): void {
+  function handOver(session: Session, dest: MoveArea, letGo = false): void {
     if (rule(session.item) === "push") {
       session.others.forEach((other, index) => {
         const was = session.othersFrom[index];
@@ -1048,6 +1050,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       free: session.free,
       samples: session.samples,
       origin,
+      letGo,
     });
   }
 
@@ -1114,6 +1117,10 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     sessions.set(session.id, session);
     raise(group);
     area.setAttribute("data-move-dragging", "");
+    if (incoming.letGo) {
+      letGo(session);
+      return;
+    }
     // The pointer stays with the objects: the element under it moved, so it is held again here.
     try {
       lead?.el.setPointerCapture(incoming.id);
@@ -1237,6 +1244,20 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       g.ghost?.remove();
       g.ghost = null;
     }
+  }
+
+  /**
+   * Ends a drag where the pointer is now. A quick hand, or a slow device, lets go before the next frame: the objects
+   * first catch up with the last move, also into another area.
+   */
+  function letGo(session: Session): void {
+    const aimed = hooks.aim?.(dragOf(session)) ?? null;
+    if (aimed && "into" in aimed && aimed.into !== self) {
+      handOver(session, aimed.into, true);
+      return;
+    }
+    follow(session);
+    drop(session);
   }
 
   function drop(session: Session): void {
@@ -1517,13 +1538,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
     const e = event as PointerEvent;
     const session = sessions.get(e.pointerId);
     if (!session) return;
-    // A release can come before the next frame: the objects, or the box, first catch up with the last move. Unless
-    // that move takes them into another area, which only a frame does.
-    if (session.state === "dragging") {
-      const aimed = hooks.aim?.(dragOf(session)) ?? null;
-      if (!(aimed && "into" in aimed && aimed.into !== self)) follow(session);
-      drop(session);
-    } else if (session.state === "box") {
+    if (session.state === "dragging") letGo(session);
+    else if (session.state === "box") {
       drawBox(session);
       end(session);
     } else {
