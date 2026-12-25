@@ -64,6 +64,9 @@ const PART: Record<Role, string> = {
   item: "sample-row",
 };
 
+/** A :not(...) in a selector, with brackets inside it: a part named there is one the rule leaves out, not one it is for. */
+const LEFT_OUT = /:not\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g;
+
 /**
  * What a style says for a role, where the build put the sample's part: the slots its rules for the role declare
  * (`--ab-control-depth`), or, with `drawn`, the real properties they set (Clay's sheen, Jelly's blur).
@@ -71,7 +74,7 @@ const PART: Record<Role, string> = {
 const slotsOf = (css: string, role: Role, drawn = false): string[] => [
   ...new Set(
     [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)]
-      .filter(([, head = ""]) => new RegExp(`\\.${PART[role]}(?![\\w-])`).test(head))
+      .filter(([, head = ""]) => new RegExp(`\\.${PART[role]}(?![\\w-])`).test(head.replace(LEFT_OUT, "")))
       .flatMap(([, , body = ""]) =>
         [...body.matchAll(drawn ? /(?:^|;)\s*([a-z][\w-]*)\s*:/g : /(--ab-[\w-]+)\s*:/g)].map((m) => m[1]!),
       ),
