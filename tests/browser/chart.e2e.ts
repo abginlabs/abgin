@@ -196,6 +196,9 @@ test("a heat grid sets each number under its column and beside its row", async (
   ]);
 });
 
+/** Whole pixels, with -0 as 0: Firefox can measure a hair under 0, which rounds to -0, and toEqual tells the two apart. */
+const whole = (value: number): number => Math.round(value) + 0;
+
 test("a heat grid fills the width of its place, and its height when it has one", async ({ page }) => {
   await show(page, chart("chart-heat", "0, 2, 4, 6, 8, 10", 'data-columns="9, 10, 11" data-rows="Monday, Tuesday"'));
   const measure = (): Promise<{ start: number; end: number; foot: number; height: number }> =>
@@ -213,14 +216,14 @@ test("a heat grid fills the width of its place, and its height when it has one",
       };
     });
   const { start, end, height } = await measure();
-  expect([start, end].map(Math.round)).toEqual([0, 0]);
+  expect([start, end].map(whole)).toEqual([0, 0]);
   // In a wide place a square gets wider, not taller than --ab-chart-square.
   expect(height).toBeCloseTo(40, 0);
   await page.locator(".chart").evaluate((grid: HTMLElement) => {
     grid.style.blockSize = "260px";
     grid.style.setProperty("--ab-chart-square", "8rem");
   });
-  expect(Math.round((await measure()).foot)).toBe(0);
+  expect(whole((await measure()).foot)).toBe(0);
 });
 
 test("chart-days goes down a week at a time, and so do the arrow keys", async ({ page }) => {
