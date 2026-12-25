@@ -373,8 +373,10 @@ test("the sun's horizon ends where the words do, and a city stands clear of the 
 });
 
 test("nothing stands past the padding, in any style and size", async ({ page }) => {
-  // These draw up to the edge: a picture, and the strip of the memo.
-  const names = NAMES.filter((name) => name !== "story" && name !== "memo");
+  // These draw up to the edge: a picture, the strip of the memo, the steps of the podium that stand on the foot, and
+  // the blocks, whose words stand on the line of the title.
+  const toTheEdge = ["story", "memo", "ranking-podium", "breakdown-blocks"];
+  const names = NAMES.filter((name) => !toTheEdge.includes(name));
   const all = names.flatMap((name) => SIZES.map((size) => placed(name, { size }))).join("");
   for (const style of STYLES) {
     await inStyle(
@@ -406,8 +408,10 @@ test("nothing stands past the padding, in any style and size", async ({ page }) 
 });
 
 test("a wide font cuts no number, no time and no action", async ({ page }) => {
-  const names = ["number", "trend", "bars", "funnel", "ranking", "world-clocks", "quick-actions", "alert"] as const;
-  const all = names.flatMap((name) => SIZES.map((size) => placed(name, { size }))).join("");
+  const names = ["number", "trend", "bars", "funnel", "ranking", "world-clocks", "quick-actions", "alert"];
+  const all = NAMES.filter((name) => names.includes(name) || ABOUTS[name].design)
+    .flatMap((name) => SIZES.map((size) => placed(name, { size })))
+    .join("");
   for (const style of STYLES) {
     await inStyle(page, style, "light", SHEETS, `<div style="display: flex; flex-wrap: wrap; gap: 1rem">${all}</div>`);
     await page.addStyleTag({ content: STILL });
@@ -434,6 +438,8 @@ test("a wide font cuts no number, no time and no action", async ({ page }) => {
           if (list && (place.left >= list.right || place.top >= list.bottom)) return [];
           if (place.width < 2 || !part.textContent.trim()) return [];
           if (part.matches(".widget-world-clocks b")) return [];
+          // The first and the last number of the small stairs have the room of the two between them, which don't show.
+          if (part.matches(".widget-s.widget-funnel-stairs b")) return [];
           const range = document.createRange();
           range.selectNodeContents(part);
           const words = range.getBoundingClientRect();
@@ -489,7 +495,7 @@ const LOOKS: readonly Look[] = [
   }),
 ];
 /** Seven or so widgets in a test, so one picture holds them all. */
-const PARTS = 5;
+const PARTS = 10;
 const part = (n: number): WidgetName[] => NAMES.filter((_, i) => Math.floor((i * PARTS) / NAMES.length) === n);
 for (const style of STYLES)
   for (const names of Array.from({ length: PARTS }, (_, n) => part(n)))
@@ -516,6 +522,11 @@ for (const style of STYLES)
         await page.locator(".widget-memo .widget-text").evaluateAll((all) => {
           for (const text of all) text.textContent = "Ask Mina about the prices.";
         });
+        // Between two flaps of the counter stands no digit, and the fold is a thin line over them.
+        await page.addStyleTag({
+          content: `.widget-number-counter .widget-value::before { mask: none !important }
+            .widget-number-counter .widget-value::after { content: none !important }`,
+        });
         // The words that are seen: a row that found no room is out of the widget's rows.
         await page.locator(".widget").evaluateAll((all, count) => {
           all.forEach((widget, i) => {
@@ -525,8 +536,8 @@ for (const style of STYLES)
               const box = el.getBoundingClientRect();
               const room = (el.closest(".widget-rows") ?? widget).getBoundingClientRect();
               const seen = box.right < room.right + 1 && box.left > room.left - 1 && box.bottom < room.bottom + 1;
-              // The number of a mark is for a screen reader, in a box of one pixel.
-              const shown = box.width > 1 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+              // The number of a mark is for a screen reader, in a box of one pixel, which may be turned.
+              const shown = box.width > 1.5 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
               if (el.children.length || !el.textContent.trim() || !shown || !seen) continue;
               el.dataset["name"] =
                 `${String(widget.classList.item(widget.classList.length - 1))} ${String(i % count)} ${el.textContent}`;

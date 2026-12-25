@@ -1,0 +1,147 @@
+/* Dots: a whole as fifty dots, so one dot is two of a hundred. The HTML is that of the breakdown, on Abgin's split bar.
+   Small and medium name the first part in their words; large names them all. */
+@layer abgin.components {
+  .widget-breakdown-dots {
+    .chart {
+      display: grid;
+      align-content: center;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chart::before {
+      display: none;
+    }
+
+    /* All parts lie on the same fifty dots, ten columns of five, filled column by column. Each is cut to its own ones. */
+    .chart > i {
+      --ab-private-dots-all: 50 / (var(--ab-chart-max) - var(--ab-chart-min));
+      --ab-private-dots-from: round(var(--ab-chart-from, 0) * 50, 1);
+      --ab-private-dots-to: round(
+        var(--ab-chart-from, 0) * 50 + var(--ab-chart-value, 0) * var(--ab-private-dots-all),
+        1
+      );
+      --ab-private-dots-x: calc(round(down, var(--ab-private-dots-from) / 5, 1) * 10%);
+      --ab-private-dots-y: calc(mod(var(--ab-private-dots-from), 5) * 20%);
+      --ab-private-dots-x2: calc(round(down, var(--ab-private-dots-to) / 5, 1) * 10%);
+      --ab-private-dots-y2: calc(mod(var(--ab-private-dots-to), 5) * 20%);
+      grid-area: 1 / 1;
+      /* Whole pixels for each of the ten columns, because Safari rounds the size of a tile. */
+      inline-size: round(down, 100%, 10px);
+      block-size: auto;
+      aspect-ratio: 2;
+      justify-self: start;
+      margin: 0;
+      border-radius: 0;
+      background-image: none;
+      box-shadow: none;
+      clip-path: polygon(
+        var(--ab-private-dots-x) var(--ab-private-dots-y),
+        calc(var(--ab-private-dots-x) + 10%) var(--ab-private-dots-y),
+        calc(var(--ab-private-dots-x) + 10%) 0,
+        calc(var(--ab-private-dots-x2) + 10%) 0,
+        calc(var(--ab-private-dots-x2) + 10%) var(--ab-private-dots-y2),
+        var(--ab-private-dots-x2) var(--ab-private-dots-y2),
+        var(--ab-private-dots-x2) 100%,
+        var(--ab-private-dots-x) 100%
+      );
+      mask: radial-gradient(circle closest-side, oklch(0% 0 0) calc(84% - 0.5px), transparent calc(84% + 0.5px)) 0 0 /
+        10% 20%;
+      scale: var(--ab-direction-sign) 1;
+    }
+
+    /* On the look of the page each part has a color; on a colored widget they are steps of its own. A color given to a
+       part in data-colors wins. */
+    &:not([data-theme]) :is(.chart > i:nth-of-type(2), .chart-legend > :nth-child(2)) {
+      --ab-private-dots-color: var(--ab-color-warning);
+    }
+
+    &:not([data-theme]) :is(.chart > i:nth-of-type(3), .chart-legend > :nth-child(3)) {
+      --ab-private-dots-color: var(--ab-color-accent);
+    }
+
+    &:not([data-theme]) :is(.chart > i:nth-of-type(n + 4), .chart-legend > :nth-child(n + 4)) {
+      --ab-private-dots-color: var(--ab-color-secondary);
+    }
+
+    &:not([data-theme]) .chart > i:not([style*="--ab-chart-color"]),
+    &:not([data-theme]) .chart-legend > :not([style])::before {
+      background-color: var(--ab-private-dots-color, var(--ab-color-primary));
+      box-shadow: none;
+    }
+
+    .chart > .chart-legend {
+      margin-block-start: var(--ab-gap-section);
+    }
+
+    @media (forced-colors: active) {
+      .chart > i {
+        background: CanvasText;
+      }
+
+      .chart > i + i {
+        opacity: 0.5;
+      }
+    }
+
+    @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+      .chart > .chart-legend {
+        display: none;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-note {
+        display: none;
+      }
+
+      .chart {
+        align-content: end;
+      }
+    }
+
+    /* Large: the note beside the value, so the dots get as wide as the words under them. */
+    /* Beside the words they end on the padding line. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .chart > i {
+        justify-self: end;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body {
+        display: grid;
+        grid-template: auto auto minmax(0, 1fr) / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-related);
+      }
+
+      .widget-body > :is(.widget-title, .chart) {
+        grid-column: 1 / 3;
+      }
+
+      .widget-body > .widget-note {
+        align-self: end;
+        margin-block-end: var(--ab-gap-tight);
+      }
+
+      .chart {
+        align-content: space-between;
+        font-size: var(--ab-text-md);
+      }
+
+      .chart > i {
+        inline-size: round(
+          down,
+          min(100%, 2 * (100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px) - 10rem)),
+          10px
+        );
+      }
+
+      .chart > .chart-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--ab-gap-section);
+        margin: 0;
+        font-size: inherit;
+      }
+    }
+  }
+}

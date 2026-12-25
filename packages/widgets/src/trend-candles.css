@@ -1,0 +1,82 @@
+/* Candles: how a price moved, a candle for each day or hour. The body runs from the first price to the last, and the line
+   through it from the lowest to the highest. A price that rose is full, one that fell is hollow. They are marks of
+   Abgin's chart, written by the page, and need no script.
+
+   The chart sets the ends of the scale:
+     --ab-chart-min, --ab-chart-max
+   and each mark its four prices:
+     --ab-trend-open, --ab-trend-close, --ab-trend-low, --ab-trend-high
+   On the widget:
+     --ab-trend-up, --ab-trend-down   the two colors */
+@layer abgin.components {
+  .widget-trend-candles {
+    .chart {
+      display: flex;
+    }
+
+    .chart > i {
+      --ab-private-candle-one: calc(100% / (var(--ab-chart-max) - var(--ab-chart-min)));
+      /* 1 when it rose, 0 when it fell. */
+      --ab-private-candle-up: clamp(0, (var(--ab-trend-close) - var(--ab-trend-open)) * 9999 + 0.5, 1);
+      --ab-private-candle-color: color-mix(
+        in oklab,
+        var(--ab-trend-up, var(--ab-color-success)) calc(var(--ab-private-candle-up) * 100%),
+        var(--ab-trend-down, var(--ab-color-error))
+      );
+      flex: 1;
+    }
+
+    &[data-theme="tint"] .chart > i {
+      --ab-private-candle-color: color-mix(
+        in oklab,
+        var(--ab-trend-up, var(--ab-color-primary)) calc(var(--ab-private-candle-up) * 100%),
+        var(--ab-trend-down, var(--ab-color-primary))
+      );
+    }
+
+    .chart > i::before,
+    .chart > i::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      margin-inline: auto;
+    }
+
+    .chart > i::before {
+      inset-block-end: calc((var(--ab-trend-low) - var(--ab-chart-min)) * var(--ab-private-candle-one));
+      inline-size: 1.5px;
+      block-size: calc((var(--ab-trend-high) - var(--ab-trend-low)) * var(--ab-private-candle-one));
+      background: var(--ab-private-candle-color);
+    }
+
+    .chart > i::after {
+      box-sizing: border-box;
+      inset-block-end: calc(
+        (min(var(--ab-trend-open), var(--ab-trend-close)) - var(--ab-chart-min)) * var(--ab-private-candle-one)
+      );
+      inline-size: min(70%, 1.25rem);
+      min-block-size: 3px;
+      block-size: calc(
+        max(var(--ab-trend-open) - var(--ab-trend-close), var(--ab-trend-close) - var(--ab-trend-open)) *
+          var(--ab-private-candle-one)
+      );
+      border: 1.75px solid var(--ab-private-candle-color);
+      border-radius: min(var(--ab-chart-radius), 2px);
+      background: color-mix(
+        in oklab,
+        var(--ab-private-candle-color) calc(var(--ab-private-candle-up) * 100%),
+        var(--ab-color-base-100)
+      );
+    }
+
+    @media (forced-colors: active) {
+      .chart > i {
+        --ab-private-candle-color: CanvasText !important;
+      }
+
+      .chart > i::after {
+        background: color-mix(in oklab, CanvasText calc(var(--ab-private-candle-up) * 100%), Canvas);
+      }
+    }
+  }
+}

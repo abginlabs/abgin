@@ -1,0 +1,184 @@
+/* Around the clock: the 24 hours of a day as a ring, midnight at the top, on Abgin's heat grid. Small has the value in the
+   middle; medium and large write the hours there.
+
+   The widget may set:
+     --ab-heat-map-ring    how wide the ring is
+     --ab-heat-map-color   the strongest hour */
+@layer abgin.components {
+  .widget-heat-map-clock {
+    .widget-body {
+      --ab-private-clock-room: calc(2 * var(--ab-inset) + 1.2 * var(--ab-widget-lip, 0px));
+      --ab-private-clock-size: var(--ab-heat-map-ring, calc(100cqb - var(--ab-private-clock-room)));
+    }
+
+    .widget-body > .chart {
+      --ab-chart-color: var(--ab-heat-map-color, var(--ab-color-primary));
+      --ab-chart-square: none;
+      position: relative;
+      display: block;
+      flex: none;
+      inline-size: var(--ab-private-clock-size);
+      block-size: var(--ab-private-clock-size);
+      margin: auto;
+    }
+
+    /* Each hour is a piece of the ring, cut out of a small box that turns around the middle. */
+    .chart > i {
+      --ab-private-clock-quarter: 0;
+      --ab-private-clock-hour: 0;
+      position: absolute;
+      inset: 0 43.45% auto;
+      inline-size: auto;
+      block-size: 50%;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+      transform-origin: 50% 100%;
+      rotate: calc((var(--ab-private-clock-quarter) * 6 + var(--ab-private-clock-hour) + 0.5) * 15deg);
+      clip-path: polygon(
+        8.12% 0.604%,
+        28.7% 0.156%,
+        50% 0,
+        71.3% 0.156%,
+        91.9% 0.604%,
+        72.9% 38.3%,
+        61.6% 38.1%,
+        50% 38%,
+        38.4% 38.1%,
+        27.1% 38.3%
+      );
+    }
+
+    .chart > i:nth-of-type(6n + 2) {
+      --ab-private-clock-hour: 1;
+    }
+
+    .chart > i:nth-of-type(6n + 3) {
+      --ab-private-clock-hour: 2;
+    }
+
+    .chart > i:nth-of-type(6n + 4) {
+      --ab-private-clock-hour: 3;
+    }
+
+    .chart > i:nth-of-type(6n + 5) {
+      --ab-private-clock-hour: 4;
+    }
+
+    .chart > i:nth-of-type(6n) {
+      --ab-private-clock-hour: 5;
+    }
+
+    .chart > i:nth-of-type(n + 7) {
+      --ab-private-clock-quarter: 1;
+    }
+
+    .chart > i:nth-of-type(n + 13) {
+      --ab-private-clock-quarter: 2;
+    }
+
+    .chart > i:nth-of-type(n + 19) {
+      --ab-private-clock-quarter: 3;
+    }
+
+    /* The hours inside the ring: 24 over 12, and 18 across from 6. */
+    .chart::before,
+    .chart::after {
+      position: absolute;
+      inset: 21.5%;
+      display: flex;
+      justify-content: center;
+      color: var(--ab-widget-quiet);
+      font-size: max(var(--ab-text-min), var(--ab-private-clock-size) * 0.075);
+      font-weight: var(--ab-weight-semibold);
+      line-height: 1;
+      white-space: pre;
+      text-align: center;
+    }
+
+    .chart::before {
+      content: "24\A 12" / "";
+      line-height: calc(var(--ab-private-clock-size) * 0.285);
+    }
+
+    .chart::after {
+      content: "18 6" / "";
+      display: block;
+      inset-block: 0;
+      line-height: var(--ab-private-clock-size);
+      text-align-last: justify;
+      direction: ltr;
+    }
+
+    &[data-state="loading"] .widget-body > .chart {
+      border-radius: var(--ab-radius-pill);
+      mask: radial-gradient(closest-side, transparent 61%, oklch(0% 0 0) 62%);
+    }
+
+    &[data-state="loading"] .chart::before,
+    &[data-state="loading"] .chart::after {
+      content: none;
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-body {
+        --ab-private-clock-size: var(--ab-heat-map-ring, calc(100cqb - var(--ab-private-clock-room) - 1.625rem));
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+      }
+
+      .widget-note {
+        display: none;
+      }
+
+      .widget-body > :is(.chart, .widget-value) {
+        grid-area: 2 / 1;
+        place-self: center;
+        margin: 0;
+      }
+
+      .widget-body > .widget-value {
+        font-size: calc(var(--ab-private-clock-size) * 0.17);
+      }
+
+      .chart::before,
+      .chart::after {
+        content: none;
+      }
+    }
+
+    /* Medium: the ring first, and the words beside it, in the middle of its height. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: 1fr auto auto auto 1fr / auto minmax(0, 1fr);
+      }
+
+      .widget-body > .chart {
+        grid-area: 1 / 1 / 6;
+      }
+
+      .widget-body > :not(.chart) {
+        grid-column: 2;
+      }
+
+      .widget-body > .widget-title {
+        grid-row: 2;
+      }
+
+      .widget-body > .widget-value {
+        grid-row: 3;
+      }
+
+      .widget-body > .widget-note {
+        grid-row: 4;
+        white-space: normal;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body {
+        --ab-private-clock-size: var(--ab-heat-map-ring, calc(100cqb - var(--ab-private-clock-room) - 7.5rem));
+      }
+    }
+  }
+}

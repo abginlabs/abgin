@@ -6,8 +6,8 @@ export interface Setting {
   readonly label: string;
   /**
    * How it is changed: `share` is 0 to 100%, `length` is in rem, `paint` is a color or a gradient, `zone` a time zone,
-   * `moment` a day with a time, `days` some days, `strip` a row of small days, `focus` a point in a picture. The last
-   * three are the numbers of a chart.
+   * `moment` a day with a time, `days` some days, `strip` a row of small days, `focus` a point in a picture. `series`,
+   * `grid` and `format` are the numbers of a chart, and `marks` those of a chart whose marks the page writes itself.
    */
   readonly as:
     | "switch"
@@ -26,7 +26,8 @@ export interface Setting {
     | "focus"
     | "series"
     | "grid"
-    | "format";
+    | "format"
+    | "marks";
   /** Kept in a variable or a property of its style. */
   readonly set?: string;
   /** Kept in an attribute. */
@@ -52,6 +53,13 @@ export interface Setting {
   readonly on?: string;
   /** The picture whose point a `focus` sets. */
   readonly of?: string;
+  /** The numbers of a mark, by the name people read: the variable of each. */
+  readonly marks?: Readonly<Record<string, string>>;
+  /**
+   * How far the scale of such a chart goes: up to the biggest number, to the biggest `sum` of a mark, to both `sides` of
+   * zero for the first and the second number, or from a little under the smallest to a little over the biggest (`span`).
+   */
+  readonly ends?: "most" | "sum" | "sides" | "span";
   /** Only there on a part that fits, or that doesn't. */
   readonly when?: string;
   readonly unless?: string;
@@ -83,10 +91,18 @@ export type Follow =
       readonly in?: string;
       /** Where the number is. */
       readonly read: string;
-      /** The part that follows, a variable of the row, or `twin` for the thing that belongs to the row. */
+      /**
+       * The part that follows, a variable of the row, or `twin` for the thing that belongs to the row. A variable with a
+       * `#` is kept on the list, with the place of the row for the `#`.
+       */
       readonly to: string;
-      /** A share of 100, of all rows together, or of the first one. */
-      readonly by: "percent" | "sum" | "first";
+      /**
+       * A share of 100, of all rows together, of the first one or of the biggest. `number` takes the number as it is,
+       * and `letters` counts its letters.
+       */
+      readonly by: "percent" | "sum" | "first" | "most" | "number" | "letters";
+      /** The variable of a twin that is no meter. */
+      readonly set?: string;
     }
   | {
       readonly in: string;
@@ -103,6 +119,8 @@ export interface About {
   readonly group: string;
   /** It stands first in its group; the others follow by name. */
   readonly first?: boolean;
+  /** It is another design of a widget, such as `number`, and this is how the design is called. */
+  readonly design?: { readonly of: string; readonly name: string };
   /** What it shows, in a sentence. */
   readonly text: string;
   /** Other words people search for. */
@@ -126,6 +144,10 @@ export interface About {
   readonly options?: readonly Setting[];
   /** Settings of one row. */
   readonly rows?: readonly Setting[];
+  /** How many rows it has room for, if one more would break it. */
+  readonly most?: number;
+  /** Settings of Abgin's parts that do nothing here, by their labels in the generator, such as "Corners". */
+  readonly without?: readonly string[];
   readonly follow?: readonly Follow[];
   /** Things in the same order as the rows, such as the ring of each. */
   readonly twins?: string;

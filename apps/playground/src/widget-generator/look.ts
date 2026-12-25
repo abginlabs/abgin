@@ -6,6 +6,7 @@ import { code, mean, num, read, type Oklch } from "./color.ts";
 import { actions, button, field, glyph, h, nodes, segmented, select, toggle, type Child } from "./dom.ts";
 import { colorField, focusPad, pictureChooser, samplePictures, slider } from "./fields.ts";
 import { getStyle, setAttr, setStyle, swapClass } from "./html.ts";
+import { designs } from "./kinds.ts";
 import { brightness, colorsOf, urlOf } from "./pictures.ts";
 import { SIZES, STYLES } from "./parts.ts";
 import { tinted } from "./settings.ts";
@@ -967,6 +968,7 @@ function fold(key: string, title: string, children: Child, locks = true): HTMLEl
   return h("div", { class: "g-locked" }, box, lock);
 }
 export const look = (): Child => [
+  designs(),
   h("section", { class: "g-section" }, h("h2", { class: "g-heading" }, "Size"), size()),
   fold("color", "Color and background", background()),
   fold("material", "Material", material()),

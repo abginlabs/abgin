@@ -11,9 +11,10 @@ import { SCRIPTS } from "../widget-scripts.ts";
 import { code as oklch, mean, read } from "./color.ts";
 import { content, fields, rowOf } from "./content.ts";
 import { byId, glyph, h, nodes, segmented } from "./dom.ts";
-import { clean, find, getStyle, isText, parse, setStyle } from "./html.ts";
+import { clean, find as widgetIn, getStyle, isText, parse, setStyle } from "./html.ts";
+import { choice, dressDesigns } from "./kinds.ts";
 import { gradient, ground, look, pending, putGradient, setShade, surprise, THEMES } from "./look.ts";
-import { mirror, type Mirror } from "./mirror.ts";
+import { mirror } from "./mirror.ts";
 import { painted, script, stylesheets } from "./output.ts";
 import { STYLES } from "./parts.ts";
 import { resolve } from "./pictures.ts";
@@ -24,10 +25,9 @@ import {
   aboutOf,
   canRedo,
   canUndo,
-  choose,
   code,
-  dressed,
   edit,
+  kindOf,
   load,
   onChange,
   place,
@@ -39,7 +39,6 @@ import {
   WIDGETS,
   type Change,
   type Tab,
-  type WidgetName,
 } from "./store.ts";
 
 const root = document.documentElement;
@@ -303,32 +302,35 @@ grip.addEventListener("pointerdown", (event) => {
 /* ---- The list: each widget is the real one, small, in the look it would have ---- */
 
 const list = byId("widgets");
-interface Choice {
-  readonly name: WidgetName;
-  readonly box: HTMLElement;
-  readonly press: HTMLButtonElement;
-  readonly copy: Mirror;
-}
-const choices: readonly Choice[] = WIDGETS.map((name) => {
-  const small = h("div", { class: "g-thumb", inert: true, "aria-hidden": "true" });
-  const take = (): void => {
-    choose(name);
-    if (!wide.matches) show("look");
-  };
-  const { title, text } = aboutOf(name);
-  const press = h("button", { type: "button", title: text, on: { click: take } }, title);
-  return { name, press, box: h("div", { class: "g-kind" }, small, press), copy: mirror(small, resolve) };
-});
-const dress = (): void => {
-  for (const { name, copy } of choices) {
-    const widget = dressed(name);
-    widget.classList.remove("widget-m", "widget-l");
-    widget.classList.add("widget-s");
-    for (const side of ["inline-size", "block-size"]) setStyle(widget, side, null);
-    copy.sync(widget);
-  }
+/** On a narrow screen the panel comes in place of the list, and the designs of the widget stand first in it. */
+const took = (): void => {
+  if (!wide.matches) show("look");
 };
-const dressLater = later(dress, 260);
+const choices = WIDGETS.map((name) => choice(name, aboutOf(name).title, took));
+const search = byId("find") as HTMLInputElement;
+/** One of each kind stands in the list; a search finds the other designs too. */
+function find(): void {
+  const asked = search.value.trim().toLowerCase();
+  for (const { name, box } of choices) {
+    const { title, group, text, find: words, design } = aboutOf(name);
+    box.hidden = asked ? !`${title} ${group} ${text} ${words}`.toLowerCase().includes(asked) : Boolean(design);
+  }
+  for (const { own, box } of groups) box.hidden = own.every((one) => one.box.hidden);
+  byId("none").hidden = choices.some(({ box }) => !box.hidden);
+}
+/** While nobody searches, the first design in the list stands for the one in hand. */
+function markChosen(): void {
+  const now = search.value.trim() ? S.name : kindOf(S.name);
+  for (const { name, mark } of choices) mark(name === now);
+}
+const dress = (): void => {
+  for (const { box, dress: draw } of choices) if (!box.hidden) draw();
+};
+const dressLater = later(() => {
+  dress();
+  dressDesigns();
+}, 260);
+const dressDesignsLater = later(dressDesigns, 260);
 const groups = [...new Set(WIDGETS.map((name) => aboutOf(name).group))].map((title) => {
   const own = choices.filter(({ name }) => aboutOf(name).group === title);
   const kinds = h(
@@ -339,15 +341,10 @@ const groups = [...new Set(WIDGETS.map((name) => aboutOf(name).group))].map((tit
   return { own, box: h("section", { class: "g-group" }, h("h2", {}, title), kinds) };
 });
 list.append(...groups.map(({ box }) => box));
-const search = byId("find") as HTMLInputElement;
 search.addEventListener("input", () => {
-  const asked = search.value.trim().toLowerCase();
-  for (const { name, box } of choices) {
-    const { title, group, text, find: words } = aboutOf(name);
-    box.hidden = !`${title} ${group} ${text} ${words}`.toLowerCase().includes(asked);
-  }
-  for (const { own, box } of groups) box.hidden = own.every((choice) => choice.box.hidden);
-  byId("none").hidden = choices.some(({ box }) => !box.hidden);
+  find();
+  markChosen();
+  dress();
 });
 
 /* ---- The panel ---- */
@@ -441,7 +438,7 @@ dialog.addEventListener("close", () => {
   wrong.textContent = "";
 });
 byId("paste-use").addEventListener("click", () => {
-  const widget = find(`<div>${given.value}</div>`)?.querySelector(".widget");
+  const widget = widgetIn(`<div>${given.value}</div>`)?.querySelector(".widget");
   const name = WIDGETS.find((known) => widget?.classList.contains(`widget-${known}`));
   if (!name || !widget?.querySelector(".widget-body")) {
     wrong.textContent = 'There is no Abgin widget in this HTML. It begins with <article class="card widget …">.';
@@ -461,6 +458,7 @@ function draw({ panel: others, look: dressing, name: another, page: around }: Ch
   judge();
   if (around) return;
   if (dressing) dressLater();
+  else dressDesignsLater();
   outline(null);
   if (others) drawPanel();
   else for (const again of watching) again();
@@ -469,16 +467,14 @@ function draw({ panel: others, look: dressing, name: another, page: around }: Ch
   if (!another) return;
   byId("name").textContent = about().title;
   byId("about").textContent = about().text;
-  for (const { name, box, press } of choices) {
-    box.toggleAttribute("data-on", name === S.name);
-    press.setAttribute("aria-pressed", String(name === S.name));
-  }
+  markChosen();
 }
 
 drawHugeicons(document);
 load();
 if (!wide.matches) show("widgets");
 drawPage();
+find();
 draw({ panel: true, name: true });
 dress();
 onChange(draw);

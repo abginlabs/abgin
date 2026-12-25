@@ -1,0 +1,104 @@
+/* Half a year: a square for each day and a column for each week, on Abgin's heat grid. Small shows the last twelve weeks.
+   Large adds a few facts under it.
+
+   The widget may set:
+     --ab-heat-map-color   the strongest square */
+@layer abgin.components {
+  .widget-heat-map-year {
+    .chart {
+      --ab-chart-color: var(--ab-heat-map-color, var(--ab-color-success));
+      --ab-chart-square: none;
+      grid-template: repeat(7, minmax(0, 1fr)) / none;
+      grid-auto-columns: minmax(0, 1fr);
+      /* stylelint-disable-next-line abgin/named-gap -- between the squares of one picture: closer than any gap */
+      gap: 2.5px;
+    }
+
+    /* On a color: its own hue, bright on a dark widget and deep on a light one. */
+    &[data-theme="tint"] .chart {
+      --ab-chart-color: var(
+        --ab-heat-map-color,
+        oklch(from var(--ab-widget-tone) clamp(0.42, (0.64 - l) * 999, 0.82) 0.17 h)
+      );
+    }
+
+    .chart > i {
+      aspect-ratio: auto;
+      border-radius: min(var(--ab-chart-radius), 25%);
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-note,
+      .chart > i:not(:nth-last-of-type(-n + 84)) {
+        display: none;
+      }
+
+      .widget-body > .chart {
+        margin-block-start: var(--ab-gap-tight);
+      }
+    }
+
+    /* Medium: the value and what it counts across from the title, and the squares on the whole width. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto auto;
+        column-gap: var(--ab-gap-tight);
+        row-gap: var(--ab-gap-related);
+      }
+
+      .widget-body > :is(.widget-value, .widget-note) {
+        grid-area: 1 / 2;
+        align-self: center;
+        margin: 0;
+        font-size: var(--ab-text-md);
+        font-weight: var(--ab-weight-semibold);
+        letter-spacing: 0;
+        line-height: inherit;
+      }
+
+      .widget-body > .widget-note {
+        grid-column: 3;
+      }
+
+      &:not([data-state="loading"]) .widget-note {
+        color: inherit;
+      }
+
+      .widget-body > .widget-detail {
+        grid-area: 2 / 1 / auto / 4;
+      }
+    }
+
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-body > .chart {
+        flex: none;
+      }
+
+      .chart > i {
+        aspect-ratio: 1;
+        /* Stretched to a row that has no height yet, it would have none in Safari. */
+        align-self: start;
+      }
+
+      .widget-rows {
+        margin-block-start: var(--ab-gap-group);
+      }
+
+      .widget-rows > * {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--ab-gap-related);
+        min-block-size: 1.75rem;
+      }
+
+      .widget-rows > * + * {
+        border-block-start: var(--ab-border-width) solid var(--ab-color-separator);
+      }
+
+      .widget-rows b {
+        font-weight: var(--ab-weight-semibold);
+      }
+    }
+  }
+}

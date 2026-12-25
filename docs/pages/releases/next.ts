@@ -2,7 +2,16 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "Many small mistakes are gone: colors you couldn't see, and words that broke in two.",
+  lead: "38 new designs for widgets, and many small mistakes are gone.",
+  improved: [
+    [
+      "widget-number widget-goal widget-rings widget-gauge widget-levels",
+      "New designs, such as a counter on flaps, rising water and a needle.",
+    ],
+    ["widget-trend widget-bars widget-breakdown", "New designs, such as candles, stacked bars and a donut."],
+    ["widget-funnel widget-heat-map widget-ranking", "New designs, such as a river, a month and a podium."],
+    ["chart", "`--ab-chart-side: 0px` lets a line run from edge to edge."],
+  ],
   fixed: [
     ["renderer", "Glass is ready before you scroll to it, and stays on its buttons."],
     ["renderer", "After the page loads, bent glass fades in instead of jumping in."],
@@ -29,5 +38,5 @@ export const release: Release = {
     ["color-field", "Shows a color as you wrote it, not in capitals."],
     ["button", "`data-shape` works on buttons in Clay, Jelly and Skeuo."],
   ],
-  quiet: "tooltip tabs",
+  quiet: "tooltip tabs widgets",
 };

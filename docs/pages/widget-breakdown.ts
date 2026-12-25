@@ -1,7 +1,7 @@
 import { widgetPage } from "./kit/widget.ts";
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "Breakdown widget",
   name: "breakdown",
   lead: "The parts of a whole, on one bar.",

@@ -67,8 +67,8 @@
       "first": "0.4.0"
     },
     "chart": {
-      "since": "0.5.0",
-      "hash": "5001efb3d12ebaca",
+      "since": "next",
+      "hash": "2e715740b382c9cf",
       "first": "0.5.0"
     },
     "chat": {
@@ -597,13 +597,13 @@
       "first": "0.5.0"
     },
     "widget-bars": {
-      "since": "0.5.0",
-      "hash": "90cc1fe9aa042968",
+      "since": "next",
+      "hash": "bed6f35b41da8484",
       "first": "0.5.0"
     },
     "widget-breakdown": {
-      "since": "0.5.0",
-      "hash": "9dee20f015c43dd4",
+      "since": "next",
+      "hash": "684959cfeadfdf7b",
       "first": "0.5.0"
     },
     "widget-checklist": {
@@ -622,23 +622,23 @@
       "first": "0.5.0"
     },
     "widget-funnel": {
-      "since": "0.5.0",
-      "hash": "88629b988f5ef95c",
+      "since": "next",
+      "hash": "b20bb89528baf990",
       "first": "0.5.0"
     },
     "widget-gauge": {
-      "since": "0.5.0",
-      "hash": "2e3a0a87641f65c8",
+      "since": "next",
+      "hash": "dc9e777cb623ae84",
       "first": "0.5.0"
     },
     "widget-goal": {
-      "since": "0.5.0",
-      "hash": "40f699527e5e5fb9",
+      "since": "next",
+      "hash": "9c1bc60964d63c7e",
       "first": "0.5.0"
     },
     "widget-heat-map": {
-      "since": "0.5.0",
-      "hash": "0d60beb97c2c57e9",
+      "since": "next",
+      "hash": "a66f57e4fc558659",
       "first": "0.5.0"
     },
     "widget-inbox": {
@@ -647,8 +647,8 @@
       "first": "0.5.0"
     },
     "widget-levels": {
-      "since": "0.5.0",
-      "hash": "1233d6b2cb5d9d4e",
+      "since": "next",
+      "hash": "7a23bbc5a8bc26d5",
       "first": "0.5.0"
     },
     "widget-list": {
@@ -667,8 +667,8 @@
       "first": "0.5.0"
     },
     "widget-number": {
-      "since": "0.5.0",
-      "hash": "0b48ccd8dd834e31",
+      "since": "next",
+      "hash": "b9c48c6b3fd02709",
       "first": "0.5.0"
     },
     "widget-people": {
@@ -692,13 +692,13 @@
       "first": "0.5.0"
     },
     "widget-ranking": {
-      "since": "0.5.0",
-      "hash": "008dc218d7f76ec7",
+      "since": "next",
+      "hash": "a7f7d839e659b176",
       "first": "0.5.0"
     },
     "widget-rings": {
-      "since": "0.5.0",
-      "hash": "e3b7ec9746a06137",
+      "since": "next",
+      "hash": "597850621b26f08d",
       "first": "0.5.0"
     },
     "widget-service-status": {
@@ -727,8 +727,8 @@
       "first": "0.5.0"
     },
     "widget-trend": {
-      "since": "0.5.0",
-      "hash": "516731505b597f3a",
+      "since": "next",
+      "hash": "a1b78d717980b089",
       "first": "0.5.0"
     },
     "widget-weather": {

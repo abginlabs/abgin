@@ -29,3 +29,20 @@ Small shows four rings, medium also says how full each is, and large is a list w
 | Variable | What it changes |
 |---|---|
 | `--ab-levels-ring` | How big a ring is |
+
+## Designs
+
+The same widget, drawn in other ways. Each design has a class and a small stylesheet of its own, in place of
+`widget-levels` and `levels.css`. Its name leads to its HTML.
+
+| Design | Class | What it shows | Needs from Abgin |
+|---|---|---|---|
+| [Batteries](../../packages/widgets/about/levels-batteries.ts) | `widget-levels-batteries` | Each one in the case of a battery. Medium and large add the numbers | `meter.css` |
+| [Tiles](../../packages/widgets/about/levels-tiles.ts) | `widget-levels-tiles` | Each one a tile that fills from its foot, with its sign, its number and its name on it | |
+
+| Design | Variable | Where | What it changes |
+|---|---|---|---|
+| Tiles | `--ab-levels-share` | A tile | How full it is, from `0` to `1` |
+| Tiles | `--ab-levels-color` | A tile, or the widget | Its color. Keep it quiet, because the words stand on it |
+
+A battery that is low gets `meter-warning` or `meter-error`, as in the first design.

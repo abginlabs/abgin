@@ -8,6 +8,7 @@ import type { Page } from "../../docs/pages/kit/page.ts";
 import type { Release } from "../../docs/pages/kit/release.ts";
 import { classesIn, iconsIn, markupOf, slug } from "../../docs/pages/kit/read.ts";
 import { OPTICAL_PARAMETERS } from "../../packages/glass/src/optics.ts";
+import { ABOUTS, type About } from "../../packages/widgets/about/index.ts";
 import {
   firstOf,
   folder,
@@ -74,6 +75,8 @@ const widgetFiles = new Map(
     .filter((name) => name.endsWith(".css"))
     .map((name) => [name.slice(0, -".css".length), read(widgets, name)]),
 );
+/** A design is told on the page of its widget: `gauge` for `gauge-needle`. */
+const typeOf = (name: string) => (ABOUTS as Record<string, About>)[name]?.design?.of ?? name;
 const classesOfWidget = (name: string) => [...new Set(widgetFiles.get(name)?.match(/(?<=\.)widget(?:-[a-z0-9-]+)?/g))];
 /** `gauge` for the page `widget-gauge`, and `base` for the one about all widgets. */
 const widgetOf = (id: string) => (id === "widgets" ? "base" : /^widget-(.+)/.exec(id)?.[1]);
@@ -137,9 +140,19 @@ describe("the pages", () => {
     expect(places).toEqual([...new Set(places)]);
   });
 
-  it("are there for every widget", () => {
+  it("are there for every widget, with all its designs", () => {
     const names = [...widgetFiles.keys()].filter((name) => name !== "base");
-    expect(names.filter((name) => !pages.has(`widget-${name}`))).toEqual([]);
+    const shown = (name: string) => pages.get(`widget-${typeOf(name)}`)?.sheets?.includes(`widgets/${name}`);
+    expect(names.filter((name) => !shown(name))).toEqual([]);
+    // The document names every design too, and every setting that only this design has.
+    const missing = names.flatMap((name) => {
+      const type = typeOf(name);
+      if (type === name) return [];
+      const text = read(root, "docs", "widgets", `${type}.md`);
+      const own = widgetFiles.get(name)?.match(new RegExp(`--ab-${type}-[a-z-]*[a-z]`, "g")) ?? [];
+      return [`about/${name}.ts`, `widget-${name}`, ...own].filter((word) => !text.includes(word));
+    });
+    expect([...new Set(missing)]).toEqual([]);
   });
 
   it("have a place only when they exist", () => {
@@ -202,7 +215,7 @@ describe.each([...pages])("the page of %s", (id, page) => {
     const widget = widgetOf(id);
     const script = join(widgets, `${widget ?? ""}.js`);
     const ofWidget = widget
-      ? (widgetFiles.get(widget) ?? "") +
+      ? [...widgetFiles].map(([name, text]) => (typeOf(name) === widget ? text : "")).join("") +
         (widget === "base" ? [...widgetFiles.values()].join("") : (widgetFiles.get("base") ?? "")) +
         (existsSync(script) ? read(script) : "")
       : "";

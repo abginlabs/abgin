@@ -1,0 +1,88 @@
+/* Climb: a goal in ten steps, each higher than the one before. The step you are on fills up from its foot. The steps are
+   the marks of Abgin's chart, so they have its corners and the material of the style.
+
+   On the widget:
+     --ab-goal-share   how far, from 0 to 1
+   and to change it:
+     --ab-goal-color   the steps you have taken */
+@layer abgin.components {
+  .widget-goal-climb {
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--ab-gap-tight);
+    }
+
+    .chart > i {
+      flex: 1;
+      block-size: calc(20% + 8% * var(--ab-private-climb-step, 1));
+      border-radius: var(--ab-chart-radius);
+      background: color-mix(in oklab, var(--ab-color-base-content) 14%, transparent);
+    }
+
+    .chart > i::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      block-size: calc(100% * clamp(0, var(--ab-goal-share, 0) * 10 - var(--ab-private-climb-step, 1) + 1, 1));
+      border-radius: inherit;
+      background: var(--ab-chart-face, none) var(--ab-goal-color, var(--ab-color-primary));
+      box-shadow: var(--ab-chart-depth, none);
+      transition: block-size calc(var(--ab-duration-slow) * var(--ab-motion-scale)) var(--ab-ease-emphasized);
+    }
+
+    .chart > :nth-child(2) {
+      --ab-private-climb-step: 2;
+    }
+
+    .chart > :nth-child(3) {
+      --ab-private-climb-step: 3;
+    }
+
+    .chart > :nth-child(4) {
+      --ab-private-climb-step: 4;
+    }
+
+    .chart > :nth-child(5) {
+      --ab-private-climb-step: 5;
+    }
+
+    .chart > :nth-child(6) {
+      --ab-private-climb-step: 6;
+    }
+
+    .chart > :nth-child(7) {
+      --ab-private-climb-step: 7;
+    }
+
+    .chart > :nth-child(8) {
+      --ab-private-climb-step: 8;
+    }
+
+    .chart > :nth-child(9) {
+      --ab-private-climb-step: 9;
+    }
+
+    .chart > :nth-child(10) {
+      --ab-private-climb-step: 10;
+    }
+
+    @media (forced-colors: active) {
+      .chart > i {
+        border: var(--ab-border-width) solid CanvasText;
+      }
+
+      .chart > i::after {
+        background: CanvasText;
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .chart {
+        /* stylelint-disable-next-line abgin/named-gap -- steps of one picture: closer than any gap */
+        gap: 0.125rem;
+        --ab-chart-radius: 0.1875rem;
+      }
+    }
+  }
+}

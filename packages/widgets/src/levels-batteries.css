@@ -1,0 +1,143 @@
+/* Batteries: how full several things are, on something that looks like what it is. Each is Abgin's meter in the case of a
+   battery. A low one gets meter-warning or meter-error; its number says it too. Small names them, medium and large add
+   the numbers. */
+@layer abgin.components {
+  .widget-levels-batteries {
+    .widget-rows {
+      --ab-private-battery-high: 1.625rem;
+      display: grid;
+      grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+      gap: var(--ab-gap-related) var(--ab-gap-section);
+      margin: 0;
+      padding: 0;
+    }
+
+    .widget-rows > * {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
+      align-items: baseline;
+      gap: var(--ab-gap-tight);
+      min-block-size: 0;
+      max-block-size: none;
+      /* Room for the knob of the battery. */
+      padding-inline-end: 0.375rem;
+      font-size: max(0.8125rem, var(--ab-text-min));
+    }
+
+    .widget-rows > :nth-child(n + 5) {
+      display: none;
+    }
+
+    .meter {
+      --ab-private-battery-case: color-mix(in oklab, var(--ab-color-base-content) 50%, transparent);
+      --ab-meter-size: var(--ab-private-battery-high);
+      --ab-meter-radius: 0.5rem;
+      grid-column: 1 / -1;
+      padding: 0.1875rem;
+      border: 0.125rem solid var(--ab-private-battery-case);
+      background: none;
+      box-shadow: none;
+    }
+
+    /* The bar inside is a little less round than its case. */
+    .meter::-webkit-meter-inner-element {
+      border-radius: 0.1875rem;
+    }
+
+    .meter::-moz-meter-bar {
+      border-radius: 0.1875rem;
+    }
+
+    /* The knob. */
+    .widget-rows > ::before {
+      content: "";
+      grid-area: 1 / 2;
+      justify-self: end;
+      align-self: center;
+      inline-size: 0.25rem;
+      block-size: calc(var(--ab-private-battery-high) * 0.4);
+      /* stylelint-disable-next-line abgin/named-gap -- the knob sticks out of the battery it belongs to */
+      margin-inline-end: -0.375rem;
+      border-start-end-radius: 0.25rem;
+      border-end-end-radius: 0.25rem;
+      background: color-mix(in oklab, var(--ab-color-base-content) 50%, transparent);
+    }
+
+    .meter {
+      grid-row: 1;
+    }
+
+    .widget-rows span {
+      grid-area: 2 / 1;
+      overflow: hidden;
+      color: var(--ab-widget-quiet);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .widget-rows b {
+      grid-area: 2 / 2;
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    /* The title shows in large. In the other sizes a screen reader reads it. */
+    @container ab-widget ((inline-size < 17rem) or (block-size < 17rem)) {
+      &:not([data-state="empty"], [data-state="error"]) .widget-title {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    @container ab-widget (inline-size < 17rem) {
+      .widget-rows {
+        column-gap: var(--ab-gap-related);
+      }
+
+      .widget-rows > * {
+        font-size: var(--ab-text-xs);
+      }
+
+      .widget-rows span {
+        grid-column: 1 / -1;
+        /* stylelint-disable-next-line abgin/named-gap -- a name may stand under the knob too */
+        margin-inline-end: -0.375rem;
+      }
+
+      .widget-rows b {
+        display: none;
+      }
+    }
+
+    /* Large: the title, and room for higher batteries, one below the other. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-rows {
+        --ab-private-battery-high: 2.25rem;
+        grid-template: none / 1fr;
+        grid-auto-rows: minmax(0, 1fr);
+        row-gap: var(--ab-gap-tight);
+        margin-block-start: var(--ab-gap-related);
+        font-size: var(--ab-text-sm);
+      }
+
+      .widget-rows > * {
+        font-size: inherit;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .widget-rows > ::before {
+        background: CanvasText;
+        forced-color-adjust: none;
+      }
+    }
+
+    &[data-state="loading"] .widget-rows > ::before {
+      visibility: hidden;
+    }
+  }
+}
