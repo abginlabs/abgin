@@ -151,6 +151,8 @@ export default defineConfig({
         "tooltip.e2e.ts",
         "tree.e2e.ts",
         "widgets.e2e.ts",
+        "widgets-static.e2e.ts",
+        "widgets-time.e2e.ts",
       ],
       use: { ...devices["Desktop Safari"] },
     },
