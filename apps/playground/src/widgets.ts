@@ -3,6 +3,8 @@
 
 import { start } from "@abgin/widgets";
 import { analogClock } from "@abgin/widgets/analog-clock";
+import { chart } from "@abgin/ui/chart";
+import { tooltip } from "@abgin/ui/tooltip";
 import { DESIGNS, THEMES } from "./gallery-shared.ts";
 import { SPECIMENS, type Look } from "./widget-specimens.ts";
 
@@ -36,6 +38,7 @@ function clock({ name, zone, classes = "widget-s", face, color, turn, attributes
 }
 
 const { number, goal, list, agenda, "service-status": serviceStatus, weather } = SPECIMENS;
+const { trend, bars, breakdown, "heat-map": heatMap, funnel, ranking, gauge, rings } = SPECIMENS;
 const SIZES = ["s", "m", "l"] as const;
 /** One widget in its three sizes. */
 const sizes = (widget: (look: Look) => string, look: Omit<Look, "size"> = {}): string[] =>
@@ -57,6 +60,19 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
       sky("s", "rain"),
       sky("m", "night"),
       sky("l", "clear"),
+    ],
+  ],
+  [
+    "Pictures of numbers, in a color",
+    [
+      ...sizes(trend, { color: "oklch(46% 0.17 258)", gradient: "glow" }),
+      ...sizes(bars, { color: "oklch(48% 0.19 12)", gradient: "sweep" }),
+      ...sizes(breakdown, { color: "oklch(82% 0.12 165)", gradient: "glow" }),
+      ...sizes(heatMap, { color: "oklch(44% 0.19 290)", gradient: "sweep" }),
+      ...sizes(funnel, { color: "oklch(85% 0.14 80)", gradient: "glow" }),
+      ...sizes(ranking, { color: "oklch(42% 0.09 175)", gradient: "sweep" }),
+      ...sizes(gauge, { color: "oklch(32% 0.05 265)", gradient: "glow" }),
+      ...sizes(rings, { color: "oklch(47% 0.17 28)", gradient: "sweep" }),
     ],
   ],
   [
@@ -108,7 +124,7 @@ const BLOCKS: readonly (readonly [title: string, widgets: readonly string[]])[] 
   [
     "While it loads, and when something went wrong",
     [
-      ...[number, goal, list, agenda, serviceStatus, weather].map((widget) =>
+      ...Object.values(SPECIMENS).map((widget) =>
         widget({ size: "m", attributes: 'data-state="loading" aria-busy="true"' }),
       ),
       clock({
@@ -169,3 +185,5 @@ main.innerHTML = BLOCKS.map(
 ).join("");
 show();
 start(analogClock);
+for (const element of main.querySelectorAll<HTMLElement>(".chart")) chart.mount(element);
+tooltip.mount(document);

@@ -219,9 +219,26 @@
   /* A summary (the title, the value, the note) and its details, in one part with this class. Small shows the summary
      only, medium puts the details beside it, large puts them below. */
   @container ab-widget (inline-size < 17rem) {
-    .widget-detail {
+    .widget-detail:not(.chart) {
       display: none;
     }
+    /* A chart is a picture, and small has room for that: the marks alone, with no scale and no names. */
+    .widget-detail.chart {
+      --ab-chart-scale: 0;
+      --ab-chart-names: 0;
+      flex: 1 1 0;
+      min-block-size: 0;
+    }
+  }
+
+  /* Abgin's chart fills the room it gets, and its names read on every color. */
+  .widget-detail.chart {
+    --ab-chart-height: auto;
+    min-block-size: 0;
+    color: var(--ab-widget-quiet);
+  }
+  .widget-body:has(> .chart) > .widget-note {
+    white-space: nowrap;
   }
 
   @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
@@ -229,6 +246,10 @@
       display: grid;
       grid-template: auto auto 1fr / minmax(min-content, 1fr) minmax(0, 1fr);
       column-gap: var(--ab-gap-group);
+    }
+    .widget-body:has(> .chart) {
+      grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+      column-gap: var(--ab-gap-section);
     }
     .widget-body > :not(.widget-detail, .widget-art) {
       grid-column: 1;
@@ -345,6 +366,7 @@
       --ab-color-neutral: var(--ab-private-widget-ink);
       --ab-color-neutral-content: var(--ab-widget-tone);
       /* On a colored widget, meaning comes from the icon and the words, as in a phone's tinted look. */
+      --ab-color-info: var(--ab-private-widget-ink);
       --ab-color-success: var(--ab-private-widget-ink);
       --ab-color-warning: var(--ab-private-widget-ink);
       --ab-color-error: var(--ab-private-widget-ink);

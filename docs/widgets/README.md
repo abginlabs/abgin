@@ -13,9 +13,20 @@ home screen. `@abgin/widgets` brings them to admin panels and web apps.
 | [Agenda](agenda.md) | Today, and what comes next | |
 | [Service status](service-status.md) | Do things work, and one row for each | `status.css` |
 | [Weather](weather.md) | Now, the next hours and the next days | |
-| [Analog clock](analog-clock.md) | The time here or in another city. The only one with a script | |
+| [Trend](trend.md) | One value and the way it took | `chart.css` and its script, `badge.css` |
+| [Bars](bars.md) | One number and the days that made it | `chart.css` and its script, `badge.css` |
+| [Breakdown](breakdown.md) | The parts of a whole | `chart.css` and its script |
+| [Heat map](heat-map.md) | When something happens most, by day and hour | `chart.css` and its script |
+| [Funnel](funnel.md) | How many go on from step to step | |
+| [Ranking](ranking.md) | The first ones of something, each on a bar | |
+| [Gauge](gauge.md) | Where a value stands between two ends | `meter.css` |
+| [Rings](rings.md) | Up to three goals in one picture | `meter.css` |
+| [Analog clock](analog-clock.md) | The time here or in another city. The only one with a script of its own | |
 
-The last column is only for you if you load Abgin's CSS by component. `@abgin/css` has all of them.
+The stylesheets are only for you if you load Abgin's CSS by component. `@abgin/css` has all of them.
+
+Four of them have a [chart](../components/chart.md) inside. Abgin draws it with a script from `@abgin/ui`. If your app
+calls `autoInit()`, it runs already.
 
 A widget is design only. It shows what your page puts in it, and it doesn't fetch data. For a grid, use the one you
 have, such as Tailwind's.
@@ -58,7 +69,7 @@ start(analogClock);
 ```
 
 It runs on the widgets that are on the page now and on the ones that come later, and it cleans up after the ones that
-leave. A widget that only shows something needs no script.
+leave. A widget that only shows something needs no script of its own.
 
 Your bundle holds the parent and the widgets you name. It stays the same however many widgets the package has.
 

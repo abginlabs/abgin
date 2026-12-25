@@ -1,0 +1,124 @@
+/* Rings: up to three goals, one ring in another, the most important outside. Each is Abgin's meter-circle. Medium and
+   large name them, with their values.
+
+   A ring and its row share a color: set --ab-rings-color on both. And on the widget:
+     --ab-rings-size   how big the outer ring is */
+@layer abgin.components {
+  .widget-rings {
+    /* On a colored widget all rings have its color, so each is a step quieter than the one around it. */
+    --ab-private-rings-step: 0%;
+
+    &[data-theme="tint"] {
+      --ab-private-rings-step: 26%;
+    }
+
+    /* The ring, or the dot of its row. */
+    .widget-ring > .meter,
+    .widget-rows > * {
+      --ab-private-rings-at: 0;
+      --ab-private-rings-ink: color-mix(
+        in oklab,
+        var(--ab-rings-color, var(--ab-color-primary))
+          calc(100% - var(--ab-private-rings-at) * var(--ab-private-rings-step)),
+        var(--ab-color-base-100)
+      );
+    }
+
+    :is(.widget-ring, .widget-rows) > :nth-child(2) {
+      --ab-private-rings-at: 1;
+    }
+
+    :is(.widget-ring, .widget-rows) > :nth-child(3) {
+      --ab-private-rings-at: 2;
+    }
+
+    .widget-ring {
+      --ab-private-rings-size: var(--ab-rings-size, calc(100cqmin - 4.25rem - 1.5 * var(--ab-widget-lip, 0px)));
+      --ab-private-rings-band: calc(var(--ab-private-rings-size) * 0.13);
+      display: grid;
+      place-items: center;
+      margin: auto;
+    }
+
+    /* Each ring is one band and a hair smaller than the one around it. */
+    .widget-ring > .meter {
+      --ab-meter-color: var(--ab-private-rings-ink);
+      --ab-meter-track: color-mix(
+        in oklab,
+        var(--ab-rings-color, var(--ab-color-primary)) 20%,
+        var(--ab-color-base-100)
+      );
+      --ab-meter-thickness: var(--ab-private-rings-band);
+      --ab-meter-ring: calc(
+        var(--ab-private-rings-size) - var(--ab-private-rings-at) * 2.25 * var(--ab-private-rings-band)
+      );
+      grid-area: 1 / 1;
+    }
+
+    .widget-rows {
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+
+    .widget-rows > * {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--ab-gap-related);
+      flex: 0 1 auto;
+      min-block-size: 1.875rem;
+    }
+
+    .widget-rows > ::before {
+      content: "";
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-radius: var(--ab-radius-pill);
+      background: var(--ab-private-rings-ink);
+    }
+
+    .widget-rows b {
+      font-weight: var(--ab-weight-semibold);
+    }
+
+    &[data-state="loading"] .meter {
+      --ab-meter-color: var(--ab-meter-track);
+    }
+
+    /* Medium: the rings, and beside them the title over the rows. */
+    @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
+      .widget-body {
+        grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+        column-gap: var(--ab-gap-section);
+      }
+
+      .widget-body > .widget-ring {
+        --ab-private-rings-size: var(
+          --ab-rings-size,
+          calc(100cqb - 2 * var(--ab-inset) - 1.2 * var(--ab-widget-lip, 0px))
+        );
+        grid-area: 1 / 1 / 3;
+      }
+
+      .widget-body > .widget-title {
+        grid-area: 1 / 2;
+      }
+
+      .widget-body > .widget-detail {
+        grid-area: 2 / 2;
+      }
+    }
+
+    /* Large: the rows under the rings. */
+    @container ab-widget (inline-size >= 17rem) and (block-size >= 17rem) {
+      .widget-ring {
+        --ab-private-rings-size: var(--ab-rings-size, calc(100cqmin - 12rem - 1.5 * var(--ab-widget-lip, 0px)));
+      }
+
+      .widget-body > .widget-detail {
+        flex: none;
+        margin: 0;
+      }
+    }
+  }
+}

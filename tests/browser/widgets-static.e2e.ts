@@ -1,6 +1,6 @@
-// The widgets that only show something (docs/widgets/README.md, @abgin/widgets): number, goal, list, agenda, service
-// status and weather. Each fits its three sizes, shows whole rows only, says its meaning in words too, and stays
-// readable in every style and color. The clock and the parent are in widgets.e2e.ts.
+// The widgets that only show something (docs/widgets/README.md, @abgin/widgets): all but the clock. Each fits its three
+// sizes, shows whole rows only, says its meaning in words too, and stays readable in every style and color. The ones with
+// a picture draw the number they name. The clock and the parent are in widgets.e2e.ts.
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -11,7 +11,7 @@ import { inStyle, STYLES, THEMES, wordContrast } from "./readable.ts";
 const DIST = "/packages/widgets/dist";
 const NAMES = Object.keys(SPECIMENS) as WidgetName[];
 const SHEETS = [
-  ...["avatar", "badge", "list", "meter", "status"].map((name) => `/packages/css/dist/components/${name}.css`),
+  ...["avatar", "badge", "chart", "list", "meter", "status"].map((name) => `/packages/css/dist/components/${name}.css`),
   `${DIST}/base.css`,
   ...["glass", "clay", "jelly", "skeuo", "neumorphism"].map((name) => `${DIST}/materials/${name}.css`),
   ...NAMES.map((name) => `${DIST}/${name}.css`),
@@ -37,7 +37,17 @@ const rows = (widget: Locator): Promise<{ whole: number; cut: number }> =>
     }
     return count;
   });
-const openAll = (page: Page, html: string): Promise<void> => open(page, [CSS.all, ...SHEETS], html);
+const drawCharts = (page: Page): Promise<void> =>
+  page.evaluate(async () => {
+    const { chart } = await import("@abgin/ui/chart");
+    for (const element of document.querySelectorAll<HTMLElement>(".chart")) chart.mount(element);
+  });
+const STILL = "*, ::before, ::after { transition: none !important; animation: none !important }";
+const openAll = async (page: Page, html: string): Promise<void> => {
+  await open(page, [CSS.all, ...SHEETS], html);
+  await page.addStyleTag({ content: STILL });
+  await drawCharts(page);
+};
 
 test("fit their three sizes, in both directions", async ({ page }) => {
   await openAll(page, every());
@@ -58,7 +68,7 @@ test("fit their three sizes, in both directions", async ({ page }) => {
 
 test("show whole rows only, and more of them in a bigger widget", async ({ page }) => {
   await openAll(page, every());
-  for (const name of ["number", "list", "agenda", "service-status", "weather"] as const) {
+  for (const name of ["number", "list", "agenda", "service-status", "weather", "ranking"] as const) {
     const seen: number[] = [];
     for (const size of SIZES) {
       const widget = page.locator(`.widget-${name}.widget-${size}`);
@@ -72,6 +82,16 @@ test("show whole rows only, and more of them in a bigger widget", async ({ page 
   // Small keeps what matters most: the next event, and no row for the ones with one value.
   expect(await rows(page.locator(".widget-agenda.widget-s"))).toEqual({ whole: 1, cut: 0 });
   expect(await rows(page.locator(".widget-number.widget-s"))).toEqual({ whole: 0, cut: 0 });
+  // Every step and every ring is named, or none is.
+  for (const [name, count] of [
+    ["funnel", 4],
+    ["rings", 3],
+  ] as const)
+    for (const size of ["m", "l"])
+      expect(await rows(page.locator(`.widget-${name}.widget-${size}`)), `${name} ${size}`).toEqual({
+        whole: count,
+        cut: 0,
+      });
 });
 
 test("bring a row without room into view when the keyboard reaches it", async ({ page }) => {
@@ -101,6 +121,157 @@ test("the goal's ring follows the widget, or the size you give it", async ({ pag
     el.style.setProperty("--ab-goal-ring", "100px");
   });
   expect(await width("l")).toBeCloseTo(100, 0);
+});
+
+test("a chart fills its widget, and small keeps the picture alone", async ({ page }) => {
+  await openAll(page, every());
+  for (const name of ["trend", "bars", "heat-map"] as const) {
+    const heights: number[] = [];
+    for (const size of SIZES) {
+      const widget = page.locator(`.widget-${name}.widget-${size}`);
+      const [body, picture] = [
+        (await widget.locator(".widget-body").boundingBox())!,
+        (await widget.locator(".chart").boundingBox())!,
+      ];
+      const inset = await widget
+        .locator(".widget-body")
+        .evaluate((el) => parseFloat(getComputedStyle(el).paddingBottom));
+      expect(picture.y + picture.height, `${name} ${size}`).toBeCloseTo(body.y + body.height - inset, 0);
+      heights.push(picture.height);
+      // The names and the scale: seen in medium and large, gone in small.
+      const names = widget.locator(name === "heat-map" ? ".chart-name" : ".chart-scale");
+      const seen = await names.first().evaluate((el) => el.checkVisibility({ opacityProperty: true }));
+      expect(seen, `${name} ${size}`).toBe(size !== "s");
+    }
+    expect(heights[0], name).toBeGreaterThan(40);
+    expect(heights[2], name).toBeGreaterThan(heights[1]!);
+  }
+  const legend = (size: string): Locator => page.locator(`.widget-breakdown.widget-${size} .chart-legend`);
+  await expect(legend("s")).toBeHidden();
+  await expect(legend("m")).toContainText("Card");
+  await expect(legend("l")).toBeVisible();
+});
+
+test("the bands of a funnel and a ranking are as wide as their share", async ({ page }) => {
+  await openAll(page, placed("funnel", { size: "l" }) + placed("ranking", { size: "l" }));
+  const wide = (name: string): Promise<number[]> =>
+    page.locator(`.widget-${name} .widget-rows i`).evaluateAll((all) => {
+      const first = all[0]!.getBoundingClientRect().width;
+      return all.map((band) => band.getBoundingClientRect().width / first);
+    });
+  const [steps, places] = [await wide("funnel"), await wide("ranking")];
+  [1, 0.62, 0.34, 0.16].forEach((share, i) => {
+    expect(steps[i]).toBeCloseTo(share, 1);
+  });
+  [1, 0.66, 0.54, 0.37, 0.2, 0.11, 0.07].forEach((share, i) => {
+    expect(places[i]).toBeCloseTo(share, 1);
+  });
+});
+
+/** Whether the band of a ring has its color at a turn from the top, in degrees clockwise. */
+const inked = async (page: Page, ring: Locator, degrees: number): Promise<boolean> => {
+  const box = (await ring.boundingBox())!;
+  const [thick, color] = await ring.evaluate((el) => {
+    const probe = el.parentElement!.appendChild(document.createElement("i"));
+    probe.style.cssText = "position: absolute; inline-size: var(--w); background: var(--c)";
+    const own = getComputedStyle(el);
+    probe.style.setProperty("--w", own.getPropertyValue("--ab-meter-thickness"));
+    probe.style.setProperty("--c", own.getPropertyValue("--ab-meter-color"));
+    const { width, backgroundColor } = getComputedStyle(probe);
+    const paint = document.createElement("canvas").getContext("2d")!;
+    paint.fillStyle = backgroundColor;
+    paint.fillRect(0, 0, 1, 1);
+    probe.remove();
+    return [parseFloat(width), [...paint.getImageData(0, 0, 1, 1).data]] as const;
+  });
+  const [turn, far] = [(degrees * Math.PI) / 180, (box.width - thick) / 2];
+  const clip = {
+    x: Math.round(box.x + box.width / 2 + Math.sin(turn) * far),
+    y: Math.round(box.y + box.height / 2 - Math.cos(turn) * far),
+    width: 1,
+    height: 1,
+  };
+  const dot = (await page.screenshot({ clip })).toString("base64");
+  return page.evaluate(
+    async ([png, wanted]) => {
+      const picture = new Image();
+      picture.src = `data:image/png;base64,${png}`;
+      await picture.decode();
+      const paint = document.createElement("canvas").getContext("2d")!;
+      paint.drawImage(picture, 0, 0);
+      const { data } = paint.getImageData(0, 0, 1, 1);
+      return wanted.every((value, i) => Math.abs(value - data[i]!) < 4);
+    },
+    [dot, color] as const,
+  );
+};
+
+test("the gauge fills to its value, on an arc that is open at its foot", async ({ page }) => {
+  await openAll(page, placed("gauge", { size: "l" }));
+  const ring = page.locator(".meter");
+  // 0.68 of 270 degrees, from half past seven: the band ends 48.6 degrees after the top.
+  for (const [degrees, filled] of [
+    [-130, true],
+    [0, true],
+    [40, true],
+    [65, false],
+    [130, false],
+    [180, false],
+  ] as const)
+    expect(await inked(page, ring, degrees), `${String(degrees)} degrees`).toBe(filled);
+  await page.locator(".widget").evaluate((el) => {
+    el.style.setProperty("--ab-gauge-ring", "120px");
+  });
+  expect((await ring.boundingBox())!.width).toBeCloseTo(120, 0);
+});
+
+test("the rings show their values, one in another, and share a color with their rows", async ({ page }) => {
+  await openAll(page, placed("rings", { size: "l" }) + placed("rings", { size: "l", color: "oklch(48% 0.17 28)" }));
+  for (const widget of await page.locator(".widget").all()) {
+    const rings = widget.locator(".meter");
+    let around = Infinity;
+    for (const [i, value] of [0.82, 0.6, 0.45].entries()) {
+      const { width } = (await rings.nth(i).boundingBox())!;
+      expect(width).toBeLessThan(around * 0.8);
+      around = width;
+      expect(await inked(page, rings.nth(i), value * 360 - 12)).toBe(true);
+      expect(await inked(page, rings.nth(i), value * 360 + 40)).toBe(false);
+    }
+    // Three colors, on a colored widget too, and each row has the one of its ring.
+    const colors = await widget.evaluate((el) =>
+      [...el.querySelectorAll(".widget-ring > .meter")].map((ring, i) => [
+        getComputedStyle(ring).getPropertyValue("--ab-private-rings-ink"),
+        getComputedStyle(el.querySelectorAll(".widget-rows > li")[i]!).getPropertyValue("--ab-private-rings-ink"),
+      ]),
+    );
+    for (const [ring, row] of colors) expect(ring).toBe(row);
+    const dots = await widget
+      .locator(".widget-rows > li")
+      .evaluateAll((all) => all.map((row) => getComputedStyle(row, "::before").backgroundColor));
+    expect(new Set(dots).size).toBe(3);
+  }
+});
+
+test("in forced colors the pictures are drawn in the system's colors", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await openAll(
+    page,
+    (["funnel", "ranking", "gauge", "rings"] as const).map((name) => placed(name, { size: "l" })).join(""),
+  );
+  const seen = await page.evaluate(() => {
+    const system = (color: string): string => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.cssText = `forced-color-adjust: none; color: ${color}`;
+      return getComputedStyle(probe).color;
+    };
+    const look = (selector: string): CSSStyleDeclaration => getComputedStyle(document.querySelector(selector)!);
+    return {
+      band: look(".widget-funnel .widget-rows i").backgroundColor === system("CanvasText"),
+      bar: look(".widget-ranking .widget-rows i").borderTopWidth !== "0px",
+      gauge: look(".widget-gauge .meter").getPropertyValue("--ab-meter-color").trim(),
+    };
+  });
+  expect(seen).toEqual({ band: true, bar: true, gauge: "Highlight" });
 });
 
 test("the weather takes the color of the sky, and yours wins", async ({ page }) => {
@@ -167,30 +338,43 @@ const LOOKS: readonly Look[] = [
     return { size: "m", color, turn: 60, ...(i % 3 ? { gradient: i % 3 === 1 ? "sweep" : "glow" } : {}) };
   }),
 ];
+/** Half of the widgets in a test, so one picture holds them all. */
+const HALVES = [NAMES.slice(0, 7), NAMES.slice(7)];
 for (const style of STYLES)
-  for (const theme of THEMES)
-    test(`read in ${style}, ${theme}`, async ({ page }) => {
-      await page.setViewportSize({ width: 1500, height: 3400 });
-      // Every widget once in its large size, each in another color.
-      const cells = NAMES.flatMap((name, n) =>
-        LOOKS.map((look, i) => placed(name, i === 1 + n ? { ...look, size: "l" } : look)),
-      );
-      const grid = "display: grid; grid-template-columns: repeat(4, 22rem); gap: 1rem; grid-auto-flow: dense";
-      await inStyle(page, style, theme, SHEETS, `<div style="${grid}; align-items: start">${cells.join("")}</div>`);
-      // The words that are seen: a row that found no room is out of the widget's rows.
-      await page.locator(".widget").evaluateAll((all, count) => {
-        all.forEach((widget, i) => {
-          for (const el of widget.querySelectorAll<HTMLElement>("h3, p, b, time, span")) {
-            const box = el.getBoundingClientRect();
-            const room = (el.closest(".widget-rows") ?? widget).getBoundingClientRect();
-            const seen = box.right < room.right + 1 && box.left > room.left - 1 && box.bottom < room.bottom + 1;
-            if (el.children.length || !el.textContent.trim() || !box.width || !seen) continue;
-            el.dataset["name"] =
-              `${String(widget.classList.item(widget.classList.length - 1))} ${String(i % count)} ${el.textContent}`;
-          }
-        });
-      }, LOOKS.length);
-      const contrast = await wordContrast(page, ".widget [data-name]");
-      expect(Object.keys(contrast).length).toBeGreaterThan(300);
-      expect(Object.entries(contrast).filter(([, ratio]) => ratio < 4.5)).toEqual([]);
-    });
+  for (const [half, names] of HALVES.entries())
+    for (const theme of THEMES)
+      test(`read in ${style}, ${theme}, ${String(half + 1)} of 2`, async ({ page }) => {
+        await page.setViewportSize({ width: 1500, height: 4000 });
+        // Every widget once in its large size, each in another color.
+        const cells = names.flatMap((name, n) =>
+          LOOKS.map((look, i) => placed(name, i === 1 + n ? { ...look, size: "l" } : look)),
+        );
+        const grid = "display: grid; grid-template-columns: repeat(4, 22rem); gap: 1rem; grid-auto-flow: dense";
+        await inStyle(page, style, theme, SHEETS, `<div style="${grid}; align-items: start">${cells.join("")}</div>`);
+        await page.addStyleTag({ content: STILL });
+        await drawCharts(page);
+        // The words that are seen: a row that found no room is out of the widget's rows.
+        await page.locator(".widget").evaluateAll((all, count) => {
+          all.forEach((widget, i) => {
+            for (const el of widget.querySelectorAll<HTMLElement>("h3, p, b, time, span, small")) {
+              const box = el.getBoundingClientRect();
+              const room = (el.closest(".widget-rows") ?? widget).getBoundingClientRect();
+              const seen = box.right < room.right + 1 && box.left > room.left - 1 && box.bottom < room.bottom + 1;
+              // The number of a mark is for a screen reader, in a box of one pixel.
+              const shown = box.width > 1 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+              if (el.children.length || !el.textContent.trim() || !shown || !seen) continue;
+              el.dataset["name"] =
+                `${String(widget.classList.item(widget.classList.length - 1))} ${String(i % count)} ${el.textContent}`;
+            }
+          });
+        }, LOOKS.length);
+        const contrast = await wordContrast(page, ".widget [data-name]");
+        expect(Object.keys(contrast).length).toBeGreaterThan(200);
+        // The numbers beside a chart are among them.
+        if (half === 1) expect(Object.keys(contrast)).toContain("widget-bars 1 500");
+        expect(
+          Object.entries(contrast)
+            .filter(([, ratio]) => ratio < 4.5)
+            .map((e) => e.join(" ")),
+        ).toEqual([]);
+      });
