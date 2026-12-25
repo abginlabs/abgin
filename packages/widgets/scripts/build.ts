@@ -120,7 +120,7 @@ export async function readAbouts(): Promise<Map<string, About>> {
   );
 }
 
-/** about/index.ts: all of them in one object. The build writes it, so a new file is in it by itself. */
+/** about/index.ts: all of them in one object. The build writes it, so a new widget is in it by itself. */
 export function aboutIndex(abouts: ReadonlyMap<string, About>): string {
   const names = [...abouts.keys()];
   const local = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
@@ -136,6 +136,16 @@ ${names.map(key).join("\n")}
 export type WidgetName = keyof typeof ABOUTS;
 `;
 }
+
+/** about/index.css: every stylesheet, for the pages of the playground that show all widgets. An app loads the few it uses. */
+export const aboutSheet = (sheets: readonly Sheet[]): string =>
+  [
+    "/* Written by scripts/build.ts: every widget, for a page that shows them all. An app loads only those it uses. */",
+    ...[PARENT, ...sheets.map(({ name }) => name).filter((name) => name !== PARENT)]
+      .sort((a, b) => Number(b === PARENT) - Number(a === PARENT) || Number(b.includes("/")) - Number(a.includes("/")))
+      .map((name) => `@import "../dist/${name}.css";`),
+    "",
+  ].join("\n");
 
 const variablesIn = (css: string): Set<string> => new Set(css.match(/--ab-[a-z\d-]+/g));
 const attributesIn = (css: string): string[] => [...css.matchAll(/\[(data-[a-z-]+)/g)].map(([, name]) => name ?? "");
@@ -210,9 +220,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { widgets, shared } = readWidgets(sheets);
   const problems = [...problemsOf(sheets), ...missingFrom(abouts, widgets, shared)];
   if (problems.length) throw new Error(`@abgin/widgets:\n- ${problems.join("\n- ")}`);
-  const index = join(ABOUT, "index.ts");
-  if (!existsSync(index) || readFileSync(index, "utf8") !== aboutIndex(abouts))
-    writeFileSync(index, aboutIndex(abouts));
+  for (const [file, text] of [
+    ["index.ts", aboutIndex(abouts)],
+    ["index.css", aboutSheet(sheets)],
+  ] as const) {
+    const path = join(ABOUT, file);
+    if (!existsSync(path) || readFileSync(path, "utf8") !== text) writeFileSync(path, text);
+  }
   // Only the stylesheets: the scripts beside them are TypeScript's, which writes them again only when they changed.
   for (const folder of [DIST, join(DIST, "materials")])
     if (existsSync(folder))

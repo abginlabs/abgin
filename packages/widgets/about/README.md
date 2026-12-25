@@ -46,6 +46,6 @@ Only what the widget has of its own needs a line:
 A setting has a `label`, what it is (`as`), and where it is kept: `set` for a CSS variable, `attr` for an attribute,
 `class` for one of several classes, `has` for one class. `types.ts` has every key with a line about it.
 
-The build (`pnpm --filter @abgin/widgets run build`) writes `index.ts` from the files here. It stops when a widget has
+The build (`pnpm --filter @abgin/widgets run build`) writes `index.ts` and `index.css` from the files here. It stops when a widget has
 no file, or when its CSS or script reads a setting that the file does not offer, so nothing is forgotten. The package on
 npm does not contain this folder.

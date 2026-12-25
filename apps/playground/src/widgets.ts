@@ -2,16 +2,12 @@
 // style, light or dark. The choices live in the address (?style=jelly&theme=dark). Development only.
 
 import { start } from "@abgin/widgets";
-import { analogClock } from "@abgin/widgets/analog-clock";
-import { digitalClock } from "@abgin/widgets/digital-clock";
-import { month as monthWidget } from "@abgin/widgets/month";
-import { sunMoon as sunMoonWidget } from "@abgin/widgets/sun-moon";
-import { worldClocks as worldClocksWidget } from "@abgin/widgets/world-clocks";
 import { calendar } from "@abgin/ui/calendar";
 import { chart } from "@abgin/ui/chart";
 import { countdown as countdownBehavior } from "@abgin/ui/countdown";
 import { tooltip } from "@abgin/ui/tooltip";
 import { DESIGNS, THEMES } from "./gallery-shared.ts";
+import { SCRIPTS } from "./widget-scripts.ts";
 import { ownLook, specimen, WIDGETS, type Look, type WidgetName } from "./widget-specimens.ts";
 
 interface Clock {
@@ -166,5 +162,5 @@ main.innerHTML = BLOCKS.map(
 show();
 for (const [name, behavior] of Object.entries({ calendar, chart, countdown: countdownBehavior }))
   for (const element of main.querySelectorAll<HTMLElement>(`.${name}`)) behavior.mount(element);
-start(analogClock, digitalClock, monthWidget, sunMoonWidget, worldClocksWidget);
+start(...SCRIPTS);
 tooltip.mount(document);
