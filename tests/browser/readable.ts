@@ -44,7 +44,9 @@ export async function wordContrast(page: Page, selector: string): Promise<Record
       const range = document.createRange();
       range.selectNodeContents(el);
       const text = el.textContent.trim();
-      const box = text && el.childElementCount === 0 ? range.getBoundingClientRect() : el.getBoundingClientRect();
+      const written = range.getBoundingClientRect();
+      // WebKit finds no box for a text that starts with a `::first-letter`: then the element's own box is read.
+      const box = text && el.childElementCount === 0 && written.width > 0 ? written : el.getBoundingClientRect();
       const paint = document.createElement("canvas").getContext("2d")!;
       paint.fillStyle = getComputedStyle(el).color;
       paint.fillRect(0, 0, 1, 1);
