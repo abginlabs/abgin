@@ -239,5 +239,13 @@
       background: conic-gradient(Highlight var(--ab-private-meter-angle), Canvas 0);
       outline: var(--ab-border-width) solid CanvasText;
     }
+    .meter.meter-circle::-webkit-meter-optimum-value,
+    .meter.meter-circle::-webkit-meter-suboptimum-value,
+    .meter.meter-circle::-webkit-meter-even-less-good-value {
+      background: none;
+    }
+    .meter.meter-circle::-moz-meter-bar {
+      background: none;
+    }
   }
 }

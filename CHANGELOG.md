@@ -34,6 +34,10 @@
   In a round list the first and the last row also have more room over and under them.
 - The corners of a sheet and a list follow the theme's `radius.box` too, as cards and dialogs do.
 
+### Fixed
+
+- In Windows contrast themes, a `meter-circle` showed the browser's own bar across its ring.
+
 ## [0.4.1] - 2026-12-24
 
 ### Fixed
