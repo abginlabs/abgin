@@ -28,13 +28,15 @@
       --ab-tile-font-size: var(--ab-text-xs);
       --ab-tile-gap: var(--ab-gap-tight);
       --ab-tile-radius: var(--ab-radius-control);
-      /* The name stands low on its tile, where a style may pool light, so the tile takes less of it. */
-      --ab-part-shading: 0.35;
+      /* The icon stands high and the name low on the tile, where a style pools its light, so it takes less of it. */
+      --ab-part-shading: 0.2;
       inline-size: 100%;
       min-inline-size: 0;
     }
 
+    /* It stays clear of the rim that a style draws at the edge of the tile. */
     .tile-label {
+      max-inline-size: calc(100% - var(--ab-gap-tight));
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -60,10 +62,45 @@
       }
     }
 
+    /* Medium: a long name goes on in a second line. The four share their lines, so the icons stay side by side, and
+       below the shine at the top. */
     @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
       .widget-rows {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template: minmax(calc(var(--ab-gap-related) + var(--ab-gap-tight)), 1fr) auto auto 1fr / repeat(
+            4,
+            minmax(0, 1fr)
+          );
+        row-gap: 0;
         margin-block-start: var(--ab-gap-tight);
+      }
+
+      .widget-rows > *,
+      .tile {
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+      }
+
+      .tile {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        row-gap: 0;
+      }
+
+      .tile-media {
+        grid-row: 2;
+      }
+
+      .tile-label {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        grid-row: 3;
+        align-self: start;
+        margin-block-start: var(--ab-tile-gap);
+        white-space: normal;
+        text-wrap: balance;
+        hyphens: auto;
       }
     }
 

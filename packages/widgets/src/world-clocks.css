@@ -34,7 +34,8 @@
       color: oklch(97% 0.01 265);
     }
 
-    .widget-rows > * > * {
+    /* A long name is cut, a time never. */
+    .widget-rows :is(b, span) {
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -53,6 +54,7 @@
     .widget-rows time {
       grid-area: 1 / 2 / 3;
       align-self: center;
+      white-space: nowrap;
       font-size: var(--ab-text-lg);
       font-weight: var(--ab-weight-bold);
       letter-spacing: -0.02em;
@@ -82,7 +84,7 @@
       }
     }
 
-    /* Medium: tiles side by side, as many as fit. */
+    /* Medium: tiles side by side, as many as fit. Each is at least as wide as its time, in any font. */
     @container ab-widget (inline-size >= 17rem) and (block-size < 17rem) {
       .widget-rows {
         flex-flow: row wrap;
@@ -92,7 +94,7 @@
 
       .widget-rows > * {
         flex: 1 0 5.75rem;
-        grid-template: auto auto 1fr / minmax(0, 1fr);
+        grid-template: auto auto 1fr / 1fr;
         align-content: normal;
         inline-size: auto;
         block-size: 100%;
