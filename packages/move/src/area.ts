@@ -103,6 +103,8 @@ export interface MoveItem {
   wantY: number;
   w: number;
   h: number;
+  /** The size it glides to while its size glides, as a window's into a zone: it counts, not the size on the way. */
+  ends: { readonly w: number; readonly h: number } | null;
   z: number;
   sx: Spring;
   sy: Spring;
@@ -488,8 +490,8 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
 
   function measureSizes(): void {
     for (const item of items.values()) {
-      item.w = item.el.offsetWidth;
-      item.h = item.el.offsetHeight;
+      item.w = item.ends?.w ?? item.el.offsetWidth;
+      item.h = item.ends?.h ?? item.el.offsetHeight;
     }
   }
 
@@ -556,6 +558,7 @@ function startArea(area: HTMLElement, scope: Scope): MoveArea {
       wantY: y,
       w: el.offsetWidth,
       h: el.offsetHeight,
+      ends: null,
       z: ++layer,
       sx: createSpring({ value: x, restDelta: 0.1 }),
       sy: createSpring({ value: y, restDelta: 0.1 }),

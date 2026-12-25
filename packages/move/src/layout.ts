@@ -127,9 +127,11 @@ export function loadLayout(root: HTMLElement, input: unknown, options: LoadOptio
       found.push({ saved: object, item });
     }
     // A size still gliding, as a window's that just took a zone, is read where it ends: places depend on it.
-    for (const { item } of found)
+    for (const { item } of found) {
       for (const run of item.el.getAnimations())
         if (run instanceof CSSTransition && /size|width|height/.test(run.transitionProperty)) run.finish();
+      item.ends = null;
+    }
     ctrl.measureSizes();
     // Places, top to bottom: across a narrower room they come closer, in proportion; then any that would now cover
     // one placed before it steps to the nearest free place, unless it was set on that one on purpose when it was saved,

@@ -168,6 +168,8 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     let active: HTMLElement | null = null;
     /** Windows this part changed this moment: its own changes need no fitting again. */
     const mine = new Set<HTMLElement>();
+    /** Windows whose size glides now, and when that ends. */
+    const glides = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
 
     const windows = (): HTMLElement[] =>
       [...area.children].filter(
@@ -282,6 +284,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
 
     function put(item: MoveItem, box: Box, now: boolean): void {
       setSize(item.el, box.w, box.h);
+      item.ends = !now && glides.has(item.el) ? { w: box.w, h: box.h } : null;
       ctrl.measureSizes();
       if (now || reduced()) {
         item.x = item.wantX = box.x;
@@ -320,11 +323,18 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     function easeSize(win: HTMLElement): void {
       if (reduced()) return;
       win.setAttribute("data-move-zoning", "");
-      setTimeout(() => {
-        win.removeAttribute("data-move-zoning");
-        // A size read while it glided, as by a drag that began then, is the size it ends with now.
-        ctrl.measureSizes();
-      }, 260 * scale());
+      clearTimeout(glides.get(win));
+      glides.set(
+        win,
+        setTimeout(() => {
+          glides.delete(win);
+          const item = ctrl.itemOf(win);
+          if (item) item.ends = null;
+          win.removeAttribute("data-move-zoning");
+          // A size read while it glided, as by a drag that began then, is the size it ends with now.
+          ctrl.measureSizes();
+        }, 260 * scale()),
+      );
     }
 
     function restoreBox(win: HTMLElement): (Box & { sized: boolean }) | null {
@@ -372,6 +382,11 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         if (back) {
           put(item, back, now);
           if (!back.sized) ownSize(win);
+          // Its own size is the one it had when it took the zone; it glides there.
+          if (!now && glides.has(win)) {
+            item.ends = { w: back.w, h: back.h };
+            ctrl.measureSizes();
+          }
         }
       }
       showMaximized(win);
@@ -612,6 +627,13 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     scope.onDispose(() => {
       toolbar.unmount(dock);
       dock.remove();
+      for (const [win, timer] of glides) {
+        clearTimeout(timer);
+        win.removeAttribute("data-move-zoning");
+        const item = ctrl.itemOf(win);
+        if (item) item.ends = null;
+      }
+      glides.clear();
     });
 
     const dockButtonOf = (win: HTMLElement): HTMLButtonElement | null =>
@@ -769,6 +791,7 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
         if (!back.sized) win.removeAttribute("data-move-sized");
         // Under the pointer it has its size at once, also while it still glided into the zone: the drag measures it.
         for (const run of win.getAnimations()) if (run instanceof CSSTransition) run.finish();
+        item.ends = null;
         item.x = item.wantX = x;
         item.sx.set(x);
         ctrl.write(item);
