@@ -11,6 +11,7 @@ here changes the website, and nothing has to be done there.
 | `index.json` | The version of every page. A tool writes it |
 | `kit/page.ts` | What a page can have, with a sentence about each part, and the lists of colors and sizes |
 | `kit/widget.ts` | The pages of the widgets, which are all told in the same way |
+| `kit/move.ts` | The area, the cards and the icons in the samples of Move |
 | `kit/icons.json` | The drawings of the icons in the samples, from the free set of Hugeicons |
 | `pictures/` | The photos in the samples, from Unsplash, cropped and small |
 

@@ -237,6 +237,34 @@
       "since": "0.4.0",
       "hash": "9b7f66065d4a5b66"
     },
+    "move": {
+      "since": "next",
+      "hash": "05e65ec7d07da061"
+    },
+    "move-areas": {
+      "since": "next",
+      "hash": "2a12f5344e22ff63"
+    },
+    "move-drop": {
+      "since": "next",
+      "hash": "13714bcbcce7334b"
+    },
+    "move-menu": {
+      "since": "next",
+      "hash": "79c9adc7eacea8c4"
+    },
+    "move-resize": {
+      "since": "next",
+      "hash": "9f7bd390c63bfc13"
+    },
+    "move-save": {
+      "since": "next",
+      "hash": "ce6ff5972e061b21"
+    },
+    "move-windows": {
+      "since": "next",
+      "hash": "979d6245797fef0c"
+    },
     "navbar": {
       "since": "0.4.0",
       "hash": "67bc8923cb753d8a"
