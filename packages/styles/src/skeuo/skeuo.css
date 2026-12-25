@@ -648,7 +648,8 @@
   /* Plates carry the grain and the sheen: every overlay, a new one too, and the accordion, the table, the navbar and
      the toolbar. Weaker than any patch, so a plate that paints its own face keeps it. A container, a new one too, takes
      its face from the container slots (above), as a card does; tooltips keep their own. */
-  [data-style="skeuo"] :where(:--overlay:not(.tooltip), .accordion, .table, .navbar, .toolbar, .stat, .list, .menu) {
+  [data-style="skeuo"]
+    :where(:--overlay:not(.tooltip), .accordion, .table, .navbar, .toolbar, .stat, .list:not(.list-plain), .menu) {
     background-image: var(--sk-plate-image);
   }
   /* A table's plate is its scroll box: the table itself lies on it bare. */
