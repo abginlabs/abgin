@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- The theme Khazar is now called Caspian: `data-theme="khazar"` becomes `data-theme="caspian"`, `khazar-dark` becomes
+  `caspian-dark`, and its files are `@abgin/css/themes/caspian.css` and `caspian.theme.json`. Its colors are the same.
+  The old name is gone.
+
 ## [0.5.1] - 2026-12-25
 
 Glass that is ready when it scrolls into view, more designs for the widgets, and small mistakes that came up while the
