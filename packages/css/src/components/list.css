@@ -260,7 +260,11 @@
     margin-inline-start: auto;
     border: 0;
     background-color: transparent;
-    color: var(--ab-color-primary);
+    color: color-mix(
+      in oklab,
+      var(--ab-color-base-content) calc(var(--ab-private-ink-primary) * var(--ab-style-mark-ink, 1)),
+      var(--ab-color-primary)
+    );
     appearance: none;
     cursor: pointer;
   }

@@ -33,7 +33,7 @@
        color of the text. */
     --ab-private-page-control-tint: color-mix(
       in oklab,
-      var(--ab-color-base-content) var(--ab-private-page-control-ink, 0%),
+      var(--ab-color-base-content) calc(var(--ab-private-page-control-ink, 0%) * var(--ab-style-mark-ink, 1)),
       var(--ab-page-control-color)
     );
 

@@ -37,8 +37,12 @@
     gap: 0;
   }
 
-  /* A color is for the line: a label keeps the quiet text color. */
+  /* A color is for the line: a label keeps the quiet text color. Neutral is as light as the page in some themes, so its
+     line is the strong border, which can be seen. */
   /* @colors */
+  .divider-neutral {
+    --ab-divider-color: var(--ab-color-border-strong);
+  }
 
   .divider:where([aria-orientation="vertical"]) {
     flex-direction: column;

@@ -206,7 +206,7 @@
   /* A pastel tint of each color, for the soft looks: chips, badges, alerts, chosen rows, icon tiles. In dark, it is
      mixed into a quieter plum than the white clay's, so each color keeps its own hue. */
   [data-style="clay"],
-  [data-style="clay"] :is([data-theme], [data-material]) {
+  [data-style="clay"] :is([data-theme], [data-material], [data-shape]) {
     /* The share of ink in each color as text: a third, and in dark three quarters, so it reads on the lit clay too. A
        theme with a bright color (Sabzeh's lime, say) asks more for it, and gets it.
        Said again where a material starts (data-material on a bar, say): there Glass sets its
@@ -221,6 +221,11 @@
     --ab-private-ink-warning: max(60%, var(--cl-ink-all));
     --ab-private-ink-error: max(var(--cl-ink-all), var(--ab-private-theme-ink-error, 0%));
     --ab-private-ink-neutral: var(--cl-ink-all);
+    /* An icon, a dot or a check needs less of it than a word does, and keeps more of its color. */
+    --ab-style-mark-ink: calc(1 - 0.7 * var(--ab-private-dark));
+    /* Pills: buttons, chips and fields are as round as the dial allows, and square where data-shape says so. */
+    --cl-pill: calc(var(--ab-radius-control) * 3);
+    --ab-surface-well-radius: var(--cl-pill);
     --cl-tint-base: light-dark(var(--cl-white), var(--cl-tint-dark));
   }
   [data-style="clay"] :is([class*="-primary"], .badge, .chip, .alert, .avatar) {
@@ -253,21 +258,19 @@
       color-mix(in oklab, var(--ab-color-success) 30%, var(--cl-tint-base))
     );
   }
+  /* Warning text needs more ink than the other colors. */
   [data-style="clay"] [class*="-warning"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-warning) 32%, var(--cl-white)),
       color-mix(in oklab, var(--ab-color-warning) 30%, var(--cl-tint-base))
     );
+    --cl-ink-share: 60%;
   }
   [data-style="clay"] [class*="-error"] {
     --cl-tint: light-dark(
       color-mix(in oklab, var(--ab-color-error) 18%, var(--cl-white)),
       color-mix(in oklab, var(--ab-color-error) 30%, var(--cl-tint-base))
     );
-  }
-  /* Warning text needs more ink than the other colors. */
-  [data-style="clay"] [class*="-warning"] {
-    --cl-ink-share: 60%;
   }
   [data-style="clay"] [class*="-neutral"] {
     --cl-tint: light-dark(
@@ -282,12 +285,11 @@
   [data-style="clay"]
     :where(
       :--container:not(.input, .select, .textarea, .alert),
-      :--overlay:not(.dropdown-menu, .popover, .tooltip),
+      :--overlay:not(.popover, .tooltip),
       .navbar,
       .toolbar,
-      .stat,
-      .list:not(.list-plain),
-      .menu
+      .stat:not(.stat-plain),
+      .list:not(.list-plain)
     ) {
     background-image: var(--cl-sheen-wide);
   }
@@ -411,8 +413,6 @@
     --ab-roundness: 1.8;
     /* A theme may make corners smaller, down to half the built-in ones: clay never goes square (theme-file.ts). */
     --ab-style-radius-floor: 0.5;
-    /* Pills: buttons, chips and fields are as round as the dial allows (square stays square). */
-    --cl-pill: calc(var(--ab-radius-control) * 3);
     /* The motion profile (PACKS.md, Motion). Clay is soft and springy: a press squashes it (wider and flatter) and it
        bounces back past its shape before it settles; a dragged knob stretches with the speed of the drag (engine.ts);
        the light follows the mouse. The curves come from tools/spring-curve.ts. */
@@ -615,7 +615,6 @@
       inset calc(4px * var(--cl-sx)) calc(5px * var(--cl-sy)) 11px var(--cl-lo-deep),
       inset calc(-2px * var(--cl-sx)) calc(-3px * var(--cl-sy)) 5px var(--cl-hi);
     --ab-surface-well-share: 0.45;
-    --ab-surface-well-radius: var(--cl-pill);
     --ab-surface-well-radius-tall: calc(var(--ab-radius-control) * 1.6);
     --ab-surface-well-halo-blur: 0px;
     --ab-surface-well-halo-mix: 30%;
@@ -634,7 +633,7 @@
     [data-style="clay"]
       :is(
         :--container:not(.input, .select, .accordion),
-        :--overlay:not(.dropdown-menu, .popover, .tooltip),
+        :--overlay:not(.popover, .tooltip),
         :--bar:not(.tabs-list, .segmented),
         .btn-square,
         .tile,

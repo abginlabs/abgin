@@ -125,7 +125,6 @@
     background: none;
     color: inherit;
     font: inherit;
-    text-transform: uppercase;
     text-shadow: inherit;
   }
   /* Bare, as every control inside a field: the field draws the focus. */

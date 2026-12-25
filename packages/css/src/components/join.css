@@ -18,6 +18,10 @@
   .join-item {
     min-inline-size: 0;
   }
+  /* A field takes the room the buttons beside it leave, so their words stay on one line. */
+  .join-item:where(.input, .select) {
+    flex: 1 1 0;
+  }
 
   /* @include join-corners */
 

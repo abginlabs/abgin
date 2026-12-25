@@ -9,6 +9,6 @@
     "size": ["xs", "sm", "md", "lg", "xl"]
   },
   "defaults": { "color": "none" },
-  "color": [],
+  "color": ["ink"],
   "surfaces": [{ "selector": ".display-text", "role": "text" }]
 }

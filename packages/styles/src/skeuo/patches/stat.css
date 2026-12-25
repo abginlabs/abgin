@@ -7,10 +7,6 @@
     /* The glow of the screen: one bright cyan in both looks, since the glass is dark in both. */
     --sk-lcd: oklch(86% 0.13 200);
   }
-  [data-style="skeuo"] .stat-plain {
-    --ab-stat-shadow: none;
-    --ab-stat-plain-face: none;
-  }
   [data-style="skeuo"] .stat > div > dt {
     font-size: max(var(--ab-text-min), calc(var(--ab-stat-label-size) * 0.88));
     --ab-stat-dt-weight: var(--ab-weight-bold);

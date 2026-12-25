@@ -285,7 +285,6 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
     column-gap: var(--ab-gap-related);
     min-block-size: var(--ab-target-min);
     text-shadow: var(--ab-text-halo, none);
@@ -294,6 +293,10 @@
     flex: 1 1 8rem;
     min-inline-size: 0;
     font-weight: var(--ab-weight-regular);
+  }
+  /* A box, a dot or a switch is narrow: its words stay beside it, in a row that is only as wide as they are too. */
+  .field-inline:where(:has(> input:not(.input))) > .field-label {
+    flex-basis: 0;
   }
   .field-inline:where(label) {
     cursor: pointer;

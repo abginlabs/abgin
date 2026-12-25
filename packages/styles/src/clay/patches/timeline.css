@@ -13,7 +13,6 @@
       0 2px 10px color-mix(in oklch, var(--ab-private-timeline-dot) 60%, transparent);
   }
   [data-style="clay"] .timeline > li:is([aria-current="time"] ~ li)::before {
-    --ab-timeline-step-before-edge: transparent;
     --ab-timeline-step-before-fill: var(--cl-groove);
     --ab-timeline-step-before-face: none;
     --ab-timeline-step-before-depth: var(--cl-sink-sm);
@@ -22,10 +21,5 @@
     --ab-timeline-icon-fill: var(--cl-white);
     --ab-timeline-icon-face: var(--cl-face);
     --ab-timeline-icon-depth: var(--cl-puff-xs);
-  }
-  @media (forced-colors: active) {
-    [data-style="clay"] .timeline > li:is([aria-current="time"] ~ li)::before {
-      --ab-timeline-step-before-edge: CanvasText;
-    }
   }
 }

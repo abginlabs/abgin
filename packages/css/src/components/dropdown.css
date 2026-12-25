@@ -7,11 +7,9 @@
     max-inline-size: 100%;
   }
 
-  .dropdown-menu {
-    --ab-dropdown-max-size: 24rem;
-  }
   /* @include panel dropdown-menu */
   .dropdown-menu {
+    --ab-dropdown-max-size: 24rem;
     --ab-dropdown-min-size: min(10rem, 100vi - var(--ab-space) * 4);
     /* A dense panel gets smaller corners rather than taller rows, so the first and the last label stay clear of them. */
     --ab-dropdown-radius: min(
@@ -21,6 +19,10 @@
     --ab-private-menu-outer: var(--ab-dropdown-radius);
 
     min-inline-size: min(10rem, 100%);
+  }
+  /* A form keeps clear of the panel's edge; a menu brings its own room. */
+  .dropdown-menu > :where(form) {
+    padding: calc(var(--ab-space) * 4);
   }
   .dropdown-menu:where([popover]) {
     min-inline-size: var(--ab-dropdown-min-size);

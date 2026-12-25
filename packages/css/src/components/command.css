@@ -41,6 +41,8 @@
 
     --ab-private-command-icon: 1.1em;
     --ab-private-command-start: calc(var(--ab-command-padding) * 2.5);
+    /* A style may set the field into the palette as a well, inset by the palette's padding (docs/LOOK_CONTRACT.md). */
+    --ab-private-command-well: calc(var(--ab-command-padding) * var(--ab-well-inset, 0));
 
     position: fixed;
     flex-direction: column;
@@ -113,9 +115,6 @@
     flex: none;
     display: none;
     box-sizing: border-box;
-    /* A style may set the field into the palette as a well, inset by the palette's padding (docs/LOOK_CONTRACT.md). */
-    --ab-private-command-well: calc(var(--ab-command-padding) * var(--ab-well-inset, 0));
-
     inline-size: calc(100% - var(--ab-private-command-well) * 2);
     min-block-size: max(var(--ab-control-height-xl), var(--ab-target-min));
     margin: var(--ab-private-command-well) var(--ab-private-command-well) 0;
@@ -152,9 +151,10 @@
     content: "";
     position: absolute;
     inset-block-start: calc(
-      (max(var(--ab-control-height-xl), var(--ab-target-min)) - var(--ab-private-command-icon)) / 2
+      var(--ab-private-command-well) +
+        (max(var(--ab-control-height-xl), var(--ab-target-min)) - var(--ab-private-command-icon)) / 2
     );
-    inset-inline-start: var(--ab-private-command-start);
+    inset-inline-start: calc(var(--ab-private-command-well) + var(--ab-private-command-start));
     inline-size: var(--ab-private-command-icon);
     block-size: var(--ab-private-command-icon);
     font-size: var(--ab-command-input-size);

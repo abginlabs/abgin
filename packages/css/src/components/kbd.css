@@ -39,6 +39,11 @@
     --ab-kbd-font-size: var(--ab-text-lg);
   }
 
+  /* In a menu, a shortcut stands at the end of its row. */
+  .menu-item > .kbd {
+    margin-inline-start: auto;
+  }
+
   .kbd-group {
     display: inline-block;
     max-inline-size: 100%;

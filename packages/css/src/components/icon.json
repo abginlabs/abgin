@@ -10,6 +10,6 @@
     "own": ["mask", "flip", "spin"]
   },
   "defaults": { "color": "none" },
-  "color": [],
+  "color": ["ink"],
   "surfaces": []
 }

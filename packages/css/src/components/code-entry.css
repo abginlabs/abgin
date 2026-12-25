@@ -436,6 +436,11 @@
       --ab-code-entry-gap: var(--ab-gap-tight);
       --ab-code-entry-font-size: 1.25rem;
     }
+    /* Seven and eight take the smallest boxes, or they would be wider than a phone. */
+    .code-entry:has(> input:is([maxlength="7"], [maxlength="8"])) {
+      --ab-code-entry-box: 1.75rem;
+      --ab-code-entry-font-size: 1rem;
+    }
   }
 
   @media (prefers-contrast: more) {

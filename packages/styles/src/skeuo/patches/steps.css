@@ -3,17 +3,16 @@
 
 @layer abgin.design {
   [data-style="skeuo"] .steps > li::before {
-    --ab-steps-step-before-edge: transparent;
     --ab-steps-step-before-depth: var(--sk-sink-sm);
   }
   [data-style="skeuo"] .steps > li:is(:has(~ li[aria-current="step"]), [aria-current="step"])::before {
+    --ab-steps-step-before-edge: transparent;
     --ab-steps-step-before-face: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.4), transparent 70%);
     --ab-steps-step-before-depth:
       inset 0 0 0 1px oklch(0% 0 0 / 0.15), 0 0 10px color-mix(in oklab, var(--ab-steps-color) 60%, transparent);
   }
   @media (forced-colors: active) {
     [data-style="skeuo"] .steps > li::before {
-      --ab-steps-step-before-edge: CanvasText;
       --ab-steps-step-before-face: none;
     }
   }

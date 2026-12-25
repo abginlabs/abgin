@@ -230,7 +230,8 @@
     align-items: center;
     gap: var(--ab-gap-related);
     min-inline-size: 0;
-    margin: 0;
+    /* Room for the focus ring, taken from the outside, so the first chip starts where the text around it does. */
+    margin: calc(var(--ab-gap-tight) * -1);
     padding: var(--ab-gap-tight);
     border: 0;
     overflow-x: auto;
@@ -245,12 +246,15 @@
     scroll-snap-align: start;
   }
   /* The chosen chip shows a check before its words, so the choice is not told by color alone. It grows in. */
-  .chip-filter > .chip:has(> input:checked)::after {
-    --ab-private-chip-check: 0.9em;
-
+  .chip-filter > .chip:has(> input:checked)::after,
+  .chip-reset::after {
     content: "";
     order: -1;
     flex: none;
+  }
+  .chip-filter > .chip:has(> input:checked)::after {
+    --ab-private-chip-check: 0.9em;
+
     inline-size: var(--ab-private-chip-check);
     block-size: var(--ab-private-chip-check);
     animation: ab-chip-check calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
@@ -282,9 +286,6 @@
   .chip-reset::after {
     --ab-private-chip-cross: 0.7em;
 
-    content: "";
-    order: -1;
-    flex: none;
     inline-size: var(--ab-private-chip-cross);
     block-size: var(--ab-private-chip-cross);
   }

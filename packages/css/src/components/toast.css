@@ -44,7 +44,7 @@
     --ab-toast-color: var(--ab-color-border-strong);
     --ab-toast-text: color-mix(
       in oklab,
-      var(--ab-color-base-content) var(--ab-private-toast-ink, 100%),
+      var(--ab-color-base-content) calc(var(--ab-private-toast-ink, 100%) * var(--ab-style-mark-ink, 1)),
       var(--ab-toast-color)
     );
     --ab-private-toast-mark: "";

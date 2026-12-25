@@ -5,7 +5,8 @@
   "native": "<span popover=\"manual\" role=\"tooltip\">",
   "modifiers": {
     "color": true,
-    "size": ["xs", "sm", "md", "lg", "xl"]
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["open"]
   },
   "defaults": {
     "color": "none"

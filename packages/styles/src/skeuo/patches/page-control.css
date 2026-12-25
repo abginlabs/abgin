@@ -13,7 +13,8 @@
     --ab-page-control-dot-before-depth: inset 0 1px 1px oklch(0% 0 0 / 0.3);
   }
   [data-style="skeuo"] .page-control-dot[aria-current="true"]::before {
-    --ab-page-control-dot-before-face: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.5), transparent 70%);
-    --ab-page-control-dot-before-depth: 0 0 6px 1px color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
+    --ab-page-control-dot-before-face: radial-gradient(circle at 50% 35%, oklch(100% 0 0 / 0.35), transparent 70%);
+    --ab-page-control-dot-before-depth: 0 0 6px 1px
+      color-mix(in oklab, var(--ab-private-page-control-tint, var(--ab-color-primary)) 70%, transparent);
   }
 }

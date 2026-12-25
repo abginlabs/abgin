@@ -211,7 +211,7 @@
      and gets it. Said again where a material starts (data-material on a bar, say):
      there Glass sets its own, and in this style they stay the style's. */
   [data-style="skeuo"],
-  [data-style="skeuo"] :is([data-theme], [data-material]) {
+  [data-style="skeuo"] :is([data-theme], [data-material], [data-shape]) {
     --ab-private-ink-primary: max(calc(30% + 30% * var(--ab-private-dark)), var(--ab-private-theme-ink-primary, 0%));
     --ab-private-ink-secondary: max(
       calc(45% + 15% * var(--ab-private-dark)),
@@ -223,6 +223,11 @@
     --ab-private-ink-warning: calc(70% - 10% * var(--ab-private-dark));
     --ab-private-ink-error: max(calc(25% + 38% * var(--ab-private-dark)), var(--ab-private-theme-ink-error, 0%));
     --ab-private-ink-neutral: 20%;
+    /* An icon, a dot or a check needs less of it than a word does, and keeps more of its color. */
+    --ab-style-mark-ink: calc(1 - 0.5 * var(--ab-private-dark));
+    /* Pills: keys, chips and fields, and square where data-shape says so. */
+    --sk-pill: calc(var(--ab-radius-control) * 3);
+    --ab-surface-well-radius: var(--sk-pill);
     --sk-ink-share: calc(40% + 5% * var(--ab-private-dark));
   }
 
@@ -414,8 +419,6 @@
       0 0 12px -4px color-mix(in oklab, var(--ab-color-primary) 70%, transparent);
     /* The dials' starting point: machined, a little rounded. data-shape and data-density win. */
     --ab-roundness: 1.25;
-    /* Pills: keys, chips and fields. */
-    --sk-pill: calc(var(--ab-radius-control) * 3);
     /* The motion profile (PACKS.md, Motion). Hardware is short and firm: a press travels a fixed 2px and clicks back
        with no wobble, nothing squeezes or stretches, a switch snaps over, an LED comes on in 80ms. The light follows
        the mouse. The curves come from `node tools/spring-curve.ts 220ms 0.9 snappy`, `300ms 0.95 smooth`, and
@@ -603,7 +606,6 @@
     /* What you type in: a colored one keeps a faint line of its color. With the focus a lamp behind the edge lights up. A
        field that stands on the chassis is a plate. */
     --ab-surface-well-share: 0.35;
-    --ab-surface-well-radius: var(--sk-pill);
     --ab-surface-well-radius-tall: calc(var(--ab-radius-control) * 1.4);
     --ab-surface-well-halo: 0.4;
     --ab-surface-well-halo-blur: 14px;
@@ -649,7 +651,15 @@
      the toolbar. Weaker than any patch, so a plate that paints its own face keeps it. A container, a new one too, takes
      its face from the container slots (above), as a card does; tooltips keep their own. */
   [data-style="skeuo"]
-    :where(:--overlay:not(.tooltip), .accordion, .table, .navbar, .toolbar, .stat, .list:not(.list-plain), .menu) {
+    :where(
+      :--overlay:not(.tooltip),
+      .accordion,
+      .table,
+      .navbar,
+      .toolbar,
+      .stat:not(.stat-plain),
+      .list:not(.list-plain)
+    ) {
     background-image: var(--sk-plate-image);
   }
   /* A table's plate is its scroll box: the table itself lies on it bare. */

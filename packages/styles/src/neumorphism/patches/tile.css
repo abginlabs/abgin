@@ -36,6 +36,9 @@
   [data-style="neumorphism"] .tile-outline {
     --nm-depth: -0.6;
     --ab-tile-face: none;
+    --ab-tile-outline-depth:
+      var(--ab-private-tile-chosen, 0 0 transparent),
+      inset 0 0 0 1px color-mix(in oklch, var(--ab-tile-color, var(--ab-color-muted)) 70%, transparent), var(--nm-press);
   }
 
   [data-style="neumorphism"]
