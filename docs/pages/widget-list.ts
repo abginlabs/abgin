@@ -1,6 +1,6 @@
 import { widgetPage } from "./kit/widget.ts";
 
-const order = (initials: string, name: string, note: string, value: string) => `<li class="list-item">
+const order = (initials: string, name: string, note: string, value: string) => `<li class="list-row">
   <span class="list-leading"><span class="avatar" aria-hidden="true">${initials}</span></span>
   <span class="list-content">
     <span class="list-title">${name}</span>
@@ -10,7 +10,7 @@ const order = (initials: string, name: string, note: string, value: string) => `
 </li>`;
 
 export const page = widgetPage({
-  since: "0.5.0",
+  since: "next",
   title: "List widget",
   name: "list",
   lead: "The newest or the best of something, such as orders.",

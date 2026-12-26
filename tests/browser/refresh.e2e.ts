@@ -12,8 +12,8 @@ const AREA = `<style>body { margin: 0 } #filler { block-size: 150vh }</style>
   <div class="refresh" id="r">
     <div class="refresh-indicator" id="spinner" aria-hidden="true"></div>
     <ul class="list" aria-label="Inbox">
-      <li><div class="list-item" id="row"><span class="list-content"><span class="list-title">Lee Park</span></span></div></li>
-      <li><div class="list-item"><span class="list-content"><span class="list-title">Robin Shah</span></span></div></li>
+      <li><div class="list-row" id="row"><span class="list-content"><span class="list-title">Lee Park</span></span></div></li>
+      <li><div class="list-row"><span class="list-content"><span class="list-title">Robin Shah</span></span></div></li>
     </ul>
   </div>
   <div id="filler"></div>`;

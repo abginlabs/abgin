@@ -25,9 +25,9 @@ const MENU = `
 const markup = (dir = "ltr", style = "inline-size: 320px; margin: 40px"): string => `
   <div dir="${dir}">
     <ul class="list" style="${style}">
-      <li><a class="list-item" href="#beach" id="t1" data-context-menu="m">Beach</a></li>
-      <li><a class="list-item" href="#hills" id="t2" data-context-menu="m">Hills</a></li>
-      <li><a class="list-item" href="#none" id="t3" data-context-menu="nothing">No menu</a></li>
+      <li><a class="list-row" href="#beach" id="t1" data-context-menu="m">Beach</a></li>
+      <li><a class="list-row" href="#hills" id="t2" data-context-menu="m">Hills</a></li>
+      <li><a class="list-row" href="#none" id="t3" data-context-menu="nothing">No menu</a></li>
     </ul>
   </div>${MENU}<div style="block-size: 2000px"></div>`;
 

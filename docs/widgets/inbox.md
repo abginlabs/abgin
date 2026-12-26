@@ -12,7 +12,7 @@ Messages or approvals that wait for an answer. Read [Widgets](README.md) first f
     </div>
     <p class="widget-note">3 new</p>
     <ul class="list list-plain list-xs widget-detail widget-rows">
-      <li class="list-item" data-new>
+      <li class="list-row" data-new>
         <span class="list-leading"><span class="avatar" aria-hidden="true">MR</span></span>
         <span class="list-content">
           <span class="list-title">Mina Rahimi<span class="visually-hidden">, new</span></span>
@@ -26,6 +26,6 @@ Messages or approvals that wait for an answer. Read [Widgets](README.md) first f
 ```
 
 Small is the number and the faces of who asks. Medium and large also show the messages, as Abgin's
-[list](../components/list.md). To open one, make the row a link: `<li><a class="list-item" href="…">`.
+[list](../components/list.md). To open one, make the row a link: `<li><a class="list-row" href="…">`.
 
 `data-new` on a row makes it bold, with a dot. A screen reader doesn't see that, so add ", new" to the name in words.

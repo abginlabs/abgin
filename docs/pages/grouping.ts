@@ -9,7 +9,7 @@ const gaps = [
 ] as const;
 
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Spacing",
   route: "/docs/styling/grouping/",
   source: "docs/GROUPING.md",
@@ -134,10 +134,10 @@ export const page: Page = {
       note: "Rows that belong together go in a list. What stands on its own goes in a card.",
       columns: true,
       code: `<ul class="[[list]]">
-  <li class="list-item">
+  <li class="list-row">
     <span class="list-content"><span class="list-title">Wi-Fi</span></span>
   </li>
-  <li class="list-item">
+  <li class="list-row">
     <span class="list-content"><span class="list-title">Breakfast</span></span>
   </li>
 </ul>

@@ -28,6 +28,12 @@
 - `@abgin/taste/tastes.json` lists every taste that comes with the package: its name, a sentence about it, its pictures and what
   falls. A page that shows them all reads it, and a new taste appears there by itself.
 
+### Changed
+
+- **`list-item` is `list-row` now.** Tailwind has a utility called `list-item`, which broke the layout of the rows when
+  both were on a page. Search and replace `list-item` with `list-row` in your HTML. No other class of Abgin shares its name
+  with a Tailwind utility that changes how it looks, and a test looks after that from now on.
+
 ## [0.6.0] - 2026-12-26
 
 One line dresses a whole app for a day or a season. The new package `@abgin/taste` starts with Winter and Nowruz, and

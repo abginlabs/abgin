@@ -244,7 +244,7 @@ function renderToday(): void {
       const row = piece("due-row");
       const left = leftOf(plant);
       row.dataset["plant"] = plant.id;
-      row.querySelector<HTMLElement>(".list-item")!.dataset["plant"] = plant.id;
+      row.querySelector<HTMLElement>(".list-row")!.dataset["plant"] = plant.id;
       paintAvatar(row.querySelector(".avatar")!, plant);
       if (left === 0) row.querySelector(".indicator-item")?.remove();
       row.querySelector(".list-title")!.textContent = nameOf(plant);
@@ -255,7 +255,7 @@ function renderToday(): void {
   $("soon-list").replaceChildren(
     ...soon.map((plant) => {
       const row = piece("soon-row");
-      row.querySelector<HTMLElement>(".list-item")!.dataset["plant"] = plant.id;
+      row.querySelector<HTMLElement>(".list-row")!.dataset["plant"] = plant.id;
       paintAvatar(row.querySelector(".avatar")!, plant);
       row.querySelector(".list-title")!.textContent = nameOf(plant);
       row.querySelector(".list-trailing")!.textContent = when(leftOf(plant));
@@ -464,8 +464,8 @@ scope.listen($("due-list"), "click", (event) => {
   const rows = [...$("due-list").children];
   const index = rows.findIndex((row) => row.contains(button));
   act(button.value, plantOf(button));
-  const next = $("due-list").querySelectorAll<HTMLElement>(".list-item")[index] ?? $("due-list").lastElementChild;
-  const target = next?.matches(".list-item") ? next : next?.querySelector<HTMLElement>(".list-item");
+  const next = $("due-list").querySelectorAll<HTMLElement>(".list-row")[index] ?? $("due-list").lastElementChild;
+  const target = next?.matches(".list-row") ? next : next?.querySelector<HTMLElement>(".list-row");
   if (target) target.focus();
   else $("all-watered").querySelector<HTMLElement>(".empty-state-title")?.focus();
 });

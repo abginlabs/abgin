@@ -156,7 +156,7 @@ const LINES = `<ol class="steps" aria-label="Checkout"><li aria-current="step" i
   <ol class="timeline"><li id="event"><strong>Shared</strong></li><li aria-current="time"><strong>In review</strong></li></ol>
   <ul class="tree tree-lines" aria-label="Project"><li><details open><summary class="tree-item">src</summary>
     <ul id="branch"><li><a class="tree-item" href="#main">main.ts</a></li></ul></details></li></ul>
-  <ul class="list"><li><button type="button" class="list-item" id="row">One</button></li><li><button type="button" class="list-item">Two</button></li></ul>
+  <ul class="list"><li><button type="button" class="list-row" id="row">One</button></li><li><button type="button" class="list-row">Two</button></li></ul>
   <ul class="menu"><li><a class="menu-item" href="#a">A</a></li><li role="separator" id="rule"></li><li><a class="menu-item" href="#b">B</a></li></ul>
   <div class="toolbar" role="toolbar" aria-label="Text"><button type="button" class="btn">B</button>
     <div role="separator" aria-orientation="vertical" id="part"></div><button type="button" class="btn">I</button></div>`;

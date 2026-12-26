@@ -142,15 +142,15 @@ body {
 .l-bar > i {
   background: var(--l-bar);
 }
-.l-colors .list-item {
+.l-colors .list-row {
   border-radius: var(--ab-radius-control);
 }
 /* The chosen one says so three ways: the check at its end, its name in a heavier weight, and the list's own light tint
    of a row under the pointer, kept. */
-.l-colors .list-item:has(> :checked) {
+.l-colors .list-row:has(> :checked) {
   background-color: color-mix(in oklab, var(--ab-list-pressed) 50%, transparent);
 }
-.l-colors .list-item:has(> :checked) .list-title {
+.l-colors .list-row:has(> :checked) .list-title {
   font-weight: var(--ab-weight-semibold);
 }
 

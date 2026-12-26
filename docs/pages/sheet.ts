@@ -1,14 +1,14 @@
 import type { Page } from "./kit/page.ts";
 
 const row = (icon: string, title: string) => `      <li>
-        <a class="list-item" href="/share">
+        <a class="list-row" href="/share">
           {{${icon}.icon}}
           <span class="list-content"><span class="list-title">${title}</span></span>
         </a>
       </li>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Sheet",
   lead: "A card that slides up from the bottom of a phone. On a wide screen it stands in the middle.",
   tile: {
@@ -19,8 +19,8 @@ export const page: Page = {
   <div class="sheet-header"><h3 class="sheet-title">Share</h3></div>
   <div class="sheet-body">
     <ul class="list">
-      <li><span class="list-item">{{mail.icon}}<span class="list-title">Send by mail</span></span></li>
-      <li><span class="list-item">{{copy.icon}}<span class="list-title">Copy the link</span></span></li>
+      <li><span class="list-row">{{mail.icon}}<span class="list-title">Send by mail</span></span></li>
+      <li><span class="list-row">{{copy.icon}}<span class="list-title">Copy the link</span></span></li>
     </ul>
   </div>
 </div>`,

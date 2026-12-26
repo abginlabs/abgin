@@ -153,7 +153,7 @@
           <h2 class="list-header" id="care-title">Care</h2>
           <ul class="list">
             <li>
-              <div class="list-item">
+              <div class="list-row">
                 <span class="list-content"><span class="list-title" id="every-label">Water every</span></span>
                 <span class="list-trailing fern-every">
                   <span class="stepper stepper-sm">
@@ -174,7 +174,7 @@
               </div>
             </li>
             <li>
-              <button class="list-item" type="button" command="show-modal" commandfor="when-sheet">
+              <button class="list-row" type="button" command="show-modal" commandfor="when-sheet">
                 <span class="list-content"><span class="list-title">Last watered</span></span>
                 <span class="list-trailing" id="last-text"></span>
                 <span class="list-chevron" aria-hidden="true"></span>
@@ -195,7 +195,7 @@
           <h2 class="list-header" id="remind-title">Reminder</h2>
           <ul class="list">
             <li>
-              <label class="list-item">
+              <label class="list-row">
                 <span class="list-content"><span class="list-title">Remind me</span></span>
                 <span class="list-trailing"
                   ><input class="toggle" id="remind" type="checkbox" role="switch" switch
@@ -203,7 +203,7 @@
               </label>
             </li>
             <li>
-              <button class="list-item" type="button" id="time-row" command="show-modal" commandfor="time-sheet">
+              <button class="list-row" type="button" id="time-row" command="show-modal" commandfor="time-sheet">
                 <span class="list-content"><span class="list-title">Time</span></span>
                 <span class="list-trailing" id="time-text"></span>
                 <span class="list-chevron" aria-hidden="true"></span>
@@ -237,7 +237,7 @@
           <h2 class="list-header" id="shared-title">Shared with</h2>
           <ul class="list">
             <li>
-              <a class="list-item" href="#household">
+              <a class="list-row" href="#household">
                 <span class="list-leading">
                   <span class="avatar-group" aria-hidden="true">
                     <span class="avatar avatar-primary">S</span>
@@ -267,7 +267,7 @@
         <h2 class="appbar-large-title" aria-hidden="true">Settings</h2>
         <ul class="list" aria-label="Household">
           <li>
-            <a class="list-item" href="#household">
+            <a class="list-row" href="#household">
               <span class="list-leading">
                 <span class="avatar-group" aria-hidden="true">
                   <span class="avatar avatar-primary">S</span>
@@ -315,7 +315,7 @@
           <h2 class="list-header" id="motion-title">Motion</h2>
           <ul class="list">
             <li>
-              <label class="list-item">
+              <label class="list-row">
                 <span class="list-content"><span class="list-title">Reduce motion</span></span>
                 <span class="list-trailing"
                   ><input class="toggle" id="reduce-motion" type="checkbox" role="switch" switch
@@ -329,7 +329,7 @@
           <h2 class="list-header" id="data-title">Your plants</h2>
           <ul class="list">
             <li>
-              <button class="list-item fern-destructive" type="button" command="show-modal" commandfor="reset-sheet">
+              <button class="list-row fern-destructive" type="button" command="show-modal" commandfor="reset-sheet">
                 <span class="list-content"><span class="list-title">Start over</span></span>
               </button>
             </li>
@@ -354,7 +354,7 @@
         <h2 class="appbar-large-title" aria-hidden="true">Our home</h2>
         <ul class="list" aria-label="People">
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-leading"><span class="avatar avatar-primary" aria-hidden="true">S</span></span>
               <span class="list-content">
                 <span class="list-title">Sara</span>
@@ -363,7 +363,7 @@
             </div>
           </li>
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-leading">
                 <span class="indicator indicator-circle indicator-bottom indicator-success">
                   <span class="avatar avatar-accent" aria-hidden="true">O</span>
@@ -377,7 +377,7 @@
             </div>
           </li>
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-leading"><span class="avatar avatar-success" aria-hidden="true">Y</span></span>
               <span class="list-content">
                 <span class="list-title">You</span>
@@ -594,7 +594,7 @@
 
     <template id="due-row">
       <li class="swipe">
-        <a class="list-item" href="#plant" data-context-menu="plant-menu">
+        <a class="list-row" href="#plant" data-context-menu="plant-menu">
           <span class="list-leading">
             <span class="indicator indicator-circle indicator-error">
               <span class="avatar" aria-hidden="true"></span>
@@ -613,7 +613,7 @@
 
     <template id="soon-row">
       <li>
-        <a class="list-item" href="#plant" data-context-menu="plant-menu">
+        <a class="list-row" href="#plant" data-context-menu="plant-menu">
           <span class="list-leading"><span class="avatar" aria-hidden="true"></span></span>
           <span class="list-content"><span class="list-title"></span></span>
           <span class="list-trailing"></span>

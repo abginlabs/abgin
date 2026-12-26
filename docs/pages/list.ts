@@ -1,14 +1,14 @@
 import { classesOf, each, type Page, sizeNames, sizes } from "./kit/page.ts";
 
 const place = (href: string, title: string, value = "") => `  <li>
-    <a class="list-item" href="/${href}">
+    <a class="list-row" href="/${href}">
       <span class="list-content"><span class="list-title">${title}</span></span>${value && `\n      <span class="list-trailing">${value}</span>`}
       <span class="list-chevron" aria-hidden="true"></span>
     </a>
   </li>`;
 
 const colored = (href: string, title: string, icon: string, color: string) => `  <li>
-    <a class="list-item" href="/${href}">
+    <a class="list-row" href="/${href}">
       <span class="[[list-leading]]" [[style="--ab-list-leading-bg: var(--ab-color-${color}); --ab-list-leading-color: var(--ab-color-${color}-content)"]]>{{${icon}}}</span>
       <span class="list-content"><span class="list-title">${title}</span></span>
       <span class="list-chevron" aria-hidden="true"></span>
@@ -16,21 +16,21 @@ const colored = (href: string, title: string, icon: string, color: string) => ` 
   </li>`;
 
 const toggle = (title: string, checked = "") => `  <li>
-    <label class="list-item">
+    <label class="list-row">
       <span class="list-content"><span class="list-title">${title}</span></span>
       <span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch"${checked} /></span>
     </label>
   </li>`;
 
 const choice = (title: string, checked = "") => `    <li>
-      <label class="list-item">
+      <label class="list-row">
         <span class="list-content"><span class="list-title">${title}</span></span>
         <input class="[[list-check]]" type="radio" name="look" value="${title.toLowerCase()}"${checked} />
       </label>
     </li>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Grouped list",
   lead: "Rows in one rounded box, as in the settings of a phone.",
   tile: {
@@ -44,7 +44,7 @@ export const page: Page = {
       columns: true,
       code: `<ul class="[[list]]">
   <li>
-    <a class="[[list-item]]" href="/wifi">
+    <a class="[[list-row]]" href="/wifi">
       <span class="[[list-content]]"><span class="[[list-title]]">Wi-Fi</span></span>
       <span class="[[list-trailing]]">Home</span>
       <span class="[[list-chevron]]" aria-hidden="true"></span>
@@ -110,7 +110,7 @@ ${colored("garden", "Garden", "leaf", "success")}
       columns: true,
       code: `<ul class="list">
   <li>
-    <a class="list-item" href="/mina">
+    <a class="list-row" href="/mina">
       <span class="list-leading"><span class="avatar" aria-hidden="true">MR</span></span>
       <span class="list-content">
         <span class="list-title">Mina Rahimi</span>
@@ -133,7 +133,7 @@ ${place("sent", "Sent")}
   classes: [
     [
       "Parts of a row",
-      "list-item list-leading list-content list-title list-subtitle list-trailing list-chevron list-check",
+      "list-row list-leading list-content list-title list-subtitle list-trailing list-chevron list-check",
     ],
     ["Around a list", "list-section list-header list-footer"],
     ["Look", "list-plain"],

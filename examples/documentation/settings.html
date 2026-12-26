@@ -39,7 +39,7 @@
       <div id="list" class="settings-example">
         <ul class="list" aria-label="Account">
           <li>
-            <button class="list-item settings-example-profile" type="button" command="show-modal" commandfor="profile">
+            <button class="list-row settings-example-profile" type="button" command="show-modal" commandfor="profile">
               <span class="list-leading settings-example-avatar" aria-hidden="true">AB</span>
               <span class="list-content">
                 <span class="list-title">Ava Brooks</span>
@@ -54,7 +54,7 @@
           <h2 id="connect-title" class="list-header">Connections</h2>
           <ul class="list">
             <li>
-              <label class="list-item"
+              <label class="list-row"
                 ><span class="list-leading settings-tile-orange"
                   ><span data-icon="airplane" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Airplane mode</span></span
@@ -63,14 +63,14 @@
               ></label>
             </li>
             <li>
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-blue"><span data-icon="wifi" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Wi-Fi</span></span
                 ><span class="list-trailing">Home</span><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-blue"
                   ><span data-icon="bluetooth" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Bluetooth</span></span
@@ -84,7 +84,7 @@
           <h2 id="devices-title" class="list-header">My devices</h2>
           <ul class="list">
             <li class="swipe">
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-blue"
                   ><span data-icon="bluetooth" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Headphones</span></span
@@ -96,7 +96,7 @@
               </div>
             </li>
             <li class="swipe">
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-blue"
                   ><span data-icon="bluetooth" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Car</span></span
@@ -114,7 +114,7 @@
           <h2 id="general-title" class="list-header">General</h2>
           <ul class="list">
             <li>
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-red"
                   ><span data-icon="bell-bold" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Notifications</span></span
@@ -122,21 +122,21 @@
               ></a>
             </li>
             <li>
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-purple"><span data-icon="moon" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Focus</span></span
                 ><span class="list-trailing">Off</span><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-gray"><span data-icon="gear" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">General</span></span
                 ><span class="list-chevron" aria-hidden="true"></span
               ></a>
             </li>
             <li>
-              <a class="list-item" href="#list"
+              <a class="list-row" href="#list"
                 ><span class="list-leading settings-tile-gray"><span data-icon="lock" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Privacy and security</span></span
                 ><span class="list-chevron" aria-hidden="true"></span
@@ -149,19 +149,19 @@
           <h2 id="look-title" class="list-header">Design</h2>
           <ul class="list" role="radiogroup" aria-labelledby="look-title">
             <li>
-              <label class="list-item"
+              <label class="list-row"
                 ><span class="list-content"><span class="list-title">Light</span></span
                 ><input class="list-check" type="radio" name="theme" value="light"
               /></label>
             </li>
             <li>
-              <label class="list-item"
+              <label class="list-row"
                 ><span class="list-content"><span class="list-title">Dark</span></span
                 ><input class="list-check" type="radio" name="theme" value="dark"
               /></label>
             </li>
             <li>
-              <label class="list-item"
+              <label class="list-row"
                 ><span class="list-content"
                   ><span class="list-title">Automatic</span><span class="list-subtitle">Follows your device</span></span
                 ><input class="list-check" type="radio" name="theme" value="auto" checked
@@ -175,13 +175,13 @@
           <h2 id="material-title" class="list-header">Material</h2>
           <ul class="list" role="radiogroup" aria-labelledby="material-title">
             <li>
-              <label class="list-item"
+              <label class="list-row"
                 ><span class="list-content"><span class="list-title">Standard</span></span
                 ><input class="list-check" type="radio" name="design" value="standard" checked
               /></label>
             </li>
             <li>
-              <label class="list-item"
+              <label class="list-row"
                 ><span class="list-content"><span class="list-title">Glass</span></span
                 ><input class="list-check" type="radio" name="design" value="glass"
               /></label>
@@ -255,13 +255,13 @@
         </fieldset>
         <ul class="list" aria-label="Account">
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-content"><span class="list-title">Email</span></span>
               <span class="list-trailing">ava@example.com</span>
             </div>
           </li>
           <li>
-            <label class="list-item">
+            <label class="list-row">
               <span class="list-content"><span class="list-title">Show me in search</span></span>
               <span class="list-trailing"
                 ><input class="toggle toggle-success" type="checkbox" role="switch" switch checked
@@ -269,7 +269,7 @@
             </label>
           </li>
           <li>
-            <label class="list-item">
+            <label class="list-row">
               <span class="list-content"><span class="list-title">Share my status</span></span>
               <span class="list-trailing"
                 ><input class="toggle toggle-success" type="checkbox" role="switch" switch
@@ -280,28 +280,28 @@
         <p class="list-footer">Pull the sheet up to see more, or down to close it.</p>
         <ul class="list" aria-label="Devices">
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-content"
                 ><span class="list-title">This phone</span><span class="list-subtitle">Signed in now</span></span
               >
             </div>
           </li>
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-content"
                 ><span class="list-title">Laptop</span><span class="list-subtitle">Yesterday</span></span
               >
             </div>
           </li>
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-content"
                 ><span class="list-title">Tablet</span><span class="list-subtitle">Last week</span></span
               >
             </div>
           </li>
           <li>
-            <div class="list-item">
+            <div class="list-row">
               <span class="list-content"
                 ><span class="list-title">Watch</span><span class="list-subtitle">Last month</span></span
               >

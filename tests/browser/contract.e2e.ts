@@ -137,7 +137,7 @@ function markup(c: Published, cls: string): string {
     case "tabbar":
       return `<nav class="${cls}" aria-label="x"><a class="tabbar-item probe" href="#x" aria-current="page"><span class="tabbar-label">x</span></a><a class="tabbar-item" href="#y"><span class="tabbar-label">y</span></a></nav>`;
     case "list":
-      return `<ul class="${cls}"><li><div class="list-item probe"><span class="list-leading probe"></span><span class="list-content"><span class="list-title">x</span></span></div></li></ul>`;
+      return `<ul class="${cls}"><li><div class="list-row probe"><span class="list-leading probe"></span><span class="list-content"><span class="list-title">x</span></span></div></li></ul>`;
     case "dropdown":
       return `<div class="${cls}"><button type="button" class="btn probe">x</button><div class="dropdown-menu"><ul class="menu"><li><button type="button" class="menu-item probe">x</button></li></ul></div></div>`;
     case "dock":

@@ -137,9 +137,9 @@ test("in the leading tile of a list row, an avatar takes the size of the tile, a
     page,
     [...SHEETS, "/packages/css/dist/components/list.css", "/packages/css/dist/components/indicator.css"],
     `<ul class="list" style="inline-size: 20rem">
-       <li><div class="list-item"><span class="list-leading" id="tile"><span class="avatar avatar-primary" id="person">MR</span></span>
+       <li><div class="list-row"><span class="list-leading" id="tile"><span class="avatar avatar-primary" id="person">MR</span></span>
          <span class="list-content"><span class="list-title">Mina Rahimi</span></span></div></li>
-       <li><div class="list-item"><span class="list-leading" id="dot-tile"><span class="indicator indicator-circle indicator-error">
+       <li><div class="list-row"><span class="list-leading" id="dot-tile"><span class="indicator indicator-circle indicator-error">
          <span class="avatar" id="late">AK</span><span class="indicator-item" id="dot"></span></span></span>
          <span class="list-content"><span class="list-title">Arash Karimi</span></span></div></li>
      </ul>`,

@@ -203,17 +203,17 @@ body {
   /* Room inside the rounded group, so its first and last rows keep clear of the corners in every style. */
   padding-block: var(--ab-gap-related);
 }
-.tb-starts .list-item {
+.tb-starts .list-row {
   padding-block: var(--ab-gap-tight);
 }
 /* Two columns: the last row of each has nothing under it to part from. */
-.tb-starts > :nth-last-child(2):nth-child(odd) > .list-item::after {
+.tb-starts > :nth-last-child(2):nth-child(odd) > .list-row::after {
   display: none;
 }
 .tb-starts .list-content {
   gap: var(--ab-gap-tight);
 }
-.tb-starts .list-item:has(> :checked) .list-title {
+.tb-starts .list-row:has(> :checked) .list-title {
   font-weight: var(--ab-weight-semibold);
 }
 /* A template's colors as one thin bar, in the mode shown. */

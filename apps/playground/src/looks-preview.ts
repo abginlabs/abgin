@@ -20,7 +20,7 @@ const PICTURE = `<svg class="l-picture-art" viewBox="0 0 400 200" preserveAspect
 </svg>`;
 
 const item = (icon: string, title: string, line: string): string =>
-  `<li><a class="list-item" href="#stage"><span class="list-leading"><span data-icon="${icon}"></span></span><span class="list-content"><span class="list-title">${title}</span><span class="list-subtitle">${line}</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>`;
+  `<li><a class="list-row" href="#stage"><span class="list-leading"><span data-icon="${icon}"></span></span><span class="list-content"><span class="list-title">${title}</span><span class="list-subtitle">${line}</span></span><span class="list-chevron" aria-hidden="true"></span></a></li>`;
 
 export const PREVIEW = `<div class="l-app">
   <header class="navbar l-app-bar">

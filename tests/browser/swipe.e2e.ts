@@ -11,7 +11,7 @@ const SHEETS = [CSS.all, `${DIST}/components/list.css`, `${DIST}/components/swip
 const row = (n: number, start = false): string => `
   <li class="swipe" id="r${String(n)}">
     ${start ? `<div class="swipe-actions" id="s${String(n)}"><button class="btn btn-primary" type="button" id="u${String(n)}">Unread</button></div>` : ""}
-    <a class="list-item" href="#m${String(n)}" id="a${String(n)}"><span class="list-content"><span class="list-title">Message ${String(n)}</span></span></a>
+    <a class="list-row" href="#m${String(n)}" id="a${String(n)}"><span class="list-content"><span class="list-title">Message ${String(n)}</span></span></a>
     <div class="swipe-actions" id="e${String(n)}">
       <button class="btn btn-warning" type="button" id="f${String(n)}">Flag</button>
       <button class="btn btn-error" type="button" id="d${String(n)}">Delete</button>

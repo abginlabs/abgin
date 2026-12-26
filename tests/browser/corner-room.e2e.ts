@@ -40,8 +40,8 @@ const BOXES = `
   ${each((size) => `<article class="card card-${size}" data-box><div class="card-body"><h3 class="card-title">Orders</h3><p>Four are new.</p></div></article>`)}
   ${each((size) => `<dl class="stat stat-${size}" data-box><div><dt>Orders</dt><dd>128</dd><dd>Four are new</dd></div></dl>`)}
   ${each((size) => `<div class="popover popover-${size}" data-box><p>Everyone with the link can see it.</p><button type="button" class="btn btn-sm">Copy</button></div>`)}
-  ${each((size) => `<ul class="list list-${size}" data-box>${rows.map((row) => `<li><a class="list-item" href="#${row}"><span class="list-leading">${icon}</span><span class="list-content"><span class="list-title">${row}</span></span><span class="list-trailing">On</span></a></li>`).join("")}</ul>`)}
-  <ul class="list" data-box>${rows.map((row) => `<li><a class="list-item" href="#${row}"><span class="list-content"><span class="list-title">${row}</span></span></a></li>`).join("")}</ul>
+  ${each((size) => `<ul class="list list-${size}" data-box>${rows.map((row) => `<li><a class="list-row" href="#${row}"><span class="list-leading">${icon}</span><span class="list-content"><span class="list-title">${row}</span></span><span class="list-trailing">On</span></a></li>`).join("")}</ul>`)}
+  <ul class="list" data-box>${rows.map((row) => `<li><a class="list-row" href="#${row}"><span class="list-content"><span class="list-title">${row}</span></span></a></li>`).join("")}</ul>
   <div class="modal-box" data-box><h2 class="modal-title">Edit profile</h2><div class="modal-body"><p>Your name is public.</p></div><div class="modal-actions"><button type="button" class="btn">Save</button></div></div>
   <div class="modal-alert"><div class="modal-box" data-box><h2 class="modal-title">Leave without saving?</h2><p>Your changes will be lost.</p><div class="modal-actions"><button type="button" class="btn">Stay</button><button type="button" class="btn">Leave</button></div></div></div>
   <div class="sheet" data-box><div class="sheet-header"><button type="button" class="btn btn-circle" aria-label="Close">${icon}</button><h2 class="sheet-title">Share</h2></div><div class="sheet-body"><p>Everyone with the link can see it.</p></div></div>
@@ -180,7 +180,7 @@ test("the room and the limit are settings, and a padding you set yourself wins",
     "jelly",
     "light",
     SHEETS,
-    `<article class="card" data-box><div class="card-body">Orders</div></article><ul class="list"><li><span class="list-item">Copy</span></li></ul>`,
+    `<article class="card" data-box><div class="card-body">Orders</div></article><ul class="list"><li><span class="list-row">Copy</span></li></ul>`,
   );
   const look = (): Promise<string[]> =>
     page.evaluate(() => {
@@ -188,7 +188,7 @@ test("the room and the limit are settings, and a padding you set yourself wins",
       return [
         getComputedStyle(document.querySelector(".card-body")!).paddingTop,
         getComputedStyle(list).borderTopLeftRadius,
-        getComputedStyle(list.querySelector(".list-item")!).paddingLeft,
+        getComputedStyle(list.querySelector(".list-row")!).paddingLeft,
       ];
     });
   const set = (selector: string, name: string, value: string): Promise<void> =>
@@ -208,7 +208,7 @@ test("the room and the limit are settings, and a padding you set yourself wins",
 });
 
 test("a list has as much more room over its first row as at its sides", async ({ page }) => {
-  const row = `<li><a class="list-item" href="#row"><span class="list-leading">${icon}</span>Copy</a></li>`;
+  const row = `<li><a class="list-row" href="#row"><span class="list-leading">${icon}</span>Copy</a></li>`;
   const room = (): Promise<number[]> =>
     page.evaluate(() => {
       const list = document.querySelector(".list")!.getBoundingClientRect();
@@ -229,7 +229,7 @@ test("no color of a Jelly list leaves sRGB, or Chrome paints yellow dots at its 
     "jelly",
     "light",
     SHEETS,
-    `<ul class="list"><li><a class="list-item" href="#row">Copy</a></li></ul>`,
+    `<ul class="list"><li><a class="list-row" href="#row">Copy</a></li></ul>`,
   );
   const names = readdirSync("packages/css/dist/themes").flatMap((file) => /^(\w+)\.css$/.exec(file)?.[1] ?? []);
   for (const name of names) await page.addStyleTag({ url: `/packages/css/dist/themes/${name}.css` });

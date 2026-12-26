@@ -25,7 +25,7 @@ function row(title: string, options: { icon?: string; trailing?: string; subtitl
   const leading = options.icon ? `<span class="list-leading"><span data-icon="${options.icon}"></span></span>` : "";
   const subtitle = options.subtitle ? `<span class="list-subtitle">${options.subtitle}</span>` : "";
   const trailing = options.trailing ? `<span class="list-trailing">${options.trailing}</span>` : "";
-  return `<li><a class="list-item" href="#blocks">${leading}
+  return `<li><a class="list-row" href="#blocks">${leading}
     <span class="list-content"><span class="list-title">${title}</span>${subtitle}</span>${trailing}
     <span class="list-chevron" aria-hidden="true"></span></a></li>`;
 }
@@ -175,7 +175,7 @@ const PICK = `<section class="list-section" role="radiogroup" aria-labelledby="t
   <ul class="list">${["Light", "Dark", "Like the system"]
     .map(
       (word, i) =>
-        `<li><label class="list-item"><span class="list-content"><span class="list-title">${word}</span></span><input class="list-check" type="radio" name="theme-pick" value="${word}"${i === 1 ? " checked" : ""} /></label></li>`,
+        `<li><label class="list-row"><span class="list-content"><span class="list-title">${word}</span></span><input class="list-check" type="radio" name="theme-pick" value="${word}"${i === 1 ? " checked" : ""} /></label></li>`,
     )
     .join("")}</ul></section>`;
 
@@ -522,9 +522,9 @@ const UNREAD = `<div class="stack">
   </span>
   <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications, new ones">${icon("bell")}<span class="indicator-item btn-dot"></span></button></div>
   <ul class="list">
-    <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Inbox</span></span>
+    <li><a class="list-row" href="#blocks"><span class="list-content"><span class="list-title">Inbox</span></span>
       <span class="list-trailing"><span class="badge badge-error badge-sm">3</span></span></a></li>
-    <li><a class="list-item" href="#blocks"><span class="list-content"><span class="list-title">Sent</span></span></a></li>
+    <li><a class="list-row" href="#blocks"><span class="list-content"><span class="list-title">Sent</span></span></a></li>
   </ul>
 </div>`;
 
@@ -995,7 +995,7 @@ const FOCUS_BAR = `<div class="toolbar" role="toolbar" aria-label="Page">
 </div>`;
 
 const mail = (from: string, about: string, read: boolean): string =>
-  `<li><div class="list-item"${read ? " data-read" : ""}><span class="list-content"><span class="list-title">${from}</span><span class="list-description">${about}</span></span></div></li>`;
+  `<li><div class="list-row"${read ? " data-read" : ""}><span class="list-content"><span class="list-title">${from}</span><span class="list-description">${about}</span></span></div></li>`;
 const LIVE_ROWS = `<div class="stack">
   <ul class="list" data-rows>${mail("Mina", "The first draft", true)}${mail("Omid", "Lunch on Friday?", false)}${mail("Sara", "Photos from the trip", true)}${mail("Billing", "Your receipt", true)}${mail("Leila", "New cabin", false)}</ul>
   <button type="button" class="btn" data-rows-go>Archive what I read</button>

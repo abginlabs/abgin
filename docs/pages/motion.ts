@@ -5,7 +5,7 @@ const track = (spring: string, name: string) =>
   `<span>${name}</span><div class="docs-track"><i style="transition: translate calc(var(--ab-spring-${spring}-duration) * var(--ab-motion-scale)) var(--ab-spring-${spring})"></i></div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Motion",
   route: "/docs/styling/motion/",
   source: "docs/spec/DESIGN_TOKENS.md",
@@ -49,7 +49,7 @@ export const page: Page = {
   const guests = document.querySelector("#guests");
   const row = (name) => {
     const item = document.createElement("li");
-    item.className = "list-item";
+    item.className = "list-row";
     item.innerHTML = '<span class="list-title"></span>';
     item.firstChild.textContent = name;
     return item;

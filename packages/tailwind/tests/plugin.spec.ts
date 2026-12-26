@@ -2,7 +2,7 @@
 // prefix, the component selection, glass, the cascade layers, and explicit inclusion with `@source inline()`. That the
 // output draws what @abgin/css draws is tested in the browsers (tests/browser/tailwind.e2e.ts).
 
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -29,6 +29,16 @@ describe("@abgin/tailwind", () => {
     const list = selectors(out).filter((s) => s.includes("btn-circle"));
     expect(list.length).toBeGreaterThan(0);
     expect(new Set(list).size).toBe(list.length);
+  });
+
+  it("has no class with the name of a Tailwind utility, which would overrule it", async () => {
+    const { components } = JSON.parse(
+      readFileSync(new URL("../../css/dist/classes.json", import.meta.url), "utf8"),
+    ) as { components: Record<string, { classes: string[] }> };
+    const names = Object.values(components).flatMap((component) => component.classes);
+    const tailwind = await build('@import "tailwindcss/utilities.css";', names);
+    // Tailwind's .table says display: table, as every table does.
+    expect([...tailwind.matchAll(/^\s*\.([\w-]+) \{/gm)].map(([, name]) => name)).toEqual(["table"]);
   });
 
   it("emits a text class of type.css only where it is used", async () => {

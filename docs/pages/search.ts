@@ -3,7 +3,7 @@ import { classesOf, each, type Page, sizeNames, sizes } from "./kit/page.ts";
 const cities = ["Isfahan", "Kashan", "Shiraz", "Tabriz", "Yazd"];
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Search field",
   lead: "A round field to find something, with a button that clears it.",
   tile: {
@@ -43,7 +43,7 @@ export const page: Page = {
   <button class="search-clear" type="reset" aria-label="Clear search"></button>
 </form>
 <ul class="list" id="cities">
-${cities.map((city) => `  <li><div class="list-item"><span class="list-title">${city}</span></div></li>`).join("\n")}
+${cities.map((city) => `  <li><div class="list-row"><span class="list-title">${city}</span></div></li>`).join("\n")}
 </ul>
 
 <script type="module">

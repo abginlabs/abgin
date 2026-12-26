@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 const mail = (title: string, text: string, before = "", after = "") => `  <li class="swipe">${before && `\n${before}`}
-    <a class="list-item" href="/mail">
+    <a class="list-row" href="/mail">
       <span class="list-content">
         <span class="list-title">${title}</span>
         <span class="list-subtitle">${text}</span>
@@ -14,7 +14,7 @@ ${buttons.map(([color, text]) => `      <button class="btn btn-${color}">${text}
     </div>`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Swipe actions",
   lead: "Swipe a row to the side, and its buttons appear. Best on phones.",
   tile: {
@@ -22,7 +22,7 @@ export const page: Page = {
     size: "small",
     html: `<ul class="list">
   <li class="docs-tile-swipe">
-    <span class="list-item"><span class="list-title">Lunch</span></span>
+    <span class="list-row"><span class="list-title">Lunch</span></span>
     <span class="btn btn-sm btn-error">Delete</span>
   </li>
 </ul>`,
@@ -35,7 +35,7 @@ export const page: Page = {
       columns: true,
       code: `<ul class="list" aria-label="Inbox">
   <li class="[[swipe]]">
-    <a class="list-item" href="/mail">
+    <a class="list-row" href="/mail">
       <span class="list-content">
         <span class="list-title">Lunch on Friday</span>
         <span class="list-subtitle">Are we still on for noon?</span>
