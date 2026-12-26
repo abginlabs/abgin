@@ -1,0 +1,11 @@
+{
+  "name": "rain",
+  "label": "Rain",
+  "kind": "effect",
+  "description": "A short shower, with small splashes on the panels.",
+  "air": {
+    "make": "rain",
+    "colors": ["oklch(58% 0.08 240)", "oklch(66% 0.07 230)"],
+    "dark": ["oklch(86% 0.04 235)", "oklch(78% 0.05 240)"]
+  }
+}

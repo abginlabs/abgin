@@ -1,0 +1,10 @@
+{
+  "name": "petals",
+  "label": "Petals",
+  "kind": "effect",
+  "description": "Petals of blossom that turn as they fall.",
+  "air": {
+    "make": "petals",
+    "colors": ["oklch(92% 0.04 8)", "oklch(85% 0.085 2)", "oklch(80% 0.12 355)"]
+  }
+}

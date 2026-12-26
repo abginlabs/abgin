@@ -760,23 +760,60 @@
           "default": "./dist/nowruz.js"
         },
         "./nowruz.css": "./dist/nowruz.css",
-        "./package.json": "./package.json"
+        "./package.json": "./package.json",
+        "./petals": {
+          "types": "./dist/petals.d.ts",
+          "node": "./dist/petals.server.js",
+          "default": "./dist/petals.js"
+        },
+        "./rain": {
+          "types": "./dist/rain.d.ts",
+          "node": "./dist/rain.server.js",
+          "default": "./dist/rain.js"
+        },
+        "./snow": {
+          "types": "./dist/snow.d.ts",
+          "node": "./dist/snow.server.js",
+          "default": "./dist/snow.js"
+        },
+        "./stars": {
+          "types": "./dist/stars.d.ts",
+          "node": "./dist/stars.server.js",
+          "default": "./dist/stars.js"
+        }
       },
       "declarations": {
         ".": [
           "Color",
           "Cover",
+          "Dress",
           "Effect",
           "Flower",
           "Look",
           "Picture",
           "Point",
+          "Redraw",
           "Stage",
+          "TASTE_STORAGE_KEY",
           "Taste",
+          "TasteDetail",
           "Worn",
+          "restoreTaste",
           "wear"
         ],
         "./nowruz": [
+          "default"
+        ],
+        "./petals": [
+          "default"
+        ],
+        "./rain": [
+          "default"
+        ],
+        "./snow": [
+          "default"
+        ],
+        "./stars": [
           "default"
         ]
       }

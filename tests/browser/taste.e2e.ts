@@ -302,12 +302,15 @@ test("high contrast shows no picture", async ({ page, browserName }) => {
 
 test("follows the page: a card that comes, one that grows, and a taste that goes", async ({ page }) => {
   await wear(page);
-  await page.locator(".grid").first().evaluate((grid) => {
-    grid.insertAdjacentHTML(
-      "beforeend",
-      '<article class="card" id="late"><div class="card-body"><p>New</p></div></article>',
-    );
-  });
+  await page
+    .locator(".grid")
+    .first()
+    .evaluate((grid) => {
+      grid.insertAdjacentHTML(
+        "beforeend",
+        '<article class="card" id="late"><div class="card-body"><p>New</p></div></article>',
+      );
+    });
   const late = page.locator("#late");
   await expect(late).toHaveAttribute("data-taste-edge");
   await late.evaluate((el) => {
@@ -331,6 +334,10 @@ test("a page with the stylesheet in its own CSS wears it before the script, and 
   });
   await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge");
   expect(await primary(page)).toBe(before);
-  // Only the drawings, not the stylesheet again.
-  expect(await page.evaluate(() => document.adoptedStyleSheets.length)).toBe(1);
+  // The script adds its drawings, not the stylesheet again.
+  const again = (): boolean =>
+    document.adoptedStyleSheets.some((sheet) =>
+      [...sheet.cssRules].some((rule) => rule.cssText.includes("--ab-taste:")),
+    );
+  expect(await page.evaluate(again)).toBe(false);
 });

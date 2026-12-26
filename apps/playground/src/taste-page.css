@@ -58,6 +58,85 @@ body {
 .ts-order .field {
   flex: 1 1 15rem;
 }
+.ts-part {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+  justify-items: start;
+  margin-block-start: 5rem;
+}
+.ts-part h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+.ts-part .stat {
+  inline-size: 100%;
+}
+.ts-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+}
+.ts-more {
+  margin-block-start: 6rem;
+}
+.ts-score {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ts-spinners {
+  display: flex;
+  gap: 1.1rem;
+}
+.ts-pages {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ts-page {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.ts-phones {
+  align-content: normal;
+  grid-template-columns: 1fr minmax(0, 24.375rem);
+  gap: 2rem 4rem;
+  justify-items: stretch;
+}
+.ts-phones > :first-child {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  justify-items: start;
+}
+.ts-phone {
+  block-size: 42rem;
+  overflow: hidden auto;
+  border-radius: 2.75rem;
+  background: var(--ab-color-base-200);
+  box-shadow:
+    0 0 0 0.6rem oklch(24% 0.01 260),
+    0 1.5rem 3rem oklch(20% 0.04 260 / 0.25);
+  scrollbar-width: none;
+}
+.ts-news {
+  padding: 0.75rem 1rem 1rem;
+}
+.ts-news .list-item {
+  min-block-size: 4.75rem;
+}
+.ts-tabs {
+  position: sticky;
+  inset-block-end: 1.25rem;
+  inline-size: calc(100% - 2.5rem);
+}
+.ts-foot {
+  margin-block-start: 7rem;
+  padding-inline: max(1rem, (100% - 75rem) / 2);
+}
 .ts-dock {
   position: fixed;
   z-index: 60;
@@ -85,6 +164,10 @@ body {
 }
 
 @media (max-width: 62rem) {
+  .ts-two,
+  .ts-phones {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .ts-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

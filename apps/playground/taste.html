@@ -139,7 +139,279 @@
           </div>
         </article>
       </div>
+
+      <section class="ts-wrap ts-part" aria-labelledby="house">
+        <h2 id="house">The house in numbers</h2>
+        <dl class="stat">
+          <div>
+            <dt>Guests at breakfast</dt>
+            <dd>14</dd>
+            <dd>Two more than yesterday</dd>
+          </div>
+          <div>
+            <dt>Rooms free</dt>
+            <dd>1 <small>/ 7</small></dd>
+          </div>
+          <div>
+            <dt>Eggs from the garden</dt>
+            <dd>23</dd>
+            <dd>Six hens</dd>
+          </div>
+          <div>
+            <dt>Warmest hour</dt>
+            <dd>18 <small>°C</small></dd>
+            <dd>At three o'clock</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="ts-wrap ts-two">
+        <section class="ts-part" aria-labelledby="spring">
+          <h2 id="spring">Spring begins in</h2>
+          <div
+            class="countdown countdown-lg"
+            id="spring-begins"
+            role="timer"
+            aria-labelledby="spring"
+            data-countdown-to="2027-03-20T20:25:00Z"
+          >
+            <span class="countdown-unit" data-unit="days"
+              ><span class="countdown-value"></span><span class="countdown-label">days</span></span
+            >
+            <span class="countdown-unit" data-unit="hours"
+              ><span class="countdown-value"></span><span class="countdown-label">hours</span></span
+            >
+            <span class="countdown-unit" data-unit="minutes"
+              ><span class="countdown-value"></span><span class="countdown-label">minutes</span></span
+            >
+            <span class="countdown-unit" data-unit="seconds"
+              ><span class="countdown-value"></span><span class="countdown-label">seconds</span></span
+            >
+          </div>
+          <button type="button" class="btn btn-sm btn-soft" id="soon">Let it end in 5 seconds</button>
+        </section>
+
+        <section class="ts-part" aria-labelledby="ideas">
+          <h2 id="ideas">For a free afternoon</h2>
+          <fieldset class="tile-group" aria-labelledby="ideas">
+            <label class="tile"
+              ><input type="radio" name="idea" value="garden" checked /><span
+                class="tile-media"
+                data-icon="flower"
+                aria-hidden="true"
+              ></span
+              ><span class="tile-label">Garden</span></label
+            >
+            <label class="tile"
+              ><input type="radio" name="idea" value="bicycle" /><span
+                class="tile-media"
+                data-icon="bicycle-01"
+                aria-hidden="true"
+              ></span
+              ><span class="tile-label">Bicycles</span></label
+            >
+            <label class="tile"
+              ><input type="radio" name="idea" value="books" /><span
+                class="tile-media"
+                data-icon="book-open-01"
+                aria-hidden="true"
+              ></span
+              ><span class="tile-label">Library</span></label
+            >
+            <label class="tile tile-soft tile-secondary"
+              ><input type="radio" name="idea" value="table" /><span
+                class="tile-media"
+                data-icon="restaurant-01"
+                aria-hidden="true"
+              ></span
+              ><span class="tile-label">Long table</span></label
+            >
+          </fieldset>
+        </section>
+      </div>
+
+      <div class="ts-wrap ts-grid ts-more">
+        <article class="card" id="opinion">
+          <div class="card-body">
+            <h2 class="card-title">Your last stay</h2>
+            <fieldset class="rating rating-lg">
+              <legend>How was it?</legend>
+              <input type="radio" name="stay" value="1" aria-label="1 star" />
+              <input type="radio" name="stay" value="2" aria-label="2 stars" />
+              <input type="radio" name="stay" value="3" aria-label="3 stars" checked />
+              <input type="radio" name="stay" value="4" aria-label="4 stars" />
+              <input type="radio" name="stay" value="5" aria-label="5 stars" />
+            </fieldset>
+            <p class="ts-score">
+              <meter class="rating rating-sm" min="0" max="5" value="4.5">4.5 out of 5</meter> 4.5 from 212 guests
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="thank">Send</button>
+              <button type="button" class="btn btn-sm" id="fail">Send without a network</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="rooms">
+          <div class="card-body">
+            <h2 class="card-title">Three rooms</h2>
+            <div class="ts-pages">
+              <p class="ts-page" id="room-1" tabindex="0">The garden room, with a door to the plum trees.</p>
+              <p class="ts-page" id="room-2" tabindex="0">The blue room, up the stairs, with the morning sun.</p>
+              <p class="ts-page" id="room-3" tabindex="0">The attic, with a bed under the window in the roof.</p>
+            </div>
+            <nav class="page-control page-control-primary" aria-label="Rooms">
+              <a class="page-control-dot" href="#room-1" aria-label="Room 1 of 3" aria-current="true"></a>
+              <a class="page-control-dot" href="#room-2" aria-label="Room 2 of 3"></a>
+              <a class="page-control-dot" href="#room-3" aria-label="Room 3 of 3"></a>
+            </nav>
+          </div>
+        </article>
+
+        <article class="card" id="wait">
+          <div class="card-body">
+            <h2 class="card-title">Looking for a table</h2>
+            <p>The kitchen answers in a moment.</p>
+            <div class="ts-spinners" role="img" aria-label="Every kind of spinner">
+              <span class="spinner spinner-lg"></span>
+              <span class="spinner spinner-dots spinner-lg"></span>
+              <span class="spinner spinner-bars spinner-lg"></span>
+              <span class="spinner spinner-pulse spinner-lg"></span>
+              <span class="spinner spinner-orbit spinner-lg"></span>
+              <span class="spinner spinner-morph spinner-lg"></span>
+            </div>
+            <p class="ts-score"><span class="spinner spinner-sm" aria-hidden="true"></span> Asking the kitchen</p>
+          </div>
+        </article>
+      </div>
+
+      <section class="ts-wrap ts-part ts-phones" aria-labelledby="phone">
+        <div>
+          <h2 id="phone">On a phone</h2>
+          <p>
+            Scroll the list, or ask for news. A bar with room below it wears a garland, and the tab bar has a thin edge.
+          </p>
+          <button type="button" class="btn btn-sm btn-soft" id="news">Check for news</button>
+        </div>
+        <div class="ts-phone" tabindex="0" role="region" aria-label="The app of the house">
+          <section class="screen screen-grouped">
+            <header class="appbar">
+              <div class="appbar-leading">
+                <button type="button" class="btn btn-soft btn-circle btn-sm" aria-label="Rooms">
+                  <span data-icon="bed-double" aria-hidden="true"></span>
+                </button>
+              </div>
+              <h2 class="appbar-title">Today</h2>
+              <div class="appbar-trailing">
+                <button type="button" class="btn btn-soft btn-circle btn-sm" aria-label="Messages">
+                  <span data-icon="message-01" aria-hidden="true"></span>
+                </button>
+              </div>
+            </header>
+            <div class="refresh ts-news" id="news-list">
+              <div class="refresh-indicator" aria-hidden="true"></div>
+              <ul class="list">
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">Breakfast is at nine</span
+                    ><span class="list-subtitle">Bread, eggs and plum jam</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">The stove is lit</span
+                    ><span class="list-subtitle">It takes an hour to warm the room</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">Two bicycles are free</span
+                    ><span class="list-subtitle">The keys hang in the hall</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">Rain after four</span
+                    ><span class="list-subtitle">Umbrellas stand by the door</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">Soup for three</span
+                    ><span class="list-subtitle">Friday evening, at the long table</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">The library is open</span
+                    ><span class="list-subtitle">Take a book home if you like it</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">Quiet after ten</span
+                    ><span class="list-subtitle">The garden sleeps then</span></span
+                  >
+                </li>
+                <li class="list-item">
+                  <span class="list-content"
+                    ><span class="list-title">Late breakfast on Monday</span
+                    ><span class="list-subtitle">Until noon</span></span
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="tabbar-dock ts-tabs">
+              <nav class="tabbar" aria-label="App">
+                <a class="tabbar-item" href="#phone" aria-current="page"
+                  ><span data-icon="home-01" aria-hidden="true"></span><span class="tabbar-label">Today</span></a
+                >
+                <a class="tabbar-item" href="#phone"
+                  ><span data-icon="restaurant-01" aria-hidden="true"></span
+                  ><span class="tabbar-label">Kitchen</span></a
+                >
+                <a class="tabbar-item" href="#phone"
+                  ><span data-icon="user" aria-hidden="true"></span><span class="tabbar-label">You</span></a
+                >
+              </nav>
+            </div>
+          </section>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer ts-foot">
+      <div class="footer-brand">
+        <a href="#stay">Plum House</a>
+        <p>Seven rooms and a garden.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2 class="footer-title">The house</h2>
+          <ul>
+            <li><a href="#week">This week</a></li>
+            <li><a href="#kitchen">Kitchen</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Your stay</h2>
+          <ul>
+            <li><a href="#stay">The garden room</a></li>
+            <li><a href="#bill">Your bill</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-bottom">
+        <small>© 2027 Plum House</small>
+        <!-- The visitor's own switch. The taste finds it by data-taste-switch and remembers the choice on the device. -->
+        <label class="field-inline"
+          ><input class="toggle toggle-sm" type="checkbox" role="switch" data-taste-switch checked /><span
+            class="field-label"
+            >Spring decorations</span
+          ></label
+        >
+      </div>
+    </footer>
 
     <aside class="ts-dock" data-taste="off" aria-label="Try the taste">
       <label class="field-inline"
@@ -157,8 +429,15 @@
           >Effect</span
         ></label
       >
-      <button type="button" class="btn btn-sm btn-soft" id="play">Play the blossoms</button>
+      <button type="button" class="btn btn-sm btn-soft" id="play">Let it fall</button>
       <span class="ts-look">
+        <select class="select select-sm" id="air" aria-label="What falls">
+          <option value="">Its own petals</option>
+          <option value="snow">Snow</option>
+          <option value="rain">Rain</option>
+          <option value="stars">Stars</option>
+          <option value="petals">Petals</option>
+        </select>
         <select class="select select-sm" id="style" aria-label="Style">
           <option value="standard">Standard</option>
           <option value="glass">Glass</option>

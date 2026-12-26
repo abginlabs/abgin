@@ -6,6 +6,7 @@
 //   <name>/<file>.js   a large picture, which the page loads only when it has a place for it
 //   <name>.css         the same stylesheet with links to the pictures, for a page's own CSS
 //   <name>/<file>.svg  the pictures
+// An effect, like snow, is taste.json alone and becomes one small <name>.js.
 //
 // What it checks: every file taste.json names is there and draws nothing but shapes, every color is oklch(), and a
 // template never sets a size, a border, a font or a style, so the page keeps its layout.
@@ -16,6 +17,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { TokenData } from "../../css/src/theme.ts";
 import { themeFromFile, type ThemeFile } from "../../css/src/theme-file.ts";
+import { inGamut } from "../../css/src/color.ts";
 import { lower } from "../../css/scripts/build.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,13 +42,20 @@ export interface TasteFile {
   readonly hat?: string;
   readonly handle?: string;
   readonly lead?: string;
+  readonly mark?: string;
+  readonly turn?: string;
   readonly empty?: string;
   readonly scene?: string;
-  readonly air?: { readonly make: "petals"; readonly colors: readonly string[] };
+  readonly air?: {
+    readonly make: "petals" | "snow" | "rain" | "stars";
+    readonly colors: readonly string[];
+    /** On a dark page, for what would not show there in the first ones. */
+    readonly dark?: readonly string[];
+  };
 }
 
 /** The places that hold a picture. The first ones are small and travel with the stylesheet; the others are loaded. */
-export const SMALL = ["sitter", "garland", "hat", "handle", "lead"] as const;
+export const SMALL = ["sitter", "garland", "hat", "handle", "lead", "mark", "turn"] as const;
 export const LARGE = ["empty", "scene"] as const;
 const PICTURES = [...SMALL, ...LARGE] as const;
 
@@ -95,9 +104,21 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
     ...(file.edge?.colors ?? []),
     ...(file.edge?.flowers ?? []).flatMap(({ petals, heart }) => [petals, heart]),
     ...(file.air?.colors ?? []),
+    ...(file.air?.dark ?? []),
   ];
   for (const color of colors) if (!OKLCH.test(color)) problems.push(`${color} is not oklch(L% C H)`);
+  // A canvas shows a color outside of sRGB as something else on some screens, so what falls stays inside.
+  for (const color of [...(file.air?.colors ?? []), ...(file.air?.dark ?? [])]) {
+    const [, l, c, h] = OKLCH.exec(color)?.map(Number) ?? [];
+    if (l !== undefined && !inGamut({ l: l / 100, c: c ?? 0, h: h ?? 0, alpha: 1 }))
+      problems.push(`${color} is more than a screen can show`);
+  }
   if (file.edge?.make === "plant" && file.edge.colors.length !== 4) problems.push("edge: grass has four greens");
+  if (file.kind === "effect")
+    for (const key of Object.keys(file))
+      if (!["name", "label", "kind", "description", "air"].includes(key))
+        problems.push(`an effect only fills the air, and this one has "${key}"`);
+  if (file.kind === "effect" && !file.air) problems.push("an effect needs air");
   if (template) {
     if (template.name !== name) problems.push(`the template's name is "${template.name}"`);
     for (const key of ["size", "border", "font", "styles", "style"])
@@ -215,31 +236,35 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     `name: ${JSON.stringify(file.name)}`,
     `label: ${JSON.stringify(file.label)}`,
     `kind: ${JSON.stringify(file.kind)}`,
-    `css: ${JSON.stringify(css)}`,
+    css && `css: ${JSON.stringify(css)}`,
+    file.kind === "set" && "dress",
     file.template && "template: true",
     file.edge && `edge: plant([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}])`,
+    file.garland && "garland: true",
     file.sitter && "sitter: true",
     file.lead && "lead: true",
     file.scene && `scene: { picture: ${picture(file.scene)}, ratio: ${String(ratio(file.scene))} }`,
     file.empty && `empty: ${picture(file.empty)}`,
-    file.air && `effect: petals(${JSON.stringify(file.air.colors)})`,
+    file.air &&
+      `effect: ${file.air.make}(${[file.air.colors, ...(file.air.make === "petals" ? [] : [file.air.dark ?? file.air.colors])].map((list) => JSON.stringify(list)).join(", ")})`,
   ].filter(Boolean);
   return [
     `// ${file.label}: ${file.description}`,
     `// Made by scripts/build.ts from tastes/${file.name}. Importing it puts the taste on.`,
     'import { wear } from "./index.js";',
+    file.kind === "set" && 'import { dress } from "./dress.js";',
     file.edge && 'import { plant } from "./plant.js";',
-    file.air && 'import { petals } from "./petals.js";',
+    file.air && `import { ${file.air.make} } from "./effects/${file.air.make}.js";`,
     `export default wear({\n  ${parts.join(",\n  ")},\n});`,
     "",
   ]
-    .filter((line) => line !== undefined)
+    .filter((line) => typeof line === "string")
     .join("\n");
 }
 
 /** What Node.js gets for the same import: a page rendered on a server has nothing to dress yet, so nothing is read there. */
 const serverOf = ({ name, label, kind }: TasteFile): string =>
-  `export default { taste: ${JSON.stringify({ name, label, kind, css: "" })}, play() {}, remove() {} };\n`;
+  `export default { taste: ${JSON.stringify({ name, label, kind })}, play() {}, remove() {} };\n`;
 
 const types = (file: TasteFile): string =>
   `import type { Worn } from "./index.js";\n/** ${file.label}: ${file.description} */\ndeclare const worn: Worn;\nexport default worn;\n`;
@@ -263,6 +288,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const folder = readFolder(name);
     const problems = problemsOf(name, folder);
     if (problems.length) throw new Error(`@abgin/taste/${name}:\n- ${problems.join("\n- ")}`);
+    writeFileSync(join(DIST, `${name}.server.js`), serverOf(folder.file));
+    writeFileSync(join(DIST, `${name}.d.ts`), types(folder.file));
+    if (folder.file.kind === "effect") {
+      writeFileSync(join(DIST, `${name}.js`), moduleOf(folder, ""));
+      continue;
+    }
     const template = folder.template ? templateOf(name, folder.template, data, ready) : "";
     const small = new Set(SMALL.map((place) => folder.file[place]));
     const linked = sheetOf(folder, places, template, (one) => `url("${name}/${one}")`);
@@ -273,8 +304,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     mkdirSync(join(DIST, name));
     writeFileSync(join(DIST, `${name}.css`), lower(linked, `${name}.css`));
     writeFileSync(join(DIST, `${name}.js`), moduleOf(folder, lower(inside, `${name}.css`, true)));
-    writeFileSync(join(DIST, `${name}.server.js`), serverOf(folder.file));
-    writeFileSync(join(DIST, `${name}.d.ts`), types(folder.file));
     for (const [file, svg] of Object.entries(folder.pictures)) {
       writeFileSync(join(DIST, name, file), `${svg}\n`);
       if (LARGE.some((place) => folder.file[place] === file))

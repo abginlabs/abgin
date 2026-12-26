@@ -1,31 +1,47 @@
-/* The places of a taste: where a picture may stand on Abgin's components. Every taste gets these rules with its own
+/* The places of a taste: where a picture may stand on Abgin's components. Every set gets these rules with its own
    pictures. The build puts the taste's own condition in front of each selector (scripts/build.ts, `placesOf`), and keeps
    out what lies in a part with data-taste="off". So a selector here names the component and nothing else.
 
    Nothing here moves a component: a picture stands in a free layer (::before or ::after) and takes no room. The empty
    state is the exception, because its picture stands where its icon was. No picture catches a click, and none has a name
-   for a screen reader. Print and high contrast show none.
+   for a screen reader. Print and high contrast show none, and nothing that says "error" or "warning" wears one.
 
-   The edge, the figure, the lead and the scene are measured, so the script of the taste marks them. Everything else works
-   with the stylesheet alone. */
+   The edge, the figure, the lead and the scene are measured, so the script of the taste marks them (dress.ts).
+   Everything else works with the stylesheet alone; the script only makes a garland shorter where words follow close. */
 
 @layer abgin.taste {
   @media not print {
     @media (forced-colors: none) {
-      /* Edge: along the top of a card and around its corners, drawn for the size of this one. */
+      /* Edge: along the top of a panel and around its corners, drawn for the size of this one. A small part has a small
+         drawing. */
       [data-taste-edge] {
         position: relative;
       }
-      [data-taste-edge]::before {
+      [data-taste-edge]:not(.tabbar, .stat)::before,
+      .tabbar[data-taste-edge]::after {
         content: "";
         position: absolute;
         z-index: 1;
-        inset: calc(-2rem - var(--ab-private-taste-line, 0px)) calc(-0.875rem - var(--ab-private-taste-line, 0px)) auto;
-        block-size: 6rem;
+        inset: calc(-2rem * var(--ab-private-taste-size) - var(--ab-private-taste-line))
+          calc(-0.875rem * var(--ab-private-taste-size) - var(--ab-private-taste-line)) auto;
+        block-size: calc(6rem * var(--ab-private-taste-size));
         background: var(--ab-private-taste-edge) 0 0 / 100% 100% no-repeat;
         pointer-events: none;
-        transform-origin: 50% 2.125rem;
+        transform-origin: 50% calc(2.125rem * var(--ab-private-taste-size));
         animation: ab-taste-grow calc(1.1s * var(--ab-motion-scale, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      }
+      /* A footer is often as wide as the page: nothing sticks out at its sides. */
+      .footer[data-taste-edge]::before {
+        inset-inline: 0;
+      }
+      /* A stat cuts off what hangs over its panel, all but its border. So the drawing is the image of the border here,
+         and a shadow inside takes the place of the line. */
+      .stat[data-taste-edge] {
+        border-image: var(--ab-private-taste-edge) 100% 0 0 / calc(6rem * var(--ab-private-taste-size)) 0 0 /
+          calc(2rem * var(--ab-private-taste-size)) calc(0.875rem * var(--ab-private-taste-size)) 0;
+        box-shadow:
+          inset 0 0 0 var(--ab-border-width) var(--ab-stat-border),
+          var(--ab-surface-container-shadow, 0 0 transparent);
       }
 
       /* Sitter: one figure on the edge of the card that matters most. */
@@ -75,16 +91,27 @@
       .navbar:where(.navbar-sticky) {
         position: sticky;
       }
-      .navbar::after {
+      .navbar::after,
+      .appbar::after {
+        --ab-private-taste-hang: var(--ab-private-taste-garland, 2rem);
+
         content: "";
         position: absolute;
         inset-block-start: calc(100% - 0.1875rem);
         inset-inline: 0;
-        block-size: 2rem;
-        background: var(--ab-taste-garland) 50% 0 / 15rem 2rem repeat-x;
+        block-size: var(--ab-private-taste-hang);
+        background: var(--ab-taste-garland) 50% 0 / calc(var(--ab-private-taste-hang) * 7.5) 100% repeat-x;
         mask-image: linear-gradient(90deg, transparent, oklch(0% 0 0) 0.75rem calc(100% - 0.75rem), transparent);
         pointer-events: none;
+        transition: opacity calc(var(--ab-duration-normal) * var(--ab-motion-scale)) var(--ab-ease-standard);
         animation: ab-taste-hang calc(0.8s * var(--ab-motion-scale, 1)) backwards;
+      }
+      .appbar::after {
+        --ab-private-taste-hang: var(--ab-private-taste-garland, 1.5rem);
+      }
+      /* No room: the words below come first. Under a bar that has scrolled they fade anyway, and there it hangs. */
+      [data-taste-garland="0"]:not(.appbar-scrolled)::after {
+        opacity: 0;
       }
 
       /* Hat: over the first letter of the app's name, and never on it. */
@@ -146,6 +173,80 @@
         scale: 1.5;
       }
 
+      /* Mark: the events that were and the one that is now. What is still to come keeps its hollow dot. */
+      .timeline > li:not([aria-current="time"] ~ li, .timeline-error, .timeline-warning)::before {
+        border: 0;
+        border-radius: 0;
+        background: var(--ab-taste-mark) center / contain no-repeat;
+        box-shadow: none;
+        scale: 1.6;
+      }
+      .timeline > li[aria-current="time"]:not(.timeline-error, .timeline-warning)::before {
+        filter: drop-shadow(0 0 0.1875rem color-mix(in oklab, var(--ab-color-secondary) 70%, transparent));
+        scale: 2.2;
+      }
+
+      /* Mark: the dot of the page on show. */
+      .page-control-dot[aria-current="true"]::before {
+        inline-size: var(--ab-page-control-dot);
+        border-radius: 0;
+        background: var(--ab-taste-mark) center / contain no-repeat;
+        box-shadow: none;
+        scale: 1.8;
+      }
+
+      /* Mark: as many as there were stars. Each one stands there from the start, and a gray one of the same shape lies
+         over it until it is chosen. So the component's own rules still say which are chosen. */
+      .rating {
+        --ab-rating-shape: var(--ab-taste-mark);
+        --ab-rating-outline: var(--ab-taste-mark);
+        --ab-rating-color: transparent;
+        --ab-rating-rim: transparent;
+        --ab-rating-empty: color-mix(in oklab, var(--ab-color-base-content) 24%, var(--ab-color-base-100));
+      }
+      .rating > input::before {
+        background: var(--ab-taste-mark) center / contain no-repeat;
+        mask: none;
+      }
+      .rating > input::after {
+        scale: 1.05;
+      }
+      /* A score counts from the start of the line: from the right where people read from there. */
+      meter.rating {
+        --ab-private-taste-marks: var(--ab-taste-mark) calc(50% - 50% * var(--ab-direction-sign)) 0 /
+          calc(var(--ab-rating-star) + var(--ab-rating-gap)) 100% repeat-x;
+      }
+      meter.rating::-webkit-meter-optimum-value {
+        background: var(--ab-private-taste-marks);
+      }
+      meter.rating::-moz-meter-bar {
+        background: var(--ab-private-taste-marks);
+      }
+
+      /* Turn: what turns while people wait, one picture for every kind of spinner. */
+      .spinner:not(.btn-error *, .alert-error *, .alert-warning *) {
+        border: 0;
+        border-radius: 0;
+        background: var(--ab-taste-turn) center / contain no-repeat;
+        mask: none;
+        animation: ab-taste-turn calc(var(--ab-duration-loop) * 2) linear infinite;
+      }
+      .spinner:not(.btn-error *, .alert-error *, .alert-warning *)::before,
+      .spinner:not(.btn-error *, .alert-error *, .alert-warning *)::after {
+        content: none;
+      }
+      /* Under the finger it grows and turns as far as the pull has come. */
+      .refresh-indicator::before {
+        background: var(--ab-taste-turn) center / contain no-repeat;
+        mask: none;
+        rotate: calc(var(--ab-refresh-progress) * 270deg * var(--ab-motion-scale, 1));
+        scale: calc(0.5 + 0.5 * min(1, var(--ab-refresh-progress)));
+      }
+      .refresh[aria-busy="true"] > .refresh-indicator::before {
+        mask: none;
+        animation: ab-taste-turn calc(var(--ab-duration-loop) * 2) linear infinite;
+      }
+
       /* Empty place: a picture where the gray icon was. */
       .empty-state::before {
         content: "";
@@ -176,11 +277,6 @@
         filter: brightness(calc(1 - 0.2 * var(--ab-private-dark, 0)));
         animation: ab-taste-rise calc(1s * var(--ab-motion-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
       }
-
-      /* Air: while something falls, the ground of the page is a layer of its own, and the canvas lies right on it. */
-      [data-taste-air] {
-        isolation: isolate;
-      }
     }
   }
 
@@ -209,6 +305,15 @@
     from {
       transform: translateY(1.5rem);
       opacity: 0;
+    }
+  }
+  /* With reduced motion it stands still and breathes: it still says that something goes on. */
+  @keyframes ab-taste-turn {
+    50% {
+      opacity: calc(0.35 + 0.65 * var(--ab-motion-scale, 1));
+    }
+    to {
+      rotate: calc(360deg * var(--ab-motion-scale, 1));
     }
   }
 }
