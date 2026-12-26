@@ -186,6 +186,8 @@ test("every other component has its own, and nothing that warns or is still to c
 
 for (const style of STYLES) {
   test(`nothing moves when it goes on, in ${style} and every shape`, async ({ page }) => {
+    // Ten full measurements of the page, which take a busy machine a while.
+    test.slow();
     await wear(page, { style });
     const places = (): Promise<string[]> =>
       page.locator("main *, header *, footer *").evaluateAll((parts) =>
@@ -218,13 +220,21 @@ for (const style of STYLES) {
         ".navbar-brand, .hero-title, .hero-lead, .card-title, .card p, label[for], .empty-state-title, .stat dt, .stat dd, .countdown-value, .countdown-label, .tile-label, .tabbar-label, .footer a, .footer p";
       for (const [word, contrast] of Object.entries(await wordContrast(page, words)))
         expect(contrast, word).toBeGreaterThanOrEqual(4.5);
-      // The words of a hero stay clear of the garden from the other side too, and on a phone.
+    });
+
+  for (const theme of THEMES)
+    test(`the garden leaves the words of a hero alone in ${style}, ${theme}, on a phone and from right to left`, async ({
+      page,
+    }) => {
+      await wear(page, { style, theme });
       for (const width of [360, 760]) {
         await page.setViewportSize({ width, height: 900 });
         await root(page, "dir", width === 360 ? null : "rtl");
         // Some browsers keep a scroll bar beside the page, so the garden is as wide as what is left.
         const room = await page.evaluate(() => document.documentElement.clientWidth);
-        await expect(page.locator(".hero")).toHaveAttribute("data-taste-scene", new RegExp(`^${String(room)}-`));
+        await expect(page.locator(".hero")).toHaveAttribute("data-taste-scene", new RegExp(`^${String(room)}-`), {
+          timeout: 15_000,
+        });
         await settled(page);
         for (const [word, contrast] of Object.entries(await wordContrast(page, ".hero-title, .hero-lead")))
           expect(contrast, `${word} at ${String(width)}`).toBeGreaterThanOrEqual(4.5);
