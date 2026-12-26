@@ -184,6 +184,21 @@ describe("configure", () => {
     expect(root.getAttribute("data-ab-transparency")).toBe("reduced");
   });
 
+  it("turns a taste, its template or its effect off, each with an attribute of its own", () => {
+    const root = new FakeElement();
+    configure({ taste: "off", tasteTemplate: "off", tasteEffect: "off" }, { root });
+    expect(Object.fromEntries(root.attributes)).toEqual({
+      "data-taste": "off",
+      "data-taste-template": "off",
+      "data-taste-effect": "off",
+    });
+    configure({ taste: null, tasteTemplate: null }, { root });
+    expect(Object.fromEntries(root.attributes)).toEqual({ "data-taste-effect": "off" });
+    expect(() => {
+      configure({ toString: "off" } as never, { root });
+    }).toThrow(/Unknown configuration dimension/);
+  });
+
   it("needs an explicit root outside a browser and never loads anything", () => {
     expect(() => {
       configure({ style: "glass" });
