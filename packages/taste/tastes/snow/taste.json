@@ -1,0 +1,11 @@
+{
+  "name": "snow",
+  "label": "Snow",
+  "kind": "effect",
+  "description": "Snowflakes that sway down and lie on the panels for a moment.",
+  "air": {
+    "make": "snow",
+    "colors": ["oklch(75% 0.07 235)", "oklch(80% 0.06 225)", "oklch(71% 0.08 245)"],
+    "dark": ["oklch(98% 0.01 230)", "oklch(92% 0.03 230)", "oklch(88% 0.04 240)"]
+  }
+}

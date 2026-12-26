@@ -23,7 +23,11 @@
   "type": "module",
   "sideEffects": [
     "*.css",
-    "./dist/nowruz.js"
+    "./dist/nowruz.js",
+    "./dist/petals.js",
+    "./dist/rain.js",
+    "./dist/snow.js",
+    "./dist/stars.js"
   ],
   "exports": {
     ".": {
@@ -36,6 +40,26 @@
       "default": "./dist/nowruz.js"
     },
     "./nowruz.css": "./dist/nowruz.css",
+    "./petals": {
+      "types": "./dist/petals.d.ts",
+      "node": "./dist/petals.server.js",
+      "default": "./dist/petals.js"
+    },
+    "./rain": {
+      "types": "./dist/rain.d.ts",
+      "node": "./dist/rain.server.js",
+      "default": "./dist/rain.js"
+    },
+    "./snow": {
+      "types": "./dist/snow.d.ts",
+      "node": "./dist/snow.server.js",
+      "default": "./dist/snow.js"
+    },
+    "./stars": {
+      "types": "./dist/stars.d.ts",
+      "node": "./dist/stars.server.js",
+      "default": "./dist/stars.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

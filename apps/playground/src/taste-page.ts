@@ -1,10 +1,13 @@
 // The try page of @abgin/taste. The app takes a taste with one line, the import below; everything else here is the dock,
 // which shows what the settings of `configure()` do.
 
+import { wear, type Worn } from "@abgin/taste";
 import nowruz from "@abgin/taste/nowruz";
 import { configure } from "@abgin/core/config";
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { startRefresh, type RefreshDetail } from "@abgin/ui/refresh";
+import { createToaster } from "@abgin/ui/toast";
 import { drawHugeicons } from "./hugeicons.ts";
 
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- the caller knows which element it is.
@@ -24,6 +27,22 @@ for (const [id, setting] of [
 byId("play").addEventListener("click", () => {
   nowruz.play();
 });
+// An effect of its own falls in place of the one Nowruz brings.
+const effects = {
+  snow: () => import("@abgin/taste/snow"),
+  rain: () => import("@abgin/taste/rain"),
+  stars: () => import("@abgin/taste/stars"),
+  petals: () => import("@abgin/taste/petals"),
+};
+let own: Worn | null = null;
+const air = byId<HTMLSelectElement>("air");
+air.addEventListener("change", () => {
+  void (async () => {
+    own?.remove();
+    own = air.value ? wear((await effects[air.value as keyof typeof effects]()).default.taste) : null;
+    nowruz.play();
+  })();
+});
 for (const id of ["style", "theme", "shape"] as const) {
   const select = byId<HTMLSelectElement>(id);
   const wanted = new URLSearchParams(location.search).get(id);
@@ -37,6 +56,22 @@ for (const id of ["style", "theme", "shape"] as const) {
 const warm = byId<HTMLInputElement>("warm");
 warm.addEventListener("input", () => {
   byId("degrees").textContent = `${warm.value} °C`;
+});
+byId("soon").addEventListener("click", () => {
+  byId("spring-begins").dataset["countdownTo"] = new Date(Date.now() + 5000).toISOString();
+});
+const toaster = createToaster(createScope());
+byId("thank").addEventListener("click", () => {
+  toaster.show({ title: "Thank you", message: "The house reads every answer.", color: "success" });
+});
+byId("fail").addEventListener("click", () => {
+  toaster.show({ title: "Not sent", message: "There is no network. Try again later.", color: "error" });
+});
+byId("news").addEventListener("click", () => {
+  startRefresh(byId("news-list"));
+});
+byId("news-list").addEventListener("abgin:refresh", (event) => {
+  (event as CustomEvent<RefreshDetail>).detail.waitUntil(new Promise((done) => setTimeout(done, 2500)));
 });
 document.querySelector("form")?.addEventListener("submit", (event) => {
   event.preventDefault();

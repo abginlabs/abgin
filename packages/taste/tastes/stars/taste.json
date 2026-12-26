@@ -1,0 +1,11 @@
+{
+  "name": "stars",
+  "label": "Stars",
+  "kind": "effect",
+  "description": "Stars that come out and twinkle, and now and then one that shoots across.",
+  "air": {
+    "make": "stars",
+    "colors": ["oklch(74% 0.14 80)", "oklch(78% 0.14 88)", "oklch(70% 0.13 70)"],
+    "dark": ["oklch(97% 0.03 95)", "oklch(92% 0.08 90)", "oklch(90% 0.045 260)"]
+  }
+}
