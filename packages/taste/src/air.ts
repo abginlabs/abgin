@@ -45,7 +45,7 @@ export function groundOf(doc: Document): HTMLElement {
       const box = child.getBoundingClientRect();
       return (
         child instanceof HTMLElement &&
-        box.width >= view.innerWidth * 0.95 &&
+        box.width >= doc.documentElement.clientWidth * 0.95 &&
         Math.min(box.bottom, view.innerHeight) - Math.max(box.top, 0) >= view.innerHeight * 0.95
       );
     });
@@ -76,7 +76,7 @@ export function blow(
   let height = 0;
   const fit = (): void => {
     const density = Math.min(2, view.devicePixelRatio || 1);
-    width = view.innerWidth;
+    width = doc.documentElement.clientWidth;
     height = view.innerHeight;
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);

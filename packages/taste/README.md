@@ -3,11 +3,11 @@
 One line dresses a whole [Abgin](https://github.com/abginlabs/abgin) app for a day, a season or a flavor, and one setting
 takes it off again. A taste brings three things:
 
-- **A template:** the colors, the round corners and the depth of your app.
+- **A template:** the colors of your app, the corners of its buttons and cards, and its depth.
 - **Pictures:** grass on the cards, a branch under the navbar, a figure on the card that matters most.
 - **An effect:** something that falls for five seconds, once in a visit.
 
-Your HTML stays as it is, and nothing on the page moves when a taste goes on.
+Your HTML stays as it is, and nothing on the page moves when a taste goes on. Only an empty state grows, for its picture.
 
 The package is new. It has one taste, Nowruz, the first day of spring, and names may still change.
 

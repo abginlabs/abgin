@@ -304,9 +304,10 @@ function dress(taste: Taste, scope: Scope, worn: { play(): void }): void {
 
   interface Scene {
     readonly width: number;
-    /** How high the ground is in its middle, and how far it runs out of the hero on both sides. */
+    /** How high the ground is, how far it runs out of the hero on both sides, and how much of its way it falls there. */
     readonly ground: number;
     readonly over: number;
+    readonly end: number;
     /** How high the landscape is, where it starts, and how high it stands. */
     readonly size: number;
     readonly from: number;
@@ -324,22 +325,24 @@ function dress(taste: Taste, scope: Scope, worn: { play(): void }): void {
     const ground = Math.round(Math.min(below * 0.4, 40));
     const style = view.getComputedStyle(hero);
     const centered = style.textAlign === "center";
-    const full = box.left <= 1 && box.right >= view.innerWidth - 1;
+    // A hero as wide as the page has a hill that goes on beyond it. In any other the ground comes down in the corners.
+    const full = box.left <= 1 && box.right >= root.clientWidth - 1;
     const over = full ? Math.round(width * 0.3) : 0;
+    const end = full ? 0.5 : Math.min(0.5, 64 / width);
     // A page's gutter, so the landscape ends where the content does and not at the edge of the window.
-    const gutter = Math.max(12, number(style.paddingInlineEnd) / unit);
+    const gutter = Math.max(full ? 12 : 44, number(style.paddingInlineEnd) / unit);
     const most = Math.min(280, (box.height / unit) * 0.8, (width - 24) / ratio);
     for (let size = Math.floor(most); size >= 30; size -= 4) {
       const long = size * ratio;
-      const end = centered ? (width - long) / 2 : Math.min(gutter, width - long - 12);
-      const from = Math.round(style.direction === "rtl" ? end : width - long - end);
+      const beside = centered ? (width - long) / 2 : Math.min(gutter, width - long - 12);
+      const from = Math.round(style.direction === "rtl" ? beside : width - long - beside);
       const middle = (from + long / 2 + over) / (width + over * 2);
-      const stands = Math.round(ground * hillAt(middle)) - 5;
+      const stands = Math.round(ground * hillAt(middle, end)) - 5;
       const left = box.left + from * unit - 16 * unit;
       const right = box.left + (from + long) * unit + 16 * unit;
       const top = box.bottom - (stands + size + 12) * unit;
       if (things.every((thing) => thing.bottom <= top || thing.right <= left || thing.left >= right))
-        return { width, ground, over, size, from, stands };
+        return { width, ground, over, end, size, from, stands };
     }
     return null;
   };
@@ -358,8 +361,8 @@ function dress(taste: Taste, scope: Scope, worn: { play(): void }): void {
     return boxes.filter((one) => one.width > 0 && one.height > 0);
   };
   const sceneCss = (scene: Scene, material: string): string => {
-    const { width, ground, over, size, from, stands } = scene;
-    const hill = hillLine(width + over * 2, ground).map(([x, y, upX, upY]): Point => [x - over, y, upX, upY]);
+    const { width, ground, over, end, size, from, stands } = scene;
+    const hill = hillLine(width + over * 2, ground, end).map(([x, y, upX, upY]): Point => [x - over, y, upX, upY]);
     const high = ground + ABOVE;
     const look = {
       material,
