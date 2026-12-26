@@ -97,19 +97,23 @@ interface Options {
   readonly style?: string;
   readonly theme?: string;
   readonly effect?: boolean;
+  readonly taste?: "nowruz" | "winter";
 }
 /** Opens the page and puts the taste on, as an app does: with one import. */
-async function wear(page: Page, { style = "standard", theme = "light", effect = false }: Options = {}): Promise<void> {
+async function wear(
+  page: Page,
+  { style = "standard", theme = "light", effect = false, taste = "nowruz" }: Options = {},
+): Promise<void> {
   await open(page, SHEETS, PAGE);
   await page.evaluate(
-    async ([look, scheme, falls]) => {
+    async ([look, scheme, falls, name]) => {
       const root = document.documentElement;
       root.dataset["style"] = look;
       root.dataset["theme"] = scheme;
       if (!falls) root.dataset["tasteEffect"] = "off";
-      await import("@abgin/taste/nowruz");
+      await import(`@abgin/taste/${name}`);
     },
-    [style, theme, effect] as const,
+    [style, theme, effect, taste] as const,
   );
   await expect(page.locator("#stay")).toHaveAttribute("data-taste-edge");
 }
@@ -241,6 +245,22 @@ for (const style of STYLES) {
       }
     });
 }
+
+test("Winter leaves every word readable too, in all six styles, light and dark", async ({ page }) => {
+  test.slow();
+  await page.setViewportSize({ width: 1280, height: 2600 });
+  await wear(page, { taste: "winter" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme-over", "winter");
+  for (const style of STYLES)
+    for (const theme of THEMES) {
+      await root(page, "data-style", style);
+      await root(page, "data-theme", theme);
+      await settled(page);
+      const words = ".navbar-brand, .hero-title, .hero-lead, .card-title, .stat dt, .countdown-value, .tile-label";
+      for (const [word, contrast] of Object.entries(await wordContrast(page, words)))
+        expect(contrast, `${word} in ${style}, ${theme}`).toBeGreaterThanOrEqual(4.5);
+    }
+});
 
 test("a screen reader hears the same page, and every click reaches what is under the pictures", async ({ page }) => {
   await wear(page);

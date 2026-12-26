@@ -4,22 +4,24 @@ One line dresses a whole [Abgin](https://github.com/abginlabs/abgin) app for a d
 takes it off again. A taste brings three things:
 
 - **A template:** the colors of your app, the corners of its buttons and cards, and its depth.
-- **Pictures:** grass on the cards, a branch under the navbar, a figure on the card that matters most.
+- **Pictures:** grass or snow on the cards, a branch or lights under the navbar, a figure on the card that matters most.
 - **An effect:** something that falls for five seconds, once in a visit, and flies up in a small handful when something
   succeeds.
 
 Your HTML stays as it is, and nothing on the page moves when a taste goes on. Only an empty state grows, for its picture.
 
-The package is new. It has one set, Nowruz, the first day of spring, and four effects of their own: snow, rain, stars
-and petals. Names may still change.
+The package is new. It has two sets, Nowruz, the first day of spring, and Winter, and four effects of their own: snow,
+rain, stars and petals. Names may still change.
 
 ```sh
 npm install @abgin/css @abgin/core @abgin/taste
 ```
 
 ```js
-import "@abgin/taste/nowruz";
+import "@abgin/taste/nowruz"; // or winter
 ```
+
+A page wears one set at a time.
 
 ## Turn it off
 
@@ -44,7 +46,7 @@ it is, and their device remembers it:
 ```html
 <label class="field-inline">
   <input class="toggle" type="checkbox" role="switch" data-taste-switch checked>
-  <span class="field-label">Spring decorations</span>
+  <span class="field-label">Decorations of the season</span>
 </label>
 ```
 
@@ -57,22 +59,24 @@ and your theme is back the moment the template is off.
 
 ## Where the pictures go
 
-| Component | What it gets |
-|---|---|
-| Card | Grass along its top edge, drawn for its width and its corners, as high as the space above it allows. A card with an error or a warning stays plain |
-| Tile, stat, countdown, tab bar, footer | The same grass, smaller |
-| The first card with a main button | A goldfish on its edge, and an apple on the button |
-| Navbar | A branch in blossom below it, and a flower on your app's name |
-| App bar | The branch, as soon as its large title has scrolled away |
-| Hero | A garden at its foot, as large as your words leave room for |
-| Empty state | A table for the new year in place of the icon |
-| Range and toggle | An apple as the handle |
-| Timeline | A blossom on every step that is done, a larger one on today |
-| Rating, page control | Blossoms in place of the stars, and for the page you are on |
-| Spinner, refresh | A blossom that turns |
-| A toast that says something worked, a countdown that ends | A handful of petals, once |
+| Component | In Nowruz | In Winter |
+|---|---|---|
+| Card | Grass along its top edge | Snow that hangs over the edge in soft drops |
+| Tile, stat, countdown, tab bar, footer | The same grass, smaller | The same snow, thinner |
+| The first card with a main button | A goldfish on its edge, and an apple on the button | A robin, and a snowflake |
+| Navbar | A branch in blossom below it, and a flower on your app's name | A string of lights, and a knitted hat on the first letter |
+| App bar | The branch, as soon as its large title has scrolled away | The lights |
+| Hero | A garden at its foot | A village in the snow |
+| Empty state | A table for the new year in place of the icon | A snowman |
+| Range and toggle | An apple as the handle | A snowflake |
+| Timeline | A blossom on every step that is done, a larger one on today | Snowflakes |
+| Rating, page control | Blossoms in place of the stars, and for the page you are on | Snowflakes |
+| Spinner, refresh | A blossom that turns | A snowflake that turns |
+| A toast that says something worked, a countdown that ends | A handful of petals, once | A handful of snow |
 
-Each of the six styles has its own grass. No picture covers a word, takes a click or is read aloud by a screen reader.
+The edge of a card is drawn for its width and its corners, as high as the space above it allows, and it ends before the
+first words inside. A card with an error or a warning stays plain. The picture of a hero is as large as your words leave
+room for. Each of the six styles has its own grass and its own snow. No picture covers a word, takes a click or is read aloud by a screen reader.
 People who ask for less motion get the pictures without the movement, and print and high contrast show none.
 
 It all works with a [class prefix](https://github.com/abginlabs/abgin/blob/main/docs/INSTALLATION.md) too, and on a page
