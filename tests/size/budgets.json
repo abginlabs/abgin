@@ -1205,6 +1205,26 @@
       "what": "Widgets: the scripts of all widgets, with the parent",
       "budget": 3500,
       "accepted": 3303
+    },
+    "taste-set": {
+      "what": "Taste: what the largest set loads at once, with the engine (@abgin/taste/nowruz)",
+      "budget": 16000,
+      "accepted": 15085
+    },
+    "taste-set-pictures": {
+      "what": "Taste: the large pictures of that set, which load only where a page has a place for them",
+      "budget": 12000,
+      "accepted": 11696
+    },
+    "css-taste-set": {
+      "what": "Taste: the stylesheet of the largest set, for a page that wears it from its first frame (@abgin/taste/nowruz.css)",
+      "budget": 4500,
+      "accepted": 4100
+    },
+    "taste-effect": {
+      "what": "Taste: the largest effect of its own, with the engine (@abgin/taste/snow, rain, stars, petals)",
+      "budget": 5000,
+      "accepted": 4762
     }
   }
 }
