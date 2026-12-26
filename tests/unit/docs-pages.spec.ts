@@ -333,10 +333,9 @@ describe("the changelog", () => {
 
   it("finds the new pages, and shows a group that is new as a whole as one", () => {
     const all = new Set(placesOf().filter((id) => id === "chart" || /^(?:widgets?|move)(?:-|$)/.test(id)));
-    expect(addedIn(all, map)).toEqual(["chart", "widgets", "move"]);
+    expect(addedIn(all, map)).toEqual(["chart", "move", "widgets"]);
     all.delete("widget-gauge");
-    const [chart, widgets, number] = addedIn(all, map);
-    expect([chart, widgets, number]).toEqual(["chart", "widgets", "widget-number"]);
+    expect(addedIn(all, map).slice(0, 4)).toEqual(["chart", "move", "widgets", "widget-number"]);
   });
 
   it("knows which page a file belongs to", () => {

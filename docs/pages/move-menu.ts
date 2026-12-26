@@ -1,4 +1,4 @@
-import { area, note } from "./kit/move.ts";
+import { area, board, note } from "./kit/move.ts";
 import type { Page } from "./kit/page.ts";
 
 const item = (action: string, text: string) =>
@@ -12,11 +12,24 @@ ${items.join("\n")}
 </div>`;
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Menus on objects",
   route: "/docs/move/menu/",
   source: "docs/move/menu.md",
   lead: "A right click on an object opens your menu for it. So does a long press.",
+  tile: {
+    also: "right click long press context",
+    size: "small",
+    html: board([note("Photo", "Lake Tekapo", [0, 0.5, 8.5])]).replace(
+      /<\/div>$/,
+      `  <div class="context-menu menu" style="position: absolute; --ab-context-menu-min-size: 0; inset: 4.75rem auto auto 5.5rem; inline-size: 9rem">
+    <button class="menu-item">Bring to front</button>
+    <button class="menu-item">Lock</button>
+    <button class="menu-item">Remove</button>
+  </div>
+</div>`,
+    ),
+  },
   sheets: ["move/move", "context-menu"],
   samples: [
     {

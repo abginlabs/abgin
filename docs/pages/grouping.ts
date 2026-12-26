@@ -9,13 +9,57 @@ const gaps = [
 ] as const;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Spacing",
   route: "/docs/styling/grouping/",
   source: "docs/GROUPING.md",
-  lead: "Five gaps with a name. Leave more space between groups than inside them, and people see what belongs together.",
+  lead: "Abgin works out the space for you. Five gaps have a name, and they all follow when you change the density or the corners.",
   sheets: ["stack", "list"],
   samples: [
+    {
+      title: "How it thinks",
+      note: "The gaps are no fixed numbers. Move a slider, and each one finds its new place.",
+      wide: true,
+      code: `<form class="card" data-density="regular" style="
+  [[--ab-density: 0]];
+  [[--ab-gap-scale: 1]];
+  [[--ab-card-radius: 16px]];
+">
+  <div class="card-body">
+    <h3 class="card-title">Two nights by the lake</h3>
+    <p>Breakfast is on us.</p>
+    <div class="field">
+      <label class="field-label" for="guest">Your name</label>
+      <input class="input" id="guest" autocomplete="name" />
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-primary">Book it</button>
+      <button class="btn">Ask first</button>
+    </div>
+  </div>
+</form>`,
+      live: `<div class="docs-measured">
+  <form class="card" data-density="regular" data-tuned>
+    <div class="card-body">
+      <h3 class="card-title">Two nights by the lake</h3>
+      <p>Breakfast is on us.</p>
+      <div class="field">
+        <label class="field-label" for="guest">Your name</label>
+        <input class="input" id="guest" autocomplete="name" />
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary">Book it</button>
+        <button class="btn">Ask first</button>
+      </div>
+    </div>
+  </form>
+</div>`,
+      knobs: [
+        { label: "Density", property: "--ab-density", min: -1, max: 1, step: 0.1, value: 0 },
+        { label: "Gaps", property: "--ab-gap-scale", min: 0.5, max: 2, step: 0.05, value: 1 },
+        { label: "Corners", property: "--ab-card-radius", min: 0, max: 40, step: 1, value: 16, unit: "px" },
+      ],
+    },
     {
       title: "Basic",
       formerly: ["leave-more-space-between-groups-than-inside-them"],
@@ -55,6 +99,21 @@ export const page: Page = {
           ([name, label]) => `<span>${label}</span><div style="gap: var(--ab-gap-${name})"><i></i><i></i><i></i></div>`,
         )
         .join("")}</div>`,
+    },
+    {
+      title: "Room at the corners",
+      note: "A round corner cuts into a card. So the rounder it is, the further the words move in, by 65% of the radius.",
+      columns: true,
+      code: ["8px", "40px"]
+        .map(
+          (radius) => `<div class="card" style="[[--ab-card-radius: ${radius}]]">
+  <div class="card-body">
+    <h3 class="card-title">Lakeside cabin</h3>
+    <p>Two nights for two.</p>
+  </div>
+</div>`,
+        )
+        .join("\n"),
     },
     {
       title: "Compact and roomy",
@@ -102,8 +161,22 @@ export const page: Page = {
     ["--ab-gap-scale", "Makes all five bigger or smaller, such as 1.25."],
     ["--ab-space", "The unit they are made of, 4 px."],
     ["data-density", "compact, regular or roomy, on any element."],
+    ["--ab-density", "The same as a number, from -1 to 1."],
+    ["--ab-corner-room", "How much of its radius a card keeps free inside, 0.65."],
+    ["--ab-corner-max", "The roundest a card or a dialog gets, 2.5rem."],
   ],
   rows: [
+    {
+      title: "The rules it follows",
+      points: [
+        "Two groups stand at least twice as far apart as the things inside them.",
+        "A title and the text right under it are one group, so they stand half as far apart as the rest of the card.",
+        "The density moves the gaps, the buttons and the fields together, so a compact page keeps its groups.",
+        "Cards, dialogs, sheets and lists make room for their own corners.",
+        "Menus and small tables do the opposite. Their rows stay where they are, and the corners get less round.",
+        "It is all CSS. No script measures anything, and a value you set yourself always wins.",
+      ],
+    },
     {
       title: "Check your page",
       points: [

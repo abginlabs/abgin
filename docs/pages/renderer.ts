@@ -4,8 +4,12 @@ import type { Page } from "./kit/page.ts";
 const lens =
   "--ab-optics-blur: 1px; --ab-optics-tint: 0.35; --ab-optics-bevel: 28px; --ab-optics-thickness: 34px; --ab-optics-dispersion: 0.5";
 
+// A clear lens without words. Black or white as its text color lets the engine leave the colors of the film alone.
+const crystal =
+  "color: light-dark(oklch(0% 0 0), oklch(100% 0 0)); --ab-material-adaptivity: 0; --ab-material-saturation: 1; --ab-optics-blur: 0px; --ab-optics-tint: 0; --ab-optics-ior: 1.5; --ab-optics-bevel: 64px; --ab-optics-thickness: 30px; --ab-optics-max-shift: 64px; --ab-optics-lens: 0.9; --ab-optics-dispersion: 0.6; --ab-optics-specular: 0.9";
+
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Glass engine",
   route: "/docs/glass/renderer/",
   source: "packages/glass/README.md",
@@ -39,6 +43,16 @@ export const page: Page = {
       live: `<div class="card" data-surface="overlay" data-quality="ultra" data-glass-drag data-size="large" style="${lens}">
   <div class="card-body">Drag me</div>
 </div>`,
+    },
+    {
+      title: "Over a video",
+      note: "It bends every frame, with nothing to set up. Drag the glass, and it springs back.",
+      photo: "waves",
+      code: `<div data-style="glass">
+  <video src="waves.mp4" autoplay muted loop playsinline [[data-backdrop-source]]></video>
+  <div class="card" [[data-surface="overlay"]] data-quality="ultra" data-glass-shape="circle" data-glass-drag></div>
+</div>`,
+      live: `<div class="card" data-surface="overlay" data-quality="ultra" data-glass-shape="circle" data-glass-drag style="inline-size: 13rem; block-size: 13rem; border-radius: 50%; ${crystal}"></div>`,
     },
     {
       title: "Lite, balanced, ultra",
@@ -157,8 +171,9 @@ export const page: Page = {
 <button class="btn btn-xl" data-demo="grow-button">Close</button>`,
     },
     {
-      title: "Over something that moves",
-      note: "A video works by itself. After drawing on a canvas, tell the engine.",
+      title: "Over a canvas",
+      formerly: ["over-something-that-moves"],
+      note: "After you draw on it, tell the engine.",
       photo: "garden",
       code: `<div data-style="glass">
   <canvas width="1140" height="420" [[data-backdrop-source]]></canvas>

@@ -30,3 +30,9 @@ export const area = (name: string, height: number, attributes: string, objects: 
   `<div class="move-area"${attributes && " " + attributes} aria-label="${name}" style="block-size: ${String(height)}rem">
 ${objects.join("\n")}
 </div>`;
+
+/** The small desk of a tile, on the page of all components. */
+export const board = (objects: readonly string[]) =>
+  `<div class="move-area" aria-label="Desk" style="inline-size: 14.5rem; block-size: 12.5rem">
+${objects.join("\n")}
+</div>`;

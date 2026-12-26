@@ -1,15 +1,20 @@
-import { area, note } from "./kit/move.ts";
+import { area, board, note } from "./kit/move.ts";
 import type { Page } from "./kit/page.ts";
 
 const size = (name: string, label: string) =>
   `  <button class="btn join-item" [[data-move-size="${name}" data-move-for="frame"]]>${label}</button>`;
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Resize and snap",
   route: "/docs/move/resize/",
   source: "docs/move/resize-and-snap.md",
   lead: "Sides and corners to pull, and lines that help to put things in order.",
+  tile: {
+    also: "size grow stretch corner grid align guide",
+    size: "small",
+    html: board([note("Plan", "Pull a corner.", [0.5, 1.5, 12], " data-move-resize", "block-size: 9rem")]),
+  },
   sheets: ["move/move"],
   samples: [
     {

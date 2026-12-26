@@ -4,11 +4,21 @@ import type { Page } from "./kit/page.ts";
 const cards = [note("Notes", "Call the printer.", [1, 1, 9]), note("To do", "Send the invoice.", [11, 4, 9])];
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Undo and save",
   route: "/docs/move/save/",
   source: "docs/move/history-and-saving.md",
   lead: "Every step can be taken back, and the places stay for the next visit.",
+  tile: {
+    also: "undo redo history layout json store",
+    size: "small",
+    html: `<div class="stack">
+  <div class="join" role="group" aria-label="History">
+    <button class="btn join-item">{{undo.icon}} Undo</button>
+    <button class="btn join-item">Redo</button>
+  </div>
+</div>`,
+  },
   sheets: ["move/move"],
   samples: [
     {

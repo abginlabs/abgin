@@ -1,8 +1,17 @@
+import { board } from "./kit/move.ts";
 import type { Page } from "./kit/page.ts";
 
-const window = (name: string, title: string, text: string, place: string, extra = "", indent = "  ") =>
+const window = (
+  name: string,
+  title: string,
+  text: string,
+  place: string,
+  extra = "",
+  indent = "  ",
+  size = "inline-size: 20rem; block-size: 12rem",
+) =>
   `<section class="card" data-move="${name}" [[data-move-window]] data-move-resize${extra}
-  style="${place}; inline-size: 20rem; block-size: 12rem">
+  style="${place}; ${size}">
   <header class="[[move-window-bar]]" data-move-handle>
     <h3 class="[[move-window-title]]">${title}</h3>
   </header>
@@ -10,6 +19,8 @@ const window = (name: string, title: string, text: string, place: string, extra 
     <p>${text}</p>
   </div>
 </section>`.replace(/^/gm, indent);
+
+const small = "min-inline-size: 0; inline-size: 11rem; block-size: 7rem";
 
 /** The website draws the icons from these. In an app they are where its other icons are. */
 const drawings = `<template data-draw="minus-sign">{{minus}}</template>
@@ -28,11 +39,19 @@ ${window("photos", "Photos", "Twelve pictures of the lake.", "--ab-move-x: 1rem;
 <button class="btn" id="open">Open Photos</button>`;
 
 export const page: Page = {
-  since: "0.5.0",
+  since: "next",
   title: "Windows",
   route: "/docs/move/windows/",
   source: "docs/move/windows.md",
   lead: "Windows inside your page, with a title bar, three buttons and a dock.",
+  tile: {
+    also: "desktop dock title bar minimize maximize close",
+    size: "small",
+    html: board([
+      window("notes", "Notes", "Call the printer.", "--ab-move-x: 0rem; --ab-move-y: 0.5rem", "", "  ", small),
+      window("trip", "Trip", "Friday at 8:40.", "--ab-move-x: 3.5rem; --ab-move-y: 5rem", "", "  ", small),
+    ]),
+  },
   sheets: ["move/move", "move/window"],
   samples: [
     {
