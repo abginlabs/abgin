@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-style="standard" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abgin Taste · Abgin playground</title>
+    <link rel="stylesheet" href="./src/taste-page.css" />
+    <script type="module" src="./src/taste-page.ts"></script>
+  </head>
+  <body>
+    <!-- A try page for @abgin/taste: the app of a small guest house, made of ordinary Abgin components. Nothing in this
+         file knows about a taste; src/taste-page.ts imports one, and the dock at the bottom switches its parts. -->
+    <header class="ts-wrap ts-top">
+      <nav class="navbar" aria-label="Main">
+        <a class="navbar-brand" href="#stay">Plum House</a>
+        <ul class="navbar-items ts-links">
+          <li><a class="navbar-link" href="#stay" aria-current="page">Your stay</a></li>
+          <li><a class="navbar-link" href="#week">This week</a></li>
+          <li><a class="navbar-link" href="#kitchen">Kitchen</a></li>
+        </ul>
+        <div class="navbar-end"><button type="button" class="btn btn-soft btn-sm">Call the house</button></div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero ts-hero" aria-labelledby="hello">
+        <div class="hero-content">
+          <h1 class="hero-title" id="hello">Your room is ready on Friday</h1>
+          <p class="hero-lead">Seven rooms, one long table and a garden that is quiet after ten.</p>
+          <div class="hero-actions"><a class="btn btn-soft btn-lg" href="#week">See your week</a></div>
+        </div>
+      </section>
+
+      <div class="ts-wrap ts-grid">
+        <article class="card" id="stay">
+          <div class="card-body">
+            <div class="ts-head">
+              <h2 class="card-title">The garden room</h2>
+              <span class="badge badge-secondary">3 nights</span>
+            </div>
+            <p>Friday to Monday, three nights, breakfast at the long table.</p>
+            <div class="ts-line">
+              <label for="warm">Room temperature</label><output id="degrees" for="warm">21 °C</output>
+              <input class="range range-primary" type="range" id="warm" min="16" max="26" value="21" />
+            </div>
+            <label class="field-inline"
+              ><input class="toggle toggle-primary" type="checkbox" role="switch" checked /><span class="field-label"
+                >Light the stove before we come</span
+              ></label
+            >
+            <label class="field-inline"
+              ><input class="toggle toggle-primary" type="checkbox" role="switch" /><span class="field-label"
+                >Do not call the room</span
+              ></label
+            >
+            <button type="button" class="btn btn-primary btn-block btn-lg">Confirm arrival</button>
+          </div>
+        </article>
+
+        <article class="card" id="week">
+          <div class="card-body">
+            <h2 class="card-title">This week</h2>
+            <ol class="timeline timeline-primary">
+              <li><time datetime="2027-03-17">Wednesday</time><strong>Room booked</strong></li>
+              <li>
+                <time datetime="2027-03-18">Thursday</time><strong>Shopping for the kitchen</strong>
+                <p>Tell us what you don't eat.</p>
+              </li>
+              <li aria-current="time">
+                <time datetime="2027-03-19">Friday</time><strong>You arrive</strong>
+                <p>The key is in the blue box.</p>
+              </li>
+              <li><time datetime="2027-03-22">Monday</time><strong>Late breakfast, then home</strong></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card" id="letters">
+          <div class="card-body">
+            <div class="empty-state">
+              <span class="empty-state-icon" data-icon="mail-01" aria-hidden="true"></span>
+              <h2 class="empty-state-title">No letters yet</h2>
+              <p>Notes from the house arrive here.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card ts-wide" id="kitchen">
+          <div class="card-body">
+            <h2 class="card-title">What you ordered</h2>
+            <div class="table-scroll" role="region" aria-label="Orders" tabindex="0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">From the kitchen</th>
+                    <th scope="col">Day</th>
+                    <th scope="col">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Lentil soup, for three</th>
+                    <td>Friday</td>
+                    <td>18.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bread and butter</th>
+                    <td>Every day</td>
+                    <td>9.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pot of tea</th>
+                    <td>Saturday</td>
+                    <td>4.50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <form class="ts-order">
+              <div class="field">
+                <label class="field-label" for="wish">Anything else from the kitchen?</label
+                ><input class="input" id="wish" name="wish" placeholder="Oat milk, a second pot" />
+              </div>
+              <button type="submit" class="btn btn-secondary">Add to order</button>
+              <button type="button" class="btn btn-outline">See the menu</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="card" id="bill">
+          <div class="card-body">
+            <h2 class="card-title">Your bill</h2>
+            <p>Three nights and breakfast come to 342.00.</p>
+            <div class="alert alert-error" role="alert"><span>The last payment did not go through.</span></div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-soft btn-error btn-sm">Cancel the stay</button>
+              <button type="button" class="btn btn-sm">Pay again</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <aside class="ts-dock" data-taste="off" aria-label="Try the taste">
+      <label class="field-inline"
+        ><input class="toggle toggle-sm" type="checkbox" role="switch" id="taste" checked /><span class="field-label"
+          >Nowruz</span
+        ></label
+      >
+      <label class="field-inline"
+        ><input class="toggle toggle-sm" type="checkbox" role="switch" id="template" checked /><span class="field-label"
+          >Template</span
+        ></label
+      >
+      <label class="field-inline"
+        ><input class="toggle toggle-sm" type="checkbox" role="switch" id="effect" checked /><span class="field-label"
+          >Effect</span
+        ></label
+      >
+      <button type="button" class="btn btn-sm btn-soft" id="play">Play the blossoms</button>
+      <span class="ts-look">
+        <select class="select select-sm" id="style" aria-label="Style">
+          <option value="standard">Standard</option>
+          <option value="glass">Glass</option>
+          <option value="neumorphism">Neumorphism</option>
+          <option value="clay">Clay</option>
+          <option value="jelly">Jelly</option>
+          <option value="skeuo">Skeuo</option>
+        </select>
+        <select class="select select-sm" id="theme" aria-label="The app's own theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="auto">System</option>
+          <option value="caspian-light">Caspian</option>
+          <option value="caspian-dark">Caspian dark</option>
+        </select>
+        <select class="select select-sm" id="shape" aria-label="Corners">
+          <option value="regular">Corners: regular</option>
+          <option value="square">Square</option>
+          <option value="soft">Soft</option>
+          <option value="round">Round</option>
+        </select>
+      </span>
+    </aside>
+  </body>
+</html>

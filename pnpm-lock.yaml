@@ -301,6 +301,9 @@ importers:
       '@abgin/styles':
         specifier: workspace:*
         version: link:../../packages/styles
+      '@abgin/taste':
+        specifier: workspace:*
+        version: link:../../packages/taste
       '@abgin/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -463,6 +466,22 @@ importers:
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/taste:
+    dependencies:
+      '@abgin/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@abgin/css':
+        specifier: workspace:*
+        version: link:../css
+      lightningcss:
+        specifier: 'catalog:'
+        version: 1.33.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

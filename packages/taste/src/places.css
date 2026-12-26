@@ -1,0 +1,210 @@
+/* The places of a taste: where a picture may stand on Abgin's components. Every taste gets these rules with its own
+   pictures. The build puts the taste's own condition in front of each selector (scripts/build.ts, `placesOf`), and keeps
+   out what lies in a part with data-taste="off". So a selector here names the component and nothing else.
+
+   Nothing here moves a component: a picture stands in a free layer (::before or ::after) and takes no room. The empty
+   state is the exception, because its picture stands where its icon was. No picture catches a click, and none has a name
+   for a screen reader. Print and high contrast show none.
+
+   The edge, the figure, the lead and the scene are measured, so the script of the taste marks them. Everything else works
+   with the stylesheet alone. */
+
+@layer abgin.taste {
+  @media not print {
+    @media (forced-colors: none) {
+      /* Edge: along the top of a card and around its corners, drawn for the size of this one. */
+      [data-taste-edge] {
+        position: relative;
+      }
+      [data-taste-edge]::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: calc(-2rem - var(--ab-private-taste-line, 0px)) calc(-0.875rem - var(--ab-private-taste-line, 0px)) auto;
+        block-size: 6rem;
+        background: var(--ab-private-taste-edge) 0 0 / 100% 100% no-repeat;
+        pointer-events: none;
+        transform-origin: 50% 2.125rem;
+        animation: ab-taste-grow calc(1.1s * var(--ab-motion-scale, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      }
+
+      /* Sitter: one figure on the edge of the card that matters most. */
+      [data-taste-sitter]::after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        inset-block-end: calc(100% - 0.1875rem);
+        inset-inline-end: 1.625rem;
+        inline-size: var(--ab-private-taste-sitter-size, 5.25rem);
+        aspect-ratio: 1;
+        background: var(--ab-taste-sitter) center bottom / contain no-repeat;
+        pointer-events: none;
+        transform-origin: 50% 100%;
+        animation: ab-taste-land calc(0.7s * var(--ab-motion-scale, 1)) calc(0.9s * var(--ab-motion-scale, 1))
+          cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+      }
+
+      /* Lead: on the main button of that card, beside its words, or on its corner when there is no room beside them. */
+      [data-taste-lead] {
+        position: relative;
+      }
+      [data-taste-lead]::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0.8em;
+        margin-block: auto;
+        inline-size: 1.7em;
+        block-size: 1.7em;
+        background: var(--ab-taste-lead) center / contain no-repeat;
+        filter: drop-shadow(0 1px 1px oklch(20% 0 0 / 0.35));
+        pointer-events: none;
+      }
+      [data-taste-lead="corner"]::after {
+        inset-block: -0.85em auto;
+        inset-inline: auto -0.55em;
+        inline-size: 1.6em;
+        block-size: 1.6em;
+        rotate: 12deg;
+      }
+
+      /* Garland: hangs under a bar. */
+      .navbar {
+        position: relative;
+      }
+      .navbar:where(.navbar-sticky) {
+        position: sticky;
+      }
+      .navbar::after {
+        content: "";
+        position: absolute;
+        inset-block-start: calc(100% - 0.1875rem);
+        inset-inline: 0;
+        block-size: 2rem;
+        background: var(--ab-taste-garland) 50% 0 / 15rem 2rem repeat-x;
+        mask-image: linear-gradient(90deg, transparent, oklch(0% 0 0) 0.75rem calc(100% - 0.75rem), transparent);
+        pointer-events: none;
+        animation: ab-taste-hang calc(0.8s * var(--ab-motion-scale, 1)) backwards;
+      }
+
+      /* Hat: over the first letter of the app's name, and never on it. */
+      .navbar-brand {
+        position: relative;
+      }
+      .navbar-brand::before {
+        content: "";
+        position: absolute;
+        inset-block-start: -0.62em;
+        inset-inline-start: -0.92em;
+        inline-size: 1em;
+        block-size: 1em;
+        background: var(--ab-taste-hat) center / contain no-repeat;
+        pointer-events: none;
+      }
+
+      /* Handle: what a person drags or flips. The slider gets the room for it inside its own line, so nothing moves. */
+      .range:not(.range-vertical) {
+        --ab-private-taste-grip: calc(var(--ab-range-size) * 1.5);
+        --ab-private-taste-room: max(
+          0px,
+          (var(--ab-private-taste-grip) - max(var(--ab-range-size), var(--ab-range-target))) / 2
+        );
+
+        block-size: max(var(--ab-private-taste-grip), var(--ab-range-target));
+        margin-block: calc(var(--ab-private-taste-room) * -1);
+      }
+      .range:not(.range-vertical)::-webkit-slider-thumb {
+        inline-size: var(--ab-private-taste-grip);
+        block-size: var(--ab-private-taste-grip);
+        margin-block-start: calc((var(--ab-range-track-size) - var(--ab-private-taste-grip)) / 2);
+        border-radius: 0;
+        background: var(--ab-taste-handle) center / contain no-repeat;
+        box-shadow: none;
+        filter: none;
+      }
+      .range:not(.range-vertical)::-moz-range-thumb {
+        inline-size: var(--ab-private-taste-grip);
+        block-size: var(--ab-private-taste-grip);
+        border-radius: 0;
+        background: var(--ab-taste-handle) center / contain no-repeat;
+        box-shadow: none;
+        filter: none;
+      }
+      /* A switch wears it only while it is on, so on and off stay easy to tell apart. */
+      .toggle:checked:not(.toggle-icons)::before {
+        border: 0;
+        border-image: none;
+        border-radius: 0;
+        background: var(--ab-taste-handle) center / contain no-repeat;
+        box-shadow: none;
+        backdrop-filter: none;
+        filter: none;
+        scale: 1.5;
+      }
+
+      /* Empty place: a picture where the gray icon was. */
+      .empty-state::before {
+        content: "";
+        inline-size: min(100%, 13rem);
+        aspect-ratio: 3 / 2;
+        background: var(--ab-taste-empty) center bottom / contain no-repeat;
+        filter: brightness(calc(1 - 0.16 * var(--ab-private-dark, 0)));
+      }
+      .empty-state > .empty-state-icon {
+        display: none;
+      }
+
+      /* Scene: a small landscape at the foot of a hero, behind its words. */
+      [data-taste-scene] {
+        position: relative;
+        isolation: isolate;
+      }
+      [data-taste-scene]::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: auto 0 0;
+        block-size: var(--ab-private-taste-scene-height);
+        background:
+          var(--ab-private-taste-ground) 0 100% / 100% var(--ab-private-taste-ground-height) no-repeat,
+          var(--ab-taste-scene) var(--ab-private-taste-scene-at) / auto var(--ab-private-taste-scene-size) no-repeat;
+        pointer-events: none;
+        filter: brightness(calc(1 - 0.2 * var(--ab-private-dark, 0)));
+        animation: ab-taste-rise calc(1s * var(--ab-motion-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      }
+
+      /* Air: while something falls, the ground of the page is a layer of its own, and the canvas lies right on it. */
+      [data-taste-air] {
+        isolation: isolate;
+      }
+    }
+  }
+
+  @keyframes ab-taste-grow {
+    from {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+  @keyframes ab-taste-land {
+    from {
+      transform: translateY(-3rem) scale(0.7);
+      opacity: 0;
+    }
+  }
+  @keyframes ab-taste-hang {
+    from {
+      transform: translateY(-0.5rem);
+      opacity: 0;
+    }
+  }
+  @keyframes ab-taste-rise {
+    from {
+      transform: translateY(1.5rem);
+      opacity: 0;
+    }
+  }
+}

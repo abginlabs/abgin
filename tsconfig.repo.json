@@ -25,6 +25,8 @@
       "@abgin/widgets/*": ["./packages/widgets/src/*.ts"],
       "@abgin/move": ["./packages/move/src/index.ts"],
       "@abgin/move/*": ["./packages/move/src/*.ts"],
+      "@abgin/taste": ["./packages/taste/src/index.ts"],
+      "@abgin/taste/nowruz": ["./packages/taste/dist/nowruz.d.ts"],
       // Browser tests only: internal modules of the built package (not package exports).
       "glass-internal/*": ["./packages/glass/src/*.ts"],
       "glass-harness": ["./tests/browser/fixtures/glass-harness.d.ts"]
