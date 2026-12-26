@@ -284,16 +284,21 @@ function styleColumn(column: HTMLElement): void {
   if (own) for (const each of FIELD_LOOKS) column.classList.toggle(`field-${each}`, each === own);
 }
 
-/** A card whose specimen is wider than its column takes the whole row, and if it is still too wide its themes stack. */
+/** A card whose specimen is wider than its column takes the whole row, and if it is still too wide its themes stack. All
+    cards that changed are measured together: one layout of this long page for each step, not one for each card. */
 const fitting = new ResizeObserver((entries) => {
-  for (const entry of entries) fit(entry.target.closest<HTMLElement>(".g-component"));
+  fit(entries.map((entry) => entry.target.closest<HTMLElement>(".g-component")));
 });
-function fit(article: HTMLElement | null): void {
-  if (!article || article.dataset["wide"] === "always") return;
-  const over = (): boolean => [...article.querySelectorAll<HTMLElement>(".g-theme")].some(sticksOut);
-  article.classList.remove("g-wide", "g-stacked");
-  if (over()) article.classList.add("g-wide");
-  if (over()) article.classList.add("g-stacked");
+function fit(articles: readonly (HTMLElement | null)[]): void {
+  const cards = [...new Set(articles)].filter(
+    (card): card is HTMLElement => !!card && card.dataset["wide"] !== "always",
+  );
+  const over = (card: HTMLElement): boolean => [...card.querySelectorAll<HTMLElement>(".g-theme")].some(sticksOut);
+  for (const card of cards) card.classList.remove("g-wide", "g-stacked");
+  const wide = cards.filter(over);
+  for (const card of wide) card.classList.add("g-wide");
+  const stacked = wide.filter(over);
+  for (const card of stacked) card.classList.add("g-stacked");
 }
 
 /**
@@ -348,7 +353,7 @@ function card(c: Component): HTMLElement {
   article.dataset["category"] = c.category;
   // A card is laid out once it comes into view (content-visibility): measured then.
   article.addEventListener("contentvisibilityautostatechange", (event) => {
-    if (!(event as Event & { skipped: boolean }).skipped) fit(article);
+    if (!(event as Event & { skipped: boolean }).skipped) fit([article]);
   });
   article.setAttribute("aria-labelledby", `${c.name}-title`);
   article.tabIndex = -1;
