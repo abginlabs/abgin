@@ -68,6 +68,7 @@
       "default": "./dist/winter.js"
     },
     "./winter.css": "./dist/winter.css",
+    "./tastes.json": "./dist/tastes.json",
     "./package.json": "./package.json"
   },
   "files": [

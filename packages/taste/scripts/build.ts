@@ -6,6 +6,7 @@
 //   <name>/<file>.js   a large picture, which the page loads only when it has a place for it
 //   <name>.css         the same stylesheet with links to the pictures, for a page's own CSS
 //   <name>/<file>.svg  the pictures
+//   tastes.json        what every taste.json says, sets first, for a page that shows the tastes, such as the website's
 // An effect, like snow, is taste.json alone and becomes one small <name>.js.
 //
 // What it checks: every file taste.json names is there and draws nothing but shapes, every color is oklch(), and a
@@ -140,7 +141,8 @@ const AWAY = ':not([data-taste="off"], [data-taste="off"] *)';
  * The template: the theme file's CSS for a page with `data-theme-over="<name>"`, laid over the page's own theme. The app
  * keeps its `data-theme`, so its light and dark switch works as before and nothing is lost when the template goes off. A
  * theme whose name ends in "light" or "dark" says what the page is; any other follows the system, as `auto` does. A part
- * of the page with `light`, `dark` or `auto` takes the template too, and a part with a theme of its own keeps that.
+ * of the page with `light`, `dark` or `auto` takes the template too, unless `data-taste-template="off"` is on it; a part
+ * with a theme of its own keeps that.
  */
 export function templateOf(name: string, theme: ThemeFile, data: TokenData, themes: Record<string, ThemeFile>): string {
   // Rounder corners ask for more room in a list, a menu or a widget, and that would move the page. So only cards get the
@@ -155,10 +157,13 @@ export function templateOf(name: string, theme: ThemeFile, data: TokenData, them
   if (!system) throw new Error(`${name}: the template needs a light and a dark side`);
   const page = `:root[data-theme-over="${name}"]`;
   const own = (mode: "" | "-light" | "-dark"): string => `[data-theme="${name}${mode}"]`;
-  const light = `:is(${page}:not([data-theme$="dark"]), ${page} :is([data-theme="light"], [data-theme="auto"]))`;
-  const dark = `:is(${page}[data-theme$="dark"], ${page} [data-theme="dark"])`;
-  const auto = `:is(${page}:not([data-theme$="light"], [data-theme$="dark"]), ${page} [data-theme="auto"])`;
-  const any = `:is(${page}, ${page} :is([data-theme="light"], [data-theme="dark"], [data-theme="auto"]))`;
+  /** The parts of the page with one of these themes, but not one that keeps its own colors. */
+  const parts = (...modes: readonly string[]): string =>
+    `${page} :is(${modes.map((mode) => `[data-theme="${mode}"]`).join(", ")}):not([data-taste-template="off"])`;
+  const light = `:is(${page}:not([data-theme$="dark"]), ${parts("light", "auto")})`;
+  const dark = `:is(${page}[data-theme$="dark"], ${parts("dark")})`;
+  const auto = `:is(${page}:not([data-theme$="light"], [data-theme$="dark"]), ${parts("auto")})`;
+  const any = `:is(${page}, ${parts("light", "dark", "auto")})`;
   /** Rewrites every selector list; a selector without a new form goes, and a rule with none left goes too. */
   const rewrite = (part: string, forms: Readonly<Record<string, string>>): string =>
     part.replaceAll(/([^{};]+)\{([^{}]*)\}/g, (whole, prelude: string, body: string) => {
@@ -295,11 +300,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const names = readdirSync(TASTES, { withFileTypes: true })
     .filter((one) => one.isDirectory())
     .map(({ name }) => name);
+  // Without this, a file of a taste that is gone would travel with the package for ever. tsc writes its part again.
+  rmSync(DIST, { recursive: true, force: true });
+  rmSync(join(ROOT, "tsconfig.tsbuildinfo"), { force: true });
   mkdirSync(DIST, { recursive: true });
+  const list: TasteFile[] = [];
   for (const name of names) {
     const folder = readFolder(name);
     const problems = problemsOf(name, folder);
     if (problems.length) throw new Error(`@abgin/taste/${name}:\n- ${problems.join("\n- ")}`);
+    list.push(folder.file);
     writeFileSync(join(DIST, `${name}.server.js`), serverOf(folder.file));
     writeFileSync(join(DIST, `${name}.d.ts`), types(folder.file));
     if (folder.file.kind === "effect") {
@@ -312,7 +322,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const inside = sheetOf(folder, places, template, (one) =>
       small.has(one) ? dataUrl(folder.pictures[one] ?? "") : null,
     );
-    rmSync(join(DIST, name), { recursive: true, force: true });
     mkdirSync(join(DIST, name));
     writeFileSync(join(DIST, `${name}.css`), lower(linked, `${name}.css`));
     writeFileSync(join(DIST, `${name}.js`), moduleOf(folder, lower(inside, `${name}.css`, true)));
@@ -322,5 +331,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         writeFileSync(join(DIST, name, file.replace(/\.svg$/, ".js")), `export default ${JSON.stringify(svg)};\n`);
     }
   }
+  list.sort((a, b) => Number(b.kind === "set") - Number(a.kind === "set"));
+  const about = list.map((file) => ({ ...file, template: undefined }));
+  writeFileSync(join(DIST, "tastes.json"), `${JSON.stringify(about, null, 2)}\n`);
   console.log(`@abgin/taste: ${names.join(", ")}.`);
 }

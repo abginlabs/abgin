@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `data-taste-template="off"` works on a part of the page too: next to a `data-theme`, that part keeps its own colors
+  while the rest of the page wears the taste. So one half of a page can show what the other half looks like without it.
+- `@abgin/taste/tastes.json` lists every taste that comes with the package: its name, a sentence about it, its pictures and what
+  falls. A page that shows them all reads it, and a new taste appears there by itself.
+
 ## [0.6.0] - 2026-12-26
 
 One line dresses a whole app for a day or a season. The new package `@abgin/taste` starts with Winter and Nowruz, and

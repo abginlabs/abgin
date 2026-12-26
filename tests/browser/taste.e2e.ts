@@ -415,6 +415,9 @@ for (const style of STYLES)
     expect(await part("dark")).toBe(dark);
     const caspian = await part("caspian");
     expect([light, dark]).not.toContain(caspian);
+    // So does a part that turns the template off.
+    await page.locator("#week").evaluate((el) => (el.dataset["tasteTemplate"] = "off"));
+    expect([light, dark]).not.toContain(await part("light"));
     await root(page, "data-theme", "caspian");
     await root(page, "data-taste-template", "off");
     await expect.poll(() => primary(page)).toBe(caspian);

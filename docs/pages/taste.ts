@@ -1,7 +1,7 @@
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "0.6.0",
+  since: "next",
   title: "Taste",
   route: "/docs/taste/",
   source: "packages/taste/README.md",
@@ -40,6 +40,14 @@ configure({ [[tasteEffect: "off"]] }); // Nothing falls.`,
       title: "Leave a part plain",
       codeOnly: true,
       code: `<section [[data-taste="off"]]>
+  <h2>Pay your invoice</h2>
+</section>`,
+    },
+    {
+      title: "Keep your colors in a part",
+      note: "Name the theme of that part, and the template passes it by.",
+      codeOnly: true,
+      code: `<section data-taste="off" [[data-taste-template="off"]] [[data-theme="light"]]>
   <h2>Pay your invoice</h2>
 </section>`,
     },
@@ -85,7 +93,10 @@ nowruz.[[play]]();`,
   ],
   settings: [
     ["data-taste", "`off` on `<html>` takes everything off, on any other element only its pictures."],
-    ["data-taste-template", "`off` keeps your own theme. The pictures stay."],
+    [
+      "data-taste-template",
+      "`off` keeps your own theme. The pictures stay. It works on a part of the page too, next to its `data-theme`.",
+    ],
     ["data-taste-effect", "`off` lets nothing fall."],
     ["data-taste-switch", "On a button or a checkbox: your visitors turn the taste off and on."],
     ["data-theme-over", "The template that lies over your theme. The script writes it."],
