@@ -1,7 +1,7 @@
 import { imports, indent, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "next",
+  since: "0.6.0",
   name: "nuxt",
   title: "Nuxt",
   source: "examples/README.md",

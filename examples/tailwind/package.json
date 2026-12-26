@@ -10,11 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@abgin/core": "0.5.2",
-    "@abgin/ui": "0.5.2"
+    "@abgin/core": "0.6.0",
+    "@abgin/ui": "0.6.0"
   },
   "devDependencies": {
-    "@abgin/tailwind": "0.5.2",
+    "@abgin/tailwind": "0.6.0",
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
     "vite": "8.3.8"

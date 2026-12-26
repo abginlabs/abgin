@@ -1,7 +1,7 @@
 import { imports, indent, jsx, setupPage } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "next",
+  since: "0.6.0",
   name: "nextjs",
   title: "Next.js",
   source: "examples/README.md",

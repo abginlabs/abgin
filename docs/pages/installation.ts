@@ -3,7 +3,7 @@ import { type Page, versionPlace } from "./kit/page.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.6.0",
   title: "Installation",
   route: "/docs/installation/",
   source: "docs/INSTALLATION.md",

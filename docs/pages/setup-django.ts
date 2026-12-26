@@ -4,7 +4,7 @@ import { setupPage } from "./kit/setup.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page = setupPage({
-  since: "next",
+  since: "0.6.0",
   name: "django",
   title: "Django",
   source: "examples/django/README.md",
