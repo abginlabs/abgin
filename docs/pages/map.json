@@ -137,6 +137,19 @@
       "places": ["command", "context-menu", "drawer", "dropdown", "modal", "popover", "sheet", "tooltip"]
     },
     {
+      "title": "Move",
+      "part": "components",
+      "places": [
+        ["move", "Overview"],
+        "move-areas",
+        "move-resize",
+        ["move-menu", "Menus"],
+        ["move-drop", "Folders and areas"],
+        "move-save",
+        "move-windows"
+      ]
+    },
+    {
       "title": "Widgets",
       "part": "components",
       "places": [
@@ -174,19 +187,6 @@
         ["widget-quick-actions", "Quick actions"],
         ["widget-switches", "Switches"],
         ["widget-people", "People"]
-      ]
-    },
-    {
-      "title": "Move",
-      "part": "more",
-      "places": [
-        ["move", "Overview"],
-        "move-areas",
-        "move-resize",
-        ["move-menu", "Menus"],
-        ["move-drop", "Folders and areas"],
-        "move-save",
-        "move-windows"
       ]
     },
     {
