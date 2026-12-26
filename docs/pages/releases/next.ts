@@ -7,7 +7,10 @@ export const release: Release = {
     ["taste", "Turn the template off in one part, and that part keeps its own colors."],
     ["move-windows", "The windows can use your own dock, with your icons and their colors."],
   ],
-  fixed: [["list widget-list", "Rows keep their layout beside Tailwind, which has a `list-item` of its own."]],
+  fixed: [
+    ["list widget-list", "Rows keep their layout beside Tailwind, which has a `list-item` of its own."],
+    ["move-windows", "A list inside a window can be sorted by dragging again."],
+  ],
   renamed: [["list-item", "list-row"]],
   quiet: "knob move",
 };

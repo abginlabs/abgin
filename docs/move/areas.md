@@ -52,7 +52,8 @@ one, Move says its `data-move` name. If it has no tab stop, Move gives it one, a
 ### Handles
 
 With a `data-move-handle` inside, only that part drags the object. The rest is free for reading, selecting text and
-scrolling, and a finger on the handle drags at once, with no wait.
+scrolling, and a finger on the handle drags at once, with no wait. A list in there that people sort with the browser's own
+drag and drop goes on working, and so does anything else with `draggable="true"`.
 
 Links, buttons, fields, `label`, `summary` and editable text keep their own clicks and never start a drag. Put
 `data-move-ignore` on anything else that should do the same.
