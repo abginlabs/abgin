@@ -12,6 +12,11 @@
 - `configure({ taste, tasteTemplate, tasteEffect })` turns all of a taste, its template or its effect off and on again.
   `data-taste-switch` on a button or a checkbox lets the people who visit do it, and their device remembers it.
 
+### Fixed
+
+- Countdown: in Neumorphism, the words under the numbers stand in the soft shadow of their blocks, and in light tinted
+  themes they were too pale to read well there (4.0 to 4.3 to 1). They take more ink now, and reach at least 4.5 to 1.
+
 ## [0.5.2] - 2026-12-26
 
 A small release: glass that a script moves stays glass, and one theme has a new name. Coming from 0.5.1 you update the
