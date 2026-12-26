@@ -27,6 +27,7 @@
       "@abgin/move/*": ["./packages/move/src/*.ts"],
       "@abgin/taste": ["./packages/taste/src/index.ts"],
       "@abgin/taste/nowruz": ["./packages/taste/dist/nowruz.d.ts"],
+      "@abgin/taste/winter": ["./packages/taste/dist/winter.d.ts"],
       "@abgin/taste/petals": ["./packages/taste/dist/petals.d.ts"],
       "@abgin/taste/rain": ["./packages/taste/dist/rain.d.ts"],
       "@abgin/taste/snow": ["./packages/taste/dist/snow.d.ts"],

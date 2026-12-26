@@ -1,25 +1,8 @@
 // An edge that grows: grass with small flowers. The taste gives the colors, the style of the page gives the material:
 // fine blades on soil in Skeuo, soft fingers in Clay, drops of light in Jelly.
 
+import { color, shadowOf, type Color, type Cover, type Shadow, type Tone } from "./cover.ts";
 import { path, short, walk, type Point } from "./shape.ts";
-
-/** A color as `oklch()` takes it: lightness from 0 to 1, chroma, hue. */
-export type Color = readonly [lightness: number, chroma: number, hue: number];
-
-/** How to draw along a line. */
-export interface Look {
-  /** The style's material, by the style's name; one it doesn't know looks like Standard's. */
-  readonly material: string;
-  /** How much of its full height it may take, from 0 to 1: less where something stands close above. */
-  readonly tall: number;
-  /** Numbers from 0 to 1, the same for the same panel. */
-  readonly random: () => number;
-  /** The path below the line, when it is ground to stand on and not the top of a panel. */
-  readonly ground?: string;
-}
-
-/** Draws something along a line, as the inside of an SVG. */
-export type Cover = (line: readonly Point[], look: Look) => string;
 
 export interface Flower {
   readonly petals: Color;
@@ -33,11 +16,9 @@ interface Material {
   readonly long: number;
   /** How deep the turf reaches over the line. */
   readonly turf: number;
-  /** What the material does to the colors: added lightness, a share of the chroma, and how solid they are. */
-  readonly tone: readonly [lighter: number, chroma: number, solid: number];
+  readonly tone: Tone;
   readonly flower: number;
-  /** The shadow: sideways, down, blur, and how strong. */
-  readonly shadow: readonly [number, number, number, number];
+  readonly shadow: Shadow;
   readonly gloss?: number;
   readonly soil?: true;
 }
@@ -104,8 +85,6 @@ const MATERIALS: Readonly<Record<string, Material>> = {
 };
 
 const PETALS = [0, 72, 144, 216, 288];
-const color = ([l, c, h]: Color, [lighter, chroma, solid]: Material["tone"] = [0, 1, 1]): string =>
-  `oklch(${String(Math.round((l + lighter) * 1000) / 10)}% ${(c * chroma).toFixed(3)} ${String(h)}${solid < 1 ? ` / ${String(solid)}` : ""})`;
 
 /** Grass in four greens, from the darkest, at the back, to the lightest. */
 export function plant(greens: readonly [Color, Color, Color, Color], flowers: readonly Flower[]): Cover {
@@ -168,9 +147,8 @@ export function plant(greens: readonly [Color, Color, Color, Color], flowers: re
         bloom += `<path d="M${short(x)} ${short(y)}v${short(-high)}" fill="none" stroke="${green[1] as string}" stroke-width="1.6"/><g transform="translate(${short(x)} ${short(y - high)}) scale(${short((0.85 + random() * 0.25) * size)})"><g fill="${color(one.petals)}">${petals.join("")}</g><circle r="1.7" fill="${color(one.heart)}"/></g>`;
       }
 
-    const [sideways, down, blur, strong] = m.shadow;
     return (
-      `<filter id="f" x="-5%" y="-60%" width="110%" height="260%"><feDropShadow dx="${String(sideways)}" dy="${String(down)}" stdDeviation="${String(blur)}" flood-color="oklch(30% .06 150 / ${String(strong)})"/></filter>` +
+      shadowOf(m.shadow, 150) +
       (ground
         ? // The ground runs out below, so it ends softly on whatever comes after it.
           `<linearGradient id="g" x2="0" y2="1"><stop stop-color="${green[2] as string}"/><stop offset=".3" stop-color="${green[1] as string}"/><stop offset="1" stop-color="${green[1] as string}" stop-opacity="0"/></linearGradient>`

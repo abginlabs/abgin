@@ -780,7 +780,13 @@
           "types": "./dist/stars.d.ts",
           "node": "./dist/stars.server.js",
           "default": "./dist/stars.js"
-        }
+        },
+        "./winter": {
+          "types": "./dist/winter.d.ts",
+          "node": "./dist/winter.server.js",
+          "default": "./dist/winter.js"
+        },
+        "./winter.css": "./dist/winter.css"
       },
       "declarations": {
         ".": [
@@ -814,6 +820,9 @@
           "default"
         ],
         "./stars": [
+          "default"
+        ],
+        "./winter": [
           "default"
         ]
       }
