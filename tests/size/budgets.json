@@ -231,6 +231,11 @@
       "budget": 3800,
       "accepted": 3627
     },
+    "js-dock": {
+      "what": "One behavior with its runtime: dock",
+      "budget": 3700,
+      "accepted": 3496
+    },
     "js-smooth-scroll": {
       "what": "One behavior with its runtime: smooth-scroll",
       "budget": 3900,
@@ -430,6 +435,11 @@
       "what": "Optional component CSS: compare (increment)",
       "budget": 1400,
       "accepted": 1323
+    },
+    "css-dock": {
+      "what": "Optional component CSS: dock (increment)",
+      "budget": 1150,
+      "accepted": 1072
     },
     "css-glass-command": {
       "what": "Optional glass rules: command palette (increment)",
@@ -943,8 +953,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 48300,
-      "accepted": 47398
+      "budget": 49400,
+      "accepted": 48525
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
@@ -1143,8 +1153,8 @@
     },
     "tailwind-all-clay": {
       "what": "Tailwind plugin: every class, the Clay style on",
-      "budget": 35700,
-      "accepted": 35643
+      "budget": 35800,
+      "accepted": 35723
     },
     "js-move": {
       "what": "Move: the engine, with what it takes from @abgin/core and @abgin/ui (@abgin/move)",
@@ -1188,8 +1198,8 @@
     },
     "js-move-window": {
       "what": "Move: what the window part adds to the engine, with all it exports (@abgin/move/window)",
-      "budget": 5800,
-      "accepted": 5761
+      "budget": 6150,
+      "accepted": 6040
     },
     "css-move": {
       "what": "Move: the CSS of areas and objects (@abgin/move/move.css)",
@@ -1203,8 +1213,8 @@
     },
     "move-all": {
       "what": "Move: every part and both stylesheets, JavaScript and CSS",
-      "budget": 31000,
-      "accepted": 30969
+      "budget": 31500,
+      "accepted": 31205
     },
     "css-widgets-base": {
       "what": "Widgets: the parent stylesheet every widget needs (@abgin/widgets/base.css)",

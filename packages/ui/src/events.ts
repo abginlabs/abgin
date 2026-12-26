@@ -12,6 +12,7 @@ import type { OptionsDetail } from "./combobox-parts.ts";
 import type { CountdownEndDetail } from "./countdown.ts";
 import type { ColumnsDetail, RowsDetail } from "./data-table-parts.ts";
 import type { ExpandDetail, SelectDetail } from "./data-table.ts";
+import type { DockDetail } from "./dock.ts";
 import type { ValueDetail } from "./input-format.ts";
 import type { RefreshDetail } from "./refresh.ts";
 import type { ScreenDetail } from "./screen.ts";
@@ -47,6 +48,8 @@ export interface AbginEventMap {
   "abgin:confirm": CustomEvent<ConfirmDetail>;
   /** A countdown reached zero, at once if the moment had passed. Sent on the countdown. */
   "abgin:countdown-end": CustomEvent<CountdownEndDetail>;
+  /** Someone pressed an app in a dock. Sent on its icon. */
+  "abgin:dock": CustomEvent<DockDetail>;
   /** A row of a data table opened or closed its details. Sent on the table. */
   "abgin:expand": CustomEvent<ExpandDetail>;
   /** A combobox wants options for what was typed. Sent on the combobox. */

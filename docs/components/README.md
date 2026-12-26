@@ -107,6 +107,7 @@ is `@abgin/css/components.json`.
 | [Data table](data-table.md) | `data-table` | `@abgin/css/components/data-table.css`, and `@abgin/ui/data-table` to sort, choose, search, and page |
 | [Date field](date-field.md) | `date-field` | `@abgin/css/components/date-field.css`, `@abgin/styles/glass/date-field.css`, and `@abgin/ui/date-field` for a calendar or a list of times beside the field |
 | [Display text](display-text.md) | `display-text` | `@abgin/css/components/display-text.css`, `@abgin/styles/glass/display-text.css` |
+| [Dock](dock.md) | `dock`, with `toolbar` | `@abgin/css/components/dock.css`, `@abgin/ui/toolbar` for the arrow keys, and `@abgin/ui/dock` for the wave |
 | [Empty state](empty-state.md) | `empty-state` | `@abgin/css/components/empty-state.css` |
 | [Floating action button](fab.md) | `fab` | `@abgin/css/components/fab.css` |
 | [FAB openings](fab-openings.md) | `fab-quarter`, `fab-half`, `fab-row`, `fab-morph` | `@abgin/css/components/fab-openings.css` |

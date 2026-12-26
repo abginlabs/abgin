@@ -22,6 +22,7 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/chip-filter` | Brings the whole chosen chip of a row of filters into view, where Safari leaves it partly cut off | a `chip-filter` row |
 | `@abgin/ui/chart` | Draws the numbers of `data-values` as bars, a line, a split bar or a heat grid, with a scale of round numbers, and moves them when they change. `setChart(chart, values, labels)` gives it new ones, and `linePath(values)` is the line as an SVG path, for a server | a `chart` element |
 | `@abgin/ui/countdown` | Counts down to `data-countdown-to` every second, rolls the digits, writes the numbers in words, and sends `abgin:countdown-end` at zero | a `countdown` element |
+| `@abgin/ui/dock` | Grows the icon under the pointer or the focus and the ones beside it, makes the icons smaller where there is little room, and sends `abgin:dock` when one is pressed | a `dock` toolbar |
 | `@abgin/ui/smooth-scroll` | Makes one movement of the steps of a mouse wheel, with [five ways to stop](../../docs/SMOOTH_SCROLL.md), and `smoothScrollTo(id)` | `<html>` or a box that scrolls, with `data-smooth-scroll` |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 

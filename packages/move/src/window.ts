@@ -254,9 +254,10 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
     /** The room of the zones: the area's, above the dock while it shows. */
     function room(): { bounds: { x0: number; y0: number; x1: number; y1: number }; gap: number } {
       const { bounds, gap } = ctrl.measure();
-      if (dock.hidden || dock.parentElement !== area) return { bounds, gap };
+      const bar = pageDock ?? dock;
+      if (bar.hidden || bar.parentElement !== area) return { bounds, gap };
       const top =
-        (dock.getBoundingClientRect().top - area.getBoundingClientRect().top) / ctrl.room().zoom - area.clientTop;
+        (bar.getBoundingClientRect().top - area.getBoundingClientRect().top) / ctrl.room().zoom - area.clientTop;
       return { bounds: { ...bounds, y1: Math.max(bounds.y0, Math.min(bounds.y1, top - gap)) }, gap };
     }
 
@@ -617,8 +618,13 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       show,
     });
 
-    // ---- The dock: a toolbar of the windows, over the bottom of the area; a window in a zone stays above it.
+    // ---- The dock: a toolbar of the windows, over the bottom of the area; a window in a zone stays above it. With
+    // data-move-dock="apps" on the area it is the page's own dock with that id (@abgin/ui/dock): each of its icons
+    // stands for the window whose name is its value, and stays when that window closes.
 
+    const pageDock = doc.getElementById(area.dataset["moveDock"] ?? "");
+    /** Icons this part added to the page's dock, for windows that have none there. */
+    const added = new Set<HTMLElement>();
     const dock = doc.createElement("div");
     dock.className = classOf(area, "toolbar move-dock");
     dock.setAttribute("role", "toolbar");
@@ -638,12 +644,67 @@ export const moveWindows: Behavior = /* @__PURE__ */ defineBehavior({
       glides.clear();
     });
 
+    const pageItems = (): HTMLButtonElement[] =>
+      pageDock ? [...pageDock.querySelectorAll<HTMLButtonElement>(`button.${classOf(area, "dock-item")}`)] : [];
     const dockButtonOf = (win: HTMLElement): HTMLButtonElement | null =>
+      pageItems().find((b) => b.value === win.dataset["move"]) ??
       [...dock.querySelectorAll<HTMLButtonElement>("button")].find(
         (b) => b.dataset["moveFor"] === win.dataset["move"],
-      ) ?? null;
+      ) ??
+      null;
+
+    /** Marks the open windows and the one in front on the page's dock. */
+    function updatePageDock(page: HTMLElement): void {
+      const list = windows();
+      for (const win of list) {
+        const name = win.dataset["move"] ?? "";
+        if (pageItems().some((b) => b.value === name)) continue;
+        const b = doc.createElement("button");
+        b.type = "button";
+        b.value = name;
+        b.className = classOf(area, "btn dock-item");
+        const icon = win.querySelector(`.${classOf(area, "move-window-icon")}`);
+        b.append(icon ? icon.cloneNode(true) : (titleOf(win)[0] ?? ""));
+        const label = doc.createElement("span");
+        label.className = classOf(area, "dock-label");
+        label.textContent = titleOf(win);
+        b.append(label);
+        added.add(b);
+        page.append(b);
+      }
+      for (const b of pageItems()) {
+        const win = list.find((w) => w.dataset["move"] === b.value);
+        if (!win && added.delete(b)) {
+          b.remove();
+          continue;
+        }
+        const minimized = win?.hasAttribute("data-move-minimized") ?? false;
+        b.toggleAttribute("data-running", win !== undefined);
+        if (win && win === active && !minimized) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+        if (minimized) b.setAttribute("aria-description", say(area).dockMinimized);
+        else b.removeAttribute("aria-description");
+      }
+    }
+    if (pageDock) {
+      scope.listen(pageDock, "click", (event) => {
+        const b = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button") : null;
+        const win = windows().find((w) => w.dataset["move"] === b?.value);
+        // The second press of a double click means the same window, so it doesn't send it away again.
+        if (!win || win.inert || (event as MouseEvent).detail > 1) return;
+        if (win.hasAttribute("data-move-minimized") || win !== active) show(win);
+        else minimize(win);
+      });
+      scope.onDispose(() => {
+        for (const b of added) b.remove();
+      });
+    }
 
     function updateDock(): void {
+      if (pageDock) {
+        updatePageDock(pageDock);
+        return;
+      }
       // A page that empties the area takes the dock too: it comes back, and it comes last, so Tab goes through the
       // windows first. One that holds the focus stays where it is.
       if (dock.parentElement !== area || (area.lastElementChild !== dock && !dock.contains(doc.activeElement)))

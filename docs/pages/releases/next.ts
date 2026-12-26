@@ -2,7 +2,10 @@ import type { Release } from "../kit/release.ts";
 
 export const release: Release = {
   date: "next",
-  lead: "A page that scrolls smoothly and stops as you like, and a line between two versions.",
-  improved: [["taste", "Turn the template off in one part, and that part keeps its own colors."]],
-  quiet: "knob",
+  lead: "A dock for your apps, a page that scrolls smoothly, and a line between two versions.",
+  improved: [
+    ["taste", "Turn the template off in one part, and that part keeps its own colors."],
+    ["move-windows", "The windows can use your own dock, with your icons and their colors."],
+  ],
+  quiet: "knob move",
 };

@@ -123,6 +123,7 @@
       "places": [
         "appbar",
         "breadcrumbs",
+        "dock",
         "look-switch",
         "navbar-mega",
         "menu",

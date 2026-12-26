@@ -282,6 +282,7 @@ fail when a component has neither the classes nor a reason.
 | data-table | Yes | The table inside has the sizes, from table-xs to table-xl. |
 | date-field | The field takes the colors of an input, such as input-primary, and the calendar its own. | The field takes the sizes of an input, such as input-sm. The panel has one size, like a menu. |
 | divider | Yes | A divider is a line. Its thickness and spacing come from tokens. |
+| dock | Each app has its own color: its icon is a button, and btn-primary and the others color it. | Yes |
 | drawer | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | dropdown | An overlay has no semantic color of its own. Its content carries the color. | Yes |
 | fab | It is a button: btn-primary and the other button colors give it its color. | It is a button: btn-lg and btn-xl give it its size, and btn-circle its round shape. |
@@ -340,7 +341,8 @@ An area has one main action, and it is the only button there filled with a color
    people stop and read before they delete, and nothing invites the press.
 3. The other actions are quiet: `btn`, `btn-ghost`, or a color with `btn-soft` or `btn-outline`.
 4. A bar at the top of a page doesn't compete with the page: when it repeats the main action, it uses `btn-soft`.
-5. Actions behind a swiped row are the exception. Each has its color, since the color says which is which.
+5. Actions behind a swiped row and the icons of a dock are the exception. Each has its color, since the color says
+   which is which.
 6. A button inside another component is a `btn` too, so it takes every style and every feature of the button; the
    component only places it and sizes it. A component keeps a look of its own only for what is not a button by role: a
    day of a calendar, a tab, an option of a segmented control, the mark that removes a chip, a row of a tree or a list,
@@ -1054,6 +1056,7 @@ from scratch, or reloads a control because of an error. `tests/browser/form-data
 | Navbar | `navbar`, `navbar-brand`, `navbar-items`, `navbar-link`, `navbar-end`, `navbar-toggle`, `navbar-floating`, `navbar-sticky` | `<nav>` | None | bar; glass group | size | Required |
 | Mega menu | `navbar-mega`, `navbar-mega-panel`, `navbar-mega-group`, `navbar-mega-title`, `navbar-mega-list`, `navbar-mega-link`, `navbar-mega-note` | A `<button popovertarget>` in an item of a navbar, and a popover panel after it with a `<section>` for each group of links | None | none | none | Implemented optional |
 | App bar (iOS navigation bar) | `appbar`, `appbar-title`, `appbar-group`, `appbar-large-title` | `<header>` | Optional (scroll edge, title hand-over) | bar (groups), control (buttons) | none | Implemented optional |
+| App dock | `dock`, `dock-item`, `dock-label`, `dock-tips`, `dock-fixed` | `role="toolbar"` of `<button>`s | Optional (one wave under the pointer and the keyboard, smaller icons where there is little room, a loading state) | none; the toolbar is the bar | size | Implemented optional |
 | Toolbar | `toolbar` | `role="toolbar"` | Required (roving focus) | bar; glass group | size | Required |
 | Tabs | `tabs`, `tabs-list`, `tab`, `tabs-panel`, `tabs-indicator` | `role="tablist"` | Required | bar (tab list) | color, size, variant | Required |
 | Menu | `menu`, `menu-item` | `<ul>` with links or native disclosure. `role="menu"` for commands. | None for navigation. Required with `role="menu"`. | overlay when inside a dropdown | color, size | Required |

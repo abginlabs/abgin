@@ -79,6 +79,7 @@ const OPTIONAL = [
   "data-table",
   "date-field",
   "display-text",
+  "dock",
   "empty-state",
   "fab",
   "fab-openings",
@@ -369,6 +370,7 @@ describe("the component registry (D-88)", () => {
       ["compare", ["button"]],
       ["data-table", ["menu", "skeleton"]],
       ["date-field", ["button", "calendar", "input"]],
+      ["dock", ["button", "toolbar"]],
       ["file-input", ["button", "progress"]],
       ["input-group", ["progress"]],
       ["sidebar", ["tooltip"]],
@@ -690,6 +692,8 @@ describe("component stylesheets", () => {
             : []),
           ...(withSlide.has(name) ? ["lead", "tail", "held"].map((edge) => `--ab-private-${name}-${edge}`) : []),
           ...(name === "screen" ? ["--ab-private-screen-progress"] : []),
+          // Without its script, an icon of a dock grows as a number moves; it does not inherit.
+          ...(name === "dock" ? ["--ab-private-dock-near"] : []),
           ...(name === "meter" ? ["--ab-meter-value"] : []),
           ...(name === "button" ? PART_TOKENS : []),
         ]),
@@ -800,6 +804,8 @@ describe("motion (COMPONENT_STANDARD.md section 5.1)", () => {
     "components/tabs.css": ["inset-block-start", "inset-inline-start", "inline-size", "block-size"],
     // The thumb grows into a lens while you drag it (glass), inside the input, which clips it.
     "components/range.css": ["inline-size", "block-size", "margin-block-start"],
+    // The mark under an icon turns from a dot into a line, in the empty strip below the names.
+    "components/dock.css": ["inline-size"],
     // The knob stretches inside its track while you press it.
     "components/toggle.css": ["inline-size"],
   };

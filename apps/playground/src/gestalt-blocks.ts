@@ -552,6 +552,15 @@ const TOOLBAR = `<div class="toolbar" role="toolbar" aria-label="Formatting">
   <button type="button" class="btn btn-ghost">Undo</button>
 </div>`;
 
+/** A dock: the colors belong to the apps, and a line parts the apps from the trash. */
+const DOCK = `<div class="toolbar dock" role="toolbar" aria-label="Apps">
+  <button type="button" class="btn btn-info dock-item" data-running aria-current="true">${icon("folder")}<span class="dock-label">Files</span></button>
+  <button type="button" class="btn btn-warning dock-item" data-running>${icon("note")}<span class="dock-label">Notes</span></button>
+  <button type="button" class="btn btn-success dock-item">${icon("image")}<span class="dock-label">Photos</span></button>
+  <span role="separator" aria-orientation="vertical"></span>
+  <button type="button" class="btn btn-ghost dock-item">${icon("trash")}<span class="dock-label">Trash</span></button>
+</div>`;
+
 /** Swaps in a toolbar: each button shows one of two icons, with no box around it, and on looks the same as in a
     toolbar of words: the icon changes, the button keeps its size. */
 const swap = (first: string, second: string, cls = "swap"): string =>
@@ -1100,6 +1109,7 @@ export const BLOCKS: readonly Block[] = [
     look: "The toolbars read as buttons without any borders, and a swap shows one icon at a time in the same place. The circles read whole where they overlap.",
     parts: [
       ["Ghost buttons in a toolbar", TOOLBAR],
+      ["Apps in a dock, and the trash behind a line", DOCK],
       ["Swaps in a toolbar", SWAPS],
       ["Circles that overlap", AVATARS],
       ["Two versions of one picture, cut at a line", COMPARE],

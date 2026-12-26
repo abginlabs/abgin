@@ -1,0 +1,19 @@
+{
+  "name": "dock",
+  "base": "dock",
+  "category": "navigation",
+  "native": "a <div role=\"toolbar\"> of <button>s",
+  "optional": true,
+  "parts": ["item", "label"],
+  "modifiers": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "own": ["fixed", "tips"]
+  },
+  "exceptions": {
+    "color": "Each app has its own color: its icon is a button, and btn-primary and the others color it."
+  },
+  "javascript": "optional",
+  "module": "dock",
+  "requires": ["button", "toolbar"],
+  "surfaces": []
+}

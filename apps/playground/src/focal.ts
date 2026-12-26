@@ -4,9 +4,10 @@
 /** The areas people take in at one look. */
 export const AREAS =
   "dialog, .modal-box, .drawer, .sheet, .popover, .dropdown-menu, .card:not(.g-component), .data-table, .toolbar, .navbar, .appbar, .hero, .empty-state, .alert, .toast, form, .screen";
-/** A button filled with a color. Behind a swiped row the color says which action is which, so those don't count. */
+/** A button filled with a color. Behind a swiped row the color says which action is which, and the icons of a dock are
+    the apps' own colors, so those don't count. */
 export const MAIN =
-  ":is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .swipe-actions *)";
+  ":is(.btn-primary, .btn-secondary, .btn-accent, .btn-info, .btn-success, .btn-warning, .btn-error):not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .swipe-actions *, .dock-item)";
 
 export const focalAsked = (): boolean => new URLSearchParams(location.search).get("focal") === "1";
 

@@ -1067,6 +1067,33 @@ ${SCROLL}`,
     html: `<p>Thursday 3 December</p>
 <time class="display-text display-text-xl" datetime="09:41">9:41</time>`,
   },
+  dock: {
+    height: 260,
+    options: ["tips"],
+    hint: "Move the pointer along the bar, or press the arrow keys. A press opens an app.",
+    html: `<div class="toolbar dock" role="toolbar" aria-label="Apps">
+  <button type="button" class="btn btn-info dock-item" value="files" data-running>
+    <span data-icon="folder"></span><span class="dock-label">Files</span>
+  </button>
+  <button type="button" class="btn btn-error dock-item indicator" value="calendar" data-running aria-current="true">
+    <span data-icon="calendar"></span><span class="dock-label">Calendar</span>
+    <span class="indicator-item">2<span class="visually-hidden"> new</span></span>
+  </button>
+  <button type="button" class="btn btn-secondary dock-item" value="radio">
+    <span data-icon="radio"></span><span class="dock-label">Radio</span>
+  </button>
+  <button type="button" class="btn btn-success dock-item" value="video" aria-busy="true">
+    <span data-icon="video"></span><span class="dock-label">Video</span>
+  </button>
+  <button type="button" class="btn btn-neutral dock-item" value="settings">
+    <span data-icon="gear"></span><span class="dock-label">Settings</span>
+  </button>
+  <span role="separator" aria-orientation="vertical"></span>
+  <button type="button" class="btn btn-ghost dock-item" value="trash">
+    <span data-icon="trash"></span><span class="dock-label">Trash</span>
+  </button>
+</div>`,
+  },
   divider: {
     layout: "fill",
     html: `<p>Signed in as Mina</p>
