@@ -45,7 +45,7 @@ and moves `latest` to it like the other packages.
 Set the next version once from the repository root.
 
 ```sh
-pnpm run release:version 0.5.1
+pnpm run release:version 0.5.2
 ```
 
 The command updates all eleven distribution manifests and the exact npm dependency pins in the example projects. It also
@@ -69,7 +69,7 @@ limitations, in the tagged tree. Review the license and attribution, trademark w
    Its name must match the package version with a `v` prefix, for example `v0.1.1`. Verify that the tag resolves to
    the reviewed commit.
 3. In GitHub, create a release for that tag and click **Publish release**. Mark a prerelease as a prerelease in
-   GitHub. Its text is what `node tools/docs-pages.ts notes 0.5.1` prints, with a link to the release notes of the tag.
+   GitHub. Its text is what `node tools/docs-pages.ts notes 0.5.2` prints, with a link to the release notes of the tag.
    [Managing GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 
 ## Verify publication

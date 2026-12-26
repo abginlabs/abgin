@@ -2,7 +2,7 @@ import { area, board, icon } from "./kit/move.ts";
 import type { Page } from "./kit/page.ts";
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.2",
   title: "Folders and other areas",
   route: "/docs/move/drop/",
   source: "docs/move/drop.md",

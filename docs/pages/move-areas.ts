@@ -12,7 +12,7 @@ const rule = (title: string, about: string, attribute: string, name: string, obj
 const icons = [icon("mail", "Mail", [1, 1]), icon("calendar", "Calendar", [9.5, 1]), icon("music", "Music", [1, 9.5])];
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.2",
   title: "When objects meet",
   route: "/docs/move/areas/",
   source: "docs/move/areas.md",

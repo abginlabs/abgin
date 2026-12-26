@@ -12,7 +12,7 @@ ${items.join("\n")}
 </div>`;
 
 export const page: Page = {
-  since: "next",
+  since: "0.5.2",
   title: "Menus on objects",
   route: "/docs/move/menu/",
   source: "docs/move/menu.md",

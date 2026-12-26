@@ -1,5 +1,35 @@
 # Abgin release notes
 
+## 0.5.2
+
+Abgin 0.5.2 is a small release. It mends glass that a page moves by itself, and gives one theme a new name.
+
+### What's new in 0.5.2
+
+- **Glass that moves stays glass.** When a script of your page moved a glass panel in every frame, such as a lens that
+  drifts over a picture, the glass could turn flat on some page loads and stay that way. Now it stays drawn.
+- **Khazar is now Caspian.** The theme with the sea blues has the name most people know the sea by. Its colors, light and
+  dark, are the same.
+- **Documentation you can play with.** The page about spacing has a card that shows its own gaps, with their names and
+  sizes, while you change the density and the corners. The page of the glass engine has a lens you can drag over a video,
+  and Move has its place among the components.
+
+The full list is in the [changelog](../CHANGELOG.md#052---2026-12-26).
+
+### Upgrading to 0.5.2
+
+Update every `@abgin` package to 0.5.2 together. If you use the theme Khazar, search and replace:
+
+| Before | Now |
+|---|---|
+| `data-theme="khazar"` | `data-theme="caspian"` |
+| `data-theme="khazar-dark"` | `data-theme="caspian-dark"` |
+| `@abgin/css/themes/khazar.css` | `@abgin/css/themes/caspian.css` |
+| `@abgin/css/themes/khazar.theme.json` | `@abgin/css/themes/caspian.theme.json` |
+
+The same goes for `"extends": "khazar"` in a theme file of your own, and for a name your app keeps, such as the look a
+person has chosen. The old name does nothing anymore: the page then shows its default colors.
+
 ## 0.5.1
 
 Abgin 0.5.1 makes glass keep up with you while you scroll, gives the widgets more than twice as many designs, and

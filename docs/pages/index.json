@@ -197,7 +197,7 @@
       "first": "0.4.0"
     },
     "grouping": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "011512bac459cd27",
       "first": "0.4.0"
     },
@@ -302,32 +302,32 @@
       "first": "0.5.0"
     },
     "move-areas": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "b801fcc08b49b9e6",
       "first": "0.5.0"
     },
     "move-drop": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "eade2d6070ff5fa2",
       "first": "0.5.0"
     },
     "move-menu": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "6a422a454b9eb471",
       "first": "0.5.0"
     },
     "move-resize": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "85037204f15db1d3",
       "first": "0.5.0"
     },
     "move-save": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "30e6c7a9b891af79",
       "first": "0.5.0"
     },
     "move-windows": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "824362329a1fa266",
       "first": "0.5.0"
     },
@@ -392,7 +392,7 @@
       "first": "0.4.0"
     },
     "renderer": {
-      "since": "next",
+      "since": "0.5.2",
       "hash": "a072483a26874ca3",
       "first": "0.4.0"
     },
