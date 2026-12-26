@@ -1,6 +1,6 @@
 {
   "name": "@abgin/glass",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Optional glass engine for Abgin: loader, surface registry, backdrop sources, scene scheduling, and the WebGL 2 optical backend.",
   "keywords": [
     "abgin",

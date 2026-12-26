@@ -8,15 +8,15 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@abgin/abgin": "0.5.1",
-    "@abgin/core": "0.5.1",
-    "@abgin/css": "0.5.1",
-    "@abgin/glass": "0.5.1",
-    "@abgin/styles": "0.5.1",
-    "@abgin/ui": "0.5.1"
+    "@abgin/abgin": "0.5.2",
+    "@abgin/core": "0.5.2",
+    "@abgin/css": "0.5.2",
+    "@abgin/glass": "0.5.2",
+    "@abgin/styles": "0.5.2",
+    "@abgin/ui": "0.5.2"
   },
   "devDependencies": {
-    "@abgin/tailwind": "0.5.1",
+    "@abgin/tailwind": "0.5.2",
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
