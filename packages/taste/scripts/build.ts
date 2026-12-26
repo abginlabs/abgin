@@ -117,7 +117,13 @@ const AWAY = ':not([data-taste="off"], [data-taste="off"] *)';
  * of the page with `light`, `dark` or `auto` takes the template too, and a part with a theme of its own keeps that.
  */
 export function templateOf(name: string, theme: ThemeFile, data: TokenData, themes: Record<string, ThemeFile>): string {
-  const css = themeFromFile(theme, data, { themes }).replace(/^\/\*[^*]*\*\/\s*/, "");
+  // Rounder corners ask for more room in a list, a menu or a widget, and that would move the page. So only cards get the
+  // template's corner, and only as far as the room they have allows it (docs/GROUPING.md). A widget keeps its own.
+  const { box, ...radius } = theme.radius ?? {};
+  const card =
+    box &&
+    `@layer abgin.taste { :root[data-theme-over="${name}"] .card:not(.widget) { --ab-card-radius: max(var(--ab-radius-container), min(${box} * var(--ab-roundness, 1), var(--ab-space) * 5 / var(--ab-private-corner-room))); } }`;
+  const css = themeFromFile({ ...theme, radius }, data, { themes }).replace(/^\/\*[^*]*\*\/\s*/, "");
   const [, colors = "", system = "", dials = ""] =
     /^([\s\S]*?)(@media \(prefers-color-scheme: dark\) \{[\s\S]*?\n {2}\})([\s\S]*)$/.exec(css) ?? [];
   if (!system) throw new Error(`${name}: the template needs a light and a dark side`);
@@ -144,7 +150,7 @@ export function templateOf(name: string, theme: ThemeFile, data: TokenData, them
     rewrite(system, { [own("")]: auto }) +
     rewrite(dials, { [own("")]: any });
   // The pair of themes a light and dark switch writes stays the app's own.
-  return out.replaceAll(/\s*--ab-private-theme-(?:light|dark): [^;]*;/g, "");
+  return `${out.replaceAll(/\s*--ab-private-theme-(?:light|dark): [^;]*;/g, "")}\n${card ?? ""}`;
 }
 
 /** Splits a selector list at its own commas, not at those inside :is() and :not(). */

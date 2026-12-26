@@ -110,8 +110,12 @@
           (var(--ab-private-taste-grip) - max(var(--ab-range-size), var(--ab-range-target))) / 2
         );
 
-        block-size: max(var(--ab-private-taste-grip), var(--ab-range-target));
+        min-block-size: var(--ab-private-taste-grip);
         margin-block: calc(var(--ab-private-taste-room) * -1);
+      }
+      /* Skeuo's slider is as high as that already, for its marks. */
+      .range:not(.range-vertical):is([data-style="skeuo"] *) {
+        --ab-private-taste-room: 0px;
       }
       .range:not(.range-vertical)::-webkit-slider-thumb {
         inline-size: var(--ab-private-taste-grip);

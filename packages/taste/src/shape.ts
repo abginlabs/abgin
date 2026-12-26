@@ -36,17 +36,18 @@ export function edgeLine(width: number, radius: number, power: number): Point[] 
   ];
 }
 
-/** How high a hill is at `at` of its way, 0 to 1: long and nearly flat on top, and it runs out on both sides. */
-export const hillAt = (at: number): number => 1 - (2 * at - 1) ** 4;
+/** How high a hill is at `at` of its way, 0 to 1. It is flat on top, and falls over `end` of its way on both sides. */
+export const hillAt = (at: number, end: number): number => 1 - (1 - Math.min(1, at / end, (1 - at) / end)) ** 4;
 
-/** A low hill, `high` in the middle. */
-export function hillLine(width: number, high: number): Point[] {
+/** A low hill, `high` on top. */
+export function hillLine(width: number, high: number, end: number): Point[] {
   const steps = Math.max(24, Math.round(width / 12));
   return Array.from({ length: steps + 1 }, (_, i): Point => {
     const at = i / steps;
-    const slope = ((8 * high) / width) * (2 * at - 1) ** 3;
+    const fall = 1 - Math.min(1, at / end, (1 - at) / end);
+    const slope = ((4 * high) / (end * width)) * fall ** 3 * Math.sign(at - 0.5);
     const length = Math.hypot(slope, 1);
-    return [at * width, -high * hillAt(at), slope / length, -1 / length];
+    return [at * width, -high * hillAt(at, end), slope / length, -1 / length];
   });
 }
 
