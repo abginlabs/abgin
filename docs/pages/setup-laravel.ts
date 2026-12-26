@@ -38,19 +38,6 @@ ${tabs}`,
   <p class="field-error" id="email-error">The email field must be a valid email address.</p>
 </div>`,
     },
-    {
-      title: "Livewire",
-      note: "There is nothing to set up. After an update Livewire writes the HTML of the server again, and this keeps the tab people chose.",
-      codeOnly: true,
-      code: `<button class="tab" role="tab" [[wire:ignore.self]] id="open"
-  aria-controls="open-panel" aria-selected="true">Open {{ count($open) }}</button>
-
-<div class="tabs-panel" role="tabpanel" [[wire:ignore.self]] id="open-panel">
-  @foreach ($open as $task)
-    <p wire:key="{{ $task->id }}">{{ $task->name }}</p>
-  @endforeach
-</div>`,
-    },
   ],
   app: `laravel new shop
 cd shop
@@ -62,7 +49,7 @@ composer run dev`,
   },
   points: [
     "You need no PHP package. Abgin is CSS and a little JavaScript, and Vite puts both into your app.",
-    "Menus, dialogs and tabs keep working after a Livewire update and after wire:navigate.",
+    "Livewire needs nothing more. Its guide shows a switch that saves and tabs that stay open.",
     "With Inertia the two files stay the same. The guides for React and Vue show the components.",
     'An app in Persian or Arabic needs dir="rtl" on the html element, and nothing else.',
   ],
