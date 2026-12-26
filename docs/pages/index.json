@@ -443,7 +443,12 @@
     },
     "setup-laravel": {
       "since": "next",
-      "hash": "635bfd598f60732e",
+      "hash": "b171d5a45758062b",
+      "first": "next"
+    },
+    "setup-livewire": {
+      "since": "next",
+      "hash": "c7968d8d7ad24c52",
       "first": "next"
     },
     "setup-nextjs": {

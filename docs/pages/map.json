@@ -21,8 +21,9 @@
       "places": [
         ["setup-laravel", "Laravel"],
         ["setup-react", "React"],
-        ["setup-nextjs", "Next.js"],
         ["setup-vue", "Vue"],
+        ["setup-livewire", "Livewire"],
+        ["setup-nextjs", "Next.js"],
         ["setup-nuxt", "Nuxt"],
         ["setup-svelte", "Svelte"],
         ["setup-angular", "Angular"],
