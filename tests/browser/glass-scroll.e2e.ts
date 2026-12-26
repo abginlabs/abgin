@@ -200,3 +200,44 @@ for (const reduced of [false, true]) {
     expect(fades).toEqual(reduced ? [] : ["a"]);
   });
 }
+
+test("glass that a script moves in every frame stays drawn, also when the script runs after the engine", async ({
+  page,
+}) => {
+  const errors = pageErrors(page);
+  await start(page);
+  const { frames, plain } = await page.evaluate(async () => {
+    const glass = document.getElementById("a")!;
+    // Only the glass moves, not the picture behind it.
+    const box = glass.parentElement!;
+    // Runs after the callbacks of a frame and before its paint, so it sees what people see.
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.cssText = "position: fixed; inset: 0 auto auto 0; block-size: 1px; inline-size: 1px";
+    const seen = { frames: 0, plain: 0 };
+    const paint = new ResizeObserver(() => {
+      const layer = glass.querySelector<HTMLCanvasElement>(":scope > canvas[data-abgin-layer]");
+      seen.frames++;
+      if (!layer || layer.style.visibility === "hidden") seen.plain++;
+    });
+    // The first move makes the engine ask for its frame, and the script asks for its own after that.
+    box.style.translate = "80px 0";
+    await Promise.resolve();
+    await new Promise<void>((resolve) => {
+      let count = 0;
+      const step = (): void => {
+        count++;
+        box.style.translate = `${String(count % 60)}px 0`;
+        probe.style.inlineSize = `${String(1 + (count % 2))}px`;
+        if (count === 1) paint.observe(probe);
+        if (count < 60) requestAnimationFrame(step);
+        else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+    paint.disconnect();
+    return seen;
+  });
+  expect(frames).toBeGreaterThan(40);
+  expect(plain).toBeLessThanOrEqual(2);
+  expect(errors).toEqual([]);
+});

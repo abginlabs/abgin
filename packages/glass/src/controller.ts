@@ -446,6 +446,8 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
   };
   /** When the running pass started. */
   let passTime = 0;
+  /** The frame of the last pass, until a change made after that pass has moved the next one back. */
+  let passFrame: unknown = null;
   /** Changes made while the motion scene updates are drawn by the pass that runs it. */
   let updatingMotion = false;
   let checks = 0;
@@ -591,6 +593,13 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     const g = s.group;
     if (g?.layer && g.members.includes(s)) suspendGroup(g);
     else if (s.shared) share(s, false);
+    // Changed after the pass of this frame: a script that moves the surface in every frame would hide it every time.
+    // Asking for the next frame again puts the pass behind the callbacks that are already waiting for it.
+    if (passFrame !== null && passFrame === doc.timeline.currentTime) {
+      passFrame = null;
+      scheduler.cancel(pass);
+      schedule();
+    }
   }
 
   /** Shows or hides the CSS material of a surface whose material the engine draws (D-76). */
@@ -2132,6 +2141,7 @@ export function createController(options: GlassOptions, hooks: ControllerHooks =
     const chained = consecutive;
     const started = performance.now();
     passTime = started;
+    passFrame = doc.timeline.currentTime;
     counters.passes++;
     updatingMotion = true;
     try {
