@@ -3,7 +3,7 @@ import { type Page, versionPlace } from "./kit/page.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page: Page = {
-  since: "0.4.0",
+  since: "next",
   title: "Installation",
   route: "/docs/installation/",
   source: "docs/INSTALLATION.md",
@@ -19,6 +19,13 @@ cd my-app
 npm install
 npm run dev`,
       more: ["See the templates", "/docs/start/"],
+    },
+    {
+      title: "Your framework",
+      note: "Abgin is CSS and a little script, so it works wherever HTML does. Each guide is one command and two files.",
+      codeOnly: true,
+      frameworks: true,
+      code: "",
     },
     {
       title: "A page you have",

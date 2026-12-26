@@ -26,6 +26,8 @@ export interface Sample {
   picture?: readonly [name: string, about: string];
   /** How much something weighs, measured while the website is built. */
   sizes?: "pages" | "styles" | "scripts";
+  /** A tile for every page `setup-<name>`, in the order of the sidebar. */
+  frameworks?: boolean;
   /** Under the sample stands a button that measures the speed of its glass. */
   deviceTest?: boolean;
   /** Markup for the page alone, when the code needs an app around it, such as a request that takes time. */

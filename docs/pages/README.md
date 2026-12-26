@@ -98,6 +98,12 @@ Then give it a place in `map.json`.
 content and what is special about it. `widget-gauge.ts` is a short one, `widget-countdown.ts` one with a script. A
 widget that is empty until its script runs needs `still`, its picture for the page of all components.
 
+### The guide of a framework
+
+`setup-<name>.ts` calls `setupPage`, which gives every guide the same steps: install, styles, script, see that it works.
+You write what differs, and one or two samples of what only this framework has. Try the code in a new app before you
+finish. The Installation page finds the guide by itself; its place is in the group Frameworks of `map.json`.
+
 ### Rules
 
 - **Minimal.** A page is about its component and nothing else. Leave out what a sample already shows.
@@ -111,8 +117,8 @@ widget that is empty until its script runs needs `still`, its picture for the pa
 - **No background of your own.** The website puts a photo behind glass, and only there. Set `plain` where a photo would
   hide what you show, such as colors.
 - **Colors are `oklch()`, and gaps are the named ones,** as everywhere in Abgin.
-- **Write for people.** Short, plain sentences to “you”. No “simply”, no “powerful”, no praise. React, Vue, Livewire and
-  Figma are coming soon, so don't write code for them.
+- **Write for people.** Short, plain sentences to “you”. No “simply”, no “powerful”, no praise. Code for a
+  framework stands in its guide, `setup-<name>.ts`, and nowhere else.
 - **An icon** is `{{plus}}`, or `{{plus.icon}}` to give it a class. A new one goes into `kit/icons.json`.
 
 ### Samples that do something
