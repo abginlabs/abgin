@@ -33,13 +33,16 @@ export interface TasteFile {
   readonly description: string;
   readonly template?: string;
   readonly edge?: {
-    readonly make: "plant";
+    /** `plant` grows grass in four greens. `pour` lays snow, or anything thick, in the color on top and the one below. */
+    readonly make: "plant" | "pour";
     readonly colors: readonly string[];
     readonly flowers?: readonly { readonly petals: string; readonly heart: string }[];
   };
   readonly sitter?: string;
   readonly garland?: string;
   readonly hat?: string;
+  /** Where the hat goes: beside the first letter of the app's name, over its corner, or right on top of it. */
+  readonly hatOn?: "corner" | "letter";
   readonly handle?: string;
   readonly lead?: string;
   readonly mark?: string;
@@ -114,6 +117,8 @@ export function problemsOf(name: string, { file, template, pictures }: Folder): 
       problems.push(`${color} is more than a screen can show`);
   }
   if (file.edge?.make === "plant" && file.edge.colors.length !== 4) problems.push("edge: grass has four greens");
+  if (file.edge?.make === "pour" && (file.edge.colors.length !== 2 || file.edge.flowers))
+    problems.push("edge: what is poured has two colors, the one on top and the one below, and no flowers");
   if (file.kind === "effect")
     for (const key of Object.keys(file))
       if (!["name", "label", "kind", "description", "air"].includes(key))
@@ -214,6 +219,10 @@ function sheetOf(folder: Folder, places: string, template: string, link: (pictur
     const url = file[place] ? link(file[place]) : null;
     return url ? [`--ab-taste-${place}: ${url};`] : [];
   });
+  // Grass is up in a second. Snow settles, and its drops come last.
+  if (file.edge?.make === "pour") pictures.push("--ab-private-taste-grow: 2.4s;");
+  if (file.hatOn === "letter")
+    pictures.push("--ab-private-taste-hat: auto calc(50% + 0.35em); --ab-private-taste-hat-start: -0.24em;");
   return `${template}\n@layer abgin.taste { :root { --ab-taste: ${file.name}; ${pictures.join(" ")} } }\n${places}`;
 }
 
@@ -239,7 +248,10 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     css && `css: ${JSON.stringify(css)}`,
     file.kind === "set" && "dress",
     file.template && "template: true",
-    file.edge && `edge: plant([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}])`,
+    file.edge &&
+      (file.edge.make === "plant"
+        ? `edge: plant([${file.edge.colors.map(triple).join(", ")}], [${flowers.join(", ")}])`
+        : `edge: pour(${file.edge.colors.map(triple).join(", ")})`),
     file.garland && "garland: true",
     file.sitter && "sitter: true",
     file.lead && "lead: true",
@@ -253,7 +265,7 @@ function moduleOf({ file, pictures }: Folder, css: string): string {
     `// Made by scripts/build.ts from tastes/${file.name}. Importing it puts the taste on.`,
     'import { wear } from "./index.js";',
     file.kind === "set" && 'import { dress } from "./dress.js";',
-    file.edge && 'import { plant } from "./plant.js";',
+    file.edge && `import { ${file.edge.make} } from "./${file.edge.make}.js";`,
     file.air && `import { ${file.air.make} } from "./effects/${file.air.make}.js";`,
     `export default wear({\n  ${parts.join(",\n  ")},\n});`,
     "",
