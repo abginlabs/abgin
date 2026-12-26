@@ -9,6 +9,11 @@
   arrow keys, from side to side or up and down, in both directions of reading, and it steps aside for a button that the
   Tab key reaches under it. The handle is a round button in the material of each style: a drop of glass, a ball of clay,
   a key on a metal rail. `@abgin/ui/compare` moves the line, and `@abgin/ui/auto` finds every compare by itself.
+- [Smooth scroll](docs/SMOOTH_SCROLL.md): `data-smooth-scroll` on the page or on a box makes one movement of the steps
+  of a mouse wheel. It stops in five ways: `glide`, `brake`, `float`, `spring` and `magnet`, which rests at the parts
+  you name by their ids. Speed, length and the smallest step that counts are attributes too. Links to a part move there
+  in the same way, and `smoothScrollTo("garden")` does it from a script. Fingers, touchpads, keys and the scrollbar stay
+  with the browser, and so does everything for people who ask for less motion.
 - `data-taste-template="off"` works on a part of the page too: next to a `data-theme`, that part keeps its own colors
   while the rest of the page wears the taste. With `compare`, one side of the line wears the taste and the other
   doesn't.

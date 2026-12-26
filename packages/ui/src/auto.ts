@@ -30,6 +30,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "file-input": ["file-input-zone", async () => (await import("./file-input.ts")).fileInput],
   "range-pair": ["range-pair", async () => (await import("./range-pair.ts")).rangePair],
   refresh: ["refresh", async () => (await import("./refresh.ts")).refresh],
+  "smooth-scroll": ["[data-smooth-scroll]", async () => (await import("./smooth-scroll.ts")).smoothScroll],
   sidebar: ["sidebar", async () => (await import("./sidebar.ts")).sidebar],
   "input-format": ["input-format", async () => (await import("./input-format.ts")).inputFormat],
   "input-group": ["input-group", async () => (await import("./input-group.ts")).inputGroup],
@@ -179,7 +180,9 @@ export function autoInit(scope: Scope, root: Document | ShadowRoot = document, o
     attributes: true,
     attributeFilter: [
       "class",
-      ...["busy-on-submit", "hold", "press-twice", "theme-switch"].map((name) => `data-${prefix}${name}`),
+      ...["busy-on-submit", "hold", "press-twice", "smooth-scroll", "theme-switch"].map(
+        (name) => `data-${prefix}${name}`,
+      ),
     ],
   });
   // Safari on iPhone shows :active, the press look of every control, only while the page listens for touches.

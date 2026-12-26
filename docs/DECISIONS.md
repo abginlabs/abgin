@@ -1898,6 +1898,23 @@ Deviations from D-33 and their reasons:
 - **Asked for by the maintainer** on 2026-12-26, who chose the name and the first taste, Nowruz, and approved its look.
   Winter is the second.
 
+### D-120 Smooth scroll moves the page's own scroll, and only for a mouse wheel (Accepted, 2026-12-26)
+
+- **Why:** a wheel moves a page in jumps, and a page that tells a story wants one movement that ends in its own way.
+  Many scripts for this hold the page still and move a layer in its place, which breaks sticky parts, finding a word and
+  the scrollbar.
+- **Decision:** `@abgin/ui/smooth-scroll` writes the real scroll position in every frame. It takes only the steps of a
+  mouse wheel. A movement that starts with less than 30 px is a touchpad and stays with the browser, as fingers, keys
+  and the scrollbar do. It is off until an app writes `data-smooth-scroll`, and off with reduced motion.
+- **Five stops,** each two numbers: the seconds until it rests and the damping of its spring. The brake is no spring, but
+  an even speed and a firm stop. An empty attribute takes the calm spring of the style.
+- **The magnet lets go.** It looks for a part only when the hand rests, within two fifths of what one sees, and one
+  step leaves it. `scroll-snap-type: mandatory` would hold people in a part taller than their screen.
+- **`scrollend` comes once.** The browser says it after every frame that a script writes, so the behavior holds those
+  back and sends one at the end.
+- **No outside package:** the springs and the frame loop are those of `@abgin/core/motion`.
+- **Asked for by the maintainer** on 2026-12-26, who tried the five stops and approved them.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

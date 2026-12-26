@@ -231,6 +231,11 @@
       "budget": 3800,
       "accepted": 3627
     },
+    "js-smooth-scroll": {
+      "what": "One behavior with its runtime: smooth-scroll",
+      "budget": 3900,
+      "accepted": 3834
+    },
     "js-chip-filter": {
       "what": "One behavior with its runtime: chip-filter",
       "budget": 1300,
@@ -938,8 +943,8 @@
     },
     "js-behaviors-all": {
       "what": "Every behavior of @abgin/ui, with its runtime",
-      "budget": 45900,
-      "accepted": 45009
+      "budget": 48300,
+      "accepted": 47398
     },
     "js-auto": {
       "what": "@abgin/ui/auto with its runtime (entry chunk)",
