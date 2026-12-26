@@ -1008,6 +1008,10 @@
           "types": "./dist/sidebar.d.ts",
           "default": "./dist/sidebar.js"
         },
+        "./smooth-scroll": {
+          "types": "./dist/smooth-scroll.d.ts",
+          "default": "./dist/smooth-scroll.js"
+        },
         "./status": {
           "types": "./dist/status.d.ts",
           "default": "./dist/status.js"
@@ -1330,6 +1334,15 @@
           "SidebarToggleDetail",
           "setCollapsed",
           "sidebar"
+        ],
+        "./smooth-scroll": [
+          "SCROLL_STOPS",
+          "ScrollMotion",
+          "ScrollStop",
+          "ScrollStopShape",
+          "createScrollMotion",
+          "smoothScroll",
+          "smoothScrollTo"
         ],
         "./status": [
           "STATUS_ATTRIBUTE",

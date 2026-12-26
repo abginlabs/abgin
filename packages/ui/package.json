@@ -200,6 +200,10 @@
       "types": "./dist/range-pair.d.ts",
       "default": "./dist/range-pair.js"
     },
+    "./smooth-scroll": {
+      "types": "./dist/smooth-scroll.d.ts",
+      "default": "./dist/smooth-scroll.js"
+    },
     "./stepper": {
       "types": "./dist/stepper.d.ts",
       "default": "./dist/stepper.js"

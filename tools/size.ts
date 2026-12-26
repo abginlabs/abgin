@@ -422,6 +422,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   "theme-switch": ["theme-switch", "behavior"],
   countdown: ["countdown", "behavior"],
   compare: ["compare", "behavior", "fraction"],
+  "smooth-scroll": ["smooth-scroll", "behavior"],
   chart: ["chart", "behavior", "direction"],
   status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],

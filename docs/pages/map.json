@@ -43,6 +43,7 @@
         ["grouping", "Spacing"],
         "shape",
         "motion",
+        "smooth-scroll",
         ["icons", "Icons"],
         ["background", "Backgrounds"],
         ["renderer", "Glass engine"]
