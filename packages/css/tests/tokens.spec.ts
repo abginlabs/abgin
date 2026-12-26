@@ -157,6 +157,12 @@ describe("prefix transform", () => {
     expect(out).toContain("[data-unrelated]");
   });
 
+  it("prefixes the settings of a taste, and not what the taste writes itself", () => {
+    const out = prefixCss('[data-taste="off"] .card, .card[data-taste-edge] { color: red; }', "ab-");
+    expect(out).toContain('[data-ab-taste="off"] .ab-card');
+    expect(out).toContain(".ab-card[data-taste-edge]");
+  });
+
   it("is idempotent and rejects invalid prefixes", () => {
     const once = prefixCss(".btn { color: red; }", "ab-");
     expect(prefixCss(once, "ab-")).toBe(once);

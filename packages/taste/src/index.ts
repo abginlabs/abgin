@@ -19,6 +19,7 @@ import { createScope, type Scope } from "@abgin/core/lifecycle";
 import { createFrameScheduler } from "@abgin/core/scheduler";
 import { blow, toss, type Effect, type Stage } from "./air.ts";
 import type { Dress, Redraw } from "./dress.ts";
+import { namesOf, rename } from "./names.ts";
 import type { Cover } from "./plant.ts";
 
 export type { Effect, Stage } from "./air.ts";
@@ -109,7 +110,11 @@ export function wear(taste: Taste): Worn {
   const scope = createScope();
   // A page may have the taste's stylesheet already, in its own CSS, so that nothing changes while scripts load.
   const root = document.documentElement;
-  if (css && getComputedStyle(root).getPropertyValue("--ab-taste").trim() !== name) here.sheet(scope).replaceSync(css);
+  if (css && getComputedStyle(root).getPropertyValue("--ab-taste").trim() !== name) {
+    const own = here.sheet(scope);
+    own.replaceSync(css);
+    rename(own.cssRules, namesOf(root));
+  }
   const redraw = taste.dress?.(taste, scope, here.sheet(scope));
   const worn = {
     taste,
@@ -137,7 +142,7 @@ export function wear(taste: Taste): Worn {
  */
 export function restoreTaste(root: HTMLElement = document.documentElement): void {
   try {
-    if (globalThis.localStorage.getItem(TASTE_STORAGE_KEY) === "off") root.setAttribute(OFF, "off");
+    if (globalThis.localStorage.getItem(TASTE_STORAGE_KEY) === "off") root.setAttribute(namesOf(root)(OFF), "off");
   } catch {
     // Blocked storage: nobody's choice is known.
   }
@@ -155,6 +160,13 @@ function remember(on: boolean): void {
 function openPage(doc: Document): Page {
   const root = doc.documentElement;
   const view = doc.defaultView as Window & typeof globalThis;
+  const names = namesOf(root);
+  const [off, template, noEffect, motion] = [OFF, TEMPLATE, EFFECT, "data-motion"].map(names) as [
+    string,
+    string,
+    string,
+    string,
+  ];
   const scope = createScope();
   const frames = createFrameScheduler();
   scope.onDispose(() => {
@@ -172,13 +184,13 @@ function openPage(doc: Document): Page {
   sheet(scope).replaceSync(`@layer abgin.taste{[${AIR}]{isolation:isolate}}`);
   restoreTaste(root);
 
-  const on = (): boolean => root.getAttribute(OFF) !== "off";
-  const free = (element: Element): boolean => !element.closest(`[${OFF}="off"]`);
+  const on = (): boolean => root.getAttribute(off) !== "off";
+  const free = (element: Element): boolean => !element.closest(`[${off}="off"]`);
 
   // ---- The air
   const still = view.matchMedia("(prefers-reduced-motion: reduce)");
   const calm = (): boolean =>
-    still.matches || root.getAttribute("data-motion") === "reduced" || root.getAttribute(EFFECT) === "off" || !on();
+    still.matches || root.getAttribute(motion) === "reduced" || root.getAttribute(noEffect) === "off" || !on();
   const effect = (): Effect | undefined => wearing.get("effect")?.taste.effect ?? wearing.get("set")?.taste.effect;
   let falling: { readonly effect: Effect; readonly stop: () => void } | null = null;
   const bursts = new Set<() => void>();
@@ -191,7 +203,7 @@ function openPage(doc: Document): Page {
     const now = effect();
     if (scope.disposed || !now || calm() || doc.hidden) return;
     falling?.stop();
-    const panels = [...doc.querySelectorAll(LEDGES)].filter(free);
+    const panels = [...doc.querySelectorAll(names(LEDGES))].filter(free);
     const ledges = (): Stage["ledges"] =>
       panels.flatMap((panel) => {
         const { left, right, top, width } = panel.getBoundingClientRect();
@@ -209,6 +221,13 @@ function openPage(doc: Document): Page {
   const celebrate = (part: Element): void => {
     const now = effect();
     if (now && !calm() && !doc.hidden && free(part)) bursts.add(toss(now, part));
+  };
+  /** Waits until a message has come to its place on the screen. */
+  const arrived = async (part: Element): Promise<Element> => {
+    await new Promise((done) => view.requestAnimationFrame(done));
+    const coming = part.getAnimations().filter((one) => Number(one.effect?.getComputedTiming().endTime) < 1000);
+    await Promise.allSettled(coming.map(({ finished }) => finished));
+    return part;
   };
   scope.listen(doc, "abgin:countdown-end", (event) => {
     // Only when it ends in front of people, not on every visit after the day.
@@ -229,8 +248,8 @@ function openPage(doc: Document): Page {
     const one = event.target instanceof view.Element ? event.target.closest(`[${SWITCH}]`) : null;
     if (!one || event.defaultPrevented) return;
     const wanted = one instanceof view.HTMLInputElement ? one.checked : !on();
-    if (wanted) root.removeAttribute(OFF);
-    else root.setAttribute(OFF, "off");
+    if (wanted) root.removeAttribute(off);
+    else root.setAttribute(off, "off");
     remember(wanted);
     show();
     one.dispatchEvent(new CustomEvent<TasteDetail>("abgin:taste", { bubbles: true, detail: { on: wanted } }));
@@ -239,7 +258,7 @@ function openPage(doc: Document): Page {
   // ---- Following the page
   const sync = (): void => {
     const name = [...wearing.values()].find(({ taste }) => taste.template)?.taste.name;
-    if (name && on() && root.getAttribute(TEMPLATE) !== "off") {
+    if (name && on() && root.getAttribute(template) !== "off") {
       if (root.getAttribute(OVER) !== name) root.setAttribute(OVER, name);
     } else root.removeAttribute(OVER);
     if (calm() || (falling && falling.effect !== effect())) stop();
@@ -255,26 +274,22 @@ function openPage(doc: Document): Page {
           if (type === "attributes") {
             if (target !== root) continue;
             sync();
-            again ||= attributeName === OFF || attributeName === EFFECT;
+            again ||= attributeName === off || attributeName === noEffect;
             continue;
           }
           for (const node of addedNodes) {
             if (!(node instanceof view.Element)) continue;
-            if (node.matches(".toast-success") && !seen.has(node)) messages.push(node);
+            if (node.matches(names(".toast-success")) && !seen.has(node)) messages.push(node);
             seen.add(node);
             if (node.matches(`[${SWITCH}]`) || node.querySelector(`[${SWITCH}]`)) show();
           }
         }
-        // A message has its place on the screen in the next frame.
-        if (messages.length)
-          view.requestAnimationFrame(() => {
-            messages.forEach(celebrate);
-          });
+        for (const message of messages) void arrived(message).then(celebrate);
         if (again) play();
         for (const { redraw } of wearing.values()) redraw?.(changes);
       }),
     )
-    .observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: WATCHED });
+    .observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: WATCHED.map(names) });
 
   const start = (): void => {
     show();

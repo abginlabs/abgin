@@ -129,20 +129,21 @@
         pointer-events: none;
       }
 
-      /* Handle: what a person drags or flips. The slider gets the room for it inside its own line, so nothing moves. */
+      /* Handle: what a person drags or flips. The slider gets the room for it inside its own line, so nothing moves.
+         Skeuo's slider has that room already, for its long cap and its marks. */
       .range:not(.range-vertical) {
         --ab-private-taste-grip: calc(var(--ab-range-size) * 1.5);
         --ab-private-taste-room: max(
           0px,
-          (var(--ab-private-taste-grip) - max(var(--ab-range-size), var(--ab-range-target))) / 2
+          (
+              var(--ab-private-taste-grip) -
+                max(var(--ab-range-size), var(--ab-range-target), var(--sk-cap-long, 0px) + 4px)
+            ) /
+            2
         );
 
         min-block-size: var(--ab-private-taste-grip);
         margin-block: calc(var(--ab-private-taste-room) * -1);
-      }
-      /* Skeuo's slider is as high as that already, for its marks. */
-      .range:not(.range-vertical):is([data-style="skeuo"] *) {
-        --ab-private-taste-room: 0px;
       }
       .range:not(.range-vertical)::-webkit-slider-thumb {
         inline-size: var(--ab-private-taste-grip);

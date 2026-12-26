@@ -4,7 +4,9 @@
 
 import type { Scope } from "@abgin/core/lifecycle";
 import { createFrameScheduler } from "@abgin/core/scheduler";
+import { covers } from "./air.ts";
 import type { Picture, Taste } from "./index.ts";
+import { namesOf } from "./names.ts";
 import type { Cover, Look } from "./plant.ts";
 import { cornerPower, edgeLine, hillAt, hillLine, path, seeded, type Point } from "./shape.ts";
 
@@ -40,8 +42,9 @@ const BARS = ".navbar, .appbar";
 const HERO = ".hero:not(.hero-cover)";
 const EMPTY = ".empty-state";
 const MAIN = ".btn-primary:not(:disabled, [aria-disabled='true'], [aria-busy='true'])";
-/** Whatever this measures: a change in one of them, or a new one, asks for a new look. */
-const PARTS = [...EDGES.map(([parts]) => parts), BARS, HERO, EMPTY].join(", ");
+
+/** The four styles that can be baked into a page (docs/STYLES.md, "fixed"), by the names of their own values. */
+const BAKED = { nm: "neumorphism", cl: "clay", jl: "jelly", sk: "skeuo" };
 
 /** The size of a drawing around a panel, in sixteenths of a rem, as places.css has it. */
 const ABOVE = 32;
@@ -63,6 +66,12 @@ export const dress: Dress = (taste, scope, drawn) => {
   const doc = document;
   const root = doc.documentElement;
   const view = doc.defaultView as Window & typeof globalThis;
+  const names = namesOf(root);
+  const off = names(OFF);
+  const styled = names("data-style");
+  const card = names(CARD);
+  /** Whatever this measures: a change in one of them, or a new one, asks for a new look. */
+  const parts = names([...EDGES.map(([one]) => one), BARS, HERO, EMPTY].join(", "));
   const frames = createFrameScheduler();
   scope.onDispose(() => {
     frames.dispose();
@@ -72,9 +81,10 @@ export const dress: Dress = (taste, scope, drawn) => {
   const kinds = new WeakMap<Element, number>();
   let count = 0;
 
-  const free = (element: Element): boolean => !element.closest(`[${OFF}="off"]`);
+  const free = (element: Element): boolean => !element.closest(`[${off}="off"]`);
   const all = (selector: string): HTMLElement[] =>
-    [...doc.querySelectorAll<HTMLElement>(selector)].filter((el) => free(el) && el.offsetWidth > 0);
+    [...doc.querySelectorAll<HTMLElement>(names(selector))].filter((el) => free(el) && el.offsetWidth > 0);
+  const is = (element: Element, selector: string): boolean => element.matches(names(selector));
   const set = (element: Element, name: string, value: string): void => {
     if (element.getAttribute(name) !== value) element.setAttribute(name, value);
   };
@@ -111,22 +121,47 @@ export const dress: Dress = (taste, scope, drawn) => {
 
   // ---- Measuring: everything is read first and written after, so the page is laid out once
 
-  /** The free room above a card, in sixteenths of a rem: up to the next card, or whatever comes before it. */
-  const roomAbove = (card: HTMLElement, box: DOMRect, boxes: readonly DOMRect[], unit: number): number => {
-    let room = Number.POSITIVE_INFINITY;
-    const near = (other: DOMRect): void => {
-      if (other.height > 0 && other.right > box.left && other.left < box.right && other.bottom <= box.top + 1)
-        room = Math.min(room, box.top - other.bottom);
-    };
-    boxes.forEach(near);
-    for (let at: Element | null = card, up = 0; at && up < 4; at = at.parentElement, up++) {
+  /** Whether a part is something to look at itself: a ground, a line, a shadow, or a hero, which has its garden. */
+  const looks = (part: Element): boolean => {
+    const { borderBottomWidth, boxShadow } = view.getComputedStyle(part);
+    return covers(part, view) || number(borderBottomWidth) > 0 || boxShadow !== "none" || is(part, ".hero");
+  };
+  /**
+   * Where the lowest thing ends that people see in a part above a box: words, a picture or a panel. Empty room at the
+   * foot of a part doesn't count. What ends higher than `limit` is too far away to matter, and `limit` is the answer.
+   */
+  const endOf = (part: Element, box: DOMRect, limit: number): number => {
+    const own = part.getBoundingClientRect();
+    const near = own.bottom > limit && own.bottom <= box.top + 1 && own.right > box.left && own.left < box.right;
+    if (!near || !own.height) return limit;
+    if (!part.childElementCount || part instanceof view.SVGElement || hasWords(part) || looks(part)) return own.bottom;
+    return Math.max(limit, ...[...part.children].map((child) => endOf(child, box, limit)));
+  };
+  /** The free room above a part, in sixteenths of a rem and up to `most`: how far away what comes before it ends. */
+  const roomAbove = (
+    part: HTMLElement,
+    box: DOMRect,
+    boxes: readonly DOMRect[],
+    unit: number,
+    most: number,
+  ): number => {
+    const limit = box.top - most * unit;
+    let end = limit;
+    for (const { left, right, bottom } of boxes)
+      if (right > box.left && left < box.right && bottom <= box.top + 1) end = Math.max(end, bottom);
+    for (let at: Element | null = part, up = 0; at && up < 4; at = at.parentElement, up++) {
       // Whatever comes before it, and in a row that wraps what stands in the row above: the word under a number, too.
       for (let before = at.previousElementSibling, n = 0; before && n < 12; before = before.previousElementSibling, n++)
-        near(before.getBoundingClientRect());
+        end = Math.max(end, endOf(before, box, limit));
     }
-    return room / unit;
+    return (box.top - end) / unit;
   };
-  const materialOf = (part: Element): string => part.closest("[data-style]")?.getAttribute("data-style") ?? "standard";
+  /** The style of a page that has only one, baked in, and so says it nowhere. */
+  const baked = (): string => {
+    const values = view.getComputedStyle(root);
+    return Object.entries(BAKED).find(([own]) => values.getPropertyValue(`--${own}-sx`))?.[1] ?? "standard";
+  };
+  const materialOf = (part: Element): string => part.closest(`[${styled}]`)?.getAttribute(styled) ?? baked();
   const drawing = (width: number, height: number, view: string, line: readonly Point[], look: Look): string =>
     dataUrl(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${String(width)}" height="${String(height)}" viewBox="${view}">${(taste.edge as Cover)(line, look)}</svg>`,
@@ -157,8 +192,7 @@ export const dress: Dress = (taste, scope, drawn) => {
   };
 
   const measure = (): void => {
-    if (scope.disposed) return;
-    const shows = root.getAttribute(OFF) !== "off";
+    if (scope.disposed || root.getAttribute(off) === "off") return;
     const unit = number(view.getComputedStyle(root).fontSize) / 16;
     const used = new Set<string>();
     const writes: (() => void)[] = [];
@@ -172,11 +206,9 @@ export const dress: Dress = (taste, scope, drawn) => {
     };
 
     // The edge of every panel.
-    const panels = shows
-      ? EDGES.flatMap(([parts, size, from]) =>
-          (taste.edge || size === 1 ? all(parts) : []).map((part) => ({ part, size, from })),
-        )
-      : [];
+    const panels = EDGES.flatMap(([parts, size, from]) =>
+      (taste.edge || size === 1 ? all(parts) : []).map((part) => ({ part, size, from })),
+    );
     const boxes = panels.map(({ part }) => part.getBoundingClientRect());
     const edged = new Set<Element>();
     let sitter: HTMLElement | undefined;
@@ -186,15 +218,18 @@ export const dress: Dress = (taste, scope, drawn) => {
       const width = Math.round(part.offsetWidth / unit);
       if (width < from) continue;
       const style = view.getComputedStyle(part);
-      const isFooter = part.matches(".footer");
-      const room = isFooter ? 26 : roomAbove(part, box, boxes, unit);
-      if (taste.edge) {
+      const isFooter = is(part, ".footer");
+      // Over the page that scrolls behind it, a tab bar always has room.
+      const full = 26 * size;
+      const room = part.closest(names(".tabbar-dock")) ? full : roomAbove(part, box, boxes, unit, size < 1 ? full : 84);
+      // As tall as there is room for, and none where words, a picture or a panel follow at once.
+      if (taste.edge && room >= full * 0.3) {
         // As the browser draws it: never more than half of the part, and a small corner still bends the grass a little.
         const most = Math.min(width, part.offsetHeight / unit) / 2;
         const least = isFooter ? 0 : 6 * size;
         const radius = Math.round(Math.min(most, Math.max(least, number(style.borderTopLeftRadius) / unit)));
         const power = cornerPower(style.getPropertyValue("corner-top-left-shape"));
-        const tall = Math.round(clamp(0.4, room / (26 * size), 1) * 5) / 5;
+        const tall = Math.round(clamp(0.4, room / full, 1) * 5) / 5;
         const material = materialOf(part);
         const kind = kinds.get(part) ?? count++ % KINDS;
         kinds.set(part, kind);
@@ -218,11 +253,11 @@ export const dress: Dress = (taste, scope, drawn) => {
       }
       // The one figure and the one dressed button, both on a card with a main button.
       if (size < 1 || (sitter && lead)) continue;
-      const main = [...part.querySelectorAll<HTMLElement>(MAIN)].find(free);
+      const main = [...part.querySelectorAll<HTMLElement>(names(MAIN))].find(free);
       if (!main) continue;
       if (taste.sitter && !sitter && room >= 40 && width >= 192) {
         sitter = part;
-        const high = Math.round(Math.min(84, room));
+        const high = Math.round(room);
         mark(part, SITTER, String(high), () => `--ab-private-taste-sitter-size:${String(high / 16)}rem`);
       }
       if (taste.lead && !lead) {
@@ -232,16 +267,16 @@ export const dress: Dress = (taste, scope, drawn) => {
     }
 
     // A bar: as much of the garland as fits over the words below it, or none.
-    const bars = shows && taste.garland ? all(BARS) : [];
+    const bars = taste.garland ? all(BARS) : [];
     for (const bar of bars) {
-      const most = bar.matches(".appbar") ? 24 : 32;
+      const most = is(bar, ".appbar") ? 24 : 32;
       const room = Math.floor((roomBelow(bar, unit) - 2) / 2) * 2;
       const high = room < 12 ? 0 : Math.min(most, room);
       mark(bar, GARLAND, String(high), high ? () => `--ab-private-taste-garland:${String(high / 16)}rem` : undefined);
     }
 
     // The hero: the ground at its foot, and the landscape in the room its words leave.
-    const hero = shows && taste.scene && taste.edge ? all(HERO)[0] : undefined;
+    const hero = taste.scene && taste.edge ? all(HERO)[0] : undefined;
     const scene = hero && sceneOf(hero, unit);
     if (hero && scene) {
       const material = materialOf(hero);
@@ -249,7 +284,7 @@ export const dress: Dress = (taste, scope, drawn) => {
       mark(hero, SCENE, key.join("-"), () => sceneCss(scene, material));
       load(taste.scene?.picture, "scene");
     }
-    if (shows && taste.empty && all(EMPTY).length) load(taste.empty, "empty");
+    if (taste.empty && all(EMPTY).length) load(taste.empty, "empty");
 
     for (const write of writes) write();
     only(EDGE, edged);
@@ -318,8 +353,8 @@ export const dress: Dress = (taste, scope, drawn) => {
     const range = doc.createRange();
     const boxes: DOMRect[] = [];
     const visit = (part: Element): void => {
-      if (part.matches(".hero-content, .hero-actions")) [...part.children].forEach(visit);
-      else if (part.matches(".hero-title, .hero-lead, p, h1, h2, h3")) {
+      if (is(part, ".hero-content, .hero-actions")) [...part.children].forEach(visit);
+      else if (is(part, ".hero-title, .hero-lead, p, h1, h2, h3")) {
         range.selectNodeContents(part);
         boxes.push(...range.getClientRects());
       } else boxes.push(part.getBoundingClientRect());
@@ -373,15 +408,20 @@ export const dress: Dress = (taste, scope, drawn) => {
   };
   const concerns = (node: Node): boolean =>
     node instanceof view.Element &&
-    (node.matches(PARTS) || node.querySelector(PARTS) !== null || node.closest(CARD) !== null);
+    (node.matches(parts) || node.querySelector(parts) !== null || node.closest(card) !== null);
   // A late font or stylesheet moves the words of a hero without changing the size of the hero.
   void doc.fonts.ready.then(redraw);
 
-  scope.onDispose(() => {
+  const clear = (): void => {
     for (const name of [EDGE, GARLAND, SITTER, LEAD, SCENE]) only(name, new Set());
-  });
+    forget(new Set());
+    watch([]);
+  };
+  scope.onDispose(clear);
   return (changes) => {
-    if (
+    // Off is off in the same moment. Only what has to be drawn waits for a frame.
+    if (root.getAttribute(off) === "off") clear();
+    else if (
       !changes ||
       changes.some(
         ({ type, addedNodes, removedNodes }) =>
