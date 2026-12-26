@@ -242,8 +242,8 @@
       "first": "0.4.0"
     },
     "installation": {
-      "since": "0.4.0",
-      "hash": "7d5b63e23a6e9552",
+      "since": "next",
+      "hash": "7c7d3e6f3295aa9f",
       "first": "0.4.0"
     },
     "join": {
@@ -420,6 +420,61 @@
       "since": "0.4.0",
       "hash": "e4c394ae7a6aa583",
       "first": "0.4.0"
+    },
+    "setup-angular": {
+      "since": "next",
+      "hash": "3b0ad5d199c43912",
+      "first": "next"
+    },
+    "setup-astro": {
+      "since": "next",
+      "hash": "fc722ecee5cf96dc",
+      "first": "next"
+    },
+    "setup-django": {
+      "since": "next",
+      "hash": "311855bc11adef5d",
+      "first": "next"
+    },
+    "setup-html": {
+      "since": "next",
+      "hash": "887af1e68a7115fb",
+      "first": "next"
+    },
+    "setup-laravel": {
+      "since": "next",
+      "hash": "635bfd598f60732e",
+      "first": "next"
+    },
+    "setup-nextjs": {
+      "since": "next",
+      "hash": "850e4dd88b113d33",
+      "first": "next"
+    },
+    "setup-nuxt": {
+      "since": "next",
+      "hash": "a852e18e7c98d9db",
+      "first": "next"
+    },
+    "setup-react": {
+      "since": "next",
+      "hash": "7595dcf7f2385d3c",
+      "first": "next"
+    },
+    "setup-svelte": {
+      "since": "next",
+      "hash": "d3da3a0559818550",
+      "first": "next"
+    },
+    "setup-vite": {
+      "since": "next",
+      "hash": "cc0cc52327a0883c",
+      "first": "next"
+    },
+    "setup-vue": {
+      "since": "next",
+      "hash": "8f5636087005b96a",
+      "first": "next"
     },
     "shape": {
       "since": "0.4.0",
