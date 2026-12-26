@@ -5,10 +5,12 @@
 ### Added
 
 - [`@abgin/taste`](packages/taste/README.md), a new package: `import "@abgin/taste/nowruz"` dresses a whole app for the
-  first day of spring. The template changes its colors, pictures grow on cards, the navbar, the hero, the empty state,
-  the main button, sliders and toggles, and blossoms fall for five seconds. It works in all six styles, and names may
-  still change.
+  first day of spring. The template changes its colors, pictures grow on 22 components from the card to the spinner, and
+  petals fall for five seconds and fly up when something succeeds. It works in all six styles, and names may still
+  change.
+- Four effects of their own for any app: `@abgin/taste/snow`, `rain`, `stars` and `petals`.
 - `configure({ taste, tasteTemplate, tasteEffect })` turns all of a taste, its template or its effect off and on again.
+  `data-taste-switch` on a button or a checkbox lets the people who visit do it, and their device remembers it.
 
 ## [0.5.2] - 2026-12-26
 

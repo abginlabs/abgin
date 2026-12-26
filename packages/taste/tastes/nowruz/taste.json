@@ -17,10 +17,12 @@
   "hat": "blossom.svg",
   "handle": "apple.svg",
   "lead": "apple.svg",
+  "mark": "bloom.svg",
+  "turn": "bloom.svg",
   "empty": "table.svg",
   "scene": "garden.svg",
   "air": {
     "make": "petals",
-    "colors": ["oklch(94% 0.05 8)", "oklch(86% 0.09 2)", "oklch(80% 0.12 355)"]
+    "colors": ["oklch(92% 0.04 8)", "oklch(85% 0.085 2)", "oklch(80% 0.12 355)"]
   }
 }
