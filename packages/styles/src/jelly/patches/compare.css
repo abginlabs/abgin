@@ -1,0 +1,19 @@
+/* Compare, Jelly: the line is a thin strand of clear jelly with a wet streak of light along it. The handle is of the
+   firmer jelly, as it lies on a picture. */
+
+@layer abgin.design {
+  [data-style="jelly"] .compare {
+    --ab-compare-line: var(--jl-slab);
+    --ab-compare-line-face: linear-gradient(
+      var(--ab-private-compare-across),
+      oklch(100% 0 0 / 0.2) 15%,
+      oklch(100% 0 0 / 0.85) 32%,
+      oklch(100% 0 0 / 0.05) 60%,
+      oklch(100% 0 0 / 0.45)
+    );
+    --ab-compare-line-size: calc(var(--ab-space) * 1.75);
+  }
+  [data-style="jelly"] .compare-handle {
+    --jl-clear: var(--jl-slab);
+  }
+}

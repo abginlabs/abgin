@@ -1,0 +1,297 @@
+/* Compare: two versions of the same thing on each other, and a line you drag between them. Pictures, or parts of a page
+   that go on working:
+   <div class="compare">
+     <img class="compare-item" src="roof-old.jpg" alt="The old roof" />
+     <img class="compare-item" src="roof-new.jpg" alt="The new roof" />
+     <input class="compare-range" type="range" value="50" aria-label="Show more of the old roof" />
+   </div>
+   The first version shows from the start to the slider's value, the second from there on. The range input
+   holds the value, the keyboard and what a screen reader hears; nobody sees it. @abgin/ui/compare adds the handle, a
+   round button of the page's style, and passes the value on as --ab-compare-at, from 0 to 1.
+   - compare-label, on a badge in a version, puts its name in the lower corner. The line covers it on its way.
+   - compare-vertical lays the line across: the first version above it, the second below.
+   - A handle of your own, such as <span class="btn btn-primary btn-circle compare-handle" aria-hidden="true">, takes
+     the place of the one the script adds. */
+
+@layer abgin.components {
+  .compare {
+    /* Where the line is, from 0 to 1. The script writes it. */
+    --ab-compare-at: 0.5;
+    /* The line and its handle are white on a light page and on a dark one: what lies under them is a picture, and its
+       light doesn't follow the page. */
+    --ab-compare-line: oklch(99% 0.002 255);
+    --ab-compare-ink: oklch(25% 0.02 255);
+    --ab-compare-line-face: none;
+    --ab-compare-line-size: calc(var(--ab-space) * 0.75);
+    --ab-compare-line-shadow: 0 0 calc(var(--ab-space) * 2) oklch(20% 0.02 255 / 0.4);
+    --ab-compare-handle-shadow: 0 calc(var(--ab-space) * 0.5) calc(var(--ab-space) * 3) oklch(20% 0.02 255 / 0.35);
+    --ab-compare-radius: var(--ab-radius-container);
+    /* How wide the strip is that takes hold of the line. */
+    --ab-compare-reach: var(--ab-target-coarse);
+    --ab-compare-handle-size: var(--ab-control-height-lg);
+    /* Across the line, for what a style paints on it. */
+    --ab-private-compare-across: 90deg;
+    /* The handle stops short of the edge, so it is never cut. On its last steps the line goes on alone and fades, and one
+       version shows from edge to edge. */
+    --ab-private-compare-room: calc(var(--ab-compare-handle-size) / 2 + var(--ab-gap-related));
+    --ab-private-compare-first: clamp(0, 1 - var(--ab-compare-at) * 16, 1);
+    --ab-private-compare-last: clamp(0, 1 - (1 - var(--ab-compare-at)) * 16, 1);
+    --ab-private-compare-place: calc(
+      var(--ab-private-compare-room) + var(--ab-compare-at) * (100% - var(--ab-private-compare-room) * 2)
+    );
+    --ab-private-compare-cut: calc(
+      var(--ab-private-compare-place) + var(--ab-private-compare-room) *
+        (var(--ab-private-compare-last) - var(--ab-private-compare-first))
+    );
+    --ab-private-compare-rest: calc(100% - var(--ab-private-compare-cut));
+    /* 1 where a line of text starts on the left, 0 where it starts on the right. */
+    --ab-private-compare-left: calc((1 + var(--ab-direction-sign)) / 2);
+    --ab-private-compare-right: calc((1 - var(--ab-direction-sign)) / 2);
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    /* One cell, so nothing shows of the gap: the script reads the room beside the handle from it. */
+    gap: var(--ab-gap-related);
+    min-inline-size: 0;
+    overflow: clip;
+    border-radius: var(--ab-compare-radius);
+  }
+
+  /* Both versions share one cell. Each is cut at the line, so one with a clear background doesn't show the other, and a
+     press reaches the one you see. */
+  .compare-item {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    margin: 0;
+    clip-path: inset(
+      0 calc(var(--ab-private-compare-rest) * var(--ab-private-compare-left)) 0
+        calc(var(--ab-private-compare-rest) * var(--ab-private-compare-right))
+    );
+  }
+  .compare-item ~ .compare-item {
+    clip-path: inset(
+      0 calc(var(--ab-private-compare-cut) * var(--ab-private-compare-right)) 0
+        calc(var(--ab-private-compare-cut) * var(--ab-private-compare-left))
+    );
+  }
+  .compare-item:where(img, video, canvas, svg),
+  .compare-item:where(figure, picture) > :where(img, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .compare-item:where(figure) {
+    position: relative;
+  }
+
+  /* The name of a version: a badge in its outer corner. A press goes through it to the picture. */
+  .compare-label {
+    position: absolute;
+    pointer-events: none;
+    inset-block-end: var(--ab-gap-group);
+    inset-inline-start: var(--ab-gap-group);
+  }
+  .compare-item ~ .compare-item > .compare-label {
+    inset-inline: auto var(--ab-gap-group);
+  }
+
+  /* The line, in the middle of the strip that takes hold of it. */
+  .compare::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: var(--ab-private-compare-cut);
+    inline-size: var(--ab-compare-line-size);
+    translate: calc(-50% * var(--ab-direction-sign)) 0;
+    background-color: var(--ab-compare-line);
+    background-image: var(--ab-compare-line-face);
+    box-shadow: var(--ab-compare-line-shadow);
+    opacity: calc(1 - var(--ab-private-compare-first) - var(--ab-private-compare-last));
+    pointer-events: none;
+  }
+  .compare::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: var(--ab-private-compare-place);
+    inline-size: var(--ab-compare-reach);
+    translate: calc(-50% * var(--ab-direction-sign)) 0;
+    cursor: ew-resize;
+  }
+
+  /* The slider: under the handle, where a screen reader looks for it, and never seen. */
+  .compare-range,
+  .compare-handle {
+    position: absolute;
+    z-index: 2;
+    inset-block: 0;
+    inset-inline-start: var(--ab-private-compare-place);
+    margin: auto 0;
+    translate: calc(-50% * var(--ab-direction-sign)) 0;
+  }
+  .compare-range {
+    appearance: none;
+    inline-size: var(--ab-compare-handle-size);
+    block-size: var(--ab-compare-handle-size);
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* A plain button is white here, as the line is. A color class, and the styles that make a plain button of their own
+     material, still win. */
+  .compare-handle {
+    --ab-control-fill: var(--ab-compare-line);
+    --ab-control-ink: var(--ab-compare-ink);
+    --ab-btn-height: var(--ab-compare-handle-size);
+    --ab-btn-shadow: var(--ab-compare-handle-shadow);
+
+    cursor: ew-resize;
+  }
+  /* The ring lies inside the handle, in the color of its arrows: on a picture no color is sure to be seen. */
+  .compare-range:focus-visible ~ .compare-handle {
+    outline: var(--ab-focus-width) solid currentcolor;
+    outline-offset: calc(var(--ab-focus-width) * -1);
+  }
+
+  /* Two arrows, one to each side. They step apart while you hold the handle. */
+  .compare-handle:where(:empty) {
+    --ab-private-compare-arrow: calc(var(--ab-compare-handle-size) * 0.4);
+
+    gap: 0;
+  }
+  .compare-handle:where(:empty)::before,
+  .compare-handle:where(:empty)::after {
+    content: "";
+    flex: none;
+    inline-size: var(--ab-private-compare-arrow);
+    block-size: var(--ab-private-compare-arrow);
+    margin-inline: calc(var(--ab-private-compare-arrow) * -0.14);
+    transition: translate calc(var(--ab-spring-snappy-duration) * var(--ab-motion-scale)) var(--ab-spring-snappy);
+  }
+  /* @include chevron {.compare-handle:where(:empty)::before, .compare-handle:where(:empty)::after} */
+  .compare-handle:where(:empty)::before {
+    --ab-private-chevron-turn: 180deg;
+    --ab-private-compare-step: -1;
+  }
+  .compare:where([data-abgin-compare="dragging"]) > .compare-handle:where(:empty)::before,
+  .compare:where([data-abgin-compare="dragging"]) > .compare-handle:where(:empty)::after {
+    translate: calc(
+        var(--ab-private-compare-arrow) * 0.16 * var(--ab-private-compare-step, 1) * var(--ab-direction-sign) *
+          var(--ab-motion-scale)
+      )
+      0;
+  }
+
+  /* A finger that goes along moves the line; up and down scrolls the page, and two fingers zoom. */
+  .compare:where([data-abgin-compare]) {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* While the line is held, the hand keeps its shape wherever it goes, and no text is picked up on the way. */
+  .compare:where([data-abgin-compare="dragging"]) {
+    cursor: ew-resize;
+    user-select: none;
+  }
+  .compare:where([data-abgin-compare]) > .compare-item:where(img, video, canvas, svg, figure, picture, [role="img"]) {
+    cursor: ew-resize;
+  }
+
+  /* The line lies across: the first version above it, the second below. */
+  .compare-vertical {
+    --ab-private-compare-across: 180deg;
+
+    & > .compare-item {
+      clip-path: inset(0 0 var(--ab-private-compare-rest));
+    }
+    & > .compare-item ~ .compare-item {
+      clip-path: inset(var(--ab-private-compare-cut) 0 0);
+    }
+    & > .compare-item > .compare-label {
+      inset-block: var(--ab-gap-group) auto;
+    }
+    & > .compare-item ~ .compare-item > .compare-label {
+      inset-block: auto var(--ab-gap-group);
+      inset-inline: var(--ab-gap-group) auto;
+    }
+    &::before,
+    &::after {
+      inset-inline: 0;
+      inline-size: auto;
+      translate: 0 -50%;
+    }
+    &::before {
+      inset-block: var(--ab-private-compare-cut) auto;
+      block-size: var(--ab-compare-line-size);
+    }
+    &::after {
+      inset-block: var(--ab-private-compare-place) auto;
+      block-size: var(--ab-compare-reach);
+      cursor: ns-resize;
+    }
+    & > .compare-range,
+    & > .compare-handle {
+      inset-block: var(--ab-private-compare-place) auto;
+      inset-inline: 0;
+      margin: 0 auto;
+      translate: 0 -50%;
+    }
+    /* Down is more, as the line goes. */
+    & > .compare-range {
+      writing-mode: vertical-lr;
+    }
+    & > .compare-handle {
+      flex-direction: column;
+      cursor: ns-resize;
+      touch-action: none;
+    }
+  }
+  .compare-vertical > .compare-handle:where(:empty)::before,
+  .compare-vertical > .compare-handle:where(:empty)::after {
+    --ab-private-chevron-turn: calc(90deg * var(--ab-private-compare-step, 1));
+
+    margin: calc(var(--ab-private-compare-arrow) * -0.14) 0;
+  }
+  .compare-vertical:where([data-abgin-compare="dragging"]) {
+    cursor: ns-resize;
+
+    & > .compare-handle:where(:empty)::before,
+    & > .compare-handle:where(:empty)::after {
+      translate: 0
+        calc(var(--ab-private-compare-arrow) * 0.16 * var(--ab-private-compare-step, 1) * var(--ab-motion-scale));
+    }
+  }
+  .compare-vertical:where([data-abgin-compare]) {
+    touch-action: auto;
+  }
+  .compare-vertical:where([data-abgin-compare])
+    > .compare-item:where(img, video, canvas, svg, figure, picture, [role="img"]) {
+    cursor: ns-resize;
+  }
+
+  /* Disabled: the line stays where it is, and nothing about it asks to be taken hold of. */
+  .compare:where(:has(> .compare-range:disabled)) {
+    & > .compare-handle {
+      opacity: var(--ab-state-disabled-opacity);
+      pointer-events: none;
+    }
+    & > .compare-item,
+    &::after {
+      cursor: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .compare::before {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+    .compare-handle::before,
+    .compare-handle::after {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+}

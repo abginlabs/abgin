@@ -50,6 +50,7 @@
     "indicator": "patches/indicator.css",
     "status": "patches/status.css",
     "carousel": "patches/carousel.css",
+    "compare": "patches/compare.css",
     "swipe": "patches/swipe.css",
     "hero": "patches/hero.css",
     "footer": "patches/footer.css",

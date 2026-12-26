@@ -504,6 +504,10 @@
           "anchor": "questions",
           "interaction": "static"
         },
+        "compare": {
+          "anchor": "place",
+          "interaction": "enhanced"
+        },
         "countdown": {
           "anchor": "countdown",
           "interaction": "enhanced"

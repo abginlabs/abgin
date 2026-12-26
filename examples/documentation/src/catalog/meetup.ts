@@ -3,6 +3,7 @@
 // and draws the icons.
 
 import { startLook } from "@abgin/styles/look";
+import { compare } from "@abgin/ui/compare";
 import { countdown } from "@abgin/ui/countdown";
 import { drawIcons } from "./icons.ts";
 
@@ -15,5 +16,6 @@ const clock = document.getElementById("countdown") as HTMLElement;
 clock.dataset["countdownTo"] = doors.toISOString();
 countdown.mount(clock);
 
+compare.mount(document.querySelector(".compare") as HTMLElement);
 startLook(document.getElementById("look") as HTMLFormElement);
 drawIcons();

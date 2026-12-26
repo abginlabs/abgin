@@ -1,0 +1,13 @@
+/* Compare, Skeuo: the line is a machined rail, and the handle a round key that rides on it. */
+
+@layer abgin.design {
+  [data-style="skeuo"] .compare {
+    --ab-compare-line-face: linear-gradient(
+      var(--ab-private-compare-across),
+      var(--sk-metal-bottom),
+      var(--sk-metal-top) 35%,
+      var(--sk-metal-bottom)
+    );
+    --ab-compare-line-size: calc(var(--ab-space) * 1.5);
+  }
+}

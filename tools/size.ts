@@ -396,7 +396,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
     "stepper",
   ],
   meter: ["meter", "behavior"],
-  knob: ["knob", "behavior"],
+  knob: ["knob", "behavior", "fraction"],
   // A newly shown error is read out.
   field: ["field", "behavior", "announce", "live-region"],
   "input-group": ["input-group", "behavior", "announce", "live-region"],
@@ -421,6 +421,7 @@ const BEHAVIORS: Record<string, readonly string[]> = {
   swipe: ["swipe", "behavior"],
   "theme-switch": ["theme-switch", "behavior"],
   countdown: ["countdown", "behavior"],
+  compare: ["compare", "behavior", "fraction"],
   chart: ["chart", "behavior", "direction"],
   status: ["status", "behavior"],
   "chip-filter": ["chip-filter", "behavior"],

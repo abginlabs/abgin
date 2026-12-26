@@ -23,6 +23,7 @@ const ELEMENTS: Readonly<Record<string, readonly [cls: string, load: Loader<HTML
   "color-field": ["color-field", async () => (await import("./color-field.ts")).colorField],
   combobox: ["combobox", async () => (await import("./combobox.ts")).combobox],
   command: ["command", async () => (await import("./command.ts")).command],
+  compare: ["compare", async () => (await import("./compare.ts")).compare],
   "data-table": ["data-table", async () => (await import("./data-table.ts")).dataTable],
   "date-field": ["date-field", async () => (await import("./date-field.ts")).dateField],
   field: ["field", async () => (await import("./field.ts")).field],

@@ -887,6 +887,10 @@
           "types": "./dist/command.d.ts",
           "default": "./dist/command.js"
         },
+        "./compare": {
+          "types": "./dist/compare.d.ts",
+          "default": "./dist/compare.js"
+        },
         "./context-menu": {
           "types": "./dist/context-menu.d.ts",
           "default": "./dist/context-menu.js"
@@ -1125,6 +1129,11 @@
           "matchesShortcut",
           "parseShortcuts"
         ],
+        "./compare": [
+          "COMPARE_ATTRIBUTE",
+          "COMPARE_PROPERTY",
+          "compare"
+        ],
         "./context-menu": [
           "CONTEXT_MENU_ATTRIBUTE",
           "contextMenu",
@@ -1240,9 +1249,7 @@
         "./knob": [
           "KNOB_ATTRIBUTE",
           "KNOB_PROPERTY",
-          "fractionOf",
-          "knob",
-          "turnTo"
+          "knob"
         ],
         "./menu": [
           "MENU_ITEMS",
@@ -1813,6 +1820,14 @@
       "command-item",
       "command-kbd",
       "command-list"
+    ],
+    "compare": [
+      "compare",
+      "compare-handle",
+      "compare-item",
+      "compare-label",
+      "compare-range",
+      "compare-vertical"
     ],
     "context-menu": [
       "context-menu"
@@ -3235,6 +3250,16 @@
     "--ab-command-scrim",
     "--ab-command-shadow",
     "--ab-command-size",
+    "--ab-compare-at",
+    "--ab-compare-handle-shadow",
+    "--ab-compare-handle-size",
+    "--ab-compare-ink",
+    "--ab-compare-line",
+    "--ab-compare-line-face",
+    "--ab-compare-line-shadow",
+    "--ab-compare-line-size",
+    "--ab-compare-radius",
+    "--ab-compare-reach",
     "--ab-connector-color",
     "--ab-connector-width",
     "--ab-container-depth-outline",

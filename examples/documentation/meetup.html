@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
     <link rel="stylesheet" href="@abgin/css/components/chat.css" />
     <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/compare.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/compare.css" />
     <link rel="stylesheet" href="@abgin/css/components/countdown.css" />
     <link rel="stylesheet" href="@abgin/css/components/cutout.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
@@ -115,6 +117,12 @@
           <li><span class="cutout cutout-squircle meetup-garden" role="img" aria-label="The garden"></span></li>
           <li><span class="cutout cutout-blob meetup-river" role="img" aria-label="The river at night"></span></li>
         </ul>
+        <p>The river stays beautiful until late. Drag the line to see it before the talks and after them.</p>
+        <div class="compare meetup-hours">
+          <div class="compare-item meetup-river-day" role="img" aria-label="The river in the afternoon"></div>
+          <div class="compare-item meetup-river" role="img" aria-label="The river at night"></div>
+          <input class="compare-range" type="range" value="50" aria-label="Show more of the afternoon" />
+        </div>
       </section>
 
       <section id="people" aria-labelledby="people-title">

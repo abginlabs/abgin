@@ -1,0 +1,12 @@
+/* Compare, Neumorphism: the line is a ridge of the page's own material between the two versions. The handle floats over a
+   picture, so it casts a shadow and takes no light from a page under it. */
+
+@layer abgin.design {
+  [data-style="neumorphism"] .compare {
+    --ab-compare-line-face: linear-gradient(var(--ab-private-compare-across), var(--nm-top), var(--nm-bottom));
+    --ab-compare-line-size: calc(var(--ab-space) * 1.5);
+  }
+  [data-style="neumorphism"] .compare-handle {
+    --ab-btn-depth: var(--ab-compare-handle-shadow), inset 1px 1px 1px var(--nm-hi);
+  }
+}

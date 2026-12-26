@@ -11,6 +11,7 @@ import { readPrefix } from "@abgin/core/config";
 import type { Scope } from "@abgin/core/lifecycle";
 import { animate, createSpring, motionScale, readSpring } from "@abgin/core/motion";
 import { defineBehavior, type Behavior } from "./behavior.ts";
+import { fractionOf, turnTo } from "./fraction.ts";
 
 /** Marks a mounted knob, `dial`, and `dial dragging` while you turn it. The stylesheet draws the dial only then. */
 export const KNOB_ATTRIBUTE = "data-abgin-knob";
@@ -32,24 +33,6 @@ interface Press {
   fine: boolean;
   dragging: boolean;
   changed: boolean;
-}
-
-/** Where `value` sits between the input's `min` and `max`, from 0 to 1. */
-export function fractionOf(input: HTMLInputElement): number {
-  const min = input.min === "" ? 0 : Number(input.min);
-  const max = input.max === "" ? 100 : Number(input.max);
-  const value = Number.isNaN(input.valueAsNumber) ? (min + max) / 2 : input.valueAsNumber;
-  return max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
-}
-
-/** Sets the input to the value at `fraction` of its range, snapped to its `step` by the browser; true if it changed. */
-export function turnTo(input: HTMLInputElement, fraction: number): boolean {
-  const min = input.min === "" ? 0 : Number(input.min);
-  const max = input.max === "" ? 100 : Number(input.max);
-  const before = input.value;
-  // The browser snaps a value it is given to the input's step and range, as it does for a drag of the slider.
-  input.value = String(min + Math.min(1, Math.max(0, fraction)) * (max - min));
-  return input.value !== before;
 }
 
 /** Mount it on each knob, or let `@abgin/ui/auto` do it. */

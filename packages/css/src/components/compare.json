@@ -1,0 +1,19 @@
+{
+  "name": "compare",
+  "base": "compare",
+  "category": "data",
+  "native": "<input type=\"range\"> beside the two versions",
+  "optional": true,
+  "parts": ["item", "range", "handle", "label"],
+  "modifiers": {
+    "own": ["vertical"]
+  },
+  "exceptions": {
+    "color": "The two versions keep their own colors; the handle is a button, and btn-primary and the others color it.",
+    "size": "It is as large as its versions. The handle has one size, large enough for a finger; --ab-compare-handle-size changes it."
+  },
+  "javascript": "required",
+  "module": "compare",
+  "requires": ["button"],
+  "surfaces": []
+}

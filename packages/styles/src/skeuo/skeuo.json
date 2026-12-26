@@ -47,6 +47,7 @@
     "accordion": "patches/accordion.css",
     "calendar": "patches/calendar.css",
     "carousel": "patches/carousel.css",
+    "compare": "patches/compare.css",
     "code": "patches/code.css",
     "color-well": "patches/color-well.css",
     "display-text": "patches/display-text.css",

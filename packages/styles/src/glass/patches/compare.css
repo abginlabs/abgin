@@ -1,0 +1,21 @@
+/* Compare, glass: the handle is a drop of glass on the line. It lies on a picture, so it keeps its glass on a glass card
+   too. In a region of the Standard style it stays white, as the line is. */
+
+@layer abgin.design {
+  .compare-handle {
+    --ab-private-in-glass: initial;
+    --ab-private-compare-glass: calc(var(--ab-private-gw) * 100%);
+    --ab-control-fill: color-mix(
+      in oklab,
+      var(--ab-material-control-fill) var(--ab-private-compare-glass),
+      var(--ab-compare-line)
+    );
+    --ab-control-ink: color-mix(
+      in oklab,
+      var(--ab-color-base-content) var(--ab-private-compare-glass),
+      var(--ab-compare-ink)
+    );
+    /* The shadow that sets it off from a white picture. */
+    --ab-btn-depth: var(--ab-private-control-edge, var(--ab-private-btn-depth, 0 0)), var(--ab-compare-handle-shadow);
+  }
+}

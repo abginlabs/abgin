@@ -1,0 +1,14 @@
+/* Compare, Clay: the line is a rolled strip of the white clay its handle is made of. */
+
+@layer abgin.design {
+  [data-style="clay"] .compare {
+    --ab-compare-line: var(--cl-white);
+    --ab-compare-line-face: linear-gradient(
+      var(--ab-private-compare-across),
+      oklch(100% 0 0 / 0.5),
+      oklch(100% 0 0 / 0) 45%,
+      var(--cl-lo)
+    );
+    --ab-compare-line-size: calc(var(--ab-space) * 2);
+  }
+}

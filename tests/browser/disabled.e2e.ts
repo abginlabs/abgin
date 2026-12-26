@@ -67,6 +67,12 @@ const CASES: Case[] = [
     off: "disabled",
   },
   {
+    // Its slider is never seen; the handle, which the script adds, shows that it is off.
+    component: "compare",
+    html: '<div class="compare" style="width: 200px"><div class="compare-item" style="height: 90px"></div><div class="compare-item"></div><input class="compare-range" type="range" aria-label="x" {off}><span class="btn btn-circle compare-handle" aria-hidden="true" id="p"></span></div>',
+    off: "disabled",
+  },
+  {
     component: "tile",
     html: '<button type="button" class="tile tile-primary" id="p" {off}><span class="tile-label">Music</span></button>',
     off: "disabled",
