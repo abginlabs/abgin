@@ -16,6 +16,7 @@
     "@abgin/icons": "workspace:*",
     "@abgin/move": "workspace:*",
     "@abgin/styles": "workspace:*",
+    "@abgin/taste": "workspace:*",
     "@abgin/ui": "workspace:*",
     "@abgin/widgets": "workspace:*"
   },

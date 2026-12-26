@@ -748,6 +748,40 @@
       }
     },
     {
+      "name": "@abgin/taste",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./nowruz": {
+          "types": "./dist/nowruz.d.ts",
+          "node": "./dist/nowruz.server.js",
+          "default": "./dist/nowruz.js"
+        },
+        "./nowruz.css": "./dist/nowruz.css",
+        "./package.json": "./package.json"
+      },
+      "declarations": {
+        ".": [
+          "Color",
+          "Cover",
+          "Effect",
+          "Flower",
+          "Look",
+          "Picture",
+          "Point",
+          "Stage",
+          "Taste",
+          "Worn",
+          "wear"
+        ],
+        "./nowruz": [
+          "default"
+        ]
+      }
+    },
+    {
       "name": "@abgin/ui",
       "exports": {
         "./announce": {

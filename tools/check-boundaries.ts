@@ -62,6 +62,7 @@ export const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   "@abgin/styles": ["@abgin/core"],
   "@abgin/widgets": ["@abgin/core"],
   "@abgin/move": ["@abgin/core", "@abgin/ui"],
+  "@abgin/taste": ["@abgin/core"],
   "@abgin/tailwind": ["@abgin/css"],
   "@abgin/abgin": ["@abgin/core", "@abgin/css", "@abgin/styles", "@abgin/ui", "@abgin/glass"],
   "@abgin/create": ["@abgin/css"],
