@@ -781,6 +781,7 @@
           "node": "./dist/stars.server.js",
           "default": "./dist/stars.js"
         },
+        "./tastes.json": "./dist/tastes.json",
         "./winter": {
           "types": "./dist/winter.d.ts",
           "node": "./dist/winter.server.js",

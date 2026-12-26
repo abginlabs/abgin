@@ -36,7 +36,8 @@ configure({ tasteEffect: "off" });
 ```
 
 `null` turns each on again. In HTML the same settings are `data-taste="off"`, `data-taste-template="off"` and
-`data-taste-effect="off"` on `<html>`. `data-taste="off"` on any other element keeps the pictures out of that part.
+`data-taste-effect="off"` on `<html>`. `data-taste="off"` on any other element keeps the pictures out of that part. If that
+part has a `data-theme`, `data-taste-template="off"` on it keeps its own colors too.
 
 ### Let your visitors decide
 
