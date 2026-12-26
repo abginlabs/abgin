@@ -100,7 +100,7 @@ const everyClass = new Set([
 
 /** Every word in the scripts of Abgin, which read `data-choose-date` as `chooseDate`. */
 const scripts = new Set(
-  [join(root, "packages", "ui", "dist"), move]
+  [join(root, "packages", "ui", "dist"), join(root, "packages", "taste", "dist"), move]
     .flatMap((from) => readdirSync(from).map((name) => [from, name] as const))
     .filter(([, name]) => name.endsWith(".js"))
     .flatMap(([from, name]) => read(from, name).match(/[a-zA-Z][a-zA-Z-]*/g) ?? [])

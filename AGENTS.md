@@ -60,6 +60,13 @@ and its pages, `docs/widgets/<name>.md` and `docs/pages/widget-<name>.ts`
 and the browser tests find it by its description, so never name a single widget in their code. When a widget gets a new
 setting, its description offers it in the same commit.
 
+## Adding a taste
+
+A taste of `@abgin/taste` is a folder in `packages/taste/tastes`: `taste.json`, its pictures as SVG, and a template, which
+is an ordinary theme file. It has no code. Where a picture goes is decided once, for every taste, in
+`packages/taste/src/dress.ts` and `places.css`, so never name a single taste there. The eight rules a taste keeps are in
+[D-119](docs/DECISIONS.md). The drawings are our own, with no brand and no character in them.
+
 ## Colors are oklch()
 
 Every color Abgin writes, keeps, makes, shows or exports is `oklch()`, in code, tokens, styles, theme files, the

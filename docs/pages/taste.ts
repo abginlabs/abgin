@@ -1,0 +1,137 @@
+import type { Page } from "./kit/page.ts";
+
+export const page: Page = {
+  since: "next",
+  title: "Taste",
+  route: "/docs/taste/",
+  source: "packages/taste/README.md",
+  lead: "One line dresses your whole app for a day or a season, and one setting takes it off again.",
+  samples: [
+    {
+      title: "Basic",
+      note: "Your HTML stays as it is. This is Nowruz, the first day of spring.",
+      wide: true,
+      code: `import "[[@abgin/taste/nowruz]]";`,
+      live: `<img src="/nowruz.jpg" alt="The page of a small hotel. Grass grows on its cards, a branch in blossom hangs under its navbar, and a tree stands in a garden below the headline." style="inline-size: 100%; block-size: auto; border-radius: var(--ab-radius-box)" />`,
+    },
+    {
+      title: "Load it",
+      codeOnly: true,
+      code: "npm install @abgin/css @abgin/core @abgin/taste",
+    },
+    {
+      title: "Turn it off",
+      note: "Everything, or only the part you don’t want. `null` turns it on again.",
+      codeOnly: true,
+      code: `import { configure } from "@abgin/core/config";
+
+configure({ [[taste: "off"]] });
+configure({ [[tasteTemplate: "off"]] }); // Keeps your own colors and corners.
+configure({ [[tasteEffect: "off"]] }); // Nothing falls.`,
+    },
+    {
+      title: "Leave a part plain",
+      codeOnly: true,
+      code: `<section [[data-taste="off"]]>
+  <h2>Pay your invoice</h2>
+</section>`,
+    },
+    {
+      title: "Let your visitors decide",
+      note: "It works on a button too. Their device remembers what they chose.",
+      codeOnly: true,
+      code: `<label class="field-inline">
+  <input class="toggle" type="checkbox" role="switch" [[data-taste-switch]] checked />
+  <span class="field-label">Spring decorations</span>
+</label>`,
+    },
+    {
+      title: "Only an effect",
+      note: "It falls behind your cards for five seconds, once in a visit. Next to Nowruz it takes the place of the petals.",
+      codeOnly: true,
+      code: `import "@abgin/taste/[[snow]]"; // Or rain, stars, petals.`,
+    },
+    {
+      title: "Let it fall again",
+      codeOnly: true,
+      code: `import nowruz from "@abgin/taste/nowruz";
+
+nowruz.[[play]]();`,
+    },
+    {
+      title: "From the first frame",
+      note: "The script arrives after your page. With its stylesheet and this attribute, the colors are there at once.",
+      codeOnly: true,
+      code: `@import "@abgin/css";
+@import "[[@abgin/taste/nowruz.css]]";`,
+      next: [
+        `<html [[data-theme-over="nowruz"]]>`,
+        `<script>
+  // In the head, so that who turned it off never sees it.
+  try {
+    const choice = localStorage.getItem("[[abgin-taste]]");
+    if (choice === "off") document.documentElement.dataset.taste = choice;
+  } catch {}
+</script>`,
+      ],
+    },
+  ],
+  settings: [
+    ["data-taste", "`off` on `<html>` takes everything off, on any other element only its pictures."],
+    ["data-taste-template", "`off` keeps your own theme. The pictures stay."],
+    ["data-taste-effect", "`off` lets nothing fall."],
+    ["data-taste-switch", "On a button or a checkbox: your visitors turn the taste off and on."],
+    ["data-theme-over", "The template that lies over your theme. The script writes it."],
+  ],
+  rows: [
+    {
+      title: "Where the pictures go",
+      settings: [
+        ["Card", "Grass along its top edge. With an error or a warning in it, the card stays plain."],
+        ["Tile, stat, countdown, tab bar, footer", "The same grass, smaller."],
+        ["The first card with a main button", "A goldfish on its edge, an apple on the button."],
+        ["Navbar and app bar", "A branch in blossom below it."],
+        ["Hero", "A garden at its foot, as large as your words leave room for."],
+        ["Empty state", "A table for the new year in place of the icon."],
+        ["Range and toggle", "An apple as the handle."],
+        ["Timeline, rating, page control", "Blossoms in place of dots and stars."],
+        ["Spinner, refresh", "A blossom that turns."],
+        ["Toast that says something worked", "A handful of petals, once."],
+      ],
+    },
+    {
+      title: "What it never does",
+      points: [
+        "Cover a word, a number or a field.",
+        "Dress an error, a warning or a button that deletes.",
+        "Move your page. Only an empty state grows, for its picture.",
+        "Take a click.",
+      ],
+    },
+    {
+      title: "Your theme",
+      text: "The template lies over your theme, and `data-theme` stays as you wrote it. Your light and dark switch works as before, and your own colors are back the moment the template is off.",
+    },
+    {
+      title: "Take it off for good",
+      code: `import nowruz from "@abgin/taste/nowruz";
+
+nowruz.remove();`,
+    },
+    {
+      title: "Know when a visitor turns it off",
+      code: `document.addEventListener("abgin:taste", ({ detail }) => {
+  console.log(detail.on);
+});`,
+    },
+    {
+      title: "Accessibility",
+      points: [
+        "Screen readers don’t hear of the pictures.",
+        "With reduced motion, the pictures stay and nothing falls.",
+        "Print and high contrast show none of it.",
+        "A button with the switch gets `aria-pressed`.",
+      ],
+    },
+  ],
+};
