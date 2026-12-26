@@ -4,7 +4,7 @@ import { indent, setupPage } from "./kit/setup.ts";
 const cdn = `https://cdn.jsdelivr.net/npm/@abgin/abgin@${versionPlace}/dist`;
 
 export const page = setupPage({
-  since: "next",
+  since: "0.6.0",
   name: "html",
   title: "plain HTML",
   source: "packages/abgin/README.md",

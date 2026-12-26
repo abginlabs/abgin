@@ -242,7 +242,7 @@
       "first": "0.4.0"
     },
     "installation": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "7c7d3e6f3295aa9f",
       "first": "0.4.0"
     },
@@ -422,64 +422,64 @@
       "first": "0.4.0"
     },
     "setup-angular": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "3b0ad5d199c43912",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-astro": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "fc722ecee5cf96dc",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-django": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "311855bc11adef5d",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-html": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "887af1e68a7115fb",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-laravel": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "b171d5a45758062b",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-livewire": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "c7968d8d7ad24c52",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-nextjs": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "850e4dd88b113d33",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-nuxt": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "a852e18e7c98d9db",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-react": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "7595dcf7f2385d3c",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-svelte": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "d3da3a0559818550",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-vite": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "cc0cc52327a0883c",
-      "first": "next"
+      "first": "0.6.0"
     },
     "setup-vue": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "8f5636087005b96a",
-      "first": "next"
+      "first": "0.6.0"
     },
     "shape": {
       "since": "0.4.0",
@@ -577,9 +577,9 @@
       "first": "0.4.0"
     },
     "taste": {
-      "since": "next",
+      "since": "0.6.0",
       "hash": "731d975a69005e13",
-      "first": "next"
+      "first": "0.6.0"
     },
     "testing": {
       "since": "0.4.0",

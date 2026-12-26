@@ -1,7 +1,7 @@
 import { setupPage, start } from "./kit/setup.ts";
 
 export const page = setupPage({
-  since: "next",
+  since: "0.6.0",
   name: "vite",
   title: "Vite",
   source: "examples/README.md",

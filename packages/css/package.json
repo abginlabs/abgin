@@ -1,6 +1,6 @@
 {
   "name": "@abgin/css",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Abgin design tokens, themes, base styles, and component CSS: the Standard style. Works without JavaScript.",
   "keywords": [
     "abgin",

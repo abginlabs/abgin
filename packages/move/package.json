@@ -1,6 +1,6 @@
 {
   "name": "@abgin/move",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Objects people move freely inside an area, with a mouse, a finger, a pen or the keyboard: resize, snap, menus, drop, undo, layouts and windows, each a part of its own.",
   "keywords": [
     "abgin",
