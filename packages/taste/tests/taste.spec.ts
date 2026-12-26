@@ -1,0 +1,129 @@
+// The parts of a taste that need no page: the lines its edge grows along, and the build that turns a folder of drawings
+// into a taste. A folder that breaks a rule is refused with a line that says which.
+
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { placesOf, problemsOf, readFolder, type Folder } from "../scripts/build.ts";
+import { cornerPower, edgeLine, hillAt, hillLine, seeded, walk } from "../src/shape.ts";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const TASTES = readdirSync(join(ROOT, "tastes"));
+
+describe("the edge of a panel", () => {
+  it("knows the corner of each browser and style", () => {
+    expect(cornerPower("round")).toBe(2);
+    expect(cornerPower("")).toBe(2);
+    expect(cornerPower("superellipse(2)")).toBe(4);
+    expect(cornerPower("squircle")).toBe(4);
+    expect(cornerPower("superellipse(infinity)")).toBe(64);
+  });
+
+  it("follows a round corner a part of the way down, the same on both sides", () => {
+    const line = edgeLine(300, 28, 2);
+    const [first, last] = [line[0]!, line.at(-1)!];
+    expect(first[0]).toBeGreaterThan(0);
+    expect(first[1]).toBeGreaterThan(5);
+    expect(first[1]).toBeLessThan(28);
+    expect(last[0]).toBeCloseTo(300 - first[0]);
+    expect(last[1]).toBeCloseTo(first[1]);
+    for (const [x, y, upX, upY] of line) {
+      expect(Math.hypot(upX, upY)).toBeCloseTo(1);
+      // On the circle, or on the straight line between the two.
+      const side = x < 150 ? 28 - x : x - 272;
+      expect(Math.hypot(side, 28 - y)).toBeCloseTo(28);
+    }
+  });
+
+  it("runs from end to end where a corner is square", () => {
+    const line = edgeLine(300, 0, 2);
+    expect(line[0]!.slice(0, 2)).toEqual([0, 0]);
+    expect(line.at(-1)!.slice(0, 2)).toEqual([300, 0]);
+  });
+
+  it("puts its blades the same way apart all along", () => {
+    const points = walk(edgeLine(300, 28, 2), 3);
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1]!, points[i]!];
+      expect(Math.hypot(b[0] - a[0], b[1] - a[1])).toBeGreaterThan(2.7);
+      expect(Math.hypot(b[0] - a[0], b[1] - a[1])).toBeLessThan(3.1);
+    }
+  });
+
+  it("draws the same grass for the same card every time", () => {
+    const [a, b] = [seeded(7), seeded(7)];
+    expect([a(), a(), a()]).toEqual([b(), b(), b()]);
+  });
+});
+
+describe("the ground of a hero", () => {
+  it("is level on top and comes down at both ends", () => {
+    expect(hillAt(0, 0.1)).toBe(0);
+    expect(hillAt(1, 0.1)).toBe(0);
+    for (const at of [0.1, 0.3, 0.5, 0.9]) expect(hillAt(at, 0.1)).toBeCloseTo(1);
+    const line = hillLine(800, 40, 0.1);
+    expect(line[0]![1]).toBeCloseTo(0);
+    expect(line[Math.floor(line.length / 2)]!.slice(1)).toEqual([-40, 0, -1].map((v) => expect.closeTo(v) as number));
+    expect(line[0]![2], "grass leans out on the way down").toBeLessThan(0);
+    expect(line.at(-1)![2]).toBeGreaterThan(0);
+  });
+});
+
+describe("a taste is a folder of drawings", () => {
+  const nowruz = readFolder("nowruz");
+  const wrong = (change: Partial<Folder>): string => problemsOf("nowruz", { ...nowruz, ...change }).join("\n");
+  const draw = (inside: string): Partial<Folder> => ({
+    pictures: {
+      ...nowruz.pictures,
+      "apple.svg": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">${inside}</svg>`,
+    },
+  });
+
+  it.each(TASTES)("%s is well made", (name) => {
+    expect(problemsOf(name, readFolder(name))).toEqual([]);
+  });
+
+  it("refuses what could move a page or change its style", () => {
+    expect(wrong({ template: { ...nowruz.template!, size: "lg" } as never })).toMatch(/sets "size"/);
+    expect(wrong({ template: { ...nowruz.template!, font: {} } })).toMatch(/sets "font"/);
+  });
+
+  it("refuses a picture that is more than shapes and paint", () => {
+    expect(wrong(draw(`<script>1</script>`))).toMatch(/<script/);
+    expect(wrong(draw(`<image href="https://example.com/a.png"/>`))).toMatch(/<image/);
+    expect(wrong(draw(`<path onclick="go()"/>`))).toMatch(/onclick/);
+    expect(wrong(draw(`<text>Hello</text>`))).toMatch(/<text/);
+    expect(wrong(draw(`<path fill="#ff0000"/>`))).toMatch(/oklch/);
+    expect(wrong(draw(`<path fill="url(#leaf)"/>`))).toBe("");
+  });
+
+  it("refuses a picture that is missing, and one without a place", () => {
+    const { "apple.svg": apple, ...rest } = nowruz.pictures;
+    expect(apple).toBeDefined();
+    expect(wrong({ pictures: rest })).toMatch(/handle: apple\.svg is missing/);
+    expect(wrong({ pictures: { ...nowruz.pictures, "extra.svg": nowruz.pictures["apple.svg"]! } })).toMatch(
+      /extra\.svg has no place/,
+    );
+  });
+});
+
+describe("the stylesheet of a taste", () => {
+  const css = readFileSync(join(ROOT, "dist", "nowruz.css"), "utf8");
+
+  it("shows nothing on a page or in a part that turned it off", () => {
+    expect(placesOf("@layer a { .card::after, .bar { color: red; } } @keyframes b { from { opacity: 0; } }")).toContain(
+      `:root:not([data-taste="off"]) .card:not([data-taste="off"], [data-taste="off"] *)::after`,
+    );
+  });
+
+  it("gives its template only to a page that wears it, and never writes over the app's own theme", () => {
+    expect(css).toContain(':root[data-theme-over="nowruz"]');
+    expect(css).not.toContain('data-theme="nowruz');
+  });
+
+  it("sets no size, no font and no corner but the card's, so the page keeps its layout", () => {
+    expect(css).not.toMatch(/--ab-theme-(?:size|font|border|radius-box|spacing)[\w-]*:/);
+    expect(css).toMatch(/\.card:not\(\.widget\)[^{]*\{\s*--ab-card-radius:/);
+  });
+});
