@@ -25,6 +25,15 @@ export const icon = (name: string, title: string, place: Place, extra = "") =>
     <span class="tile-label">${title}</span>
   </div>`;
 
+/** A tile of a grid, which gets its place and its size there. `span` is how many columns it takes, and rows. */
+export const tile = (title: string, text: string, span = "") =>
+  `  <article class="card card-sm" data-move="${nameOf(title)}"${span && ` data-move-span="${span}"`} aria-label="${title}">
+    <div class="card-body">
+      <h3 class="card-title">${title}</h3>
+      <p>${text}</p>
+    </div>
+  </article>`;
+
 /** An area with objects in it. `name` is what a screen reader calls it. */
 export const area = (name: string, height: number, attributes: string, objects: readonly string[]) =>
   `<div class="move-area"${attributes && " " + attributes} aria-label="${name}" style="block-size: ${String(height)}rem">

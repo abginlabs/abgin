@@ -21,6 +21,8 @@ export interface MoveAreaControl {
   /** Picks these objects, and only these; an empty list clears the picks. */
   pick(objects: Iterable<HTMLElement>): void;
   placeOf(object: HTMLElement): MovePlace | null;
+  /** The names of all objects in the order people read them, as abgin:order tells it. Windows float and don't count. */
+  order(): string[];
   /**
    * Moves an object of the area to a place, or brings an element in from elsewhere and moves it there, under the area's
    * rule: in every rule but overlap it goes to the nearest free place. The area sends abgin:move, by "app".
@@ -61,6 +63,7 @@ export function moveAreaOf(el: Element | null): MoveAreaControl | null {
       const item = own(ctrl, object);
       return item ? placeIn(ctrl, item) : null;
     },
+    order: () => ctrl.order().map((item) => item.name),
     moveTo(object, x, y) {
       const { bounds } = ctrl.measure();
       const to = { x: bounds.x0 + x, y: bounds.y0 + y };

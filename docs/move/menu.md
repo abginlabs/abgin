@@ -99,7 +99,7 @@ and tells a screen reader what happened:
 | `setLocked(area, objects, locked)` | Locks or unlocks them |
 | `align(area, objects, edge)` | Lines them up on `left`, `center`, `right`, `top`, `middle` or `bottom` |
 | `spaceEvenly(area, objects)` | The same space between them, the way they are spread most. It needs three |
-| `tidy(area)` | Every object that isn't locked in clean rows, in reading order, around the locked ones |
+| `tidy(area)` | Every object that isn't locked in clean rows, in reading order, around the locked ones. With `data-move-columns` on the area the tiles fill its whole width: [a grid of tiles](areas.md#a-grid-of-tiles) |
 | `pickAll(area)` | Picks every object |
 
 In every rule but `overlap`, an object that an arrangement would put on another goes to the nearest free place.

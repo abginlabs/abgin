@@ -312,8 +312,8 @@
       "first": "0.5.0"
     },
     "move-areas": {
-      "since": "0.5.2",
-      "hash": "b801fcc08b49b9e6",
+      "since": "next",
+      "hash": "07bfc8263a18d95a",
       "first": "0.5.0"
     },
     "move-drop": {
@@ -322,8 +322,8 @@
       "first": "0.5.0"
     },
     "move-menu": {
-      "since": "0.5.2",
-      "hash": "6a422a454b9eb471",
+      "since": "next",
+      "hash": "05f2e94d205c97cb",
       "first": "0.5.0"
     },
     "move-resize": {

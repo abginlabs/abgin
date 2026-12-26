@@ -22,6 +22,7 @@ export type Part = keyof typeof BEHAVIORS;
 const EVENTS = [
   "abgin:move",
   "abgin:move-change",
+  "abgin:order",
   "abgin:resize",
   "abgin:drop",
   "abgin:dropped",

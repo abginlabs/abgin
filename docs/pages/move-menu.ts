@@ -12,7 +12,7 @@ ${items.join("\n")}
 </div>`;
 
 export const page: Page = {
-  since: "0.5.2",
+  since: "next",
   title: "Menus on objects",
   route: "/docs/move/menu/",
   source: "docs/move/menu.md",
@@ -96,7 +96,7 @@ board.addEventListener(MENU_EVENT, ({ detail: { action, objects } }) => {
         ["setLocked(area, objects, locked)", "Locks or unlocks."],
         ["align(area, objects, edge)", "Lines up on left, center, right, top, middle or bottom."],
         ["spaceEvenly(area, objects)", "The same space between them. It needs three."],
-        ["tidy(area)", "Everything in clean rows, around what is locked."],
+        ["tidy(area)", "Everything in clean rows, or in a grid of tiles."],
         ["pickAll(area)", "Picks every object."],
       ],
     },

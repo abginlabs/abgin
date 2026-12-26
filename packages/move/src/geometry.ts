@@ -355,3 +355,58 @@ export function zoneBox(zone: Zone, bounds: Bounds, gap: number): Box {
   const quarter = (h - gap) / 2;
   return { x, y: zone.endsWith("top") ? bounds.y0 : bounds.y0 + quarter + gap, w: half, h: quarter };
 }
+
+/** Things in the order people read them: rows from the top, a thing joining a row that has a middle below its top. */
+export function readingOrder<T>(things: readonly T[], boxOf: (thing: T) => Box): T[] {
+  const rows: T[][] = [];
+  let middle = -Infinity;
+  for (const thing of [...things].sort((a, b) => boxOf(a).y - boxOf(b).y)) {
+    const { y, h } = boxOf(thing);
+    const row = rows[rows.length - 1];
+    if (row && y < middle) {
+      row.push(thing);
+      // Beside a tall one, a second short one starts a row of its own.
+      middle = Math.min(middle, y + h / 2);
+    } else {
+      rows.push([thing]);
+      middle = y + h / 2;
+    }
+  }
+  return rows.flatMap((row) => row.sort((a, b) => boxOf(a).x - boxOf(b).x));
+}
+
+/** A tile of a grid, `cols` wide and `rows` tall, and the cell it starts in. */
+export interface Cell {
+  col: number;
+  row: number;
+  readonly cols: number;
+  readonly rows: number;
+}
+
+/**
+ * Puts tiles into the cells of a grid: each in turn into the first place, from the start and the top, where it fits. A
+ * small one fills a hole that a wide one left, so nothing is empty that doesn't have to be. `taken` names the cells that
+ * are not free.
+ */
+export function pack(tiles: readonly Cell[], columns: number, taken: (col: number, row: number) => boolean): void {
+  const full = new Set<number>();
+  const free = (col: number, row: number): boolean => !full.has(row * columns + col) && !taken(col, row);
+  for (const tile of tiles) {
+    const cells = (col: number, row: number): number[] =>
+      Array.from(
+        { length: tile.cols * tile.rows },
+        (_, i) => (row + Math.floor(i / tile.cols)) * columns + col + (i % tile.cols),
+      );
+    for (let at = 0; ; at++) {
+      const col = at % columns;
+      const row = Math.floor(at / columns);
+      if (col + tile.cols > columns) continue;
+      const wanted = cells(col, row);
+      if (!wanted.every((cell) => free(cell % columns, Math.floor(cell / columns)))) continue;
+      for (const cell of wanted) full.add(cell);
+      tile.col = col;
+      tile.row = row;
+      break;
+    }
+  }
+}

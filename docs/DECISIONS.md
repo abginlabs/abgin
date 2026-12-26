@@ -1930,6 +1930,21 @@ Deviations from D-33 and their reasons:
 - **Move keeps its own small dock** for pages that don't bring one.
 - **Asked for by the maintainer** on 2026-12-26, who wanted it free of Move, tried it in the six styles and approved it.
 
+### D-122 A grid of tiles is kept by tidy(), and people's order is the only thing it remembers (Accepted, 2026-12-26)
+
+- **Why:** `tidy()` put tiles into rows but kept their sizes, so a dashboard had ragged edges, and after a drag an app
+  had to work out the new order from places.
+- **Decision:** `data-move-columns` on the area turns `tidy()` into a grid, which then fills itself again after every
+  change. The code sits in `@abgin/move/arrange`. The engine only asks it where the tiles go, so an area without a grid
+  doesn't pay for it.
+- **The order comes from the places** once people moved something, and a small tile fills the hole that a wide one
+  leaves. When only the width changes, the order stays, so a phone turned on its side and back shows the same board.
+- **A swap ignores the sizes in a grid,** because the others make room. A step with a key is a whole tile, since 8
+  pixels mean nothing there.
+- **`abgin:order` is an event of its own.** `abgin:move` tells of the objects that moved, with their places. Most apps
+  want to save one short list.
+- **Asked for by the maintainer** on 2026-12-26.
+
 | Id | Question | Status |
 |---|---|---|
 | D-34 | Separate package for Standard motion | CSS easing serves Standard. Optical motion stays in Glass (D-79) |

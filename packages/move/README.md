@@ -41,7 +41,7 @@ only the ones you import.
 | `@abgin/move/resize` | Sides and corners to pull, and Alt with the arrow keys |
 | `@abgin/move/snap` | Snapping to edges, middles and steps |
 | `@abgin/move/menu` | A right click, a long press or Shift+F10 opens your context menu |
-| `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up |
+| `@abgin/move/arrange` | Front, back, lock, align, space evenly, tidy up, also as a grid of tiles |
 | `@abgin/move/drop` | Objects into folders and into other areas |
 | `@abgin/move/history` | Undo and redo |
 | `@abgin/move/layout` | Where everything is, as JSON, and back |

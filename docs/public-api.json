@@ -601,6 +601,8 @@
           "MovePlace",
           "MoveWords",
           "MovedBy",
+          "ORDER_EVENT",
+          "OrderDetail",
           "Overlap",
           "WindowChange",
           "WindowPlace",
@@ -611,6 +613,7 @@
         ],
         "./arrange": [
           "Edge",
+          "TidyOptions",
           "align",
           "bringToFront",
           "pickAll",

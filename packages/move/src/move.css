@@ -9,6 +9,10 @@
   isolation: isolate;
   overflow: clip;
 }
+/* In a grid the tiles stand at the edges, where their shadows and the ring of the focus need room. */
+.move-area[data-move-columns] {
+  overflow: visible;
+}
 
 /* The place is set with the inline-start and top insets, not translate: components use translate and transform for their
    own press and hover, and some animate them, which would carry an object's place along. Inline-start follows the
@@ -105,6 +109,12 @@
 }
 .move-area[data-move-resizing] {
   user-select: none;
+}
+/* A tile of a grid that gets another size, as in a swap with a wider one: the size glides with the place. */
+.move-area > [data-move][data-move-tiling] {
+  transition:
+    inline-size calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard),
+    block-size calc(var(--ab-duration-fast) * var(--ab-motion-scale, 1)) var(--ab-ease-standard);
 }
 
 /* The grips that resize an object: easy to hit, wider on a touch screen, drawn only as small marks at the corners of a

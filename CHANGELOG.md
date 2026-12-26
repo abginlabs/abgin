@@ -27,6 +27,12 @@
   doesn't.
 - `@abgin/taste/tastes.json` lists every taste that comes with the package: its name, a sentence about it, its pictures and what
   falls. A page that shows them all reads it, and a new taste appears there by itself.
+- [A grid of tiles](docs/move/areas.md#a-grid-of-tiles) in Move: with `data-move-columns` on the area, `tidy()` stretches
+  the tiles over the whole width, and `data-move-span` lets one take several columns and rows. The grid closes up by
+  itself after a drag, when a tile comes or goes, and at every width. In it, a small tile and a wide one change places
+  too, and an arrow key moves a tile by a whole tile.
+- `abgin:order`, sent by a Move area when people moved something and its objects are in another order. It holds the
+  names of all of them, so an app has one short list to save. `moveAreaOf(area).order()` gives it at any time.
 
 ### Changed
 
